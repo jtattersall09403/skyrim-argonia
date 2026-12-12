@@ -99,13 +99,19 @@ confirm. `walkfilm status` reads the recording's size and length on the play mac
 sound is being captured. `walkfilm stop` ends it and fetches the recording; that is the walker's last step. The
 cut then runs by itself as a job (`film-cut-<session>`, every part joined): one film per place and per quest (each
 caption's shot kept from its note to the next, everything uncaptioned dropped, captions at the bottom,
-about 8 MiB each), with a chapter for each card begun in it, each replacing that
-place's or quest's last one (`walkfilm index`), copied into the progress dashboard's film folder with the date it was
+about 8 MiB each), with a chapter for each card begun in it. Every place and quest the session filmed on purpose (a
+`walklist begin`, a `walkfilm mark`, a start naming it) gets its film from this session, replacing its last one
+(`walkfilm index`): one film per place and per quest, always the most recent; only a place the stills alone found the
+walker passing through keeps its older film. A walk the lead asks for is a card on the list like any other (a card
+of a `seen` step alone needs no update first), so every check is begun with `walklist begin`. Each film is copied into the progress dashboard's film folder with the date it was
 filmed, and the lead woken with the films that changed to publish and each film's contact sheets (a frame every
 four seconds, nine to a sheet: `walkfilm sheets <film>`). The lead gives each place's sheets to an `inspector` with
 no brief but the kind of place; its findings, with their film times, go to the owners of the cards they belong to,
 never new cards by themselves, and onto the later list where no card holds them and no player is stopped. A session left uncut (a crash, a stop cut off) is
-cut by the next `walkfilm start --session`. Nothing about the films is left for the walker to remember.
+cut by the next `walkfilm start --session`. `walkfilm owed [<session>]` lists each place and quest the session filmed
+with no film from it (exit 1 while any; the tick's readings print it); `walkfilm inspected <session>`, run after the
+inspectors' read, deletes the raw recording only when nothing is owed, or with `--discard "<why>"`, written to the
+session's log. Nothing about the films is left for the walker to remember.
 
 ### A film the owner can follow
 

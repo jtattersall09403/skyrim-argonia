@@ -144,7 +144,9 @@ def duty_inbox() -> tuple[list[str], list[str], list[str]]:
 
 def duty_walk() -> tuple[list[str], list[str], list[str]]:
     rc, out = run([PY, "-m", "tools.ingame.walklist", "machine"], timeout=120)
-    return out.splitlines()[:6], [], []
+    rc2, films = run([PY, "-m", "tools.ingame.walkfilm", "owed"], timeout=60)
+    owed = [f"{films.strip()}: re-cut the last session (the lead)"] if rc2 else []
+    return out.splitlines()[:6] + films.splitlines()[:2], owed, []
 
 
 def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:

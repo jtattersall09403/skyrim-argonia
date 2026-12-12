@@ -1187,10 +1187,11 @@ def chapters(events: list[dict]) -> list[dict]:
             continue
         key = f"quest-{e['quest']}" if e.get("quest") else e["place"]
         if out and out[-1]["subject"] == key:
+            out[-1]["hand"] = out[-1]["hand"] or not e.get("auto")
             continue
         if out:
             out[-1]["b"] = e["t"]
-        out.append({"subject": key, "a": e["t"], "b": float("inf"),
+        out.append({"subject": key, "a": e["t"], "b": float("inf"), "hand": not e.get("auto"),
                     **({"quest": e["quest"]} if e.get("quest") else {}),
                     **({"place": e["place"]} if e.get("place") else {})})
     return out
@@ -1474,15 +1475,11 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
                                                    "secs": length, "sound": sound, "shots": sh, "chapters": cards},
                                                   indent=1))
         prev = load_index(FILMS / "index.json").get(key) or {}
-        if prev and not cards:   # no card of it begun in this cut: passing through, no check of it shown
-            print(f"walkfilm: {walk}'s cut of {key} shows no card checked ({length} s): dropped; its film of "
-                  f"{prev.get('made')} stays")
-            import shutil
-            shutil.rmtree(sub, ignore_errors=True)
-            continue
-        if length < SHORT_FILM and (prev.get("secs") or 0) > length:
-            print(f"walkfilm: {walk}'s cut of {key} is {length} s, under {SHORT_FILM:.0f} s, and its film of "
-                  f"{prev.get('made')} is {prev.get('secs')} s: dropped; the longer film stays")
+        # filmed on purpose (a walker's mark or start, or a card begun): always its latest film. Only a pass through
+        # found from the stills alone never replaces a film (the 2026-12-09 cut's 60 s pass through outpost m13)
+        if prev and not filmed(chs, key, cards):
+            print(f"walkfilm: {walk}'s cut of {key} is a pass through found from the stills ({length} s): dropped; "
+                  f"its film of {prev.get('made')} stays")
             import shutil
             shutil.rmtree(sub, ignore_errors=True)
             continue
@@ -1493,6 +1490,27 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
         print(f"{out} {length} s, {len(sh)} shots, {len(cards)} cards; now the latest film of {key}")
         outs.append(out)
     return outs
+
+
+def filmed(chs: list[dict], key: str, cards: list | None = None) -> bool:
+    """A subject the walker filmed on purpose: a chapter of it opened by hand (`walkfilm mark`, a start, `walklist
+    begin`), or a card of it begun. Its cut is its film, however short."""
+    return bool(cards) or any(c["subject"] == key and c.get("hand", True) for c in chs)
+
+
+def owed(walk: str | None = None, films: Path | None = None) -> list[str]:
+    """The places and quests a cut session filmed on purpose whose latest film is not from that session."""
+    films = films or FILMS
+    walk = walk or latest_session()
+    if not walk:
+        return []
+    f = films / walk / "chapters.json"
+    if not f.exists():   # cut with no chapter written (nothing filmed on purpose), or not cut yet
+        return [] if (films / walk / CUT_DONE).exists() else [f"{walk} (not cut yet)"]
+    chs = json.loads(f.read_text())
+    idx = load_index(films / "index.json")
+    keys = dict.fromkeys(c["subject"] for c in chs if c.get("hand", True))
+    return [k for k in keys if not str((idx.get(k) or {}).get("walk", "")).startswith(f"{walk}--")]
 
 
 def record_mib(films: Path, key: str, mib: float) -> None:
@@ -1640,13 +1658,20 @@ def drop_pieces(d: Path) -> bool:
 INSPECTED = "inspected.done"   # in a session's first part's folder: every film's contact sheets read by an inspector
 
 
-def inspected(walk: str, films: Path | None = None) -> list[Path]:
+def inspected(walk: str, films: Path | None = None, discard: str | None = None) -> list[Path]:
     """A cut session whose films the inspectors have read: its raw recordings deleted (a re-cut needs them, and after
-    the read none is owed). Returns what was deleted."""
+    the read none is owed). Refused while a place or quest it filmed has no film from it (`owed`), unless `discard`
+    gives the reason, written to the session's log. Returns what was deleted."""
     import shutil
     films = films or FILMS
     if not (films / walk / CUT_DONE).exists():
         raise SystemExit(f"walkfilm: {walk} is not cut yet; its raw recording stays until it is")
+    missing = owed(walk, films)
+    if missing and not (discard or "").strip():
+        raise SystemExit(f"walkfilm: {walk} filmed {', '.join(missing)} but none has a film from it: cut it again "
+                         f"(`walkfilm cut {walk}`), or `inspected {walk} --discard \"<why>\"`; the raw recording stays")
+    if missing:
+        append(walk, {"kind": "discard", "why": discard.strip(), "owed": missing, "t": time.time()})
     gone = []
     cur = (films / "current").read_text().strip() if (films / "current").exists() else ""
     for w in [walk] + sorted(p.name for p in films.glob(f"{walk}[b-z]") if p.is_dir()):
@@ -1745,7 +1770,11 @@ def main(argv=None) -> int:
     sub.add_parser("framecheck", help="a showcase's planned cut as numbered sheets for the eye-check").add_argument("walk")
     sh = sub.add_parser("sheets", help="a film's contact sheets (a frame every 4 s, nine a sheet) for an inspector")
     sh.add_argument("film")
-    sub.add_parser("inspected", help="a cut session's films read by the inspectors: its raw recordings deleted").add_argument("walk")
+    ins = sub.add_parser("inspected", help="a cut session's films read by the inspectors: its raw recordings deleted")
+    ins.add_argument("walk")
+    ins.add_argument("--discard", help="delete though a place or quest it filmed has no film from it: the reason")
+    sub.add_parser("owed", help="the places and quests a session filmed with no film from it; exit 1 while any").add_argument(
+        "walk", nargs="?")
     sub.add_parser("page-copy", help="a showcase film's page copy: 720p fitted to the size target, in parts").add_argument("walk")
     sub.choices["page-copy"].add_argument("--film", help="the whole film to fit, when it is not <walk>/film.mp4")
     rs = sub.add_parser("restore", help="put a subject's earlier film back as its latest, from a copy of it")
@@ -1913,8 +1942,12 @@ def main(argv=None) -> int:
         for x in sheets(Path(a.film)):
             print(x["sheet"], f"{x['times_s'][0]}-{x['times_s'][-1]} s")
     elif a.cmd == "inspected":
-        gone = inspected(a.walk)
+        gone = inspected(a.walk, discard=a.discard)
         print(f"{a.walk}: inspected; {len(gone)} raw recording(s) deleted")
+    elif a.cmd == "owed":
+        miss = owed(a.walk)
+        print(f"films owed: {', '.join(miss)}" if miss else "films owed: none")
+        return 1 if miss else 0
     elif a.cmd == "page-copy":
         m = page_copy(a.walk, whole=Path(a.film) if a.film else None)
         print(f"{a.walk}: page copy {m['mib']} MiB, {m['secs']} s, {len(m['parts'])} parts")

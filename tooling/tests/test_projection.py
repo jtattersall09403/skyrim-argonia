@@ -422,6 +422,8 @@ def test_the_play_machine_holds_a_fix_by_its_commit_or_its_deployed_step(tmp_pat
     assert not test("pile", steps, NOW - 120)          # a fix made after the update that marked it
     assert test("pile", [{"id": "talk:p:built", "done": NOW - 500}], NOW - 500)   # no deployed step: by its time
     assert not test("pile", [{"id": "talk:p:built", "done": NOW}], NOW)
+    # a walk the lead asks for (a seen step alone): nothing to update, on the walk list at once (walk 7, 2026-12-12)
+    assert test("pile", [{"id": "ask:final-walk-mn01:seen", "check": True, "done": None}], None)
     assert not P.machine_holds(None)("fault", {})
 
 

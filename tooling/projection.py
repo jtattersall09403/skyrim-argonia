@@ -1146,6 +1146,8 @@ def machine_holds(machine: dict | None, repo: Path = ROOT):
             dep = [i for i in x if i["id"].endswith(":deployed")]
             if dep:   # marked by an update (the machine holds the latest) made after the newest fix: its latest mark
                 return all((d := deployed_at(i["id"], i["done"])) and (t is None or d >= t) for i in dep)
+            if x and all(i.get("check") for i in x):   # a check alone (a walk the lead asks for): nothing to update
+                return True
             got = None
         return got if got is not None else bool(t and t <= machine["at"])
     return test
