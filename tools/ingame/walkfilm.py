@@ -101,6 +101,7 @@ SHOW_PART_MIB = 28     # each part of the page's copy, under the artifact's 32 M
 AUDIO_KBPS = 48       # mono AAC: 48 kbit/s x 60 s / 8 / 1024 = 0.35 MiB a minute of film
 FREEZE_NOISE, FREEZE_SECS = 0.02, 0.6   # a stretch this still for this long is idle
 KEEP_STILL = 0.4      # seconds of a still stretch kept so the cut does not jump mid-motion
+LOOK_LEAVES = 1.0      # seconds: a look note with a console move this soon after it is said as the walker leaves
 LOOK_HOLD = 4.0       # seconds a `note --look` keeps its still view past the caption's reading time: a look at the thing
 MOVE_SEEN = 2.0       # seconds of each move's shot always kept, still or not: the new view a console move or a turn
                       # lands on is still at once (2026-12-09: freeze detection took MN04's 198 shots down to 27 s)
@@ -273,6 +274,13 @@ def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
         a = max(e["t"] - t0 - LEAD, end, 0.0)
         b = min(duration, (nxt - t0 - LEAD) if nxt is not None else e["t"] - t0 + SHOT_TAIL)
         b = max(b, min(duration, a + caption_secs(e["text"])))   # at least its reading time
+        if e.get("look") and any(0 <= x - e["t"] <= LOOK_LEAVES for x, _ in gone):
+            # a look said as the walker leaves (the console move begins with the note): the caption is for the view
+            # just looked at (its last seconds, once the walker has settled), which ends at the note; the footage after it
+            # is the next stop's
+            arrived = max([y for _, y in gone if y <= e["t"]], default=0.0)
+            b = max(e["t"] - t0, 0.0)
+            a = max(end, arrived - t0, b - caption_secs(e["text"]) - LOOK_HOLD, 0.0)   # the settled view, last
         if b - a < 0.5:
             continue
         out.append({"a": round(a, 3), "b": round(b, 3), "caption": e["text"], "check": f"{n}" + (f" {check}" if check else ""),
@@ -1133,6 +1141,20 @@ def subject_events(events: list[dict], chs: list[dict], subject: str) -> list[di
     return [e for e in events if "t" in e and any(a <= e["t"] < b for a, b in spans)]
 
 
+def clip_to_chapters(sh: list[dict], chs: list[dict], subject: str, t0: float) -> list[dict]:
+    """Shots cut to the subject's own chapters (the recording's seconds): a shot runs to the next event of the subject
+    alone, which may lie past other subjects' chapters (the camp's last note before the walker went to Helstrom ran
+    on to the camp's next note, 30 minutes of other places' footage under its caption)."""
+    spans = [(c["a"] - t0, c["b"] - t0) for c in chs if c["subject"] == subject]
+    out = []
+    for x in sh:
+        for a, b in spans:
+            lo, hi = max(x["a"], a), min(x["b"], b)
+            if hi - lo >= 0.5:
+                out.append({**x, "a": round(lo, 3), "b": round(hi, 3)})
+    return out
+
+
 def cut_time(sh: list[dict], x: float) -> float | None:
     """Where the recording's second x falls in the cut film: the seconds of the shots before it, and into its shot;
     a moment between shots falls at the next shot's start; None after the last."""
@@ -1350,7 +1372,7 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
         tagged = []
         for n, p in enumerate(parts):
             evs = subject_events(p["events"] + [e for e in events if e.get("auto")], chs, key)
-            sh0 = shots(evs, p["t0"], p["secs"])
+            sh0 = clip_to_chapters(shots(evs, p["t0"], p["secs"]), chs, key, p["t0"])
             tagged += [{**x, "part": n} for x in cut_shots(p["events"], p["t0"], sh0, p["still"])]
         sh, kbps = fit(tagged, target_mib, AUDIO_KBPS if sound else 0)
         for c in fit.dropped:

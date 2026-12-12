@@ -90,7 +90,9 @@ marks the card's place or quest as a chapter; a place entered with no card begun
 <place>` (a quest with `--quest <code>`). At each stand and each verdict the walker runs `python3 -m
 tools.ingame.walkfilm note "<text>"`: one or two plain sentences for a viewer who knows nothing of the project,
 saying what is being checked, what is seen and what is concluded (no ids, file names or tool names). A note is
-written after its stills are read cold and says only what those frames show: the cure that was meant, a record or a
+written after its stills are read cold, while the walker is still at the view, and says only what those frames show
+(the film puts a `--look` note over the view just before it when the next console move begins within a second of it,
+and any other note over the view after it): the cure that was meant, a record or a
 check's pass is never a caption, and a frame that shows a fault has the fault said, whatever the walk set out to
 confirm. `walkfilm status` reads the recording's size and length on the play machine while it runs, and says whether
 sound is being captured. `walkfilm stop` ends it and fetches the recording; that is the walker's last step. The
