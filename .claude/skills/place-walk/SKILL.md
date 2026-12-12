@@ -48,7 +48,8 @@ the look, then `walklist seen <card> --still N` (with `--also M` for its other a
 The walk's last act, before the play machine is stopped and before the walker returns, is
 `python3 -m tools.ingame.walklist end`: it refuses while any step is todo or in hand and lists each; judge or skip each
 and end again until it prints `0 todo`. A return without that line is not a finished walk. An open record left behind
-reads as a live walk and stops every Papyrus compile (`infra/gpu-box/records_jobs.sh papyrus`) until it is ended.
+reads as a live walk, stopping every Papyrus compile (`infra/gpu-box/records_jobs.sh papyrus`), for 120 minutes after
+its last write and for as long as the play machine is up, and the tick owes it until it is ended.
 
 ## A session survives a crash
 

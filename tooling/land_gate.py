@@ -141,7 +141,12 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     code = any(p.endswith(".md") or (p.endswith(".py") and not Path(p).name.startswith(("__", "conftest")))
                for p in paths)
     sweeps = [s for s in SWEEPS if (REPO / s).exists()] if code else []
-    return list(dict.fromkeys(sweeps + picked))[:MAX_TESTS if cap is None else cap]
+    # under the cap, the tests the most changed paths reach go first (2026-12-12, red-be2414's cure: seven changed
+    # paths picked 27 tests, the cap kept the first 12 in path order and test_papyrus_walk_live.py, reached by three of
+    # them, was dropped and went red on main)
+    reach = {t: picked.count(t) for t in picked}
+    ranked = sorted(dict.fromkeys(picked), key=lambda t: -reach[t])
+    return list(dict.fromkeys(sweeps + ranked))[:MAX_TESTS if cap is None else cap]
 
 
 # a place's files no draft check reads: its edits, its append-only logs (merged by union, read by projection.py) and its

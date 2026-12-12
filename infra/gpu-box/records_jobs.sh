@@ -68,8 +68,8 @@ pex_fresh() { [ "$(cat "$repo/out/gpu/papyrus.stamp" 2>/dev/null)" = "$stamp" ] 
 [ "$stage" = papyrus ] && pex_fresh && { echo "papyrus: unchanged (${stamp:0:12}), compile skipped"; exit 0; }
 # a walk session open is never disturbed: nothing is sent to the play machine while it lasts, and the compile is owed
 # until it ends. Open means a step not judged (tooling/projection.py walk_state) AND either the record written within
-# WALK_IDLE_MIN (120 minutes, twice the longest measured gap between a walk's writes) or the game running on the play
-# machine; an open record older than that with no game running is a walk that ended unended: not live (red-be2414),
+# WALK_IDLE_MIN (120 minutes, twice the longest measured gap between a walk's writes) or the play machine running;
+# an open record older than that with the machine stopped is a walk that ended unended: not live (red-be2414),
 # said, and the lead ends it (python3 -m tools.ingame.walklist end)
 . "$here/stream_guard.sh"
 walk_live() {
@@ -77,8 +77,10 @@ walk_live() {
   st=$(cd "$repo" && "$py" -c 'import sys; sys.path.insert(0, "tooling"); import projection as P; print(P.walk_state(P.walk_record()))' 2>/dev/null)
   case "$st" in
     fresh) return 0 ;;
-    stale) if [ "$(stream_instance_state)" = running ] && "$run" ps 'if (Get-Process SkyrimSE -EA SilentlyContinue) { "game running" }' 2>/dev/null | grep -q "game running"; then return 0; fi
-           echo "papyrus: the walk record has unjudged steps but no write for over 120 minutes and no game running: not a live walk; end it: python3 -m tools.ingame.walklist end" >&2
+    # stale: live while the play machine runs (nothing is asked of it before the stream check; the game check below
+    # refuses the compile if the game runs there)
+    stale) [ "$(stream_instance_state)" = running ] && return 0
+           echo "papyrus: the walk record has unjudged steps but no write for over 120 minutes and the play machine is stopped: not a live walk; end it: python3 -m tools.ingame.walklist end" >&2
            return 1 ;;
     *) return 1 ;;
   esac

@@ -118,3 +118,16 @@ def test_parse_faults_skips_a_deleted_data_file(tmp_path, monkeypatch):
     (tmp_path / "bad.json").write_text("{")
     assert g.parse_faults(["gone/RecordData.yaml", "gone.json"]) == []
     assert g.parse_faults(["bad.json"])
+
+
+def test_under_the_cap_the_tests_most_changes_reach_go_first():
+    """red-be2414's cure changed records_jobs.sh, projection.py and land_gate.py among seven paths; the cap kept the
+    first twelve in path order and test_papyrus_walk_live.py, which runs records_jobs.sh, went red on main."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import land_gate as G
+    paths = ["tooling/projection.py", "tooling/tick_readings.py", "tooling/land_gate.py", "tools/ingame/walklist.py",
+             "infra/gpu-box/records_jobs.sh", "tooling/card_marks.py", "tools/tests/test_walk_end.py"]
+    assert len(G.tests_for(paths, cap=10_000)) > G.MAX_TESTS
+    assert "tooling/tests/test_papyrus_walk_live.py" in G.tests_for(paths)
+    assert "tooling/tests/test_papyrus_walk_live.py" in G.tests_for(["tooling/projection.py"], cap=10_000)
