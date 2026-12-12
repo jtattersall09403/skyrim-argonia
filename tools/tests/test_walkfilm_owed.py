@@ -34,3 +34,11 @@ def test_inspected_keeps_the_raw_while_a_film_is_owed_unless_discarded(tmp_path,
     W.inspected(w, tmp_path, discard="test")
     assert not (tmp_path / w / "raw.mkv").exists()
     assert '"discard"' in W.log_path(w).read_text()
+
+
+def test_a_discarded_session_owes_nothing(tmp_path):
+    w = _session(tmp_path, {})
+    assert W.owed(w, tmp_path) == ["quest-MN01"]
+    (tmp_path / w / "log.jsonl").write_text(json.dumps({"kind": "discard", "why": "raw gone", "owed": ["quest-MN01"]}) + "\n")
+    assert W.owed(w, tmp_path) == []
+    assert W.discarded(w, tmp_path) == "raw gone"

@@ -111,7 +111,8 @@ never new cards by themselves, and onto the later list where no card holds them 
 cut by the next `walkfilm start --session`. `walkfilm owed [<session>]` lists each place and quest the session filmed
 with no film from it (exit 1 while any; the tick's readings print it); `walkfilm inspected <session>`, run after the
 inspectors' read, deletes the raw recording only when nothing is owed, or with `--discard "<why>"`, written to the
-session's log. Nothing about the films is left for the walker to remember.
+session's log, and a session with that reason in its log owes no film (`owed` prints the reason and exits 0): run
+`inspected` before the raw recording goes, so a film that can never be cut is never left owed. Nothing about the films is left for the walker to remember.
 
 ### A film the owner can follow
 

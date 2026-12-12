@@ -1498,11 +1498,28 @@ def filmed(chs: list[dict], key: str, cards: list | None = None) -> bool:
     return bool(cards) or any(c["subject"] == key and c.get("hand", True) for c in chs)
 
 
+def discarded(walk: str, films: Path | None = None) -> str | None:
+    """The reason a session's owed films were discarded (its log's `discard` event), or None."""
+    lp = (films or FILMS) / walk / "log.jsonl"
+    why = None
+    if lp.exists():
+        for ln in lp.read_text().splitlines():
+            try:
+                e = json.loads(ln)
+            except ValueError:
+                continue
+            if e.get("kind") == "discard" and str(e.get("why", "")).strip():
+                why = e["why"].strip()
+    return why
+
+
 def owed(walk: str | None = None, films: Path | None = None) -> list[str]:
     """The places and quests a cut session filmed on purpose whose latest film is not from that session."""
     films = films or FILMS
     walk = walk or latest_session()
     if not walk:
+        return []
+    if discarded(walk, films):   # the owner's rule: a film that can never be cut is not owed; the reason is in the log
         return []
     f = films / walk / "chapters.json"
     if not f.exists():   # cut with no chapter written (nothing filmed on purpose), or not cut yet
@@ -1946,6 +1963,9 @@ def main(argv=None) -> int:
         print(f"{a.walk}: inspected; {len(gone)} raw recording(s) deleted")
     elif a.cmd == "owed":
         miss = owed(a.walk)
+        why = discarded(a.walk or latest_session() or "")
+        if why:
+            print(f"films discarded for {a.walk or latest_session()}: {why}")
         print(f"films owed: {', '.join(miss)}" if miss else "films owed: none")
         return 1 if miss else 0
     elif a.cmd == "page-copy":
