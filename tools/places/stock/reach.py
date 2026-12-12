@@ -106,9 +106,13 @@ def stock_rows(doc: dict):
             yield {"holder": f"container {c['ref']} in {c['space']}", "item": it["item"], "count": it["count"],
                    "exception": it.get("exception"), "person": c.get("owner_person"),
                    "household": c.get("owner_household")}
+    # a thing on show owned by a trader, from that trader's own list, is a ware, judged as the list is (no kit): a
+    # stall's goods are what the keeper sells, never what the keeper wears or carries
+    wares = {(t["person"], it["item"]) for t in doc.get("traders", []) for it in t.get("items", [])}
     for lo in doc.get("loose", []):
+        ware = (lo.get("owner_person"), lo["item"]) in wares
         yield {"holder": f"loose {lo['id']} in {lo['space']}", "item": lo["item"], "count": lo["count"],
-               "exception": lo.get("exception"), "person": lo.get("owner_person"), "household": None}
+               "exception": lo.get("exception"), "person": None if ware else lo.get("owner_person"), "household": None}
     for po in doc.get("possessions", []):
         for it in po.get("items", []):
             yield {"holder": f"person {po['person']}", "item": it["item"], "count": it["count"],

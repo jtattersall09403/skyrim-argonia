@@ -191,7 +191,10 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
   armour rack) and any piece of another trade or land on the stall (Elder Scroll racks on a feather stall, food on a
   spell seller's) are taken out (`look delete`), and the keeper's goods laid in their place:
   1. Take each item from the keeper's row; a smith's arms of the marsh's own make (King of the Murkmire's Saxhleel
-     arms) are added to the row first where the row lacks them.
+     arms) are added to the row first where the row lacks them. The loose row names the keeper as `owner_person` and
+     the item as it stands on the row, so the stock checks judge it as a ware (no kit's `never`). The place's gear mix
+     moves with it: where the place is pinned in `tools/tests/data/stock_six_places_pin.json`, its pin row is
+     rewritten from `reach.mix` in the same commit, and `tools/tests/test_stock_ladder.py` passes before it lands.
   2. Check the item is in our game: it has a copy in the world file (`newworld/sources/world_formids.json`,
      `copy:<id>:<plugin>`), and it shows a model (section 7).
   3. Lay it by hand on a stretch of the counter clear of what already stands there, the spot chosen from above as

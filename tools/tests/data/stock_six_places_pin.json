@@ -3,17 +3,17 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "bog-iron": 49,
+    "bog-iron": 55,
+    "bone": 34,
     "scale": 33,
-    "bone": 33,
     "hide": 22,
     "flint": 9,
+    "wood": 8,
+    "masu-plate": 7,
     "leather": 7,
-    "wood": 6,
-    "masu-plate": 4,
+    "copper-steel": 4,
     "chitin": 4,
-    "copper-steel": 3,
-    "bronze": 2,
+    "bronze": 3,
     "saxhleel": 1
    },
    "targets": [
@@ -22,21 +22,21 @@
       "organic"
      ],
      43,
-     45
+     43
     ],
     [
      [
       "metal"
      ],
      39,
-     32
+     35
     ],
     [
      [
       "plate"
      ],
      9,
-     23
+     21
     ],
     [
      [
