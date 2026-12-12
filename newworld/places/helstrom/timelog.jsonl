@@ -876,3 +876,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "in", "kind": "looking", "start": 1797073897.03, "end": 1797073937.32, "secs": 40.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797071214", "args": "helstrom in 01ArgonianHouseinside.12 overview --arrival door", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "in", "kind": "looking", "start": 1797073937.51, "end": 1797073976.1, "secs": 38.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797071214", "args": "helstrom in XeechLeelWardensQuarters overview --arrival door", "counts": {}}
 {"t": "phase", "at": 1797074167.26, "name": "skill: place-doors arrival", "note": "", "pass": "p1797071214"}
+{"t": "phase", "at": 1797074214.84, "name": "place check", "note": "", "pass": "p1797071214"}
