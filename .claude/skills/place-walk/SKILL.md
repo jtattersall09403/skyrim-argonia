@@ -302,7 +302,7 @@ owning agent starts its cure from the trials file, and its Cures commit names it
 ## Reaching a thing
 
 The walk agent moves by console (`player.setpos`, `coc`) to beside the thing and walks only the last few steps and the
-act itself (E, talk, pick, fight) by play; walkers are poor route finders, so the walk is never the evidence that a way
+act itself (E, talk, pick) by play; walkers are poor route finders, so the walk is never the evidence that a way
 exists or does not. Whether a thing can be reached on foot is settled outside the game, from the place's built walking
 mesh and the collision floor under it:
 
@@ -319,12 +319,18 @@ mesh and the collision floor under it:
 
 ## Doing the act
 
-The act is pressed by `hand.sh <label> -Mouse <button>` with the weapon, the spell or the person under the crosshair:
+A walker never fights by hand: an agent cannot fight properly. Every fight, every killing and every fight branch of a
+quest is passed by console: `kill` on the enemy (`prid <ref>`, then `kill`), or the quest's own console route
+(`setstage`, a yield's stage); the command goes on the row (`faults add ... --forced`) and on the film (`walkfilm
+forced`). What the walker checks is what follows the fight: the stage set, the message, the loot on the body, how the
+people around react. No press of hand.sh is for fighting.
 
-- a strike: `-Mouse click`; a power attack: `-Mouse hold:1000` (the left button held a second);
-- a shot: the bow drawn with `-Mouse hold:<ms>`, held 1500 for a full draw and let go to loose;
-- a block: `-Mouse rhold:<ms>` (the right button held), or `-Mouse rclick` for a bash's first press;
-- a talk: E, then the topics by `hand.sh topics` or by `-Keys` alone (W, S, ENTER, TAB).
+Every other act is pressed by `hand.sh <label>` with the thing or the person under the crosshair:
+
+- a talk: E, then the topics by `hand.sh topics` or by `-Keys` alone (W, S, ENTER, TAB);
+- a take, an open, a pick: E;
+- an act that needs a held press and is not a fight (a lockpick turned, a lever held): `-Mouse hold:<ms>` for the
+  left button, `-Mouse rhold:<ms>` or `-Mouse rclick` for the right.
 
 While a dialogue or the map is open the walker sends no mouse move at all (no `-Mouse` turn, `park` or `menu,x,y`):
 there the mouse turns the camera down onto the player's own body or drags the map. hand.sh itself makes no mouse move

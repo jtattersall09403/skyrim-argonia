@@ -3,7 +3,7 @@
 #   hand.sh aerial <place>... [--from se]: each place seen whole from the air, in the game (tools/ingame/aerial.py)
 #   hand.sh <label> [hand.ps1 args...]    e.g. hand.sh menu -Keys ENTER ; hand.sh gate -Console 'player.getpos x'
 # The rule of every in-game move: go by console to beside the thing (player.setpos, coc), walk only its last few steps and
-# do the act (E, talk, pick, fight) by play. Never judge in the game whether a way exists on foot: that is settled outside
+# do the act (E, talk, pick; a fight only by console) by play. Never judge in the game whether a way exists on foot: that is settled outside
 # it by `python -m tools.places reach <place> --from A --to B` (or probe --mesh, playwalk); a fault "cannot reach / blocked"
 # is recorded only with that measurement (`faults add --route-evidence`), and a place changed for it only with it attached.
 # Refuses while the owner is streaming. The still lands at ~/.argonia/state/ingame-check/<NNN>-<label>.jpg with the
