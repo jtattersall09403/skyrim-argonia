@@ -138,3 +138,12 @@ else
 fi
 echo "main on origin is at $landed"
 level_after
+# a commit of a world rebuild's tracked outputs starts the shared test (the rebuild leaves it to this commit)
+if printf '%s\n' "${paths[@]}" | python3 -c 'import sys
+sys.path.insert(0, sys.argv[1])
+from tools.newworld.rebuild import tracked_writes
+w = tracked_writes()
+sys.exit(0 if any(p.strip().rstrip("/") == t or p.strip().startswith(t + "/") for p in sys.stdin for t in w) else 1)' "$(git rev-parse --show-toplevel)" 2>/dev/null; then
+  "$(git rev-parse --show-toplevel)/tooling/ready_build.sh" --start >/dev/null 2>&1 || true
+  echo "a world rebuild's tracked outputs committed: the shared test started"
+fi

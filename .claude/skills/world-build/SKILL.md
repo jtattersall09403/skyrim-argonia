@@ -417,9 +417,10 @@ A review of the world, its LOD or a place ranks each finding by what the player 
 What stands on the world file is brought level in this order, each step only when the run's summary lists it as
 stale beyond this build. The order keeps every long job on a world file that can no longer change.
 
-1. Commit by path the tracked files the summary lists (`mods/dependencies.json`, tables under
-   `newworld/story/data/db/`, and `newworld/sources/world_formids.json` after a run that added form ids) with the
-   change that caused them.
+1. Commit by path, with `tooling/lane_commit.sh`, the tracked files the summary lists (every stage's tracked output:
+   the marker plugin's YAML and form ids, `mods/dependencies.json`, tables under `newworld/story/data/db/`,
+   `newworld/sources/world_formids.json`). A run that leaves any of them uncommitted does not start the shared test
+   itself: that commit starts it, so the test never judges main's old copies against the new world file.
 2. The Atlas is the lead's to republish, never a lane's: a landing that changed what it shows records it as owed,
    and the lead runs `python3 tooling/pages.py owed` on the levelled main tree, which builds it and prints the
    changed files and the url, then publishes them and runs `python3 tooling/pages.py mark atlas --served <list_files

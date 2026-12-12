@@ -1395,6 +1395,17 @@ def test_a_run_that_writes_the_world_file_starts_the_shared_test(monkeypatch, tm
     assert all(R.ESM in s.writes for s in R.STAGES if s.name in ("esm", "border"))
 
 
+def test_a_run_that_left_tracked_outputs_waits_for_their_commit(monkeypatch, tmp_path):
+    """2026-12-12 (ready-build-1459466bb): the pass started before the markers stage's YAML was committed and judged
+    main's old marker plugin against the new world file."""
+    started = []
+    monkeypatch.setattr(R.subprocess, "Popen", lambda cmd, **k: started.append(cmd))
+    tree = type("T", (), {"stages": R.STAGES, "by_name": {s.name: s for s in R.STAGES}, "repo": tmp_path})()
+    R.world_moved(tree, {"ran": ["esm", "markers"], "red": [], "tracked_changes": ["M plugin/ArgoniaMapMarkers/RecordData.yaml"]})
+    assert not started
+    assert "plugin/ArgoniaMapMarkers/RecordData.yaml" in R.tracked_writes()
+
+
 def test_the_read_back_and_upload_hold_the_world_as_readers():
     """2026-12-10 20:06: a patch run's read-back held the world as a writer for 19 minutes while the walk's steps waited."""
     assert R.split_world(["tools", "border", "readback", "upload"]) == (["tools", "border"], ["readback", "upload"])

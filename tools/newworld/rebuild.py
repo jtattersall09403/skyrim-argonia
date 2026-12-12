@@ -1627,8 +1627,7 @@ def summary(tree: Tree, rows: list[dict], done: dict[str, dict]) -> dict:
     skipped = [r["stage"] for r in rows if r["state"] in ("current", "base")] + [n for n, r in done.items() if r["result"] == "skipped"]
     proved = [n for n, r in done.items() if r["result"] == "proved"]
     checks_ok = sum(len(tree.by_name[n].checks) for n in ran + proved)
-    tracked = _git(tree.repo, "status", "--short", "--", "mods/dependencies.json", "newworld/story/data/db",
-                   FORMIDS.split(":", 1)[1]).stdout.splitlines()
+    tracked = _git(tree.repo, "status", "--short", "--", *tracked_writes(tree.stages)).stdout.splitlines()
     doc = {"ran": ran, "skipped": skipped, "proved": proved, "red": red,
            "not_run": [n for n, r in done.items() if r["result"] == "not run"],
            "checks_passed": checks_ok, "checks_failed": [f"{n}: {done[n]['failed']}" for n in red],
@@ -1812,6 +1811,13 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     return 1 if doc["red"] else 0
 
 
+def tracked_writes(stages=None) -> list[str]:
+    """Every tracked path a run may rewrite: each stage's `src:` writes, the form ids the esm stage adds to and the
+    database's tables. A commit of any of them in the main tree starts the shared test (`lane_commit.sh`)."""
+    paths = {w.split(":", 1)[1] for s in (stages or STAGES) for w in s.writes if w.startswith("src:")}
+    return sorted(paths | {"mods/dependencies.json", "newworld/story/data/db", FORMIDS.split(":", 1)[1]})
+
+
 def world_moved(tree: Tree, doc: dict) -> None:
     """A run that wrote the world file starts the shared test at once: main's ready mark is of the checked game files,
     which hold the world file they read, so the pass sees it rewritten and checks main again, and the play machine's
@@ -1819,6 +1825,13 @@ def world_moved(tree: Tree, doc: dict) -> None:
     sent it, then refused the places)."""
     wrote = [n for n in (*doc["ran"], *doc["red"]) if ESM in tree.by_name[n].writes]
     if not wrote or tree.stages is not STAGES:
+        return
+    if doc.get("tracked_changes"):
+        # the game files hold tracked outputs not yet on main (the marker plugin over the new world file): a pass now
+        # judges main's old copies against the new file and goes red (2026-12-12, ready-build-1459466bb); their
+        # commit by tooling/lane_commit.sh starts the shared test instead
+        print(f"the world file was written ({', '.join(wrote)}): commit the tracked files it rewrote "
+              f"({', '.join(doc['tracked_changes'])}) with tooling/lane_commit.sh, which starts the shared test")
         return
     print(f"the world file was written ({', '.join(wrote)}): the shared test checks main against it (tooling/ready_build.sh --start)")
     subprocess.Popen(["bash", str(tree.repo / "tooling/ready_build.sh"), "--start"], cwd=tree.repo,
