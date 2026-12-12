@@ -440,3 +440,4 @@
 {"item": "ask:barter-preview-model:seen", "state": "open", "evidence": "reopened: in the game, still 17719: Argonian Light Armor now drawn full in barter (17717); Argonian Sword still a dark speck high right of centre in barter and inventory (F136) (could the look be wrong: held 3 s; Steel Sword control drawn right)", "at": "2026-12-11T23:19:40Z"}
 {"item": "ask:barter-preview-model:landed", "state": "done", "evidence": "02c26aed1: F136: the Argonian Sword given an inventory marker by a derived copy; the stock check fails a speck", "at": "2026-12-11T23:44:56Z"}
 {"item": "ask:barter-preview-model:deployed", "state": "done", "evidence": "the play machine updated with main at 5cbca4edc", "at": "2026-12-12T00:52:20Z"}
+{"item": "ask:ask:walkfilm-look-captions", "state": "start", "by": "film tool agent", "evidence": "film tool agent", "at": "2026-12-12T00:55:51Z"}
