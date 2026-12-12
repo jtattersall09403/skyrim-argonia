@@ -75,3 +75,16 @@ def test_a_doorstep_runs_from_each_outside_load_door_to_where_one_steps_out(tmp_
     assert got["doorstep p.D2"]["points"][1] == [3000.0, 1300.0]                    # the door's own arrival wins
     Z = wc.zero_vertices([got["doorstep p.D1"]])
     assert (8, 9) in Z and (8, 8) in Z    # the porch floor between the door and its step out is bare
+
+
+def test_an_outside_quest_thing_has_bare_ground_under_and_around_it(tmp_path):
+    pdir = tmp_path / "p"
+    pdir.mkdir()
+    rows = [{"ref": "thing.note", "space": "exterior", "pos": [1000.0, 2000.0, 50.0]},
+            {"ref": "npc.taker", "space": "exterior", "pos": [0.0, 0.0, 0.0]},
+            {"ref": "thing.ledger", "space": "room-a", "pos": [0.0, 0.0, 0.0]}]
+    (pdir / "quests.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    got = wc.quest_things(pdir)
+    assert [g["id"] for g in got] == ["quest thing thing.note"]
+    Z = wc.zero_vertices(got)
+    assert (round(1000 / 128), round(2000 / 128)) in Z and len(Z) >= 4

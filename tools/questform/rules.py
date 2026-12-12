@@ -15,9 +15,11 @@ that passes `check` (and `check_set`) builds.
 """
 from __future__ import annotations
 
+import json
 import math
 import re
 from collections import defaultdict
+from pathlib import Path
 
 from tools.questform import validate
 
@@ -355,6 +357,43 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
     out += _late(fm)
     out += _labels(fm)
     out += _prompt_self(fm)
+    return out
+
+
+ACQUAINTED_BASELINE = Path(__file__).resolve().parents[2] / "story/data/stranger_greetings_baseline.json"
+
+
+def acquainted_baseline(path: Path = ACQUAINTED_BASELINE) -> set[str]:
+    """The findings of `acquainted` standing when the check came (2026-12-12): reported, never failed, until the
+    dialogue track writes their greetings; a new finding fails."""
+    return set(json.loads(path.read_text())) if path.exists() else set()
+
+
+def acquainted(fm: Form) -> list[str]:
+    """A person the player has surely met (a line of theirs moved the quest to stage T) greets as a stranger at a
+    stage after T reachable from it where no greeting of theirs in this quest is open: their place's stranger greeting answers
+    a player they have dealt with (quest-write section 4; dialogue-write, Greetings). One finding per person and
+    stage: `<quest> <speaker> stage <n> (met by stage <T>)`. Run over the staged quests by the gate (make check) and by
+    `python3 -m tools.questform acquainted`; a finding not in the baseline fails."""
+    met: dict[str, int] = {}
+    for ln in fm.lines:
+        if ln["kind"] == "greeting":
+            continue
+        for t in _stage_sets(ln["results"]):
+            if t in fm.stages:
+                met[ln["speaker"]] = min(met.get(ln["speaker"], t), t)
+    out = []
+    for who, t in sorted(met.items()):
+        seen, todo = set(), [t]
+        while todo:
+            n = todo.pop()
+            if n in seen or n not in fm.stages:
+                continue
+            seen.add(n)
+            todo += [m for m in fm.edges(n) if m > n]   # forward: a lower stage a trigger names is no step back in time
+        for n in sorted(seen):
+            if not any(m["speaker"] == who and m["kind"] == "greeting" and fm.opens(m, n) for m in fm.lines):
+                out.append(f"{fm.qid} {who} stage {n} (met by stage {t})")
     return out
 
 

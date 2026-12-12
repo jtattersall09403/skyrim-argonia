@@ -30,6 +30,8 @@
     python3 -m tools.ingame.faults teach <place> <id> --skill <file> (--check <name> | --block <station> | --no-check "<why>")
                                      (a quest fault's class: the skill line that now prevents it, and the check that
                                      catches it or the proving-ground station that proves its block)
+    python3 -m tools.ingame.faults class <place> <id> "<class>"                 (an existing row's fault class, logged in its
+                                     class_log; a known class or `new: <a few words>`)
     python3 -m tools.ingame.faults untaught [<place>]                          (closed quest faults not yet taught; exit 1)
 
 The ledger is `newworld/places/<place>/walk-faults.jsonl`, committed with the place; no build or map reads it. A row
@@ -1054,6 +1056,20 @@ def teach(place: str, fid: str, skill: str, check: str | None = None, block: str
     return row
 
 
+def set_class(place: str, fid: str, c: str, places: Path = PLACES) -> dict:
+    """Give an existing row its fault class (a known class, or `new: <a few words>`), logged; never hand-edit the jsonl."""
+    rows = read(place, places)
+    row = next((r for r in rows if r["id"] == fid), None)
+    if row is None:
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    new = fault_class(c)
+    old = row.get("class")
+    row["class"] = new
+    row.setdefault("class_log", []).append({"at": today(), "class": new, "was": old})   # no state event: not the log
+    write(place, rows, places)
+    return row
+
+
 def _own_class(row: dict, skill: str, guard: str, repo: Path) -> None:
     """A taught row's class is owned by the skill taught: a class with no row in docs/fault-classes.jsonl gets one
     (skill, guard, owner = the skill's name), and a row with no skill is given this one, so the lesson is not owed."""
@@ -1542,6 +1558,8 @@ def main(argv: list[str]) -> int:
     te = sub.add_parser("teach", help="the skill line and check that now cover a quest fault's class")
     te.add_argument("place"); te.add_argument("id"); te.add_argument("--skill", required=True)
     te.add_argument("--check"); te.add_argument("--block"); te.add_argument("--no-check"); te.add_argument("--quest")
+    cl = sub.add_parser("class", help="give an existing row its fault class (never hand-edit the jsonl)")
+    cl.add_argument("place"); cl.add_argument("id"); cl.add_argument("fclass", metavar="class")
     ut = sub.add_parser("untaught", help="closed quest faults whose class no skill line or check covers yet")
     ut.add_argument("place", nargs="?")
     o = ap.parse_args(argv)
@@ -1678,6 +1696,9 @@ def main(argv: list[str]) -> int:
     elif o.verb == "teach":
         row = teach(o.place, o.id, o.skill, o.check, o.block, o.no_check, o.quest)
         print(f"{row['id']} taught: {row['taught']['skill']}")
+    elif o.verb == "class":
+        row = set_class(o.place, o.id, o.fclass)
+        print(f"{row['id']} class: {row['class']}")
     elif o.verb == "untaught":
         left = untaught(place=o.place)
         for p, r in left:

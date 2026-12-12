@@ -827,3 +827,16 @@ def test_a_fault_not_about_drawing_is_not_held_to_the_frame(env):
     places, stills = env
     _seated(stills, 11, "chair", 151.0, [8505, -3287, 6799])
     assert F.add("town", 11, "Vosh-Leera greets a known player as a stranger", places=places, stills=stills, **O)["id"] == "F001"
+
+
+def test_class_sets_an_existing_rows_class(env):
+    places, stills = env
+    F.add("town", 1, "a disc on its rim", places=places, stills=stills, **O)
+    with pytest.raises(SystemExit):
+        F.set_class("town", "F001", "no such kind of fault at all", places=places)
+    with pytest.raises(SystemExit):
+        F.set_class("town", "F009", "new: a thing", places=places)
+    r = F.set_class("town", "F001", "new: a disc on its rim", places=places)
+    assert r["class"] == "a disc on its rim" and r["class_log"][-1]["class"] == "a disc on its rim"
+    assert F.read("town", places)[0]["class"] == "a disc on its rim"
+    assert not F.bad_events(F.read("town", places))

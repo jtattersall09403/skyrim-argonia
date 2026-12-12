@@ -11,6 +11,8 @@ on the zero set (zero_vertices), which the places build (build.py plan_paths) pa
   width / 2; a way's world road class, roadpaint.HALF_M) plus a grass blade's reach (roadpatch.GRASS_REACH_M);
 - a doorstep: each outside load door's line from the door to where one steps out of it (doorsteps), so the floor of a
   porch or vestibule the door stands at the back of is bare;
+- a quest thing: each outside quest thing of the place (quests.jsonl, a `thing.` ref in the exterior) within
+  QUEST_THING_HALF of its spot, so no grass grows over what a player must aim at to take or read (quest_things);
 - a trodden area: each vertex the place's paint (paint.jsonl) gives a grassless texture at half or more (a yard, a
   square, a beaten floor);
 - then every vertex sharing a land triangle with one of those (roadpatch.tri_ring: the SE-NW split).
@@ -59,7 +61,18 @@ def walks(place_id: str, places: Path = PLACES, db: Path = DB) -> list[dict]:
             mine = R == str(w.get("road"))
             half = float(H[mine].max()) if mine.any() else rp.HALF_M["minor"] * UPM
             out.append({"id": f"way {w.get('id')}", "points": route, "half": half, "road": True})
-    return out + doorsteps(pdir)
+    return out + doorsteps(pdir) + quest_things(pdir)
+
+
+QUEST_THING_HALF = 64.0   # a quest thing's bare ground: the thing and what it rests on (a crate, a jar), each side
+
+
+def quest_things(pdir: Path) -> list[dict]:
+    """[{id, points, half}] one walk for each outside quest thing (quests.jsonl, ref `thing.*`, space exterior): its
+    spot, so the ground under and around it grows no grass over the thing a player must take or read."""
+    return [{"id": f"quest thing {r['ref']}", "points": [r["pos"][:2], r["pos"][:2]], "half": QUEST_THING_HALF}
+            for r in _jsonl(pdir / "quests.jsonl")
+            if str(r.get("ref", "")).startswith("thing.") and r.get("space", "exterior") == "exterior" and r.get("pos")]
 
 
 DOORSTEP_HALF = 64.0   # a doorstep's half width: a person passing through a door

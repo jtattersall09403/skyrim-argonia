@@ -28,7 +28,13 @@ A spot is chosen on open floor:
   about 105 units from the keeper's lean spot, 90 at the least; at a market stall 155 to 190; no game setting fixes
   the talk camera's distance): no counter lean marker without its counter, and no crate, rail or wall that walks the
   player up into them;
-- a quest thing rests on the surface it names (a crate's top, a shelf, the floor) within that surface's footprint.
+- a quest thing rests on the surface it names (a crate's top, a shelf, the floor) within that surface's footprint;
+- an outside quest thing stands on bare ground: the land's grass grows through a crate or a jar to cover its top, so
+  the places build paints every land vertex within 64 units of an outside quest thing's spot grassless (the walk-clear
+  zero set, `tools/places/draft/walkclear.py` quest_things), and `draft check`'s walk-clear row fails a quest thing
+  whose ground still grows grass; a spot moved after the last build is built again before hand-over. Then look at it
+  from standing height where the player comes (`look <place> at <spot> --stand x,y`): its top in plain view, no
+  grass, reed or plant ref over it (a plant ref over it is cleared as `place-site` clears the world's plants).
 
 Judge each spot as a player who comes by the way the quest sends him: he sees the thing from there at eye height,
 walks to it and gets its prompt; nothing hides it (reeds, a wall, a crowd of pieces) and nothing stands between

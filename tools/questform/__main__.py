@@ -8,6 +8,8 @@
     python3 -m tools.questform compile <record.yaml...>          # a YAML view: every term outside the vocabulary
     python3 -m tools.questform gate                              # make check: every staged record against the owed
         list, and every YAML view under newworld/story/quests refusing nothing
+    python3 -m tools.questform acquainted <dir|form.json...> [--write-baseline]   # people met who still greet as
+        strangers after (rules.acquainted); the baseline's findings are reported, a new one fails
     python3 -m tools.questform owed --write                      # rewrite the listed quests' terms (never adds one)
     python3 -m tools.questform diff <designed> <built>           # every difference, designed form against built
     python3 -m tools.questform sketch <story.md|file.sketch> [--quest ID] [--no-walk] [--paths] [--no-cache]
@@ -119,7 +121,11 @@ def gate(w: db.World) -> list[str]:
             errs.append(f"{qid}: its owed terms changed to {', '.join(terms)} (python3 -m tools.questform owed "
                         "--write)")
     errs += [f"{qid} is on {OWED.name} and is not a staged quest record" for qid in owed if qid not in staged]
-    errs += [f"set: {r}: {m}" for r, m in rules.check_set(fitting(w))]
+    fit = fitting(w)
+    errs += [f"set: {r}: {m}" for r, m in rules.check_set(fit)]
+    base = rules.acquainted_baseline()   # a met person greeting as a stranger after: the baseline's reported, a new one fails
+    errs += [f"acquainted: {m}: give them a quest greeting gated to that stage (quest-write section 4)"
+             for f in fit for m in rules.acquainted(rules.Form(f)) if m not in base]
     for p in sorted(VIEWS.glob("*/*.yaml")):
         errs += [f"{p.relative_to(db.REPO)}: {t} at {where}: {hint}" for t, where, hint in qc.lint_view(w, p)[0]]
     from tools.questform import scenes          # every place's overheard scenes: their rules, then each built form's
@@ -168,6 +174,9 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("--out", default=str(OUT))
     k.add_argument("--owed-ok", action="store_true")
     sub.add_parser("gate")
+    aq = sub.add_parser("acquainted", help="people met in a quest who still greet as strangers after (rules.acquainted)")
+    aq.add_argument("files", nargs="+")
+    aq.add_argument("--write-baseline", action="store_true", help="the findings now become the baseline (report-only)")
     o = sub.add_parser("owed")
     o.add_argument("--write", action="store_true")
     df = sub.add_parser("diff")
@@ -185,6 +194,16 @@ def main(argv: list[str] | None = None) -> int:
         from tools.questform import sketch
         return sketch.main(Path(a.file), a.quest, not a.no_walk, a.paths, not a.no_cache,
                            a.time_limit or sketch.TIME_LIMIT)
+    if a.cmd == "acquainted":
+        files = [f for p in map(Path, a.files) for f in (sorted(p.glob("*.json")) if p.is_dir() else [p])]
+        found = [m for f in files for m in rules.acquainted(rules.Form(json.loads(f.read_text(encoding="utf-8"))))]
+        base = rules.acquainted_baseline()
+        for m in found:
+            print(("baseline " if m in base else "NEW ") + m)
+        if a.write_baseline:
+            rules.ACQUAINTED_BASELINE.write_text(json.dumps(sorted(set(found) | base), indent=1) + "\n")
+        print(f"{len(found)} stranger greetings after a meeting, {sum(m not in base for m in found)} new")
+        return 1 if any(m not in base for m in found) and not a.write_baseline else 0
     if a.cmd == "diff":
         from tools.questform import diff
         return diff.main(a.designed, a.built)

@@ -621,3 +621,16 @@ def test_a_prompt_may_call_its_speaker_by_name_to_address_them():
     next(r for r in f["refs"] if r["id"] == "npc.example.contact")["name"] = "Okeeh"
     line(f, "contact.work")["prompt"] = "Okeeh, I was told you have work."
     assert "prompt-self" not in failed_rules(f)
+
+
+def test_acquainted_finds_a_met_person_with_no_greeting_after():
+    from tools.questform import rules as R
+    st = lambda n, e="none": {"number": n, "shown": False, "journal": "", "ending": e, "results": []}
+    ln = lambda kind, a, b, sets=None: {"id": f"{kind}{a}", "speaker": "npc.v", "kind": kind, "conditions": [],
+                                        "results": [{"do": "set_stage", "stage": sets}] if sets else [],
+                                        "first_stage": a, "last_stage": b}
+    form = {"quest": {"id": "q"}, "stages": [st(10), st(20), st(90, "completed")], "refs": [], "triggers": [],
+            "lines": [ln("topic", 10, 10, 20), ln("topic", 20, 20, 90), ln("greeting", 20, 20)]}
+    assert R.acquainted(R.Form(form)) == ["q npc.v stage 90 (met by stage 20)"]
+    form["lines"].append(ln("greeting", 90, 90))
+    assert R.acquainted(R.Form(form)) == []

@@ -363,7 +363,11 @@ The sections are those of [quest-record.md](quest-record.md) §2.
     - every person the quest places answers "Who are you?" in each window the player can reach them, true of where
       they stand then; from the first stage at which the player has spoken with a quest person, that person has a
       greeting of the quest's for every later window, the ending's among them, gated on the quest's stage (as
-      Skyrim's quest Hellos are), so their place greeting for a stranger never answers a player they have dealt with;
+      Skyrim's quest Hellos are), so their place greeting for a stranger never answers a player they have dealt with:
+      list each person's meeting stage (the first stage a line of theirs sets) and give them a greeting whose window
+      covers every stage after it, the endings included; the quest gate (`python3 -m tools.questform gate`, the
+      `acquainted` rows; `python3 -m tools.questform acquainted <forms>` for one quest) fails a met person with a
+      stage after the meeting where no greeting of theirs is open;
     - one teller per fact per window (dialogue-write section 1); warm and cool wordings only after a regard change.
 
 ## 5. Check it against the lore and the vibe
