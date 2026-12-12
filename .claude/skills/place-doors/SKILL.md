@@ -105,32 +105,45 @@ outside door's `arrival` (where its walk and its walking-mesh spur start) is wri
 `python -m tools.places.draft.arrivals sync <place>`, never typed by hand; the build reads `arrival` only for a door with
 no way out of its own.
 
-A carried door's way out is part of its building, as its door is: the maker's own spot and turn, moved and turned with
-the building (`arrivals.makers_arrival_of` gives it: the source arrival at the door's source, under the move from the
-door's source row to ours).
+An arrival is right when the first view shows where one has come: into a room, the room itself, not the wall of the
+door's bay; out of a house, the way on, not the bank beside the door. Set it in this order, each step from the room's
+or the ground's real geometry, never its bounds:
 
-- **Carried or re-pointed.** A door into a room (a carried room, a copy, a rehouse) takes the maker's way out at that
-  room's own door; a door out takes the maker's way out at the outside door, under the building's move. Never a
-  fresh point, never a turn of 0.
-- **The building moved, turned or sunk.** Its doors' ways out move and turn with it by the same move (`look sink`,
-  `look move`), then `arrivals sync`.
-- **The maker's own fails a check** (it faces back at the door from where its leaf is drawn, stands in a piece of
-  ours, in an arch, or more than 300 from its door, or a body has no room there). Ours is set by the rule below and
-  the row says which check the maker's fails, in `arrival_kept`.
-- **A way out we author** (an added door, a room no source door leads into, `arrival_kept`) is set by Skyrim's own
-  numbers, measured over Whiterun, Solitude, Windhelm and Markarth: into a room, 32 to 160 from the room's door (35
-  to 144 there), facing into the room within 60 degrees of the line out from the door's drawn leaf, 120 clear ahead
-  at a body's height (126 or more there), a body's half-width (20) clear of every wall, on the floor that holds the
-  room's beds; into the street, a step out from the leaf facing along the way on, 120 clear ahead (a deck's masts and
-  rails apart), the land in its first 3 m climbing no more than a step in a metre or two steps in all. Rooms of one
-  plan take one known-good way out, copied from the walked sister.
+1. **Start from the maker's.** A carried door's way out is part of its building, as its door is: the maker's own spot
+   and turn, moved and turned with the building (`arrivals.makers_arrival_of` gives it: the source arrival at the
+   door's source, under the move from the door's source row to ours). A door into a room (a carried room, a copy, a
+   rehouse) takes the maker's way out at that room's own door; a door out takes the maker's at the outside door.
+   Never a fresh point, never a turn of 0. A building moved, turned or sunk takes its ways out by the same move
+   (`look sink`, `look move`), then `arrivals sync`.
+2. **Run the door check on it** (`python3 -m tools.places.draft.doors <place>`), the maker's own included: it reads
+   every way out for the faults below. The maker's turn passes only when none is named.
+3. **Where a finding names it, set ours** by Skyrim's own numbers (measured over its towns' rooms and its stepping-out
+   arrivals), and the row says in `arrival_kept` which finding the maker's failed:
+   - Into a room: a step in from the drawn leaf, 32 to 160 from the room's door (Skyrim's 35 to 144), on the floor
+     that holds the room's beds, a body's half-width (20) clear of every wall. Face the way the room opens, within 60
+     degrees of the line in from the leaf (Skyrim's arrivals face within 27 of it in 95 of 100): from the spot, turn
+     through that fan and take the heading whose first frame (30 degrees either side) sees deepest; where the finding
+     gives it (`the room opens N away at heading H`), H. A room whose depth all lies more than 60 degrees round is
+     entered further in, nearer its middle, so its depth comes within the fan.
+   - Into the street: a step out from the leaf, facing along the way on (the walk or street the door's spur joins),
+     the land and pieces clear ahead: no piece within 120 at a body's height (a deck's masts and rails apart), the land
+     never over the eye within 340 (Skyrim's nearest, of 61), and in its first 3 m climbing no more than a step in a
+     metre or two steps in all.
+   - Rooms of one plan (copies of one source cell) take one known-good way out, copied from the walked sister.
+4. **Look from the arrival's own eye** before committing: `look <place> in <room> overview --arrival door` into a
+   room; `look <place> at <door> --stand x,y,z --face <heading> --eye` out of one (z the feet). Described cold, the
+   still shows the room or the way on; a plank wall, a bank or one post filling it is the fault, whatever the check
+   said. A small room whose every wall stands within a few metres is entered facing its deepest line, said so in
+   `arrival_kept`.
+5. **Each changed way out is walked** through its door both ways on the next walk (`place-walk`).
 
 The draft check reads every way out: `turned N degrees from its maker's arrival` and `stands N from its maker's
 arrival` (a carried one not the maker's, with no `arrival_kept`), `its arrival is not its room door's way out` (the
 outside door's `arrival` not synced), `faces N degrees off the way out` (read from the drawn leaf), `faces a wall
-within 120`, `on stepping out the player faces`, `its arrival stands N from the room's door`, `its way out climbs`, and
+within 120`, `faces a wall N away while the room opens M away at heading H`, `on stepping out the player faces` a
+piece, `faces the land rising over the eye`, `its arrival stands N from the room's door`, `its way out climbs`, and
 over no floor or wedged. The built check compares the game files with the rows: `the game files land one N from its
-row's way out`. Each changed way out is looked at on the next walk through its door both ways.
+row's way out`.
 
 ## What a place change does to doors
 
@@ -158,6 +171,8 @@ door runs `tooling/check_my_place.sh <place>` under `job_guard` before it lands.
 | `stands empty` | a frame its sources fill stands without a leaf | its maker's leaf (rule 2 or 5) |
 | arrivals (`wedged`, `over no floor`, `step-out point`, `lands on an island`) | the door's arrival | set it a step into open floor, a body clear of the frame |
 | `faces a wall within 120` | inside a room, the arrival looks into a wall at arm's length | turn the arrival within 60 degrees of the way out, or set it further in |
+| `faces a wall N away while the room opens M away at heading H` | the first frame (30 degrees either side) sees under 400 (5.7 m) while a heading within 60 of the way in sees twice as deep: the wall of the door's bay, the room to the side (Skyrim: no town room's arrival does this), the maker's own included | turn it to H, or set it further in (The arrival, step 3); `arrival_kept` names this finding |
+| `faces the land rising over the eye` | out of a room, the land ahead stands 110 over the feet within 340 (Skyrim's nearest stepping-out arrival, of 61) | turn it along the way on (The arrival, step 3) |
 | `its arrival stands N from the room's door` | inside a room, the arrival is under 32 or over 160 from the door it came in by | set it a step in from that door |
 | `its leaf is hidden from its approach` | the line from the eye over the arrival to the leaf crosses another piece | set the door at its maker's seat; a door paired through kit pieces stands only with the maker's whole arrangement round it |
 | `its way out climbs` | the land in the first 3 m out from an outside door's arrival climbs more than a step (32) in a metre or two steps (64) in all | the building seated at the height its approach gives, or the way graded (place-site, A house seated as its maker seats it) |
@@ -175,6 +190,7 @@ An owner's studio edit that moved or swapped a door is listed for the lead, neve
 |---|---|---|
 | a leaf wrong for its opening (crossing its arch, a gap round it, a round leaf in a square hole) | the building's own source door at its source seat (the rule); never a leaf chosen or fitted by us | `not as ... sets it`, `not its source door` |
 | a door or its arrival wrong (facing the door on landing, a wall at arm's length, wedged, standing in the arch, landing under the door's foot) | the arrival moves with its door; facing away; 32 to 160 from the room's door; 120 clear ahead | the arrivals findings; `python -m tools.places.draft.arrivals <place>` |
+| arriving to face the plank wall of the door's bay while the room opens to the side, or stepping out nose to a bank | the maker's turn checked like ours; ours faces the deepest line within 60 of the way in, the way on outdoors; a look from the arrival's eye (The arrival, steps 2 to 4) | `faces a wall N away while the room opens`, `faces the land rising over the eye` |
 | a door that gives no prompt | the door at its maker's seat; nothing between the arrival's eye and the leaf | `its leaf is hidden from its approach` |
 | a door set against the wrong building | its building found by shared origin, its opening's triangles, or the maker's whole arrangement round it; a door none of these settles is looked at by hand | `not as ... sets it`, `a door of ours in no building of its maker's` |
 | the shared test red on doors after a landing | a change to this check is run on every place before it lands, each new finding cured in the same change | `python3 -m tools.places.draft.doors` (no place: all of them) |

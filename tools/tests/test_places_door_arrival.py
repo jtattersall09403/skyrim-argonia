@@ -39,3 +39,82 @@ def test_an_outside_doors_arrival_that_is_not_its_room_doors_way_out_fails_until
     assert arrivals.derived_faults(rows)
     rows["p.out"]["door"]["arrival"] = [-30.0, 70.0, 0.0]
     assert not arrivals.derived_faults(rows)
+
+
+# ---------- what one sees on arriving: the room ahead, the land ahead (helstrom F122) ----------
+
+def _quad(a, b, c, d):
+    return [[a, b, c], [a, c, d]]
+
+
+def _bay_room():
+    """A room 1100 wide east to west and 350 deep, its door in the north wall over (0, 100): straight in (south) the
+    back wall stands 250 off, while the room runs 1000 to the east."""
+    import numpy as np
+    x0, x1, y0, y1, h = -100.0, 1000.0, -250.0, 100.0, 300.0
+    walls = (_quad([x0, y0, 0], [x1, y0, 0], [x1, y0, h], [x0, y0, h]) + _quad([x0, y1, 0], [x1, y1, 0], [x1, y1, h], [x0, y1, h])
+             + _quad([x0, y0, 0], [x0, y1, 0], [x0, y1, h], [x0, y0, h]) + _quad([x1, y0, 0], [x1, y1, 0], [x1, y1, h], [x1, y0, h]))
+    return np.array(walls, float)
+
+
+def test_an_arrival_facing_the_near_wall_of_a_room_that_opens_to_its_side_is_named(monkeypatch):
+    from tools.places.draft import doors
+    monkeypatch.setattr(arrivals, "leaf_at", lambda d: list(d["pos"]))
+    to = {"id": "p.in", "pos": [0.0, 100.0, 0.0]}
+    got = doors.room_view([0.0, 0.0, 0.0], math.pi, _bay_room(), to)
+    assert got is not None and got[0] < doors.VIEW_DEEP and got[1] >= doors.VIEW_GAIN * got[0]
+    assert 100 <= got[2] <= 130                      # the turn it names looks along the room, within 60 of the way in
+    assert doors.room_view([0.0, 0.0, 0.0], math.radians(120), _bay_room(), to) is None
+
+
+def test_a_small_room_with_no_deeper_view_and_a_deep_room_ahead_are_not_named(monkeypatch):
+    import numpy as np
+    from tools.places.draft import doors
+    monkeypatch.setattr(arrivals, "leaf_at", lambda d: list(d["pos"]))
+    to = {"id": "p.in", "pos": [0.0, 100.0, 0.0]}
+    small = np.array(_quad([-150, -250, 0], [150, -250, 0], [150, -250, 300], [-150, -250, 300])
+                     + _quad([-150, -250, 0], [-150, 100, 0], [-150, 100, 300], [-150, -250, 300])
+                     + _quad([150, -250, 0], [150, 100, 0], [150, 100, 300], [150, -250, 300]), float)
+    assert doors.room_view([0.0, 0.0, 0.0], math.pi, small, to) is None
+    deep = _bay_room()
+    deep[:, :, 1] = np.where(deep[:, :, 1] == -250.0, -900.0, deep[:, :, 1])
+    assert doors.room_view([0.0, 0.0, 0.0], math.pi, deep, to) is None
+
+
+def test_a_mist_is_no_wall_and_a_makers_own_arrival_is_still_read(tmp_path, monkeypatch):
+    import json
+    import numpy as np
+    from tools.places import surfaces
+    from tools.places.draft import doors
+    (tmp_path / "p" / "spaces" / "exterior").mkdir(parents=True)
+    row = {"id": "p.D", "kind": "door", "door": {"to_space": "Room", "to_ref": "p.in", "to_pos": [0.0, 0.0, 0.0],
+                                                 "to_rot": [0.0, 0.0, math.pi]}}
+    (tmp_path / "p" / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps(row) + "\n")
+    (tmp_path / "p" / "spaces" / "Room").mkdir(parents=True)
+    (tmp_path / "p" / "spaces" / "Room" / "refs.jsonl").write_text(
+        json.dumps({"id": "p.in", "kind": "door", "pos": [0.0, 100.0, 0.0], "door": {"to_space": "exterior"}}) + "\n")
+    floor = np.array(_quad([-200, -300, 0], [1100, -300, 0], [1100, 150, 0], [-200, 150, 0]), float)
+    mist = np.array(_quad([-50, -40, 0], [50, -40, 0], [50, -40, 300], [-50, -40, 300]), float)
+    shell = np.concatenate([floor, _bay_room()])
+
+    class Sc:
+        bases = {}
+        pieces = [{"id": "shell", "kind": "static", "model": "m"},
+                  {"id": "mist", "kind": "static", "model": "effects/fxmistlow.nif"}]
+    monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter([("w.dds", mist if p["id"] == "mist" else shell)]))
+    monkeypatch.setattr(arrivals, "leaf_at", lambda d: list(d["pos"]))
+    monkeypatch.setattr(doors, "place_inputs", lambda *a, **k: ([], {}, None))
+    monkeypatch.setattr(doors, "makers_arrival", lambda *a, **k: True)
+    got = doors.arrivals_in_rooms("p", tmp_path, scene=lambda sp: Sc())
+    assert any("faces a wall 289 away while the room opens" in g for g in got), got   # the back wall, not the mist
+
+
+def test_stepping_out_to_face_a_bank_is_named_and_along_the_way_it_is_not():
+    from tools.places.draft import doors
+
+    class Bank:                 # level, then the land rises 300 from 210 south of the arrival
+        @staticmethod
+        def height(x, y):
+            return 300.0 if y < -210 else 0.0
+    assert doors.land_bank(Bank, [0.0, 0.0, 0.0], math.pi) == 220.0
+    assert doors.land_bank(Bank, [0.0, 0.0, 0.0], 0.0) is None

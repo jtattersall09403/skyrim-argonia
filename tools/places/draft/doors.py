@@ -2168,6 +2168,12 @@ def arrivals_outside(place_id: str, places: Path | None = None, bundles: Path | 
             under = ground.height(float(at[0]), float(at[1])) if ground is not None else None
             if under is not None and at[2] - under > WAY_RISE:
                 continue      # out onto a deck (a ship's, a pier's): its masts and rails stand close by design
+            if under is not None:
+                bank = land_bank(ground, at, h)
+                if bank is not None:
+                    out.append(f"door {r['id']} (out of {f.parent.name}): on stepping out the player faces the land "
+                               f"rising over the eye {bank:.0f} away (Skyrim's nearest is {BANK_NEAR:.0f}): turn the "
+                               f"arrival along the way on")
             side = np.array([-fwd[1], fwd[0]])
             for q in refs:
                 if q is door or not q.get("pos") or q.get("removed") or q.get("kind") in ("marker", "light", "actor", "plant") \
@@ -2186,6 +2192,33 @@ def arrivals_outside(place_id: str, places: Path | None = None, bundles: Path | 
                                f"within {CLEAR_AHEAD:.0f}: turn the arrival toward the way on, or set it further out")
                     break
     return out
+
+
+# The land a player faces on stepping out, measured over Skyrim's own: 61 arrivals out of rooms into the open in 11
+# Skyrim places (out/places/bundles/src.skyrim.*, 2026-12-12). Along the facing, and 10 and 20 degrees either side
+# (the middle of the five read), the first point where the land stands BANK_EYE over the arrival's feet: 60 of the 61
+# meet none within 1500, the nearest is 340 (a mountain fort's yard).
+BANK_EYE = 110.0
+BANK_NEAR = 340.0
+
+
+def _bank_along(ground, at, heading: float, reach: float = BANK_NEAR) -> float | None:
+    feet = ground.height(float(at[0]), float(at[1]))
+    if feet is None:
+        return None
+    for s in range(10, int(reach), 10):
+        z = ground.height(float(at[0]) + np.sin(heading) * s, float(at[1]) + np.cos(heading) * s)
+        if z is not None and z > feet + BANK_EYE:
+            return float(s)
+    return None
+
+
+def land_bank(ground, at, heading: float) -> float | None:
+    """How far ahead the land rises over a player's eye on stepping out, when nearer than BANK_NEAR: the middle of
+    the readings along the facing and 10 and 20 degrees either side; None when the way ahead is open."""
+    got = [_bank_along(ground, at, heading + np.radians(a)) for a in (-20, -10, 0, 10, 20)]
+    near = sorted(g for g in got if g is not None)
+    return near[2] if len(near) >= 3 else None
 
 
 HATCH_THIN = 30.0     # a door whose posed leaf is thinner than this in height lies flat: a hatch in a floor
@@ -2257,6 +2290,68 @@ CLEAR_AHEAD = 120.0  # clear in front of a room's arrival at chest height: Skyri
 STEP_OUT = (32.0, 160.0)   # an arrival this far from the room's door it came in by: Skyrim's 35 to 144 (10th to 90th)
 
 
+# What a player sees on arriving in a room, measured over Skyrim's own: 71 arrivals into rooms of 11 Skyrim places
+# (out/places/bundles/src.skyrim.*, 2026-12-12). From the arrival, at VIEW_Z over the feet, a ray every 10 degrees within
+# 30 of the facing (the first frame); the deepest of them is what the room shows ahead. 62 of the 71 show VIEW_DEEP or
+# more, or nothing within LIMIT_TURN of the way in that shows twice as deep; the 9 that do not are a ship's hold, a
+# cellar and keeps, no town room. An arrival that faces a near wall while the room opens to its side is that fault.
+VIEW_Z = 100.0
+VIEW_DEEP = 400.0     # under this ahead (5.7 m) ...
+VIEW_GAIN = 2.0       # ... while a heading within LIMIT_TURN of the way in shows this many times as deep
+LIMIT_TURN = 60.0     # arrivals.LIMIT: how far from the way in an arrival may face
+VIEW_REACH = 1500.0
+
+
+def _first_hit(o: np.ndarray, d: np.ndarray, T: np.ndarray, reach: float = VIEW_REACH) -> float:
+    """How far along o + s d the ray first meets any of triangles T (either face): reach when it meets none."""
+    e1, e2 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    p = np.cross(d, e2)
+    det = (e1 * p).sum(1)
+    ok = np.abs(det) > 1e-9
+    inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
+    s = o - T[:, 0]
+    u = (s * p).sum(1) * inv
+    q = np.cross(s, e1)
+    v = (q * d).sum(1) * inv
+    t = (e2 * q).sum(1) * inv
+    m = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0.5) & (t <= reach)
+    return float(t[m].min()) if m.any() else reach
+
+
+def _deepest(o: np.ndarray, heading: float, T: np.ndarray) -> float:
+    """The deepest a player sees in the first frame facing `heading` (radians): the longest of the rays every 10
+    degrees within 30 of it."""
+    return max(_first_hit(o, np.array([np.sin(heading + np.radians(a)), np.cos(heading + np.radians(a)), 0.0]), T)
+               for a in range(-30, 31, 10))
+
+
+def room_view(at, heading: float, T: np.ndarray, to: dict) -> tuple[float, float, float] | None:
+    """(what the arrival shows ahead, what the best heading within LIMIT_TURN of the way in shows, that heading in
+    degrees) when the arrival faces a near wall while the room opens to its side, else None. The way in is the line
+    from the drawn leaf of the door one came in by (`to`) to the arrival; T the room's triangles (real geometry)."""
+    from tools.places.draft import arrivals
+    if T is None or not len(T):
+        return None
+    at = np.asarray(at, float)
+    leaf = arrivals.leaf_at(to)
+    if float(np.hypot(at[0] - leaf[0], at[1] - leaf[1])) < arrivals.NEAR:
+        return None
+    o = at + np.array([0.0, 0.0, VIEW_Z])
+    deep = _deepest(o, heading, T)
+    if deep >= VIEW_DEEP or deep >= VIEW_REACH:
+        return None
+    way = float(np.arctan2(at[0] - leaf[0], at[1] - leaf[1]))
+    best, toward = deep, heading
+    for a in range(-int(LIMIT_TURN), int(LIMIT_TURN) + 1, 10):
+        h = way + np.radians(a)
+        got = _deepest(o, h, T)
+        if VIEW_REACH > got > best:
+            best, toward = got, h
+    if best < VIEW_GAIN * deep:
+        return None
+    return deep, best, float(np.degrees(toward)) % 360
+
+
 def makers_arrival(r: dict, room_doors: list[dict], at, bundles: Path | None = None) -> bool:
     """Whether a door's arrival into its room is its maker's own: the source door that leads to the room door's own
     source ref sets the same point (within SEAT_POS)."""
@@ -2278,8 +2373,9 @@ def makers_arrival(r: dict, room_doors: list[dict], at, bundles: Path | None = N
 def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> list[str]:
     """Every arrival into a room (a street door's to_pos) stands on the room's floor, read from its pieces' triangles
     (an upward face within 48 of its feet), with a body's room round it at chest height: an arrival on a
-    door wall's plane stands in the wall, outside the shell, where the player is wedged and cannot walk."""
-    from tools.places.draft import io
+    door wall's plane stands in the wall, outside the shell, where the player is wedged and cannot walk; and what the
+    room shows ahead on arriving (room_view), the maker's own arrival too."""
+    from tools.places.draft import geom, io
     from tools.places import surfaces
     pdir = (places or io.PLACES) / place_id
     if scene is None and pdir.parent.resolve() != io.PLACES.resolve():
@@ -2301,8 +2397,9 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> 
                     continue
             else:
                 sc = scene(sp)
+            # what has a body (draft.geom.solid): a mist or a marker is no wall one faces or is wedged by
             ts = [t for p in sc.pieces if p.get("model") and p.get("kind") not in ("door", "clutter", "light", "actor")
-                  for _, t in surfaces._shapes(p, sc.bases)]
+                  and geom.solid({"model": p["model"]}) for _, t in surfaces._shapes(p, sc.bases)]
             tris[sp] = np.concatenate(ts) if ts else None
             tris[("refs", sp)] = [p for p in sc.pieces if p.get("kind") == "door"]
         T = tris[sp]
@@ -2323,6 +2420,15 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> 
             except (OSError, ValueError, KeyError):   # a place with no source to compose its room from
                 composed = []
             tris[("rows", sp)] = composed + (io.read_jsonl(f) if f.exists() else [])
+        to_row = next((x for x in tris[("rows", sp)] if x.get("id") == r["door"].get("to_ref") and x.get("pos")), None)
+        if to_row is not None:
+            seen = room_view(at, rz, T, to_row)
+            if seen is not None:
+                deep, best, toward = seen
+                out.append(f"door {r['id']} (to {sp}): on arriving the player faces a wall {deep:.0f} away while the "
+                           f"room opens {best:.0f} away at heading {toward:.0f} (Skyrim's rooms show {VIEW_DEEP:.0f} or "
+                           f"more ahead, or no deeper view within {LIMIT_TURN:.0f} degrees of the way in): turn the "
+                           f"arrival toward the room or set it further in")
         if makers_arrival(r, tris[("rows", sp)], at):
             continue      # the maker's own arrival into its own room, carried with the room: kept as designed
         if surfaces._hits(at + np.array([0.0, 0.0, 100.0]), fwd, near, CLEAR_AHEAD):

@@ -8,11 +8,7 @@
 - Tower units at 1.02 (no return to 1.3, F056); the Council moved 360 east whole. Room names on the doors.
 - Signs and banners (lane helstrom-signs): 15 Xeech-Leel banners on poles, 10 Xanmeer banners inside the Xanmeer (6 in the hall, 2 in the Runners' Room, 2 in the Name Room; refs.jsonl of HelstromXanmeer, F065), 2 Sisei-Xul at
   the Tree-Minders' Hall; trade discs on posts and walls; the general trader's disc where a trade has no mark.
-- Seating (owner, film helstrom-6, "a house half sunk into a hillock"; footing check):
-  - 22 sunk doors: the ground cut to each sill with a level yard before it (the Trappers' Hut was 52 under).
-  - Floating pieces: the two lean-tos seated (LOOK792PLACE, LOOK803PLACE); the Offering House lamp on a lamp
-    post again (LOOK111PLACE), as in the source; two rope strings of lanterns that float in the source removed.
-  - Every piece reseated by its rule on the cut ground (seat: 0 moved now). Built check: 23 of 23 green.
+- Seating: 22 sunk doors cut to the sill with a level yard; floating lean-tos and lamps seated; built check 23 of 23.
 ## Doors and porches (owner, 2026-12-08: the maker's doors, where the maker put them; porches)
 - Rows 43 to 83 of doors_owed.jsonl are this lane's (the helper has 1 to 42, the Lodge, the Market Cave, signs):
   20 by restoredoor, 2 tower doors by restoredoor --frame, 6 room frames take MudHutLDoor02; PQWZ (ship) and TP78
@@ -32,14 +28,17 @@
 - F108: keepers' stops on a floor a buyer reaches (services check guards it). F034: cook fires at the maker's
   scales (burner 1.1, flame 0.49); Causeway oven fire on its floor.
 ## 2026-12-11 Market Cave (card ask:market-cave-light-and-wares, F135, F096)
-- Wares: the stall moved for F112 left its source display statics in the air. All gear statics, two racks and the
-  Elder Scroll racks are out; 19 real goods from each keeper's list are settled and owned; Ishaxa's bench is real.
-- Light: 7 ceiling WRFireLightNS (768, fade 3) out; one measured light per chandelier; candles and torches at
-  256, fade 1. Guards: riders 15f, displays 15g, lit_spots 15h. Sword and cuirass trials in game: both rest.
+- Wares and light of the Market Cave set (F135, F096): real goods on the stalls, one measured light per chandelier.
 - Cook pots the Skyrim way (fires.cook_fire): Mat-Keepers, Stew Pot, Causeway Watch; no fire aboard the ship.
 - F137 (lane helstrom-f137): sabre LOOK004JFPLACE moved to -159,1076 on the counter, clear of the floor lamp's
   candles; Calm scroll off the Candlelight scroll; Meshu-Ka's house: beds 663/664 turned across, out of the armour
   workbench, shelf and cooking stone; 511 out of the doorway. `probe` now lists `crosses` (real triangles, lights in).
+## 2026-12-12 F122 arrivals (lane helstrom-f122)
+- Set from the rooms' triangles and looked at from each arrival's eye: Carvers' Hall, Jaxuul-Em's House and the
+  Council Wardens' Quarters (one plan) turned 55 to 62 degrees into the room (120 to 127); the Stew Pot a step further
+  in facing the hall (232); Nolu-Jeel's House a step inside its door facing the room's depth (180; the room is 3.7 m
+  deep, nothing deeper within 60 of the way in); out of 01ArgonianHouseinside.4 down the path (150, not the bank).
+- Door check: `faces a wall N away while the room opens`, `faces the land rising over the eye`; Helstrom 0 failing.
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
