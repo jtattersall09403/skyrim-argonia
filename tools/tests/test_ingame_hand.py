@@ -146,6 +146,35 @@ def test_reads_say_the_lock_owner_and_music_the_eye_cannot_see():
     assert "ref " not in state.reads({"state": GOOD})
 
 
+def _frame(w, h, compass):
+    """A dark game view, with the compass rim's gold drawn where the HUD puts it when `compass`."""
+    im = Image.new("RGB", (w, h), (30, 30, 32))
+    if compass:
+        y = round(620 * h / 720)
+        for x in range(round(1112 * w / 1280), round(1160 * w / 1280)):
+            for dy in (-1, 0, 1):
+                im.putpixel((x, y + dy), (196, 150, 70))
+    return im
+
+
+def test_a_still_with_the_hud_hidden_says_its_prompt_is_unreadable_never_none(tmp_path):
+    """F134: the Boatmen's Lodge's door read 'prompt none' in a game whose HUD was gone (16665) and its prompt with
+    the HUD up (16689), one stand: a HUD-less still never stands as a door with no prompt."""
+    assert state.hud_shown(_frame(1280, 720, True)) and not state.hud_shown(_frame(1280, 720, False))
+    assert state.hud_shown(_frame(1920, 1080, True)) and not state.hud_shown(_frame(1920, 1080, False))
+    at_door = {**GOOD, "crosshair": None}
+    assert "prompt unreadable: the HUD is hidden" in state.reads({"state": at_door, "hud": False})
+    assert "prompt none" in state.reads({"state": at_door, "hud": True})
+    assert "prompt none" in state.reads({"state": {**at_door, "menu": True}, "hud": False})   # a menu hides it rightly
+    assert "prompt Open / The Boatmen's Lodge" in state.reads(
+        {"state": {**GOOD, "crosshair": "Open\nThe Boatmen's Lodge"}, "hud": True})
+    still = tmp_path / "1-x.jpg"
+    _frame(1280, 720, False).save(still)
+    side = state.burn(still, {"state": at_door, "wait": "settled"})
+    rec = json.loads(side.read_text())
+    assert rec["hud"] is False and "prompt unreadable" in rec["reads"]
+
+
 def test_look_faces_the_target_and_seats_on_the_surface_under_the_spot():
     known = {"jal-veesa.KW6A8AR0": [100.0, 0.0, 300.0], "jal-veesa.MARKET": [100.0, 500.0, 300.0]}
     src, has_z = look.where("KW6A8AR0", "jal-veesa", known)

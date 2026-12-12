@@ -847,3 +847,6 @@
 {"t": "pass", "at": 1797033386.77, "edge": "end", "what": "F137: move sabre off the counter candles; probe crosses; skill step", "pass": "p1797029088"}
 {"t": "pass", "at": 1797033803.5, "edge": "start", "what": "walk 5 film: Mat-Keepers fires, cook fires on wood, Karsh-Naal deck, Boatmen's yard fire", "id": "p1797033803", "tree": "/home/ubuntu/wt/helstrom-fires", "branch": "lane/helstrom-fires"}
 {"t": "pass", "at": 1797034308.32, "edge": "end", "what": "walk 5 film: Mat-Keepers fires, cook fires on wood, Karsh-Naal deck, Boatmen's yard fire", "pass": "p1797033803"}
+{"t": "pass", "at": 1797065324.94, "edge": "start", "what": "F134 reopened: Boatmen's Lodge deck door no prompt; root cure, guard, others", "id": "p1797065324", "tree": "/home/ubuntu/.argonia/wt/helstrom-f134", "branch": "lane/helstrom-f134"}
+{"t": "phase", "at": 1797065325.06, "name": "survey: F134 fault and door records", "note": "", "pass": "p1797065324"}
+{"t": "phase", "at": 1797066395.99, "name": "files-side readings of F134 stills", "note": "", "pass": "p1797065324"}

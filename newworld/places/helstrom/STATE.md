@@ -29,9 +29,8 @@
 - Timed hearings never start (chance-based starts): the builder's agent owes an hour window.
 - Arrest uses the Orc "Code of Malacath" line (ask:guards-no-jarl).
 ## 2026-12-11 walk cures (landed or landing)
-- F108: keepers' stops on the floor a buyer reaches (Ishaxa, Dasheel-Ko, Meeja-Tsoi, Leeshaa, Paxu-Lei); the
-  services check fails a stop off the mesh, behind a squeeze, or with a chair in a pinned ring. F034: cook fires at
-  the maker's scales (burner 1.1, flame 0.49), the bed rule by real triangles; Causeway oven fire on its floor.
+- F108: keepers' stops on a floor a buyer reaches (services check guards it). F034: cook fires at the maker's
+  scales (burner 1.1, flame 0.49); Causeway oven fire on its floor.
 ## 2026-12-11 Market Cave (card ask:market-cave-light-and-wares, F135, F096)
 - Wares: the stall moved for F112 left its source display statics in the air. All gear statics, two racks and the
   Elder Scroll racks are out; 19 real goods from each keeper's list are settled and owned; Ishaxa's bench is real.
@@ -44,6 +43,8 @@
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
+- F134 (Lodge deck door): no door fault found; every no-prompt still had the HUD gone (walk-trials-F134.md). T3:
+  load a save, HUD up, E at the door from -62120,46640 facing 265; the reads now say "prompt unreadable".
 ## Decisions
 - Sunk houses: the bank in front was the fault, so the ground is cut (the arch and the dome are separate units).
 - The footing check reads the game's built land, which can stand a few units over the place files' ground: cut a

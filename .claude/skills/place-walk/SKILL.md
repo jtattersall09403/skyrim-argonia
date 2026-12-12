@@ -210,6 +210,11 @@ from the thing in front of it and devises its own checks.
   dot or a space, quoted too, and a bare `moveto` moves nothing: it acts on a selected reference, so it is always
   `player.moveto`); `python3 -m tools.ingame.room_entry <place>` lists a place's rooms that need the second form, and
   `walklist` prints them under its cards. `door.sh` says on stderr which step stopped it on every non-zero exit.
+- The game's HUD: a prompt, an E and a console `activate` are judged only on a still with the HUD up (the compass in
+  the bottom right, the crosshair in the middle). A console move, or leaving a menu (the lockpicking screen among
+  them), can leave a game with the HUD gone and no menu open, where nothing shows a prompt and E does nothing
+  anywhere, until a `coc` or a load brings it back; the still's reads then say "prompt unreadable", never "prompt
+  none". Seen there, the walker brings the HUD back and tries the act again before any verdict.
 - Its own handling set the state it judges: a console move, a console hour, a person held still (AI off, `tai`), a
   quest or scene started by console. The judgement is repeated as a player reaches it: by the door or its arrival,
   by waiting instead of setting the hour, with the person's AI on where his routine has him, the quest started as a
@@ -377,8 +382,8 @@ the row records, and the next look at that row starts there.
    reach of it; a door's leaf can stand hundreds of units off its origin, so a stand by its coordinates proves
    nothing about its prompt. A locked door is unlocked by the console before E (the door tool does this, says each
    unlock in its output and keeps the unlock's still, which the walk's tally counts as a console stand-in); a door a
-   quest needs picked by play is walked with `hand.sh door --by-play`, which stops at the lock instead. E on a lock opens the lockpicking screen, and leaving it leaves the game without its HUD or a working
-   E. A caption's pointer marked "the console's pick" is what `prid` selected, not what the crosshair rests on.
+   quest needs picked by play is walked with `hand.sh door --by-play`, which stops at the lock instead. A caption's
+   pointer marked "the console's pick" is what `prid` selected, not what the crosshair rests on.
 4. **Each room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
    `place-look` (The cold look) says.
 

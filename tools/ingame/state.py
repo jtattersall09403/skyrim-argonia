@@ -10,7 +10,8 @@ hash (tools/ingame/faults.py proves them against the tree's own build).
 The answer is hand.ps1's side file: {"state": <ArgoniaHandState's line, or null>, "wait": "settled|not settled|no"}.
 The caption is one strip under the picture: where the player stands, the cell, the facing, the hour, the weather, the
 view; a second line of what the eye cannot see (the music playing, the cell's music type, acoustic space and owner, and a
-reference chosen with `-Cmd 'ref=selected'` or `ref=<hex id>`: its lock and owner); and a warning in its own colour when the camera is inside something or pressed against the player's body.
+reference chosen with `-Cmd 'ref=selected'` or `ref=<hex id>`: its lock and owner; the prompt, or "prompt unreadable"
+where the still shows the HUD hidden); and a warning in its own colour when the camera is inside something or pressed against the player's body.
 """
 from __future__ import annotations
 
@@ -54,6 +55,25 @@ def caption(answer: dict) -> str:
     return " | ".join(parts)
 
 
+HUD_GONE = ("the HUD is hidden (no compass, no crosshair, no menu open): the game shows no prompt and takes no E "
+            "anywhere in this state, so no door, person or thing is judged by its prompt here; `coc` or a load brings "
+            "the HUD back")
+
+
+def hud_shown(im) -> bool:
+    """Whether the game drew its HUD in this still: the compass rim's gold on one row of the bottom right (1115-1155 at
+    620 in a 1280 by 720 view, scaled to the still). The HUD is up in every still of walks 4 to 7 that shows a prompt;
+    a console move can leave a game with the HUD gone, where no prompt shows and E does nothing until a `coc` (F134:
+    16665 and 16689, one stand on the Boatmen's Lodge's door, gone and up)."""
+    w, h = im.size
+    y = min(h - 1, round(620 * h / 720))
+    gold = 0
+    for x in range(round(1115 * w / 1280), round(1155 * w / 1280)):
+        r, g, b = im.getpixel((x, y))[:3]
+        gold += r > 120 and r - b > 40
+    return gold > 5
+
+
 LOCKS = {-1: "unlocked", 0: "novice", 1: "apprentice", 2: "adept", 3: "expert", 4: "master or needs a key"}
 
 
@@ -76,7 +96,10 @@ def reads(answer: dict) -> str:
     parts.append((f"pointer {p['ref']} ({p['base']})" + (", the console's pick, not the crosshair" if p.get("picked") else ""))
                  if p else "pointer none")
     if "crosshair" in s:   # the prompt the crosshair shows, as the game words it
-        parts.append("prompt " + (" / ".join(str(s["crosshair"]).splitlines()) if s["crosshair"] else "none"))
+        if not s["crosshair"] and answer.get("hud") is False and not (s.get("menu") or s.get("console")):
+            parts.append(f"prompt unreadable: {HUD_GONE}")
+        else:
+            parts.append("prompt " + (" / ".join(str(s["crosshair"]).splitlines()) if s["crosshair"] else "none"))
     if "people" in s:
         parts.append(f"people {len(s['people'])}")
     return " | ".join(parts)
@@ -164,6 +187,7 @@ def burn(still: Path, answer: dict, stamp: dict | None = None, walk: bool = Fals
     """The caption burnt into a strip under the still (the same file), and the answer written beside it as JSON."""
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(still).convert("RGB")
+    answer["hud"] = hud_shown(im)
     text, bad = caption(answer), refusal(answer, walk, third_asked)
     font = ImageFont.load_default()
     more = reads(answer)
