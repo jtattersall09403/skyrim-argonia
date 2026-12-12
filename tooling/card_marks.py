@@ -122,8 +122,9 @@ def guard_faults(base: str, cwd: Path) -> list[str]:
                 bad.append(f"{short}: its Skill: {path} is not changed in that commit (read it whole and rewrite its recipe)")
             else:
                 diff = _git("show", "--format=", "-U0", r["sha"], "--", path, cwd=cwd).splitlines()
-                added = [ln[1:] for ln in diff if ln.startswith("+") and not ln.startswith("+++")]
-                removed = [ln[1:] for ln in diff if ln.startswith("-") and not ln.startswith("---")]
+                # the file headers only: a recipe line may itself begin "--" (a flag wrapped to a line's start)
+                added = [ln[1:] for ln in diff if ln.startswith("+") and not re.match(r"\+\+\+ (b/|/dev/null)", ln)]
+                removed = [ln[1:] for ln in diff if ln.startswith("-") and not re.match(r"--- (a/|/dev/null)", ln)]
                 bad += [f"{short}: {path} reads as history, not a clean recipe: {h}" for h in skill_lint(added)]
                 bad += caused_by_faults(short, r.get("caused_by"), path, removed,
                                         _git("show", f"{r['sha']}^:{path}", cwd=cwd))

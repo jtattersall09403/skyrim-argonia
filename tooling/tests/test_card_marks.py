@@ -218,3 +218,17 @@ def test_the_lane_check_refuses_a_guard_with_no_test_file(tmp_path):
     sh(r, f"{G} commit -q --amend --allow-empty -m 'fix' -m 'Cures: fault:helstrom:F039' "
           "-m 'Guard: the check catches it; test tools/tests/test_x.py' -m 'Skill: none - no step'")
     assert CM.check("origin/main", r) == []
+
+
+def test_a_rewritten_step_whose_line_begins_with_a_flag_counts_as_removed(tmp_path):
+    """red-be2414's cure: the rewritten line began "--still N", and its diff line "---still" was read as a header."""
+    r = repo(tmp_path)
+    (r / ".claude/skills/s").mkdir(parents=True)
+    (r / ".claude/skills/s/SKILL.md").write_text("# S\n\nJudge it with `seen <card>\n--still N`. A card unjudged stays.\n")
+    sh(r, f"git add -A && {G} commit -qm skill")
+    sh(r, "git push -q origin lane/x:main && git fetch -q origin")
+    (r / ".claude/skills/s/SKILL.md").write_text("# S\n\nJudge it with `seen <card>\n--still N`. A card unjudged is skipped.\n")
+    sh(r, f"git add -A && {G} commit -qm s -m 'Cures: red-x' -m 'Guard: none - x' "
+          "-m 'Skill: .claude/skills/s/SKILL.md - read whole and rewritten so the recipe prevents this: y' "
+          "-m 'Caused-by: .claude/skills/s/SKILL.md - \"A card unjudged stays.\"'")
+    assert not any("only gains lines" in b for b in CM.check("origin/main", r))
