@@ -1383,7 +1383,7 @@
       "morning",
       "day"
      ],
-     "why": "day insects (giant-mosquito)",
+     "why": "day insects (gnat-cloud, giant-mosquito)",
      "weather": "Pleasant, Cloudy",
      "hush": true
     },
@@ -1425,7 +1425,7 @@
       "day",
       "evening"
      ],
-     "why": "flies over the water (giant-mosquito)",
+     "why": "flies over the water (gnat-cloud, giant-mosquito)",
      "hush": true
     },
     {

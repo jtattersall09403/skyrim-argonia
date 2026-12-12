@@ -81,9 +81,12 @@ bounded area:
   byte for byte. Its checks are the creatures' own: the patch check (every row no patch touches the base's to the
   byte, form ids given once), the placement and harvest checks, the roster and the animation audit (a mod's
   creature on a vanilla race whose gait and voice are jarring for the animal fails unless reviewed onto its allow
-  list). A lane that changes a row, an op or a rule the ecology reads runs `python -m tools.newworld.ecology.patch
-  lane` under `tooling/job_guard.sh` before it lands: the stage and every one of those checks over its rows, into a
-  scratch plugin folder beside main's, main's game files untouched; it lands only on all PASS. A count of what was
+  list). A lane that changes a row, an op or a rule the ecology reads (a region's roster in
+  `newworld/sources/ecology/regions/` among them) runs `python -m tools.newworld.ecology.patch lane` under
+  `tooling/job_guard.sh` before it lands: the stage and every one of those checks over its rows, into a scratch
+  plugin folder beside main's, main's game files untouched; it lands only on all PASS. A region's roster also names
+  the soundscape's insects and birds, so the same lane runs `python -m tools.newworld.soundscape design` and commits
+  `newworld/sources/soundscape/regions.json` with the roster. A count of what was
   laid proves nothing the checks hold (bands, caps, the prey gap, the roster). An op that lays or moves a creature
   tries each spot by the placer's own test (`place.RowJudge`, the check's `row_faults`), gives it the band actor of
   the cell it lands in, and counts every actor of that cell against the band's cap.
