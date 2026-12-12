@@ -325,6 +325,7 @@ def test_a_pieces_columns_are_kept_on_disk_and_the_field_is_the_same_warm_or_col
     f = np.array([[0, 1, 2], [0, 2, 3], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [2, 3, 7], [2, 7, 6]])
     shape.register("test/box300.nif", v, f)
     monkeypatch.setattr(SF, "COLS_CACHE", tmp_path / "sight")
+    monkeypatch.setattr(shape, "REAL", True)   # other test files set it False at import, for the whole run
     monkeypatch.setattr(shape, "_index_key", lambda mk: "k-" + mk.replace("/", "_"))
     # the registered mesh stands in for a converted model: read through posing, then from the kept file
     real_model = shape.model
