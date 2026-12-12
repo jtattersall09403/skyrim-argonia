@@ -115,6 +115,21 @@ def test_an_old_proof_is_rekeyed_only_from_the_kept_file_it_was_walked_on(state)
     assert _proven(doc, s, repo) and doc["shapes"]["x"]["hash"] == "old"
 
 
+def test_a_builder_change_not_yet_rebuilt_is_told_apart_from_a_changed_station(state):
+    st, repo, esp = state
+    proven.note_build(esp, ["pg18"], repo)
+    doc = {"shapes": {}}
+    proven.record_hand("pg18", "stills 1 2", doc, repo)
+    (repo / "tools/ArgoniaPlugin/QuestForm.cs").write_text("builder 2")   # not rebuilt since
+    lines = proven.records_report(doc, ["MN01"], repo)
+    assert "more as last built" in lines[0]
+    assert any(ln.strip().startswith("as built   result.character_menu") for ln in lines)
+    (repo / "papyrus/ARG_LineEffects.psc").write_text("line 2")           # a script the station attaches changed
+    lines = proven.records_report(doc, ["MN01"], repo)
+    assert "more as last built" not in lines[0]
+    assert any("changed since proven result.character_menu" in " ".join(ln.split()) for ln in lines)
+
+
 def stations_first(station):
     return next(x for x in stations.STATIONS if x["id"] == station)["covers"][0]
 

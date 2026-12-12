@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 import re
 import sys
 from pathlib import Path
@@ -151,7 +152,7 @@ def note_build(esp: Path, stations_built: list[str], repo: Path = REPO) -> dict[
     got = {}
     for st in stations_built:
         h, sc = station_records(data, st)
-        got[st] = {"records": h, "scripts": sc}
+        got[st] = {"records": h, "scripts": sc, "at": time.time()}
     p = keys_path()
     doc = json.loads(p.read_text()) if p.exists() else {}
     doc.setdefault(builder_hash(repo), {}).update(got)
@@ -165,6 +166,16 @@ def current_key(station: str, repo: Path = REPO) -> str | None:
     p = keys_path()
     row = (json.loads(p.read_text()) if p.exists() else {}).get(builder_hash(repo), {}).get(station)
     return station_key(row["records"], row["scripts"], repo) if row else None
+
+
+def last_keys(station: str, repo: Path = REPO) -> set[str]:
+    """The station's keys as it was last built on any builder, under today's scripts: the newest timed note's, or
+    every builder's while none is timed (notes before times were kept). What the game ran for it at its last build,
+    before this tree's builder rebuilt it."""
+    p = keys_path()
+    rows = [b[station] for b in (json.loads(p.read_text()) if p.exists() else {}).values() if station in b]
+    newest = max((r.get("at", 0) for r in rows), default=0)
+    return {station_key(r["records"], r["scripts"], repo) for r in rows if r.get("at", 0) == newest}
 
 
 class _Refs:
@@ -685,13 +696,24 @@ def records_report(doc: dict, codes: list[str] | None = None, repo: Path = REPO)
     cov = stations.coverage()
     lines = []
     for code, used in record_shapes(codes).items():
-        ok = [s for s in used if (r := doc["shapes"].get(s)) and r.get("hash")
-              and r.get("hash") == current_key(r.get("station", ""), repo)]
-        lines.append(f"{code}: {len(ok)} of {len(used)} shapes and joints proven")
+        ok, last = [], []
+        for s in used:
+            r = doc["shapes"].get(s) or {}
+            if r.get("quest"):
+                ok.append(s)
+            elif r.get("hash") and (now := current_key(r.get("station", ""), repo)) is not None:
+                if r["hash"] == now:
+                    ok.append(s)
+            elif r.get("hash") and r["hash"] in last_keys(r.get("station", ""), repo):
+                last.append(s)
+        tail = f"; {len(last)} more as last built, not yet rebuilt on this builder (plugin.sh pg-test)" if last else ""
+        lines.append(f"{code}: {len(ok)} of {len(used)} shapes and joints proven{tail}")
         for s in used:
             row = doc["shapes"].get(s)
             if s in ok:
-                lines.append(f"  proven     {s} ({row['station']})")
+                lines.append(f"  proven     {s} ({row.get('station') or 'quest walk'})")
+            elif s in last:
+                lines.append(f"  as built   {s} ({row['station']}): proven on its last build; not built on this builder")
             else:
                 why = "changed since proven" if row else "not proven"
                 lines.append(f"  {why:<10} {s}: walk {', '.join(cov.get(s, [])) or 'no station covers it'}")

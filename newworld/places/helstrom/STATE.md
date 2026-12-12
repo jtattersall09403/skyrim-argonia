@@ -6,7 +6,7 @@
 - Staffing: 20 trade buildings with working days, 10 traders, 3 trainers, the Pilgrims' Rest's mat to rent; shops
   lock when their people are out, workshops and inns stay open.
 - Tower units at 1.02 (no return to 1.3, F056); the Council moved 360 east whole. Room names on the doors.
-- Signs and banners (lane helstrom-signs): 15 Xeech-Leel banners on poles, 4 in the Xanmeer's hall, 2 Sisei-Xul at
+- Signs and banners (lane helstrom-signs): 15 Xeech-Leel banners on poles, 10 Xanmeer banners inside the Xanmeer (6 in the hall, 2 in the Runners' Room, 2 in the Name Room; refs.jsonl of HelstromXanmeer, F065), 2 Sisei-Xul at
   the Tree-Minders' Hall; trade discs on posts and walls; the general trader's disc where a trade has no mark.
 - Seating (owner, film helstrom-6, "a house half sunk into a hillock"; footing check):
   - 22 sunk doors: the ground cut to each sill with a level yard before it (the Trappers' Hut was 52 under).
