@@ -1583,6 +1583,12 @@ def main(argv: list[str]) -> int:
         row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure, forced=o.forced,
                    doubt=o.doubt)
         print(f"{row['id']} {row['state']}")
+        if o.to == "seen":
+            sys.path.insert(0, str(REPO / "tooling"))
+            import skill_lessons
+            note_ = skill_lessons.unproven_note(row.get("class") or "")
+            if note_:
+                print(note_)
         if o.to == "reopen":
             _say_bad(o.place, check_stands(o.place, o.id))
     elif o.verb == "trial":

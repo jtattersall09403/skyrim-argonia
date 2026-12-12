@@ -157,3 +157,36 @@ def test_a_fault_taught_with_a_skill_is_not_owed_and_teach_gives_its_class_a_row
     got = [_j.loads(x) for x in (tmp_path / "docs" / "fault-classes.jsonl").read_text().splitlines()]
     assert got[0]["skill"] == "s" and got[0]["owner"] == "s" and got[0]["guard"] == "a_test"
     assert S.lessons_owed({got[0]["class"]: got[0]}, [_row("town", "F001", got[0]["class"], 1, state="cured")], cures=[]) == []
+
+
+def _cls_file(tmp_path):
+    p = tmp_path / "c.jsonl"
+    p.write_text('{"class": "x", "skill": "place-npcs", "unproven": true, "walk_step": "look at it"}\n')
+    return p
+
+
+def test_proved_clears_the_flag_with_evidence_and_refuses_without_a_still(tmp_path):
+    import pytest
+    p = _cls_file(tmp_path)
+    with pytest.raises(SystemExit):
+        S.proved("x", "walked it on 2026-12-12 and it looked right", p)
+    r = S.proved("x", "2026-12-12 W6 Light Armor still 17849", p, today="2026-12-12")
+    assert r["unproven"] is False and r["proved_at"] == "2026-12-12" and "17849" in S.classes(p)["x"]["proved_evidence"]
+    S.unproved("x", "recipe rewritten", p)
+    assert S.classes(p)["x"]["unproven"] is True and "proved_at" not in S.classes(p)["x"]
+
+
+def test_demand_is_written_and_a_seen_row_of_an_unproven_class_prints_the_proved_command(tmp_path):
+    p = _cls_file(tmp_path)
+    S.demand("x", "only Ishaxa remains", p)
+    cls = S.classes(p)
+    assert cls["x"]["walk_step"] == "only Ishaxa remains"
+    note = S.unproven_note("x", cls)
+    assert "only Ishaxa remains" in note and 'skill_lessons.py proved "x" --evidence' in note
+    assert S.unproven_note("y", cls) == ""
+    row = {"place": "p", "id": "F001", "class": "x", "state": "seen",
+           "log": [{"at": "2026-12-12T10:00:00Z", "state": "seen", "still": 123}]}
+    assert "p:F001" in S.newest_seen("x", [row])
+    cls["x"]["unproven"] = True
+    d = S.reading(3, cls, [row], NOW, changed=lambda s, t: True, fx=lambda h: [])
+    assert "newest seen row: p:F001" in S.text(d)

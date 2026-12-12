@@ -553,3 +553,9 @@ at 45 minutes of machine time; what is left goes to the next round or, where the
 When walks stop settling items, the lead stops them and hands the remaining checks to the owner, said plainly.
 What goes to the owner is only what an agent cannot judge (how it feels to play, sound balance) or could not make
 work on a walk, each named with its reason.
+
+A recipe section is proved only by a walk of the class it owns. When `faults state ... seen` prints that the row's class is
+still unproven, read the class's demand (`python3 tooling/skill_lessons.py report` lists each with its newest seen row); if
+the still meets all of it, run `python3 tooling/skill_lessons.py proved "<class>" --evidence "<date, session, what was
+looked at, still numbers>"`; if the demand is wider than the row, write what remains with `skill_lessons.py demand
+"<class>" --text "<what remains to be seen>"`. The flag is never edited by hand.

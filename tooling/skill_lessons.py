@@ -25,6 +25,11 @@ A lesson lost or owed with no `owner` is unassigned: the tick gives it to the la
     python3 tooling/skill_lessons.py one-off fault:<place>:<id> --why "<why>"
                                                           a fault no recipe could have prevented (a mod's own file, a
                                                           walk check, a duplicate): no lesson owed; the why on the row
+    python3 tooling/skill_lessons.py proved <class> --evidence "<date, session, what was looked at, still numbers>"
+                                                          a class's recipe section proved in the game (flag cleared; the
+                                                          evidence, with a still number or file:line, and date on its row)
+    python3 tooling/skill_lessons.py unproved <class> --why "<why>"       the reverse
+    python3 tooling/skill_lessons.py demand <class> --text "<what remains>"   what is still to be seen: the `proved by`
     python3 tooling/skill_lessons.py rename OLD NEW       a skill renamed or merged: OLD's references in the cure rows
                                                           (docs/red-lessons.jsonl) rewritten to NEW, the pair kept in
                                                           tooling/skill_renames.json so a commit naming OLD resolves
@@ -203,7 +208,7 @@ def reading(hours: float = 3.0, cls: dict | None = None, all_rows: list[dict] | 
         lessons.append({"class": c, "times": times, "rows": [f"{r['place']}:{r.get('id')}" for r in recent],
                         "state": state, "owner": row.get("owner"), "guard": row.get("guard", "none")})
     unproven = [{"class": c, "skill": r.get("skill"), "section": r.get("section"), "walk": r.get("walk_step", ""),
-                 "failed": r.get("walk_failed", "")}
+                 "failed": r.get("walk_failed", ""), "newest_seen": newest_seen(c, all_rows)}
                 for c, r in sorted(cls.items()) if r.get("unproven")]
     lost = [x for x in lessons if x["state"].startswith("LESSON LOST") and not x["owner"]]
     owed = lessons_owed(cls, all_rows)
@@ -258,6 +263,7 @@ def text(d: dict) -> str:
     out.append(f"recipe sections not yet proven in the game: {len(d['unproven'])}")
     out += [f"  {u['class']}: {u['skill']}, {u['section']} (proved by: {u['walk'] or 'the next walk of it'})"
             + (f" FAILED at the walk ({u['failed'][:160]}): the recipe is rewritten" if u.get("failed") else "")
+            + (f" [newest seen row: {u['newest_seen']}]" if u.get("newest_seen") else "")
             for u in d["unproven"]]
     out.append(f"lessons owed (a row whose class names no owning skill, or its skill read and found silent or weak): {len(d.get('owed', []))}")
     out += [f"  lesson owed: {o['row']} ({o['class']}: {o['what']}), "
@@ -336,10 +342,81 @@ def routes(skills: Path | None = None) -> list[str]:
     return sorted(set(bad))
 
 
+def _write_classes(cls: dict, path: Path | None = None) -> None:
+    p = path or CLASSES
+    p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in cls.values()))
+
+
+EVIDENCE = re.compile(r"(?<!\d)\d{4,6}(?!\d)(?!-\d\d-\d\d)|\S+\.\w+:\d+")
+
+
+def proved(cls_name: str, evidence: str, path: Path | None = None, today: str | None = None) -> dict:
+    """A class's recipe section proved in the game: the flag cleared, the evidence and date written on its row. The
+    evidence must name a still number or a file:line."""
+    cls = classes(path)
+    if cls_name not in cls:
+        raise SystemExit(f"skill_lessons: no class '{cls_name}'")
+    if not EVIDENCE.search(evidence or ""):
+        raise SystemExit("skill_lessons: proved needs --evidence naming the date, session, what was looked at and at least "
+                         "one still number or file:line")
+    r = cls[cls_name]
+    r["unproven"] = False
+    r["proved_at"] = today or time.strftime("%Y-%m-%d")
+    r["proved_evidence"] = evidence.strip()
+    _write_classes(cls, path)
+    return r
+
+
+def unproved(cls_name: str, why: str, path: Path | None = None) -> dict:
+    cls = classes(path)
+    if cls_name not in cls or not why.strip():
+        raise SystemExit("skill_lessons: unproved <class> --why \"<why>\"")
+    r = cls[cls_name]
+    r["unproven"] = True
+    r["unproved_why"] = why.strip()
+    r.pop("proved_at", None)
+    _write_classes(cls, path)
+    return r
+
+
+def demand(cls_name: str, text: str, path: Path | None = None) -> dict:
+    """What is still to be seen before the class is proved: written on its row as the `proved by` demand."""
+    cls = classes(path)
+    if cls_name not in cls or not text.strip():
+        raise SystemExit("skill_lessons: demand <class> --text \"<what remains to be seen>\"")
+    cls[cls_name]["walk_step"] = text.strip()
+    _write_classes(cls, path)
+    return cls[cls_name]
+
+
+def newest_seen(cls_name: str, all_rows: list[dict] | None = None) -> str:
+    """The newest `seen` row of a class: place:id and the date of its seen event ('' when none)."""
+    best = ("", 0.0)
+    for r in rows() if all_rows is None else all_rows:
+        if r.get("class") != cls_name:
+            continue
+        for e in r.get("log") or []:
+            if e.get("state") == "seen" and not e.get("void") and _ts(e.get("at")) >= best[1]:
+                best = (f"{r['place']}:{r.get('id')} on {(e.get('at') or '')[:10]}" + (f", still {e['still']}" if e.get("still") else ""), _ts(e.get("at")))
+    return best[0]
+
+
+def unproven_note(cls_name: str, cls: dict | None = None) -> str:
+    """What `faults state ... seen` says of a row whose class is still unproven ('' when proven or no class)."""
+    r = (classes() if cls is None else cls).get(cls_name or "")
+    if not r or not r.get("unproven"):
+        return ""
+    return (f"class '{cls_name}' is still unproven in its recipe ({r.get('skill')}). Proved by: {r.get('walk_step') or 'the next walk of it'}. "
+            f"If this still meets that, run: python3 tooling/skill_lessons.py proved \"{cls_name}\" --evidence "
+            "\"<date, session, what was looked at, still numbers>\"")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("report", "gate", "classes", "routes", "rename", "one-off"))
+    ap.add_argument("verb", choices=("report", "gate", "classes", "routes", "rename", "one-off", "proved", "unproved", "demand"))
     ap.add_argument("--why", default="")
+    ap.add_argument("--evidence", default="")
+    ap.add_argument("--text", default="")
     ap.add_argument("base", nargs="?")
     ap.add_argument("new", nargs="?")
     ap.add_argument("--hours", type=float, default=3.0)
@@ -352,6 +429,18 @@ def main(argv=None) -> int:
     if a.verb == "one-off":
         one_off(a.base or "", a.why)
         print(f"{a.base}: no lesson owed ({a.why})")
+        return 0
+    if a.verb == "proved":
+        proved(a.base or "", a.evidence)
+        print(f"{a.base}: proved ({a.evidence[:100]})")
+        return 0
+    if a.verb == "unproved":
+        unproved(a.base or "", a.why)
+        print(f"{a.base}: unproven again ({a.why})")
+        return 0
+    if a.verb == "demand":
+        demand(a.base or "", a.text)
+        print(f"{a.base}: proved by: {a.text}")
         return 0
     if a.verb == "rename":
         if not a.base or not a.new:
