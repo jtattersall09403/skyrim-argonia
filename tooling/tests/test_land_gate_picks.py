@@ -7,7 +7,7 @@ import land_gate as g  # noqa: E402
 
 
 def test_the_draft_checks_check_py_picks_its_own_tests_not_every_check_test():
-    got = g.tests_for(["tools/places/draft/check.py"])
+    got = [t for t in g.tests_for(["tools/places/draft/check.py"]) if t not in g.SWEEPS]
     # its own tests, and the draft package's own test (which imports it), never every check test
     assert got and all("draft_check" in t or t == "tools/tests/test_places_draft.py" for t in got)
     assert "tools/tests/test_talk_check.py" not in got and "tools/tests/test_places_check.py" not in got
@@ -87,3 +87,25 @@ def test_a_changed_skill_picks_the_tests_that_read_it():
     """2026-12-11: text-review's SKILL.md was rewritten and test_writing_rules_source.py, which reads it, never ran."""
     assert "tools/tests/test_writing_rules_source.py" in g.tests_for([".claude/skills/text-review/SKILL.md"])
     assert "tools/tests/test_writing_rules_source.py" in g.tests_for([".claude/skills/dialogue-write/bans.yaml"])
+
+
+def test_a_database_change_remakes_the_story_digest():
+    """A table, the schema or the generator changed: the gate remakes story/design/world (the deploy check found it
+    behind after a stock change landed)."""
+    assert g.digest_sources_changed(["newworld/story/data/db/stock_loose.jsonl"])
+    assert g.digest_sources_changed(["newworld/story/data/schema.sql"])
+    assert g.digest_sources_changed(["tools/newworld/story_digest.py"])
+    assert not g.digest_sources_changed(["newworld/places/helstrom/place.json"])
+
+
+def test_a_world_source_picks_its_readers_tests_and_the_pin_keyed_by_it():
+    """An ecology roster changed and the soundscape's generated design went stale unseen; a place's stock source
+    changed and the six places' stock pin went stale unseen."""
+    assert "tools/tests/test_newworld_soundscape.py" in g.tests_for(["newworld/sources/ecology/regions/cape-percar.json"])
+    assert "tools/tests/test_stock_ladder.py" in g.tests_for(["newworld/sources/stock/places/helstrom.json"])
+
+
+def test_any_code_or_doc_change_runs_the_repo_sweeps():
+    got = g.tests_for(["tools/places/check.py"])
+    assert all(s in got for s in g.SWEEPS)
+    assert not any(s in g.tests_for(["newworld/places/helstrom/timelog.jsonl"]) for s in g.SWEEPS)

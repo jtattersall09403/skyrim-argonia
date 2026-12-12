@@ -201,7 +201,8 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
      Settle the seats). It lies as its shape rests (`tools.places.rest`), and `look probe <it>` shows `crosses`
      empty.
   4. Give each a loose row in the place's stock source with no position, its id the ref's and `owner_person` the
-     keeper, so taking one is stealing; then `python3 -m tools.newworld.stockdb load`.
+     keeper, so taking one is stealing; then `python3 -m tools.newworld.refresh` (the tables and the story digest
+     made from them) and commit the source, the tables and `story/design/world/` together by path.
   The draft check (15g, `python -m tools.places.displays <place>`) names every display model of gear at a trader's
   stand and every gear item there that is not in that trader's list. Goods lie only where a seller keeps the stall
   in its hours; a stall no one keeps carries nothing and is not placed (`place-design`).

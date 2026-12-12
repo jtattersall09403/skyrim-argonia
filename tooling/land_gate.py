@@ -33,6 +33,9 @@ MAX_TESTS = 12
 TEST_BUDGET = int(os.environ.get("LAND_GATE_TEST_BUDGET", "120"))   # seconds of tests, at most
 TEST_DIRS = ("tools/tests", "tooling/tests")
 SKIP_TESTS = ("tools/places/studio/web/test/",)
+# tests that sweep the whole repo's code or docs for a class of fault (a bare units figure, a place-folder walk that
+# skips variant.game_places, a path that no longer exists)
+SWEEPS = ("tools/tests/test_game_units.py", "tools/tests/test_places_variant.py", "tooling/tests/test_dead_paths.py")
 
 
 def _py() -> str:
@@ -105,7 +108,40 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     for sk in sorted(p for p in paths if p.startswith((".claude/skills/", ".claude/agents/"))):
         keys = {sk, sk.rsplit("/", 1)[0] + "/"} if sk.startswith(".claude/skills/") else {sk}
         picked += [t for t in pool if any(k in (REPO / t).read_text(errors="ignore") for k in keys)]
-    return list(dict.fromkeys(picked))[:MAX_TESTS if cap is None else cap]
+    # a source data file of the world (newworld/sources/) is tested by the own tests of the modules that read its
+    # folder, the nearest folder some module names, as "a/b/c" or "a" / "b" / "c" (an ecology roster changed and the
+    # soundscape's generated-design test was never picked; a stock source changed and the stock pin was never picked)
+    data = [p for p in paths if p.startswith("newworld/sources/") and not p.endswith(".py")]
+    if data:
+        mods = [m.relative_to(REPO).as_posix() for d in ("tools", "tooling") for m in sorted((REPO / d).rglob("*.py"))
+                if "/tests/" not in m.as_posix() and not m.name.startswith(("test_", "__"))]
+        texts = {m: (REPO / m).read_text(errors="ignore") for m in mods}
+        at = len(picked)
+        for df in sorted(data):
+            parts = Path(df).parts[:-1]
+            for n in range(len(parts), 2, -1):
+                seg = parts[:n]
+                keys = ("/".join(seg), " / ".join(f'"{s}"' for s in seg))
+                readers = [m for m, t in texts.items() if any(k in t for k in keys)]
+                if readers:
+                    picked += tests_for(readers, cap=10 ** 6)
+                    break
+        # a test's pin (tools/tests/data/*.json) keyed by the changed source's own id (a place's stock source
+        # helstrom.json and the stock pin's "helstrom") is read by the tests that name the pin
+        stems = {Path(p).stem for p in data}
+        for pin in sorted((REPO / "tools/tests/data").glob("*.json")):
+            try:
+                keys = json.loads(pin.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(keys, dict) and stems & set(keys):
+                picked[at:at] = [t for t in pool if pin.name in (REPO / t).read_text(errors="ignore")]   # a pin first
+    # the repo's sweeps read every tool or doc, so no module's own tests name them: run first with any code or doc
+    # change (four seconds)
+    code = any(p.endswith(".md") or (p.endswith(".py") and not Path(p).name.startswith(("__", "conftest")))
+               for p in paths)
+    sweeps = [s for s in SWEEPS if (REPO / s).exists()] if code else []
+    return list(dict.fromkeys(sweeps + picked))[:MAX_TESTS if cap is None else cap]
 
 
 # a place's files no draft check reads: its edits, its append-only logs (merged by union, read by projection.py) and its
@@ -325,6 +361,15 @@ def tables_sources_changed(paths: list[str]) -> bool:
     from tools.newworld.rebuild import DB_SOURCES
     pats = [x.split(":", 1)[1].split("#")[0] for x in DB_SOURCES if x.startswith("src:")]
     return any(fnmatch.fnmatch(p, pat.replace("**/", "*")) or fnmatch.fnmatch(p, pat) for p in paths for pat in pats)
+
+
+DIGEST_SOURCES = ("newworld/story/data/db/", "newworld/story/data/schema.sql", "tools/newworld/story_digest.py")
+
+
+def digest_sources_changed(paths: list[str]) -> bool:
+    """A change the story digest (story/design/world) is generated from: the database's tables, its schema or the
+    generator; the gate remakes the digest for it, as it remakes the world tables."""
+    return any(p.startswith(DIGEST_SOURCES) for p in paths)
 
 
 def _draft_key(pid: str, cwd: Path) -> str:
@@ -620,6 +665,22 @@ def main(argv=None) -> int:
             commit_own(made, "the world tables remade from the lane's sources")
         elif made:
             print(f"land gate: the world tables were remade from the lane's sources: commit them by path, then commit "
+                  f"again: {' '.join(made)}")
+            ok = False
+    if ok and (REPO / "tools/newworld/story_digest.py").exists() and digest_sources_changed(paths):
+        # the story digest is generated from the database: a lane that changes a table or the generator remakes it
+        r = subprocess.run([_py(), "-c", "from pathlib import Path; from tools.newworld import refresh as R; "
+                            "print(*R.refresh_digest(Path('.').resolve(), False))"],
+                           cwd=REPO, capture_output=True, text=True)
+        made = r.stdout.split()
+        print(f"land gate: story digest {'RED' if r.returncode or made else 'ok'}", flush=True)
+        if r.returncode:
+            print(r.stderr[-1500:])
+            ok = False
+        elif made and own:
+            commit_own(made, "the story digest remade from the lane's database")
+        elif made:
+            print(f"land gate: the story digest was behind the database and is remade: commit by path, then commit "
                   f"again: {' '.join(made)}")
             ok = False
     if ok and any(p.startswith(TALLY_SOURCES) for p in paths):
