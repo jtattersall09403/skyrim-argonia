@@ -25,6 +25,7 @@ import re
 import statistics
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1559,6 +1560,29 @@ def walk_record(path: Path | None = None) -> dict | None:
 
 def live_record(rec: dict | None) -> bool:
     return bool(rec) and any(s.get("state") in ("todo", "in hand") for s in rec.get("steps") or [])
+
+
+# A walk writes its record at every begin and verdict (tools/ingame/walkrecord.py write); the longest gap measured
+# between two writes inside a walk is 52 minutes (~/.argonia/state/walklist-judged.jsonl, 28 verdicts 2026-12-09 to
+# 12-12; every larger gap, 234 minutes and up, lay between walks). An open record unwritten for twice that is a walk
+# that ended without being ended (red-be2414): live only while the game runs on the play machine.
+WALK_IDLE_MIN = 120
+
+
+def walk_state(rec: dict | None, now: float | None = None) -> str:
+    """closed (no open step), fresh (open, written within WALK_IDLE_MIN) or stale (open, older)."""
+    if not live_record(rec):
+        return "closed"
+    import calendar
+    try:
+        t = calendar.timegm(time.strptime(rec.get("updated") or rec.get("started") or "", "%Y-%m-%dT%H:%M:%SZ"))
+    except ValueError:
+        return "stale"
+    return "fresh" if (now if now is not None else time.time()) - t <= WALK_IDLE_MIN * 60 else "stale"
+
+
+def open_steps(rec: dict | None) -> list[dict]:
+    return [s for s in (rec or {}).get("steps") or [] if s.get("state") in ("todo", "in hand")]
 
 
 def with_session(cards: list[dict], rec: dict | None, alias: dict[str, str] | None = None) -> list[dict]:

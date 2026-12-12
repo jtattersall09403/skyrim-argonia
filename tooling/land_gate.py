@@ -192,6 +192,16 @@ def skse_compiled(repo: Path = REPO) -> bool:
 PAPYRUS_WALK_LIVE = 5   # records_jobs.sh papyrus: refused while a walk is live
 
 
+def papyrus_owed_banner(why: str) -> str:
+    """A changed script landing uncompiled (a walk is live): never a red of the lane, but said loudly, since the
+    shared test reads the last compiled scripts and goes red until the compile runs (red-be2414)."""
+    bar = "!" * 100
+    return (f"{bar}\nland gate: PAPYRUS COMPILE OWED: this change lands a script not compiled ({why}).\n"
+            "THE LEAD, BEFORE THE SHARED TEST: when the walk is over, end it (python3 -m tools.ingame.walklist end: "
+            "refused while a step is todo, each listed), then run infra/gpu-box/records_jobs.sh papyrus; until then "
+            f"the shared test's papyrus row reads the last compiled scripts and is red.\n{bar}")
+
+
 def scripts_changed(paths: list[str]) -> bool:
     """A change to a Papyrus source (or the compile script) whose compiled scripts the lane must bring."""
     return any(re.fullmatch(r"papyrus/(generated/)?[^/]+\.psc", p) or p == "infra/gpu-box/records_jobs.ps1" for p in paths)
@@ -628,8 +638,7 @@ def main(argv=None) -> int:
         r = subprocess.run(["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
                            cwd=REPO, capture_output=True, text=True)
         if r.returncode == PAPYRUS_WALK_LIVE:
-            print(f"land gate: papyrus compiled: not now, {r.stdout.strip().removeprefix('papyrus: ')}; owed: "
-                  "run infra/gpu-box/records_jobs.sh papyrus once the walk ends")
+            print(papyrus_owed_banner(r.stdout.strip().removeprefix("papyrus: ")))
         else:
             ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
                       "infra/gpu-box/records_jobs.sh papyrus (it starts the play machine when off and stops it after; "

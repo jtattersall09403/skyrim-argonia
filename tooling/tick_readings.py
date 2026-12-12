@@ -146,7 +146,25 @@ def duty_walk() -> tuple[list[str], list[str], list[str]]:
     rc, out = run([PY, "-m", "tools.ingame.walklist", "machine"], timeout=120)
     rc2, films = run([PY, "-m", "tools.ingame.walkfilm", "owed"], timeout=60)
     owed = [f"{films.strip()}: re-cut the last session (the lead)"] if rc2 else []
+    owed += walk_unended()
     return out.splitlines()[:6] + films.splitlines()[:2], owed, []
+
+
+def walk_unended(rec: dict | None = None, now: float | None = None, machine: str | None = None) -> list[str]:
+    """An open walk record past projection.WALK_IDLE_MIN with the play machine stopped: a walk that ended unended,
+    which blocks every Papyrus compile (red-be2414)."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import projection as P
+    rec = P.walk_record() if rec is None else rec
+    if P.walk_state(rec, now) != "stale":
+        return []
+    if machine is None:
+        machine = run(["bash", "-c", '. infra/gpu-box/stream_guard.sh; stream_instance_state'], timeout=60)[1].strip()
+    if machine == "running":
+        return []
+    n = len(P.open_steps(rec))
+    return [f"walk record has {n} unjudged steps and no walker: end the session (judge or skip each, then "
+            "python3 -m tools.ingame.walklist end) (the lead)"]
 
 
 def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:

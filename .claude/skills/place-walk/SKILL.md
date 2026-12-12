@@ -42,7 +42,13 @@ value it set shows in the game; a line a mod's window cut is typed again, and a 
 on a new game). The walker changes the order as it
 goes wherever another order saves a new game or a journey, and judges each card as it goes: `walklist begin <card>`,
 the look, then `walklist seen <card> --still N` (with `--also M` for its other angles) or `walklist reopen <card>
---still N --what "..."`. A card that cannot be judged this session stays on the list.
+--still N --what "..."`. A card that cannot be judged this session is skipped with its reason (`walklist skip <card>
+--what "<why>"`, or `--blocked-by <card>`); it comes back on the next session's list.
+
+The walk's last act, before the play machine is stopped and before the walker returns, is
+`python3 -m tools.ingame.walklist end`: it refuses while any step is todo or in hand and lists each; judge or skip each
+and end again until it prints `0 todo`. A return without that line is not a finished walk. An open record left behind
+reads as a live walk and stops every Papyrus compile (`infra/gpu-box/records_jobs.sh papyrus`) until it is ended.
 
 ## A session survives a crash
 

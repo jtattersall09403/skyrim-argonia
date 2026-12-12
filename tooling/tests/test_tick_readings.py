@@ -71,3 +71,13 @@ def test_the_cures_reading_owes_each_row_that_fails_the_ledgers_rules(monkeypatc
     monkeypatch.setattr(T, "LESSONS", tmp_path / "none.jsonl")
     lines, owed, _ = T.duty_cures(0.0)
     assert owed and "cure-x" in owed[0]
+
+
+def test_an_open_walk_record_hours_old_with_the_machine_stopped_is_owed():
+    rec = {"steps": [{"state": "todo"}, {"state": "seen"}, {"state": "in hand"}], "updated": "2026-12-12T05:09:17Z"}
+    late = 1_797_052_157 + 10 * 3600   # 2026-12-12T05:09:17Z plus ten hours
+    assert T.walk_unended(rec, late, "stopped") == [
+        "walk record has 2 unjudged steps and no walker: end the session (judge or skip each, then "
+        "python3 -m tools.ingame.walklist end) (the lead)"]
+    assert T.walk_unended(rec, late, "running") == []
+    assert T.walk_unended({"steps": [{"state": "seen"}], "updated": "2026-12-12T05:09:17Z"}, late, "stopped") == []

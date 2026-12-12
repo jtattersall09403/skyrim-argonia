@@ -66,11 +66,22 @@ mkdir -p "$repo/out/gpu"
 stamp=$(cat "${srcs[@]}" "$here/records_jobs.ps1" | sha256sum | cut -c1-64)
 pex_fresh() { [ "$(cat "$repo/out/gpu/papyrus.stamp" 2>/dev/null)" = "$stamp" ] && ls "$repo"/out/gpu/papyrus/*.pex >/dev/null 2>&1; }
 [ "$stage" = papyrus ] && pex_fresh && { echo "papyrus: unchanged (${stamp:0:12}), compile skipped"; exit 0; }
-# a walk session open (its record has a step not judged: tooling/projection.py live_record) is never disturbed: nothing
-# is sent to the play machine while it lasts, and the compile is owed until it ends
+# a walk session open is never disturbed: nothing is sent to the play machine while it lasts, and the compile is owed
+# until it ends. Open means a step not judged (tooling/projection.py walk_state) AND either the record written within
+# WALK_IDLE_MIN (120 minutes, twice the longest measured gap between a walk's writes) or the game running on the play
+# machine; an open record older than that with no game running is a walk that ended unended: not live (red-be2414),
+# said, and the lead ends it (python3 -m tools.ingame.walklist end)
+. "$here/stream_guard.sh"
 walk_live() {
-  local py; py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
-  (cd "$repo" && "$py" -c 'import sys; sys.path.insert(0, "tooling"); import projection as P; sys.exit(0 if P.live_record(P.walk_record()) else 1)') 2>/dev/null
+  local py st; py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
+  st=$(cd "$repo" && "$py" -c 'import sys; sys.path.insert(0, "tooling"); import projection as P; print(P.walk_state(P.walk_record()))' 2>/dev/null)
+  case "$st" in
+    fresh) return 0 ;;
+    stale) if [ "$(stream_instance_state)" = running ] && "$run" ps 'if (Get-Process SkyrimSE -EA SilentlyContinue) { "game running" }' 2>/dev/null | grep -q "game running"; then return 0; fi
+           echo "papyrus: the walk record has unjudged steps but no write for over 120 minutes and no game running: not a live walk; end it: python3 -m tools.ingame.walklist end" >&2
+           return 1 ;;
+    *) return 1 ;;
+  esac
 }
 LIVE_RC=5   # refused for a live walk: the lane check reports it and does not fail
 # PAPYRUS_CHECK_ONLY=1: say whether the compiled scripts are of these sources, touching no machine (the lane check's
@@ -82,7 +93,6 @@ fi
 walk_live && { echo "papyrus: not compiled, nothing sent: a walk is live: compile after it ends" >&2; exit $LIVE_RC; }
 # the compiler is on the play machine: off, it is started here and stopped again when this compile alone started it;
 # never touched while the owner streams (exit 4)
-. "$here/stream_guard.sh"
 started=0
 case "$(stream_state)" in
   streaming) echo "papyrus: not compiled: the owner is streaming on the play machine (nothing sent to it)" >&2; exit 4 ;;

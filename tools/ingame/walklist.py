@@ -16,6 +16,8 @@ files the play machine holds and which waits for its check, judged one by one, r
                                                       ledger (written once, even when judged again after a crash),
                                                       then the record
     python3 -m tools.ingame.walklist save <name>      a named game save by the console, listed in the record
+    python3 -m tools.ingame.walklist end              the walk's last act: refused while a step is todo (each listed); else
+                                                      marks the record ended, so no tool reads the walk as live
     python3 -m tools.ingame.walklist wake-check       (the shared test, at its end) the lead is woken once, when nothing
                                                       is being fixed and main is ready: "a full update is ready: N cards"
 
@@ -265,6 +267,20 @@ def record():
     if rec is None:
         raise SystemExit("walklist: no session record: start the session with `python3 -m tools.ingame.walklist session`")
     return R, rec
+
+
+def end() -> str:
+    """The walk's last act: refused while any step is unjudged (each listed); else the record is marked ended, so no
+    tool reads the session as live (red-be2414: a walk left with two steps todo blocked every compile nine hours)."""
+    R, rec = record()
+    open_ = [s for s in rec["steps"] if s.get("state") in R.OPEN]
+    if open_:
+        raise SystemExit(f"walklist end: refused, {len(open_)} todo: " + "; ".join(
+            f"step {s['n']} {s['card']}" + (f" stage {s['stage']}" if s.get("stage") is not None else "") for s in open_)
+            + ": judge each (seen, reopen) or skip it with its reason (skip <card> --what '<why>'), then end again")
+    rec["ended"] = R.now()
+    R.write(rec)
+    return f"session {rec['session']} ended: {len(rec['steps'])} steps, 0 todo"
 
 
 def forms_dir() -> Path:
@@ -726,7 +742,7 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("verb", nargs="?", default="list",
                     choices=("list", "json", "session", "next", "resume", "begin", "seen", "reopen", "skip", "save",
-                             "wake-check", "papyrus", "machine"))
+                             "wake-check", "papyrus", "machine", "end"))
     ap.add_argument("card", nargs="?")
     ap.add_argument("--still"); ap.add_argument("--what", default=""); ap.add_argument("--also", action="append")
     ap.add_argument("--stage", type=int, help="a quest's stage (its steps are its stages, in order)")
@@ -770,6 +786,8 @@ def main(argv=None) -> int:
         print(R.next_text(rec))
     elif a.verb == "papyrus":
         print(papyrus())
+    elif a.verb == "end":
+        print(end())
     elif a.verb == "save":
         if not a.card:
             ap.error("save <name>")

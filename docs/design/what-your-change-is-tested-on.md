@@ -185,7 +185,10 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A changed script lands compiled: `make land` refuses a change to `papyrus/*.psc` until
   `infra/gpu-box/records_jobs.sh papyrus` has compiled it (it starts the play machine when off and stops it after;
-  refused while the owner streams). A script that does not compile fails the game files check.
+  refused while the owner streams). A script that does not compile fails the game files check. While a walk is live
+  (its record has a step not judged and was written within 120 minutes, or the game runs on the play machine) the
+  compile is refused and `make land` lands the change with a banner, PAPYRUS COMPILE OWED: the shared test's papyrus
+  row is red until the lead ends the walk (`python3 -m tools.ingame.walklist end`) and runs the compile.
 
 - A tool the game files check runs imports only what the build VM's Python holds (`~/.argonia/venv`, its extra packages pinned in `infra/build-vm/studio-install.sh`): a new import adds its pin there in the same change, and is tried with `~/.argonia/venv/bin/python -m <tool>` before it joins main.
 
@@ -260,6 +263,7 @@ Each became a sentence above the same day.
 | 2026-12-12 | **three repo sweeps** (3): a bare units figure in a check's message, a people walk over every place folder, a dead path in process-history | Every change | yes, the sweeps (test_game_units, test_places_variant, test_dead_paths, 4 s) now run with any code or doc change |
 | 2026-12-12 | **test_a_pieces_columns_are_kept_on_disk** (1): passed alone, failed in the whole suite after a test file set `shape.REAL = False` at import | A change to the tools that make places | no rule picks order; a test that depends on a module global sets it with `monkeypatch` itself |
 | 2026-12-12 | **the records' retired names** (deploy check, 3): a retired short name of the Lampbearers in a lore topic; the rulings index's recall keys | Every change | yes, `make land` reads each changed file for a retired name; the index is exempt as the rulings' recall keys |
+| 2026-12-12 | **papyrus** (1): not compiled, refused for a live walk: the walk record kept two steps todo nine hours after the walk ended | A script | yes, now: `walklist end` at the walk's end, the tick owes an unended record, `make land` prints PAPYRUS COMPILE OWED |
 
 - A unit test finishes in a second or two on its own: it reaches no machine, never sleeps, and writes no real large file (a file whose size is read is made sparse with `truncate`, in `tmp_path`); before landing, run the change's tests whole and see their pass line, because a lane check that cuts a test run off is red.
 - A unit test reads nothing of what the machine is doing now: the tooling tests run with `ARGONIA_STATE` set to an empty folder of the run's (`tooling/tests/conftest.py`), and a test that needs a state file writes it there itself.
