@@ -450,3 +450,4 @@
 {"item": "ask:ask:small-world-loot-name-check:landed", "state": "done", "by": "world tool agent", "evidence": "72436fad2 on main; small world green", "at": "2026-12-12T02:35:42Z"}
 {"item": "ask:deploy-check-records", "state": "start", "by": "records agent", "evidence": "records agent", "at": "2026-12-12T02:48:54Z"}
 {"item": "ask:deploy-check-records:landed", "state": "done", "by": "lead", "evidence": "7bcbd8395; the full check's only red is the two pages; play-update rc=0 from a2bc16cea", "at": "2026-12-12T05:10:45Z"}
+{"item": "ask:deploy-check-records:deployed", "state": "done", "by": "lead", "evidence": "7bcbd8395; the full check's only red is the two pages; play-update rc=0 from a2bc16cea", "at": "2026-12-12T05:10:51Z"}
