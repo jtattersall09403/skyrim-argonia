@@ -650,15 +650,15 @@ def render_page_copy(film: Path, out: Path, target_mib: float = SHOW_PAGE_MIB) -
                     str(out.resolve())], check=True)
 
 
-def page_copy(walk: str, films: Path | None = None) -> dict:
+def page_copy(walk: str, films: Path | None = None, whole: Path | None = None) -> dict:
     """Make the page's size-fitted copy of an existing showcase film and segment it into showcase/<walk>/, rewriting
     the walk's film.json (parts, secs, mib, codecs) and keeping the rest of it."""
     films = films or FILMS
     d = films / walk
     man_path = films / "showcase" / walk / "film.json"
     man = json.loads(man_path.read_text())
-    whole = d / "film-recut.mp4" if (d / "film-recut.mp4").exists() else d / "film.mp4"
-    small = d / "film.page.mp4"
+    whole = whole or d / "film.mp4"   # a recut of another folder is named with --film
+    small = whole.parent / "film.page.mp4"
     render_page_copy(whole, small)
     man.update(showcase_parts(small, films / "showcase" / walk))
     man_path.write_text(json.dumps(man, indent=1))
@@ -1747,6 +1747,7 @@ def main(argv=None) -> int:
     sh.add_argument("film")
     sub.add_parser("inspected", help="a cut session's films read by the inspectors: its raw recordings deleted").add_argument("walk")
     sub.add_parser("page-copy", help="a showcase film's page copy: 720p fitted to the size target, in parts").add_argument("walk")
+    sub.choices["page-copy"].add_argument("--film", help="the whole film to fit, when it is not <walk>/film.mp4")
     rs = sub.add_parser("restore", help="put a subject's earlier film back as its latest, from a copy of it")
     rs.add_argument("key"); rs.add_argument("walk"); rs.add_argument("file")
     a = ap.parse_args(argv)
@@ -1915,7 +1916,7 @@ def main(argv=None) -> int:
         gone = inspected(a.walk)
         print(f"{a.walk}: inspected; {len(gone)} raw recording(s) deleted")
     elif a.cmd == "page-copy":
-        m = page_copy(a.walk)
+        m = page_copy(a.walk, whole=Path(a.film) if a.film else None)
         print(f"{a.walk}: page copy {m['mib']} MiB, {m['secs']} s, {len(m['parts'])} parts")
     elif a.cmd == "restore":
         e = restore(a.key, a.walk, Path(a.file))
