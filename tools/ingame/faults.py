@@ -1050,7 +1050,28 @@ def teach(place: str, fid: str, skill: str, check: str | None = None, block: str
         raise SystemExit(f"faults: {fid} is not a quest fault (give --quest <id>)")
     row["taught"] = {"skill": skill, "check": check, "block": block, "no_check": no_check, "at": today()}
     write(place, rows, places)
+    _own_class(row, skill, check or block or "", repo)
     return row
+
+
+def _own_class(row: dict, skill: str, guard: str, repo: Path) -> None:
+    """A taught row's class is owned by the skill taught: a class with no row in docs/fault-classes.jsonl gets one
+    (skill, guard, owner = the skill's name), and a row with no skill is given this one, so the lesson is not owed."""
+    c = row.get("class")
+    if not c:
+        return
+    p = repo / "docs" / "fault-classes.jsonl"
+    cr = [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+    name = Path(skill).parent.name
+    hit = next((r for r in cr if r["class"] == c), None)
+    if hit is None:
+        cr.append({"class": c, "times": 1, "places": row.get("place", ""), "skill": name, "section": "",
+                   "guard": guard, "owner": name})
+    elif not hit.get("skill"):
+        hit["skill"], hit["owner"] = name, hit.get("owner") or name
+    else:
+        return
+    p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in cr))
 
 
 def untaught(places: Path = PLACES, place: str | None = None) -> list[tuple[str, dict]]:

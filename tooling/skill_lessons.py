@@ -237,7 +237,7 @@ def lessons_owed(cls: dict, all_rows: list[dict], cures: list[dict] | None = Non
                 out.append({"row": card, "class": r.get("class") or "(no class)", "what": (r.get("what") or "")[:90],
                             "owner": lo.get("owner"), "skill": lo["skill"], "rewrite": lo.get("rewrite", "")})
             continue
-        if row.get("skill"):
+        if row.get("skill") or (r.get("taught") or {}).get("skill"):
             continue
         out.append({"row": card, "class": r.get("class") or "(no class)", "what": (r.get("what") or "")[:90],
                     "owner": row.get("owner")})

@@ -141,3 +141,19 @@ def test_a_cure_row_written_after_the_fact_gives_a_commit_its_skill(tmp_path):
     got = S.ledger_skill("fault:helstrom:F039, item:118.31", tmp_path)
     assert got.startswith(".claude/skills/place-doors/SKILL.md") and "ledger" in got
     assert S.ledger_skill("fault:helstrom:F040", tmp_path) == ""
+
+
+def test_a_fault_taught_with_a_skill_is_not_owed_and_teach_gives_its_class_a_row(tmp_path):
+    """2026-12-12: F138 was taught (quest-write) but its class had no row, so the tick printed it owed for ever."""
+    import json as _j
+    from tools.ingame import faults as F
+    rows = [_row("helstrom", "F138", "quest theft has no consequence", 1, state="cured")]
+    assert S.lessons_owed({}, rows, cures=[])
+    rows[0]["taught"] = {"skill": ".claude/skills/quest-write/SKILL.md"}
+    assert S.lessons_owed({}, rows, cures=[]) == []
+    (tmp_path / "docs").mkdir()
+    row = {"id": "F001", "class": "quest theft has no consequence", "place": "town"}
+    F._own_class(row, "s/SKILL.md", "a_test", tmp_path)
+    got = [_j.loads(x) for x in (tmp_path / "docs" / "fault-classes.jsonl").read_text().splitlines()]
+    assert got[0]["skill"] == "s" and got[0]["owner"] == "s" and got[0]["guard"] == "a_test"
+    assert S.lessons_owed({got[0]["class"]: got[0]}, [_row("town", "F001", got[0]["class"], 1, state="cured")], cures=[]) == []
