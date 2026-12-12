@@ -48,3 +48,24 @@ def test_a_subjects_last_shot_never_runs_into_another_subjects_chapter():
     sh = W.clip_to_chapters(W.shots(mine, t0, 900.0), chs, "camp", t0)
     assert sh[0]["caption"].startswith("The camp: a note") and sh[0]["b"] <= 100.0
     assert all(not 100.0 < x["a"] < 700.0 and not 100.0 < x["b"] < 700.0 for x in sh)
+
+
+def test_a_session_continues_only_on_the_update_it_started_on(tmp_path, monkeypatch):
+    monkeypatch.setattr(W, "FILMS", tmp_path)
+    d = tmp_path / "session-20261210-2017"
+    d.mkdir()
+    (d / "log.jsonl").write_text('{"t": 1, "kind": "start", "session": true, "update": "aaa"}\n')
+    assert W.continues("session-20261210-2017", "aaa")
+    assert not W.continues("session-20261210-2017", "bbb")   # a newer update: a walk of its own, a film of its own
+    old = tmp_path / "session-old"
+    old.mkdir()
+    (old / "log.jsonl").write_text('{"t": 1, "kind": "start", "session": true}\n')
+    assert W.continues("session-old", "bbb")   # started before the update was recorded: as before
+
+
+def test_the_newest_part_fills_the_budget_first_and_whole():
+    def shot(part, a, check):
+        return {"part": part, "a": a, "b": a + 10.0, "caption": "c", "check": check}
+    sh = [shot(0, 0.0, "1 old"), shot(0, 200.0, "2 old"), shot(1, 0.0, "1 new"), shot(1, 200.0, "2 new")]
+    kept, _ = W.fit(sorted(sh, key=lambda x: -x["part"]), target_mib=0.5)
+    assert {x["check"] for x in kept if x["part"] == 1} == {"1 new", "2 new"}

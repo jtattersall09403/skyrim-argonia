@@ -230,6 +230,33 @@ def latest_session() -> str | None:
     return s[-1].name if s else None
 
 
+DEPLOYS = Path(os.environ.get("ARGONIA_PLACES_DEPLOYS", Path.home() / ".argonia" / "state" / "places-deploys.jsonl"))
+
+
+def current_update() -> str | None:
+    """The play machine's last update (the esp hash of the last row of the places deploys ledger), or None."""
+    try:
+        rows = [json.loads(x) for x in DEPLOYS.read_text().splitlines() if x.strip()]
+        return rows[-1].get("esp_sha256") if rows else None
+    except (OSError, ValueError):
+        return None
+
+
+def session_update(walk: str) -> str | None:
+    """The update a session was started on (its first log row), None for a session started before it was recorded."""
+    p = log_path(walk)
+    if not p.exists():
+        return None
+    first = next((json.loads(x) for x in p.read_text().splitlines() if x.strip()), {})
+    return first.get("update")
+
+
+def continues(base: str | None, update: str | None) -> bool:
+    """Whether a session may be continued on the play machine's present update: only one started on the same update
+    (a walk of a newer update is a film of its own, so two walks never share one)."""
+    return bool(base) and (update is None or session_update(base) in (None, update))
+
+
 def next_part(base: str) -> str:
     have = {p.name for p in FILMS.glob(f"{base}[b-z]")}
     return base + next(c for c in "bcdefghijklmnopqrstuvwxyz" if base + c not in have)
@@ -1374,7 +1401,9 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
             evs = subject_events(p["events"] + [e for e in events if e.get("auto")], chs, key)
             sh0 = clip_to_chapters(shots(evs, p["t0"], p["secs"]), chs, key, p["t0"])
             tagged += [{**x, "part": n} for x in cut_shots(p["events"], p["t0"], sh0, p["still"])]
-        sh, kbps = fit(tagged, target_mib, AUDIO_KBPS if sound else 0)
+        # the newest part's checks (the walk of the latest update) fill the budget first, whole, in walk order; an older
+        # part's are in only where room is left
+        sh, kbps = fit(sorted(tagged, key=lambda x: -x["part"]), target_mib, AUDIO_KBPS if sound else 0)
         for c in fit.dropped:
             print(f"  {key}: check left out whole (the film is at its size): {c[:100]}")
         if not sh:
@@ -1692,11 +1721,15 @@ def main(argv=None) -> int:
             base = (running() or "").rstrip("bcdefghijklmnopqrstuvwxyz") if running() else latest_session()
             if not base:
                 raise SystemExit("walkfilm: no session to continue")
+            if not continues(base, current_update()):   # started before the last update of the play machine: a new walk
+                print(f"walkfilm: {base} was started on an earlier update of the play machine: a new session starts")
+                a.resume, base = False, None
             if running():
                 w = running()
                 append(w, {"kind": "start", "t_video": remote_stop(w, FILMS / w)})
                 CURRENT.unlink()
-            a.walk = next_part(base)
+            if base:
+                a.walk = next_part(base)
         elif running():
             raise SystemExit(f"walkfilm: {running()} is still recording; stop it first")
         if a.session and not a.walk:
@@ -1709,7 +1742,8 @@ def main(argv=None) -> int:
             room = disk_room(hours=a.hours)
             if room:
                 raise SystemExit(room)
-            append(a.walk, {"kind": "start", "session": True, "cards": a.cards or []})
+            append(a.walk, {"kind": "start", "session": True, "cards": a.cards or [],
+                            **({"update": current_update()} if current_update() else {})})
             remote_start(a.walk)
             CURRENT.write_text(a.walk)
             from tools.ingame import walkrecord as R

@@ -84,8 +84,9 @@ The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session -
 sized from its cards; the disk room asked on each machine is N hours at the rate of past session recordings, twice over, and
 a refusal says the number: lower N to the real length; default 8), before the
 first move, and `walkfilm stop` at the end. The game is never closed inside a session: a fresh new game is taken from
-the game's own menu, so the recording runs on; if `walkfilm status` says the recorder stopped, `walkfilm start
---session --continue` starts its next part at once, and the cut joins the parts. Every `hand.sh` move is logged by itself, and each `walklist begin`
+the game's own menu, so the recording runs on; if `walkfilm status` says the recorder stopped, `walkfilm start --session --continue` starts its next part at once and the cut
+joins the parts; it continues only a session begun on the play machine's present update, and after a newer update it
+starts a session of its own, so one film is one walk. Every `hand.sh` move is logged by itself, and each `walklist begin`
 marks the card's place or quest as a chapter; a place entered with no card begun is marked with `walkfilm mark
 <place>` (a quest with `--quest <code>`). At each stand and each verdict the walker runs `python3 -m
 tools.ingame.walkfilm note "<text>"`: one or two plain sentences for a viewer who knows nothing of the project,
