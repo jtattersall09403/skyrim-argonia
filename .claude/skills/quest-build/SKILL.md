@@ -197,6 +197,8 @@ so the quest's part is cut as its own film, filed as quest-<code>; the film reac
 walks" group and the Atlas page of the place the quest starts in when the session's film is cut. The cards of the
 places on its route are on the same list and are judged as the walker passes them.
 
+**What is walked.** A quest walk walks the quest's main line once, by hand. A route or ending other than the main line (a fight in place of a pickpocket, a failed ending) is walked only where it uses a block not yet seen working in the game; one made only of blocks already seen working counts as done by its blocks and is struck from the walk list before it is written. Before the walk plan is written, each other route's blocks are checked against what has been seen working (`python3 -m tools.questform proven` and the walked quests' records), and only a route with an unseen block gets rows.
+
 Only owed quests are walked. A quest is walked from its own start: a new game, then the console lines of `python3 -m
 tools.questform.startstate <quest>` (the earlier quests brought to the stage that starts it, and what the stages they
 passed gave: the gold, items, spells, ranks and skills a player who took the first way of each choice holds, each

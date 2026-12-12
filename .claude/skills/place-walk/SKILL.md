@@ -410,7 +410,7 @@ apart and, where height matters, once from low or from above. A thing can look w
 look fine and be wrong from another, so one still never decides it. The first stand is one a player would use; the others
 are added with `--also`.
 
-No place or quest is ever walked whole for its own sake: each card is judged once, from the session's record, and a re-check is a still from each stand the row was judged from.
+A quest's walk covers its main line once; its other routes and endings are walked only where they use a block not yet seen working in the game (quest-build, "The agent's walk"). No place or quest is ever walked whole for its own sake: each card is judged once, from the session's record, and a re-check is a still from each stand the row was judged from.
 
 A still counts only once settled and only if it shows its subject; a refused or failed capture is never evidence of
 anything and is retaken.

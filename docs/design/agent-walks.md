@@ -37,8 +37,8 @@ fix is in, the loop goes round again. When every card is confirmed done, the clo
 
 `python3 -m tools.ingame.walklist` prints the list: per card where to stand and what to look for, and how many cards
 wait for the next update and how many are still being fixed. Its order is a suggestion the walker changes as it goes:
-first every card that needs a fresh new game, together, in one new game; then place by place; then each quest whole,
-start to end, from its own console start state (`tools.questform.startstate`), never walked to reach another. The
+first every card that needs a fresh new game, together, in one new game; then place by place; then each quest's main line whole,
+start to end (its other routes only where they use a block not yet seen working: quest-build, "The agent's walk"), from its own console start state (`tools.questform.startstate`), never walked to reach another. The
 walker begins each card with `walklist begin <card>` (a chapter of the film, and a mark of the card's place or quest)
 and judges it with `walklist seen <card> --still N` or `walklist reopen <card> --still N --what "..."`: a fault row
 in its place's ledger, a pile card at its check step, an owner item recorded for the lead to confirm on its issue. A
