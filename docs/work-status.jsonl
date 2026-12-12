@@ -447,3 +447,4 @@
 {"item": "ask:showcase-quest-order:published", "state": "done", "by": "lead", "evidence": "the recut's 720p page copy (5 parts, 126 MiB) published on the dashboard, version 1797039989-6ed2", "at": "2026-12-12T01:46:50Z"}
 {"item": "ask:walk-film-narration:seen", "state": "done", "by": "lead", "evidence": "walk 5 and 6 films recut with captions over their own views (f392597cc, 9f9f090a0); captions checked against frames by the film agent (Causeway Watch, Boatmen's Lodge, Stew Pot yard, Mat-Keepers, Karsh-Naal) and walk 6's sheets read by an inspector", "at": "2026-12-12T01:46:57Z"}
 {"item": "ask:ask:walkfilm-look-captions:landed", "state": "done", "by": "film tool agent", "evidence": "f392597cc, 9f9f090a0 on main", "at": "2026-12-12T01:47:11Z"}
+{"item": "ask:ask:small-world-loot-name-check:landed", "state": "done", "by": "world tool agent", "evidence": "72436fad2 on main; small world green", "at": "2026-12-12T02:35:42Z"}
