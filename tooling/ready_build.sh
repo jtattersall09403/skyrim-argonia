@@ -210,7 +210,8 @@ $(printf '%s\n' "${owed[@]}")" "main at ${head:0:9} game files green, not ready:
       mark "$state/ready.json"
       rm -f "$state/ready-build.cause"
       echo "ready-build: main at ${head:0:9} is ready to copy onto the play machine ($(( SECONDS - t0 )) s)"
-      # the loop's one wake: when nothing is being fixed and cards wait for an update, "a full update is ready"
+      # the loop's one wake, only while the owner has asked for a walk session (walklist asked; owner, chat, 2026-12-13):
+      # when nothing is being fixed and cards wait for an update, "a full update is ready"; without his ask the log says so once
       (cd "$tree" && "${HOME}/.argonia/venv/bin/python" -m tools.ingame.walklist wake-check 2>&1 | tail -1) || true
       fi
       fi

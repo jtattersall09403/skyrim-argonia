@@ -4,8 +4,9 @@
 #   tooling/update_play_machine.sh            update the play machine now
 #   tooling/update_play_machine.sh --dry-run  say what an update would do now; copy nothing, start nothing
 #
-# The lead runs it once per turn of the loop, when nothing is being fixed and main is ready (tools/ingame/walklist.py
-# wakes it: "a full update is ready"), then one session walks every card on it. Main is kept ready by a background
+# The lead runs it once per turn of the loop, when nothing is being fixed and main is ready, and only when the owner has
+# asked for a walk session (tools/ingame/walklist.py `asked`; its wake "a full update is ready" fires only then; owner,
+# chat, 2026-12-13); then one session walks every card on it. Main is kept ready by a background
 # job started whenever a change reaches main (tooling/ready_build.sh): it makes the game files for what changed and
 # checks them; this command builds nothing unless no version has ever been ready. It stops only for what would put a
 # broken or unchecked file on the play machine; anything else the checks owe (a lesson, a unit test, a map marker) is

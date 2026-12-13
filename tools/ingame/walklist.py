@@ -18,8 +18,14 @@ files the play machine holds and which waits for its check, judged one by one, r
     python3 -m tools.ingame.walklist save <name>      a named game save by the console, listed in the record
     python3 -m tools.ingame.walklist end              the walk's last act: refused while a step is todo (each listed); else
                                                       marks the record ended, so no tool reads the walk as live
-    python3 -m tools.ingame.walklist wake-check       (the shared test, at its end) the lead is woken once, when nothing
-                                                      is being fixed and main is ready: "a full update is ready: N cards"
+    python3 -m tools.ingame.walklist asked --words "<his words>"   the owner has asked for a walk session (his words,
+                                                      when, which session) in ~/.argonia/state/walk-asked.json;
+                                                      `asked` alone shows it, `asked --clear` withdraws it
+    python3 -m tools.ingame.walklist wake-check       (the shared test, at its end) the lead is woken once, only while
+                                                      the owner's ask for a walk session is recorded, when nothing is
+                                                      being fixed and main is ready: "a full update is ready: N cards";
+                                                      without his ask nothing wakes the lead to update or walk (owner,
+                                                      chat, 2026-12-13); `end` clears the ask
 
 The record is rewritten whole after every step (tools/ingame/walkrecord.py), so a crash of the game, the play machine,
 the walker or the build VM loses at most the step in hand: `resume` (or `next`) gives the first step not judged, and
@@ -54,6 +60,7 @@ TALK = REPO / "newworld" / "story" / "talk"
 PLACE_DB = REPO / "newworld" / "story" / "data" / "db" / "place.jsonl"
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
 WAKE = STATE / "walklist-wake.json"          # the ready commit the lead was last woken for
+ASKED = STATE / "walk-asked.json"            # the owner's ask for a walk session; absent: no walk, no wake
 JUDGED = STATE / "walklist-judged.jsonl"         # owner items judged in a session, for the lead to confirm
 STATUS = REPO / "docs" / "work-status.jsonl"     # work_status's marks, read to write a verdict once
 FRESH = re.compile(r"\bnew game\b|race menu|name box|character creat|face and body screen|the opening\b", re.I)
@@ -217,9 +224,40 @@ def gather(now: float | None = None, P=None) -> dict:
             "recording": d["walk"].get("session"), "live": d["walk"]["live"]}
 
 
+def asked(state: Path | None = None) -> dict | None:
+    """The owner's ask for an agent's walk session, or None: without it no tool wakes the lead to update and walk
+    (owner, chat, 2026-12-13: "it shouldn't do that unless we're in a planner session where I've asked for it")."""
+    try:
+        return json.loads(((state or STATE) / ASKED.name).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def ask(words: str, state: Path | None = None) -> dict:
+    state = state or STATE
+    rec = {"words": words, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "session": os.environ.get("CLAUDE_SESSION_ID") or os.environ.get("CLAUDE_CODE_SESSION_ID") or "unknown"}
+    state.mkdir(parents=True, exist_ok=True)
+    (state / ASKED.name).write_text(json.dumps(rec, indent=1))
+    return rec
+
+
+def unask(state: Path | None = None) -> bool:
+    f = (state or STATE) / ASKED.name
+    had = f.exists()
+    f.unlink(missing_ok=True)
+    return had
+
+
+def asked_text(state: Path | None = None) -> str:
+    a = asked(state)
+    return (f"walk asked: yes, by the owner at {a.get('at')}: \"{a.get('words')}\"" if a
+            else "walk asked: no (no agent walks the game and nothing wakes the lead to update and walk until he asks)")
+
+
 def text(g: dict) -> str:
     cards = g["cards"]
-    lines = [f"{len(cards)} cards on the play machine wait for their check; {len(g['waiting'])} more are fixed and wait "
+    lines = [asked_text(), f"{len(cards)} cards on the play machine wait for their check; {len(g['waiting'])} more are fixed and wait "
              f"for the next full update; {len(g['fixing'])} are still being fixed.",
              "The order below is a suggestion: change it as you go where another order saves a new game or a journey. "
              "A stand is where to start looking; frame each thing as you judge best.",
@@ -280,6 +318,7 @@ def end() -> str:
             + ": judge each (seen, reopen) or skip it with its reason (skip <card> --what '<why>'), then end again")
     rec["ended"] = R.now()
     R.write(rec)
+    unask()   # the walk he asked for is over; the next needs his ask again
     return f"session {rec['session']} ended: {len(rec['steps'])} steps, 0 todo"
 
 
@@ -726,6 +765,8 @@ def wake_check(g: dict | None = None, state: Path = STATE) -> str | None:
     from tools.ingame import walkrecord as R
     g = g or gather()
     g = {**g, "live": g.get("live", R.live(R.read()))}
+    if asked(state) is None:
+        return None   # no walk asked by the owner: no wake, nothing appended
     ready = ready_commit(state)
     wf = state / WAKE.name
     last = json.loads(wf.read_text()) if wf.exists() else {}
@@ -742,7 +783,9 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("verb", nargs="?", default="list",
                     choices=("list", "json", "session", "next", "resume", "begin", "seen", "reopen", "skip", "save",
-                             "wake-check", "papyrus", "machine", "end"))
+                             "wake-check", "papyrus", "machine", "end", "asked"))
+    ap.add_argument("--words", help="asked: the owner's own words asking for a walk session")
+    ap.add_argument("--clear", action="store_true", help="asked: withdraw the recorded ask")
     ap.add_argument("card", nargs="?")
     ap.add_argument("--still"); ap.add_argument("--what", default=""); ap.add_argument("--also", action="append")
     ap.add_argument("--stage", type=int, help="a quest's stage (its steps are its stages, in order)")
@@ -788,11 +831,20 @@ def main(argv=None) -> int:
         print(papyrus())
     elif a.verb == "end":
         print(end())
+    elif a.verb == "asked":
+        if a.clear:
+            print("walk ask cleared" if unask() else "no walk ask was recorded")
+        elif a.words:
+            ask(a.words)
+        print(asked_text())
     elif a.verb == "save":
         if not a.card:
             ap.error("save <name>")
         print(save(a.card))
     else:
+        if asked() is None:
+            print("no wake: an update is ready to copy, and no walk session is asked by the owner")
+            return 0
         line = wake_check()
         print(line or "no wake: something is still being fixed, main is not ready, nothing waits, or already woken")
     return 0

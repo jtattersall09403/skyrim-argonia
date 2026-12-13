@@ -302,3 +302,25 @@ def test_begin_judges_the_cards_own_stands(monkeypatch):
     s = (Path(__file__).resolve().parents[2] / "tools/ingame/walklist.py").read_text()
     i = s.index("def begin(")
     assert "F.check_stands(m.group(1), m.group(2))" in s[i:i + 4000]
+
+
+def test_the_wake_is_silent_without_the_owners_ask_fires_with_it_and_the_walks_end_clears_it(tmp_path, monkeypatch):
+    """Owner, chat, 2026-12-13: the wake to update and walk "shouldn't do that unless we're in a planner session where
+    I've asked for it"."""
+    from tools.ingame import walkrecord as R
+    home = tmp_path / "ws"
+    monkeypatch.setattr(R, "HOME", home)
+    state = tmp_path / "state"
+    state.mkdir()
+    monkeypatch.setattr(L, "STATE", state)
+    monkeypatch.setattr(L, "ready_commit", lambda st: "abc1234567")
+    monkeypatch.setattr(L, "main_ready", lambda r: True)
+    g = {"fixing": [], "waiting": ["fault:a:F1"], "cards": [], "live": False}
+    assert L.wake_check(g, state) is None and not (state / "agent-wake-pending").exists()
+    assert "walk asked: no" in L.asked_text(state)
+    L.ask("walk it all please", state)
+    assert L.wake_check(g, state).startswith("a full update is ready: 1 cards")
+    assert "a full update is ready" in (state / "agent-wake-pending").read_text()
+    R.write({"session": "s", "steps": [{"card": "fault:a:F1", "state": "seen"}]}, home)
+    L.end()
+    assert L.asked(state) is None and not (state / "walk-asked.json").exists()
