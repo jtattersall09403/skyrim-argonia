@@ -7,8 +7,11 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 
 ## Every change
 
-- `make land` runs the tests beside what you changed: a module's own tests (test_<name>.py, or a test that imports it),
-  a tooling module's or a script's (.sh, .ps1) every test that names its file, since such a test runs it as a file.
+- The tests beside what you changed run twice: in `make land` and in the shared test, whose env holds
+  `READY_IN_TREE=1`. They are a module's own tests (test_<name>.py, or a test that imports it), and for a tooling
+  module or a script (.sh, .ps1) every test that names its file. A test whose outcome reads an env variable sets or
+  removes it itself (`monkeypatch.delenv`); run them first as the shared test does:
+  `READY_IN_TREE=1 ~/.argonia/venv/bin/python -m pytest -q <your test files>`.
 
 - Any script of yours that may hold over about 1 GB (a scratch audit over several places, a loop of builds) runs
   inside the machine's memory admission: `python3 -m tools.places.heavy_lock run --kind <a name for it> -- <command>`.

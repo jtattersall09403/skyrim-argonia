@@ -35,6 +35,8 @@ def test_ready_tree_refuses_another_commit(tmp_path, monkeypatch):
 def test_the_shared_tests_own_stage_never_refuses_because_main_moved(tmp_path, monkeypatch):
     """2026-12-08: the shared test at d2cebeaca passed every place check, then went red at its stage because a
     landing touched skse_build.sh during its hour."""
+    # the shared test runs every unit test with READY_IN_TREE=1 in its env (ready_build.sh): start from none
+    monkeypatch.delenv("READY_IN_TREE", raising=False)
     calls = []
     monkeypatch.setattr(stack, "behind_main", lambda: calls.append(1) or ["infra/gpu-box/skse_build.sh"])
     monkeypatch.setattr(stack, "manifest", lambda: {"mods": []})
