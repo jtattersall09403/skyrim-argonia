@@ -73,7 +73,8 @@ if [ $dry = 0 ]; then
   # the dashboard's board says the play machine is being updated while this runs (tooling/board_refresh.py)
   touch "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update started" || true
 else
-  say "The owner watching the play machine: $( [ "$(stream_state 2>/dev/null)" = streaming ] && echo yes || echo no)."
+  if [ $fast = 1 ]; then say "The owner watching the play machine: not read in a dry run; a fast update refuses while he watches."
+  else say "The owner watching the play machine: $( [ "$(stream_state 2>/dev/null)" = streaming ] && echo yes || echo no)."; fi
 fi
 
 # fast (--fast, on the owner's ask): the SKSE plugins, their inis, the settings page and argonia-skse alone; no proof
@@ -140,12 +141,13 @@ PY
     tick "SKSE pack"
   else say "SKSE plugins: the recorded pack is of this source: nothing compiled."; fi
   cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"
+  # staged from a tree at main's newest commit (never behind main), not the ready one: stage without --ready
   if [ "$rows" = skse ]; then
-    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --only argonia-skse && python3 infra/gpu-box/stack.py stage --ready \
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --only argonia-skse && python3 infra/gpu-box/stack.py stage \
       && python3 infra/gpu-box/stack.py push --only argonia-skse) || fail "argonia-skse could not be copied (above)."
     say "Mods: argonia-skse alone fetched, staged and pushed; the other rows not checked."
   else
-    (cd "$rt" && python3 infra/gpu-box/stack.py fetch && python3 infra/gpu-box/stack.py stage --ready \
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch && python3 infra/gpu-box/stack.py stage \
       && python3 infra/gpu-box/stack.py push) || fail "The mods could not be copied (above)."
     say "Mods: the mod list moved beyond argonia-skse: every changed mod copied."
   fi

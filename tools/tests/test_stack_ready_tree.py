@@ -52,3 +52,19 @@ def test_the_shared_tests_own_stage_never_refuses_because_main_moved(tmp_path, m
     except Exception:
         pass   # the stage's own work past the guard needs a real stack; the guard is what is tested
     assert not calls
+
+
+def test_ready_tree_reads_the_mark_the_update_copies(tmp_path, monkeypatch):
+    """2026-12-13: a ledger-only carry moved ready.json and not copyable.json; the update's tree stood at copyable's
+    commit and stage --ready refused it. Both read one mark: copyable.json, else ready.json."""
+    head = subprocess.run(["git", "-C", str(stack.REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    (tmp_path / "ready.json").write_text(json.dumps({"commit": "0" * 40}))
+    (tmp_path / "copyable.json").write_text(json.dumps({"commit": head}))
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path))
+    assert stack.ready_tree(args(True)) is True
+
+
+def test_a_ledger_only_carry_moves_both_marks():
+    s = (pathlib.Path(__file__).resolve().parents[2] / "tooling" / "ready_build.sh").read_text()
+    i = s.index('elif [ -n "$ledger_only" ]')
+    assert '"$state/ready.json" "$state/copyable.json"' in s[i:i + 900]

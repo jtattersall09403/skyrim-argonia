@@ -118,11 +118,19 @@ while :; do
   [ -n "$last" ] && [ -z "$whole" ] && echo "ready-build: the ready mark's checked game files no longer hold what they checked: a pass"
   if [ "$head" = "$last" ] && [ -n "$whole" ]; then echo "ready-build: main at ${head:0:9} is already ready"
   elif [ -n "$ledger_only" ] && [ -n "$whole" ]; then
-    python3 - "$state/ready.json" "$head" "$last" <<'PY'
-import json, sys, time
-d = json.load(open(sys.argv[1]))
-d.update(commit=sys.argv[2], carried_from=sys.argv[3], at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
-json.dump(d, open(sys.argv[1], "w"), indent=1)
+    # both marks carried together (ready.json and copyable.json): the update and stack.py stage --ready read the same
+    # commit, never two (2026-12-13: copyable.json left behind, stage --ready refused the update's tree)
+    python3 - "$head" "$last" "$state/ready.json" "$state/copyable.json" <<'PY'
+import json, os, sys, time
+head, last = sys.argv[1:3]
+for p in sys.argv[3:]:
+    if not os.path.exists(p):
+        continue
+    d = json.load(open(p))
+    if d.get("commit") != last:
+        continue
+    d.update(commit=head, carried_from=last, at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    json.dump(d, open(p, "w"), indent=1)
 PY
     echo "ready-build: main at ${head:0:9} is ready: only ledgers moved since ${last:0:9}, its mark carried forward"
   else
