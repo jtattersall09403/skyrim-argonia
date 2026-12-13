@@ -231,3 +231,15 @@ def test_the_lane_check_asks_the_ledgers_guard_rule_before_the_cure_lands(repo):
     assert any("by its file" in p for p in ask("catches it; test tools/tests/test_missing.py"))
     assert ask("catches it; test tools/tests/test_x.py") == []
     assert ask("none - a one-off typo") == []
+
+
+def test_check_passes_an_acceptance_row_with_no_commit_and_fails_a_cure_naming_an_unlanded_one(repo, capsys):
+    (repo / "docs").mkdir(exist_ok=True)
+    rows = [{"id": "cure-item:1-accepted", "kind": "cure", "card": "item:1", "guard": "none", "skill": "none",
+             "accepted": "a request delivered across many commits; no single cure row"},
+            {"id": "cure-y", "kind": "cure", "card": "fault:p:F2", "cure": "deadbeef", "guard": "none - later",
+             "skill": "none - no step", "accepted": "why"}]
+    (repo / "docs/red-lessons.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    assert R.main(["check", "cure-item:1-accepted"]) == 0
+    assert R.main(["check", "cure-y"]) == 1
+    assert "cure-y: deadbeef is not on origin/main" in capsys.readouterr().out

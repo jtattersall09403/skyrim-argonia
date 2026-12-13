@@ -349,6 +349,8 @@ def main(argv=None) -> int:
         rows = [r for r in load() if r.get("kind") == "cure" and (not a.what or r["id"] in a.what)]
         n = 0
         for r in rows:
+            if r.get("accepted") and not r.get("cure"):
+                continue   # an acceptance row (an item with no single cure commit), accepted by the lead with its why
             bad = cure_problems(str(r.get("cure") or ""), str(r.get("guard") or ""), str(r.get("skill") or ""))
             if bad:
                 n += 1
