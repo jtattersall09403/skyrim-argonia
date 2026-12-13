@@ -25,6 +25,14 @@ int main() {
   check(near(rl::factor(0.0), 0.1) && near(rl::factor(1000.0), 1.5), "held inside 10..150");
   check(near(rl::percent_from_ini("[Main]\nbQuestMarkers = 0\nfRollDistance = 35.0000\n", 100.0), 35.0), "ini read");
   check(near(rl::percent_from_ini("[Main]\nfRollDistanceX = 5\n", 100.0), 100.0), "absent: fallback");
+  // MCM Helper writes through CSimpleIni: "key = value" with six decimals, CRLF line ends on Windows.
+  check(near(rl::percent_from_ini("[Main]\r\nbQuestMarkers = 0\r\nfRollDistance = 75.000000\r\n", 100.0), 75.0),
+        "MCM Helper's file (CRLF)");
+  check(near(rl::kDefaultPercent, 75.0) && near(rl::factor(rl::kDefaultPercent), 0.75), "default 75%");
+  struct P { float x, y, z; };
+  check(near(rl::ground(P{0, 0, 0}, P{30, 40, 99}), 50.0), "ground ignores height");
+  const auto w = rl::scale({100.0f, -40.0f, -9.8f}, rl::factor(75.0));
+  check(near(w.x, 75.0) && near(w.y, -30.0) && near(w.z, -9.8), "every direction scaled, fall kept");
   if (failures) return EXIT_FAILURE;
   std::printf("roll: ok\n");
   return EXIT_SUCCESS;

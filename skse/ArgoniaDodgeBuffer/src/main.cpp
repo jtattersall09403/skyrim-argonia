@@ -11,9 +11,11 @@
 #include <cmath>
 #include <filesystem>
 #include <fstream>
+#include <cstring>
 #include <optional>
 #include <sstream>
 #include <thread>
+#include <vector>
 
 #include "backstab.h"
 #include "buffer.h"
@@ -133,59 +135,96 @@ void Start(const db::Settings& s) {
 }
 }  // namespace regen
 
-// The roll distance slider (owner, 2026-12-13; core/roll.h has the rule). The roll is moved by its clips' motion,
-// which reaches the player's character controller as a velocity (bhkCharacterController::SetLinearVelocityImpl,
-// vtable slot 0x07, wrapped on both controller kinds). While a dodge runs (TKDR_DodgeStart to its end event, at most
-// kMaxDodgeSeconds), the player's horizontal velocity is scaled by the slider's factor. The slider is the player's
-// MCM Helper setting, read again once a second when its file changes, so a change acts at once on any save.
+// The roll distance slider (owner, 2026-12-13; core/roll.h has the rule). The roll is moved by its clips' root
+// motion: AnimationMotionRevolution (AMR) overwrites the translation the engine samples from a clip's motion data, at
+// two call sites inside RelocationID(31949, 32703) (AMR's source/Hooks.cpp, github.com/max-su-2019/
+// AnimationMotionRevolution), and the engine moves the actor by that sample, with collision. We chain onto those same
+// call sites after AMR (installed at kDataLoaded, after every plugin's load): our stub calls the site's present target
+// (AMR's) with the arguments untouched, then scales the sample's x and y for the player while a dodge runs
+// (TKDR_DodgeStart to its end event, at most kMaxDodgeSeconds). His log of 2026-12-13 showed the old velocity wrap
+// saw 0 sets in about 25 rolls, so it is gone.
 namespace roll {
 namespace rl = argonia::roll;
 std::atomic<double> dodgeAt{0.0};   // the running dodge's start (Now()), 0 when none
 std::atomic<double> factor{1.0};
-std::atomic<long> scaled{0};        // velocities scaled in the current dodge, logged at its end (the proof it acts)
+std::atomic<long> scaled{0};        // player motion samples seen in the current dodge, logged at its end (the proof it acts)
+RE::NiPoint3 startPos{};            // the player's position at the dodge's start, for the ground covered at its end
 
 constexpr auto kUserIni = "Data/MCM/Settings/Argonia.ini";
 constexpr auto kDefaultIni = "Data/MCM/Config/Argonia/settings.ini";
 
-double ReadPercent() {
+double ReadPercent(const char** from = nullptr) {
   for (const char* path : {kUserIni, kDefaultIni}) {
     std::ifstream f(path);
     if (!f) continue;
     std::stringstream ss;
     ss << f.rdbuf();
     const double p = rl::percent_from_ini(ss.str(), -1.0);
-    if (p >= 0.0) return p;
+    if (p >= 0.0) {
+      if (from) *from = path;
+      return p;
+    }
   }
-  return 100.0;
+  if (from) *from = "the built-in default";
+  return rl::kDefaultPercent;
 }
 
-template <std::size_t N>
-struct SetVelocity {
-  static void thunk(RE::bhkCharacterController* self, const RE::hkVector4& v) {
-    const double at = dodgeAt.load();
-    const double f = factor.load();
-    if (at > 0.0 && f != 1.0 && Now() - at < db::kMaxDodgeSeconds) {
-      auto* player = RE::PlayerCharacter::GetSingleton();
-      if (player && player->GetCharController() == self) {
-        float q[4];
-        _mm_storeu_ps(q, v.quad);
-        const auto s = rl::scale({q[0], q[1], q[2]}, f);
-        ++scaled;
-        return func(self, RE::hkVector4(s.x, s.y, s.z, q[3]));
-      }
-    }
-    func(self, v);
-  }
-  static inline REL::Relocation<decltype(thunk)> func;
-};
+// Called by the stub after the site's own target has written the sample: `t` is the sampled translation (game
+// units, from the clip's start), `actor` the character it belongs to (AMR's fifth argument).
+void Scale(RE::NiPoint3* t, RE::Actor* actor) {
+  const double at = dodgeAt.load();
+  if (!t || at <= 0.0 || Now() - at >= db::kMaxDodgeSeconds) return;
+  if (actor != RE::PlayerCharacter::GetSingleton()) return;
+  ++scaled;
+  const double f = factor.load();
+  if (f == 1.0) return;
+  const auto s = rl::scale({t->x, t->y, t->z}, f);
+  t->x = s.x;
+  t->y = s.y;
+}
 
+// The stub, hand-assembled (Win64 calling convention): keeps rbx and the stack argument exactly as the site set them,
+// since AMR's own stub reads rbx and its hook reads the fifth argument from the stack.
+//   sub rsp,38h; mov rax,[rsp+60h]; mov [rsp+20h],rax; mov [rsp+28h],r8; mov [rsp+30h],rax
+//   mov rax,<target>; call rax; mov [rsp+20h],rax
+//   mov rcx,[rsp+28h]; mov rdx,[rsp+30h]; mov rax,<Scale>; call rax
+//   mov rax,[rsp+20h]; add rsp,38h; ret
+void* MakeStub(std::uintptr_t target) {
+  std::vector<std::uint8_t> c = {0x48, 0x83, 0xEC, 0x38, 0x48, 0x8B, 0x44, 0x24, 0x60, 0x48, 0x89, 0x44, 0x24, 0x20,
+                                 0x4C, 0x89, 0x44, 0x24, 0x28, 0x48, 0x89, 0x44, 0x24, 0x30, 0x48, 0xB8};
+  auto imm = [&c](std::uint64_t v) {
+    for (int i = 0; i < 8; ++i) c.push_back(static_cast<std::uint8_t>(v >> (8 * i)));
+  };
+  imm(target);
+  c.insert(c.end(), {0xFF, 0xD0, 0x48, 0x89, 0x44, 0x24, 0x20, 0x48, 0x8B, 0x4C, 0x24, 0x28, 0x48, 0x8B, 0x54, 0x24,
+                     0x30, 0x48, 0xB8});
+  imm(reinterpret_cast<std::uint64_t>(&Scale));
+  c.insert(c.end(), {0xFF, 0xD0, 0x48, 0x8B, 0x44, 0x24, 0x20, 0x48, 0x83, 0xC4, 0x38, 0xC3});
+  auto* mem = SKSE::GetTrampoline().allocate(c.size());
+  std::memcpy(mem, c.data(), c.size());
+  return mem;
+}
+
+// At kDataLoaded, so AMR (hooked at its own load) has already written its calls; each site must still be a call.
 void Install() {
-  REL::Relocation<std::uintptr_t> proxy{RE::VTABLE_bhkCharProxyController[0]};
-  SetVelocity<0>::func = proxy.write_vfunc(0x07, SetVelocity<0>::thunk);
-  REL::Relocation<std::uintptr_t> rigid{RE::VTABLE_bhkCharRigidBodyController[0]};
-  SetVelocity<1>::func = rigid.write_vfunc(0x07, SetVelocity<1>::thunk);
-  factor = rl::factor(ReadPercent());
-  SKSE::log::info("roll: distance {}%", factor.load() * 100.0);
+  const REL::Relocation<std::uintptr_t> fn{REL::RelocationID(31949, 32703)};
+  const std::uintptr_t vanilla = REL::Relocation<std::uintptr_t>{REL::RelocationID(31812, 32582)}.address();
+  const bool ae = REL::Module::IsAE();
+  for (const std::uintptr_t off : {ae ? 0x298u : 0x28Du, ae ? 0x2AAu : 0x2A1u}) {
+    const std::uintptr_t site = fn.address() + off;
+    if (*reinterpret_cast<const std::uint8_t*>(site) != 0xE8) {
+      SKSE::log::error("roll: no call at +{:X}; the roll distance is not applied", off);
+      continue;
+    }
+    const auto target = site + 5 + *reinterpret_cast<const std::int32_t*>(site + 1);
+    auto* stub = MakeStub(target);
+    SKSE::GetTrampoline().write_call<5>(site, reinterpret_cast<std::uintptr_t>(stub), true);
+    SKSE::log::info("roll: motion sample at +{:X} chained ({})", off, target == vanilla ? "the engine's own" : "AMR's");
+  }
+  const char* from = nullptr;
+  const double p = ReadPercent(&from);
+  factor = rl::factor(p);
+  SKSE::log::info("roll: distance {}% (read {} from {})", factor.load() * 100.0, p, from);
   std::thread([] {
     std::filesystem::file_time_type seen{};
     for (;;) {
@@ -203,12 +242,18 @@ void Install() {
   }).detach();
 }
 
-void OnDodge(bool started) {
+// At each dodge's end the log says how many of the player's motion samples were seen and the factor applied, and
+// the ground the player covered from start to end, in game units (from positions, whatever moves the player).
+void OnDodge(bool started, std::string_view tag) {
+  auto* player = RE::PlayerCharacter::GetSingleton();
   if (started) {
+    if (player) startPos = player->GetPosition();
     dodgeAt = Now();
     scaled = 0;
-  } else if (dodgeAt.exchange(0.0) > 0.0) {
-    SKSE::log::info("roll: dodge ended, {} velocities scaled by {}", scaled.load(), factor.load());
+  } else if (const double at = dodgeAt.exchange(0.0); at > 0.0) {
+    const float d = player ? rl::ground(startPos, player->GetPosition()) : -1.0f;
+    SKSE::log::info("roll: dodge ended ({}) after {:.2f} s, {} motion samples scaled by {}, ground covered {:.0f} units",
+                    tag, Now() - at, scaled.load(), factor.load(), d);
   }
 }
 }  // namespace roll
@@ -423,7 +468,7 @@ class Plugin : public RE::BSTEventSink<RE::BSAnimationGraphEvent>,
       const bool was = buffer_->dodging();
       fire = buffer_->on_graph_event(tag, Now(), EngineContext());
       if (!was && buffer_->dodging()) SKSE::log::info("dodge started ({})", tag);
-      if (was != buffer_->dodging()) roll::OnDodge(buffer_->dodging());
+      if (was != buffer_->dodging()) roll::OnDodge(buffer_->dodging(), tag);
     }
     if (fire != db::Fire::None) Queue(fire, tag);
     return RE::BSEventNotifyControl::kContinue;
@@ -509,6 +554,7 @@ void OnMessage(SKSE::MessagingInterface::Message* m) {
       Plugin::Get().AttachInput();
       if (m->type == SKSE::MessagingInterface::kDataLoaded) {
         Plugin::Get().AttachMagic();
+        roll::Install();
         regen::Start(LoadSettings());
       }
       break;
@@ -538,7 +584,7 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
   SetupLog();
   SKSE::log::info("ArgoniaDodgeBuffer loading on runtime {}", skse->RuntimeVersion().string("."));
   Plugin::Get().Init();
-  roll::Install();
+  SKSE::AllocTrampoline(256);  // the branch pool is only given during load; the roll's stubs are written at kDataLoaded
   if (!SKSE::GetMessagingInterface()->RegisterListener(OnMessage)) {
     SKSE::log::critical("SKSE messaging listener not registered");
     return false;
