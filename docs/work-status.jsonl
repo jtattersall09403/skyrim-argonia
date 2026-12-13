@@ -467,3 +467,4 @@
 {"item": "ask:roll-distance-slider:deployed", "state": "done", "evidence": "the play machine updated with main at d84197198", "at": "2026-12-13T15:16:53Z"}
 {"item": "ask:i124-5:landed", "state": "done", "evidence": "9f40ba8ba: Roll distance: scale the roll's motion samples after AMR; default 75% (#124)", "at": "2026-12-13T17:28:33Z"}
 {"item": "ask:i124-4:landed", "state": "done", "evidence": "9f40ba8ba: Roll distance: scale the roll's motion samples after AMR; default 75% (#124)", "at": "2026-12-13T17:28:33Z"}
+{"item": "ask:tool:update-wipes-mcm-settings:landed", "state": "done", "evidence": "10cea6652: Lay spares the player's settings in Data; confirm reads cures under the pile card", "at": "2026-12-13T17:39:04Z"}
