@@ -42,6 +42,23 @@
       "valueOptions": {
         "sourceType": "ModSettingBool"
       }
+    },
+    {
+      "text": "Combat",
+      "type": "header"
+    },
+    {
+      "id": "fRollDistance:Main",
+      "text": "Roll distance",
+      "help": "How far your dodge roll carries you, as a percentage of its usual distance. The roll takes the same time either way.",
+      "type": "slider",
+      "valueOptions": {
+        "min": 10,
+        "max": 150,
+        "step": 5,
+        "formatString": "{0}%",
+        "sourceType": "ModSettingFloat"
+      }
     }
   ]
 }

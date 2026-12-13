@@ -16,7 +16,7 @@ def test_menu_defaults_and_script_agree():
     ini = configparser.ConfigParser()
     ini.optionxform = str
     ini.read(CFG / "settings.ini")
-    defaults = {f"{k}:{s}": v for s in ini.sections() for k, v in ini[s].items()}
+    defaults = {f"{k}:{s}": v for s in ini.sections() for k, v in ini[s].items() if k.startswith("b")}
     script = set(re.findall(r'GetModSettingBool\("([^"]+)"\)', (REPO / "papyrus" / "ARG_Settings.psc").read_text()))
     assert menu == set(defaults) == script == {"bQuestMarkers:Main", "bCompassBar:Main", "bFastTravel:Main", "bCitiesOnMap:Main"}
     # quest markers off (owner, 2026-12-12), fast travel on, cities shown; the compass bar off (Simple Compass Hud Widget's dial)
@@ -36,3 +36,17 @@ def test_cities_are_the_major_cities():
             for r in json.loads(f.read_text())["records"]]
     major = {r["id"] for r in rows if r.get("importance") == 5 and (r.get("population") or 0) >= 60}
     assert sorted(cities) == sorted(major) and len(cities) == 8
+
+
+def test_roll_distance_slider():
+    """The roll distance slider (owner, 2026-12-13): 10% to 150% in steps of 5, default 100, read by our SKSE plugin
+    under the key core/roll.h names."""
+    cfg = json.loads((CFG / "config.json").read_text())
+    s = next(o for o in cfg["content"] if o.get("id") == "fRollDistance:Main")
+    v = s["valueOptions"]
+    assert s["type"] == "slider" and (v["min"], v["max"], v["step"], v["sourceType"]) == (10, 150, 5, "ModSettingFloat")
+    ini = configparser.ConfigParser()
+    ini.optionxform = str
+    ini.read(CFG / "settings.ini")
+    assert ini["Main"]["fRollDistance"] == "100"
+    assert 'kKey = "fRollDistance"' in (REPO / "skse/ArgoniaDodgeBuffer/core/roll.h").read_text()

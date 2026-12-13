@@ -17,3 +17,8 @@ add_executable(test_regen ../tests/test_regen.cpp)
 target_link_libraries(test_regen PRIVATE dodgebuffer_core)
 target_compile_options(test_regen PRIVATE ${ARGONIA_WARNINGS})
 add_test(NAME dodgebuffer.regen COMMAND test_regen)
+
+add_executable(test_roll ../tests/test_roll.cpp)
+target_link_libraries(test_roll PRIVATE dodgebuffer_core)
+target_compile_options(test_roll PRIVATE ${ARGONIA_WARNINGS})
+add_test(NAME dodgebuffer.roll COMMAND test_roll)

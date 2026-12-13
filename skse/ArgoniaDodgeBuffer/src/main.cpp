@@ -18,6 +18,7 @@
 #include "backstab.h"
 #include "buffer.h"
 #include "regen.h"
+#include "roll.h"
 
 namespace db = argonia::dodgebuffer;
 namespace bs = argonia::backstab;
@@ -131,6 +132,86 @@ void Start(const db::Settings& s) {
   }).detach();
 }
 }  // namespace regen
+
+// The roll distance slider (owner, 2026-12-13; core/roll.h has the rule). The roll is moved by its clips' motion,
+// which reaches the player's character controller as a velocity (bhkCharacterController::SetLinearVelocityImpl,
+// vtable slot 0x07, wrapped on both controller kinds). While a dodge runs (TKDR_DodgeStart to its end event, at most
+// kMaxDodgeSeconds), the player's horizontal velocity is scaled by the slider's factor. The slider is the player's
+// MCM Helper setting, read again once a second when its file changes, so a change acts at once on any save.
+namespace roll {
+namespace rl = argonia::roll;
+std::atomic<double> dodgeAt{0.0};   // the running dodge's start (Now()), 0 when none
+std::atomic<double> factor{1.0};
+std::atomic<long> scaled{0};        // velocities scaled in the current dodge, logged at its end (the proof it acts)
+
+constexpr auto kUserIni = "Data/MCM/Settings/Argonia.ini";
+constexpr auto kDefaultIni = "Data/MCM/Config/Argonia/settings.ini";
+
+double ReadPercent() {
+  for (const char* path : {kUserIni, kDefaultIni}) {
+    std::ifstream f(path);
+    if (!f) continue;
+    std::stringstream ss;
+    ss << f.rdbuf();
+    const double p = rl::percent_from_ini(ss.str(), -1.0);
+    if (p >= 0.0) return p;
+  }
+  return 100.0;
+}
+
+template <std::size_t N>
+struct SetVelocity {
+  static void thunk(RE::bhkCharacterController* self, const RE::hkVector4& v) {
+    const double at = dodgeAt.load();
+    const double f = factor.load();
+    if (at > 0.0 && f != 1.0 && Now() - at < db::kMaxDodgeSeconds) {
+      auto* player = RE::PlayerCharacter::GetSingleton();
+      if (player && player->GetCharController() == self) {
+        float q[4];
+        _mm_storeu_ps(q, v.quad);
+        const auto s = rl::scale({q[0], q[1], q[2]}, f);
+        ++scaled;
+        return func(self, RE::hkVector4(s.x, s.y, s.z, q[3]));
+      }
+    }
+    func(self, v);
+  }
+  static inline REL::Relocation<decltype(thunk)> func;
+};
+
+void Install() {
+  REL::Relocation<std::uintptr_t> proxy{RE::VTABLE_bhkCharProxyController[0]};
+  SetVelocity<0>::func = proxy.write_vfunc(0x07, SetVelocity<0>::thunk);
+  REL::Relocation<std::uintptr_t> rigid{RE::VTABLE_bhkCharRigidBodyController[0]};
+  SetVelocity<1>::func = rigid.write_vfunc(0x07, SetVelocity<1>::thunk);
+  factor = rl::factor(ReadPercent());
+  SKSE::log::info("roll: distance {}%", factor.load() * 100.0);
+  std::thread([] {
+    std::filesystem::file_time_type seen{};
+    for (;;) {
+      std::this_thread::sleep_for(std::chrono::seconds(1));
+      std::error_code ec;
+      const auto t = std::filesystem::last_write_time(kUserIni, ec);
+      if (ec || t == seen) continue;
+      seen = t;
+      const double f = rl::factor(ReadPercent());
+      if (f != factor.load()) {
+        factor = f;
+        SKSE::log::info("roll: distance {}% (the menu)", f * 100.0);
+      }
+    }
+  }).detach();
+}
+
+void OnDodge(bool started) {
+  if (started) {
+    dodgeAt = Now();
+    scaled = 0;
+  } else if (dodgeAt.exchange(0.0) > 0.0) {
+    SKSE::log::info("roll: dodge ended, {} velocities scaled by {}", scaled.load(), factor.load());
+  }
+}
+}  // namespace roll
 
 class Plugin : public RE::BSTEventSink<RE::BSAnimationGraphEvent>,
                public RE::BSTEventSink<RE::InputEvent*>,
@@ -342,6 +423,7 @@ class Plugin : public RE::BSTEventSink<RE::BSAnimationGraphEvent>,
       const bool was = buffer_->dodging();
       fire = buffer_->on_graph_event(tag, Now(), EngineContext());
       if (!was && buffer_->dodging()) SKSE::log::info("dodge started ({})", tag);
+      if (was != buffer_->dodging()) roll::OnDodge(buffer_->dodging());
     }
     if (fire != db::Fire::None) Queue(fire, tag);
     return RE::BSEventNotifyControl::kContinue;
@@ -456,6 +538,7 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse) {
   SetupLog();
   SKSE::log::info("ArgoniaDodgeBuffer loading on runtime {}", skse->RuntimeVersion().string("."));
   Plugin::Get().Init();
+  roll::Install();
   if (!SKSE::GetMessagingInterface()->RegisterListener(OnMessage)) {
     SKSE::log::critical("SKSE messaging listener not registered");
     return false;
