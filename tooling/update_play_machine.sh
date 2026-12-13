@@ -3,6 +3,7 @@
 #
 #   tooling/update_play_machine.sh            update the play machine now
 #   tooling/update_play_machine.sh --dry-run  say what an update would do now; copy nothing, start nothing
+#   tooling/update_play_machine.sh --fast [--dry-run]  a fast update, only when the owner asks for one (below)
 #
 # The lead runs it once per turn of the loop, when nothing is being fixed and main is ready, and only when the owner has
 # asked for a walk session (tools/ingame/walklist.py `asked`; its wake "a full update is ready" fires only then; owner,
@@ -26,6 +27,15 @@
 #      started and checked to reach its main menu, each of our SKSE plugins read from the game's SKSE log as loaded.
 #   6. The far landscape (LOD) is never built or copied here: it is made once at the very end.
 # It ends with one summary: what went on, what was skipped and why, what failed.
+# --fast, only on the owner's ask for a fast update (owner, chat, 2026-12-13: "make it as fast as possible, can override
+# all usual ways we do updates and override checks"), for small changes he tries himself one after another:
+#   the stream guard stays; no wait for and no run of the shared test; main's newest commit's SKSE plugins and their inis
+#   (compiled only when the machine holds no build of exactly that source: skse_source.py key), and the settings page
+#   (mcm/); only the argonia-skse mod fetched, staged and pushed when the mod list moved in that row alone (else every
+#   changed mod, as a full update); the checked game files only when a ready version of that very commit exists, else
+#   the places and plugins stay as they are and it says so; no game start, no start proof, no new-game proof; his saves
+#   untouched. It prints each step's seconds and what it skipped, and writes the records a full update writes; the
+#   next full update runs every proof (the start proof's step is left unstamped).
 set -uo pipefail
 # the play machine waits on this: its heavy steps go ahead of every waiting lane step (tools/places/heavy_lock.py)
 export ARGONIA_HEAVY_PRIORITY=1
@@ -33,7 +43,8 @@ self=$(readlink -f "$0")   # this file, read for --help before the cd below move
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}; cd "$repo" || exit 1
 gpu=$repo/infra/gpu-box
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
-dry=0; [ "${1:-}" = --dry-run ] && dry=1
+dry=0; fast=0
+for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --fast) fast=1 ;; esac; done
 case "${1:-}" in -h|--help) sed -n '2,/^set -uo/p' "$self" | sed '$d'; exit 0 ;; esac
 log=$(mktemp); summary=(); owed=()
 say() { summary+=("$1"); }
@@ -63,6 +74,120 @@ if [ $dry = 0 ]; then
   touch "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update started" || true
 else
   say "The owner watching the play machine: $( [ "$(stream_state 2>/dev/null)" = streaming ] && echo yes || echo no)."
+fi
+
+# fast (--fast, on the owner's ask): the SKSE plugins, their inis, the settings page and argonia-skse alone; no proof
+if [ $fast = 1 ]; then
+  T=$SECONDS; times=()
+  tick() { times+=("$1: $(( SECONDS - T )) s"); T=$SECONDS; }
+  say "Fast update (on the owner's ask): no shared test, no start proof, no new-game proof, no game start; the next full update runs every proof."
+  [ -n "${FAST_TIP:-}" ] || git fetch -q origin 2>/dev/null
+  tip=${FAST_TIP:-$(git rev-parse origin/main 2>/dev/null)}
+  [ -n "$tip" ] || { say "Nothing changed: origin/main could not be read."; finish 1; }
+  # the game files: copied only when a ready version of this very commit exists and still holds its files
+  [ -f "$state/copyable.json" ] && mark=$state/copyable.json
+  ready=$(ready_field commit); build=$(ready_field build); seal=0
+  [ "$ready" = "$tip" ] && [ -n "$build" ] && [ -d "$state/seals/$build" ] && whole 2>/dev/null && seal=1
+  # the SKSE plugins: compiled only when the machine holds no build of exactly this source (skse_source.py key)
+  want=$(python3 "$gpu/skse_source.py" key "$tip")
+  stale=$(python3 "$gpu/skse_source.py" stale "$tip") && stale=""
+  have=${FAST_MACHINE_SKSE_KEY:-}
+  # the mods: argonia-skse alone when the mod list moved in that row alone since the last update
+  rows=$(python3 - "$state/play-machine-deps.json" "$tip" <<'PY'
+import json, subprocess, sys
+try:
+    old = {m["id"]: m for m in json.load(open(sys.argv[1]))["mods"]}
+except (OSError, ValueError):
+    print("all")
+    sys.exit()
+new = {m["id"]: m for m in json.loads(subprocess.run(["git", "show", f"{sys.argv[2]}:mods/dependencies.json"],
+                                                     capture_output=True, text=True, check=True).stdout)["mods"]}
+print("all" if {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)} - {"argonia-skse"} else "skse")
+PY
+)
+  tick "plan"
+  if [ $dry = 1 ]; then
+    say "Commit: main at ${tip:0:9}."
+    if [ -z "$stale" ]; then say "SKSE plugins: the recorded pack is of this source ($want): nothing compiled or packed."
+    elif [ -n "$have" ] && [ "$have" = "$want" ]; then say "SKSE plugins: the machine's build is of this source ($want): packed, compile skipped."
+    else say "SKSE plugins: ${stale#stale: }; compiled once on the machine unless its build is of source $want, then packed."; fi
+    if [ "$rows" = skse ]; then say "Mods: argonia-skse alone fetched, staged and pushed; the other rows are not checked."
+    else say "Mods: the mod list moved beyond argonia-skse since the last update: every changed mod fetched, staged and pushed."; fi
+    say "Settings page (mcm/) and the inis: copied (only files that differ); the stack laid again; the game not started."
+    if [ $seal = 1 ]; then say "Game files: the ready version of ${tip:0:9} copied (build $build), its start proof left for the next full update."
+    else say "Game files: no ready version of ${tip:0:9} (ready: ${ready:0:9}): the places and plugins stay as they are on the machine."; fi
+    say "Proofs: none (no start proof, no new-game proof); his saves untouched."
+    finish 0
+  fi
+  touch "$state/play-machine-updating"
+  rt=$(mktemp -d "$HOME/.argonia/wt/upd-fast.XXXXXX"); rmdir "$rt"
+  fail() { git worktree remove --force "$rt" 2>/dev/null; for t in "${times[@]}"; do say "  $t"; done; say "$1"; finish 1; }
+  git worktree add -q --detach "$rt" "$tip" && "$gpu/run.sh" up >/dev/null || fail "The play machine could not be started; nothing was copied."
+  tick "machine up"
+  sha=""
+  if [ -n "$stale" ]; then
+    have=$("$gpu/run.sh" ps 'Get-Content C:\argonia\skse\out\windows-dev\skse.source -EA SilentlyContinue' 2>/dev/null | tr -d '\r\n ')
+    if [ "$have" = "$want" ]; then say "SKSE plugins: the machine's build is of this source ($want): packed, not compiled."
+    else
+      (cd "$rt" && SKSE_ALLOW_LIVE=1 infra/gpu-box/skse_build.sh build >&2) \
+        || fail "Our SKSE plugins did not compile on the play machine (C:\\argonia\\logs\\skse-build.log); nothing was copied."
+      say "SKSE plugins: compiled once from main at ${tip:0:9}."
+    fi
+    tick "SKSE compile"
+    pk=$(cd "$rt" && infra/gpu-box/skse_build.sh pack); sha=$(sed -n 's/^packed .* \([0-9a-f]\{64\}\)$/\1/p' <<<"$pk")
+    [ -n "$sha" ] && (cd "$rt" && python3 infra/gpu-box/stack.py record-built argonia-skse "$sha") \
+      || fail "Our SKSE plugins were not packed ($pk); nothing was copied."
+    tick "SKSE pack"
+  else say "SKSE plugins: the recorded pack is of this source: nothing compiled."; fi
+  cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"
+  if [ "$rows" = skse ]; then
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --only argonia-skse && python3 infra/gpu-box/stack.py stage --ready \
+      && python3 infra/gpu-box/stack.py push --only argonia-skse) || fail "argonia-skse could not be copied (above)."
+    say "Mods: argonia-skse alone fetched, staged and pushed; the other rows not checked."
+  else
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch && python3 infra/gpu-box/stack.py stage --ready \
+      && python3 infra/gpu-box/stack.py push) || fail "The mods could not be copied (above)."
+    say "Mods: the mod list moved beyond argonia-skse: every changed mod copied."
+  fi
+  sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
+  tick "mods"
+  if [ $seal = 1 ]; then
+    PLACES_NO_PROOF=1 DEPLOY_STREAM_WAITED=1 bash "$gpu/places_deploy.sh" --seal="${build}" 2>&1 | tee "$log" \
+      || fail "Copying the game files stopped part way (above)."
+    say "Game files of main at ${tip:0:9}: copied (only files that differ); the start proof left for the next full update."
+    tick "game files"
+  else say "Game files: no ready version of ${tip:0:9}: the places and plugins stay as they are on the machine."; fi
+  # the settings page, then the stack laid with the new pack into Data; the game is not started
+  ( . "$gpu/deploy_keys.sh"; run="$gpu/run.sh"; . "$gpu/readback.sh"
+    sync_dir "$rt/mcm" C:/argonia/ours/derived-NewWorld/argonia-mcm argonia-mcm MCM &&
+    "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | % { $_.Kill(); $_.WaitForExit(60000) | Out-Null }' &&
+    stack_on_world NewWorld ) || fail "The settings page or the stack could not be laid (above)."
+  say "Settings page and inis: copied; the stack laid; the game not started."
+  tick "settings page and stack"
+  git worktree remove --force "$rt" 2>/dev/null
+  if [ -n "$sha" ]; then
+    (python3 infra/gpu-box/stack.py record-built argonia-skse "$sha" \
+      && tooling/lane_commit.sh -m "Our SKSE plugins built on the play machine from main at ${tip:0:9} and recorded (pack ${sha:0:12}, fast update)" -- mods/dependencies.json) \
+      && say "Our SKSE plugins: pack ${sha:0:12} recorded on main." \
+      || say "Our SKSE plugins: pack ${sha:0:12} copied, not recorded on main: python3 infra/gpu-box/stack.py record-built argonia-skse $sha, then tooling/lane_commit.sh -- mods/dependencies.json."
+  fi
+  python3 - "$state/play-machine.json" "$tip" "$seal" "$build" <<'PY'
+import json, sys, time
+p, tip, seal, build = sys.argv[1:]
+try:
+    d = json.load(open(p))
+except (OSError, ValueError):
+    d = {}
+if seal == "1":
+    d.update(commit=tip, build=build)
+d.update(skse_commit=tip, fast=True, at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+json.dump(d, open(p, "w"))
+PY
+  if [ $seal = 1 ]; then
+    while IFS= read -r l; do say "$l"; done < <(python3 tooling/work_status.py deployed "$tip" 2>&1 | grep -E "^(deployed|landed with no commit)")
+  else say "Cards: not marked deployed (the game files were not copied); the SKSE plugins and settings page of ${tip:0:9} are on the machine."; fi
+  say "Seconds by step:"; for t in "${times[@]}"; do say "  $t"; done
+  finish 0
 fi
 
 # 1b. the staged mods whole: a file the game reaches missing from them is said loudly in the summary, never a refusal

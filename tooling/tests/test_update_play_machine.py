@@ -40,3 +40,39 @@ def test_what_the_checks_owe_is_said_first_and_never_stops_it():
     f = s[s.index("finish() {"):s.index("exit \"$1\"; }")]
     assert f.index("OWED") < f.index('"${summary[@]}"')
     assert '.get("owed", [])' in s
+
+
+def _git(*a):
+    return subprocess.run(["git", "-C", str(SH.parents[1]), *a], capture_output=True, text=True).stdout
+
+
+def _fast_dry(tmp_path, machine_key):
+    """--fast --dry-run on a fixture state: the last update's mod list is this commit's, no ready version of it."""
+    import os
+    repo = SH.parents[1]
+    tip = _git("rev-parse", "HEAD").strip()
+    (tmp_path / "play-machine-deps.json").write_text(_git("show", f"{tip}:mods/dependencies.json"))
+    key = subprocess.run(["python3", str(repo / "infra/gpu-box/skse_source.py"), "key", tip], capture_output=True,
+                         text=True).stdout.strip()
+    env = {**os.environ, "ARGONIA_MAIN": str(repo), "ARGONIA_STATE": str(tmp_path), "FAST_TIP": tip,
+           "FAST_MACHINE_SKSE_KEY": key if machine_key else "0000"}
+    r = subprocess.run(["bash", str(SH), "--fast", "--dry-run"], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    return r.stdout
+
+
+def test_fast_dry_run_lists_the_fast_plan_and_no_proof(tmp_path):
+    """Owner, chat, 2026-12-13: a fast update on his ask: no shared test, no proof, argonia-skse alone."""
+    out = _fast_dry(tmp_path, machine_key=True)
+    assert "argonia-skse alone fetched, staged and pushed" in out
+    assert "Settings page (mcm/)" in out and "Proofs: none" in out
+    assert "the places and plugins stay as they are" in out
+    for full in ("Ready version", "World file", "would check", "main menu", "Far landscape"):
+        assert full not in out
+
+
+def test_fast_compiles_only_when_the_machine_build_is_of_another_source(tmp_path):
+    out = _fast_dry(tmp_path, machine_key=True)
+    assert "compile skipped" in out or "nothing compiled" in out
+    other = _fast_dry(tmp_path, machine_key=False)
+    assert "compiled once" in other or "nothing compiled" in other

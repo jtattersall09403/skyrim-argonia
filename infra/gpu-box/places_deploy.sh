@@ -523,6 +523,8 @@ bake() {
 lay_step bake "$lay_key" bake
 mark "face bake (only faces whose inputs changed) and faces laid again"
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
+# a fast update (update_play_machine.sh --fast, on the owner's ask) leaves it unstamped: the next full update runs it
+[ -n "${PLACES_NO_PROOF:-}" ] && echo "step start-proof: left for the next full update (fast update)" ||
 lay_step start-proof "$lay_key" python3 "$here/stack.py" menu --world NewWorld --coc ANWHelstrom
 # the deploy's record (tools/ingame/faults.py DEPLOYS): the walks' stills of this game prove its build from any worktree
 mark "start proof"
