@@ -460,4 +460,7 @@
 {"item": "ask:i124-1:landed", "state": "done", "evidence": "5854fa4c3: Regeneration (owner #124): stamina 50 a second at every maximum, no health regen, by ArgoniaDodgeBuffer; machine starts ", "at": "2026-12-13T14:38:59Z"}
 {"item": "ask:i124-2:landed", "state": "done", "evidence": "5854fa4c3: Regeneration (owner #124): stamina 50 a second at every maximum, no health regen, by ArgoniaDodgeBuffer; machine starts ", "at": "2026-12-13T14:38:59Z"}
 {"item": "ask:i124-3:landed", "state": "done", "evidence": "5854fa4c3: Regeneration (owner #124): stamina 50 a second at every maximum, no health regen, by ArgoniaDodgeBuffer; machine starts ", "at": "2026-12-13T14:38:59Z"}
+{"item": "ask:i124-1:deployed", "state": "done", "evidence": "the play machine updated with main at 2765e098c", "at": "2026-12-13T14:57:31Z"}
+{"item": "ask:i124-2:deployed", "state": "done", "evidence": "the play machine updated with main at 2765e098c", "at": "2026-12-13T14:57:31Z"}
+{"item": "ask:i124-3:deployed", "state": "done", "evidence": "the play machine updated with main at 2765e098c", "at": "2026-12-13T14:57:31Z"}
 {"item": "ask:roll-distance-slider:landed", "state": "done", "evidence": "6c17e5e73: Roll distance slider (owner, 2026-12-13): Argonia page, Combat, 10-150%, scales the player's horizontal velocity during ", "at": "2026-12-13T14:50:48Z"}
