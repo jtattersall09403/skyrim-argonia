@@ -50,6 +50,10 @@ struct Settings {
   double backstab_height = 100.0;
   double backstab_behind_deg = 60.0;
   double backstab_facing_deg = 45.0;
+  // The player's regeneration (owner, #124; core/regen.h): stamina at a fixed rate a second, health never by itself.
+  bool regen = true;
+  double stamina_per_second = 50.0;
+  bool health_regen = false;
 };
 
 // Reads `text` over `s`: an absent or unreadable key keeps the value already in `s`; a negative or non-numeric
@@ -86,6 +90,9 @@ inline std::vector<std::string> parse_ini(std::string_view text, Settings& s) {
     else if (key == "fbackstabheight") number(val, s.backstab_height);
     else if (key == "fbackstabbehinddegrees") number(val, s.backstab_behind_deg);
     else if (key == "fbackstabfacingdegrees") number(val, s.backstab_facing_deg);
+    else if (key == "bregen") s.regen = val != "0" && lower(val) != "false" && !val.empty();
+    else if (key == "fstaminapersecond") number(val, s.stamina_per_second);
+    else if (key == "bhealthregen") s.health_regen = val != "0" && lower(val) != "false" && !val.empty();
     else unknown.push_back(key);
   }
   return unknown;

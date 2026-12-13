@@ -17,9 +17,11 @@
 
 #include "backstab.h"
 #include "buffer.h"
+#include "regen.h"
 
 namespace db = argonia::dodgebuffer;
 namespace bs = argonia::backstab;
+namespace rg = argonia::regen;
 
 namespace {
 
@@ -84,6 +86,51 @@ constexpr RE::FormID kSkillSpell = 0x849;        // EldenSkillSA: on the player,
 constexpr RE::FormID kExecutingKeyword = 0x84B;  // EldenBackOverKillSA: the execution clips' OAR condition
 constexpr double kStaggerWait = 0.6;             // seconds for the stagger to land before the backstab counts as refused
 constexpr double kSwingWait = 1.5;               // seconds, at most, for the player's own swing to end
+
+// The player's regeneration (owner, #124; core/regen.h has the rule). A background clock asks the main thread four
+// times a second to set the player's base StaminaRate to points * 100 / maximum stamina (so a raised maximum keeps the
+// same points a second) and, unless bHealthRegen, the base HealRate to 0. Base values live in the save, so an old save
+// takes them at its first tick; StaminaRateMult and HealRate modifiers (potions, buffs) still act on top.
+namespace regen {
+std::atomic<bool> started{false};
+
+void Apply(double per_second, bool health_regen) {
+  auto* player = RE::PlayerCharacter::GetSingleton();
+  if (!player || !player->Is3DLoaded()) return;
+  auto* av = player->AsActorValueOwner();
+  if (!health_regen && rg::differs(av->GetBaseActorValue(RE::ActorValue::kHealRate), 0.0)) {
+    SKSE::log::info("regen: base HealRate {} -> 0", av->GetBaseActorValue(RE::ActorValue::kHealRate));
+    av->SetBaseActorValue(RE::ActorValue::kHealRate, 0.0f);
+  }
+  const double max = player->GetActorValueMax(RE::ActorValue::kStamina);
+  const double want = rg::stamina_rate_for(per_second, max);
+  const double have = av->GetBaseActorValue(RE::ActorValue::kStaminaRate);
+  if (max > 0.0 && rg::differs(have, want)) {
+    SKSE::log::info("regen: maximum stamina {}, base StaminaRate {} -> {}", max, have, want);
+    av->SetBaseActorValue(RE::ActorValue::kStaminaRate, static_cast<float>(want));
+  }
+}
+
+// Once, at kDataLoaded: the combat multiplier to 1 (a fight changes nothing), then the clock.
+void Start(const db::Settings& s) {
+  if (!s.regen || started.exchange(true)) return;
+  if (auto* gs = RE::GameSettingCollection::GetSingleton()) {
+    if (auto* g = gs->GetSetting("fCombatStaminaRegenRateMult")) {
+      SKSE::log::info("regen: fCombatStaminaRegenRateMult {} -> 1", g->GetFloat());
+      g->data.f = 1.0f;
+    }
+  }
+  const double per_second = s.stamina_per_second;
+  const bool health_regen = s.health_regen;
+  SKSE::log::info("regen: stamina {} a second, health regen {}", per_second, health_regen);
+  std::thread([per_second, health_regen] {
+    for (;;) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(250));
+      SKSE::GetTaskInterface()->AddTask([per_second, health_regen] { Apply(per_second, health_regen); });
+    }
+  }).detach();
+}
+}  // namespace regen
 
 class Plugin : public RE::BSTEventSink<RE::BSAnimationGraphEvent>,
                public RE::BSTEventSink<RE::InputEvent*>,
@@ -378,7 +425,10 @@ void OnMessage(SKSE::MessagingInterface::Message* m) {
     case SKSE::MessagingInterface::kInputLoaded:
     case SKSE::MessagingInterface::kDataLoaded:
       Plugin::Get().AttachInput();
-      if (m->type == SKSE::MessagingInterface::kDataLoaded) Plugin::Get().AttachMagic();
+      if (m->type == SKSE::MessagingInterface::kDataLoaded) {
+        Plugin::Get().AttachMagic();
+        regen::Start(LoadSettings());
+      }
       break;
     case SKSE::MessagingInterface::kPreLoadGame:
       Plugin::Get().ResetForLoad();

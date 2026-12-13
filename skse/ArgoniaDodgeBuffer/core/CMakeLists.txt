@@ -12,3 +12,8 @@ add_executable(test_backstab ../tests/test_backstab.cpp)
 target_link_libraries(test_backstab PRIVATE dodgebuffer_core)
 target_compile_options(test_backstab PRIVATE ${ARGONIA_WARNINGS})
 add_test(NAME dodgebuffer.backstab COMMAND test_backstab)
+
+add_executable(test_regen ../tests/test_regen.cpp)
+target_link_libraries(test_regen PRIVATE dodgebuffer_core)
+target_compile_options(test_regen PRIVATE ${ARGONIA_WARNINGS})
+add_test(NAME dodgebuffer.regen COMMAND test_regen)

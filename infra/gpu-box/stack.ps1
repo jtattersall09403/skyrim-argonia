@@ -29,7 +29,7 @@
 #   stack.ps1 play-modded -Shaders on|off [-Wait]   the same with Community Shaders' DLL laid or set aside (the
 #                                  owner's on/off comparison, #16); the next `on` lays it again (exact undo)
 param([Parameter(Mandatory)][string]$Cmd, [switch]$Wait, [switch]$Full, [ValidateSet('', 'on', 'off')][string]$Shaders = '',
-      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$Hand, [switch]$Proof, [string]$Bench = '', [string]$BenchWorld = '', [string]$BenchScenes = '')
+      [ValidateSet('', 'Argonia', 'NewWorld')][string]$World = '', [string]$Coc = '', [switch]$MachineSaves, [switch]$Hand, [switch]$Proof, [string]$Bench = '', [string]$BenchWorld = '', [string]$BenchScenes = '')
 $ErrorActionPreference = 'Stop'
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition'
 $Data = "$Game\Data"
@@ -131,6 +131,11 @@ function Set-GameWindow {
   }
   & $set "$docs\SkyrimPrefs.ini" 'Display' @{ 'iSize W' = $b.Width; 'iSize H' = $b.Height; 'bFull Screen' = 0; 'bBorderless' = 1 }
   & $set "$docs\Skyrim.ini" 'General' @{ 'bAlwaysActive' = 1 }
+  # Saves (owner, #124: "Don't overwrite my saves"): a start the machine makes for itself (stack.py menu: the start
+  # proof's console save, the update's new game and whatever the game autosaves meanwhile) saves into a folder of its
+  # own, ArgoniaMachineSaves, beside the owner's Saves; his own cards (no -MachineSaves) set the game back to Saves.
+  # The key is the game's own: SkyrimSE.exe holds the setting sLocalSavePath:General, default "Saves".
+  & $set "$docs\Skyrim.ini" 'General' @{ 'sLocalSavePath' = $(if ($MachineSaves) { 'ArgoniaMachineSaves\' } else { 'Saves\' }) }
   # The main menu plays the owner's Black Marsh Overture, the soundtrack's theme slot as laid (Data\Music\argonia\theme.wav),
   # in place of the engine's default \Data\Music\Special\MUS_MainTheme.xwm: the game's own setting sMainMenuMusic names the
   # file, so no game file is replaced (read from SkyrimSE.exe: sMainMenuMusic:General and that default)
@@ -429,7 +434,7 @@ public static class Wins {
     $sh = @{}; if ($Shaders) { $sh.Shaders = $Shaders }
     if ($Bench) { $sh.Bench = $Bench }
     if ($BenchWorld) { $sh.BenchWorld = $BenchWorld }
-    & $PSCommandPath $card -World $World -Hand:$Hand -Proof:$Proof @sh | Out-Null
+    & $PSCommandPath $card -World $World -MachineSaves -Hand:$Hand -Proof:$Proof @sh | Out-Null
     $ok = $false; $popup = @(); $seenAt = -1
     $procWait = 90   # s the card command gets to start a SkyrimSE process; the time it took is printed so the figure can be re-measured
     for ($i = 0; $i -lt 420; $i++) {
@@ -519,7 +524,7 @@ public static class Kb {
         # typed then reach the box and the Enter answers its default, Yes. So the box is answered No first (Tab moves
         # the choice to No, Enter takes it: the owner's setting is untouched), then the console opened by ~ and the save
         # typed; a second try types into the console left open, a third closes and opens it again (~~).
-        $saveDirs = @("$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Saves", "$Profile\saves")
+        $saveDirs = @("$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\ArgoniaMachineSaves")
         $ess = $null
         # With the hand plugin laid (a bench or a walk), its state says whether the coc took: at the main menu the
         # player has no cell, and an Enter there is Continue, which loads the last save; nothing is typed then
