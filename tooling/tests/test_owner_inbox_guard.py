@@ -20,3 +20,10 @@ def test_an_unguarded_cure_is_a_gap_until_the_lead_accepts_it(tmp_path, monkeypa
     led.write_text(json.dumps({"id": "c2", "kind": "cure", "state": "cure", "key": "k", "card": "item:118.40",
                                "cure": "abc", "guard": "tools/x.py y, test_y"}) + "\n")
     assert O.guard_gaps(118, [40]) == []
+
+
+def test_a_cure_under_the_pile_card_counts(tmp_path, monkeypatch):
+    monkeypatch.setenv("OWNER_ITEMS", str(tmp_path / "owner-items.jsonl"))
+    (tmp_path / "red-lessons.jsonl").write_text(json.dumps({"id": "c3", "kind": "cure", "state": "cure", "key": "k",
+        "card": "ask:i124-5", "cure": "abc", "guard": "tools/x.py y, test_y"}) + "\n")
+    assert O.guard_gaps(124, [5]) == [] and O.guard_gaps(124, [6])

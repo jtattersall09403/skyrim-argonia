@@ -232,3 +232,9 @@ def test_a_rewritten_step_whose_line_begins_with_a_flag_counts_as_removed(tmp_pa
           "-m 'Skill: .claude/skills/s/SKILL.md - read whole and rewritten so the recipe prevents this: y' "
           "-m 'Caused-by: .claude/skills/s/SKILL.md - \"A card unjudged stays.\"'")
     assert not any("only gains lines" in b for b in CM.check("origin/main", r))
+
+
+def test_an_ask_slug_with_a_colon_is_one_card():
+    import card_marks as CM
+    assert CM.CARD.findall("ask:tool:update-wipes-mcm-settings, ask:i124-5") == [
+        "ask:tool:update-wipes-mcm-settings", "ask:i124-5"]

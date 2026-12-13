@@ -289,9 +289,14 @@ def comment(number, body, op="comment"):
 
 
 def _cure_rows(card):
+    """The cure rows of an item: under its own card (item:N.K) or its pile card (ask:iN-K), which lanes cure by."""
     f = ledger_path().parent / "red-lessons.jsonl"   # beside the owner items: docs/
     rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
-    return f, rows, [r for r in rows if r.get("kind") == "cure" and r.get("card") == card]
+    cards = {card}
+    if card.startswith("item:") and "." in card:
+        n, k = card[5:].split(".", 1)
+        cards.add(f"ask:i{n}-{k}")
+    return f, rows, [r for r in rows if r.get("kind") == "cure" and r.get("card") in cards]
 
 
 def guard_gaps(issue, ks):

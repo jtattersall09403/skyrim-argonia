@@ -58,4 +58,4 @@ def test_the_stack_keeps_the_logs_plugins_write_in_data():
     # FreeClimb writes Data\SKSE\FreeClimb.log; laying the stack must not delete the log of the walk before
     ps = (Path(__file__).resolve().parents[2] / "infra/gpu-box/stack.ps1").read_text()
     lay = ps[ps.index("what goes and what is laid are listed first"):]
-    assert re.search(r"\$gone = .*\n.*\n.*skse\\\\\[\^\\\\\]\+\\\.log", lay[:900])
+    assert re.search(r"\$gone = .*\n(?:.*\n){1,2}.*skse\\\\\[\^\\\\\]\+\\\.log", lay[:1800])

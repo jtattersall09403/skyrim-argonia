@@ -238,9 +238,16 @@ switch ($Cmd) {
         $want[$f.Substring($d.FullName.Length).ToLower()] = $f } }
     $vanilla = @{}; Get-Content "$Root\infra\vanilla-data-files.txt" | % { $vanilla[$_.ToLower()] = 1 }
     # what goes and what is laid are listed first, so the splash can count them (a file that goes is never wanted)
+    # The player's own settings, written in Data by the game's menus (MCM Helper's MCM\Settings\<mod>.ini, a plugin's
+    # ini or json in SKSE\Plugins), are his: no lay deletes one that no mod lays (2026-12-13, card
+    # tool:update-wipes-mcm-settings: the lay deleted his fRollDistance from MCM\Settings\Argonia.ini)
+    $playerSettings = '^\\?(mcm\\settings\\|skse\\plugins\\.+\.(ini|json|toml)$)'
+    $playerKept = 0
     $gone = @(foreach ($f in @([IO.Directory]::EnumerateFiles("\\?\$Data", '*', 'AllDirectories'))) {
       $rel = $f.Substring($f.IndexOf('\Data\') + 5).ToLower()   # with its leading \, as $want's keys
+      if (-not $want.ContainsKey($rel) -and $rel -match $playerSettings) { $playerKept++; continue }
       if (-not ($want.ContainsKey($rel) -or $vanilla[$rel.Substring(1)] -or $rel.StartsWith('\shadercache\') -or $rel -match '^\\skse\\[^\\]+\.log$')) { $f } })  # a plugin's own log (FreeClimb.log) outlives a re-lay
+    "player's settings: $playerKept file(s) in MCM\Settings and SKSE\Plugins left alone"
     $lay =@(foreach ($rel in $want.Keys) {
       $f = $want[$rel]; $a = [IO.FileInfo]::new("\\?\$f"); $b = [IO.FileInfo]::new("\\?\$Data" + $f.Substring($f.Length - $rel.Length))
       if (-not ($b.Exists -and $b.Length -eq $a.Length -and $b.LastWriteTimeUtc -eq $a.LastWriteTimeUtc)) { $rel } })
@@ -646,7 +653,7 @@ public static class ParHash {
     foreach ($f in [IO.Directory]::EnumerateFiles("\\?\$Data", '*', 'AllDirectories')) {
       $rel = $f.Substring($f.IndexOf('\Data\') + 6).ToLower()
       if ($vanilla[$rel] -or $pandora[$rel] -or $rec[$rel] -or $keepSet[$rel] -or $ours[$rel] -or $rel.StartsWith('shadercache\') -or $rel.StartsWith('mcm\settings\') -or $rel -eq 'interface\controls\pc\controlmap.txt' -or
-          ($rel -match '^skse\\(plugins\\[^\\]+\.ini|[^\\]+\.log)$')) { continue }  # inis and logs the plugins write at first run
+          ($rel -match '^skse\\(plugins\\.+\.(ini|json|toml)|[^\\]+\.log)$')) { continue }  # inis and logs the plugins write at first run
       if ($derivedSet[$rel]) { continue }  # a derived folder's (on)
       "unrecorded: $rel"; $extra++
     }
