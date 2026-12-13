@@ -248,3 +248,7 @@
 {"kind": "status", "issue": 119, "at": "2026-12-08T05:20:03Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/119#issuecomment-7506902206"}
 {"kind": "status", "issue": 118, "at": "2026-12-08T05:20:21Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7506907902"}
 {"kind": "status", "issue": 118, "at": "2026-12-08T05:21:05Z", "url": "https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7506921481"}
+{"kind": "item", "issue": 124, "k": 1, "comment": 0, "date": "", "item": "Turn off auto regenerating health by default", "state": "open", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 124, "k": 2, "comment": 0, "date": "", "item": "Stamina regen 50 a second, a fixed rate whatever the maximum stamina, as Dark Souls 1's 45 a second", "state": "open", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 124, "k": 3, "comment": 0, "date": "", "item": "Onto the play machine asap, skipping all test suites; do not overwrite my saves, I continue from my last save", "state": "open", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 124, "at": "2026-12-13T14:27:01Z", "url": ""}
