@@ -56,8 +56,11 @@ and jail doors, Baan Malur's SOMR frames); else the piece whose real triangles s
 its width; else a building nearby on which a maker hangs this very door at this seat, with every built piece that
 stands round the door in that placement (a pillar pair, a wall either side) standing round ours at the same place, so
 a door is never set against one kit piece of an arrangement that is not the maker's. A door that carries its own
-surround and stands in no building piece of ours (King of the Murkmire's Xanmeer door at a stair's foot) is accepted
-where it stands, with a still. No record or mesh links a door to
+surround stands in a wall, as its maker's does, never free on the ground: King of the Murkmire's Xanmeer door has its
+leaf 16 units proud of his Xanmeer's base wall at its foot, his wall pillars either side; on a building of ours that
+is not his, the door and the pieces round it move as one group until the back of the leaf meets the building's wall
+face by its real triangles, at his inset, where the wall is a wall (a stair is not), and its way out moves with it.
+No record or mesh links a door to
 its building in Skyrim or the mods (no linked ref, enable parent or door node does), so the check reads these. A door
 none of them settles is listed and looked at by hand, never guessed.
 
@@ -166,7 +169,7 @@ door runs `tooling/check_my_place.sh <place>` under `job_guard` before it lands.
 | `not as its building's source placement sets it` | the door's base, place (over 4 in the building's units), turn (over 0.02) or scale ratio (over 0.02) differs from its building's own source pair | the source pair's exact numbers (`restoredoor`) |
 | `not as any of its maker's placements of this building sets it` | a door on a building whose source left it closed matches none of the maker's placements of that model | one placement's exact numbers, named in `why` |
 | `not its source door` | a carried door with no building of the maker's holds another leaf than its source row (the same model made shut counts as its own) | its source row's leaf and scale |
-| `a door of ours in no building of its maker's` | a door we added with no building round it | carry the building it was made for, or hang it as a maker hangs it |
+| `a door of ours in no building of its maker's` | a door we added with no building round it, and no wall face behind the middle of its leaf (`wall_behind`) | carry the building it was made for, or set it in a wall as its maker sets it (How to find a door's building); never accepted where it stands |
 | `closed` | a carried building whose source placement hangs a door in it has nothing at that door's seat | that door at its source seat; shut where its room is not carried (rule 5) |
 | `stands empty` | a frame its sources fill stands without a leaf | its maker's leaf (rule 2 or 5) |
 | arrivals (`wedged`, `over no floor`, `step-out point`, `lands on an island`) | the door's arrival | set it a step into open floor, a body clear of the frame |

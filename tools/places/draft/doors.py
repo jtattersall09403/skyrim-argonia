@@ -1583,6 +1583,39 @@ def at_makers_seat(d: dict, refs: list[dict], bases: dict, bundles: Path | None 
     return door_building(d, refs, bases) is not None or bool(d.get("src"))
 
 
+WALL_BEHIND = 60.0      # a wall face this near the back of a leaf with its own surround holds it
+WALL_REACH = 3000.0     # the buildings read for a wall behind a door (a temple's origin stands far from its face)
+
+
+def wall_behind(d: dict, refs: list[dict], bases: dict) -> dict | None:
+    """The built piece whose real triangles stand behind a door that carries its own surround (King of the Murkmire's
+    Xanmeer door): within WALL_BEHIND of the back of the door's mesh, behind the middle of its width in its lower and
+    upper halves, as his door stands in his Xanmeer's wall; None where the door stands free of every wall."""
+    from tools.places import xform
+    D = _pose_pts(d, bases.get(d.get("base")) or {})
+    if D is None or not len(D[0]):
+        return None
+    R = np.asarray(xform.rotation(d.get("rot") or [0, 0, 0]), float)
+    L = (D[0] - np.asarray(d["pos"], float)) @ R
+    x0, x1, back = float(L[:, 0].min()), float(L[:, 0].max()), float(L[:, 1].max())
+    z0, z1 = float(L[:, 2].min()), float(L[:, 2].max())
+    xm, zm = (x0 + x1) / 2, (z0 + z1) / 2
+    for r in sorted((r for r in refs if r is not d and r.get("pos") and r.get("kind") in BUILT and not r.get("removed")
+                     and float(np.linalg.norm(np.subtract(r["pos"], d["pos"]))) <= WALL_REACH),
+                    key=lambda r: float(np.linalg.norm(np.subtract(r["pos"], d["pos"])))):
+        g = _pose_pts(r, bases.get(r.get("base")) or {})
+        if g is None or not len(g[0]):
+            continue
+        W = (g[0] - np.asarray(d["pos"], float)) @ R
+        m = (W[:, 0] > x0) & (W[:, 0] < x1) & (W[:, 2] > z0) & (W[:, 2] < z1) & (np.abs(W[:, 1] - back) <= WALL_BEHIND)
+        if not m.any():
+            continue
+        W = W[m & (np.abs(W[:, 0] - xm) < (x1 - x0) / 5)]   # behind the leaf's middle, never its own side posts
+        if (W[:, 2] < zm).any() and (W[:, 2] >= zm).any():
+            return r
+    return None
+
+
 def seat_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> str | None:
     """Whether a door is its building's source door at its source seat: its own source placement where the building's
     source had a door, else one of its maker's placements of the building's model; a door carried with no frame or
@@ -1597,6 +1630,8 @@ def seat_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = No
         if HATCH_RE.search(f"{(bases.get(d.get('base')) or {}).get('edid') or ''} "
                            f"{(bases.get(d.get('base')) or {}).get('model') or ''}"):
             return None   # a hatch lies in a floor as its maker lays it, a whole door with no building round it
+        if wall_behind(d, refs, bases) is not None:
+            return None   # a door carrying its own surround, set in a building's wall face as its maker sets it
         return "a door of ours in no building of its maker's: carry the building it was made for, or hang it as a maker hangs it"
     if b is None:
         own = own_leaf(d, bundles) if d.get("src") else None
@@ -2806,7 +2841,10 @@ def reseat_ops(place_id: str, changed: set, places: Path | None = None, bundles:
             if leaf is None:
                 own = own_leaf(d, bundles) if d.get("src") else None
                 if own is None:
-                    if fr is not None or (d.get("door") or {}).get("to_space"):
+                    if d["id"] in changed:     # the hand seated this very door: its seat is the hand's, looked at
+                        done.append(f"{d['id']} in {sp}: seated by hand where the session set it (no maker's pair "
+                                    f"decides)")
+                    elif fr is not None or (d.get("door") or {}).get("to_space"):
                         refused.append(f"{d['id']} in {sp}: no maker's leaf for the frame it stands in; seat it by hand "
                                        f"(look {place_id} restoredoor/fitleaf, then look)")
                     continue

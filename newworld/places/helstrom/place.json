@@ -853,8 +853,8 @@
     "base": "King of the Murkmire.esp:056D53",
     "kind": "door",
     "pos": [
-     -87783.1,
-     89451.1
+     -87738.5,
+     90905.6
     ],
     "rot_z": 5.49779,
     "dz": 0.0,
@@ -935,60 +935,65 @@
       "King of the Murkmire.esp:4F4E28": "a prayer idle marker where the council's benches now stand; nobody of the hall prays there"
      }
     },
-    "why": "the Xanmeer's door: King of the Murkmire's stone load door (XanmeerLDoor01) centred at the foot of the temple's stair, turned with the temple, as King of the Murkmire sets it at the foot of Ixtaxh-Thtithil-Meht's pyramid; into the throne wing of the Teeth of Sithis Halls copied alone (the cell's part east of its cut, its own north door the way out), the old seat where the council holds its open sittings and the Root Talk meets",
-    "key": "35"
+    "why": "the Xanmeer's door: King of the Murkmire's stone load door (XanmeerLDoor01) set in the temple's base wall on the east side of its stair, turned with the temple, its leaf 16 units proud of the wall face at the foot with his wall pillars either side, as King of the Murkmire sets it in the base wall of Ixtaxh-Thtithil-Meht's Xanmeer (owner, #126 item 1); into the throne wing of the Teeth of Sithis Halls copied alone (the cell's part east of its cut, its own north door the way out), the old seat where the council holds its open sittings and the Root Talk meets",
+    "key": "35",
+    "scale": 1.0
    },
    {
     "base": "King of the Murkmire.esp:05BF2B",
     "kind": "building",
     "pos": [
-     -87901.2,
-     89734.6
+     -87856.6,
+     91189.1
     ],
     "rot_z": 2.3562,
     "dz": 96.0,
     "tier": "AGENT_INVENTED",
     "why": "the east pillar of the Xanmeer's door frame, set as King of the Murkmire frames the door of Ixtaxh-Thtithil-Meht (its two wall pillars either side of the slab), sunk a hundred units into the ground",
-    "key": "36"
+    "key": "36",
+    "scale": 1.0
    },
    {
     "base": "King of the Murkmire.esp:05BF2C",
     "kind": "building",
     "pos": [
-     -88066.6,
-     89569.2
+     -88022.0,
+     91023.7
     ],
     "rot_z": 2.3562,
     "dz": 96.0,
     "tier": "AGENT_INVENTED",
     "why": "the west pillar of the Xanmeer's door frame, set as King of the Murkmire frames the door of Ixtaxh-Thtithil-Meht (its two wall pillars either side of the slab), sunk a hundred units into the ground",
-    "key": "37"
+    "key": "37",
+    "scale": 1.0
    },
    {
     "base": "King of the Murkmire.esp:056D2E",
     "kind": "static",
     "pos": [
-     -87514.4,
-     89649.1
+     -87469.8,
+     91103.6
     ],
     "rot_z": 5.49779,
     "dz": -10.0,
     "tier": "AGENT_INVENTED",
     "why": "a stone fire-bowl on the east side of the Xanmeer's door (King of the Murkmire's XanmeerBrazier03, as at Ixtaxh-Thtithil-Meht's door): the old seat is kept and lit",
-    "key": "38"
+    "key": "38",
+    "scale": 1.0
    },
    {
     "base": "King of the Murkmire.esp:056D2E",
     "kind": "static",
     "pos": [
-     -87981.1,
-     89182.4
+     -87936.5,
+     90636.9
     ],
     "rot_z": 5.49779,
     "dz": -10.0,
     "tier": "AGENT_INVENTED",
     "why": "a stone fire-bowl on the west side of the Xanmeer's door (King of the Murkmire's XanmeerBrazier03, as at Ixtaxh-Thtithil-Meht's door): the old seat is kept and lit",
-    "key": "39"
+    "key": "39",
+    "scale": 1.0
    },
    {
     "base": "King of the Murkmire.esp:5E249F",
@@ -3631,21 +3636,6 @@
     "why": "the unpainted mask lies on the carving workbench's top, its origin over the bench's surface: the bench's collision box takes in everything laid on it, as Skyrim's own workbenches do"
    },
    {
-    "check": "doorfit",
-    "ids": [
-     "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
-    ],
-    "why": "King of the Murkmire's Xanmeer door carries its own stone surround and stands whole at the foot of the temple's stair, as King of the Murkmire sets it at Ixtaxh-Tht; it hangs in no building piece of ours, so the rule's building test has nothing to read; set back where it gave its prompt before 2026-12-09",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/81d11389eb0fb7ba.png"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
-    ],
-    "why": "the Xanmeer's stone door stands against the pyramid's face, where the check's box test of a building misses the pyramid's sloping steps; looked at from the south-east (at, 2026-12-02); set back there 2026-12-10 (F110)"
-   },
-   {
     "check": "footing",
     "ids": [
      "helstrom.SIGNHALLLBANNER"
@@ -4771,7 +4761,8 @@
   "agent-20261211T144340",
   "agent-20261211T144348",
   "agent-20261211T232034",
-  "agent-20261211T234115"
+  "agent-20261211T234115",
+  "agent-20261214T122559"
  ],
  "wholesale": {
   "offset": 180.0,

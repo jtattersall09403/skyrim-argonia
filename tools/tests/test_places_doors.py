@@ -645,6 +645,8 @@ def test_a_changed_surround_has_its_doors_seated_again(monkeypatch):
     monkeypatch.setattr(doors, "source_leaf", lambda f: None)
     monkeypatch.setattr(doors, "own_leaf", lambda dd, b=None: None)
     assert doors.reseat_ops("p", {"p.F"})[1]                  # no maker's pair decides: named, never silent
+    ops, refused, done = doors.reseat_ops("p", {"p.F", "p.D"})  # the hand moved the door itself with its surround
+    assert ops == [] and refused == [] and "seated by hand" in done[0]
 
 
 def test_a_call_over_one_checks_findings_never_judges_a_row_stale(tmp_path, monkeypatch):
@@ -997,3 +999,19 @@ def test_an_auto_load_door_no_walker_s_feet_reach_fails_unless_another_door_serv
     assert D.autoload_unreached(low, {"n": deck}, {**refs, "A": low}) is None
     ship = {"fk": "S", "space": "exterior", "door": {"to_ref": "R"}}   # the ship's own door into the same room
     assert D.autoload_unreached(auto, {"n": deck}, {**refs, "S": ship}) is None
+
+
+def test_a_door_with_its_own_surround_stands_in_a_wall_never_free(monkeypatch):
+    """King of the Murkmire's Xanmeer door carries its own surround: set in a building's wall face it has a building;
+    standing free on the ground with only its side posts round it, it is 'a door of ours in no building'."""
+    import numpy as np
+    leaf = np.array([[x, y, z] for x in range(-160, 161, 20) for y in (235, 302) for z in range(0, 291, 30)], float)
+    wall = np.array([[x, y, z] for x in range(-400, 401, 20) for y in (330,) for z in range(-50, 400, 25)], float)
+    post = np.array([[x, y, z] for x in (100, 130) for y in range(250, 320, 10) for z in range(0, 291, 30)], float)
+    pts = {"door": leaf, "wall": wall, "post": post}
+    monkeypatch.setattr(doors, "_pose_pts", lambda r, b: (pts[r["base"]] + np.asarray(r["pos"], float), None))
+    d = {"id": "p.D", "kind": "door", "base": "door", "pos": [0, 0, 0], "rot": [0, 0, 0], "door": {"to_space": "R"}}
+    p = {"id": "p.P", "kind": "building", "base": "post", "pos": [0, 0, 0], "rot": [0, 0, 0]}
+    w = {"id": "p.W", "kind": "building", "base": "wall", "pos": [0, 0, 0], "rot": [0, 0, 0]}
+    assert doors.wall_behind(d, [d, p, w], {})["id"] == "p.W"
+    assert doors.wall_behind(d, [d, p, dict(w, pos=[0, 400, 0])], {}) is None     # 4 m in front of the wall

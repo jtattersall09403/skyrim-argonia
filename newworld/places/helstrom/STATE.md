@@ -11,8 +11,8 @@
 - Seating: 22 sunk doors cut to the sill with a level yard; floating lean-tos and lamps seated; built check 23 of 23.
 ## Doors and porches (owner, 2026-12-08: the maker's doors, where the maker put them; porches)
 - Rows 43 to 83 of doors_owed.jsonl are this lane's (the helper has 1 to 42, the Lodge, the Market Cave, signs):
-  20 by restoredoor, 2 tower doors by restoredoor --frame, 6 room frames take MudHutLDoor02; PQWZ (ship) and TP78
-  (Xanmeer) stay; the 11 empty tower frames stay open as Black Marsh leaves 14 of its 16.
+  20 by restoredoor, 2 tower doors by restoredoor --frame, 6 room frames take MudHutLDoor02; PQWZ (ship) stays; TP78
+  (Xanmeer) in the temple's base wall (#126); the 11 empty tower frames stay open as Black Marsh leaves 14 of its 16.
 - The Mat-Keepers' room door stays on the floor (owed, F044): raised to the threshold, its frame cut the room's
   generated mesh and the beds' bench was an island; with the frame at 104 or 110 the bench joins.
 - Porches: the doorstep rule (walkclear: door to its step-out line is a walk) bares each porch floor of grass.
@@ -24,9 +24,6 @@
 ## Open, reported to the lead
 - Timed hearings never start (chance-based starts): the builder's agent owes an hour window.
 - Arrest uses the Orc "Code of Malacath" line (ask:guards-no-jarl).
-## 2026-12-11 walk cures (landed or landing)
-- F108: keepers' stops on a floor a buyer reaches (services check guards it). F034: cook fires at the maker's
-  scales (burner 1.1, flame 0.49); Causeway oven fire on its floor.
 ## 2026-12-11 Market Cave (card ask:market-cave-light-and-wares, F135, F096)
 - Wares and light of the Market Cave set (F135, F096): real goods on the stalls, one measured light per chandelier.
 - Cook pots the Skyrim way (fires.cook_fire): Mat-Keepers, Stew Pot, Causeway Watch; no fire aboard the ship.
@@ -42,9 +39,12 @@
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
-- F134 (Lodge deck door): no door fault found; every no-prompt still had the HUD gone (walk-trials-F134.md). T3:
-  load a save, HUD up, E at the door from -62120,46640 facing 265; the reads now say "prompt unreadable".
+- F134 / #126 item 2 (Lodge deck, HUD gone): see Decisions; walk aboard from the pier, E at the deck door.
 ## Decisions
+- #126 item 1: the Xanmeer's door (TP78) with King of the Murkmire's wall pillars and its dressing moved whole
+  (+44.6,+1454.5) into the temple's battered base wall east of the stair, leaf 16 proud at the foot as his; was 4.4 m
+  out from the stair's foot (an agent's seat, src none, accepted). Item 2 (ship HUD): MN05's XTEL-less AutoLoadDoor01
+  in ArgoniaQuests is the quests lane's; the ship's door pairs measured sound, unchanged.
 - Sunk houses: the bank in front was the fault, so the ground is cut (the arch and the dome are separate units).
 - The footing check reads the game's built land, which can stand a few units over the place files' ground: cut a
   yard 8 to 14 under the sill, not to it.
