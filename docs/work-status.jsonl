@@ -509,3 +509,4 @@
 {"item": "ask:traders-sell-by-the-rules:landed", "state": "done", "evidence": "bb7bcfd74: Sellers sell useful goods: 93 trader rows rewritten, seller lint in the lane check", "at": "2026-12-14T20:58:25Z"}
 {"item": "ask:traders-sell-by-the-rules:landed", "state": "done", "evidence": "e38c8d7ef", "at": "2026-12-14T20:58:46Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae6a1cc4d586e71f3 (successor)", "evidence": "deliver ae6a1cc4d586e71f3 (successor)", "at": "2026-12-14T21:11:29Z"}
+{"item": "ask:traders-sell-by-the-rules:landed", "state": "done", "evidence": "af9c7219f: outpost-m13-m65: the source's farm clothes (1BEC20) taken off Okeeh's stand in the hold; his list sells no clothes", "at": "2026-12-14T22:14:14Z"}
