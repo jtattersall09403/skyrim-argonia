@@ -128,6 +128,8 @@ def pose_stamp(model: str) -> int:
 def stale(meta: dict) -> bool:
     """A cached model the converter would now write differently though its key is the same: one with an emissive
     material written under another EMIT_VERSION (a glow drawn as a flat grey light over a tree's leaves)."""
+    if meta.get("placeholder") and str(meta.get("why") or "").startswith("JSONDecodeError"):
+        return True   # nifdump wrote a NaN into its header (a material's unset colour) before it wrote such floats as 0
     return any(x.get("emissive") for x in meta.get("materials") or []) and meta.get("emit") != _mesh.EMIT_VERSION
 
 

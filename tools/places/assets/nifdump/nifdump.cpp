@@ -5,6 +5,7 @@
 #include "NifFile.hpp"
 #include <cstdio>
 #include <fstream>
+#include <cmath>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -21,6 +22,9 @@ static std::string esc(const std::string& s) {
 	}
 	return o;
 }
+
+// a float as JSON can read it: a material's unset colour may hold NaN or inf bits (Beyond Skyrim's cyrbrumawallroof.nif)
+static float num(float f) { return std::isfinite(f) ? f : 0.0f; }
 
 static std::string dump(const std::string& in, const std::string& out) {
 	NifFile nif;
@@ -121,7 +125,7 @@ static std::string dump(const std::string& in, const std::string& out) {
 		js << "{\"name\":\"" << esc(s->name.get()) << "\",\"block\":\"" << s->GetBlockName() << "\",\"verts\":" << v.size()
 		   << ",\"tris\":" << t.size() << ",\"hidden\":" << (hidden ? "true" : "false")
 		   << ",\"skinned\":" << (s->IsSkinned() ? "true" : "false") << ",\"posed\":" << (posed ? "true" : "false") << ",\"moves\":" << (moves ? "true" : "false") << ",\"m\":[";
-		for (int i = 0; i < 12; i++) js << (i ? "," : "") << m[i];
+		for (int i = 0; i < 12; i++) js << (i ? "," : "") << num(m[i]);
 		js << "],\"pos\":" << opos << ",\"idx\":" << oidx << ",\"nrm\":" << onrm << ",\"uv\":" << ouv << ",\"col\":" << ocol
 		   << ",\"tex\":[\"" << esc(tex[0]) << "\",\"" << esc(tex[1]) << "\"]";
 		if (sh) {
@@ -135,10 +139,10 @@ static std::string dump(const std::string& in, const std::string& out) {
 			   << ",\"emissive\":" << (sh->IsEmissive() ? "true" : "false")
 			   << ",\"glow\":\"" << esc(glow) << "\""
 			   << ",\"env\":" << (sh->HasEnvironmentMapping() ? "true" : "false")
-			   << ",\"alpha_value\":" << sh->GetAlpha();
+			   << ",\"alpha_value\":" << num(sh->GetAlpha());
 			Color4 ec = sh->GetEmissiveColor();
-			js << ",\"emissive_color\":[" << ec.r << "," << ec.g << "," << ec.b << "],\"emissive_mult\":" << sh->GetEmissiveMultiple()
-			   << ",\"uv_offset\":[" << uo.u << "," << uo.v << "],\"uv_scale\":[" << us.u << "," << us.v << "]}";
+			js << ",\"emissive_color\":[" << num(ec.r) << "," << num(ec.g) << "," << num(ec.b) << "],\"emissive_mult\":" << num(sh->GetEmissiveMultiple())
+			   << ",\"uv_offset\":[" << num(uo.u) << "," << num(uo.v) << "],\"uv_scale\":[" << num(us.u) << "," << num(us.v) << "]}";
 		}
 		if (al) js << ",\"alpha\":{\"flags\":" << al->flags << ",\"threshold\":" << (int)al->threshold << "}";
 		js << "}";

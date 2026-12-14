@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import re
+from collections import Counter
 
 import numpy as np
 from tools.game_units import say
@@ -439,7 +440,24 @@ def hatch(img, ids: np.ndarray, table: list, id0: int, label_of=None):
     img = Image.alpha_composite(img, over)
     d = ImageDraw.Draw(img)
     for row, xs, ys in marks:
-        text = (label_of(row) if label_of else None) or (
-            f"model did not load: {row[2]}" if row[3] else f"helper: {row[2]}")
+        if row[3]:   # a stand-in is hatched, never labelled where it stands: its labels would cover the picture
+            continue
+        text = (label_of(row) if label_of else None) or f"helper: {row[2]}"
         draw.tag(d, (int(xs.mean()), int(ys.min()) - round(14 * draw.unit(img.width))), text[:60])
+    return stand_in_note(img, [row for row, _, _ in marks if row[3]])
+
+
+def stand_in_note(img, rows: list):
+    """The models drawn as stand-ins in a still: one line in the bottom-left corner (refs per model), never a label per
+    ref."""
+    if not rows:
+        return img
+    from PIL import ImageDraw
+    from tools.places.look import draw
+    n = Counter(str(r[2]).rsplit("/", 1)[-1] for r in rows)
+    text = "did not load (hatched): " + ", ".join(f"{m} x{c}" if c > 1 else m for m, c in n.most_common(3))
+    if len(n) > 3:
+        text += f", +{len(n) - 3} more"
+    d = ImageDraw.Draw(img)
+    draw.tag(d, (0, img.height), text[:110])
     return img

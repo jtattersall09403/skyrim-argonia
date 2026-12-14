@@ -154,7 +154,26 @@ def prepare(sid: str, ring_m: float | None = None, centre: tuple[float, float] |
     rows = rows_of(sid, src, ring)
     _write_if_changed(pdir / "spaces" / "exterior" / "refs.jsonl",
                       "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    rooms(sid, src, pdir)
     return pid
+
+
+def rooms(sid: str, src: Path, pdir: Path) -> list[str]:
+    """Each interior of the source as a room of the view place: a copy of its source cell with no rows of ours, so
+    `look --source <id> in <room> <verb>` shows it as place-look shows a drafted place's copied room."""
+    out = []
+    for d in sorted((src / "spaces").iterdir()) if (src / "spaces").is_dir() else []:
+        if d.name == "exterior" or not (d / "refs.jsonl").exists():
+            continue
+        try:
+            name = json.loads((d / "space.json").read_text()).get("name")
+        except (OSError, ValueError):
+            name = None
+        _write_if_changed(pdir / "spaces" / d.name / "space.json",
+                          json.dumps({"copy_of": f"{sid}/{d.name}", "name": name or d.name}, indent=1) + "\n")
+        _write_if_changed(pdir / "spaces" / d.name / "refs.jsonl", "")
+        out.append(d.name)
+    return out
 
 
 # ---------- units: what the source holds inside the ring ----------

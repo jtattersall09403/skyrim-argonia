@@ -85,3 +85,36 @@ def test_units_counts_inside_the_ring(fx):
 def test_the_hands_are_refused():
     with pytest.raises(SystemExit, match="read-only"):
         srcview.main(["fx_src", "move", "a", "1", "0", "0"])
+
+
+def test_prepare_gives_each_source_interior_as_a_room(fx, monkeypatch):
+    from tools.places import edits
+    from tools.places.look import room
+    base = fx["root"] / "view-rooms"
+    pid = srcview.prepare(fx["sid"], None, None, base=base, shared=fx["out"])
+    sp = json.loads((base / "places" / pid / "spaces" / "RoomCell" / "space.json").read_text())
+    assert sp == {"copy_of": f"{fx['sid']}/RoomCell", "name": "Fx Room"}
+    files = edits.load_place(base / "places" / pid)
+    assert room.space_id(files["spaces"], "fx room") == "RoomCell"
+    monkeypatch.setenv("PLACES_OUT", str(base / "data"))
+    from tools.places.look import scene
+    monkeypatch.setattr(scene, "data_out", lambda: base / "data")
+    monkeypatch.setattr(scene, "PLACES", base / "places")
+    sc = scene.Scene(pid, places=base / "places", space="RoomCell")
+    assert sc.pieces   # the source cell's own pieces, as a drafted place's copied room shows them
+
+
+def test_a_stand_in_is_one_corner_line_not_a_label_per_ref():
+    import numpy as np
+    from PIL import Image
+    from tools.places.look import capture
+    img = Image.new("RGB", (400, 300), (90, 90, 90))
+    ids = np.zeros((300, 400), int)
+    table = []
+    for k in range(17):   # 17 refs of one model that did not load, spread over the picture
+        ids[10 + k * 15: 20 + k * 15, 20 + k * 20: 40 + k * 20] = 16 + k
+        table.append([f"r{k}", "building", "a/b/cyrbrumawallroof.nif", 1, 0])
+    out = np.asarray(capture.hatch(img, ids, table, 16).convert("RGB"))
+    white = np.all(out > 240, axis=2)   # the label's white ground
+    ys, _ = np.nonzero(white)
+    assert len(ys) and ys.min() > 300 - 40   # only the one line at the bottom
