@@ -612,8 +612,12 @@ def main(argv=None) -> int:
         # a tool's code changed with no output version bumped: the shared test keys a step by its version alone, so
         # say it (a warning: the deploy check remakes everything whatever the versions; tools/output_versions.json)
         sys.path.insert(0, str(REPO))
-        from tools import output_versions
-        for w in output_versions.unbumped(paths, _git("log", "--format=%B", f"{a.base}..HEAD")):
+        try:   # a tree without the versions (a test's small repo) has nothing to warn of
+            from tools import output_versions
+            warns = output_versions.unbumped(paths, _git("log", "--format=%B", f"{a.base}..HEAD"))
+        except (ImportError, OSError, ValueError):
+            warns = []
+        for w in warns:
             print(f"WARNING output version: {w} changed and its version in tools/output_versions.json is not bumped: "
                   "bump it with the reason, or put `Output: none - <why>` in the commit")
     tests = tests_for(paths)
