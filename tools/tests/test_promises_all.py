@@ -17,3 +17,17 @@ def test_the_landing_check_runs_it_for_every_landing_not_only_quest_changes():
     s = (Path(__file__).resolve().parents[2] / "tooling/land_gate.py").read_text()
     i = s.index('"tools.places.promises_all"')
     assert "quest_text_changed" not in s[s.rindex("\n    if", 0, i):i]
+
+
+def test_an_undrafted_place_is_held_for_stale_rows_not_for_open_ones(tmp_path, monkeypatch):
+    for pid, drafted in (("planned", False), ("drafted", True)):
+        d = tmp_path / pid; d.mkdir()
+        (d / "promises.jsonl").write_text("{}\n")
+        if drafted:
+            (d / "place.json").write_text("{}")
+    faults = ['promise p01 (the Xanmeer (at 0.78)): open: design.md', 'promise p02: says place note look: "x", which is '
+              'no longer said (the words changed or went: judge them again)']
+    monkeypatch.setattr(promises_all.promises, "faults", lambda pid, pdir: list(faults))
+    got = promises_all.all_faults(tmp_path)
+    assert got["drafted"] == faults
+    assert got["planned"] == faults[1:]

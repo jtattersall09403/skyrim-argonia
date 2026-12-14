@@ -1,4 +1,4 @@
-"""Every drafted place's promise faults at once (about 3 s): `python -m tools.places.promises_all [--new-against F]`.
+"""Every place's promise faults at once (open rows only once the place is drafted) (about 3 s): `python -m tools.places.promises_all [--new-against F]`.
 
 Prints {place: [fault, ...]} as JSON. With --new-against, a file of the same shape (main's faults, written by
 tooling/ready_build.sh), prints only faults not in it and exits 1 if there are any: a landing is held for the faults
@@ -8,17 +8,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 from tools.places import promises
 from tools.places.promises import PLACES
 
+OPEN = re.compile(r"^promise \S+ \(.*\): open: ")
+
 
 def all_faults(places: Path = PLACES) -> dict[str, list[str]]:
+    """Each place's promise faults. A place not yet drafted (no place.json) has its list from plan time, every row
+    open until built, so only its other faults count (a row whose words went, a sentence no row says)."""
     out = {}
     for pj in sorted(places.glob("*/promises.jsonl")):
-        if (f := promises.faults(pj.parent.name, pj.parent)):
+        f = promises.faults(pj.parent.name, pj.parent)
+        if not (pj.parent / "place.json").exists():
+            f = [x for x in f if not OPEN.search(x)]
+        if f:
             out[pj.parent.name] = f
     return out
 
