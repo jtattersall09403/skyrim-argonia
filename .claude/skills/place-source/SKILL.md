@@ -122,11 +122,12 @@ section 1. Donor buildings are looked at the same way. For each:
 3. **Seen outside.** `look --source <source_id> overview --ring <radius_m>`, `at`, `section` and `survey`, and stills
    along its streets at eye height. Read each still cold, as a stranger would, before judging it against the list
    ([place-look](../place-look/SKILL.md)).
-4. **Seen inside.** `look --source` draws the exterior only. A source's rooms are seen in the studio's Source place
-   pane, which loads the whole bundle (`src.<source_id>`): add the candidate's id to the `similar` list of the place's
-   `place.json`, open the place in the studio, choose the candidate in the Source picker, select a door on the
-   Source side and press Go inside. For every serious base and donor building, write of each room: furnished or
-   bare, lit or dark, whose culture, and whether it matches the outside.
+4. **Seen inside.** `look --source <source_id> in <room> overview` (the room by its cell id or the name its door
+   shows; `units` lists them): from above with the ceiling cut and from its door at eye height, the source cell as it
+   stands, as place-look shows a copied room; every view verb works there. In the studio the same rooms open from
+   a door on the Source side (Go inside), once the candidate is in the `similar` list of the place's `place.json`.
+   For every serious base and donor building, write of each room: furnished or bare, lit or dark, whose culture, and
+   whether it matches the outside.
 5. Nothing is recommended unseen. What could not be seen is listed with what would see it. A tool gap is written
    only after the tool's help and code were searched for it.
 
