@@ -492,3 +492,4 @@
 {"item": "ask:shared-test-time:landed", "state": "done", "evidence": "be863591f: shared test: ledger-only commits (any docs/*.jsonl) carry the ready mark; green-check test; process history row", "at": "2026-12-14T15:52:35Z"}
 {"item": "ask:shared-test-time", "state": "start", "by": "deliver a86c35df3bf3108de (successor)", "evidence": "deliver a86c35df3bf3108de (successor)", "at": "2026-12-14T16:48:47Z"}
 {"item": "ask:dawnstar-gideon-riften-archon", "state": "start", "by": "research afe49c7575e9d13a0", "evidence": "research afe49c7575e9d13a0", "at": "2026-12-14T17:37:17Z"}
+{"item": "ask:place-source-skill", "state": "start", "by": "deliver a41023249cff840ec", "evidence": "deliver a41023249cff840ec", "at": "2026-12-14T18:00:43Z"}
