@@ -107,3 +107,40 @@ travel stops, the places reached on foot, the places in sight of the way, the qu
 ## Goods by more ways than sale (added by the lead, 2026-12-09)
 
 - The faction lines built in this phase give their rank rewards a ladder from T1 to T5 across the ranks, from a chest or a quartermaster, tied to rank and never to level; each city and capital whose story gives one has a named person carrying a T4 or T5 thing (a ledger row); each capital has a low-danger hoard in sight and a deep one further off. These come with the quests and faction lines that give them (place-stock, Traders' lists, names the ways), never as new people or quests on their own.
+
+## The slice, chosen (owner, chat, 2026-12-14, his choice for #125)
+
+"Next set of slice places - this is my choice for issue 125:
+One of the small Ayleid ruins mentioned on the issue, let's deliver it well and get the skills for ayleid ruins working well before we then apply to others of that place type.
+Calvian way station - same - use as test case for developing imperial ruins skills as part of the skills network.
+Gideon
+Giovesse
+Gideon South Watch
+Urvyn farm - include but first plan consciously about how to make it actually useful/of interest to an early game player at that point in the main quest so it's not just a random pointless place. [...] Don't implement side quests yet though, can just leave hooks for them. [...]
+For Helstrom to Thorn for quest 7:
+- Add Helstrom to Tsonac rootworm route. So the route can be Helstrom to Tsonac to Thorn, and so we don't need to build Truowa and Uluo and Archon in this slice, and can do Tsonac and Thorn instead. [...]
+- Tsonac needs careful analysis and measurement for what its source should be (vs creating from scratch)
+- Fort Thornmoth source needs to be a small imperial fort from somewhere
+- Lair of the Kraken source for Marshgate Watch. Either replace with something that makes more sense or just have the agent hand design it out of a few sensible pieces and dress appropriately, it sounds very small anyway
+- Ysan source - is it from the BM&V mod? Most source places from there aren't very good. Should be a small stone and timber place. [...]
+- Pale harvest - yes sounds good
+[...] Let's make that selection be our next slice of places. Don't build them yet."
+
+The slice is these twelve places, in the order of the list above ("Order of the places"):
+
+1. One small Ayleid ruin, chosen by the source analysis (it is the first Ayleid ruin: delivered well, and the Ayleid ruin skills are made good on it before they are applied to other Ayleid ruins).
+2. Calvian Waystation (imperial-ruin-m7-m61), the first Imperial ruin: its skills are made good on it before they are applied to other Imperial ruins.
+3. Gideon (gideon).
+4. Giovesse (giovesse), with its two sources (the hamlet and the ruined Imperial castle).
+5. Gideon South Watch (imperial-ruin-m25-m85), which keeps its pinned source.
+6. Urvyn Farm (farm-m6-m64). Before it is drafted, it is planned on purpose to be of use and interest to an early-game player at its point in the main quest. Its side quests are not built: it carries hooks for them.
+7. Tsonac, on the Helstrom to Tsonac to Thorn rootworm route. Its source is settled by careful analysis and measurement, against making it from scratch.
+8. Thorn (thorn).
+9. Fort Thornmoth (fort-thornmoth), whose source is a small Imperial fort from somewhere.
+10. Marshgate Watch (outpost-29-m66). The Lair of the Kraken source is replaced by something that makes more sense, or the place is hand-designed from a few sensible pieces and dressed to fit; it is very small.
+11. Ysan (ysan), a small stone and timber place. Its source is checked first: if it comes from Black Marsh & Valenwood, whose places are mostly poor, a better small stone and timber source is looked for.
+12. Wreck of the Pale Harvest (shipwreck-33-m67).
+
+Truowa, Uluo and Archon leave this slice: the route runs Helstrom to Tsonac to Thorn, so they are not needed for quest 7 here. The other places of the list above stay where they are for later slices.
+
+Nothing in this slice is built until he says. The source pins, the Helstrom to Tsonac rootworm route and the traders are set by their own lanes, not by this section.

@@ -93,7 +93,7 @@ Each phase is one file in [phases/](phases/README.md) and ends when the owner sa
 | [nw-art](phases/nw-art.md) | new art, delivered through the phases above as each meets it (#94) |
 
 The next slice of places is drafted in the order the main quest reaches them (owner, chat, 2026-12-06): "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through." The
-list is in [nw-08](phases/nw-08-build-slice-2-places.md), "Order of the places"
+list is in [nw-08](phases/nw-08-build-slice-2-places.md), "Order of the places". The second slice is chosen (owner, chat, 2026-12-14, #125): one small Ayleid ruin, Calvian Waystation, Gideon, Giovesse, Gideon South Watch, Urvyn Farm, Tsonac, Thorn, Fort Thornmoth, Marshgate Watch, Ysan and the Wreck of the Pale Harvest; Truowa, Uluo and Archon leave it; it is built only when he says ([nw-08](phases/nw-08-build-slice-2-places.md), "The slice, chosen")
 
 Who lives in each place, by race, is designed when the place is researched and delivered when it is drafted (owner,
 chat, 2026-12-07): its record's `demographics`, reasoned from its region's shares and its own facts, and its people

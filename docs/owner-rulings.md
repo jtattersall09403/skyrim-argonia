@@ -2047,3 +2047,33 @@ Thorn's source is Baan Malur's city with Cormaris for its Imperial quarter, both
 "Gideon South Watch - keep the Observatory source"
 
 Gideon South Watch keeps its pinned source (our records call it the Old Laboratory, King of the Murkmire); it is not re-sourced.
+
+## 2026-12-14: the second slice of places, and how its places are delivered (chat, #125)
+
+"Next set of slice places - this is my choice for issue 125 ... Let's make that selection be our next slice of places. Don't build them yet."
+
+The second slice (nw-08) is twelve places: one small Ayleid ruin (chosen by the source analysis), Calvian Waystation, Gideon, Giovesse, Gideon South Watch, Urvyn Farm, Tsonac, Thorn, Fort Thornmoth, Marshgate Watch, Ysan, Wreck of the Pale Harvest. The rootworm route runs Helstrom to Tsonac to Thorn, so Truowa, Uluo and Archon leave the slice. Nothing is built until he says.
+
+"One of the small Ayleid ruins ... let's deliver it well and get the skills for ayleid ruins working well before we then apply to others of that place type. / Calvian way station - same - use as test case for developing imperial ruins skills as part of the skills network."
+
+The first place of a place type (the Ayleid ruin, the Imperial ruin) is delivered well and its skills are made good on it, as part of the skills network, before the type is applied to other places of that type.
+
+"Fort Thornmoth source needs to be a small imperial fort from somewhere"
+
+Fort Thornmoth's source is a small Imperial fort, from any mod or the vanilla game that has one.
+
+"Lair of the Kraken source for Marshgate Watch. Either replace with something that makes more sense or just have the agent hand design it out of a few sensible pieces and dress appropriately, it sounds very small anyway"
+
+Marshgate Watch does not keep the Lair of the Kraken source: it takes a source that makes more sense, or the place's agent hand-designs it from a few sensible pieces and dresses it to fit. It is very small. This is his stated exception to carrying a source whole (A-carry-source-whole), for this very small place.
+
+"Ysan source - is it from the BM&V mod? Most source places from there aren't very good. Should be a small stone and timber place."
+
+Ysan is a small stone and timber place. Its source is checked: if it comes from Black Marsh & Valenwood, a better small stone and timber source is looked for.
+
+"Urvyn farm - include but first plan consciously about how to make it actually useful/of interest to an early game player at that point in the main quest so it's not just a random pointless place ... Don't implement side quests yet though, can just leave hooks for them."
+
+Every place is planned on purpose to be of use and interest to the player at its point in the main quest, never a pointless place (first case: Urvyn Farm). Side quests are not implemented until he asks; the place leaves hooks for them.
+
+"Ysan source - is it from the BM&V mod? Most source places from there aren't very good."
+
+Black Marsh & Valenwood's places are mostly poor as sources: where a place's pinned source is from it, a better source from another mod is looked for first (joins the 2026-12-08 ruling that Black Marsh & Valenwood is the last source).
