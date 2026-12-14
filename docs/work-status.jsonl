@@ -472,3 +472,4 @@
 {"item": "ask:i126-2", "state": "start", "by": "place-drafter ad6878d14ec4ec802", "evidence": "place-drafter ad6878d14ec4ec802", "at": "2026-12-14T12:05:56Z"}
 {"item": "ask:i126-3", "state": "start", "by": "deliver ad19c88fd80f2808c", "evidence": "deliver ad19c88fd80f2808c", "at": "2026-12-14T12:06:03Z"}
 {"item": "ask:i126-4", "state": "start", "by": "deliver a0a92ff68a009b5ba", "evidence": "deliver a0a92ff68a009b5ba", "at": "2026-12-14T12:06:10Z"}
+{"item": "ask:i126-4:landed", "state": "done", "evidence": "de1c990b4: Fast update carries named places with only the chosen checks (#126 item 4)", "at": "2026-12-14T12:11:20Z"}
