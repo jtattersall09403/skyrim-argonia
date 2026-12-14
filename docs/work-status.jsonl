@@ -502,3 +502,4 @@
 {"item": "ask:place-source-skill:landed", "state": "done", "evidence": "landed on main", "at": "2026-12-14T18:14:09Z"}
 {"item": "ask:slice-2-places-chosen:landed", "state": "done", "evidence": "landed on main", "at": "2026-12-14T18:14:18Z"}
 {"item": "ask:shared-test-time:landed", "state": "done", "evidence": "landed on main", "at": "2026-12-14T18:14:28Z"}
+{"item": "ask:helstrom-tsonac-rootworm:landed", "state": "done", "evidence": "bf87c38d0", "at": "2026-12-14T19:08:31Z"}
