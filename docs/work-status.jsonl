@@ -494,3 +494,4 @@
 {"item": "ask:dawnstar-gideon-riften-archon", "state": "start", "by": "research afe49c7575e9d13a0", "evidence": "research afe49c7575e9d13a0", "at": "2026-12-14T17:37:17Z"}
 {"item": "ask:place-source-skill", "state": "start", "by": "deliver a41023249cff840ec", "evidence": "deliver a41023249cff840ec", "at": "2026-12-14T18:00:43Z"}
 {"item": "ask:slice-2-places-chosen", "state": "start", "by": "deliver-simple a35f19fd3e18a9648", "evidence": "deliver-simple a35f19fd3e18a9648", "at": "2026-12-14T18:00:53Z"}
+{"item": "ask:slice-2-source-analysis", "state": "start", "by": "research a50c4ef47e02185c2 (ruins, forts), a5581aa627c652cf5 (towns), a3986eb2e240b022d (Gideon)", "evidence": "research a50c4ef47e02185c2 (ruins, forts), a5581aa627c652cf5 (towns), a3986eb2e240b022d (Gideon)", "at": "2026-12-14T18:01:03Z"}
