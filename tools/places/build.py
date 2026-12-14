@@ -233,6 +233,12 @@ def code_key() -> str:
     return output_versions.version("places-plan")
 
 
+# the build code's source hashes of the plans standing when versions began (2026-12-14): a plan keyed by one of them
+# stands by its files (a shard's keyparts.json may name another code than its key was made with, when its plan was
+# taken from another tree's out)
+LEGACY_CODE_KEYS = ("a2b27b09833bb551", "2d63a383301b844c", "7ce774130d3df670")
+
+
 def versioned(code: str | None) -> bool:
     """A code part of the version scheme; any other is a source hash of plans made before it (they stand by their
     files, world, stock and travel: key_stands)."""
@@ -374,7 +380,7 @@ def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", s
     # a plan made under a source hash (before versions) stands by its files; under a version, only under this one
     # (code_free, the fast update: any)
     made = made if made and (code_free or not versioned(made)) else None
-    for code in (None, *([made] if made else [])):
+    for code in dict.fromkeys((None, *LEGACY_CODE_KEYS, *([made] if made else []))):
         for legacy in (False, True):
             for o in ((None, once) if once and not legacy else (None,)):
                 if (code or legacy or o) and held == place_key(pdir, world_key, legacy, code, o) + suffix:
