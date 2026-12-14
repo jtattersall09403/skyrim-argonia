@@ -190,7 +190,7 @@ Causeway-Head Post stands where the northern road leaves Stormhold's mounds, nor
 
 A low stone toll-house with a lamp post and a wooden bar across a causeway. <!-- place_note:outpost-m1-m61/look --> A toll on goods leaving the city, a lamp-oil trade and a few stalls. <!-- place_note:outpost-m1-m61/economy --> A grave-stake for the post's dead and a Dunmer ancestor-stone from the colonial period. <!-- place_note:outpost-m1-m61/faith -->
 
-Built from: Its main source, Doomstone Tower (Skyrim), is a Nordic tower with no interior, so its Nordic pieces are replaced with a low Imperial-style stone hut. The record needs no interior, so the hut is an outside prop and the reeve and guards work in the open. Ree-An-Wo (King of the Murkmire) lends its glowing bog beacons for the lamp and its rustic tables and chests for the stall. Still to add: the bar across the causeway, the lamp post, the reeve's shed, the oil-and-rope stall, the grave-stake and the Dunmer ancestor stone. <!-- place_note:outpost-m1-m61/source -->
+Built from: Its main source, Doomstone Tower (Skyrim), is a Nordic tower with no interior, so its Nordic pieces are replaced with a low Imperial-style stone hut. The record needs no interior, so the hut is an outside prop and the reeve and guards work in the open. Ree-An-Wo (King of the Murkmire) lends its glowing bog beacons for the lamp and its rustic tables and chests for the stall. Still to add: the bar across the causeway, the lamp post, the reeve's shed, the reeve's stall, the grave-stake and the Dunmer ancestor stone. <!-- place_note:outpost-m1-m61/source -->
 
 It promises the player: General goods trader: the reeve's stall: travel food, torches, iron arrows and the healing herbs carters ask for. <!-- place_give:outpost-m1-m61/0 -->
 
