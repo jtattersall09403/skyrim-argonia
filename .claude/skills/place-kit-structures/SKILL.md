@@ -127,7 +127,8 @@ Take a still after each course from one fixed three-quarter camera (`look <place
 10 m up, the whole structure and its framing), near (8 to 12 m, the stone and its joins), and eye height on the
 path a person walks up, its stand 112 units above the ground at that spot (the ground probed there, not the
 structure's base). Move any camera whose line passes through a canopy, trunk or boulder. Crop the studio's commit
-stamp (the bottom 48 pixels) before a still goes to anyone.
+stamp (the bottom 48 pixels) before a still goes to anyone; the marsh's overcast noon renders near-black, so
+stretch its levels (auto-contrast at 0.5%, then gamma 0.7) for daylight, and say so beside it.
 
 Read each still cold (`place-look`, The cold look): a seam, two faces fighting, an open back, a black hole at a
 join, a piece floating or buried, scale against a person, growth hiding the face, dirt between a flight and the face
