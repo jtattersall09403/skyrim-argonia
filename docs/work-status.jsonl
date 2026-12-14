@@ -470,3 +470,4 @@
 {"item": "ask:tool:update-wipes-mcm-settings:landed", "state": "done", "evidence": "10cea6652: Lay spares the player's settings in Data; confirm reads cures under the pile card", "at": "2026-12-13T17:39:04Z"}
 {"item": "ask:i126-1", "state": "start", "by": "place-drafter ad6878d14ec4ec802", "evidence": "place-drafter ad6878d14ec4ec802", "at": "2026-12-14T12:05:49Z"}
 {"item": "ask:i126-2", "state": "start", "by": "place-drafter ad6878d14ec4ec802", "evidence": "place-drafter ad6878d14ec4ec802", "at": "2026-12-14T12:05:56Z"}
+{"item": "ask:i126-3", "state": "start", "by": "deliver ad19c88fd80f2808c", "evidence": "deliver ad19c88fd80f2808c", "at": "2026-12-14T12:06:03Z"}
