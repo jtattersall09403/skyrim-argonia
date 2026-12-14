@@ -128,8 +128,11 @@ section 1. Donor buildings are looked at the same way. For each:
    a door on the Source side (Go inside), once the candidate is in the `similar` list of the place's `place.json`.
    For every serious base and donor building, write of each room: furnished or bare, lit or dark, whose culture, and
    whether it matches the outside.
-5. Nothing is recommended unseen. What could not be seen is listed with what would see it. A tool gap is written
-   only after the tool's help and code were searched for it.
+5. Every serious base and every donor building is seen, outside and in, before the answer is written; the answer
+   has no place for what was not looked at. A candidate that will not load is made to load (its mod fetched and
+   given a source row, the piece that fails to convert fixed or reported to the lead as a tool fault the same
+   hour), and one that truly cannot be seen is left out of the options. A tool gap is written only after the
+   tool's help and code were searched for it.
 
 ## 5. Graded on look, site and buildings, apart
 
@@ -190,7 +193,7 @@ Option A - <base> plus <donors>. Look <grade>, site <grade>, buildings <grade>, 
 Option B - ...
 Option H - by hand round <centre>, with <whole buildings and their sources> and <kit>. Owes: <skills' work>.
 I recommend <letter>, because <why its look and site fit, a sentence he can test against the stills>.
-Not seen: <each thing, and what would see it>. Record changes the ground forces: <each, or none>.
+Record changes the ground forces: <each, or none>.
 Reply with the letter, or say what to change.
 ```
 
