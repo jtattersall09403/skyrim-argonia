@@ -245,9 +245,13 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   as their real records and models, shown in the studio's Quests layer for the owner to move and note
   (2026-11-19, #80).
 - A place is drafted by starting from its source place as a connected whole and then reshaping, pruning and
-  adding, never from scratch with the source's loose pieces: the modder's arrangement, the connections between
-  structures, patrols, daily routines, ownership and the rest of the wiring are carried over where the source has
-  them; structures move as whole chunks and are put where our ground matches theirs (2026-11-20, #80).
+  adding: the modder's arrangement, the connections between structures, patrols, daily routines, ownership and the
+  rest of the wiring are carried over where the source has them; structures move as whole chunks and are put where
+  our ground matches theirs (2026-11-20, #80). Where the skill place-source shows that most of any source would be
+  thrown away, the place is instead designed and placed by hand from components (owner, chat, 2026-12-14: "When I
+  say build from scratch, I mean the agent would use components from mods & vanilla - including lifting whole
+  buildings with their door pairs, furnished interiors, etc. It would be placing things, treating them in the way
+  their authors treated them, not literally creating new buildings"); never loose source pieces scattered.
 - A piece is seated by sinking it into the ground; nothing is "extended" to reach it (2026-11-20, #80).
 - Place-drafting agents get eyes and hands in the studio's own 3D scene, to look, probe, act step by step, judge
   and experiment as a human designer does; a set of steps becomes an automated pipeline only once it is proven by

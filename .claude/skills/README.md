@@ -31,6 +31,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 
 - `place-research`: Research places and regions of the new world (Project Tamriel's Black Marsh, newworld/) as they stand in 4E 201 and write their records for the database, each with who li.
 - `place-plan`: Start a place draft of the new world.
+- `place-source`: Find and judge a place's source, beside the option placed by hand from components.
 - `place-site`: Put a place's source onto our ground.
 - `place-design`: Design a settlement as a place in a game before its rooms are made or dressed.
 - `place-adapt`: Adapt a carried source place to what our record says the place is.

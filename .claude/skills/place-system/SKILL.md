@@ -18,6 +18,10 @@ its own walking mesh). The drafter then **adapts it by hand**, looking, until it
 ground, relabel, prune, move, add. The Hist's sap pool, lights, stations and plant clearance are laid by their
 stages, and each is looked at.
 
+Where `place-source` shows that most of any source would be thrown away, the place is instead **designed and placed
+by hand from carried components**: whole buildings lifted with their door pairs and furnished interiors from the
+mods we hold and vanilla, each piece treated as its author did, never a new building made; the same steps follow.
+
 The draft is the place files under `newworld/places/<place_id>/`; the drafter's calls go in `place.json`'s `draft`
 block, hand changes through `look commit`. The file contract is `docs/design/place-studio.md`; never write mod
 record or asset content into a place file.
@@ -62,7 +66,8 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | Step | What | Skill |
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's) | `place-research` |
-| 2 | Read the record as the brief; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); choose the source against it and grade it (good, fair, poor), sizing the adaptation to the grade; pin it; write `draft.plan` | `place-plan` |
+| 2 | Read the record as the brief; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
+| 2b | Find and judge the source against the test list (site and plan first), measured and looked at, graded on site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
@@ -92,7 +97,8 @@ Which skill for a common job:
 
 | Job | Open |
 |---|---|
-| A first draft | `place-plan`, then 3 to 11a in order |
+| A first draft | `place-plan`, `place-source`, then 3 to 11a in order |
+| A source questioned, or a place's source to choose | `place-source` |
 | What each building is for; a shut shell; a trade with no building | `place-design` |
 | A fault seen in the game: grass on a street, a fallen sign, a dark room, a door's text | `place-walk` (where it goes back) |
 | Moving, sinking or deleting a structure | `place-look` (the hands, `look commit`); what counts as a structure is in `place-site` |

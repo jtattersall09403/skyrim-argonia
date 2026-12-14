@@ -1,6 +1,6 @@
-# 0041 A place is its source carried whole and adapted by hand
+# 0041 A place is its source carried whole and adapted by hand, or placed by hand from components
 
-Date: 2026-11-21 (#80, #82). Status: accepted.
+Date: 2026-11-21 (#80, #82); 2026-12-14 (owner, chat). Status: accepted.
 
 ## Context
 
@@ -23,9 +23,11 @@ saw the comparison, took the places over in the studio and ruled the carried-who
 
 ## Decision
 
-1. The source is chosen by looking at candidates as places against the record: within the footprint over half its
-   pieces kept as built, the quests' rooms present or cheap from one other source; main-quest places get their
-   closest match. A source may serve several places; each is adapted to feel its own.
+1. The source is found and judged by the skill `place-source`: site and plan graded apart from buildings, each option
+   a base plus donors, no two major cities on one base. Where most of any source would be thrown away, the place is
+   designed and placed by hand from components of mods and vanilla: "lifting whole buildings with their door pairs,
+   furnished interiors, etc. It would be placing things, treating them in the way their authors treated them, not
+   literally creating new buildings" (owner, chat, 2026-12-14). Steps 2 to 6 hold for both.
 2. The drafter decides how much of the source's ground to bring (all of it, a structure's own platform or terrace,
    or none); our water line never moves.
 3. A tool lays the baseline: every source piece inside the footprint at one transform and height, the chosen
@@ -40,7 +42,7 @@ saw the comparison, took the places over in the studio and ruled the carried-who
 
 ## Consequences
 
-- The place skills are one recipe for this method (`place-system` and its sub-skills, `place-adapt` new).
+- The place skills are one recipe for this method (`place-system` and its sub-skills; `place-source` owns the choice).
 - The pipeline's fitting, seating, piece-dropping and street-laying stages stay only for the four drafts made with
   them (Helstrom and three outposts) and go when the last is redrafted (docs/design/place-studio.md, Stages kept
   only for drafts awaiting redraft).

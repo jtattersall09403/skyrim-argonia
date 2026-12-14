@@ -1,6 +1,6 @@
 ---
 name: place-plan
-description: Start a place draft of the new world - read the place record as the brief, make the promise list (everything the record, its people and its quests promise of the place, each quest state among them), choose the source place by looking at candidates as places, grading each (good, fair, poor) and sizing the adaptation to the grade, testing them against the list, pin it, and write draft.plan (look, gives, structures kept, relabelled or pruned). Use before a place's first draft, and again when its source or plan changes.
+description: Start a place draft of the new world - read the place record as the brief, make the promise list (everything the record, its people and its quests promise of the place, each quest state among them), pass the choice of source to place-source, then write draft.plan and the differs and new-art duties of the pinned source (look, gives, structures kept, relabelled or pruned). Use before a place's first draft, and again when its source or plan changes.
 ---
 
 # The record and the source
@@ -27,7 +27,7 @@ in the draft. Give `--radius` the reach of everything the place lays when it run
 Then write the place's character into its record, as three notes of the research record (`docs/design/town-character.md`):
 `idea`, the one idea in a sentence the player could say after five minutes there; `conflict`, the quarrel inside the
 place and who stands on each side; `arrival`, the moment that meets the player at a way in (two people, an hour and a
-spot). Write them from the record and the lore, read the candidate sources (section 3) with the idea in view, and
+spot). Write them from the record and the lore, read the candidate sources (`place-source`) with the idea in view, and
 once place-people has named the people, rewrite the conflict and the arrival to name them. Run
 `python3 -m tools.newworld.refresh` to load them. Nothing else about the place's life is written down twice: who
 rules is `held_by` and its `influences` (place-research), the secret is `hooks`, the source's character is
@@ -82,57 +82,20 @@ Before any source is looked at, list everything the place is promised to be: `ne
    person or quest text changes, `--gather --new` shows the new sentences and the check names the rows whose words
    went.
 
-## 3. Choose the source by looking
+## 3. The source, chosen by place-source
 
-The record's `source` note and the allocated source are a first idea. Candidates: the card's `source 0..3`, the
-committed match (`newworld/sources/source_match/place_source.jsonl`), the catalogue search
-(`python3 -m tools.places search query "<kind of place>"`), and sources of the same kind and culture.
+The source is found, judged, compared with the option of a place placed by hand from components, put to the owner
+where it is his call, and pinned by [place-source](../place-source/SKILL.md), against this section's record and promise
+list. What follows here is what the plan does once a source is pinned.
 
-1. Get each candidate's bundle (`python3 -m tools.places extract <source_id>`) and **look at it as a place**:
-   `python -m tools.places look --source <source_id> survey --ring <radius_m>` (the whole-place sheet), `section`
-   through its relief and `units --ring <radius_m>` for what it holds inside the ring. Name what stands inside the ring: its structures, its water, its ground, its rooms.
-2. **Grade it as a place, before anything else is weighed.** Look at its buildings, not its count of pieces: does a
-   room stand behind each door, and is each room the size and the material its outside promises; does each door fit
-   a person; are its materials one culture's; is there a street plan with fronts on streets; how many shells are shut
-   or stand alone, half in a bank or facing nothing. Grade it **good** (a light adaptation: swaps, a few prunes, the
-   rooms furnished for our people), **fair** (some buildings re-planned, rooms added to shut shells) or **poor**
-   (the settlement designed again before any building is touched: `place-design` in full). The grade and the
-   adaptation it implies go in the plan's `source` line, so the size of the work is known before it starts. Black
-   Marsh & Valenwood is a poor source: a place another mod can give is drafted from that mod, and where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece.
-3. Test each against the promise list: **within the footprint, over half of the source's pieces would be kept as
-   built** against the record's look and the list's rows, its quest states shown cheaply, and **the quests' rooms are present or come cheaply from one other
-   source**. Between two that pass, the better grade wins over the closer look. A place the main quest uses gets its closest match. Weigh, too, whether its people
-   can serve the place's demographics (`python -m tools.places demographics <place_id>`): its actors give the races
-   and sexes the record plans, or a source that holds them is named in `draft.people_from` beside it
-   (`demographics actors <race> <sex>` lists them across the source bundles, the least used first). A source's people
-   never decide who lives in our place: a source with the right buildings and no actor of a planned race keeps its
-   grade, and the plan's `source` line names where those people come from.
-   The record's size figures are rough estimates, never a test a source must pass. A piece taken from vanilla Skyrim
-   is the Tropical Skyrim version of it.
-4. A source another place already uses is allowed and never counted against a candidate, except that no two major cities
-   (importance 5) take the same source as their base, so that no two cities are clones: a major city's base source
-   is its own, checked against `JUDGED` before it is pinned (`test_major_cities_never_share_a_source`). Buildings and
-   pieces of another city's source may be carried into it as donors, mixed and matched. The place laid later
+1. Where the pinned source is also another place's, the place laid later
    (by `place.json` `wholesale.laid`, which `draft wholesale` stamps; a baseline with no stamp counts as earliest)
    writes, first, a `differs` entry in `draft.plan` for each earlier place: `{place, takes, turn_and_approach,
    landmark, prunes, adds, dressing_and_people}`, a sentence each, after looking at the other place (`look <other> at
    <middle> --top` and eye-level views) and at the source (`look --source`). The baseline is laid to it (`pivot` and
    turn chosen by it): `draft wholesale` refuses without it, and `draft check` and the build's `promises` check fail a
    missing entry or the same part of the source at the same turn (`tools/places/draft/differs.py`).
-5. Where too little of every candidate is useful, build from the asset pool round the nearest thing: carry the closest
-   source with `--carry-radius` round the one structure or layout worth keeping, prune the rest, and add everything
-   else (`place-adapt`). Say so in the plan.
-6. When something must change to fit, change the cheapest thing with the fewest knock-on effects: a source note,
-   then a minor record, before a main-quest text or a drafted place. Where the record clashes with the ground, the
-   record changes; the place is not moved.
-7. Pin it: add the place to the JUDGED table in `tools/places/sources_match.py` with the reason, then
-   `python -m tools.places sources-match --pin <place_id>`; set `place.json` `source_id` to it. Never edit the match
-   files by hand.
-   The first `draft wholesale` of a new place seeds `draft.replace` from the easy-swap table
-   (`newworld/sources/dressing/swaps.json`: tents, lamp posts, braziers and the Talos shrine swapped for held native
-   pieces of like size, each passing `keeps_function`); a drafted place is never re-seeded, and its own rows stand.
-   Each seeded swap is looked at in place by the swap pass (`place-adapt`) and kept or reverted.
-8. **New art owed here.** Once the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the
+2. **New art owed here.** Once the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the
    new art this place is the moment for (`newworld/sources/art/at-draft.json`, keyed on the record: a Xanmeer's
    overgrown ruin pieces, a chamber or a carving the record names, and music: a row naming a `skill`, such as
    `hall-music` for a place's seat of rule, is made by that skill once the room it plays in is known, and the
@@ -143,8 +106,8 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    (the art approval, `tooling/owner_inbox.py --items`), for the lead to post there the same hour. Carry on drafting with the held pieces meanwhile; his answer is written to the row
    (`ruling`, or `made` with the asset id) and the place takes the made pieces then. Nothing listed means nothing is
    owed.
-9. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
-   fresh from the new source: `source_id` set to the mark's, the mark removed, then this skill and `place-site` from
+3. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
+   fresh from the new source: `source_id` set to the mark's, the mark removed, then `place-source`, this skill and `place-site` from
    the start; nothing of the old draft is carried over. Its `differs` duty is reckoned from the new source.
 
 ## 4. Write draft.plan

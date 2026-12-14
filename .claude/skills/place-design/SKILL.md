@@ -16,7 +16,7 @@ numbers and build to it.
 
 ## How much design
 
-The plan's grade of the source (`place-plan`, Choose the source) and the kind of place size the work:
+The plan's grade of the source (`place-source`, Graded on site and on buildings, apart) and the kind of place size the work:
 
 | Kind | Design |
 |---|---|
