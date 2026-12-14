@@ -511,3 +511,4 @@
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae6a1cc4d586e71f3 (successor)", "evidence": "deliver ae6a1cc4d586e71f3 (successor)", "at": "2026-12-14T21:11:29Z"}
 {"item": "ask:traders-sell-by-the-rules:landed", "state": "done", "evidence": "af9c7219f: outpost-m13-m65: the source's farm clothes (1BEC20) taken off Okeeh's stand in the hold; his list sells no clothes", "at": "2026-12-14T22:14:14Z"}
 {"item": "ask:kit-structures-skill:landed", "state": "done", "evidence": "9fbc39865; page https://claude.ai/artifact/6rcVoyyUkynPNFPj646x6n", "at": "2026-12-14T22:22:11Z"}
+{"item": "ask:slice-2-source-analysis:landed", "state": "done", "evidence": "issuecomment-7715900164", "at": "2026-12-14T22:23:36Z"}
