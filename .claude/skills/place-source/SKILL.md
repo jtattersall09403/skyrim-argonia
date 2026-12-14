@@ -171,7 +171,7 @@ Every answer carries the option of the place **designed and placed by hand from 
   placed as its author made it to stand: doors as designed ([place-doors](../place-doors/SKILL.md)), each piece used
   for what it was made for, nothing Nordic chosen for what we author, and never a new building made.
 - **Its kit pieces**: what is built from a held kit (walls, stairs, platforms, a Xanmeer's tiers), found in
-  section 3.2.
+  section 3.2, and built by hand by [place-kit-structures](../place-kit-structures/SKILL.md).
 - **What it owes**, each with its skill: layout and functions (`place-design`), placing on our ground
   (`place-site`, `place-look`), rooms with their door pairs (`place-rooms`, `place-doors`), streets, ways in and the
   walking mesh (`place-streets`), routines and furniture (`place-npcs`, `place-dressing`), light (`place-light`).

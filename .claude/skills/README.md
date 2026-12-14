@@ -37,6 +37,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-adapt`: Adapt a carried source place to what our record says the place is.
 - `place-rooms`: A place's interiors.
 - `place-kit-rooms`: Build a room from a modular kit.
+- `place-kit-structures`: Build an outdoor stone structure from a modular kit.
 - `place-doors`: Every door of a place, outside and inside.
 - `place-streets`: A place's walking.
 - `place-law`: A place's law and its watch.

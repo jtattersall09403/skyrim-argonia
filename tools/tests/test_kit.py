@@ -136,3 +136,20 @@ def test_world_tris_turn_as_a_reference_turns():
     v = np.array([[0.0, 100.0, 0.0], [1.0, 100.0, 0.0], [0.0, 101.0, 0.0]])
     w = kit.world_tris(v, np.array([[0, 1, 2]]), [10, 0, 0], np.pi / 2)
     assert np.allclose(w[0, 0], [110.0, 0.0, 0.0], atol=1e-6)          # at 90 degrees +Y faces +X
+
+
+def test_kit_faces_reads_a_one_sided_wall_and_its_top():
+    """A retaining face: one quad facing -X is finished from -X and an open back from +X; a floor is a top."""
+    from tools.places.kit import faces
+
+    wall = np.array([[[0, -128, 0], [0, -128, 256], [0, 128, 256]], [[0, -128, 0], [0, 128, 256], [0, 128, 0]]], float)
+    floor = np.array([[[0, -128, 256], [256, -128, 256], [256, 128, 256]], [[0, -128, 256], [256, 128, 256], [0, 128, 256]]], float)
+    tris = np.concatenate([wall, floor])
+    normals = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+    normals[:2] = -np.abs(normals[:2])  # the wall faces -X
+    normals[2:] = np.abs(normals[2:])  # the floor faces up
+    s = faces.sides(tris, normals, grid=4)
+    assert s["-X"]["finished"] > 0.9
+    assert s["+X"]["finished"] == 0 and s["+X"]["back"] > 0
+    t = faces.tops(tris, normals)
+    assert t[0]["z"] == 256.0 and t[0]["area"] == 65536

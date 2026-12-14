@@ -127,6 +127,7 @@ additions, dressing and people's spots; `look <place> versus <other>` at hand-ov
 
 ## An added building
 
+A stone structure that no source holds whole, built from a held kit, is `place-kit-structures`'s.
 A building the record or a story needs (with its rooms) comes whole from one other source that has it, laid as that
 source lays it: a `draft.add` row per piece, the body first and each piece set on it with `on` and `dz` at the
 source's offsets and turn, the door in its own frame carrying its `room` (`place-rooms`, `place-doors`). Every piece keeps its source's own scale
