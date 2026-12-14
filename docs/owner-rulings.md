@@ -2099,3 +2099,15 @@ He is open to generally available asset packs, paying a small amount where a goo
 "For the relief work, the proving ground doesn't count as a place as it won't be in the real game"
 
 In the relief plan (#127) the Proving Ground gets no protection from the lift. The built places protected are those that will be in the real game.
+
+## 2026-12-14: G-tripo-kit-approved-look-slab-depth-and-joins-fine (owner, chat)
+
+"The tripo kit is fantastic, and I am fine with the slab depth and the joins. ... figure out what kit we could make with Tripo that would most efficiently/smartly fill gaps in what we already hold. Do a trial of that like you did with the ruin kit, as a new tab in same artifact. Find some Argonian concept art maybe from beyond Skyrim Argonia for inspiration, if not that then some Mesoamerican stuff mixed with Morrowind vibe fantasy (some guy called Moebius apparently big influence)"
+
+Made kit pieces are made by the Tripo route (concept image, Tripo image to model, cleaned and cut in triangles with its textures left as made); its slab depth and its joins are accepted as they came. The kit is sized from the gaps in what we own, tried as a trial shown beside the ruin kit trial. Style: Argonian concept art (Beyond Skyrim: Argonia's) as inspiration, else Mesoamerican mixed with Morrowind's look, Moebius an influence.
+
+## 2026-12-14: P-tsonac-placed-by-hand-round-xanmeer-and-hist-square (owner, chat)
+
+"I approve Tsonac placed by hand round a Xanmeer-and-Hist square"
+
+Tsonac's source is settled: designed and placed by hand round a Xanmeer-and-Hist square, Mesoamerican stone, never thatch ("If I wanted thatched roof buildings I would just use the Skyrim ones. I asked for Mesoamerican style stone architecture").
