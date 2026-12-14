@@ -259,7 +259,7 @@ stages:
   place: shipwreck-33-m67
   journal: text.journal.mn07.10
   journalText: "Nesh-Deeka sent me to the wreck of the Pale Harvest in Hatandros Bight, a short swim out from Ysan's jetty. I need to get into the hold, where the drowned crew walk. There I must open the captain's strongbox. The strongbox is locked and the captain carries its key. The drowned will turn on me as soon as they see me."
-  directions: Cheeval-Xu calls the rootworm at the root landing under Helstrom's city tree, and it runs north-east to Tsonac. From Tsonac's quay a river boat goes down to Thorn.
+  directions: Cheeval-Xu calls the rootworm at the root landing under Helstrom's city tree. It runs north-east to Tsonac. From Tsonac's quay a river boat goes down to Thorn.
     From Thorn's quay walk south along the coast to Ysan's stone jetty, then swim east past the slaughterfish to the listing
     hull; its door lets into the hold.
   objectives:
