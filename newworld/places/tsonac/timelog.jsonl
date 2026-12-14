@@ -26,3 +26,5 @@
 {"t": "cmd", "place": "tsonac", "verb": "promises", "sub": "", "kind": "checking", "start": 1797291012.5, "end": 1797291012.81, "secs": 0.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797287792", "args": "tsonac --fill", "counts": {}}
 {"t": "cmd", "place": "tsonac", "verb": "promises", "sub": "", "kind": "checking", "start": 1797291012.91, "end": 1797291013.23, "secs": 0.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797287792", "args": "tsonac --check", "counts": {}}
 {"t": "phase", "at": 1797291135.43, "name": "tool fix: promises_all", "note": "", "pass": "p1797287792"}
+{"t": "cmd", "place": "tsonac", "verb": "look", "sub": "reset", "kind": "editing", "start": 1797291312.22, "end": 1797291312.28, "secs": 0.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797287792", "args": "tsonac reset", "counts": {}}
+{"t": "pass", "at": 1797291312.37, "edge": "end", "what": "plan and design Tsonac: promise list, pin hand-placed, design.md, plan drawing, piece list, missing pieces", "pass": "p1797287792"}
