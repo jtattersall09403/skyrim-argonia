@@ -198,6 +198,35 @@ def what(pdir: Path, out: Path, pid: str, sha: str | None, why: str) -> str:
 
 
 
+def after_write():
+    """The shared test's scenes and quests started beside the place checks once the plugin is written
+    (ARGONIA_REFRESH_AFTER_WRITE, places_deploy.sh), their output to ARGONIA_EARLY_LOG; this process waits for them
+    as it exits, whatever path it leaves by. None when not asked."""
+    cmd = os.environ.pop("ARGONIA_REFRESH_AFTER_WRITE", "")
+    if not cmd:
+        return None
+    import subprocess
+    log = open(os.environ.get("ARGONIA_EARLY_LOG", os.devnull), "w")
+    print("refresh: the plugin is written: the scenes and quests start beside the checks", flush=True)
+    import atexit
+    proc = subprocess.Popen(cmd, shell=True, stdout=log, stderr=subprocess.STDOUT)
+    atexit.register(wait_early, proc)
+    return proc
+
+
+def wait_early(early) -> None:
+    """The early scenes and quests waited for, their step lines shown."""
+    if early is None:
+        return
+    early.wait()
+    try:
+        for ln in open(os.environ.get("ARGONIA_EARLY_LOG", os.devnull)):
+            if ln.startswith(("-- ", "early:", "RED")) or ": stale:" in ln or "inputs unchanged" in ln:
+                print(f"early: {ln.rstrip()}", flush=True)
+    except OSError:
+        pass
+
+
 def lane_places(every: list[str]) -> list[str]:
     """The places a refresh with no names makes: in a lane's own worktree only the places its change touches (every
     other place is the shared test's, made in its own tree); in the main tree and the shared test's tree, every place.
@@ -296,6 +325,8 @@ def main(argv: list[str]) -> int:
         rc = plan_all(ids, pdir, out)   # each place's plan side by side, as memory admits
         if not rc:
             rc = B.main([*ids, "--places-dir", str(pdir), "--out", str(out)])   # one write of the plugin
+            if not rc:
+                after_write()
     except SystemExit as e:   # ArgoniaPlacesBuild write failed (two records with one FormKey): never a pass
         print(e.code if isinstance(e.code, str) else "", file=sys.stderr)
         rc = e.code if isinstance(e.code, int) and e.code else 1

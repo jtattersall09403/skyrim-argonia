@@ -6,7 +6,8 @@ SRC = (Path(__file__).resolve().parents[2] / "infra/gpu-box/places_deploy.sh").r
 
 def test_the_refresh_runs_before_the_scenes_and_before_the_machine_is_started():
     refresh = SRC.index("tools.places refresh --dry-run")
-    assert refresh < SRC.index("tools/ArgoniaPlugin/plugin.sh scenes")
+    assert refresh < SRC.index("\nquests_part\n")   # the scenes and quests in turn (their early run starts from the refresh)
+    assert SRC.index("tools/ArgoniaPlugin/plugin.sh scenes") < SRC.index("quests_part() {") + 6000
     assert refresh < SRC.index('"$run" up')
     assert refresh < SRC.index("records_jobs.sh\" papyrus")
 

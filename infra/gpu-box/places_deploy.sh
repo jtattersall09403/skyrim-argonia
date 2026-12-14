@@ -35,7 +35,7 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
 preflight=0
 seal_key=""
-for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) echo "places deploy: --quests-only is retired (it copied a build no checked game files held): run --preflight, then update the play machine with its checked game files" >&2; exit 2 ;; --preflight) preflight=1 ;; --seal=*) seal_key=${a#--seal=} ;; *) sed -n '2,17p' "$0"; exit 2 ;; esac; done
+for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) echo "places deploy: --quests-only is retired (it copied a build no checked game files held): run --preflight, then update the play machine with its checked game files" >&2; exit 2 ;; --preflight) preflight=1 ;; --early-quests) early=1 ;; --seal=*) seal_key=${a#--seal=} ;; *) sed -n '2,17p' "$0"; exit 2 ;; esac; done
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 # each part of a mark, timed: its own work apart from its waits for memory, and each heavy job's peak and charge
@@ -61,6 +61,71 @@ hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # what the refresh names stale (a check of another plugin, place files changed since) is built and checked here
 plugdir=out/places/plugin
 . "$(dirname "$0")/deploy_keys.sh"
+# Argonia.esp, the map markers, the scenes and the quests over the places plugin $esp: run by the early run
+# (--early-quests, started by the refresh as soon as the plugin is written, beside the place checks, and waited for by
+# it) and again in turn, where each part whose inputs did not move since is kept (2026-12-14: Helstrom's check 164 s
+# and the quests 257 s ran one after the other)
+quests_part() {
+# Argonia.esp (spells, books, the generic quests' records the scenes and quests plugins name) built from its YAML
+# whenever its source or builder moved, so the scenes and quests below are built over it and the checked game files carries it
+argonia=out/Argonia.esp
+argonia_key=$(input_key @argonia -- plugin/Argonia tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
+if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: sources unchanged, $argonia kept"; else
+  if bash tools/ArgoniaPlugin/plugin.sh build; then key_mark argonia "$argonia_key"
+  else red "Argonia.esp: plugin.sh build failed (above)$( [ -f "$argonia" ] && echo ": the steps below read the last one built")"; fi
+fi
+step "Argonia.esp"
+# the world map's marker plugin (plugin/ArgoniaMapMarkers, laid after the world file): built from its YAML, and sent only
+# when it is keyed to the world file this update sends and owes no marker (plugin.sh markers --check)
+markers=out/ArgoniaMapMarkers.esp
+if [ -d plugin/ArgoniaMapMarkers ]; then
+  bash tools/ArgoniaPlugin/plugin.sh markers-esp || red "ArgoniaMapMarkers.esp: plugin.sh markers-esp failed (above)"
+  bash tools/ArgoniaPlugin/plugin.sh markers --check \
+    || red "ArgoniaMapMarkers.esp: plugin.sh markers --check failed (above): its key is not the world file's sha256, or a marker is owed"
+fi
+# the scenes and the quests read of the places plugin only what tools/questform/places_view.py digests (every form, every
+# actor, each placed thing's base, and everything placed round their own placements): a place change that moves none
+# of it rebuilds neither (2026-12-14: every place change rebuilt both, about 330 s); their tools' code by declared
+# version alone (tools/output_versions.json)
+view() { echo "$("$hs_py" -m tools.questform.places_view "$esp" "$scenes" "$quests")" > "$KEY_DIR/places-view.txt"; echo "$KEY_DIR/places-view.txt"; }
+hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
+scenes_in() { input_key @scenes "$(view)" "$esm" "$argonia" out/questform-windows.json "$scenes" \
+  -- newworld/story story tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}"; }
+scenes_key=$(scenes_in)
+if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
+  if ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes; then
+  key_mark scenes "$(scenes_in)"
+  else red "scenes: plugin.sh scenes failed (above)$( [ -f "$scenes" ] && echo ": the quests below are built over the last scenes built")"; fi
+fi
+step "SKSE stage, papyrus, scenes"
+[ -f "$scenes" ] || red "scenes: no $scenes: plugin.sh scenes built none"
+# the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
+quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
+[ -f "$scenes_seq" ] || red "scenes: no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)"
+# of the place folders, what the quest build reads (their spaces, people, records, form ids, quest spots): never the
+# owner's and agents' edit saves (applied into the spaces' rows, which are read), the walk's ledgers or the rulings
+QUESTS_PLACE_NOISE=(':(exclude,glob)newworld/places/*/edits/**' ':(exclude,glob)newworld/places/*/agent-edits/**'
+  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude,glob)newworld/places/*/walk-*')
+quests_in() { input_key @quests "$(view)" "$esm" "$argonia" "$scenes" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${QUESTS_PLACE_NOISE[@]}"; }
+quests_key=$(quests_in)
+if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"
+  [ -f out/questform-nw-verdicts.prev ] && mv out/questform-nw-verdicts.prev out/questform-nw-verdicts.jsonl
+else
+  # run whatever the places found: on the last good plan of a place whose plan failed (held above), and said so
+  [ -z "${held// }" ] || echo "quests: built over the places plugin with the last good plans of:$held"
+  if [ ! -f "$scenes" ]; then red "quests: not built: no scenes plugin to build them over"
+  elif ! FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-}; then
+    red "quests: plugin.sh quests failed (above; each quest's row in the table)"
+  else
+  key_mark quests "$(quests_in)"; rm -f out/questform-nw-verdicts.prev
+  fi
+fi
+step "quests (seed, read back, diff, checks)"
+}
+if [ "${early:-0}" = 1 ]; then
+  echo "early: the scenes and quests over the plugin just written, beside the place checks"
+  quests_part; reds_out || true; exit 0
+fi
 from_seal=0
 fc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces"
 shared_fc=$fc_dir   # the faces folder every game-files check builds from; a bake made during an update goes back into it
@@ -119,6 +184,10 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
     red "refresh: the plans of ${held% } stopped on the same faults as last time (above; their files have not changed since)"
   fi
   todo=$(for p in $stale; do [[ " $held " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
+  # the scenes and quests start as soon as the refresh has written the plugin, beside its place checks, and the refresh
+  # waits for them before it returns (refresh.after_write; each heavy step still admitted by the heavy lock); a later
+  # rewrite of the plugin moves their keys and they run again in turn below
+  export ARGONIA_REFRESH_AFTER_WRITE="bash $here/places_deploy.sh --early-quests" ARGONIA_EARLY_LOG="$KEY_DIR/early-quests.log"
   first=1; failed=0; redp=""; : > "$KEY_DIR/refresh-failed.new"
   while [ -n "${todo// }" ] || { [ $first = 1 ] && [ -z "$stale" ]; }; do
     first=0; rout=$(mktemp); rrc=0
@@ -164,6 +233,7 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
     left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | while read -r p; do [[ " $held $redp $(echo $stale) " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
   fi
   [ -z "${left// }" ] || red "refresh: still out of date after checking again: $left"
+  unset ARGONIA_REFRESH_AFTER_WRITE
   [ -z "${held// }" ] || echo "places deploy: the steps below run on the last good plans of:$held (the plugin holds them as they were before their change)"
 fi
 [ -f "$esp" ] || { reds_out; echo "places deploy: no places plugin at all ($esp): no later step can run" >&2; exit 1; }
@@ -206,61 +276,9 @@ for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records
 # built again only when an input changed: the two plugins under it, the rumours' windows, the scene, talk and quest
 # sources, and the builder's own code (deploy_keys.sh); the same inputs build the same plugin, already checked
 . "$(dirname "$0")/deploy_keys.sh"
-# Argonia.esp (spells, books, the generic quests' records the scenes and quests plugins name) built from its YAML
-# whenever its source or builder moved, so the scenes and quests below are built over it and the checked game files carries it
-argonia=out/Argonia.esp
-argonia_key=$(input_key @argonia -- plugin/Argonia tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
-if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: sources unchanged, $argonia kept"; else
-  if bash tools/ArgoniaPlugin/plugin.sh build; then key_mark argonia "$argonia_key"
-  else red "Argonia.esp: plugin.sh build failed (above)$( [ -f "$argonia" ] && echo ": the steps below read the last one built")"; fi
-fi
-step "Argonia.esp"
-# the world map's marker plugin (plugin/ArgoniaMapMarkers, laid after the world file): built from its YAML, and sent only
-# when it is keyed to the world file this update sends and owes no marker (plugin.sh markers --check)
-markers=out/ArgoniaMapMarkers.esp
-if [ -d plugin/ArgoniaMapMarkers ]; then
-  bash tools/ArgoniaPlugin/plugin.sh markers-esp || red "ArgoniaMapMarkers.esp: plugin.sh markers-esp failed (above)"
-  bash tools/ArgoniaPlugin/plugin.sh markers --check \
-    || red "ArgoniaMapMarkers.esp: plugin.sh markers --check failed (above): its key is not the world file's sha256, or a marker is owed"
-fi
-# the scenes and the quests read of the places plugin only what tools/questform/places_view.py digests (every form, every
-# actor, each placed thing's base, and everything placed round their own placements): a place change that moves none
-# of it rebuilds neither (2026-12-14: every place change rebuilt both, about 330 s); their tools' code by declared
-# version alone (tools/output_versions.json)
-view() { echo "$("$hs_py" -m tools.questform.places_view "$esp" "$scenes" "$quests")" > "$KEY_DIR/places-view.txt"; echo "$KEY_DIR/places-view.txt"; }
-hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
-scenes_in() { input_key @scenes "$(view)" "$esm" "$argonia" out/questform-windows.json "$scenes" \
-  -- newworld/story story tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}"; }
-scenes_key=$(scenes_in)
-if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
-  if ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes; then
-  key_mark scenes "$(scenes_in)"
-  else red "scenes: plugin.sh scenes failed (above)$( [ -f "$scenes" ] && echo ": the quests below are built over the last scenes built")"; fi
-fi
-step "SKSE stage, papyrus, scenes"
-[ -f "$scenes" ] || red "scenes: no $scenes: plugin.sh scenes built none"
-# the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
-quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
-[ -f "$scenes_seq" ] || red "scenes: no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)"
-# of the place folders, what the quest build reads (their spaces, people, records, form ids, quest spots): never the
-# owner's and agents' edit saves (applied into the spaces' rows, which are read), the walk's ledgers or the rulings
-QUESTS_PLACE_NOISE=(':(exclude,glob)newworld/places/*/edits/**' ':(exclude,glob)newworld/places/*/agent-edits/**'
-  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude,glob)newworld/places/*/walk-*')
-quests_in() { input_key @quests "$(view)" "$esm" "$argonia" "$scenes" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${QUESTS_PLACE_NOISE[@]}"; }
-quests_key=$(quests_in)
-if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"
-  [ -f out/questform-nw-verdicts.prev ] && mv out/questform-nw-verdicts.prev out/questform-nw-verdicts.jsonl
-else
-  # run whatever the places found: on the last good plan of a place whose plan failed (held above), and said so
-  [ -z "${held// }" ] || echo "quests: built over the places plugin with the last good plans of:$held"
-  if [ ! -f "$scenes" ]; then red "quests: not built: no scenes plugin to build them over"
-  elif ! FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-}; then
-    red "quests: plugin.sh quests failed (above; each quest's row in the table)"
-  else
-  key_mark quests "$(quests_in)"
-  fi
-fi
-step "quests (seed, read back, diff, checks)"
+# Argonia.esp, the map markers, the scenes and the quests (quests_part, above): already made by the early run beside
+# the place checks when their inputs have not moved since
+quests_part
 # the quests held to the proven set: a check alone, rerun when the ledger, the stations or the quest forms move
 proven_key=$(input_key @proven out/questform-nw/*.json -- tools/questform/provingground)
 if ! key_fresh proven "$proven_key"; then

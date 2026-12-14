@@ -29,8 +29,8 @@ def test_the_reds_table_comes_before_anything_is_saved_or_sent():
 def test_a_place_whose_plan_fails_is_held_on_its_last_good_plan_and_the_quests_say_so():
     b = _build_part()
     assert 'held="$held $planfail"' in b and "the steps below run on the last good plans of" in b
-    assert "quests: built over the places plugin with the last good plans of" in b
-    assert b.index("planfail=") < b.index("plugin.sh quests")
+    assert "quests: built over the places plugin with the last good plans of" in SRC
+    assert b.index("planfail=") < b.index("\nquests_part\n")
 
 
 def test_reds_out_prints_every_red_and_fails(tmp_path):
