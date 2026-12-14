@@ -474,3 +474,4 @@
 {"item": "ask:i126-4", "state": "start", "by": "deliver a0a92ff68a009b5ba", "evidence": "deliver a0a92ff68a009b5ba", "at": "2026-12-14T12:06:10Z"}
 {"item": "ask:i126-4:landed", "state": "done", "evidence": "de1c990b4: Fast update carries named places with only the chosen checks (#126 item 4)", "at": "2026-12-14T12:11:20Z"}
 {"item": "ask:i126-3:landed", "state": "done", "evidence": "7b9ccb746: roll distance default 80; the slider's hook (b768bc0cd) reaches the play machine's game with the #126 fast update", "at": "2026-12-14T12:20:02Z"}
+{"item": "ask:i125-1", "state": "start", "by": "lead: answered on #125 with one call comment; waits on the owner's ruling on the places", "evidence": "lead: answered on #125 with one call comment; waits on the owner's ruling on the places", "at": "2026-12-14T12:34:30Z"}
