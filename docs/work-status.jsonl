@@ -478,3 +478,4 @@
 {"item": "ask:i126-2:landed", "state": "done", "evidence": "c4fd673b5: MN05 places no door over the Boatmen's Lodge ship; quests never place a door; fast update carries quests (#126 item 2)", "at": "2026-12-14T12:42:23Z"}
 {"item": "ask:i126-1:landed", "state": "done", "evidence": "3c87f128d: #126 item 1: the Xanmeer's door set in the temple's base wall as King of the Murkmire sets his", "at": "2026-12-14T13:20:45Z"}
 {"item": "ask:sources-gideon-thorn-giovesse-southwatch", "state": "start", "by": "research aae7c8a5eefc6c326 (Gideon, South Watch), a117cb38bf8e8c0d1 (Thorn, Giovesse)", "evidence": "research aae7c8a5eefc6c326 (Gideon, South Watch), a117cb38bf8e8c0d1 (Thorn, Giovesse)", "at": "2026-12-14T13:32:59Z"}
+{"item": "ask:sources-gideon-thorn-giovesse-southwatch:landed", "state": "done", "evidence": "options posted on #125, issuecomment-7701347251; reports ~/.argonia/state/sources-gideon.md, sources-thorn-giovesse.md", "at": "2026-12-14T13:58:15Z"}
