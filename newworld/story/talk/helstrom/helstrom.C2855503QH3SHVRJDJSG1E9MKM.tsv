@@ -9,7 +9,7 @@ talk.place	The Agaceph are a needle-faced tribe of the interior who travel the w
 talk.place	The city's runners work under a woman in the back room of the Xanmeer. Any message that the elders mean for a town leaves the city in one of those runners' hands. Some visitors go to her there because someone told them where to find her. I do not know what they talk about. It is not my place to ask.
 talk.work	I call the rootworm and take the fares. Riders climb down at the root landing to board.
 talk.work	Each worm has its own temper and its own route. I have to know both, for every worm I call.
-talk.work	The worms run east to Aroxhu and west to Gideon. They also run north to Jal-Veesa and south to Korydon.
+talk.work	The worms run east to Aroxhu, north-east to Tsonac and west to Gideon. They also run north to Jal-Veesa and south to Korydon.
 talk.directions	If you would rather go by water than ride a rootworm, ask Poles-Upriver. She is the raft-master. She sends her rafts out from the city pier.
 talk.directions	Leave the Hist Square at its south-east corner and walk out to the water. She works at the landing by the pier, under the boatmen's lodge banner.
 talk.name:helstrom.C2855503QH3SHVRJDJSG1E9MKM	Yes, I handle the rootworm. When a traveller wants to ride it beneath the marsh, I call it up.
@@ -27,4 +27,4 @@ talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Come to my door before noon or aft
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Kassa-Weel is under an Owing. What she did to earn it is hers to tell, not mine. A naheesh, one of the elders who judge our quarrels, weighed the harm. The naheesh sentenced her to sixty days of labour for the household that she wronged. The trader Weighs-Every-Coin bought that debt from the household. So Kassa-Weel owes those days to the trader now. She carries the trader's loads at the landing until they are served.
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Most of the day she is in my house. In the evening she goes out and comes back late.
 talk.services	Under the city tree is the root landing. I call the rootworm there between nine in the morning and seven at night.
-talk.services	A ride costs twenty-five gold, to Aroxhu, Gideon, Jal-Veesa or Korydon. For a raft, go to Poles-Upriver at the city landing.
+talk.services	A ride costs twenty-five gold, to Aroxhu, Gideon, Jal-Veesa, Korydon or Tsonac. For a raft, go to Poles-Upriver at the city landing.

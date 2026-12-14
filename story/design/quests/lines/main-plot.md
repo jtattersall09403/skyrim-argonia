@@ -671,7 +671,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 4 | on foot about 520 m east from Teel-Fen Weir to Karsh-Naal Camp, then about 920 m back to Jal-Veesa by another way |
 | 5 | the rootworm from Jal-Veesa's Hist pool to Helstrom (25 gold) |
 | 6 | the rootworm from Helstrom to Gideon (25 gold); the South Watch is about 250 m from Gideon's quay on foot |
-| 7 | boats from Helstrom down the rivers to Archon and on round the coast to Thorn; about 540 m on foot down the coast to Ysan's jetty, then a swim of about 240 m to the wreck |
+| 7 | the rootworm from Helstrom to Tsonac (25 gold), then the river boat from Tsonac down to Thorn (15 gold); about 540 m on foot down the coast to Ysan's jetty, then a swim of about 240 m to the wreck |
 | 8 | boats to Blackrose and Lujei Ferry; Toklea is about 480 m over the water from Lujei Ferry, and Zul-Etha about 340 m on foot from Mir-Xal's landing (boat from Blackrose) |
 | 9 | the rootworm to Gideon; Eurydike is about 460 m on foot from Gideon |
 | 10 | boats to Archon and Seafalls; Vicrium is about 520 m by road from Seafalls |

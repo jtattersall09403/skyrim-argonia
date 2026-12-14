@@ -172,6 +172,13 @@
    "why": "The town's tree-minder tends the tree of the channels between Helstrom and Blackrose, where eggs are laid (Korydon and Nemeon records)."
   },
   {
+   "place": "tsonac",
+   "mode": "rootworm",
+   "operator": "root-tender",
+   "rank": "spoke",
+   "why": "Tsonac is built round a Hist the Stone-Sleepers say is asleep (Tsonac record, faith). A rootworm stop needs only a Hist's roots, and a sleeping tree's roots still run (extrapolated from Lore:Rootworm, where the worms travel the Hist's roots, and hist-placement.md R5). The tree-minder's pupil calls the worm at a root landing in the stone ring. Thorn's buyers ride it to Helstrom (owner, chat, 2026-12-14)."
+  },
+  {
    "place": "gideon",
    "mode": "coach",
    "operator": "carter",
@@ -455,6 +462,12 @@
    "b": "korydon",
    "mode": "rootworm",
    "why": "South under Murkwood to the village tree of the channels."
+  },
+  {
+   "a": "helstrom",
+   "b": "tsonac",
+   "mode": "rootworm",
+   "why": "North-east under the Arnesian jungle to the sleeping Hist of the Stone-Sleepers, the interior's way to Thorn by Tsonac's river boats (owner, chat, 2026-12-14; extrapolated from Lore:Rootworm)."
   },
   {
    "a": "gideon",

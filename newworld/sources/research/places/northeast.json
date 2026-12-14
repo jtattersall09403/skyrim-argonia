@@ -2796,6 +2796,11 @@
      "kind": "communion",
      "detail": "the Hist's communion of Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed. A mason cut too deep under the mound; the deed is to go down, put down what woke in the old foundations and set back the cut stone",
      "count": 1
+    },
+    {
+     "kind": "rootworm-stop",
+     "detail": "the root landing in the stone ring below the sleeping Hist's mound, where the tree-minder's pupil calls the rootworm",
+     "count": 1
     }
    ]
   },

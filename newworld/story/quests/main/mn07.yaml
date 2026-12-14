@@ -251,7 +251,7 @@ clues:
   - c1
 shapeData:
   destination: the captain's strongbox in the hold of the Pale Harvest
-  route: the raft from Helstrom to Truowa, boats by Uluo and Archon to Thorn, the coast south to Ysan's jetty, a swim east to the wreck
+  route: the rootworm from Helstrom to Tsonac, the river boat down to Thorn, the coast south to Ysan's jetty, a swim east to the wreck
   hazards: slaughterfish in the shallows; the drowned crew and captain in the hold
   prize: the Kothringi keystone
 stages:
@@ -259,7 +259,7 @@ stages:
   place: shipwreck-33-m67
   journal: text.journal.mn07.10
   journalText: "Nesh-Deeka sent me to the wreck of the Pale Harvest in Hatandros Bight, a short swim out from Ysan's jetty. I need to get into the hold, where the drowned crew walk. There I must open the captain's strongbox. The strongbox is locked and the captain carries its key. The drowned will turn on me as soon as they see me."
-  directions: Poles-Upriver's raft runs from Helstrom's landing down the river to Truowa, and boats go on by Uluo to Archon and round the coast to Thorn.
+  directions: Cheeval-Xu calls the rootworm at the root landing under Helstrom's city tree, and it runs north-east to Tsonac. From Tsonac's quay a river boat goes down to Thorn.
     From Thorn's quay walk south along the coast to Ysan's stone jetty, then swim east past the slaughterfish to the listing
     hull; its door lets into the hold.
   objectives:
@@ -307,7 +307,7 @@ stages:
     going: 'The silver setting named the Pale Harvest, a wreck that may hold the next clue to the Eye. The hunt''s aim:
       find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
       meet under the sea, before the Unbound do.'
-    next: Travel by boat to Thorn, walk to Ysan's jetty, swim to the wreck and open the captain's strongbox.
+    next: Ride the rootworm to Tsonac and the river boat to Thorn, walk to Ysan's jetty, swim to the wreck and open the captain's strongbox.
     ways: Fight the drowned crew and take the captain's key, or sneak past them and pick the strongbox's Adept lock.
     carriers:
     - know: the wreck and the way
@@ -438,7 +438,7 @@ topics:
   stages:
   - 10
   essential: false
-  intent: 'Nesh-Deeka. Tells: Poles-Upriver''s raft to Truowa, then boats by Uluo to Archon and round the coast to Thorn; walk south from Thorn to Ysan,
+  intent: 'Nesh-Deeka. Tells: Cheeval-Xu''s rootworm from the city tree to Tsonac, then the river boat from Tsonac''s quay down to Thorn; walk south from Thorn to Ysan,
     a landing of stone-cutters with a dry-stone jetty; the wreck lies a short swim out, with slaughterfish about it. Does:
     nothing.'
   new: true

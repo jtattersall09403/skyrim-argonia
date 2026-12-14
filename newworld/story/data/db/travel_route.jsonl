@@ -34,6 +34,7 @@
 {"from_place_id":"helstrom","to_place_id":"korydon","travel_mode_id":"rootworm","distance_m":2207,"open_sea_m":0,"fare":25,"hours":1,"why":"South under Murkwood to the village tree of the channels."}
 {"from_place_id":"helstrom","to_place_id":"stormhold","travel_mode_id":"boat","distance_m":1717,"open_sea_m":0,"fare":25,"hours":2,"why":"North up the water to Stormhold's quay, the interior's way to the north."}
 {"from_place_id":"helstrom","to_place_id":"truowa","travel_mode_id":"boat","distance_m":2284,"open_sea_m":0,"fare":30,"hours":2,"why":"Down the interior's water to the lake city. Rafts from both cities carry the lake trade."}
+{"from_place_id":"helstrom","to_place_id":"tsonac","travel_mode_id":"rootworm","distance_m":2925,"open_sea_m":0,"fare":25,"hours":1,"why":"North-east under the Arnesian jungle to the sleeping Hist of the Stone-Sleepers, the interior's way to Thorn by Tsonac's river boats (owner, chat, 2026-12-14; extrapolated from Lore:Rootworm)."}
 {"from_place_id":"inoja","to_place_id":"archon","travel_mode_id":"boat","distance_m":2292,"open_sea_m":0,"fare":30,"hours":2,"why":"Up the river to the confederacy's market town."}
 {"from_place_id":"inoja","to_place_id":"arorha","travel_mode_id":"boat","distance_m":1922,"open_sea_m":0,"fare":25,"hours":2,"why":"Down the river and along the shore to Arorha."}
 {"from_place_id":"inoja","to_place_id":"noota-nara","travel_mode_id":"boat","distance_m":857,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the river to Noota-Nara's landing."}
@@ -84,6 +85,7 @@
 {"from_place_id":"truowa","to_place_id":"korydon","travel_mode_id":"boat","distance_m":1582,"open_sea_m":0,"fare":25,"hours":2,"why":"Across the lake's south shore to the boatwrights' channels."}
 {"from_place_id":"truowa","to_place_id":"uluo","travel_mode_id":"boat","distance_m":1777,"open_sea_m":0,"fare":25,"hours":2,"why":"South-east by the back-waters to the raft town and the coast."}
 {"from_place_id":"truowa","to_place_id":"yulca","travel_mode_id":"boat","distance_m":399,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the lake to the docks of Alten Corimont."}
+{"from_place_id":"tsonac","to_place_id":"helstrom","travel_mode_id":"rootworm","distance_m":2925,"open_sea_m":0,"fare":25,"hours":1,"why":"North-east under the Arnesian jungle to the sleeping Hist of the Stone-Sleepers, the interior's way to Thorn by Tsonac's river boats (owner, chat, 2026-12-14; extrapolated from Lore:Rootworm)."}
 {"from_place_id":"tsonac","to_place_id":"thorn","travel_mode_id":"boat","distance_m":819,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the river to the quarry city."}
 {"from_place_id":"uluo","to_place_id":"archon","travel_mode_id":"boat","distance_m":2134,"open_sea_m":0,"fare":25,"hours":2,"why":"The back-water freight run to the great port."}
 {"from_place_id":"uluo","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":1257,"open_sea_m":0,"fare":20,"hours":2,"why":"Across the delta to Lilmoth's harbour."}

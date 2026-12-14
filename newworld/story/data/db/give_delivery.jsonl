@@ -1427,6 +1427,7 @@
 {"place_id":"tsonac","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the lodging house hearth)"}
 {"place_id":"tsonac","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the stone ring round the sleeping Hist: activating it cures disease and gives Fortify Heavy Armor for eight hours)"}
 {"place_id":"tsonac","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion of Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed. A mason cut too deep under the mound; the deed is to go down, put down what woke in the old foundations and set back the cut stone)"}
+{"place_id":"tsonac","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (rootworm-stop: the root landing in the stone ring below the sleeping Hist's mound, where the tree-minder's pupil calls the rootworm)"}
 {"place_id":"tydeos","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: young hunters buy hides and meat)"}
 {"place_id":"tydeos","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the hunters' racks)"}
 {"place_id":"tydeos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the chime-menders' forge)"}
