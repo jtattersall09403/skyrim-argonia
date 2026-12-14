@@ -76,3 +76,27 @@ def test_fast_compiles_only_when_the_machine_build_is_of_another_source(tmp_path
     assert "compile skipped" in out or "nothing compiled" in out
     other = _fast_dry(tmp_path, machine_key=False)
     assert "compiled once" in other or "nothing compiled" in other
+
+
+def test_places_go_only_with_fast():
+    r = subprocess.run(["bash", str(SH), "--places=helstrom", "--dry-run"], capture_output=True, text=True)
+    assert r.returncode == 2 and "only with --fast" in r.stderr
+
+
+def test_fast_places_runs_only_the_chosen_checks_and_never_marks_ready():
+    """Owner, #126, 2026-12-14: a fast update carries the places he names with only the checks chosen for that work."""
+    fp = (SH.parent / "fast_places.sh").read_text()
+    assert "--checks \"$CHECKS\"" in fp and "doors,plugin,parity" in fp and "draft check" in fp
+    assert "copyable.json" in fp and "ready.json" in fp   # read for the base set, never written
+    assert "> \"$state/copyable.json\"" not in fp and "seal_make" not in fp   # no pruning of the base set
+    s = SH.read_text()
+    assert "PLACES_NO_PROOF=1" in s and "fast_places.sh" in s
+    assert "SKIPPED for the places" in s
+
+
+def test_fast_places_stops_on_an_unknown_place(tmp_path):
+    import os
+    env = {**os.environ, "ARGONIA_MAIN": str(SH.parents[1]), "ARGONIA_STATE": str(tmp_path)}
+    r = subprocess.run(["bash", str(SH.parent / "fast_places.sh"), "x", "no-such-place", "--dry-run"],
+                       capture_output=True, text=True, env=env)
+    assert r.returncode == 1 and "no place no-such-place" in r.stderr

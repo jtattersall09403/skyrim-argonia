@@ -14,6 +14,7 @@ ground bundle extracted again and its clearance stage run, before anything is bu
     python -m tools.places refresh                  # every place of the game
     python -m tools.places refresh helstrom jal-veesa
     python -m tools.places refresh --dry-run        # list what is not current, run nothing
+    python -m tools.places refresh helstrom --checks doors,plugin,parity   # the fast update: those checks alone
 
 Places outside the named set whose checks read an earlier plugin are listed at the end: the deploy refuses them until
 they are checked (`python -m tools.places refresh` with no names leaves none).
@@ -251,6 +252,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--places-dir", default=str(B.PLACES))
     ap.add_argument("--out", default=str(B.OUT))
     ap.add_argument("--dry-run", action="store_true", help="list what is not current; build and check nothing")
+    ap.add_argument("--checks", default="", help="comma list: only these checks, run again on the built plugin for the "
+                    "named places (the fast update); each place's check is left of its earlier plugin, so the next full "
+                    "pass checks it whole")
     a = ap.parse_args(argv)
     from tools.places import check as C, variant
     pdir, out = Path(a.places_dir), Path(a.out)
@@ -286,6 +290,24 @@ def main(argv: list[str]) -> int:
         rc = e.code if isinstance(e.code, int) and e.code else 1
     if rc:
         print(f"refresh: the build failed (rc {rc}); nothing checked", file=sys.stderr)
+        return rc
+    if a.checks:
+        names = tuple(n for n in a.checks.split(",") if n)
+        unknown = [n for n in names if n not in C.CHECKS]
+        if unknown or not a.places:
+            print(f"refresh --checks: unknown checks {unknown} or no place named", file=sys.stderr)
+            return 2
+        for pid in ids:
+            if not check_of(out, pid):
+                print(f"refresh --checks: {pid} was never checked whole: run the full check first", file=sys.stderr)
+                rc = 1
+                continue
+            rc = C.recheck(pid, out, pdir, names) or rc
+            rr = check_of(out, pid).get("results", {})
+            red = [n for n in names if not rr.get(n, {}).get("ok")]
+            if red:
+                print(f"refresh --checks: {pid} red: {', '.join(red)}", file=sys.stderr)
+                rc = 1
         return rc
     sha = esp_sha(out)
     todo = [pid for pid in ids if not current(root, out, pid, sha)[0]]

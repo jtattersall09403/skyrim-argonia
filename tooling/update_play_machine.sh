@@ -4,6 +4,8 @@
 #   tooling/update_play_machine.sh            update the play machine now
 #   tooling/update_play_machine.sh --dry-run  say what an update would do now; copy nothing, start nothing
 #   tooling/update_play_machine.sh --fast [--dry-run]  a fast update, only when the owner asks for one (below)
+#   tooling/update_play_machine.sh --fast --places=helstrom[,other] [--dry-run]  a fast update that also carries those
+#                                             places, built from main's newest commit with only the checks chosen (below)
 #
 # The lead runs it once per turn of the loop, when nothing is being fixed and main is ready, and only when the owner has
 # asked for a walk session (tools/ingame/walklist.py `asked`; its wake "a full update is ready" fires only then; owner,
@@ -36,6 +38,12 @@
 #   the places and plugins stay as they are and it says so; no game start, no start proof, no new-game proof; his saves
 #   untouched. It prints each step's seconds and what it skipped, and writes the records a full update writes; the
 #   next full update runs every proof (the start proof's step is left unstamped).
+# --fast --places=a,b (owner, #126, 2026-12-14: "skip most checks apart from those that you intentionally decide are
+#   necessary for this work specifically"): as --fast, and the named places are built from main's newest commit in the
+#   main tree (tooling/fast_places.sh: only their stale plans, the world file untouched), checked by the door check, the
+#   plugin's links, the studio-to-game check and each one's draft check alone (a red stops it), and copied with the rest
+#   of the last checked game files; the copy is read back from Data. No other place's checks, no quest checks, no shared
+#   test; that version is never called ready, and the next full update checks and proves everything.
 set -uo pipefail
 # the play machine waits on this: its heavy steps go ahead of every waiting lane step (tools/places/heavy_lock.py)
 export ARGONIA_HEAVY_PRIORITY=1
@@ -43,8 +51,9 @@ self=$(readlink -f "$0")   # this file, read for --help before the cd below move
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}; cd "$repo" || exit 1
 gpu=$repo/infra/gpu-box
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
-dry=0; fast=0
-for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --fast) fast=1 ;; esac; done
+dry=0; fast=0; places=""
+for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --fast) fast=1 ;; --places=*) places=${a#--places=} ;; esac; done
+[ -z "$places" ] || [ $fast = 1 ] || { echo "--places goes only with --fast" >&2; exit 2; }
 case "${1:-}" in -h|--help) sed -n '2,/^set -uo/p' "$self" | sed '$d'; exit 0 ;; esac
 log=$(mktemp); summary=(); owed=()
 say() { summary+=("$1"); }
@@ -89,6 +98,22 @@ if [ $fast = 1 ]; then
   [ -f "$state/copyable.json" ] && mark=$state/copyable.json
   ready=$(ready_field commit); build=$(ready_field build); seal=0
   [ "$ready" = "$tip" ] && [ -n "$build" ] && [ -d "$state/seals/$build" ] && whole 2>/dev/null && seal=1
+  # the named places, built from this commit with only the checks chosen for them (tooling/fast_places.sh)
+  if [ -n "$places" ]; then
+    say "SKIPPED for the places ${places}: the shared test, every other place's checks, the quest checks, and their own checks but the door check, the plugin's links, the studio-to-game check and the draft check."
+    if [ $dry = 1 ]; then
+      fp=$(bash "$(dirname "$self")/fast_places.sh" "$tip" "$places" --dry-run 2>&1); rc=$?
+      while IFS= read -r l; do say "${l#fast places: }"; done <<<"$fp"
+      [ $rc = 0 ] || finish 1
+    else
+      bash "$(dirname "$self")/fast_places.sh" "$tip" "$places" 2>&1 | tee "$log"
+      [ "${PIPESTATUS[0]}" = 0 ] || { say "Nothing changed on the play machine: the places ${places} stopped at a chosen check or their build (above)."; finish 1; }
+      build=$(sed -n 's/^fast set: //p' "$log" | tail -1); seal=1
+      git fetch -q origin 2>/dev/null; tip=$(git rev-parse HEAD)
+      while IFS= read -r l; do times+=("$l"); done < <(sed -n 's/^fast places: \(.*: [0-9]* s\)$/\1/p' "$log")
+    fi
+    tick "places"
+  fi
   # the SKSE plugins: compiled only when the machine holds no build of exactly this source (skse_source.py key)
   want=$(python3 "$gpu/skse_source.py" key "$tip")
   stale=$(python3 "$gpu/skse_source.py" stale "$tip") && stale=""
@@ -115,7 +140,8 @@ PY
     if [ "$rows" = skse ]; then say "Mods: argonia-skse alone fetched, staged and pushed; the other rows are not checked."
     else say "Mods: the mod list moved beyond argonia-skse since the last update: every changed mod fetched, staged and pushed."; fi
     say "Settings page (mcm/) and the inis: copied (only files that differ); the stack laid again; the game not started."
-    if [ $seal = 1 ]; then say "Game files: the ready version of ${tip:0:9} copied (build $build), its start proof left for the next full update."
+    if [ -n "$places" ]; then say "Game files: the last checked version with the places ${places} of ${tip:0:9} in it, copied and read back from Data; its start proof left for the next full update."
+    elif [ $seal = 1 ]; then say "Game files: the ready version of ${tip:0:9} copied (build $build), its start proof left for the next full update."
     else say "Game files: no ready version of ${tip:0:9} (ready: ${ready:0:9}): the places and plugins stay as they are on the machine."; fi
     say "Proofs: none (no start proof, no new-game proof); his saves untouched."
     finish 0
@@ -185,7 +211,8 @@ if seal == "1":
 d.update(skse_commit=tip, fast=True, at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 json.dump(d, open(p, "w"))
 PY
-  if [ $seal = 1 ]; then
+  if [ -n "$places" ]; then say "Cards: not marked deployed by this fast update (only the places ${places} went); the next full update marks them."
+  elif [ $seal = 1 ]; then
     while IFS= read -r l; do say "$l"; done < <(python3 tooling/work_status.py deployed "$tip" 2>&1 | grep -E "^(deployed|landed with no commit)")
   else say "Cards: not marked deployed (the game files were not copied); the SKSE plugins and settings page of ${tip:0:9} are on the machine."; fi
   say "Seconds by step:"; for t in "${times[@]}"; do say "  $t"; done

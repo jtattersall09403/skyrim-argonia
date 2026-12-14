@@ -356,3 +356,28 @@ def test_a_red_is_judged_again_when_a_module_the_checks_import_changes(monkeypat
     (root / "tools" / "places" / "facing.py").write_text("A = 2\n")
     C._CODE_KEY.clear()
     assert C.check_code_key() != before
+
+
+def test_checks_runs_only_the_named_checks_and_leaves_the_check_of_its_old_plugin(tmp_path, monkeypatch):
+    """The fast update (tooling/fast_places.sh): build, then only the chosen checks; a red one fails; the place's
+    check keeps its earlier plugin's sha, so the next full pass checks it whole."""
+    pdir, out, calls = fake_tree(tmp_path, monkeypatch, ids=("a",))
+    (out / "shards/a").mkdir(parents=True)
+    (out / "shards/a/check.json").write_text(json.dumps({"esp_sha256": "old", "results": {}}))
+    ran = []
+
+    def recheck(pid, o, p, names):
+        ran.append((pid, names))
+        r = json.loads((o / "shards" / pid / "check.json").read_text())
+        r["results"] = {n: {"ok": n != "doors"} for n in names}
+        (o / "shards" / pid / "check.json").write_text(json.dumps(r))
+        return 0
+
+    monkeypatch.setattr(R, "bring_level", lambda ids: (0, []))
+    monkeypatch.setattr(R, "plan_all", lambda ids, p, o: 0)
+    monkeypatch.setattr(C, "recheck", recheck)
+    argv = ["a", "--checks", "doors,plugin", "--places-dir", str(pdir), "--out", str(out)]
+    assert R.main(argv) == 1   # doors red
+    assert ran == [("a", ("doors", "plugin"))] and ("check", ["a"]) not in calls
+    assert R.check_of(out, "a")["esp_sha256"] == "old"
+    assert R.main(["a", "--checks", "nosuch", "--places-dir", str(pdir), "--out", str(out)]) == 2
