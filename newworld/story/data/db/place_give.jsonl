@@ -239,9 +239,11 @@
 {"place_id":"farm-m1-m64","seq":1,"give_kind_id":"cooking-pot","detail":"the farmhouse hearth","count":1}
 {"place_id":"farm-m1-m64","seq":2,"give_kind_id":"tanning-rack","detail":"by the barn","count":1}
 {"place_id":"farm-m1-m64","seq":3,"give_kind_id":"free-bed","detail":"the barn loft, if the family likes the player","count":1}
-{"place_id":"farm-m6-m64","seq":0,"give_kind_id":"harvest-common","detail":"saltrice and greens","count":2}
-{"place_id":"farm-m6-m64","seq":1,"give_kind_id":"cooking-pot","detail":"the farmhouse","count":1}
-{"place_id":"farm-m6-m64","seq":2,"give_kind_id":"trader-innkeeper","detail":"the Urvyns sell eels and saltrice to passers","count":1}
+{"place_id":"farm-m6-m64","seq":0,"give_kind_id":"free-bed","detail":"a cloth mat in the barn loft, which the family lets any traveller use","count":1}
+{"place_id":"farm-m6-m64","seq":1,"give_kind_id":"trader-innkeeper","detail":"the Argonian wife sells cooked eel, saltrice and drink for the road, and buys fresh fish","count":1}
+{"place_id":"farm-m6-m64","seq":2,"give_kind_id":"harvest-common","detail":"saltrice and greens","count":2}
+{"place_id":"farm-m6-m64","seq":3,"give_kind_id":"fishing","detail":"the field ditches: eels","count":1}
+{"place_id":"farm-m6-m64","seq":4,"give_kind_id":"cooking-pot","detail":"the farmhouse","count":1}
 {"place_id":"fort-chalkmoth","seq":0,"give_kind_id":"trader-blacksmith","detail":"the Dunmer quartermaster in his store in the keep: iron and steel arms, arrows","count":1}
 {"place_id":"fort-chalkmoth","seq":1,"give_kind_id":"grindstone","detail":"in the yard","count":1}
 {"place_id":"fort-chalkmoth","seq":2,"give_kind_id":"armour-workbench","detail":"in the yard","count":1}

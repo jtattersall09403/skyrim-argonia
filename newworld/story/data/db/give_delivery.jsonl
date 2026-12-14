@@ -239,9 +239,11 @@
 {"place_id":"farm-m1-m64","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the farmhouse hearth)"}
 {"place_id":"farm-m1-m64","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: by the barn)"}
 {"place_id":"farm-m1-m64","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the barn loft, if the family likes the player)"}
-{"place_id":"farm-m6-m64","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice and greens)"}
-{"place_id":"farm-m6-m64","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the farmhouse)"}
-{"place_id":"farm-m6-m64","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the Urvyns sell eels and saltrice to passers)"}
+{"place_id":"farm-m6-m64","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a cloth mat in the barn loft, which the family lets any traveller use)"}
+{"place_id":"farm-m6-m64","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the Argonian wife sells cooked eel, saltrice and drink for the road, and buys fresh fish)"}
+{"place_id":"farm-m6-m64","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice and greens)"}
+{"place_id":"farm-m6-m64","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: the field ditches: eels)"}
+{"place_id":"farm-m6-m64","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the farmhouse)"}
 {"place_id":"fort-chalkmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the Dunmer quartermaster in his store in the keep: iron and steel arms, arrows)"}
 {"place_id":"fort-chalkmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: in the yard)"}
 {"place_id":"fort-chalkmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: in the yard)"}

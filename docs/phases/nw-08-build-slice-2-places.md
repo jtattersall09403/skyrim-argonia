@@ -96,7 +96,7 @@ travel stops, the places reached on foot, the places in sight of the way, the qu
 62. Teku-Sul Spire (sunken-ruin-23-m112), not drafted: MN13 stage 15: the quest's place
 63. Soulrest (soulrest), not drafted: MN13: a travel stop
 64. Jal-Veesa (jal-veesa), drafted: MN15: a travel stop
-65. Urvyn Farm (farm-m6-m64), not drafted: MN15: passed near the end
+65. Urvyn Farm (farm-m6-m64), not drafted: MN03: on the road from Jal-Veesa to Teel-Fen Weir (31 m off it), first passed there; MN15: passed near the end
 66. Calvian Waystation (imperial-ruin-m7-m61), not drafted: MN15: passed near the end
 67. Gemin (gemin), not drafted: MN15 stage 10: the quest's place
 68. Hirecan (hirecan), not drafted: MN16: passed on the way from Aroxhu

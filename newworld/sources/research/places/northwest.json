@@ -7150,14 +7150,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A raised stone farmstead west of Jal-Veesa on the northern road.",
+   "summary": "A raised stone farmstead on the road between Jal-Veesa and Teel-Fen Weir, the one roof on that road where a traveller can eat, sleep and hear the news.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Urvyn Farm is a Dunmer-descended family's smallholding west of Jal-Veesa, the furthest of the Stormhold causeway farms. It stands at the point where the reed beds end and the northern road runs on raised ground. The family has a Dunmeri name, which comes from the city's old minority.",
+     "text": "Urvyn Farm is a Dunmer-descended family's smallholding on the road south of Jal-Veesa, the furthest of the Stormhold causeway farms. It stands where the reed beds end, on raised ground beside the Teel-Fen road. A cart track leads east from it to Stormhold. The family has a Dunmeri name, which comes from the city's old minority. Walkers between the town and the weir stop at the farm, because no other house stands on that road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7178,7 +7178,7 @@
     },
     {
      "aspect": "history",
-     "text": "A smallholding on raised ground west of Jal-Veesa, beside the northern road.",
+     "text": "The Urvyns' forebears came out of Stormhold's Dunmer minority and raised the mound beside the road. The present farmer married an Argonian woman of the weir-wardens' kin at Teel-Fen Weir.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7200,7 +7200,7 @@
     },
     {
      "aspect": "present",
-     "text": "One household works a few flooded fields beside the northern road, with a stone barn on a mound.",
+     "text": "One household works a few flooded fields beside the Teel-Fen road, with a stone barn on a mound. Since Jal-Veesa's Hist sickened, the Hist shoot by the house has dried at its tips.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7222,7 +7222,7 @@
     },
     {
      "aspect": "people",
-     "text": "A Dunmer-descended farmer and his Argonian wife, of the Urvyn family, work the farm.",
+     "text": "Four people live at the farm. They are a Dunmer-descended farmer, his Argonian wife from the Teel-Fen weir-wardens' kin, their grown son, who drives the cart to Stormhold, and a hired hand who sleeps in the barn loft.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7244,7 +7244,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Urvyns send saltrice and eels to Stormhold along the northern road.",
+     "text": "The Urvyns cart their saltrice and the eels of Teel-Fen Weir east to Stormhold. At home the wife cooks for travellers and sells them food for the road. She also buys fresh fish from travellers who bring it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7288,7 +7288,7 @@
     },
     {
      "aspect": "look",
-     "text": "A stone barn and a stone house stand on a mound that lifts the farm above the flooded fields.",
+     "text": "A stone barn and a stone house stand on a mound above the flooded fields. From the top of the mound a walker sees Jal-Veesa's grey Hist to the north and the young tree of Teel-Fen Weir to the south.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7310,7 +7310,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Wildlife in the ditches and fields is the only danger at this quiet farm.",
+     "text": "Mudcrabs and eels in the field ditches are the only danger at the farm itself. The family has watched strangers carrying jars pass south along the road at dusk. The farmer bars the barn door at night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7332,7 +7332,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A traveller asks to rent the Urvyns' barn for a few nights, and the Argonian wife has seen him by the Gandranen creek at dusk.",
+     "text": "A traveller has rented the Urvyns' barn for a few nights. The hired hand has seen him by the Gandranen creek at dusk. The wife asks whether sap from the young tree at Teel-Fen Weir would save the drying Hist shoot by the house. The son is two days late back from Stormhold with the cart.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7354,7 +7354,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Katlas Farm (Skyrim), is a farm of fourteen people with a farmhouse and a stable interior, which serve as the stone house and the barn. Its Nordic pieces are replaced with Dunmer stone and Argonian mud-plaster. Hlaalu Farm (Skyrim) is smaller with one interior and is not used. Still to add: the mound, the flooded fields, the ancestor stones, the Hist shoot and the eel racks.",
+     "text": "Its main source, Katlas Farm (Skyrim), is a farm of fourteen people with a farmhouse and a stable interior, which serve as the stone house and the barn. Its Nordic pieces are replaced with Dunmer stone and Argonian mud-plaster. Hlaalu Farm (Skyrim) is smaller with one interior and is not used. Still to add: cloth sleeping mats in the barn loft, the mound, the flooded fields, the ancestor stones, the Hist shoot and the eel racks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7373,18 +7373,28 @@
    ],
    "gives": [
     {
+     "kind": "free-bed",
+     "detail": "a cloth mat in the barn loft, which the family lets any traveller use",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the Argonian wife sells cooked eel, saltrice and drink for the road, and buys fresh fish",
+     "count": 1
+    },
+    {
      "kind": "harvest-common",
      "detail": "saltrice and greens",
      "count": 2
     },
     {
-     "kind": "cooking-pot",
-     "detail": "the farmhouse",
+     "kind": "fishing",
+     "detail": "the field ditches: eels",
      "count": 1
     },
     {
-     "kind": "trader-innkeeper",
-     "detail": "the Urvyns sell eels and saltrice to passers",
+     "kind": "cooking-pot",
+     "detail": "the farmhouse",
      "count": 1
     }
    ]
