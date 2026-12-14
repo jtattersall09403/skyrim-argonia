@@ -1,0 +1,12 @@
+{
+ "call": "several",
+ "how_strongly": "light",
+ "why": "Tsonac's council of elders and its tree-minder govern the city (held_by), sitting in the Xanmeer at the head of the square; the Stone-Sleepers are a people, not a faction with a banner, so the city shows its elders through its people, its watch and its talk. The Sisei-Xul have a branch here (province plan), in the tree-minder's hall on the square, where Akeeta-Sul teaches; their banner hangs at that hall's door and nowhere else. The Xeech-Leel and the Toh-Reel-Ka have no one here (the_state).",
+ "shows": [
+  {"way": "guards", "faction": "The Tsonac elders"},
+  {"way": "talk", "faction": "The Tsonac elders", "speakers": 6},
+  {"way": "hall", "faction": "The Sisei-Xul", "spaces": ["TsonacTreeMindersHall"]},
+  {"way": "banner", "faction": "The Sisei-Xul"},
+  {"way": "members", "faction": "The Sisei-Xul", "count": 2}
+ ]
+}

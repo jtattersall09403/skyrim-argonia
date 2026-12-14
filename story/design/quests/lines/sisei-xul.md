@@ -225,8 +225,8 @@ rootworm runs to Helstrom from Aroxhu, a walk west of Tazhul.
 
 **6. Grave-Iron** (Tsonac; Balormaak, a ruined Velothi town on the eastern mesa). Okan-Zeel sends the player back to
 Tsonac to learn grave-iron from Gam-Meesh. A spike of it, driven through a raised body, holds it down. The stage opens
-the recipe at his forge (Tsonac's main source, Skyrim's Windhelm, has a blacksmith's forge, anvil, grindstone and
-armour workbench, which serve as it): two iron ingots and a salt pile from Coldbrine (Smithing; the salt pile is
+the recipe at his forge (the open stone forge hall on Tsonac's lower terrace holds the forge, anvil, grindstone and
+armour workbench the record gives): two iron ingots and a salt pile from Coldbrine (Smithing; the salt pile is
 Skyrim's ingredient, which Coldbrine's record gives). The spike is a dagger of ours under our name, with Skyrim's
 silver-weapon keyword, so the undead take extra harm from it as they do from Skyrim's silver swords. Skeletons walk
 the cellars of Balormaak, a walk east of Tsonac onto the mesa, and Ayiin's children have seen torches there at night.

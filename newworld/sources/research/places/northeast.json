@@ -2438,7 +2438,7 @@
    "siting": "riverbank",
    "danger_band_id": "D0",
    "importance": 4,
-   "summary": "Tsonac is a terraced city of stone and timber at the head of the bay's inlet. According to its people, the Hist around which the city is built is asleep. It is the capital of the Arnesian jungle. Its people sell stone and timber to Thorn and owe the Archwardens courtesy alone.",
+   "summary": "Tsonac is a terraced stone city at the head of the bay's inlet, built round a stepped pyramid and a Hist that its people say is asleep. It is the capital of the Arnesian jungle. Its people sell stone and timber to Thorn and owe the Archwardens courtesy alone.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2456,7 +2456,7 @@
     {
      "id": "rise",
      "radius_m": 50,
-     "why": "the sleeping Hist's mound at its centre"
+     "why": "the hilltop square with the Xanmeer and the sleeping Hist"
     }
    ],
    "notes": [
@@ -2540,7 +2540,7 @@
     },
     {
      "aspect": "people",
-     "text": "About forty named townsfolk: masons, timber-cutters, hunters, the tree-minder who hears the Hist's dreams, its pupils and buyers from Thorn who lodge by the quay.",
+     "text": "Thirty-one people live here: masons, timber-cutters, hunters, the tree-minder who hears the Hist's dreams, the tree-minder's pupil and the buyers from Thorn who lodge by the quay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2618,9 +2618,14 @@
     },
     {
      "aspect": "look",
-     "text": "Terraces of squared stone with timber upper storeys climbing a slope from the river quay, a central mound with the Hist and a ring of carved stone steps, sunlit and clean.",
+     "text": "A stepped stone pyramid, the Xanmeer, stands at the head of a paved square on the hilltop, and the sleeping Hist stands in the square inside a ring of carved stone steps. Flat-roofed houses of squared stone stand on low platforms along terraces down the slopes, with solid stone stairs between them, down to the river quay. The town is sunlit and clean.",
      "tier": "EXTRAPOLATED",
      "sources": [
+      {
+       "kind": "reasoning",
+       "title": "Tsonac placed by hand round a Xanmeer-and-Hist square, Mesoamerican stone, never thatch (owner, chat, 2026-12-14)",
+       "locator": "docs/owner-rulings.md"
+      },
       {
        "kind": "reasoning",
        "title": "Tsonac: no UESP page (searched 2026-11-08); the Xit-Xaht of canon as the model"
@@ -2696,12 +2701,17 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Windhelm (Skyrim), is a city of 27 interiors and 120 people, far more than Tsonac's 31, built on a rise above the water, which fits terraces climbing from a quay. Its Nordic carvings and its Talos temple and Hall of the Dead are replaced with squared Argonian stone and timber. Its houses and inn serve as the lodging house and the shops. Lilmoth (King of the Murkmire) is the alternate for the sap-seller's apothecary. Still to add: the central mound with the sleeping Hist and its ring of carved stone steps.",
+     "text": "Tsonac is designed and placed by hand from King of the Murkmire's Xanmeer pieces, because every city source would have to be mostly thrown away to read as Argonian stone. Its Xanmeer is King of the Murkmire's four-stair pyramid with a temple on top, with the Xanmeer door and pillars that stand at the foot of Ixtaxh-Thtithil-Meht's pyramid. The Xanmeer's rooms are made from the Xanmeer interior kit, because every Xanmeer interior in our mods already serves another place. King of the Murkmire's open stone pavilions and colonnades serve the forge, the carver and the market, and the houses are built from the Xanmeer stone kit with rooms of their own. The design is in newworld/places/tsonac/design.md.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "Tsonac placed by hand round a Xanmeer-and-Hist square, Mesoamerican stone, never thatch (owner, chat, 2026-12-14)",
+       "locator": "docs/owner-rulings.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the place's design (newworld/places/tsonac/design.md) and the measured pieces (.claude/skills/place-kit-structures/reference.md)"
       }
      ]
     }
@@ -2802,7 +2812,42 @@
      "detail": "the root landing in the stone ring below the sleeping Hist's mound, where the tree-minder's pupil calls the rootworm",
      "count": 1
     }
-   ]
+   ],
+   "influences": [
+    {
+     "faction": "The Tsonac elders",
+     "role": "governs",
+     "what": "the council of elders and the tree-minder decide the city's business; the elders sit in the Xanmeer",
+     "tier": "EXTRAPOLATED",
+     "source": "the place record's held_by (newworld/sources/research/places/northeast.json, tsonac); story/lore/extrapolation/argonia-4e201-state.md §2.1 'Tribes and tree-minders' and §10.2 (Arnesian Jungle: the Stone-Sleepers of Tsonac)"
+    },
+    {
+     "faction": "The Sisei-Xul",
+     "role": "hall",
+     "what": "a branch of the order of tree-minders, in the tree-minder's hall on the square, where Akeeta-Sul teaches Alteration",
+     "spaces": [
+      "TsonacTreeMindersHall"
+     ],
+     "tier": "EXTRAPOLATED",
+     "source": "story/design/quests/lines/province-plan.md (the Sisei-Xul: Helstrom the mother hall, branches at Aroxhu and Tsonac); story/design/quests/36-cast-roster.md (Akeeta-Sul, Gam-Meesh)"
+    }
+   ],
+   "the_state": {
+    "xeech-leel": {
+     "text": "None of the party's people live here. Tsonac is the Stone-Sleepers' own city, governed by its elders and its tree-minder, and it deals with the party only through the Archwardens: the wardens of Fort Thornmoth man the toll post at Thornway Watch on the track to Thorn and take their toll on every cart of stone and timber. The masons call the toll a tax on their own hands. The elders pay it, give the Archwardens courtesy and nothing more, and do the city's business in the Xanmeer.",
+     "people": [],
+     "hooks": "A carter wants a load of cut stone taken past Thornway Watch by a way that pays no toll. One of the elders wants to know whether the toll at the Watch has been raised by the Archwardens or by the wardens who collect it.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (the party, its offices, the Archwardens), §10.2 (Arnesian Jungle); the place record's summary (owes the Archwardens courtesy alone)"
+    },
+    "toh-reel-ka": {
+     "text": "None of the order live here. Tsonac's Hist sleeps and dreams only to its own tree-minder, so the order has no dreamer and no handler here. A player of the order passes through on the rootworm from Helstrom and the boat to Thorn, and meets only the city's own people.",
+     "people": [],
+     "hooks": "",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5 (the order: handlers in the cities, dreamers in the forts' cellars); story/design/quests/lines/main-plot.md (MN07 passes through Tsonac and names no one of the order here)"
+    }
+   }
   },
   {
    "id": "outpost-12-m63",

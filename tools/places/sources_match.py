@@ -172,6 +172,11 @@ JUDGED = {
                            "lean-tos from Bonestrewn Grove: the one candidate with an interior for the leader's hut "
                            "(Bonestrewn Grove has none, Wyrmstooth three people, the Stormcloak camp is Nordic) and "
                            "with twelve people for the lookouts and boat crew (MN11's landing, the Hollow Tide Run)"),
+    "tsonac": ("kingofthemurkmire.marker.ixtaxh-thtithil-meht",
+               "hand-placed round a Xanmeer-and-Hist square in Mesoamerican stone (owner, 2026-12-14): King of the "
+               "Murkmire's Xanmeer pieces are its main components, the four-stair pyramid with its temple as the "
+               "Xanmeer and Ixtaxh's door group (the Xanmeer door with its pillars) as the Xanmeer's door; "
+               "the open pavilions and colonnades for the open trades; stone houses kit-built"),
 }
 for _pid, (_sid, _why) in JUDGED.items():
     FIXED[_pid] = (_sid, re.compile("^" + re.escape(_sid) + "$"))

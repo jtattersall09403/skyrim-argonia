@@ -333,7 +333,7 @@
 {"place_id":"tselan","terrain_need_id":"flat-pad","radius_m":40.0,"why":"houses and a stone store"}
 {"place_id":"tselan","terrain_need_id":"shore-access","radius_m":50.0,"why":"it stands on the river"}
 {"place_id":"tsonac","terrain_need_id":"flat-pad","radius_m":160.0,"why":"the terraced city"}
-{"place_id":"tsonac","terrain_need_id":"rise","radius_m":50.0,"why":"the sleeping Hist's mound at its centre"}
+{"place_id":"tsonac","terrain_need_id":"rise","radius_m":50.0,"why":"the hilltop square with the Xanmeer and the sleeping Hist"}
 {"place_id":"tsonac","terrain_need_id":"shore-access","radius_m":80.0,"why":"the river quays below the terraces"}
 {"place_id":"tydeos","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the hamlet at the ridge foot"}
 {"place_id":"uluo","terrain_need_id":"flat-pad","radius_m":110.0,"why":"the town's raft-landing and halls"}

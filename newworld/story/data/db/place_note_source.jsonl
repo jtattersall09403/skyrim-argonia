@@ -7451,6 +7451,7 @@
 {"place_id":"tsonac","aspect_id":"look","source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"tsonac","aspect_id":"look","source_id":"dossier-story-lore-tribes-md"}
 {"place_id":"tsonac","aspect_id":"look","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"tsonac","aspect_id":"look","source_id":"reasoning-docs-owner-rulings-md"}
 {"place_id":"tsonac","aspect_id":"look","source_id":"reasoning-tsonac-no-uesp-page-searched-2026-11-08-the-xit-xaht-of-canon-as-the-m"}
 {"place_id":"tsonac","aspect_id":"overview","source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"tsonac","aspect_id":"overview","source_id":"dossier-story-lore-tribes-md"}
@@ -7464,7 +7465,8 @@
 {"place_id":"tsonac","aspect_id":"present","source_id":"dossier-story-lore-tribes-md"}
 {"place_id":"tsonac","aspect_id":"present","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"tsonac","aspect_id":"present","source_id":"reasoning-tsonac-no-uesp-page-searched-2026-11-08-the-xit-xaht-of-canon-as-the-m"}
-{"place_id":"tsonac","aspect_id":"source","source_id":"reasoning-the-place-s-source-places-and-what-they-hold-python3-m-tools-newworld-"}
+{"place_id":"tsonac","aspect_id":"source","source_id":"reasoning-docs-owner-rulings-md"}
+{"place_id":"tsonac","aspect_id":"source","source_id":"reasoning-the-place-s-design-newworld-places-tsonac-design-md-and-the-measured-p"}
 {"place_id":"tydeos","aspect_id":"dangers","source_id":"extrapolation-newworld-sources-research-cultures-json","locator":"oxblood"}
 {"place_id":"tydeos","aspect_id":"dangers","source_id":"map-cell-3-91"}
 {"place_id":"tydeos","aspect_id":"economy","source_id":"extrapolation-newworld-sources-research-cultures-json","locator":"oxblood"}

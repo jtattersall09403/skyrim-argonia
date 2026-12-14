@@ -310,6 +310,7 @@
 {"id":"reasoning-chalkmoth-pit-no-uesp-page-mesa-stone-and-chalk-workings","kind":"reasoning","title":"Chalkmoth Pit: no UESP page; mesa stone and chalk workings"}
 {"id":"reasoning-chixathe-mesa-no-uesp-page-velothi-sarpa-and-stone-sleeper-facts","kind":"reasoning","title":"Chixathe Mesa: no UESP page; Velothi, Sarpa and Stone-Sleeper facts"}
 {"id":"reasoning-cultures-json-magenta","kind":"reasoning","title":"cultures.json magenta"}
+{"id":"reasoning-docs-owner-rulings-md","kind":"reasoning","title":"Tsonac placed by hand round a Xanmeer-and-Hist square, Mesoamerican stone, never thatch (owner, chat, 2026-12-14)","locator":"docs/owner-rulings.md"}
 {"id":"reasoning-dres-slave-raids-on-the-stormhold-border-stormhold-md-hist-pool-siting","kind":"reasoning","title":"Dres slave-raids on the Stormhold border (stormhold.md); Hist pool siting (hist-placement.md)"}
 {"id":"reasoning-east-empire-company-wharves-and-stores-outlast-the-company-argonia-4e2","kind":"reasoning","title":"East Empire Company wharves and stores outlast the Company (argonia-4e201-state.md)"}
 {"id":"reasoning-farm-in-the-tulmek-washes-rose-culture","kind":"reasoning","title":"farm in the Tulmek Washes, rose culture"}
@@ -388,6 +389,7 @@
 {"id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo","kind":"reasoning","title":"the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"}
 {"id":"reasoning-the-map-labels-it-downed-bathysphere-the-diving-bell-trade-at-bell-sta","kind":"reasoning","title":"The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"}
 {"id":"reasoning-the-map-s-logging-camp-label-name-agent-invented","kind":"reasoning","title":"the map's [Logging Camp] label; name AGENT_INVENTED"}
+{"id":"reasoning-the-place-s-design-newworld-places-tsonac-design-md-and-the-measured-p","kind":"reasoning","title":"the place's design (newworld/places/tsonac/design.md) and the measured pieces (.claude/skills/place-kit-structures/reference.md)"}
 {"id":"reasoning-the-place-s-source-places-and-what-they-hold-python3-m-tools-newworld-","kind":"reasoning","title":"the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"}
 {"id":"reasoning-the-red-bramman-founding-is-the-town-s-own-telling-canon-names-bramman","kind":"reasoning","title":"the Red Bramman founding is the town's own telling: canon names Bramman a pirate-king of Topal Bay, not this town's founder"}
 {"id":"reasoning-the-river-at-the-post-is-joined-to-the-sea-water-raster-2026-11-17","kind":"reasoning","title":"the river at the post is joined to the sea (water raster, 2026-11-17)"}

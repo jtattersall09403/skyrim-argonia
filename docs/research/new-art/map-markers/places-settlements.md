@@ -14,7 +14,7 @@
 | stormhold | Stormhold | city | The Shadowfen Border (Stormhold) | stone-and-mud on mounds, Dunmer ornate stone, Argonian mud huts | no: "mounds and ravines beside the river"; waterfall | stone city around a waterfall | customs, Vicecanons, Dunmer; D0 |
 | thorn | Thorn | city | The Warden Marches | Imperial stone/Dres stonework, grassland border town | no: grassland on coast; boardwalk village nearby not within | grassland border town on coast | saltrice, tolls, smuggling; D0 |
 | truowa | Truowa | city | Lilmoth and the Murkmire Coast | trading city on lake shore | not said: not said | lake harbour city | merchant council, trade; D0 |
-| tsonac | Tsonac | city | The Stone-Sleepers of Tsonac (Tsona-Kaleel) | terraced stone and timber | no: "terraced city at the inlet" | terraced stone city around sleeping Hist | capital of Arnesian jungle; D0 |
+| tsonac | Tsonac | city | The Stone-Sleepers of Tsonac (Tsona-Kaleel) | terraced stone round a stepped pyramid | no: "terraced stone city at the inlet" | stepped pyramid over a square with the sleeping Hist | capital of Arnesian jungle; D0 |
 | gul-tej | Gul-Tej | town | The Gideon Frontier | timber market town (pale-green; thin) | not said: not said | river-fork market town | caravan/Naka-Desh market; D1 |
 | inoja | Inoja | town | The Clay-Mound People of Aroxhu (Oxhu-Teeleel) | clay mound | no: market town on river crossing, mound country | mound market town at crossing | confederacy trade post for outsiders; safe D0 |
 | jal-veesa | Jal-Veesa | town | The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) | reed boats, mats, reeds | part: market by Hist pool; reed beds, weirs (stilts not said) | reed-bed market by a Hist pool | reed goods, fish; D1 |
