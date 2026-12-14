@@ -91,7 +91,7 @@
     "role": "lodger"
    },
    "role": "merchant",
-   "trade": "the gang's cook; keeps the cook's stall of dried fish and lamp oil",
+   "trade": "the gang's cook; keeps the cook's stall in the hold: daggers and bows from the neighbours, healing potions and soul gems, dried fish and lamp oil",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -100,7 +100,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She cooks for the reed gang at the spit pot in the barge's hold, sleeps there and sells dried fish and lamp oil to whoever comes aboard. Each new gang meets her first, at that spit pot, before the gang-master takes their names.",
+     "text": "She cooks for the reed gang at the spit pot in the barge's hold, sleeps there and sells daggers, bows, healing potions and soul gems, with dried fish and lamp oil, to whoever comes aboard. Each new gang meets her first, at that spit pot, before the gang-master takes their names.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_give:outpost-m13-m65/0",
@@ -131,7 +131,7 @@
    "personality": {
     "situation": "the barge is back with a new gang asleep in its locked hold, and she has the pot on for them",
     "attitude": "warm",
-    "cares": "feeding the gang; her stall of dried fish and lamp oil; the newcomers' first meal",
+    "cares": "feeding the gang; her stall in the hold; the newcomers' first meal",
     "register": "plain",
     "why": "the cook every new gang meets first at her spit pot (mn01 voice: warm)",
     "ties": [

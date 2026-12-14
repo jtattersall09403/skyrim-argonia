@@ -1527,7 +1527,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Ferry fares in coin or goods, fish and a small trade in spare poles, rope and lamp oil. The ferry-master tells the elder what crossed.",
+     "text": "Ferry fares in coin or goods, fish and a small trade in spare poles, rope, lamp oil, fishing spears and bayou herbs. The ferry-master tells the elder what crossed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3393,7 +3393,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Toll for the landing, lodging, boat repair, fish and a small trade in lantern oil and rope.",
+     "text": "Toll for the landing, lodging, boat repair, fish and a small trade in lantern oil, rope, boat-mending tools and fishing spears.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6199,7 +6199,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The garrison takes a toll from boatmen who put in at the landing below the keep and buys its provisions from the fishermen of Karketa. The men sell any spare fish at the gate.",
+     "text": "The garrison takes a toll from boatmen who put in at the landing below the keep and buys its provisions from the fishermen of Karketa. The men sell spare fish, and the garrison's spare torches, arrows and healing potions, at the gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

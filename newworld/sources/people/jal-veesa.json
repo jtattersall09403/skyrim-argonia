@@ -149,7 +149,7 @@
     "role": "head"
    },
    "role": "merchant",
-   "trade": "seller of reed boats, mats, rope and dried fish at the jetty market",
+   "trade": "seller at the jetty market: dried fish, fishing knives and spears, bows, bog-iron knives and axes, healing potions, beside the town's reed boats, mats and rope",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -197,7 +197,7 @@
    "personality": {
     "situation": "she stands at her racks on the jetty lane calling to Stormhold's buyers, a few steps from Mizeera, who sells the same fish",
     "attitude": "warm",
-    "cares": "selling reed boats, mats, rope and dried fish; keeping the buyers from Mizeera's racks",
+    "cares": "selling at the jetty market; keeping the buyers from Mizeera's racks",
     "register": "salesman",
     "ties": [
      {

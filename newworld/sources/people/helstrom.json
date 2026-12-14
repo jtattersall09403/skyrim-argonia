@@ -1649,7 +1649,7 @@
     "role": "head"
    },
    "role": "merchant",
-   "trade": "market trader in Murkwood feathers, sap, eggs and river fish",
+   "trade": "market trader in Murkwood feathers, sap and eggs, the city's bows, bone daggers and arrows, healing draughts and soul gems",
    "wealth": "W4",
    "level": null,
    "status": "alive",
@@ -1693,7 +1693,7 @@
    "personality": {
     "situation": "feathers fetch more this month, and she still owes Hixee-Ra a favour she would rather pay in coin",
     "attitude": "civil",
-    "cares": "the price of feathers, sap, eggs and fish; the raft crews who sell to her",
+    "cares": "the price of feathers, sap, eggs and bows; the raft crews who sell to her",
     "register": "salesman",
     "ties": [
      {

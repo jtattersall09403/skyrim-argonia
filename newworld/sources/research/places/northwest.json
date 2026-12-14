@@ -2575,7 +2575,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Doomstone Tower (Skyrim), is a Nordic tower with no interior, so its Nordic pieces are replaced with a low Imperial-style stone hut. The record needs no interior, so the hut is an outside prop and the reeve and guards work in the open. Ree-An-Wo (King of the Murkmire) lends its glowing bog beacons for the lamp and its rustic tables and chests for the stall. Still to add: the bar across the causeway, the lamp post, the reeve's shed, the oil-and-rope stall, the grave-stake and the Dunmer ancestor stone.",
+     "text": "Its main source, Doomstone Tower (Skyrim), is a Nordic tower with no interior, so its Nordic pieces are replaced with a low Imperial-style stone hut. The record needs no interior, so the hut is an outside prop and the reeve and guards work in the open. Ree-An-Wo (King of the Murkmire) lends its glowing bog beacons for the lamp and its rustic tables and chests for the stall. Still to add: the bar across the causeway, the lamp post, the reeve's shed, the reeve's stall, the grave-stake and the Dunmer ancestor stone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6432,7 +6432,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cut reed goes downriver to Stormhold's mat-makers by barge. The cook sells dried fish and lamp oil in the barge's hold, where she cooks and sleeps.",
+     "text": "Cut reed goes downriver to Stormhold's mat-makers by barge. The cook sells daggers, bows, healing potions and soul gems from the neighbours, with dried fish and lamp oil, in the barge's hold, where she cooks and sleeps.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
