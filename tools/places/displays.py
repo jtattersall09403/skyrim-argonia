@@ -87,9 +87,8 @@ def main(argv: list[str]) -> int:
     if a.place:
         bad = place_faults(a.place)
     else:
-        from tools.places.draft import io
-        bad = [f"{d.name}: {b}" for d in sorted(io.PLACES.iterdir())
-               if "@" not in d.name and (d / "place.json").exists() for b in place_faults(d.name)]
+        from tools.places.variant import game_places
+        bad = [f"{pid}: {b}" for pid in game_places() for b in place_faults(pid)]
     for b in bad:
         print(b)
     return 1 if bad else 0
