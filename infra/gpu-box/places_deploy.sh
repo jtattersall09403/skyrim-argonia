@@ -56,6 +56,7 @@ reds_out() {
 }
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp; quests=out/ArgoniaQuests.esp
 seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=()
+held=""   # the places whose plan failed (the refresh below sets it): the quests say so
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # the places plugin and every place's check current for main's place files, before anything reaches the play machine:
 # what the refresh names stale (a check of another plugin, place files changed since) is built and checked here

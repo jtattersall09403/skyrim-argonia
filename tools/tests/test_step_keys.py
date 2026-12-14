@@ -82,3 +82,11 @@ def test_the_places_view_reads_paths_set_before_it():
     src = DEPLOY.read_text()
     assert src.index("quests=out/ArgoniaQuests.esp") < src.index("view() {")
     assert "sha256sum < \"$esp\"" in src[src.index("view() {"):src.index("view() {") + 300]
+
+
+def test_the_early_quests_run_has_every_variable_it_reads(tmp_path):
+    """2026-12-14: the early run stopped on `held: unbound variable` and the quests ran in turn after the checks."""
+    src = DEPLOY.read_text()
+    early = src.index('if [ "${early:-0}" = 1 ]')
+    for var in ("held=", "quests=", "scenes=", "esp=", "esm="):
+        assert src.index(var) < early, var
