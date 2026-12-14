@@ -2111,3 +2111,9 @@ Made kit pieces are made by the Tripo route (concept image, Tripo image to model
 "I approve Tsonac placed by hand round a Xanmeer-and-Hist square"
 
 Tsonac's source is settled: designed and placed by hand round a Xanmeer-and-Hist square, Mesoamerican stone, never thatch ("If I wanted thatched roof buildings I would just use the Skyrim ones. I asked for Mesoamerican style stone architecture").
+
+## 2026-12-14: G-our-own-concept-art-by-fal-is-the-style-source (owner, chat)
+
+"Use fal to generate our own concept art. And *you* should compare the images side by side with relevant Moebius and Morrowind and beyond Skyrim Argonia stills and concept art - for the visual quality and "otherworldliness" and uniqueness bar, not for like for like similarity. Then use our concept images going forward. Publish them on the artifact too, with the Moebius and Morrowind and beyond Skyrim images for my comparison"
+
+Our own concept art is made with Fal and is the style source for made pieces and designs from then on. The lead itself compares it side by side with Moebius, Morrowind and Beyond Skyrim: Argonia art, for visual quality, otherworldliness and uniqueness, never for likeness. It is published with those references beside it for his comparison.
