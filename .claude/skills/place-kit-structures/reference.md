@@ -144,6 +144,44 @@ XanmeerLDoor03                       4.6x  1.2x  4.2 lo[-159, 227, -2] tops_m[0.
 XanmeerDoor03                        4.6x  1.2x  4.2 lo[-159, 227, -2] tops_m[0.06,4.00,3.66] openback[] colY
 ```
 
+## Form keys of the proven pieces
+
+Quote a key in the shell: it holds a space.
+
+| piece | form key |
+|---|---|
+| XanmeerExtWall01 | King of the Murkmire.esp:5E248F |
+| XanmeerExtWallCor | King of the Murkmire.esp:5E2492 |
+| XanmeerExteriorFloor | XanmeerResources.esp:000001 |
+| XanmeerExtStairs01 | King of the Murkmire.esp:05BF22 |
+| XanmeerNewSet02Wall05 | King of the Murkmire.esp:2C6FDD |
+| XanmeerNewSet02WallOpen03 | King of the Murkmire.esp:2C6FE1 |
+| XanmeerNewSet02Pedestal03 | King of the Murkmire.esp:2C6FF1 |
+| XanmeerNewSet02Roof02CorOut | King of the Murkmire.esp:2C6FEC |
+| XanmeerNewSet02Roof02Straight01 | King of the Murkmire.esp:2C6FE9 |
+| XanmeerExtObelisk01 | King of the Murkmire.esp:045C48 |
+| XanmeerBustSnake01Moss | King of the Murkmire.esp:3ED12E |
+| XanmeerLDoor01 | King of the Murkmire.esp:056D53 |
+| XanmeerExtWallPillar01 / 02 | King of the Murkmire.esp:05BF2B / 05BF2C |
+| XanmeerBustArgonian03Closed | King of the Murkmire.esp:5E24A1 |
+| XanmeerBrazier03 | King of the Murkmire.esp:056D2E |
+
+The measured table above names meshes by file; the outer set's `XanmeerExterior...` rows (XanmeerResources.esp) and
+King of the Murkmire's `XanmeerExt...` statics are the same meshes: use the King of the Murkmire keys, except the floor.
+
+## Origins and placing offsets
+
+- Outer-set wall and floor: the origin is the midpoint of the module's west edge (wall thickness inward). A wall run
+  along a face is placed at each module's edge midpoint (`i*256+128`).
+- `XanmeerExtWallCor` replaces both walls of its corner module: SW rot 0 at (x0, y0+128); NW rot 90 at (x0+128, y1);
+  NE rot 180 at (x1, y1-128); SE rot 270 at (x1-128, y0).
+- A flight at 0.77 is 475 long (about 2 modules): its origin sits 30 units outside the edge it climbs, and the
+  tier below needs 2 free modules in front of the face.
+- `XanmeerBustArgonian01`'s origin is 197 units behind its face (it faces -Y): set origin = target - 197 x scale
+  along its heading. It is 0.8 x 1.0 x 1.0 m; it sits on a pedestal's measured top, never above it.
+- Dressing sizes: undergrowth 4.8 m wide, swamp cypress 25 m tall (0.45 beside a small structure), palms about 19 m
+  (0.5 to 0.6), moss cluster 1.4 m (up to 2).
+
 ## Pieces used in the proven builds
 
 | piece | size (m) | origin and faces | used as |

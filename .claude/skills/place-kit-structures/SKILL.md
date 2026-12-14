@@ -46,7 +46,8 @@ a house the door's wall. Size against a person (128 units). A house is at least 
 ## 3. Choose the site
 
 Build on open ground that falls by less than half a course under the footprint: probe the corners and the middle
-(`look <place> probe x,y`, ground at `box[0][2]`) and set the structure's base 16 units below the lowest. A terrace
+(`look <place> probe x,y`, ground at `box[0][2]`) and set the structure's base 16 units below the lowest. Where no spot in the area falls less than that, take the
+least-falling one and bury the high side, or step the structure down the fall by courses. A terrace
 goes into a slope that rises behind it, so its open backs sit in the earth. Keep trees out of the footprint and of the
 camera's line: a still through a canopy is useless.
 
@@ -54,7 +55,9 @@ camera's line: a still through a canopy is useless.
 
 1. Pick one origin and heading; place each piece in that frame:
    `look <place> place <form key> <x,y,z> --rot <deg> --why "<what it is in the plan>"`. `--rot` turns clockwise
-   from above; a piece's `-X` side faces west at 0, north at 90, east at 180, south at 270. Keep the ids of every
+   from above; a piece's `-X` side faces west at 0, north at 90, east at 180, south at 270. Form keys, origins and
+   the placing offsets of corners, flights and busts are in reference.md. Plants and loose things go on the
+   ground with `--above 0` and no z. Keep the ids of every
    piece you place in a file as you go: a group subject (`id+id+...`) is how you look at the structure, and the
    only way to take it back out.
 2. Order: the ground course, then each level's floor on the top the measure gives, then flights, then the crown
@@ -90,12 +93,15 @@ hanging moss, marshmerrow, date palms, mossy rocks, moss clusters. Use a piece's
 
 ## 6. Look
 
-Take stills from a fixed three-quarter camera after each course (`look <place> at <x,y,z> --stand <x,y,z>`; the
-`--stand` z above any foliage), then the review set: far and high (`at <group> --from se --high --noon`), at eye
-height from where a person walks up (`--from s --eye`), and near on one joint. Read each still cold (`place-look`,
-The cold look): a seam, two faces fighting, an open back, a black hole at a join, a piece floating or buried, scale
-against the figure, growth hiding the face, dirt showing between a flight and the face it climbs (move the flight
-onto the face until a section shows them touching: `look <place> section A B` across the join). A fault the recipe made is cured by rewriting the step that made it.
+Take a still after each course from one fixed three-quarter camera (`look <place> at <x,y,z> --stand <x,y,z>`,
+the stand clear of any canopy and above any foliage). Then the review set: far and high (`at <group> --from se
+--high --noon`, `--no-canopy` if a tree fills the lens), at eye height by `--stand x,y,z` on the path a person walks
+up, 1.6 m above its ground (the automatic `--eye` camera lands in tall grass), and near on one joint.
+
+Read each still cold (`place-look`, The cold look): a seam, two faces fighting, an open back, a black hole at a
+join, a piece floating or buried, scale against the figure, growth hiding the face, dirt between a flight and the
+face it climbs (move the flight onto the face until `look <place> section A B` across the join shows them
+touching). A fault the recipe made is cured by rewriting the step that made it.
 
 ## Where to build: the scratch session
 
