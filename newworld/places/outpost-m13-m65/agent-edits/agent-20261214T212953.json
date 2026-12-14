@@ -1,0 +1,34 @@
+{
+ "save_id": "agent-20261214T212953",
+ "place_id": "outpost-m13-m65",
+ "name": "the source's farm clothes taken off Okeeh's stand in the hold: he sells daggers, bows, potions, soul gems, dried fish and lamp oil, not clothes (place-stock, Goods on show; displays 15g)",
+ "at": "2026-12-14T21:29:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC20",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEC20",
+    "base": "Skyrim.esm:01BE1A",
+    "pos": [
+     2876.5144,
+     3698.5037,
+     7088.095
+    ],
+    "rot": [
+     1.5704936,
+     0.009541137,
+     3.140264
+    ],
+    "scale": 1
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-14T21:29:53Z"
+  }
+ ]
+}

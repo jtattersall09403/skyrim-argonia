@@ -17,7 +17,7 @@ unit (g16).
   don't get attacked in the camp or by the landing"); the world's wild ones keep to the banks away from the landing.
 - Signs: Okeeh's trader disc hangs from a mooring piling at the jetty's land end (LOOK001), facing the lane.
   No faction banner: no faction holds the camp (an Owing gang under a gang-master), and none of the nine fits.
-- LOOK006/LOOK007 (hull and masts of one ship) stay accepted as overlap.
+- LOOK006/LOOK007 (hull and masts of one ship) stay accepted as overlap. Okeeh's stand shows only his list: the source's farm clothes (1BEC20) taken out 2026-12-14 (displays green).
 - Worktree `out` must be a link to the main tree's out.
 
 ## Passes 2026-12-03 to 05 (#118)
