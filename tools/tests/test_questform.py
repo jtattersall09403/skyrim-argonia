@@ -644,3 +644,22 @@ def test_a_quest_never_places_a_door():
     d["placement"] = {"base": {"kind": "existing_base", "id": "031897:Skyrim.esm"}, "anchor": {"place": "helstrom", "rule": "surface"}}
     out = rules.check(f)
     assert ("door-new" in {r for r, _ in out}) and any(d["id"] in m for _, m in out)
+
+
+def test_two_exterior_refs_are_away_by_distance_not_by_their_shared_worldspace_cell():
+    """2026-12-14 (update-126): an exterior ref's cell read as the worldspace (000800), so any two exterior refs were
+    "the same cell" and a switch 30,000 units away was refused; exteriors are measured by distance in game units."""
+    class F:
+        def __init__(self, at):
+            self.at = at
+
+        def position(self, k):
+            return self.at[k]
+    ws = {"cell": "000800", "interior": False}
+    far = F({"a": {**ws, "x": 0, "y": 0, "z": 0}, "b": {**ws, "x": 30000, "y": 0, "z": 0}})
+    near = F({"a": {**ws, "x": 0, "y": 0, "z": 0}, "b": {**ws, "x": 500, "y": 0, "z": 0}})
+    room = F({"a": {"cell": "c1", "interior": True, "x": 0, "y": 0, "z": 0},
+              "b": {"cell": "c1", "interior": True, "x": 0, "y": 0, "z": 0}})
+    assert rules._away_one(far, "a", "b", "stage 10") == []
+    assert [r for r, _ in rules._away_one(near, "a", "b", "stage 10")] == ["away"]
+    assert "same cell" in rules._away_one(room, "a", "b", "stage 10")[0][1]

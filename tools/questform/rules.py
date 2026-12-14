@@ -1021,10 +1021,12 @@ def _away_one(fm: Form, cause, ref, where):
     if a is None or b is None:
         who = cause if a is None else ref
         return [("away", f"{where} switches {ref}: {who} has no position, so it cannot be shown away from the player")]
-    if a["cell"] == b["cell"]:
-        return [("away", f"{where} switches {ref} in the same cell as {cause}, where the player is")]
     if a["interior"] or b["interior"]:
+        if a["cell"] == b["cell"]:
+            return [("away", f"{where} switches {ref} in the same cell as {cause}, where the player is")]
         return []
+    # two exterior refs: by distance, never by cell (an exterior ref's cell may be its worldspace, which every
+    # exterior ref shares; within one grid cell the distance is under AWAY_UNITS all the same)
     d = math.dist((a["x"], a["y"], a["z"]), (b["x"], b["y"], b["z"]))
     if d < AWAY_UNITS:
         return [("away", f"{where} switches {ref} {d:.0f} units from {cause} outdoors (away is {AWAY_UNITS:.0f} "

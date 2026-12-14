@@ -226,7 +226,8 @@ def write_key(esp: Path, shards: list[str], world_sha: str) -> str:
 # never makes a place stale (code_key hashes the rest of this file by its syntax tree)
 KEY_ONLY = {"code_key", "_code_key", "_make_code_key", "_build_src", "place_key", "key_stands", "built_name", "built_files", "plan_stale",
             "formids_part", "shared_shard", "world_stands", "KEY_ONLY", "LEGACY_CODE_KEYS", "NOT_BUILT", "CHECKED_TOO",
-            "CHECK_READS", "CHECK_ONLY_SUFFIX", "checked_files", "ONCE_BUILT", "key_parts", "plan_why"}
+            "CHECK_READS", "CHECK_ONLY_SUFFIX", "checked_files", "ONCE_BUILT", "key_parts", "plan_why",
+            "unnamed_from_elsewhere", "any_code", "held_code", "ANY_CODE_ENV"}
 # code keys of plans made before code_key read this file by its syntax tree: a plan of such a key and the same files
 # stands (2026-12-05, build.py as of 3f8e83fce)
 LEGACY_CODE_KEYS = ("7ce774130d3df670",)
@@ -376,7 +377,25 @@ def plan_why(pdir: Path, shard: Path, world_key: str) -> list[str]:
     return why + [f"its {k} moved" for k in now if was.get(k) != now[k]]
 
 
-def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", shard: Path | None = None) -> str | None:
+# set by a fast update (tooling/fast_places.sh): a place it does not name takes a plan of its files, world, stock and
+# travel whatever build code made it, so a change of this file never makes the unnamed places wait on a new plan
+ANY_CODE_ENV = "ARGONIA_PLACES_ANY_CODE"
+
+
+def any_code() -> bool:
+    return os.environ.get(ANY_CODE_ENV) == "1"
+
+
+def held_code(shard: Path | None) -> str | None:
+    """The build code key a plan was made under (its keyparts.json), or None."""
+    try:
+        return json.loads(((shard or Path("/nonexistent")) / "keyparts.json").read_text()).get("code")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", shard: Path | None = None,
+               code_free: bool = False) -> str | None:
     """The plan's key now when the held key is it, or the key the same files had before the checks' own files left
     the build's (the plan stands; nothing is rebuilt for the change of key alone); None when the plan is stale."""
     if not held:
@@ -389,7 +408,8 @@ def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", s
         once = {r: x for r, x in json.loads(fj.read_text()).items() if not built_name(r)}   # keyed then, read no more
     except (OSError, ValueError):
         once = None
-    for code in (None, *LEGACY_CODE_KEYS):
+    made = held_code(shard) if code_free else None
+    for code in (None, *LEGACY_CODE_KEYS, *([made] if made else [])):
         for legacy in (False, True):
             for o in ((None, once) if once and not legacy else (None,)):
                 if (code or legacy or o) and held == place_key(pdir, world_key, legacy, code, o) + suffix:
@@ -3033,7 +3053,7 @@ def shard_homes(pid: str) -> list[Path]:
     return [OUT, OUT / "draft_check" / pid, *more, *([main / "out" / "places"] if main else [])]
 
 
-def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool) -> Path | None:
+def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool, code_free: bool = False) -> Path | None:
     """Another build's plan of this place copied into this one's shard when its key is the key this build would plan
     under (the place files, the code, the stock and travel, the world records it read): a draft check and the places
     build plan the same place once between them. Returns where it came from, or None."""
@@ -3045,7 +3065,8 @@ def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool) -> Path | No
         try:
             held = (src / "key.txt").read_text()
             was = json.loads((src / "world.json").read_text())
-            if key_stands(held, pdir, world_stamp(pid, was["cells"])["key"], ":nonav" if no_navmesh else "", src) is None:
+            if key_stands(held, pdir, world_stamp(pid, was["cells"])["key"], ":nonav" if no_navmesh else "", src,
+                          code_free) is None:
                 continue
             if not ids_stand(pdir, src):   # planned on other form ids than the place's now
                 continue
@@ -3140,9 +3161,21 @@ def unnamed_from_elsewhere(pid: str, root: Path, out: Path, named) -> Path | Non
     if pid in named or not (root / pid / "place.json").exists():
         return None
     shard = out / "shards" / pid
+    free = any_code()
     if (shard / "plan.json").exists() and world_stands(pid, shard):
-        return None
-    return shared_shard(pid, root / pid, out, False) or shared_shard(pid, root / pid, out, True)
+        if not free:
+            return None
+        try:   # a fast update: the plan here stands only when it is of these files, whatever code made it
+            held = (shard / "key.txt").read_text()
+            was = json.loads((shard / "world.json").read_text())
+            if key_stands(held, root / pid, world_stamp(pid, was["cells"])["key"], held[64:], shard, True) \
+                    and ids_stand(root / pid, shard):
+                return None
+        except (OSError, ValueError, KeyError):
+            pass
+        for f in ("plan.json", "key.txt"):   # of other files: never written; another build's plan or left out
+            (shard / f).unlink(missing_ok=True)
+    return shared_shard(pid, root / pid, out, False, free) or shared_shard(pid, root / pid, out, True, free)
 
 
 def world_stands(pid: str, shard: Path) -> bool:

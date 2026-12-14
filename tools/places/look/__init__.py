@@ -119,12 +119,18 @@ def _call_once(req: dict, timeout: float) -> dict:
 def call(req: dict, timeout: float = 900.0) -> dict:
     """One request to the daemon; a connection reset (the daemon restarting under the call) is retried once."""
     try:
-        return _call_once(req, timeout)
+        out = _call_once(req, timeout)
     except RESET:
         if req.get("verb") in ("_ping", "_stop"):
             raise
         ensure()
-        return _call_once(req, timeout)
+        out = _call_once(req, timeout)
+    if out.get("readmit"):   # a place larger than the daemon was admitted for: it left; started again for this place
+        print(f"look: the daemon starts again for {req.get('place')}: {out.get('error')}", file=sys.stderr)
+        FIRST_PLACE["place"] = req.get("place") or ""
+        ensure()
+        out = _call_once(req, timeout)
+    return out
 
 
 def _alive() -> bool:

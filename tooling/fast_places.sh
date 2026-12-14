@@ -49,7 +49,9 @@ fi
 if [ -n "$places" ]; then
   # every other place of the last checked set is written from the plan the shared test made of it (its tree's out),
   # where that plan is of these files and this world file; a place it would leave out stops the update
-  ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places \
+  # whatever build code made that plan (ARGONIA_PLACES_ANY_CODE): a change of the place build never makes a fast
+  # update wait on the shared test to plan the unnamed places again
+  ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places \
     "$py" -m tools.places refresh $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the build failed (above)"
   tick "build and checks $CHECKS"
   lost=$("$py" -m tools.places.plugin_places missing "$SEAL_DIR/$base/places/plugin/build.json" out/places/plugin/build.json)

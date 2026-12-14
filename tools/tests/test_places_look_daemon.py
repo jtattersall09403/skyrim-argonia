@@ -260,3 +260,46 @@ def test_a_daemon_gives_freed_memory_back_and_keeps_two_scenes_at_most():
     assert hasattr(ctypes.CDLL("libc.so.6"), "malloc_trim")
     src = Path(daemon.__file__).read_text()
     assert "release_freed()" in src.split("def answer", 1)[1] and "len(self.scenes) > 1" in src
+
+
+def test_a_daemon_leaves_soon_when_the_machine_is_short_and_when_its_session_ends(monkeypatch):
+    """2026-12-14: a finished agent's daemon held 13 GB with swap full until its 1200 s idle ran out."""
+    from tools.places import heavy_lock
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "64")
+    now = time.time()
+    last = now - daemon.SHORT_IDLE - 1
+    assert daemon.why_leave(D(), last, now, ROOT) is None              # plenty free, nobody waits
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "1")
+    assert "GB available" in daemon.why_leave(D(), last, now, ROOT)
+    assert daemon.why_leave(D(), now - 5, now, ROOT) is None            # short, but called a moment ago
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "64")
+    q = heavy_lock.lock_dir() / "queue"
+    q.mkdir(parents=True)
+    (q / "1-0-1").write_text('{"kind": "place build helstrom", "pid": %d}' % os.getpid())
+    assert "waits for memory" in daemon.why_leave(D(), last, now, ROOT)
+    (q / "1-0-1").unlink()
+    d = D()
+    d.owner = 2 ** 22 + 7                                               # no such process
+    assert "session" in daemon.why_leave(d, now, now, ROOT)
+
+
+def test_a_place_larger_than_the_daemon_was_admitted_for_makes_it_start_again(tmp_path, monkeypatch):
+    import json
+    from tools.places import heavy_lock
+    held = tmp_path / "held"
+    held.write_text(json.dumps({"kind": "look daemon", "est": 2.5 * heavy_lock.GB}))
+    monkeypatch.setattr(heavy_lock, "_held", held)
+    peaks = {"look daemon jal-veesa": 3.15 * heavy_lock.GB, "look daemon small": 1.0 * heavy_lock.GB}
+    monkeypatch.setattr(heavy_lock, "estimate", lambda d, kind: peaks.get(kind))
+    assert "never measured" in daemon.needs_readmit("source.skyrim.mistwatchlocation")
+    assert "3.1 GB" in daemon.needs_readmit("jal-veesa")
+    assert daemon.needs_readmit("small") is None
+    held.write_text(json.dumps({"kind": "look daemon jal-veesa", "est": 1.0}))
+    assert daemon.needs_readmit("jal-veesa") is None                    # its own place
+    assert daemon.needs_readmit("") is None
+
+
+def test_help_starts_no_daemon():
+    r = subprocess.run([sys.executable, "-m", "tools.places.look.daemon", "--help"], cwd=ROOT, capture_output=True,
+                       text=True, timeout=60)
+    assert r.returncode == 0 and "look daemon" in r.stdout

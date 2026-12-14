@@ -30,7 +30,7 @@ def test_an_unnamed_place_whose_plan_here_stands_on_a_moved_world_takes_a_standi
     (tmp_path / "out" / "shards" / "beta" / "plan.json").write_text("{}")
     took = []
     monkeypatch.setattr(B, "world_stands", lambda pid, shard: False)
-    monkeypatch.setattr(B, "shared_shard", lambda pid, pdir, out, nonav: took.append(pid) or tmp_path)
+    monkeypatch.setattr(B, "shared_shard", lambda pid, pdir, out, nonav, free=False: took.append(pid) or tmp_path)
     assert B.unnamed_from_elsewhere("beta", tmp_path / "places", tmp_path / "out", []) == tmp_path
     assert B.unnamed_from_elsewhere("beta", tmp_path / "places", tmp_path / "out", ["beta"]) is None
     monkeypatch.setattr(B, "world_stands", lambda pid, shard: True)
@@ -42,3 +42,23 @@ def test_a_new_plugin_that_leaves_out_a_place_is_named():
     from tools.places.plugin_places import missing
     assert missing({"all_places": ["a", "b"]}, {"all_places": ["a"]}) == ["b"]
     assert missing({"all_places": ["a"]}, {"all_places": ["a", "b"]}) == []
+
+
+def test_a_fast_update_takes_an_unnamed_plan_of_the_same_files_whatever_code_made_it(tmp_path, monkeypatch):
+    """2026-12-14: a change of build.py moved the code key, so a fast update waited 2758 s on the shared test for
+    every unnamed place to be planned again. Under ARGONIA_PLACES_ANY_CODE a plan of the same place files, world,
+    stock and travel stands under the code key it recorded; a plan of other files never does."""
+    from tools.places import build as B
+    pdir = tmp_path / "beta"
+    pdir.mkdir()
+    shard = tmp_path / "shard"
+    shard.mkdir()
+    (shard / "keyparts.json").write_text('{"code": "oldcode000000000"}')
+    monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False, code=None, once=None:
+                        f"{wk}|{code or 'newcode'}|{'L' if legacy else ''}|{pdir.name}")
+    old = "w|oldcode000000000||beta"
+    assert B.key_stands(old, pdir, "w", "", shard) is None
+    assert B.key_stands(old, pdir, "w", "", shard, code_free=True) == "w|newcode||beta"
+    assert B.key_stands("w|oldcode000000000||gamma", pdir, "w", "", shard, code_free=True) is None
+    monkeypatch.setenv(B.ANY_CODE_ENV, "1")
+    assert B.any_code()

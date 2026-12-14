@@ -1,6 +1,9 @@
 """The look daemon: one studio server of its own and one headless browser on the agent view, kept warm and serving
 the look verbs over a unix socket (LOOK_OUT/daemon.sock), one request at a time. Started by the first `look` call,
-gone after IDLE seconds with no call (browser and server with it). A restart picks up where it was: the session's
+gone after IDLE seconds with no call (browser and server with it), after SHORT_IDLE when the machine is short of
+memory, when the agent session that started it ends, or before loading a place larger than it was admitted for (the
+caller starts it again for that place). It takes no arguments: `python -m tools.places.look.daemon --help` starts
+nothing; `python -m tools.places look stop` ends it. A restart picks up where it was: the session's
 edits live in LOOK_OUT/<place>/session.json and are pushed into the page when it loads."""
 from __future__ import annotations
 
@@ -19,6 +22,10 @@ from tools.places.look.scene import LOOK_OUT, LOOK_PORT, ROOT, Scene, data_out, 
 
 PORT = int(os.environ.get("LOOK_PORT", LOOK_PORT))
 IDLE = float(os.environ.get("LOOK_IDLE", "1200"))   # seconds with no request: the daemon leaves
+# seconds with no request after which it leaves when the machine is short: another job waits for memory, or less than
+# SHORT_GB is available (2026-12-14: a source's daemon held 13 GB with swap full for 20 minutes until IDLE ran out)
+SHORT_IDLE = float(os.environ.get("LOOK_SHORT_IDLE", "120"))
+SHORT_GB = 2.0
 RELEASE_WINDOW_S = 300.0   # an ask for memory older than this is spent
 SOCK = LOOK_OUT / "daemon.sock"
 PIDF = LOOK_OUT / "daemon.pid"
@@ -334,6 +341,11 @@ def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
     studio server dead."""
     if now - last >= IDLE:
         return f"idle {now - last:.0f} s"
+    owner = getattr(d, "owner", None)   # the agent session that started it (CLAUDE_PID): gone, nobody will call again
+    if owner and not _pid_alive(owner):
+        return f"its caller's session {owner} ended"
+    if now - last >= SHORT_IDLE and (short := machine_short()):
+        return f"idle {now - last:.0f} s while {short}"
     # a job the play machine waits on is short of memory (tools/places/heavy_lock.py): the daemon finishes the call in
     # hand and gives its memory back (its session is on disk; the next call reopens it in about 35 s); a daemon
     # started after the ask is left alone
@@ -350,6 +362,53 @@ def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
     code = getattr(d, "code", None)
     if code is not None and code_stamp(root) != code:
         return "its code changed (a landing or a pull): the next call starts it afresh on the new code"
+    return None
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def machine_short() -> str | None:
+    """Why the machine is short of memory now (another job waits in the memory queue, or little is available), or None."""
+    from tools.places import heavy_lock
+    try:
+        waiting = [e["kind"] for _, e in heavy_lock._entries(heavy_lock.lock_dir(), "queue")]
+    except OSError:
+        waiting = []
+    if waiting:
+        return f"{waiting[0]} waits for memory"
+    avail = heavy_lock.mem_available()
+    if avail < SHORT_GB * heavy_lock.GB:
+        return f"only {avail / heavy_lock.GB:.1f} GB available"
+    return None
+
+
+def needs_readmit(place: str) -> str | None:
+    """Why a call for `place` must not load into this daemon, or None: its kind (`look daemon <place>`) was never
+    measured, or measured larger than this daemon was admitted for. The daemon leaves and the caller starts it again
+    for that place, so admission charges it that peak (or admits it alone as a measuring run) before it loads
+    (2026-12-14: a source opened in a daemon admitted at 2.5 GB took 13 GB without waiting)."""
+    from tools.places import heavy_lock
+    held = getattr(sys.modules.get(heavy_lock.__name__), "_held", None)
+    if not place or held is None:
+        return None
+    try:
+        e = json.loads(held.read_text())
+    except (OSError, ValueError):
+        return None
+    kind = f"look daemon {place}"
+    if e.get("kind") == kind:
+        return None
+    est = heavy_lock.estimate(heavy_lock.lock_dir(), kind)
+    if est is None:
+        return f"{kind} was never measured"
+    if est > float(e.get("est") or 0.0):
+        return f"{kind} peaks at {est / heavy_lock.GB:.1f} GB, more than the {float(e.get('est') or 0) / heavy_lock.GB:.1f} GB it was admitted for"
     return None
 
 
@@ -442,6 +501,10 @@ def answer(d, conn) -> str | None:
         if req.get("verb") == "_stop":
             _send(conn, b'{"ok": true}\n')
             return "stop"
+        why = needs_readmit(req.get("place") or "")
+        if why:
+            _send(conn, (json.dumps({"ok": False, "readmit": True, "error": why}) + "\n").encode())
+            return "stop"
         out = {"ok": True, **d.handle(req)}
         if req.get("place"):   # its scene loaded: charged what it holds from now on, never its load-time estimate
             release_freed()
@@ -478,6 +541,7 @@ def serve() -> int:
     with heavy_lock.heavy_lock(f"look daemon {first}" if first else "look daemon"):
         d = Daemon()
         d.code = code_stamp()
+        d.owner = int(os.environ["CLAUDE_PID"]) if os.environ.get("CLAUDE_PID", "").isdigit() else None
         d.shared_out = data_out()
         os.environ["PLACES_OUT"] = str(own_out(d.shared_out, LOOK_OUT / "data"))
         signal.signal(signal.SIGTERM, lambda *_: (d.stop(), sys.exit(0)))
@@ -516,4 +580,7 @@ def serve() -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:]:   # it takes no arguments: `--help` or any other prints this and starts nothing
+        print(__doc__)
+        sys.exit(0 if sys.argv[1] in ("-h", "--help") else 2)
     sys.exit(serve())

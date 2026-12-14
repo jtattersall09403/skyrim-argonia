@@ -240,8 +240,11 @@ Before a place goes to the owner (the bar in `place-system`):
 
 ## The machine
 
-The first call starts the daemon (its own studio server and a headless browser), which leaves after 15 minutes
-idle (`look stop`, with no place, ends it). The pictures and the numbers both draw the place's working files with
+The first call starts the daemon (its own studio server and a headless browser), admitted by the machine's memory
+for the place it opens; a call for a place it was not admitted for restarts it for that place. It holds that memory
+(a large source, a city: many GB) until it leaves: after 20 minutes idle, after 2 minutes idle when the machine is
+short, or when the agent session ends. Every agent that looked (a place or a source) runs `look stop` (with no place;
+`look --source stop` for a source's) as the last step before it returns. The pictures and the numbers both draw the place's working files with
 the session's strokes on them, so the loop is edit, look, and commit only what you keep; each still's caption and
 each answer's `drew_from` say which (`commit <sha>`, or `working files (uncommitted changes) on <sha>`). The daemon
 reloads by itself when the place files change. Each checkout has its own daemon, session and port. Every call is logged to
