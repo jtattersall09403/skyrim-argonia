@@ -70,9 +70,14 @@ def load(paths: list[Path]) -> dict[str, dict]:
 
 
 def new_world() -> dict[str, dict]:
-    """The index over the new world's load order (tools/questform/provingground/loadorder.py)."""
+    """The index over the new world's load order (tools/questform/provingground/loadorder.py), its places plugin the
+    one the quests are built over (ARGONIA_PLACES_DIR, as compile.PLACES_ESP and plugin.sh read it), else the main
+    tree's: a design and its build read one plugin."""
+    import os
+    from pathlib import Path
     from tools.questform.provingground import loadorder
-    return load(loadorder.order(loadorder.MAIN / "out/newworld/plugin", loadorder.MAIN / "out/places/plugin"))
+    places = Path(os.environ["ARGONIA_PLACES_DIR"]) if os.environ.get("ARGONIA_PLACES_DIR") else loadorder.MAIN / "out/places/plugin"
+    return load(loadorder.order(loadorder.MAIN / "out/newworld/plugin", places))
 
 
 def form_faults(form: dict, idx: dict[str, dict]) -> list[str]:

@@ -130,6 +130,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 - A change that adds a quest's topic, line, branch, package or ref needs new form ids. `check_my_quests.sh` gives them
   in your tree's newworld/story/quests/formids.json and ends red until that file is committed with your change. The shared test never gives
   ids; a missing one is a red "form ids" row that says which change owes it.
+- A tool of the quest build that reads a places plugin reads the one the quests are built over (`ARGONIA_PLACES_DIR`,
+  else the main tree's), never a path of its own: a design read from another plugin than its build differs from it
+  (**diff**: "designed null, built <name>"). `pytest tools/tests/test_baseindex_places_dir.py`.
 
 
 - Every placement of a quest or station has the words its promise row quotes: a placement whose name is left empty
