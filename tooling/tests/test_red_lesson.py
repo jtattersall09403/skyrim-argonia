@@ -166,7 +166,7 @@ def test_the_pass_that_finds_a_red_green_closes_it_from_its_cures_own_lines(repo
 
 def test_a_ledger_only_commit_carries_the_ready_mark():
     s = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
-    assert "its mark carried forward" in s and "docs/(red-lessons|work-status" in s
+    assert "its mark carried forward" in s and r"docs/[^/]+\.jsonl" in s
 
 
 def test_a_cure_that_landed_before_its_lines_gets_its_row_by_the_tool(repo):
