@@ -23,3 +23,6 @@
 {"t": "cmd", "place": "tsonac", "verb": "promises", "sub": "", "kind": "checking", "start": 1797290714.76, "end": 1797290715.08, "secs": 0.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797287792", "args": "tsonac --fill", "counts": {}}
 {"t": "cmd", "place": "tsonac", "verb": "promises", "sub": "", "kind": "checking", "start": 1797290715.17, "end": 1797290715.44, "secs": 0.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797287792", "args": "tsonac --check", "counts": {}}
 {"t": "cmd", "place": "tsonac", "verb": "promises", "sub": "", "kind": "checking", "start": 1797290724.96, "end": 1797290725.28, "secs": 0.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797287792", "args": "tsonac --check", "counts": {}}
+{"t": "cmd", "place": "tsonac", "verb": "promises", "sub": "", "kind": "checking", "start": 1797291012.5, "end": 1797291012.81, "secs": 0.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797287792", "args": "tsonac --fill", "counts": {}}
+{"t": "cmd", "place": "tsonac", "verb": "promises", "sub": "", "kind": "checking", "start": 1797291012.91, "end": 1797291013.23, "secs": 0.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797287792", "args": "tsonac --check", "counts": {}}
+{"t": "phase", "at": 1797291135.43, "name": "tool fix: promises_all", "note": "", "pass": "p1797287792"}
