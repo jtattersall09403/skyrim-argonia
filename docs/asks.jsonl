@@ -111,3 +111,4 @@
 {"slug": "dawnstar-gideon-riften-archon", "title": "Weigh Tropical Skyrim's Dawnstar as Gideon's base with Riften as Archon's", "steps": ["landed"], "evidence": "owner, chat, 2026-12-14", "at": "2026-12-14T17:37:04Z"}
 {"slug": "place-source-skill", "title": "Write the place-source skill (source analysis, with building from components as a standing option)", "steps": ["landed"], "evidence": "owner, chat, 2026-12-14", "at": "2026-12-14T17:57:47Z"}
 {"slug": "slice-2-places-chosen", "title": "Record the owner's choice of the next slice of places", "steps": ["landed"], "evidence": "owner, chat, 2026-12-14", "at": "2026-12-14T17:57:58Z"}
+{"slug": "slice-2-source-analysis", "title": "place-source analysis of every chosen place still without one; one comment on #125", "steps": ["landed"], "evidence": "owner, chat, 2026-12-14", "at": "2026-12-14T17:58:07Z"}
