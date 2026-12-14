@@ -2019,3 +2019,9 @@ The game starts with quest markers off on the map, the compass and over the targ
 "The automated wake messages above, does that tell you to do an agent walk in game? I do not want that" / "Change the wake command, it shouldn't do that unless we're in a planner session where I've asked for it"
 
 An agent's walk session in the game, and the wake that orders one, happen only when the owner has asked for a walk session: the lead records his ask with `python3 -m tools.ingame.walklist asked --words "<his words>"` (`~/.argonia/state/walk-asked.json`), and `walklist end` clears it. Without it nothing wakes the lead to update and walk, and no tool or tick tells the lead to start a walk; the loop's fixing goes on as before.
+
+## 2026-12-14: Giovesse has two sources, a hamlet and a ruined Imperial castle (chat)
+
+"Giovesse source needs to be updated to include a ruined imperial castle as well as the hamlet. Can give it two sources, both to be used, one for the hamlet one for the imperial castle (if we can't source a good ruined one then use a non-ruined castle/tower and have the agent dress it as abandoned)"
+
+Giovesse has two sources, both used: one for the hamlet and one for the ruined Imperial castle above it. If no good ruined castle source is found, a non-ruined castle or tower is used and the place's agent dresses it as abandoned. The castle's source is not yet chosen (candidates on #125); it is set only when the owner chooses. Its place note (west.json, place_note.jsonl, the Kotherra Mangroves page) says so; it replaces the earlier plan of a castle interior made from Cracked Tusk pieces.
