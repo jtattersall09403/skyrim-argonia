@@ -506,3 +506,4 @@
 {"item": "ask:relief-plan", "state": "start", "by": "research a9e4a66f164863cb6", "evidence": "research a9e4a66f164863cb6", "at": "2026-12-14T19:36:16Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver aef2ff4a047aacd19", "evidence": "deliver aef2ff4a047aacd19", "at": "2026-12-14T19:56:28Z"}
 {"item": "ask:relief-plan:landed", "state": "done", "evidence": "plan posted as a new issue; page https://claude.ai/artifact/3TayZwhmLfpSNZz6puUTUq", "at": "2026-12-14T20:06:47Z"}
+{"item": "ask:traders-sell-by-the-rules:landed", "state": "done", "evidence": "bb7bcfd74: Sellers sell useful goods: 93 trader rows rewritten, seller lint in the lane check", "at": "2026-12-14T20:58:25Z"}
