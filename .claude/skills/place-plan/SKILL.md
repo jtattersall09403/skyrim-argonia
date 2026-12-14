@@ -110,8 +110,9 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    The record's size figures are rough estimates, never a test a source must pass. A piece taken from vanilla Skyrim
    is the Tropical Skyrim version of it.
 4. A source another place already uses is allowed and never counted against a candidate, except that no two major cities
-   (importance 5) share a source: a major city's source is its own, checked against `JUDGED` before it is pinned
-   (`test_major_cities_never_share_a_source`). The place laid later
+   (importance 5) take the same source as their base, so that no two cities are clones: a major city's base source
+   is its own, checked against `JUDGED` before it is pinned (`test_major_cities_never_share_a_source`). Buildings and
+   pieces of another city's source may be carried into it as donors, mixed and matched. The place laid later
    (by `place.json` `wholesale.laid`, which `draft wholesale` stamps; a baseline with no stamp counts as earliest)
    writes, first, a `differs` entry in `draft.plan` for each earlier place: `{place, takes, turn_and_approach,
    landmark, prunes, adds, dressing_and_people}`, a sentence each, after looking at the other place (`look <other> at

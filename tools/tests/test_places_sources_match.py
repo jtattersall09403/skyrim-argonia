@@ -91,7 +91,7 @@ def test_pin_adds_a_new_places_rows_and_replaces_a_known_ones():
     assert [(r["place_id"], r["source_place_id"]) for r in out] == [("a", "s9"), ("b", "s3"), ("c", "s4")]
 
 
-# Owner, #125, 2026-12-14: "We can't have any major city repeat a source".
+# Owner, #125, 2026-12-14: no two cities are clones: two major cities never share a base source; donors may be mixed.
 # Archon is owed a new source after Thorn took Baan Malur; it leaves this list when it has one.
 OWED_NEW_SOURCE = {"archon"}
 

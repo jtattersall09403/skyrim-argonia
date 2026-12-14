@@ -237,7 +237,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - A source place may serve several places, each adapted differently so no two feel alike, judged case by case: two
   stilt villages on one stilt-village source can be fine, many places on one source is not, and two mines on one
   source is not when another good mine source fits with light re-authoring; nothing may add a rule or tie-break
-  against sharing a source (2026-11-19, 2026-11-21, #80). Except that no two major cities share a source (2026-12-14, #125).
+  against sharing a source (2026-11-19, 2026-11-21, #80). Except that no two major cities take the same source as their base; donors from another city's source are allowed (2026-12-14, #125).
 - A draft never holds an obviously wrong thing: a piece floating in mid-air, a bridge without two supports, a
   stand-in box where a building's model did not resolve (Helstrom's Xanmeer pyramid); the drafting tools detect
   and refuse them (2026-11-19, #80).
@@ -2028,9 +2028,9 @@ Giovesse has two sources, both used: one for the hamlet and one for the ruined I
 
 ## 2026-12-14: major cities each have their own source; size figures are rough; Tropical Skyrim for vanilla pieces; Thorn and South Watch sources (#125)
 
-"We can't have any major city repeat a source"
+"We can't have any major city repeat a source" (#125), then, later that day in chat: "You can use some donors from other cities. Basically I just don't want two cities to be clones of each other. You can mix and match some stuff"
 
-No two major cities share a source place: each major city (importance 5 in its record) has a source of its own. This tightens the earlier rule that a source may serve several places: for major cities it may not. Machine rule: test_major_cities_never_share_a_source (tools/tests/test_places_sources_match.py) over the JUDGED pins; Archon is owed a new source after Thorn took Baan Malur and is the one listed exception until it has one.
+No two cities are clones of each other: two major cities (importance 5 in its record) never take the same source place as their base. Buildings and pieces may be carried as donors from another city's source, mixed and matched. Machine rule: test_major_cities_never_share_a_source (tools/tests/test_places_sources_match.py) fails on two importance-5 places with one base pin in the JUDGED pins and says nothing of donors; Archon is owed a new base source after Thorn took Baan Malur and is the one listed exception until it has one.
 
 "300m across was only ever a very rough estimate"
 
