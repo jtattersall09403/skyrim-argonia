@@ -1,0 +1,112 @@
+{
+ "_": "A step's output version: bump a step's number, with the reason, in the commit that changes what its tool writes or judges. A tool's source is never a key: an edit that changes no output bumps nothing (docs/design/gate.md, Keys). The deploy check (make check-all) remakes and rechecks every step whatever these say. `code` lists the tool files whose change the lane check asks about: bump the step, or say `Output: none - <why>` in the commit.",
+ "places-plan": {
+  "version": 1,
+  "why": "the plan keys by version from 2026-12-14 (the build code's source hash before)",
+  "code": [
+   "tools/places/build.py",
+   "tools/places/people.py",
+   "tools/places/voices.py",
+   "tools/places/carrynav.py",
+   "tools/places/identities.py",
+   "tools/places/own_bases.py",
+   "tools/places/draft/srcnav.py",
+   "tools/newworld/world/roadpaint.py",
+   "tools/newworld/world/texture.py",
+   "tools/newworld/world/groundtex.py",
+   "tools/ArgoniaPlaces/Build/*.cs"
+  ]
+ },
+ "places-write": {
+  "version": 1,
+  "why": "the plugin writer keys by version from 2026-12-14",
+  "code": [
+   "tools/ArgoniaPlaces/Build/*.cs"
+  ]
+ },
+ "places-check": {
+  "version": 1,
+  "why": "every place check keys by version from 2026-12-14",
+  "checks": {},
+  "code": [
+   "tools/places/check.py",
+   "tools/places/footing.py",
+   "tools/places/outline_overlap.py",
+   "tools/places/facing.py"
+  ]
+ },
+ "argonia": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/ArgoniaPlugin/*.cs"
+  ]
+ },
+ "scenes": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/questform/*.py",
+   "tools/ArgoniaPlugin/*.cs",
+   "tools/ArgoniaPlugin/plugin.sh"
+  ]
+ },
+ "quests": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/questform/*.py",
+   "tools/ArgoniaPlugin/*.cs",
+   "tools/ArgoniaPlugin/plugin.sh"
+  ]
+ },
+ "proven": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/questform/proven.py"
+  ]
+ },
+ "borders": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/ArgoniaPlugin/*.cs"
+  ]
+ },
+ "vmad": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/newworld/world/vmad.py"
+  ]
+ },
+ "seq": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/ArgoniaPlugin/*.cs"
+  ]
+ },
+ "faces": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/places/faces.py"
+  ]
+ },
+ "banners": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/newart/banners.py"
+  ]
+ },
+ "signs": {
+  "version": 1,
+  "why": "keys by version from 2026-12-14",
+  "code": [
+   "tools/newart/signs.py"
+  ]
+ }
+}

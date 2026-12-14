@@ -95,10 +95,10 @@ def test_the_record_names_the_seals_commit(tmp_path):
 
 def test_argonia_esp_is_rebuilt_when_its_source_moves_and_is_sealed_and_laid():
     s = (GPU / "places_deploy.sh").read_text()
-    assert 'argonia_key=$(input_key -- plugin/Argonia tools/ArgoniaPlugin' in s
+    assert 'argonia_key=$(input_key @argonia -- plugin/Argonia tools/ArgoniaPlugin' in s
     assert "plugin.sh build" in s
-    for key in ("scenes_key=", "quests_key=", "lay_key="):
-        line = next(ln for ln in s.splitlines() if ln.lstrip().startswith(key + "$(input_key"))
+    for key in ("scenes_in()", "quests_in()", "lay_key=$(input_key"):
+        line = next(ln for ln in s.splitlines() if ln.lstrip().startswith(key))
         assert '"$argonia"' in line, key
     assert 'Argonia.esp="$argonia"' in s
     assert 'C:/argonia/ours/Argonia.esp' in s
@@ -184,7 +184,7 @@ def test_a_stale_step_names_the_inputs_that_moved_and_the_key_is_unchanged(tmp_p
     sh_ = f'. infra/gpu-box/deploy_keys.sh; KEY_DIR={tmp_path}/k; k=$(input_key {f}); key_mark s $k; ' \
           f'echo two > {f}; k2=$(input_key {f}); key_fresh s $k2; echo rc=$?'
     r = subprocess.run(["bash", "-c", sh_], cwd=repo, capture_output=True, text=True)
-    assert "rc=1" in r.stdout and f"s: stale: 1 input(s) moved: {f}" in r.stderr
+    assert "rc=1" in r.stdout and "s: stale: 1 input(s) moved: staged/a.txt" in r.stderr   # a path outside the repository by its name
 
 
 def test_quests_only_is_retired():

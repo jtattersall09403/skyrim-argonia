@@ -50,6 +50,12 @@ def exact(out: Path, pid: str, sha: str | None) -> bool:
     return bool(sha) and check_of(out, pid).get("esp_sha256") == sha
 
 
+def green(out: Path, pid: str) -> bool:
+    """The place's stored check has no red result."""
+    r = check_of(out, pid).get("results") or {}
+    return bool(r) and all((v or {}).get("ok", True) for v in r.values())
+
+
 def current(root: Path, out: Path, pid: str, sha: str | None) -> tuple[bool, str]:
     """(the place needs nothing, why not): its check stands for the place's own inputs by content (its files, the
     check code, the world records its plan reads: handover.current_check). Another place's change rewrites the one
@@ -60,8 +66,12 @@ def current(root: Path, out: Path, pid: str, sha: str | None) -> tuple[bool, str
     # a verdict stands only for the game files it was judged on: a check reads the whole plugin (its navmesh, the
     # records round the place), so a red of one plugin is never reused for another (2026-12-08: check_my_place
     # showed Jal-Veesa's streets red 5 for 76fa666a from a run on ca107a5e; the place's own check on 76fa666a was green)
-    if sha and not exact(out, pid, sha):
-        return False, f"its check read other game files ({(check_of(out, pid).get('esp_sha256') or '')[:8]})"
+    # a green check stands on another plugin when the place's own inputs are unchanged (its plan, its files, the world
+    # records it reads, the checks' declared versions): another place's change rewrites the one plugin but never this
+    # place's records (2026-12-14: a Helstrom-only change rechecked six other places, about 50 s each); a red one is
+    # judged again on the plugin in hand
+    if sha and not exact(out, pid, sha) and not green(out, pid):
+        return False, f"its check read other game files ({(check_of(out, pid).get('esp_sha256') or '')[:8]}) and has reds"
     from tools.places import handover
     rep, ok, line = handover.current_check(root, out.parent, pid)
     # a check kept by content stands for these files, but the plugin is written from the plan on disk: when that plan
@@ -145,9 +155,10 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
 
 
 def stands(out: Path, pid: str) -> bool:
-    """A place's check stands for the game files only when it read this very plugin and its own inputs are as checked."""
+    """A place's check stands for the game files when its own inputs are as checked (current): read on this very plugin,
+    or green and of the same plan, files, world records and check versions."""
     b = json.loads((out / "plugin" / "build.json").read_text())
-    return exact(out, pid, b.get("esp_sha256")) and current(B.ROOT, out, pid, b.get("esp_sha256"))[0]
+    return current(B.ROOT, out, pid, b.get("esp_sha256"))[0]
 
 
 def deploy_faults(out: Path) -> list[str]:
@@ -324,7 +335,7 @@ def main(argv: list[str]) -> int:
         rc = check_all(todo, out, pdir) or rc
     else:
         print(f"refresh: every check of {len(ids)} reads this plugin and stands", flush=True)
-    behind = [pid for pid in every if pid not in ids and not exact(out, pid, sha)]
+    behind = [pid for pid in every if pid not in ids and not current(root, out, pid, sha)[0]]
     if behind:
         print("refresh: these checks read an earlier plugin; the deploy refuses them until checked: "
               f"python -m tools.places refresh {' '.join(behind)}")

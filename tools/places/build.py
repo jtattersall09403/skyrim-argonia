@@ -213,68 +213,30 @@ def tool(*args: str) -> None:
 
 
 def write_key(esp: Path, shards: list[str], world_sha: str) -> str:
-    """The key of one `write`: every shard's plan by content, the items, the world file, the tool's own bytes and the
+    """The key of one `write`: every shard's plan by content, the items, the world file, the writer's output version and the
     plugin's path (the shards are named by path, so a moved out dir writes again)."""
-    h = hashlib.sha256(f"{esp}|{world_sha}|{sha256(TOOL)}".encode())
+    from tools import output_versions
+    h = hashlib.sha256(f"{esp}|{world_sha}|{output_versions.version('places-write')}".encode())
     h.update((esp.parent / "items.json").read_bytes())
     for s in shards:
         h.update(s.encode() + sha256(Path(s)).encode())
     return h.hexdigest()
 
 
-# build.py's functions that only key, stamp or judge staleness: no plan's content depends on them, so an edit of one
-# never makes a place stale (code_key hashes the rest of this file by its syntax tree)
-KEY_ONLY = {"code_key", "_code_key", "_make_code_key", "_build_src", "place_key", "key_stands", "built_name", "built_files", "plan_stale",
-            "formids_part", "shared_shard", "world_stands", "KEY_ONLY", "LEGACY_CODE_KEYS", "NOT_BUILT", "CHECKED_TOO",
-            "CHECK_READS", "CHECK_ONLY_SUFFIX", "checked_files", "ONCE_BUILT", "key_parts", "plan_why",
-            "unnamed_from_elsewhere", "any_code", "held_code", "ANY_CODE_ENV"}
-# code keys of plans made before code_key read this file by its syntax tree: a plan of such a key and the same files
-# stands (2026-12-05, build.py as of 3f8e83fce)
-LEGACY_CODE_KEYS = ("7ce774130d3df670",)
-
-
-def _build_src() -> bytes:
-    import ast
-    tree = ast.parse(Path(__file__).read_text())
-    keep = []
-    for n in tree.body:
-        names = {n.name} if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) else \
-            {t.id for t in getattr(n, "targets", [getattr(n, "target", None)]) if isinstance(t, ast.Name)}
-        if names and names <= KEY_ONLY:
-            continue
-        for x in ast.walk(n):
-            if isinstance(x, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) and x.body and \
-                    isinstance(x.body[0], ast.Expr) and isinstance(getattr(x.body[0], "value", None), ast.Constant):
-                x.body = x.body[1:] or [ast.Pass()]
-        keep.append(ast.dump(n))
-    return "\n".join(keep).encode()
-
-
-_code_key: dict = {}
-
-
+# the build's code enters a plan's key only as its declared output version (tools/output_versions.json, places-plan),
+# bumped with its reason when a change of this tool changes what a plan holds; never a hash of the source, so an edit
+# of the tool alone never remakes or rechecks a place (owner, chat, 2026-12-14: a change to this file remade all seven
+# places, 53 min: "this should never have happened, or anything that shape")
 def code_key() -> str:
-    """The build code's key, made once a run (it reads and parses this file: seconds each time)."""
-    if not _code_key:
-        _code_key["k"] = _make_code_key()
-    return _code_key["k"]
+    """The build code's part of a plan's key: its declared output version."""
+    from tools import output_versions
+    return output_versions.version("places-plan")
 
 
-def _make_code_key() -> str:
-    h = hashlib.sha256()
-    world = ROOT / "tools" / "newworld" / "world"  # the road rule and the ground's road sets the paths are painted by
-    for p in sorted([Path(__file__), Path(__file__).with_name("people.py"), Path(__file__).with_name("voices.py"),
-                     Path(__file__).with_name("carrynav.py"),
-                     Path(__file__).with_name("arrest_talk.json"), Path(__file__).parent / "draft" / "srcnav.py", world / "roadpaint.py", world / "texture.py",
-                     world / "groundtex.py", ROOT / "newworld" / "sources" / "ground_textures.json",
-                     ROOT / "newworld" / "sources" / "travel" / "fare_short.json",
-                     Path(__file__).with_name("identities.py"), ROOT / "newworld" / "sources" / "people" / "lookups.json",
-                     # our own bases and the copies that stand in for carried ones (plan_own): a change re-plans
-                     Path(__file__).with_name("own_bases.py"), Path(__file__).with_name("reindex.json")]
-                    + list(TOOL_PROJ.glob("*.cs"))):
-        if p.exists():
-            h.update(p.name.encode() + (_build_src() if p == Path(__file__) else p.read_bytes()))
-    return h.hexdigest()[:16]
+def versioned(code: str | None) -> bool:
+    """A code part of the version scheme; any other is a source hash of plans made before it (they stand by their
+    files, world, stock and travel: key_stands)."""
+    return bool(code) and code.startswith("places-plan-v")
 
 
 # ---- form ids -------------------------------------------------------------------------------------------------------
@@ -408,8 +370,11 @@ def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", s
         once = {r: x for r, x in json.loads(fj.read_text()).items() if not built_name(r)}   # keyed then, read no more
     except (OSError, ValueError):
         once = None
-    made = held_code(shard) if code_free else None
-    for code in (None, *LEGACY_CODE_KEYS, *([made] if made else [])):
+    made = held_code(shard)
+    # a plan made under a source hash (before versions) stands by its files; under a version, only under this one
+    # (code_free, the fast update: any)
+    made = made if made and (code_free or not versioned(made)) else None
+    for code in (None, *([made] if made else [])):
         for legacy in (False, True):
             for o in ((None, once) if once and not legacy else (None,)):
                 if (code or legacy or o) and held == place_key(pdir, world_key, legacy, code, o) + suffix:

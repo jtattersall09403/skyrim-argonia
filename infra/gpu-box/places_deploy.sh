@@ -209,7 +209,7 @@ for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records
 # Argonia.esp (spells, books, the generic quests' records the scenes and quests plugins name) built from its YAML
 # whenever its source or builder moved, so the scenes and quests below are built over it and the checked game files carries it
 argonia=out/Argonia.esp
-argonia_key=$(input_key -- plugin/Argonia tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
+argonia_key=$(input_key @argonia -- plugin/Argonia tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
 if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: sources unchanged, $argonia kept"; else
   if bash tools/ArgoniaPlugin/plugin.sh build; then key_mark argonia "$argonia_key"
   else red "Argonia.esp: plugin.sh build failed (above)$( [ -f "$argonia" ] && echo ": the steps below read the last one built")"; fi
@@ -223,16 +223,18 @@ if [ -d plugin/ArgoniaMapMarkers ]; then
   bash tools/ArgoniaPlugin/plugin.sh markers --check \
     || red "ArgoniaMapMarkers.esp: plugin.sh markers --check failed (above): its key is not the world file's sha256, or a marker is owed"
 fi
-# of the place tools, only the files the last green scenes build imported (traced): a change to the look daemon or the
-# admission made the scenes again on every landing (2026-12-08: 420 to 770 s a run)
-mapfile -t scenes_places < <(traced scenes tools/places)
-scenes_key=$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json "$scenes" tools/questform/provingground/loadorder.py \
-  -- newworld/story story tools/questform tools/ArgoniaPlugin "${scenes_places[@]}" papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
+# the scenes and the quests read of the places plugin only what tools/questform/places_view.py digests (every form, every
+# actor, each placed thing's base, and everything placed round their own placements): a place change that moves none
+# of it rebuilds neither (2026-12-14: every place change rebuilt both, about 330 s); their tools' code by declared
+# version alone (tools/output_versions.json)
+view() { echo "$("$hs_py" -m tools.questform.places_view "$esp" "$scenes" "$quests")" > "$KEY_DIR/places-view.txt"; echo "$KEY_DIR/places-view.txt"; }
+hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
+scenes_in() { input_key @scenes "$(view)" "$esm" "$argonia" out/questform-windows.json "$scenes" \
+  -- newworld/story story tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}"; }
+scenes_key=$(scenes_in)
 if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
-  if trace_imports scenes ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes; then
-  mapfile -t scenes_places < <(traced scenes tools/places)
-  key_mark scenes "$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json "$scenes" tools/questform/provingground/loadorder.py \
-    -- newworld/story story tools/questform tools/ArgoniaPlugin "${scenes_places[@]}" papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
+  if ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes; then
+  key_mark scenes "$(scenes_in)"
   else red "scenes: plugin.sh scenes failed (above)$( [ -f "$scenes" ] && echo ": the quests below are built over the last scenes built")"; fi
 fi
 step "SKSE stage, papyrus, scenes"
@@ -240,7 +242,12 @@ step "SKSE stage, papyrus, scenes"
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
 [ -f "$scenes_seq" ] || red "scenes: no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)"
-quests_key=$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
+# of the place folders, what the quest build reads (their spaces, people, records, form ids, quest spots): never the
+# owner's and agents' edit saves (applied into the spaces' rows, which are read), the walk's ledgers or the rulings
+QUESTS_PLACE_NOISE=(':(exclude,glob)newworld/places/*/edits/**' ':(exclude,glob)newworld/places/*/agent-edits/**'
+  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude,glob)newworld/places/*/walk-*')
+quests_in() { input_key @quests "$(view)" "$esm" "$argonia" "$scenes" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${QUESTS_PLACE_NOISE[@]}"; }
+quests_key=$(quests_in)
 if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"
   [ -f out/questform-nw-verdicts.prev ] && mv out/questform-nw-verdicts.prev out/questform-nw-verdicts.jsonl
 else
@@ -250,12 +257,12 @@ else
   elif ! FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-}; then
     red "quests: plugin.sh quests failed (above; each quest's row in the table)"
   else
-  key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
+  key_mark quests "$(quests_in)"
   fi
 fi
 step "quests (seed, read back, diff, checks)"
 # the quests held to the proven set: a check alone, rerun when the ledger, the stations or the quest forms move
-proven_key=$(input_key out/questform-nw/*.json -- tools/questform/provingground tools/questform/proven.py)
+proven_key=$(input_key @proven out/questform-nw/*.json -- tools/questform/provingground)
 if ! key_fresh proven "$proven_key"; then
   "$hs_py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)" || true
   key_mark proven "$proven_key"
@@ -303,7 +310,7 @@ step "deploy faults of the plugin"
 # Borders in the cells): a cell override without its border holds the player there ("You cannot go that way")
 borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/ArgoniaProvingGround.esp)
 # checked once per set of plugins: the same files passed before need no second read
-border_key=$(input_key "${borders[@]}" -- tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
+border_key=$(input_key @borders "${borders[@]}" -- tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
 if ! key_fresh borders "$border_key"; then
   DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
     && key_mark borders "$border_key" \
@@ -313,7 +320,7 @@ step "borders"
 # every script property of the world file, the place layer and our plugin binds in the game: the newer script layout,
 # its form held, of the type it takes (tools/newworld/world/vmad.py); read here, never first at the start proof
 vm_files=("${borders[@]}"); [ -f out/Argonia.esp ] && vm_files+=(out/Argonia.esp)
-vmad_key=$(input_key "${vm_files[@]}" -- tools/newworld/world/vmad.py)
+vmad_key=$(input_key @vmad "${vm_files[@]}")
 if ! key_fresh vmad "$vmad_key"; then
   "$HOME/.argonia/venv/bin/python" -m tools.newworld.world.vmad "${vm_files[@]}" \
     && key_mark vmad "$vmad_key" \
@@ -323,9 +330,9 @@ step "script properties"
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 bin=out/tools/ArgoniaPlugin
 mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
-seq_key=$(input_key "$esp" "$seq" -- tools/ArgoniaPlugin)
+seq_key=$(input_key @seq "$esp" "$seq")
 key_fresh seq "$seq_key" || { dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
-  key_mark seq "$(input_key "$esp" "$seq" -- tools/ArgoniaPlugin)"; }
+  key_mark seq "$(input_key @seq "$esp" "$seq")"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # every person's face (tools/places/faces.py, docs/design/appearances.md section 5, decision 0014): the copies of an
 # unchanged source face made here, and the made files checked before anything is sent; the people's own findings (no
@@ -346,8 +353,7 @@ mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 # (faces 50, the banners' check 68, the signs' 44) though nothing they read had changed (2026-12-08)
 made_key() { local name=$1 dir=$2 a files=() dirs=() seen=0; shift 2; tree_manifest "$dir" > "$KEY_DIR/$name.manifest" 2>/dev/null || true
   for a in "$@"; do if [ "$a" = -- ]; then seen=1; elif [ $seen = 1 ]; then dirs+=("$a"); else files+=("$a"); fi; done
-  local code; mapfile -t code < <(traced "${MADE_TRACES:-$name}" tools)
-  input_key "$KEY_DIR/$name.manifest" "${files[@]}" -- "${dirs[@]}" "${code[@]}"; }
+  input_key "@$name" "$KEY_DIR/$name.manifest" "${files[@]}" ${dirs[@]:+--} "${dirs[@]}"; }
 export MADE_FACES="faces faces-check faces-whole"
 faces_key=$(MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places)
 if key_fresh faces "$faces_key" && [ -s "$KEY_DIR/faces.json" ]; then

@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # A deploy step runs only when its inputs changed. Sourced, never run (places_deploy.sh).
-#   input_key <file>... [-- <dir>...]  one 16-hex key over each file's bytes (a missing file counts as missing) and the
-#                       tracked content of each dir as git holds it, with any uncommitted change to it
+#   input_key [@<step>] <file>... [-- <dir>...]  one 16-hex key over the step's declared output version
+#                       (tools/output_versions.json), each file's bytes (a missing file counts as missing) and the
+#                       tracked content of each dir as git holds it, with any uncommitted change to it; a tool's
+#                       source never enters a key (KEY_CODE): its output version stands for it. A file outside the
+#                       repository (a staged copy in a temporary folder) is listed by its name alone, never its path
 #   key_fresh <name> <key>  0 when the step <name> last finished green with this key
 #   key_mark <name> <key>   records that it did (called only after the step's own check passed)
 #   tree_manifest <dir> [subdir...]  "sha256  ./rel" per file, sorted: what a folder holds
@@ -27,13 +30,24 @@ PG_CHECK_ONLY=(':(exclude)tools/questform/provingground' ':(exclude)newworld/pla
 KEY_BUILD_NOISE=(':(exclude,glob)**/tests/**' ':(exclude,glob)**/test_*.py' ':(exclude,glob)**/conftest.py'
   ':(exclude,glob)**/*.md' ':(exclude)tools/ArgoniaPlugin/heap_bound.sh' ':(exclude)tools/ArgoniaPlugin/heap_floor.json')
 
+# the tools' source, kept out of every key: a step's code is keyed by its declared output version alone (owner, chat,
+# 2026-12-14: a change to the place builder's code remade all seven places, 53 min: "this should never have happened,
+# or anything that shape")
+KEY_CODE=(':(exclude,glob)tools/**/*.py' ':(exclude,glob)tools/**/*.cs' ':(exclude,glob)tools/**/*.sh'
+  ':(exclude,glob)tools/**/*.csproj' ':(exclude,glob)tools/*.py')
+
+step_version() { python3 "$(dirname "${BASH_SOURCE[0]}")/../../tools/output_versions.py" "$1"; }
+
 input_key() {
-  local dirs=() files=() seen=0 a
+  local dirs=() files=() seen=0 a ver=""
   mkdir -p "$KEY_DIR"
   for a in "$@"; do
-    if [ "$a" = -- ]; then seen=1; elif [ $seen = 1 ]; then dirs+=("$a"); else files+=("$a"); fi
+    if [ "$a" = -- ]; then seen=1; elif [ $seen = 0 ] && [ "${a:0:1}" = @ ]; then ver=$(step_version "${a:1}") || return 1
+    elif [ $seen = 1 ]; then dirs+=("$a"); else files+=("$a"); fi
   done
+  [ ${#dirs[@]} -eq 0 ] || [ -z "$ver" ] || dirs+=("${KEY_CODE[@]}")
   {
+    [ -z "$ver" ] || echo "version $ver"
     for a in "${files[@]}"; do if [ -f "$a" ]; then sha256sum < "$a"; else echo "missing $a"; fi; done
     if [ ${#dirs[@]} -gt 0 ]; then dirs+=("${KEY_NOISE[@]}")
       git ls-files -s -- "${dirs[@]}"; git diff HEAD -- "${dirs[@]}"; git ls-files -o --exclude-standard -- "${dirs[@]}" | xargs -r sha256sum; fi
@@ -41,7 +55,9 @@ input_key() {
   # what the key read, one line a path, so a stale step can say which inputs moved (key_fresh)
   local k; k=$(cat "$KEY_DIR/.last-key"); mkdir -p "$KEY_DIR/inputs"
   {
-    for a in "${files[@]}"; do if [ -f "$a" ]; then echo "$(sha256sum < "$a" | cut -c1-16) $a"; else echo "missing $a"; fi; done
+    [ -z "$ver" ] || echo "version $ver"
+    for a in "${files[@]}"; do local l=$a; case "$a" in /*) l=staged/$(basename "$a") ;; esac
+      if [ -f "$a" ]; then echo "$(sha256sum < "$a" | cut -c1-16) $l"; else echo "missing $l"; fi; done
     if [ ${#dirs[@]} -gt 0 ]; then dirs+=("${KEY_NOISE[@]}")
       git ls-files -s -- "${dirs[@]}" | awk -F'\t' '{split($1, m, " "); print substr(m[2], 1, 16), $2}'
       git diff HEAD --name-only -- "${dirs[@]}" | sed 's/^/uncommitted /'

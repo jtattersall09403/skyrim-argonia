@@ -2,7 +2,6 @@
 times: touching a file, the time log, a studio save or prose leave it current; a changed ref makes it stale and names
 the file; so does a changed promise list (the checks read it)."""
 import json
-from pathlib import Path
 import os
 
 from tools.places import build as B
@@ -137,18 +136,6 @@ def test_a_talk_edit_reruns_the_services_check_alone(tmp_path, monkeypatch):
     assert C.rechecks(stamp, pdir, shard) == ()
     (talk / "fen.A.tsv").write_text("talk.services\tI sell from eight until nine.\n")
     assert C.rechecks(stamp, pdir, shard) == ("services",)
-
-
-def test_an_edit_of_builds_key_helpers_never_changes_the_code_key(tmp_path, monkeypatch):
-    src = Path(B.__file__).read_text()
-    before = B._build_src()
-    tweaked = src.replace('def key_stands(held', 'def key_stands(held', 1).replace(
-        '    if not held:\n        return None\n    key = place_key', '    if not held:  # a comment and a tweak\n        return None\n    key = place_key', 1)
-    f = tmp_path / "build.py"
-    f.write_text(tweaked + "\n\ndef plan_stale_helper_never_counted():\n    return 1\n")
-    monkeypatch.setattr(B, "__file__", str(f))
-    monkeypatch.setattr(B, "KEY_ONLY", B.KEY_ONLY | {"plan_stale_helper_never_counted"})
-    assert B._build_src() == before
 
 
 def test_a_quest_spot_or_post_change_stales_no_plan_and_reruns_the_promises_check_alone(tmp_path, monkeypatch):

@@ -145,6 +145,12 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 ## A change to the tools that make places
 
+- A change to a tool's code that changes what its step writes or judges bumps that step's version, with the reason,
+  in `tools/output_versions.json` in the same commit; a change that changes no output says `Output: none - <why>` in
+  its commit. The shared test keys every step by content and that version, never by the tool's source, so an unbumped
+  change is judged on the old output: `make land` warns of it and `make check-all` fails on it
+  (`python -m tools.output_versions --since-deploy`); `tools/tests/test_step_keys.py` fails a step key that reads a
+  tool's source or a temporary path.
 - A new or tightened place check lands with its owed list for the drafted places, never red on them: one row a
   finding it makes in each drafted place that day, by piece and measure, in `<place>/<check>_owed.jsonl` (an empty
   file where it finds nothing; `OWED_LISTS` in tools/places/check.py), measured on the game files as the shared test

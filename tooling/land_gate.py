@@ -608,6 +608,14 @@ def main(argv=None) -> int:
     ruff = Path.home() / ".argonia" / "venv" / "bin" / "ruff"
     if ok and py:
         ok = step("ruff", [str(ruff) if ruff.exists() else "ruff", "check", "-q", *py], f"ruff check --fix {' '.join(py)}")
+    if a.base:
+        # a tool's code changed with no output version bumped: the shared test keys a step by its version alone, so
+        # say it (a warning: the deploy check remakes everything whatever the versions; tools/output_versions.json)
+        sys.path.insert(0, str(REPO))
+        from tools import output_versions
+        for w in output_versions.unbumped(paths, _git("log", "--format=%B", f"{a.base}..HEAD")):
+            print(f"WARNING output version: {w} changed and its version in tools/output_versions.json is not bumped: "
+                  "bump it with the reason, or put `Output: none - <why>` in the commit")
     tests = tests_for(paths)
     if ok and tests:
         ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "-m", "not deploy", *tests],

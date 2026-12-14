@@ -76,6 +76,20 @@ one notice and one wake name the red rows and the commits since the last ready v
 promise faults (`state/main-promise-faults.json`), so a lane's check holds back only the faults the lane brings, and
 it records every red in `docs/red-lessons.jsonl`. It never blocks a landing; the fix goes forward as a new small lane.
 
+Each step of it runs only when its inputs changed, and its inputs are content, never code: a place's plan and checks
+by the place's own files, the world records under it, its stock and travel; the scenes and the quests by what they
+read of the places plugin (`tools/questform/places_view.py`: every form, every actor, each placed thing's base, and
+all that is placed round their own placements), the story and their data; a file staged in a temporary folder by its
+bytes, never its path. A tool's code enters a key only as its step's declared output version in
+`tools/output_versions.json`, which the author bumps, with the reason, in the commit that changes what the step writes
+or judges; an edit that changes no output bumps nothing and remakes nothing (owner, chat, 2026-12-14: a change to the
+place builder remade all seven places, 53 min: "this should never have happened, or anything that shape"). A green
+place check stands on a newer plugin while its own inputs are unchanged; a red one is judged again on the plugin in
+hand. The lane check warns when a change touches a step's tool code (`code` in that file) with no bump and no
+`Output: none - <why>` line in a commit, and the deploy check fails on any such change since the last deploy
+(`python -m tools.output_versions --since-deploy`). `tools/tests/test_step_keys.py` fails a step key that holds a
+tool's source or a traced import list.
+
 ## The deploy check: `make check-all WHY=deploy|phase-close`
 
 This check guards a deploy from harm a player or the owner would meet. It runs once, before a deploy and at a
@@ -88,6 +102,7 @@ red never hides another.
 | Stage | The fault it exists for | Time measured |
 |---|---|---|
 | assets | A game or mod file in our repository | 6 s |
+| output versions | A tool change since the last deploy that changes a step's output with its version not bumped, so the shared test judged that step's old output | under 1 s |
 | slow tests | A tool whose tests are too slow for the lane check is broken (tests marked `deploy`, such as the job-resume tests) | about 9 min, until they are made fast |
 | skse | Our SKSE plugin's tested C++ is broken | 5 s |
 | refresh | Tables, wealth or the story digest are behind their sources. This stage cures it: it rewrites the files, and the deploy commits them. | 44 s (under 1 s when current) |

@@ -26,7 +26,10 @@ def test_write_key_follows_every_input(tmp_path, monkeypatch):
     k2 = build.write_key(esp, [str(a), str(b)], "w1")
     assert k2 != k1                                                              # the items changed
     tool.write_bytes(b"tool v2")
-    assert build.write_key(esp, [str(a), str(b)], "w1") != k2                   # the tool changed
+    assert build.write_key(esp, [str(a), str(b)], "w1") == k2                   # the tool's bytes alone: no key
+    from tools import output_versions as V
+    monkeypatch.setattr(V, "version", lambda step, check=None: f"{step}-v99")
+    assert build.write_key(esp, [str(a), str(b)], "w1") != k2                   # its declared output version
     (tmp_path / "other").mkdir()
     (tmp_path / "other" / "items.json").write_text("[1]")
     k3 = build.write_key(esp, [str(a), str(b)], "w1")

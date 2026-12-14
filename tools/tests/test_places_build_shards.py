@@ -56,9 +56,12 @@ def test_a_fast_update_takes_an_unnamed_plan_of_the_same_files_whatever_code_mad
     (shard / "keyparts.json").write_text('{"code": "oldcode000000000"}')
     monkeypatch.setattr(B, "place_key", lambda pdir, wk, legacy=False, code=None, once=None:
                         f"{wk}|{code or 'newcode'}|{'L' if legacy else ''}|{pdir.name}")
-    old = "w|oldcode000000000||beta"
+    old = "w|oldcode000000000||beta"   # a plan keyed by the source hash before versions: stands by its files
+    assert B.key_stands(old, pdir, "w", "", shard) == "w|newcode||beta"
+    assert B.key_stands("w|oldcode000000000||gamma", pdir, "w", "", shard, code_free=True) is None
+    (shard / "keyparts.json").write_text('{"code": "places-plan-v0"}')   # an older declared version: stale
+    old = "w|places-plan-v0||beta"
     assert B.key_stands(old, pdir, "w", "", shard) is None
     assert B.key_stands(old, pdir, "w", "", shard, code_free=True) == "w|newcode||beta"
-    assert B.key_stands("w|oldcode000000000||gamma", pdir, "w", "", shard, code_free=True) is None
     monkeypatch.setenv(B.ANY_CODE_ENV, "1")
     assert B.any_code()

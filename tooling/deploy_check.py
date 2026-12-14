@@ -32,6 +32,11 @@ STAGES = [
     ("skse", ["bash", "skse/check.sh"],
      "our SKSE plugin's tested C++ broken",
      "bash skse/check.sh names the test"),
+    ("output versions", [PY, "-m", "tools.output_versions", "--since-deploy"],
+     "a tool change since the last deploy that changes a step's output with its version not bumped: the shared test "
+     "judged that step's old output (tools/output_versions.json)",
+     "bump the step's version with the reason in tools/output_versions.json (the shared test then remakes it), or "
+     "commit `Output: none - <why>` if it changes no output"),
     ("refresh", [PY, "-m", "tools.newworld.refresh"],
      "tables, wealth or the story digest behind their sources (cured here: it rewrites them)",
      "commit by path the files it names (python -m tools.newworld.refresh)"),

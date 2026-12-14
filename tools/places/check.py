@@ -2926,85 +2926,22 @@ def apply_accepted(res: dict[str, list[str]], rows: list[dict]) -> tuple[dict[st
 
 
 def check_code_key() -> str:
-    """check.py and every module of tools.places it reaches by import (outline_overlap, and facing through it): a
-    stored red is judged again when any of them changed."""
-    import ast
-    if _CODE_KEY:
-        return _CODE_KEY[0]
-    me = Path(__file__).resolve()
-    root = me.parents[2]
-    h = hashlib.sha256(me.read_bytes())
-    seen, todo = {me}, [me]
-    while todo:
-        names = set()
-        for n in ast.walk(ast.parse(todo.pop().read_bytes())):
-            if isinstance(n, ast.ImportFrom) and (n.module or "").startswith("tools.places"):
-                names |= {f"{n.module}.{a.name}" for a in n.names} | {n.module}
-            elif isinstance(n, ast.Import):
-                names |= {a.name for a in n.names if a.name.startswith("tools.places")}
-        for name in names:
-            f = root / (name.replace(".", "/") + ".py")
-            if f.exists() and f.resolve() not in seen:
-                seen.add(f.resolve())
-                todo.append(f.resolve())
-    for f in sorted(seen - {me}):
-        h.update(f.read_bytes())
-    _CODE_KEY.append(h.hexdigest()[:16])
-    return _CODE_KEY[0]
-
-
-_CODE_KEY: list = []
-
-
-# check.py's whole-file keys of stamps made before each check had its own key, of a file whose checks are those of
-# this one: such a stamp takes per-check keys in place (nothing is checked again for the change of key alone)
-LEGACY_CHECK_CODES = ("e58dbd41fdd25ce8",)
-_CODES: dict = {}
+    """The checks' code as a whole: their declared output version (tools/output_versions.json, places-check), bumped
+    with its reason when a change of the checks changes a verdict; never a hash of the source."""
+    from tools import output_versions
+    return output_versions.version("places-check")
 
 
 def check_codes() -> dict[str, str]:
-    """{check: the key of its code}: the check's function and every function, class and name of this module it reaches,
-    by their source's syntax tree (comments, blank lines and the rest of the file never count), so an edit of one check
+    """{check: its declared version}: a check's own number in places-check's `checks`, else the whole's; bumping one
     reruns that check alone."""
-    if _CODES:
-        return dict(_CODES)
-    import ast
-    tree = ast.parse(Path(__file__).read_text())
-    defs: dict[str, ast.AST] = {}
-    for n in tree.body:
-        if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
-            defs[n.name] = n
-        elif isinstance(n, (ast.Assign, ast.AnnAssign)):
-            for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
-                if isinstance(t, ast.Name):
-                    defs[t.id] = n
-    def strip(node):
-        node = ast.parse(ast.unparse(node)).body[0]
-        for x in ast.walk(node):
-            if isinstance(x, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) and x.body and \
-                    isinstance(x.body[0], ast.Expr) and isinstance(getattr(x.body[0], "value", None), ast.Constant):
-                x.body = x.body[1:] or [ast.Pass()]   # docstrings never count
-        return ast.dump(node)
-    for name, fn in CHECKS.items():
-        seen, todo = set(), [fn.__name__]
-        while todo:
-            k = todo.pop()
-            if k in seen or k not in defs or k == "CHECKS":
-                continue
-            seen.add(k)
-            node = defs[k]
-            local = {x.id for x in ast.walk(node) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store)} | \
-                    {x.arg for x in ast.walk(node) if isinstance(x, ast.arg)}
-            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                local = set()
-            todo += [x.id for x in ast.walk(node) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load)
-                     and x.id not in local]
-        _CODES[name] = hashlib.sha256("".join(strip(defs[k]) for k in sorted(seen)).encode()).hexdigest()[:16]
-    # footing's measure and Skyrim's tolerances live in their own files: either changing reruns it
-    from tools.places import footing
-    extra = footing.Path(footing.__file__).read_bytes() + footing.CALIBRATION.read_bytes()
-    _CODES["footing"] = hashlib.sha256(_CODES["footing"].encode() + extra).hexdigest()[:16]
-    return dict(_CODES)
+    from tools import output_versions
+    return {name: output_versions.version("places-check", name) for name in CHECKS}
+
+
+def versioned(code) -> bool:
+    """A check code of the version scheme; any other is a source hash of a stamp made before it, which stands."""
+    return isinstance(code, str) and code.startswith("places-check")
 
 
 def check_stamp(pdir: Path, shard: Path) -> dict:
@@ -3032,14 +2969,13 @@ def stamp_stale(stamp: dict | None, pdir: Path, shard: Path) -> list[str]:
     if why:
         return why
     codes = stamp.get("check_codes")
-    if codes is None and stamp.get("check_code") in LEGACY_CHECK_CODES:
-        codes = check_codes()   # a stamp of the same checks under the whole-file key: per-check keys, in place
-        _stamp_codes(shard, stamp.get("check_code"), codes)
     if codes is None:
-        if stamp.get("check_code") != check_code_key():
+        if versioned(stamp.get("check_code")) and stamp.get("check_code") != check_code_key():
             return [CHECK_CODE_CHANGED]
     else:
-        changed = sorted(n for n, k in check_codes().items() if codes.get(n) != k)
+        now_codes = check_codes()
+        changed = sorted(n for n, k in now_codes.items() if versioned(codes.get(n)) and codes.get(n) != k
+                         or n not in codes)
         if changed:
             return [f"{CHECK_CODE_CHANGED}: {', '.join(changed)}"]
     wj = shard / "world.json"
