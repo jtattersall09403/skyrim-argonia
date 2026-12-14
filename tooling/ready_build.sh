@@ -105,12 +105,12 @@ while :; do
   export ARGONIA_HEAVY_YIELD_AGAIN=$yielded
   echo "ready-build: class $cls"
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
-  # commits since the ready one that touch only ledgers (the red lessons, the work status, the progress history) move
+  # commits since the ready one that touch only ledgers (any docs/*.jsonl, the progress history, a place's walk rows) move
   # nothing a pass judges: the ready mark is carried to the new tip, no pass run
   ledger_only=""
   if [ -n "$last" ] && [ "$head" != "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null; then
     moved=$(git diff --name-only "$last" "$head")
-    if [ -n "$moved" ] && ! grep -qvE '^docs/(red-lessons|work-status|asks|owner-items)\.jsonl$|^docs/projection-history|^newworld/places/[^/]+/(walk-faults\.jsonl|walk-trials-[^/]*\.md|timelog\.jsonl)$' <<<"$moved"; then
+    if [ -n "$moved" ] && ! grep -qvE '^docs/[^/]+\.jsonl$|^docs/projection-history|^newworld/places/[^/]+/(walk-faults\.jsonl|walk-trials-[^/]*\.md|timelog\.jsonl)$' <<<"$moved"; then
       ledger_only=1
     fi
   fi

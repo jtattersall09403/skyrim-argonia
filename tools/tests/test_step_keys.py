@@ -60,3 +60,17 @@ def test_a_tool_change_with_no_bump_is_named_unless_it_says_output_none():
     assert V.unbumped(["tools/places/build.py", "tools/output_versions.json"], "") == []
     assert V.unbumped(["tools/places/build.py"], "x\n\nOutput: none - a log line only\n") == []
     assert V.unbumped(["newworld/places/helstrom/place.json"], "") == []
+
+
+def test_a_green_check_stands_on_a_newer_plugin_and_a_red_one_does_not(tmp_path, monkeypatch):
+    """2026-12-14: a Helstrom-only change rechecked six other places (about 50 s each): the one plugin's hash moved."""
+    import json
+    from tools.places import handover, refresh as F
+    shard = tmp_path / "shards" / "a"
+    shard.mkdir(parents=True)
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, True, "current"))
+    (shard / "check.json").write_text(json.dumps({"esp_sha256": "old", "results": {"x": {"ok": True}}}))
+    assert F.current(tmp_path, tmp_path, "a", "new")[0]
+    (shard / "check.json").write_text(json.dumps({"esp_sha256": "old", "results": {"x": {"ok": False}}}))
+    assert not F.current(tmp_path, tmp_path, "a", "new")[0]
+    assert F.current(tmp_path, tmp_path, "a", "old")[0]
