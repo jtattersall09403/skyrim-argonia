@@ -498,3 +498,4 @@
 {"item": "ask:urvyn-farm-design", "state": "start", "by": "deliver a824d6df679601ee1", "evidence": "deliver a824d6df679601ee1", "at": "2026-12-14T18:01:13Z"}
 {"item": "ask:helstrom-tsonac-rootworm", "state": "start", "by": "deliver a4adeacc100e79a15", "evidence": "deliver a4adeacc100e79a15", "at": "2026-12-14T18:01:21Z"}
 {"item": "ask:traders-sell-by-the-rules", "state": "start", "by": "deliver aa3994abb2228c32a", "evidence": "deliver aa3994abb2228c32a", "at": "2026-12-14T18:01:33Z"}
+{"item": "ask:urvyn-farm-design:landed", "state": "done", "evidence": "landed on main", "at": "2026-12-14T18:13:59Z"}
