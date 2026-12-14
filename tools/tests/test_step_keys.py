@@ -74,3 +74,11 @@ def test_a_green_check_stands_on_a_newer_plugin_and_a_red_one_does_not(tmp_path,
     (shard / "check.json").write_text(json.dumps({"esp_sha256": "old", "results": {"x": {"ok": False}}}))
     assert not F.current(tmp_path, tmp_path, "a", "new")[0]
     assert F.current(tmp_path, tmp_path, "a", "old")[0]
+
+
+def test_the_places_view_reads_paths_set_before_it():
+    """2026-12-14: the view read $quests before it was set: under set -u it printed nothing, so the scenes' key held no
+    part of the places plugin."""
+    src = DEPLOY.read_text()
+    assert src.index("quests=out/ArgoniaQuests.esp") < src.index("view() {")
+    assert "sha256sum < \"$esp\"" in src[src.index("view() {"):src.index("view() {") + 300]

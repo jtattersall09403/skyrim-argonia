@@ -54,7 +54,7 @@ reds_out() {
   echo "GAME FILES CHECK RED: ${#reds[@]} reds; every step ran; no checked game files saved:" >&2
   printf '  RED %s\n' "${reds[@]}" >&2; return 1
 }
-esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
+esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp; quests=out/ArgoniaQuests.esp
 seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=()
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # the places plugin and every place's check current for main's place files, before anything reaches the play machine:
@@ -87,7 +87,9 @@ fi
 # actor, each placed thing's base, and everything placed round their own placements): a place change that moves none
 # of it rebuilds neither (2026-12-14: every place change rebuilt both, about 330 s); their tools' code by declared
 # version alone (tools/output_versions.json)
-view() { echo "$("$hs_py" -m tools.questform.places_view "$esp" "$scenes" "$quests")" > "$KEY_DIR/places-view.txt"; echo "$KEY_DIR/places-view.txt"; }
+# a view that cannot be read keys the step on the whole plugin, never on nothing
+view() { "$hs_py" -m tools.questform.places_view "$esp" "$scenes" "$quests" > "$KEY_DIR/places-view.txt" || sha256sum < "$esp" > "$KEY_DIR/places-view.txt"
+  echo "$KEY_DIR/places-view.txt"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 scenes_in() { input_key @scenes "$(view)" "$esm" "$argonia" out/questform-windows.json "$scenes" \
   -- newworld/story story tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}"; }
