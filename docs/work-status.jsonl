@@ -476,3 +476,4 @@
 {"item": "ask:i126-3:landed", "state": "done", "evidence": "7b9ccb746: roll distance default 80; the slider's hook (b768bc0cd) reaches the play machine's game with the #126 fast update", "at": "2026-12-14T12:20:02Z"}
 {"item": "ask:i125-1", "state": "start", "by": "lead: answered on #125 with one call comment; waits on the owner's ruling on the places", "evidence": "lead: answered on #125 with one call comment; waits on the owner's ruling on the places", "at": "2026-12-14T12:34:30Z"}
 {"item": "ask:i126-2:landed", "state": "done", "evidence": "c4fd673b5: MN05 places no door over the Boatmen's Lodge ship; quests never place a door; fast update carries quests (#126 item 2)", "at": "2026-12-14T12:42:23Z"}
+{"item": "ask:i126-1:landed", "state": "done", "evidence": "3c87f128d: #126 item 1: the Xanmeer's door set in the temple's base wall as King of the Murkmire sets his", "at": "2026-12-14T13:20:45Z"}
