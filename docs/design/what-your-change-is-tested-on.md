@@ -62,6 +62,8 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   `python -m tools.places.services_match --fix`. A change to a place's people file owes its built check
   (`check_my_place.sh`) only when it changes what the build reads (tooling/place_stamp.py `as_built`): a service's
   words never do; a person's day, a trainer's skill or a stop's destinations do.
+- A seller's give in a place record names goods the player can use, a general trader two beyond food and plain
+  wares (**sellers' goods**): `python3 -m tools.newworld.seller_lint` (seconds), run by `make land` on every record change.
 - A place's people are cast by race to its record's `demographics`: a place whose people are cast has the entry in its
   record, and each race is cast within a whole person of its count, or the entry says why not (`strays`). The place's
   draft check, in `make land`, runs it; `python -m tools.places demographics <place>` shows it.

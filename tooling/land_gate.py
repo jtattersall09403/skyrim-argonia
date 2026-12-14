@@ -804,6 +804,10 @@ def main(argv=None) -> int:
         ok = step("record prose (new and changed fields)", [_py(), "-m", "tools.newworld.prose_lint", "--base", a.base or "HEAD"],
                   "python -m tools.newworld.prose_lint --base <base> lists each field and ban: rewrite that field whole "
                   "(text-review skill)")
+    if ok and any(p.startswith("newworld/sources/research/places/") and p.endswith(".json") for p in paths):
+        ok = step("sellers' goods (every trader row)", [_py(), "-m", "tools.newworld.seller_lint"],
+                  "python -m tools.newworld.seller_lint lists each row: name goods the player can use "
+                  "(place-research, step 8)")
     if ok and any(p == "newworld/story/data/db/place_give.jsonl" or p.endswith("/people.jsonl")
                   or (p.startswith("newworld/story/talk/") and p.endswith(".tsv"))
                   or (p.startswith("newworld/sources/research/") and p.endswith(".json")) for p in paths):

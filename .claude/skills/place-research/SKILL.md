@@ -93,7 +93,13 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 8. List what the place gives the player as `gives` (FORMAT.md, Gives): hard gameplay, never local colour, from
    the whole range Skyrim's places give, several kinds and several of a kind where the place has them. A fight
    always names its reward. A note or a give promises only what Skyrim's own systems deliver (FORMAT.md,
-   Deliverable in Skyrim). The gives fit the place: a hostile or abandoned place offers no service (no trader,
+   Deliverable in Skyrim). A seller's give (a `trader-*` kind) names the goods the player buys there, of the kinds
+   the game sells and the player uses (arms and armour, arrows, potions and ingredients, tomes and scrolls, soul
+   gems, tools, ingots and hides, clothes, cooked food and drink at an inn), fitted to who sells them and from
+   where (place-stock, Traders' lists); a general trader names at least two such goods beyond food and plain
+   wares. What the place makes and ships (stone, lime, pots, reed) is said as its own trade beside them, never as
+   the shelf; a trade that yields only such goods gives its seller a useful line that fits them.
+   `python3 -m tools.newworld.seller_lint` fails a row that names none. The gives fit the place: a hostile or abandoned place offers no service (no trader,
    bed, trainer, blessing or fence); a place holds one loot store, and a further store only as the reward of its
    own fight; a trade or an inn needs people to run it; an ore vein needs a mine, quarry, pit or seam the record
    names.

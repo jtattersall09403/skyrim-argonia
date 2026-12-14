@@ -348,7 +348,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "Ship chandler selling rope, lamp oil, sacks, fishing gear and mixed goods, with 750 gold and new stock every 48 hours",
+     "detail": "Ship chandler selling lockpicks, torches, fishing spears, iron tools, rope and lamp oil, with 750 gold and new stock every 48 hours",
      "count": 1
     },
     {
@@ -816,7 +816,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "Dock trader on the stilt walks: mixed goods, rope, lamp oil, sacks; 750 gold, restocked every 48 hours",
+     "detail": "Dock trader on the stilt walks: drowned-quarter salvage (weapons, armour and tools), lockpicks, torches, rope and lamp oil; 750 gold, restocked every 48 hours",
      "count": 1
     },
     {
@@ -1293,7 +1293,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "Landing market: saltrice, shellfish, reed mats and bundles, rope; 750 gold, restocked every 48 hours",
+     "detail": "Landing market: saltrice, shellfish, reed mats, fishing spears, bone arrows and bayou herbs; 750 gold, restocked every 48 hours",
      "count": 1
     },
     {
@@ -1722,7 +1722,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "Spare poles, rope and lamp oil from the ferry families",
+     "detail": "the ferry families' store: spare poles and rope, lamp oil, fishing spears and the healing herbs of the bayou",
      "count": 1
     },
     {
@@ -2096,7 +2096,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "Reed-cutters sell thatch, mat-reed and eel traps; they buy salt, iron hooks and cloth",
+     "detail": "Reed-cutters sell thatch, mat-reed, eel traps and fishing spears, and the reed-bed herbs; they buy salt, iron hooks and cloth",
      "count": 1
     },
     {
@@ -2470,7 +2470,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "Shellfish, dried fish and salt; they buy rice and tools",
+     "detail": "Shellfish, dried fish and salt, pearl-shell and the bayou's herbs; they buy rice and tools",
      "count": 1
     },
     {
@@ -2859,7 +2859,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "Sacks of saltrice and reed rope; 750 gold, restocked every 48 hours",
+     "detail": "Sacks of saltrice, reed rope, the rice-warden's fishing spears and the bayou herbs gathered off the beds; 750 gold, restocked every 48 hours",
      "count": 1
     },
     {
@@ -3242,7 +3242,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "reed, rice and fish sold from the landing; small stock, 750 gold at start",
+     "detail": "the landing trader: reed, rice and fish, with the untaxed cargo that misses Archon's quay (lockpicks, Dunmer potions, iron tools); small stock, 750 gold at start",
      "count": 1
     },
     {
@@ -3558,7 +3558,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "rope, lantern oil and boat gear",
+     "detail": "rope, lantern oil, boat-mending tools and fishing spears",
      "count": 1
     },
     {
@@ -3864,12 +3864,12 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "pots, saltrice and dyed cloth; small stock",
+     "detail": "pots and potion jars, saltrice, madder and ochre as alchemy ingredients; small stock",
      "count": 1
     },
     {
      "kind": "trader-clothier",
-     "detail": "dyed cloth and pigments from the drying racks",
+     "detail": "clothes, hoods and wraps dyed on the village's drying racks",
      "count": 1
     },
     {
@@ -5051,7 +5051,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "fish, sea salt and boat gear",
+     "detail": "fish, sea salt, fishing spears and boat-mending tools",
      "count": 1
     },
     {
@@ -5372,7 +5372,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "rice, fish and tools; small stock",
+     "detail": "rice and fish, iron tools and fishing spears; small stock",
      "count": 1
     },
     {
@@ -5683,7 +5683,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "fish, rice and shell sold to the fort and travellers",
+     "detail": "fish, rice and pearl-shell sold to the fort and travellers, and the fort's cast-off iron arrows and tools",
      "count": 1
     },
     {
@@ -6025,7 +6025,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the quartermaster: rice, fish, rope, torches and mixed goods, restocked every 48 hours",
+     "detail": "the quartermaster: rice, fish, rope, torches, iron arrows and healing potions from the garrison's surplus, restocked every 48 hours",
      "count": 1
     },
     {
@@ -6384,7 +6384,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the gate stores: fish, rope, lamp oil and mixed goods, restocked every 48 hours",
+     "detail": "the gate stores: fish, rope, torches, iron arrows and healing potions, restocked every 48 hours",
      "count": 1
     },
     {

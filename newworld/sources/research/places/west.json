@@ -225,12 +225,12 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a Nibenese general store on Blackwood Way",
+     "detail": "a Nibenese general store on Blackwood Way: Leyawiin's goods (lockpicks, torches, iron tools, Imperial potions) and Onkobra red-clay pottery",
      "count": 1
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the town smith by the arena",
+     "detail": "the town smith by the arena: steel and Imperial weapons, light and heavy armour, ingots",
      "count": 1
     },
     {
@@ -260,7 +260,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the bathhouse inn on Blackwood Way",
+     "detail": "the bathhouse inn on Blackwood Way: swamp food a foreign stomach can manage, wine and ale",
      "count": 1
     },
     {
@@ -1544,7 +1544,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the potter's stall: clay pots, food and tools",
+     "detail": "the potter's stall: clay pots and potion jars, food, iron tools and fishing spears",
      "count": 1
     },
     {
@@ -1792,12 +1792,12 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a plank-market trader of salt, iron and cloth",
+     "detail": "a plank-market trader: salt and iron, Nibenese herbs, lockpicks and tools",
      "count": 1
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "a smith who works Gideon's iron",
+     "detail": "a smith who works Gideon's iron into weapons, armour and arrows",
      "count": 1
     },
     {
@@ -1812,7 +1812,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the caravan yard's cook-house",
+     "detail": "the caravan yard's cook-house: gar stew, rice and ale",
      "count": 1
     },
     {
@@ -5915,7 +5915,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a rope-maker selling rope, fish and bark",
+     "detail": "a rope-maker selling rope, fish, mangrove bark as an alchemy ingredient, and fishing spears",
      "count": 1
     },
     {
@@ -8065,7 +8065,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the council hall's trader",
+     "detail": "the council hall's trader: salvaged mine metal (iron ingots and ore), bone arrows, fishing spears and swamp herbs",
      "count": 1
     },
     {
@@ -8407,7 +8407,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a river-market stall",
+     "detail": "a river-market stall: fish, salvaged iron ingots and tools, and herbs from the basin",
      "count": 1
     },
     {

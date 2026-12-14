@@ -243,7 +243,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "harbour general goods trader dealing in salvage and Khajiit sea goods",
+     "detail": "harbour general goods trader: wreck-salvage (weapons, armour, tools), Khajiit moon sugar and lockpicks, and Elsweyr's sea goods",
      "count": 1
     },
     {
@@ -263,7 +263,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "harbour inn with rooms",
+     "detail": "harbour inn with rooms: fish stew, rum and bread",
      "count": 1
     },
     {
@@ -273,7 +273,7 @@
     },
     {
      "kind": "trader-clothier",
-     "detail": "Bosmer silk and Valenwood cloth seller on the wharf",
+     "detail": "Bosmer clothier on the wharf: Valenwood hide armour, silk robes and hoods",
      "count": 1
     },
     {
@@ -588,12 +588,12 @@
     },
     {
      "kind": "trader-general",
-     "detail": "island-core trader in lake goods and Rose plunder",
+     "detail": "island-core trader in lake goods and Rose plunder: weapons and armour taken from the prison, lockpicks, chimes and saltrice",
      "count": 1
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "island-core smith working bog iron",
+     "detail": "island-core smith working bog iron into iron weapons, armour and arrows",
      "count": 1
     },
     {
@@ -603,7 +603,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "boardwalk tavern with rooms",
+     "detail": "boardwalk tavern with rooms: fish stew, saltrice and swamp spirits",
      "count": 1
     },
     {
@@ -1180,7 +1180,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "chime-maker and general trader on the stone footing",
+     "detail": "chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope",
      "count": 1
     },
     {
@@ -1190,7 +1190,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "river-fork inn with rooms",
+     "detail": "river-fork inn with rooms: eel stew, rice and ale",
      "count": 1
     },
     {
@@ -1440,17 +1440,17 @@
     },
     {
      "kind": "trader-general",
-     "detail": "market-house trader in timber, stone and road goods",
+     "detail": "market-house trader: carters' tools and picks, torches and iron arrows, beside the washes' timber and stone",
      "count": 1
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "road smith who shoes carts and sells steel",
+     "detail": "road smith who shoes carts and sells steel weapons, armour and ingots",
      "count": 1
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "stage inn with rooms",
+     "detail": "stage inn with rooms: stew, bread and ale for the carters",
      "count": 1
     },
     {
@@ -2162,7 +2162,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "salt-pan family trading salt, shellfish and Salt Heron salvage",
+     "detail": "salt-pan family trading salt, shellfish and what the Salt Heron wreck gives up: tools, ingots and the odd weapon",
      "count": 1
     },
     {
@@ -2412,7 +2412,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "boatwright's family selling rope, tools and fish",
+     "detail": "boatwright's family selling rope, tools, fish and fishing spears",
      "count": 1
     },
     {
@@ -3104,7 +3104,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "ferry-house trader in rice and road goods",
+     "detail": "ferry-house trader: rice, fishing spears, torches and the healing herbs of the delta",
      "count": 1
     },
     {
@@ -3545,7 +3545,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "landing trader in salt, shellfish and coastal freight",
+     "detail": "landing trader: salt and shellfish, Khajiit coasters' moon sugar, lockpicks and potions",
      "count": 1
     },
     {
@@ -6535,12 +6535,12 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "salvage trader in the carters' yard",
+     "detail": "salvage trader in the carters' yard: weapons, armour, ingots and tools off the Percar wrecks",
      "count": 1
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "road inn with rooms",
+     "detail": "road inn with rooms: stew, bread and ale",
      "count": 1
     },
     {
@@ -6550,7 +6550,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "yard smith mending cart iron",
+     "detail": "yard smith mending cart iron and selling iron weapons, arrows and ingots",
      "count": 1
     },
     {
@@ -7035,7 +7035,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "log-landing trader in fish and timber",
+     "detail": "log-landing trader: fish, timber, woodcutter's axes and firewood",
      "count": 1
     },
     {
@@ -8198,7 +8198,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the quarry crew sells tools and cut stone",
+     "detail": "the quarry crew sells picks, tools and cut stone",
      "count": 1
     },
     {
@@ -9847,7 +9847,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "Naka-Desh river traders who deal with strangers who answer a riddle",
+     "detail": "Naka-Desh river traders, who deal with strangers who answer a riddle: osheeja gar, fishing spears, bone arrows and river herbs",
      "count": 1
     },
     {

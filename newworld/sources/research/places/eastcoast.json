@@ -265,7 +265,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "potters and clay-dealers: fired pots, ochre, salt, dried fish; 750 gold",
+     "detail": "the pot-painter elder's store on the quay: fired pots and stoppered jars, the Dunmer buyers' salt-cured food, ochre and madder for the alchemist, iron tools and fishing spears; 750 gold",
      "count": 1
     },
     {
@@ -1925,7 +1925,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "Sarpa trade: feathers and eggs for salt, dye and clay beads; 750 gold",
+     "detail": "Sarpa trade at the edge of their ground: feathers and bird-eggs for the alchemist, ash-glass shards picked from Virtluush, bone arrows; they take salt, dye and clay beads; 750 gold",
      "count": 1
     },
     {
@@ -2462,7 +2462,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "stone, lime, salt, rope and cloth; 750 gold",
+     "detail": "a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold",
      "count": 1
     },
     {
@@ -2708,7 +2708,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "kelp, salt, sea-bird eggs and dye; 750 gold",
+     "detail": "the tree-minder's station store: sea-salt and kelp, sea-bird eggs, Hist-sap sent down from Helstrom, shore-wrack salvage and a few healing salves; 750 gold",
      "count": 1
     },
     {
@@ -5398,12 +5398,12 @@
     },
     {
      "kind": "trader-general",
-     "detail": "pottery, red clay, ochre and madder dye",
+     "detail": "the council's market stall: madder and ochre for the alchemist, fired clay potion jars, iron tools, fishing spears and hide armour from the mound-farmers' hunts, beside the town's pottery and red clay",
      "count": 1
     },
     {
      "kind": "trader-clothier",
-     "detail": "dyed cloth in madder red and ochre yellow",
+     "detail": "the dyers' clothier: clothes and hoods dyed madder red and ochre yellow, hide wraps and sandals",
      "count": 1
     },
     {
@@ -5703,7 +5703,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "pots, clay and dye sold in bulk to outsiders",
+     "detail": "the market-ground trader: iron tools and fishing spears bought from Thorn, potion jars, salves and herbs, with the clay, pots and dye the mound country sells in bulk",
      "count": 1
     },
     {
@@ -5973,7 +5973,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "clay pots, tools, reed rope and river food from the diggers' stalls",
+     "detail": "the diggers' stall: picks and shovels, iron tools, clay potion jars and the village's red clay, which fires a deep brick red",
      "count": 1
     },
     {
@@ -6846,7 +6846,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "salted fish, rope, boat-timber and shell goods",
+     "detail": "the boat-wright's store: fishing spears and gaffs, hide armour for the boats, salted fish and shellfish, and Seafalls pearls traded for clay",
      "count": 1
     },
     {
@@ -7759,7 +7759,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "salvage, rope, sea-salt and pearl-shell goods",
+     "detail": "the portage store: wreck-salvage (iron tools, ingots, odd weapons and armour off the wrecks), pearl-shell and sea-salt for the alchemist, rope",
      "count": 1
     },
     {
@@ -8855,7 +8855,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "nets, rope, cord, dried fish and clams",
+     "detail": "the net-maker's door: fishing spears, coast-grass nets and rope, clams and dried fish, and salvaged tools the niece finds on the beach",
      "count": 1
     },
     {
@@ -9808,7 +9808,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "ash-glass shards, lake fish, rope",
+     "detail": "the eldest's trade: ash-glass shards from the upper halls, sharp enough to work into blades, scrolls the Agaceph copy, lake fish",
      "count": 1
     },
     {
@@ -10084,7 +10084,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a Dunmer chandler selling rope, salvage, rice and lake fish",
+     "detail": "a Dunmer chandler selling wreck-salvage (weapons, armour and tools off the wrecks), Dunmer chitin and Morrowind potions, rope and lake fish",
      "count": 1
     },
     {
@@ -10119,7 +10119,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the beached ship's tavern",
+     "detail": "the beached ship's tavern: fish stew, rice-wine and Dunmer greef",
      "count": 1
     },
     {

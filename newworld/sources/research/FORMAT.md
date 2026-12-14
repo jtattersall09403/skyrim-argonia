@@ -114,7 +114,8 @@ list several kinds, and several of one kind.
 - `kind` is an id from `give_kinds.json`. Its groups are travel, trade, craft, train, rest, blessing, resource, loot
   and combat.
 - `detail` is specific: name the skill and tier of a trainer, the schools a spell vendor sells, the ore of a vein,
-  the plant of a harvest and the foes of a fight.
+  the plant of a harvest and the foes of a fight, and a seller's (`trader-*`) goods the player can use (place-research,
+  step 8; `python3 -m tools.newworld.seller_lint`).
 - `count` is how many, 1 or more.
 - A travel give (`boat-stop`, `coach-stop`, `rootworm-stop`) is a stop of the travel network: its detail says who
   serves it and where; the stop and its routes are in `newworld/sources/travel/network.json`, and the build rejects

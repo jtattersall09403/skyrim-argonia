@@ -315,7 +315,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a Dunmer general trader in the market square",
+     "detail": "a Dunmer general trader in the market square: Morrowind's chitin and netch leather, iron tools, lockpicks, Tear's potions and Thorn's saltrice",
      "count": 1
     },
     {
@@ -962,7 +962,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the cook sells food, rope and woodcutter's axes",
+     "detail": "the cook sells food, rope, woodcutter's axes and the sawyers' firewood",
      "count": 1
     },
     {
@@ -2397,7 +2397,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the elder's family sells food, rope and quarry tools",
+     "detail": "the elder's family: quarry picks and tools, river fish and jungle fruit, and the healing herbs the elder gathers",
      "count": 1
     },
     {
@@ -2714,7 +2714,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a stone-carver's family shop by the quay",
+     "detail": "a stone-carver's family shop by the quay: carved stone amulets and rings, hides from Tsonac's hunters and picks and chisels, beside hewn stone for Thorn",
      "count": 1
     },
     {
@@ -2774,7 +2774,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the quay lodging house",
+     "detail": "the quay lodging house: smoked fish, saltrice from Thorn and jungle fruit",
      "count": 1
     },
     {
@@ -4149,7 +4149,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the elder sells food and quarry tools at the elder's house",
+     "detail": "the elder sells food, quarry picks and tools, and hunting bows and arrows for the Balormaak road",
      "count": 1
     },
     {
@@ -5329,7 +5329,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the potters sell clay pots, food and goods",
+     "detail": "the potters sell clay potion jars, fire-hardened fishing spears, food and dried herbs",
      "count": 1
     },
     {
@@ -5931,7 +5931,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the watch-elder's family sells food and tools",
+     "detail": "the watch-elder's family sells food, mended quarry picks and tools, and hunting bows and arrows for the Sarpa road",
      "count": 1
     },
     {

@@ -38,7 +38,7 @@
 {"place_id":"aphon-belvedere","seq":4,"give_kind_id":"combat-boss","detail":"One-Eye, the captain, in the view-house","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"aphon-belvedere","seq":5,"give_kind_id":"boss-chest","detail":"the captain's sea chest in the view-house","count":1}
 {"place_id":"archon","seq":0,"give_kind_id":"boat-stop","detail":"harbour boatmen at the wharves","count":1}
-{"place_id":"archon","seq":1,"give_kind_id":"trader-general","detail":"Ship chandler selling rope, lamp oil, sacks, fishing gear and mixed goods, with 750 gold and new stock every 48 hours","count":1}
+{"place_id":"archon","seq":1,"give_kind_id":"trader-general","detail":"Ship chandler selling lockpicks, torches, fishing spears, iron tools, rope and lamp oil, with 750 gold and new stock every 48 hours","count":1}
 {"place_id":"archon","seq":2,"give_kind_id":"trader-blacksmith","detail":"Wharf smith in the old Company yard: iron and steel arms and armour, hooks, ingots, ore and hides","count":1}
 {"place_id":"archon","seq":3,"give_kind_id":"trader-apothecary","detail":"Apothecary of bayou herbs: Restoration potions, antivenoms, poisons from the Argonian catch, raw food and ingredients","count":1}
 {"place_id":"archon","seq":4,"give_kind_id":"trader-spells","detail":"Wandering hedge-mage (no Mages Guild survives): Restoration and Alteration tomes to Adept, Illusion to Apprentice, scrolls, soul gems and staves; magic sheet: adds the water spells (EDM Rapids to Geyser, Magic Expanded's Water Walking and Swift Swim)","count":1}
@@ -64,20 +64,20 @@
 {"place_id":"archon","seq":24,"give_kind_id":"fishing","detail":"Fish and clams from the beaches and the estuary mouth","count":1}
 {"place_id":"archon","seq":25,"give_kind_id":"player-home","detail":"A stilt house behind the wharves for sale to a trusted buyer","count":1}
 {"place_id":"archon","seq":26,"give_kind_id":"communion","detail":"the Hist's communion, Swift Swimmer (swim twice as fast and breathe water for 2 minutes), which the harbour Hist's minder gives once for a deed. The harbour families' votive basket went down with a lighter among the slaughterfish in the harbour mouth. The player dives and brings it up","count":1}
-{"place_id":"armanias","seq":0,"give_kind_id":"trader-general","detail":"the potter's stall: clay pots, food and tools","count":1}
+{"place_id":"armanias","seq":0,"give_kind_id":"trader-general","detail":"the potter's stall: clay pots and potion jars, food, iron tools and fishing spears","count":1}
 {"place_id":"armanias","seq":1,"give_kind_id":"ore-vein","detail":"red clay pits by the kilns","count":3}
 {"place_id":"armanias","seq":2,"give_kind_id":"harvest-common","detail":"saltrice from the paddies","count":1}
 {"place_id":"armanias","seq":3,"give_kind_id":"cooking-pot","detail":"the rest-house hearth","count":1}
 {"place_id":"armanias","seq":4,"give_kind_id":"free-bed","detail":"a bench bed in the caravan rest-house","count":1}
 {"place_id":"arorha","seq":0,"give_kind_id":"boat-stop","detail":"a flat-boat at the quay","count":1}
-{"place_id":"arorha","seq":1,"give_kind_id":"trader-general","detail":"potters and clay-dealers: fired pots, ochre, salt, dried fish; 750 gold","count":1}
+{"place_id":"arorha","seq":1,"give_kind_id":"trader-general","detail":"the pot-painter elder's store on the quay: fired pots and stoppered jars, the Dunmer buyers' salt-cured food, ochre and madder for the alchemist, iron tools and fishing spears; 750 gold","count":1}
 {"place_id":"arorha","seq":2,"give_kind_id":"harvest-common","detail":"red clay and ochre pits (clay, ochre dye) by the kilns","count":3}
 {"place_id":"arorha","seq":3,"give_kind_id":"cooking-pot","detail":"village cook-fire on the quay","count":1}
 {"place_id":"arorha","seq":4,"give_kind_id":"combat-creature","detail":"mudcrab swarms and giant snakes on the shore road to the north","count":4,"reward_kind_id":"treasure"}
 {"place_id":"arorha","seq":5,"give_kind_id":"treasure","detail":"smugglers' dropped goods in a shore cache","count":1}
 {"place_id":"aroxhu","seq":0,"give_kind_id":"rootworm-stop","detail":"the root pool of sap under the great Hist on the mound","count":1}
-{"place_id":"aroxhu","seq":1,"give_kind_id":"trader-general","detail":"pottery, red clay, ochre and madder dye","count":1}
-{"place_id":"aroxhu","seq":2,"give_kind_id":"trader-clothier","detail":"dyed cloth in madder red and ochre yellow","count":1}
+{"place_id":"aroxhu","seq":1,"give_kind_id":"trader-general","detail":"the council's market stall: madder and ochre for the alchemist, fired clay potion jars, iron tools, fishing spears and hide armour from the mound-farmers' hunts, beside the town's pottery and red clay","count":1}
+{"place_id":"aroxhu","seq":2,"give_kind_id":"trader-clothier","detail":"the dyers' clothier: clothes and hoods dyed madder red and ochre yellow, hide wraps and sandals","count":1}
 {"place_id":"aroxhu","seq":3,"give_kind_id":"oven","detail":"a clay bread oven beside the potters' kilns","count":1}
 {"place_id":"aroxhu","seq":4,"give_kind_id":"cooking-pot","detail":"hearths on the mound terraces","count":2}
 {"place_id":"aroxhu","seq":5,"give_kind_id":"alchemy-lab","detail":"a dye-and-sap alchemy table beside the Hist","count":1}
@@ -87,7 +87,7 @@
 {"place_id":"aroxhu","seq":9,"give_kind_id":"fishing","detail":"the marsh pools below the mounds","count":1}
 {"place_id":"aroxhu","seq":10,"give_kind_id":"trader-spells","detail":"the Sisei-Xul's alchemists by the Hist: Viperbolt line, Toxic Cloud, Poison Cloak, Sludge, Sludge Bolt, Mire (Destruction); Black Hand, Leech Seed, Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank (Restoration)","count":1}
 {"place_id":"aroxhu","seq":11,"give_kind_id":"communion","detail":"the Hist's communion Shelter of the Mound (fire, frost, shock and poison do half harm for 60 seconds), which the clay-pit minder gives once in return for a cure for the sickening clay-pit eggs, brewed at the dye-and-sap table beside the Hist from three named marsh ingredients","count":1}
-{"place_id":"ayiin","seq":0,"give_kind_id":"trader-general","detail":"the elder sells food and quarry tools at the elder's house","count":1}
+{"place_id":"ayiin","seq":0,"give_kind_id":"trader-general","detail":"the elder sells food, quarry picks and tools, and hunting bows and arrows for the Balormaak road","count":1}
 {"place_id":"ayiin","seq":1,"give_kind_id":"fishing","detail":"from the stone jetty","count":1}
 {"place_id":"ayiin","seq":2,"give_kind_id":"free-bed","detail":"a bed in the elder's house","count":1}
 {"place_id":"ayiin","seq":3,"give_kind_id":"combat-creature","detail":"a crocodile on the riverbank path","count":1,"reward_kind_id":"treasure"}
@@ -105,8 +105,8 @@
 {"place_id":"ayleid-ruin-m8-m65","seq":2,"give_kind_id":"combat-boss","detail":"a drowned Ayleid guardian in the undercroft","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"ayleid-ruin-m8-m65","seq":3,"give_kind_id":"boss-chest","detail":"the undercroft, reached by swimming","count":1}
 {"place_id":"ayleid-ruin-m8-m65","seq":4,"give_kind_id":"harvest-rare","detail":"nirnroot at the water's edge","count":2}
-{"place_id":"badal","seq":0,"give_kind_id":"trader-general","detail":"pots, saltrice and dyed cloth; small stock","count":1}
-{"place_id":"badal","seq":1,"give_kind_id":"trader-clothier","detail":"dyed cloth and pigments from the drying racks","count":1}
+{"place_id":"badal","seq":0,"give_kind_id":"trader-general","detail":"pots and potion jars, saltrice, madder and ochre as alchemy ingredients; small stock","count":1}
+{"place_id":"badal","seq":1,"give_kind_id":"trader-clothier","detail":"clothes, hoods and wraps dyed on the village's drying racks","count":1}
 {"place_id":"badal","seq":2,"give_kind_id":"oven","detail":"the potters' kilns, usable for baking","count":1}
 {"place_id":"badal","seq":3,"give_kind_id":"harvest-common","detail":"saltrice and dye plants from the mound slopes","count":2}
 {"place_id":"badal","seq":4,"give_kind_id":"fishing","detail":"inlet fishing from the landing","count":1}
@@ -131,10 +131,10 @@
 {"place_id":"bell-station","seq":7,"give_kind_id":"boss-chest","detail":"sunken salvage chest","count":1}
 {"place_id":"bell-station","seq":8,"give_kind_id":"treasure","detail":"salvage crates in the spires","count":1}
 {"place_id":"blackrose","seq":0,"give_kind_id":"boat-stop","detail":"canoe-men at the landing of the island core","count":1}
-{"place_id":"blackrose","seq":1,"give_kind_id":"trader-general","detail":"island-core trader in lake goods and Rose plunder","count":1}
-{"place_id":"blackrose","seq":2,"give_kind_id":"trader-blacksmith","detail":"island-core smith working bog iron","count":1}
+{"place_id":"blackrose","seq":1,"give_kind_id":"trader-general","detail":"island-core trader in lake goods and Rose plunder: weapons and armour taken from the prison, lockpicks, chimes and saltrice","count":1}
+{"place_id":"blackrose","seq":2,"give_kind_id":"trader-blacksmith","detail":"island-core smith working bog iron into iron weapons, armour and arrows","count":1}
 {"place_id":"blackrose","seq":3,"give_kind_id":"trader-apothecary","detail":"lake herbalist selling swamp ingredients and poisons","count":1}
-{"place_id":"blackrose","seq":4,"give_kind_id":"trader-innkeeper","detail":"boardwalk tavern with rooms","count":1}
+{"place_id":"blackrose","seq":4,"give_kind_id":"trader-innkeeper","detail":"boardwalk tavern with rooms: fish stew, saltrice and swamp spirits","count":1}
 {"place_id":"blackrose","seq":5,"give_kind_id":"inn-room","detail":"room at the boardwalk tavern","count":1}
 {"place_id":"blackrose","seq":6,"give_kind_id":"trader-hunter","detail":"gar and crocodile hide buyer on the shore quarter","count":1}
 {"place_id":"blackrose","seq":7,"give_kind_id":"fence","detail":"boardwalk fence who buys from the Rose's outlaws","count":1}
@@ -171,16 +171,16 @@
 {"place_id":"cave-m32-m92","seq":3,"give_kind_id":"treasure","detail":"the crew's packs by their fire","count":2}
 {"place_id":"cave-m32-m92","seq":4,"give_kind_id":"combat-creature","detail":"slaughterfish in the inner pool","count":1,"reward_kind_id":"treasure"}
 {"place_id":"cave-m32-m92","seq":5,"give_kind_id":"harvest-common","detail":"kelp and clams at the cave mouth","count":1}
-{"place_id":"chasepoint","seq":0,"give_kind_id":"trader-general","detail":"salvage trader in the carters' yard","count":1}
-{"place_id":"chasepoint","seq":1,"give_kind_id":"trader-innkeeper","detail":"road inn with rooms","count":1}
+{"place_id":"chasepoint","seq":0,"give_kind_id":"trader-general","detail":"salvage trader in the carters' yard: weapons, armour, ingots and tools off the Percar wrecks","count":1}
+{"place_id":"chasepoint","seq":1,"give_kind_id":"trader-innkeeper","detail":"road inn with rooms: stew, bread and ale","count":1}
 {"place_id":"chasepoint","seq":2,"give_kind_id":"inn-room","detail":"room at the road inn","count":1}
-{"place_id":"chasepoint","seq":3,"give_kind_id":"trader-blacksmith","detail":"yard smith mending cart iron","count":1}
+{"place_id":"chasepoint","seq":3,"give_kind_id":"trader-blacksmith","detail":"yard smith mending cart iron and selling iron weapons, arrows and ingots","count":1}
 {"place_id":"chasepoint","seq":4,"give_kind_id":"forge","detail":"yard forge with its anvil","count":1}
 {"place_id":"chasepoint","seq":5,"give_kind_id":"grindstone","detail":"grindstone at the yard forge","count":1}
 {"place_id":"chasepoint","seq":6,"give_kind_id":"cooking-pot","detail":"cooking pot at the inn","count":1}
 {"place_id":"chasepoint","seq":7,"give_kind_id":"trainer","detail":"Journeyman Smithing trainer, the yard smith","count":1}
 {"place_id":"delta-ferry","seq":0,"give_kind_id":"boat-stop","detail":"the delta raft on the Lilmoth road","count":1}
-{"place_id":"delta-ferry","seq":1,"give_kind_id":"trader-general","detail":"ferry-house trader in rice and road goods","count":1}
+{"place_id":"delta-ferry","seq":1,"give_kind_id":"trader-general","detail":"ferry-house trader: rice, fishing spears, torches and the healing herbs of the delta","count":1}
 {"place_id":"delta-ferry","seq":2,"give_kind_id":"cooking-pot","detail":"cooking pot in the ferry house","count":1}
 {"place_id":"delta-ferry","seq":3,"give_kind_id":"fishing","detail":"fishing from the raft landing","count":1}
 {"place_id":"echo-deep","seq":0,"give_kind_id":"combat-creature","detail":"dreugh hunting along the rim and in the water above the trench","count":4,"reward_kind_id":"gold-hoard"}
@@ -251,7 +251,7 @@
 {"place_id":"fort-chalkmoth","seq":4,"give_kind_id":"free-bed","detail":"a bunk in the barracks, and a bed with benches in the keep's hall","count":1}
 {"place_id":"fort-chalkmoth","seq":5,"give_kind_id":"combat-foes","detail":"Sarpa raiders on the western approach","count":3,"reward_kind_id":"treasure"}
 {"place_id":"fort-chalkmoth","seq":6,"give_kind_id":"treasure","detail":"an Imperial strongbox in the quartermaster's store","count":1}
-{"place_id":"fort-gysilla","seq":0,"give_kind_id":"trader-blacksmith","detail":"the garrison quartermaster","count":1}
+{"place_id":"fort-gysilla","seq":0,"give_kind_id":"trader-blacksmith","detail":"the garrison quartermaster: Imperial-pattern iron and steel weapons, arrows and armour of the old drill","count":1}
 {"place_id":"fort-gysilla","seq":1,"give_kind_id":"forge","detail":"the fort's smithy","count":1}
 {"place_id":"fort-gysilla","seq":2,"give_kind_id":"anvil","detail":"the fort's smithy","count":1}
 {"place_id":"fort-gysilla","seq":3,"give_kind_id":"armour-workbench","detail":"the fort's smithy","count":1}
@@ -260,7 +260,7 @@
 {"place_id":"fort-gysilla","seq":6,"give_kind_id":"free-bed","detail":"the barracks","count":1}
 {"place_id":"fort-gysilla","seq":7,"give_kind_id":"combat-creature","detail":"skeevers in the bricked-up cellar under the keep","count":4,"reward_kind_id":"treasure"}
 {"place_id":"fort-gysilla","seq":8,"give_kind_id":"treasure","detail":"Legion stores left in the cellar","count":1}
-{"place_id":"fort-reedmoth","seq":0,"give_kind_id":"trader-general","detail":"the quartermaster: rice, fish, rope, torches and mixed goods, restocked every 48 hours","count":1}
+{"place_id":"fort-reedmoth","seq":0,"give_kind_id":"trader-general","detail":"the quartermaster: rice, fish, rope, torches, iron arrows and healing potions from the garrison's surplus, restocked every 48 hours","count":1}
 {"place_id":"fort-reedmoth","seq":1,"give_kind_id":"trader-blacksmith","detail":"the garrison smith: iron and steel arms, arrows, mended tools","count":1}
 {"place_id":"fort-reedmoth","seq":2,"give_kind_id":"grindstone","detail":"the smith's grindstone in the yard","count":1}
 {"place_id":"fort-reedmoth","seq":3,"give_kind_id":"combat-foes","detail":"smugglers landing on the east shingle at night","count":4,"reward_kind_id":"treasure"}
@@ -317,14 +317,14 @@
 {"place_id":"gemin","seq":5,"give_kind_id":"unique-item","detail":"a fragment of the Murkwood tablet","count":1}
 {"place_id":"gideon","seq":0,"give_kind_id":"rootworm-stop","detail":"the rootworm's red-clay stop by the Hist garden","count":1}
 {"place_id":"gideon","seq":1,"give_kind_id":"boat-stop","detail":"a boatman at the quay","count":1}
-{"place_id":"gideon","seq":2,"give_kind_id":"trader-general","detail":"a Nibenese general store on Blackwood Way","count":1}
-{"place_id":"gideon","seq":3,"give_kind_id":"trader-blacksmith","detail":"the town smith by the arena","count":1}
+{"place_id":"gideon","seq":2,"give_kind_id":"trader-general","detail":"a Nibenese general store on Blackwood Way: Leyawiin's goods (lockpicks, torches, iron tools, Imperial potions) and Onkobra red-clay pottery","count":1}
+{"place_id":"gideon","seq":3,"give_kind_id":"trader-blacksmith","detail":"the town smith by the arena: steel and Imperial weapons, light and heavy armour, ingots","count":1}
 {"place_id":"gideon","seq":4,"give_kind_id":"forge","detail":"the town smith's forge and anvil","count":1}
 {"place_id":"gideon","seq":5,"give_kind_id":"grindstone","detail":"beside the smith's forge","count":1}
 {"place_id":"gideon","seq":6,"give_kind_id":"armour-workbench","detail":"beside the smith's forge","count":1}
 {"place_id":"gideon","seq":7,"give_kind_id":"trader-apothecary","detail":"a Lukiul herbalist selling swamp herbs and potions","count":1}
 {"place_id":"gideon","seq":8,"give_kind_id":"alchemy-lab","detail":"in the herbalist's shop","count":1}
-{"place_id":"gideon","seq":9,"give_kind_id":"trader-innkeeper","detail":"the bathhouse inn on Blackwood Way","count":1}
+{"place_id":"gideon","seq":9,"give_kind_id":"trader-innkeeper","detail":"the bathhouse inn on Blackwood Way: swamp food a foreign stomach can manage, wine and ale","count":1}
 {"place_id":"gideon","seq":10,"give_kind_id":"inn-room","detail":"a room at the bathhouse inn","count":1}
 {"place_id":"gideon","seq":11,"give_kind_id":"trader-spells","detail":"the Temple of Dibella's priestess: Restoration and Illusion tomes up to Adept, Courage and Calm among them","count":1}
 {"place_id":"gideon","seq":12,"give_kind_id":"shrine-blessing","detail":"the altar of Dibella in the temple","count":1}
@@ -338,11 +338,11 @@
 {"place_id":"giovesse","seq":1,"give_kind_id":"free-bed","detail":"a squatter's bedroll in the one plank hut","count":1}
 {"place_id":"giovesse","seq":2,"give_kind_id":"harvest-common","detail":"yams from the hut beds; swamp fungus on the castle walls","count":1}
 {"place_id":"gul-tej","seq":0,"give_kind_id":"boat-stop","detail":"river boats at the market landing","count":1}
-{"place_id":"gul-tej","seq":1,"give_kind_id":"trader-general","detail":"a plank-market trader of salt, iron and cloth","count":1}
-{"place_id":"gul-tej","seq":2,"give_kind_id":"trader-blacksmith","detail":"a smith who works Gideon's iron","count":1}
+{"place_id":"gul-tej","seq":1,"give_kind_id":"trader-general","detail":"a plank-market trader: salt and iron, Nibenese herbs, lockpicks and tools","count":1}
+{"place_id":"gul-tej","seq":2,"give_kind_id":"trader-blacksmith","detail":"a smith who works Gideon's iron into weapons, armour and arrows","count":1}
 {"place_id":"gul-tej","seq":3,"give_kind_id":"trader-hunter","detail":"a Naka-Desh hide-buyer at the boat rows","count":1}
 {"place_id":"gul-tej","seq":4,"give_kind_id":"trader-apothecary","detail":"an herb-seller","count":1}
-{"place_id":"gul-tej","seq":5,"give_kind_id":"trader-innkeeper","detail":"the caravan yard's cook-house","count":1}
+{"place_id":"gul-tej","seq":5,"give_kind_id":"trader-innkeeper","detail":"the caravan yard's cook-house: gar stew, rice and ale","count":1}
 {"place_id":"gul-tej","seq":6,"give_kind_id":"inn-room","detail":"a loft room above the cook-house","count":1}
 {"place_id":"gul-tej","seq":7,"give_kind_id":"coach-stop","detail":"a carter at the caravan yard on the Gideon road","count":1}
 {"place_id":"gul-tej","seq":8,"give_kind_id":"tanning-rack","detail":"by the hide-buyer's stall","count":1}
@@ -357,11 +357,11 @@
 {"place_id":"guxal","seq":7,"give_kind_id":"treasure","detail":"a dead hunter's cache in a root hollow on the jungle path","count":1}
 {"place_id":"helstrom","seq":0,"give_kind_id":"rootworm-stop","detail":"the root landing under the city tree, where a handler calls the rootworm","count":1}
 {"place_id":"helstrom","seq":1,"give_kind_id":"boat-stop","detail":"raft-masters at the city landing","count":1}
-{"place_id":"helstrom","seq":2,"give_kind_id":"trader-general","detail":"market trader","count":1}
+{"place_id":"helstrom","seq":2,"give_kind_id":"trader-general","detail":"the market trader: Murkwood feathers, sap and marsh-bird eggs, Saxhleel bows, bone daggers and feathered arrows made in the city, healing draughts brewed from local sap and soul gems carried in by the rafts","count":1}
 {"place_id":"helstrom","seq":3,"give_kind_id":"trader-blacksmith","detail":"Root-Folk smith","count":1}
 {"place_id":"helstrom","seq":4,"give_kind_id":"trader-apothecary","detail":"sap and herb seller","count":1}
 {"place_id":"helstrom","seq":5,"give_kind_id":"trader-spells","detail":"tree-minder's healer: Restoration and Alteration tomes to Adept; magic sheet: Restoration and Alteration to Adept at joining; to Expert from Grave-Singer: Regeneration, Rapid Regeneration, Ghostwalk","count":1}
-{"place_id":"helstrom","seq":6,"give_kind_id":"trader-innkeeper","detail":"the boatmen's lodge","count":1}
+{"place_id":"helstrom","seq":6,"give_kind_id":"trader-innkeeper","detail":"the boatmen's lodge: cooked river fish, soup, bread and eggs, with wine carried in by the rafts","count":1}
 {"place_id":"helstrom","seq":7,"give_kind_id":"inn-room","detail":"the boatmen's lodge","count":1}
 {"place_id":"helstrom","seq":8,"give_kind_id":"forge","detail":"the market smithy","count":1}
 {"place_id":"helstrom","seq":9,"give_kind_id":"anvil","detail":"the market smithy","count":1}
@@ -388,13 +388,13 @@
 {"place_id":"helstrom","seq":30,"give_kind_id":"trader-innkeeper","detail":"the Stew Pot, the city's second hearth, open until midnight","count":1}
 {"place_id":"helstrom","seq":31,"give_kind_id":"trader-jeweller","detail":"the Carvers' Hall's rings and necklaces, carried in by the rafts","count":1}
 {"place_id":"helstrom","seq":32,"give_kind_id":"trader-apothecary","detail":"the Balm House: scale balm and fleshfly emollient at half the price of Wujeel's salve","count":1}
-{"place_id":"helstrom","seq":33,"give_kind_id":"trader-clothier","detail":"the Weavers' Hall's reed mats and dyed cloth","count":1}
+{"place_id":"helstrom","seq":33,"give_kind_id":"trader-clothier","detail":"the Weavers' Hall: woven native clothes and reed hats made and dyed in the city, and fine clothes carried in by the rafts","count":1}
 {"place_id":"helstrom","seq":34,"give_kind_id":"trader-hunter","detail":"the Trappers' Hut's snares, feathers and small game","count":1}
 {"place_id":"helstrom","seq":35,"give_kind_id":"trainer","detail":"Journeyman One-handed (the levy's leader, at the Levy's Post)","count":1}
 {"place_id":"helstrom","seq":36,"give_kind_id":"trainer","detail":"Journeyman Smithing (the Root-Folk smith)","count":1}
 {"place_id":"helstrom","seq":37,"give_kind_id":"trader-blacksmith","detail":"the forge's market stall in the Market Cave: the smith's apprentice sells the market smithy's heavy and light armour and its weapons","count":1}
 {"place_id":"helstrom","seq":38,"give_kind_id":"trader-spells","detail":"the grave-singer's stall in the Market Cave: tomes and scrolls of the marsh's Conjuration, Illusion and Destruction to Expert","count":1}
-{"place_id":"helstrom","seq":39,"give_kind_id":"trader-general","detail":"Zhasa-Lok's household stall on the Market Cave Square: Chuxee weighs out the household's flatbread, loaves, noodles and cooked fish by day","count":1}
+{"place_id":"helstrom","seq":39,"give_kind_id":"trader-general","detail":"Zhasa-Lok's household stall on the Market Cave Square: Chuxee weighs out the household's flatbread, loaves, noodles and cooked fish by day, and sells marsh-bird eggs and swamp fungal pods as alchemy ingredients","count":1}
 {"place_id":"hirecan","seq":0,"give_kind_id":"trader-spells","detail":"an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons","count":1}
 {"place_id":"hirecan","seq":1,"give_kind_id":"trainer","detail":"Illusion, Expert, the same illusionist","count":1}
 {"place_id":"hirecan","seq":2,"give_kind_id":"trader-bookseller","detail":"the person in charge of the mission books, who also sells spell tomes","count":1}
@@ -407,7 +407,7 @@
 {"place_id":"hixinoag","seq":4,"give_kind_id":"harvest-common","detail":"swamp fungal pods and reed roots along the causeway","count":1}
 {"place_id":"hixinoag","seq":5,"give_kind_id":"combat-creature","detail":"hackwings in the reeds off the causeway","count":1,"reward_kind_id":"treasure"}
 {"place_id":"hixinoag","seq":6,"give_kind_id":"treasure","detail":"a drowned trader's satchel in the reeds","count":1}
-{"place_id":"homestead-29-m88","seq":0,"give_kind_id":"trader-general","detail":"nets, rope, cord, dried fish and clams","count":1}
+{"place_id":"homestead-29-m88","seq":0,"give_kind_id":"trader-general","detail":"the net-maker's door: fishing spears, coast-grass nets and rope, clams and dried fish, and salvaged tools the niece finds on the beach","count":1}
 {"place_id":"homestead-29-m88","seq":1,"give_kind_id":"fishing","detail":"clams on the shingle, fish from the shallows","count":1}
 {"place_id":"homestead-29-m88","seq":2,"give_kind_id":"cooking-pot","detail":"the household hearth pot","count":1}
 {"place_id":"homestead-29-m88","seq":3,"give_kind_id":"free-bed","detail":"a pallet by the hearth, offered to a walker","count":1}
@@ -473,19 +473,19 @@
 {"place_id":"imperial-ruin-m7-m61","seq":0,"give_kind_id":"combat-foes","detail":"scavenger bandits sleeping in the corners","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"imperial-ruin-m7-m61","seq":1,"give_kind_id":"combat-boss","detail":"the scavengers' leader","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"imperial-ruin-m7-m61","seq":2,"give_kind_id":"boss-chest","detail":"in the plinth's hollow","count":1}
-{"place_id":"inoio","seq":0,"give_kind_id":"trader-general","detail":"Spare poles, rope and lamp oil from the ferry families","count":1}
+{"place_id":"inoio","seq":0,"give_kind_id":"trader-general","detail":"the ferry families' store: spare poles and rope, lamp oil, fishing spears and the healing herbs of the bayou","count":1}
 {"place_id":"inoio","seq":1,"give_kind_id":"trader-innkeeper","detail":"Smoked fish and rice sold to travellers waiting for the ferry","count":1}
 {"place_id":"inoio","seq":2,"give_kind_id":"fishing","detail":"Fish from the channel banks","count":1}
 {"place_id":"inoio","seq":3,"give_kind_id":"combat-creature","detail":"Slaughterfish and mud-crabs in the channel","count":2,"reward_kind_id":"treasure"}
 {"place_id":"inoio","seq":4,"give_kind_id":"treasure","detail":"A drowned traveller's satchel on the mud banks, with a few coins and iron goods in it","count":1}
 {"place_id":"inoja","seq":0,"give_kind_id":"boat-stop","detail":"the river barge at the market ground","count":1}
-{"place_id":"inoja","seq":1,"give_kind_id":"trader-general","detail":"pots, clay and dye sold in bulk to outsiders","count":1}
+{"place_id":"inoja","seq":1,"give_kind_id":"trader-general","detail":"the market-ground trader: iron tools and fishing spears bought from Thorn, potion jars, salves and herbs, with the clay, pots and dye the mound country sells in bulk","count":1}
 {"place_id":"inoja","seq":2,"give_kind_id":"trader-innkeeper","detail":"stilted inn: food and drink","count":1}
 {"place_id":"inoja","seq":3,"give_kind_id":"inn-room","detail":"a room at the stilted inn","count":1}
 {"place_id":"inoja","seq":4,"give_kind_id":"trader-hunter","detail":"hides and river game bought on the market ground","count":1}
 {"place_id":"inoja","seq":5,"give_kind_id":"fishing","detail":"the river fork at the ferry","count":1}
 {"place_id":"jal-veesa","seq":0,"give_kind_id":"rootworm-stop","detail":"the Hist's sap pool at the heart of the town, where the tree-minder calls the rootworm","count":1}
-{"place_id":"jal-veesa","seq":1,"give_kind_id":"trader-general","detail":"reed boats, mats, rope and dried fish at the jetty market","count":1}
+{"place_id":"jal-veesa","seq":1,"give_kind_id":"trader-general","detail":"the jetty market: dried fish and eels, the weirs' fishing knives, bone fish-spears and Saxhleel bows, bog-iron knives and hand-axes, a bonemold dagger by Stormhold's Dunmer trade, healing potions and soul gems, beside the town's own reed boats, mats and rope","count":1}
 {"place_id":"jal-veesa","seq":2,"give_kind_id":"trader-innkeeper","detail":"a fish-smoker's stall by the fish racks on the lane to the jetty","count":1}
 {"place_id":"jal-veesa","seq":3,"give_kind_id":"free-bed","detail":"a mat in the elders' hut","count":1}
 {"place_id":"jal-veesa","seq":4,"give_kind_id":"trainer","detail":"Adept Archery trainer, a ruin-warden of the Veesa-Teeleel","count":1}
@@ -499,7 +499,7 @@
 {"place_id":"jarecai","seq":1,"give_kind_id":"trader-blacksmith","detail":"a Mine-Burner smith selling salvaged mine iron, steel and hide armour","count":1}
 {"place_id":"jarecai","seq":2,"give_kind_id":"forge","detail":"the smith's forge and anvil","count":1}
 {"place_id":"jarecai","seq":3,"give_kind_id":"smelter","detail":"at the smith's yard, for the salvaged ore","count":1}
-{"place_id":"jarecai","seq":4,"give_kind_id":"trader-general","detail":"the council hall's trader","count":1}
+{"place_id":"jarecai","seq":4,"give_kind_id":"trader-general","detail":"the council hall's trader: salvaged mine metal (iron ingots and ore), bone arrows, fishing spears and swamp herbs","count":1}
 {"place_id":"jarecai","seq":5,"give_kind_id":"trainer","detail":"Expert Light Armor trainer, a war-leader","count":1}
 {"place_id":"jarecai","seq":6,"give_kind_id":"trainer","detail":"Journeyman Marksman trainer, a watch-leader","count":1}
 {"place_id":"jarecai","seq":7,"give_kind_id":"shrine-blessing","detail":"the Hist at Jarecai, whose sap cures disease when drunk and gives Waterbreathing for eight hours","count":1}
@@ -507,7 +507,7 @@
 {"place_id":"jarecai","seq":9,"give_kind_id":"trader-spells","detail":"the tender of the sacred fire: Fire Rune, Firebolt, Fireball","count":1}
 {"place_id":"jarecai","seq":10,"give_kind_id":"trainer","detail":"Destruction, Journeyman trainer, the tender of the sacred fire","count":1}
 {"place_id":"jarecai","seq":11,"give_kind_id":"communion","detail":"the Hist's communion Ring of Fire (for 30 seconds a ring of flame burns round the player and sets alight whoever crosses it), given once by the elders for a deed. The player takes a young warrior's trial at the burned mine and fights its champion until he yields.","count":1}
-{"place_id":"joxhi","seq":0,"give_kind_id":"trader-general","detail":"clay pots, tools, reed rope and river food from the diggers' stalls","count":1}
+{"place_id":"joxhi","seq":0,"give_kind_id":"trader-general","detail":"the diggers' stall: picks and shovels, iron tools, clay potion jars and the village's red clay, which fires a deep brick red","count":1}
 {"place_id":"joxhi","seq":1,"give_kind_id":"oven","detail":"a clay bread oven beside the village kiln","count":1}
 {"place_id":"joxhi","seq":2,"give_kind_id":"harvest-common","detail":"river reeds and marsh herbs along the bend","count":4}
 {"place_id":"joxhi","seq":3,"give_kind_id":"free-bed","detail":"the guest mound, shared with the diggers","count":1}
@@ -517,7 +517,7 @@
 {"place_id":"julo","seq":1,"give_kind_id":"harvest-common","detail":"saltrice","count":4}
 {"place_id":"julo","seq":2,"give_kind_id":"cooking-pot","detail":"the farm hearth","count":1}
 {"place_id":"julo","seq":3,"give_kind_id":"free-bed","detail":"the ferry hut","count":1}
-{"place_id":"ka-asei","seq":0,"give_kind_id":"trader-general","detail":"boatwright's family selling rope, tools and fish","count":1}
+{"place_id":"ka-asei","seq":0,"give_kind_id":"trader-general","detail":"boatwright's family selling rope, tools, fish and fishing spears","count":1}
 {"place_id":"ka-asei","seq":1,"give_kind_id":"cooking-pot","detail":"cooking pot on the longhouse platform","count":1}
 {"place_id":"ka-asei","seq":2,"give_kind_id":"fishing","detail":"fish traps in the channel mouth","count":1}
 {"place_id":"kaochalit","seq":0,"give_kind_id":"alchemy-lab","detail":"a dead herbalist's bench left in the outer tomb","count":1}
@@ -525,7 +525,7 @@
 {"place_id":"kaochalit","seq":2,"give_kind_id":"combat-boss","detail":"a Velothi priestess of Mephala risen in the hall under the well","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"kaochalit","seq":3,"give_kind_id":"boss-chest","detail":"boss chest in the hall under the well","count":1}
 {"place_id":"kaochalit","seq":4,"give_kind_id":"harvest-rare","detail":"glowing and white cap fungus in the cellars","count":5}
-{"place_id":"karketa","seq":0,"give_kind_id":"trader-general","detail":"fish, sea salt and boat gear","count":1}
+{"place_id":"karketa","seq":0,"give_kind_id":"trader-general","detail":"fish, sea salt, fishing spears and boat-mending tools","count":1}
 {"place_id":"karketa","seq":1,"give_kind_id":"trader-hunter","detail":"buys hides and raw meat from travellers on the Lilmoth road","count":1}
 {"place_id":"karketa","seq":2,"give_kind_id":"fishing","detail":"reef-edge fishing from the jetty","count":1}
 {"place_id":"karketa","seq":3,"give_kind_id":"harvest-common","detail":"sea salt from the salt pans","count":2}
@@ -535,7 +535,7 @@
 {"place_id":"kharaxos","seq":1,"give_kind_id":"trader-blacksmith","detail":"a metal-trader selling salvaged mine iron and corundum","count":1}
 {"place_id":"kharaxos","seq":2,"give_kind_id":"smelter","detail":"in the river market","count":1}
 {"place_id":"kharaxos","seq":3,"give_kind_id":"ore-vein","detail":"iron ore in the old mine spoil heaps by the shore","count":3}
-{"place_id":"kharaxos","seq":4,"give_kind_id":"trader-general","detail":"a river-market stall","count":1}
+{"place_id":"kharaxos","seq":4,"give_kind_id":"trader-general","detail":"a river-market stall: fish, salvaged iron ingots and tools, and herbs from the basin","count":1}
 {"place_id":"kharaxos","seq":5,"give_kind_id":"fishing","detail":"basin fish at the market jetty","count":1}
 {"place_id":"kharaxos","seq":6,"give_kind_id":"trainer","detail":"Journeyman Smithing trainer, the metal-trader","count":1}
 {"place_id":"khariton","seq":0,"give_kind_id":"combat-creature","detail":"crocodiles and gar in the drowned lanes","count":4,"reward_kind_id":"treasure"}
@@ -550,7 +550,7 @@
 {"place_id":"kharraluhl","seq":3,"give_kind_id":"boss-chest","detail":"boss chest at the household shrine","count":1}
 {"place_id":"kharraluhl","seq":4,"give_kind_id":"treasure","detail":"the scavengers' sacks of Velothi silver and pottery","count":1}
 {"place_id":"kharraluhl","seq":5,"give_kind_id":"harvest-rare","detail":"glowing mushrooms in the cold lower halls","count":4}
-{"place_id":"khiar","seq":0,"give_kind_id":"trader-general","detail":"salted fish, rope, boat-timber and shell goods","count":1}
+{"place_id":"khiar","seq":0,"give_kind_id":"trader-general","detail":"the boat-wright's store: fishing spears and gaffs, hide armour for the boats, salted fish and shellfish, and Seafalls pearls traded for clay","count":1}
 {"place_id":"khiar","seq":1,"give_kind_id":"fishing","detail":"cape fish and shellfish","count":1}
 {"place_id":"khiar","seq":2,"give_kind_id":"harvest-common","detail":"kelp and shore shellfish","count":4}
 {"place_id":"khiar","seq":3,"give_kind_id":"free-bed","detail":"a mat in the boat-wright's loft","count":1}
@@ -562,10 +562,10 @@
 {"place_id":"kornakim","seq":3,"give_kind_id":"boss-chest","detail":"sea-cave boss chest","count":1}
 {"place_id":"korydon","seq":0,"give_kind_id":"rootworm-stop","detail":"the root pool at the village tree","count":1}
 {"place_id":"korydon","seq":1,"give_kind_id":"boat-stop","detail":"the boatwright's boat at the channel landing","count":1}
-{"place_id":"korydon","seq":2,"give_kind_id":"trader-general","detail":"the tin trader","count":1}
+{"place_id":"korydon","seq":2,"give_kind_id":"trader-general","detail":"the tin trader: tin and copper ingots, metal-woven rope, iron tools and picks, and dragon's-tongue gathered in the swamp","count":1}
 {"place_id":"korydon","seq":3,"give_kind_id":"trader-jeweller","detail":"chime-smith selling tin, silver and gems","count":1}
-{"place_id":"korydon","seq":4,"give_kind_id":"trader-apothecary","detail":"dragon's-tongue seller","count":1}
-{"place_id":"korydon","seq":5,"give_kind_id":"trader-innkeeper","detail":"the elders' guest-house","count":1}
+{"place_id":"korydon","seq":4,"give_kind_id":"trader-apothecary","detail":"a herb-gatherer selling dragon's-tongue and swamp ingredients, and the healing potions she brews from them","count":1}
+{"place_id":"korydon","seq":5,"give_kind_id":"trader-innkeeper","detail":"the elders' guest-house: fish stew, sap-wine and a mat for the night","count":1}
 {"place_id":"korydon","seq":6,"give_kind_id":"inn-room","detail":"the elders' guest-house","count":1}
 {"place_id":"korydon","seq":7,"give_kind_id":"forge","detail":"the chime-smiths' forge","count":1}
 {"place_id":"korydon","seq":8,"give_kind_id":"anvil","detail":"the chime-smiths' forge","count":1}
@@ -624,7 +624,7 @@
 {"place_id":"lighthouse-9-m114","seq":3,"give_kind_id":"combat-foes","detail":"wreckers with the stolen lamp on the shore","count":3,"reward_kind_id":"treasure"}
 {"place_id":"lighthouse-9-m114","seq":4,"give_kind_id":"treasure","detail":"the wreckers' takings among the shore rocks","count":1}
 {"place_id":"lilmoth","seq":0,"give_kind_id":"boat-stop","detail":"lighter-men at the harbour","count":1}
-{"place_id":"lilmoth","seq":1,"give_kind_id":"trader-general","detail":"Dock trader on the stilt walks: mixed goods, rope, lamp oil, sacks; 750 gold, restocked every 48 hours","count":1}
+{"place_id":"lilmoth","seq":1,"give_kind_id":"trader-general","detail":"Dock trader on the stilt walks: drowned-quarter salvage (weapons, armour and tools), lockpicks, torches, rope and lamp oil; 750 gold, restocked every 48 hours","count":1}
 {"place_id":"lilmoth","seq":2,"give_kind_id":"trader-blacksmith","detail":"Stilt-yard smith: iron and steel arms and armour, ingots, hides and tools","count":1}
 {"place_id":"lilmoth","seq":3,"give_kind_id":"trader-apothecary","detail":"Herb-wife of the swamp: Restoration and cure potions, antidotes, poisons, bayou ingredients and raw food","count":1}
 {"place_id":"lilmoth","seq":4,"give_kind_id":"trader-spells","detail":"Breton dock mage: Conjuration and Illusion tomes to Adept, Restoration to Apprentice, scrolls, soul gems; magic sheet: poisons and potions from the kits (no tomes)","count":1}
@@ -697,7 +697,7 @@
 {"place_id":"lilmothiit-ruin-m6-m97","seq":3,"give_kind_id":"treasure","detail":"bone-charms and fox-kite scraps in the passages","count":2}
 {"place_id":"logging-camp-25-m63","seq":0,"give_kind_id":"free-bed","detail":"a bunk in the sawyers' bunkhouse","count":1}
 {"place_id":"logging-camp-25-m63","seq":1,"give_kind_id":"cooking-pot","detail":"the camp cook's fire","count":1}
-{"place_id":"logging-camp-25-m63","seq":2,"give_kind_id":"trader-general","detail":"the cook sells food, rope and woodcutter's axes","count":1}
+{"place_id":"logging-camp-25-m63","seq":2,"give_kind_id":"trader-general","detail":"the cook sells food, rope, woodcutter's axes and the sawyers' firewood","count":1}
 {"place_id":"logging-camp-25-m63","seq":3,"give_kind_id":"fishing","detail":"the water off the landing","count":1}
 {"place_id":"logging-camp-25-m63","seq":4,"give_kind_id":"combat-creature","detail":"slaughterfish in the water below the landing","count":1,"reward_kind_id":"treasure"}
 {"place_id":"logging-camp-25-m63","seq":5,"give_kind_id":"treasure","detail":"a drowned sawyer's pack on the bottom by the landing, reached by swimming, with an iron axe","count":1}
@@ -733,7 +733,7 @@
 {"place_id":"luntoc","seq":2,"give_kind_id":"combat-creature","detail":"slaughterfish at the landing","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"luntoc","seq":3,"give_kind_id":"combat-creature","detail":"a giant mudcrab in the causeway reeds","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"luntoc","seq":4,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
-{"place_id":"marzai","seq":0,"give_kind_id":"trader-general","detail":"a potter selling pots and lake fish","count":1}
+{"place_id":"marzai","seq":0,"give_kind_id":"trader-general","detail":"a potter selling clay potion jars, fishing spears and lake fish and eels, and the village's red-clay pots","count":1}
 {"place_id":"marzai","seq":1,"give_kind_id":"cooking-pot","detail":"the mound's hearth","count":1}
 {"place_id":"marzai","seq":2,"give_kind_id":"fishing","detail":"eel and fish in the shallows","count":1}
 {"place_id":"marzai","seq":3,"give_kind_id":"free-bed","detail":"the ferryman's hut","count":1}
@@ -786,9 +786,9 @@
 {"place_id":"mine-m22-m103","seq":3,"give_kind_id":"ore-vein","detail":"iron ore in the slag","count":2}
 {"place_id":"mine-m22-m103","seq":4,"give_kind_id":"harvest-rare","detail":"fire salts from the burning vents","count":2}
 {"place_id":"mir-xal","seq":0,"give_kind_id":"boat-stop","detail":"a boatman at the river quay","count":1}
-{"place_id":"mir-xal","seq":1,"give_kind_id":"trader-general","detail":"market-house trader in timber, stone and road goods","count":1}
-{"place_id":"mir-xal","seq":2,"give_kind_id":"trader-blacksmith","detail":"road smith who shoes carts and sells steel","count":1}
-{"place_id":"mir-xal","seq":3,"give_kind_id":"trader-innkeeper","detail":"stage inn with rooms","count":1}
+{"place_id":"mir-xal","seq":1,"give_kind_id":"trader-general","detail":"market-house trader: carters' tools and picks, torches and iron arrows, beside the washes' timber and stone","count":1}
+{"place_id":"mir-xal","seq":2,"give_kind_id":"trader-blacksmith","detail":"road smith who shoes carts and sells steel weapons, armour and ingots","count":1}
+{"place_id":"mir-xal","seq":3,"give_kind_id":"trader-innkeeper","detail":"stage inn with rooms: stew, bread and ale for the carters","count":1}
 {"place_id":"mir-xal","seq":4,"give_kind_id":"inn-room","detail":"room at the stage inn","count":1}
 {"place_id":"mir-xal","seq":5,"give_kind_id":"forge","detail":"road smith's forge with its anvil","count":1}
 {"place_id":"mir-xal","seq":6,"give_kind_id":"grindstone","detail":"grindstone at the road smithy","count":1}
@@ -804,18 +804,18 @@
 {"place_id":"nacydes","seq":1,"give_kind_id":"tanning-rack","detail":"the hide racks","count":1}
 {"place_id":"nacydes","seq":2,"give_kind_id":"forge","detail":"the chime-maker's forge","count":1}
 {"place_id":"nacydes","seq":3,"give_kind_id":"anvil","detail":"the chime-maker's forge","count":1}
-{"place_id":"natai","seq":0,"give_kind_id":"trader-general","detail":"salt-pan family trading salt, shellfish and Salt Heron salvage","count":1}
+{"place_id":"natai","seq":0,"give_kind_id":"trader-general","detail":"salt-pan family trading salt, shellfish and what the Salt Heron wreck gives up: tools, ingots and the odd weapon","count":1}
 {"place_id":"natai","seq":1,"give_kind_id":"cooking-pot","detail":"cooking pot by the drying racks","count":1}
 {"place_id":"natai","seq":2,"give_kind_id":"free-bed","detail":"a salvager's spare bed in the longhouse","count":1}
 {"place_id":"natai","seq":3,"give_kind_id":"harvest-common","detail":"shellfish and salt from the pans","count":1}
 {"place_id":"natai","seq":4,"give_kind_id":"fishing","detail":"sea fishing off the beach","count":1}
 {"place_id":"natai","seq":5,"give_kind_id":"trainer","detail":"Journeyman Pickpocket trainer, a salvager who strips the wreck first","count":1}
-{"place_id":"naxan","seq":0,"give_kind_id":"trader-general","detail":"log-landing trader in fish and timber","count":1}
+{"place_id":"naxan","seq":0,"give_kind_id":"trader-general","detail":"log-landing trader: fish, timber, woodcutter's axes and firewood","count":1}
 {"place_id":"naxan","seq":1,"give_kind_id":"cooking-pot","detail":"cooking pot at the log landing","count":1}
 {"place_id":"naxan","seq":2,"give_kind_id":"fishing","detail":"fishing from the bay shore","count":1}
 {"place_id":"naxan","seq":3,"give_kind_id":"tanning-rack","detail":"tanning rack behind the longhouse","count":1}
 {"place_id":"naxan","seq":4,"give_kind_id":"trainer","detail":"Journeyman Two-handed trainer, a log-hauler","count":1}
-{"place_id":"nemeon","seq":0,"give_kind_id":"trader-general","detail":"the boat-wife","count":1}
+{"place_id":"nemeon","seq":0,"give_kind_id":"trader-general","detail":"the boat-wife: herbs her hired picker brings in, healing salves, fishing spears and boat-mending tools","count":1}
 {"place_id":"nemeon","seq":1,"give_kind_id":"harvest-common","detail":"swamp herbs","count":3}
 {"place_id":"nemeon","seq":2,"give_kind_id":"cooking-pot","detail":"the boat-wife's hearth","count":1}
 {"place_id":"nenria","seq":0,"give_kind_id":"combat-creature","detail":"giant snakes in the drowned cellar","count":2,"reward_kind_id":"boss-chest"}
@@ -828,13 +828,13 @@
 {"place_id":"noota-nara","seq":3,"give_kind_id":"anvil","detail":"the spear-smiths' anvil","count":1}
 {"place_id":"noota-nara","seq":4,"give_kind_id":"grindstone","detail":"by the forge","count":1}
 {"place_id":"noota-nara","seq":5,"give_kind_id":"trainer","detail":"Smithing, Journeyman, the master spear-smith","count":1}
-{"place_id":"noota-nara","seq":6,"give_kind_id":"trader-general","detail":"the potters sell clay pots, food and goods","count":1}
+{"place_id":"noota-nara","seq":6,"give_kind_id":"trader-general","detail":"the potters sell clay potion jars, fire-hardened fishing spears, food and dried herbs","count":1}
 {"place_id":"noota-nara","seq":7,"give_kind_id":"fishing","detail":"from the lake below the walls","count":1}
 {"place_id":"noota-nara","seq":8,"give_kind_id":"cooking-pot","detail":"the potters' fire","count":1}
 {"place_id":"noota-nara","seq":9,"give_kind_id":"shrine-blessing","detail":"the village Hist with the dragon-spear beside it: activating its sap cures disease and gives Resist Fire for eight hours","count":1}
 {"place_id":"noota-nara","seq":10,"give_kind_id":"communion","detail":"the Hist's communion of Burning Strikes (for 60 seconds a weapon burns for 15 more fire damage), given once by the spear-smith for a deed. The deed is to take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge","count":1}
 {"place_id":"nundi","seq":0,"give_kind_id":"boat-stop","detail":"the strait ferry","count":1}
-{"place_id":"nundi","seq":1,"give_kind_id":"trader-general","detail":"rice, fish and tools; small stock","count":1}
+{"place_id":"nundi","seq":1,"give_kind_id":"trader-general","detail":"rice and fish, iron tools and fishing spears; small stock","count":1}
 {"place_id":"nundi","seq":2,"give_kind_id":"harvest-common","detail":"saltrice from the paddies","count":3}
 {"place_id":"nundi","seq":3,"give_kind_id":"fishing","detail":"paddy-channel fishing","count":1}
 {"place_id":"nundi","seq":4,"give_kind_id":"combat-creature","detail":"slaughterfish and mudcrabs in the paddies","count":3,"reward_kind_id":"treasure"}
@@ -845,7 +845,7 @@
 {"place_id":"oeneas","seq":3,"give_kind_id":"cooking-pot","detail":"the boat-house fire","count":1}
 {"place_id":"oju","seq":0,"give_kind_id":"trader-innkeeper","detail":"hostel kitchen: fish, rice, ale","count":1}
 {"place_id":"oju","seq":1,"give_kind_id":"inn-room","detail":"a hostel bed on the long deck","count":1}
-{"place_id":"oju","seq":2,"give_kind_id":"trader-general","detail":"rope, lantern oil and boat gear","count":1}
+{"place_id":"oju","seq":2,"give_kind_id":"trader-general","detail":"rope, lantern oil, boat-mending tools and fishing spears","count":1}
 {"place_id":"oju","seq":3,"give_kind_id":"fishing","detail":"strait fishing from the platforms","count":1}
 {"place_id":"oju","seq":4,"give_kind_id":"combat-creature","detail":"slaughterfish in the shallows and a sea-drake off the channel posts","count":2,"reward_kind_id":"treasure"}
 {"place_id":"oju","seq":5,"give_kind_id":"treasure","detail":"an abandoned boat's cargo box","count":1}
@@ -949,7 +949,7 @@
 {"place_id":"outpost-9-m85","seq":2,"give_kind_id":"combat-creature","detail":"slaughterfish round the eel traps","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"outpost-9-m85","seq":3,"give_kind_id":"boss-chest","detail":"boss chest","count":1,"setting":"nearby"}
 {"place_id":"outpost-9-m85","seq":4,"give_kind_id":"combat-boss","detail":"the boat-robber who emptied the canoe","count":1,"reward_kind_id":"boss-chest","setting":"nearby","spot":"the empty canoe off the islet","bearing_deg":209.0,"distance_m":120.0}
-{"place_id":"outpost-m1-m61","seq":0,"give_kind_id":"trader-general","detail":"a stall of lamp oil, rope and travel food","count":1}
+{"place_id":"outpost-m1-m61","seq":0,"give_kind_id":"trader-general","detail":"the reeve's stall: travel food, torches, iron arrows and the healing herbs carters ask for","count":1}
 {"place_id":"outpost-m11-m102","seq":0,"give_kind_id":"trainer","detail":"Journeyman Marksman trainer, the post's watch-leader","count":1}
 {"place_id":"outpost-m11-m102","seq":1,"give_kind_id":"fishing","detail":"gar in the channel","count":1}
 {"place_id":"outpost-m11-m102","seq":2,"give_kind_id":"combat-creature","detail":"crocodiles in the channel below the post","count":1,"reward_kind_id":"treasure"}
@@ -959,7 +959,7 @@
 {"place_id":"outpost-m11-m63","seq":2,"give_kind_id":"combat-creature","detail":"mudcrabs on the bank and two young crocodiles below the weir","count":4,"reward_kind_id":"treasure"}
 {"place_id":"outpost-m11-m63","seq":3,"give_kind_id":"treasure","detail":"a thief's sack of eels from the robbed traps and coin hidden in the reeds","count":1}
 {"place_id":"outpost-m11-m63","seq":4,"give_kind_id":"harvest-rare","detail":"Sithis' beard, a grey moss hanging on the woven weir","count":2}
-{"place_id":"outpost-m13-m65","seq":0,"give_kind_id":"trader-general","detail":"the cook's stall of dried fish and lamp oil","count":1}
+{"place_id":"outpost-m13-m65","seq":0,"give_kind_id":"trader-general","detail":"the cook's stall in the barge's hold: daggers and bows carried in from the neighbours, healing potions and soul gems, with dried fish and lamp oil","count":1}
 {"place_id":"outpost-m13-m65","seq":1,"give_kind_id":"free-bed","detail":"a bench in the hut","count":1}
 {"place_id":"outpost-m13-m65","seq":2,"give_kind_id":"cooking-pot","detail":"the cook's fire among the tents","count":1}
 {"place_id":"outpost-m13-m65","seq":3,"give_kind_id":"harvest-common","detail":"sedge and swamp fungus on the reed beds","count":2}
@@ -1022,7 +1022,7 @@
 {"place_id":"outpost-m21-m74","seq":0,"give_kind_id":"trader-hunter","detail":"the guard at the gate, who buys hides and meat","count":1}
 {"place_id":"outpost-m21-m74","seq":1,"give_kind_id":"trainer","detail":"Journeyman Sneak trainer, a border scout","count":1}
 {"place_id":"outpost-m21-m74","seq":2,"give_kind_id":"cooking-pot","detail":"inside the palisade","count":1}
-{"place_id":"outpost-m22-m98","seq":0,"give_kind_id":"trader-general","detail":"Naka-Desh river traders who deal with strangers who answer a riddle","count":1}
+{"place_id":"outpost-m22-m98","seq":0,"give_kind_id":"trader-general","detail":"Naka-Desh river traders, who deal with strangers who answer a riddle: osheeja gar, fishing spears, bone arrows and river herbs","count":1}
 {"place_id":"outpost-m22-m98","seq":1,"give_kind_id":"fishing","detail":"osheeja gar from the weir","count":1}
 {"place_id":"outpost-m22-m98","seq":2,"give_kind_id":"combat-foes","detail":"Naka-Desh river guards, hostile only to those who refuse the riddle","count":5,"reward_kind_id":"boss-chest","setting":"provoked"}
 {"place_id":"outpost-m22-m98","seq":3,"give_kind_id":"combat-boss","detail":"the station elder","count":1,"reward_kind_id":"boss-chest","setting":"provoked"}
@@ -1036,7 +1036,7 @@
 {"place_id":"outpost-m23-m80","seq":5,"give_kind_id":"communion","detail":"the Hist's communion Hide in the Reeds (unseen and silent for 30 seconds, broken by any act), given once by the Saxhleel who runs the station for a deed. A hunter is lost in the reeds, hurt, among crocodiles and snakes. The player finds him and heals him or gives him a potion, and then he walks home.","count":1}
 {"place_id":"outpost-m25-m90","seq":0,"give_kind_id":"fishing","detail":"gar in the mangrove channels","count":1}
 {"place_id":"outpost-m25-m90","seq":1,"give_kind_id":"harvest-common","detail":"mangrove bark and mudcrab chitin","count":1}
-{"place_id":"outpost-m25-m90","seq":2,"give_kind_id":"trader-general","detail":"a rope-maker selling rope, fish and bark","count":1}
+{"place_id":"outpost-m25-m90","seq":2,"give_kind_id":"trader-general","detail":"a rope-maker selling rope, fish, mangrove bark as an alchemy ingredient, and fishing spears","count":1}
 {"place_id":"outpost-m25-m90","seq":3,"give_kind_id":"combat-creature","detail":"mangrove crocodiles and mudcrabs","count":1,"reward_kind_id":"treasure"}
 {"place_id":"outpost-m25-m90","seq":4,"give_kind_id":"treasure","detail":"a drifted crate wedged in the mangrove roots","count":1}
 {"place_id":"outpost-m3-m60","seq":0,"give_kind_id":"harvest-common","detail":"sedge and swamp fungus on the cut beds","count":2}
@@ -1074,7 +1074,7 @@
 {"place_id":"ovezza","seq":2,"give_kind_id":"combat-boss","detail":"a Velothi wraith behind the barred cellar door","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"ovezza","seq":3,"give_kind_id":"boss-chest","detail":"boss chest in the barred cellar","count":1}
 {"place_id":"ovezza","seq":4,"give_kind_id":"treasure","detail":"the ferryman's father's sunken boat, reached by swimming, with the old harpoon and a purse in it","count":1}
-{"place_id":"oxayo","seq":0,"give_kind_id":"trader-general","detail":"the watch-elder's family sells food and tools","count":1}
+{"place_id":"oxayo","seq":0,"give_kind_id":"trader-general","detail":"the watch-elder's family sells food, mended quarry picks and tools, and hunting bows and arrows for the Sarpa road","count":1}
 {"place_id":"oxayo","seq":1,"give_kind_id":"grindstone","detail":"where the quarry tools are mended","count":1}
 {"place_id":"oxayo","seq":2,"give_kind_id":"fishing","detail":"from the riverbank","count":1}
 {"place_id":"oxayo","seq":3,"give_kind_id":"free-bed","detail":"a bed in the watch-elder's house","count":1}
@@ -1092,7 +1092,7 @@
 {"place_id":"percar-scar","seq":2,"give_kind_id":"boss-chest","detail":"the burned offerings at the deepest vent","count":1}
 {"place_id":"percar-scar","seq":3,"give_kind_id":"harvest-rare","detail":"fire salts at the vents","count":4}
 {"place_id":"percar-scar","seq":4,"give_kind_id":"harvest-rare","detail":"sulphur-yellow fungus in the burned soil","count":3}
-{"place_id":"quarry-m14-m107","seq":0,"give_kind_id":"trader-general","detail":"the quarry crew sells tools and cut stone","count":1}
+{"place_id":"quarry-m14-m107","seq":0,"give_kind_id":"trader-general","detail":"the quarry crew sells picks, tools and cut stone","count":1}
 {"place_id":"quarry-m14-m107","seq":1,"give_kind_id":"cooking-pot","detail":"the crew's cooking pot","count":1}
 {"place_id":"quarry-m14-m107","seq":2,"give_kind_id":"ore-vein","detail":"iron ore vein in the face","count":1}
 {"place_id":"quarry-m14-m107","seq":3,"give_kind_id":"combat-foes","detail":"road bandits waiting for the stone carts","count":3,"reward_kind_id":"treasure"}
@@ -1110,17 +1110,17 @@
 {"place_id":"renhu","seq":3,"give_kind_id":"harvest-common","detail":"shore reeds and inlet shellfish","count":4}
 {"place_id":"renhu","seq":4,"give_kind_id":"combat-creature","detail":"coastal crocodiles and mudcrabs","count":3,"reward_kind_id":"treasure"}
 {"place_id":"renhu","seq":5,"give_kind_id":"treasure","detail":"a smugglers' cache on the bluff under the signal light","count":1}
-{"place_id":"sal-axan","seq":0,"give_kind_id":"trader-general","detail":"fish, rice and shell sold to the fort and travellers","count":1}
+{"place_id":"sal-axan","seq":0,"give_kind_id":"trader-general","detail":"fish, rice and pearl-shell sold to the fort and travellers, and the fort's cast-off iron arrows and tools","count":1}
 {"place_id":"sal-axan","seq":1,"give_kind_id":"trader-innkeeper","detail":"a village table with fish stew and ale","count":1}
 {"place_id":"sal-axan","seq":2,"give_kind_id":"fishing","detail":"north-shore fishing","count":1}
 {"place_id":"salaxul","seq":0,"give_kind_id":"boat-stop","detail":"a coastal boat at the jetty","count":1}
-{"place_id":"salaxul","seq":1,"give_kind_id":"trader-general","detail":"landing trader in salt, shellfish and coastal freight","count":1}
+{"place_id":"salaxul","seq":1,"give_kind_id":"trader-general","detail":"landing trader: salt and shellfish, Khajiit coasters' moon sugar, lockpicks and potions","count":1}
 {"place_id":"salaxul","seq":2,"give_kind_id":"cooking-pot","detail":"cooking pot at the landing","count":1}
 {"place_id":"salaxul","seq":3,"give_kind_id":"fishing","detail":"shellfish and fishing off the jetty","count":1}
 {"place_id":"salaxul","seq":4,"give_kind_id":"combat-creature","detail":"slaughterfish in the creeks behind the village","count":3,"reward_kind_id":"treasure"}
 {"place_id":"salaxul","seq":5,"give_kind_id":"treasure","detail":"a smuggler's purse hidden under the jetty","count":1}
 {"place_id":"seafalls","seq":0,"give_kind_id":"boat-stop","detail":"a pilot's boat at the landing","count":1}
-{"place_id":"seafalls","seq":1,"give_kind_id":"trader-general","detail":"salvage, rope, sea-salt and pearl-shell goods","count":1}
+{"place_id":"seafalls","seq":1,"give_kind_id":"trader-general","detail":"the portage store: wreck-salvage (iron tools, ingots, odd weapons and armour off the wrecks), pearl-shell and sea-salt for the alchemist, rope","count":1}
 {"place_id":"seafalls","seq":2,"give_kind_id":"trader-innkeeper","detail":"grilled fish and shellfish at the falls","count":1}
 {"place_id":"seafalls","seq":3,"give_kind_id":"inn-room","detail":"a room on the cliff platforms","count":1}
 {"place_id":"seafalls","seq":4,"give_kind_id":"fishing","detail":"sea-pool fish and clams","count":1}
@@ -1133,7 +1133,7 @@
 {"place_id":"seafalls-lighthouse","seq":1,"give_kind_id":"harvest-common","detail":"shoal shellfish and driftwood on the point","count":3}
 {"place_id":"seafalls-lighthouse","seq":2,"give_kind_id":"combat-foes","detail":"Skeith pirates who have seized the gallery","count":3,"reward_kind_id":"treasure"}
 {"place_id":"seafalls-lighthouse","seq":3,"give_kind_id":"treasure","detail":"the lamp-tender's salvage chest","count":1}
-{"place_id":"shalaia","seq":0,"give_kind_id":"trader-general","detail":"Shellfish, dried fish and salt; they buy rice and tools","count":1}
+{"place_id":"shalaia","seq":0,"give_kind_id":"trader-general","detail":"Shellfish, dried fish and salt, pearl-shell and the bayou's herbs; they buy rice and tools","count":1}
 {"place_id":"shalaia","seq":1,"give_kind_id":"boat-stop","detail":"a shellfish raft at the flats","count":1}
 {"place_id":"shalaia","seq":2,"give_kind_id":"fishing","detail":"Clams and cockles from the western mudflats","count":2}
 {"place_id":"shalaia","seq":3,"give_kind_id":"harvest-common","detail":"Salt from the salt pans and shells from the middens","count":1}
@@ -1177,27 +1177,27 @@
 {"place_id":"shipwreck-m30-m91","seq":2,"give_kind_id":"fishing","detail":"clams on the sand round the hull","count":1}
 {"place_id":"shipwreck-m36-m95","seq":0,"give_kind_id":"combat-creature","detail":"slaughterfish in the rock cleft","count":1,"reward_kind_id":"treasure"}
 {"place_id":"shipwreck-m36-m95","seq":1,"give_kind_id":"treasure","detail":"oilcloth bundles of Valenwood silk and moon sugar in the hold","count":2}
-{"place_id":"siluo","seq":0,"give_kind_id":"trader-general","detail":"Reed-cutters sell thatch, mat-reed and eel traps; they buy salt, iron hooks and cloth","count":1}
+{"place_id":"siluo","seq":0,"give_kind_id":"trader-general","detail":"Reed-cutters sell thatch, mat-reed, eel traps and fishing spears, and the reed-bed herbs; they buy salt, iron hooks and cloth","count":1}
 {"place_id":"siluo","seq":1,"give_kind_id":"harvest-common","detail":"Cut reed and thatch bundles on the drying racks","count":1}
 {"place_id":"siluo","seq":2,"give_kind_id":"fishing","detail":"Eels and crabs from the trap-lines","count":1}
 {"place_id":"siluo","seq":3,"give_kind_id":"combat-creature","detail":"Slaughterfish nesting in the reed beds, and mud-crabs","count":3,"reward_kind_id":"treasure"}
 {"place_id":"siluo","seq":4,"give_kind_id":"treasure","detail":"a corroded metal strongbox in the mud of the reed bed","count":1}
 {"place_id":"slough-point","seq":0,"give_kind_id":"coach-stop","detail":"a carter at the road head by the broken bridge","count":1}
-{"place_id":"slough-point","seq":1,"give_kind_id":"trader-general","detail":"a Khajiit trader on the Blackwood Road","count":1}
+{"place_id":"slough-point","seq":1,"give_kind_id":"trader-general","detail":"a Khajiit trader on the Blackwood Road: Elsweyr's moon sugar, Khajiit scimitars, lockpicks, potions and Imperial tools","count":1}
 {"place_id":"slough-point","seq":2,"give_kind_id":"trader-apothecary","detail":"a herb-seller at the market","count":1}
 {"place_id":"slough-point","seq":3,"give_kind_id":"fence","detail":"a smuggler in the market who buys stolen goods","count":1}
-{"place_id":"slough-point","seq":4,"give_kind_id":"trader-innkeeper","detail":"the ferry tavern","count":1}
+{"place_id":"slough-point","seq":4,"give_kind_id":"trader-innkeeper","detail":"the ferry tavern: swamp stew a foreign stomach can manage, ale and bread","count":1}
 {"place_id":"slough-point","seq":5,"give_kind_id":"inn-room","detail":"a room in the ferry tavern","count":1}
 {"place_id":"slough-point","seq":6,"give_kind_id":"shrine-blessing","detail":"the Dibella shrine in the old customs house","count":1}
 {"place_id":"soulrest","seq":0,"give_kind_id":"boat-stop","detail":"a harbour boatman at the quay","count":1}
 {"place_id":"soulrest","seq":1,"give_kind_id":"coach-stop","detail":"a carter at the landward gate on the road north to Gideon","count":1}
-{"place_id":"soulrest","seq":2,"give_kind_id":"trader-general","detail":"harbour general goods trader dealing in salvage and Khajiit sea goods","count":1}
+{"place_id":"soulrest","seq":2,"give_kind_id":"trader-general","detail":"harbour general goods trader: wreck-salvage (weapons, armour, tools), Khajiit moon sugar and lockpicks, and Elsweyr's sea goods","count":1}
 {"place_id":"soulrest","seq":3,"give_kind_id":"trader-blacksmith","detail":"Imperial-quarter smith selling steel and Imperial arms","count":1}
 {"place_id":"soulrest","seq":4,"give_kind_id":"trader-apothecary","detail":"apothecary selling burn-scar sulphur and mangrove ingredients","count":1}
 {"place_id":"soulrest","seq":5,"give_kind_id":"trader-spells","detail":"Imperial-descended mage selling Alteration and Restoration tomes to Adept; magic sheet: Alteration and Restoration to Adept; Destruction and Conjuration to Expert; Mark, Recall and their scrolls","count":1}
-{"place_id":"soulrest","seq":6,"give_kind_id":"trader-innkeeper","detail":"harbour inn with rooms","count":1}
+{"place_id":"soulrest","seq":6,"give_kind_id":"trader-innkeeper","detail":"harbour inn with rooms: fish stew, rum and bread","count":1}
 {"place_id":"soulrest","seq":7,"give_kind_id":"inn-room","detail":"room at the harbour inn","count":1}
-{"place_id":"soulrest","seq":8,"give_kind_id":"trader-clothier","detail":"Bosmer silk and Valenwood cloth seller on the wharf","count":1}
+{"place_id":"soulrest","seq":8,"give_kind_id":"trader-clothier","detail":"Bosmer clothier on the wharf: Valenwood hide armour, silk robes and hoods","count":1}
 {"place_id":"soulrest","seq":9,"give_kind_id":"fence","detail":"smugglers' fence on the mangrove landing, buying stolen goods","count":1}
 {"place_id":"soulrest","seq":10,"give_kind_id":"forge","detail":"Imperial-quarter forge with its anvil","count":1}
 {"place_id":"soulrest","seq":11,"give_kind_id":"armour-workbench","detail":"workbench at the Imperial smithy","count":1}
@@ -1212,7 +1212,7 @@
 {"place_id":"soulrest","seq":20,"give_kind_id":"trainer","detail":"Journeyman Alteration trainer, the Imperial-descended mage","count":1}
 {"place_id":"soulrest","seq":21,"give_kind_id":"shrine-blessing","detail":"shrine of the Nine in the Imperial quarter: blessing of Stendarr","count":1}
 {"place_id":"soulrest","seq":22,"give_kind_id":"fishing","detail":"fishing from the harbour wall","count":1}
-{"place_id":"southwatch-keep","seq":0,"give_kind_id":"trader-general","detail":"the gate stores: fish, rope, lamp oil and mixed goods, restocked every 48 hours","count":1}
+{"place_id":"southwatch-keep","seq":0,"give_kind_id":"trader-general","detail":"the gate stores: fish, rope, torches, iron arrows and healing potions, restocked every 48 hours","count":1}
 {"place_id":"southwatch-keep","seq":1,"give_kind_id":"fishing","detail":"fish and shellfish off the landing","count":3}
 {"place_id":"southwatch-keep","seq":2,"give_kind_id":"combat-foes","detail":"wreckers in the sea-cave on the shore","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"southwatch-keep","seq":3,"give_kind_id":"combat-boss","detail":"the wrecker captain","count":1,"reward_kind_id":"boss-chest"}
@@ -1220,12 +1220,12 @@
 {"place_id":"southwatch-keep","seq":5,"give_kind_id":"boss-chest","detail":"boss chest in the wreckers' sea-cave","count":1}
 {"place_id":"southwatch-keep","seq":6,"give_kind_id":"treasure","detail":"salvage from wrecked hulls","count":2}
 {"place_id":"stormhold","seq":0,"give_kind_id":"boat-stop","detail":"a riverboat at the quay","count":1}
-{"place_id":"stormhold","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer merchant in the old Ayleid compound, mixed goods from both sides of the border","count":1}
+{"place_id":"stormhold","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer merchant in the old Ayleid compound: Morrowind's chitin and netch leather, iron tools, lockpicks, torches and Ayleid salvage","count":1}
 {"place_id":"stormhold","seq":2,"give_kind_id":"trader-blacksmith","detail":"the screen's armourer, selling chitin, iron and steel and Stormhold Crystal-studded tools","count":1}
 {"place_id":"stormhold","seq":3,"give_kind_id":"trader-apothecary","detail":"an Argonian herbalist on the west quarter's mounds","count":1}
 {"place_id":"stormhold","seq":4,"give_kind_id":"trader-spells","detail":"a Dunmer mage selling Alteration and Illusion tomes up to Adept, scrolls and soul gems; magic sheet: Alteration and Illusion to Adept; Destruction and Conjuration to Expert with the lightning line; Mark, Recall and their scrolls","count":1}
 {"place_id":"stormhold","seq":5,"give_kind_id":"trader-jeweller","detail":"a crystal-cutter selling cut Stormhold Crystals (Skyrim's amethyst and garnet) and silver rings","count":1}
-{"place_id":"stormhold","seq":6,"give_kind_id":"trader-innkeeper","detail":"a tavern on the bridge mounds","count":1}
+{"place_id":"stormhold","seq":6,"give_kind_id":"trader-innkeeper","detail":"a tavern on the bridge mounds: fish stew, sujamma and smoked eel","count":1}
 {"place_id":"stormhold","seq":7,"give_kind_id":"inn-room","detail":"a room above the bridge tavern","count":1}
 {"place_id":"stormhold","seq":8,"give_kind_id":"forge","detail":"the frontier screen's forge with its anvil","count":1}
 {"place_id":"stormhold","seq":9,"give_kind_id":"grindstone","detail":"by the forge","count":1}
@@ -1272,7 +1272,7 @@
 {"place_id":"surkina","seq":2,"give_kind_id":"cooking-pot","detail":"the headman's yard","count":1}
 {"place_id":"surkina","seq":3,"give_kind_id":"trader-innkeeper","detail":"a farm wife selling saltrice cakes and smoked eel","count":1}
 {"place_id":"tapauo","seq":0,"give_kind_id":"harvest-common","detail":"Saltrice from the floating beds","count":3}
-{"place_id":"tapauo","seq":1,"give_kind_id":"trader-general","detail":"Sacks of saltrice and reed rope; 750 gold, restocked every 48 hours","count":1}
+{"place_id":"tapauo","seq":1,"give_kind_id":"trader-general","detail":"Sacks of saltrice, reed rope, the rice-warden's fishing spears and the bayou herbs gathered off the beds; 750 gold, restocked every 48 hours","count":1}
 {"place_id":"tapauo","seq":2,"give_kind_id":"trader-innkeeper","detail":"Rice, fish and shellfish cooked for visitors; buys food","count":1}
 {"place_id":"tapauo","seq":3,"give_kind_id":"fishing","detail":"Fish from the channels between the beds","count":1}
 {"place_id":"tapauo","seq":4,"give_kind_id":"combat-creature","detail":"Slaughterfish in the channels","count":2,"reward_kind_id":"treasure"}
@@ -1289,12 +1289,12 @@
 {"place_id":"tei-kur","seq":3,"give_kind_id":"fishing","detail":"fish traps in the farm channels","count":1}
 {"place_id":"tei-kur","seq":4,"give_kind_id":"combat-creature","detail":"mudcrabs and a crocodile at the paddy edges","count":3,"reward_kind_id":"treasure"}
 {"place_id":"tei-kur","seq":5,"give_kind_id":"treasure","detail":"a farmhand's lost pouch at the paddy edge","count":1}
-{"place_id":"tenmal","seq":0,"give_kind_id":"trader-innkeeper","detail":"the long wayhouse","count":1}
+{"place_id":"tenmal","seq":0,"give_kind_id":"trader-innkeeper","detail":"the long wayhouse: smoked meat, saltrice and ale","count":1}
 {"place_id":"tenmal","seq":1,"give_kind_id":"inn-room","detail":"a room in the wayhouse","count":1}
 {"place_id":"tenmal","seq":2,"give_kind_id":"trader-jeweller","detail":"the pit-boss's wife, selling raw Stormhold Crystal (amethyst and garnet) bought from the pits","count":1}
 {"place_id":"tenmal","seq":3,"give_kind_id":"cooking-pot","detail":"the wayhouse hearth","count":1}
 {"place_id":"thorn","seq":0,"give_kind_id":"boat-stop","detail":"a Dunmer boatman on the quay","count":1}
-{"place_id":"thorn","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer general trader in the market square","count":1}
+{"place_id":"thorn","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer general trader in the market square: Morrowind's chitin and netch leather, iron tools, lockpicks, Tear's potions and Thorn's saltrice","count":1}
 {"place_id":"thorn","seq":2,"give_kind_id":"trader-blacksmith","detail":"an Argonian smith by the west gate selling iron, steel and Dunmer chitin","count":1}
 {"place_id":"thorn","seq":3,"give_kind_id":"forge","detail":"the smith's forge with its anvil","count":1}
 {"place_id":"thorn","seq":4,"give_kind_id":"anvil","detail":"the smith's anvil","count":1}
@@ -1314,9 +1314,9 @@
 {"place_id":"thorn","seq":18,"give_kind_id":"trainer","detail":"Pickpocket, Journeyman, a purse-cutter in the dockside tavern","count":1}
 {"place_id":"thorn","seq":19,"give_kind_id":"shrine-blessing","detail":"the Temple shrine of Saint Roris, which the Dunmer families look after; activating it cures disease and gives Resist Disease for eight hours","count":1}
 {"place_id":"thorn","seq":20,"give_kind_id":"harvest-common","detail":"saltrice in the paddies round the walls","count":6}
-{"place_id":"toklea","seq":0,"give_kind_id":"trader-general","detail":"chime-maker and general trader on the stone footing","count":1}
+{"place_id":"toklea","seq":0,"give_kind_id":"trader-general","detail":"chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope","count":1}
 {"place_id":"toklea","seq":1,"give_kind_id":"trader-jeweller","detail":"tin, copper and glass chime-smith who buys and sells ingots and gems","count":1}
-{"place_id":"toklea","seq":2,"give_kind_id":"trader-innkeeper","detail":"river-fork inn with rooms","count":1}
+{"place_id":"toklea","seq":2,"give_kind_id":"trader-innkeeper","detail":"river-fork inn with rooms: eel stew, rice and ale","count":1}
 {"place_id":"toklea","seq":3,"give_kind_id":"inn-room","detail":"room at the river-fork inn","count":1}
 {"place_id":"toklea","seq":4,"give_kind_id":"smelter","detail":"chime-smith's smelter","count":1}
 {"place_id":"toklea","seq":5,"give_kind_id":"forge","detail":"chime-smith's forge with its anvil","count":1}
@@ -1332,7 +1332,7 @@
 {"place_id":"tribal-camp-19-m79","seq":1,"give_kind_id":"combat-boss","detail":"the wing-chief with the scarred crest","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-19-m79","seq":2,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
 {"place_id":"tribal-camp-19-m79","seq":3,"give_kind_id":"harvest-common","detail":"hawk and swamp-bird feathers on the bank","count":1}
-{"place_id":"tribal-camp-28-m76","seq":0,"give_kind_id":"trader-general","detail":"Sarpa trade: feathers and eggs for salt, dye and clay beads; 750 gold","count":1}
+{"place_id":"tribal-camp-28-m76","seq":0,"give_kind_id":"trader-general","detail":"Sarpa trade at the edge of their ground: feathers and bird-eggs for the alchemist, ash-glass shards picked from Virtluush, bone arrows; they take salt, dye and clay beads; 750 gold","count":1}
 {"place_id":"tribal-camp-28-m76","seq":1,"give_kind_id":"harvest-common","detail":"hawk feathers and hawk eggs from the nests","count":4}
 {"place_id":"tribal-camp-28-m76","seq":2,"give_kind_id":"combat-foes","detail":"Sarpa archers on the perches, hostile to those who come armed","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-28-m76","seq":3,"give_kind_id":"boss-chest","detail":"the roost's hoard chest of ash-glass","count":1}
@@ -1341,7 +1341,7 @@
 {"place_id":"tribal-camp-4-m91","seq":2,"give_kind_id":"trader-hunter","detail":"the hunters buy pelts","count":1}
 {"place_id":"tribal-camp-4-m91","seq":3,"give_kind_id":"combat-creature","detail":"giant spiders in the dragon's-tongue beds","count":3,"reward_kind_id":"treasure"}
 {"place_id":"tribal-camp-4-m91","seq":4,"give_kind_id":"treasure","detail":"a dead hunter's pack in the beds","count":1}
-{"place_id":"tribal-camp-9-m83","seq":0,"give_kind_id":"trader-general","detail":"the headwoman trades fish, eels and reed mats","count":1}
+{"place_id":"tribal-camp-9-m83","seq":0,"give_kind_id":"trader-general","detail":"the headwoman's trade: fish and eels, Tumnatu hide armour and bone arrows, feathers and woven reed mats","count":1}
 {"place_id":"tribal-camp-9-m83","seq":1,"give_kind_id":"fishing","detail":"the camp's net-lines","count":1}
 {"place_id":"tribal-camp-9-m83","seq":2,"give_kind_id":"cooking-pot","detail":"the camp fire","count":1}
 {"place_id":"tribal-camp-9-m83","seq":3,"give_kind_id":"combat-creature","detail":"slaughterfish at the cut net-line","count":3,"reward_kind_id":"treasure"}
@@ -1385,11 +1385,11 @@
 {"place_id":"tribal-camp-m9-m70","seq":1,"give_kind_id":"combat-boss","detail":"the band's leader","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-m9-m70","seq":2,"give_kind_id":"boss-chest","detail":"in the leader's hut","count":1}
 {"place_id":"truowa","seq":0,"give_kind_id":"boat-stop","detail":"the lake ferry at the deep-water quay","count":1}
-{"place_id":"truowa","seq":1,"give_kind_id":"trader-general","detail":"a quay merchant","count":1}
-{"place_id":"truowa","seq":2,"give_kind_id":"trader-blacksmith","detail":"the harbour smith","count":1}
-{"place_id":"truowa","seq":3,"give_kind_id":"trader-clothier","detail":"a cloth trader from Lilmoth's coast","count":1}
+{"place_id":"truowa","seq":1,"give_kind_id":"trader-general","detail":"a quay merchant: tin, salt and tools coming up from Lilmoth, iron arrows and hunting bows, lockpicks, feathers and sap from the lake","count":1}
+{"place_id":"truowa","seq":2,"give_kind_id":"trader-blacksmith","detail":"the harbour smith: iron and steel weapons, hide and scaled armour, ingots and tools","count":1}
+{"place_id":"truowa","seq":3,"give_kind_id":"trader-clothier","detail":"a clothier from Lilmoth's coast: oilskin coats, light robes, sandals and hoods","count":1}
 {"place_id":"truowa","seq":4,"give_kind_id":"trader-apothecary","detail":"a sap and herb seller","count":1}
-{"place_id":"truowa","seq":5,"give_kind_id":"trader-innkeeper","detail":"the quay tavern","count":1}
+{"place_id":"truowa","seq":5,"give_kind_id":"trader-innkeeper","detail":"the quay tavern: fish stew, rice and ale","count":1}
 {"place_id":"truowa","seq":6,"give_kind_id":"inn-room","detail":"the quay tavern","count":1}
 {"place_id":"truowa","seq":7,"give_kind_id":"fence","detail":"a smuggler on the quay","count":1}
 {"place_id":"truowa","seq":8,"give_kind_id":"forge","detail":"the harbour smithy","count":1}
@@ -1403,14 +1403,14 @@
 {"place_id":"truowa","seq":16,"give_kind_id":"fishing","detail":"the quay","count":1}
 {"place_id":"truowa","seq":17,"give_kind_id":"shrine-blessing","detail":"a blessing of the Hist (Fortify Health for eight hours), given at the tree-minder's Hist","count":1}
 {"place_id":"truowa","seq":18,"give_kind_id":"communion","detail":"the Hist's communion, Healing Sap (health returns 10 a second for 30 seconds), given once by the tree-minder for a deed. The garrison of Fort Gysilla has the boat carrying Truowa's eggs; the deed is to talk the commander round, steal the boat-shed key or fight","count":1}
-{"place_id":"tselan","seq":0,"give_kind_id":"trader-general","detail":"the elder's family sells food, rope and quarry tools","count":1}
+{"place_id":"tselan","seq":0,"give_kind_id":"trader-general","detail":"the elder's family: quarry picks and tools, river fish and jungle fruit, and the healing herbs the elder gathers","count":1}
 {"place_id":"tselan","seq":1,"give_kind_id":"ore-vein","detail":"quarried stone deposit at the hillside quarry (Hearthfire's building stone)","count":2}
 {"place_id":"tselan","seq":2,"give_kind_id":"fishing","detail":"from the stone quay","count":1}
 {"place_id":"tselan","seq":3,"give_kind_id":"free-bed","detail":"a bed in the elder's house","count":1}
 {"place_id":"tselan","seq":4,"give_kind_id":"combat-creature","detail":"skeletons in the sealed Velothi chamber under the foundation","count":3,"reward_kind_id":"treasure"}
 {"place_id":"tselan","seq":5,"give_kind_id":"treasure","detail":"a Velothi urn of old coin in the chamber","count":1}
 {"place_id":"tsonac","seq":0,"give_kind_id":"boat-stop","detail":"a raft at the river quay","count":1}
-{"place_id":"tsonac","seq":1,"give_kind_id":"trader-general","detail":"a stone-carver's family shop by the quay","count":1}
+{"place_id":"tsonac","seq":1,"give_kind_id":"trader-general","detail":"a stone-carver's family shop by the quay: carved stone amulets and rings, hides from Tsonac's hunters and picks and chisels, beside hewn stone for Thorn","count":1}
 {"place_id":"tsonac","seq":2,"give_kind_id":"trader-blacksmith","detail":"a mason-smith selling tools, iron and steel arms and hide armour","count":1}
 {"place_id":"tsonac","seq":3,"give_kind_id":"forge","detail":"the mason-smith's forge","count":1}
 {"place_id":"tsonac","seq":4,"give_kind_id":"anvil","detail":"the mason-smith's anvil","count":1}
@@ -1422,7 +1422,7 @@
 {"place_id":"tsonac","seq":10,"give_kind_id":"trader-spells","detail":"the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept; magic sheet: Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder","count":1}
 {"place_id":"tsonac","seq":11,"give_kind_id":"trainer","detail":"Alteration, Expert, the tree-minder","count":1}
 {"place_id":"tsonac","seq":12,"give_kind_id":"trainer","detail":"Smithing, Journeyman, the mason-smith","count":1}
-{"place_id":"tsonac","seq":13,"give_kind_id":"trader-innkeeper","detail":"the quay lodging house","count":1}
+{"place_id":"tsonac","seq":13,"give_kind_id":"trader-innkeeper","detail":"the quay lodging house: smoked fish, saltrice from Thorn and jungle fruit","count":1}
 {"place_id":"tsonac","seq":14,"give_kind_id":"inn-room","detail":"a room at the quay lodging house","count":1}
 {"place_id":"tsonac","seq":15,"give_kind_id":"cooking-pot","detail":"the lodging house hearth","count":1}
 {"place_id":"tsonac","seq":16,"give_kind_id":"shrine-blessing","detail":"the stone ring round the sleeping Hist: activating it cures disease and gives Fortify Heavy Armor for eight hours","count":1}
@@ -1437,7 +1437,7 @@
 {"place_id":"tydeos","seq":6,"give_kind_id":"combat-creature","detail":"a giant spider over the Kothringi cache","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"tydeos","seq":7,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
 {"place_id":"uluo","seq":0,"give_kind_id":"boat-stop","detail":"raft-masters at the town's raft landing","count":1}
-{"place_id":"uluo","seq":1,"give_kind_id":"trader-general","detail":"Landing market: saltrice, shellfish, reed mats and bundles, rope; 750 gold, restocked every 48 hours","count":1}
+{"place_id":"uluo","seq":1,"give_kind_id":"trader-general","detail":"Landing market: saltrice, shellfish, reed mats, fishing spears, bone arrows and bayou herbs; 750 gold, restocked every 48 hours","count":1}
 {"place_id":"uluo","seq":2,"give_kind_id":"trader-hunter","detail":"Fish and hide buyer at the drying frames: scales, hides, raw fish","count":1}
 {"place_id":"uluo","seq":3,"give_kind_id":"trader-apothecary","detail":"Tree-minder's herb stall: bayou ingredients, Restoration potions, antivenoms","count":1}
 {"place_id":"uluo","seq":4,"give_kind_id":"trader-innkeeper","detail":"Communal cook-house: fish, rice, shellfish; buys food","count":1}
@@ -1453,7 +1453,7 @@
 {"place_id":"uluo","seq":14,"give_kind_id":"trader-spells","detail":"the tree-minder's herb stall: Muffle, Invisibility and Swift Swim to Apprentice","count":1}
 {"place_id":"uluo","seq":15,"give_kind_id":"trainer","detail":"Illusion, Journeyman (to Apprentice spells) trainer, the tree-minder","count":1}
 {"place_id":"uluo","seq":16,"give_kind_id":"communion","detail":"the Hist's communion, Walk the Water (walk on water and move a third faster for 2 minutes), which the tree-minder gives once for a deed. It starts when the player takes an old raft-master's speaking-cord from a drifting raft. His smugglers' cove lies upstream. The player brings the cord to the pool, with word of what became of him","count":1}
-{"place_id":"umpholo","seq":0,"give_kind_id":"trader-general","detail":"a potter's stall: clay pots, fish and reed goods","count":1}
+{"place_id":"umpholo","seq":0,"give_kind_id":"trader-general","detail":"a potter's stall: clay pots and potion jars, fishing spears, river fish and reed goods, and Maran tracts from the old chapel","count":1}
 {"place_id":"umpholo","seq":1,"give_kind_id":"fishing","detail":"the river below the chapel","count":1}
 {"place_id":"umpholo","seq":2,"give_kind_id":"shrine-blessing","detail":"a blessing of waterbreathing from the river folk, at their Hist-shoot shrine beside the chapel","count":1}
 {"place_id":"umpholo","seq":3,"give_kind_id":"cooking-pot","detail":"by the chapel steps","count":1}
@@ -1493,7 +1493,7 @@
 {"place_id":"virtluush","seq":1,"give_kind_id":"combat-foes","detail":"Sarpa lookouts at the ruin's edge","count":2,"reward_kind_id":"boss-chest"}
 {"place_id":"virtluush","seq":2,"give_kind_id":"combat-boss","detail":"the household steward's ghost","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"virtluush","seq":3,"give_kind_id":"boss-chest","detail":"lower-hall vault","count":1}
-{"place_id":"xi-inou","seq":0,"give_kind_id":"trader-general","detail":"reed, rice and fish sold from the landing; small stock, 750 gold at start","count":1}
+{"place_id":"xi-inou","seq":0,"give_kind_id":"trader-general","detail":"the landing trader: reed, rice and fish, with the untaxed cargo that misses Archon's quay (lockpicks, Dunmer potions, iron tools); small stock, 750 gold at start","count":1}
 {"place_id":"xi-inou","seq":1,"give_kind_id":"trader-innkeeper","detail":"the pilot's widow's lantern house: food, drink and a bed rented by the night","count":1}
 {"place_id":"xi-inou","seq":2,"give_kind_id":"inn-room","detail":"a bunk above the lantern house","count":1}
 {"place_id":"xi-inou","seq":3,"give_kind_id":"fishing","detail":"estuary fishing from the plank landing","count":1}
@@ -1510,29 +1510,29 @@
 {"place_id":"yalugo","seq":2,"give_kind_id":"cooking-pot","detail":"the farm hearth","count":1}
 {"place_id":"yalugo","seq":3,"give_kind_id":"free-bed","detail":"the old cook's house","count":1}
 {"place_id":"yina","seq":0,"give_kind_id":"trader-spells","detail":"Illusion tomes to Novice, scrolls","count":1}
-{"place_id":"yina","seq":1,"give_kind_id":"trader-general","detail":"ash-glass shards, lake fish, rope","count":1}
+{"place_id":"yina","seq":1,"give_kind_id":"trader-general","detail":"the eldest's trade: ash-glass shards from the upper halls, sharp enough to work into blades, scrolls the Agaceph copy, lake fish","count":1}
 {"place_id":"yina","seq":2,"give_kind_id":"fishing","detail":"river fish","count":1}
 {"place_id":"yina","seq":3,"give_kind_id":"free-bed","detail":"a pallet in a stilt-house, offered to a guest","count":1}
 {"place_id":"yina","seq":4,"give_kind_id":"combat-creature","detail":"river crocodiles at the landings","count":1,"reward_kind_id":"treasure"}
 {"place_id":"yina","seq":5,"give_kind_id":"treasure","detail":"a raiders' dropped satchel","count":1}
-{"place_id":"ysan","seq":0,"give_kind_id":"trader-general","detail":"stone, lime, salt, rope and cloth; 750 gold","count":1}
+{"place_id":"ysan","seq":0,"give_kind_id":"trader-general","detail":"a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold","count":1}
 {"place_id":"ysan","seq":1,"give_kind_id":"cooking-pot","detail":"landing cook-fire","count":1}
 {"place_id":"ysan","seq":2,"give_kind_id":"combat-creature","detail":"crocodiles at the river mouth and skeevers among the stone stacks","count":3,"reward_kind_id":"treasure"}
 {"place_id":"ysan","seq":3,"give_kind_id":"treasure","detail":"smugglers' stashed goods under the jetty","count":1}
 {"place_id":"yulca","seq":0,"give_kind_id":"boat-stop","detail":"raft-masters at the town docks","count":1}
-{"place_id":"yulca","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer chandler selling rope, salvage, rice and lake fish","count":1}
+{"place_id":"yulca","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer chandler selling wreck-salvage (weapons, armour and tools off the wrecks), Dunmer chitin and Morrowind potions, rope and lake fish","count":1}
 {"place_id":"yulca","seq":2,"give_kind_id":"fence","detail":"a Khajiit fence in the beached ship's hold","count":1}
 {"place_id":"yulca","seq":3,"give_kind_id":"trader-bookseller","detail":"the chandler's shelf of salvaged books and sea-charts","count":1}
 {"place_id":"yulca","seq":4,"give_kind_id":"trader-spells","detail":"the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems; magic sheet: adds the Adept marsh summons (Conjure Crocodile, Giant Centipede, Hackwing)","count":1}
 {"place_id":"yulca","seq":5,"give_kind_id":"trainer","detail":"Illusion, Expert, the hedge-mage","count":1}
 {"place_id":"yulca","seq":6,"give_kind_id":"arcane-enchanter","detail":"the hedge-mage's enchanting table in the hall","count":1}
 {"place_id":"yulca","seq":7,"give_kind_id":"alchemy-lab","detail":"an alchemy bench in the hall","count":1}
-{"place_id":"yulca","seq":8,"give_kind_id":"trader-innkeeper","detail":"the beached ship's tavern","count":1}
+{"place_id":"yulca","seq":8,"give_kind_id":"trader-innkeeper","detail":"the beached ship's tavern: fish stew, rice-wine and Dunmer greef","count":1}
 {"place_id":"yulca","seq":9,"give_kind_id":"inn-room","detail":"a berth in the beached ship","count":1}
 {"place_id":"yulca","seq":10,"give_kind_id":"fishing","detail":"lake fish and eels off the docks","count":1}
 {"place_id":"yulca","seq":11,"give_kind_id":"combat-creature","detail":"lake crocodiles","count":1,"reward_kind_id":"treasure"}
 {"place_id":"yulca","seq":12,"give_kind_id":"treasure","detail":"the turned-out crew's stash","count":1}
-{"place_id":"yuva-goli","seq":0,"give_kind_id":"trader-general","detail":"kelp, salt, sea-bird eggs and dye; 750 gold","count":1}
+{"place_id":"yuva-goli","seq":0,"give_kind_id":"trader-general","detail":"the tree-minder's station store: sea-salt and kelp, sea-bird eggs, Hist-sap sent down from Helstrom, shore-wrack salvage and a few healing salves; 750 gold","count":1}
 {"place_id":"yuva-goli","seq":1,"give_kind_id":"harvest-common","detail":"salt piles and bird eggs on the shore","count":4}
 {"place_id":"yuva-goli","seq":2,"give_kind_id":"fishing","detail":"canoe landing fishing spot","count":1}
 {"place_id":"yuva-goli","seq":3,"give_kind_id":"combat-creature","detail":"crabs and hackwings on the shore","count":4,"reward_kind_id":"boss-chest"}

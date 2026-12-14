@@ -246,7 +246,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a Dunmer merchant in the old Ayleid compound, mixed goods from both sides of the border",
+     "detail": "a Dunmer merchant in the old Ayleid compound: Morrowind's chitin and netch leather, iron tools, lockpicks, torches and Ayleid salvage",
      "count": 1
     },
     {
@@ -271,7 +271,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "a tavern on the bridge mounds",
+     "detail": "a tavern on the bridge mounds: fish stew, sujamma and smoked eel",
      "count": 1
     },
     {
@@ -614,7 +614,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "reed boats, mats, rope and dried fish at the jetty market",
+     "detail": "the jetty market: dried fish and eels, the weirs' fishing knives, bone fish-spears and Saxhleel bows, bog-iron knives and hand-axes, a bonemold dagger by Stormhold's Dunmer trade, healing potions and soul gems, beside the town's own reed boats, mats and rope",
      "count": 1
     },
     {
@@ -1510,7 +1510,7 @@
    "gives": [
     {
      "kind": "trader-innkeeper",
-     "detail": "the long wayhouse",
+     "detail": "the long wayhouse: smoked meat, saltrice and ale",
      "count": 1
     },
     {
@@ -2595,7 +2595,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "a stall of lamp oil, rope and travel food",
+     "detail": "the reeve's stall: travel food, torches, iron arrows and the healing herbs carters ask for",
      "count": 1
     }
    ]
@@ -4216,7 +4216,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a Khajiit trader on the Blackwood Road",
+     "detail": "a Khajiit trader on the Blackwood Road: Elsweyr's moon sugar, Khajiit scimitars, lockpicks, potions and Imperial tools",
      "count": 1
     },
     {
@@ -4231,7 +4231,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the ferry tavern",
+     "detail": "the ferry tavern: swamp stew a foreign stomach can manage, ale and bread",
      "count": 1
     },
     {
@@ -6558,7 +6558,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the cook's stall of dried fish and lamp oil",
+     "detail": "the cook's stall in the barge's hold: daggers and bows carried in from the neighbours, healing potions and soul gems, with dried fish and lamp oil",
      "count": 1
     },
     {
@@ -7897,7 +7897,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "a potter's stall: clay pots, fish and reed goods",
+     "detail": "a potter's stall: clay pots and potion jars, fishing spears, river fish and reed goods, and Maran tracts from the old chapel",
      "count": 1
     },
     {
