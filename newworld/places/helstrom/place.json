@@ -853,8 +853,8 @@
     "base": "King of the Murkmire.esp:056D53",
     "kind": "door",
     "pos": [
-     -87738.5,
-     90905.6
+     -87696.07,
+     90948.03
     ],
     "rot_z": 5.49779,
     "dz": 0.0,
@@ -943,8 +943,8 @@
     "base": "King of the Murkmire.esp:05BF2B",
     "kind": "building",
     "pos": [
-     -87856.6,
-     91189.1
+     -87814.17,
+     91231.53
     ],
     "rot_z": 2.3562,
     "dz": 96.0,
@@ -957,8 +957,8 @@
     "base": "King of the Murkmire.esp:05BF2C",
     "kind": "building",
     "pos": [
-     -88022.0,
-     91023.7
+     -87979.57,
+     91066.13
     ],
     "rot_z": 2.3562,
     "dz": 96.0,
@@ -971,8 +971,8 @@
     "base": "King of the Murkmire.esp:056D2E",
     "kind": "static",
     "pos": [
-     -87469.8,
-     91103.6
+     -87427.37,
+     91146.03
     ],
     "rot_z": 5.49779,
     "dz": -10.0,
@@ -985,8 +985,8 @@
     "base": "King of the Murkmire.esp:056D2E",
     "kind": "static",
     "pos": [
-     -87936.5,
-     90636.9
+     -87894.07,
+     90679.33
     ],
     "rot_z": 5.49779,
     "dz": -10.0,
@@ -3650,6 +3650,62 @@
      "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM"
     ],
     "why": "the ship kit's own load door stands on the deck over the cabin's carved door, inside the hull's box as the ship's own door does (place-doors rule 6, rulings lodge-ship-door; seen in the game on 2026-12-10, F062)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.7SPD30RVJETX00W15FCTD1BECC",
+     "helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"
+    ],
+    "why": "the Xanmeer's door group stands in the temple's base wall beside its stair (#126 item 1): the temple's box takes in the open ground round its stair and terraces and its model has no collision the check reads, so the box is judged; by real triangles nothing crosses the temple (probe: crosses none), and the wall pillars stand into the wall face as King of the Murkmire's pillars stand 36 units into his Xanmeer's wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.DEC4RNVGJY1NA52DEYZJTRHWMD",
+     "helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"
+    ],
+    "why": "the Xanmeer's door group stands in the temple's base wall beside its stair (#126 item 1): the temple's box takes in the open ground round its stair and terraces and its model has no collision the check reads, so the box is judged; by real triangles nothing crosses the temple (probe: crosses none), and the wall pillars stand into the wall face as King of the Murkmire's pillars stand 36 units into his Xanmeer's wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.H33MDSVP53QYRF7R9SV4PECRHW",
+     "helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"
+    ],
+    "why": "the Xanmeer's door group stands in the temple's base wall beside its stair (#126 item 1): the temple's box takes in the open ground round its stair and terraces and its model has no collision the check reads, so the box is judged; by real triangles nothing crosses the temple (probe: crosses none), and the wall pillars stand into the wall face as King of the Murkmire's pillars stand 36 units into his Xanmeer's wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.POLEXANMEER2",
+     "helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"
+    ],
+    "why": "the Xanmeer's door group stands in the temple's base wall beside its stair (#126 item 1): the temple's box takes in the open ground round its stair and terraces and its model has no collision the check reads, so the box is judged; by real triangles nothing crosses the temple (probe: crosses none), and the wall pillars stand into the wall face as King of the Murkmire's pillars stand 36 units into his Xanmeer's wall"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.SIGNXANMEER2ROD",
+     "helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"
+    ],
+    "why": "the Xanmeer's door group stands in the temple's base wall beside its stair (#126 item 1): the temple's box takes in the open ground round its stair and terraces and its model has no collision the check reads, so the box is judged; by real triangles nothing crosses the temple (probe: crosses none), and the wall pillars stand into the wall face as King of the Murkmire's pillars stand 36 units into his Xanmeer's wall"
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8",
+     "helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"
+    ],
+    "why": "the Xanmeer's way out lands on open ground 300 units in front of the temple's base wall, beside its stair (#126 item 1): inside the temple's box, which takes in the ground round its stair, never inside the temple (probe: walkable ground 280 at the arrival)"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
+    ],
+    "why": "the Xanmeer's door at the foot of the temple's battered base wall (#126 item 1): seated on the ground (feet 2.8 under it in the files); the game's built land stands a few units over the files' ground, 9 at one corner of the frame, as STATE.md's footing note measured",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/efbe0289fd779e38.png"
    }
   ],
   "accepted_faults": [
@@ -4762,7 +4818,8 @@
   "agent-20261211T144348",
   "agent-20261211T232034",
   "agent-20261211T234115",
-  "agent-20261214T122559"
+  "agent-20261214T122559",
+  "agent-20261214T125233"
  ],
  "wholesale": {
   "offset": 180.0,
