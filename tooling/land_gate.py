@@ -153,7 +153,14 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     own = [t for g in sorted(set(paths) & gates) for t in pool
            if Path(t).name == "test_land.py" or Path(t).stem == f"test_{Path(g).stem}"
            or Path(t).stem.startswith(f"test_{Path(g).stem}_")]
-    keep = list(dict.fromkeys(sweeps + own))
+    # a changed script's tests that read it by its path (or test_<its name>.py) run whatever the cap: the fast update's
+    # quests step (tools/ArgoniaPlugin/plugin.sh) moved its checks and test_update_play_machine.py, which reads that
+    # script, was cut by the cap and went red on main (red-3098b8)
+    sh = []
+    for sc in sorted(p for p in paths if p.endswith((".sh", ".ps1")) and p.startswith(("tools/", "tooling/", "infra/"))):
+        readers = [t for t in pool if sc in (REPO / t).read_text(errors="ignore")]
+        sh += [t for t in pool if Path(t).stem == f"test_{Path(sc).stem}"] + (readers if len(readers) <= 5 else [])
+    keep = list(dict.fromkeys(sweeps + own + sh))
     rest = [t for t in dict.fromkeys(ranked) if t not in keep]
     return keep + rest[:max((MAX_TESTS if cap is None else cap) - len(keep), 0)]
 

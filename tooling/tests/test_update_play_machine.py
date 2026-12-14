@@ -109,6 +109,9 @@ def test_fast_quests_build_with_frozen_ids_and_only_the_chosen_checks():
     pl = (SH.parents[1] / "tools/ArgoniaPlugin/plugin.sh").read_text()
     q = pl[pl.index("QUESTS_FAST=1 (the fast update"):]
     assert q.index("check --set") < q.index("seed-forms") < q.index("questform diff") < q.index("fast: seeded")
-    assert q.index("fast: seeded") < q.index("tool questcheck")
+    # the other quest checks sit inside the branch the fast update skips, and the fast exit comes before any is read
+    assert 'if [ -z "${QUESTS_FAST:-}" ]; then\n      (tool questcheck' in q
+    assert q.index("fast: seeded") < q.index('"$py" -m tools.questform check out/questform-nw-read')
+    assert q.index("fast: seeded") < q.index("wait $qcp")
     r = subprocess.run(["bash", str(SH), "--quests", "--dry-run"], capture_output=True, text=True)
     assert r.returncode == 2

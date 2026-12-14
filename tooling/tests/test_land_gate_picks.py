@@ -141,3 +141,13 @@ def test_a_gate_file_change_runs_the_landing_tests_whatever_the_cap():
     got = g.tests_for(paths)
     assert "tooling/tests/test_land.py" in got and "tooling/tests/test_land_gate_picks.py" in got
     assert len(got) <= max(g.MAX_TESTS, len([t for t in got if "test_land" in t]) + len(g.SWEEPS))
+
+
+def test_a_changed_script_runs_the_tests_that_read_it_whatever_the_cap():
+    """red-3098b8: plugin.sh's quests step moved among many paths; test_update_play_machine.py, which reads the script by
+    its path, was cut by the count cap and landed red."""
+    paths = ["tools/ArgoniaPlugin/plugin.sh", "tooling/land_gate.py", "infra/gpu-box/places_deploy.sh",
+             "infra/gpu-box/deploy_keys.sh", "tools/places/build.py", "tools/places/check.py", "tools/places/refresh.py",
+             "tooling/deploy_check.py", "tools/output_versions.py", "tooling/projection.py", "tooling/tick_readings.py",
+             "tools/ingame/walklist.py", "tooling/card_marks.py"]
+    assert "tooling/tests/test_update_play_machine.py" in g.tests_for(paths)

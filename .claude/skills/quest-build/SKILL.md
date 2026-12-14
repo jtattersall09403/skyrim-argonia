@@ -48,7 +48,7 @@ a shape no walk has proven is reported, never refused.
 - **The new world's quests are built apart**: `tooling/job_guard.sh run quests -- bash tools/ArgoniaPlugin/plugin.sh
   quests [ids]` compiles each record of `newworld/story/quests/`, lists every quest's refusal in one dry pass (fix
   them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares
-  it with the forms to zero and runs the quest and placement checks and the proven set. A place's own ref (a cast
+  it with the forms to zero and runs the quest and placement checks and the proven set; a change to this step first runs `pytest tooling/tests/test_update_play_machine.py`, since the fast update (`QUESTS_FAST=1`) leaves after the read-back and a check added or moved belongs after that exit. A place's own ref (a cast
   person, door, key, or a thing the place already has, such as a Hist in a state) is written `<place>:<its formids key>` and not placed again. An item or a creature is given by its form key in the new world's load order, found
   in the base index (`tools/questform/baseindex.py`): a mod's weapon or creature is the copy `ArgoniaNewWorld.esm`
   carries (an asset-only mod's own plugin is never in the load order), a creature the ecology's base for that kind and
