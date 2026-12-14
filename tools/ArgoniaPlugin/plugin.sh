@@ -224,6 +224,9 @@ case "${1:-}" in
     "$py" -m tools.questform.scenes build --gated --out out/questform-nw | grep -E "[1-9][0-9]* forms|^SCENE" || true
     ls out/questform-nw/*.json >/dev/null 2>&1 || { echo "quests: no quest fits the form"; exit 1; }
     "$py" -m tools.questform check --set out/questform-nw | grep -v ": passes$" || true
+    # QUESTS_FAST=1 (the fast update, tooling/fast_places.sh --quests): the set check stops it on a red
+    [ -z "${QUESTS_FAST:-}" ] || "$py" -m tools.questform check --set out/questform-nw >/dev/null \
+      || { echo "quests: the set check is red (above)"; exit 1; }
     # every quest's refusal named in one pass before anything is written, then the seed in the same load (SEED_DRY:
     # SeedForms.cs)
     set +e
@@ -250,6 +253,8 @@ case "${1:-}" in
       if "$py" -m tools.questform diff "$f" "$r"; then mark "$q" "matches its design" true; else mark "$q" "matches its design" false; diffs=1; fi
     done
     [ -z "${diffs:-}" ] || { echo "quests: the designed and built forms differ (above)"; ok=1; }
+    # the fast update's chosen checks end here: the seed's round-trip and each quest read back to its design
+    [ -z "${QUESTS_FAST:-}" ] || { [ -z "${diffs:-}" ] || exit 1; echo "quests: fast: seeded, read back, matches its design; the other quest checks skipped"; exit 0; }
     "$py" -m tools.questform check out/questform-nw-read/*.json | grep -v ": passes$" || true
     o=$ok; tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
     [ "$ok" = "$o" ] && mark "" "quest records" true || mark "" "quest records" false

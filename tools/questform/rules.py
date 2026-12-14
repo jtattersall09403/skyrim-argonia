@@ -41,7 +41,7 @@ RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "pl
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
          "result-limits", "speaks-first-leads", "leads", "arrival", "same-thing", "stage-order", "trigger", "speaks-first", "answer", "prompt",
          "speaker", "hostile", "created", "line-said", "regard-range", "objective-left", "late-trigger", "check-label",
-         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue", "prompt-self")
+         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue", "prompt-self", "door-new")
 
 # A check on a prompt, as Skyrim shows it: in brackets, "(Persuade)" for Speech, the skill's name for any other,
 # "(<n> gold)" for gold; never a threshold.
@@ -795,6 +795,11 @@ def _placement(fm: Form):
     for r in fm.f["refs"]:
         p = r["placement"]
         if "existing" in p:
+            continue
+        if r["kind"] == "door":   # a new door ref has no pair: an auto-load door with no teleport (MN05, #126)
+            out.append(("door-new", f"ref {r['id']}: a quest never places a door ({(p.get('base') or {}).get('id')} at "
+                                    f"{(p.get('anchor') or {}).get('place')}): point it at the place's own door by its "
+                                    "formKey (<place>:door:<key>)"))
             continue
         box, holder = p.get("container"), p.get("carried_by")
         if ("anchor" in p) + bool(box) + bool(holder) != 1:

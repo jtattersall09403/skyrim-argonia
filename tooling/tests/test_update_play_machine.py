@@ -100,3 +100,15 @@ def test_fast_places_stops_on_an_unknown_place(tmp_path):
     r = subprocess.run(["bash", str(SH.parent / "fast_places.sh"), "x", "no-such-place", "--dry-run"],
                        capture_output=True, text=True, env=env)
     assert r.returncode == 1 and "no place no-such-place" in r.stderr
+
+
+def test_fast_quests_build_with_frozen_ids_and_only_the_chosen_checks():
+    """#126: --fast --quests: the seed with every form id kept, the set check, round trip and read-back alone."""
+    fp = (SH.parent / "fast_places.sh").read_text()
+    assert "FORMIDS_FROZEN=1 QUESTS_FAST=1" in fp and "ArgoniaQuests.esp" in fp
+    pl = (SH.parents[1] / "tools/ArgoniaPlugin/plugin.sh").read_text()
+    q = pl[pl.index("QUESTS_FAST=1 (the fast update"):]
+    assert q.index("check --set") < q.index("seed-forms") < q.index("questform diff") < q.index("fast: seeded")
+    assert q.index("fast: seeded") < q.index("tool questcheck")
+    r = subprocess.run(["bash", str(SH), "--quests", "--dry-run"], capture_output=True, text=True)
+    assert r.returncode == 2

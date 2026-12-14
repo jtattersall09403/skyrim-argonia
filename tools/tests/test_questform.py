@@ -634,3 +634,13 @@ def test_acquainted_finds_a_met_person_with_no_greeting_after():
     assert R.acquainted(R.Form(form)) == ["q npc.v stage 90 (met by stage 20)"]
     form["lines"].append(ln("greeting", 90, 90))
     assert R.acquainted(R.Form(form)) == []
+
+
+def test_a_quest_never_places_a_door():
+    """#126: MN05's door thing built a new auto-load door with no teleport over the Boatmen's Lodge ship. A door is the
+    place's own, by its formKey; a new one is refused, naming the ref."""
+    f = example()
+    d = next(r for r in f["refs"] if r["kind"] == "door")
+    d["placement"] = {"base": {"kind": "existing_base", "id": "031897:Skyrim.esm"}, "anchor": {"place": "helstrom", "rule": "surface"}}
+    out = rules.check(f)
+    assert ("door-new" in {r for r, _ in out}) and any(d["id"] in m for _, m in out)

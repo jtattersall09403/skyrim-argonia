@@ -966,18 +966,6 @@ placements:
     rule: navmesh
     need: 'as MN02: at the edge of the Hist pool'
   enabled: true
-- ref: door.mn05.boatmens-lodge
-  kind: door
-  base:
-    kind: existing_base
-    id: 'Skyrim.esm:031897'
-    about: Helstrom's inn door
-  anchor:
-    place: helstrom
-    rule: surface
-    need: the Boatmen's Lodge's door by the city landing (its ship's hold interior), showing "Boatmen's Lodge"
-  enabled: true
-  placeName: Boatmen's Lodge
 - ref: npc.mn05.find-okeem-zuul
   kind: person
   formKey: helstrom:actor:helstrom.0J7C4M95NPCBJYGSFHACG9FWP5
