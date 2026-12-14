@@ -165,6 +165,22 @@ Quote a key in the shell: it holds a space.
 | XanmeerExtWallPillar01 / 02 | King of the Murkmire.esp:05BF2B / 05BF2C |
 | XanmeerBustArgonian03Closed | King of the Murkmire.esp:5E24A1 |
 | XanmeerBrazier03 | King of the Murkmire.esp:056D2E |
+| XanmeerExtWallSmall01 | King of the Murkmire.esp:05BF2E |
+| XanmeerExtWallPillar04 | King of the Murkmire.esp:05BF30 |
+| XanmeerExtWallMantle01 | King of the Murkmire.esp:05BF35 |
+| XanmeerPedestal01 (a wide step) | King of the Murkmire.esp:0468DD |
+| XanmeerLDoor03 | King of the Murkmire.esp:5E249E |
+| XanmeerNewSet02Column02 | King of the Murkmire.esp:2C6FEE |
+| ImpStableRoofPiece01Morr (thatch slab) | Journey to Baan Malur.esp:07C5E6 |
+| XanmeerRubblePile08Moss | King of the Murkmire.esp:3FC826 |
+| XanmeerRubbleBlocks05Moss / 06Moss | King of the Murkmire.esp:83AE96 / 83AE93 |
+| ArgoniaTreeMossCluster01 | King of the Murkmire.esp:3B3484 |
+| ArgoniaTreeSwampFern01 (tree fern) | King of the Murkmire.esp:3A3F99 |
+| DA13VineWall01 (creeper) | Skyrim.esm:0BD6A7 |
+| WTIvyWall01 (creeper) | Wyrmstooth.esp:76D412 |
+| TreeFloraHangingMoss01 | Skyrim.esm:0BB94F |
+| CIPHTBMJungleShrub12 (broad leaves) | Here There Be Monsters - Curse of Cipactli.esp:702D57 |
+| TreeSwordFernCluster05 | Skyrim.esm:0B8A67 |
 
 The measured table above names meshes by file; the outer set's `XanmeerExterior...` rows (XanmeerResources.esp) and
 King of the Murkmire's `XanmeerExt...` statics are the same meshes: use the King of the Murkmire keys, except the floor.
@@ -195,11 +211,32 @@ King of the Murkmire's `XanmeerExt...` statics are the same meshes: use the King
 | XanmeerNewSet02Roof02CorOut / Straight01 | 6.6 x 6.5 x 4.7 | top 332 at the ridge side | hip roof, 0.945 over a 3 by 2 Wall05 plan |
 | XanmeerExtObelisk01 | 0.9 x 0.9 x 6.9 | | marker on a top tier |
 | XanmeerBustSnake01Moss | 5.1 x 5.1 x 10.8 | | shrine head at 0.45 |
+| XanmeerExtWallSmall01 | 5.66 x 0.59 x 3.51 | finished both sides; collision | a house wall at 1.2 (2 modules long) |
+| XanmeerExtWallPillar04 | 1.1 x 1.12 x 4.95 | | a house's corner pier at 1.2, its foot 76 under the floor |
+| XanmeerExtWallMantle01 | 5.3 x 1.15 x 0.54 | | cornice, two courses at 1.25 under a thatch eave |
+| XanmeerPedestal01 | 3.71 x 3.71 x 0.46 | | a wide step up to a house's platform |
+| XanmeerNewSet02Column02 | 1.8 x 1.8 x 5.5 | | porch column at 0.7 (3.85 m) |
+| ImpStableRoofPiece01Morr | 5.1 x 5.16, nearly flat | origin 241 under the slab; top-edge anchor (-7, 187, 280) | thatch: tilted, see below |
+
+## Tilted pieces (thatch)
+
+A thatch slab is posed, not placed: choose where its top edge's anchor `(-7, 187, 280)` (model units) must land and
+its tilt, then set its origin so the anchor lands there. With `R = Rz(heading) * Rx(pitch)` (`Rx` positive lifts the
+slab's `+Y` edge, so the anchor edge is the high one), origin = target - R * (anchor * scale), and the record's
+rotation comes from `tools.places.xform.decompose` of the 4 by 4 matrix (R * scale, origin); its `rot` is written
+whole in a `ref.add` row of an `op` file. For a ridge along x over a square of half-width h (in units): the two long
+slabs at headings 0 and 180, pitch 56, scale 1.8 * h / 256, anchor at the apex, apex = eave + 361 * scale *
+sin(pitch); the two end slabs at 90 and 270, pitch 66, scale 1.35 * h / 256, their anchor (h + 106 - run) out from
+the centre and 110 * h / 256 under the end's apex, run = 361 * scale * cos(66). Turn every heading by 90 for a ridge
+along y.
 
 ## The maker's door group (King of the Murkmire, Ixtaxh-Thtithil-Meht)
 
 Offsets from the door `XanmeerLDoor01` (King of the Murkmire.esp:056D53), door-local: x across, y forward, z up, turn
 relative to the door. The slab's back (local y 308) sits on the wall face.
+
+The short door `XanmeerLDoor03` takes the same two pillars at (109, 287, 88, 180) and (-125, 287, 88, 180), its slab's
+back at local y 308 on the wall face.
 
 | piece | x | y | z | turn |
 |---|---|---|---|---|
@@ -228,5 +265,10 @@ BustSnake01, BustArgonian01, Pedestal02, Arch01, Wayshrine, rubble. The outer se
 
 ## Missing shapes
 
-Among the 171 pieces measured: no window piece; no roof for a span under 2 modules; no wall end or quoin (corners need a buttress); no mossy
-outer-set wall; no small single door frame in the outer set (only the 4.6 m XanmeerLDoor01 and LDoor02).
+Among the 171 pieces measured and the 24 more used for the houses: no window piece; no small single door frame in
+the outer set under the 3.6 m `XanmeerLDoor03`; no gable infill (a house's gable is closed only by a steeper thatch
+slab); no true hip or ridge thatch (two slabs meet with their bare wooden edge boards showing at the verge and the
+ridge); no thatch for a span under 2 modules; no roof edge or barge board to hide a slab's underside; no wall end or
+quoin (corners need a pier); no mossy outer-set wall. A made kit would supply, first: a thatch ridge cap and verge
+board, a gable infill panel, a small door frame of 2.5 m, a window frame for `XanmeerExtWallSmall01`, and a mossy
+variant of the outer walls.

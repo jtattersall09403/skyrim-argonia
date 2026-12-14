@@ -41,15 +41,29 @@ Rules the measures give:
 
 Before placing anything write the plan on the kit's module (256 units, 3.66 m): the footprint in modules, each
 level's height in courses, which face of each wall looks out, where the flights climb, where a person walks, and for
-a house the door's wall. Size against a person (128 units). A house is at least 3 by 2 modules; less reads as a tomb.
+a house the door's wall. Size against a person (128 units).
+
+A house reads as a home, not a tomb or shrine, by four things, all kept: it stands on a low platform (1.4 m, so the
+marsh grass does not swallow its foot) with steps up to the door; its walls are plain (the outer set's
+`XanmeerExtWallSmall01` at 1.2, finished both sides) with square piers at the corners; its door is a small owned door
+group (`XanmeerLDoor03` with its pillars); and its roof is steep thatch (section 4, step 4), never the second set's
+stone hip roof, whose mass and frieze read as a temple. A footprint of 2 by 2 modules is enough; a bigger house is
+two blocks joined (a hall and a lower room whose ridge turns the other way), a porch of two columns under a thatch
+lean-to, or a row of houses stepping up a terrace with their doors on different faces and their roofs at different
+pitches.
 
 ## 3. Choose the site
 
 Build on open ground that falls by less than half a course under the footprint: probe the corners and the middle
-(`look <place> probe x,y`, ground at `box[0][2]`) and set the structure's base 16 units below the lowest. Where no spot in the area falls less than that, take the
-least-falling one and bury the high side, or step the structure down the fall by courses. A terrace
-goes into a slope that rises behind it, so its open backs sit in the earth. Keep trees out of the footprint and of the
-camera's line: a still through a canopy is useless.
+(`look <place> probe x,y`, ground at `box[0][2]`) and set the structure's base 16 units below the lowest. Where no spot
+in the area falls less than that, take the least-falling one and bury the high side, or step the structure down the
+fall by courses. A terrace goes into a slope that rises behind it, so its open backs sit in the earth. A quay stands
+at a real shore: its finished face in water (ground under 0), its deck level with the bank top behind it.
+
+Before building, list the world's tall things within 25 m of the footprint (trees, boulders, stumps: the place's
+ground bundle refs taller than 4 m) and move the site until none stands in the footprint or between it and the
+cameras of section 6; they cannot be deleted from a scratch session, and a still through a canopy or past a boulder
+is useless. Leave one or two farther off to frame it.
 
 ## 4. Lay it by hand
 
@@ -60,48 +74,71 @@ camera's line: a still through a canopy is useless.
    ground with `--above 0` and no z. Keep the ids of every
    piece you place in a file as you go: a group subject (`id+id+...`) is how you look at the structure, and the
    only way to take it back out.
+   After each stroke, probe one piece of each base it added: a base given by a wrong key places a ref with no
+   model (`edid` null), and whatever was to stand on it floats.
 2. Order: the ground course, then each level's floor on the top the measure gives, then flights, then the crown
    (obelisk, bust, braziers), then the roof.
-3. Ends and corners: a wall end never shows. Close a free-standing building's corners with a buttress wider than
-   both wall ends together (`XanmeerNewSet02Pedestal03` at 1.25 for the tall wall); close a platform's or terrace's
-   ends with the same retaining wall turned to face out.
-4. A roof covers the frieze and reaches past it: the second set's `Roof02` corner and straight pieces make a hip
-   roof; scale them so the eaves stand most of a metre past the wall's top (0.945 over `Wall05` on a 3 by 2 plan).
-   A roof too small reads as a cap hidden behind the frieze.
-   Where a buttress, wall end and cornice meet, black holes show (the pieces' open tops and ends): look at every
-   such join near and close it by moving the buttress a few units out or up until the near still shows none.
+3. Ends and corners: a wall end never shows. A house's corners are square piers (`XanmeerExtWallPillar04` at 1.2,
+   their foot 76 units under the floor) set on the corner, covering both wall ends; a platform's or terrace's corners
+   are `XanmeerExtWallCor`. After the walls, take a near still of each corner: a black hole at a join means a pier or
+   corner is off its point.
+4. A house's roof is thatch: King of the Murkmire's stable roof slab (`ImpStableRoofPiece01Morr`, from Journey to
+   Baan Malur, reference.md) set as a tilted piece. Two long slabs meet at the ridge (pitch 56, scale 1.8 over a
+   2-module wall), and two steeper slabs (66, 1.35) close the ends, tucked under the long ones. The eave stands on
+   two courses of cornice (`XanmeerExtWallMantle01` at 1.25) so the thatch fringe clears the door's top. The pose
+   maths and the slab's top-edge anchor are in reference.md, "Tilted pieces"; a tilted piece is placed by `look
+   <place> op <file>` with a `ref.add` row whose `rot` holds all three angles, never by `place`, which turns about
+   the vertical only. A porch roof is one slab at 22 degrees from just under the eave to the column tops.
 5. A house's door is an owned door group set exactly as its maker set it (`place-doors`): King of the Murkmire's
-   `XanmeerLDoor01` with its two pillars and two carved heads at the offsets in reference.md, the slab's back on
-   the wall face. Never a door made up from pieces.
+   `XanmeerLDoor03` (3.6 m) with its two pillars at the offsets in reference.md, the slab's back on the wall face and
+   the wall left whole behind it. Never a door made up from pieces.
 6. A hole in paving (round a tree) is lined with walls turned finished face in, so it reads as a well, not a pit.
-7. After each course, take a still (section 6). Move, turn or swap what reads wrong before the next.
+7. After each course, take a still (section 6). Move, turn or swap what reads wrong before the next. `look <place>
+   undo` takes back the session's last stroke, whatever structure it belonged to: build one structure at a time and
+   undo only while it is the last one built.
 
 ## 5. Dress it
 
-Every structure stands dressed, inside every round, never at the end. Dress from the maker's own palette, counted
-round King of the Murkmire's ruins (reference.md): reach and sword ferns, undergrowth, swamp cypress, death bell,
-hanging moss, marshmerrow, date palms, mossy rocks, moss clusters. Use a piece's mossy variant where one exists
-(`...Moss`).
-- Ferns in clumps of three at every wall foot and on every ledge; nothing taller than a fern within 2 m of a
-  doorway or a flight's foot, and no rock on a step.
-- A tree or palm stands on earth, never on paving: on a terrace or plaza only in a lined well.
-- Bigger growth near the stone, or nothing reads from afar: a shrub at a corner, undergrowth, a cypress or palm
-  behind; never one in front of the face the structure is seen by.
-- Moss clusters on the paving's back corners and on cornices; hanging moss on a face.
-- No vine sheets from other kits and no giant vine clusters: from a distance they read as pale reeds or glowing pods.
-- A house gets no clutter: the effort is its stone and the growth on and round it.
+Every structure stands dressed in every round, so it looks grown into the marsh. Dress in this order, because a ray
+or a plant laid first stops the next:
+
+1. Growth on the stone, by `look <place> flush <base> <wall id> <heading> --height h`: `--height` counts from the
+   wall's own floor (a retaining wall's floor is a course under its top: about 210 to 230 for a moss cluster under the
+   cornice). Creepers (`DA13VineWall01` at 0.55, `WTIvyWall01`), moss clusters and hanging moss on some faces, never
+   all; on a house the roof stops a ray at the wall's top, so hang growth on its walls below 160.
+2. Ruins only: fallen mossy rubble of the same stone (`XanmeerRubblePile08Moss`, `XanmeerRubbleBlocks05Moss` and
+   `06Moss`) at the wall feet and corners, sunk 12 units, never on a flight or a path; never a world boulder.
+3. Clumps at the wall feet: three to six ferns and broad-leaved plants (sword and forest ferns, Cipactli jungle
+   shrubs, swamp plants) in a clump at each corner, heavier at the back corners, lighter or none on the front; on a
+   terrace's or plaza's decks a few in the corners against the next face. Vary kinds and scales (1.1 to 1.7) so no
+   two clumps match and no wall foot is an even carpet.
+4. Bigger growth behind and beside: a date palm, a tree fern or a swamp cypress framing it (palms 0.5 to 0.6,
+   cypress 0.4), never in front of the face it is seen by; a tree stands on earth, never on paving.
+5. Bare trodden earth where people walk, painted (`look <place> paint ArgoniaNewWorld.esm:010039 --stroke ...`, size
+   150 to 200) from each flight's or step's foot out along the way in, so grass stops at the path.
+
+Mix the mossy and clean variants of a piece where both exist. A house gets no clutter. No piece flagged Nordic in
+the bases (`TreeReachFern`, the farmhouse ivy, Windhelm's loose blocks).
 
 ## 6. Look
 
-Take a still after each course from one fixed three-quarter camera (`look <place> at <x,y,z> --stand <x,y,z>`,
-the stand clear of any canopy and above any foliage). Then the review set: far and high (`at <group> --from se
---high --noon`, `--no-canopy` if a tree fills the lens), at eye height by `--stand x,y,z` on the path a person walks
-up, 1.6 m above its ground (the automatic `--eye` camera lands in tall grass), and near on one joint.
+Take a still after each course from one fixed three-quarter camera (`look <place> at <x,y,z> --stand <x,y,z> --plain
+--noon`). Then the review set, clean (`--plain`, no box, ruler or label drawn over it): far (15 to 25 m out and
+10 m up, the whole structure and its framing), near (8 to 12 m, the stone and its joins), and eye height on the
+path a person walks up, its stand 112 units above the ground at that spot (the ground probed there, not the
+structure's base). Move any camera whose line passes through a canopy, trunk or boulder. Crop the studio's commit
+stamp (the bottom 48 pixels) before a still goes to anyone.
 
 Read each still cold (`place-look`, The cold look): a seam, two faces fighting, an open back, a black hole at a
-join, a piece floating or buried, scale against the figure, growth hiding the face, dirt between a flight and the
-face it climbs (move the flight onto the face until `look <place> section A B` across the join shows them
-touching). A fault the recipe made is cured by rewriting the step that made it.
+join, a piece floating or buried, scale against a person, growth hiding the face, dirt between a flight and the face
+it climbs (move the flight onto the face until `look <place> section A B` across the join shows them touching).
+Anything floating in the sky is picked (`look <place> pick <still> px py`) before it is judged: if it is ours, fix
+it; if it is a world plant of the ground (some world trees draw only their leaf clusters in the studio), turn the
+camera so it is out of frame and say so with the pick. A fault the recipe made is cured by rewriting the step that
+made it.
+
+The film of a build is its per-course stills in order, crossfaded, each with a short plain caption of what that
+course did and what is still wrong, ending on the eye still.
 
 ## Where to build: the scratch session
 
