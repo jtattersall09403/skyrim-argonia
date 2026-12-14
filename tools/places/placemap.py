@@ -463,11 +463,13 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
     stops = {(r["place_id"], r["travel_mode_id"]): r for r in jsonl(DB / "travel_stop.jsonl")}
     routes = jsonl(DB / "travel_route.jsonl")
     services = []
+    from tools.places.draft.people import give_words   # a service refers to its give by seq; its words are the record's
+    words = give_words(pid) if any(p.get("services") for p in people) else {}
     for p, po in zip(people, pout):
         for s in p.get("services") or []:
             kind = s.get("kind") or ""
             row = {"kind": kind, "word": SERVICE_WORD.get(kind, kind.replace("-", " ").capitalize()),
-                   "detail": s.get("detail"), "who": p.get("name"), "person": p["id"], "role": p.get("role"),
+                   "detail": words.get(s.get("seq")), "who": p.get("name"), "person": p["id"], "role": p.get("role"),
                    "pos": po["work"], "space": po["work_space"], "structure": po["work_structure"],
                    "door": outside_door(po["work_space"]) if po["work_space"] not in (None, "exterior") else None,
                    "hours": po["hours"]}

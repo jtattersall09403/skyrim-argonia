@@ -117,14 +117,19 @@ def anchors(place_dir: Path) -> list[dict]:
             src = re.sub(r"([a-z])([A-Z])", r"\1 \2", str(s.get("copy_of") or "").split("/")[-1])
             out.append({"space": "exterior", "pos": d["pos"], "text": f"door {s['name']} house {src}", "door_of": sid,
                         "what": f"the door of {s['name']}"})
-    for p in qs_rows(place_dir / "people.jsonl"):
+    folk = qs_rows(place_dir / "people.jsonl")
+    words = {}
+    if any(p.get("services") for p in folk):   # a service refers to its give by seq; its words are the record's
+        from tools.places.draft.people import give_words
+        words = give_words(place_dir.name)
+    for p in folk:
         for slot in ("work", "bed"):
             at = p.get(slot) or {}
             r = ext_refs.get(at.get("ref"))
             pos = at.get("pos") or (r or {}).get("pos")
             if pos and len(pos) == 3:
                 out.append({"space": at.get("space", "exterior"), "pos": pos,
-                            "text": f"{p.get('name')} {p.get('role')} " + " ".join(s.get("detail", "") for s in p.get("services") or []),
+                            "text": f"{p.get('name')} {p.get('role')} " + " ".join(words.get(s.get("seq")) or "" for s in p.get("services") or []),
                             "what": f"{p.get('name')}'s {slot} spot", "person": p.get("name")})
                 break
     return out

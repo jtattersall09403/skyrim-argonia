@@ -92,8 +92,8 @@ shows each step's counts).
   the linter's hits; readers take slices of about 50,000 characters, all launched in one message, and write one row
   per fault (key, sentence, rule, reason).
 - **The rewrite.** The faults grouped by section go to a `dialogue-rewriter` by the rewrite step, the whole section
-  rewritten. A person's service `detail` copies the place record's promise word for word, so a rewrite of either
-  changes both. Records are written back through their source (`newworld/sources/research/`, then
+  rewritten. A person's service and a promise row refer to a give by its seq, so a give is
+  rewritten in the record alone. Records are written back through their source (`newworld/sources/research/`, then
   `~/.argonia/venv/bin/python -m tools.newworld.refresh`), never in a generated table; after the refresh compare
   `place_danger`, `place_law` and `place_wealth` with main, and a value that moved is wording put back until it reads
   the same.

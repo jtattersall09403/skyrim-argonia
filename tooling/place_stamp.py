@@ -162,9 +162,58 @@ def write_if_only_main_reds(places: list[str], root: Path = ROOT, main_out: Path
     return 0
 
 
+def service_as_built(s: dict) -> dict:
+    """A person's service as the build reads it (tools/places/people.py): never its words; a trainer's level and skill
+    (taken from its words where the row has none, as the build takes them: trainer_of)."""
+    s = dict(s)
+    words = s.pop("detail", None)
+    if s.get("kind") == "trainer" and words and not s.get("skill"):
+        sys.path.insert(0, str(ROOT))
+        from tools.places.people import trainer_of
+        level, skill = trainer_of(words)
+        s.setdefault("level", level)
+        if skill:
+            s["skill"] = skill
+    return s
+
+
+def as_built(rel: str, text: str) -> list[str]:
+    """A risky file's rows as the build reads them, in canonical order: for people.jsonl each service without its words
+    (a change of words alone is judged by the draft check and the services match in the lane check, never by a build)."""
+    rows = []
+    for ln in text.splitlines():
+        if not ln.strip():
+            continue
+        if rel.endswith("people.jsonl"):
+            try:
+                r = json.loads(ln)
+                r["services"] = [service_as_built(x) for x in r.get("services") or []]
+                ln = json.dumps(r)
+            except (ValueError, AttributeError, TypeError):
+                pass
+        rows.append(canonical_row(ln))
+    return sorted(rows)
+
+
+def _show(root: Path, rev: str, path: str) -> str | None:
+    r = subprocess.run(["git", "-C", str(root), "show", f"{rev}:{path}"], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
 def risky(base: str, root: Path = ROOT) -> list[str]:
+    """The places whose risky files changed against `base` in what the build reads (as_built, by content): a reworded
+    service, or rows only reordered, owe no built check; a moved ref, a land row or a person's day still do."""
     out = subprocess.run(["git", "-C", str(root), "diff", "--name-only", f"{base}...HEAD"], capture_output=True, text=True).stdout
-    return sorted({m.group(1) for m in map(RISKY.match, out.split()) if m})
+    mb = subprocess.run(["git", "-C", str(root), "merge-base", base, "HEAD"], capture_output=True, text=True).stdout.strip() or base
+    places = set()
+    for f in out.split():
+        m = RISKY.match(f)
+        if not m or m.group(1) in places:
+            continue
+        was, now = _show(root, mb, f), _show(root, "HEAD", f)
+        if was is None or now is None or as_built(f, was) != as_built(f, now):
+            places.add(m.group(1))
+    return sorted(places)
 
 
 def check(base: str, root: Path = ROOT) -> list[str]:

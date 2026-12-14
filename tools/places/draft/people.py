@@ -117,26 +117,45 @@ def routes_of(place_id: str, path: Path = ROUTES) -> dict[str, list[str]]:
     return out
 
 
+FROM_RECORD = ("seq", "kind", "detail", "level", "skill", "destinations")   # a service's fields the record decides
+
+
 def service_row(g: dict, routes: dict[str, list[str]] | None = None) -> dict:
-    """A person's service as the place record promises it: the give's seq, kind and detail, and for a travel stop
-    the network's destinations from the place by that mode."""
-    row = {"seq": g["seq"], "kind": g["give_kind_id"], "detail": g.get("detail")}
+    """A person's service as the place record promises it, by reference: the give's seq and kind, for a trainer the
+    level and skill the build reads from the give's words (tools.places.people.trainer_of), for a travel stop the
+    network's destinations from the place by that mode. The give's words are never copied: a reader that shows them
+    takes them from the record by seq (give_words), so a reworded give changes no place file."""
+    row = {"seq": g["seq"], "kind": g["give_kind_id"]}
+    if g["give_kind_id"] == "trainer":
+        from tools.places.people import trainer_of
+        level, skill = trainer_of(g.get("detail") or "")
+        row.update({"level": g.get("level") or level, **({"skill": g.get("skill") or skill} if g.get("skill") or skill else {})})
     mode = TRAVEL_MODE.get(g["give_kind_id"])
     if mode and routes is not None:
         row["destinations"] = list(routes.get(mode, []))
     return row
 
 
+def give_words(place_id: str) -> dict:
+    """{seq: the give's words} of the place's record (a variant's record: tools.places.variant), for a reader that shows
+    a person's service in words (the studio's map, the quest spots, the spacing rule)."""
+    from tools.places import variant
+    from tools.places.draft.run import place_record
+    return {g["seq"]: g.get("detail") or "" for g in place_record(variant.record_id(place_id))[1] if "seq" in g}
+
+
 def refresh_services(folk: list[dict], gives: list[dict], routes: dict[str, list[str]]) -> list[str]:
     """Each person's services re-read from the place record's promises at their seq (kind, detail, destinations); a
-    service whose seq the record no longer holds is dropped. Returns the ids of the people whose services changed."""
+    service whose seq the record no longer holds is dropped; a copy of the give's words a row carries is dropped too
+    (service_row: by reference). Returns the ids of the people whose services changed."""
     by_seq = {g["seq"]: g for g in gives}
     out = []
     for p in folk:
         was = p.get("services")
         if not was:
             continue
-        now = [service_row(by_seq[s["seq"]], routes) for s in was if s.get("seq") in by_seq]
+        now = [{**{k: v for k, v in s.items() if k not in FROM_RECORD}, **service_row(by_seq[s["seq"]], routes)}
+               for s in was if s.get("seq") in by_seq]   # the drafter's own fields (sells, room_bed) kept
         if now != was:
             p["services"] = now
             out.append(p["id"])
@@ -155,9 +174,11 @@ def service_problems(folk: list[dict], gives: list[dict], routes: dict[str, list
                 bad.append(f"{p['id']}: service at seq {s.get('seq')} but the record promises nothing there")
                 continue
             want = service_row(g, routes)
-            for k in ("kind", "detail", "destinations"):
-                if k in want and s.get(k) != want[k]:
-                    bad.append(f"{p['id']}: service {g['seq']} {k} {s.get(k)!r} but the record promises {want[k]!r}")
+            for k in sorted(((set(want) | set(s)) & set(FROM_RECORD)) - {"seq"} - (set() if routes is not None else {"destinations"})):
+                if s.get(k) != want.get(k):
+                    bad.append(f"{p['id']} ({p.get('name')}): service {g['seq']} {k} {s.get(k)!r} but the record "
+                               f"gives {want.get(k)!r}" + (" (the give's words are read from the record by seq, never "
+                                                          "copied)" if k == "detail" else ""))
             role = PERSON_GIVES.get(g["give_kind_id"])
             if g["give_kind_id"] in TRAVEL_MODE and p.get("role") != role:
                 bad.append(f"{p['id']}: operates the {g['give_kind_id']} as {p.get('role')!r}, not its operator {role!r}")

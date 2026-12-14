@@ -46,7 +46,8 @@ def trainer_faults(folk: list[dict]) -> list[str]:
     """Each trainer give read as the build reads it (tools.places.people.trainer_of): a skill it cannot read stops the
     place's plan in the deploy, so the draft check names it first."""
     from tools.places.people import TRAINER_SKILL, trainer_of
-    return [f"{p['id']} trains {g.get('detail')!r}: the build reads no skill in it (known: {sorted(TRAINER_SKILL)})"
+    return [f"{p['id']} ({p.get('name')}) trains at give {g.get('seq')}: the build reads no skill in it (known: "
+            f"{sorted(TRAINER_SKILL)}): give the record's words a skill, then python -m tools.places.services_match --fix"
             for p in folk for g in p.get("services") or []
             if (g.get("give_kind_id") or g.get("kind")) == "trainer"
             and (g.get("skill") or trainer_of(g.get("detail") or "")[1]) not in TRAINER_SKILL]

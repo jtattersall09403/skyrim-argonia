@@ -252,8 +252,9 @@ people.jsonl           one person per line: {id, name, base_from, role, home, be
                        A stop (`at`, `bed`, `work`, a patrol point) is {space, ref | pos, radius}: `ref` our id or a
                        source key of that space; `pos` [x,y] (outside only: seated on the built land) or [x,y,z]; neither: the
                        space's arrival point (where its load door lands one), else its first furniture. `bed` a stop or null; `kind` sleep|work|wander|sandbox|eat|patrol (a
-                       patrol stop's route is `patrol`). services: [{seq, kind | give_kind_id, detail, destinations?,
-                       skill?, level?, room_bed?}]: kind and detail the record's give at seq, destinations (a travel
+                       patrol stop's route is `patrol`). services: [{seq, kind | give_kind_id, destinations?,
+                       skill?, level?, room_bed?}]: kind the record's give at seq (its words read from the record by
+                       seq, never copied), a trainer's level and skill from its words, destinations (a travel
                        stop) the network's places by that mode, nearest first; `draft people` re-reads them and the
                        `services` check compares them; a travel stop's operator is the mode's role (boatman for a
                        boat stop, carter for a coach stop, a resident for a rootworm stop); faction_ranks: [{faction: a form key or <place_id>.<name>, rank}]. Any other

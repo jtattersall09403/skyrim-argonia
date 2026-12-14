@@ -22,7 +22,8 @@ and a row may show a promise by a give (`show: give`).
 
 A quest's text (a stage's journal or objective, a topic, a placement, a cast line, a thing, an ending) is gathered
 as one entry per reference, keyed by the reference alone (`MN04 stage 40 journal`), its words the quest's current
-ones: a quest lane may reword its text and no place's row goes stale; a quest that stops speaking of the place drops
+ones: a quest lane may reword its text and no place's row goes stale; a place's give is gathered the same way, keyed
+by its seq alone (`place give 25`), so a reworded give leaves no row stale; a quest that stops speaking of the place drops
 the reference, and the row that said it fails. `--fill` also moves a row's old per-sentence quest keys to these.
 
 The check fails a gathered sentence no row says (an accepted row with its reason is a row), a row that says a
@@ -138,7 +139,8 @@ def gather(place_id: str, db: Path = DB, quests: Path = QUESTS) -> list[dict]:
             _cand(out, seen, f"place note {n['aspect_id']}", n.get("text"))
     for g in jsonl(db / "place_give.jsonl"):
         if g.get("place_id") == rec:
-            _cand(out, seen, f"place give {g.get('seq')}", f"{g.get('give_kind_id')}: {g.get('detail') or ''}", always=True)
+            _cand(out, seen, f"place give {g.get('seq')}", f"{g.get('give_kind_id')}: {g.get('detail') or ''}", always=True,
+                  by_ref=True)   # a give is said by its seq: a reworded give leaves no row stale
     for n in jsonl(db / "place_need.jsonl"):
         if n.get("place_id") == rec:
             _cand(out, seen, f"place need {n.get('seq')}", n.get("thing"), always=True,

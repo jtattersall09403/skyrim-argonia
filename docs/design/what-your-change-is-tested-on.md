@@ -56,9 +56,12 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   check in `make land` runs it.
 - Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
 - A trader, smith or innkeeper has their service, stock and hours (**services**, **stock**). A person's service
-  copies the record's give word for word, so a change to a record's give (its wording too) is finished only when
-  `python -m tools.places draft people <place>` has read it again; `make land` runs
-  `python -m tools.places.services_match` (seconds) on every change to a record, a people file or the gives table.
+  and a promise row refer to the record's give by its seq, never copying its words, so a reworded give changes no
+  place file and owes no place check; `make land` runs `python -m tools.places.services_match` (seconds) on every
+  change to a record, a people file or the gives table, and a row it finds behind is re-derived in every place by
+  `python -m tools.places.services_match --fix`. A change to a place's people file owes its built check
+  (`check_my_place.sh`) only when it changes what the build reads (tooling/place_stamp.py `as_built`): a service's
+  words never do; a person's day, a trainer's skill or a stop's destinations do.
 - A place's people are cast by race to its record's `demographics`: a place whose people are cast has the entry in its
   record, and each race is cast within a whole person of its count, or the entry says why not (`strays`). The place's
   draft check, in `make land`, runs it; `python -m tools.places demographics <place>` shows it.

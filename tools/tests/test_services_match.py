@@ -1,25 +1,33 @@
-"""The services match: a person's service detail must read word for word as the record's give at its seq."""
+"""The services match: a person's service refers to the record's give by seq, never copying its words; --fix re-derives."""
 import json
 
 from tools.places import services_match as S
 
 
-def _place(tmp_path, detail):
+def _place(tmp_path, detail=None):
     (tmp_path / "newworld/places/p").mkdir(parents=True)
     (tmp_path / "newworld/story/data/db").mkdir(parents=True)
     (tmp_path / "newworld/story/data/db/place_give.jsonl").write_text(json.dumps(
         {"place_id": "p", "seq": 3, "give_kind_id": "communion", "detail": "the Hist's communion of Cleanse"}) + "\n")
     (tmp_path / "newworld/places/p/people.jsonl").write_text(json.dumps(
-        {"id": "p.a", "role": "tree-minder", "services": [{"seq": 3, "kind": "communion", "detail": detail}]}) + "\n")
+        {"id": "p.a", "role": "tree-minder", "services": [{"seq": 3, "kind": "communion", **({"detail": detail} if detail else {})}]}) + "\n")
 
 
-def test_a_reworded_give_left_behind_is_a_problem(tmp_path):
+def test_a_copy_of_the_gives_words_is_a_problem_and_fix_reduces_it_to_the_reference(tmp_path, monkeypatch):
     _place(tmp_path, "the Hist's communion: Cleanse")
-    assert len(S.problems(root=tmp_path)) == 1
+    bad = S.problems(root=tmp_path)
+    assert len(bad) == 1 and "p.a" in bad[0] and "seq, never copied" in bad[0], bad
+    monkeypatch.setattr("tools.places.draft.people.routes_of", lambda pid: {})
+    assert S.fix(root=tmp_path) == ["newworld/places/p/people.jsonl"]
+    row = json.loads((tmp_path / "newworld/places/p/people.jsonl").read_text())
+    assert row["services"] == [{"seq": 3, "kind": "communion"}] and S.problems(root=tmp_path) == []
 
 
-def test_the_same_words_pass(tmp_path):
-    _place(tmp_path, "the Hist's communion of Cleanse")
+def test_a_reworded_give_leaves_the_reference_standing(tmp_path):
+    _place(tmp_path)
+    assert S.problems(root=tmp_path) == []
+    (tmp_path / "newworld/story/data/db/place_give.jsonl").write_text(json.dumps(
+        {"place_id": "p", "seq": 3, "give_kind_id": "communion", "detail": "the Hist's communion, newly worded"}) + "\n")
     assert S.problems(root=tmp_path) == []
 
 
@@ -28,7 +36,7 @@ def _trader(tmp_path, said):
     (tmp_path / "newworld/story/data/db").mkdir(parents=True, exist_ok=True)
     (tmp_path / "newworld/story/data/db/place_give.jsonl").write_text(json.dumps(
         {"place_id": "q", "seq": 0, "give_kind_id": "trader-blacksmith", "detail": "smith"}) + "\n", encoding="utf-8")
-    smith = {"id": "q.SMITH", "name": "Meshu-Ka", "services": [{"seq": 0, "kind": "trader-blacksmith", "detail": "smith"}],
+    smith = {"id": "q.SMITH", "name": "Meshu-Ka", "services": [{"seq": 0, "kind": "trader-blacksmith"}],
              "routine": [{"start": 8, "hours": 12, "kind": "work", "at": {"space": "Smithy"}},
                          {"start": 20, "hours": 1, "kind": "work", "at": {"space": "exterior"}}]}
     (tmp_path / "newworld/places/q/people.jsonl").write_text(json.dumps(smith) + "\n", encoding="utf-8")

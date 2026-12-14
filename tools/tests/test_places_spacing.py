@@ -71,10 +71,12 @@ def test_indoor_shares_name_the_empty_rooms_and_the_shortfall():
     assert "below 70%" in says and "Smithy" in says
 
 
-def test_a_stall_and_the_hist_may_stand_outdoors_and_a_guard_at_his_post_fills_a_room():
-    files = {"spaces": {"exterior": {}, "Barracks": {}},
+def test_a_stall_and_the_hist_may_stand_outdoors_and_a_guard_at_his_post_fills_a_room(monkeypatch):
+    # a service refers to its give by seq: the stall is in the record's words (draft/people.give_words)
+    monkeypatch.setattr("tools.places.draft.people.give_words", lambda pid: {5: "a fish-smoker's stall by the racks"})
+    files = {"place": {"place_id": "p"}, "spaces": {"exterior": {}, "Barracks": {}},
              "people": [{"id": "p1", "work": {"space": "exterior"},
-                         "services": [{"kind": "trader-innkeeper", "detail": "a fish-smoker's stall by the racks"},
+                         "services": [{"seq": 5, "kind": "trader-innkeeper"},
                                       {"kind": "communion"}, {"kind": "shrine-blessing"}],
                          "routine": [{"start": 8, "hours": 12, "kind": "work", "at": {"space": "exterior"}}]},
                         {"id": "g", "role": "guard", "routine": [

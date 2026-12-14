@@ -1,10 +1,13 @@
 """Each drafted place's people give the services the place record promises, word for word, read from the files.
 
     python -m tools.places.services_match [place_id ...]     # every place with a people file when none is given
+    python -m tools.places.services_match --fix [place_id ...]   # every copy re-derived from the record, then judged
 
-A person's service (newworld/places/<place>/people.jsonl, `services`) copies the record's give at its seq: its kind and
-its detail (tools/places/draft/people.py, service_problems). A change to a record's give, its wording among them,
-leaves the copy behind until `python -m tools.places draft people <place>` reads it again. This reads the database's
+A person's service (newworld/places/<place>/people.jsonl, `services`) refers to the record's give by its seq: its kind,
+a trainer's level and skill, a stop's destinations, never the give's words (tools/places/draft/people.py, service_row),
+and a place's promise list says a give by its seq too (tools/places/promises.py). So a reworded give changes no place
+file; a give whose kind, skill or seq moved leaves the rows behind until `--fix` re-derives every one of them (the
+people's services and the promise rows' shown words) in seconds, one command for every place. This reads the database's
 gives (newworld/story/data/db/place_give.jsonl) and the people files in seconds; the lane check runs it whenever
 either changes, so the game files check never meets the fault first.
 
@@ -72,12 +75,45 @@ def problems(places: list[str] | None = None, root: Path = ROOT) -> list[str]:
     return out
 
 
+def fix(places: list[str] | None = None, root: Path = ROOT) -> list[str]:
+    """Every person's services re-derived from the record (draft/people.refresh_services) and every promise row's
+    shown words filled from its keys (promises --fill), in each place with a people file; returns the files written."""
+    from tools.places import promises
+    from tools.places.draft.people import refresh_services, routes_of
+    gives: dict[str, list[dict]] = {}
+    for g in _jsonl(root / GIVES):
+        gives.setdefault(g["place_id"], []).append(g)
+    wrote = []
+    for f in sorted((root / PLACES).glob("*/people.jsonl")):
+        pid = f.parent.name
+        if "@" in pid or (places and pid not in places):
+            continue
+        people = _jsonl(f)
+        if refresh_services(people, gives.get(pid, []), routes_of(pid)):
+            f.write_text("".join(json.dumps(p, ensure_ascii=False, separators=(",", ":")) + "\n" for p in people),
+                         encoding="utf-8")
+            wrote.append(str(f.relative_to(root)))
+        pf = f.parent / "promises.jsonl"
+        if pf.exists():
+            was = pf.read_bytes()
+            promises.main([pid, "--fill", "--places", str(root / PLACES)])
+            if pf.read_bytes() != was:
+                wrote.append(str(pf.relative_to(root)))
+    return wrote
+
+
 def main(argv=None) -> int:
-    bad = problems(list(sys.argv[1:] if argv is None else argv) or None)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["--fix"]:
+        for w in fix(argv[1:] or None):
+            print(f"services match: re-derived {w}")
+        argv = argv[1:]
+    bad = problems(argv or None)
     for b in bad:
         print(b)
     print(f"services match: {len(bad)} problem(s)"
-          + ("; cure: python -m tools.places draft people <place>, or put the record's give back" if bad else ""))
+          + ("; cure: python -m tools.places.services_match --fix (re-derives every copy from the record), or put "
+               "the record's give back" if bad else ""))
     return 1 if bad else 0
 
 

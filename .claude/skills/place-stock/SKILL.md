@@ -306,7 +306,7 @@ its seq; the place files give it (the skill `place-npcs`). When the place's peop
 place files do not yet give them the service (a rootworm handler at the root landing for a `rootworm-stop`), run `python3 -m tools.places draft people <place>`, which gives a resident's promise to its keeper (the skill `place-people`, section 2). A promised station the files lack is `draft stations <place>`. Only when neither stage can give it, write the
 delivery `open`, `by: person`, naming them, with a `why` that says which service at which seq and where they work.
 
-A person's service `detail` copies the place record's promise word for word. Rewording either one means changing both in the same change.
+A person's service refers to the place record's promise by its seq and never carries its words; a promise row says a give by its seq too. Reword a give in the record alone: no place file changes, and no place check is owed. A give whose kind or trainer's skill changes, or a hand-copied `detail`, is re-derived in every place by `python -m tools.places.services_match --fix`, which `make land` names when it is owed.
 
 ## 7. What stocking never breaks
 

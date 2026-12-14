@@ -306,8 +306,18 @@ def depth_findings(items: list[dict], ground, support=None) -> list[dict]:
     return out
 
 
+def _give_words(files: dict) -> dict:
+    """{seq: words} of the place's gives (a service row refers to its give by seq: draft/people.service_row)."""
+    pid = (files.get("place") or {}).get("place_id")
+    if not pid:
+        return {}
+    from tools.places.draft.people import give_words
+    return give_words(pid)
+
+
 def indoor_findings(files: dict, kind: str) -> list[dict]:
     people = files.get("people") or []
+    words = _give_words(files) if any(p.get("services") for p in people) else {}
     rooms = [s for s in files.get("spaces") or {} if s != "exterior"]
     svc_in = svc_out = 0
     day = {"in": 0, "out": 0}
@@ -324,7 +334,7 @@ def indoor_findings(files: dict, kind: str) -> list[dict]:
             if work_space != "exterior":
                 svc_in += 1
                 busy.add(work_space)
-            elif s.get("kind") not in OUTDOOR_TRADES and not any(w in (s.get("detail") or "").lower()
+            elif s.get("kind") not in OUTDOOR_TRADES and not any(w in (words.get(s.get("seq")) or "").lower()
                                                                  for w in OUTDOOR_DETAIL):
                 svc_out += 1
         if (who.get("role") or "") in ("guard", "hostile"):

@@ -103,3 +103,35 @@ def test_a_refusal_says_which_file_and_row_changed_since_the_check_that_passed(t
     f.write_text("".join(json.dumps(r) + "\n" for r in rows))
     said = S.changed_since("outpost-m6-m66", root)
     assert "people.jsonl: changed " + rows[0]["id"] in said
+
+
+def test_a_change_of_a_services_words_owes_no_built_check_and_a_moved_ref_or_a_trainers_skill_still_does(tmp_path):
+    """The guard of the place-check-by-inputs cure: the lane check demands the place's built check (a build, the
+    geometry, doors, navmesh and footing checks) only for a change of what the build reads; a give's words in
+    people.jsonl reach no build (tooling/place_stamp.as_built), and are judged by the draft check and services match."""
+    import json
+    r = tmp_path / "r"
+    p = r / "newworld/places/helstrom"
+    (p / "spaces/exterior").mkdir(parents=True)
+    (p / "spaces/exterior/refs.jsonl").write_text('{"id":"a","pos":[0,0,0]}\n')
+    row = lambda svc, start=8: json.dumps({"id": "h.1", "routine": [{"start": start}], "services": [svc]}) + "\n"  # noqa: E731
+    (p / "people.jsonl").write_text(row({"seq": 25, "kind": "trader-apothecary", "detail": "balms and combs"}))
+    sh = lambda c: subprocess.run(["bash", "-c", c], cwd=r, check=True, capture_output=True)   # noqa: E731
+    sh(f"git init -q -b main && git add -A && {G} commit -qm base && git checkout -qb lane")
+    (p / "people.jsonl").write_text(row({"seq": 25, "kind": "trader-apothecary", "detail": "balms, combs and oils"}))
+    sh(f"git add -A && {G} commit -qm reword")
+    assert S.risky("main", r) == []                                         # words alone: no build, no geometry
+    (p / "people.jsonl").write_text(row({"seq": 25, "kind": "trader-apothecary"}))
+    sh(f"git add -A && {G} commit -qm reference")
+    assert S.risky("main", r) == []                                         # the copy dropped for the reference
+    (p / "people.jsonl").write_text(row({"seq": 25, "kind": "trader-apothecary"}, start=9))
+    sh(f"git add -A && {G} commit -qm day")
+    assert S.risky("main", r) == ["helstrom"]                               # a person's day: built
+    sh(f"git reset -q --hard HEAD~1 && {G} commit -q --allow-empty -m x")
+    (p / "people.jsonl").write_text(row({"seq": 25, "kind": "trainer", "detail": "Journeyman Archery"}))
+    sh(f"git add -A && {G} commit -qm trainer")
+    assert S.risky("main", r) == ["helstrom"]                               # a trainer's skill is built from its words
+    sh("git reset -q --hard HEAD~2")
+    (p / "spaces/exterior/refs.jsonl").write_text('{"id":"a","pos":[0,0,64]}\n')
+    sh(f"git add -A && {G} commit -qm mesh")
+    assert S.risky("main", r) == ["helstrom"]                               # a moved piece: the whole built check
