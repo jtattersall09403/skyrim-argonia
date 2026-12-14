@@ -89,3 +89,22 @@ def test_pin_adds_a_new_places_rows_and_replaces_a_known_ones():
            "c": [{"place_id": "c", "rank": 0, "source_place_id": "s4"}]}
     out = sm.merge_pinned(rows, new)
     assert [(r["place_id"], r["source_place_id"]) for r in out] == [("a", "s9"), ("b", "s3"), ("c", "s4")]
+
+
+# Owner, #125, 2026-12-14: "We can't have any major city repeat a source".
+# Archon is owed a new source after Thorn took Baan Malur; it leaves this list when it has one.
+OWED_NEW_SOURCE = {"archon"}
+
+
+def test_major_cities_never_share_a_source():
+    import glob
+    import json
+    from collections import defaultdict
+    major = set()
+    for f in glob.glob("newworld/sources/research/places/*.json"):
+        major |= {r["id"] for r in json.load(open(f))["records"] if r.get("importance") == 5}
+    by = defaultdict(list)
+    for pid, (sid, _why) in sm.JUDGED.items():
+        if pid in major and pid not in OWED_NEW_SOURCE:
+            by[sid].append(pid)
+    assert {s: p for s, p in by.items() if len(p) > 1} == {}

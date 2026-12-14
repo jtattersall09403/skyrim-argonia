@@ -237,7 +237,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - A source place may serve several places, each adapted differently so no two feel alike, judged case by case: two
   stilt villages on one stilt-village source can be fine, many places on one source is not, and two mines on one
   source is not when another good mine source fits with light re-authoring; nothing may add a rule or tie-break
-  against sharing a source (2026-11-19, 2026-11-21, #80).
+  against sharing a source (2026-11-19, 2026-11-21, #80). Except that no two major cities share a source (2026-12-14, #125).
 - A draft never holds an obviously wrong thing: a piece floating in mid-air, a bridge without two supports, a
   stand-in box where a building's model did not resolve (Helstrom's Xanmeer pyramid); the drafting tools detect
   and refuse them (2026-11-19, #80).
@@ -2025,3 +2025,25 @@ An agent's walk session in the game, and the wake that orders one, happen only w
 "Giovesse source needs to be updated to include a ruined imperial castle as well as the hamlet. Can give it two sources, both to be used, one for the hamlet one for the imperial castle (if we can't source a good ruined one then use a non-ruined castle/tower and have the agent dress it as abandoned)"
 
 Giovesse has two sources, both used: one for the hamlet and one for the ruined Imperial castle above it. If no good ruined castle source is found, a non-ruined castle or tower is used and the place's agent dresses it as abandoned. The castle's source is not yet chosen (candidates on #125); it is set only when the owner chooses. Its place note (west.json, place_note.jsonl, the Kotherra Mangroves page) says so; it replaces the earlier plan of a castle interior made from Cracked Tusk pieces.
+
+## 2026-12-14: major cities each have their own source; size figures are rough; Tropical Skyrim for vanilla pieces; Thorn and South Watch sources (#125)
+
+"We can't have any major city repeat a source"
+
+No two major cities share a source place: each major city (importance 5 in its record) has a source of its own. This tightens the earlier rule that a source may serve several places: for major cities it may not. Machine rule: test_major_cities_never_share_a_source (tools/tests/test_places_sources_match.py) over the JUDGED pins; Archon is owed a new source after Thorn took Baan Malur and is the one listed exception until it has one.
+
+"300m across was only ever a very rough estimate"
+
+A place record's size figures (such as '300 m across') are rough estimates and never a test a source must pass; a source is chosen for what the place needs, not for matching a figure.
+
+"remember I think we discovered we could easily change the "snowy" look for "mossy"? ... And remember we can and should use tropical Skyrim pieces for things taken from vanilla"
+
+Things taken from vanilla Skyrim use Tropical Skyrim's pieces (its version of a piece where one exists). The snowy-to-mossy look swap is owed to the research lane: where it was found is recorded nowhere in docs, skills, rulings or the git log (grep of snow, snowy, moss, mossy); the nearest records are the moss and snow materials in docs/research/new-art/ruins-and-weathering.md, which settle no swap. How it is done is not yet written down.
+
+"yes to your suggestion"
+
+Thorn's source is Baan Malur's city with Cormaris for its Imperial quarter, both from the Journey to Baan Malur mod. Black Marsh & Valenwood's Thorn is retired as its source: measured, about 55 houses, 3 opening doors, all to one ship, and no dialogue. Archon, which also pinned Baan Malur, is owed a new source (under analysis; its row is unchanged).
+
+"Gideon South Watch - keep the Observatory source"
+
+Gideon South Watch keeps its pinned source (our records call it the Old Laboratory, King of the Murkmire); it is not re-sourced.

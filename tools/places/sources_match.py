@@ -119,7 +119,9 @@ JUDGED = {
                          "an Imperial ship whose hold interior is the freighter's hold with the strongbox (MN7)"),
     "sunken-ruin-23-m112": ("kingofthemurkmire.teethofsithislocation",
                             "Xanmeer towers whose three interiors are the east halls, the great gate and the last chamber"),
-    "thorn": ("blackmarshnorth.cluster.thorn.3.15", "the canon walled city of Thorn on the coast"),
+    "thorn": ("journeytobaanmalur.baanmalurlocation",
+              "Baan Malur's Dunmer and Imperial city for the walled city of Thorn, with Cormaris "
+              "(journeytobaanmalur.cormarislocation) carried for its Imperial quarter (owner, #125, 2026-12-14)"),
     "toklea": ("heretherebemonsterscurseofcipactli.cluster.toil-s-end.-15.0",
                "a Kothringi river town whose one interior, the greathouse, holds the Chime-Keepers' elder (MN8)"),
     "tribal-camp-m2-m68": ("kingofthemurkmire.marker.ree-an-wo",
