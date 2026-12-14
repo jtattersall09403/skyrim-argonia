@@ -1,5 +1,5 @@
 #pragma once
-// The roll's distance as a percentage of the stack's own (owner, 2026-12-13: a slider, 10% to 150%, default 75%).
+// The roll's distance as a percentage of the stack's own (owner, 2026-12-13: a slider, 10% to 150%, default 80%: #126, 2026-12-14).
 // The roll is moved by its clips' root motion (Dynamic Dodge's clips carry AMR "animmotion" keys); while a dodge runs,
 // the x and y of each motion sample the engine takes for the player are scaled, so the roll covers the same time at a
 // fraction of the distance and still collides as any movement does. No engine types here.
@@ -13,8 +13,9 @@ namespace argonia::roll {
 
 constexpr double kMinPercent = 10.0;
 constexpr double kMaxPercent = 150.0;
-// The default (owner, #124, 2026-12-13: "set default roll distance to 75%"), used when no setting file gives one.
-constexpr double kDefaultPercent = 75.0;
+// The default (owner, #126, 2026-12-14: "make it so the default roll distance is 80% of what it currently is"; his rolls
+// before then were unscaled, 100%, so 80), used when no setting file gives one.
+constexpr double kDefaultPercent = 80.0;
 
 // The factor for a menu percentage, held inside the slider's range (a hand-edited ini cannot make it 0 or 1000).
 inline double factor(double percent) { return std::clamp(percent, kMinPercent, kMaxPercent) / 100.0; }

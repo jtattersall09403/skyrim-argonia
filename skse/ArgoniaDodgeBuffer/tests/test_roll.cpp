@@ -28,7 +28,7 @@ int main() {
   // MCM Helper writes through CSimpleIni: "key = value" with six decimals, CRLF line ends on Windows.
   check(near(rl::percent_from_ini("[Main]\r\nbQuestMarkers = 0\r\nfRollDistance = 75.000000\r\n", 100.0), 75.0),
         "MCM Helper's file (CRLF)");
-  check(near(rl::kDefaultPercent, 75.0) && near(rl::factor(rl::kDefaultPercent), 0.75), "default 75%");
+  check(near(rl::kDefaultPercent, 80.0) && near(rl::factor(rl::kDefaultPercent), 0.8), "default 80%");
   struct P { float x, y, z; };
   check(near(rl::ground(P{0, 0, 0}, P{30, 40, 99}), 50.0), "ground ignores height");
   const auto w = rl::scale({100.0f, -40.0f, -9.8f}, rl::factor(75.0));

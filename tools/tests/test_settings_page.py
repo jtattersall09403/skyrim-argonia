@@ -39,7 +39,7 @@ def test_cities_are_the_major_cities():
 
 
 def test_roll_distance_slider():
-    """The roll distance slider (owner, 2026-12-13): 10% to 150% in steps of 5, default 75, read by our SKSE plugin
+    """The roll distance slider (owner, 2026-12-13): 10% to 150% in steps of 5, default 80 (#126, 2026-12-14), read by our SKSE plugin
     under the key core/roll.h names."""
     cfg = json.loads((CFG / "config.json").read_text())
     s = next(o for o in cfg["content"] if o.get("id") == "fRollDistance:Main")
@@ -48,5 +48,5 @@ def test_roll_distance_slider():
     ini = configparser.ConfigParser()
     ini.optionxform = str
     ini.read(CFG / "settings.ini")
-    assert ini["Main"]["fRollDistance"] == "75"
+    assert ini["Main"]["fRollDistance"] == "80"
     assert 'kKey = "fRollDistance"' in (REPO / "skse/ArgoniaDodgeBuffer/core/roll.h").read_text()
