@@ -131,3 +131,13 @@ def test_under_the_cap_the_tests_most_changes_reach_go_first():
     assert len(G.tests_for(paths, cap=10_000)) > G.MAX_TESTS
     assert "tooling/tests/test_papyrus_walk_live.py" in G.tests_for(paths)
     assert "tooling/tests/test_papyrus_walk_live.py" in G.tests_for(["tooling/projection.py"], cap=10_000)
+
+
+def test_a_gate_file_change_runs_the_landing_tests_whatever_the_cap():
+    """red-8a4f73: a land_gate.py change among nineteen paths had test_land.py cut by the count cap and landed red."""
+    paths = ["tooling/land_gate.py", "infra/gpu-box/places_deploy.sh", "infra/gpu-box/deploy_keys.sh",
+             "tools/places/build.py", "tools/places/check.py", "tools/places/refresh.py", "tooling/deploy_check.py",
+             "tools/output_versions.py", "docs/design/gate.md"]
+    got = g.tests_for(paths)
+    assert "tooling/tests/test_land.py" in got and "tooling/tests/test_land_gate_picks.py" in got
+    assert len(got) <= max(g.MAX_TESTS, len([t for t in got if "test_land" in t]) + len(g.SWEEPS))

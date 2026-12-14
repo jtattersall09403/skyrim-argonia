@@ -146,7 +146,16 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     # them, was dropped and went red on main)
     reach = {t: picked.count(t) for t in picked}
     ranked = sorted(dict.fromkeys(picked), key=lambda t: -reach[t])
-    return list(dict.fromkeys(sweeps + ranked))[:MAX_TESTS if cap is None else cap]
+    # a change to the landing's own files (gate_files.txt, land.sh) runs the landing's tests whatever the cap: the
+    # land itself (test_land.py) and the file's own (test_<name>*.py); a red there stops every lane, and the count
+    # cap once cut test_land.py from a land_gate.py change of nineteen paths (red-8a4f73)
+    gates = set(gate_files()) | {"tooling/land.sh"}
+    own = [t for g in sorted(set(paths) & gates) for t in pool
+           if Path(t).name == "test_land.py" or Path(t).stem == f"test_{Path(g).stem}"
+           or Path(t).stem.startswith(f"test_{Path(g).stem}_")]
+    keep = list(dict.fromkeys(sweeps + own))
+    rest = [t for t in dict.fromkeys(ranked) if t not in keep]
+    return keep + rest[:max((MAX_TESTS if cap is None else cap) - len(keep), 0)]
 
 
 # a place's files no draft check reads: its edits, its append-only logs (merged by union, read by projection.py) and its

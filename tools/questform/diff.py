@@ -1,6 +1,11 @@
 """The designed-against-built comparison (docs/design/paper-playtest.md, docs/design/quest-form.md).
 
     python3 -m tools.questform diff <designed dir|file> <built dir|file>
+    python3 -m tools.questform diff --each <designed dir> <built dir> [--quiet-zero] [--results <file>]
+
+--each compares every designed form with the built form of its quest id in the built folder, each pair exactly as a
+call of its own would (its own anchors), in one process: the scenes' and quests' builds once started Python twice per
+form (148 starts, 41 s for the scenes). --results writes one "<quest id> <read back 0|1> <matches 0|1>" line a form.
 
 Names every difference between a designed form (compiled from the quest record) and the form read back from the
 built plugin, field by field, one line each; exits 1 on any. Stages, objectives, refs and who-must-live rows pair by
@@ -277,3 +282,28 @@ def main(designed, built) -> int:
         print("questform diff: no designed forms read, nothing was compared")
         return 2
     return 1 if lines else 0
+
+
+def main_each(designed_dir, built_dir, quiet_zero: bool = False, results: str | None = None) -> int:
+    """Each designed form against its built one, as main() would one pair at a time; 1 when any differs."""
+    rc, rows, world = 0, [], None
+    for f in sorted(Path(designed_dir).glob("*.json")):
+        q = json.loads(f.read_text(encoding="utf-8"))["quest"]["id"]
+        b = Path(built_dir) / f"{q}.json"
+        # each pair its own anchors, as diff() makes them; the world database opened once and shared (read only)
+        res = Resolver(positions={r["placement"]["existing"]: r["at"] for d in _load(f).values() for r in d["refs"]
+                                  if "existing" in r["placement"] and r.get("at")})
+        res._w = world = world or res._db()
+        lines = diff(f, b, res)
+        for ln in lines:
+            print(ln)
+        if not (quiet_zero and not lines):
+            print(f"questform diff: 1 designed form(s), {len(lines)} difference(s)")
+        rc |= bool(lines)
+        rows.append(f"{q} {int(b.exists())} {int(not lines)}")
+    if not rows:
+        print("questform diff: no designed forms read, nothing was compared")
+        rc = 2
+    if results:
+        Path(results).write_text("".join(r + "\n" for r in rows), encoding="utf-8")
+    return rc

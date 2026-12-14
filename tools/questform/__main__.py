@@ -182,6 +182,9 @@ def main(argv: list[str] | None = None) -> int:
     df = sub.add_parser("diff")
     df.add_argument("designed")
     df.add_argument("built")
+    df.add_argument("--each", action="store_true", help="every designed form against its quest id's built form")
+    df.add_argument("--quiet-zero", action="store_true", help="with --each: no line for a form with no difference")
+    df.add_argument("--results", help="with --each: one '<quest id> <read back> <matches>' line a form")
     sk = sub.add_parser("sketch")
     sk.add_argument("file")
     sk.add_argument("--quest")
@@ -206,6 +209,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if any(m not in base for m in found) and not a.write_baseline else 0
     if a.cmd == "diff":
         from tools.questform import diff
+        if a.each:
+            return diff.main_each(a.designed, a.built, a.quiet_zero, a.results)
         return diff.main(a.designed, a.built)
     if a.cmd == "check":
         bad = 0
