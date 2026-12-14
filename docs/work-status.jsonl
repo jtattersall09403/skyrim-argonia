@@ -486,3 +486,4 @@
 {"item": "ask:i125-6", "state": "start", "by": "research a2dcd674dac872f31 (Gideon, Giovesse round 2)", "evidence": "research a2dcd674dac872f31 (Gideon, Giovesse round 2)", "at": "2026-12-14T14:48:39Z"}
 {"item": "ask:i125-8", "state": "start", "by": "research a2dcd674dac872f31 (Gideon, Giovesse round 2)", "evidence": "research a2dcd674dac872f31 (Gideon, Giovesse round 2)", "at": "2026-12-14T14:48:50Z"}
 {"item": "ask:i125-7", "state": "start", "by": "research ac0f35ab2e906d1f3 (Archon) + records affe489e6e5de4916", "evidence": "research ac0f35ab2e906d1f3 (Archon) + records affe489e6e5de4916", "at": "2026-12-14T14:49:00Z"}
+{"item": "ask:i125-3", "state": "start", "by": "deliver-simple affe489e6e5de4916 (rulings)", "evidence": "deliver-simple affe489e6e5de4916 (rulings)", "at": "2026-12-14T14:49:13Z"}
