@@ -459,5 +459,5 @@ def stand_in_note(img, rows: list):
     if len(n) > 3:
         text += f", +{len(n) - 3} more"
     d = ImageDraw.Draw(img)
-    draw.tag(d, (0, img.height), text[:110])
+    draw.tag(d, (img.width, img.height), text[:110])   # bottom right: the commit stamp is bottom left
     return img
