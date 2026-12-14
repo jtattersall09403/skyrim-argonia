@@ -16,13 +16,14 @@ of it (the quests' rooms, things and persons at the place). In the database (`db
 `place_give`, `place_source` (rank 0 the allocated source, 1 to 3 the next most similar), `source_place`. Skyrim's
 town rules: `docs/research/skyrim/town-life.md`.
 
-Judge the site before anything is chosen or drafted: `python -m tools.places site <place_id> [--radius <units>]`
-reads the built world in game units (70 to the metre) and fails a cell in the province's margin band (no walking mesh
-is built there), a dry cell with no world navmesh, another place nearer than both footprints and a gap, an inland
-footprint under the sea, ground steeper than the walks allow, and a hostile creature in the footprint; it says the
-nearest places and road, the water bodies, the relief, the plants on the footprint and the wild round it. A fault is
-mended in the record (`place-research`: the place moves to the nearest site that passes, `--at x,y` to try one), never
-in the draft. Give `--radius` the reach of everything the place lays when it runs past the record's footprint.
+Read our ground at the place's position before anything is chosen or drafted: `python -m tools.places site <place_id>
+[--radius <units>]` reads the built world in game units (70 to the metre) and gives notes: the margin band (no walking
+mesh is built there), dry cells with no world navmesh, the places and road nearby, inland footprints under the sea,
+steep ground, hostile creatures in the footprint, the water bodies, the relief, the plants on the footprint and the
+wild round it. The notes are never a pass mark for a source and never a reason to move a record: a carried place
+brings its own ground as a local patch (`place-site`), and every distance worked from a record's footprint radius is
+rough. The record moves only when the story or the owner moves the place (`place-research`, `--at x,y` to try a
+position). Give `--radius` the reach of everything the place lays when it runs past the record's footprint.
 
 Then write the place's character into its record, as three notes of the research record (`docs/design/town-character.md`):
 `idea`, the one idea in a sentence the player could say after five minutes there; `conflict`, the quarrel inside the

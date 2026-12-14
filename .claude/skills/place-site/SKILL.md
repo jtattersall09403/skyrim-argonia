@@ -25,7 +25,7 @@ After: the settlement's design (`place-design`), then the adaptation (`place-ada
 
 ## 1. The frame the baseline is laid over
 
-The site passes (`python -m tools.places site <place_id>`, `place-plan`), the source bundle exists
+The site's notes are read (`python -m tools.places site <place_id>`, `place-plan`), the source bundle exists
 (`python3 -m tools.places source <place_id>`) and the ground bundle stands on the deployed world
 (`extract --ground <place_id>`, `ground-check <place_id>` passes; the world is settled first, skill `world-build`).
 
@@ -201,7 +201,7 @@ same name), nothing floating, nothing buried (`draft check`; `look probe --all`)
 
 ## A place that moves
 
-When a drafted place's site moves (the record moved after a `site` fault), the place moves whole:
+When a drafted place's site moves (the story or the owner moved the place's record), the place moves whole:
 `python -m tools.places extract --ground <place_id> --force`, then `python -m tools.places shift <place_id> <dx> <dy>
 [dz]`. Every outside row moves by the one vector (pieces, door landings, quest spots, walks, walking zones, paint,
 people's outside stops, the fit, added buildings, the arrival point); the old site's land and clear rows are let go

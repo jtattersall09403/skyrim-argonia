@@ -2081,3 +2081,15 @@ Every place is planned on purpose to be of use and interest to the player at its
 "Ysan source - is it from the BM&V mod? Most source places from there aren't very good."
 
 Black Marsh & Valenwood's places are mostly poor as sources: where a place's pinned source is from it, a better source from another mod is looked for first (joins the 2026-12-08 ruling that Black Marsh & Valenwood is the last source).
+
+"Tsonac - kind of think it should be built around a Xanmeer-and-hist central square? And use kotm and xanmeer tileset pieces as at least *part* of its design? whiterun plus raven rock sounds like will read very nordic (and maybe a bit imperial) which is completely wrong for it. I'm imagining more like Mayan/Aztec style architecture for that region."
+
+Tsonac is built around a central square of Xanmeer and the Hist, uses King of the Murkmire and Xanmeer tileset pieces for at least part of its design, and reads Mayan or Aztec in style, as does its region. A Whiterun and Raven Rock source reads Nordic and a little Imperial and is wrong for it, so Tsonac's source is looked for again on this look.
+
+"what do you mean by "fails the site check"? Remember that if we are bringing a place over we bring its ground too as a local patch. what is the site check anyway? it may be some old rough approximation thing that we don't need to treat as a hard and fast rule anyway"
+
+The output of `python -m tools.places site` is notes on our ground at a position: never a pass mark for a source, never a reason to move a place's record. A carried place brings its ground as a local patch. Distances worked from a record's rough radius are rough.
+
+"I wouldn't mind paying a small amount if there's a good site for these ... An option to use tripo through fal to create some simple solid pieces as well if there were a smart design for that ... a kit with a relatively small number of pieces but that can be combined together to make many different composite things, and dressed cheaply with retextures/moss/plants"
+
+He is open to generally available asset packs, paying a small amount where a good site sells them, and to a small kit of simple solid pieces generated with Tripo through Fal, combined into many composite things and dressed cheaply with retextures, moss and plants. Feasibility is under research (report ~/.argonia/state/assets-beyond-mods.md). Nothing is bought or made until he approves; any art we make stays under the art rule (art only as nw-art schedules it, with the owner's approval).

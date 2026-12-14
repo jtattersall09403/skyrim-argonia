@@ -27,7 +27,7 @@ written after the candidates were seen. In this order:
    docks and what moors there), its slope, its walls and gates, its spine (the main street or quay) and lanes, and
    its size as a rough figure (record sizes are rough estimates, never a pass mark). Read our ground at the position
    with place-site's tools (`python -m tools.places site <place_id>`, `section`), so the list says what our ground
-   gives: where the water lies, how steep, which side the roads come in.
+   gives (the tool's output is notes, never a pass mark; a carried place brings its ground as a local patch): where the water lies, how steep, which side the roads come in.
 2. **Buildings and rooms.** Each kind of building the place needs (its seat of rule, temple, inn, trades, homes,
    barracks, docks and warehouses), and the rooms the quests name.
 3. **People, gives and traders.** How many people, which races and sexes (`python -m tools.places demographics
@@ -118,7 +118,7 @@ part (`place-change`).
 
 Weigh it against the best carried option by measure:
 
-- **It wins** when the best carried option keeps under half of its base, or its site grade is poor while the
+- **It wins** when the best carried option keeps under half of its base, or its site grade is poor (a note on our ground, never a pass mark) while the
   components to build the list exist in the piece index.
 - **A carried base gives free** what the hand-placed option must make: the source's ground shape, its walking mesh,
   its walks and patrols, its people's routines on their furniture, its ways in. Count what each option would have to
@@ -135,9 +135,9 @@ belongs on (written to the owner's writing rules, `story/design/owner-bar.md`, "
 
 ```
 <Place>: what it needs (one sentence: its site, then its buildings).
-Option A - <base> plus <donors>. Site <grade>, buildings <grade>, about <n>% kept. Cost: <work, in skills and rough hours>.
+Option A - <base> plus <donors>. Site <grade>, buildings <grade>, about <n>% kept. Owes: <the skills' work it leaves, each named>.
 Option B - ...
-Option H - designed and placed by hand from <main components>. Cost: <what it owes>.
+Option H - designed and placed by hand from <main components>. Owes: <the skills' work it leaves, each named>.
 I recommend <letter>, because <one sentence>.
 Reply with the letter, or say what to change.
 ```
