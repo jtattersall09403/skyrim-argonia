@@ -2093,3 +2093,9 @@ The output of `python -m tools.places site` is notes on our ground at a position
 "I wouldn't mind paying a small amount if there's a good site for these ... An option to use tripo through fal to create some simple solid pieces as well if there were a smart design for that ... a kit with a relatively small number of pieces but that can be combined together to make many different composite things, and dressed cheaply with retextures/moss/plants"
 
 He is open to generally available asset packs, paying a small amount where a good site sells them, and to a small kit of simple solid pieces generated with Tripo through Fal, combined into many composite things and dressed cheaply with retextures, moss and plants. Feasibility is under research (report ~/.argonia/state/assets-beyond-mods.md). Nothing is bought or made until he approves; any art we make stays under the art rule (art only as nw-art schedules it, with the owner's approval).
+
+## 2026-12-14: the Proving Ground is no place for the relief work (owner, chat)
+
+"For the relief work, the proving ground doesn't count as a place as it won't be in the real game"
+
+In the relief plan (#127) the Proving Ground gets no protection from the lift. The built places protected are those that will be in the real game.
