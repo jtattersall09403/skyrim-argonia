@@ -481,3 +481,4 @@
 {"item": "ask:sources-gideon-thorn-giovesse-southwatch:landed", "state": "done", "evidence": "options posted on #125, issuecomment-7701347251; reports ~/.argonia/state/sources-gideon.md, sources-thorn-giovesse.md", "at": "2026-12-14T13:58:15Z"}
 {"item": "ask:shared-test-time", "state": "start", "by": "deliver a0605f8c18960ef59", "evidence": "deliver a0605f8c18960ef59", "at": "2026-12-14T14:47:53Z"}
 {"item": "ask:i125-2", "state": "start", "by": "research a2dcd674dac872f31 (Gideon, Giovesse round 2)", "evidence": "research a2dcd674dac872f31 (Gideon, Giovesse round 2)", "at": "2026-12-14T14:48:04Z"}
+{"item": "ask:i125-4", "state": "start", "by": "research a2dcd674dac872f31 (Gideon, Giovesse round 2)", "evidence": "research a2dcd674dac872f31 (Gideon, Giovesse round 2)", "at": "2026-12-14T14:48:15Z"}
