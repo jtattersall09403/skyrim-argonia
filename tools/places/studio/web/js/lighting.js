@@ -10,7 +10,7 @@
 // surface adds in, by its position, times its own colour. Each light's fixture glows. The map is drawn again only
 // when a light changes or the view moves well away.
 import * as THREE from 'three';
-import { colourOf, refRadius } from './lights.js';
+import { colourOf, refRadius, noonOf } from './lights.js';
 export { refRadius } from './lights.js';
 
 export const REAL = 6;           // real point lights per view, always present (by day at nothing)
@@ -162,7 +162,7 @@ export class ViewLighting {
     const h = this.hemi, sun = this.sun;
     if (this.mode === 'noon') {   // the weather's own midday light; placed lights stay dark by day
       this.collect();
-      const n = this.noonLight = (this.source() || {}).noon || { ...PLAIN_NOON, plain: true }, a = n.ambient;
+      const n = this.noonLight = noonOf((this.source() || {}).noon, this.clear), a = n.ambient;
       const mid = a.up.map((v, i) => (v + a.down[i]) / 2), up = a.up.map((v, i) => Math.max(0, v + a.side[i] - mid[i])), down = a.down.map((v, i) => Math.max(0, v + a.side[i] - mid[i]));
       h.color = lin(up); h.groundColor = lin(down); h.intensity = Math.PI;
       sun.color = lin(n.sun.colour); sun.intensity = Math.PI; sun.position.set(...n.sun.dir).normalize();

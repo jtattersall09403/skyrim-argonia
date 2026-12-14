@@ -91,3 +91,12 @@ export function withFires(lights, fires) {
 // A ref's radius overrides its light's only when it is above nothing: a zero or negative one (King of the Murkmire's
 // fires carry -65) keeps the base's, never a light without an edge (which would light the whole room at full strength).
 export const refRadius = (ref, L) => { const r = Number(ref?.radius); return r > 0 ? r : Number(L?.radius) > 0 ? Number(L.radius) : 256; };
+
+// A clear midday for stills shown to people (`look ... --clear`): a blue sky, a warm sun high in the south and an even
+// sky light, so stone reads in its own colours without stretching the picture. It is a presentation light, never
+// the game's: the game's light is judged in the game. Without --clear a noon still takes the place's own weather.
+export const CLEAR_NOON = { ambient: { up: [150, 150, 155], down: [110, 105, 100], side: [130, 130, 135] }, sun: { colour: [255, 245, 225], dir: [0.15, -0.45, 1] },
+  sky: [140, 170, 210], fog: { colour: [180, 190, 200], near: 0, far: 60000, power: 1, max: 0.6 } };
+export function noonOf(weatherNoon, clear = false) {
+  return clear || !weatherNoon ? { ...CLEAR_NOON, plain: true } : weatherNoon;
+}

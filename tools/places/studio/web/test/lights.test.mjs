@@ -54,3 +54,12 @@ assert.equal(lightFacts({ ...L, radius: 650 }, baseOf(L)).radius, 650);
 assert.deepEqual(colourOf('t2ke'), [183, 105, 30]);
 assert.equal(lightFacts(L, { light: { colour: 't2ke', radius: 256 } }).hex, '#b7691e');
 console.log('lights ok');
+
+// --clear: a still for people is lit by the clear midday whatever the place's weather; without it, the weather's own
+import { noonOf, CLEAR_NOON } from '../js/lights.js';
+const marsh = { weather: 'marsh fog', sky: [60, 62, 60], sun: { colour: [90, 90, 80], dir: [0, 0, 1] } };
+assert.equal(noonOf(marsh, false), marsh);
+assert.deepEqual(noonOf(marsh, true).sky, CLEAR_NOON.sky);
+assert.ok(noonOf(marsh, true).plain);
+assert.ok(noonOf(null, false).plain);
+assert.ok(CLEAR_NOON.sky[2] > CLEAR_NOON.sky[0], 'a clear sky is blue');

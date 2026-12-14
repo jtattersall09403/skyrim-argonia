@@ -250,6 +250,7 @@ class Daemon:
         r = self.page.evaluate("(c) => agent.shot(c)", cam | {"helpers": getattr(self, "helpers", False),
                                                                "fill": bool(cam.get("fill") or getattr(self, "fill", False)), "people": people,
                                                                "noon": bool(cam.get("noon") or getattr(self, "noon", False)),
+                                                               "clear": bool(cam.get("clear") or getattr(self, "clear", False)),
                                                                "hour": getattr(self, "hour", None)})
         return draw.from_data_url(r["png"]), r
 

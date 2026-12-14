@@ -100,6 +100,8 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
     args, d.hour = take_hour(args)   # --hour H: the people stand where their routines put them at H (default 9)
     d.noon = "--noon" in args   # every still of this call lit at midday by the place's own weather (outside)
     args = [x for x in args if x != "--noon"]
+    d.clear = "--clear" in args   # the same midday under a clear sky: stills shown to people (never the game's light)
+    args = [x for x in args if x != "--clear"]
     if d.qstate:
         from tools.places import states
         from tools.places.look.scene import PLACES
