@@ -19,3 +19,17 @@ def remade_this_run(b: dict) -> dict:
     if got is None and "all_places" not in b:
         got = b.get("places")
     return dict(got or {}) if isinstance(got, dict) else {p: {} for p in (got or [])}
+
+
+def missing(was: dict, now: dict) -> list[str]:
+    """The places an earlier plugin held that a new one leaves out (a fast update must carry every place over)."""
+    return sorted(set(all_places(was)) - set(all_places(now)))
+
+
+if __name__ == "__main__":   # python -m tools.places.plugin_places missing <was build.json> <now build.json>
+    import json
+    import sys
+    if sys.argv[1:2] == ["missing"] and len(sys.argv) == 4:
+        print(" ".join(missing(*(json.load(open(f)) for f in sys.argv[2:4]))))
+    else:
+        sys.exit("python -m tools.places.plugin_places missing <was build.json> <now build.json>")

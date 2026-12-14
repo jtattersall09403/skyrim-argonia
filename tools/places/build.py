@@ -3132,6 +3132,19 @@ def written_shards(out: Path, places: list[str], stands=None) -> list[str]:
     return got
 
 
+def unnamed_from_elsewhere(pid: str, root: Path, out: Path, named) -> Path | None:
+    """A place this build did not name, whose plan here is missing or stands on world records a rebuild moved, takes
+    another build's plan of it (shard_homes: the main tree's, ARGONIA_PLACES_SHARDS_FROM) when that plan is of this
+    tree's files and the world file as it is, so the plugin holds every place; never a plan of other files.
+    2026-12-14: the main tree's six old plans were left out of a one-place build, which wrote a plugin of one place."""
+    if pid in named or not (root / pid / "place.json").exists():
+        return None
+    shard = out / "shards" / pid
+    if (shard / "plan.json").exists() and world_stands(pid, shard):
+        return None
+    return shared_shard(pid, root / pid, out, False) or shared_shard(pid, root / pid, out, True)
+
+
 def world_stands(pid: str, shard: Path) -> bool:
     """Whether a place's plan stands on the world file's records as they are (its world.json against world_stamp)."""
     wj = shard / "world.json"
@@ -3229,12 +3242,7 @@ def main(argv: list[str]) -> int:
     if a.plan or a.no_write:
         return 0
     for pid in variant.game_places(root):
-        # a lane's own out/ holds only the places it built: the others' plans come from the main tree's when they
-        # are of this tree's files (by key), so the plugin holds every place; a place this tree changed and did not
-        # build is left out, never written from a plan of other files
-        if pid not in ids and not (out / "shards" / pid / "plan.json").exists() and (root / pid / "place.json").exists():
-            if shared_shard(pid, root / pid, out, False) is None:
-                shared_shard(pid, root / pid, out, True)
+        unnamed_from_elsewhere(pid, root, out, ids)
     shards = written_shards(out, variant.game_places(root), stands=lambda pid, sh: pid in ids or world_stands(pid, sh))
     esp = out / "plugin" / PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)

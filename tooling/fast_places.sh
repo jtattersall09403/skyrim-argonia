@@ -47,8 +47,13 @@ if [ $dry = 1 ]; then
   tick "plan read"; exit 0
 fi
 if [ -n "$places" ]; then
-  "$py" -m tools.places refresh $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the build failed (above)"
+  # every other place of the last checked set is written from the plan the shared test made of it (its tree's out),
+  # where that plan is of these files and this world file; a place it would leave out stops the update
+  ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places \
+    "$py" -m tools.places refresh $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the build failed (above)"
   tick "build and checks $CHECKS"
+  lost=$("$py" -m tools.places.plugin_places missing "$SEAL_DIR/$base/places/plugin/build.json" out/places/plugin/build.json)
+  [ -z "$lost" ] || stop "the places plugin built here leaves out places the last checked set holds: $lost (their plans stand on other files or another world file: build them with $places)"
   for p in $places; do "$py" -m tools.places draft check "$p" || stop "the draft check of $p is red (above)"; done
   tick "draft checks"
 fi
