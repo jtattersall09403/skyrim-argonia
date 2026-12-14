@@ -42,7 +42,7 @@
 - F134 / #126 item 2 (Lodge deck, HUD gone): see Decisions; walk aboard from the pier, E at the deck door.
 ## Decisions
 - #126 item 1: the Xanmeer's door (TP78) with King of the Murkmire's wall pillars and its dressing moved whole
-  (+44.6,+1454.5) into the temple's battered base wall east of the stair, leaf 16 proud at the foot as his; was 4.4 m
+  (+87,+1497) into the temple's battered base wall east of the stair, leaf 16 proud at the foot as his; was 4.4 m
   out from the stair's foot (an agent's seat, src none, accepted). Item 2 (ship HUD): MN05's XTEL-less AutoLoadDoor01
   in ArgoniaQuests is the quests lane's; the ship's door pairs measured sound, unchanged.
 - Sunk houses: the bank in front was the fault, so the ground is cut (the arch and the dome are separate units).

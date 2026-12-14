@@ -3662,14 +3662,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.DEC4RNVGJY1NA52DEYZJTRHWMD",
-     "helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"
-    ],
-    "why": "the Xanmeer's door group stands in the temple's base wall beside its stair (#126 item 1): the temple's box takes in the open ground round its stair and terraces and its model has no collision the check reads, so the box is judged; by real triangles nothing crosses the temple (probe: crosses none), and the wall pillars stand into the wall face as King of the Murkmire's pillars stand 36 units into his Xanmeer's wall"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.H33MDSVP53QYRF7R9SV4PECRHW",
      "helstrom.5DVRC31ENVHAKAGY6PHXWYD2ZM"
     ],
