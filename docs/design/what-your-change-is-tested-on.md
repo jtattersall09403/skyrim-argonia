@@ -100,6 +100,9 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   the changed ones: `python3 -m tools.places.draft.doors` (no place: all of them) is green before it lands, each
   new finding cured or given its owed row in `doors_owed.jsonl` with its cure in the same change. Every finding about
   a door that row holds is owed, whichever check made it.
+- A change to what a trader shows (`tools/places/displays.py`) or to a trader's list (`newworld/sources/stock/places/`)
+  is judged at every drafted place's stands: `python3 -m tools.places.displays` (no place: all of them, about 7 s;
+  `make land` runs it), each piece it names taken out or laid from the list (place-stock, Goods on show).
 - Every sign and banner hangs on what its owner runs, by the records (**owners**), and every row of the place's
   `owners_owed.jsonl` names one that still fails: a cure that takes a sign down or moves it makes its owed row stale,
   and the stale row fails until it is deleted in the same change. The draft check, in `make land`, runs it;
@@ -293,3 +296,4 @@ Each became a sentence above the same day.
 - The tests beside a changed module are its own (named for it and importing it) and its package's own test (`test_<parent>_<package>.py`) when that test imports it or a module of the package that calls it; the lane check runs at most twelve of them, the tests most changed paths reach first, except that a change to the landing's own files (`tooling/gate_files.txt`, `tooling/land.sh`) always runs `test_land.py` and the file's own `test_<name>*.py` beside the twelve; the shared test after the landing runs every unit test the changes reach, uncapped, and a red there is a row of its table. A change of many paths has its further tests cut: before landing, run `python3 -c "import sys; sys.path.insert(0, 'tooling'); import land_gate as G; print(*G.tests_for(sys.argv[1:], cap=10**6))" $(git diff --name-only origin/main...)` and run with pytest the ones the lane check will not.
 
 A changed skill or agent definition (`.claude/skills/`, `.claude/agents/`) runs every test that reads its path or folder (`make land GATE_BASE=origin/main` picks them); grep the tests for its path before rewriting it.
+| 2026-12-14 | **outpost-m13-m65 draft check** (15g displays): farm clothes on Okeeh's stand off his list, red since the stand rule landed on 2026-12-11 without a sweep, found when the place was next touched | A place check's rule | yes, now: a change to tools/places/displays.py or a stock place source runs `python3 -m tools.places.displays` over every drafted place in `make land` |

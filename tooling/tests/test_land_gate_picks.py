@@ -151,3 +151,9 @@ def test_a_changed_script_runs_the_tests_that_read_it_whatever_the_cap():
              "tooling/deploy_check.py", "tools/output_versions.py", "tooling/projection.py", "tooling/tick_readings.py",
              "tools/ingame/walklist.py", "tooling/card_marks.py"]
     assert "tooling/tests/test_update_play_machine.py" in g.tests_for(paths)
+
+
+def test_a_stand_rule_or_trader_list_change_checks_every_places_stands():
+    assert g.stands_changed(["tools/places/displays.py"])
+    assert g.stands_changed(["newworld/sources/stock/places/outpost-m13-m65.json"])
+    assert not g.stands_changed(["newworld/sources/research/places/northwest.json", "tools/places/check.py"])

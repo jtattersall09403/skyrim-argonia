@@ -5,7 +5,8 @@ models placed as statics, none is in a shop). A source's display model of gear (
 store's weapon set or armour rack) is a look-alike of another land's arms: it is taken out and the trader's own goods
 laid in its place (place-stock, Goods on show).
 
-    python -m tools.places.displays <place>    every piece on show at a trader's stand that is not of their list
+    python -m tools.places.displays [<place>]    every piece on show at a trader's stand that is not of their list
+                                                 (no place: every drafted place)
 """
 from __future__ import annotations
 
@@ -81,9 +82,14 @@ def place_faults(place_id: str, places=None, bundles=None) -> list[str]:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places.displays")
-    ap.add_argument("place")
+    ap.add_argument("place", nargs="?")
     a = ap.parse_args(argv)
-    bad = place_faults(a.place)
+    if a.place:
+        bad = place_faults(a.place)
+    else:
+        from tools.places.draft import io
+        bad = [f"{d.name}: {b}" for d in sorted(io.PLACES.iterdir())
+               if "@" not in d.name and (d / "place.json").exists() for b in place_faults(d.name)]
     for b in bad:
         print(b)
     return 1 if bad else 0

@@ -196,6 +196,13 @@ def places_of(paths: list[str]) -> list[str]:
     return sorted(out)
 
 
+def stands_changed(paths: list[str]) -> bool:
+    """The rule of what a trader shows, or a trader's list: judged at every drafted place's stands, not only the
+    changed places (a rule added unswept left a stand red on main until the place was next touched)."""
+    return any(p == "tools/places/displays.py"
+               or (p.startswith("newworld/sources/stock/places/") and p.endswith(".json")) for p in paths)
+
+
 def plugin_cpp(p: str) -> bool:
     """A file of a plugin's own Windows-built C++: skse/<plugin>/src or the shared build files, not its tested core."""
     return p.startswith("skse/") and ("/src/" in p or p in ("skse/CMakeLists.txt", "skse/CMakePresets.json")
@@ -798,6 +805,10 @@ def main(argv=None) -> int:
             ok = False
     for pid in places_of(paths) if ok else []:   # its place rows kept by what they read (tools/places/draft/rowcache.py)
         ok = draft_check(pid, a.base) and ok
+    if ok and stands_changed(paths):   # every drafted place, about 7 s
+        ok = step("goods on show at every trader's stand", [_py(), "-m", "tools.places.displays"],
+                  "python -m tools.places.displays names each piece: take out what the trader does not sell, or lay "
+                  "what they do (place-stock, Goods on show)")
     if ok and any(p.startswith("newworld/sources/research/") and p.endswith(".json") for p in paths):
         # the record prose this change wrote: the linter's mechanical bans on new and changed fields only (rows not
         # yet rewritten are listed by --all, never blocking); every other writing rule is a reader agent's
