@@ -514,3 +514,4 @@
 {"item": "ask:slice-2-source-analysis:landed", "state": "done", "evidence": "issuecomment-7715900164", "at": "2026-12-14T22:23:36Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver aa79f216675a22d57 (stone houses)", "evidence": "deliver aa79f216675a22d57 (stone houses)", "at": "2026-12-14T22:25:56Z"}
 {"item": "ask:tripo-gap-kit-trial", "state": "start", "by": "deliver a0df927f152b49fba", "evidence": "deliver a0df927f152b49fba", "at": "2026-12-14T22:36:09Z"}
+{"item": "ask:tsonac-design", "state": "start", "by": "place-drafter a556cc0222aa1e246", "evidence": "place-drafter a556cc0222aa1e246", "at": "2026-12-14T22:36:24Z"}
