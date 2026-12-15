@@ -1,0 +1,19 @@
+FormKey: 10A16A:Skyrim.esm
+EditorID: CreatureFrostbiteSpider
+Description:
+  TargetLanguage: English
+  Value: The frostbite spider is one of Skyrim's most fearsome and loathed native creatures. It will attack anyone relentlessly with both poison and fangs, and is as deadly as the affliction for which it was named.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A163:Skyrim.esm
+InitialScale: 0.9
+InitialRotation: 0, 0, 25
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -75
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

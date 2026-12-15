@@ -1,0 +1,10 @@
+FormKey: 910117:Argonia.esp
+EditorID: ARG_Load_hist_roots_reach
+Description:
+  TargetLanguage: English
+  Value: Hist roots stretch very far, deep into the heart of Nirn and out into distant lands.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

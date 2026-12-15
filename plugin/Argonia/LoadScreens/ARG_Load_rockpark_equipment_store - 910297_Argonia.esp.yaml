@@ -1,0 +1,10 @@
+FormKey: 910297:Argonia.esp
+EditorID: ARG_Load_rockpark_equipment_store
+Description:
+  TargetLanguage: English
+  Value: Rockpark's Lord Prufrock asked a sacred wombat for one business that would never leave. The result was the Unearthed Equipment Store, which blocked the palace gate and trapped the royal family.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

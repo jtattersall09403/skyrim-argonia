@@ -1,0 +1,10 @@
+FormKey: 910106:Argonia.esp
+EditorID: ARG_Load_borders
+Description:
+  TargetLanguage: English
+  Value: Black Marsh lies in south-eastern Tamriel. Morrowind borders it to the north and Cyrodiil to the west.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

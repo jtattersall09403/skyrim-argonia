@@ -1,0 +1,16 @@
+FormKey: 91027B:Argonia.esp
+EditorID: ARG_Load_lilmoth_magnus_emperor
+Description:
+  TargetLanguage: English
+  Value: King Magnus of Lilmoth helped defeat Queen Potema in a siege at Solitude in 3E 137. In 3E 140 he was named Magnus I, Emperor of Tamriel.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -110,6 +110,7 @@ static class Generate
         var ids = FormIds.Load(QuestForm.FormIdsPath);
         Magic.BuildNew(mod, mods, ids); // the magic patch's own spells, tomes and powers (Magic.cs), before the quests that teach them
         Settings.Add(mod, mods, ids); // the player's settings page and the quest that applies it (Settings.cs)
+        Loading.Add(mod, mods, ids); // the loading screens: the facts on the Hist plate, every other held off (Loading.cs)
         var refused = new List<string>();
         var retired = plan.GetProperty("quests_retired").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
         var forms = all.Where(f => !retired.Contains(QuestForm.QuestIdOf(f.form))).ToList(); // BM&V-era quest records: in the story data, left out of the build

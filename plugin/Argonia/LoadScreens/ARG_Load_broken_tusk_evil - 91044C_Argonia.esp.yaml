@@ -1,0 +1,16 @@
+FormKey: 91044C:Argonia.esp
+EditorID: ARG_Load_broken_tusk_evil
+Description:
+  TargetLanguage: English
+  Value: The Daedra cult that built the first shrine in the caverns the Argonians call Broken Tusk is lost to record. The lair still feels heavy with the evil done there over the ages.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

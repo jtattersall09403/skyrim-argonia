@@ -1,0 +1,16 @@
+FormKey: 9103AE:Argonia.esp
+EditorID: ARG_Load_pf_leafwater_neighbours
+Description:
+  TargetLanguage: English
+  Value: Leafwater is a region in the south-east of Shadowfen. It holds the Hatching Pools, with the Reticulated Spine to its north and the Venomous Fens to its west.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

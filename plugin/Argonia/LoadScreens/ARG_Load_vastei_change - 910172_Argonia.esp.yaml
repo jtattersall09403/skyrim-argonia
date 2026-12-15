@@ -1,0 +1,10 @@
+FormKey: 910172:Argonia.esp
+EditorID: ARG_Load_vastei_change
+Description:
+  TargetLanguage: English
+  Value: Change, or 'vastei', is perhaps the strongest driving force behind the Saxhleel. They hold that defying change is folly.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

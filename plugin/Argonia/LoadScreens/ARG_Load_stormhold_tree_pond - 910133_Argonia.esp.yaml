@@ -1,0 +1,16 @@
+FormKey: 910133:Argonia.esp
+EditorID: ARG_Load_stormhold_tree_pond
+Description:
+  TargetLanguage: English
+  Value: Stormhold's Hist tree stands in the town square, in the middle of a pond ringed by ancient pillars and broken arches.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

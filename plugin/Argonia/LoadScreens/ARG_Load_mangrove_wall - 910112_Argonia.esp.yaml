@@ -1,0 +1,16 @@
+FormKey: 910112:Argonia.esp
+EditorID: ARG_Load_mangrove_wall
+Description:
+  TargetLanguage: English
+  Value: A thick wall of mangroves grows along the shore about ten miles from Lilmoth. It looks like thousands of giant spiders with their legs interlocked.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

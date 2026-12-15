@@ -1,0 +1,10 @@
+FormKey: 91013A:Argonia.esp
+EditorID: ARG_Load_bramman_1033
+Description:
+  TargetLanguage: English
+  Value: In 1E 1033 Empress Hestra's fleet pursued the pirate 'Red' Bramman deeper into Black Marsh than any outsider had gone. They killed him near modern Blackrose.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

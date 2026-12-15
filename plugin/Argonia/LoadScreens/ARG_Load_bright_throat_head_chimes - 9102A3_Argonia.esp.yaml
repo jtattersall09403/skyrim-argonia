@@ -1,0 +1,10 @@
+FormKey: 9102A3:Argonia.esp
+EditorID: ARG_Load_bright_throat_head_chimes
+Description:
+  TargetLanguage: English
+  Value: Bright-Throats wore head chimes of bone, stone and metal hung from their head ridges. They clinked as the wearer walked.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

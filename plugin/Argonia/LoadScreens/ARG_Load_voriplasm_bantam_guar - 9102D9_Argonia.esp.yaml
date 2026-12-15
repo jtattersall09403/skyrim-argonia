@@ -1,0 +1,10 @@
+FormKey: 9102D9:Argonia.esp
+EditorID: ARG_Load_voriplasm_bantam_guar
+Description:
+  TargetLanguage: English
+  Value: A voriplasm is a puddle of living slime. Jee-Lar claimed to see one notice a bantam guar over twenty paces off, slide over, engulf it, eject the bones and slip back into its pool.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

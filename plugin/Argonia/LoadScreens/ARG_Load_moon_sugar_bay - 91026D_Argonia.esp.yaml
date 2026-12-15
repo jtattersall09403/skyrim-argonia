@@ -1,0 +1,10 @@
+FormKey: 91026D:Argonia.esp
+EditorID: ARG_Load_moon_sugar_bay
+Description:
+  TargetLanguage: English
+  Value: Khajiit believe moon sugar is crystallised moonlight caught by Topal Bay and carried to the sugarcane groves of Tenmar Forest by the tides of Masser and Secunda.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

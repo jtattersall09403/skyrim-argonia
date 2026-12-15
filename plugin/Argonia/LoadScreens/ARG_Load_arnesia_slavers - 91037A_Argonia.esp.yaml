@@ -1,0 +1,16 @@
+FormKey: 91037A:Argonia.esp
+EditorID: ARG_Load_arnesia_slavers
+Description:
+  TargetLanguage: English
+  Value: Slavers were still active in Arnesia in the late Third Era, even after Hlaalu Helseth outlawed slavery across Morrowind.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

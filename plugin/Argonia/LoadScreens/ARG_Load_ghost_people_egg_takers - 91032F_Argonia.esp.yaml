@@ -1,0 +1,10 @@
+FormKey: 91032F:Argonia.esp
+EditorID: ARG_Load_ghost_people_egg_takers
+Description:
+  TargetLanguage: English
+  Value: Few tribes deal with the Veeskhleel, the Ghost People. They are treated as pariahs because they take eggs from other tribes' nests.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

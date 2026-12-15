@@ -1,0 +1,16 @@
+FormKey: 9101D0:Argonia.esp
+EditorID: ARG_Load_hatching_pools_xanmeers
+Description:
+  TargetLanguage: English
+  Value: Ancient Argonians built xanmeers around the Hatching Pools' Hist tree. The Xanmeers of First Light and Setting Sun hold braziers used in the hatching ritual.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

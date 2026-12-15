@@ -1,0 +1,10 @@
+FormKey: 9102F1:Argonia.esp
+EditorID: ARG_Load_shuxaltsei_high_priestess
+Description:
+  TargetLanguage: English
+  Value: Shuxaltsei, called 'Devours-the-Sun', was a priestess of Sithis at the Teeth who drenched its altars in blood. She sought to bring Sithis to destroy the world. The tribes rose against her.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

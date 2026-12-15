@@ -1,0 +1,10 @@
+FormKey: 910431:Argonia.esp
+EditorID: ARG_Load_eso_vunalk_singing_frogs
+Description:
+  TargetLanguage: English
+  Value: At Vunalk, a nereid called the Sister of Pools keeps company with frogs. They are said to have the most beautiful singing voices in the region.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

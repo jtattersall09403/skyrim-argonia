@@ -1,0 +1,19 @@
+FormKey: 10E70E:Skyrim.esm
+EditorID: CreatureTroll01
+Description:
+  TargetLanguage: English
+  Value: Trolls regenerate Health when wounded, but are susceptible to fire.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10E70B:Skyrim.esm
+InitialScale: 1.1
+InitialRotation: 0, 0, 195
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -127
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

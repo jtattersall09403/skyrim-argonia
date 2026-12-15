@@ -1,0 +1,16 @@
+FormKey: 910412:Argonia.esp
+EditorID: ARG_Load_static_pitcher_lightning
+Description:
+  TargetLanguage: English
+  Value: The static pitcher is a plant whose bud opens when something steps near and spews lightning around it. It also grows in the swamps of Blackwood.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

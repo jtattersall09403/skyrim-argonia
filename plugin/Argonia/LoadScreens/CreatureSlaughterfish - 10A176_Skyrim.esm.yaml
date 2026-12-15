@@ -1,0 +1,19 @@
+FormKey: 10A176:Skyrim.esm
+EditorID: CreatureSlaughterfish
+Description:
+  TargetLanguage: English
+  Value: Many of Skyrim's waterways are home to slaughterfish, whose razor-sharp teeth have claimed the lives of many careless swimmers.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A164:Skyrim.esm
+InitialScale: 10
+InitialRotation: 0, 0, 120
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 55, -16
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

@@ -1,0 +1,19 @@
+FormKey: 109AC4:Skyrim.esm
+EditorID: CreatureSteamCenturion
+Description:
+  TargetLanguage: English
+  Value: Of all the automatons left behind by the ancient Dwemer, the Dwarven centurions are among the most technologically impressive... and deadly. They guard Dwemer ruins as if their masters still walked the halls.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10951D:Skyrim.esm
+InitialScale: 0.8
+InitialRotation: 0, 0, 125
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -145
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

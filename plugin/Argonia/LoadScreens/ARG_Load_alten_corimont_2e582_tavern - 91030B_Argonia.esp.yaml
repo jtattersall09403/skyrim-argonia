@@ -1,0 +1,16 @@
+FormKey: 91030B:Argonia.esp
+EditorID: ARG_Load_alten_corimont_2e582_tavern
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 Alten Corimont was little more than a glorified tavern. Beside the docks and a few Dunmer-style outbuildings stood a beached ship, the social hub of its pirates and smugglers.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000890:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

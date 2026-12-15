@@ -1,0 +1,16 @@
+FormKey: 910278:Argonia.esp
+EditorID: ARG_Load_lilmoth_hist_purged
+Description:
+  TargetLanguage: English
+  Value: About 3E 173 the other Hist trees of Black Marsh purged Lilmoth's rogue Hist tree. A new tree grew from its roots, which in time spread into lower Lilmoth.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

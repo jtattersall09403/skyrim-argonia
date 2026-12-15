@@ -1,0 +1,10 @@
+FormKey: 91037F:Argonia.esp
+EditorID: ARG_Load_haj_mota_lure
+Description:
+  TargetLanguage: English
+  Value: Haj mota find the scent of orange-grass and marsh roots irresistible. A traveller with a bundle can lure one in a chosen direction.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

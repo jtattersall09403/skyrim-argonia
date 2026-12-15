@@ -1,0 +1,16 @@
+FormKey: 91036E:Argonia.esp
+EditorID: ARG_Load_archon_school_revival_plan
+Description:
+  TargetLanguage: English
+  Value: Around 4E 187 the Listener Alisanne Dupre and a fellow Dark Brotherhood member, Rasha, discussed in Cheydinhal reopening the Shadowscale training facility in Archon. The plan was dropped for lack of resources.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

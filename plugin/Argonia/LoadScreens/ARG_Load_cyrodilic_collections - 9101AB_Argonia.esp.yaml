@@ -1,0 +1,16 @@
+FormKey: 9101AB:Argonia.esp
+EditorID: ARG_Load_cyrodilic_collections
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 Cyrodilic Collections, an Imperial group, kept a headquarters at Lilmoth to uncover Argonian history from before Duskfall.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

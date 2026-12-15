@@ -1,0 +1,10 @@
+FormKey: 9103F9:Argonia.esp
+EditorID: ARG_Load_aojee_sakka_too_much
+Description:
+  TargetLanguage: English
+  Value: At Mach-Makka's table, too much aojee toad brings violent tremors and frothing. Too much hosh brings searing intestinal pain. Either ends in death.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

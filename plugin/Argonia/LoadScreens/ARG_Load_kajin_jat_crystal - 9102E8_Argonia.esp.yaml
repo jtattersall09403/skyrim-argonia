@@ -1,0 +1,10 @@
+FormKey: 9102E8:Argonia.esp
+EditorID: ARG_Load_kajin_jat_crystal
+Description:
+  TargetLanguage: English
+  Value: The Kajin-Jat Crystal is a vakka stone the Ancient Argonians of Ixtaxh used in rituals. In 2E 582 Cyrodilic Collections took it from a trap-filled vault.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

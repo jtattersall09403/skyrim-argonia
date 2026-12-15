@@ -1,0 +1,10 @@
+FormKey: 9102F3:Argonia.esp
+EditorID: ARG_Load_ghost_people_egg_need
+Description:
+  TargetLanguage: English
+  Value: The Veeskhleel, or Ghost People, cannot bear clutches of their own. Their Hist sends them to take fertilised eggs from other tribes and hatch them in their own uxith.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

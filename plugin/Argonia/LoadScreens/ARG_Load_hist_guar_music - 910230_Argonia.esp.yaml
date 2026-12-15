@@ -1,0 +1,10 @@
+FormKey: 910230:Argonia.esp
+EditorID: ARG_Load_hist_guar_music
+Description:
+  TargetLanguage: English
+  Value: The Hist guar, called Scales-Seem-Daubed-with-Hist-Sap in Black Marsh, looks splashed with glowing sap. It is the only guar breed known to enjoy music.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

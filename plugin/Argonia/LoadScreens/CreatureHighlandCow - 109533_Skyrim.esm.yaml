@@ -1,0 +1,21 @@
+FormKey: 109533:Skyrim.esm
+VersionControl: 79128
+EditorID: CreatureHighlandCow
+Version2: 8
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A965:Skyrim.esm
+InitialScale: 1
+InitialRotation: 0, 0, 180
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -20, 0, -65
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

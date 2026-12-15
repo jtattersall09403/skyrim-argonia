@@ -1,0 +1,21 @@
+FormKey: 019ADB:Dawnguard.esm
+VersionControl: 79128
+EditorID: DLC1WeaponFletching
+Version2: 9
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10E85F:Skyrim.esm
+InitialScale: 1.3
+InitialRotation: -8, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 5, 0, -40
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

@@ -2230,5 +2230,41 @@
   "used_by": "the Argonia profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it): the small dial compass that shows the player's facing with the compass bar off (owner, 2026-12-06)",
   "linked_or_forked_by": "none: depended on as the player’s own download",
   "notes": "permission: no terms stated; a player-downloaded dependency needs no grant. AI clause: none found (Nexus API v1 description read 2026-12-06)"
+ },
+ {
+  "name": "Pelagiad font, by Isak Larborn",
+  "source_url": "https://github.com/Isaskar/Pelagiad",
+  "version": "master, Pelagiad.ttf (fetched 2026-12-15)",
+  "licence": "SIL Open Font License 1.1, Reserved Font Name \"Pelagiad.ttf\" (https://github.com/Isaskar/Pelagiad/blob/master/LICENSE.txt, read 2026-12-15)",
+  "used_by": "the main menu's list ($StartMenuFont), docs/design/menus.md (owner, #128, 2026-12-15)",
+  "notes": "glyph outlines unchanged (a conversion, not a modification); AI clause: none (licence read 2026-12-15)",
+  "linked_or_forked_by": "none: the font file is fetched from our bucket and compiled into interface/fonts_argonia.swf by tools/newart/menus.py on the build VM; the licence text travels with it"
+ },
+ {
+  "name": "Alegreya font, by Juan Pablo del Peral (Huerta Tipografica)",
+  "source_url": "https://github.com/google/fonts/tree/main/ofl/alegreya",
+  "version": "Alegreya[wght].ttf and Alegreya-Italic[wght].ttf at google/fonts main (fetched 2026-12-15)",
+  "licence": "SIL Open Font License 1.1 (https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/OFL.txt, read 2026-12-15)",
+  "used_by": "the loading screens' fact text ($ArgoniaLoadingFont, the italic) and THE ELDER SCROLLS line on the main menu plate, docs/design/menus.md",
+  "notes": "the face of the approved loading mock-up (owner, #128: 'keep that'); AI clause: none",
+  "linked_or_forked_by": "none: the font file is fetched from our bucket and compiled into interface/fonts_argonia.swf by tools/newart/menus.py on the build VM; the licence text travels with it"
+ },
+ {
+  "name": "Caveat Brush, Macondo, Almendra and IM Fell Double Pica fonts (Google Fonts)",
+  "source_url": "https://github.com/google/fonts/tree/main/ofl",
+  "version": "google/fonts main (fetched 2026-12-15)",
+  "licence": "SIL Open Font License 1.1 each (OFL.txt in each folder, read 2026-12-15)",
+  "used_by": "the font comparison on the main menu design page only (owner, #128: 'Find me alternatives to compare'); not in the game",
+  "notes": "AI clause: none",
+  "linked_or_forked_by": "none: the design page draws it from the font file"
+ },
+ {
+  "name": "Mayan 2 font, by Karla Vazquez (dafont)",
+  "source_url": "https://www.dafont.com/mayan-2.font",
+  "version": "Mayan.ttf (fetched 2026-12-15)",
+  "licence": "none stated: dafont's label '100% Free' only, which its FAQ calls 'just an indication'; the zip holds no readme or licence",
+  "used_by": "shown on the design page's font comparison only, marked not usable in the game without its author's permission (owner, #128: 'Try this one')",
+  "notes": "never compiled into a game file",
+  "linked_or_forked_by": "none: the design page draws it from the font file"
  }
 ]

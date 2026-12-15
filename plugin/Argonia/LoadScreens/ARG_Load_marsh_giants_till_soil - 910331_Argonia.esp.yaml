@@ -1,0 +1,16 @@
+FormKey: 910331:Argonia.esp
+EditorID: ARG_Load_marsh_giants_till_soil
+Description:
+  TargetLanguage: English
+  Value: 'Many Lukiul, the civilised Argonians of Blackwood, respect marsh giants: their gnarled feet till the earth and their passage knocks down branches and fruit.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

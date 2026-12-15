@@ -1,0 +1,16 @@
+FormKey: 9101CB:Argonia.esp
+EditorID: ARG_Load_hissmir_lost_hist
+Description:
+  TargetLanguage: English
+  Value: In the Second Era many Argonians born outside Black Marsh lacked a bond with the Hist. They came to Hissmir to find that missing piece of themselves.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

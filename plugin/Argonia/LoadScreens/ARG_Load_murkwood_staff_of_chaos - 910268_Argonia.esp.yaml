@@ -1,0 +1,16 @@
+FormKey: 910268:Argonia.esp
+EditorID: ARG_Load_murkwood_staff_of_chaos
+Description:
+  TargetLanguage: English
+  Value: During the Imperial Simulacrum of the late Third Era, Jagar Tharn hid one piece of the Staff of Chaos in Murkwood. The Eternal Champion retrieved it.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

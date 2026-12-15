@@ -1,0 +1,16 @@
+FormKey: 91038C:Argonia.esp
+EditorID: ARG_Load_zaht_stones
+Description:
+  TargetLanguage: English
+  Value: Ancient Argonians carved Zaht stones, heads activated by Hist amber, to defend Hissmir. The knowledge of how to wake them faded.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

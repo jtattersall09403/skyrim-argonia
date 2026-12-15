@@ -1,0 +1,10 @@
+FormKey: 91013C:Argonia.esp
+EditorID: ARG_Load_great_burn_1e2828
+Description:
+  TargetLanguage: English
+  Value: In 1E 2828 Imperial sappers set a peat bog alight near Stormhold. The fire spread through the swamp's underground network and raged for over three years.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

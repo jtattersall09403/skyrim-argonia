@@ -1,0 +1,16 @@
+FormKey: 91037D:Argonia.esp
+EditorID: ARG_Load_oliis_rare_fish
+Description:
+  TargetLanguage: English
+  Value: The rarest fish of Oliis Bay are the fat sleeper, the longlure eelfin and the spotted seatrout. Sea-drakes swim in the deep water at the bay's mouth.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

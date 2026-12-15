@@ -1,0 +1,23 @@
+FormKey: 9101BB:Argonia.esp
+EditorID: ARG_Load_heita_meen_archein_vision
+Description:
+  TargetLanguage: English
+  Value: Heita-Meen, a recaptured slave, was shown the Akaviri invasion by the Hist of an Archein village. She killed Thorn's Dres councillor and led the Archein Guard to Stormhold.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

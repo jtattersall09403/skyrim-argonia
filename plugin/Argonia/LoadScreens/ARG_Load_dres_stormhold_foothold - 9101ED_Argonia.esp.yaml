@@ -1,0 +1,23 @@
+FormKey: 9101ED:Argonia.esp
+EditorID: ARG_Load_dres_stormhold_foothold
+Description:
+  TargetLanguage: English
+  Value: In the mid-Second Era Stormhold was House Dres's main foothold in Black Marsh, while Thorn was home to Councilman Glathis Dres among slave-worked saltrice plantations.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

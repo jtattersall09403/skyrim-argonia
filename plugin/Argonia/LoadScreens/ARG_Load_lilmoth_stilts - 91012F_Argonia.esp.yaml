@@ -1,0 +1,16 @@
+FormKey: 91012F:Argonia.esp
+EditorID: ARG_Load_lilmoth_stilts
+Description:
+  TargetLanguage: English
+  Value: About 90 per cent of Lilmoth's architecture was Argonian. Wooden stilts held up platforms linked high over the water, while Imperial homes on the soil sank into the swamp.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

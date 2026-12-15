@@ -1,0 +1,10 @@
+FormKey: 91035B:Argonia.esp
+EditorID: ARG_Load_xulomaht_third_mourning
+Description:
+  TargetLanguage: English
+  Value: Xulomaht, the month of the deceased, holds the Third Mourning and great festivals honouring those who passed into a new life.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

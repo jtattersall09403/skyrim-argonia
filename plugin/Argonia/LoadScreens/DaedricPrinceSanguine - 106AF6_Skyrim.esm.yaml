@@ -1,0 +1,19 @@
+FormKey: 106AF6:Skyrim.esm
+EditorID: DaedricPrinceSanguine
+Description:
+  TargetLanguage: English
+  Value: Sanguine is the Daedric Prince of hedonism, debauchery, and dark indulgences. He is more likely than most princes to take an interest in mortal affairs.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 020A90:Skyrim.esm
+InitialScale: 1.4
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -19, 0, -25
+CameraPath: Cameras\LSCameraPanDown01.nif

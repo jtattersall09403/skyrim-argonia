@@ -1,0 +1,10 @@
+FormKey: 910381:Argonia.esp
+EditorID: ARG_Load_haj_mota_nest
+Description:
+  TargetLanguage: English
+  Value: A mated pair of haj mota both tend the nest of about three eggs. One parent stays at the nest while the other stalks the marsh safely.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

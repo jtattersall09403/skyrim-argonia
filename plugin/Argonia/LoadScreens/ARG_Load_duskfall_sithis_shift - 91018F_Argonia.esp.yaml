@@ -1,0 +1,10 @@
+FormKey: 91018F:Argonia.esp
+EditorID: ARG_Load_duskfall_sithis_shift
+Description:
+  TargetLanguage: English
+  Value: After Duskfall the Argonians came to see Sithis as change as well as destruction. They also took a more cyclical view of time.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

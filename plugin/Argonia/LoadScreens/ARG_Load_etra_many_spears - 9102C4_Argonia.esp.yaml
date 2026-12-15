@@ -1,0 +1,10 @@
+FormKey: 9102C4:Argonia.esp
+EditorID: ARG_Load_etra_many_spears
+Description:
+  TargetLanguage: English
+  Value: Etra of the Many Spears was a Dead-Water Naga hero whose elders said his soul was older than the tribe. His egg-minders heard war-chants before he hatched. A voriplasm claimed his vault. He died fighting it there.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 104AC6:Skyrim.esm
+EditorID: RacialPowersWoodElf
+Description:
+  TargetLanguage: English
+  Value: Wood Elves are 50% resistant to disease and poison. They can use Command Animal to make an animal their ally, for a short time.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10D3BC:Skyrim.esm
+InitialScale: 1.4
+InitialRotation: 0, 0, 145
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -100
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

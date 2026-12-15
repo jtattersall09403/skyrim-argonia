@@ -1,0 +1,19 @@
+FormKey: 106AEE:Skyrim.esm
+EditorID: DaedricPrinceHermaeusMora
+Description:
+  TargetLanguage: English
+  Value: Hermaeus Mora is the Daedric Prince of fate, knowledge, and memory. In his rare dealings with mortals, he often chooses to appear as a grotesque mass of tentacles.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10C623:Skyrim.esm
+InitialScale: 1.8
+InitialRotation: 0, 0, 105
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -140
+CameraPath: Cameras\LSCameraPanUPZoomINBig.nif

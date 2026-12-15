@@ -1,0 +1,10 @@
+FormKey: 910136:Argonia.esp
+EditorID: ARG_Load_eight_major_cities
+Description:
+  TargetLanguage: English
+  Value: 'Black Marsh has eight major cities: Archon, Blackrose, Gideon, Helstrom, Lilmoth, Soulrest, Stormhold and Thorn.'
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

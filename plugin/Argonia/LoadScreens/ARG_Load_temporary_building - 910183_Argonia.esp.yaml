@@ -1,0 +1,10 @@
+FormKey: 910183:Argonia.esp
+EditorID: ARG_Load_temporary_building
+Description:
+  TargetLanguage: English
+  Value: Modern Argonians build structures meant to be temporary. They see stone building as foolish and as a sign of shunatei, a fear of death and forgetting.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

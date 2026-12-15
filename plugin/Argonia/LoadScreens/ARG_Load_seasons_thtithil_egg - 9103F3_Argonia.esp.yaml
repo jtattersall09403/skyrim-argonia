@@ -1,0 +1,10 @@
+FormKey: 9103F3:Argonia.esp
+EditorID: ARG_Load_seasons_thtithil_egg
+Description:
+  TargetLanguage: English
+  Value: Thtithil (Egg) is the Argonian month of mystery, anticipation and finality. For most tribes the link to the egg is literal, since much egg-laying takes place then.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

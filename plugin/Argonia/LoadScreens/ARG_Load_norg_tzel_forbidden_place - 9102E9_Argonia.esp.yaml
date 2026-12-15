@@ -1,0 +1,30 @@
+FormKey: 9102E9:Argonia.esp
+EditorID: ARG_Load_norg_tzel_forbidden_place
+Description:
+  TargetLanguage: English
+  Value: Norg-Tzel means 'Forbidden Place' in Jel, the Argonian tongue. This small island off Murkmire's coast was long the prison of the Golden Skull of Beela-Kaar.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000895:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

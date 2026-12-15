@@ -1,0 +1,31 @@
+FormKey: 0BC2FD:Skyrim.esm
+VersionControl: 79128
+EditorID: CityWhiterun03
+Version2: 11
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 018A56:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 5
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10CC3C:Skyrim.esm
+InitialScale: 0.65
+InitialRotation: 0, 0, 105
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -10
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

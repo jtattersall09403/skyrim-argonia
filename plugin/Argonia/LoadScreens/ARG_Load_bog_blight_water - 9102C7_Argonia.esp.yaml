@@ -1,0 +1,10 @@
+FormKey: 9102C7:Argonia.esp
+EditorID: ARG_Load_bog_blight_water
+Description:
+  TargetLanguage: English
+  Value: Where bog blights lie submerged, only Nagas are said to be able to drink the water. Blights infamously rush at people and then burst.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

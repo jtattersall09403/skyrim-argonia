@@ -1,0 +1,10 @@
+FormKey: 91018A:Argonia.esp
+EditorID: ARG_Load_raj_sithis
+Description:
+  TargetLanguage: English
+  Value: The Clutch of Nisswo worships Raj-Sithis, the Changer, as both First Creator and Final Destroyer.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

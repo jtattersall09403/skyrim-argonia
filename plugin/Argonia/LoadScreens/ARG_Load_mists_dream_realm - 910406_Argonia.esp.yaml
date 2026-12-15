@@ -1,0 +1,30 @@
+FormKey: 910406:Argonia.esp
+EditorID: ARG_Load_mists_dream_realm
+Description:
+  TargetLanguage: English
+  Value: The Mists are a realm reached by a dream-wallow in the Dreaming Nest. They hold the memories, dreams and nightmares of countless Argonians who have lived in Murkmire.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000895:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 10952E:Skyrim.esm
+EditorID: CreatureDeer
+Description:
+  TargetLanguage: English
+  Value: The wilds of Skyrim are teeming with deer and elk. They are docile creatures, but serve as food for much of the province's more savage beasts.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10951F:Skyrim.esm
+InitialScale: 0.85
+InitialRotation: 0, 0, 75
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 32, 0, -125
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

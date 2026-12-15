@@ -1,0 +1,16 @@
+FormKey: 9101CF:Argonia.esp
+EditorID: ARG_Load_fish_eye_rye
+Description:
+  TargetLanguage: English
+  Value: Hissmir Fish-Eye Rye, a New Life drink, smells so bad it is drunk with plugged nostrils. Drinkers hold that it helps them find plentiful fishing grounds.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

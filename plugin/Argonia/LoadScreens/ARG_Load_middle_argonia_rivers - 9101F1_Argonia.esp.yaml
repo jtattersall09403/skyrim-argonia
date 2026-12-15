@@ -1,0 +1,16 @@
+FormKey: 9101F1:Argonia.esp
+EditorID: ARG_Load_middle_argonia_rivers
+Description:
+  TargetLanguage: English
+  Value: Black Marsh's river systems are said to flow into Middle Argonia. The Oortrel and the Onkobra are two of them.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

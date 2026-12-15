@@ -1,0 +1,23 @@
+FormKey: 910424:Argonia.esp
+EditorID: ARG_Load_eso_twyllbek_left_alone
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 the people of Gideon left the Twyllbek ruins, Barsaebic Ayleid remains on the city's west side, to the swamp wildlife.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000885:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

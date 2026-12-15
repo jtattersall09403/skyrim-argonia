@@ -1,0 +1,10 @@
+FormKey: 910104:Argonia.esp
+EditorID: ARG_Load_everything_egg
+Description:
+  TargetLanguage: English
+  Value: A Gee-Rusleel Argonian once swept an arm over the swamp and said kronka-thatith, roughly 'everything-egg'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

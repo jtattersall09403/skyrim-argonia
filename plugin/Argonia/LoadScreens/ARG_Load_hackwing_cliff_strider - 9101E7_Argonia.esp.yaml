@@ -1,0 +1,10 @@
+FormKey: 9101E7:Argonia.esp
+EditorID: ARG_Load_hackwing_cliff_strider
+Description:
+  TargetLanguage: English
+  Value: Hackwings have anatomy much like cliff striders. Some historians blame the Dunmer for this, since for thousands of years they carried creatures out of Black Marsh.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

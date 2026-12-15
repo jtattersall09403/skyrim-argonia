@@ -1,0 +1,16 @@
+FormKey: 910437:Argonia.esp
+EditorID: ARG_Load_eso_hutan_tzel_suspicion
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 disappearances shook the Argonian village of Hutan-Tzel. When an Ivory Brigade expedition arrived, tensions flared and the residents suspected the soldiers were to blame.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 9101C3:Argonia.esp
+EditorID: ARG_Load_thorn_avumar
+Description:
+  TargetLanguage: English
+  Value: Thorn was once razed when a Naga named Avumar bargained with a Dremora. She turned the Deadlands' energy to steam in her boiler to reach the Deadlands.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

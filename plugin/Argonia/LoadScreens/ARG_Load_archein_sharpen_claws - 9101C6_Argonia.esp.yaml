@@ -1,0 +1,10 @@
+FormKey: 9101C6:Argonia.esp
+EditorID: ARG_Load_archein_sharpen_claws
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 the Archeins were known as raiders who sharpened their claws with pumice.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

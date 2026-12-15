@@ -1,0 +1,16 @@
+FormKey: 9101DD:Argonia.esp
+EditorID: ARG_Load_stillrise_illusion
+Description:
+  TargetLanguage: English
+  Value: Stillrise's skeleton villagers used illusion magic to look as before when outsiders visited. The charade lasted two decades before the Worm Cult came for their soul array.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 91040A:Argonia.esp
+EditorID: ARG_Load_deep_root_remnant_chamber
+Description:
+  TargetLanguage: English
+  Value: Deep-Root is a cavern beneath Root-Whisper Village. Its Remnant Chamber, lined with fountains of Hist sap, lies under the village's Hist tree.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

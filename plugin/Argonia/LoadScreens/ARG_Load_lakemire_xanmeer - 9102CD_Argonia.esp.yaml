@@ -1,0 +1,10 @@
+FormKey: 9102CD:Argonia.esp
+EditorID: ARG_Load_lakemire_xanmeer
+Description:
+  TargetLanguage: English
+  Value: Lakemire Xanmeer in the Deepmire was a picturesque underwater xanmeer once owned by an Argonian water mage.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

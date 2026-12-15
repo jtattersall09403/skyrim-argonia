@@ -1,0 +1,10 @@
+FormKey: 91033C:Argonia.esp
+EditorID: ARG_Load_topal_manlike_reptiles
+Description:
+  TargetLanguage: English
+  Value: The early Aldmeri explorer and poet Topal the Pilot described 'manlike reptiles, fleet of foot and running the length of this great mire' in Black Marsh.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

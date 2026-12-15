@@ -1,0 +1,29 @@
+FormKey: 03ABCA:Dragonborn.esm
+EditorID: DLC2RavenRock3
+Description:
+  TargetLanguage: English
+  Value: Raven Rock Mine, once one of the most abundant sources of ebony in Morrowind, was shut down in 4E 170. This led to a mass exodus from the town, cutting the population in half.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 0143B9:Dragonborn.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 5
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 03D050:Dragonborn.esm
+InitialScale: 0.2
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints:
+  Min: -25
+  Max: 25
+InitialTranslationOffset: 0, 0, 0
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

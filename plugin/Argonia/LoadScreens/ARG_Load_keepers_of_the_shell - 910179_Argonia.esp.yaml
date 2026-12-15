@@ -1,0 +1,16 @@
+FormKey: 910179:Argonia.esp
+EditorID: ARG_Load_keepers_of_the_shell
+Description:
+  TargetLanguage: English
+  Value: The Keepers of the Shell at the Hatching Pools of Shadowfen record every egg, its parents and the star sign of each hatchling.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

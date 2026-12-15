@@ -1,0 +1,19 @@
+FormKey: 10BFC4:Skyrim.esm
+EditorID: CreatureSpriggan
+Description:
+  TargetLanguage: English
+  Value: Little is known of the mysterious spriggans, save that they revere Skyrim's forested regions, and will defend these regions with their lives.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10BFC3:Skyrim.esm
+InitialScale: 1.2
+InitialRotation: 0, 0, 165
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -130
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

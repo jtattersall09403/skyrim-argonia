@@ -1,0 +1,10 @@
+FormKey: 9102CB:Argonia.esp
+EditorID: ARG_Load_deepmire_chukka_sei_hunts
+Description:
+  TargetLanguage: English
+  Value: Deepmire was once used by tribes for hunting during the Chukka-Sei, the Argonian coming-of-age ritual. By 2E 582 it was largely uninhabited and thought cursed.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

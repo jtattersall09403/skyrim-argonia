@@ -1,0 +1,10 @@
+FormKey: 910171:Argonia.esp
+EditorID: ARG_Load_ojel
+Description:
+  TargetLanguage: English
+  Value: Non-speakers of Jel are called 'ojel', literally 'Not of Argonian Tongue'. The word is not an insult.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

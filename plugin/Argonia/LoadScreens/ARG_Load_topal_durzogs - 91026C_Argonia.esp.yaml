@@ -1,0 +1,10 @@
+FormKey: 91026C:Argonia.esp
+EditorID: ARG_Load_topal_durzogs
+Description:
+  TargetLanguage: English
+  Value: By the Second Era a species of aquatic durzog, the Topal Durzog, had spread to the shores of Topal Bay. It was thought to have been bred by the goblins of the Coral-Splitter Tribe.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

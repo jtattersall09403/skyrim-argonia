@@ -1,0 +1,10 @@
+FormKey: 910147:Argonia.esp
+EditorID: ARG_Load_arnesian_war_3e396
+Description:
+  TargetLanguage: English
+  Value: The Arnesian War of 3E 396 began as a slave revolt in lands of House Dres. Morrowind won it and took territory in the south.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

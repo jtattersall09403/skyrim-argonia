@@ -1,0 +1,10 @@
+FormKey: 910361:Argonia.esp
+EditorID: ARG_Load_eventually_we_feed_roots
+Description:
+  TargetLanguage: English
+  Value: A Keeper guarding the hatching pools told an Argonian guide, 'Eventually we all feed the roots of the Tree. Is it your turn?'
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

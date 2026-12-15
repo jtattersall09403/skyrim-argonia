@@ -1,0 +1,10 @@
+FormKey: 910325:Argonia.esp
+EditorID: ARG_Load_hackwing_basket_thieves
+Description:
+  TargetLanguage: English
+  Value: Hackwings sunbathe on rocks and steal fruit and meat from baskets without eating it; they prefer corpses beside the road.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

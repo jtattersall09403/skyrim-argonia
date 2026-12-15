@@ -1,0 +1,16 @@
+FormKey: 91023B:Argonia.esp
+EditorID: ARG_Load_juilek_assassinated_dorsza_pass
+Description:
+  TargetLanguage: English
+  Value: Prince Juilek went to his mother in Gideon after ending the Four-Score War in 1E 2920. He was murdered in Dorsza Pass. Tavia died a few days later.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

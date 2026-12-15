@@ -1,0 +1,10 @@
+FormKey: 910363:Argonia.esp
+EditorID: ARG_Load_wamasu_egg_lightning_flash
+Description:
+  TargetLanguage: English
+  Value: A wamasu egg gives off lightning while the embryo grows. It is ready to hatch once the lightning is gone.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

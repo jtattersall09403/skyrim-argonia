@@ -1,0 +1,23 @@
+FormKey: 910129:Argonia.esp
+EditorID: ARG_Load_archon_coast
+Description:
+  TargetLanguage: English
+  Value: Archon stands on the eastern coast of Black Marsh, on the Padomaic Ocean. Marsh lies to its north and beaches to its south.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000891:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

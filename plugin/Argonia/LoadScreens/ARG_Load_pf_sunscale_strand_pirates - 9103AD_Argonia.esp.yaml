@@ -1,0 +1,16 @@
+FormKey: 9103AD:Argonia.esp
+EditorID: ARG_Load_pf_sunscale_strand_pirates
+Description:
+  TargetLanguage: English
+  Value: Sunscale Strand is an ancient Argonian ruin south-east of Alten Corimont. In 2E 582 Renrijra Maor pirates occupied it, seeking a treasure supposedly buried there.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000890:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

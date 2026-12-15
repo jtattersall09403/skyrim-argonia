@@ -1,0 +1,10 @@
+FormKey: 910380:Argonia.esp
+EditorID: ARG_Load_haj_mota_eggshell_bowls
+Description:
+  TargetLanguage: English
+  Value: Argonians sometimes craft bowls from haj mota eggshells, but the brittle shells crack unless the artisan works with great care.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

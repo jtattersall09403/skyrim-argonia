@@ -1,0 +1,10 @@
+FormKey: 91029F:Argonia.esp
+EditorID: ARG_Load_bright_throat_xeechki
+Description:
+  TargetLanguage: English
+  Value: Bright-Throat artisans made xeech'kis, or seed dolls, by growing a tree seed to great size and paring its roots into shape. They ranged from an Orc's fist to a grain of saltrice.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

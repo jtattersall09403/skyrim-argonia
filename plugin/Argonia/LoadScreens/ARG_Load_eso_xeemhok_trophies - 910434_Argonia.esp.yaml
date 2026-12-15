@@ -1,0 +1,10 @@
+FormKey: 910434:Argonia.esp
+EditorID: ARG_Load_eso_xeemhok_trophies
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 Xeemhok the Trophy-Taker, an Argonian behemoth, made his lair in a lagoon east of Stonewastes. The skeletons of challengers who had tried to kill him lay in the water as his 'trophies'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

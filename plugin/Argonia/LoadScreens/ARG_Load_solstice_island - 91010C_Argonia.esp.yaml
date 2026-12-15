@@ -1,0 +1,10 @@
+FormKey: 91010C:Argonia.esp
+EditorID: ARG_Load_solstice_island
+Description:
+  TargetLanguage: English
+  Value: Solstice is an isolated tropical island in the Southern Sea, south of Murkmire.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

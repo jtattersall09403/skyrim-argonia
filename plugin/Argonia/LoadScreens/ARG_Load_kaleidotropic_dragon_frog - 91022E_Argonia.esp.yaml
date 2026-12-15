@@ -1,0 +1,10 @@
+FormKey: 91022E:Argonia.esp
+EditorID: ARG_Load_kaleidotropic_dragon_frog
+Description:
+  TargetLanguage: English
+  Value: The kaleidotropic dragon frog of Black Marsh is mottled as a warning. Its poison is only a mild hallucinogen to people, which makes it a favoured pet.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

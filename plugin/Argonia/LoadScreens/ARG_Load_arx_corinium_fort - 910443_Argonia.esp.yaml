@@ -1,0 +1,16 @@
+FormKey: 910443:Argonia.esp
+EditorID: ARG_Load_arx_corinium_fort
+Description:
+  TargetLanguage: English
+  Value: The Second Empire made some advances into the edge of Black Marsh but did not stay long. By 2E 582 the old Imperial fort of Arx Corinium was held by denizens of the deep swamp.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

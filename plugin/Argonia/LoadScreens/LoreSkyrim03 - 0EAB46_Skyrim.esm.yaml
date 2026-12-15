@@ -1,0 +1,19 @@
+FormKey: 0EAB46:Skyrim.esm
+EditorID: LoreSkyrim03
+Description:
+  TargetLanguage: English
+  Value: '"Skyrim, also known as the Old Kingdom or the Fatherland, was the first region of Tamriel settled by humans..." -- Unknown, Provinces of Tamriel'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10DEA5:Skyrim.esm
+InitialScale: 2.5
+InitialRotation: 0, -15, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -15
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

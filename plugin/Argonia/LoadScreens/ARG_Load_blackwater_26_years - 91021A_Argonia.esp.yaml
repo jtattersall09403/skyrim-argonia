@@ -1,0 +1,10 @@
+FormKey: 91021A:Argonia.esp
+EditorID: ARG_Load_blackwater_26_years
+Description:
+  TargetLanguage: English
+  Value: The Blackwater War ran twenty-six years, yet Valenca Arvina says its three campaigns had almost nothing in common with one another.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

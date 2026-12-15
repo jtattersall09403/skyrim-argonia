@@ -1,0 +1,16 @@
+FormKey: 9103BB:Argonia.esp
+EditorID: ARG_Load_hissmir_hist_sap
+Description:
+  TargetLanguage: English
+  Value: At Hissmir, ancient trials are celebrated so that natives and outsiders alike may commune with the Hist by consuming hist sap. Argonians have settled along the xanmeer and regard it as sacred.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 910210:Argonia.esp
+EditorID: ARG_Load_hist_icicle_tribe
+Description:
+  TargetLanguage: English
+  Value: Deep in Black Marsh, a tribe is said to be devoted to frost spells. Its Hist allegedly drips with icicles. Its people are said to live longer by living slower.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

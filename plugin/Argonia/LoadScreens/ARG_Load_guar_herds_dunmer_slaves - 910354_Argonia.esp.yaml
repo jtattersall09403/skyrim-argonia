@@ -1,0 +1,10 @@
+FormKey: 910354:Argonia.esp
+EditorID: ARG_Load_guar_herds_dunmer_slaves
+Description:
+  TargetLanguage: English
+  Value: The Dunmer traditionally set Saxhleel slaves to herd and handle their guar.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

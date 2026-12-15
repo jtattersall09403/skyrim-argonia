@@ -1,0 +1,16 @@
+FormKey: 910234:Argonia.esp
+EditorID: ARG_Load_ivory_brigade_founding
+Description:
+  TargetLanguage: English
+  Value: After the Second Era empire collapsed, Tarnian Lovidicus of Leyawiin proposed an army of unpaid legionaries and native Blackwooders. It became the Ivory Brigade under Captain Rian Liore.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

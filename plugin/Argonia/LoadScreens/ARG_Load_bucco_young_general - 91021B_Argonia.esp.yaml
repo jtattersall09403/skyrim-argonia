@@ -1,0 +1,10 @@
+FormKey: 91021B:Argonia.esp
+EditorID: ARG_Load_bucco_young_general
+Description:
+  TargetLanguage: English
+  Value: Augurius Bucco was a general by twenty-five. Valenca Arvina thinks pride led him to Black Marsh, where he saw his ticket to Grand Marshal.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

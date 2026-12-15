@@ -1,0 +1,10 @@
+FormKey: 9103C4:Argonia.esp
+EditorID: ARG_Load_atanaz_wamasu_guide
+Description:
+  TargetLanguage: English
+  Value: At the Atanaz Ruins a guide to caring for the tribe's wamasu lay near the beast.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

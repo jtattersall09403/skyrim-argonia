@@ -1,0 +1,10 @@
+FormKey: 91038D:Argonia.esp
+EditorID: ARG_Load_twin_lamps
+Description:
+  TargetLanguage: English
+  Value: The Twin Lamps, a Morrowind abolitionist society, hid escaped Argonian and Khajiit slaves and marked safe-house farms by hanging two lanterns in the window.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

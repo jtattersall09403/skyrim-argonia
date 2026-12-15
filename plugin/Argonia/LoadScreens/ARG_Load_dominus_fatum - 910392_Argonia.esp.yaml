@@ -1,0 +1,10 @@
+FormKey: 910392:Argonia.esp
+EditorID: ARG_Load_dominus_fatum
+Description:
+  TargetLanguage: English
+  Value: The Imperial ship Dominus Fatum was once the flagship of House Indoril, taken at Tear Harbor in the War for Silyanorn. Its crew later braved the rivers to capture Red Bramman.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

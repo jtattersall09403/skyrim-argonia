@@ -1,0 +1,10 @@
+FormKey: 9103A6:Argonia.esp
+EditorID: ARG_Load_pf_hist_right_skins
+Description:
+  TargetLanguage: English
+  Value: Most naheesh elders hold that the Hist provides 'the right skins at the right time'. One scholar found that differences between tribes, like the Sarpa and Naga, match the habitat around each tribe's Hist.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

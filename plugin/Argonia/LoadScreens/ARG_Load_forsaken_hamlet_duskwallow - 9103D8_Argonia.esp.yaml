@@ -1,0 +1,23 @@
+FormKey: 9103D8:Argonia.esp
+EditorID: ARG_Load_forsaken_hamlet_duskwallow
+Description:
+  TargetLanguage: English
+  Value: The Forsaken Hamlet, an abandoned village in eastern Shadowfen north of Alten Corimont, was formerly named Duskwallow Hamlet.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000890:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

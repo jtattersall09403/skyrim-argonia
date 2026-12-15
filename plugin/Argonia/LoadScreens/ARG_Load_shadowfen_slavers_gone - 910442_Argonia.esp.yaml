@@ -1,0 +1,16 @@
+FormKey: 910442:Argonia.esp
+EditorID: ARG_Load_shadowfen_slavers_gone
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 Shadowfen had seen more contact with Tamriel than most of Black Marsh, because Dunmer slavers once worked out of Stormhold. The Argonians were back in charge.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

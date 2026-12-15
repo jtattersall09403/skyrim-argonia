@@ -1,0 +1,19 @@
+FormKey: 106AF1:Skyrim.esm
+EditorID: DaedricPrinceMehrunesDagon
+Description:
+  TargetLanguage: English
+  Value: Mehrunes Dagon is the Daedric Prince of destruction, revolution, and ambition. He caused the Oblivion Crisis when he attempted to enter Tamriel in his true, and terrible, form.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 000E87:Skyrim.esm
+InitialScale: 0.6
+InitialRotation: 0, 0, -30
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -20, 0, -40
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

@@ -1,0 +1,10 @@
+FormKey: 910432:Argonia.esp
+EditorID: ARG_Load_eso_vunalk_four_pools
+Description:
+  TargetLanguage: English
+  Value: 'Vunalk holds four pools: the Humble Pool, the Remorseful Pool, the Penitent Pool and the Frog Pool.'
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

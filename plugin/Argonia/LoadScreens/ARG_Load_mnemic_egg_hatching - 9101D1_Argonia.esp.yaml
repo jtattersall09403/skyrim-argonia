@@ -1,0 +1,16 @@
+FormKey: 9101D1:Argonia.esp
+EditorID: ARG_Load_mnemic_egg_hatching
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 Dominion forces used the Mnemic Egg to cut the Hist's tie to eggs at the Hatching Pools. Many Keepers died. Many eggs were saved and entrusted to Vicecanon Servyna of Stormhold, who brought them to Hissmir.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

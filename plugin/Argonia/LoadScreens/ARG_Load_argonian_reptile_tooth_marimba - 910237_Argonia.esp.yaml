@@ -1,0 +1,10 @@
+FormKey: 910237:Argonia.esp
+EditorID: ARG_Load_argonian_reptile_tooth_marimba
+Description:
+  TargetLanguage: English
+  Value: One Argonian style of marimba is made of carefully chosen resonant reptile teeth.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

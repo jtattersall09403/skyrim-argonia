@@ -1,0 +1,19 @@
+FormKey: 10665E:Skyrim.esm
+EditorID: DaedricPrinceClavicusVile
+Description:
+  TargetLanguage: English
+  Value: Clavicus Vile is the Daedric Prince of Power. He is fond of enticing mortals with tempting pacts... which they later come to regret.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 109518:Skyrim.esm
+InitialScale: 3
+InitialRotation: 0, 0, 165
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -8
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

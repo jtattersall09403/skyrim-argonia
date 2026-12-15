@@ -1,0 +1,16 @@
+FormKey: 910281:Argonia.esp
+EditorID: ARG_Load_lilmoth_hist_psychotic
+Description:
+  TargetLanguage: English
+  Value: Lilmoth's rogue Hist tree was deranged. It mind-controlled the An-Xileel of the city and used them to grow Umbriel's undead army.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

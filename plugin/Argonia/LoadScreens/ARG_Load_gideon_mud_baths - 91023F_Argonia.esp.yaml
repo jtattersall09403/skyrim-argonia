@@ -1,0 +1,16 @@
+FormKey: 91023F:Argonia.esp
+EditorID: ARG_Load_gideon_mud_baths
+Description:
+  TargetLanguage: English
+  Value: Inky-Claws, an Argonian traveller in Western Skyrim, wished their shell-siblings in Gideon were with them, though some days they did not blame them for staying in the tepid mud-baths.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 910195:Argonia.esp
+EditorID: ARG_Load_shadowscales_4e201
+Description:
+  TargetLanguage: English
+  Value: A lone Shadowscale in Skyrim stated that their order was no longer a fully functioning group by 4E 201.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 06467D:Skyrim.esm
+EditorID: CharacterSkillIllusion
+Description:
+  TargetLanguage: English
+  Value: The School of Illusion focuses on the manipulation of an enemy's mind, and is used to cast spells like Fear, Charm, and Invisibility.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10D186:Skyrim.esm
+InitialScale: 2.5
+InitialRotation: 0, -15, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -15
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

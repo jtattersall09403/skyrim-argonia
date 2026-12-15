@@ -1,0 +1,16 @@
+FormKey: 910282:Argonia.esp
+EditorID: ARG_Load_lilmoth_first_victims
+Description:
+  TargetLanguage: English
+  Value: The people of Lilmoth were Umbriel's first victims. Undead sea creatures overwhelmed them. They joined its army as the floating city passed overhead in 4E 48.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

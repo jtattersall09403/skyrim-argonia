@@ -1,0 +1,23 @@
+FormKey: 910126:Argonia.esp
+EditorID: ARG_Load_gideon_twyllbek
+Description:
+  TargetLanguage: English
+  Value: Gideon stands on the flooded ruin of the Ayleid city Twyllbek, which Barsaebic Ayleids built after fleeing Cyrodiil.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000885:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 910226:Argonia.esp
+EditorID: ARG_Load_riverback_old_gars_eaten
+Description:
+  TargetLanguage: English
+  Value: A Riverback fishing gar is cared for until it grows too old, and then it is eaten too.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

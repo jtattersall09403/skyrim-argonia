@@ -1,0 +1,21 @@
+FormKey: 064689:Skyrim.esm
+VersionControl: 79128
+EditorID: MagicFrost
+Version2: 9
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 07A91C:Skyrim.esm
+InitialScale: 1.3
+InitialRotation: 0, 0, -35
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -40
+CameraPath: Cameras\LSCameraPanDown01.nif

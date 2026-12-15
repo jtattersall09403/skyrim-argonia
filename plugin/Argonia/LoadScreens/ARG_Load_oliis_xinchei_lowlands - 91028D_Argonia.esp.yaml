@@ -1,0 +1,16 @@
+FormKey: 91028D:Argonia.esp
+EditorID: ARG_Load_oliis_xinchei_lowlands
+Description:
+  TargetLanguage: English
+  Value: The Xinchei-Konu Monument stood in the lowlands where Oliis Bay's waters flow into the grassy fields east of Lilmoth.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

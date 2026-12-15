@@ -1,0 +1,21 @@
+FormKey: 033A41:ccBGSSSE001-Fish.esm
+VersionControl: 1977919
+EditorID: ccBGSSSE001_LoadScreenFishing02
+Version2: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 033A3F:ccBGSSSE001-Fish.esm
+InitialScale: 1
+InitialRotation: -16, 0, 22
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -20, -30, -30
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

@@ -1,0 +1,10 @@
+FormKey: 910121:Argonia.esp
+EditorID: ARG_Load_hist_whispers
+Description:
+  TargetLanguage: English
+  Value: A marsh-born Argonian who rests a hand on Hist bark or sits beneath its boughs hears whispers or songs and perceives faint smells.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

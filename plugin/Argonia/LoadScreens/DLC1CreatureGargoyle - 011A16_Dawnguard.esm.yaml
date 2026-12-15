@@ -1,0 +1,19 @@
+FormKey: 011A16:Dawnguard.esm
+EditorID: DLC1CreatureGargoyle
+Description:
+  TargetLanguage: English
+  Value: Gargoyles are magical creatures that can form a stony skin when stationary, making it easy to mistake them for a statue. Their claws are able to absorb Health from their victims.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 005058:Dawnguard.esm
+InitialScale: 1.5
+InitialRotation: -10, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -30
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

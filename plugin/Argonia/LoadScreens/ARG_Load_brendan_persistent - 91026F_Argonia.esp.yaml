@@ -1,0 +1,10 @@
+FormKey: 91026F:Argonia.esp
+EditorID: ARG_Load_brendan_persistent
+Description:
+  TargetLanguage: English
+  Value: The historian Brendan the Persistent praised Argonian culture as noble and beautiful, then disappeared on his final expedition into the deeper swamps of Black Marsh.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

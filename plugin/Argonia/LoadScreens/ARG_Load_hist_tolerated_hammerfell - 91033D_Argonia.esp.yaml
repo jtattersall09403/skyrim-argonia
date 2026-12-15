@@ -1,0 +1,10 @@
+FormKey: 91033D:Argonia.esp
+EditorID: ARG_Load_hist_tolerated_hammerfell
+Description:
+  TargetLanguage: English
+  Value: A 1st Edition Pocket Guide uses 'hist' for one relatively intelligent strain of Argonian, peaceful enough to be tolerated in human kingdoms as far as western Hammerfell.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

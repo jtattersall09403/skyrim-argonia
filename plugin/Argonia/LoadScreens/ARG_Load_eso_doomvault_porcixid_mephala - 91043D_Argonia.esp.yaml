@@ -1,0 +1,16 @@
+FormKey: 91043D:Argonia.esp
+EditorID: ARG_Load_eso_doomvault_porcixid_mephala
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 the forces of Mehrunes Dagon and Mephala fought skirmishes inside Doomvault Porcixid, east of Gideon. Mephala sought to steal a mysterious construct from Dagon.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

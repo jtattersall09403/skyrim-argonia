@@ -1,0 +1,21 @@
+FormKey: 01E6BB:Skyrim.esm
+VersionControl: 79128
+EditorID: DoomstoneThiefTip
+Version2: 10
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 000DDF:Skyrim.esm
+InitialScale: 0.48
+InitialRotation: 0, 0, -30
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -15, 0, -55
+CameraPath: Cameras\LSCameraPanDown01.nif

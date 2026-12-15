@@ -1,0 +1,10 @@
+FormKey: 910358:Argonia.esp
+EditorID: ARG_Load_haj_ei_name
+Description:
+  TargetLanguage: English
+  Value: "An Argonian named Haj-Ei may take the Tamrielic name Hides-His-Eyes: 'haj' is Jel for hidden and 'ei' for eye. Sometimes a Tamrielic name translates the Jel one."
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

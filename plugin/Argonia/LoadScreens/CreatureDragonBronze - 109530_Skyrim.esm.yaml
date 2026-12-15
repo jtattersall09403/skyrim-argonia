@@ -1,0 +1,21 @@
+FormKey: 109530:Skyrim.esm
+VersionControl: 79128
+EditorID: CreatureDragonBronze
+Version2: 10
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A169:Skyrim.esm
+InitialScale: 0.35
+InitialRotation: 0, 0, 135
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -140
+CameraPath: Cameras\LSCameraPanRGTZoomINBig.nif

@@ -1,0 +1,10 @@
+FormKey: 91033B:Argonia.esp
+EditorID: ARG_Load_teeba_hatsei_best_players
+Description:
+  TargetLanguage: English
+  Value: The best teeba-hatsei players are short and bulky, with broad tails and swinging hips. Walls vary by village; at Xiniss the wall is twenty hands tall.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

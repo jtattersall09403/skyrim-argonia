@@ -1,0 +1,10 @@
+FormKey: 910105:Argonia.esp
+EditorID: ARG_Load_regions_of_the_marsh
+Description:
+  TargetLanguage: English
+  Value: Black Marsh holds many regions, among them Blackwood, Gloommire, Middle Argonia, Murkmire, Shadowfen, Thornmarsh and the Ultherus Swamp.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

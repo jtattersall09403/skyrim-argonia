@@ -1,0 +1,10 @@
+FormKey: 9102C0:Argonia.esp
+EditorID: ARG_Load_dead_water_behemoth_rite
+Description:
+  TargetLanguage: English
+  Value: The Dead-Water Hist made its tribe a behemoth, or Xal-Krona (Sacred Behemoth), to test young warriors in their rite of passage. Behemoths are made by drinking Hist sap.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 91010D:Argonia.esp
+EditorID: ARG_Load_rotting_caravans
+Description:
+  TargetLanguage: English
+  Value: In The Argonian Account, poor roads mean that grain, meat and vegetables reach every destination in some stage of rot.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

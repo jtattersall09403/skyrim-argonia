@@ -1,0 +1,16 @@
+FormKey: 9101B5:Argonia.esp
+EditorID: ARG_Load_stormhold_vicecanon
+Description:
+  TargetLanguage: English
+  Value: In the Second Era Stormhold's vicecanons rose to lead the city. They did the work that councillors or tribal leaders did elsewhere.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

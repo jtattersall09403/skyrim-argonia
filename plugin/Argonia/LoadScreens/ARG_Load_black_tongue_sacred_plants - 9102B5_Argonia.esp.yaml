@@ -1,0 +1,10 @@
+FormKey: 9102B5:Argonia.esp
+EditorID: ARG_Load_black_tongue_sacred_plants
+Description:
+  TargetLanguage: English
+  Value: In the Second Era the Black-Tongues knew fourteen xal-fek, or sacred plants. One, the leviathan pizzle, was often mistaken for a poisonous mud blossom and went into their Dread Fathering Elixir.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

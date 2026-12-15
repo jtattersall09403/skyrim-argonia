@@ -1,0 +1,16 @@
+FormKey: 9101B9:Argonia.esp
+EditorID: ARG_Load_lost_book_of_wisdom
+Description:
+  TargetLanguage: English
+  Value: Before Duskfall the ancient Argonians wrote a book of wisdom on Stormhold Crystals. It was forgotten through Argonian disinterest in the past and lost in the caverns below Stormhold.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

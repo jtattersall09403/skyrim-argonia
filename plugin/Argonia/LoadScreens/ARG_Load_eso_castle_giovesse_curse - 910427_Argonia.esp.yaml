@@ -1,0 +1,16 @@
+FormKey: 910427:Argonia.esp
+EditorID: ARG_Load_eso_castle_giovesse_curse
+Description:
+  TargetLanguage: English
+  Value: Castle Giovesse, a ruined Imperial fort north of Gideon, was haunted in 2E 582 by spectral figures, following a mysterious curse cast centuries earlier.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

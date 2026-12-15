@@ -1,0 +1,10 @@
+FormKey: 91039D:Argonia.esp
+EditorID: ARG_Load_pf_battle_argonia_retreat
+Description:
+  TargetLanguage: English
+  Value: After the Battle of Argonia in 1E 2811 the Argonians were in full retreat by First Seed, into the shadowy interior. The Empire chose to press on with a full invasion before they could regroup.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

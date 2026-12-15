@@ -1,0 +1,23 @@
+FormKey: 91023A:Argonia.esp
+EditorID: ARG_Load_tavia_guard_zuuk
+Description:
+  TargetLanguage: English
+  Value: Empress Tavia, jailed in Castle Giovesse, was guarded by the Kothringi knight Zuuk. He carried her secret letters. In 1E 2920 she reached the Morag Tong through him.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

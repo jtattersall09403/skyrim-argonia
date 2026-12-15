@@ -1,0 +1,16 @@
+FormKey: 910439:Argonia.esp
+EditorID: ARG_Load_eso_silent_halls_harrada
+Description:
+  TargetLanguage: English
+  Value: The Silent Halls are an Argonian ruin south of Gideon, with a xanmeer and a Hist overlook. In 2E 582 the Sul-Xan held them and cultivated Harrada Root for their own nefarious ends.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

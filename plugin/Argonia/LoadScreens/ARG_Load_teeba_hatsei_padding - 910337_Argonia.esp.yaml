@@ -1,0 +1,10 @@
+FormKey: 910337:Argonia.esp
+EditorID: ARG_Load_teeba_hatsei_padding
+Description:
+  TargetLanguage: English
+  Value: Some teeba-hatsei players pad their hips with wood and dried wasso leaves, though most Argonians make fun of them for it.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

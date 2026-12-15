@@ -1,0 +1,10 @@
+FormKey: 910145:Argonia.esp
+EditorID: ARG_Load_ebonheart_pact
+Description:
+  TargetLanguage: English
+  Value: The Ebonheart Pact grew from the 2E 572 victory. Only the tribes of Thornmarsh, Shadowfen and Murkmire chose to join. The Pact had ceased to exist by the end of the Second Era.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

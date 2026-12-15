@@ -1,0 +1,16 @@
+FormKey: 910248:Argonia.esp
+EditorID: ARG_Load_panther_river_nibenay_border
+Description:
+  TargetLanguage: English
+  Value: South of the Nibenay Basin, the Panther River marks the border with Blackwood.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

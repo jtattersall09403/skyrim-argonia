@@ -1,0 +1,35 @@
+FormKey: 0BC2E7:Skyrim.esm
+EditorID: CityWhiterun04
+Version2: 13
+Description:
+  TargetLanguage: English
+  Value: The tree in Whiterun's Wind District is called the Gildergreen, and is considered sacred by worshippers of Kynareth.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetQuestCompletedConditionData
+    Quest: 01C48E:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 018A56:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 108D69:Skyrim.esm
+InitialScale: 0.15
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, 20
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

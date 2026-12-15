@@ -1,0 +1,10 @@
+FormKey: 910377:Argonia.esp
+EditorID: ARG_Load_non_reptilian_folk_flu
+Description:
+  TargetLanguage: English
+  Value: The non-Argonian peoples of Black Marsh were recorded well into the Second Era. In 2E 560 the Knahaten Flu killed all non-reptilian folk and drove every outsider from the province.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

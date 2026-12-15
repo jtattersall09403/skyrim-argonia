@@ -1,0 +1,10 @@
+FormKey: 910150:Argonia.esp
+EditorID: ARG_Load_rormasu
+Description:
+  TargetLanguage: English
+  Value: Crocodiles, known locally as rormasu, are common throughout Black Marsh.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

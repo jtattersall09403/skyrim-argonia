@@ -1,0 +1,16 @@
+FormKey: 9103A9:Argonia.esp
+EditorID: ARG_Load_pf_helstrom_spiny_lashes
+Description:
+  TargetLanguage: English
+  Value: Extended eyelid spines are all the rage among the fashionable Saxhleel of Helstrom this season, but one should not blink while kissing.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

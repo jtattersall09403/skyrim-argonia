@@ -1,0 +1,44 @@
+FormKey: 100F7E:Skyrim.esm
+EditorID: DBSanctuary4
+Description:
+  TargetLanguage: English
+  Value: The Dark Brotherhood was once greatly feared and respected, but the organization is now but a shadow of its former self.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 50
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetStageConditionData
+    Quest: 03CEDA:Skyrim.esm
+  ComparisonValue: 70
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 03444E:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 019429:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 011D62:unofficial skyrim special edition patch.esp
+InitialScale: 0.5
+InitialRotation: 0, 0, -115
+RotationOffsetConstraints:
+  Min: -5
+  Max: 5
+InitialTranslationOffset: 0, 0, -68
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

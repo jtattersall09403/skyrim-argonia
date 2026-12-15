@@ -1,0 +1,10 @@
+FormKey: 910388:Argonia.esp
+EditorID: ARG_Load_marsh_giants_hist
+Description:
+  TargetLanguage: English
+  Value: The Hist have a long, acrimonious history with the marsh giants and urge Argonians to avoid them. Argonians sometimes harvest fallen giants' blood for paints and inks.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

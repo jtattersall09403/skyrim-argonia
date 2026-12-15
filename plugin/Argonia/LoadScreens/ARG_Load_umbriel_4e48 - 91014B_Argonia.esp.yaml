@@ -1,0 +1,16 @@
+FormKey: 91014B:Argonia.esp
+EditorID: ARG_Load_umbriel_4e48
+Description:
+  TargetLanguage: English
+  Value: Umbriel, a floating island of Oblivion, first appeared off the coast south of Lilmoth in 4E 48. A rogue Hist tree had summoned it.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

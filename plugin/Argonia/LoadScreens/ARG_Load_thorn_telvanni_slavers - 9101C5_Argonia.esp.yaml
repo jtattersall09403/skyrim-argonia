@@ -1,0 +1,16 @@
+FormKey: 9101C5:Argonia.esp
+EditorID: ARG_Load_thorn_telvanni_slavers
+Description:
+  TargetLanguage: English
+  Value: Because House Telvanni never joined the Ebonheart Pact in the Second Era, its slavers were still free to take Argonians, even from the north.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

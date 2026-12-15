@@ -1,0 +1,10 @@
+FormKey: 91046C:Argonia.esp
+EditorID: ARG_Load_listen_for_alarm_calls
+Description:
+  TargetLanguage: English
+  Value: Birds that scold and fly up mean a predator is close on the ground. A thin, high whistle and then silence means something hunts from the air. When the frogs and insects go quiet, look around.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

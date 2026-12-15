@@ -1,0 +1,10 @@
+FormKey: 9103F5:Argonia.esp
+EditorID: ARG_Load_seasons_shaja_nushmeeko_youth
+Description:
+  TargetLanguage: English
+  Value: Shaja-Nushmeeko is the month of the semi-humanoid lizard. Argonians debate whether it stands for a hatchling or their cultural origins. Many adolescents gather. Romances often begin.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 01E7C4:Skyrim.esm
+EditorID: DoomstoneLoverTip
+Description:
+  TargetLanguage: English
+  Value: The Lover Stone ability lets you learn all skills a little faster, but not as much as the Thief, Warrior, or Mage Stones.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 000DE7:Skyrim.esm
+InitialScale: 0.48
+InitialRotation: 0, 0, -30
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -15, 0, -55
+CameraPath: Cameras\LSCameraPanDown01.nif

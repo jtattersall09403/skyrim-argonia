@@ -1,0 +1,16 @@
+FormKey: 910417:Argonia.esp
+EditorID: ARG_Load_moss_foot_croakers
+Description:
+  TargetLanguage: English
+  Value: Moss-foot croakers nest in the reeds along the shore east of Lilmoth. These green frogs have no natural predators and eagerly greet visitors.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

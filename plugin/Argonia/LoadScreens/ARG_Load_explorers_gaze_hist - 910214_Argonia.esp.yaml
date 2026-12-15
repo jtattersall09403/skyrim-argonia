@@ -1,0 +1,10 @@
+FormKey: 910214:Argonia.esp
+EditorID: ARG_Load_explorers_gaze_hist
+Description:
+  TargetLanguage: English
+  Value: The Improved Emperor's Guide says only the hardiest Imperial explorers, past swamp rot and fleshfly bites, ever reach the innermost swamps and gaze upon a Hist tree.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

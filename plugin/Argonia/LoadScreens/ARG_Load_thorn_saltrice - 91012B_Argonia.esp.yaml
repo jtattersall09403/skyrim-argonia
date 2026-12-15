@@ -1,0 +1,16 @@
+FormKey: 91012B:Argonia.esp
+EditorID: ARG_Load_thorn_saltrice
+Description:
+  TargetLanguage: English
+  Value: Fields of saltrice lie around Thorn. House Dres profited from them while it held the city.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 910103:Argonia.esp
+EditorID: ARG_Load_no_word_for_homeland
+Description:
+  TargetLanguage: English
+  Value: The Argonians have no word in Jel for their homeland, partly because they do not see it as a single nation.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,46 @@
+{
+ "_about": "The main menu and the loading screens as game files (owner, #128, 2026-12-15: both mock-ups approved, 'Implement that for our game now'; docs/design/menus.md). tools/newart/menus.py builds them on the machine from these rows: the two approved mock-ups (our own pictures, in the bucket at `sources`) made into one clean Hist plate and a menu plate with the lettering, the planes that carry them, the font library and the font config, and the loading menu's recipe. Boxes are [left, top, right, bottom] in the mock-ups' 1600 x 900 pixels.",
+ "sources": "s3://argonia-private-050977237313/nw/art/menus/",
+ "mock_loading": "mock-loading.png",
+ "mock_menu": "mock-menu.png",
+ "clean": {
+  "_about": "Parts of one mock-up taken from the other to make the bare plate: the loading mock-up's fact text and level bar, the menu mock-up's list and version number.",
+  "loading_text": [240, 690, 1360, 785],
+  "level_bar": [1230, 815, 1560, 865],
+  "menu_list": [1380, 490, 1545, 735],
+  "version": [30, 840, 80, 875],
+  "title_line": [880, 150, 1340, 200]
+ },
+ "lettering": {
+  "_about": "The ARGONIA lettering is the approved mock-up's own; the line over it says the game's name (owner, #128: 'Should be The Elder Scrolls Argonia'), set in Alegreya at the old line's size and spacing; the gap between the R's bowl and its leg is filled (owner, #128: 'there's a small sliver of black like the tail is disconnected from the rest of the letter, fill it in').",
+  "box": [760, 150, 1460, 310],
+  "title_text": "THE ELDER SCROLLS",
+  "title_font": "Alegreya.ttf",
+  "title_px": 40,
+  "title_tracking": 0.32,
+  "title_centre_x": 1110,
+  "title_baseline": 190,
+  "r_gap": [900, 250, 920, 260]
+ },
+ "fonts": {
+  "_about": "Faces compiled into interface/fonts_argonia.swf and mapped by our fontconfig.txt (made from the player's own, every other map kept). The menu list's face is our pick for his first look (owner, #128: 'do it with one of the new fonts (whatever you judge best initially, I will feedback)'); the loading text keeps the mock-up's face (owner, #128: 'I like the font on the mocked up loading screen for that screen though so keep that'). Licences: mods/sourcing-register.json.",
+  "library": "fonts_argonia.swf",
+  "faces": {"Pelagiad": "Pelagiad.ttf", "Alegreya Italic": "Alegreya-Italic.ttf"},
+  "maps": {"$StartMenuFont": "Pelagiad", "$ArgoniaLoadingFont": "Alegreya Italic"}
+ },
+ "loading_menu": {
+  "_about": "The recipe on the loading menu (SkyUI's copy wins in our load order, measured 2026-12-15): the fact's text field centred under the plate as on the mock-up, in the mock-up's face and colour. Stage pixels of 1280 x 720.",
+  "width": 860,
+  "centre_x": 640,
+  "top": 548,
+  "size": 22,
+  "colour": "#E9DFC6",
+  "face": "$ArgoniaLoadingFont"
+ },
+ "planes": {
+  "_about": "Flat planes in the X-Z plane facing +Y (x+ is screen left in the loading view, measured in game 2026-11-01). The loading plane is 150 units across (140 filled the screen, measured 2026-11-01); the main menu plane stands where Skyrim's logo stands (its bounds y 14 to 19.6, z -37 to 37) and is sized to fill; its scale is the walker's check.",
+  "load": {"width": 150, "height": 84.4, "centre": [0, 0, 0]},
+  "menu": {"width": 400, "height": 225, "centre": [0, 15, -40]}
+ },
+ "texture": [2048, 1024]
+}

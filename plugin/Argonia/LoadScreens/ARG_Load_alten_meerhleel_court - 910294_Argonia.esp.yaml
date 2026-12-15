@@ -1,0 +1,10 @@
+FormKey: 910294:Argonia.esp
+EditorID: ARG_Load_alten_meerhleel_court
+Description:
+  TargetLanguage: English
+  Value: The tribes thought Alten Meerhleel too close to the swamps. To win them over its harbourmaster built a teeba-enoo court north of the docks, which became a popular attraction.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

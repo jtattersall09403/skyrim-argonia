@@ -1,0 +1,16 @@
+FormKey: 91044D:Argonia.esp
+EditorID: ARG_Load_atanaz_stonework
+Description:
+  TargetLanguage: English
+  Value: Those who call Argonians 'primitives' would do well to consider their stonework, built for eternity despite the relentless rot of Black Marsh. The still-solid corridors of ancient Atanaz are an example.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

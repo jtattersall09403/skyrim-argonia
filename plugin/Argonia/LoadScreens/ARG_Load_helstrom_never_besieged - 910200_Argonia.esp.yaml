@@ -1,0 +1,23 @@
+FormKey: 910200:Argonia.esp
+EditorID: ARG_Load_helstrom_never_besieged
+Description:
+  TargetLanguage: English
+  Value: Cirantille's book says the Empire never approached Helstrom with a siege in mind. It was content to take in the northern and western borderlands.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

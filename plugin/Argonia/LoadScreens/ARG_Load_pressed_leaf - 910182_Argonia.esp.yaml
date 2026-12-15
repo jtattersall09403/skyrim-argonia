@@ -1,0 +1,10 @@
+FormKey: 910182:Argonia.esp
+EditorID: ARG_Load_pressed_leaf
+Description:
+  TargetLanguage: English
+  Value: A sentimental Argonian may press and keep a leaf from their Hist tree to recall their tribe and family.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

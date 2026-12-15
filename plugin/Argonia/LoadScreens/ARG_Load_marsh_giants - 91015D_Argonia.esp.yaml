@@ -1,0 +1,10 @@
+FormKey: 91015D:Argonia.esp
+EditorID: ARG_Load_marsh_giants
+Description:
+  TargetLanguage: English
+  Value: Marsh giants are woodland spirits, described as the spriggans' prodigious cousins. They till soil and fell dead trees. They also hinder loggers and miners.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

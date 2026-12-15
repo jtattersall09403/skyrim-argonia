@@ -1,0 +1,19 @@
+FormKey: 10A16D:Skyrim.esm
+EditorID: CreatureSabreCat
+Description:
+  TargetLanguage: English
+  Value: The sabre cat of Skyrim is a giant, ferocious predator, and will often ambush travelers who stray too far from the roads, and into the wilds.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A165:Skyrim.esm
+InitialScale: 1.1
+InitialRotation: 0, 0, 30
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -5, 0, -75
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

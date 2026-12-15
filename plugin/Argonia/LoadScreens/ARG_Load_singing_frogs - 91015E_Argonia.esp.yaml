@@ -1,0 +1,10 @@
+FormKey: 91015E:Argonia.esp
+EditorID: ARG_Load_singing_frogs
+Description:
+  TargetLanguage: English
+  Value: Singing frogs live near the Panther River. Argonian musicians prize their chirping calls for use in vossa-satls.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

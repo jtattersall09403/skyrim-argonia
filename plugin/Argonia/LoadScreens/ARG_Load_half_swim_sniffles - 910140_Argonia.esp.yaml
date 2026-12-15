@@ -1,0 +1,10 @@
+FormKey: 910140:Argonia.esp
+EditorID: ARG_Load_half_swim_sniffles
+Description:
+  TargetLanguage: English
+  Value: Argonians were largely immune to the Knahaten Flu and called it the Half-Swim Sniffles.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

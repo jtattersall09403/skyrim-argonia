@@ -1,0 +1,10 @@
+FormKey: 9102DA:Argonia.esp
+EditorID: ARG_Load_ninth_legion_tsofeer
+Description:
+  TargetLanguage: English
+  Value: In Dradeiva's Journal an Argonian concludes that an ancestor of her egg-family led the Imperial Ninth Legion to the Tsofeer Caverns. A rockslide sealed the entrance. The binding ritual has not been performed since.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

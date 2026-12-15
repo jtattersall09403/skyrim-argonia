@@ -1,0 +1,10 @@
+FormKey: 9103F6:Argonia.esp
+EditorID: ARG_Load_seasons_saxhleel_crafts
+Description:
+  TargetLanguage: English
+  Value: In the month of Saxhleel the hunting and harvest are over, so tribe members turn to pottery, woodcarving and other creative pastimes.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

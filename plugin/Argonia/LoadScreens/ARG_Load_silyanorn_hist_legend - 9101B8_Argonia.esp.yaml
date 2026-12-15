@@ -1,0 +1,16 @@
+FormKey: 9101B8:Argonia.esp
+EditorID: ARG_Load_silyanorn_hist_legend
+Description:
+  TargetLanguage: English
+  Value: Before Silyanorn was founded, Ayleids and Argonians fought a great battle over the land. Local legend says the Hist later conquered the Ayleids.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

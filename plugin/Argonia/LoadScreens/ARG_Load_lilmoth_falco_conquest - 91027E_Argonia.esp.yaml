@@ -1,0 +1,23 @@
+FormKey: 91027E:Argonia.esp
+EditorID: ARG_Load_lilmoth_falco_conquest
+Description:
+  TargetLanguage: English
+  Value: General Lucinia Falco took Lilmoth and Archon during the Blackwater War of 1E 2833. She won the help of southeastern pirates and the Diamond Marines.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

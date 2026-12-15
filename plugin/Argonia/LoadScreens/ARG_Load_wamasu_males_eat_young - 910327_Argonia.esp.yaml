@@ -1,0 +1,10 @@
+FormKey: 910327:Argonia.esp
+EditorID: ARG_Load_wamasu_males_eat_young
+Description:
+  TargetLanguage: English
+  Value: Adult male wamasu are known to eat juvenile wamasu.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

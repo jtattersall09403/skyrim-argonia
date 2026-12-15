@@ -1,0 +1,19 @@
+FormKey: 106AF3:Skyrim.esm
+EditorID: DaedricPrinceMeridia
+Description:
+  TargetLanguage: English
+  Value: Meridia despises undead in any form, and is one of the few Daedric Princes not considered to be wholly evil.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A17A:Skyrim.esm
+InitialScale: 0.31
+InitialRotation: 0, 0, -15
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -140
+CameraPath: Cameras\LSCameraPanRGTZoomINBig.nif

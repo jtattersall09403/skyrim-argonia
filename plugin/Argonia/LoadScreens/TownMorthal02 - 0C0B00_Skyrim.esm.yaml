@@ -1,0 +1,29 @@
+FormKey: 0C0B00:Skyrim.esm
+EditorID: TownMorthal02
+Description:
+  TargetLanguage: English
+  Value: Morthal's small population and relatively remote location have kept it distant from most major conflicts in recent years.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 5
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 018A53:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10CC34:Skyrim.esm
+InitialScale: 1.4
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -15
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

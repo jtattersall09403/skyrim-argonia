@@ -1,0 +1,10 @@
+FormKey: 9103F4:Argonia.esp
+EditorID: ARG_Load_seasons_nushmeeko_labour
+Description:
+  TargetLanguage: English
+  Value: Nushmeeko (Lizard) honours swift, quiet labour. Every member of a tribe cleans, builds, repairs and prepares. Work is near constant.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 104AC1:Skyrim.esm
+EditorID: RacialPowersHighElf
+Description:
+  TargetLanguage: English
+  Value: High Elves are born with extra Magicka. They can use Highborn to regenerate Magicka quickly, for a short time.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10E43A:Skyrim.esm
+InitialScale: 1.4
+InitialRotation: 0, 0, 195
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -145
+CameraPath: Cameras\LSCameraPanUPZoomINBig.nif

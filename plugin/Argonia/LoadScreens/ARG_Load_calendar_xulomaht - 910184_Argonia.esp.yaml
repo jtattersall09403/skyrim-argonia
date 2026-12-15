@@ -1,0 +1,10 @@
+FormKey: 910184:Argonia.esp
+EditorID: ARG_Load_calendar_xulomaht
+Description:
+  TargetLanguage: English
+  Value: Xulomaht is the last month of the Argonian year. Communities mourn the passing year and hold festivals to remember the dead.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

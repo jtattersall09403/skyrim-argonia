@@ -1,0 +1,10 @@
+FormKey: 9102E3:Argonia.esp
+EditorID: ARG_Load_culinary_slugs_tsofeer
+Description:
+  TargetLanguage: English
+  Value: Indigo Bearded Blue slugs, the size of a Nord's thumb, are common in the bogs around Tsofeer Cavern. The Black-Banded Slider gives off an acrid black oil when disturbed.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

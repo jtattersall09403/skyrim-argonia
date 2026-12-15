@@ -1,0 +1,10 @@
+FormKey: 910163:Argonia.esp
+EditorID: ARG_Load_somnalius_fern
+Description:
+  TargetLanguage: English
+  Value: The somnalius fern is pale green and so delicate it crumbles at a touch. Inhaling it fatigues a creature.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

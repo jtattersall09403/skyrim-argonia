@@ -1,0 +1,10 @@
+FormKey: 91032A:Argonia.esp
+EditorID: ARG_Load_leviathan_kothringi_bugles
+Description:
+  TargetLanguage: English
+  Value: The Kothringi made bugles from the horns of swamp leviathans.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

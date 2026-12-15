@@ -1,0 +1,19 @@
+FormKey: 104ABE:Skyrim.esm
+EditorID: RacialPowersArgonian
+Description:
+  TargetLanguage: English
+  Value: Argonians can breathe underwater and are 50% resistant to diseases. Their Histskin power allows them to regenerate Health quickly, for a short time.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10BFBC:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 0, 135
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 20, 0, -135
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

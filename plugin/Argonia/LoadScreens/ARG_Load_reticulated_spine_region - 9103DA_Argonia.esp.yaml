@@ -1,0 +1,16 @@
+FormKey: 9103DA:Argonia.esp
+EditorID: ARG_Load_reticulated_spine_region
+Description:
+  TargetLanguage: English
+  Value: The Reticulated Spine is the northern region of Shadowfen. Stormhold sits at its centre, with Stillrise Village to the south-west and Mud Tree Village to the south.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

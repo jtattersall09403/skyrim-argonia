@@ -1,0 +1,10 @@
+FormKey: 9102A2:Argonia.esp
+EditorID: ARG_Load_bright_throat_root_herald
+Description:
+  TargetLanguage: English
+  Value: A Bright-Throat root-herald hunted for information and useful friends while other tribesmen hunted wamasu. The role was closer to an ambassador than a spy.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

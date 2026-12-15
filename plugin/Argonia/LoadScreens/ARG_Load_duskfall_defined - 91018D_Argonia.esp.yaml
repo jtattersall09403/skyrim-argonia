@@ -1,0 +1,10 @@
+FormKey: 91018D:Argonia.esp
+EditorID: ARG_Load_duskfall_defined
+Description:
+  TargetLanguage: English
+  Value: Duskfall is the slow decline of the old Saxhleel civilisation. Sources say 'the Hist led the way'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

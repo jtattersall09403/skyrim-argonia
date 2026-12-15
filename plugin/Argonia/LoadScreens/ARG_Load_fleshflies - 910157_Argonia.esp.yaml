@@ -1,0 +1,10 @@
+FormKey: 910157:Argonia.esp
+EditorID: ARG_Load_fleshflies
+Description:
+  TargetLanguage: English
+  Value: Fleshflies are blood-coloured insects, no bigger than grains of sand, that eat human flesh. Their swarms can deform a victim's face.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

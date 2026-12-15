@@ -1,0 +1,10 @@
+FormKey: 910326:Argonia.esp
+EditorID: ARG_Load_arpenia_grudge_crows
+Description:
+  TargetLanguage: English
+  Value: Gloommire's crows appear to hold grudges and pass them to their young. Locals warned that the crows near Arpenia were over-clever. One family followed a researcher back to camp and dropped stones on a colleague.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

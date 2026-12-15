@@ -1,0 +1,10 @@
+FormKey: 91014C:Argonia.esp
+EditorID: ARG_Load_umbriel_ends
+Description:
+  TargetLanguage: English
+  Value: Umbriel was finally carried to the lands of the Hist, where it settled into the boggy ground beneath a thick covering of trees.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

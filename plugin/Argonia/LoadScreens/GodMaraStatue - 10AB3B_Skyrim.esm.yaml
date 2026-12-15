@@ -1,0 +1,21 @@
+FormKey: 10AB3B:Skyrim.esm
+VersionControl: 79128
+EditorID: GodMaraStatue
+Version2: 3
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 0E3FC7:Skyrim.esm
+InitialScale: 0.75
+InitialRotation: 0, 0, 150
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -135
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

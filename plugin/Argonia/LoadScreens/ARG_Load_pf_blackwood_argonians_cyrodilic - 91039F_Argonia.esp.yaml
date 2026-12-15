@@ -1,0 +1,23 @@
+FormKey: 91039F:Argonia.esp
+EditorID: ARG_Load_pf_blackwood_argonians_cyrodilic
+Description:
+  TargetLanguage: English
+  Value: The Argonians of Blackwood speak Cyrodilic more precisely, do business more subtly and handle foreign customs better than their southern cousins. This often costs them ancient traditions.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

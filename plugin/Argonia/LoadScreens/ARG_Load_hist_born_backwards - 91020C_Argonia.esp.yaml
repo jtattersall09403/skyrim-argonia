@@ -1,0 +1,10 @@
+FormKey: 91020C:Argonia.esp
+EditorID: ARG_Load_hist_born_backwards
+Description:
+  TargetLanguage: English
+  Value: Argonians call the death of a Hist tree being 'born backwards'. Its death makes a Mnemic Egg holding the memories of that Hist and its Argonians.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

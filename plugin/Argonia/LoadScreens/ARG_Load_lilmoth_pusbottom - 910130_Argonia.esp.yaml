@@ -1,0 +1,16 @@
+FormKey: 910130:Argonia.esp
+EditorID: ARG_Load_lilmoth_pusbottom
+Description:
+  TargetLanguage: English
+  Value: Pusbottom, called the gangrenous heart of Lilmoth, was the district where the city's criminal underground worked.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

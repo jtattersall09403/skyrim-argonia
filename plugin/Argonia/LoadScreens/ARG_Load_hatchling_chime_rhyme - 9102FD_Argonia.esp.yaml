@@ -1,0 +1,10 @@
+FormKey: 9102FD:Argonia.esp
+EditorID: ARG_Load_hatchling_chime_rhyme
+Description:
+  TargetLanguage: English
+  Value: A hatchling's rhyme asks the hollow chimes to ferry thoughts of lazy streams to pleasant dreams and to 'guide us through the evening mist, home to the roots of our Hist'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

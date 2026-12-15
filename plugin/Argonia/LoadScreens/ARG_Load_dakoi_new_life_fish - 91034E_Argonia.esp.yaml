@@ -1,0 +1,16 @@
+FormKey: 91034E:Argonia.esp
+EditorID: ARG_Load_dakoi_new_life_fish
+Description:
+  TargetLanguage: English
+  Value: The Dakoi, a legendary fish, was said to surface only in the New Life season. Argonians fished Stormhold's waters for it, believing a catch brought a year of good fortune.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,21 @@
+FormKey: 10E70D:Skyrim.esm
+VersionControl: 79128
+EditorID: RacialPowersImperials
+Version2: 3
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10E70C:Skyrim.esm
+InitialScale: 1.4
+InitialRotation: 0, 0, 195
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -5, 0, -140
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

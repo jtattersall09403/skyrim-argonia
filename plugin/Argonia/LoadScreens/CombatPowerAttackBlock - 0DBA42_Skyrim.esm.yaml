@@ -1,0 +1,21 @@
+FormKey: 0DBA42:Skyrim.esm
+VersionControl: 79128
+EditorID: CombatPowerAttackBlock
+Version2: 6
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 036BC8:Skyrim.esm
+InitialScale: 1
+InitialRotation: 0, 0, 45
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -15, 0, -42
+CameraPath: Cameras\LSCameraPanDown01.nif

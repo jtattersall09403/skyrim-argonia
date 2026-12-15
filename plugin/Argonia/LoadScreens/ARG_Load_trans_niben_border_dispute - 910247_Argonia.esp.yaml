@@ -1,0 +1,16 @@
+FormKey: 910247:Argonia.esp
+EditorID: ARG_Load_trans_niben_border_dispute
+Description:
+  TargetLanguage: English
+  Value: The land along the Lower Niben in Blackwood is the Trans-Niben. Cyrodiil, Black Marsh and Elsweyr often disputed it. Around 3E 432 the Renrijra Krin set out to free it for the Khajiit.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

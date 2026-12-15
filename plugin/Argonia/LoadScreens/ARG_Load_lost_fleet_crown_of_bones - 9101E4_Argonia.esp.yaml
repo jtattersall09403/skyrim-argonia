@@ -1,0 +1,16 @@
+FormKey: 9101E4:Argonia.esp
+EditorID: ARG_Load_lost_fleet_crown_of_bones
+Description:
+  TargetLanguage: English
+  Value: About 1E 2260 the Coral Tower's fall pulled much of the All Flags Navy into Coldharbour. The Golden Era's captain made a pact with Molag Bal and ruled the skeletal sailors.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000890:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

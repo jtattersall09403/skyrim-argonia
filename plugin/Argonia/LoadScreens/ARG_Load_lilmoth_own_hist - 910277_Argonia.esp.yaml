@@ -1,0 +1,16 @@
+FormKey: 910277:Argonia.esp
+EditorID: ARG_Load_lilmoth_own_hist
+Description:
+  TargetLanguage: English
+  Value: No native Argonian tribe lived in Lilmoth, yet a Hist tree grew there. The city also held a sunken shrine to Xhon-Mehl the Fisher, the Ancestral Organ Lord of Lilmoth.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

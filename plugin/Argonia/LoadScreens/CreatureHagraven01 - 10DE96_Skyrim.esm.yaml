@@ -1,0 +1,19 @@
+FormKey: 10DE96:Skyrim.esm
+EditorID: CreatureHagraven01
+Description:
+  TargetLanguage: English
+  Value: While hagravens can be deadly with their claws in close combat, they can prove equally challenging at a distance, when casting Destruction spells.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10952C:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 0, 135
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -125
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

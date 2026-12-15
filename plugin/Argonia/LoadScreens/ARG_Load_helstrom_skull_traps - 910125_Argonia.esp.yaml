@@ -1,0 +1,16 @@
+FormKey: 910125:Argonia.esp
+EditorID: ARG_Load_helstrom_skull_traps
+Description:
+  TargetLanguage: English
+  Value: The Dead-Water tribe used skulls of the giant Helstrom crocodile as traps for animals or people.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 910422:Argonia.esp
+EditorID: ARG_Load_xeemhok_trophy_taker
+Description:
+  TargetLanguage: English
+  Value: "Xeemhok the Trophy-Taker, an Argonian behemoth, is found in his lagoon east of Stonewastes in Blackwood. He speaks of himself by name: 'Xeemhok pick teeth with your bones!'"
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

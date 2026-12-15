@@ -1,0 +1,10 @@
+FormKey: 91022D:Argonia.esp
+EditorID: ARG_Load_viridescent_dragon_frog_legend
+Description:
+  TargetLanguage: English
+  Value: A legend says viridescent dragon frogs were once as large as dragons but wingless. They envied the wings and bargained with Peryite, paying with their size.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

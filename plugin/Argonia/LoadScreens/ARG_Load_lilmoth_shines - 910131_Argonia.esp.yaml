@@ -1,0 +1,16 @@
+FormKey: 910131:Argonia.esp
+EditorID: ARG_Load_lilmoth_shines
+Description:
+  TargetLanguage: English
+  Value: Shines, harmless cousins of the deep swamp's will-o'-the-wisps, loomed around the mould-crusted Imperial villas of Old Imperial Lilmoth.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

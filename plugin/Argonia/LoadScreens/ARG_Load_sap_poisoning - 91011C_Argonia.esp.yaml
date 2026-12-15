@@ -1,0 +1,10 @@
+FormKey: 91011C:Argonia.esp
+EditorID: ARG_Load_sap_poisoning
+Description:
+  TargetLanguage: English
+  Value: Sap-speakers of the Miredancer tribe often suffer sap-poisoning. Its signs include a permanent golden mouth called 'gold tongue' and thickened, darkened scales called 'bark scale'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

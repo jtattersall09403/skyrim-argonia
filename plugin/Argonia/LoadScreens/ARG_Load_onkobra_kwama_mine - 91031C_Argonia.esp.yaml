@@ -1,0 +1,10 @@
+FormKey: 91031C:Argonia.esp
+EditorID: ARG_Load_onkobra_kwama_mine
+Description:
+  TargetLanguage: English
+  Value: Argonian slaves once overwhelmed their Dunmer slavers and seized the kwama mines of Black Marsh, the Onkobra Kwama Mine among them.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

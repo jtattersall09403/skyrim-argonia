@@ -1,0 +1,16 @@
+FormKey: 9101C1:Argonia.esp
+EditorID: ARG_Load_thorn_slave_coffles
+Description:
+  TargetLanguage: English
+  Value: House Dres rose to Great House through a mid-First Era slave raid on Thorn, led by Thalthil Dres. A silhouette painting, 'The Slave-Coffles of Thorn', depicts the raid.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

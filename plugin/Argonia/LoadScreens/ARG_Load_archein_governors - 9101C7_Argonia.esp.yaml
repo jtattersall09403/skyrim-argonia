@@ -1,0 +1,10 @@
+FormKey: 9101C7:Argonia.esp
+EditorID: ARG_Load_archein_governors
+Description:
+  TargetLanguage: English
+  Value: Under the Third Empire, Imperial governors of the coast used Archeins as advisors. Archeins were also made governors of rural Black Marsh.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

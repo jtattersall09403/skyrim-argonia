@@ -1,0 +1,36 @@
+FormKey: 0C19E4:Skyrim.esm
+EditorID: FactionCompanions04
+Description:
+  TargetLanguage: English
+  Value: Kodlak Whitemane is the Harbinger of the Companions. He does not give orders, but his word is highly respected both inside Jorrvaskr and through all the nine holds.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetStageDoneConditionData
+    Quest: 06E805:Skyrim.esm
+    Stage: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 8
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 018A56:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10CC3D:Skyrim.esm
+InitialScale: 3
+InitialRotation: 0, 0, 155
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -32
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

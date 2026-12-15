@@ -1,0 +1,10 @@
+FormKey: 91019C:Argonia.esp
+EditorID: ARG_Load_lilmothiit_fox_folk
+Description:
+  TargetLanguage: English
+  Value: The Lilmothiit, or Fox-Folk, were a nomadic vulpine beast race who held the southern coast of Black Marsh.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

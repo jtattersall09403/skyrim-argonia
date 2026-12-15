@@ -1,0 +1,21 @@
+FormKey: 06467F:Skyrim.esm
+VersionControl: 79128
+EditorID: CharacterSkillPickpocket
+Version2: 8
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10E85B:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: -8, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -30
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

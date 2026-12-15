@@ -1,0 +1,16 @@
+FormKey: 9101CE:Argonia.esp
+EditorID: ARG_Load_fish_boon_feast
+Description:
+  TargetLanguage: English
+  Value: The Fish Boon Feast, one of Shadowfen's oldest New Life customs, has able fishers bring their catch to those who cannot fish.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

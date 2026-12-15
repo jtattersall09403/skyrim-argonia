@@ -1,0 +1,16 @@
+FormKey: 910365:Argonia.esp
+EditorID: ARG_Load_archon_nut_trees
+Description:
+  TargetLanguage: English
+  Value: Trees around Archon bore large inedible nuts. Some residents climbed them to throw the nuts into the water for local sports.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

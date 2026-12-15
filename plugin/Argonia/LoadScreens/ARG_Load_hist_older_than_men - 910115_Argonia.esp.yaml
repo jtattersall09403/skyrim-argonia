@@ -1,0 +1,10 @@
+FormKey: 910115:Argonia.esp
+EditorID: ARG_Load_hist_older_than_men
+Description:
+  TargetLanguage: English
+  Value: Argonians say the Hist are older than all the races of Men and Mer. They claim the Hist were the first life on Tamriel.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

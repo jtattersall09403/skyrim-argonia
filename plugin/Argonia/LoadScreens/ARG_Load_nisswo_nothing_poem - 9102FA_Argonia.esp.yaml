@@ -1,0 +1,10 @@
+FormKey: 9102FA:Argonia.esp
+EditorID: ARG_Load_nisswo_nothing_poem
+Description:
+  TargetLanguage: English
+  Value: The Nisswo poem Speakers of Nothing calls them 'nothing-talkers' with no gentle truths to placate fear. It ends by urging readers to 'look upon their nothing eyes'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

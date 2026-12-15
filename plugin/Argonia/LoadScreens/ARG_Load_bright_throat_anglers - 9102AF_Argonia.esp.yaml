@@ -1,0 +1,10 @@
+FormKey: 9102AF:Argonia.esp
+EditorID: ARG_Load_bright_throat_anglers
+Description:
+  TargetLanguage: English
+  Value: Bright-Throat anglers wore scarves to hang their fishing hooks on and carried bait in waterproof worm caddies. The habit later spread beyond the village.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 910383:Argonia.esp
+EditorID: ARG_Load_rootworm_root_tunnels
+Description:
+  TargetLanguage: English
+  Value: Rootworms are translucent, eight feet long and race through tunnels formed by Hist roots. Their digestion is so slow that a swallowed traveller could live in one for months.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

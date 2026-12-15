@@ -1,0 +1,19 @@
+FormKey: 10A15A:Skyrim.esm
+EditorID: CreatureSphereCentrurion
+Description:
+  TargetLanguage: English
+  Value: What the Dwarven sphere lacks in strength it makes up for in speed and mobility, as it patrols the halls of the Dwemer ruins it still protects.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10951C:Skyrim.esm
+InitialScale: 1.2
+InitialRotation: 0, 0, 165
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -32
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

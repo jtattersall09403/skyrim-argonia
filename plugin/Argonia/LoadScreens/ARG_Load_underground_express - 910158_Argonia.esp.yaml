@@ -1,0 +1,10 @@
+FormKey: 910158:Argonia.esp
+EditorID: ARG_Load_underground_express
+Description:
+  TargetLanguage: English
+  Value: Locals call rootworms the 'Underground Express'. A rootworm swallows travellers whole and carries them along with the current.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

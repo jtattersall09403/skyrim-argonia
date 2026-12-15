@@ -1,0 +1,31 @@
+FormKey: 0BD787:Skyrim.esm
+VersionControl: 79128
+EditorID: CityRiften04
+Version2: 10
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 5
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 018A58:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10BFBB:Skyrim.esm
+InitialScale: 0.51
+InitialRotation: 0, 0, 45
+RotationOffsetConstraints:
+  Min: -45
+  Max: 45
+InitialTranslationOffset: -16, 0, -55
+CameraPath: Cameras\LSCameraPanDown01.nif

@@ -1,0 +1,469 @@
+"""The main menu and the loading screens as game files (owner, #128, 2026-12-15; docs/design/menus.md), made on the
+machine from newworld/sources/art/menus.json and the player's own interface files (decision 0014).
+
+How Skyrim builds them, read from its files (2026-12-15): the main menu is startmenu.swf drawn over a 3D scene whose
+model is meshes/interface/logo/logo.nif (logo01ae.nif and logo01ae_animated.nif in the Anniversary build): a lit
+BSLightingShaderProperty model standing in the X-Z plane at y 14 to 19.6; its list's face is fontconfig's
+$StartMenuFont. A loading screen is loadingmenu.swf over the model of a loading screen record (a STAT), with the
+record's text in the menu's text field (right-aligned, 500 px of a 1280 x 720 stage, $EverywhereMediumFont 22). In our
+load order SkyUI's copies of both menus win and no other mod ships either, or a fontconfig.txt (measured over the
+staged mods). Ours, all derived into <derived>/argonia-menus, which places_deploy.sh sends and stack.ps1 lays over
+every mod:
+  - textures/argonia/menus/loadplate.dds: the Hist plate, the approved loading mock-up with its fact text and level
+    bar taken from the approved menu mock-up (the two share one picture);
+  - textures/argonia/menus/menuplate.dds: the plate with the lettering: the mock-up's ARGONIA, the R's gap filled,
+    and THE ELDER SCROLLS over it;
+  - meshes/argonia/menus/loadplate.nif (the loading screens' model, Loading.cs) and the three logo paths: one plane
+    each, laid out as Skyrim's logo is (BSFadeNode, BSTriShape, BSLightingShaderProperty with diffuse and normal);
+  - interface/fonts_argonia.swf and interface/fontconfig.txt: the player's fontconfig with our library added and
+    $StartMenuFont and $ArgoniaLoadingFont mapped to our faces (OFL fonts, our build);
+  - interface/loadingmenu.swf: the player's SkyUI copy with the text field centred under the plate in the loading face.
+
+  python -m tools.newart.menus build [--force]   make what is missing or stale (a stamp keys sources, spec and code)
+  python -m tools.newart.menus check             every file there and as built; the plates' measures
+  python -m tools.newart.menus render [--out D]  stills of both screens as the player will see them, made outside the
+                                                 game (the plate, the lettering, the list and the fact in their faces)
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+SPEC = ROOT / "newworld" / "sources" / "art" / "menus.json"
+FOLDER = "argonia-menus"
+DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
+ART = Path(os.environ.get("ARGONIA_MENU_ART", Path.home() / ".argonia" / "art" / "menus"))
+FFDEC = Path(os.environ.get("ARGONIA_FFDEC", Path.home() / "argonia-private" / "ffdec" / "ffdec-cli.jar"))
+NIFLOD = Path.home() / ".argonia" / "bin" / "niflod"
+LOGOS = ("meshes/interface/logo/logo.nif", "meshes/interface/logo/logo01ae.nif",
+         "meshes/interface/logo/logo01ae_animated.nif")
+LOADPLATE_NIF = "meshes/argonia/menus/loadplate.nif"
+TEX_LOAD, TEX_MENU = "textures/argonia/menus/loadplate.dds", "textures/argonia/menus/menuplate.dds"
+NORMAL = "textures/argonia/menus/flat_n.dds"
+LIGHT = (233, 223, 198)   # the lettering's cream, sampled from the mock-up's ARGONIA
+
+
+def spec() -> dict:
+    return json.loads(SPEC.read_text())
+
+
+def folder(root: Path | None = None) -> Path:
+    return Path(root or DERIVED) / FOLDER
+
+
+def source(name: str) -> Path:
+    f = ART / name
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["aws", "s3", "cp", "--quiet", spec()["sources"] + name, str(f)], check=True)
+    return f
+
+
+# --- the plates -----------------------------------------------------------------------------------------------------
+
+def inpaint(im, box, lift: float = 8.0, grow: int = 4):
+    """Lift light marks (type, the level bar) off the dark plate inside `box`: a pixel lighter than the box's smoothed
+    ground by `lift` is a mark; each column's run of marks, grown by `grow` pixels, is filled by blending the median
+    of the three ground pixels above the run into the three below, so the water's vertical reflections run on through
+    where the type stood."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    x0, y0, x1, y1 = box
+    a = np.asarray(im, "f4").copy(); sub = a[y0:y1, x0:x1]
+    lum = sub @ np.array([0.3, 0.59, 0.11], "f4")
+    ground = ndimage.median_filter(lum, size=25)
+    mask = ndimage.binary_dilation(lum > ground + lift, iterations=grow)
+    mask[0, :] = mask[-1, :] = False   # the box's own edge is ground
+    h = sub.shape[0]
+    for x in range(sub.shape[1]):
+        col = mask[:, x]; y = 0
+        while y < h:
+            if not col[y]:
+                y += 1; continue
+            e = y
+            while e < h and col[e]:
+                e += 1
+            above, below = sub[max(0, y - 9):max(0, y - 3), x], sub[min(h, e + 3):min(h, e + 9), x]
+            if not len(above) and not len(below):
+                y = e; continue
+            top = np.median(above, 0) if len(above) else np.median(below, 0)
+            bot = np.median(below, 0) if len(below) else top
+            grey = (top + bot).mean() / 2   # the fringe's colour off: the water here is near grey
+            top, bot = 0.5 * top + 0.5 * grey, 0.5 * bot + 0.5 * grey
+            t = np.linspace(0, 1, e - y + 2)[1:-1, None]
+            sub[y:e, x] = top * (1 - t) + bot * t
+            y = e
+    a[y0:y1, x0:x1] = sub
+    return Image.fromarray(np.clip(a, 0, 255).astype("u1")), int(mask.sum())
+
+
+def loadplate():
+    """The bare Hist plate (1600 x 900): the approved loading mock-up with its fact text and level bar lifted off."""
+    from PIL import Image
+    s = spec(); c = s["clean"]
+    plate = Image.open(source(s["mock_loading"])).convert("RGB")
+    for _ in range(3):   # each pass lifts what the last one's samples carried in
+        plate, _ = inpaint(plate, c["loading_text"]); plate, _ = inpaint(plate, c["level_bar"])
+    return plate
+
+
+def fill_r_gap(im, box, light=LIGHT) -> int:
+    """Fill the dark sliver between the R's bowl and its leg: in each column of `box`, a dark run with the letter's
+    light both above and below it (within the box) is painted the letter's colour. Returns pixels filled."""
+    px = im.load(); x0, y0, x1, y1 = box; n = 0
+    lum = lambda p: 0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2]   # noqa: E731
+    for x in range(x0, x1):
+        col = [lum(px[x, y]) for y in range(y0, y1)]
+        lit = [i for i, v in enumerate(col) if v > 150]
+        if len(lit) < 2:
+            continue
+        for i in range(lit[0] + 1, lit[-1]):
+            if col[i] <= 150:
+                px[x, y0 + i] = light; n += 1
+    return n
+
+
+def r_gaps(im, box) -> int:
+    """Dark pixels left between light ones in any column of the R's junction (0 when the leg joins the bowl)."""
+    px = im.load(); x0, y0, x1, y1 = box; n = 0
+    for x in range(x0, x1):
+        col = [0.3 * px[x, y][0] + 0.59 * px[x, y][1] + 0.11 * px[x, y][2] for y in range(y0, y1)]
+        lit = [i for i, v in enumerate(col) if v > 150]
+        if len(lit) >= 2:
+            n += sum(1 for i in range(lit[0] + 1, lit[-1]) if col[i] <= 150)
+    return n
+
+
+def title_line(im, s) -> None:
+    """THE ELDER SCROLLS, tracked caps centred over ARGONIA where the mock-up's old line stood."""
+    from PIL import ImageDraw, ImageFont
+    L = s["lettering"]
+    font = ImageFont.truetype(str(source("fonts/" + L["title_font"])), L["title_px"])
+    try:
+        font.set_variation_by_axes([500])
+    except Exception:  # noqa: BLE001 - a static face has no axes
+        pass
+    track = L["title_tracking"] * L["title_px"]
+    widths = [font.getlength(ch) for ch in L["title_text"]]
+    total = sum(widths) + track * (len(widths) - 1)
+    x = L["title_centre_x"] - total / 2; d = ImageDraw.Draw(im)
+    for ch, w in zip(L["title_text"], widths):
+        d.text((x, L["title_baseline"]), ch, font=font, fill=LIGHT, anchor="ls")
+        x += w + track
+
+
+def menuplate():
+    """The main menu's plate (1600 x 900): the approved menu mock-up with its list, version and old name lifted off,
+    the R's gap filled and the game's name set over ARGONIA."""
+    from PIL import Image
+    s = spec(); L = s["lettering"]; c = s["clean"]
+    plate = Image.open(source(s["mock_menu"])).convert("RGB")
+    for _ in range(3):
+        for b in (c["menu_list"], c["version"], c["title_line"]):
+            plate, _ = inpaint(plate, b)
+    fill_r_gap(plate, L["r_gap"])
+    title_line(plate, s)
+    return plate
+
+
+def to_texture(im, size):
+    from PIL import Image
+    return im.resize(tuple(size), Image.Resampling.LANCZOS)
+
+
+# --- the planes ------------------------------------------------------------------------------------------------------
+
+def plane_shapes(width: float, height: float, centre, tex: str) -> bytes:
+    """niflod's input for one plane in the X-Z plane facing +Y; u runs from +X (screen left) to -X."""
+    import numpy as np
+    from tools.newworld.world.lodmodels import shapes_file
+    cx, cy, cz = centre; hw, hh = width / 2, height / 2
+    P = np.array([[cx + hw, cy, cz + hh], [cx - hw, cy, cz + hh], [cx - hw, cy, cz - hh], [cx + hw, cy, cz - hh]], "f4")
+    UV = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], "f4")
+    N = np.array([[0, 1, 0]] * 4, "f4")
+    I = np.array([[0, 2, 1], [0, 3, 2]], "u2")
+    return shapes_file([{"P": P, "UV": UV, "N": N, "C": None, "I": I, "tex": [tex.replace("/", "\\"), NORMAL.replace("/", "\\")],
+                         "two_sided": True, "alpha_test": False}])
+
+
+def write_plane(out: Path, width, height, centre, tex) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as t:
+        t.write(plane_shapes(width, height, centre, tex))
+    try:
+        r = subprocess.run([str(NIFLOD), t.name, str(out)], capture_output=True, text=True, timeout=60)
+        if r.returncode:
+            raise SystemExit(f"menus: niflod failed: {(r.stderr or r.stdout).strip()[:300]}")
+    finally:
+        os.unlink(t.name)
+
+
+# --- fonts -----------------------------------------------------------------------------------------------------------
+
+def vanilla_interface(name: str) -> bytes:
+    """A file of the player's Skyrim - Interface.bsa."""
+    from tools.places.assets.resolve import default
+    raw = default().read("interface/" + name)
+    if raw is None:
+        raise SystemExit(f"menus: no interface/{name} in the load order")
+    return raw
+
+
+def fontconfig(vanilla: str, library: str, maps: dict[str, str]) -> str:
+    """The player's fontconfig with our library added after its own and our maps set (new names appended)."""
+    lines = vanilla.replace("\r\n", "\n").rstrip("\n").split("\n")
+    libs = [i for i, ln in enumerate(lines) if ln.startswith("fontlib ")]
+    lines.insert(libs[-1] + 1 if libs else 0, f'fontlib "Interface\\{library}"')
+    done = set()
+    for i, ln in enumerate(lines):
+        m = re.match(r'map "([^"]+)" = ', ln)
+        if m and m.group(1) in maps:
+            lines[i] = f'map "{m.group(1)}" = "{maps[m.group(1)]}" Normal'; done.add(m.group(1))
+    at = max(i for i, ln in enumerate(lines) if ln.startswith("map ")) + 1
+    for k, v in maps.items():
+        if k not in done:
+            lines.insert(at, f'map "{k}" = "{v}" Normal'); at += 1
+    return "\r\n".join(lines) + "\r\n"
+
+
+def font_library(faces: dict[str, str]) -> tuple[bytes, dict[str, int]]:
+    from tools.ui_theme import fontlib, swf
+    fonts, counts = [], {}
+    for name, ttf in faces.items():
+        define, copyright_, glyphs = fontlib.build_font(source("fonts/" + ttf), name)
+        fonts.append((name, define, copyright_)); counts[name] = len(glyphs)
+    return swf.font_library(fonts).to_bytes(), counts
+
+
+# --- the loading menu's recipe ---------------------------------------------------------------------------------------
+
+def skyui_interface(name: str) -> bytes:
+    """The winning copy of an interface file in the staged load order (SkyUI's, measured)."""
+    from tools.places.assets.resolve import default
+    raw = default().read("interface/" + name)
+    if raw is None:
+        raise SystemExit(f"menus: no interface/{name} in the load order")
+    return raw
+
+
+def loading_recipe(xml: str, lm: dict) -> tuple[str, list[str]]:
+    """The loading menu's XML (JPEXS swf2xml) with the fact field centred: its edit text widened and centre-aligned
+    in our face and colour, the LoadingText clip moved so the field's centre and top land where the mock-up has them.
+    Returns the XML and what it did not find (a changed file stops the build)."""
+    missing = []
+    m = re.search(r'<item type="DefineEditTextTag" align="\d"([^>]*?)characterID="2"', xml)
+    if not m:
+        return xml, ["the fact field (DefineEditText 2)"]
+    start = m.start(); end = xml.index("</item>", start)
+    tag = xml[start:end]
+    tag = re.sub(r'align="\d"', 'align="2"', tag, count=1)
+    w = lm["width"] * 20
+    tag, n = re.subn(r'(<bounds type="RECT" Xmax=")\d+(" Xmin=")-?\d+', rf'\g<1>{w - 40}\g<2>-40', tag, count=1)
+    if not n:
+        missing.append("the field's bounds")
+    colour = lm["colour"].lower()
+    tag = tag.replace("align=&quot;right&quot;", "align=&quot;center&quot;")
+    tag = tag.replace("$EverywhereMediumFont", lm["face"]).replace("#ffffff", colour)
+    tag = re.sub(r"size=&quot;22&quot;", f"size=&quot;{lm['size']}&quot;", tag)
+    xml = xml[:start] + tag + xml[end:]
+    # the clip holding the field sits inside LoadingTextFader at (-11000, -4706) twips; the fader stands on the
+    # stage at (26798, 10034): the field's left edge on the stage is fader + clip + 40
+    fader = re.search(r'name="LoadingTextFader"[^>]*>\s*<matrix[^>]*translateX="(-?\d+)" translateY="(-?\d+)"', xml)
+    clip = re.search(r'(name="LoadingText"[^>]*>\s*<matrix[^>]*translateX=")(-?\d+)(" translateY=")(-?\d+)"', xml)
+    if not (fader and clip):
+        return xml, missing + ["the LoadingText and LoadingTextFader placements"]
+    fx, fy = int(fader.group(1)), int(fader.group(2))
+    nx = (lm["centre_x"] - lm["width"] / 2) * 20 - fx - 40
+    ny = lm["top"] * 20 - fy - 40
+    xml = xml[:clip.start()] + f'{clip.group(1)}{int(nx)}{clip.group(3)}{int(ny)}"' + xml[clip.end():]
+    xml = re.sub(r'(name="LoadingText"[^>]*>\s*<matrix[^>]*nTranslateBits=")\d+', r"\g<1>17", xml, count=1)
+    return xml, missing
+
+
+def jpexs(*args) -> None:
+    r = subprocess.run(["java", "-jar", str(FFDEC), *args], capture_output=True, text=True, timeout=600)
+    if r.returncode:
+        raise SystemExit(f"menus: JPEXS {args[0]} failed: {(r.stderr or r.stdout).strip()[-300:]}")
+
+
+def loading_menu(lm: dict) -> bytes:
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); (d / "in.swf").write_bytes(skyui_interface("loadingmenu.swf"))
+        jpexs("-swf2xml", str(d / "in.swf"), str(d / "in.xml"))
+        xml, missing = loading_recipe((d / "in.xml").read_text(encoding="utf-8"), lm)
+        if missing:
+            raise SystemExit("menus: the loading menu is not the file measured: " + "; ".join(missing))
+        (d / "out.xml").write_text(xml, encoding="utf-8")
+        jpexs("-xml2swf", str(d / "out.xml"), str(d / "out.swf"))
+        return (d / "out.swf").read_bytes()
+
+
+# --- build, check, render --------------------------------------------------------------------------------------------
+
+def stamp() -> str:
+    h = hashlib.sha256(SPEC.read_bytes())
+    for f in (Path(__file__), ROOT / "tools" / "ui_theme" / "fontlib.py", ROOT / "tools" / "ui_theme" / "swf.py"):
+        h.update(f.read_bytes())
+    s = spec()
+    for n in (s["mock_loading"], s["mock_menu"], *("fonts/" + v for v in s["fonts"]["faces"].values()),
+              "fonts/" + s["lettering"]["title_font"]):
+        h.update(source(n).read_bytes())
+    return h.hexdigest()[:16]
+
+
+def _write(f: Path, raw: bytes) -> None:
+    f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(f.suffix + ".tmp")
+    tmp.write_bytes(raw); os.replace(tmp, f)
+
+
+def build(root: Path | None = None, force: bool = False) -> str:
+    from PIL import Image
+    from tools.places.hist_states import dds
+    base = folder(root); st = stamp(); sp = base / ".stamp"
+    if not force and sp.exists() and json.loads(sp.read_text()).get("stamp") == st:
+        return "kept"
+    tmpd = base.with_name(FOLDER + ".new"); shutil.rmtree(tmpd, ignore_errors=True)
+    s = spec(); size = s["texture"]
+    lp, mp = loadplate(), menuplate()
+    _write(tmpd / TEX_LOAD, dds(to_texture(lp, size))); _write(tmpd / TEX_MENU, dds(to_texture(mp, size)))
+    _write(tmpd / NORMAL, dds(Image.new("RGB", (4, 4), (128, 128, 255))))
+    pl, pm = s["planes"]["load"], s["planes"]["menu"]
+    write_plane(tmpd / LOADPLATE_NIF, pl["width"], pl["height"], pl["centre"], TEX_LOAD)
+    for p in LOGOS:
+        write_plane(tmpd / p, pm["width"], pm["height"], pm["centre"], TEX_MENU)
+    lib, counts = font_library(s["fonts"]["faces"])
+    _write(tmpd / "interface" / s["fonts"]["library"], lib)
+    fc = fontconfig(vanilla_interface("fontconfig.txt").decode("utf-8-sig"), s["fonts"]["library"], s["fonts"]["maps"])
+    _write(tmpd / "interface" / "fontconfig.txt", fc.encode("utf-8"))
+    _write(tmpd / "interface" / "loadingmenu.swf", loading_menu(s["loading_menu"]))
+    meas = {"stamp": st, "glyphs": counts, "r_gaps": r_gaps(mp, s["lettering"]["r_gap"])}
+    _write(tmpd / ".stamp", json.dumps(meas, indent=1).encode())
+    shutil.rmtree(base, ignore_errors=True); tmpd.rename(base)
+    return "made"
+
+
+def marks(im, box, lift: float = 8.0) -> int:
+    """Pixels in `box` lighter than the box's smoothed ground by `lift`: the type inpaint lifts (0 once lifted)."""
+    import numpy as np
+    from scipy import ndimage
+    x0, y0, x1, y1 = box
+    lum = np.asarray(im.convert("L"), "f4")[y0:y1, x0:x1]
+    return int((lum > ndimage.median_filter(lum, size=25) + lift).sum())
+
+
+def plate_measures() -> dict:
+    """The plates' bars: no mark left where the fact text, the level bar, the list, the version and the old name
+    stood (each against what the approved mock-up had there); the R's junction has no gap."""
+    from PIL import Image
+    s = spec(); c = s["clean"]
+    lp, mp = loadplate(), menuplate()
+    ld, mn = Image.open(source(s["mock_loading"])), Image.open(source(s["mock_menu"]))
+    out = {}
+    for k, im, mock in (("loading_text", lp, ld), ("level_bar", lp, ld), ("menu_list", mp, mn), ("version", mp, mn)):
+        out[k] = {"before": marks(mock, c[k]), "after": marks(im, c[k])}
+    out["r_gaps"] = r_gaps(mp, s["lettering"]["r_gap"])
+    return out
+
+
+def check(root: Path | None = None) -> list[str]:
+    base = folder(root); faults = []
+    s = spec()
+    for p in (TEX_LOAD, TEX_MENU, NORMAL, LOADPLATE_NIF, *LOGOS, "interface/" + s["fonts"]["library"],
+              "interface/fontconfig.txt", "interface/loadingmenu.swf"):
+        if not (base / p).exists():
+            faults.append(f"missing {p}")
+    if faults:
+        return faults
+    for t in (TEX_LOAD, TEX_MENU):
+        raw = (base / t).read_bytes()
+        h, w, mips = (int.from_bytes(raw[o:o + 4], "little") for o in (12, 16, 28))
+        if raw[:4] != b"DDS " or mips != max(w, h).bit_length():
+            faults.append(f"{t}: not a DDS with its full mip chain")
+    fc = (base / "interface/fontconfig.txt").read_text(encoding="utf-8")
+    for k, v in s["fonts"]["maps"].items():
+        if f'map "{k}" = "{v}" Normal' not in fc:
+            faults.append(f"fontconfig: {k} is not mapped to {v}")
+    if f'fontlib "Interface\\{s["fonts"]["library"]}"' not in fc:
+        faults.append("fontconfig: our library is not loaded")
+    stp = json.loads((base / ".stamp").read_text())
+    if stp.get("r_gaps"):
+        faults.append(f"the R's junction still has {stp['r_gaps']} dark pixels")
+    lm = (base / "interface/loadingmenu.swf").read_bytes()
+    if lm[:3] not in (b"FWS", b"CWS", b"GFX", b"CFX"):
+        faults.append("loadingmenu.swf is not a movie")
+    for k in (TEX_LOAD.replace("/", "\\"),):
+        if k.encode() not in (base / LOADPLATE_NIF).read_bytes():
+            faults.append(f"{LOADPLATE_NIF} does not name {k}")
+    m = plate_measures()
+    for k in ("loading_text", "level_bar", "menu_list", "version"):
+        if m[k]["after"] > 0.02 * max(1, m[k]["before"]):
+            faults.append(f"the plate's {k}: {m[k]['after']} marks left of {m[k]['before']}")
+    if m["r_gaps"]:
+        faults.append(f"the R's junction has {m['r_gaps']} dark pixels")
+    print(json.dumps({"stamp": stp.get("stamp"), "glyphs": stp.get("glyphs"), **m}))
+    return faults
+
+
+def render(out: Path) -> dict:
+    """Stills of both screens at 1600 x 900, made outside the game: the plates as built, the main menu's list set in
+    the menu face where startmenu.swf puts it (right, 5% from the edge), a fact set in the loading face where the
+    recipe puts the field. The game's own text layout is Scaleform's; the walker checks it against these."""
+    from PIL import ImageDraw, ImageFont
+    s = spec(); out.mkdir(parents=True, exist_ok=True); k = 1600 / 1280
+    mp = menuplate(); d = ImageDraw.Draw(mp)
+    mf = ImageFont.truetype(str(source("fonts/" + s["fonts"]["faces"]["Pelagiad"])), 30)
+    y = 500
+    for i, item in enumerate(("Continue", "New", "Load", "Mod Configuration", "Credits", "Quit")):
+        d.text((1600 - 0.05 * 1600, y), item, font=mf, fill=(214, 160, 92) if i == 1 else (233, 223, 198), anchor="ra")
+        y += 40
+    mp.save(out / "main-menu.png")
+    lp = loadplate(); d = ImageDraw.Draw(lp); lm = s["loading_menu"]
+    lf = ImageFont.truetype(str(source("fonts/" + s["fonts"]["faces"]["Alegreya Italic"])), round(lm["size"] * k * 1.05))
+    facts = json.loads((ROOT / "story" / "lore" / "loading-facts.json").read_text())["facts"]
+    text = next(f["text"] for f in facts if f["id"] == "fact.hist-one-mind")
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        if lf.getlength((cur + " " + w).strip()) > lm["width"] * k:
+            lines.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    lines.append(cur)
+    y = lm["top"] * k + 30
+    for ln in lines:
+        d.text((lm["centre_x"] * k, y), ln, font=lf, fill=tuple(int(lm["colour"][i:i + 2], 16) for i in (1, 3, 5)), anchor="ma")
+        y += lm["size"] * k * 1.75
+    lp.save(out / "loading.png")
+    return {"main-menu": str(out / "main-menu.png"), "loading": str(out / "loading.png")}
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=("build", "check", "render"))
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--out", type=Path, default=ROOT / "out" / "menus")
+    a = ap.parse_args(argv)
+    if a.cmd == "build":
+        print(f"menus: {build(force=a.force)} ({folder()})"); return 0
+    if a.cmd == "check":
+        faults = check()
+        for f in faults:
+            print("FAIL", f)
+        return 1 if faults else 0
+    print(json.dumps(render(a.out)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
+

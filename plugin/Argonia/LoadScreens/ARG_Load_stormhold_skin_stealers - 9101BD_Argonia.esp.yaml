@@ -1,0 +1,16 @@
+FormKey: 9101BD:Argonia.esp
+EditorID: ARG_Load_stormhold_skin_stealers
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 murdered Dunmer in Stormhold were first blamed on the Shadowscales, the Argonian assassins. The killers were skin-stealers of the Aldmeri Dominion.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

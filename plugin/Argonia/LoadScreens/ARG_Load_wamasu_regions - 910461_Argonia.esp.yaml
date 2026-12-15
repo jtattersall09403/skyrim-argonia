@@ -1,0 +1,10 @@
+FormKey: 910461:Argonia.esp
+EditorID: ARG_Load_wamasu_regions
+Description:
+  TargetLanguage: English
+  Value: Wamasu are dangerous reptiles native to Black Marsh. They are found mostly in Shadowfen, Blackwood and Murkmire.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

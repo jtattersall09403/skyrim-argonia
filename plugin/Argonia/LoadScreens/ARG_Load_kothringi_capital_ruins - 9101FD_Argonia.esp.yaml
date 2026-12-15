@@ -1,0 +1,16 @@
+FormKey: 9101FD:Argonia.esp
+EditorID: ARG_Load_kothringi_capital_ruins
+Description:
+  TargetLanguage: English
+  Value: The Argonian Account describes the heart of Black Marsh as holding the vast ruins of Kothringi capitals, ferns and flowered grasses and streams under canopies of blue moss.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

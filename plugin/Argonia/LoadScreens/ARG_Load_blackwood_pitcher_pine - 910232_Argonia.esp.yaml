@@ -1,0 +1,16 @@
+FormKey: 910232:Argonia.esp
+EditorID: ARG_Load_blackwood_pitcher_pine
+Description:
+  TargetLanguage: English
+  Value: Blackwood grows carnivorous pitcher plants, green and funnel-shaped. Pines also reach this far south, where their timber and sap are used.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

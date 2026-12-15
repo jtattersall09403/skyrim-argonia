@@ -1,0 +1,16 @@
+FormKey: 91036A:Argonia.esp
+EditorID: ARG_Load_archon_jump_stick
+Description:
+  TargetLanguage: English
+  Value: Jump Stick, a game people played in Archon, was like jump rope but played with sticks.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,20 @@
+FormKey: 01E797:Skyrim.esm
+EditorID: DoomstoneLadyTip
+Version2: 12
+Description:
+  TargetLanguage: English
+  Value: The power from the Lady Stone lets you regenerate Health and Stamina much faster.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 000DE5:Skyrim.esm
+InitialScale: 0.48
+InitialRotation: 0, 0, -30
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -15, 0, -55
+CameraPath: Cameras\LSCameraPanDown01.nif

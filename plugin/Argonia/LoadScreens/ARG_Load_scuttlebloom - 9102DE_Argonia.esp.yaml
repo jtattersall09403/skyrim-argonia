@@ -1,0 +1,10 @@
+FormKey: 9102DE:Argonia.esp
+EditorID: ARG_Load_scuttlebloom
+Description:
+  TargetLanguage: English
+  Value: A scuttlebloom, a Black Marsh plant, pulls in its leg-like appendages and burrows when it senses danger. It makes a honey-like substance that, when harvested, briefly boosts movement.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

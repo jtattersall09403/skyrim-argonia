@@ -1,0 +1,10 @@
+FormKey: 9102F7:Argonia.esp
+EditorID: ARG_Load_ghost_people_cave_xuat_matun
+Description:
+  TargetLanguage: English
+  Value: The Xuat-Matun were a long-dead Argonian tribe of Blight Bog Sump, whose caverns held Worship, Audience and Council Chambers. They later became a Veeskhleel lair.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

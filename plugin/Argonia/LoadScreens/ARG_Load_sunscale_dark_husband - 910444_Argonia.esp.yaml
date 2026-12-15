@@ -1,0 +1,16 @@
+FormKey: 910444:Argonia.esp
+EditorID: ARG_Load_sunscale_dark_husband
+Description:
+  TargetLanguage: English
+  Value: A long-gone Argonian tribe built the vaults under the Sunscale xanmeers to honour Sithis, the 'Dark Husband'. They are said to hold tests for anyone who would withstand the call of the abyss.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

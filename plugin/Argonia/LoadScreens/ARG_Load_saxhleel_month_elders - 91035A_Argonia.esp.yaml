@@ -1,0 +1,10 @@
+FormKey: 91035A:Argonia.esp
+EditorID: ARG_Load_saxhleel_month_elders
+Description:
+  TargetLanguage: English
+  Value: At the end of the month of Saxhleel many tribes gather their elders to prepare for the deaths to come, a custom dryskins (non-Argonians) find morbid.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

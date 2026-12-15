@@ -1,0 +1,16 @@
+FormKey: 91045A:Argonia.esp
+EditorID: ARG_Load_doomvault_hatchling_dare
+Description:
+  TargetLanguage: English
+  Value: Argonian hatchlings dare each other to touch the doors of the Doomvault in the Ojel-bak, but none ever try to breach it. A Sul-Xan chaos-speaker says the place reeks of death.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

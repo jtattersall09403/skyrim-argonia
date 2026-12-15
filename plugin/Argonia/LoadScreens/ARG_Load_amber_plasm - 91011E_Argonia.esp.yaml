@@ -1,0 +1,10 @@
+FormKey: 91011E:Argonia.esp
+EditorID: ARG_Load_amber_plasm
+Description:
+  TargetLanguage: English
+  Value: Amber Plasm looks like Hist sap but is chaotic creatia from Oblivion. It leaks into Mundus through certain Hist like blood from a wound.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

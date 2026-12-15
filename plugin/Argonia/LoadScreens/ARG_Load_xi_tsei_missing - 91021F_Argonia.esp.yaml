@@ -1,0 +1,10 @@
+FormKey: 91021F:Argonia.esp
+EditorID: ARG_Load_xi_tsei_missing
+Description:
+  TargetLanguage: English
+  Value: On 14 Last Seed, 1E 2820, barely 350 survivors of Bucco's Fourth Legion were annihilated at the Xi-Tsei pyramid. At least a hundred bodies were never found. The Argonians gave no explanation.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

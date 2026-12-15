@@ -1,0 +1,16 @@
+FormKey: 91043C:Argonia.esp
+EditorID: ARG_Load_eso_doomvault_longhouse
+Description:
+  TargetLanguage: English
+  Value: The Longhouse Emperors built the Four Ambitions vaults, Daedric ruins called doomvaults. Doomvault Capraxus sits in Ojel-Bak. Doomvault Porcixid lies east of Gideon.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

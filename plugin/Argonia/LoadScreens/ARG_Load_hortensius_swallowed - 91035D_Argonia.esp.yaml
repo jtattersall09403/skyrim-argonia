@@ -1,0 +1,10 @@
+FormKey: 91035D:Argonia.esp
+EditorID: ARG_Load_hortensius_swallowed
+Description:
+  TargetLanguage: English
+  Value: A 2E 581 guide says the Imperial botanist Angelus Hortensius was swallowed whole by a giant Black Marsh snake and cut his way out with a dagger, losing an arm.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

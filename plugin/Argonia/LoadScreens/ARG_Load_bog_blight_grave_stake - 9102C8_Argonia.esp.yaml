@@ -1,0 +1,10 @@
+FormKey: 9102C8:Argonia.esp
+EditorID: ARG_Load_bog_blight_grave_stake
+Description:
+  TargetLanguage: English
+  Value: A bog blight rises when a xul-vaat, or grave-stake, is pulled from the corpse it pins down. Bog blights are described as 'dead-and-not-dead things that eat Nagas whole'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

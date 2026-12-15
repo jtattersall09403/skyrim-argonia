@@ -1,0 +1,10 @@
+FormKey: 91028F:Argonia.esp
+EditorID: ARG_Load_xinchei_stone_nest
+Description:
+  TargetLanguage: English
+  Value: The Xinchei-Konu is one of the last remnants of the Days of Stone-Nest, a time of prosperity for Argonians before Duskfall.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 9102BD:Argonia.esp
+EditorID: ARG_Load_path_of_the_lily
+Description:
+  TargetLanguage: English
+  Value: Naga-Kur hatchlings became warriors by walking the Path of the Lily, a sacred road. Failure meant death and a return to the Hist.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

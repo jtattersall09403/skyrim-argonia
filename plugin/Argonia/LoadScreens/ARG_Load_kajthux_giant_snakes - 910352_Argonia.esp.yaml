@@ -1,0 +1,10 @@
+FormKey: 910352:Argonia.esp
+EditorID: ARG_Load_kajthux_giant_snakes
+Description:
+  TargetLanguage: English
+  Value: Giant snakes are common in Black Marsh. Argonians call them 'kajthux', which means 'ample serpents'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

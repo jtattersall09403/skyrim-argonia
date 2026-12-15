@@ -1,0 +1,10 @@
+FormKey: 910216:Argonia.esp
+EditorID: ARG_Load_ancestor_lizard_habits
+Description:
+  TargetLanguage: English
+  Value: Ancestor lizards have webbed hands and hunt feathery-gilled wrigglers among twisting cypress roots. They bask on logs beside others of their kind.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 01EB87:Skyrim.esm
+EditorID: MagicWards
+Description:
+  TargetLanguage: English
+  Value: A magical ward protects the caster from offensive spells, but takes a few seconds to charge up to full power.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10D185:Skyrim.esm
+InitialScale: 2.5
+InitialRotation: 0, -15, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -15
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

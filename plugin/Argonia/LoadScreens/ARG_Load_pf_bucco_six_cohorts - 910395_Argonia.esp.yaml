@@ -1,0 +1,10 @@
+FormKey: 910395:Argonia.esp
+EditorID: ARG_Load_pf_bucco_six_cohorts
+Description:
+  TargetLanguage: English
+  Value: By 1E 2816 General Bucco's legion was down to six cohorts, none at full strength. Raids, disease and mysterious disappearances left it hopeless and cynical.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

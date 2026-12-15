@@ -1,0 +1,16 @@
+FormKey: 9101C2:Argonia.esp
+EditorID: ARG_Load_thorn_archein_villages
+Description:
+  TargetLanguage: English
+  Value: The Archeins held villages around Thorn. Fellow Argonians widely hated this tribe of kleptocrats, who sold other Argonians into slavery to the Dunmer.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

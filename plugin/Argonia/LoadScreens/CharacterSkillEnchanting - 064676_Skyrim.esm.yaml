@@ -1,0 +1,21 @@
+FormKey: 064676:Skyrim.esm
+VersionControl: 79128
+EditorID: CharacterSkillEnchanting
+Version2: 11
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 108D6A:Skyrim.esm
+InitialScale: 0.9
+InitialRotation: 0, 0, -15
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -20, 0, -90
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

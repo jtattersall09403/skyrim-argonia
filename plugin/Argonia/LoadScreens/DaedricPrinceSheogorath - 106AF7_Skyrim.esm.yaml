@@ -1,0 +1,19 @@
+FormKey: 106AF7:Skyrim.esm
+EditorID: DaedricPrinceSheogorath
+Description:
+  TargetLanguage: English
+  Value: Sheogorath is the Daedric Prince of Madness. He is utterly unpredictable, and may hinder or help any mortal unlucky enough to cross his path.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 078F6C:Skyrim.esm
+InitialScale: 2.4
+InitialRotation: 0, 0, -35
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -5, 0, -110
+CameraPath: Cameras\LSCameraPanDown01.nif

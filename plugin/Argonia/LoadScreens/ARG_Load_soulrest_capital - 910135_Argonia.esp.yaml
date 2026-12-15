@@ -1,0 +1,10 @@
+FormKey: 910135:Argonia.esp
+EditorID: ARG_Load_soulrest_capital
+Description:
+  TargetLanguage: English
+  Value: Soulrest, a quiet port on Topal Bay, was the capital of Black Marsh during the Third Era.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

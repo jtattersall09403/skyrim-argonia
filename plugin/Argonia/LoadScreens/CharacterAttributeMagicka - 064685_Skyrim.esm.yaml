@@ -1,0 +1,19 @@
+FormKey: 064685:Skyrim.esm
+EditorID: CharacterAttributeMagicka
+Description:
+  TargetLanguage: English
+  Value: Magicka is the energy used to power spells. The higher the Magicka, the more spells that can be cast.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 07E645:Skyrim.esm
+InitialScale: 1.3
+InitialRotation: 0, 0, -35
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -50
+CameraPath: Cameras\LSCameraPanDown01.nif

@@ -1,0 +1,21 @@
+FormKey: 01E988:Skyrim.esm
+VersionControl: 79128
+EditorID: MagicRunes
+Version2: 6
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10E858:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: -10, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -30
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

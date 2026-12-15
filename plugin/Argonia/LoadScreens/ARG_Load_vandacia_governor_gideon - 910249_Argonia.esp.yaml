@@ -1,0 +1,16 @@
+FormKey: 910249:Argonia.esp
+EditorID: ARG_Load_vandacia_governor_gideon
+Description:
+  TargetLanguage: English
+  Value: Ertus Vandacia, whose family held large estates around Gideon, became Imperial Governor of Gideon about 2E 534 and later advised Keshu the Black Fin there.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 910345:Argonia.esp
+EditorID: ARG_Load_aojee_sakka
+Description:
+  TargetLanguage: English
+  Value: Aojee-Sakka pairs poisonous aojee toad with a bowl of cold hosh, itself a poison. Each is the other's antidote, so both must be eaten together, slowly.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

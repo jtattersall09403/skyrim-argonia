@@ -1,0 +1,23 @@
+FormKey: 91045D:Argonia.esp
+EditorID: ARG_Load_silent_halls_dark_magic
+Description:
+  TargetLanguage: English
+  Value: The conflict between the Barsaebic Ayleids and their Daedra-worshipping kin has faded from memory. Many of their dark magics persist, hidden in the bogs of Black Marsh.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000885:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

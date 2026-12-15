@@ -1,0 +1,23 @@
+FormKey: 910132:Argonia.esp
+EditorID: ARG_Load_stormhold_silyanorn
+Description:
+  TargetLanguage: English
+  Value: Stormhold was built on an Ayleid ruin called Silyanorn, which means 'Library' in Barsaebic Ayleidoon.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000885:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

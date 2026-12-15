@@ -1,0 +1,10 @@
+FormKey: 910217:Argonia.esp
+EditorID: ARG_Load_crocodile_tooth_necklaces
+Description:
+  TargetLanguage: English
+  Value: Young Argonians may wear necklaces of crocodile teeth during their maturation trial. Baked crocodile tongue is a common dish.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,23 @@
+FormKey: 910225:Argonia.esp
+EditorID: ARG_Load_riverback_osheeja_gar_fishing
+Description:
+  TargetLanguage: English
+  Value: The Naka-Desh, or Riverbacks, fish with osheeja gar, big river fish wearing a bridle that stops them swallowing. Each gar snatches a fish, then is pulled to the boat so the fish can be claimed.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088E:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

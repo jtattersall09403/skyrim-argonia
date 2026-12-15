@@ -1,0 +1,10 @@
+FormKey: 910350:Argonia.esp
+EditorID: ARG_Load_swamp_wolf_extinct
+Description:
+  TargetLanguage: English
+  Value: The long-legged swamp wolf of Black Marsh lost great numbers in the Great Burn of 1E 2828. It went extinct in the 2E 10s.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 91011F:Argonia.esp
+EditorID: ARG_Load_hist_ehlnofey_war
+Description:
+  TargetLanguage: English
+  Value: The Annotated Anuad says the Hist were bystanders in the Ehlnofey war. Most of their lands sank beneath the sea. A small corner survived as Black Marsh.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

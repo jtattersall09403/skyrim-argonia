@@ -1,0 +1,19 @@
+FormKey: 10CBA0:Skyrim.esm
+EditorID: xCurrentLore10
+Description:
+  TargetLanguage: English
+  Value: Agents of the High Elven Aldmeri Dominion are known as Thalmor. They maintain an embassy in Skyrim, and have been known to secretly capture and imprison any Nords who question their doctrines or beliefs.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10D9B1:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 0, -45
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -5, 0, -32
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

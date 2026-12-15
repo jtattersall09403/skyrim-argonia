@@ -1,0 +1,19 @@
+FormKey: 106AF8:Skyrim.esm
+EditorID: DaedricPrinceVaermina
+Description:
+  TargetLanguage: English
+  Value: Vaermina is the Daedric Prince of dreams, nightmares, and evil omens.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 0AA93D:Skyrim.esm
+InitialScale: 0.63
+InitialRotation: 0, 0, -30
+RotationOffsetConstraints:
+  Min: -20
+  Max: 20
+InitialTranslationOffset: -16, 0, -90
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

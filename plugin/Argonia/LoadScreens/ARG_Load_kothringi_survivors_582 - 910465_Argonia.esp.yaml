@@ -1,0 +1,16 @@
+FormKey: 910465:Argonia.esp
+EditorID: ARG_Load_kothringi_survivors_582
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 several Kothringi survivors of the Knahaten Flu still lived in the Shadowfen settlements of Stillrise Village and Zuuk.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

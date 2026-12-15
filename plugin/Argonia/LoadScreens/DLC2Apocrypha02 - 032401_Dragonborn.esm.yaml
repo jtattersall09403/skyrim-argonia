@@ -1,0 +1,37 @@
+FormKey: 032401:Dragonborn.esm
+VersionControl: 79128
+EditorID: DLC2Apocrypha02
+Version2: 6
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 5
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 016E2A:Dragonborn.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetVMQuestVariableConditionData
+    Quest: 016E21:Dragonborn.esm
+    VariableName: ::bHMIntroScenePlayed_var
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 03CF08:Dragonborn.esm
+InitialScale: 3
+InitialRotation: 45, 160, 180
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -35
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

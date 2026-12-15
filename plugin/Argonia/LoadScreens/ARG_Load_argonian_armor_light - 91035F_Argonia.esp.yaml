@@ -1,0 +1,10 @@
+FormKey: 91035F:Argonia.esp
+EditorID: ARG_Load_argonian_armor_light
+Description:
+  TargetLanguage: English
+  Value: Argonian armour melds reptile hide, metal, shell and bone. It is tough and lighter than steel. A 2E 581 visitor watched wearers swim in it, seemingly unencumbered.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

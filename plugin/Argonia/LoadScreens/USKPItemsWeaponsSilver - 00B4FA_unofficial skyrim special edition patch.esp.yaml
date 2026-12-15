@@ -1,0 +1,19 @@
+FormKey: 00B4FA:unofficial skyrim special edition patch.esp
+EditorID: USKPItemsWeaponsSilver
+Description:
+  TargetLanguage: English
+  Value: Silver weapons are especially effective against ghosts, the undead, and lycanthropes.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10C6FC:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -12, 0, 0
+CameraPath: Cameras\LSCameraPanDown01.nif

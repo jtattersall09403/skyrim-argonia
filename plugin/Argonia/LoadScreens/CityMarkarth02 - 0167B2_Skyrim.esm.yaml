@@ -1,0 +1,29 @@
+FormKey: 0167B2:Skyrim.esm
+EditorID: CityMarkarth02
+Description:
+  TargetLanguage: English
+  Value: The Nords first conquered Markarth from the native people of The Reach thousands of years ago.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 5
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 018A59:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 0CADE8:Skyrim.esm
+InitialScale: 1.2
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -50
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

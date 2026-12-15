@@ -1,0 +1,19 @@
+FormKey: 106AEF:Skyrim.esm
+EditorID: DaedricPrinceHircine
+Description:
+  TargetLanguage: English
+  Value: The Daedric Prince Hircine is also known as the Huntsman of the Princes, and the Father of Manbeasts. He can call upon the Wild Hunt to punish those who defy him.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 0950C5:Skyrim.esm
+InitialScale: 0.69
+InitialRotation: 0, 0, -45
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -40, 0, -40
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

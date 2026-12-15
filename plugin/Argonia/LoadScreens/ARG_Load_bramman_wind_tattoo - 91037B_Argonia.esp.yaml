@@ -1,0 +1,10 @@
+FormKey: 91037B:Argonia.esp
+EditorID: ARG_Load_bramman_wind_tattoo
+Description:
+  TargetLanguage: English
+  Value: "Maormer sea-elf pirates, the Dreadsails, copied a custom from Red Bramman's crew: a sailor who survived swells eight sailors high tattooed a gust of wind on each cheek, a letter of recommendation."
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

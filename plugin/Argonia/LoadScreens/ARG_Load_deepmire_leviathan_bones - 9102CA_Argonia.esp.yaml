@@ -1,0 +1,10 @@
+FormKey: 9102CA:Argonia.esp
+EditorID: ARG_Load_deepmire_leviathan_bones
+Description:
+  TargetLanguage: English
+  Value: Many large animal skeletons, possibly swamp leviathan bones, lie deep in Deepmire. So do several xanmeers, probably from before Duskfall, among them Xul-Thuxis.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

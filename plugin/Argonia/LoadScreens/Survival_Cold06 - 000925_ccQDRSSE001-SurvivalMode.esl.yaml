@@ -1,0 +1,31 @@
+FormKey: 000925:ccQDRSSE001-SurvivalMode.esl
+VersionControl: 1977685
+EditorID: Survival_Cold06
+Version2: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 5
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000828:ccQDRSSE001-SurvivalMode.esl
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 109529:Skyrim.esm
+InitialScale: 0.9
+InitialRotation: 0, 0, 150
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -150
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

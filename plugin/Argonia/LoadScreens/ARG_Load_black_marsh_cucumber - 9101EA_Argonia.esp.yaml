@@ -1,0 +1,16 @@
+FormKey: 9101EA:Argonia.esp
+EditorID: ARG_Load_black_marsh_cucumber
+Description:
+  TargetLanguage: English
+  Value: Black Marsh cucumbers are sea cucumbers found in the rivers of Shadowfen. They were traditionally served to the poor of Hissmir at New Life.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

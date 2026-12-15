@@ -1,0 +1,10 @@
+FormKey: 9102DF:Argonia.esp
+EditorID: ARG_Load_washtongue_glaze
+Description:
+  TargetLanguage: English
+  Value: Pottery made with washtongue powder is allegedly unfit for outsiders' food unless coated in an ash-glaze from a rare plant north of Alten Meerhleel.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

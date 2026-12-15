@@ -1,0 +1,10 @@
+FormKey: 910241:Argonia.esp
+EditorID: ARG_Load_blackwater_war_ended_abruptly
+Description:
+  TargetLanguage: English
+  Value: The Blackwater War ended in late 1E 2836 when Argonians who had fought for decades buried their weapons and went back to farming, fishing and weaving. They never surrendered formally.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

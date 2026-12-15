@@ -1,0 +1,10 @@
+FormKey: 910415:Argonia.esp
+EditorID: ARG_Load_vossa_satl_happy_frogs
+Description:
+  TargetLanguage: English
+  Value: Nesh-Deeka says a vossa-satl's frogs sing best when happy. Each chamber is kept warm and moist, with mud and treats, so the frogs live in 'pampered luxury'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

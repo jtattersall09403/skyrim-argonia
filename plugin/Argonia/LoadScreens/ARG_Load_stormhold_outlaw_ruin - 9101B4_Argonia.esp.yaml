@@ -1,0 +1,16 @@
+FormKey: 9101B4:Argonia.esp
+EditorID: ARG_Load_stormhold_outlaw_ruin
+Description:
+  TargetLanguage: English
+  Value: Outlaws used the sunken Ayleid ruin beneath Stormhold as a refuge.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

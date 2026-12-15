@@ -1,0 +1,16 @@
+FormKey: 91023D:Argonia.esp
+EditorID: ARG_Load_tavia_watched_gideon_seventeen_years
+Description:
+  TargetLanguage: English
+  Value: From her tower Tavia watched Gideon for seventeen years and never set foot in its streets, says the story 2920, Hearth Fire.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

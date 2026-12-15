@@ -1,0 +1,10 @@
+FormKey: 910114:Argonia.esp
+EditorID: ARG_Load_people_of_the_root
+Description:
+  TargetLanguage: English
+  Value: Argonians call themselves 'people of the root'. In religious rites they lick the sap that leaks from the Hist.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

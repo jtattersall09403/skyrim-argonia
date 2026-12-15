@@ -1,0 +1,10 @@
+FormKey: 9103E7:Argonia.esp
+EditorID: ARG_Load_naga_kur_is_jel_for_dead_water
+Description:
+  TargetLanguage: English
+  Value: The Naga of the Dead-Water tribe call themselves the Naga-Kur, which is the Jel translation of their name.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

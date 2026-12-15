@@ -1,0 +1,10 @@
+FormKey: 9102A4:Argonia.esp
+EditorID: ARG_Load_bright_throat_hospitality
+Description:
+  TargetLanguage: English
+  Value: The Bright-Throats served nuts to visitors in painted white clay bowls, even outsiders.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

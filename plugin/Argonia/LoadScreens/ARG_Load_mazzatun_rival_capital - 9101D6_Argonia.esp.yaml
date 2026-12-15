@@ -1,0 +1,16 @@
+FormKey: 9101D6:Argonia.esp
+EditorID: ARG_Load_mazzatun_rival_capital
+Description:
+  TargetLanguage: English
+  Value: The Hist Tsono-Xuhil wanted a shining stone city to rival the Imperial City, so the Xit-Xaht raided other villages for slaves to build it.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

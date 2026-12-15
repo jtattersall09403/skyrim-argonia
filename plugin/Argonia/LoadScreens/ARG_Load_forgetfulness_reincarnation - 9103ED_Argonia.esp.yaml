@@ -1,0 +1,10 @@
+FormKey: 9103ED:Argonia.esp
+EditorID: ARG_Load_forgetfulness_reincarnation
+Description:
+  TargetLanguage: English
+  Value: A Murkmire Argonian said all are 'people of the root'. A Wayfarers' writer tied the tribes' forgiveness to their nebulous belief in reincarnation.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

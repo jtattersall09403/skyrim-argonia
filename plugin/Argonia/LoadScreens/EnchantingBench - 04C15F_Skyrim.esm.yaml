@@ -1,0 +1,19 @@
+FormKey: 04C15F:Skyrim.esm
+EditorID: EnchantingBench
+Description:
+  TargetLanguage: English
+  Value: Arcane enchanters are worktables used by mages to enchant weapons and armor.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 108D6A:Skyrim.esm
+InitialScale: 0.9
+InitialRotation: 0, 0, -15
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -20, 0, -90
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

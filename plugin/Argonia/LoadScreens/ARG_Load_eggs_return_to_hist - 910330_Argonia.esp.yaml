@@ -1,0 +1,10 @@
+FormKey: 910330:Argonia.esp
+EditorID: ARG_Load_eggs_return_to_hist
+Description:
+  TargetLanguage: English
+  Value: An egg judged unfit is 'returned to the Hist' by sinking it among the roots.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

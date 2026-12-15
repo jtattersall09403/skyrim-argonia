@@ -1,0 +1,10 @@
+FormKey: 91022C:Argonia.esp
+EditorID: ARG_Load_dragon_frog_poison_breath
+Description:
+  TargetLanguage: English
+  Value: Black Marsh dragon frogs have small wings and spew a poisonous gas that kills flying insects. Their females draw crowds of males with an odour when ready to mate.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

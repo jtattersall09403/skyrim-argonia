@@ -1,0 +1,21 @@
+FormKey: 01E3A2:Skyrim.esm
+VersionControl: 79128
+EditorID: ItemsWeapons
+Version2: 7
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 0C8C7B:Skyrim.esm
+InitialScale: 2
+InitialRotation: 0, 0, 45
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -25, 0, -75
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

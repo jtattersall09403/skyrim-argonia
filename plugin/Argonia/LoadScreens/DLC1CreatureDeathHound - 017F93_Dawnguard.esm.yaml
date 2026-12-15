@@ -1,0 +1,19 @@
+FormKey: 017F93:Dawnguard.esm
+EditorID: DLC1CreatureDeathHound
+Description:
+  TargetLanguage: English
+  Value: Death hounds are used as guardians by vampires. How they came to be is unknown, but their bite is as cold as the grave.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 00505A:Dawnguard.esm
+InitialScale: 1
+InitialRotation: -10, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -30
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

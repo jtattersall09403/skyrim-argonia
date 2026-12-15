@@ -1,0 +1,10 @@
+FormKey: 910384:Argonia.esp
+EditorID: ARG_Load_bog_rats_leviathans
+Description:
+  TargetLanguage: English
+  Value: The rats of Black Marsh prey on swamp leviathans, overwhelming them by the hundreds and eating the massive creatures from the inside out.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

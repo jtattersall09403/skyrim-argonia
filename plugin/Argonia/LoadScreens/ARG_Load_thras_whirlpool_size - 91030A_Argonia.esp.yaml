@@ -1,0 +1,16 @@
+FormKey: 91030A:Argonia.esp
+EditorID: ARG_Load_thras_whirlpool_size
+Description:
+  TargetLanguage: English
+  Value: In the Second Era a magical whirlpool in the waters around Thras tore ships into a portal to Coldharbour. It was larger than the town of Alten Corimont.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000890:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

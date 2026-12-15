@@ -1,0 +1,10 @@
+FormKey: 91019F:Argonia.esp
+EditorID: ARG_Load_naga
+Description:
+  TargetLanguage: English
+  Value: The Naga are a kind of Argonian with huge mouths. They live in the inner regions and are usually seven to eight feet tall.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

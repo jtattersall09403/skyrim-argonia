@@ -1,0 +1,10 @@
+FormKey: 91046B:Argonia.esp
+EditorID: ARG_Load_argonians_tribal_success
+Description:
+  TargetLanguage: English
+  Value: The native Argonians organise themselves at the tribal level with success and efficiency.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

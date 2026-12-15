@@ -1,0 +1,16 @@
+FormKey: 910353:Argonia.esp
+EditorID: ARG_Load_glowgill_guar_archon
+Description:
+  TargetLanguage: English
+  Value: Glowgill guar, with glowing eyes and stripes, trace their origins to a coastal Argonian tribe near Archon.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

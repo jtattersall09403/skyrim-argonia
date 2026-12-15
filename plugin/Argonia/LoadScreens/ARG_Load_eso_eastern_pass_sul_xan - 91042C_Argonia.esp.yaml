@@ -1,0 +1,16 @@
+FormKey: 91042C:Argonia.esp
+EditorID: ARG_Load_eso_eastern_pass_sul_xan
+Description:
+  TargetLanguage: English
+  Value: Eastern Pass is a tunnel east of Glenbridge that links the path to Hutan-Tzel in the north with the path into the south-eastern swamp. Sul-Xan tribesmen occupied it in 2E 582.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

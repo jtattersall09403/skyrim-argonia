@@ -1,0 +1,19 @@
+FormKey: 10CC30:Skyrim.esm
+EditorID: CreatureSkeleton
+Description:
+  TargetLanguage: English
+  Value: In some of Skyrim's darkest recesses, where the living fear to tread, the bones of the dead still walk. These skeletons feel no pain or remorse... and deserve no mercy.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10C6DD:Skyrim.esm
+InitialScale: 1.25
+InitialRotation: 0, 0, -120
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -20, 0, -115
+CameraPath: Cameras\LSCameraPanRGTZoomINBig.nif

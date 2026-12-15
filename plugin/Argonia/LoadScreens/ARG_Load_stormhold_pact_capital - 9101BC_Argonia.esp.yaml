@@ -1,0 +1,16 @@
+FormKey: 9101BC:Argonia.esp
+EditorID: ARG_Load_stormhold_pact_capital
+Description:
+  TargetLanguage: English
+  Value: After the 2E 572 victory over the Akaviri, Stormhold became capital of the Ebonheart Pact's allied regions. By 2E 582 three Vicecanons served, one each from Black Marsh, Skyrim and Morrowind.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 9101A3:Argonia.esp
+EditorID: ARG_Load_xanmeers
+Description:
+  TargetLanguage: English
+  Value: Xanmeers, or Stone-Nests, are stepped stone pyramids built by ancient Argonians. Their interiors are mazelike and trapped to ward off intruders.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

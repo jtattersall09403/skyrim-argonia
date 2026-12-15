@@ -1,0 +1,10 @@
+FormKey: 910334:Argonia.esp
+EditorID: ARG_Load_steeds_horse_camel_senche
+Description:
+  TargetLanguage: English
+  Value: 'Ukaspa, a Lilmoth stablemaster, wrote that the Hist make useful lizards into Argonians and also into lizard-steeds of proven shapes: horse, camel and senche.'
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

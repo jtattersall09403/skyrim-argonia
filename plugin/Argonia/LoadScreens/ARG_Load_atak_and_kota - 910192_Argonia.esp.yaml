@@ -1,0 +1,10 @@
+FormKey: 910192:Argonia.esp
+EditorID: ARG_Load_atak_and_kota
+Description:
+  TargetLanguage: English
+  Value: The Adzi-Kostleel tribe tells that the world began when Atak, the Great Root, fought the serpent spirit Kota. They became Atakota.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

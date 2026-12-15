@@ -1,0 +1,10 @@
+FormKey: 910215:Argonia.esp
+EditorID: ARG_Load_parable_of_becoming
+Description:
+  TargetLanguage: English
+  Value: The Argonian Parable of Becoming says the Hist found the forms of Men and Mer useful and moulded the swamp's lizards after them, making the Argonians.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

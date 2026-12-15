@@ -1,0 +1,10 @@
+FormKey: 91021E:Argonia.esp
+EditorID: ARG_Load_buccos_folly
+Description:
+  TargetLanguage: English
+  Value: General Bucco's Reman Way, later the Swamp Road, was meant to supply the Legion. It reached only half-way to the front and was remembered as 'Bucco's Folly'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

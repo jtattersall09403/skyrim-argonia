@@ -1,0 +1,10 @@
+FormKey: 91025C:Argonia.esp
+EditorID: ARG_Load_bramman_hourglass
+Description:
+  TargetLanguage: English
+  Value: Red Bramman was believed to own a navigation hourglass made of heavy petrified wood.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

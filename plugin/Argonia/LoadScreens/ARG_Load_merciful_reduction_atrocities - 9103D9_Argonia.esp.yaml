@@ -1,0 +1,10 @@
+FormKey: 9103D9:Argonia.esp
+EditorID: ARG_Load_merciful_reduction_atrocities
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 Aldmeri Dominion soldiers at Camp Merciful Reduction, north of the Forsaken Hamlet, were the ones who carried out atrocities at the hamlet.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

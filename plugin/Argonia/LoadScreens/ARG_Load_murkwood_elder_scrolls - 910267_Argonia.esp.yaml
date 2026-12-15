@@ -1,0 +1,23 @@
+FormKey: 910267:Argonia.esp
+EditorID: ARG_Load_murkwood_elder_scrolls
+Description:
+  TargetLanguage: English
+  Value: The Conclave of Baal, a body based in Stormhold, was said to find where the ever-moving forest of Murkwood stood by reading the Elder Scrolls with an ancient tablet.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

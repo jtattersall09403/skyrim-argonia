@@ -1,0 +1,19 @@
+FormKey: 10A172:Skyrim.esm
+EditorID: CreatureChurus
+Description:
+  TargetLanguage: English
+  Value: Those venturing in Skyrim's deepest underground reaches should be wary of the chaurus, a giant insect that spits poison and bites with its razor-sharp mandibles.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A170:Skyrim.esm
+InitialScale: 0.8
+InitialRotation: 0, 0, 65
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -60
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

@@ -1,0 +1,16 @@
+FormKey: 910233:Argonia.esp
+EditorID: ARG_Load_blackwood_tiger_lily_toxicodor
+Description:
+  TargetLanguage: English
+  Value: Tall orange tiger lilies grow in Blackwood, along with toxicodor, a flower whose petals smell foul.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

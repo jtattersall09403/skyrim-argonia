@@ -1,0 +1,10 @@
+FormKey: 910246:Argonia.esp
+EditorID: ARG_Load_topal_bay_fleet_guard
+Description:
+  TargetLanguage: English
+  Value: By 3E 432 the Emperor's fleet guarded Topal Bay to protect merchants from pirates.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

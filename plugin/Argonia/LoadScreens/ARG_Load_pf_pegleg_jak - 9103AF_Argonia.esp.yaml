@@ -1,0 +1,16 @@
+FormKey: 9103AF:Argonia.esp
+EditorID: ARG_Load_pf_pegleg_jak
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 Captain One-Eye said Bigfoot Jak of Alten Corimont had challenged her leadership. 'Now they call him Pegleg Jak.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000890:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

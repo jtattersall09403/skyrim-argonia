@@ -1,0 +1,10 @@
+FormKey: 910170:Argonia.esp
+EditorID: ARG_Load_jel_closest_to_thought
+Description:
+  TargetLanguage: English
+  Value: Jel is described as 'the closest speech to real thought'. Other races cannot make all of its sounds.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

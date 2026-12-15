@@ -1,0 +1,10 @@
+FormKey: 910313:Argonia.esp
+EditorID: ARG_Load_crown_of_ascension_fenlords
+Description:
+  TargetLanguage: English
+  Value: The Fenlords, undead Ayleid necromancer kings, made the Crown of Ascension. One tale holds that it shows all places at once. Another calls it a tomb where they sleep encased in ice.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

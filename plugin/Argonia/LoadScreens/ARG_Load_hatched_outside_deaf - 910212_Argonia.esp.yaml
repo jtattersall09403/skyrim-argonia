@@ -1,0 +1,10 @@
+FormKey: 910212:Argonia.esp
+EditorID: ARG_Load_hatched_outside_deaf
+Description:
+  TargetLanguage: English
+  Value: Argonians who hatch outside Black Marsh cannot hear the Hist.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 017F94:Dawnguard.esm
+EditorID: DLC1CreatureChaurusHunter
+Description:
+  TargetLanguage: English
+  Value: When a chaurus reaches the end of its life, its body undergoes a dramatic transformation. After days of death-like stillness, the chaurus hunter bursts free from the husk of the chaurus.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 005059:Dawnguard.esm
+InitialScale: 1
+InitialRotation: -10, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -30
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

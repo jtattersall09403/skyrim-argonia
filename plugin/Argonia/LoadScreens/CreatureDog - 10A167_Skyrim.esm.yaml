@@ -1,0 +1,19 @@
+FormKey: 10A167:Skyrim.esm
+EditorID: CreatureDog
+Description:
+  TargetLanguage: English
+  Value: Most of the dogs in Skyrim are domesticated, and serve as faithful companions to their masters.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A15F:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 0, 140
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -95
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

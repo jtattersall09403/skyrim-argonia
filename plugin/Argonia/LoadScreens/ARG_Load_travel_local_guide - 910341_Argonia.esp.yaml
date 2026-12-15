@@ -1,0 +1,10 @@
+FormKey: 910341:Argonia.esp
+EditorID: ARG_Load_travel_local_guide
+Description:
+  TargetLanguage: English
+  Value: One traveller's guide advises travelling in Black Marsh only with a local guide.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 04C161:Skyrim.esm
+EditorID: SmithingBench
+Description:
+  TargetLanguage: English
+  Value: Look for forges and grindstones in the world. You can use them to make new weapons and armor, and improve what you already have.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10FCCF:Skyrim.esm
+InitialScale: 2.5
+InitialRotation: 0, 0, 165
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -40
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

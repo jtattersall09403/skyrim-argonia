@@ -1,0 +1,16 @@
+FormKey: 910414:Argonia.esp
+EditorID: ARG_Load_vossa_satl_four_frogs
+Description:
+  TargetLanguage: English
+  Value: 'Nesh-Deeka of Lilmoth says a vossa-satl needs four frogs: moss-foot croakers, ruby hoppers, indigo tree frogs and sun-blessed toads. Each adds its voice from its chamber.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

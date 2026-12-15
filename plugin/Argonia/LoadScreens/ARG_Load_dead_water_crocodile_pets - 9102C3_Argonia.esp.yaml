@@ -1,0 +1,10 @@
+FormKey: 9102C3:Argonia.esp
+EditorID: ARG_Load_dead_water_crocodile_pets
+Description:
+  TargetLanguage: English
+  Value: The Dead-Water tribe raised crocodile hatchlings to look strong and frightening, though some secretly found them cute and kept them as pets.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

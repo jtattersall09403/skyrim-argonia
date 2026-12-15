@@ -1,0 +1,10 @@
+FormKey: 910343:Argonia.esp
+EditorID: ARG_Load_raw_slug_varieties
+Description:
+  TargetLanguage: English
+  Value: 'A visiting gourmand ate three raw Black Marsh slugs: the Bearded Blue, the Black-Banded Slider and the King Yellow, a forearm-long giant covered in bristles.'
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

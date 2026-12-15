@@ -1,0 +1,16 @@
+FormKey: 91012D:Argonia.esp
+EditorID: ARG_Load_lilmoth_jewel
+Description:
+  TargetLanguage: English
+  Value: Lilmoth was known as the 'Festering Jewel of Black Marsh'. It was a merchant city with sunken Imperial villas.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

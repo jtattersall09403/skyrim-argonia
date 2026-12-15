@@ -1,0 +1,10 @@
+FormKey: 910271:Argonia.esp
+EditorID: ARG_Load_naga_thugs_smuggling
+Description:
+  TargetLanguage: English
+  Value: By 3E 432 rumour said gangs of Naga thugs smuggled powerful drugs across Black Marsh's borders, though it was never proven.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

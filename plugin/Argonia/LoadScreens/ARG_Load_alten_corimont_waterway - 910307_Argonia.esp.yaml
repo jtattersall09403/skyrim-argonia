@@ -1,0 +1,16 @@
+FormKey: 910307:Argonia.esp
+EditorID: ARG_Load_alten_corimont_waterway
+Description:
+  TargetLanguage: English
+  Value: Alten Corimont was a small port town on the east shore of the great lake, in the mound country of the east. Its boats could reach the sea by the lake's rivers.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000890:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

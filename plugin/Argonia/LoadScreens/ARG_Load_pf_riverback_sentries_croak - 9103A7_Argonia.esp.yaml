@@ -1,0 +1,16 @@
+FormKey: 9103A7:Argonia.esp
+EditorID: ARG_Load_pf_riverback_sentries_croak
+Description:
+  TargetLanguage: English
+  Value: Riverback sentries answered a guide's low croaks by cheerfully repeating them. After a riddle was shared, one pressed his forehead to the visitor's and croaked twice. Both then vanished into the water.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

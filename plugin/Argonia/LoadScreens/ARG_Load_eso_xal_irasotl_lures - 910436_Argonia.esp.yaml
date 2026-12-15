@@ -1,0 +1,16 @@
+FormKey: 910436:Argonia.esp
+EditorID: ARG_Load_eso_xal_irasotl_lures
+Description:
+  TargetLanguage: English
+  Value: Xal Irasotl is a xanmeer in the swamp north of Hutan-Tzel. In 2E 582 its ancient lures, both above ground and inside the ruin, were active again. They drew wildlife to the ruins in great numbers.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

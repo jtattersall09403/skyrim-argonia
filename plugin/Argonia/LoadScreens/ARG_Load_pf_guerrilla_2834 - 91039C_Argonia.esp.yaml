@@ -1,0 +1,10 @@
+FormKey: 91039C:Argonia.esp
+EditorID: ARG_Load_pf_guerrilla_2834
+Description:
+  TargetLanguage: English
+  Value: From 1E 2834 to 2836 the Blackwater War became a guerrilla war. Argonians and Imperials alike used intimidation and terror.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

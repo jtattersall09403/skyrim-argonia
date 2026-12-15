@@ -1,0 +1,10 @@
+FormKey: 910186:Argonia.esp
+EditorID: ARG_Load_revere_hist
+Description:
+  TargetLanguage: English
+  Value: Apart from the deeply assimilated, Argonians do not formally worship any Tamrielic deity. They revere their creators, the Hist.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

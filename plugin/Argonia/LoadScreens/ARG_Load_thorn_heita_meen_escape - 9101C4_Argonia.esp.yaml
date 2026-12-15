@@ -1,0 +1,16 @@
+FormKey: 9101C4:Argonia.esp
+EditorID: ARG_Load_thorn_heita_meen_escape
+Description:
+  TargetLanguage: English
+  Value: Heita-Meen toiled in Thorn's saltrice fields before escaping into the wilds with friends. Archein guards caught them and took them to their village.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

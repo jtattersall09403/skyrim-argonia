@@ -1,0 +1,10 @@
+FormKey: 910141:Argonia.esp
+EditorID: ARG_Load_flu_last_case
+Description:
+  TargetLanguage: English
+  Value: The last recorded case of the Knahaten Flu came in 2E 603, after Kothringi tribesmen fled by boat and vanished.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

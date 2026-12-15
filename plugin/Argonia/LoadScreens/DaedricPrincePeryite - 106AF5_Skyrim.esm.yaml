@@ -1,0 +1,19 @@
+FormKey: 106AF5:Skyrim.esm
+EditorID: DaedricPrincePeryite
+Description:
+  TargetLanguage: English
+  Value: Peryite is the Daedric Prince of tasks, order, and pestilence. He is considered one of the weakest of the princes, despite being depicted as a dragon.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10CC31:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, -25, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -16
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

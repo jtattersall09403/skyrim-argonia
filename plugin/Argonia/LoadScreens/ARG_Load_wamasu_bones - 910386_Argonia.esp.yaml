@@ -1,0 +1,10 @@
+FormKey: 910386:Argonia.esp
+EditorID: ARG_Load_wamasu_bones
+Description:
+  TargetLanguage: English
+  Value: Wamasu bones are black and are said to hold an electric charge for years, giving a tingling feel to the touch.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

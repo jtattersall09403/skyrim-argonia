@@ -1,0 +1,10 @@
+FormKey: 9103EE:Argonia.esp
+EditorID: ARG_Load_ku_vastei_stagnation
+Description:
+  TargetLanguage: English
+  Value: A Murkmire-born mage writes that stagnation is a fate worse than death. To look back at what was, the writer says, is to stumble as one moves forward.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

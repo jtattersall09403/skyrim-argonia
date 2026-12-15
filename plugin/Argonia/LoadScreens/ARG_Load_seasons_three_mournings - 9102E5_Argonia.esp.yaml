@@ -1,0 +1,10 @@
+FormKey: 9102E5:Argonia.esp
+EditorID: ARG_Load_seasons_three_mournings
+Description:
+  TargetLanguage: English
+  Value: The Argonian month Xeech (Nut), the hiding time, is the first of the Three Mournings. Once a seed is planted it is hidden and gone. The nut is lost forever.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

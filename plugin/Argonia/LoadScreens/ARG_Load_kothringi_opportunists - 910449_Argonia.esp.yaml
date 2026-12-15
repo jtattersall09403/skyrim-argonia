@@ -1,0 +1,16 @@
+FormKey: 910449:Argonia.esp
+EditorID: ARG_Load_kothringi_opportunists
+Description:
+  TargetLanguage: English
+  Value: The Kothringi survived in Black Marsh as long as they did by being opportunists who took advantage of the goods and sites that other peoples abandoned. They built Zuuk on much older Ayleid foundations.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

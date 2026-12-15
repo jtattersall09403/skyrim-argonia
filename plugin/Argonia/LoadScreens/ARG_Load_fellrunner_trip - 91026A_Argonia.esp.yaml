@@ -1,0 +1,10 @@
+FormKey: 91026A:Argonia.esp
+EditorID: ARG_Load_fellrunner_trip
+Description:
+  TargetLanguage: English
+  Value: Fellrunners, flightless birds also found in Black Marsh, bolt at anything suspicious. Hunters rely on this, since they run so fast they trip and break their thin bones.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

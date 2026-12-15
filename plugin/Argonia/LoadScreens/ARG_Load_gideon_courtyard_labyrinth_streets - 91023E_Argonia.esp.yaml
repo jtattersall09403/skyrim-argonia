@@ -1,0 +1,16 @@
+FormKey: 91023E:Argonia.esp
+EditorID: ARG_Load_gideon_courtyard_labyrinth_streets
+Description:
+  TargetLanguage: English
+  Value: In 1E 2920 Gideon had cramped, labyrinthine streets. The road to Castle Giovesse flooded every spring. The story 2920, Second Seed has a rider take a shorter way over the hills.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

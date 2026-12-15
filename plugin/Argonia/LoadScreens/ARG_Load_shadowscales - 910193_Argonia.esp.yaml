@@ -1,0 +1,10 @@
+FormKey: 910193:Argonia.esp
+EditorID: ARG_Load_shadowscales
+Description:
+  TargetLanguage: English
+  Value: The Shadowscales are a monastic order of Argonian assassins who worship Sithis. They are offered at birth to the Dark Brotherhood.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

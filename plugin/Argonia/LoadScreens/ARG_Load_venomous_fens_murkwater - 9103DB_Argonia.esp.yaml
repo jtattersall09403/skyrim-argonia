@@ -1,0 +1,23 @@
+FormKey: 9103DB:Argonia.esp
+EditorID: ARG_Load_venomous_fens_murkwater
+Description:
+  TargetLanguage: English
+  Value: The Venomous Fens are the south-western region of Shadowfen. Murkwater is the largest settlement. White Rose Prison lies in the north.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 910308:Argonia.esp
+EditorID: ARG_Load_golden_era_crown_of_bones
+Description:
+  TargetLanguage: English
+  Value: Around 1E 2260 the Golden Era, a ship of Argonian freebooters from Alten Corimont, was drawn into Coldharbour. Its captain made a pact with Molag Bal, who gave him the Crown of Bones. He made his crew undead.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000890:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

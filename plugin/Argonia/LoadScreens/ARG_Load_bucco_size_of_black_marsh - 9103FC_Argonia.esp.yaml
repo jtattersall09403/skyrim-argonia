@@ -1,0 +1,10 @@
+FormKey: 9103FC:Argonia.esp
+EditorID: ARG_Load_bucco_size_of_black_marsh
+Description:
+  TargetLanguage: English
+  Value: In 1E 2811 General Bucco told the Imperial Council that Black Marsh's interior was as large as Hammerfell or Skyrim, with untapped wealth for the Empire to take.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

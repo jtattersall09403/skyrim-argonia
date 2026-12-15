@@ -1,0 +1,19 @@
+FormKey: 106AF4:Skyrim.esm
+EditorID: DaedricPrinceNamira
+Description:
+  TargetLanguage: English
+  Value: Namira is the Daedric Prince of Darkness and Revulsion, and is frequently associated with disease, spiders, insects, slugs, and other repulsive creatures.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A17B:Skyrim.esm
+InitialScale: 0.3
+InitialRotation: 0, 0, -75
+RotationOffsetConstraints:
+  Min: -25
+  Max: 25
+InitialTranslationOffset: -10, 0, -85
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

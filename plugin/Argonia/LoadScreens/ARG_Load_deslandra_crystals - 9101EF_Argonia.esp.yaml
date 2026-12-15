@@ -1,0 +1,16 @@
+FormKey: 9101EF:Argonia.esp
+EditorID: ARG_Load_deslandra_crystals
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 the Bosmer mage Deslandra studied Black Marsh's plants and Stormhold Crystals. She hoped to use them to soak up the worst effects of severing Mundus from Oblivion.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 910390:Argonia.esp
+EditorID: ARG_Load_guar_black_marsh_origin
+Description:
+  TargetLanguage: English
+  Value: Some Argonian historians suspect guar were native to Black Marsh and that Dunmer slavers carried them to Morrowind.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 9102BC:Argonia.esp
+EditorID: ARG_Load_naga_kur_armour_honour
+Description:
+  TargetLanguage: English
+  Value: The Naga-Kur often adorned their weapons and armour with pieces of fallen comrades. A weapon made from a warrior's skin and bones was an honour.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

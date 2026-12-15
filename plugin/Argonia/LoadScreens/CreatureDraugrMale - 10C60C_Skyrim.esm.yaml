@@ -1,0 +1,19 @@
+FormKey: 10C60C:Skyrim.esm
+EditorID: CreatureDraugrMale
+Description:
+  TargetLanguage: English
+  Value: No one is quite sure why the draugr walk the halls of Skyrim's burial crypts, but some believe they once served the dragons ages ago... and have been cursed with undeath for their treachery.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10952B:Skyrim.esm
+InitialScale: 1.35
+InitialRotation: 0, 0, 90
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -145
+CameraPath: Cameras\LSCameraPanRGTZoomINBig.nif

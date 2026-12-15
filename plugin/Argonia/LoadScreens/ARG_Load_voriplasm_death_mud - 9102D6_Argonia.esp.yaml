@@ -1,0 +1,10 @@
+FormKey: 9102D6:Argonia.esp
+EditorID: ARG_Load_voriplasm_death_mud
+Description:
+  TargetLanguage: English
+  Value: A voriplasm can puppeteer a victim's bare skeleton as a 'voriplasmic corpse'. Its Jel name is unknown but is said to mean 'death-mud'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

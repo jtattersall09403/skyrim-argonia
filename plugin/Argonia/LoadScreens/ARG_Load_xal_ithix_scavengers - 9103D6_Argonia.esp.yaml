@@ -1,0 +1,16 @@
+FormKey: 9103D6:Argonia.esp
+EditorID: ARG_Load_xal_ithix_scavengers
+Description:
+  TargetLanguage: English
+  Value: The Argonians of Xal Ithix, a farm in Shadowfen's south-western corner, lived by scavenging. They put to use whatever flowed downstream and let nothing go to waste.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 91032E:Argonia.esp
+EditorID: ARG_Load_egg_tender_dragonthorn_teeth
+Description:
+  TargetLanguage: English
+  Value: One Bright-Throat egg-tender's journal says chewing dragonthorn soured her breath and stained her teeth yellow. She drank scaldroot tea to clean them.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

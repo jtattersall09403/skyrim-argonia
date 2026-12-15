@@ -1,0 +1,10 @@
+FormKey: 9101A6:Argonia.esp
+EditorID: ARG_Load_cash_crop_impossible
+Description:
+  TargetLanguage: English
+  Value: Waughin Jarth's novella says Black Marsh cannot sustain a large-scale, cash-crop plantation economy.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

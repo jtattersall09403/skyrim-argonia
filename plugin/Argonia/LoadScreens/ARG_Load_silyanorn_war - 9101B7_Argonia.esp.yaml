@@ -1,0 +1,16 @@
+FormKey: 9101B7:Argonia.esp
+EditorID: ARG_Load_silyanorn_war
+Description:
+  TargetLanguage: English
+  Value: The War for Silyanorn drew in the First Empire and even House Indoril of Morrowind. It was fought before 1E 1033.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

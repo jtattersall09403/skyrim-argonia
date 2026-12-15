@@ -1,0 +1,10 @@
+FormKey: 9102E4:Argonia.esp
+EditorID: ARG_Load_wing_folding
+Description:
+  TargetLanguage: English
+  Value: Argonian master chefs practise 'Iuheeez', wing folding, bending butterfly wings into tiny edible sculptures with their claws. Custom says outsiders must fold their own.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

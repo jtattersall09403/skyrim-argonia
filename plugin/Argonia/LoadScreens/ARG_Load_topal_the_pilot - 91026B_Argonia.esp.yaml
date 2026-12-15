@@ -1,0 +1,10 @@
+FormKey: 91026B:Argonia.esp
+EditorID: ARG_Load_topal_the_pilot
+Description:
+  TargetLanguage: English
+  Value: Topal Bay is named for Topal the Pilot, the Aldmer explorer who discovered the Niben River and charted Tamriel's sea lanes.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

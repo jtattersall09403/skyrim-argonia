@@ -1,0 +1,16 @@
+FormKey: 91010F:Argonia.esp
+EditorID: ARG_Load_shadowfen_location
+Description:
+  TargetLanguage: English
+  Value: Shadowfen is the north-western region of Black Marsh. It borders Morrowind to the north and Cyrodiil to the west.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

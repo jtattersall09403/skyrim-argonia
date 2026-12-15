@@ -1,0 +1,23 @@
+FormKey: 910391:Argonia.esp
+EditorID: ARG_Load_hutan_tzel_totems_2e582
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 the Hutan-Tzel tribe of Rockguard kept totems with latent magic that drew dangerous creatures. Their runes were known only to the tribe.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

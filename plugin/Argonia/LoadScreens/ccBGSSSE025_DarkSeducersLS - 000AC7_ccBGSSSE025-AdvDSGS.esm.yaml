@@ -1,0 +1,21 @@
+FormKey: 000AC7:ccBGSSSE025-AdvDSGS.esm
+VersionControl: 1978158
+EditorID: ccBGSSSE025_DarkSeducersLS
+Version2: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 20CA5E:ccBGSSSE025-AdvDSGS.esm
+InitialScale: 1.2
+InitialRotation: -90, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, 0
+CameraPath: Cameras\LSCameraPanDown01.nif

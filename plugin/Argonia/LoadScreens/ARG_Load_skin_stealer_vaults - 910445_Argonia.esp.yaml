@@ -1,0 +1,16 @@
+FormKey: 910445:Argonia.esp
+EditorID: ARG_Load_skin_stealer_vaults
+Description:
+  TargetLanguage: English
+  Value: Many regard the heavy curved vaults of Dunmer Daedric shrines as oppressive, but the Dunmer find them comfortable. A Mournhold architect says 'If you consider disaster inevitable, then survivability is a key virtue.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

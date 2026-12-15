@@ -1,0 +1,10 @@
+FormKey: 9102C1:Argonia.esp
+EditorID: ARG_Load_xal_krona_speech
+Description:
+  TargetLanguage: English
+  Value: Behemoths, or Xal-Krona, are not mindless. They can speak in simple sentences, refer to themselves in the third person and respect their tribe's traditions.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

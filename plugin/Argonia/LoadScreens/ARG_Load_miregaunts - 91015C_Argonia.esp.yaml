@@ -1,0 +1,10 @@
+FormKey: 91015C:Argonia.esp
+EditorID: ARG_Load_miregaunts
+Description:
+  TargetLanguage: English
+  Value: Miregaunts are great behemoths woven from roots. They wander the deep swamps.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

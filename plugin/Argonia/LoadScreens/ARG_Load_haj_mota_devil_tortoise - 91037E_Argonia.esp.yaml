@@ -1,0 +1,10 @@
+FormKey: 91037E:Argonia.esp
+EditorID: ARG_Load_haj_mota_devil_tortoise
+Description:
+  TargetLanguage: English
+  Value: Haj mota, nicknamed 'devil-tortoise', are large turtles with jagged shells that wait in concealment, spew poison and burrow underground.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

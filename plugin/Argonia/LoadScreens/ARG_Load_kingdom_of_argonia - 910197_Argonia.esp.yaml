@@ -1,0 +1,10 @@
+FormKey: 910197:Argonia.esp
+EditorID: ARG_Load_kingdom_of_argonia
+Description:
+  TargetLanguage: English
+  Value: The 'Scalded Throne' of the Argonian king has supposedly been empty for centuries, if it ever existed. Almost nothing is known of the kingdom.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

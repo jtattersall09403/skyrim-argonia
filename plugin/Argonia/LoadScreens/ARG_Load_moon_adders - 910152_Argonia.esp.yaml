@@ -1,0 +1,10 @@
+FormKey: 910152:Argonia.esp
+EditorID: ARG_Load_moon_adders
+Description:
+  TargetLanguage: English
+  Value: Moon-adders are venomous vipers. Argonians resist their venom and use it to make daril.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

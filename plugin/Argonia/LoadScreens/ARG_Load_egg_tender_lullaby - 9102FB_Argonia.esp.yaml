@@ -1,0 +1,10 @@
+FormKey: 9102FB:Argonia.esp
+EditorID: ARG_Load_egg_tender_lullaby
+Description:
+  TargetLanguage: English
+  Value: An Argonian egg-tender's lullaby sings 'Little Thtithil, rest in your shell, we'll keep you well'. It bids the egg grow hard and firm.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

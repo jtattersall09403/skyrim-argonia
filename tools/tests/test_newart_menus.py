@@ -1,0 +1,54 @@
+"""tools/newart/menus.py: the fontconfig merge, the loading menu's recipe on the measured layout, the R's gap filled."""
+from PIL import Image
+
+from tools.newart import menus
+
+VANILLA = ('fontlib "Interface\\fonts_console.swf"\r\nfontlib "Interface\\fonts_en.swf"\r\n'
+           'map "$ConsoleFont" = "Consolas" Normal\r\nmap "$StartMenuFont" = "Futura Condensed" Normal\r\n'
+           'map "$EverywhereFont" = "Futura CondensedLight" Normal\r\nvalidNameChars "abc"\r\n')
+
+# the measured shape of SkyUI's loadingmenu.swf as JPEXS writes it (2026-12-15), cut to what the recipe reads
+XML = ('<item type="DefineEditTextTag" align="1" autoSize="false" characterID="2" initialText="&lt;p align=&quot;right'
+       '&quot;&gt;&lt;font face=&quot;$EverywhereMediumFont&quot; size=&quot;22&quot; color=&quot;#ffffff&quot;&gt;x'
+       '&lt;/font&gt;&lt;/p&gt;"><bounds type="RECT" Xmax="9960" Xmin="-40" Ymax="3954" Ymin="-40" nbits="15"/></item>'
+       '<item type="PlaceObject2Tag" characterId="3" depth="1" name="LoadingText" placeFlagHasMatrix="true">'
+       '<matrix type="MATRIX" hasRotate="false" hasScale="false" nTranslateBits="15" translateX="-11000" '
+       'translateY="-4706"/></item>'
+       '<item type="PlaceObject2Tag" characterId="4" depth="2" name="LoadingTextFader" placeFlagHasMatrix="true">'
+       '<matrix type="MATRIX" hasRotate="false" hasScale="false" nTranslateBits="16" translateX="26798" '
+       'translateY="10034"/></item>')
+LM = {"width": 860, "centre_x": 640, "top": 548, "size": 22, "colour": "#E9DFC6", "face": "$ArgoniaLoadingFont"}
+
+
+def test_fontconfig_adds_our_library_and_maps_keeping_the_rest():
+    out = menus.fontconfig(VANILLA, "fonts_argonia.swf", {"$StartMenuFont": "Pelagiad", "$ArgoniaLoadingFont": "A I"})
+    lines = out.split("\r\n")
+    assert lines[2] == 'fontlib "Interface\\fonts_argonia.swf"'
+    assert 'map "$StartMenuFont" = "Pelagiad" Normal' in lines
+    assert 'map "$ArgoniaLoadingFont" = "A I" Normal' in lines
+    assert 'map "$EverywhereFont" = "Futura CondensedLight" Normal' in lines
+    assert lines.index('map "$ArgoniaLoadingFont" = "A I" Normal') < lines.index('validNameChars "abc"')
+
+
+def test_loading_recipe_centres_the_field_where_the_mockup_has_it():
+    xml, missing = menus.loading_recipe(XML, LM)
+    assert not missing
+    assert 'align="2"' in xml and "align=&quot;center&quot;" in xml and "$ArgoniaLoadingFont" in xml
+    assert 'Xmax="17160"' in xml                       # 860 px wide
+    left = (640 - 430) * 20 - 26798 - 40               # the field's left edge at 210 px on the stage
+    assert f'translateX="{left}"' in xml and f'translateY="{548 * 20 - 10034 - 40}"' in xml
+
+
+def test_loading_recipe_refuses_a_changed_file():
+    _, missing = menus.loading_recipe(XML.replace('characterID="2"', 'characterID="9"'), LM)
+    assert missing
+
+
+def test_r_gap_filled():
+    im = Image.new("RGB", (10, 10), (0, 0, 0))
+    for x in range(10):
+        for y in (2, 3, 6, 7):
+            im.putpixel((x, y), (230, 220, 200))
+    assert menus.r_gaps(im, (0, 0, 10, 10)) == 20
+    assert menus.fill_r_gap(im, (0, 0, 10, 10)) == 20
+    assert menus.r_gaps(im, (0, 0, 10, 10)) == 0

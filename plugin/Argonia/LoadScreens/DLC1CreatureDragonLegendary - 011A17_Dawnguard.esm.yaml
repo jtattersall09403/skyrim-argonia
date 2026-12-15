@@ -1,0 +1,19 @@
+FormKey: 011A17:Dawnguard.esm
+EditorID: DLC1CreatureDragonLegendary
+Description:
+  TargetLanguage: English
+  Value: Revered and legendary dragons are more deadly than ancient dragons. They use a shout that can drain Health, Magicka, and Stamina from their victims.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 00505B:Dawnguard.esm
+InitialScale: 0.2
+InitialRotation: -10, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, 0
+CameraPath: Cameras\LSCameraPanRGTZoomINBig.nif

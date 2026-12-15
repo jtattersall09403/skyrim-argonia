@@ -1,0 +1,10 @@
+FormKey: 910238:Argonia.esp
+EditorID: ARG_Load_dead_water_battle_gongs
+Description:
+  TargetLanguage: English
+  Value: Dead-Water Tribe warriors wear battle gongs on their arms and strike them to frighten enemies.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

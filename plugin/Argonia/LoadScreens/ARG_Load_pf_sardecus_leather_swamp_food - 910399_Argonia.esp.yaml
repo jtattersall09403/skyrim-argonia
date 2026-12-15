@@ -1,0 +1,10 @@
+FormKey: 910399:Argonia.esp
+EditorID: ARG_Load_pf_sardecus_leather_swamp_food
+Description:
+  TargetLanguage: English
+  Value: By 1E 2823 Sardecus had retaken all the lost ground. His legionaries wore padded leather jackets instead of metal and learned from Argonian scouts to live on food from the swamp alone.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

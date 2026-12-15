@@ -1,0 +1,10 @@
+FormKey: 9103FA:Argonia.esp
+EditorID: ARG_Load_aojee_sakka_diner_died
+Description:
+  TargetLanguage: English
+  Value: The gourmand Rallaume Lemonds insisted on Aojee-Sakka. Chef Mach-Makka wrote that he ate it wrong, with too much toad. The chef was sorry that he died.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 91028A:Argonia.esp
+EditorID: ARG_Load_oliis_tikmak
+Description:
+  TargetLanguage: English
+  Value: Oliis Bay was called Tikmak in ancient Jel, the Argonian tongue. The Imperials renamed it when they laid claim to the province's coasts.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

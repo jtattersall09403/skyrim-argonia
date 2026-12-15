@@ -1,0 +1,10 @@
+FormKey: 9102E7:Argonia.esp
+EditorID: ARG_Load_seasons_hist_deek_challenge
+Description:
+  TargetLanguage: English
+  Value: Hist-Deek, the Sapling month, is given to challenging authority. Many use it to reflect on their worship of the Hist and to see it as bond rather than bondage. Tribal quarrels often follow.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

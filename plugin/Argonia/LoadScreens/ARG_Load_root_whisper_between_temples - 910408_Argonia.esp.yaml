@@ -1,0 +1,16 @@
+FormKey: 910408:Argonia.esp
+EditorID: ARG_Load_root_whisper_between_temples
+Description:
+  TargetLanguage: English
+  Value: Root-Whisper Village sits between the twin temples of Xul-Thuxis and Vakka-Bok. That suggests it was an important place before Duskfall.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 9101D8:Argonia.esp
+EditorID: ARG_Load_ten_maur_wolk_origin
+Description:
+  TargetLanguage: English
+  Value: Ten-Maur-Wolk, once called Tenmorvuk, is a Daedric ruin in Shadowfen. Dunmer dissidents fled south after the Tribunal's rise in 1E 700 and built it as a temple to Boethiah and Vaermina.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

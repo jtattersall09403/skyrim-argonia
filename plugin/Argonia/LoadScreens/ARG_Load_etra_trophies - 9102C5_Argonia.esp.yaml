@@ -1,0 +1,10 @@
+FormKey: 9102C5:Argonia.esp
+EditorID: ARG_Load_etra_trophies
+Description:
+  TargetLanguage: English
+  Value: Etra of the Many Spears often ate the hearts of beaten foes or claimed their grave-stakes. He stored them in the Tomb of Many Spears. Dead-Water kaals who raided it for his remains all failed.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 910396:Argonia.esp
+EditorID: ARG_Load_pf_reman_way_shovels
+Description:
+  TargetLanguage: English
+  Value: Argonians attacked the builders of the Reman Way almost as soon as work began. Legionaries meant to carry shield and spear defended themselves with shovels and lengths of chain.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

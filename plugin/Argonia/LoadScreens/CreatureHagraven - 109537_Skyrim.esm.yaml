@@ -1,0 +1,19 @@
+FormKey: 109537:Skyrim.esm
+EditorID: CreatureHagraven
+Description:
+  TargetLanguage: English
+  Value: Few creatures match the cunning, depravity, and repulsiveness of the hagravens. A terrible conjoining of woman and bird, they will take through savagery what they cannot win through guile.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10AB3D:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 0, 165
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -110
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

@@ -1,0 +1,10 @@
+FormKey: 910224:Argonia.esp
+EditorID: ARG_Load_redbelts_stall_at_core
+Description:
+  TargetLanguage: English
+  Value: Falco's redbelts took most of western Black Marsh, then stalled outside the thick bogs and the silence of the region's core.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

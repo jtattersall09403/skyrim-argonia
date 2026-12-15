@@ -1,0 +1,10 @@
+FormKey: 91038F:Argonia.esp
+EditorID: ARG_Load_guar_tigers
+Description:
+  TargetLanguage: English
+  Value: Tiber Septim apparently struggled with the Dunmer language and called guar 'tigers'. Many Imperial legionnaires and even Dres slavers followed suit.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 104ACB:Skyrim.esm
+EditorID: LoreKhajiit
+Description:
+  TargetLanguage: English
+  Value: Khajiit are a feline race native to Elsweyr. It is infamous for producing Moon Sugar, which can be refined into skooma.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10DE98:Skyrim.esm
+InitialScale: 1.4
+InitialRotation: 0, 0, 155
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -90
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

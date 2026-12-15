@@ -1,0 +1,19 @@
+FormKey: 10A171:Skyrim.esm
+EditorID: CreatureMudcrab
+Description:
+  TargetLanguage: English
+  Value: The common mudcrab can be found by the northern shoreline or along the banks of any lakes or rivers. When not moving, it is easy to mistake for a rock, and uses this natural camouflage to ambush unwary prey.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A16F:Skyrim.esm
+InitialScale: 1
+InitialRotation: 0, 0, -165
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -50
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

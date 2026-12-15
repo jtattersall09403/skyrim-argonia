@@ -1,0 +1,10 @@
+FormKey: 9102E6:Argonia.esp
+EditorID: ARG_Load_seasons_sisei_leaping
+Description:
+  TargetLanguage: English
+  Value: Sisei (Sprout) is the 'leaping season' of the Argonian year, with hatchling festivals, sport and contests of strength, speed and willpower.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

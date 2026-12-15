@@ -1,0 +1,10 @@
+FormKey: 91041A:Argonia.esp
+EditorID: ARG_Load_sun_blessed_toads_mate
+Description:
+  TargetLanguage: English
+  Value: Sun-blessed toads nest in mud pits and come out only every few seasons to mate. Nesh-Deeka calls them the most slippery of the vossa-satl frogs.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

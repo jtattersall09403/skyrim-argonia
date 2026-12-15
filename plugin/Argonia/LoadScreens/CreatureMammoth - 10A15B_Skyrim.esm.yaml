@@ -1,0 +1,19 @@
+FormKey: 10A15B:Skyrim.esm
+EditorID: CreatureMammoth
+Description:
+  TargetLanguage: English
+  Value: Mammoths are a common sight in the tundra of Skyrim, and are often herded by the giants that also call that region home. They are generally peaceful creatures, unless provoked.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 109522:Skyrim.esm
+InitialScale: 0.42
+InitialRotation: 0, 0, 135
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -125
+CameraPath: Cameras\LSCameraPanRGTZoomINBig.nif

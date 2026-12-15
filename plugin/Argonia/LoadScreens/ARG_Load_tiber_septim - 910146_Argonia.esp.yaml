@@ -1,0 +1,10 @@
+FormKey: 910146:Argonia.esp
+EditorID: ARG_Load_tiber_septim
+Description:
+  TargetLanguage: English
+  Value: Tiber Septim brought Black Marsh into the Third Empire. A Short History of Morrowind says it was never successfully invaded and was incorporated peacefully.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

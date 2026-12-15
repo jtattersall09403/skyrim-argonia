@@ -1,0 +1,10 @@
+FormKey: 910162:Argonia.esp
+EditorID: ARG_Load_dragons_tongue
+Description:
+  TargetLanguage: English
+  Value: Dragon's tongue is a fern-like herb lethal to the touch. Fire-red fronds surround its golden flower.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

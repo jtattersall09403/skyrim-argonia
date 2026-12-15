@@ -1,0 +1,16 @@
+FormKey: 910328:Argonia.esp
+EditorID: ARG_Load_haynekhtnamet_flood
+Description:
+  TargetLanguage: English
+  Value: Shadowfen's legendary wamasu Haynekhtnamet was known centuries before 2E 582. Locals made it offerings, hoping it would end the seasonal flooding.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

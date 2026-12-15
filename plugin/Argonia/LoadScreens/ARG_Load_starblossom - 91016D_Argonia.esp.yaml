@@ -1,0 +1,10 @@
+FormKey: 91016D:Argonia.esp
+EditorID: ARG_Load_starblossom
+Description:
+  TargetLanguage: English
+  Value: The Naga-Kur paint their faces red and inhale the fumes of burning starblossoms to enter the dream-wallow.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

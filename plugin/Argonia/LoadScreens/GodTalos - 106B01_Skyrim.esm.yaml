@@ -1,0 +1,21 @@
+FormKey: 106B01:Skyrim.esm
+VersionControl: 79128
+EditorID: GodTalos
+Version2: 7
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 091712:Skyrim.esm
+InitialScale: 0.57
+InitialRotation: 0, 0, 165
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -15, 0, -95
+CameraPath: Cameras\LSCameraPanDown01.nif

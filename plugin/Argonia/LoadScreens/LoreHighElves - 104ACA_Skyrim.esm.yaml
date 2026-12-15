@@ -1,0 +1,19 @@
+FormKey: 104ACA:Skyrim.esm
+EditorID: LoreHighElves
+Description:
+  TargetLanguage: English
+  Value: High Elves, also known as Altmer, are natives of Summerset Isle. It is an ancient land shrouded in mystery.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10E43A:Skyrim.esm
+InitialScale: 1.4
+InitialRotation: 0, 0, 195
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -145
+CameraPath: Cameras\LSCameraPanUPZoomINBig.nif

@@ -1,0 +1,19 @@
+FormKey: 10B2CF:Skyrim.esm
+EditorID: NocturneStatue
+Description:
+  TargetLanguage: English
+  Value: Nocturnal is the Daedric Mistress of Stealth and Shadow, and a patron to thieves.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10B2CE:Skyrim.esm
+InitialScale: 0.72
+InitialRotation: 0, 0, 180
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -160
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

@@ -1,0 +1,10 @@
+FormKey: 9101B0:Argonia.esp
+EditorID: ARG_Load_stormhold_host
+Description:
+  TargetLanguage: English
+  Value: "'Host of Stormhold' is an oath people use all across Black Marsh."
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

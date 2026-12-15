@@ -1,0 +1,16 @@
+FormKey: 910357:Argonia.esp
+EditorID: ARG_Load_sul_xan_jade_masks
+Description:
+  TargetLanguage: English
+  Value: The Sul-Xan, a Naga cult once led by Flame-Herald Bahsei, wore jade death masks into battle and raided Blackwood.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

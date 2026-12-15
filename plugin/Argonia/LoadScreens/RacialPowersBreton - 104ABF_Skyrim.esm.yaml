@@ -1,0 +1,20 @@
+FormKey: 104ABF:Skyrim.esm
+EditorID: RacialPowersBreton
+Version2: 8
+Description:
+  TargetLanguage: English
+  Value: Breton blood grants a 25% resistance to magic. Bretons can use Dragonskin to absorb Magicka from hostile spells, for a short time.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10CC2D:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 0, 180
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 5, 0, -155
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

@@ -1,0 +1,10 @@
+FormKey: 9102F8:Argonia.esp
+EditorID: ARG_Load_children_of_root_tale
+Description:
+  TargetLanguage: English
+  Value: The Adzi-Kostleel creation tale says the Shadow was Atakota's shed skin. It swallowed the severed roots, then spat them out and told them secrets, so they took new forms.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

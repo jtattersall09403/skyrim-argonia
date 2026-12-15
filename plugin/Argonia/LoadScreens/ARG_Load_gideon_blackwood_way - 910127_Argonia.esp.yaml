@@ -1,0 +1,23 @@
+FormKey: 910127:Argonia.esp
+EditorID: ARG_Load_gideon_blackwood_way
+Description:
+  TargetLanguage: English
+  Value: Blackwood Way, the only dry ground left through Gideon, carries most of the city's buildings, including the Temple of Dibella and the Governor's Mansion.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

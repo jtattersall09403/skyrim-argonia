@@ -1,0 +1,19 @@
+FormKey: 064672:Skyrim.esm
+EditorID: CharacterSkillAlteration
+Description:
+  TargetLanguage: English
+  Value: The School of Alteration focuses on the manipulation of the physical world, and is used to cast spells like Waterbreathing, Magical Armor, and Magelight.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10D189:Skyrim.esm
+InitialScale: 2.5
+InitialRotation: 0, -15, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -15
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

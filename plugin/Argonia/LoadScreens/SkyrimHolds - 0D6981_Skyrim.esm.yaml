@@ -1,0 +1,19 @@
+FormKey: 0D6981:Skyrim.esm
+EditorID: SkyrimHolds
+Description:
+  TargetLanguage: English
+  Value: 'There are nine holds in Skyrim: Eastmarch, Falkreath, Haafingar, Hjaalmarch, The Pale, The Reach, The Rift, Whiterun, and Winterhold.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 070BB9:Skyrim.esm
+InitialScale: 0.9
+InitialRotation: -90, -15, 0
+RotationOffsetConstraints:
+  Min: -45
+  Max: 45
+InitialTranslationOffset: -16, 0, -16
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

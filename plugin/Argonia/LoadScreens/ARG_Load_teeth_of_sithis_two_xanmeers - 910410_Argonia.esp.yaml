@@ -1,0 +1,10 @@
+FormKey: 910410:Argonia.esp
+EditorID: ARG_Load_teeth_of_sithis_two_xanmeers
+Description:
+  TargetLanguage: English
+  Value: The Teeth of Sithis is two large xanmeers joined by an underground tunnel and a bridge. The Clutch of Nisswo kept the temple until Shuxaltsei's Sun-Eaters murdered or captured most of them.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

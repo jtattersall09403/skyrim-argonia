@@ -1,0 +1,10 @@
+FormKey: 9101A5:Argonia.esp
+EditorID: ARG_Load_dunmer_argonian_hatred
+Description:
+  TargetLanguage: English
+  Value: Tribunal Temple records describe a 'long standing and bitter hatred' between the Dunmer and the Argonians.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

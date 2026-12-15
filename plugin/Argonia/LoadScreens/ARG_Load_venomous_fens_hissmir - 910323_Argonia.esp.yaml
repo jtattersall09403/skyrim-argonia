@@ -1,0 +1,16 @@
+FormKey: 910323:Argonia.esp
+EditorID: ARG_Load_venomous_fens_hissmir
+Description:
+  TargetLanguage: English
+  Value: Hissmir stands in the centre of the Venomous Fens in south-western Shadowfen. The Leafwater region lies to the east of the Fens.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

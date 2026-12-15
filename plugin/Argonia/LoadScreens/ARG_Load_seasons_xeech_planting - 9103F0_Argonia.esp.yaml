@@ -1,0 +1,10 @@
+FormKey: 9103F0:Argonia.esp
+EditorID: ARG_Load_seasons_xeech_planting
+Description:
+  TargetLanguage: English
+  Value: Xeech (Nut) is a month of planting seeds and ideals. Swamp bulbs are buried and elders pass down their knowledge. It is a time of hope as well as melancholy.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 91033A:Argonia.esp
+EditorID: ARG_Load_teeba_bassu_hopper_balls
+Description:
+  TargetLanguage: English
+  Value: Teeba-bassu is a ball game. Blackwood players used hard rubber balls wrapped in death-hopper hide to grip in the mud.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 9101A0:Argonia.esp
+EditorID: ARG_Load_lukiul_outsiders
+Description:
+  TargetLanguage: English
+  Value: Argonians who leave the swamp are lukiul. Marsh-born Argonians treat them as outsiders, though they do not trouble them.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

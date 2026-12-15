@@ -1,0 +1,16 @@
+FormKey: 9103A2:Argonia.esp
+EditorID: ARG_Load_pf_red_dream_flood_homes
+Description:
+  TargetLanguage: English
+  Value: The Red-Dream People, a Hutsleel tribe, build 'Flood Homes' in the traditional Argonian style. In dry times they retreat to nearby Ayleid and Argonian ruins.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

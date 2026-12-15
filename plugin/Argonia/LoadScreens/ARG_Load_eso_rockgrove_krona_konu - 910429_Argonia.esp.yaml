@@ -1,0 +1,10 @@
+FormKey: 910429:Argonia.esp
+EditorID: ARG_Load_eso_rockgrove_krona_konu
+Description:
+  TargetLanguage: English
+  Value: The Argonians of Rockgrove call it Krona-Konu. In 2E 582 the Sul-Xan tribe seized the settlement and worked on a ritual to bring powerful Daedra across from the Deadlands.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

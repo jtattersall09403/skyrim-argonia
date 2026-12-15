@@ -1,0 +1,21 @@
+FormKey: 01E313:Skyrim.esm
+VersionControl: 79128
+EditorID: AlchemyPoisons
+Version2: 10
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10950F:Skyrim.esm
+InitialScale: 1.2
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -25, 0, -65
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

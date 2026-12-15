@@ -1,0 +1,10 @@
+FormKey: 910318:Argonia.esp
+EditorID: ARG_Load_southern_sea_pirates
+Description:
+  TargetLanguage: English
+  Value: Pirates on the Southern Sea kept a low profile to evade Altmer and Maormer ships. They came from every race but were mostly Khajiit.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

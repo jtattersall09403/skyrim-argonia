@@ -1,0 +1,10 @@
+FormKey: 9102F6:Argonia.esp
+EditorID: ARG_Load_ghost_people_egg_tender_friend
+Description:
+  TargetLanguage: English
+  Value: In a Bright-Throat egg-tender's journal, a pale Veeskhleel named Ree-Nakal offers to hatch the eggs the Bright-Throats have abandoned, if the tender brings them to her.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

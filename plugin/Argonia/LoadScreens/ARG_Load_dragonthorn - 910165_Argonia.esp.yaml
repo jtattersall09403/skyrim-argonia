@@ -1,0 +1,10 @@
+FormKey: 910165:Argonia.esp
+EditorID: ARG_Load_dragonthorn
+Description:
+  TargetLanguage: English
+  Value: Ancient Argonians believed that chewing dragonthorn leaves helps the body prepare healthy eggs.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

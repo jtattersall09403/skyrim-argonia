@@ -1,0 +1,10 @@
+FormKey: 9102C2:Argonia.esp
+EditorID: ARG_Load_dead_water_leviathan_rite
+Description:
+  TargetLanguage: English
+  Value: Nagas of the Dead-Water Tribe sometimes slew swamp leviathans as a rite of passage.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

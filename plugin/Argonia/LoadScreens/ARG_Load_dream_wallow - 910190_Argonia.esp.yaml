@@ -1,0 +1,10 @@
+FormKey: 910190:Argonia.esp
+EditorID: ARG_Load_dream_wallow
+Description:
+  TargetLanguage: English
+  Value: The dream-wallow lies between vision and reality and can physically manifest objects. Methods differ by tribe but usually involve isolation and mind-altering herbs.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

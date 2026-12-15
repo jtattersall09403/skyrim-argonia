@@ -1,0 +1,19 @@
+FormKey: 10665D:Skyrim.esm
+EditorID: DaedricPrinceBoethiah
+Description:
+  TargetLanguage: English
+  Value: Boethiah is the Daedric Prince of Deceit, Conspiracy, and Secret Plots of Murder. Many Dark Elves consider her to be their god-ancestor.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 000DE4:Skyrim.esm
+InitialScale: 0.13
+InitialRotation: 0, 0, 105
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -40
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

@@ -1,0 +1,10 @@
+FormKey: 910359:Argonia.esp
+EditorID: ARG_Load_hist_tsoko_holiest
+Description:
+  TargetLanguage: English
+  Value: Hist-Tsoko, the Elder Hist month, is perhaps the holiest of the Argonian year. Hist-Dooka honours family and tradition. Many take the Chukka-Sei, a trial of maturation, in that month.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

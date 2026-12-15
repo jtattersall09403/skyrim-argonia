@@ -1,0 +1,21 @@
+FormKey: 109AC7:Skyrim.esm
+VersionControl: 79128
+EditorID: CreatureFalmer
+Version2: 7
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 109528:Skyrim.esm
+InitialScale: 1.3
+InitialRotation: 0, 0, -165
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -110
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

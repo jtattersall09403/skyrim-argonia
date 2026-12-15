@@ -1,0 +1,10 @@
+FormKey: 91029A:Argonia.esp
+EditorID: ARG_Load_tum_taleel_rightful_theft
+Description:
+  TargetLanguage: English
+  Value: 'The Tum-Taleel believed in rightful theft: the Hist provides what is needed through the actions of others, so gold that outsiders carried was meant for them.'
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

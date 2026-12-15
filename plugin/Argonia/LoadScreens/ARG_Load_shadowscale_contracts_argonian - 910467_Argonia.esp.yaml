@@ -1,0 +1,10 @@
+FormKey: 910467:Argonia.esp
+EditorID: ARG_Load_shadowscale_contracts_argonian
+Description:
+  TargetLanguage: English
+  Value: Shadowscales worship Sithis and obey the Brotherhood's tenets, yet their contracts serve only the Argonian people. They act with impunity in Black Marsh.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

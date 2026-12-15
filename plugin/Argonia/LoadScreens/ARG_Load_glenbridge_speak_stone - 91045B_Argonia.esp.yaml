@@ -1,0 +1,16 @@
+FormKey: 91045B:Argonia.esp
+EditorID: ARG_Load_glenbridge_speak_stone
+Description:
+  TargetLanguage: English
+  Value: Naheesh Derxalt says the old Argonian ancestors learned to speak the language of stone. They also learned 'secrets of darkest mud', best left forgotten.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

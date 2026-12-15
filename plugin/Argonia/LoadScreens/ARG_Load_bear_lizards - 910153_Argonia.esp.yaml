@@ -1,0 +1,10 @@
+FormKey: 910153:Argonia.esp
+EditorID: ARG_Load_bear_lizards
+Description:
+  TargetLanguage: English
+  Value: Strange scaly quadrupeds called bear-lizards live in south and west Black Marsh. Argonians call them 'useful lizards'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

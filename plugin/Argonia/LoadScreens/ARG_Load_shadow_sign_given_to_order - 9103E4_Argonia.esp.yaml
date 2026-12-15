@@ -1,0 +1,10 @@
+FormKey: 9103E4:Argonia.esp
+EditorID: ARG_Load_shadow_sign_given_to_order
+Description:
+  TargetLanguage: English
+  Value: A Wayfarers' writer was told that any Argonian born under the sign of the Shadow is given to the Shadowscales and raised by the order. It seemed a ubiquitous practice.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

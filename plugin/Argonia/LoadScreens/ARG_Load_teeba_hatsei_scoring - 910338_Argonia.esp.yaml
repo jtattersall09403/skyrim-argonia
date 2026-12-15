@@ -1,0 +1,10 @@
+FormKey: 910338:Argonia.esp
+EditorID: ARG_Load_teeba_hatsei_scoring
+Description:
+  TargetLanguage: English
+  Value: Teams of five play teeba-hatsei to ten points. A ball through the lower hoop is worth three. A ball through the upper hoop ends the match at once. The team ahead wins.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

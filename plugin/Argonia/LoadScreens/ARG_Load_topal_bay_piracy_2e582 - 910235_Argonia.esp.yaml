@@ -1,0 +1,16 @@
+FormKey: 910235:Argonia.esp
+EditorID: ARG_Load_topal_bay_piracy_2e582
+Description:
+  TargetLanguage: English
+  Value: While Tarnian Lovidicus sat on Leyawiin's council after the Second Era empire fell, pirates plagued Topal Bay and the Lower Niben. Leyawiin had neither the funds nor the warships to answer them.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000894:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

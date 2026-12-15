@@ -1,0 +1,21 @@
+FormKey: 10C249:Skyrim.esm
+VersionControl: 79128
+EditorID: CharacterAttributeMovement2
+Version2: 5
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 092505:Skyrim.esm
+InitialScale: 1
+InitialRotation: 0, 0, -45
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -55
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

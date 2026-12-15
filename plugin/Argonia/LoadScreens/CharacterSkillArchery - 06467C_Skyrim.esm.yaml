@@ -1,0 +1,21 @@
+FormKey: 06467C:Skyrim.esm
+VersionControl: 79128
+EditorID: CharacterSkillArchery
+Version2: 8
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 0D7533:Skyrim.esm
+InitialScale: 1.1
+InitialRotation: 0, 0, -20
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -25
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

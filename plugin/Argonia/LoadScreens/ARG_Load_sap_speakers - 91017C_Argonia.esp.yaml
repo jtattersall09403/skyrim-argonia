@@ -1,0 +1,10 @@
+FormKey: 91017C:Argonia.esp
+EditorID: ARG_Load_sap_speakers
+Description:
+  TargetLanguage: English
+  Value: A sap-speaker spends days or weeks among the roots and canopy of the Hist, eating sap and meditating, then returns with what the Hist has taught.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

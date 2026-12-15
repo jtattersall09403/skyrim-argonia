@@ -1,0 +1,19 @@
+FormKey: 10DE40:Skyrim.esm
+EditorID: xGuildJoinDarkBrotherhood
+Description:
+  TargetLanguage: English
+  Value: It is said that the only way to join the Dark Brotherhood is to be contacted directly, and the shadowy group of assassins is very selective in its recruiting...
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 011D62:unofficial skyrim special edition patch.esp
+InitialScale: 0.5
+InitialRotation: 0, 0, -115
+RotationOffsetConstraints:
+  Min: -5
+  Max: 5
+InitialTranslationOffset: 20, 0, -68
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

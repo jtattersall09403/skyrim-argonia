@@ -1,0 +1,10 @@
+FormKey: 9103AA:Argonia.esp
+EditorID: ARG_Load_pf_stage_name_otumi_naat
+Description:
+  TargetLanguage: English
+  Value: The Argonian theatre director Dreams-in-Scenes took a stage name because she was often dismissed in the arts when she gave her Jel name, Otumi-Naat. In 2E 582 she directed a play in Belkarth.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 91039A:Argonia.esp
+EditorID: ARG_Load_pf_sardecus_sappers
+Description:
+  TargetLanguage: English
+  Value: Sardecus sent engineers and sappers to the front lines of the Blackwater War. They drained swamps, salted rice paddies and felled hundreds of trees while legionaries raided border villages.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

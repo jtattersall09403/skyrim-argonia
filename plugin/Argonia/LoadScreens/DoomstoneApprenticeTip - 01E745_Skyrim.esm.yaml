@@ -1,0 +1,19 @@
+FormKey: 01E745:Skyrim.esm
+EditorID: DoomstoneApprenticeTip
+Description:
+  TargetLanguage: English
+  Value: The Apprentice Stone ability doubles your Magicka regeneration speed, but makes you twice as susceptible to spells.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 000DE2:Skyrim.esm
+InitialScale: 0.48
+InitialRotation: 0, 0, -30
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -15, 0, -55
+CameraPath: Cameras\LSCameraPanDown01.nif

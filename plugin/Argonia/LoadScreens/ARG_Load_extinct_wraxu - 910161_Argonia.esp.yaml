@@ -1,0 +1,10 @@
+FormKey: 910161:Argonia.esp
+EditorID: ARG_Load_extinct_wraxu
+Description:
+  TargetLanguage: English
+  Value: The wraxu, a cousin of the terror bird, stood as tall as a mammoth, according to Varid's Guide to Unusual Birds. It died out after the Great Burn.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

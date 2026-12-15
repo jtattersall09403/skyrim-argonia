@@ -1,0 +1,20 @@
+FormKey: 04C162:Skyrim.esm
+EditorID: SmithingImproving1
+Version2: 10
+Description:
+  TargetLanguage: English
+  Value: Weapons can be improved at a grindstone. Armor can be improved at a workbench.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10FCD2:Skyrim.esm
+InitialScale: 2.5
+InitialRotation: 0, 0, 155
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -30
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

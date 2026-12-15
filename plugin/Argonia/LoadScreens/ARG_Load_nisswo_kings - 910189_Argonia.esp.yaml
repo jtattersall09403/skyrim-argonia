@@ -1,0 +1,10 @@
+FormKey: 910189:Argonia.esp
+EditorID: ARG_Load_nisswo_kings
+Description:
+  TargetLanguage: English
+  Value: Before Duskfall the Nisswo ruled as priest-kings. They made blood sacrifices to Sithis at Xul-Thuxis in the Deepmire.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

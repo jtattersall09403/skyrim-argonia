@@ -1,0 +1,10 @@
+FormKey: 91014E:Argonia.esp
+EditorID: ARG_Load_wamasu
+Description:
+  TargetLanguage: English
+  Value: The wamasu is a large predatory reptile with a tough hide that spits lightning. It lives in many regions of the swamp.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

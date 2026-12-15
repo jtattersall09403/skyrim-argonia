@@ -360,12 +360,11 @@
    "id": "fact.thorn-jewel",
    "topic": "cities",
    "regions": [
-    "valley-of-storms",
     "arnesian-jungle"
    ],
    "text": "Thorn, in the Thornmarsh region, earned the epithet 'the Jewel of the East'. It is also deadly.",
    "source": "Lore:Thorn",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.thorn-saltrice",
@@ -373,9 +372,9 @@
    "regions": [
     "arnesian-jungle"
    ],
-   "text": "Fields of saltrice lie around Thorn. House Dres has profited from them since it occupied the city.",
+   "text": "Fields of saltrice lie around Thorn. House Dres profited from them while it held the city.",
    "source": "Lore:Thorn",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.blackrose-prison-apart",
@@ -1493,22 +1492,24 @@
    "id": "fact.thornmarsh-grassland",
    "topic": "geography",
    "regions": [
-    "valley-of-storms",
+    "arnesian-jungle",
+    "hatandros-bight",
     "padomaic-ocean"
    ],
    "text": "Thornmarsh, 'the Jewel of the East', is a coastal region on the Padomaic Ocean. Like the rest of northern Black Marsh, it has more temperate grassland than the swampy south.",
    "source": "Lore:Thornmarsh",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.four-spike-wattle",
    "topic": "customs",
    "regions": [
-    "valley-of-storms"
+    "arnesian-jungle",
+    "hatandros-bight"
    ],
    "text": "The Four-Spike Wattle, an arrangement of throat spines, is popular on the Thornmarsh shore.",
    "source": "Lore:Thornmarsh",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.stormhold-host",
@@ -2266,9 +2267,9 @@
    "regions": [
     "blackwood"
    ],
-   "text": "In The Argonian Account worshippers tried to build a Temple of Mara at Umpholo in the interior. All died of swamp rot within a month and left behind excellent books.",
+   "text": "In The Argonian Account worshippers tried to build a Temple of Mara at Umpholo. All died of swamp rot within a month and left behind excellent books.",
    "source": "Lore:The Argonian Account, Book 4",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.kothringi-capital-ruins",
@@ -3261,9 +3262,9 @@
     "murkwood",
     "tulmek-washes"
    ],
-   "text": "Murkwood is the legendary 'dark forest that ever moves', deep in the swamps on a river northeast of Blackrose and west of Seaspring.",
+   "text": "Murkwood is the legendary 'dark forest that ever moves', deep in the swamps around Helstrom, north of Blackrose.",
    "source": "Lore:Murkwood",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.murkwood-elder-scrolls",
@@ -4806,20 +4807,19 @@
    "regions": [
     "okuwun-rahei"
    ],
-   "text": "Alten Corimont, the most populated town of the Leafwater region, was built from the remains of a pirate ship.",
+   "text": "Alten Corimont, a busy port town on the east shore of the great lake, grew around the remains of a pirate ship.",
    "source": "Lore:Leafwater",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.alten-corimont-waterway",
    "topic": "geography",
    "regions": [
-    "valley-of-storms",
     "okuwun-rahei"
    ],
-   "text": "Alten Corimont was a small port town in eastern Shadowfen. It lay on the bank of a waterway that gave access to the sea.",
+   "text": "Alten Corimont was a small port town on the east shore of the great lake, in the mound country of the east. Its boats could reach the sea by the lake's rivers.",
    "source": "Lore:Alten Corimont",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.golden-era-crown-of-bones",
@@ -5858,11 +5858,11 @@
    "id": "fact.arnesia-island",
    "topic": "geography",
    "regions": [
-    "arnesian-jungle"
+    "skeith-isle"
    ],
-   "text": "Off the east coast near Arnesia lies a round island whose dark green-grey terrain, seen from above, matches nothing else in the province.",
+   "text": "Off the east coast lies Skeith Isle, an island whose dark green-grey rock, seen from above, matches nothing else in the province.",
    "source": "Lore:Arnesia",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.arnesian-war-roris",
@@ -6342,12 +6342,11 @@
    "id": "fact.pf-leafwater-neighbours",
    "topic": "geography",
    "regions": [
-    "valley-of-storms",
-    "okuwun-rahei"
+    "valley-of-storms"
    ],
-   "text": "Leafwater is the south-eastern region of Shadowfen. It holds the Hatching Pools and Alten Corimont, with the Reticulated Spine to its north and the Venomous Fens to its west.",
+   "text": "Leafwater is a region in the south-east of Shadowfen. It holds the Hatching Pools, with the Reticulated Spine to its north and the Venomous Fens to its west.",
    "source": "Online:Leafwater",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.pf-pegleg-jak",
@@ -7564,9 +7563,9 @@
     "nushara-bayou",
     "tulmek-washes"
    ],
-   "text": "The Gloommire is a swamp in southern Blackwood, on Murkmire's north-western border. Gideon lies in its northern reaches.",
+   "text": "The Gloommire is a swamp in southern Blackwood, near Topal Bay. Gideon lies in its northern reaches.",
    "source": "Online:Gloommire",
-   "tier": "CANON_EXPLICIT"
+   "tier": "EXTRAPOLATED"
   },
   {
    "id": "fact.eso-blackwood-three-regions",

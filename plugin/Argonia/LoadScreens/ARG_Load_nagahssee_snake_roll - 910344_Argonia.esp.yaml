@@ -1,0 +1,10 @@
+FormKey: 910344:Argonia.esp
+EditorID: ARG_Load_nagahssee_snake_roll
+Description:
+  TargetLanguage: English
+  Value: Nagahssee, the 'snake roll', is a wasso hedge snake skin packed with rice and a live mouse, left to ripen about five days.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

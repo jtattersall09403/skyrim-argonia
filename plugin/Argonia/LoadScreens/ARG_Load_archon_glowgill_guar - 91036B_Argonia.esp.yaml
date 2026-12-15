@@ -1,0 +1,16 @@
+FormKey: 91036B:Argonia.esp
+EditorID: ARG_Load_archon_glowgill_guar
+Description:
+  TargetLanguage: English
+  Value: A coastal Argonian tribe near Archon bred the Glowgill Guar, said to breathe underwater. The original has navy-blue skin and bright blue stripes.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088F:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

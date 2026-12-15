@@ -1,0 +1,16 @@
+FormKey: 9101D5:Argonia.esp
+EditorID: ARG_Load_mazzatun_uxith
+Description:
+  TargetLanguage: English
+  Value: Mazzatun's uxith, or nests, hung along the cliffs at the summit, beneath the roots of its Hist.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

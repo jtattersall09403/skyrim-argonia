@@ -1,0 +1,10 @@
+FormKey: 91044A:Argonia.esp
+EditorID: ARG_Load_white_rose_forgotten
+Description:
+  TargetLanguage: English
+  Value: The Second Empire was not sure what use Black Marsh could serve. Its bureaucrats finally chose to build prisons there, where prisoners of all sorts could be sent to be forgotten.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

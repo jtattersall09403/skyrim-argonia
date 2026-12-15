@@ -1,0 +1,29 @@
+FormKey: 0C19DF:Skyrim.esm
+EditorID: CityWindhelm04
+Description:
+  TargetLanguage: English
+  Value: Windhelm's Snow Quarter has been renamed the "Gray Quarter," in reference to the Dark Elves who have made that district their home.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 5
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 018A57:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10EB01:Skyrim.esm
+InitialScale: 1.4
+InitialRotation: 0, 0, 180
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -25, 0, -90
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

@@ -1,0 +1,23 @@
+FormKey: 9101DF:Argonia.esp
+EditorID: ARG_Load_zuuk_ayleid_temple
+Description:
+  TargetLanguage: English
+  Value: Zuuk was built over the Temple of Sul, a Barsaebic Ayleid settlement sacked in the Alessian Slave Rebellion. Villagers magically sealed the ruins against undead.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000885:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

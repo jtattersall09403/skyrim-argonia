@@ -1,0 +1,10 @@
+FormKey: 91016A:Argonia.esp
+EditorID: ARG_Load_nightbloom_vine
+Description:
+  TargetLanguage: English
+  Value: Nightbloom vine grows in secluded bogs and is precious to the Naga-Kur.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

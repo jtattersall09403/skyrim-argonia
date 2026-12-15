@@ -1,0 +1,10 @@
+FormKey: 9101F6:Argonia.esp
+EditorID: ARG_Load_naga_puff_adders
+Description:
+  TargetLanguage: English
+  Value: "The Argonian Account calls the Naga, a tall inner-swamp breed of Argonian, 'puff adders with legs and arms': seven feet tall, eight when angry and peevish away from home."
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

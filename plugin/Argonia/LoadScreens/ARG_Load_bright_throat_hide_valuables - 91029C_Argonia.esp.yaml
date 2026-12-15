@@ -1,0 +1,10 @@
+FormKey: 91029C:Argonia.esp
+EditorID: ARG_Load_bright_throat_hide_valuables
+Description:
+  TargetLanguage: English
+  Value: When the Tum-Taleel came to a Bright-Throat bonding ceremony, the hosts hid their valuables, since it was better to give only what they could afford to lose.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

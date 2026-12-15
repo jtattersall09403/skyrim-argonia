@@ -1,0 +1,16 @@
+FormKey: 9101E0:Argonia.esp
+EditorID: ARG_Load_gandranen_library
+Description:
+  TargetLanguage: English
+  Value: An Ayleid sorceress devoted to Hermaeus Mora built halls at Gandranen that draw in books from any time. One Fourth Era book, Ruminations on the Elder Scrolls, was read by scholars in the Second Era.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000885:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

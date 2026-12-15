@@ -1,0 +1,5 @@
+FormKey: 910101:Argonia.esp
+EditorID: ARG_LoadPlate
+Model:
+  File: argonia\menus\loadplate.nif
+Unused: 0x000000

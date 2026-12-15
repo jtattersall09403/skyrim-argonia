@@ -1,0 +1,10 @@
+FormKey: 910435:Argonia.esp
+EditorID: ARG_Load_eso_xi_tsei_ritual_site
+Description:
+  TargetLanguage: English
+  Value: Xi-Tsei is a ruined xanmeer at the end of a broken bridge across a swamp, north-west of Stonewastes. In 2E 582 the Sul-Xan favoured it for their rituals.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

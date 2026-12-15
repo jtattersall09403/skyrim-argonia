@@ -1,0 +1,10 @@
+FormKey: 910219:Argonia.esp
+EditorID: ARG_Load_cirantille_pustule
+Description:
+  TargetLanguage: English
+  Value: The Second Era Altmer scholar Cirantille called Black Marsh a 'seeping pustule on the buttocks of Tamriel'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

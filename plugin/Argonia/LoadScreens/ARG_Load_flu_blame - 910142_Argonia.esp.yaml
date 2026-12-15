@@ -1,0 +1,10 @@
+FormKey: 910142:Argonia.esp
+EditorID: ARG_Load_flu_blame
+Description:
+  TargetLanguage: English
+  Value: Because Argonians were immune, other races came to believe an Argonian shaman had made the Knahaten Flu in retaliation for oppression. The claim was never proved.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 9101FE:Argonia.esp
+EditorID: ARG_Load_great_hist_forest
+Description:
+  TargetLanguage: English
+  Value: The Argonian Account calls the great forest of full-grown Hist trees in the heart of Black Marsh the most astonishing sight of a clerk's life.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

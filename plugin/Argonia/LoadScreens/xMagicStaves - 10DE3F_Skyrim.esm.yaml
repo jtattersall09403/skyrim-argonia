@@ -1,0 +1,19 @@
+FormKey: 10DE3F:Skyrim.esm
+EditorID: xMagicStaves
+Description:
+  TargetLanguage: English
+  Value: The charge level of a staff is based on the corresponding skill of the mage wielding it. For example, a wizard with a high Destruction skill would get a lot of uses from a Staff of Fireball.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 07E644:Skyrim.esm
+InitialScale: 1.3
+InitialRotation: 0, 0, -30
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -19, 0, -40
+CameraPath: Cameras\LSCameraPanDown01.nif

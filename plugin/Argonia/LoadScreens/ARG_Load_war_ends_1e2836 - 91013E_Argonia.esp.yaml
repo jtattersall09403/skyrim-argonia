@@ -1,0 +1,10 @@
+FormKey: 91013E:Argonia.esp
+EditorID: ARG_Load_war_ends_1e2836
+Description:
+  TargetLanguage: English
+  Value: Imperial scholars disagree on why the Argonians stopped fighting in 1E 2836. In 1E 2837 Reman II declared Black Marsh a province.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

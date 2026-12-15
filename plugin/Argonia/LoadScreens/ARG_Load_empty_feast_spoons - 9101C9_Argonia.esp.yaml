@@ -1,0 +1,16 @@
+FormKey: 9101C9:Argonia.esp
+EditorID: ARG_Load_empty_feast_spoons
+Description:
+  TargetLanguage: English
+  Value: Open-bottomed spoons of Bogmother dreugh-shell served the Argonian ritual of the Empty Feast of Nullity.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

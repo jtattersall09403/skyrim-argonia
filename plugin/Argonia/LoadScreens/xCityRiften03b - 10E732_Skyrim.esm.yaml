@@ -1,0 +1,34 @@
+FormKey: 10E732:Skyrim.esm
+EditorID: xCityRiften03b
+Description:
+  TargetLanguage: English
+  Value: Riften has earned quite a sinister reputation, mainly due to the Thieves Guild's presence in the sewers beneath the streets.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetQuestCompletedConditionData
+    Quest: 021554:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetRandomPercentConditionData
+  ComparisonValue: 15
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetInCurrentLocConditionData
+    Location: 018A58:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10CC2E:Skyrim.esm
+InitialScale: 1.6
+InitialRotation: 0, -20, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -10
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

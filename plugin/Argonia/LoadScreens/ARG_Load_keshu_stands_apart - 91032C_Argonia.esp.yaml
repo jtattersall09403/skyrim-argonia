@@ -1,0 +1,10 @@
+FormKey: 91032C:Argonia.esp
+EditorID: ARG_Load_keshu_stands_apart
+Description:
+  TargetLanguage: English
+  Value: The hero Keshu the Black Fin was named 'Stands Apart' in Jel when she licked the Hist on her naming day. As a child she let a wamasu loose in the Sacred Nest.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

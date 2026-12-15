@@ -1,0 +1,10 @@
+FormKey: 9103E9:Argonia.esp
+EditorID: ARG_Load_path_of_the_lily_canyon
+Description:
+  TargetLanguage: English
+  Value: The Path of the Lily is a winding canyon west of Dead-Water Village. The Dead-Water tribe uses its many obstacles and perils as the proving ground for its trials of ascension.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

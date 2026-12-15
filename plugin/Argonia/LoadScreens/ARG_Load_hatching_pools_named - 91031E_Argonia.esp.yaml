@@ -1,0 +1,16 @@
+FormKey: 91031E:Argonia.esp
+EditorID: ARG_Load_hatching_pools_named
+Description:
+  TargetLanguage: English
+  Value: The Hatching Pools are named for the pools of Hist sap beneath their great Hist tree. Shadowfen Argonians leave their eggs under the tree to incubate.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

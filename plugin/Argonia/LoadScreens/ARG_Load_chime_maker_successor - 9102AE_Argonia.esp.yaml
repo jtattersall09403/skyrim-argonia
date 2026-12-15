@@ -1,0 +1,10 @@
+FormKey: 9102AE:Argonia.esp
+EditorID: ARG_Load_chime_maker_successor
+Description:
+  TargetLanguage: English
+  Value: Bright-Throat chime-makers chose a successor by watching hatchlings. One who lay beneath the Listening-Tree for hours, listening to the chimes, might be the one.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

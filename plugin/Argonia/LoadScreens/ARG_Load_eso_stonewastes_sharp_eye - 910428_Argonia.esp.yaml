@@ -1,0 +1,10 @@
+FormKey: 910428:Argonia.esp
+EditorID: ARG_Load_eso_stonewastes_sharp_eye
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 the Sharp-Eye Tribe under Warlord Naxhosa took over the Argonian village of Stonewastes. The villagers lost one of their greatest protectors, the Four Winds. The other three shirked their duties.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

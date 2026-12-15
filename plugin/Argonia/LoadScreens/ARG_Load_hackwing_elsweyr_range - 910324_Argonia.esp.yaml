@@ -1,0 +1,10 @@
+FormKey: 910324:Argonia.esp
+EditorID: ARG_Load_hackwing_elsweyr_range
+Description:
+  TargetLanguage: English
+  Value: Hackwings are commonest in Black Marsh but also range along the southern coast of Elsweyr.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

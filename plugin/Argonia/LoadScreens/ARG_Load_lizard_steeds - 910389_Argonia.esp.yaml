@@ -1,0 +1,10 @@
+FormKey: 910389:Argonia.esp
+EditorID: ARG_Load_lizard_steeds
+Description:
+  TargetLanguage: English
+  Value: The Hist shaped 'Lizard-Steeds' to look like horses and other mounts, because real horses get stuck in the mud, catch sloughskin from fleshflies or eat poisonous plants.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

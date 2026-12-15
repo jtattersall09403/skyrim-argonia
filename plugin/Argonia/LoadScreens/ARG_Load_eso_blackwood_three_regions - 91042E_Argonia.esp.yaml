@@ -1,0 +1,16 @@
+FormKey: 91042E:Argonia.esp
+EditorID: ARG_Load_eso_blackwood_three_regions
+Description:
+  TargetLanguage: English
+  Value: 'Blackwood has three regions: the Niben Forest in the north and the Gloomire in the south, with Blackwood Bog stretching east into Black Marsh. It is ruled from Leyawiin.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

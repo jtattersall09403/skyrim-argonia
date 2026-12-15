@@ -1,0 +1,10 @@
+FormKey: 910397:Argonia.esp
+EditorID: ARG_Load_pf_sardecus_succeeds_bucco
+Description:
+  TargetLanguage: English
+  Value: After Bucco's Fourth Legion was destroyed in 1E 2820, the Imperial Council rebuilt it under General Regulus Sardecus. This began the second campaign of the Blackwater War.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

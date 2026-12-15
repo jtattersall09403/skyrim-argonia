@@ -1,0 +1,16 @@
+FormKey: 9101B6:Argonia.esp
+EditorID: ARG_Load_stormhold_dunmer_rule
+Description:
+  TargetLanguage: English
+  Value: Stormhold's Dunmer stonework showed what 'venomous and uncaring' rule could build. Beside it stood Argonian mud huts, once the homes of those who helped the slavers.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

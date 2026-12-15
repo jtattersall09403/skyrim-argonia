@@ -1,0 +1,19 @@
+FormKey: 10A15C:Skyrim.esm
+EditorID: CreatureTroll
+Description:
+  TargetLanguage: English
+  Value: The frost troll is the most fearsome of its kind found in Skyrim, and is at home in the province's most frozen regions.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10951E:Skyrim.esm
+InitialScale: 1
+InitialRotation: 0, 0, 150
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -16, 0, -120
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

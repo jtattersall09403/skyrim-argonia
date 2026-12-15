@@ -1,0 +1,10 @@
+FormKey: 9101FF:Argonia.esp
+EditorID: ARG_Load_no_expedition_accounts
+Description:
+  TargetLanguage: English
+  Value: In 3E 433 the Pocket Guide to the Empire admitted there were no reliable accounts of expeditions into central Argonia. It was unknown whether the inner swamps even recognised Imperial rule.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

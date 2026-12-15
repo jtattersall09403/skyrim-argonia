@@ -1,0 +1,10 @@
+FormKey: 9102A1:Argonia.esp
+EditorID: ARG_Load_bright_throat_windchimes
+Description:
+  TargetLanguage: English
+  Value: The Bright-Throats hung a specific chime on the Listening-Tree and clutched a prayer-stone to ask the Hist for counsel. The Hist answered if the cause was just.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

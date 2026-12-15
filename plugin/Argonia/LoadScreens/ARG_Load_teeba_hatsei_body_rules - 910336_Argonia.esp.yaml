@@ -1,0 +1,10 @@
+FormKey: 910336:Argonia.esp
+EditorID: ARG_Load_teeba_hatsei_body_rules
+Description:
+  TargetLanguage: English
+  Value: Competitive teeba-hatsei balls are heavy and made of depasa gum. Softer snake-leather balls with a swamp jelly core are used for tricks.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 910289:Argonia.esp
+EditorID: ARG_Load_lilmothiit_name
+Description:
+  TargetLanguage: English
+  Value: The suffix '-iit' appears in both Khajiit and Lilmothiit. One note suggests Lilmothiit may roughly mean 'one who lives in Lilmoth' in Ta'agra.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

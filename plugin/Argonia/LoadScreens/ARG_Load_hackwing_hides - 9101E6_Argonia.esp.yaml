@@ -1,0 +1,10 @@
+FormKey: 9101E6:Argonia.esp
+EditorID: ARG_Load_hackwing_hides
+Description:
+  TargetLanguage: English
+  Value: Argonian hunters prize hackwing hide. Armour made from it allows quick movement and still withstands brutal attacks.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

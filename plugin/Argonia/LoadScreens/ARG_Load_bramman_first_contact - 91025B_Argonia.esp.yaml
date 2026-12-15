@@ -1,0 +1,10 @@
+FormKey: 91025B:Argonia.esp
+EditorID: ARG_Load_bramman_first_contact
+Description:
+  TargetLanguage: English
+  Value: Imperial accounts say brigands like Red Bramman were many Argonians' first contact with outsiders. They raided, plundered and enslaved. The Argonians grew skittish.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 9101D9:Argonia.esp
+EditorID: ARG_Load_tenmar_wall_name
+Description:
+  TargetLanguage: English
+  Value: At one time Dunmer ran the Daedric ruin of Ten-Maur-Wolk, called Tenmar Wall on Imperial maps, as a slave camp.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 9101A1:Argonia.esp
+EditorID: ARG_Load_barsaebic_ayleids
+Description:
+  TargetLanguage: English
+  Value: Barsaebic Ayleids were exiled from Cyrodiil after the Narfinsel Schism ended in 1E 198. They founded Silyanorn, later Stormhold. They avoided the Alessian Slave Rebellion.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

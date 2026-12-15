@@ -1,0 +1,16 @@
+FormKey: 91041D:Argonia.esp
+EditorID: ARG_Load_hist_dream_swamp_music
+Description:
+  TargetLanguage: English
+  Value: Listens-By-Smell of Root-Whisper says a nap under a Hist let her hear everything in the swamp at once. The swamp jellies' calls blended into a song. It inspired her music.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

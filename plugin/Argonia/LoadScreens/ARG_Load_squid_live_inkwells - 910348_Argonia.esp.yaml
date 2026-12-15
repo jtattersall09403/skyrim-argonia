@@ -1,0 +1,10 @@
+FormKey: 910348:Argonia.esp
+EditorID: ARG_Load_squid_live_inkwells
+Description:
+  TargetLanguage: English
+  Value: Black Marsh squid are kept alive in crystal water bowls and used as 'live inkwells'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

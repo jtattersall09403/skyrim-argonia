@@ -1,0 +1,10 @@
+FormKey: 91034F:Argonia.esp
+EditorID: ARG_Load_pad_sa_sharks
+Description:
+  TargetLanguage: English
+  Value: Pad-sa sharks are hardy survivors of fresh and salt water, found from the mouth of the Niben River to Topal Bay.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

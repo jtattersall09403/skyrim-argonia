@@ -1,0 +1,10 @@
+FormKey: 910175:Argonia.esp
+EditorID: ARG_Load_grave_singer
+Description:
+  TargetLanguage: English
+  Value: A tribe's grave-singer tends the dead, reads the grave-stakes and sings the fallen one's final song.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

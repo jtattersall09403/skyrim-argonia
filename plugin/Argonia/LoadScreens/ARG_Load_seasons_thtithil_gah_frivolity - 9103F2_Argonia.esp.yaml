@@ -1,0 +1,10 @@
+FormKey: 9103F2:Argonia.esp
+EditorID: ARG_Load_seasons_thtithil_gah_frivolity
+Description:
+  TargetLanguage: English
+  Value: Thtithil-Gah (Egg-Basket) is a month of foolishness and frivolity. Festivals and feasts are nearly constant. Travelling entertainers earn most of their profit then.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

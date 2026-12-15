@@ -1,0 +1,10 @@
+FormKey: 9101F7:Argonia.esp
+EditorID: ARG_Load_naga_highwaymen
+Description:
+  TargetLanguage: English
+  Value: While the Empire tried to keep plantations in Argonia, Nagas worked as highway robbers. When those efforts ended, they went back to the inner swamps.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 91024D:Argonia.esp
+EditorID: ARG_Load_argonian_wayshrines_oldest
+Description:
+  TargetLanguage: English
+  Value: Argonian wayshrines are perhaps the most ancient, built in the early Merethic Era in the style of xanmeers. Even the Hist have forgotten the stonework.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

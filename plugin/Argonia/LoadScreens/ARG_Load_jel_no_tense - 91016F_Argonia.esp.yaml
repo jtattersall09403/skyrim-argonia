@@ -1,0 +1,10 @@
+FormKey: 91016F:Argonia.esp
+EditorID: ARG_Load_jel_no_tense
+Description:
+  TargetLanguage: English
+  Value: Jel has no past or future tense, only the present. Argonians also express attitude through body movement.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

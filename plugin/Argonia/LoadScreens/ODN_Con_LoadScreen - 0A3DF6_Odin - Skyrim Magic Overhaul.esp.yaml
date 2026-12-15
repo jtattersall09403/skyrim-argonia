@@ -1,0 +1,19 @@
+FormKey: 0A3DF6:Odin - Skyrim Magic Overhaul.esp
+EditorID: ODN_Con_LoadScreen
+Description:
+  TargetLanguage: English
+  Value: The School of Conjuration offers spells to conjure a variety of Daedra and undead, each with their own unique traits.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10D188:Skyrim.esm
+InitialScale: 2.5
+InitialRotation: 0, -15, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -15
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

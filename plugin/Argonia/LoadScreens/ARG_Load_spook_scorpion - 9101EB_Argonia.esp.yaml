@@ -1,0 +1,16 @@
+FormKey: 9101EB:Argonia.esp
+EditorID: ARG_Load_spook_scorpion
+Description:
+  TargetLanguage: English
+  Value: Spook scorpions, scorpions with a spectral look, could be found in Shadowfen. Toxic xoaches could be found in its foul water.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

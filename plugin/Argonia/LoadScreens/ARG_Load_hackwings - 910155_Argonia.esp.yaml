@@ -1,0 +1,10 @@
+FormKey: 910155:Argonia.esp
+EditorID: ARG_Load_hackwings
+Description:
+  TargetLanguage: English
+  Value: Hackwings are giant birds with long saw-like beaks nearly the size of the rest of their bodies. They are vicious predators.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

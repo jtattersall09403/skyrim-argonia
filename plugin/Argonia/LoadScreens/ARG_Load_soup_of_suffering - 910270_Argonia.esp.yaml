@@ -1,0 +1,10 @@
+FormKey: 910270:Argonia.esp
+EditorID: ARG_Load_soup_of_suffering
+Description:
+  TargetLanguage: English
+  Value: Imperial Scout Tutor Acilius called the swampland 'a soup of suffering and disease, where a drop of ingested ground water can set off a torrent in the bowels'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

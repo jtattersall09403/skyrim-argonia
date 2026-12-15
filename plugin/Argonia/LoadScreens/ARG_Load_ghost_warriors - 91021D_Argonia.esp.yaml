@@ -1,0 +1,10 @@
+FormKey: 91021D:Argonia.esp
+EditorID: ARG_Load_ghost_warriors
+Description:
+  TargetLanguage: English
+  Value: During the Blackwater War, Legion soldiers told tales of 'Ghost Warriors', pale and hideous Argonians. They also spoke of a dark creature under the swamp that could swallow whole phalanxes in a single bite.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 9102A5:Argonia.esp
+EditorID: ARG_Load_bright_throat_ancestor_lizard
+Description:
+  TargetLanguage: English
+  Value: Some believed the Bright-Throats descended from the Lilmoth Ancestor Lizard, whose scales bear scarlet hues. The tribe neither confirmed nor denied the claim.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

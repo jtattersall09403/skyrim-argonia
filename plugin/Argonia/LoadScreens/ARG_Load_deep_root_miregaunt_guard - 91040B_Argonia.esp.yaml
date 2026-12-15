@@ -1,0 +1,10 @@
+FormKey: 91040B:Argonia.esp
+EditorID: ARG_Load_deep_root_miregaunt_guard
+Description:
+  TargetLanguage: English
+  Value: A colossal miregaunt guards the Remnant of Argon. It forms around anyone who touches the relic and tries to consume them.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

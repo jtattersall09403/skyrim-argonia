@@ -1,0 +1,19 @@
+FormKey: 0B83C0:Skyrim.esm
+EditorID: DoomstoneGeneral
+Description:
+  TargetLanguage: English
+  Value: You can only have one Standing Stone active at a time. If you accept the bonus from a new one, it replaces any bonuses from the previously used stone.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 000DE6:Skyrim.esm
+InitialScale: 0.48
+InitialRotation: 0, 0, -30
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -15, 0, -55
+CameraPath: Cameras\LSCameraPanDown01.nif

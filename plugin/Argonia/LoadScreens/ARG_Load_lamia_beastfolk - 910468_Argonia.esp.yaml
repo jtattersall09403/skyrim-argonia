@@ -1,0 +1,10 @@
+FormKey: 910468:Argonia.esp
+EditorID: ARG_Load_lamia_beastfolk
+Description:
+  TargetLanguage: English
+  Value: Lamias are amphibious beastfolk with the head and tail of a snake and the torso of a woman.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 910240:Argonia.esp
+EditorID: ARG_Load_falco_gideon_redbelts
+Description:
+  TargetLanguage: English
+  Value: In the Blackwater War the general Lucinia Falco made Gideon her base and split her legion into hundreds of small platoons led by swamp veterans, later called redbelts.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

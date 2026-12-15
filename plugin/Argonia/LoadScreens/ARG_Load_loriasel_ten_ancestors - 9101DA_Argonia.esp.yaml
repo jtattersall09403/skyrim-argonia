@@ -1,0 +1,16 @@
+FormKey: 9101DA:Argonia.esp
+EditorID: ARG_Load_loriasel_ten_ancestors
+Description:
+  TargetLanguage: English
+  Value: Barsaebic Ayleids built Loriasel's amphitheatre to honour the Ten Ancestors, statues once housed in the White-Gold Tower, which they knew as the Temple of the Ancestors.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000885:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 9102FC:Argonia.esp
+EditorID: ARG_Load_hist_hymn_wind_chimes
+Description:
+  TargetLanguage: English
+  Value: A Hist hymn asks the wind to ring the tree's chimes and the mud to hold it firm. It ends 'Blessed are we to call you ours.'
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

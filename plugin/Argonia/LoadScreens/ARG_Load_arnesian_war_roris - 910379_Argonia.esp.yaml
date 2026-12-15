@@ -1,0 +1,16 @@
+FormKey: 910379:Argonia.esp
+EditorID: ARG_Load_arnesian_war_roris
+Description:
+  TargetLanguage: English
+  Value: The Arnesian War of 3E 396 was sparked by the death of a Dunmer trader named Roris, whom the Tribunal Temple later canonised as a saint.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000882:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

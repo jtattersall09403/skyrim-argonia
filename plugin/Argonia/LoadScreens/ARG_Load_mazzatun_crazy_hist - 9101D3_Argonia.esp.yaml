@@ -1,0 +1,16 @@
+FormKey: 9101D3:Argonia.esp
+EditorID: ARG_Load_mazzatun_crazy_hist
+Description:
+  TargetLanguage: English
+  Value: Other tribes avoided Mazzatun, blaming its 'crazy' Hist. Tsono-Xuhil bore glowing red fruit and seeped amber plasm, which drove mad anyone who drank or bathed in it.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

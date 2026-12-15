@@ -1,0 +1,19 @@
+FormKey: 106AF0:Skyrim.esm
+EditorID: DaedricPrinceMalacath
+Description:
+  TargetLanguage: English
+  Value: Malacath is the Daedric Prince of Curses and the Spurned. Many Orcs worship him as their god-king.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A177:Skyrim.esm
+InitialScale: 0.63
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -100
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

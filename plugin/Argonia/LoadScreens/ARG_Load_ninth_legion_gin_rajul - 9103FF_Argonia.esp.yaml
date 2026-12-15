@@ -1,0 +1,10 @@
+FormKey: 9103FF:Argonia.esp
+EditorID: ARG_Load_ninth_legion_gin_rajul
+Description:
+  TargetLanguage: English
+  Value: A Ninth Legion officer wrote that he thought an Argonian, Gin-Rajul, led the legion into Tsofeer Cavern on purpose. The Wuju-Ka consumed over half his troops. He meant to seal the entrance.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

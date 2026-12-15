@@ -1,0 +1,19 @@
+FormKey: 10A168:Skyrim.esm
+EditorID: CreatureHorseAndRider
+Description:
+  TargetLanguage: English
+  Value: Horses and horse-drawn carriages are common means of transportation in Skyrim. Both can handle the harsh terrain with ease.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10A15E:Skyrim.esm
+InitialScale: 0.6
+InitialRotation: 0, 0, 105
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -5, 0, -90
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

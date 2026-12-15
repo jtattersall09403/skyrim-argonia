@@ -1,0 +1,10 @@
+FormKey: 910298:Argonia.esp
+EditorID: ARG_Load_hestra_pirate_bases
+Description:
+  TargetLanguage: English
+  Value: Around 1E 1029, in Empress Hestra's reign, pirates and brigands used the swamps of Black Marsh as a base. They raided merchants off the south-eastern coast of Tamriel.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

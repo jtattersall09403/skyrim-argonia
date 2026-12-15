@@ -1,0 +1,10 @@
+FormKey: 9103AC:Argonia.esp
+EditorID: ARG_Load_pf_gaze_elder_argonian_trade
+Description:
+  TargetLanguage: English
+  Value: The Elder Argonian style motif book speculates that Black Marsh was less insular in the Duskfall era, with patterns reminiscent of Dwemer work. Its circlet entry speculates imports of foreign goods and styles.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

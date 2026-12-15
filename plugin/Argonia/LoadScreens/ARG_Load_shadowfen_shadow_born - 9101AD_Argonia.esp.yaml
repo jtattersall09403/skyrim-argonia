@@ -1,0 +1,16 @@
+FormKey: 9101AD:Argonia.esp
+EditorID: ARG_Load_shadowfen_shadow_born
+Description:
+  TargetLanguage: English
+  Value: Shadowfen Argonians are traditionally born beneath the great Hist tree at the Hatching Pools. Those born under the sign of the Shadow are Shadowscales, destined for the Dark Brotherhood.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

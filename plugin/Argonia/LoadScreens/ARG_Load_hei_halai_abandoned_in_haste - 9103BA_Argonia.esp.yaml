@@ -1,0 +1,16 @@
+FormKey: 9103BA:Argonia.esp
+EditorID: ARG_Load_hei_halai_abandoned_in_haste
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 Hei-Halai, west of Stormhold, was a deserted Shadowscale outpost, presumably abandoned in haste. Dead Shadowscales and writings on Sithis lay in its cave.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

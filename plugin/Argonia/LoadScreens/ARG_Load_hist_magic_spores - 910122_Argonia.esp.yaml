@@ -1,0 +1,10 @@
+FormKey: 910122:Argonia.esp
+EditorID: ARG_Load_hist_magic_spores
+Description:
+  TargetLanguage: English
+  Value: Marsh-born Argonians can wield Hist-magic, which does not follow the rules of ordinary spellcraft. Some can summon a cloud of spores to incapacitate a target.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

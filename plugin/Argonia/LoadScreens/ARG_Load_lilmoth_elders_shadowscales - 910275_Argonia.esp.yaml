@@ -1,0 +1,16 @@
+FormKey: 910275:Argonia.esp
+EditorID: ARG_Load_lilmoth_elders_shadowscales
+Description:
+  TargetLanguage: English
+  Value: Around 2E 582 the people of Lilmoth looked to their elders for guidance on justice. Retired Shadowscales were among those elders.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,19 @@
+FormKey: 0A3DF9:Odin - Skyrim Magic Overhaul.esp
+EditorID: ODN_Ill_LoadScreen
+Description:
+  TargetLanguage: English
+  Value: The School of Illusion allows the mage to take over the minds of their victims, summon illusions that attack enemies, or disrupt enemy spellcasters with spells such as Counterspell and Purge Magic.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 10D186:Skyrim.esm
+InitialScale: 2.5
+InitialRotation: 0, -15, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -10, 0, -15
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

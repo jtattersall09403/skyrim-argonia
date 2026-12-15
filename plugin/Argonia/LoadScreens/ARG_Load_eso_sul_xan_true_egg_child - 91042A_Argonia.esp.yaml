@@ -1,0 +1,10 @@
+FormKey: 91042A:Argonia.esp
+EditorID: ARG_Load_eso_sul_xan_true_egg_child
+Description:
+  TargetLanguage: English
+  Value: The Sul-Xan are Naga zealots who worship Mehrunes Dagon as the 'True Egg-Child of Sithis'. They embrace only the darkest, cruellest Argonian beliefs and scorn the rest as weakness.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

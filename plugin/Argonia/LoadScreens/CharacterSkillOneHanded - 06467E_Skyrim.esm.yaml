@@ -1,0 +1,19 @@
+FormKey: 06467E:Skyrim.esm
+EditorID: CharacterSkillOneHanded
+Description:
+  TargetLanguage: English
+  Value: The One-Handed skill improves the use of weapons such as daggers, swords, maces, and war axes.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 036BD3:Skyrim.esm
+InitialScale: 1.8
+InitialRotation: 0, -30, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -45
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

@@ -1,0 +1,10 @@
+FormKey: 910329:Argonia.esp
+EditorID: ARG_Load_leviathan_spines_sail
+Description:
+  TargetLanguage: English
+  Value: A swamp leviathan has a mountain of spines, nine-foot claws and a sail along its back.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

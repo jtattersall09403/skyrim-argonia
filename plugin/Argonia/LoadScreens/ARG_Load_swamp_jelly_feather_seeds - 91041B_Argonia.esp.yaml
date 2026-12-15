@@ -1,0 +1,16 @@
+FormKey: 91041B:Argonia.esp
+EditorID: ARG_Load_swamp_jelly_feather_seeds
+Description:
+  TargetLanguage: English
+  Value: Listens-By-Smell of Root-Whisper calls swamp jellies feathered seeds that sing, but made of slippery goop. She says they eat mostly flies and are docile, even a little skittish.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

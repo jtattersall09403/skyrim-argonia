@@ -1,0 +1,16 @@
+FormKey: 910292:Argonia.esp
+EditorID: ARG_Load_ixtaxh_pumped
+Description:
+  TargetLanguage: English
+  Value: By the early Fourth Era the An-Xileel of Lilmoth had excavated the Ixtaxh pyramid. From its topmost chamber they pumped out the water and used magicka to keep it out.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

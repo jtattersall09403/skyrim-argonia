@@ -1,0 +1,10 @@
+FormKey: 910347:Argonia.esp
+EditorID: ARG_Load_saxhleel_people_of_root
+Description:
+  TargetLanguage: English
+  Value: Saxhleel, the Argonians' own name for themselves, means 'People of the Root'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 91011B:Argonia.esp
+EditorID: ARG_Load_hist_sap_visions
+Description:
+  TargetLanguage: English
+  Value: When an Argonian licks Hist sap, the Hist can speak to them through visions.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

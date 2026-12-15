@@ -1,0 +1,16 @@
+FormKey: 910286:Argonia.esp
+EditorID: ARG_Load_lilmothiit_hid_kits
+Description:
+  TargetLanguage: English
+  Value: When Elven invaders came, a Lilmothiit tribe hid with its young kits. A Faun tribe on the mainland chose to fight instead.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

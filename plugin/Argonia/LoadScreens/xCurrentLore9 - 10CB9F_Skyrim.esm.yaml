@@ -1,0 +1,19 @@
+FormKey: 10CB9F:Skyrim.esm
+EditorID: xCurrentLore9
+Description:
+  TargetLanguage: English
+  Value: Only by signing the peace treaty known as the White-Gold Concordat was the Empire able to survive the onslaught of the High Elven Aldmeri Dominion, and thus end the Great War.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 036BCF:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 25, 0
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -30
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

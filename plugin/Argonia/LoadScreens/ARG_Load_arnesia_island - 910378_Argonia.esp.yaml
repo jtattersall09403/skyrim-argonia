@@ -1,0 +1,16 @@
+FormKey: 910378:Argonia.esp
+EditorID: ARG_Load_arnesia_island
+Description:
+  TargetLanguage: English
+  Value: Off the east coast lies Skeith Isle, an island whose dark green-grey rock, seen from above, matches nothing else in the province.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000893:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

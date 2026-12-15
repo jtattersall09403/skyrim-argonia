@@ -1,0 +1,10 @@
+FormKey: 91020F:Argonia.esp
+EditorID: ARG_Load_hist_deep_sap
+Description:
+  TargetLanguage: English
+  Value: Sap that bleeds from Hist roots buried deep underground is called deep sap.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

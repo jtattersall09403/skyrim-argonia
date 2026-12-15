@@ -1,0 +1,10 @@
+FormKey: 910191:Argonia.esp
+EditorID: ARG_Load_naga_kur_kaju
+Description:
+  TargetLanguage: English
+  Value: Inside the dream-wallow the Naga-Kur face a kaju, a dream-beast chosen by their chief that must be killed unassisted.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

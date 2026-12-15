@@ -1,0 +1,16 @@
+FormKey: 910128:Argonia.esp
+EditorID: ARG_Load_gideon_death_hoppers
+Description:
+  TargetLanguage: English
+  Value: Death hoppers are numerous around Gideon. The haunted ruins of Castle Giovesse lie just beyond its north gate.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

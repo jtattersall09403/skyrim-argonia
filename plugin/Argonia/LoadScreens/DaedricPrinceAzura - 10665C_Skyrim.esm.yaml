@@ -1,0 +1,19 @@
+FormKey: 10665C:Skyrim.esm
+EditorID: DaedricPrinceAzura
+Description:
+  TargetLanguage: English
+  Value: Azura is the Daedric Prince of Dusk and Dawn, and one of the few not considered to be inherently evil.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 109512:Skyrim.esm
+InitialScale: 0.04
+InitialRotation: 0, 0, 150
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: -20, 0, -150
+CameraPath: Cameras\LSCameraPanLFTZoomINBig.nif

@@ -1,0 +1,16 @@
+FormKey: 910407:Argonia.esp
+EditorID: ARG_Load_root_whisper_reborn_tribe
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 the reborn Root-Whisper tribe made its village a home again. It was made up of a few rebirthed spirits, Bright-Throats, Dead-Water Argonians and others, including lukiuls.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088D:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

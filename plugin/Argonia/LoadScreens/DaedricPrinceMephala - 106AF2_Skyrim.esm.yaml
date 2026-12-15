@@ -1,0 +1,19 @@
+FormKey: 106AF2:Skyrim.esm
+EditorID: DaedricPrinceMephala
+Description:
+  TargetLanguage: English
+  Value: Mephala is the Daedric Prince of lies, secrets, and plots... and thoroughly enjoys meddling in the affairs of mortals.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 910100:Argonia.esp
+  ComparisonValue: 1
+LoadingScreenNif: 0C1434:Skyrim.esm
+InitialScale: 1.5
+InitialRotation: 0, 0, 90
+RotationOffsetConstraints:
+  Min: -180
+  Max: 180
+InitialTranslationOffset: 0, 0, -55
+CameraPath: Cameras\LSCameraPanZoomInSmall.nif

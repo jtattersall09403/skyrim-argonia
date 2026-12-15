@@ -1,0 +1,10 @@
+FormKey: 91017B:Argonia.esp
+EditorID: ARG_Load_tree_minders
+Description:
+  TargetLanguage: English
+  Value: Tree-minders tend a tribe's Hist and interpret its will. In Murkmire they often act as arbitrators of small disputes.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 91018C:Argonia.esp
+EditorID: ARG_Load_shunatei
+Description:
+  TargetLanguage: English
+  Value: Shunatei is the pain of holding too tightly to what has passed. Modern Argonians see old stone-building and fear of Sithis as rooted in it.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 910227:Argonia.esp
+EditorID: ARG_Load_riverback_riddle_tribute
+Description:
+  TargetLanguage: English
+  Value: Riverback sentries rose from the water like turtles and asked for a riddle as tribute before granting passage. They clapped at a children's riddle about doorknobs.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,16 @@
+FormKey: 910440:Argonia.esp
+EditorID: ARG_Load_eso_xith_izkul_sanctuary
+Description:
+  TargetLanguage: English
+  Value: The abandoned Dark Brotherhood sanctuary of Xith-Izkul, deep in Blackwood, appears to be built in an ancient Argonian temple. A statue of Sithis stands as its centrepiece, visible from the entrance.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

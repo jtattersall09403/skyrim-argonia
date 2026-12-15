@@ -1,0 +1,16 @@
+FormKey: 91023C:Argonia.esp
+EditorID: ARG_Load_giovessen_skull
+Description:
+  TargetLanguage: English
+  Value: A gem-encrusted golden skull called the Giovessen Skull passed round Tamriel after Tavia's death. In the Second Era it was judged genuine, though rumour called it a false relic.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

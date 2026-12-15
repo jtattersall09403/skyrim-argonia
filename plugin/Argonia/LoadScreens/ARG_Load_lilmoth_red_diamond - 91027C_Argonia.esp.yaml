@@ -1,0 +1,16 @@
+FormKey: 91027C:Argonia.esp
+EditorID: ARG_Load_lilmoth_red_diamond
+Description:
+  TargetLanguage: English
+  Value: The Kingdom of Lilmoth fought at the front of the War of the Red Diamond from 3E 120. By 3E 125 its Argonian forces had marched across Morrowind into Skyrim.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000880:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

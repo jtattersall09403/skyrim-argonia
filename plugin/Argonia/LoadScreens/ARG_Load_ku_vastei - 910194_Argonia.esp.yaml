@@ -1,0 +1,10 @@
+FormKey: 910194:Argonia.esp
+EditorID: ARG_Load_ku_vastei
+Description:
+  TargetLanguage: English
+  Value: Shadowscales are called 'ku-vastei', that which brings necessary change. They see death as 'a cycle turned again'.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

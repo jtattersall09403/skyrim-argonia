@@ -1,0 +1,16 @@
+FormKey: 910438:Argonia.esp
+EditorID: ARG_Load_eso_glenbridge_curse
+Description:
+  TargetLanguage: English
+  Value: Glenbridge is an Argonian pilgrimage site south-east of Gideon. In 2E 582 an outsider's visit released an ancient curse from its captivity. The activity at the shrine was disturbed.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 00088B:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

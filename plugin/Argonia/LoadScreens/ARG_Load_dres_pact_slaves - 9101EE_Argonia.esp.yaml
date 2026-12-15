@@ -1,0 +1,10 @@
+FormKey: 9101EE:Argonia.esp
+EditorID: ARG_Load_dres_pact_slaves
+Description:
+  TargetLanguage: English
+  Value: After the 2E 572 victory, House Dres freed the slaves of Pact races such as Argonians. It kept enslaving the peoples outside the Pact.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

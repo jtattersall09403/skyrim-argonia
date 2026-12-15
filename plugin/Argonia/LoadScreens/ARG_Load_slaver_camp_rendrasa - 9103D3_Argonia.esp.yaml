@@ -1,0 +1,16 @@
+FormKey: 9103D3:Argonia.esp
+EditorID: ARG_Load_slaver_camp_rendrasa
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 a Shadowfen slaver camp had been attacked by Argonians, who were then enslaved. The slave lord Rendrasa guarded the burning remains and her captives.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000897:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

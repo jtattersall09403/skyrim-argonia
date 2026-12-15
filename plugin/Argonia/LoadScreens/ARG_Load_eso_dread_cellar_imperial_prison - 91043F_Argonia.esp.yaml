@@ -1,0 +1,16 @@
+FormKey: 91043F:Argonia.esp
+EditorID: ARG_Load_eso_dread_cellar_imperial_prison
+Description:
+  TargetLanguage: English
+  Value: The Empire kept the Dread Cellar, a torture chamber meant to hold those it wanted to vanish, hidden in northern Blackwood, far from prying eyes. Imperial Battlemages ran it as a prison until the Empire collapsed.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsPlayerInRegionConditionData
+    Region: 000887:ArgoniaNewWorld.esm
+  ComparisonValue: 1
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5

@@ -1,0 +1,10 @@
+FormKey: 9103E8:Argonia.esp
+EditorID: ARG_Load_dead_water_2e582_decline
+Description:
+  TargetLanguage: English
+  Value: In 2E 582 the Dead-Water tribe was shrinking. Novice warriors kept dying in their trials on the Path of the Lily. Tensions rose.
+LoadingScreenNif: 910101:Argonia.esp
+InitialScale: 1
+InitialRotation: 0, 0, 0
+RotationOffsetConstraints: {}
+InitialTranslationOffset: -53, 0, -5
