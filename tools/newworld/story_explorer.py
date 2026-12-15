@@ -35,6 +35,7 @@ from tools.newworld import quest_graph as QG  # noqa: E402  a record as a branch
 ROOT = Path(__file__).resolve().parents[2]
 LINES = Path("story/design/quests/lines")
 WORLD = Path("story/design/world")
+STYLES = Path("newworld/sources/styles/building_styles.jsonl")
 WORLD_FILES = ("index.md", "province.md", "people.md")
 SPELLS = Path("story/design/quests/spell-groups.md")   # the spells grouped by use: a plain document, when it exists
 PAGE = Path(__file__).with_name("story_explorer_page.html")
@@ -60,6 +61,8 @@ def sources(root: Path = ROOT) -> list[Path]:
     out = [p for p in lines if f"{p.stem}-newworld" not in names]
     out += [root / WORLD / f for f in WORLD_FILES if (root / WORLD / f).exists()]
     out += sorted((root / WORLD / "regions").glob("*.md"))
+    if (root / STYLES).exists():   # each region page's "How they build" section is read from it
+        out.append(root / STYLES)
     if (root / SPELLS).exists():
         out.append(root / SPELLS)
     out += record_files(root)
@@ -676,10 +679,19 @@ def summary(d: dict) -> str:
                  if b["_raw"]["t"] == "p" and not STATUS.match(b["_raw"]["text"])), "")
 
 
+def doc_text(root: Path, rel: Path) -> str:
+    """A source file's text; a region page gains its building styles from the building_style source rows."""
+    text = (root / rel).read_text()
+    if rel.parent == WORLD / "regions":
+        from tools.newworld import stylesdb
+        text += stylesdb.region_markdown(rel.stem, root)
+    return text
+
+
 def generate(root: Path = ROOT, out: Path = OUT) -> dict:
     version = sources_hash(root)
     built = built_records(root)
-    docs = [build_doc(rel, (root / rel).read_text()) for rel in sources(root)
+    docs = [build_doc(rel, doc_text(root, rel)) for rel in sources(root)
             if rel.suffix == ".md" and not rel.is_relative_to(PLAYTESTS)]
     quests = [q for d in docs for q in quests_of(d, built)]
     rquests, rdocs = record_quests(root, docs, built)

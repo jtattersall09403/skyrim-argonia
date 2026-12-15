@@ -10,7 +10,9 @@ Sources (all committed):
   overrules in `newworld/sources/danger/owner.json`) from all of the above;
 - the stocking scale, each place's wealth, its people, goods and stock (`newworld/sources/stock/`,
   `newworld/sources/people/`; tools/newworld/stockdb.py, which also reloads those tables alone);
-- what is owed across places (`newworld/sources/ties/ties.jsonl`; tools/newworld/tiesdb.py).
+- what is owed across places (`newworld/sources/ties/ties.jsonl`; tools/newworld/tiesdb.py);
+- how each culture, region, ruin kind and overriding place builds (`newworld/sources/styles/building_styles.jsonl`;
+  tools/newworld/stylesdb.py).
 
 The tables in `newworld/story/data/db/` are this build's output: rerunning rewrites them whole, so a change is made
 in a source and rebuilt, never in a table.
@@ -38,6 +40,7 @@ from tools.newworld import frame as f
 from tools.newworld import place_danger
 from tools.newworld import place_law
 from tools.newworld import stockdb
+from tools.newworld import stylesdb
 from tools.newworld import tiesdb
 from tools.newworld import travel
 from tools.newworld.regions import REGIONS
@@ -355,6 +358,7 @@ def build() -> db.World:
     stockdb.load(w)
     needsdb.load(w)
     tiesdb.load(w)
+    stylesdb.load(w)
     source_match(w)
     save_whole(w)
     return w

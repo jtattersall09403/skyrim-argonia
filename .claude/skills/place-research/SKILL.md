@@ -31,6 +31,11 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    place follows by extrapolation from the lore, its kind, its culture, its region and its neighbours on the map.
    A neighbouring province may be drawn on with the reason (a wreck out of Morrowind, Cyrodiil, Elsweyr or
    Valenwood). Every extrapolation agrees with the one story and timeline in `story/lore/extrapolation/`.
+   How it looks is read from its building style (`python -m tools.places style <place>`: its culture's, its
+   kind's or its region's row of `newworld/sources/styles/building_styles.jsonl`) and agrees with it. A place that
+   builds otherwise than its people or region (a ruling, or its record's own reason) gets its own row there; a new
+   culture, region or ruin kind gets its row, grounded as LORE (file and line), OWNER (his words) or EXTRAPOLATED
+   (what it rests on: the region's look, its local materials, its neighbours), with the held mods that carry it.
    Who holds it is written twice over: `held_by` in plain words, and `influences` (FORMAT.md, Influences), one row
    per body with a hand in the place, each with its source. Read for them the lore's who-holds-what
    (`story/lore/extrapolation/argonia-4e201-state.md` §1, §2.5, §10.2: the Xeech-Leel's seat, its working offices,
@@ -142,7 +147,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 1. Save after every few places; on a restart continue from what the file holds.
 2. Build (`python3 -m tools.newworld.build_db`) and check: no note text appears twice across all research files,
    nor the same sentence with only names swapped; the build runs with no place left unresearched;
-   `python3 -m tools.newworld.place_danger check`, `python3 -m tools.newworld.travel check` and
+   `python3 -m tools.newworld.place_danger check`, `python3 -m tools.newworld.travel check`,
+   `python3 -m tools.newworld.stylesdb check` (every place resolves to a building style; `stylesdb page` rewrites
+   the kit trials page's per-region file, `newworld/sources/styles/styles-by-region.json`) and
    `python3 -m tools.newworld.record_check` (the consistency checker's place rules: population against its tier and, for villages and up, its peers, water words and siting against the
    ground, Hist pools as sap, and the gives against the disposition: no fight against people at a friendly lived
    place, no service at a hostile or abandoned one, a second loot store only as a fight's reward, a trade only

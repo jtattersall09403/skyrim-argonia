@@ -33,13 +33,16 @@ candidates were seen.
    `terrain.json`) in a few lines of numpy; no verb gives it. `site`'s faults are notes on our record and the world
    build, never a pass mark: a carried place brings its own ground as a local patch (`place-site`). Sizes in the
    record are rough; a source is never ruled in or out by a size alone.
-2. **Culture and look.** What the place's people build and what the region reads like: the region's rows
-   (`region_culture.jsonl`, `region_material.jsonl`, `region_profile.jsonl`, `region_atmosphere.jsonl` in
-   `newworld/story/data/db/`), `culture.jsonl`, the lore, and the owner's rulings on the place or region
+2. **Culture and look.** What the place's people build: `python -m tools.places style <place_id>` prints its
+   building style (what they build, materials, form, reference, the held mods that carry it, and its grounding),
+   read from the place's own row, else its kind's (a ruin's builders), its culture's, else its region's
+   (`newworld/sources/styles/building_styles.jsonl`). Then what the region reads like: `region_note` (aspect look),
+   `region_material.jsonl`, `region_atmosphere.jsonl`, and the owner's rulings on the place or region
    (`tooling/rulings_recall.py "<place> <region> look architecture"`, the place's `rulings.jsonl`). Write the look in
    words he could test against a still: materials, roof forms, the landmark building, what stands at the centre
-   (for an Argonian temple town, a Xanmeer and a Hist on its square). Where the record and rulings are thin, propose
-   the look in one line as part of the answer (section 7) rather than let a room count choose it.
+   (for an Argonian temple town, a Xanmeer and a Hist on its square). The style's held mods are the first search
+   for buildings (section 3). Where a ruling or the record makes this place build otherwise than its style says,
+   its own row is added to the styles file (`place-research`), never written only here.
 
 Any candidate whose buildings read as another culture (Nordic halls for an Argonian town, Imperial stone for a
 Xanmeer city) is rejected as a base at once, however good its rooms; it may still give donors whose look fits. The

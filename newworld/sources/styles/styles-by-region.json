@@ -1,0 +1,2843 @@
+{
+ "about": "Building style per region of the new world, from the building_style table (newworld/sources/styles/building_styles.jsonl; tools/newworld/stylesdb.py page). pictures, concept_art: false where none exist yet; kit_trials: true where the page already shows trials (the Arnesian jungle, for Tsonac).",
+ "overrides": [
+  {
+   "id": "place.tsonac",
+   "builds": "A stone city round a central square of the Xanmeer and the Hist.",
+   "materials": "Stone; King of the Murkmire and Xanmeer tileset pieces for at least part of it.",
+   "form": "Mesoamerican stone: the Xanmeer's stepped pyramid on the hilltop, raised plazas and terraces round the Hist square, placed by hand; no thatch.",
+   "reference": "Mayan and Aztec stone cities, in the owner's words.",
+   "kits": [
+    "king-of-the-murkmire",
+    "xanmeer-tileset"
+   ],
+   "grounding": "OWNER",
+   "source": "owner, chat, 2026-12-14: \"built around a Xanmeer-and-hist central square ... use kotm and xanmeer tileset pieces as at least *part* of its design ... more like Mayan/Aztec style architecture\" (docs/owner-rulings.md:2086); \"I asked for Mesoamerican style stone architecture\" (docs/owner-rulings.md:2114); newworld/places/tsonac/design.md"
+  }
+ ],
+ "regions": [
+  {
+   "id": "althii-archipelago",
+   "name": "Althii Archipelago",
+   "kind": "land",
+   "style": {
+    "id": "region.althii-archipelago",
+    "builds": "Rice farms and estates, stilt villages, and old brick ruins.",
+    "materials": "Timber and reed; old brick in the ruins.",
+    "form": "Stilt villages above green rice paddies, with brick ruins in vines.",
+    "reference": null,
+    "kits": [
+     "king-of-the-murkmire",
+     "strotis-stilt-house"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/southeast.json:423 (look)"
+   },
+   "summary": "Stilt villages above green rice paddies, with brick ruins in vines. Rice farms and estates, stilt villages, and old brick ruins. Built of timber and reed; old brick in the ruins.",
+   "cultures": [
+    {
+     "id": "rose",
+     "name": "Lilmoth and the Murkmire Coast",
+     "places": 11,
+     "style": {
+      "id": "culture.rose",
+      "builds": "Lilmoth, a stilt town over the drowned Imperial quarter, and the delta's farms, rice estates, ferries and villages.",
+      "materials": "Wood and reed weave; the drowned quarter's Imperial stone below.",
+      "form": "Stilt-and-platform houses that climb above the water, with sunken Imperial villas beneath.",
+      "reference": "The Murkmire settlements of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/lilmoth.md:43 ('wooden stilts, platforms sometimes extending high into the air'); story/lore/lilmoth.md:131"
+     }
+    },
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 2,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "plum",
+     "name": "The Three Waters Tribe",
+     "places": 1,
+     "style": {
+      "id": "culture.plum",
+      "builds": "Uluo, the elder's town, and hamlets that move with the channels.",
+      "materials": "Reed and light timber.",
+      "form": "Reed houses on rafts and stilts, moored in lines along the channels.",
+      "reference": null,
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:92 (culture record: 'hamlets of reed houses on rafts and stilts and moving them as the channels shift')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "lilmothiit-ruin",
+     "label": "Lilmothiit ruin",
+     "count": 5
+    },
+    {
+     "id": "farm",
+     "label": "Farm",
+     "count": 4
+    },
+    {
+     "id": "estate",
+     "label": "Estate",
+     "count": 3
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 3
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 3
+    },
+    {
+     "id": "fort",
+     "label": "Fort",
+     "count": 2
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    },
+    {
+     "id": "town",
+     "label": "Town",
+     "count": 1
+    }
+   ],
+   "places": 22,
+   "kits_held": [
+    "king-of-the-murkmire",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "aphon-isle",
+   "name": "Aphon Isle",
+   "kind": "land",
+   "style": {
+    "id": "region.aphon-isle",
+    "builds": "A lookout and an old Imperial ruin.",
+    "materials": "Whitewashed stone.",
+    "form": "A whitewashed stone lookout on low grey hills above a rocky shore.",
+    "reference": null,
+    "kits": [
+     "skyrim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/west.json:924 (look: 'white-washed lookout')"
+   },
+   "summary": "A whitewashed stone lookout on low grey hills above a rocky shore. A lookout and an old Imperial ruin. Built of whitewashed stone.",
+   "cultures": [
+    {
+     "id": "umber",
+     "name": "Soulrest and the Topal Coast",
+     "places": 1,
+     "style": {
+      "id": "culture.umber",
+      "builds": "Soulrest, the half-empty old capital, and logging camps, quarries and boatmen's villages along Cape Percar.",
+      "materials": "Imperial stone in the city; timber in the camps and villages.",
+      "form": "An Imperial government quarter of stone, with stilt villages and timber camps along the coast.",
+      "reference": null,
+      "kits": [
+       "skyrim",
+       "strotis-stilt-house"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:140 (culture record: 'its Imperial government quarter is half empty'); newworld/sources/research/regions/southwest.json:142 (Cape Percar look: 'grey-stone Imperial ruins and stilt villages on the coast')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "belvedere",
+     "label": "Belvedere",
+     "count": 1
+    },
+    {
+     "id": "cave",
+     "label": "Cave",
+     "count": 1
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 1
+    },
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 1
+    }
+   ],
+   "places": 4,
+   "kits_held": [
+    "northwatch-coast",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "arnesian-jungle",
+   "name": "Arnesian Jungle",
+   "kind": "land",
+   "style": {
+    "id": "region.arnesian-jungle",
+    "builds": "Stone towns and outposts among tall hardwoods, a logging camp, a fort, and Velothi ruins.",
+    "materials": "Quarried stone, hardwood.",
+    "form": "Terraced stone towns under the jungle canopy, after the Stone-Sleepers' manner; the fort and the logging camp keep their own builders' look.",
+    "reference": "Mayan and Aztec stone, carried from Tsonac to the rest of the jungle as our reading, not the owner's ruling.",
+    "kits": [
+     "king-of-the-murkmire",
+     "xanmeer-tileset",
+     "htbm-cipactli"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/northeast.json:178 (look: 'terraced stone towns among tall hardwoods'); the Mesoamerican reading is the owner's for Tsonac (docs/owner-rulings.md:2086), extended to the region here"
+   },
+   "summary": "Terraced stone towns under the jungle canopy, after the Stone-Sleepers' manner; the fort and the logging camp keep their own builders' look. Stone towns and outposts among tall hardwoods, a logging camp, a fort, and Velothi ruins. Built of quarried stone, hardwood.",
+   "cultures": [
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 4,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 2,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    },
+    {
+     "id": "sky-blue",
+     "name": "The Stone-Sleepers of Tsonac (Tsona-Kaleel)",
+     "places": 2,
+     "style": {
+      "id": "culture.sky-blue",
+      "builds": "Tsonac, a stone city round a Xanmeer and a sleeping Hist, with quarries and hunting outposts.",
+      "materials": "Quarried stone over old Velothi and Ayleid foundations.",
+      "form": "Mesoamerican stone: a stepped pyramid, raised plazas and terraces climbing the hill.",
+      "reference": "Mayan and Aztec stone cities, in the owner's words.",
+      "kits": [
+       "king-of-the-murkmire",
+       "xanmeer-tileset",
+       "htbm-cipactli"
+      ],
+      "grounding": "OWNER",
+      "source": "owner, chat, 2026-12-14: \"I'm imagining more like Mayan/Aztec style architecture for that region\" (docs/owner-rulings.md:2086); newworld/sources/research/cultures.json:116 (culture record: 'terraced stone around a stepped pyramid')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 2
+    },
+    {
+     "id": "velothi-ruin",
+     "label": "Cantemiric Velothi ruin",
+     "count": 2
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 2
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 2
+    },
+    {
+     "id": "fort",
+     "label": "Fort",
+     "count": 1
+    },
+    {
+     "id": "logging-camp",
+     "label": "Logging camp",
+     "count": 1
+    }
+   ],
+   "places": 10,
+   "kits_held": [
+    "bloodmoon-dungeons-restored",
+    "dunmer-settlements-solstheim",
+    "htbm-cipactli",
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets",
+    "xanmeer-tileset"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": true
+  },
+  {
+   "id": "aunike-ridge",
+   "name": "Aunike Ridge",
+   "kind": "land",
+   "style": {
+    "id": "region.aunike-ridge",
+    "builds": "Hamlets on the ridge.",
+    "materials": "Stone footings, timber, chimes.",
+    "form": "Stone-footed huts hung with windchimes, with watchfires on the outcrops.",
+    "reference": null,
+    "kits": [
+     "strotis-stilt-house",
+     "mud-mother-grove"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/heartland.json:611 (look: 'stone-footed huts, windchimes, watchfires')"
+   },
+   "summary": "Stone-footed huts hung with windchimes, with watchfires on the outcrops. Hamlets on the ridge. Built of stone footings, timber, chimes.",
+   "cultures": [
+    {
+     "id": "oxblood",
+     "name": "The Chime-Keepers (Kothringi-named towns)",
+     "places": 2,
+     "style": {
+      "id": "culture.oxblood",
+      "builds": "The orderly old Kothringi towns of the interior, Korydon, Toklea, Tydeos and the rest.",
+      "materials": "Stone footings, timber, tin and copper chimes, metal-woven rope.",
+      "form": "Stilt houses on stone footings, every eave hung with chimes, round quays for shallow sail-and-paddle boats.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "king-of-the-murkmire"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:68 (culture record: 'stone footings under stilt houses, chimes of tin and copper hung from every eave')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 2
+    },
+    {
+     "id": "peak",
+     "label": "Peak",
+     "count": 2
+    }
+   ],
+   "places": 4,
+   "kits_held": [
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "skyrim",
+    "strotis-stilt-house"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "banujha-basin",
+   "name": "Banujha Basin",
+   "kind": "land",
+   "style": {
+    "id": "region.banujha-basin",
+    "builds": "Fortified towns, outposts and logging camps of the basin tribes.",
+    "materials": "Timber, scorched beams.",
+    "form": "Tiered stilt halls over flooded channels.",
+    "reference": null,
+    "kits": [
+     "strotis-stilt-house",
+     "tropical-lands-assets"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/west.json:1208 (look)"
+   },
+   "summary": "Tiered stilt halls over flooded channels. Fortified towns, outposts and logging camps of the basin tribes. Built of timber, scorched beams.",
+   "cultures": [
+    {
+     "id": "steel-blue",
+     "name": "The Mine-Burners of the Banujha (Banu-Jaleel)",
+     "places": 6,
+     "style": {
+      "id": "culture.steel-blue",
+      "builds": "The fortified towns Jarecai and Kharaxos, and watch posts on the basin's edge.",
+      "materials": "Timber, scorched beams, mud and stockade.",
+      "form": "Tiered stilt halls behind palisades over the flooded channels.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets",
+       "king-of-the-murkmire"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:124 (culture record: 'live in fortified towns'); newworld/sources/research/regions/west.json:1208 (Banujha look: 'scorched timber and tiered stilt halls')"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 2,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    },
+    {
+     "id": "umber",
+     "name": "Soulrest and the Topal Coast",
+     "places": 1,
+     "style": {
+      "id": "culture.umber",
+      "builds": "Soulrest, the half-empty old capital, and logging camps, quarries and boatmen's villages along Cape Percar.",
+      "materials": "Imperial stone in the city; timber in the camps and villages.",
+      "form": "An Imperial government quarter of stone, with stilt villages and timber camps along the coast.",
+      "reference": null,
+      "kits": [
+       "skyrim",
+       "strotis-stilt-house"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:140 (culture record: 'its Imperial government quarter is half empty'); newworld/sources/research/regions/southwest.json:142 (Cape Percar look: 'grey-stone Imperial ruins and stilt villages on the coast')"
+     }
+    },
+    {
+     "id": "oxblood",
+     "name": "The Chime-Keepers (Kothringi-named towns)",
+     "places": 1,
+     "style": {
+      "id": "culture.oxblood",
+      "builds": "The orderly old Kothringi towns of the interior, Korydon, Toklea, Tydeos and the rest.",
+      "materials": "Stone footings, timber, tin and copper chimes, metal-woven rope.",
+      "form": "Stilt houses on stone footings, every eave hung with chimes, round quays for shallow sail-and-paddle boats.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "king-of-the-murkmire"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:68 (culture record: 'stone footings under stilt houses, chimes of tin and copper hung from every eave')"
+     }
+    },
+    {
+     "id": "indigo",
+     "name": "The Naka-Desh (Riverbacks)",
+     "places": 1,
+     "style": {
+      "id": "culture.indigo",
+      "builds": "Small river stations for fishing; no towns.",
+      "materials": "Timber, reed and rope, with tin chimes hung in memory of the Kothringi.",
+      "form": "A few stilt platforms and reed shelters at a river bend, with fish racks and gar pens.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:28 (culture record: 'live at small river stations and have built no towns'); the building form is extrapolated from the region's river plain and its local wood (region_material, nha-enasa)"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 7
+    },
+    {
+     "id": "town",
+     "label": "Town",
+     "count": 2
+    },
+    {
+     "id": "abandoned-village",
+     "label": "Abandoned stilt village",
+     "count": 1
+    },
+    {
+     "id": "kothringi-ruin",
+     "label": "Kothringi ruin",
+     "count": 1
+    },
+    {
+     "id": "lilmothiit-ruin",
+     "label": "Lilmothiit ruin",
+     "count": 1
+    },
+    {
+     "id": "logging-camp",
+     "label": "Logging camp",
+     "count": 1
+    },
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 1
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 1
+    }
+   ],
+   "places": 15,
+   "kits_held": [
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "barsaebica",
+   "name": "Barsaebica",
+   "kind": "land",
+   "style": {
+    "id": "region.barsaebica",
+    "builds": "Reed-cutters' outposts and a keep among Ayleid ruins.",
+    "materials": "Reed, timber; white Ayleid stone in the ruins.",
+    "form": "Stilt huts and weirs in the reed beds, white Ayleid stone standing among them.",
+    "reference": null,
+    "kits": [
+     "strotis-stilt-house",
+     "cc-ayleid-resources"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/northwest.json:419 (look)"
+   },
+   "summary": "Stilt huts and weirs in the reed beds, white Ayleid stone standing among them. Reed-cutters' outposts and a keep among Ayleid ruins. Built of reed, timber; white Ayleid stone in the ruins.",
+   "cultures": [
+    {
+     "id": "stone-grey",
+     "name": "The Shadowfen Border (Stormhold)",
+     "places": 2,
+     "style": {
+      "id": "culture.stone-grey",
+      "builds": "Stormhold, and smallholdings, farmsteads and hamlets on raised ground.",
+      "materials": "Dunmer stone, mud and wattle, and flagged stone causeways.",
+      "form": "Ornate Dunmer stone beside Argonian mud huts, farmsteads on raised stone linked by causeways.",
+      "reference": "Dunmer towns of Morrowind.",
+      "kits": [
+       "dunmer-settlements-solstheim",
+       "project-aho",
+       "morrowind-hlaalu-architecture",
+       "mud-mother-grove"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/stormhold.md:40 ('a mix of Dunmer ornate stone and Argonian mud huts'); story/lore/topics/material-culture.md:18"
+     }
+    },
+    {
+     "id": "jade",
+     "name": "The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel)",
+     "places": 2,
+     "style": {
+      "id": "culture.jade",
+      "builds": "Jal-Veesa, a market town by a Hist pool, and reed-cutters' outposts with fish weirs.",
+      "materials": "Reed, sedge, timber and mud.",
+      "form": "Reed-thatched stilt huts and boat landings beside weirs and sedge beds.",
+      "reference": null,
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:36 (culture record: 'a market of reed boats, mats and dried fish beside a Hist pool'); newworld/sources/research/regions/northwest.json:419 (Barsaebica look: 'stilt huts and weirs')"
+     }
+    },
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 1,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 1,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    },
+    {
+     "id": "pale-green",
+     "name": "The Gideon Frontier",
+     "places": 1,
+     "style": {
+      "id": "culture.pale-green",
+      "builds": "Gideon, an Imperial frontier town with a courthouse and a governor's mansion, and its villages.",
+      "materials": "Imperial stone, timber frame, tile, and red clay.",
+      "form": "A Cyrodiilic stone town on firm ground, with timber-framed village houses along the Blackwood Road.",
+      "reference": "Imperial towns of the Nibenay, as Cyrodiil builds them.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/gideon.md:41 (the old Governor's Mansion); newworld/sources/research/cultures.json:76 (culture record, tier CANON_DERIVED: 'the most Cyrodiilic country in Argonia')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "ayleid-ruin",
+     "label": "Barsaebic Ayleid ruin",
+     "count": 5
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 4
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 1
+    },
+    {
+     "id": "farm",
+     "label": "Farm",
+     "count": 1
+    },
+    {
+     "id": "keep",
+     "label": "Keep",
+     "count": 1
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 1
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 1
+    }
+   ],
+   "places": 14,
+   "kits_held": [
+    "ayleid-ruins-building-kit",
+    "cc-ayleid-resources",
+    "dunmer-settlements-solstheim",
+    "king-of-the-murkmire",
+    "morrowind-hlaalu-architecture",
+    "mud-mother-grove",
+    "nyhus",
+    "project-aho",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "blackwood",
+   "name": "Blackwood",
+   "kind": "land",
+   "style": {
+    "id": "region.blackwood",
+    "builds": "Frontier villages and outposts among Kothringi and Imperial ruins.",
+    "materials": "Timber and Imperial stone; Kothringi stone in the ruins.",
+    "form": "Timber-framed villages on the hills above standing water, with cairn-fields and old stone ruins.",
+    "reference": null,
+    "kits": [
+     "skyrim",
+     "strotis-stilt-house"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/northwest.json:698 (look: 'bog and cairn-fields'); newworld/story/data/db/region_material.jsonl (imperial, kothringi-relic local); its culture is the Gideon frontier (pale-green)"
+   },
+   "summary": "Timber-framed villages on the hills above standing water, with cairn-fields and old stone ruins. Frontier villages and outposts among Kothringi and Imperial ruins. Built of timber and Imperial stone; Kothringi stone in the ruins.",
+   "cultures": [
+    {
+     "id": "magenta",
+     "name": "The Hutan-Tzel",
+     "places": 2,
+     "style": {
+      "id": "culture.magenta",
+      "builds": "Fortified outposts along the river; no towns.",
+      "materials": "Timber stockades, mud and carved wooden totems.",
+      "form": "Palisaded river outposts on stilts, marked out by carved totems.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:52 (culture record: 'carved totems ... only fortified outposts along the river'); story/lore/topics/material-culture.md:30 (totems)"
+     }
+    },
+    {
+     "id": "pale-green",
+     "name": "The Gideon Frontier",
+     "places": 1,
+     "style": {
+      "id": "culture.pale-green",
+      "builds": "Gideon, an Imperial frontier town with a courthouse and a governor's mansion, and its villages.",
+      "materials": "Imperial stone, timber frame, tile, and red clay.",
+      "form": "A Cyrodiilic stone town on firm ground, with timber-framed village houses along the Blackwood Road.",
+      "reference": "Imperial towns of the Nibenay, as Cyrodiil builds them.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/gideon.md:41 (the old Governor's Mansion); newworld/sources/research/cultures.json:76 (culture record, tier CANON_DERIVED: 'the most Cyrodiilic country in Argonia')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "kothringi-ruin",
+     "label": "Kothringi ruin",
+     "count": 2
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 2
+    },
+    {
+     "id": "ayleid-ruin",
+     "label": "Barsaebic Ayleid ruin",
+     "count": 1
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 1
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 1
+    }
+   ],
+   "places": 7,
+   "kits_held": [
+    "ayleid-ruins-building-kit",
+    "cc-ayleid-resources",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "cape-percar",
+   "name": "Cape Percar",
+   "kind": "land",
+   "style": {
+    "id": "region.cape-percar",
+    "builds": "Stilt villages, mines, quarries, logging camps and Imperial ruins.",
+    "materials": "Timber, red-gum, grey Imperial stone.",
+    "form": "Stilt villages on the coast below grey-stone Imperial ruins and burn-scarred hills.",
+    "reference": null,
+    "kits": [
+     "strotis-stilt-house",
+     "skyrim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/southwest.json:142 (look)"
+   },
+   "summary": "Stilt villages on the coast below grey-stone Imperial ruins and burn-scarred hills. Stilt villages, mines, quarries, logging camps and Imperial ruins. Built of timber, red-gum, grey Imperial stone.",
+   "cultures": [
+    {
+     "id": "umber",
+     "name": "Soulrest and the Topal Coast",
+     "places": 13,
+     "style": {
+      "id": "culture.umber",
+      "builds": "Soulrest, the half-empty old capital, and logging camps, quarries and boatmen's villages along Cape Percar.",
+      "materials": "Imperial stone in the city; timber in the camps and villages.",
+      "form": "An Imperial government quarter of stone, with stilt villages and timber camps along the coast.",
+      "reference": null,
+      "kits": [
+       "skyrim",
+       "strotis-stilt-house"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:140 (culture record: 'its Imperial government quarter is half empty'); newworld/sources/research/regions/southwest.json:142 (Cape Percar look: 'grey-stone Imperial ruins and stilt villages on the coast')"
+     }
+    },
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 2,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "steel-blue",
+     "name": "The Mine-Burners of the Banujha (Banu-Jaleel)",
+     "places": 1,
+     "style": {
+      "id": "culture.steel-blue",
+      "builds": "The fortified towns Jarecai and Kharaxos, and watch posts on the basin's edge.",
+      "materials": "Timber, scorched beams, mud and stockade.",
+      "form": "Tiered stilt halls behind palisades over the flooded channels.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets",
+       "king-of-the-murkmire"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:124 (culture record: 'live in fortified towns'); newworld/sources/research/regions/west.json:1208 (Banujha look: 'scorched timber and tiered stilt halls')"
+     }
+    },
+    {
+     "id": "indigo",
+     "name": "The Naka-Desh (Riverbacks)",
+     "places": 1,
+     "style": {
+      "id": "culture.indigo",
+      "builds": "Small river stations for fishing; no towns.",
+      "materials": "Timber, reed and rope, with tin chimes hung in memory of the Kothringi.",
+      "form": "A few stilt platforms and reed shelters at a river bend, with fish racks and gar pens.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:28 (culture record: 'live at small river stations and have built no towns'); the building form is extrapolated from the region's river plain and its local wood (region_material, nha-enasa)"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "mine",
+     "label": "Mine",
+     "count": 4
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 3
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 2
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 2
+    },
+    {
+     "id": "quarry",
+     "label": "Quarry",
+     "count": 2
+    },
+    {
+     "id": "abandoned-village",
+     "label": "Abandoned stilt village",
+     "count": 1
+    },
+    {
+     "id": "logging-camp",
+     "label": "Logging camp",
+     "count": 1
+    },
+    {
+     "id": "landmark",
+     "label": "Landmark",
+     "count": 1
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    }
+   ],
+   "places": 17,
+   "kits_held": [
+    "king-of-the-murkmire",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "chixathe-mesa",
+   "name": "Chixathe Mesa",
+   "kind": "land",
+   "style": {
+    "id": "region.chixathe-mesa",
+    "builds": "Hamlets, outposts and mines on and under the mesas, and Velothi ruins.",
+    "materials": "Cut stone and flint from the mesa faces, hide.",
+    "form": "Low stone-walled houses cut into the mesa tops and cliff ledges, hide awnings over the doors.",
+    "reference": null,
+    "kits": [
+     "dunmer-settlements-solstheim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/northeast.json:483 (look: 'pale cliffs and flat tops ... stone cuts'); newworld/story/data/db/region_material.jsonl (flint, hide local); no culture holds this region"
+   },
+   "summary": "Low stone-walled houses cut into the mesa tops and cliff ledges, hide awnings over the doors. Hamlets, outposts and mines on and under the mesas, and Velothi ruins. Built of cut stone and flint from the mesa faces, hide.",
+   "cultures": [
+    {
+     "id": "sky-blue",
+     "name": "The Stone-Sleepers of Tsonac (Tsona-Kaleel)",
+     "places": 2,
+     "style": {
+      "id": "culture.sky-blue",
+      "builds": "Tsonac, a stone city round a Xanmeer and a sleeping Hist, with quarries and hunting outposts.",
+      "materials": "Quarried stone over old Velothi and Ayleid foundations.",
+      "form": "Mesoamerican stone: a stepped pyramid, raised plazas and terraces climbing the hill.",
+      "reference": "Mayan and Aztec stone cities, in the owner's words.",
+      "kits": [
+       "king-of-the-murkmire",
+       "xanmeer-tileset",
+       "htbm-cipactli"
+      ],
+      "grounding": "OWNER",
+      "source": "owner, chat, 2026-12-14: \"I'm imagining more like Mayan/Aztec style architecture for that region\" (docs/owner-rulings.md:2086); newworld/sources/research/cultures.json:116 (culture record: 'terraced stone around a stepped pyramid')"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 2,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    },
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 1,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "lime",
+     "name": "The Agaceph",
+     "places": 1,
+     "style": {
+      "id": "culture.lime",
+      "builds": "Small hamlets on the eastern waters; no town of their own.",
+      "materials": "Light timber and reed.",
+      "form": "Small raft and stilt hamlets made to move, with landing ramps for their one-person rafts.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:44 (culture record: 'travel on razor-thin one-person rafts ... live in small hamlets'); story/lore/topics/material-culture.md:51 ('villages move')"
+     }
+    },
+    {
+     "id": "rust",
+     "name": "The Clay-Mound People of Aroxhu (Oxhu-Teeleel)",
+     "places": 1,
+     "style": {
+      "id": "culture.rust",
+      "builds": "Aroxhu, the great mound-town, and farming villages on the mounds.",
+      "materials": "Red clay, fired pottery, reed thatch and timber.",
+      "form": "Clay-walled houses on raised red mounds above the flood, with kilns and terraced slopes.",
+      "reference": null,
+      "kits": [
+       "mud-mother-grove"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:108 (culture record: 'built on raised mounds of red clay above the flood'); newworld/sources/research/regions/eastcoast.json:689 (Okuwun-Rahei look: 'red-brown mounds ... bright reed thatch, kilns smoking')"
+     }
+    },
+    {
+     "id": "jade",
+     "name": "The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel)",
+     "places": 1,
+     "style": {
+      "id": "culture.jade",
+      "builds": "Jal-Veesa, a market town by a Hist pool, and reed-cutters' outposts with fish weirs.",
+      "materials": "Reed, sedge, timber and mud.",
+      "form": "Reed-thatched stilt huts and boat landings beside weirs and sedge beds.",
+      "reference": null,
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:36 (culture record: 'a market of reed boats, mats and dried fish beside a Hist pool'); newworld/sources/research/regions/northwest.json:419 (Barsaebica look: 'stilt huts and weirs')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 3
+    },
+    {
+     "id": "velothi-ruin",
+     "label": "Cantemiric Velothi ruin",
+     "count": 3
+    },
+    {
+     "id": "mine",
+     "label": "Mine",
+     "count": 3
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 3
+    },
+    {
+     "id": "cave",
+     "label": "Cave",
+     "count": 1
+    },
+    {
+     "id": "fort",
+     "label": "Fort",
+     "count": 1
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 1
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 1
+    }
+   ],
+   "places": 16,
+   "kits_held": [
+    "bloodmoon-dungeons-restored",
+    "dunmer-settlements-solstheim",
+    "htbm-cipactli",
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets",
+    "xanmeer-tileset"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "hatandros-bight",
+   "name": "Hatandros Bight",
+   "kind": "land",
+   "style": {
+    "id": "region.hatandros-bight",
+    "builds": "A village, hamlets, a mine and an outpost on the shore, and Velothi ruins.",
+    "materials": "Red clay, timber, shell.",
+    "form": "Low clay-and-timber houses on the red clay rises behind the mud-flats, black Velothi ruins on the headlands.",
+    "reference": null,
+    "kits": [
+     "mud-mother-grove",
+     "strotis-stilt-house"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/eastcoast.json:143 (look: 'low red clay rises, black Velothi ruins on the headlands'); no culture holds this region"
+   },
+   "summary": "Low clay-and-timber houses on the red clay rises behind the mud-flats, black Velothi ruins on the headlands. A village, hamlets, a mine and an outpost on the shore, and Velothi ruins. Built of red clay, timber, shell.",
+   "cultures": [
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 2,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "rust",
+     "name": "The Clay-Mound People of Aroxhu (Oxhu-Teeleel)",
+     "places": 1,
+     "style": {
+      "id": "culture.rust",
+      "builds": "Aroxhu, the great mound-town, and farming villages on the mounds.",
+      "materials": "Red clay, fired pottery, reed thatch and timber.",
+      "form": "Clay-walled houses on raised red mounds above the flood, with kilns and terraced slopes.",
+      "reference": null,
+      "kits": [
+       "mud-mother-grove"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:108 (culture record: 'built on raised mounds of red clay above the flood'); newworld/sources/research/regions/eastcoast.json:689 (Okuwun-Rahei look: 'red-brown mounds ... bright reed thatch, kilns smoking')"
+     }
+    },
+    {
+     "id": "sky-blue",
+     "name": "The Stone-Sleepers of Tsonac (Tsona-Kaleel)",
+     "places": 1,
+     "style": {
+      "id": "culture.sky-blue",
+      "builds": "Tsonac, a stone city round a Xanmeer and a sleeping Hist, with quarries and hunting outposts.",
+      "materials": "Quarried stone over old Velothi and Ayleid foundations.",
+      "form": "Mesoamerican stone: a stepped pyramid, raised plazas and terraces climbing the hill.",
+      "reference": "Mayan and Aztec stone cities, in the owner's words.",
+      "kits": [
+       "king-of-the-murkmire",
+       "xanmeer-tileset",
+       "htbm-cipactli"
+      ],
+      "grounding": "OWNER",
+      "source": "owner, chat, 2026-12-14: \"I'm imagining more like Mayan/Aztec style architecture for that region\" (docs/owner-rulings.md:2086); newworld/sources/research/cultures.json:116 (culture record: 'terraced stone around a stepped pyramid')"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 1,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "velothi-ruin",
+     "label": "Cantemiric Velothi ruin",
+     "count": 3
+    },
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 2
+    },
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 2
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 1
+    },
+    {
+     "id": "mine",
+     "label": "Mine",
+     "count": 1
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 1
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 1
+    }
+   ],
+   "places": 11,
+   "kits_held": [
+    "bloodmoon-dungeons-restored",
+    "dunmer-settlements-solstheim",
+    "htbm-cipactli",
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "northwatch-coast",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets",
+    "xanmeer-tileset"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "kotherra-mangroves",
+   "name": "Kotherra Mangroves",
+   "kind": "land",
+   "style": {
+    "id": "region.kotherra-mangroves",
+    "builds": "Stilt villages, a city and a fort on the road.",
+    "materials": "Timber; grey Imperial stone along the road.",
+    "form": "Stilt houses over black water among mangrove roots, Imperial stone along the road.",
+    "reference": null,
+    "kits": [
+     "strotis-stilt-house",
+     "tropical-lands-assets",
+     "skyrim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/west.json:159 (look)"
+   },
+   "summary": "Stilt houses over black water among mangrove roots, Imperial stone along the road. Stilt villages, a city and a fort on the road. Built of timber; grey Imperial stone along the road.",
+   "cultures": [
+    {
+     "id": "pale-green",
+     "name": "The Gideon Frontier",
+     "places": 4,
+     "style": {
+      "id": "culture.pale-green",
+      "builds": "Gideon, an Imperial frontier town with a courthouse and a governor's mansion, and its villages.",
+      "materials": "Imperial stone, timber frame, tile, and red clay.",
+      "form": "A Cyrodiilic stone town on firm ground, with timber-framed village houses along the Blackwood Road.",
+      "reference": "Imperial towns of the Nibenay, as Cyrodiil builds them.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/gideon.md:41 (the old Governor's Mansion); newworld/sources/research/cultures.json:76 (culture record, tier CANON_DERIVED: 'the most Cyrodiilic country in Argonia')"
+     }
+    },
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 1,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "indigo",
+     "name": "The Naka-Desh (Riverbacks)",
+     "places": 1,
+     "style": {
+      "id": "culture.indigo",
+      "builds": "Small river stations for fishing; no towns.",
+      "materials": "Timber, reed and rope, with tin chimes hung in memory of the Kothringi.",
+      "form": "A few stilt platforms and reed shelters at a river bend, with fish racks and gar pens.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:28 (culture record: 'live at small river stations and have built no towns'); the building form is extrapolated from the region's river plain and its local wood (region_material, nha-enasa)"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 2
+    },
+    {
+     "id": "kothringi-ruin",
+     "label": "Kothringi ruin",
+     "count": 2
+    },
+    {
+     "id": "fort",
+     "label": "Fort",
+     "count": 1
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    },
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 1
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 1
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 1
+    }
+   ],
+   "places": 9,
+   "kits_held": [
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "lake-ulaish",
+   "name": "Lake Ulaish",
+   "kind": "land",
+   "style": {
+    "id": "region.lake-ulaish",
+    "builds": "Lake hamlets, a village, a city, a fort and outposts.",
+    "materials": "Timber, reed, stone footings.",
+    "form": "Stilt quays on the south-east shore and stone-footed farmhouses on the northern deltas, lantern posts on the islets.",
+    "reference": null,
+    "kits": [
+     "strotis-stilt-house",
+     "king-of-the-murkmire"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/heartland.json:371 (look)"
+   },
+   "summary": "Stilt quays on the south-east shore and stone-footed farmhouses on the northern deltas, lantern posts on the islets. Lake hamlets, a village, a city, a fort and outposts. Built of timber, reed, stone footings.",
+   "cultures": [
+    {
+     "id": "stone-grey",
+     "name": "The Shadowfen Border (Stormhold)",
+     "places": 3,
+     "style": {
+      "id": "culture.stone-grey",
+      "builds": "Stormhold, and smallholdings, farmsteads and hamlets on raised ground.",
+      "materials": "Dunmer stone, mud and wattle, and flagged stone causeways.",
+      "form": "Ornate Dunmer stone beside Argonian mud huts, farmsteads on raised stone linked by causeways.",
+      "reference": "Dunmer towns of Morrowind.",
+      "kits": [
+       "dunmer-settlements-solstheim",
+       "project-aho",
+       "morrowind-hlaalu-architecture",
+       "mud-mother-grove"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/stormhold.md:40 ('a mix of Dunmer ornate stone and Argonian mud huts'); story/lore/topics/material-culture.md:18"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 2,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    },
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 1,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "rust",
+     "name": "The Clay-Mound People of Aroxhu (Oxhu-Teeleel)",
+     "places": 1,
+     "style": {
+      "id": "culture.rust",
+      "builds": "Aroxhu, the great mound-town, and farming villages on the mounds.",
+      "materials": "Red clay, fired pottery, reed thatch and timber.",
+      "form": "Clay-walled houses on raised red mounds above the flood, with kilns and terraced slopes.",
+      "reference": null,
+      "kits": [
+       "mud-mother-grove"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:108 (culture record: 'built on raised mounds of red clay above the flood'); newworld/sources/research/regions/eastcoast.json:689 (Okuwun-Rahei look: 'red-brown mounds ... bright reed thatch, kilns smoking')"
+     }
+    },
+    {
+     "id": "rose",
+     "name": "Lilmoth and the Murkmire Coast",
+     "places": 1,
+     "style": {
+      "id": "culture.rose",
+      "builds": "Lilmoth, a stilt town over the drowned Imperial quarter, and the delta's farms, rice estates, ferries and villages.",
+      "materials": "Wood and reed weave; the drowned quarter's Imperial stone below.",
+      "form": "Stilt-and-platform houses that climb above the water, with sunken Imperial villas beneath.",
+      "reference": "The Murkmire settlements of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/lilmoth.md:43 ('wooden stilts, platforms sometimes extending high into the air'); story/lore/lilmoth.md:131"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 3
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 2
+    },
+    {
+     "id": "fort",
+     "label": "Fort",
+     "count": 1
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 1
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 1
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    }
+   ],
+   "places": 9,
+   "kits_held": [
+    "dunmer-settlements-solstheim",
+    "king-of-the-murkmire",
+    "morrowind-hlaalu-architecture",
+    "mud-mother-grove",
+    "nyhus",
+    "project-aho",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "murkwood",
+   "name": "Murkwood",
+   "kind": "land",
+   "style": {
+    "id": "region.murkwood",
+    "builds": "Helstrom, hunting and sap stations, and tribal camps.",
+    "materials": "Timber, reed, mud and living root.",
+    "form": "Stilt huts and mud-and-reed shelters wedged among huge roots in a dark wood.",
+    "reference": null,
+    "kits": [
+     "king-of-the-murkmire",
+     "strotis-stilt-house",
+     "mud-mother-grove"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/heartland.json:123 (look: 'a dark wood of huge roots'); newworld/story/data/db/region_material.jsonl (wood, bone local); its culture is the Root-Folk (forest-green)"
+   },
+   "summary": "Stilt huts and mud-and-reed shelters wedged among huge roots in a dark wood. Helstrom, hunting and sap stations, and tribal camps. Built of timber, reed, mud and living root.",
+   "cultures": [
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 6,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    },
+    {
+     "id": "magenta",
+     "name": "The Hutan-Tzel",
+     "places": 2,
+     "style": {
+      "id": "culture.magenta",
+      "builds": "Fortified outposts along the river; no towns.",
+      "materials": "Timber stockades, mud and carved wooden totems.",
+      "form": "Palisaded river outposts on stilts, marked out by carved totems.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:52 (culture record: 'carved totems ... only fortified outposts along the river'); story/lore/topics/material-culture.md:30 (totems)"
+     }
+    },
+    {
+     "id": "oxblood",
+     "name": "The Chime-Keepers (Kothringi-named towns)",
+     "places": 1,
+     "style": {
+      "id": "culture.oxblood",
+      "builds": "The orderly old Kothringi towns of the interior, Korydon, Toklea, Tydeos and the rest.",
+      "materials": "Stone footings, timber, tin and copper chimes, metal-woven rope.",
+      "form": "Stilt houses on stone footings, every eave hung with chimes, round quays for shallow sail-and-paddle boats.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "king-of-the-murkmire"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:68 (culture record: 'stone footings under stilt houses, chimes of tin and copper hung from every eave')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 7
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 4
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    },
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 1
+    }
+   ],
+   "places": 13,
+   "kits_held": [
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "nha-enasa",
+   "name": "Nha Enasa",
+   "kind": "land",
+   "style": {
+    "id": "region.nha-enasa",
+    "builds": "River stations, a village, a town, and Kothringi ruins.",
+    "materials": "Timber, reed; grey Kothringi stone in the ruins.",
+    "form": "Stilt platforms on reed banks along black rivers, grey ruin stones between.",
+    "reference": null,
+    "kits": [
+     "strotis-stilt-house",
+     "tropical-lands-assets"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/west.json:415 (look)"
+   },
+   "summary": "Stilt platforms on reed banks along black rivers, grey ruin stones between. River stations, a village, a town, and Kothringi ruins. Built of timber, reed; grey Kothringi stone in the ruins.",
+   "cultures": [
+    {
+     "id": "pale-green",
+     "name": "The Gideon Frontier",
+     "places": 2,
+     "style": {
+      "id": "culture.pale-green",
+      "builds": "Gideon, an Imperial frontier town with a courthouse and a governor's mansion, and its villages.",
+      "materials": "Imperial stone, timber frame, tile, and red clay.",
+      "form": "A Cyrodiilic stone town on firm ground, with timber-framed village houses along the Blackwood Road.",
+      "reference": "Imperial towns of the Nibenay, as Cyrodiil builds them.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/gideon.md:41 (the old Governor's Mansion); newworld/sources/research/cultures.json:76 (culture record, tier CANON_DERIVED: 'the most Cyrodiilic country in Argonia')"
+     }
+    },
+    {
+     "id": "indigo",
+     "name": "The Naka-Desh (Riverbacks)",
+     "places": 2,
+     "style": {
+      "id": "culture.indigo",
+      "builds": "Small river stations for fishing; no towns.",
+      "materials": "Timber, reed and rope, with tin chimes hung in memory of the Kothringi.",
+      "form": "A few stilt platforms and reed shelters at a river bend, with fish racks and gar pens.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:28 (culture record: 'live at small river stations and have built no towns'); the building form is extrapolated from the region's river plain and its local wood (region_material, nha-enasa)"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 1,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "kothringi-ruin",
+     "label": "Kothringi ruin",
+     "count": 3
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 3
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 2
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 1
+    },
+    {
+     "id": "town",
+     "label": "Town",
+     "count": 1
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 1
+    }
+   ],
+   "places": 11,
+   "kits_held": [
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "nushara-bayou",
+   "name": "Nushara Bayou",
+   "kind": "land",
+   "style": {
+    "id": "region.nushara-bayou",
+    "builds": "Bayou hamlets, villages, a city, and a keep.",
+    "materials": "Reed and light timber.",
+    "form": "Lines of raft-houses on the brown water between reed banks.",
+    "reference": null,
+    "kits": [
+     "king-of-the-murkmire",
+     "strotis-stilt-house"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/southeast.json:162 (look: 'lines of raft-houses')"
+   },
+   "summary": "Lines of raft-houses on the brown water between reed banks. Bayou hamlets, villages, a city, and a keep. Built of reed and light timber.",
+   "cultures": [
+    {
+     "id": "plum",
+     "name": "The Three Waters Tribe",
+     "places": 5,
+     "style": {
+      "id": "culture.plum",
+      "builds": "Uluo, the elder's town, and hamlets that move with the channels.",
+      "materials": "Reed and light timber.",
+      "form": "Reed houses on rafts and stilts, moored in lines along the channels.",
+      "reference": null,
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:92 (culture record: 'hamlets of reed houses on rafts and stilts and moving them as the channels shift')"
+     }
+    },
+    {
+     "id": "gold",
+     "name": "The Archon Harbour Folk",
+     "places": 1,
+     "style": {
+      "id": "culture.gold",
+      "builds": "Archon, a harbour city of wharves, warehouses and the harbour authority's halls, and its ferry landings.",
+      "materials": "Old Imperial stone for the trading company's buildings; timber piles and decks for the wharves and homes.",
+      "form": "A port of stone company halls on the quays, with Argonian stilt houses and landing stages over the water.",
+      "reference": null,
+      "kits": [
+       "skyrim",
+       "king-of-the-murkmire",
+       "strotis-stilt-house"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:20 (culture record: 'run it from the East Empire Company's old buildings')"
+     }
+    },
+    {
+     "id": "rust",
+     "name": "The Clay-Mound People of Aroxhu (Oxhu-Teeleel)",
+     "places": 1,
+     "style": {
+      "id": "culture.rust",
+      "builds": "Aroxhu, the great mound-town, and farming villages on the mounds.",
+      "materials": "Red clay, fired pottery, reed thatch and timber.",
+      "form": "Clay-walled houses on raised red mounds above the flood, with kilns and terraced slopes.",
+      "reference": null,
+      "kits": [
+       "mud-mother-grove"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:108 (culture record: 'built on raised mounds of red clay above the flood'); newworld/sources/research/regions/eastcoast.json:689 (Okuwun-Rahei look: 'red-brown mounds ... bright reed thatch, kilns smoking')"
+     }
+    },
+    {
+     "id": "rose",
+     "name": "Lilmoth and the Murkmire Coast",
+     "places": 1,
+     "style": {
+      "id": "culture.rose",
+      "builds": "Lilmoth, a stilt town over the drowned Imperial quarter, and the delta's farms, rice estates, ferries and villages.",
+      "materials": "Wood and reed weave; the drowned quarter's Imperial stone below.",
+      "form": "Stilt-and-platform houses that climb above the water, with sunken Imperial villas beneath.",
+      "reference": "The Murkmire settlements of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/lilmoth.md:43 ('wooden stilts, platforms sometimes extending high into the air'); story/lore/lilmoth.md:131"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 5
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 2
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    },
+    {
+     "id": "keep",
+     "label": "Keep",
+     "count": 1
+    },
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 1
+    },
+    {
+     "id": "velothi-ruin",
+     "label": "Cantemiric Velothi ruin",
+     "count": 1
+    }
+   ],
+   "places": 11,
+   "kits_held": [
+    "bloodmoon-dungeons-restored",
+    "dunmer-settlements-solstheim",
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "northwatch-coast",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "okuwun-rahei",
+   "name": "Okuwun Rahei",
+   "kind": "land",
+   "style": {
+    "id": "region.okuwun-rahei",
+    "builds": "Mound towns and villages, farms, hamlets, a lighthouse and Velothi ruins.",
+    "materials": "Red clay, reed thatch, timber.",
+    "form": "Red-brown mounds with thatched clay houses and smoking kilns, black Velothi ruins between.",
+    "reference": null,
+    "kits": [
+     "mud-mother-grove"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/eastcoast.json:689 (look)"
+   },
+   "summary": "Red-brown mounds with thatched clay houses and smoking kilns, black Velothi ruins between. Mound towns and villages, farms, hamlets, a lighthouse and Velothi ruins. Built of red clay, reed thatch, timber.",
+   "cultures": [
+    {
+     "id": "rust",
+     "name": "The Clay-Mound People of Aroxhu (Oxhu-Teeleel)",
+     "places": 8,
+     "style": {
+      "id": "culture.rust",
+      "builds": "Aroxhu, the great mound-town, and farming villages on the mounds.",
+      "materials": "Red clay, fired pottery, reed thatch and timber.",
+      "form": "Clay-walled houses on raised red mounds above the flood, with kilns and terraced slopes.",
+      "reference": null,
+      "kits": [
+       "mud-mother-grove"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:108 (culture record: 'built on raised mounds of red clay above the flood'); newworld/sources/research/regions/eastcoast.json:689 (Okuwun-Rahei look: 'red-brown mounds ... bright reed thatch, kilns smoking')"
+     }
+    },
+    {
+     "id": "pearl",
+     "name": "The Spray-Folk of Seafalls",
+     "places": 5,
+     "style": {
+      "id": "culture.pearl",
+      "builds": "Seafalls, one cliff-and-surf village under the falls.",
+      "materials": "Timber, rope and stone from the cliff foot.",
+      "form": "Houses on piles and ledges at the foot of the cliff, nests on the shoals and votive posts in the spray.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "northwatch-coast"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:84 (culture record: 'a single cliff-and-surf village ... under the falls'); the building form is extrapolated from the cliff coast of Okuwun-Rahei (newworld/sources/research/regions/eastcoast.json:689, 'white falls at Seafalls')"
+     }
+    },
+    {
+     "id": "lime",
+     "name": "The Agaceph",
+     "places": 3,
+     "style": {
+      "id": "culture.lime",
+      "builds": "Small hamlets on the eastern waters; no town of their own.",
+      "materials": "Light timber and reed.",
+      "form": "Small raft and stilt hamlets made to move, with landing ramps for their one-person rafts.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:44 (culture record: 'travel on razor-thin one-person rafts ... live in small hamlets'); story/lore/topics/material-culture.md:51 ('villages move')"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 1,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 5
+    },
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 3
+    },
+    {
+     "id": "velothi-ruin",
+     "label": "Cantemiric Velothi ruin",
+     "count": 3
+    },
+    {
+     "id": "farm",
+     "label": "Farm",
+     "count": 2
+    },
+    {
+     "id": "town",
+     "label": "Town",
+     "count": 2
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 2
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    },
+    {
+     "id": "homestead",
+     "label": "Homestead",
+     "count": 1
+    },
+    {
+     "id": "lighthouse",
+     "label": "Lighthouse",
+     "count": 1
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 1
+    },
+    {
+     "id": "mine",
+     "label": "Mine",
+     "count": 1
+    }
+   ],
+   "places": 22,
+   "kits_held": [
+    "bloodmoon-dungeons-restored",
+    "dunmer-settlements-solstheim",
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "northwatch-coast",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "skeith-isle",
+   "name": "Skeith Isle",
+   "kind": "land",
+   "style": {
+    "id": "region.skeith-isle",
+    "builds": "A keep, outlaw camps and a wreck.",
+    "materials": "Dark grey stone; salvaged timber in the camps.",
+    "form": "A grey stone keep on a rise over sea-worn crags, rough camps of salvaged timber.",
+    "reference": null,
+    "kits": [
+     "skyrim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/eastcoast.json:489 (look: 'a keep on a rise'); no culture holds this region"
+   },
+   "summary": "A grey stone keep on a rise over sea-worn crags, rough camps of salvaged timber. A keep, outlaw camps and a wreck. Built of dark grey stone; salvaged timber in the camps.",
+   "cultures": [],
+   "place_kinds": [
+    {
+     "id": "outlaw-camp",
+     "label": "Outlaw camp",
+     "count": 2
+    },
+    {
+     "id": "peak",
+     "label": "Peak",
+     "count": 1
+    },
+    {
+     "id": "keep",
+     "label": "Keep",
+     "count": 1
+    },
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 1
+    }
+   ],
+   "places": 5,
+   "kits_held": [
+    "northwatch-coast",
+    "skyrim"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "tulmek-washes",
+   "name": "Tulmek Washes",
+   "kind": "land",
+   "style": {
+    "id": "region.tulmek-washes",
+    "builds": "Stilt towns and villages, ferries, Blackrose and its prison.",
+    "materials": "Timber, reed, boardwalk; old stone domes drowned.",
+    "form": "Stilt towns joined by boardwalks over brown water, drowned domes in the mist.",
+    "reference": null,
+    "kits": [
+     "king-of-the-murkmire",
+     "strotis-stilt-house"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/southwest.json:375 (look)"
+   },
+   "summary": "Stilt towns joined by boardwalks over brown water, drowned domes in the mist. Stilt towns and villages, ferries, Blackrose and its prison. Built of timber, reed, boardwalk; old stone domes drowned.",
+   "cultures": [
+    {
+     "id": "olive",
+     "name": "The Island of Blackrose",
+     "places": 10,
+     "style": {
+      "id": "culture.olive",
+      "builds": "Blackrose, a lake-island city, and its ring of stilt villages and toll channels.",
+      "materials": "Old stone on the island core; timber, reed and boardwalk in the villages.",
+      "form": "A walled stone core on its island, ringed by stilt villages joined by boardwalks over the lake.",
+      "reference": null,
+      "kits": [
+       "skyrim",
+       "king-of-the-murkmire",
+       "strotis-stilt-house"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:60 (culture record: 'a lake-island city and its ring of stilt villages'); newworld/sources/research/regions/southwest.json:375 (Tulmek look: 'stilt towns, boardwalks')"
+     }
+    },
+    {
+     "id": "oxblood",
+     "name": "The Chime-Keepers (Kothringi-named towns)",
+     "places": 3,
+     "style": {
+      "id": "culture.oxblood",
+      "builds": "The orderly old Kothringi towns of the interior, Korydon, Toklea, Tydeos and the rest.",
+      "materials": "Stone footings, timber, tin and copper chimes, metal-woven rope.",
+      "form": "Stilt houses on stone footings, every eave hung with chimes, round quays for shallow sail-and-paddle boats.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "king-of-the-murkmire"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:68 (culture record: 'stone footings under stilt houses, chimes of tin and copper hung from every eave')"
+     }
+    },
+    {
+     "id": "rose",
+     "name": "Lilmoth and the Murkmire Coast",
+     "places": 3,
+     "style": {
+      "id": "culture.rose",
+      "builds": "Lilmoth, a stilt town over the drowned Imperial quarter, and the delta's farms, rice estates, ferries and villages.",
+      "materials": "Wood and reed weave; the drowned quarter's Imperial stone below.",
+      "form": "Stilt-and-platform houses that climb above the water, with sunken Imperial villas beneath.",
+      "reference": "The Murkmire settlements of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "tropical-lands-assets"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/lilmoth.md:43 ('wooden stilts, platforms sometimes extending high into the air'); story/lore/lilmoth.md:131"
+     }
+    },
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 2,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    },
+    {
+     "id": "umber",
+     "name": "Soulrest and the Topal Coast",
+     "places": 2,
+     "style": {
+      "id": "culture.umber",
+      "builds": "Soulrest, the half-empty old capital, and logging camps, quarries and boatmen's villages along Cape Percar.",
+      "materials": "Imperial stone in the city; timber in the camps and villages.",
+      "form": "An Imperial government quarter of stone, with stilt villages and timber camps along the coast.",
+      "reference": null,
+      "kits": [
+       "skyrim",
+       "strotis-stilt-house"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:140 (culture record: 'its Imperial government quarter is half empty'); newworld/sources/research/regions/southwest.json:142 (Cape Percar look: 'grey-stone Imperial ruins and stilt villages on the coast')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "abandoned-village",
+     "label": "Abandoned stilt village",
+     "count": 6
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 6
+    },
+    {
+     "id": "lilmothiit-ruin",
+     "label": "Lilmothiit ruin",
+     "count": 3
+    },
+    {
+     "id": "ferry",
+     "label": "Ferry",
+     "count": 2
+    },
+    {
+     "id": "town",
+     "label": "Town",
+     "count": 2
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    },
+    {
+     "id": "prison",
+     "label": "Prison",
+     "count": 1
+    },
+    {
+     "id": "farm",
+     "label": "Farm",
+     "count": 1
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 1
+    },
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 1
+    }
+   ],
+   "places": 24,
+   "kits_held": [
+    "king-of-the-murkmire",
+    "northwatch-coast",
+    "nyhus",
+    "skyrim",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "ultherus-swamp",
+   "name": "Ultherus Swamp",
+   "kind": "land",
+   "style": {
+    "id": "region.ultherus-swamp",
+    "builds": "Stilt towns and hamlets.",
+    "materials": "Timber, reed, metal chimes.",
+    "form": "Stilt towns on rings of dry ground, hung with metal chimes.",
+    "reference": null,
+    "kits": [
+     "strotis-stilt-house"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/heartland.json:851 (look)"
+   },
+   "summary": "Stilt towns on rings of dry ground, hung with metal chimes. Stilt towns and hamlets. Built of timber, reed, metal chimes.",
+   "cultures": [
+    {
+     "id": "oxblood",
+     "name": "The Chime-Keepers (Kothringi-named towns)",
+     "places": 2,
+     "style": {
+      "id": "culture.oxblood",
+      "builds": "The orderly old Kothringi towns of the interior, Korydon, Toklea, Tydeos and the rest.",
+      "materials": "Stone footings, timber, tin and copper chimes, metal-woven rope.",
+      "form": "Stilt houses on stone footings, every eave hung with chimes, round quays for shallow sail-and-paddle boats.",
+      "reference": null,
+      "kits": [
+       "strotis-stilt-house",
+       "king-of-the-murkmire"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:68 (culture record: 'stone footings under stilt houses, chimes of tin and copper hung from every eave')"
+     }
+    },
+    {
+     "id": "forest-green",
+     "name": "The Root-Folk of Helstrom",
+     "places": 1,
+     "style": {
+      "id": "culture.forest-green",
+      "builds": "Hunting, sap-gathering and egg-tending stations, and Helstrom, a city among the roots.",
+      "materials": "Timber, reed, mud and living root; nothing new in stone.",
+      "form": "Stilt houses and mud-and-reed huts set among the great roots, joined by walks over water.",
+      "reference": "The Murkmire villages of the Elder Scrolls Online.",
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove",
+       "tropical-lands-assets"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:12 (culture record: 'build nothing new in stone, live on stilts and in mud-and-reed huts among the roots'); story/lore/topics/material-culture.md:26"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "town",
+     "label": "Town",
+     "count": 1
+    },
+    {
+     "id": "hamlet",
+     "label": "Hamlet",
+     "count": 1
+    },
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 1
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 1
+    }
+   ],
+   "places": 4,
+   "kits_held": [
+    "king-of-the-murkmire",
+    "mud-mother-grove",
+    "strotis-stilt-house",
+    "tropical-lands-assets"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "valley-of-storms",
+   "name": "Valley of Storms",
+   "kind": "land",
+   "style": {
+    "id": "region.valley-of-storms",
+    "builds": "Stormhold, stone-footed farmsteads, forts and outposts.",
+    "materials": "Stone, mud; stone causeways.",
+    "form": "Stone-footed farmsteads on mounds linked by stone causeways, grey Imperial forts by the river.",
+    "reference": null,
+    "kits": [
+     "dunmer-settlements-solstheim",
+     "mud-mother-grove",
+     "skyrim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/northwest.json:147 (look)"
+   },
+   "summary": "Stone-footed farmsteads on mounds linked by stone causeways, grey Imperial forts by the river. Stormhold, stone-footed farmsteads, forts and outposts. Built of stone, mud; stone causeways.",
+   "cultures": [
+    {
+     "id": "stone-grey",
+     "name": "The Shadowfen Border (Stormhold)",
+     "places": 6,
+     "style": {
+      "id": "culture.stone-grey",
+      "builds": "Stormhold, and smallholdings, farmsteads and hamlets on raised ground.",
+      "materials": "Dunmer stone, mud and wattle, and flagged stone causeways.",
+      "form": "Ornate Dunmer stone beside Argonian mud huts, farmsteads on raised stone linked by causeways.",
+      "reference": "Dunmer towns of Morrowind.",
+      "kits": [
+       "dunmer-settlements-solstheim",
+       "project-aho",
+       "morrowind-hlaalu-architecture",
+       "mud-mother-grove"
+      ],
+      "grounding": "LORE",
+      "source": "story/lore/stormhold.md:40 ('a mix of Dunmer ornate stone and Argonian mud huts'); story/lore/topics/material-culture.md:18"
+     }
+    },
+    {
+     "id": "jade",
+     "name": "The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel)",
+     "places": 3,
+     "style": {
+      "id": "culture.jade",
+      "builds": "Jal-Veesa, a market town by a Hist pool, and reed-cutters' outposts with fish weirs.",
+      "materials": "Reed, sedge, timber and mud.",
+      "form": "Reed-thatched stilt huts and boat landings beside weirs and sedge beds.",
+      "reference": null,
+      "kits": [
+       "king-of-the-murkmire",
+       "strotis-stilt-house",
+       "mud-mother-grove"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:36 (culture record: 'a market of reed boats, mats and dried fish beside a Hist pool'); newworld/sources/research/regions/northwest.json:419 (Barsaebica look: 'stilt huts and weirs')"
+     }
+    },
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 1,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "outpost",
+     "label": "Outpost",
+     "count": 4
+    },
+    {
+     "id": "village",
+     "label": "Village",
+     "count": 2
+    },
+    {
+     "id": "farm",
+     "label": "Farm",
+     "count": 1
+    },
+    {
+     "id": "fort",
+     "label": "Fort",
+     "count": 1
+    },
+    {
+     "id": "imperial-ruin",
+     "label": "Imperial ruin",
+     "count": 1
+    },
+    {
+     "id": "town",
+     "label": "Town",
+     "count": 1
+    },
+    {
+     "id": "mine",
+     "label": "Mine",
+     "count": 1
+    },
+    {
+     "id": "ayleid-ruin",
+     "label": "Barsaebic Ayleid ruin",
+     "count": 1
+    },
+    {
+     "id": "landmark",
+     "label": "Landmark",
+     "count": 1
+    },
+    {
+     "id": "city",
+     "label": "City",
+     "count": 1
+    },
+    {
+     "id": "tribal-camp",
+     "label": "Tribal camp",
+     "count": 1
+    }
+   ],
+   "places": 15,
+   "kits_held": [
+    "ayleid-ruins-building-kit",
+    "cc-ayleid-resources",
+    "dunmer-settlements-solstheim",
+    "king-of-the-murkmire",
+    "morrowind-hlaalu-architecture",
+    "mud-mother-grove",
+    "nyhus",
+    "project-aho",
+    "skyrim",
+    "strotis-stilt-house"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "benthic-yobesh",
+   "name": "Benthic Yobesh",
+   "kind": "sea",
+   "style": {
+    "id": "region.benthic-yobesh",
+    "builds": "Drowned spires and wrecks on the sea floor, and one station.",
+    "materials": "Old stone under silt, coral and kelp; Xanmeer relics.",
+    "form": "Stone spires standing from the sea floor beside a black trench.",
+    "reference": null,
+    "kits": [
+     "sirenroot",
+     "underwater-skyrim-rivers-and-lakes"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/southeast.json:677 (look); newworld/story/data/db/region_material.jsonl (xanmeer-relic local)"
+   },
+   "summary": "Stone spires standing from the sea floor beside a black trench. Drowned spires and wrecks on the sea floor, and one station. Built of old stone under silt, coral and kelp; Xanmeer relics.",
+   "cultures": [
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 1,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "sunken-ruin",
+     "label": "Sunken ruin",
+     "count": 7
+    },
+    {
+     "id": "station",
+     "label": "Station",
+     "count": 1
+    },
+    {
+     "id": "landmark",
+     "label": "Landmark",
+     "count": 1
+    },
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 1
+    }
+   ],
+   "places": 10,
+   "kits_held": [
+    "northwatch-coast",
+    "nyhus",
+    "sirenroot",
+    "skyrim",
+    "underwater-skyrim-rivers-and-lakes"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "padomaic-ocean",
+   "name": "Padomaic Ocean",
+   "kind": "sea",
+   "style": {
+    "id": "region.padomaic-ocean",
+    "builds": "Nothing standing: wrecks on the shelf.",
+    "materials": "Ship's timber.",
+    "form": "Drowned timbers rising from the shelf.",
+    "reference": null,
+    "kits": [
+     "skyrim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/eastcoast.json:319 (look: 'drowned timbers rising from the shelf')"
+   },
+   "summary": "Drowned timbers rising from the shelf. Nothing standing: wrecks on the shelf. Built of ship's timber.",
+   "cultures": [],
+   "place_kinds": [
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 2
+    }
+   ],
+   "places": 2,
+   "kits_held": [
+    "northwatch-coast",
+    "skyrim"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "sea-of-mists",
+   "name": "Sea of Mists",
+   "kind": "sea",
+   "style": {
+    "id": "region.sea-of-mists",
+    "builds": "A lighthouse and a wreck.",
+    "materials": "Stone for the lighthouse.",
+    "form": "A stone lighthouse on a low islet in the mist.",
+    "reference": null,
+    "kits": [
+     "skyrim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/southwest.json:607 (look)"
+   },
+   "summary": "A stone lighthouse on a low islet in the mist. A lighthouse and a wreck. Built of stone for the lighthouse.",
+   "cultures": [
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 1,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "lighthouse",
+     "label": "Lighthouse",
+     "count": 1
+    },
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 1
+    }
+   ],
+   "places": 2,
+   "kits_held": [
+    "northwatch-coast",
+    "nyhus",
+    "skyrim"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  },
+  {
+   "id": "topal-bay",
+   "name": "Topal Bay",
+   "kind": "sea",
+   "style": {
+    "id": "region.topal-bay",
+    "builds": "A sea fort and a wreck.",
+    "materials": "Stone.",
+    "form": "A stone fort on the mangrove coast.",
+    "reference": null,
+    "kits": [
+     "skyrim"
+    ],
+    "grounding": "EXTRAPOLATED",
+    "source": "newworld/sources/research/regions/west.json:681 (look)"
+   },
+   "summary": "A stone fort on the mangrove coast. A sea fort and a wreck. Built of stone.",
+   "cultures": [
+    {
+     "id": "crimson-red",
+     "name": "The Warden Marches",
+     "places": 1,
+     "style": {
+      "id": "culture.crimson-red",
+      "builds": "Forts, keeps, walled posts and toll stations; at Thorn, a town of field-owners' houses round the fort.",
+      "materials": "Grey dressed stone, lime mortar, slate and timber roofs.",
+      "form": "Square stone forts with towers and curtain walls on the only dry ground, the Imperial pattern kept by Argonian garrisons.",
+      "reference": "The Imperial forts of Cyrodiil's border and Skyrim's own Imperial forts.",
+      "kits": [
+       "skyrim",
+       "nyhus"
+      ],
+      "grounding": "EXTRAPOLATED",
+      "source": "newworld/sources/research/cultures.json:4 (culture record: 'the stone forts, keeps and posts that the Empire built')"
+     }
+    }
+   ],
+   "place_kinds": [
+    {
+     "id": "fort",
+     "label": "Fort",
+     "count": 1
+    },
+    {
+     "id": "shipwreck",
+     "label": "Shipwreck",
+     "count": 1
+    }
+   ],
+   "places": 2,
+   "kits_held": [
+    "northwatch-coast",
+    "nyhus",
+    "skyrim"
+   ],
+   "pictures": false,
+   "concept_art": false,
+   "kit_trials": false
+  }
+ ]
+}

@@ -1399,6 +1399,29 @@ CREATE TABLE "region_culture" (
   PRIMARY KEY ("region_id", "culture_id")
 );
 
+-- How a people, a region, a kind of ruin or one place builds: what they build, of what, in what form, the held mods
+-- whose pieces carry it, and its grounding (decision 0032). One row keys exactly one of culture, region, place kind or
+-- place. A place's style is read, first to last, from its own row, its kind's (ruins, wrecks, caves: built by people
+-- long gone), its culture's, then its region's (tools/newworld/stylesdb.py resolve). Source:
+-- newworld/sources/styles/building_styles.jsonl.
+CREATE TABLE "building_style" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "culture_id" TEXT UNIQUE REFERENCES "culture"("id"),
+  "region_id" TEXT UNIQUE REFERENCES "region"("id"),
+  "place_kind_id" TEXT UNIQUE REFERENCES "place_kind"("id"),
+  "place_id" TEXT UNIQUE REFERENCES "place"("id"),
+  "builds" TEXT NOT NULL,                -- the kinds of building
+  "materials" TEXT NOT NULL,
+  "form" TEXT NOT NULL,                  -- stilts, mud huts, terraced stone, rafts...
+  "reference" TEXT,                      -- a real-world or game reference, where the lore or the owner gives one
+  "kits" TEXT,                           -- held mods whose pieces carry it (mods/dependencies.json ids, 'skyrim' the
+                                         -- base game), space-separated; null: none held yet
+  "grounding" TEXT NOT NULL CHECK ("grounding" IN ('LORE', 'OWNER', 'EXTRAPOLATED')),
+  "source" TEXT NOT NULL,                -- the lore file and line, the owner's words, or what the extrapolation rests on
+  CHECK ((("culture_id" IS NOT NULL) + ("region_id" IS NOT NULL) + ("place_kind_id" IS NOT NULL)
+          + ("place_id" IS NOT NULL)) = 1)
+);
+
 -- A material's standing in a region: local (made or found there), traded (carried in), scarce, or absent (never held
 -- there without a stock row's exception).
 CREATE TABLE "region_material" (

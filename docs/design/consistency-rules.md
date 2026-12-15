@@ -123,6 +123,16 @@ same commit as the grep that brings every live file to the new name.
 | the story explorer is behind its sources | `story_explorer.json` against its sources | C (freshness) |
 | the story digest is behind its sources | `story/design/world` against a fresh generation | C (freshness) |
 
+## styles: how a place builds
+
+Not a rule of `consistency.py`: the home is the `building_style` table (source
+`newworld/sources/styles/building_styles.jsonl`), and a place's style is derived, never stored on the place. A place
+takes its own row (only where a ruling or its record says so), else its kind's (ruins, wrecks, caves), its
+culture's, else its region's. `python3 -m tools.newworld.stylesdb check` (and `tools/tests/test_newworld_styles.py`)
+fails when a culture or region has no row, a place resolves to none, or a row names a mod we do not hold. A record's
+look prose (region_note look, culture about) that contradicts its style is worked with the ladder in
+[consistency](consistency.md): the cheaper prose gives way.
+
 ## Names in prose
 
 Quest records and line pages name places and people by plain name in their prose (about 3,200 mentions of 141 place

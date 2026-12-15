@@ -664,5 +664,6 @@
 {"item": "ask:i128-14:landed", "state": "done", "evidence": "0a81a69c2: ArgoniaLocalMap: no quest marker on the local map with quest markers off", "at": "2026-12-15T13:04:56Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "50f8bb51d: admission: a job that fits starts whatever waits ahead; never-measured kinds start on their family's typical peak and gr", "at": "2026-12-15T13:08:15Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "be41ebb55: admission: a kind starts charged the median of its last three runs and the margin, never one outlier (#128 item 57)", "at": "2026-12-15T13:34:56Z"}
+{"item": "ask:building-styles-by-region", "state": "start", "by": "styles-128", "evidence": "styles-128", "at": "2026-12-15T13:49:17Z", "lane": "worktree-agent-ab279e4ddd24bef66"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "efb0fc593: admission: a passed head that fits once the running jobs end goes next", "at": "2026-12-15T13:50:51Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "2799a6a5a: admission: a daemon head never drains the machine; a small job always passes a draining head", "at": "2026-12-15T14:02:13Z"}

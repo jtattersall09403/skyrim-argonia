@@ -10,7 +10,9 @@ from the first hour of a piece of work, never as a clean-up at the end.
 
 A fact is stored once, and everything else refers to it by id or is derived from it: a quest names a place, a room
 or a person by id; a place's population is the count of its people; whether it stands on water is read from the
-ground; who lives in a place by race is its record's `demographics`, and a person's race is their row in the
+ground; how a place builds is its building style, read from its culture, its kind or its region and never stored
+on the place (`python -m tools.places style <place>`; a place's own row only where a ruling or its record says so);
+who lives in a place by race is its record's `demographics`, and a person's race is their row in the
 place's people source, which the place's people as cast agree with (the draft check;
 [92-demographics](../../story/design/world/92-demographics.md)). When you find the same fact stored twice, the fix is to stop storing one of them, not to keep the two in
 step. What cannot be reduced this way is prose and the built place itself: for those, the ladder below.
