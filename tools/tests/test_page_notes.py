@@ -66,10 +66,14 @@ def test_kit_trials_builder_puts_owner_refs_first(tmp_path, monkeypatch):
          "kit_trials": True, "cultures": [{"id": "sky-blue", "name": "The Stone-Sleepers", "places": 3, "style": {
              "form": "Mesoamerican stone.", "grounding": "OWNER", "source": 'owner, chat: "Mayan/Aztec style" (x)'}}]},
         {"id": "murkwood", "name": "Murkwood", "style": sty, "places": 0, "cultures": [{"id": "a", "name": "Same",
-                                                                                         "style": sty}]}]}
+                                                                                         "style": sty}],
+         "own_places": [{"id": "thorn", "name": "Thorn", "kind": "City", "style": {
+             "form": "Ayleid stone under Dunmer and Imperial rebuilding.", "grounding": "LORE"}}]}]}
     out = kt.build(live, tmp_path / "out2", regs)
     assert out.index('id="regions"') < out.index('id="ref-owner"') and out.count('class="rg"') == 2
     assert 'data-pn-card="region/murkwood"' in out and "No pictures, concept art or kits for this region yet" in out
     assert 'href="#kit-pieces"' in out and "Pictures and kit trials so far: Arnesian Jungle." in out
     assert "The owner\'s own words: \u201cMayan/Aztec style\u201d" in out and "Our reading" in out
+    assert 'data-pn-card="place/thorn"' in out and "Places that build their own way" in out
+    assert "Ayleid stone under Dunmer" in out and out.count('class="rg-o"') == 1
     assert out.count('class="rg-c"') == 1  # a people's style only where it differs from the region's

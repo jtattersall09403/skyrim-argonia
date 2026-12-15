@@ -130,6 +130,9 @@ def _regions(data: dict | None, first_gallery: str) -> tuple[str, str]:
             if cs and cs.get("form") != st.get("form"):
                 own.append(f'<div class="rg-c"><b>{H.escape(c["name"])}</b> ({c.get("places", 0)} places): {_style(cs)}'
                            f' <i>{_grounding(cs)}</i></div>')
+        places = [f'<div class="rg-o" data-pn-card="place/{H.escape(o["id"])}" data-pn-label="Place: '
+                  f'{H.escape(o["name"])}"><b>{H.escape(o["name"])}</b> ({H.escape(o.get("kind") or "place")}): '
+                  f'{_style(o["style"])} <i>{_grounding(o["style"])}</i></div>' for o in r.get("own_places") or []]
         has = r.get("pictures") or r.get("concept_art") or r.get("kit_trials")
         if has:
             tag = '<span class="rg-has">pictures and kit trials below</span>'
@@ -143,6 +146,7 @@ def _regions(data: dict | None, first_gallery: str) -> tuple[str, str]:
             f'<summary><b>{name}</b> {tag}<span class="rg-p">{peoples or "no settled people"}</span></summary>'
             f'<div class="rg-s">{_style(st)} <i>{_grounding(st)}</i></div>'
             + (f'<div class="rg-k">Peoples who build their own way here:</div>{"".join(own)}' if own else "")
+            + (f'<div class="rg-k">Places that build their own way:</div>{"".join(places)}' if places else "")
             + f'<div class="rg-k">Places: {r.get("places", 0)} ({kinds or "none"})</div>'
             f'<div class="rg-k">Building sets we hold for it: {kits or "none"}</div>{more}</details>')
     named = [H.escape(r["name"]) for r in regs if r.get("pictures") or r.get("concept_art") or r.get("kit_trials")]
@@ -156,6 +160,7 @@ def _regions(data: dict | None, first_gallery: str) -> tuple[str, str]:
 REGION_CSS = (".rgs{display:grid;gap:6px}.rg{border:1px solid #8884;border-radius:6px;padding:6px 10px}"
               ".rg summary{cursor:pointer;padding-right:96px}.rg summary b{color:var(--tx)}.rg-p{display:block;font-size:12px;opacity:.8}"
               ".rg-has{font-size:12px;color:#5fae6b;margin-left:6px}.rg-none{font-size:12px;opacity:.6;margin-left:6px}"
+              ".rg-o{font-size:13px;margin:4px 0 4px 12px;padding:44px 8px 4px 8px;border-left:2px solid #8886}"
               ".rg-s{margin:6px 0}.rg-k,.rg-l{font-size:13px;margin:3px 0}.rg-c{font-size:13px;margin:3px 0 3px 12px}")
 
 

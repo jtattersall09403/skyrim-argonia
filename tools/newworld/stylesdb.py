@@ -230,6 +230,9 @@ def page_data(w=None) -> dict:
             "place_kinds": [{"id": k, "label": kinds.get(k, k), "count": n}
                             for k, n in Counter(p["place_kind_id"] for p in here).most_common()],
             "places": len(here),
+            "own_places": [{"id": p["id"], "name": p["name"], "kind": kinds.get(p["place_kind_id"], p["place_kind_id"]),
+                            "style": style(idx[("place_id", p["id"])])}
+                           for p in sorted(here, key=lambda p: p["name"]) if ("place_id", p["id"]) in idx],
             "kits_held": kits,
             "pictures": False, "concept_art": False, "kit_trials": g["id"] == "arnesian-jungle",
         })
