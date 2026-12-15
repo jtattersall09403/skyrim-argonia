@@ -21,8 +21,20 @@ def is_verb(m) -> bool:
 HEAVY_VERBS = ("draft", "rulings", "rest")
 
 
+VENV = Path.home() / ".argonia/venv"
+
+
+def venv_to_run(prefix: str = sys.prefix, venv: Path = VENV) -> Path | None:
+    """The project's venv python when this run is outside it, else None. The place verbs need its packages (scipy for
+    `draft bare`, aiohttp for the look studio); a system python3 failed them deep inside a stage (2026-12-15)."""
+    py = venv / "bin/python"
+    if py.is_file() and Path(prefix).resolve() != venv.resolve():
+        return py
+    return None
+
+
 def main(argv: list[str]) -> int:
-    verbs = sorted(m.name.replace("_", "-") for m in pkgutil.iter_modules(pkg.__path__)
+    verbs =sorted(m.name.replace("_", "-") for m in pkgutil.iter_modules(pkg.__path__)
                    if not m.name.startswith("_") and is_verb(m))
     if not argv or argv[0] in ("-h", "--help"):
         print("usage: python -m tools.places <verb> [args]\nverbs: " + " ".join(verbs))
@@ -58,4 +70,7 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if (py := venv_to_run()) is not None:
+        import os
+        os.execv(str(py), [str(py), "-m", "tools.places", *sys.argv[1:]])
     sys.exit(main(sys.argv[1:]))

@@ -30,9 +30,12 @@ settled for #118 items 28, 29 (2026-12-04).
   after it lands confirm Stock001-006 named (esp_full.py in the report's scratch).
 - Checks: helstrom and outpost-m6 24/24 green on this change; karsh check5 running (draft check ok for the lane,
   15 faults already red on main: longhouse shelf 097E3E moved (22,9,0) and its 15 things left where it was).
-- Next: land; then the shelf's 15 things moved with it; then 25 hand work (16 rock piles, 15 shrubs at 3-10 m, 10 at
-  10-20 m; spots in ~/.argonia/scratch/karsh-naal-128/spots.json; rates docs/design/ground-128.md); then the bare
-  paint by the ground lane's new bare.py once the lead sends the command.
+- Landed f719a9925 (31 cured, 30 stocked). Successor pass (2026-12-15 pm):
+  - 25 bare: done 7f488f9ee (`draft bare` then `--only` the 46 mud_track rows: 42 twins, 4 let go; 6 added).
+  - Tool fix: `python3 -m tools.places` re-execs in ~/.argonia/venv (system python3 lacked scipy, aiohttp).
+  - Next: longhouse table 097E3E (an Argonian table swapped for the Orcish long table, moved 22,9,0): its 15
+    things (check5 log) moved with it, judged by eye on the smaller top; 25 hand work (16 rock piles, 15 shrubs at
+    3-10 m, 10 at 10-20 m; spots ~/.argonia/state/karsh-naal-128-spots.json); 30 after the barge name cure lands.
 ## In-game list (next lay)
 - All five attack on sight (hostile camp, no law): Jeeta-Sakka by day 9-21, Mazh-Teel by night 20-9, guard-1 at the
   fire, Hesseth and Vuxalt from the longhouse; stand at the fire's edge and count five fighting.
