@@ -195,6 +195,10 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 - A change to `tools/ArgoniaPlugin/shutdown.json` or `plugin/Argonia` is judged only on an `Argonia.esp` built from it:
   `bash tools/ArgoniaPlugin/plugin.sh seed` in your tree before `check_my_quests.sh`; the quest checks otherwise read
   the ready game files' older `Argonia.esp`, and its quests show as not held off.
+- A hand edit of a plugin's YAML header (`plugin/<plugin>/RecordData.yaml`: author, description, masters) is written
+  as Spriggit writes it, plain unless the value needs quotes, and round-tripped before it lands:
+  `bash tools/ArgoniaPlugin/plugin.sh build` (Argonia) or `plugin.sh markers --check` (the map markers);
+  run `pytest tools/tests/test_plugin_yaml_headers.py` too, which fails a needless quote.
 - A change to a scene's lines (`newworld/story/scenes/<place>.yaml`): `python3 -m tools.questform.scenes check <place>`
   fails a scene whose lines have not passed the listener test as they stand; the test is dialogue-write's section 6
   (`scenes listen <place> <id>`, a reader with no brief, then `--pass`).

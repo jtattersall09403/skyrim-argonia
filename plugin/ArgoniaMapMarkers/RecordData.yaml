@@ -4,7 +4,7 @@ SpriggitSource:
 ModKey: ArgoniaMapMarkers.esp
 GameRelease: SkyrimSE
 ModHeader:
-  Author: 'The Elder Scrolls Argonia'
+  Author: The Elder Scrolls Argonia
   Description: The world map's markers ArgoniaNewWorld.esm lacks (tools/ArgoniaPlugin/NewWorldMarkers.cs); world file sha256 8028bf294b118a6bf10ce201c08b3517de7ccd8f21ce0b5d493ac5685e617f8e
   MasterReferences:
   - Master: ArgoniaNewWorld.esm

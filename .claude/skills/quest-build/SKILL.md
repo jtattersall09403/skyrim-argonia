@@ -40,7 +40,10 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 `tooling/job_guard.sh run seed -- bash tools/ArgoniaPlugin/plugin.sh seed`, then `tooling/job_guard.sh wait seed`.
 The seed compiles every record that fits, builds every form into `plugin/Argonia` (Spriggit YAML, our source), and
-makes every person of our places killable. The proving ground's stations are not in it: they
+makes every person of our places killable. `plugin/Argonia` and every other `plugin/<plugin>/` folder change only
+through the seed or the builder that writes them; a header field changed by hand (`RecordData.yaml`: the author, the
+description) is written as Spriggit writes it, plain unless the value needs quotes, and the plugin is built
+(`plugin.sh build`, or `plugin.sh markers --check` for the map markers) before it lands. The proving ground's stations are not in it: they
 are seeded alone into `ArgoniaProvingGround.esp` by `plugin.sh pg-test` and deployed only for a walk
 ([block-test](../../../docs/design/block-test.md)). The seed runs `python3 -m tools.questform proven` on every form:
 a shape no walk has proven is reported, never refused.
