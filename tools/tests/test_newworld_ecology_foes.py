@@ -52,3 +52,63 @@ def test_placer_lets_an_encounter_stand_in_held_ground_at_d1():
     assert P.clear_faults(o, {(0, 0)}, {(0, 0)}, {(0, 0): [(10.0, 0.0)]}) == []
     o2 = dict(o, id="0,0/crocodile/0")
     assert P.clear_faults(o2, {(0, 0)}, set(), {}) != []
+
+
+# --- the looks of the hostile people groups (looks.py, foes.look_faults) -------------------------------------------
+
+def test_look_faults_name_the_unaggressive_look_and_the_test_actor(monkeypatch):
+    monkeypatch.setattr(F, "ai_of", lambda rec: (0, None) if "Calm" in rec else (2, None))
+    bind = {"npc_groups": {"r|raiders": {"records": ["S:EncBandit1", "S:CalmBandit"], "looks": ["S:EncBandit1", "S:CalmBandit"]},
+                           "r|pirates": {"records": ["S:WarehouseNPCWebActorSit"], "looks": ["S:WarehouseNPCWebActorSit"]},
+                           "r|ok": {"records": ["S:EncBandit2"], "looks": ["S:EncBandit2"]}}}
+    got = F.look_faults(bind)
+    assert len(got) == 2
+    assert "r|raiders" in got[0] and "S:CalmBandit" in got[0] and "aggression 0" in got[0]
+    assert "r|pirates" in got[1] and "test actor" in got[1]
+    acts = {"S:CalmBandit~low0@D2": {"name": "S:CalmBandit~low0@D2", "src": "S:CalmBandit", "kind": "npc:x", "hostile": True},
+            "S:EncBandit1~low0@D2": {"name": "S:EncBandit1~low0@D2", "src": "S:EncBandit1", "kind": "npc:x", "hostile": True}}
+    assert any("placed hostile person S:CalmBandit~low0@D2" in x for x in F.look_faults({"npc_groups": {}}, acts))
+
+
+def test_relook_redraws_only_the_failing_people(monkeypatch):
+    import json
+    from tools.newworld.ecology import looks as L
+    monkeypatch.setattr(L, "bad", lambda rec: "Unaggressive" if "Calm" in rec else None)
+    monkeypatch.setattr(L.foes, "_by_edid", lambda plugins: {})
+    row = lambda actor, kind="npc:redguard": json.dumps({"actor": actor, "kind": kind, "hostile": True, "region": "r", "id": actor, "cell": [0, 0]})
+    shards = {"cy+000.jsonl": [row("S:CalmBandit~low0@D2"), row("S:EncBandit1~low0@D2"), row("S:Wolf@D2", "wolf")]}
+    acts = {"S:CalmBandit~low0@D2": {"name": "S:CalmBandit~low0@D2", "src": "S:CalmBandit", "level": 10, "band": "D2", "size": "npc"},
+            "S:EncBandit1~low0@D2": {"name": "S:EncBandit1~low0@D2", "src": "S:EncBandit1", "level": 10, "band": "D2", "size": "npc"}}
+    bind = {"npc_groups": {"r|g": {"race": "redguard", "looks": ["S:EncBandit1", "S:EncBandit2"], "records": []}}}
+    n = L.relook(shards, acts, bind, lambda a: a.rsplit("@", 1)[0].split("~")[0], lambda name, band: "x", log=lambda *_: None)
+    assert n == 1
+    a = json.loads(shards["cy+000.jsonl"][0])["actor"]
+    assert a.split("~")[0] in ("S:EncBandit1", "S:EncBandit2") and a.endswith("~low0@D2") and a in acts
+    assert json.loads(shards["cy+000.jsonl"][1])["actor"] == "S:EncBandit1~low0@D2"
+    assert json.loads(shards["cy+000.jsonl"][2])["actor"] == "S:Wolf@D2"
+
+
+def test_repair_replaces_a_failing_look_in_place(monkeypatch):
+    from tools.newworld.ecology import looks as L
+    monkeypatch.setattr(L, "bad", lambda rec: "x" if "Calm" in rec else None)
+    monkeypatch.setattr(L, "_level", lambda rec: 7)
+    monkeypatch.setitem(L.FALLBACK, "Calm", ["S:Tribal1"])
+    bind = {"npc_groups": {"r|g": {"records": ["S:Calm1", "S:Ok"], "looks": ["S:Calm1", "S:Ok"], "levels": [1, 2],
+                                   "look_voices": {"S:Calm1": "V", "S:Ok": "W"}}}}
+    assert L.repair(bind, [], {}, {}) == [("r|g", "S:Calm1", "S:Tribal1")]
+    g = bind["npc_groups"]["r|g"]
+    assert g["looks"] == g["records"] == ["S:Tribal1", "S:Ok"] and g["levels"] == [7, 2] and "S:Calm1" not in g["look_voices"]
+
+
+def test_committed_hostile_groups_hold_only_looks_that_attack():
+    """bindings.json as committed: no group's look is Unaggressive in its winning record or a test actor of Skyrim's
+    (the game's plugins read; skipped where they are not held)."""
+    import json
+
+    import pytest
+    try:
+        from tools.newworld.ecology.census import plugin_path
+        plugin_path("Update.esm")
+    except (FileNotFoundError, OSError):
+        pytest.skip("the game's plugins are not held here")
+    assert F.look_faults(json.loads((P.SRC / "bindings.json").read_text())) == []

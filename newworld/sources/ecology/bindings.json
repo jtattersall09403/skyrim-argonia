@@ -1127,7 +1127,7 @@
     "Skyrim.esm:EncBandit05Melee1HRedguardF",
     "Skyrim.esm:EncBandit06MissileRedguardM",
     "Skyrim.esm:EncBandit04MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
+    "Skyrim.esm:EncBandit04MagicBretonF",
     "Skyrim.esm:EncBandit01MissileWoodElfM",
     "Skyrim.esm:EncBandit06MissileWoodElfM",
     "Skyrim.esm:EncBandit01MissileWoodElfF",
@@ -1144,7 +1144,7 @@
     19,
     25,
     14,
-    1,
+    14,
     1,
     25,
     1,
@@ -1159,7 +1159,7 @@
     "Skyrim.esm:EncBandit05Melee1HRedguardF",
     "Skyrim.esm:EncBandit06MissileRedguardM",
     "Skyrim.esm:EncBandit04MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
+    "Skyrim.esm:EncBandit04MagicBretonF",
     "Skyrim.esm:EncBandit01MissileWoodElfM",
     "Skyrim.esm:EncBandit06MissileWoodElfM",
     "Skyrim.esm:EncBandit01MissileWoodElfF",
@@ -1174,12 +1174,12 @@
     "Skyrim.esm:EncBandit05Melee1HRedguardF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit06MissileRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit04MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
     "Skyrim.esm:EncBandit01MissileWoodElfM": "MaleBandit",
     "Skyrim.esm:EncBandit06MissileWoodElfM": "MaleBandit",
     "Skyrim.esm:EncBandit01MissileWoodElfF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit05MagicArgonianM": "MaleArgonian",
-    "Skyrim.esm:EncBandit06MagicArgonianM": "MaleArgonian"
+    "Skyrim.esm:EncBandit06MagicArgonianM": "MaleArgonian",
+    "Skyrim.esm:EncBandit04MagicBretonF": "FemaleCommoner"
    },
    "gear": {
     "low": [
@@ -1367,7 +1367,7 @@
   "cape-percar|bandits in the burned mines and quarries": {
    "records": [
     "Skyrim.esm:EncOrcHunter06M",
-    "Skyrim.esm:WE17Bandit1",
+    "Skyrim.esm:EncBandit02Boss2HOrcM",
     "Skyrim.esm:EncBandit04Boss2HOrcM",
     "Skyrim.esm:EncBandit02MissileRedguardM",
     "Skyrim.esm:EncBandit04Boss1HRedguardF",
@@ -1378,13 +1378,13 @@
     "Skyrim.esm:EncBandit06MagicDarkElfF",
     "Dragonborn.esm:DLC2EncBandit05Melee1HDarkElf03M",
     "Skyrim.esm:EncBandit03MagicBretonM",
-    "Skyrim.esm:WE17Bandit2"
+    "Skyrim.esm:EncBandit03MagicBretonF"
    ],
    "race": "orc/redguard/imperial/dunmer/breton",
    "why": "outlaw people of the lore's races: whole bandit-faction records of the held plugins, never Nord",
    "levels": [
     1,
-    1,
+    6,
     16,
     5,
     16,
@@ -1395,11 +1395,11 @@
     25,
     19,
     9,
-    1
+    9
    ],
    "looks": [
     "Skyrim.esm:EncOrcHunter06M",
-    "Skyrim.esm:WE17Bandit1",
+    "Skyrim.esm:EncBandit02Boss2HOrcM",
     "Skyrim.esm:EncBandit04Boss2HOrcM",
     "Skyrim.esm:EncBandit02MissileRedguardM",
     "Skyrim.esm:EncBandit04Boss1HRedguardF",
@@ -1410,11 +1410,10 @@
     "Skyrim.esm:EncBandit06MagicDarkElfF",
     "Dragonborn.esm:DLC2EncBandit05Melee1HDarkElf03M",
     "Skyrim.esm:EncBandit03MagicBretonM",
-    "Skyrim.esm:WE17Bandit2"
+    "Skyrim.esm:EncBandit03MagicBretonF"
    ],
    "look_voices": {
     "Skyrim.esm:EncOrcHunter06M": "MaleOrc",
-    "Skyrim.esm:WE17Bandit1": "MaleOrc",
     "Skyrim.esm:EncBandit04Boss2HOrcM": "MaleOrc",
     "Skyrim.esm:EncBandit02MissileRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit04Boss1HRedguardF": "FemaleEvenToned",
@@ -1425,7 +1424,8 @@
     "Skyrim.esm:EncBandit06MagicDarkElfF": "FemaleEvenToned",
     "Dragonborn.esm:DLC2EncBandit05Melee1HDarkElf03M": "DLC2MaleDarkElfCynical",
     "Skyrim.esm:EncBandit03MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner"
+    "Skyrim.esm:EncBandit02Boss2HOrcM": "MaleOrc",
+    "Skyrim.esm:EncBandit03MagicBretonF": "FemaleCommoner"
    },
    "gear": {
     "low": [
@@ -1624,7 +1624,7 @@
     "Skyrim.esm:EncBandit01MagicArgonianM",
     "Skyrim.esm:EncBandit04MagicArgonianM",
     "Skyrim.esm:EncBandit05MagicBretonM",
-    "Skyrim.esm:WE17Bandit2"
+    "Skyrim.esm:EncBandit03MagicBretonF"
    ],
    "race": "imperial/redguard/dunmer/argonian/breton",
    "why": "outlaw people of the lore's races: whole bandit-faction records of the held plugins, never Nord",
@@ -1641,7 +1641,7 @@
     1,
     14,
     19,
-    1
+    9
    ],
    "looks": [
     "Skyrim.esm:EncBandit02Boss2HImperialM",
@@ -1656,7 +1656,7 @@
     "Skyrim.esm:EncBandit01MagicArgonianM",
     "Skyrim.esm:EncBandit04MagicArgonianM",
     "Skyrim.esm:EncBandit05MagicBretonM",
-    "Skyrim.esm:WE17Bandit2"
+    "Skyrim.esm:EncBandit03MagicBretonF"
    ],
    "look_voices": {
     "Skyrim.esm:EncBandit02Boss2HImperialM": "MaleCommoner",
@@ -1671,7 +1671,7 @@
     "Skyrim.esm:EncBandit01MagicArgonianM": "MaleArgonian",
     "Skyrim.esm:EncBandit04MagicArgonianM": "MaleArgonian",
     "Skyrim.esm:EncBandit05MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner"
+    "Skyrim.esm:EncBandit03MagicBretonF": "FemaleCommoner"
    },
    "gear": {
     "low": [
@@ -1866,8 +1866,8 @@
     "Skyrim.esm:EncBandit02Melee1HRedguardF",
     "Skyrim.esm:EncBandit04MissileRedguardM",
     "Skyrim.esm:EncBandit03MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit01MagicBretonF",
+    "Skyrim.esm:EncBandit06MagicBretonM",
     "Skyrim.esm:EncOrcHunter06M",
     "Skyrim.esm:EncBandit04Boss2HOrcM"
    ],
@@ -1883,7 +1883,7 @@
     14,
     9,
     1,
-    1,
+    25,
     1,
     16
    ],
@@ -1896,8 +1896,8 @@
     "Skyrim.esm:EncBandit02Melee1HRedguardF",
     "Skyrim.esm:EncBandit04MissileRedguardM",
     "Skyrim.esm:EncBandit03MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit01MagicBretonF",
+    "Skyrim.esm:EncBandit06MagicBretonM",
     "Skyrim.esm:EncOrcHunter06M",
     "Skyrim.esm:EncBandit04Boss2HOrcM"
    ],
@@ -1910,10 +1910,10 @@
     "Skyrim.esm:EncBandit02Melee1HRedguardF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit04MissileRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit03MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncOrcHunter06M": "MaleOrc",
-    "Skyrim.esm:EncBandit04Boss2HOrcM": "MaleOrc"
+    "Skyrim.esm:EncBandit04Boss2HOrcM": "MaleOrc",
+    "Skyrim.esm:EncBandit01MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit06MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -2346,8 +2346,8 @@
     "Skyrim.esm:EncBandit06Boss1HRedguardF",
     "Skyrim.esm:EncBandit05Melee1HRedguardM",
     "Skyrim.esm:EncBandit05MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit04MagicBretonF",
+    "Skyrim.esm:EncBandit04MagicBretonM",
     "Skyrim.esm:EncBandit04Melee1HOrcM",
     "Skyrim.esm:EncOrcHunter03M"
    ],
@@ -2362,8 +2362,8 @@
     28,
     19,
     19,
-    1,
-    1,
+    14,
+    14,
     0,
     1
    ],
@@ -2376,8 +2376,8 @@
     "Skyrim.esm:EncBandit06Boss1HRedguardF",
     "Skyrim.esm:EncBandit05Melee1HRedguardM",
     "Skyrim.esm:EncBandit05MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit04MagicBretonF",
+    "Skyrim.esm:EncBandit04MagicBretonM",
     "Skyrim.esm:EncBandit04Melee1HOrcM",
     "Skyrim.esm:EncOrcHunter03M"
    ],
@@ -2390,10 +2390,10 @@
     "Skyrim.esm:EncBandit06Boss1HRedguardF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit05Melee1HRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit05MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit04Melee1HOrcM": "MaleOrc",
-    "Skyrim.esm:EncOrcHunter03M": "MaleOrc"
+    "Skyrim.esm:EncOrcHunter03M": "MaleOrc",
+    "Skyrim.esm:EncBandit04MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit04MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -2583,7 +2583,7 @@
     "Skyrim.esm:EncBandit03Melee1HOrcM",
     "Skyrim.esm:EncOrcHunter02M",
     "Skyrim.esm:EncBandit02Boss2HOrcM",
-    "Skyrim.esm:WE17Bandit1",
+    "Skyrim.esm:EncOrcHunter04M",
     "Skyrim.esm:EncBandit05MissileImperialM",
     "Skyrim.esm:EncBandit04Boss1HImperialF",
     "Skyrim.esm:EncBandit05Melee1HImperialM",
@@ -2591,7 +2591,7 @@
     "Skyrim.esm:EncBandit02Melee1HRedguardF",
     "Skyrim.esm:EncBandit02MissileRedguardM",
     "Skyrim.esm:EncBandit02MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
+    "Skyrim.esm:EncBandit05MagicBretonF",
     "Skyrim.esm:EncBandit06MagicArgonianM",
     "Skyrim.esm:EncBandit03MagicArgonianM"
    ],
@@ -2609,7 +2609,7 @@
     5,
     5,
     5,
-    1,
+    19,
     25,
     9
    ],
@@ -2617,7 +2617,7 @@
     "Skyrim.esm:EncBandit03Melee1HOrcM",
     "Skyrim.esm:EncOrcHunter02M",
     "Skyrim.esm:EncBandit02Boss2HOrcM",
-    "Skyrim.esm:WE17Bandit1",
+    "Skyrim.esm:EncOrcHunter04M",
     "Skyrim.esm:EncBandit05MissileImperialM",
     "Skyrim.esm:EncBandit04Boss1HImperialF",
     "Skyrim.esm:EncBandit05Melee1HImperialM",
@@ -2625,7 +2625,7 @@
     "Skyrim.esm:EncBandit02Melee1HRedguardF",
     "Skyrim.esm:EncBandit02MissileRedguardM",
     "Skyrim.esm:EncBandit02MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
+    "Skyrim.esm:EncBandit05MagicBretonF",
     "Skyrim.esm:EncBandit06MagicArgonianM",
     "Skyrim.esm:EncBandit03MagicArgonianM"
    ],
@@ -2633,7 +2633,6 @@
     "Skyrim.esm:EncBandit03Melee1HOrcM": "MaleOrc",
     "Skyrim.esm:EncOrcHunter02M": "MaleOrc",
     "Skyrim.esm:EncBandit02Boss2HOrcM": "MaleOrc",
-    "Skyrim.esm:WE17Bandit1": "MaleOrc",
     "Skyrim.esm:EncBandit05MissileImperialM": "MaleCommoner",
     "Skyrim.esm:EncBandit04Boss1HImperialF": "FemaleCommoner",
     "Skyrim.esm:EncBandit05Melee1HImperialM": "MaleCommoner",
@@ -2641,9 +2640,10 @@
     "Skyrim.esm:EncBandit02Melee1HRedguardF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit02MissileRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit02MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
     "Skyrim.esm:EncBandit06MagicArgonianM": "MaleArgonian",
-    "Skyrim.esm:EncBandit03MagicArgonianM": "MaleArgonian"
+    "Skyrim.esm:EncBandit03MagicArgonianM": "MaleArgonian",
+    "Skyrim.esm:EncOrcHunter04M": "MaleOrc",
+    "Skyrim.esm:EncBandit05MagicBretonF": "FemaleCommoner"
    },
    "gear": {
     "low": [
@@ -2791,8 +2791,8 @@
     "Skyrim.esm:EncBandit04Melee1HImperialF",
     "Skyrim.esm:EncBandit06Boss1HImperialM",
     "Skyrim.esm:EncBandit04MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit04MagicBretonF",
+    "Skyrim.esm:EncBandit02MagicBretonM",
     "Skyrim.esm:EncBandit03Melee1HRedguardM",
     "Skyrim.esm:EncBandit02Boss1HRedguardF",
     "Skyrim.esm:EncBandit01MissileRedguardM"
@@ -2807,8 +2807,8 @@
     0,
     28,
     14,
-    1,
-    1,
+    14,
+    5,
     9,
     6,
     1
@@ -2821,8 +2821,8 @@
     "Skyrim.esm:EncBandit04Melee1HImperialF",
     "Skyrim.esm:EncBandit06Boss1HImperialM",
     "Skyrim.esm:EncBandit04MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit04MagicBretonF",
+    "Skyrim.esm:EncBandit02MagicBretonM",
     "Skyrim.esm:EncBandit03Melee1HRedguardM",
     "Skyrim.esm:EncBandit02Boss1HRedguardF",
     "Skyrim.esm:EncBandit01MissileRedguardM"
@@ -2835,11 +2835,11 @@
     "Skyrim.esm:EncBandit04Melee1HImperialF": "FemaleCommoner",
     "Skyrim.esm:EncBandit06Boss1HImperialM": "MaleCommoner",
     "Skyrim.esm:EncBandit04MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit03Melee1HRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit02Boss1HRedguardF": "FemaleEvenToned",
-    "Skyrim.esm:EncBandit01MissileRedguardM": "MaleBandit"
+    "Skyrim.esm:EncBandit01MissileRedguardM": "MaleBandit",
+    "Skyrim.esm:EncBandit04MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit02MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -3187,9 +3187,9 @@
     "Skyrim.esm:EncBandit03MissileWoodElfF",
     "Skyrim.esm:EncBandit03MagicArgonianM",
     "Skyrim.esm:EncBandit01MagicArgonianM",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit02MagicBretonM",
     "Skyrim.esm:EncBandit01MagicBretonF",
-    "Skyrim.esm:WE17Bandit2",
+    "Skyrim.esm:EncBandit06MagicBretonF",
     "Skyrim.esm:EncBandit05Boss2HRedguardM",
     "Skyrim.esm:EncBandit06Melee1HRedguardF"
    ],
@@ -3204,9 +3204,9 @@
     9,
     9,
     1,
+    5,
     1,
-    1,
-    1,
+    25,
     21,
     25
    ],
@@ -3219,9 +3219,9 @@
     "Skyrim.esm:EncBandit03MissileWoodElfF",
     "Skyrim.esm:EncBandit03MagicArgonianM",
     "Skyrim.esm:EncBandit01MagicArgonianM",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit02MagicBretonM",
     "Skyrim.esm:EncBandit01MagicBretonF",
-    "Skyrim.esm:WE17Bandit2",
+    "Skyrim.esm:EncBandit06MagicBretonF",
     "Skyrim.esm:EncBandit05Boss2HRedguardM",
     "Skyrim.esm:EncBandit06Melee1HRedguardF"
    ],
@@ -3234,11 +3234,11 @@
     "Skyrim.esm:EncBandit03MissileWoodElfF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit03MagicArgonianM": "MaleArgonian",
     "Skyrim.esm:EncBandit01MagicArgonianM": "MaleArgonian",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit01MagicBretonF": "FemaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
     "Skyrim.esm:EncBandit05Boss2HRedguardM": "MaleBandit",
-    "Skyrim.esm:EncBandit06Melee1HRedguardF": "FemaleEvenToned"
+    "Skyrim.esm:EncBandit06Melee1HRedguardF": "FemaleEvenToned",
+    "Skyrim.esm:EncBandit02MagicBretonM": "MaleCommoner",
+    "Skyrim.esm:EncBandit06MagicBretonF": "FemaleCommoner"
    },
    "gear": {
     "low": [
@@ -3772,10 +3772,10 @@
     "Skyrim.esm:EncBandit05Boss2HRedguardM",
     "Skyrim.esm:EncBandit03MissileRedguardF",
     "Skyrim.esm:EncBandit01Melee1HRedguardM",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit04MissileRedguardM",
     "Skyrim.esm:EncBandit01MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit03MagicBretonF",
+    "Skyrim.esm:EncBandit06MagicBretonM",
     "Skyrim.esm:EncBandit02MissileWoodElfM",
     "Skyrim.esm:EncBandit05MissileWoodElfM",
     "Skyrim.esm:EncBandit03MissileWoodElfF",
@@ -3790,10 +3790,10 @@
     21,
     9,
     1,
+    14,
     1,
-    1,
-    1,
-    1,
+    9,
+    25,
     5,
     19,
     9,
@@ -3806,10 +3806,10 @@
     "Skyrim.esm:EncBandit05Boss2HRedguardM",
     "Skyrim.esm:EncBandit03MissileRedguardF",
     "Skyrim.esm:EncBandit01Melee1HRedguardM",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit04MissileRedguardM",
     "Skyrim.esm:EncBandit01MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit03MagicBretonF",
+    "Skyrim.esm:EncBandit06MagicBretonM",
     "Skyrim.esm:EncBandit02MissileWoodElfM",
     "Skyrim.esm:EncBandit05MissileWoodElfM",
     "Skyrim.esm:EncBandit03MissileWoodElfF",
@@ -3822,17 +3822,17 @@
     "Skyrim.esm:EncBandit05Boss2HRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit03MissileRedguardF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit01Melee1HRedguardM": "MaleBandit",
-    "Skyrim.esm:MS10Haldyn": "MaleCommoner",
     "Skyrim.esm:EncBandit01MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit02MissileWoodElfM": "MaleBandit",
     "Skyrim.esm:EncBandit05MissileWoodElfM": "MaleBandit",
     "Skyrim.esm:EncBandit03MissileWoodElfF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit06MissileKhajiitM": "MaleKhajiit",
     "Skyrim.esm:EncBandit04Melee1HKhajiitM": "MaleKhajiit",
     "Skyrim.esm:EncBandit05Boss1HImperialM": "MaleCommoner",
-    "Skyrim.esm:EncBandit05Melee1HImperialF": "FemaleCommoner"
+    "Skyrim.esm:EncBandit05Melee1HImperialF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit04MissileRedguardM": "MaleBandit",
+    "Skyrim.esm:EncBandit03MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit06MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -3975,10 +3975,10 @@
     "Skyrim.esm:EncBandit01MissileRedguardM",
     "Skyrim.esm:EncBandit05Boss1HRedguardF",
     "Skyrim.esm:EncBandit04Melee1HRedguardM",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit03Boss1HRedguardM",
     "Skyrim.esm:EncBandit01MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit06MagicBretonF",
+    "Skyrim.esm:EncBandit05MagicBretonM",
     "Skyrim.esm:EncBandit04MissileWoodElfM",
     "Skyrim.esm:EncBandit05MissileWoodElfM",
     "Skyrim.esm:EncBandit05MissileWoodElfF",
@@ -3993,10 +3993,10 @@
     1,
     21,
     0,
+    10,
     1,
-    1,
-    1,
-    1,
+    25,
+    19,
     14,
     19,
     19,
@@ -4009,10 +4009,10 @@
     "Skyrim.esm:EncBandit01MissileRedguardM",
     "Skyrim.esm:EncBandit05Boss1HRedguardF",
     "Skyrim.esm:EncBandit04Melee1HRedguardM",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit03Boss1HRedguardM",
     "Skyrim.esm:EncBandit01MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit06MagicBretonF",
+    "Skyrim.esm:EncBandit05MagicBretonM",
     "Skyrim.esm:EncBandit04MissileWoodElfM",
     "Skyrim.esm:EncBandit05MissileWoodElfM",
     "Skyrim.esm:EncBandit05MissileWoodElfF",
@@ -4025,17 +4025,17 @@
     "Skyrim.esm:EncBandit01MissileRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit05Boss1HRedguardF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit04Melee1HRedguardM": "MaleBandit",
-    "Skyrim.esm:MS10Haldyn": "MaleCommoner",
     "Skyrim.esm:EncBandit01MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit04MissileWoodElfM": "MaleBandit",
     "Skyrim.esm:EncBandit05MissileWoodElfM": "MaleBandit",
     "Skyrim.esm:EncBandit05MissileWoodElfF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit04Boss1HImperialM": "MaleCommoner",
     "Skyrim.esm:EncBandit06Melee1HImperialF": "FemaleCommoner",
     "Skyrim.esm:EncBandit01Melee1HOrcM": "MaleOrc",
-    "Skyrim.esm:EncOrcHunter01M": "MaleOrc"
+    "Skyrim.esm:EncOrcHunter01M": "MaleOrc",
+    "Skyrim.esm:EncBandit03Boss1HRedguardM": "MaleBandit",
+    "Skyrim.esm:EncBandit06MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit05MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -4178,10 +4178,10 @@
     "Skyrim.esm:EncBandit04MissileRedguardM",
     "Skyrim.esm:EncBandit03Boss1HRedguardF",
     "Skyrim.esm:EncBandit01Melee1HRedguardM",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit04Boss2HRedguardM",
     "Skyrim.esm:EncBandit06MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit02MagicBretonF",
+    "Skyrim.esm:EncBandit03MagicBretonM",
     "Skyrim.esm:EncBandit01Melee1HKhajiitM",
     "Skyrim.esm:EncBandit01MissileKhajiitM",
     "Skyrim.esm:EncBandit04Melee1HKhajiitM",
@@ -4196,10 +4196,10 @@
     14,
     10,
     1,
-    1,
+    16,
     25,
-    1,
-    1,
+    5,
+    9,
     1,
     1,
     0,
@@ -4212,10 +4212,10 @@
     "Skyrim.esm:EncBandit04MissileRedguardM",
     "Skyrim.esm:EncBandit03Boss1HRedguardF",
     "Skyrim.esm:EncBandit01Melee1HRedguardM",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit04Boss2HRedguardM",
     "Skyrim.esm:EncBandit06MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit02MagicBretonF",
+    "Skyrim.esm:EncBandit03MagicBretonM",
     "Skyrim.esm:EncBandit01Melee1HKhajiitM",
     "Skyrim.esm:EncBandit01MissileKhajiitM",
     "Skyrim.esm:EncBandit04Melee1HKhajiitM",
@@ -4228,17 +4228,17 @@
     "Skyrim.esm:EncBandit04MissileRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit03Boss1HRedguardF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit01Melee1HRedguardM": "MaleBandit",
-    "Skyrim.esm:MS10Haldyn": "MaleCommoner",
     "Skyrim.esm:EncBandit06MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit01Melee1HKhajiitM": "MaleKhajiit",
     "Skyrim.esm:EncBandit01MissileKhajiitM": "MaleKhajiit",
     "Skyrim.esm:EncBandit04Melee1HKhajiitM": "MaleKhajiit",
     "Dragonborn.esm:DLC2EncBandit02MissileDarkElf03M": "DLC2MaleDarkElfCynical",
     "Dragonborn.esm:DLC2EncBandit06MagicDarkElf03F": "DLC2FemaleDarkElfCommoner",
     "Skyrim.esm:EncBandit05Melee1HImperialM": "MaleCommoner",
-    "Skyrim.esm:EncBandit03Boss1HImperialF": "FemaleCommoner"
+    "Skyrim.esm:EncBandit03Boss1HImperialF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit04Boss2HRedguardM": "MaleBandit",
+    "Skyrim.esm:EncBandit02MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit03MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -4380,10 +4380,10 @@
    "records": [
     "Skyrim.esm:EncBandit06Boss1HRedguardM",
     "Skyrim.esm:EncBandit04MissileRedguardF",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit02Boss1HRedguardM",
     "Skyrim.esm:EncBandit02MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit05MagicBretonF",
+    "Skyrim.esm:EncBandit01MagicBretonM",
     "Skyrim.esm:EncBandit04Melee1HKhajiitM",
     "Skyrim.esm:EncBandit06MissileKhajiitM",
     "Skyrim.esm:EncBandit01Melee1HKhajiitM",
@@ -4398,9 +4398,9 @@
    "levels": [
     28,
     14,
-    1,
+    6,
     5,
-    1,
+    19,
     1,
     0,
     25,
@@ -4414,10 +4414,10 @@
    "looks": [
     "Skyrim.esm:EncBandit06Boss1HRedguardM",
     "Skyrim.esm:EncBandit04MissileRedguardF",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit02Boss1HRedguardM",
     "Skyrim.esm:EncBandit02MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit05MagicBretonF",
+    "Skyrim.esm:EncBandit01MagicBretonM",
     "Skyrim.esm:EncBandit04Melee1HKhajiitM",
     "Skyrim.esm:EncBandit06MissileKhajiitM",
     "Skyrim.esm:EncBandit01Melee1HKhajiitM",
@@ -4430,10 +4430,7 @@
    "look_voices": {
     "Skyrim.esm:EncBandit06Boss1HRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit04MissileRedguardF": "FemaleEvenToned",
-    "Skyrim.esm:MS10Haldyn": "MaleCommoner",
     "Skyrim.esm:EncBandit02MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit04Melee1HKhajiitM": "MaleKhajiit",
     "Skyrim.esm:EncBandit06MissileKhajiitM": "MaleKhajiit",
     "Skyrim.esm:EncBandit01Melee1HKhajiitM": "MaleKhajiit",
@@ -4441,7 +4438,10 @@
     "Skyrim.esm:EncBandit01MissileWoodElfM": "MaleBandit",
     "Skyrim.esm:EncBandit04MissileWoodElfF": "FemaleEvenToned",
     "Dragonborn.esm:DLC2EncBandit05Melee1HDarkElf01M": "DLC2MaleDarkElfCommoner",
-    "Dragonborn.esm:DLC2EncBandit02MagicDarkElf01F": "DLC2FemaleDarkElfCommoner"
+    "Dragonborn.esm:DLC2EncBandit02MagicDarkElf01F": "DLC2FemaleDarkElfCommoner",
+    "Skyrim.esm:EncBandit02Boss1HRedguardM": "MaleBandit",
+    "Skyrim.esm:EncBandit05MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit01MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -4585,8 +4585,8 @@
     "Skyrim.esm:EncBandit01Melee1HRedguardF",
     "Skyrim.esm:EncBandit06MissileRedguardM",
     "Skyrim.esm:EncBandit04MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit03MagicBretonF",
+    "Skyrim.esm:EncBandit06MagicBretonM",
     "Skyrim.esm:EncBandit06Boss2HImperialM",
     "Skyrim.esm:EncBandit05MissileImperialF",
     "Skyrim.esm:EncBandit03Melee1HImperialM",
@@ -4602,8 +4602,8 @@
     1,
     25,
     14,
-    1,
-    1,
+    9,
+    25,
     28,
     19,
     9,
@@ -4617,8 +4617,8 @@
     "Skyrim.esm:EncBandit01Melee1HRedguardF",
     "Skyrim.esm:EncBandit06MissileRedguardM",
     "Skyrim.esm:EncBandit04MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit03MagicBretonF",
+    "Skyrim.esm:EncBandit06MagicBretonM",
     "Skyrim.esm:EncBandit06Boss2HImperialM",
     "Skyrim.esm:EncBandit05MissileImperialF",
     "Skyrim.esm:EncBandit03Melee1HImperialM",
@@ -4632,15 +4632,15 @@
     "Skyrim.esm:EncBandit01Melee1HRedguardF": "FemaleEvenToned",
     "Skyrim.esm:EncBandit06MissileRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit04MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit06Boss2HImperialM": "MaleCommoner",
     "Skyrim.esm:EncBandit05MissileImperialF": "FemaleCommoner",
     "Skyrim.esm:EncBandit03Melee1HImperialM": "MaleCommoner",
     "Skyrim.esm:EncBandit05MagicArgonianM": "MaleArgonian",
     "Skyrim.esm:EncBandit04MagicArgonianM": "MaleArgonian",
     "Skyrim.esm:EncBandit02MissileKhajiitM": "MaleKhajiit",
-    "Skyrim.esm:EncBandit02Melee1HKhajiitM": "MaleKhajiit"
+    "Skyrim.esm:EncBandit02Melee1HKhajiitM": "MaleKhajiit",
+    "Skyrim.esm:EncBandit03MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit06MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -4780,15 +4780,15 @@
   },
   "benthic-yobesh|Bell Station divers' rivals (salvagers)": {
    "records": [
-    "Skyrim.esm:WarehouseNPCWebActorSit",
-    "Skyrim.esm:WE17Bandit2",
+    "Skyrim.esm:EncBandit06MagicBretonM",
+    "Skyrim.esm:EncBandit04MagicBretonF",
     "Skyrim.esm:EncBandit05MagicBretonM",
     "Skyrim.esm:EncBandit05MissileImperialM",
     "Skyrim.esm:EncBandit02Melee1HImperialF",
     "Skyrim.esm:EncBandit03Boss1HImperialM",
     "Skyrim.esm:EncBandit02Boss1HRedguardM",
     "Skyrim.esm:EncBandit02Melee1HRedguardF",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit03Boss1HRedguardM",
     "Skyrim.esm:EncBandit06MissileKhajiitM",
     "Skyrim.esm:EncBandit03Melee1HKhajiitM",
     "Skyrim.esm:EncBandit02MagicArgonianM",
@@ -4797,49 +4797,49 @@
    "race": "breton/imperial/redguard/khajiit/argonian",
    "why": "pirate people of the lore's races: whole bandit-faction records of the held plugins, never Nord",
    "levels": [
-    1,
-    1,
+    25,
+    14,
     19,
     19,
     5,
     10,
     6,
     5,
-    1,
+    10,
     25,
     9,
     5,
     1
    ],
    "looks": [
-    "Skyrim.esm:WarehouseNPCWebActorSit",
-    "Skyrim.esm:WE17Bandit2",
+    "Skyrim.esm:EncBandit06MagicBretonM",
+    "Skyrim.esm:EncBandit04MagicBretonF",
     "Skyrim.esm:EncBandit05MagicBretonM",
     "Skyrim.esm:EncBandit05MissileImperialM",
     "Skyrim.esm:EncBandit02Melee1HImperialF",
     "Skyrim.esm:EncBandit03Boss1HImperialM",
     "Skyrim.esm:EncBandit02Boss1HRedguardM",
     "Skyrim.esm:EncBandit02Melee1HRedguardF",
-    "Skyrim.esm:MS10Haldyn",
+    "Skyrim.esm:EncBandit03Boss1HRedguardM",
     "Skyrim.esm:EncBandit06MissileKhajiitM",
     "Skyrim.esm:EncBandit03Melee1HKhajiitM",
     "Skyrim.esm:EncBandit02MagicArgonianM",
     "Skyrim.esm:EncBandit01MagicArgonianM"
    ],
    "look_voices": {
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
     "Skyrim.esm:EncBandit05MagicBretonM": "MaleCommoner",
     "Skyrim.esm:EncBandit05MissileImperialM": "MaleCommoner",
     "Skyrim.esm:EncBandit02Melee1HImperialF": "FemaleCommoner",
     "Skyrim.esm:EncBandit03Boss1HImperialM": "MaleCommoner",
     "Skyrim.esm:EncBandit02Boss1HRedguardM": "MaleBandit",
     "Skyrim.esm:EncBandit02Melee1HRedguardF": "FemaleEvenToned",
-    "Skyrim.esm:MS10Haldyn": "MaleCommoner",
     "Skyrim.esm:EncBandit06MissileKhajiitM": "MaleKhajiit",
     "Skyrim.esm:EncBandit03Melee1HKhajiitM": "MaleKhajiit",
     "Skyrim.esm:EncBandit02MagicArgonianM": "MaleArgonian",
-    "Skyrim.esm:EncBandit01MagicArgonianM": "MaleArgonian"
+    "Skyrim.esm:EncBandit01MagicArgonianM": "MaleArgonian",
+    "Skyrim.esm:EncBandit06MagicBretonM": "MaleCommoner",
+    "Skyrim.esm:EncBandit04MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit03Boss1HRedguardM": "MaleBandit"
    },
    "gear": {
     "low": [
@@ -4987,8 +4987,8 @@
     "Skyrim.esm:EncBandit03Melee1HImperialF",
     "Skyrim.esm:EncBandit06Boss2HImperialM",
     "Skyrim.esm:EncBandit06MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit01MagicBretonF",
+    "Skyrim.esm:EncBandit01MagicBretonM",
     "Skyrim.esm:EncBandit02MagicArgonianM",
     "Skyrim.esm:EncBandit06MagicArgonianM"
    ],
@@ -5017,8 +5017,8 @@
     "Skyrim.esm:EncBandit03Melee1HImperialF",
     "Skyrim.esm:EncBandit06Boss2HImperialM",
     "Skyrim.esm:EncBandit06MagicBretonM",
-    "Skyrim.esm:WE17Bandit2",
-    "Skyrim.esm:WarehouseNPCWebActorSit",
+    "Skyrim.esm:EncBandit01MagicBretonF",
+    "Skyrim.esm:EncBandit01MagicBretonM",
     "Skyrim.esm:EncBandit02MagicArgonianM",
     "Skyrim.esm:EncBandit06MagicArgonianM"
    ],
@@ -5031,10 +5031,10 @@
     "Skyrim.esm:EncBandit03Melee1HImperialF": "FemaleCommoner",
     "Skyrim.esm:EncBandit06Boss2HImperialM": "MaleCommoner",
     "Skyrim.esm:EncBandit06MagicBretonM": "MaleCommoner",
-    "Skyrim.esm:WE17Bandit2": "FemaleCommoner",
-    "Skyrim.esm:WarehouseNPCWebActorSit": "MaleCommoner",
     "Skyrim.esm:EncBandit02MagicArgonianM": "MaleArgonian",
-    "Skyrim.esm:EncBandit06MagicArgonianM": "MaleArgonian"
+    "Skyrim.esm:EncBandit06MagicArgonianM": "MaleArgonian",
+    "Skyrim.esm:EncBandit01MagicBretonF": "FemaleCommoner",
+    "Skyrim.esm:EncBandit01MagicBretonM": "MaleCommoner"
    },
    "gear": {
     "low": [
@@ -5229,7 +5229,7 @@
     "Dragonborn.esm:DLC2EncBandit03MissileDarkELf03F",
     "Dragonborn.esm:DLC2EncBandit02MagicDarkELf04M",
     "Dragonborn.esm:DLC2EncBandit03MagicDarkELl04M",
-    "Skyrim.esm:WE17Bandit3",
+    "Dragonborn.esm:DLC2EncBandit05MissileDarkElf01M",
     "Dragonborn.esm:DLC2EncBandit06MagicDarkElf04M",
     "Dragonborn.esm:DLC2EncBandit02MagicDarkElf03F",
     "Dragonborn.esm:DLC2EncBandit05Melee1HDarkElf04M"
@@ -5245,7 +5245,7 @@
     9,
     5,
     9,
-    1,
+    19,
     25,
     5,
     19
@@ -5259,7 +5259,7 @@
     "Dragonborn.esm:DLC2EncBandit03MissileDarkELf03F",
     "Dragonborn.esm:DLC2EncBandit02MagicDarkELf04M",
     "Dragonborn.esm:DLC2EncBandit03MagicDarkELl04M",
-    "Skyrim.esm:WE17Bandit3",
+    "Dragonborn.esm:DLC2EncBandit05MissileDarkElf01M",
     "Dragonborn.esm:DLC2EncBandit06MagicDarkElf04M",
     "Dragonborn.esm:DLC2EncBandit02MagicDarkElf03F",
     "Dragonborn.esm:DLC2EncBandit05Melee1HDarkElf04M"
@@ -5273,10 +5273,10 @@
     "Dragonborn.esm:DLC2EncBandit03MissileDarkELf03F": "DLC2FemaleDarkElfCommoner",
     "Dragonborn.esm:DLC2EncBandit02MagicDarkELf04M": "DLC2MaleDarkElfCynical",
     "Dragonborn.esm:DLC2EncBandit03MagicDarkELl04M": "DLC2MaleDarkElfCynical",
-    "Skyrim.esm:WE17Bandit3": "MaleCommoner",
     "Dragonborn.esm:DLC2EncBandit06MagicDarkElf04M": "DLC2MaleDarkElfCynical",
     "Dragonborn.esm:DLC2EncBandit02MagicDarkElf03F": "DLC2FemaleDarkElfCommoner",
-    "Dragonborn.esm:DLC2EncBandit05Melee1HDarkElf04M": "MaleDarkElf"
+    "Dragonborn.esm:DLC2EncBandit05Melee1HDarkElf04M": "MaleDarkElf",
+    "Dragonborn.esm:DLC2EncBandit05MissileDarkElf01M": "DLC2MaleDarkElfCommoner"
    },
    "gear": {
     "low": [
@@ -5419,7 +5419,7 @@
    "records": [
     "Dragonborn.esm:DLC2EncBandit01Melee1HDarkElf03M",
     "Dragonborn.esm:DLC2EncBandit04MissileDarkElf01F",
-    "Skyrim.esm:WE17Bandit3",
+    "Dragonborn.esm:DLC2EncBandit01MissileDarkElf03M",
     "Dragonborn.esm:DLC2EncBandit03MagicDarkElf02F",
     "Dragonborn.esm:DLC2DamphallMine01Boss",
     "Dragonborn.esm:DLC2EncBandit03MissileDarkELf03F",
@@ -5449,7 +5449,7 @@
    "looks": [
     "Dragonborn.esm:DLC2EncBandit01Melee1HDarkElf03M",
     "Dragonborn.esm:DLC2EncBandit04MissileDarkElf01F",
-    "Skyrim.esm:WE17Bandit3",
+    "Dragonborn.esm:DLC2EncBandit01MissileDarkElf03M",
     "Dragonborn.esm:DLC2EncBandit03MagicDarkElf02F",
     "Dragonborn.esm:DLC2DamphallMine01Boss",
     "Dragonborn.esm:DLC2EncBandit03MissileDarkELf03F",
@@ -5463,7 +5463,6 @@
    "look_voices": {
     "Dragonborn.esm:DLC2EncBandit01Melee1HDarkElf03M": "DLC2MaleDarkElfCynical",
     "Dragonborn.esm:DLC2EncBandit04MissileDarkElf01F": "DLC2FemaleDarkElfCommoner",
-    "Skyrim.esm:WE17Bandit3": "MaleCommoner",
     "Dragonborn.esm:DLC2EncBandit03MagicDarkElf02F": "FemaleDarkElf",
     "Dragonborn.esm:DLC2DamphallMine01Boss": "DLC2MaleDarkElfCommoner",
     "Dragonborn.esm:DLC2EncBandit03MissileDarkELf03F": "DLC2FemaleDarkElfCommoner",
@@ -5472,7 +5471,8 @@
     "Dragonborn.esm:DLC2EncBandit02MagicDarkELf04M": "DLC2MaleDarkElfCynical",
     "Dragonborn.esm:DLC2EncBandit02Melee1HDarkElf01M": "DLC2MaleDarkElfCommoner",
     "Dragonborn.esm:DLC2EncBandit06Melee1HDarkElf03F": "DLC2FemaleDarkElfCommoner",
-    "Dragonborn.esm:DLC2EncBandit06MissileDarkElf04M": "DLC2MaleDarkElfCynical"
+    "Dragonborn.esm:DLC2EncBandit06MissileDarkElf04M": "DLC2MaleDarkElfCynical",
+    "Dragonborn.esm:DLC2EncBandit01MissileDarkElf03M": "DLC2MaleDarkElfCommoner"
    },
    "gear": {
     "low": [
@@ -5983,30 +5983,30 @@
   },
   "aunike-ridge|Paatru raiders": {
    "records": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "race": "argonian",
    "why": "Tum-Taleel Argonian warriors and hunters, nearest tribal raiders",
    "levels": [
-    1000,
-    1200,
-    1200,
-    1200,
-    1200,
-    1200
+    1,
+    1,
+    2,
+    1,
+    1,
+    25
    ],
    "looks": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "gear": {
     "low": [
@@ -6043,30 +6043,30 @@
   },
   "banujha-basin|Mine-Burner tribesmen who hold the basin against outsiders": {
    "records": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "race": "argonian",
    "why": "Tum-Taleel Argonian warriors and hunters, nearest tribal raiders",
    "levels": [
-    1000,
-    1200,
-    1200,
-    1200,
-    1200,
-    1200
+    1,
+    1,
+    2,
+    1,
+    1,
+    25
    ],
    "looks": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "gear": {
     "low": [
@@ -6103,30 +6103,30 @@
   },
   "blackwood|Sul-Xan raiders": {
    "records": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "race": "argonian",
    "why": "Tum-Taleel Argonian warriors and hunters, nearest tribal raiders",
    "levels": [
-    1000,
-    1200,
-    1200,
-    1200,
-    1200,
-    1200
+    1,
+    1,
+    2,
+    1,
+    1,
+    25
    ],
    "looks": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "gear": {
     "low": [
@@ -6163,30 +6163,30 @@
   },
   "blackwood|Lut-Eileel warbands": {
    "records": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "race": "argonian",
    "why": "Tum-Taleel Argonian warriors and hunters, nearest tribal raiders",
    "levels": [
-    1000,
-    1200,
-    1200,
-    1200,
-    1200,
-    1200
+    1,
+    1,
+    2,
+    1,
+    1,
+    25
    ],
    "looks": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "gear": {
     "low": [
@@ -6223,30 +6223,30 @@
   },
   "blackwood|Hutan-Tzel outposts hostile to trespass": {
    "records": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "race": "argonian",
    "why": "Tum-Taleel Argonian warriors and hunters, nearest tribal raiders",
    "levels": [
-    1000,
-    1200,
-    1200,
-    1200,
-    1200,
-    1200
+    1,
+    1,
+    2,
+    1,
+    1,
+    25
    ],
    "looks": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "gear": {
     "low": [
@@ -6283,30 +6283,30 @@
   },
   "chixathe-mesa|Sarpa raiders": {
    "records": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "race": "argonian",
    "why": "Tum-Taleel Argonian warriors and hunters, nearest tribal raiders",
    "levels": [
-    1000,
-    1200,
-    1200,
-    1200,
-    1200,
-    1200
+    1,
+    1,
+    2,
+    1,
+    1,
+    25
    ],
    "looks": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "gear": {
     "low": [
@@ -6343,30 +6343,30 @@
   },
   "hatandros-bight|Sarpa raiders on the inland margin": {
    "records": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "race": "argonian",
    "why": "Tum-Taleel Argonian warriors and hunters, nearest tribal raiders",
    "levels": [
-    1000,
-    1200,
-    1200,
-    1200,
-    1200,
-    1200
+    1,
+    1,
+    2,
+    1,
+    1,
+    25
    ],
    "looks": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "gear": {
     "low": [
@@ -6403,30 +6403,30 @@
   },
   "okuwun-rahei|Sarpa raiders": {
    "records": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "race": "argonian",
    "why": "Tum-Taleel Argonian warriors and hunters, nearest tribal raiders",
    "levels": [
-    1000,
-    1200,
-    1200,
-    1200,
-    1200,
-    1200
+    1,
+    1,
+    2,
+    1,
+    1,
+    25
    ],
    "looks": [
-    "King of the Murkmire.esp:LilmothBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit01",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit02",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit03",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit04",
-    "King of the Murkmire.esp:KeelSakkaBridgeBandit05"
+    "Black Marsh.esm:01TribalArg",
+    "Black Marsh.esm:01TribalArgf",
+    "Black Marsh.esm:01TribalArgchief",
+    "Black Marsh.esm:WEAdventurerBrawlerArgonianM",
+    "Black Marsh.esm:WEAdventurerWarriorDualArgonianM",
+    "Dawnguard.esm:EncBandit06MagicArgonianM"
    ],
    "gear": {
     "low": [
@@ -6623,7 +6623,7 @@
     "King of the Murkmire.esp:TOSAnXileelGardener01",
     "King of the Murkmire.esp:TOSAnXileelStairs01Guard01",
     "King of the Murkmire.esp:TOSAnXileelStairs01Guard02",
-    "King of the Murkmire.esp:TOSAnXileelEnchanter01"
+    "King of the Murkmire.esp:TOSAnXileelWoodcutter02"
    ],
    "race": "argonian",
    "why": "An-Xileel mages",
@@ -6635,7 +6635,7 @@
     2000,
     3000,
     3000,
-    4000
+    3
    ],
    "looks": [
     "King of the Murkmire.esp:TOSAnXileelAlchemist01",
@@ -6645,7 +6645,7 @@
     "King of the Murkmire.esp:TOSAnXileelGardener01",
     "King of the Murkmire.esp:TOSAnXileelStairs01Guard01",
     "King of the Murkmire.esp:TOSAnXileelStairs01Guard02",
-    "King of the Murkmire.esp:TOSAnXileelEnchanter01"
+    "King of the Murkmire.esp:TOSAnXileelWoodcutter02"
    ],
    "gear": {
     "low": [

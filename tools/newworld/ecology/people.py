@@ -27,6 +27,9 @@ PLUGINS = ["Skyrim.esm", "Dawnguard.esm", "Dragonborn.esm"]
 HOSTILE_FACTION = re.compile(r"^(BanditFaction|DLC2BanditDialogueFaction)$")
 REJECT_VOICE = re.compile(r"Nord|Child|Unique|Ghost|Elder|Dremora|Vampire", re.I)
 REJECT_EDID = re.compile(r"Child|Ghost|Corpse|Vampire|Draugr|Dead|Prisoner|Template|Demo|Companion|Dummy", re.I)
+# Skyrim's test actors (Warehouse*, Test*, zzz*, dummies): built for its test cells, never a person of the world;
+# `python3 -m tools.newworld.ecology.foes tests` lists the ones of the load order with their measured aggression.
+TEST_ACTOR = re.compile(r"^(Warehouse|Test|zzz|Debug|Dbg)|Dummy", re.I)
 NORDIC = re.compile(r"Nord|Fur|Stormcloak|Carved|Ancient|Forsworn|Falmer|Draugr|Skaal|Bear|Wolf", re.I)
 RACE = {"argonian": "ArgonianRace", "dunmer": "DarkElfRace", "imperial": "ImperialRace", "khajiit": "KhajiitRace",
         "redguard": "RedguardRace", "orc": "OrcRace", "breton": "BretonRace", "bosmer": "WoodElfRace"}
@@ -137,7 +140,7 @@ def eligible(npc: dict, race: str, edids: dict) -> bool:
         return False
     if npc["vtck"] and REJECT_VOICE.search(edids.get(npc["vtck"], "")):
         return False
-    return bool(npc["edid"]) and not REJECT_EDID.search(npc["edid"])
+    return bool(npc["edid"]) and not REJECT_EDID.search(npc["edid"]) and not TEST_ACTOR.search(npc["edid"])
 
 
 def pick_looks(npcs: list, race: str, n: int, salt: str, edids: dict) -> list[dict]:

@@ -198,6 +198,14 @@ def leg_band(leg: dict, cells: dict) -> tuple[str | None, str | None]:
 
 # --- records' reach -----------------------------------------------------------------------------------------------
 
+# The load order's plugins that hold people and creatures, the winner of a record the last of them to override it
+# (Update.esm overrides Skyrim.esm's records; never Skyrim.esm alone).
+LOAD = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "ccBGSSSE001-Fish.esm",
+        "Black Marsh.esm", "Black Marsh North.esp", "Here There Be Monsters.esp",
+        "Here There Be Monsters - Curse of Cipactli.esp", "King of the Murkmire.esp", "Tropical Skyrim.esp",
+        "BirbWalker21_Leeches.esp", "LamiaEnemies.esp", "Medusas ENG.esp")
+
+
 @functools.cache
 def _recs(plugins: tuple) -> dict:
     from tools.newworld.ecology import toughness as T
@@ -207,9 +215,8 @@ def _recs(plugins: tuple) -> dict:
 def ai_of(rec: str) -> tuple[int, float | None]:
     """(aggression, attack radius in metres or None when its aggro radius behaviour is off) of plugin:EditorID,
     following its template when it inherits AI data (ACBS template flag 0x8)."""
-    plugin, edid = rec.split(":", 1)
-    recs = _recs(tuple(dict.fromkeys(["Skyrim.esm", plugin])))
-    by = _by_edid(tuple(dict.fromkeys(["Skyrim.esm", plugin])))
+    edid = rec.split(":", 1)[1]
+    recs, by = _recs(LOAD), _by_edid(LOAD)
     r = by.get(edid)
     for _ in range(8):
         if r is None:
@@ -542,6 +549,34 @@ def _ring(v, first: dict, m: np.ndarray, r_m: float = 6.0) -> np.ndarray:
 
 # --- the check ----------------------------------------------------------------------------------------------------
 
+from tools.newworld.ecology.people import TEST_ACTOR  # noqa: E402
+
+
+def look_faults(bindings: dict, actors: dict | None = None) -> list[str]:
+    """A hostile people group holds only looks whose winning record (the load order's last override, its template
+    followed) attacks (aggression above Unaggressive) and is no test actor of Skyrim's; each fault names the group,
+    the look and its measured aggression. `actors` (the patched actors.json by name) is read too: a placed hostile
+    person drawn from such a look is a fault."""
+    res, seen = [], {}
+
+    def bad(rec: str) -> str | None:
+        if rec not in seen:
+            edid = rec.split(":", 1)[1]
+            ag = ai_of(rec)[0]
+            seen[rec] = (f"a test actor of Skyrim's (aggression {ag})" if TEST_ACTOR.search(edid)
+                         else f"aggression {ag}, Unaggressive: it never attacks" if ag < 1 else None)
+        return seen[rec]
+
+    for key, g in bindings.get("npc_groups", {}).items():
+        for rec in dict.fromkeys(g.get("looks", []) + g.get("records", [])):
+            if (why := bad(rec)):
+                res.append(f"hostile group {key}: look {rec} is {why}")
+    for a in (actors or {}).values():
+        if a.get("kind", "").startswith("npc:") and a.get("hostile") and (why := bad(a["src"])):
+            res.append(f"placed hostile person {a['name']}: its record {a['src']} is {why}")
+    return res
+
+
 def faults(out_eco: Path, plugin: Path) -> list[str]:
     """Each low-band leg of the main quest's routes holds its number of encounters within reach of the way; no hostile
     stands within Skyrim's median nearest hostile of anything a built place made, a way in or a landing."""
@@ -550,7 +585,7 @@ def faults(out_eco: Path, plugin: Path) -> list[str]:
     _, _, foes = _foe_points(shards, acts)
     cells = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
     friends = Near(friendly_points(plugin))
-    res = []
+    res = look_faults(json.loads((P.SRC / "bindings.json").read_text()), acts)
     for leg in legs():
         band, _ = leg_band(leg, cells)
         if band not in LOW:
@@ -587,7 +622,7 @@ def report(out_eco: Path, plugin: Path | None = None) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools.newworld.ecology.foes")
-    ap.add_argument("step", choices=("measure", "report", "check"))
+    ap.add_argument("step", choices=("measure", "report", "check", "looks", "tests"))
     ap.add_argument("--eco", default=str(P.REPO / "out/newworld/plugin/ecology"))
     a = ap.parse_args(argv)
     if a.step == "measure":
@@ -595,6 +630,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.step == "report":
         report(Path(a.eco))
+        return 0
+    if a.step == "looks":     # every hostile group's looks with the winning record's measured aggression
+        for key, g in json.loads((P.SRC / "bindings.json").read_text())["npc_groups"].items():
+            print(key, "|", "; ".join(f"{r.split(':', 1)[1]}={ai_of(r)[0]}" for r in g.get("looks", [])))
+        return 0
+    if a.step == "tests":     # the load order's NPC_ records whose editor id is a test actor's
+        for e, r in sorted(_by_edid(LOAD).items()):
+            if TEST_ACTOR.search(e):
+                print(e, ai_of("Skyrim.esm:" + e)[0])
         return 0
     f = faults(Path(a.eco), Path(a.eco).parent)
     for x in f:

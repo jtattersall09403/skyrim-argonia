@@ -436,6 +436,21 @@ a median 51 m off the line (lower quartile 36 m), its creatures 51 m (19 m).
 5. The patch check fails a leg under its number in reach, naming the nearest hostiles, and an encounter within 69 m of
    a place.
 
+### The looks of the hostile people
+
+A hostile people group's looks are records that attack, as their authors made them: the winning record of each look
+(the load order's last override, Update.esm's among them, its template followed) has aggression above Unaggressive,
+and none is a test actor of Skyrim's (editor ids Warehouse*, Test*, zzz*, dummies: `foes tests` lists them with their
+measured aggression; WarehouseNPCWebActorSit attacks, aggression 2, and is still a test actor). Measured
+(`python3 -m tools.newworld.ecology.looks audit`): Skyrim.esm WE17Bandit1, WE17Bandit2, WE17Bandit3, MS10Haldyn,
+King of the Murkmire's LilmothBandit03, KeelSakkaBridgeBandit01-05 and TOSAnXileelEnchanter01 are aggression 0.
+`looks repair` replaces each failing look in place in bindings.json (same race and sex, the group's other looks kept;
+the Lilmoth and Keel Sakka bandits, all of whose looks never attack, take the Black Marsh tribal Argonians and the
+Dawnguard Argonian bandit); `people.eligible` refuses them for any new group. The base's placed people drawn from the
+old looks are redrawn by the patch row `{"op": "relook"}` (place, tier, gear and form id kept). The patch check fails,
+naming the group, the look and its aggression, a group holding such a look and a placed hostile person drawn from one
+(`foes.look_faults`).
+
 ## Checks
 
 The stage's check (fails the stage): every walk spot's promised kinds within its distance; every actor on ground or water of its kind; none in a margin cell or on a place's

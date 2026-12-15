@@ -28,6 +28,9 @@ everything after it reads. A row is one of:
 - {"op": "approach", "places": "built"}: calm animals and critter spawners round every built place's ways in and
   along the roads near it, and no hostile near a way in, at Skyrim's numbers round its villages
   (tools/newworld/ecology/approach.py);
+- {"op": "relook"}: each placed hostile person drawn from a look that never attacks (winning record Unaggressive) or
+  is a test actor of Skyrim's takes a look of its region's group as bindings.json now gives them, place, tier, gear
+  and form id kept (tools/newworld/ecology/looks.py);
 - {"op": "foes"}: hostile encounters (a ford, a pair crossing, the dead, a nest) within reach of every way of the main
   quest's routes through bands D1 and D2, at Skyrim's number a km along its roads, never near a built place
   (tools/newworld/ecology/foes.py; docs/design/ecology.md, Encounters on the ways).
@@ -60,7 +63,7 @@ OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
 SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
 BODY = 100.0      # a creature this far under the ground at its x, y is inside it
-OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken", "foes")
+OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken", "foes", "relook")
 
 
 def rows(path: Path | None = None) -> list[dict]:
@@ -211,6 +214,10 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
             from tools.newworld.ecology import thicken
             n.update({f"{k}:added": v for k, v in thicken.lay(shards, actors, taken, Path(base).parents[1], log,
                                                                      [(x["base"], _cells(x)) for x in pats if x["op"] == "remove"]).items()})
+        elif r["op"] == "relook":
+            from tools.newworld.ecology import looks, place as _PL
+            n["relooked"] = looks.relook(shards, actors, json.loads((_PL.SRC / "bindings.json").read_text()), src_of,
+                                         edid_suffix, log)
         elif r["op"] == "foes":
             from tools.newworld.ecology import foes
             n.update({f"{k}:added": v for k, v in foes.lay(shards, actors, taken, Path(base).parents[1], log).items()})
@@ -346,7 +353,15 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
         from tools.newworld.ecology import seen
         relabelled += [(k, None) for k in seen.stands()]
 
+    unlooked = set()
+    if any(r["op"] == "relook" for r in pats):    # a placed person drawn from a failing look is re-drawn by the row
+        from tools.newworld.ecology import looks
+        unlooked = {a["src"] for a in json.loads((base / "actors.json").read_text())["actors"]
+                    if a.get("kind", "").startswith("npc:") and a.get("hostile") and looks.bad(a["src"])}
+
     def touched(o: dict) -> bool:
+        if "actor" in o and src_of(o["actor"]) in unlooked and str(o.get("kind", "")).startswith("npc:"):
+            return True
         if tuple(o["cell"]) in replaced or (gone and gone(o)) or any(o.get("kind") == k and "actor" in o and (not b or src_of(o["actor"]) == b) for k, b in relabelled):
             return True
         s = src_of(o["actor"]) if "actor" in o else None
