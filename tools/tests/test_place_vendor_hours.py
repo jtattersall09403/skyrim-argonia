@@ -82,3 +82,17 @@ def test_a_market_hall_of_several_sellers_has_no_owner():
     assert not market_owner_problems(dump)
     dump["cells"][0]["public"] = False
     assert "not public" in market_owner_problems(dump)[0]
+
+
+def test_every_trader_buys_stolen_goods():
+    """Skyrim's fences differ from its other traders only in VENV's Only Buys Stolen Items byte; every trader of ours
+    carries it (owner, #128 item 29: "normal traders don't have the setting that prevents you")."""
+    from tools.places.check import vendor_day_problems
+    dump = {"factions": [{"fk": "v", "edid": "V", "vendor": True, "plvd": {"cell": "c"}, "vendor_hours": [8, 20],
+                          "buys_stolen": False}],
+            "packages": [{"fk": "w", "hour": 8, "minutes": 720, "location": "m"}],
+            "refs": [{"fk": "m", "space": "Shop"}], "cells": [{"fk": "c", "space": "Shop"}]}
+    npc = {"faction_keys": ["v"], "packages": ["w"]}
+    assert "stolen" in vendor_day_problems(dump, [npc])[0]
+    dump["factions"][0]["buys_stolen"] = True
+    assert not vendor_day_problems(dump, [npc])

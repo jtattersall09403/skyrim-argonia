@@ -1733,6 +1733,9 @@ def vendor_day_problems(dump: dict, npcs: list[dict]) -> list[str]:
                 bad.append(f"vendor {who}: list {f.get('list')} names what it does NOT trade (VendorItemsMisc, as every "
                            f"general-goods vendor of Skyrim's) but its not-sell-buy flag is off: it trades only keys and "
                            f"its side of the trade window is empty")
+            if f.get("buys_stolen") is False:
+                bad.append(f"vendor {who}: its Only Buys Stolen Items flag is off, so the player cannot sell it stolen "
+                           f"goods; every trader of ours buys them as Skyrim's fences do (owner, #128 item 29)")
             if not plvd:
                 bad.append(f"vendor {who}: no place it trades (PLVD): the trader is never at his trade, so never trades")
                 continue

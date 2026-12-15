@@ -267,7 +267,8 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      trades: the shop's cell for a shop (77 of Skyrim's), the stall's work marker with a radius of 256 for a stall (as
      Alvor's forge), near the trader for one with two posts or none; its list the trade's vanilla list (VEND:
      VendorItemsMisc, the general trader's and fence's list, names what it does not trade and goes with the
-     not-sell-buy flag, as Belethor's); its merchant chest a chest of ours in the place's chest cell (VENC: list and
+     not-sell-buy flag, as Belethor's); the Only Buys Stolen Items flag on every trader, so any trader buys stolen
+     goods (in Skyrim only the fences carry it); its merchant chest a chest of ours in the place's chest cell (VENC: list and
      gold from `place-stock`); the keeper in it at rank 0, with the trade's vanilla Job faction beside it (none for
      general goods) and our barter faction.
    - A trainer is a class of ours with Teaches (the skill's place in the game's list, One-handed 0 to Enchanting 17,

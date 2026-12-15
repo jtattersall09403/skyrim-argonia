@@ -473,9 +473,12 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                                  or ("ref" in where and place_at(st["at"], f"{who}:{p['routine'].index(st)}") == where["ref"]))]
                 start, end = vendor_hours(at_where or p.get("routine", []))
                 fk = ids(f"fact:vendor:{who}:{g}")
+                # every trader buys stolen goods (owner, #128 item 29): Skyrim's fences differ from its other traders
+                # only in the vendor values' Only Buys Stolen Items byte (VENV offset 8; set on its nine
+                # ServicesThievesGuild* factions, clear on the rest, measured from Skyrim.esm)
                 out["factions"].append({"fk": fk, "edid": f"ANP_{pid}_{_edid(who)}_{g}", "name": f"{p.get('name') or who} ({g})",
                                         "vendor": {"list": sk(flst), "chest": chest_ref, "start": start, "end": end,
-                                                   "stolen_only": g == "fence", "not_sell_buy": flst in SELLS_ALL_BUT_LIST,
+                                                   "stolen_only": True, "not_sell_buy": flst in SELLS_ALL_BUT_LIST,
                                                    "where": where}})
                 # the barter line is our own (ServiceTalk.cs): one line, never Random, for our barter faction inside
                 # the vendor faction's hours (GetOffersServicesNow); never JobMerchantFaction, so no vanilla barter

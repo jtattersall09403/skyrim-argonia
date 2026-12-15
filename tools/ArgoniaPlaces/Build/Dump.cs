@@ -209,6 +209,7 @@ static class Dump
             ["vendor_hours"] = f.VendorValues is { } vv ? new[] { (int)vv.StartHour, (int)vv.EndHour } : null,
             ["vendor_radius"] = f.VendorValues is { } vr ? (int)vr.Radius : null,
             ["not_sell_buy"] = f.VendorValues?.NotSellBuy,
+            ["buys_stolen"] = f.VendorValues?.OnlyBuysStolenItems,
             ["plvd"] = f.VendorLocation?.Target switch
             {
                 ILocationCellGetter lc => new Dictionary<string, object?> { ["cell"] = C.Key(lc.Link.FormKey) },
