@@ -2199,4 +2199,6 @@ The blackout trial: while ~/.argonia/state/blackout exists (python3 tooling/blac
 
 "I approve the relief plan. Do it. Plan out the sequencing for everything on your list in whatever way you think is most sensible"
 
-The relief plan is approved and is built, one region at a time, the northern hill country first. He sees each region's maps and views before the next is started. The heights are as pictured (about 40 m on the land you walk, 70 m in the backdrop) and the sinkhole pits are dry, unless he says otherwise. This is his ask to change the province's ground, for the relief layer only. Grass, the far landscape and the map are made once, after the relief, because it changes all three. The lead sequences everything else.
+"Relief plan: don't do per region or in stages. Do the whole province at once."
+
+The relief plan is approved and is built for the whole province at once, never region by region or in stages. The heights are as pictured (about 40 m on the land you walk, 70 m in the backdrop) and the sinkhole pits are dry, unless he says otherwise. This is his ask to change the province's ground, for the relief layer only. Grass, the far landscape and the map are made once, after the relief, because it changes all three. The lead sequences everything else.
