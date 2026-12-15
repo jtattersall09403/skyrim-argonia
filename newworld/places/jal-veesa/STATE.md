@@ -1,5 +1,5 @@
 # jal-veesa: state
-A market town of the Sedge-Wardens round a sick Hist on its mound (record: `python3 -m tools.newworld.place_card jal-veesa`).
+A market town of the Sedge-Wardens (13 people, owner's cut 2026-12-04) round a sick Hist on its mound (record: `python3 -m tools.newworld.place_card jal-veesa`).
 Source Seekhat Yol (King of the Murkmire), three Alten Meerhleel houses added at the south edge (jetty market,
 Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZWPVX8 (removed trees), 02F244QX,
 1C08XYCB (the elders' guest mat, ours, kept: the record promises a traveller's mat there).
@@ -19,7 +19,6 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   door wall, outside and inside (KotM house window 010642).
 - Arrival jal-veesa.ARRIVAL at the roads' meeting north of town, facing 189. Approaches in approaches.json.
 
-## Population cut (2026-12-04), landed: 22 to 13 by the owner's ruling, no house empty; arrival + 13 town scenes.
 
 ## #118 people and talk (2026-12-06)
 - Scenes check (both speakers within reach of the spot): 14 scenes, 0 never. Sells-Dry-Fish cries her fish at the
@@ -41,8 +40,11 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 - Arrivals (2026-12-12, F056 cured 92c2db2cd): the Seekhat hut's (Sells-Dry-Fish's) turned to 307 and the
   egg-tenders' quarters' (Kuxan-Deel's) to 238 at the maker's spots, into the room; door check 0 failing, 0 owed.
 - Left on purpose: edges (road-edges world rebuild, later), the Hist's torchbugs (owed, at its sap pool).
-## Walk rows (2026-12-07): F022 F025 F029 F032 F033 F036 cured, F034 not a fault (owner: the sand heap and bench fine)
-## Earlier: walk 1's 21 rows closed (a01fe2f3f, 80480cce4); foul pool by default; mud bank, ramp not flight.
+## #128 item 9 follow-on (2026-12-15): takeable rows
+- Rag (Levy Bunkhouse bar shelf) and two chisels (carpenter's bench) swapped for their item twins (Journey to Baan Malur
+  Rag 07DC85, Chisel 04EF1F). Treeminder hut spit pot hangs on its chain as KotM set it: kept (check fixed). Two chitin
+  plates (general store) owed to the world file's next write (Survey.Localized names Dragonborn's copy).
+## Walk rows (2026-12-07): F022 F025 F029 F032 F033 F036 cured, F034 not a fault (owner: the sand heap and bench fine); walk 1's 21 rows closed earlier
 
 ## In-game list
 - Night, 20-23 h, at the Hist's sap pool: its torchbugs fly at the rim east of the pool (five spawners; none by day); by day at the arrival, dragonflies west and bees NE (F039).
