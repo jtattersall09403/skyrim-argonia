@@ -42,15 +42,12 @@ else
   c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaNaming/core" \
     "$here/ArgoniaNaming/tests/test_naming.cpp" -o "$out/test_naming"
   "$out/test_naming"
-  c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaCarry/core" \
-    "$here/ArgoniaCarry/tests/test_carry.cpp" -o "$out/test_carry"
-  "$out/test_carry" "$here/ArgoniaCarry/tests/sample_apply.txt"
-  c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaCarry/core" \
-    "$here/ArgoniaCarry/tests/emit_sample.cpp" -o "$out/emit_sample"
 fi
+# ArgoniaCarry's core, built straight with c++ either way (its plugin compiles alone, outside the default build), and
 # the plugin's writer against the state file tools/savecarry's tests read (tools/tests/test_savecarry.py)
-emit=$(ls "$out"/emit_sample "$out"/*/emit_sample "$out"/ArgoniaCarry/core/emit_sample 2>/dev/null | head -1 || true)
-if [ -n "$emit" ]; then
-  python3 -c 'import json,sys; a=json.loads(sys.stdin.read()); b=json.load(open(sys.argv[1])); sys.exit(0 if a == b else "carry: the plugin writes another state than tests/sample_state.json")' \
-    "$here/ArgoniaCarry/tests/sample_state.json" < <("$emit")
-fi
+carry=$(mktemp -d "$here/../build/skse/carry.XXXXXX"); trap 'rm -rf "$out" "$carry"' EXIT
+c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaCarry/core" "$here/ArgoniaCarry/tests/test_carry.cpp" -o "$carry/test_carry"
+"$carry/test_carry" "$here/ArgoniaCarry/tests/sample_apply.txt"
+c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaCarry/core" "$here/ArgoniaCarry/tests/emit_sample.cpp" -o "$carry/emit_sample"
+python3 -c 'import json,sys; a=json.loads(sys.stdin.read()); b=json.load(open(sys.argv[1])); sys.exit(0 if a == b else "carry: the plugin writes another state than tests/sample_state.json")' \
+  "$here/ArgoniaCarry/tests/sample_state.json" < <("$carry/emit_sample")
