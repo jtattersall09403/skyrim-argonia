@@ -405,3 +405,27 @@ def test_the_server_and_browser_start_with_the_first_call_that_draws(monkeypatch
     d.up()
     d.up()
     assert n == {"server": 1, "browser": 1}
+
+
+def test_studio_start_waits_while_queued_and_fails_when_it_exits():
+    """A studio queued at the build machine's admission is waited for while it lives (a 43 s queue once failed it)."""
+    t = [0.0]
+    calls = [0]
+
+    def nap(s):
+        t[0] += s
+
+    def answer_after(n):
+        def answer():
+            calls[0] += 1
+            if calls[0] < n:
+                raise ConnectionRefusedError
+        return answer
+
+    # up after 600 s of queueing: still waited for
+    assert daemon.wait_until_up(answer_after(3001), lambda: True, clock=lambda: t[0], nap=nap)
+    # its process exits: failed at once, not at the limit
+    calls[0] = 0
+    t[0] = 0.0
+    assert not daemon.wait_until_up(answer_after(10**9), lambda: t[0] < 1.0, clock=lambda: t[0], nap=nap)
+    assert t[0] < 2.0

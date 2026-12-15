@@ -158,6 +158,20 @@ def own_stale_servers(procs, root: str, port: int) -> list[int]:
     return [pid for pid, argv, cwd in procs if cwd == root and pid != os.getpid()
             and any(argv[i:i + len(want)] == want for i in range(len(argv)))]
 
+def wait_until_up(answer, alive, limit_s: float = 1800.0, step_s: float = 0.2, clock=time.monotonic, nap=time.sleep) -> bool:
+    """True once `answer()` stops raising; False as soon as `alive()` is false or `limit_s` has passed."""
+    end = clock() + limit_s
+    while clock() < end:
+        try:
+            answer()
+            return True
+        except Exception:
+            if not alive():
+                return False
+            nap(step_s)
+    return False
+
+
 class Daemon:
     def __init__(self):
         self.server = None
@@ -191,13 +205,11 @@ class Daemon:
         log = open(LOOK_OUT / "studio.log", "a")
         self.server = subprocess.Popen([sys.executable, "-m", "tools.places", "studio", "--port", str(PORT)], cwd=ROOT,
                                        env=env, stdout=log, stderr=subprocess.STDOUT)
-        for _ in range(300):
-            try:
-                urllib.request.urlopen(f"http://127.0.0.1:{PORT}/", timeout=1).read(1)
-                return
-            except Exception:
-                time.sleep(0.1)
-        raise RuntimeError("the look studio server did not start (out/places/look/studio.log)")
+        # the studio runs under the build machine's admission and may wait its turn there for minutes: it is waited for
+        # while its process lives, and only its exit (or the far limit) is a failure (2026-12-15: a 43 s queue failed it)
+        if not wait_until_up(lambda: urllib.request.urlopen(f"http://127.0.0.1:{PORT}/", timeout=1).read(1),
+                             lambda: self.server.poll() is None):
+            raise RuntimeError("the look studio server did not start (out/places/look/studio.log)")
 
     def up(self):
         """The studio server and the browser, started by the first call that draws (a view, the openings): a call of
