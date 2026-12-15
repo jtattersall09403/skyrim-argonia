@@ -628,3 +628,4 @@
 {"item": "ask:i128-27:landed", "state": "done", "evidence": "cb7ed9ac9: cooking recipes for our world's creatures and plants (#128 item 27)", "at": "2026-12-15T12:21:01Z"}
 {"item": "ask:i128-16:landed", "state": "done", "evidence": "d77e29ff3: Precision covers the giant snake again (#128 item 16)", "at": "2026-12-15T12:21:01Z"}
 {"item": "ask:i128-53:landed", "state": "done", "evidence": "488be76dd: Every player spell has a way to it (#128 item 53)", "at": "2026-12-15T12:21:01Z"}
+{"item": "ask:i128-3", "state": "start", "by": "process-128 deliver a82a261362503ce3c", "evidence": "process-128 deliver a82a261362503ce3c", "at": "2026-12-15T12:21:18Z"}
