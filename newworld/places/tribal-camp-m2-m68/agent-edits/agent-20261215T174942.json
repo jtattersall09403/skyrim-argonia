@@ -1,0 +1,1290 @@
+{
+ "save_id": "agent-20261215T174942",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the camp's edge ring: 16 rock piles and 14 ferns 3-10 m out, 10 ferns 10-20 m out, each on dry ground and seated by sinking (#128 item 25)",
+ "at": "2026-12-15T17:49:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK002HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -40975.0,
+     128751.0,
+     678.323
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.61283
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -0.737
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK003HKPLACE",
+    "base": "King of the Murkmire.esp:46D660",
+    "kind": "rock",
+    "pos": [
+     -46995.0,
+     126441.0,
+     -27.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55531
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -0.7
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK005HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -43565.0,
+     129871.0,
+     450.128
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -6.112
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK008HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -43145.0,
+     129101.0,
+     555.492
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.36136
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -12.738
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK010HKPLACE",
+    "base": "King of the Murkmire.esp:18E64D",
+    "kind": "rock",
+    "pos": [
+     -43075.0,
+     129451.0,
+     508.972
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.68977
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -12.788
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK011HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -41955.0,
+     126371.0,
+     618.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.81711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -24.25
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK012HKPLACE",
+    "base": "King of the Murkmire.esp:46D660",
+    "kind": "rock",
+    "pos": [
+     -43285.0,
+     124831.0,
+     304.177
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.23402
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -0.523
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK014HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -46085.0,
+     126721.0,
+     69.373
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.96903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -13.467
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK016HKPLACE",
+    "base": "King of the Murkmire.esp:18E64D",
+    "kind": "rock",
+    "pos": [
+     -47625.0,
+     126861.0,
+     -18.419
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95674
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -2.169
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK017HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -41395.0,
+     126091.0,
+     532.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.59341
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK018HKPLACE",
+    "base": "Skyrim.esm:0B8A70",
+    "kind": "tree",
+    "pos": [
+     -43355.0,
+     126511.0,
+     235.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK019HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -43915.0,
+     124761.0,
+     207.244
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31613
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.606
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK020HKPLACE",
+    "base": "Skyrim.esm:0B8A70",
+    "kind": "tree",
+    "pos": [
+     -41885.0,
+     126161.0,
+     613.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.74213
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK021HKPLACE",
+    "base": "Skyrim.esm:0B8A59",
+    "kind": "tree",
+    "pos": [
+     -44965.0,
+     125671.0,
+     183.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK022HKPLACE",
+    "base": "Skyrim.esm:0B8A59",
+    "kind": "tree",
+    "pos": [
+     -42585.0,
+     126231.0,
+     753.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64258
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK023HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -46645.0,
+     126721.0,
+     7.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK025HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -45805.0,
+     125671.0,
+     70.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.69494
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK026HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -41955.0,
+     126511.0,
+     639.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68264
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK027HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -45525.0,
+     125461.0,
+     49.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK028HKPLACE",
+    "base": "Skyrim.esm:0B8A6E",
+    "kind": "tree",
+    "pos": [
+     -43285.0,
+     125111.0,
+     287.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.044
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK029HKPLACE",
+    "base": "Skyrim.esm:0B8A70",
+    "kind": "tree",
+    "pos": [
+     -43355.0,
+     128611.0,
+     616.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25664
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK030HKPLACE",
+    "base": "Skyrim.esm:0B8A6F",
+    "kind": "tree",
+    "pos": [
+     -44195.0,
+     129731.0,
+     489.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.32645
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 100.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK031HKPLACE",
+    "base": "Skyrim.esm:0B8A70",
+    "kind": "tree",
+    "pos": [
+     -41045.0,
+     128401.0,
+     655.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.66323
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK032HKPLACE",
+    "base": "Skyrim.esm:0B8A6F",
+    "kind": "tree",
+    "pos": [
+     -41395.0,
+     129661.0,
+     777.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 112.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK033HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -44055.0,
+     124341.0,
+     174.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97935
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK034HKPLACE",
+    "base": "Skyrim.esm:0B8A6F",
+    "kind": "tree",
+    "pos": [
+     -43425.0,
+     123851.0,
+     286.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36849
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 108.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK035HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -48045.0,
+     127911.0,
+     4.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK036HKPLACE",
+    "base": "Skyrim.esm:0B8A59",
+    "kind": "tree",
+    "pos": [
+     -45665.0,
+     128961.0,
+     202.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03687
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK037HKPLACE",
+    "base": "Skyrim.esm:0B8A70",
+    "kind": "tree",
+    "pos": [
+     -40345.0,
+     125881.0,
+     606.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59538
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK038HKPLACE",
+    "base": "Skyrim.esm:0B8A6E",
+    "kind": "tree",
+    "pos": [
+     -42935.0,
+     129941.0,
+     510.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.03171
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK039HKPLACE",
+    "base": "Skyrim.esm:0B8A70",
+    "kind": "tree",
+    "pos": [
+     -44195.0,
+     130641.0,
+     373.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.85718
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK040HKPLACE",
+    "base": "Skyrim.esm:0B8A59",
+    "kind": "tree",
+    "pos": [
+     -42235.0,
+     125601.0,
+     581.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.72984
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK041HKPLACE",
+    "base": "Skyrim.esm:0B8A64",
+    "kind": "tree",
+    "pos": [
+     -40065.0,
+     128261.0,
+     764.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82743
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.0
+    },
+    "why": "a fern in the camp's outer edge (10-20 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK042HKPLACE",
+    "base": "King of the Murkmire.esp:18E64D",
+    "kind": "rock",
+    "pos": [
+     -45616.0,
+     128450.0,
+     258.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8203
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -18.4
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK043HKPLACE",
+    "base": "King of the Murkmire.esp:18E64D",
+    "kind": "rock",
+    "pos": [
+     -45871.0,
+     127731.0,
+     75.654
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.74213
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -0.756
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK044HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -43032.0,
+     126066.0,
+     271.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.09956
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -12.78
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK047HKPLACE",
+    "base": "King of the Murkmire.esp:18E64D",
+    "kind": "rock",
+    "pos": [
+     -43235.0,
+     126421.0,
+     235.988
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -17.762
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK048HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -44845.0,
+     125581.0,
+     181.177
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44862
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -14.963
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK049HKPLACE",
+    "base": "King of the Murkmire.esp:18E64D",
+    "kind": "rock",
+    "pos": [
+     -43165.0,
+     125021.0,
+     302.904
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89725
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -18.806
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK050HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -43795.0,
+     124671.0,
+     213.824
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.34587
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -4.606
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-15T17:49:42Z"
+  }
+ ]
+}
