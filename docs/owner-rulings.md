@@ -2180,3 +2180,9 @@ The same day he added: "not just the heaviest. Add memory optimisation to your l
 "Do we already have architectural styles for each region (and/or culture) recorded against place records? With Mesoamerican part of the Arnesian jungle stone singers record? Feel like we should. And the artifact for this art and kit stuff should give me a section for seeing what they are per region (no images or concept art or kits for the other regions yet)"
 
 Every culture and region has one building-style record (what they build, materials, form, reference, held kits, grounding) in the `building_style` table (source `newworld/sources/styles/building_styles.jsonl`); every place takes its style from it, its own row only where a ruling or its record says so (Tsonac). His "stone singers" are the Stone-Sleepers of Tsonac (culture sky-blue). The kit trials page shows the styles per region, with no pictures, concept art or kits for regions other than the Arnesian jungle yet.
+
+## 2026-12-15: A-relief-fits-places-where-they-are (owner, chat)
+
+"for that place fit work, places that haven't been built yet can be moved *slightly* if desirable but not by much, especially if connected to roads as it's a faff moving or redirecting those. preference for moving the elevation under them instead (i.e. designing the elevation & relief work to provide what the game design principles recommend, with the places where they already are)"
+
+When relief is fitted to places, the relief is designed round each place where it already is, to give it what the game design principles ask. A built place never moves. An unbuilt place may be moved only slightly, as an exception proposed with its distance and reason, and not where it is on a road unless the road needs no change.
