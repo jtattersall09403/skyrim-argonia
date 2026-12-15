@@ -210,10 +210,10 @@ NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: 
             PLACE_CELLS: "out:places/shards/*/plan.json"}
 DB_SOURCES = (*MAPS, "src:newworld/sources/road_corrections.json", PLACE_PEOPLE,
               PLACE_STATIONS, "src:tools/newworld/regions.py", *ORIGIN,
-              "src:tools/newworld/tiles.py", "src:tools/newworld/stylesdb.py", "src:tools/places/stock/*.py",
+              "src:tools/newworld/tiles.py", "src:tools/newworld/stylesdb.py", "src:tools/newworld/wfcdb.py", "src:tools/places/stock/*.py",
               "src:newworld/sources/key.json", "src:newworld/sources/research/**/*.json", "src:newworld/sources/danger/**/*",
               "src:newworld/sources/stock/**/*", "src:newworld/sources/people/**/*", "src:newworld/sources/demographics/**/*",
-              "src:tools/places/demographics.py", "src:tools/newworld/stylesdb.py", "src:newworld/sources/atmosphere/*.json",
+              "src:tools/places/demographics.py", "src:tools/newworld/stylesdb.py", "src:tools/newworld/wfcdb.py", "src:newworld/sources/atmosphere/*.json",
               "src:newworld/sources/flora/**/*", "src:newworld/sources/travel/**/*", "src:newworld/sources/source_match/*.jsonl", "src:newworld/story/data/schema.sql",
               "src:newworld/sources/water_overrides.json", "src:newworld/sources/water_paint.json",
               "out:newworld/symbols.json", "out:newworld/cell_region.json", "out:newworld/margin_cells.json",
