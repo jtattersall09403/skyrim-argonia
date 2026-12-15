@@ -106,7 +106,7 @@ def memory(est: dict | None = None, optimised: dict | None = None, last: dict | 
             optimised = json.loads(OPTIMISED.read_text())
         except (OSError, ValueError):
             optimised = {}
-    n, at = est.get("_n") or {}, est.get("_at") or {}
+    n = est.get("_n") or {}
     fams: dict[str, dict] = {}
     newest = {}
     for k, v in est.items():
