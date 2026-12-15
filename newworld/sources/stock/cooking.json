@@ -1,0 +1,109 @@
+{
+ "about": "The cooking recipes of our world (owner, #128 item 27: recipes from our creatures' and plants' ingredients, made as Skyrim makes them). Each row is a cooking-pot recipe (COBJ at Skyrim's CraftingCookpot) its mod's author made for the creatures and plants we carry; the asset-only mods' plugins do not load, so the smithing stage copies each recipe into the world file with its food and ingredients, as their authors made them (a creature from a mod is used as its mod designed it). Skyrim's own shape, measured from Skyrim.esm: a cooked meat is the raw meat and a salt pile at the cooking pot, a stew several ingredients; the mods' recipes follow it. `python -m tools.newworld.world.smithing check` reads each back. Left out: Root Snapper Steak (no Root Snapper Meat reaches our world).",
+ "recipes": [
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaSwampBeastRibletsCooked"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaSnailMeatCooked"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaAyotlchinCooked"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaFatSleeperCooked"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaMichinitlCooked"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaFrogLegCooked"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaMurkmireStew"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaFatSleeperStew"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaMarshmerrowSoup"
+  },
+  {
+   "plugin": "King of the Murkmire.esp",
+   "edid": "RecipeArgoniaAnWamasuMeatCooked"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMMudChowderRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMBugSoupRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMBrushboarRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMBantamRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMCrocodileRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMDuckbillRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMSwampleafRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMTrogfishRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMMudSharkRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMMudRunnerRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMSwamprayRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMEelfinRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMTurtleSoupRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMDrinkDarilRecipe"
+  },
+  {
+   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
+   "edid": "CIPHTBMDrinkTheilulRecipe"
+  },
+  {
+   "plugin": "BirbWalker21_Megalania.esp",
+   "edid": "BW21_RecipeFoodMegalaniaCooked"
+  }
+ ]
+}

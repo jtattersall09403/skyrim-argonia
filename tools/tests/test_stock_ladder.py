@@ -389,3 +389,22 @@ def test_each_smithing_perk_names_the_materials_it_forges():
     assert t == {"SteelSmithing": "Can create bog iron armor and weapons, crossbows and bolts at forges, and improve "
                                   "them twice as much.",
                  "AdvancedArmors": "Can create scale armor at forges, and improve them twice as much."}
+
+
+def test_each_carried_cooking_recipe_is_a_cooking_pot_recipe_of_its_mod():
+    """cooking.json names cooking-pot recipes the mods' authors made (owner, #128 item 27); a row naming no such COBJ
+    would copy nothing."""
+    import json
+    from pathlib import Path
+    from tools.argonia_world import esm
+    from tools.places.extract import find_plugin, search_dirs
+    rows = json.loads((Path(__file__).resolve().parents[2] / "newworld/sources/stock/cooking.json").read_text())["recipes"]
+    dirs = search_dirs()
+    by = {}
+    for r in rows:
+        try:
+            p = by.get(r["plugin"]) or by.setdefault(r["plugin"], esm.Plugin.read(find_plugin(r["plugin"], dirs), {"COBJ"}))
+        except FileNotFoundError:
+            pytest.skip(f"{r['plugin']} is not on this machine")
+        hit = [c for c in p.records("COBJ") if c.edid == r["edid"]]
+        assert hit and hit[0].ref("BNAM") == "0A5CB3:Skyrim.esm", r

@@ -11,6 +11,7 @@ of tools/newworld/rebuild.py.
   the places' stock name one record;
 - `recipes`: every forge and tempering recipe (a forge row with no station is a relic's: none is written);
 - `new_items`: the MISC records of ours an ingredient needs (ANW_Flint);
+- `cooking`: the mods' cooking-pot recipes we carry (cooking.json), copied whole by the writer;
 - `perk_text`: each smithing perk a forge recipe asks for -> its description naming our materials it forges.
 The writer (tools/ArgoniaPlugin/NewWorld.cs `Smithing`) copies each item, sets the overrides, adds the new items and one
 COBJ per recipe, and writes `smithing/copies.json` (each source key -> our copy's key), which the places' build links
@@ -60,7 +61,8 @@ def records() -> dict:
     rules = json.loads((STOCK / "recipe_rules.json").read_text())
     names = {r["item"]: r["name"] for r in split.item_materials()["wares"].values() if r.get("name")}
     return {"items": items, "overrides": overrides, "recipes": recipes, "new_items": rules["new_items"], "ware_names": names,
-            "perk_text": perk_text(rdoc["recipes"], rules["perk_text"])}
+            "perk_text": perk_text(rdoc["recipes"], rules["perk_text"]),
+            "cooking": json.loads((STOCK / "cooking.json").read_text())["recipes"]}
 
 
 def perk_text(recipes: list[dict], rules: dict) -> dict[str, str]:
@@ -167,6 +169,10 @@ def check(out: Path = OUT, esm: Path | None = None) -> int:
     for p, text in (doc.get("perk_text") or {}).items():
         if built.get(p) != text:
             bad.append(f"perk {p}: description {built.get(p)!r}, want {text!r}")
+    cooked = {r.edid for r in E.Plugin.read(esm, {"COBJ"}).records()}
+    for c in doc.get("cooking") or []:
+        if not any(e and e.endswith("_" + c["edid"]) for e in cooked):
+            bad.append(f"cooking recipe {c['plugin']}:{c['edid']}: not copied into the world file")
     for b in bad[:60]:
         print(b)
     n_c = sum(len(v) for v in by_out.values() if v and v[0]["out"] in ours.values())

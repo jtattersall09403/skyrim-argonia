@@ -880,6 +880,16 @@ static class NewWorld
                 n++;
             }
         Console.WriteLine($"  smithing: {n} perk descriptions");
+        // the mods' cooking-pot recipes we carry (cooking.json; owner, #128 item 27): each copied whole as ours, its food
+        // and ingredients copied or linked as every other copy (one record per source)
+        var cooked = 0;
+        if (JsonDocument.Parse(File.ReadAllText(rj)).RootElement.TryGetProperty("cooking", out var ck))
+            foreach (var c in ck.EnumerateArray())
+            {
+                fc.Get(c.GetProperty("plugin").GetString()!, c.GetProperty("edid").GetString()!, forceCopy: true);
+                cooked++;
+            }
+        Console.WriteLine($"  smithing: {cooked} cooking recipes");
     }
 
     // The small signature things (<plugin dir>/dressing/cy*.jsonl, tools/newworld/dressing/place.py): one reference a line,
