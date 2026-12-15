@@ -638,15 +638,15 @@
     "dz": -135.07,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatEggTendersQuarters",
      "space": "01ArgonianHouseinside.10",
      "arrival": [
       -74134.6,
       64285.0
      ],
      "rehoused": {
-      "from": "bmv.helstrom/01ArgonianHouseinside",
-      "why": "Gaxeel-Oru's household works with its hands: Keeba Hollow's crafter's house, a work bench and baskets about the hearth"
+      "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseCrafter",
+      "why": "Gaxeel-Oru's household of four in a one-storey thatched hut that fits the small mud dwelling outside; the Keeba crafter's pod stood 7.8 m high inside a 5 m hut"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -666,15 +666,15 @@
     "dz": -130.77,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatEldersHut",
      "space": "01ArgonianHouseinside.11",
      "arrival": [
       -74678.9,
       62896.1
      ],
      "rehoused": {
-      "from": "bmv.helstrom/01ArgonianHouseinside",
-      "why": "Beelum-Sah's household: a Murkmire house of two rooms, a kitchen by the door and sleeping places behind"
+      "from": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
+      "why": "Beelum-Sah's household of four in a one-storey thatched hut that fits the small mud dwelling outside; the Lilmoth stablemaster's house held three floors inside a one-storey 5 m hut"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
@@ -750,15 +750,15 @@
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
+     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatAccommodationHut",
      "space": "01ArgonianHouseinside.14",
      "arrival": [
       -83204.7,
       73444.5
      ],
      "rehoused": {
-      "from": "kingofthemurkmire.lilmothlocation/LilmothDrainingHouse",
-      "why": "Hameel-Jo's household fishes the channel: Keeba Hollow's fisher's house, nets and traps by a low hearth, under a reed roof as the dome outside"
+      "from": "kingofthemurkmire.keebahollowlocation/KeebaHouseFisher",
+      "why": "Hameel-Jo's household of four in a one-storey thatched lodging hut that fits the small mud dwelling outside; the Keeba fisher's pod held two floors inside a one-storey 5 m hut"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
