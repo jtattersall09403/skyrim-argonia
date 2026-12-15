@@ -975,7 +975,7 @@ def test_the_state_of_14_37_the_seed_and_the_daemon_both_start(tmp_path, monkeyp
     HL.record(tmp_path, "look daemon helstrom", 4.5 * HL.GB)
     assert HL._fits(tmp_path, "seed-forms ArgoniaQuests")[0]
     assert HL._fits(tmp_path, "look daemon helstrom")[0]
-    monkeypatch.setenv("ARGONIA_HEAVY_PSI", "25")
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI", "60")
     ok, why = HL._fits(tmp_path, "look daemon helstrom")
     assert not ok and "memory pressure" in why
 
@@ -1035,3 +1035,41 @@ def test_admitted_job_gives_its_dotnet_tools_the_lean_heap(monkeypatch):
         import os
         assert os.environ["DOTNET_gcConcurrent"] == "0"
         assert os.environ["DOTNET_GCConserveMemory"] == "5"
+
+
+def test_the_e5624c8cf_queue_a_fitting_check_starts_and_mild_pressure_never_holds_it(tmp_path, monkeypatch):
+    """2026-12-15, the shared test's pass of e5624c8cf: 1.6 GB place checks waited up to 1,584 s behind a place check
+    helstrom owed its growth for its whole 20-minute climb (available 5.5 GB, owed 4.2), and 10-25% memory pressure with
+    5-10 GB available stopped every start. Replayed: the fitting check starts now; only a swap storm stops starts."""
+    from tools.places import heavy_lock as HL
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    holds = {11: 1.6, 12: 0.4}
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: holds.get(pid, 0.0) * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: 5.5 * HL.GB)
+    monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
+    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "3.0")
+    HL.record(tmp_path, "place check helstrom", 5.5 * HL.GB, to_peak=1232.8)
+    HL.record(tmp_path, "place check tribal-camp-m2-m68", 1.6 * HL.GB, to_peak=60.0)
+    HL.record(tmp_path, "place build source", 2.4 * HL.GB, to_peak=396.6)
+    (tmp_path / "running" / "1-0-11").write_text(json.dumps({"kind": "place check helstrom", "pid": 11, "cwd": "/x",
+                                                              "est": 5.5 * HL.GB, "t0": time.time() - 300}))
+    (tmp_path / "running" / "1-0-12").write_text(json.dumps({"kind": "place build source", "pid": 12, "cwd": "/x",
+                                                              "est": 2.4 * HL.GB, "t0": time.time() - 200}))
+    # a head waiting for more than is free, arrived first; the small check behind it
+    t = time.time_ns()
+    head = tmp_path / "queue" / f"1-{t - 10**9:020d}-21"
+    head.write_text(json.dumps({"kind": "place check jal-veesa big", "pid": 21, "cwd": "/x"}))
+    me = tmp_path / "queue" / f"1-{t:020d}-22"
+    me.write_text(json.dumps({"kind": "place check tribal-camp-m2-m68", "pid": 22, "cwd": "/x"}))
+    HL.record(tmp_path, "place check jal-veesa big", 9.1 * HL.GB)
+    assert HL.owed(json.loads((tmp_path / "running" / "1-0-11").read_text()), tmp_path) == 0.0   # past YOUNG_S
+    q = HL._entries(tmp_path, "queue")
+    ok, why = HL._fits(tmp_path, "place check tribal-camp-m2-m68")
+    assert ok, why
+    assert HL.may_run(tmp_path, me, "place check tribal-camp-m2-m68", q, ok, time.time())
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI", "23")
+    assert HL._fits(tmp_path, "place check tribal-camp-m2-m68")[0]                              # mild pressure
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI", "85")
+    assert not HL._fits(tmp_path, "place check tribal-camp-m2-m68")[0]                          # the swap storm

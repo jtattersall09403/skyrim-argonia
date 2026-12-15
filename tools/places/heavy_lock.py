@@ -580,7 +580,11 @@ def owed(e: dict, d: Path | None = None) -> float:
     if holds_children(e) or (ran > YOUNG_S and tree_rss(e["pid"]) < 0.1 * charge(e)):
         return 0.0   # a wrapper whose work runs in children admitted on their own (the shared test): owed nothing
     tpk = ((estimates(d or lock_dir()).get("_tpk") or {}).get(e.get("kind", "")) or [])
-    return grow if ran <= (max(tpk) * MARGIN if tpk else YOUNG_S) else 0.0
+    # owed only while young, at most YOUNG_S whatever the kind's time to peak: a growth reserved for the whole of a
+    # slow climb is memory held back that is free now (2026-12-15, the shared test's pass of e5624c8cf: place check
+    # helstrom owed up to 6 GB for its 20-minute climb while 5.5 GB stood available, and 1.6 GB checks waited 1,584 s);
+    # a job that grows past what was free is met by the pressure brake
+    return grow if ran <= (min(max(tpk) * MARGIN, YOUNG_S) if tpk else YOUNG_S) else 0.0
 
 
 def mem_pressure() -> float:
@@ -597,6 +601,9 @@ def mem_pressure() -> float:
 
 
 BRAKE_PSI = float(os.environ.get("ARGONIA_HEAVY_BRAKE_PSI", "10"))   # some avg10, %: tasks stalled on memory a tenth of the time
+# new starts stop only at this pressure: in the shared test's pass of e5624c8cf, 10 to 49% came with 3 to 10 GB
+# available and held jobs that fitted (most lines 10-25%); 50 to 98% was the swap storm (available 3.0 GB at 85-98%)
+BRAKE_START_PSI = float(os.environ.get("ARGONIA_HEAVY_BRAKE_START_PSI", "50"))
 
 
 def brake_step(d: Path, since: list) -> None:
@@ -643,7 +650,8 @@ def brake() -> str:
     """Why nothing new starts now, or '': memory pressure past BRAKE_PSI. The brake, not a reservation, is what stops
     the machine swapping."""
     p = mem_pressure()
-    return f"memory pressure {p:.0f}% (some avg10) past {BRAKE_PSI:.0f}%: nothing new starts until it eases" if p >= BRAKE_PSI else ""
+    return (f"memory pressure {p:.0f}% (some avg10) past {BRAKE_START_PSI:.0f}%: nothing new starts until it eases"
+            if p >= BRAKE_START_PSI else "")
 
 
 def _free(running) -> float:
@@ -911,8 +919,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 raise BlockingIOError(why)
             if first and (prio == "0" or time.time() - t0 > PASS_HEAD_S.get(prio, 600.0)) and time.time() - release_asked() > 60:
                 ask_release(kind)   # what the play machine waits on: every look daemon finishes its call and quits
-            line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
-            head = line.split(": running:")[-1] if "running:" in line else line   # said again only when the jobs change
+            line = why if first else f"{why}; queue head {q[0][1]['kind']} pid {q[0][1]['pid']}"
+            head = line.split("; running:")[-1] if "running:" in line else line   # said again only when the jobs change
             if head != said:
                 print(f"heavy: waiting: {line}", flush=True)
                 said = head
