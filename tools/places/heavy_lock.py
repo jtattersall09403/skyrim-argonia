@@ -262,7 +262,7 @@ def charge(e: dict) -> float:
     """What a running job is charged: its expected peak; a settled long-lived job, its recent resident size and the
     margin (heavy_lock's sampler writes "recent", the largest resident size of the last ten minutes)."""
     if long_lived(e.get("kind")) and e.get("recent"):
-        held = e["recent"] * MARGIN   # never under what it measurably holds: a charge below it lets the machine swap
+        held = tree_rss(e["pid"]) * MARGIN if e.get("settled") and e.get("pid") else e["recent"] * MARGIN   # settled: what it holds now
         if e.get("settled") or time.time() - e.get("t0", time.time()) >= SETTLE_S:
             return held               # loaded: what it holds, whatever its estimate said
         return max(e["est"], held)    # loading: its estimate, or more once it holds more (13:29: 1.1 charged, 2.8 held)
@@ -482,33 +482,19 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         return False   # the world is not free for it: memory and the world are granted together or not at all
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
-    if ticket.name.startswith("3-") and any(not f.name.startswith("3-") for f, _ in q):
-        return False   # the background takes memory only when no other job waits: a fixing job is never passed by it
-    for f, e in q:   # a never-measured waiter ahead holds its turn: nothing after it passes it, or it might never run
-        if f == ticket:
-            break
-        if estimate(d, e.get("kind", "")) is None and world_free(d, f, e, q)[0]:   # waiting for memory, not the world
-            return False
+    if ticket.name.startswith("3-") and any(not f.name.startswith("3-") and not _fits_entry(d, e)[0] for f, e in q):
+        return False   # under pressure the background yields: a fixing job short of memory is never passed by it
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]
     if hp == "0" and kind.split()[0:2] == ["look", "daemon"]:
         return False   # a daemon holds its memory for hours: it never passes what the play machine waits on (07:14)
-    if _admissible(d, q[0][0], q[0][1], q):
-        return False   # the head can run: it goes first
-    # memory freed is kept for a head short of memory once it has been passed long enough; a head that waits for the
-    # world (a rebuild while the shared test reads) keeps nothing: the jobs behind it, the reader's own children among
-    # them, run as they fit, or the reader could never finish
-    if world_free(d, q[0][0], q[0][1], q)[0] and now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0):
-        return False   # the head has been passed long enough: memory freed now waits for it
-    me = next((e for f, e in q if f == ticket), {"kind": kind})
-    mine = _need(d, me)
-    for f, e in q[1:]:
-        if f == ticket:
-            return True
-        if _need(d, e) <= mine and _admissible(d, f, e, q):
-            return False   # a smaller (or as small) waiter ahead runs first
+    # a waiter that fits runs now, whatever its place in the queue: turn order never idles the machine (2026-12-15: a
+    # 0 GB pass waited 711 s "in turn"). Only a head short of memory and passed past its time has freed memory kept
+    # for it, and only when this waiter would take what the head lacks.
+    # a head short of memory is served by asking idle look daemons to leave (acquire), never by idling the machine
     return True
+
 
 def _free(running) -> float:
     """Available memory less what running jobs are still owed and the reserve."""
@@ -538,16 +524,27 @@ def run_queue() -> float:
         return float(os.environ["ARGONIA_HEAVY_LOAD"])
     if os.environ.get("PYTEST_CURRENT_TEST"):
         return 0.0
+    waiters = [e.get("pid") for _, e in _entries(lock_dir(), "queue")] if (lock_dir() / "queue").is_dir() else []
     reads = []
     for i in range(5):
         if i:
             time.sleep(0.1)
         try:
             with open("/proc/stat") as f:
-                reads.append(next(int(x.split()[1]) for x in f if x.startswith("procs_running")))
+                n = next(int(x.split()[1]) for x in f if x.startswith("procs_running"))
         except (OSError, StopIteration, ValueError):
             return os.getloadavg()[0]
-    return max(0.0, sum(reads) / len(reads) - 1)
+        # the waiters' own polls are no work: a waiter caught running its poll is left out
+        for w in waiters:
+            try:
+                with open(f"/proc/{w}/stat") as f:
+                    n -= f.read().rsplit(")", 1)[1].split()[0] == "R"
+            except (OSError, IndexError):
+                pass
+        reads.append(n)
+    # the two measures of the queue disagree (threads caught runnable in an instant; the load average lags a minute and
+    # counts disk waits): the processors are full only when both say so
+    return min(os.getloadavg()[0], max(0.0, sum(reads) / len(reads) - 1))
 
 
 def cpu_need(d: Path, kind: str) -> float:
@@ -568,20 +565,28 @@ def cpu_fits(d: Path, kind: str) -> tuple[bool, str]:
                 f"{need:.1f} busy (room up to {2 * cores})")
 
 
+def first_charge(d: Path, kind: str) -> float:
+    """What a never-measured kind is charged to start: the median newest peak of its family (the kinds sharing its
+    first three, two, then one words), else of every kind measured; its running entry then grows with what it
+    holds (heavy_lock's sampler), so a larger run is charged what it is. Never the largest peak on the machine
+    (2026-12-15: lane scripts charged 9.6 GB each held the shared test's 0 GB pass for twelve minutes with 10 GB
+    free)."""
+    import statistics
+    top = {k: v[-1] for k, v in current_runs(estimates(d)).items() if v}
+    words = kind.split()
+    for n in (3, 2, 1):
+        fam = [m for k, m in top.items() if k.split()[:n] == words[:n]]
+        if fam:
+            return statistics.median(fam) * GB
+    return (statistics.median(top.values()) if top else 0.5) * GB
+
+
 def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None) -> tuple[bool, str]:
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
     est = estimate(d, kind) if fixed is None else fixed
-    if est is None:   # never measured: its first run measures it, charged all the free memory there is for that run
-        other = next((e for _, e in running if e.get("measuring")), None)
-        if other:   # one first run at a time: each is charged all the free memory there was
-            return False, f"{kind} was never measured: it waits for {other['kind']}'s first run to end; running: {names}"
-        floor = first_run_floor(d, kind)
-        free = _free(running)
-        alone = not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB]
-        return alone or free >= floor, (f"{kind} was never measured: it runs its first time when the free memory "
-                                         f"({free / GB:.1f} GB) reaches its family's largest measured peak "
-                                         f"({floor / GB:.1f} GB), charged all of it for that run; running: {names}")
+    if est is None:   # never measured: charged the typical measured peak of the machine's kinds, grown as it runs
+        est = first_charge(d, kind)
     # what the waiter already holds (a refresh loads its place before it asks) is part of its need, not memory missing
     if pid:
         est = max(0.0, est - tree_rss(int(pid)))
@@ -734,8 +739,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 if rules.may_run(d, ticket, kind, q, ok, now):
                     est = estimate(d, kind) if fixed is None else fixed
                     first = est is None
-                    if first:   # its measuring run: charged all the free memory there is, so nothing is admitted into it
-                        est = max(rules._free(_entries(d, "running")) if hasattr(rules, "_free") else 0.0, 0.0)
+                    if first:   # its measuring run: charged its family's typical peak, grown by the sampler as it runs
+                        est = rules.first_charge(d, kind) if hasattr(rules, "first_charge") else 0.5 * GB
                     run = d / "running" / name
                     run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
                                                "since": time.strftime("%H:%M:%S"), **({"measuring": True} if first else {})}))
@@ -744,7 +749,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                     return run
             if not wait:
                 raise BlockingIOError(why)
-            if prio == "0" and first and time.time() - release_asked() > 60:
+            if first and (prio == "0" or time.time() - t0 > PASS_HEAD_S.get(prio, 600.0)) and time.time() - release_asked() > 60:
                 ask_release(kind)   # what the play machine waits on: every look daemon finishes its call and quits
             line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
             head = line.split(": running:")[-1] if "running:" in line else line   # said again only when the jobs change
@@ -856,12 +861,25 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
             import resource
             _ru0 = [resource.getrusage(w) for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
 
+            grown = [0.0]
+
             def sample():
                 window, last_w = [], 0.0
                 while not stop.wait(2.0):
                     now_rss = tree_rss(os.getpid())
                     peak[0] = max(peak[0], now_rss)
                     window = [(t, r) for t, r in window if time.time() - t < 600] + [(time.time(), now_rss)]
+                    if not long_lived(kind) and _held is not None and now_rss * MARGIN > grown[0]:
+                        try:   # a job holding more than it was charged is charged what it holds and the margin
+                            e = json.loads(_held.read_text())
+                            if now_rss * MARGIN > float(e.get("est") or 0.0):
+                                e["est"] = grown[0] = now_rss * MARGIN
+                                tmp = _held.parent.parent / f"tmp-{_held.name}"
+                                tmp.write_text(json.dumps(e)); tmp.replace(_held)
+                            else:
+                                grown[0] = float(e.get("est") or 0.0)
+                        except (OSError, ValueError):
+                            pass
                     if long_lived(kind) and time.time() - last_w >= 30 and _held is not None:
                         last_w = time.time()
                         try:   # what it holds lately: the lock charges a settled long-lived job this

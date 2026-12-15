@@ -241,13 +241,15 @@ One admission decides for the whole machine, `tools/places/heavy_lock.py` (insta
 anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a capture, a gate, a lane's studio) runs as
 `~/.argonia/bin/heavy <command>`, under `tooling/job_guard.sh` when it is long. Nothing else is owed:
 
-1. The kind is the command's own words (`heavy_lock.command_kind`: a scratch script by its lane and name, switches
-   included); its charge is its own measured peaks, its processor use its own measured cores. A kind never measured
-   runs its first time charged all the free memory there is. `HEAVY_NEED_MB` says what a new kind expects until
-   then; it is never its charge afterwards.
+1. The kind is the command's own words (`heavy_lock.command_kind`: a scratch script as `script <lane> <name>`,
+   switches included); its charge is its own measured peaks, its processor use its own measured cores. A kind never
+   measured starts on the typical peak of its family (the lane's scripts, then every script, then every kind) and is
+   charged more as soon as it holds more. `HEAVY_NEED_MB` says what a new kind expects until it is measured.
 2. A job starts when its charge fits the memory free now (less what running jobs are still owed and a 1 GB reserve)
-   and the runnable tasks plus its cores are within two per core. A job alone on the machine always starts. No count
-   of jobs or lanes decides.
+   and the tasks runnable now plus its cores are within two per core, whatever waits ahead of it: no turn order idles
+   the machine. Under pressure the background class (the shared test) yields to work short of memory, and a job short
+   of memory past its pass time asks idle look daemons to leave. A job alone always starts. No count of jobs or lanes
+   decides. A settled daemon is charged what it holds now.
 3. A lane's studio and a look daemon are admitted, charged what they hold, and leave after five minutes with no
    request; the owner's studio (port 8765) is never queued or closed.
 4. What escapes it is seen: the tick lists every process over 0.5 GB outside the admission with its lane
@@ -260,7 +262,9 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
 
 Lessons (2026-12-15, load 28 to 45 on 4 cores for an hour, 7.3 of 8 GB swap): two admissions that do not read each
 other each see the other's jobs as nothing running; a charge guessed from keywords is not a measurement; a memory
-gate alone lets processor-bound jobs pile up until every one of them misses its time; a command's switches change
+gate alone lets processor-bound jobs pile up until every one of them misses its time; a never-measured job charged the
+machine's largest peak, or a strict turn order, idles the machine with jobs waiting (stalled 30 minutes, 15 waiting,
+8 GB free); the load average lags and counts disk waits; a command's switches change
 its peak (`--all` 4.8 GB against 0.76); a rule asking lanes to use `heavy` is not enforcement without a reading that
 shows who did not.
 

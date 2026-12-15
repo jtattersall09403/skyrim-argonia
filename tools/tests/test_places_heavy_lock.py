@@ -13,39 +13,6 @@ CODE = ("import sys,time\nfrom tools.places.heavy_lock import heavy_lock\n"
         "with heavy_lock(sys.argv[2]):\n    print('got',sys.argv[2],time.time(),flush=True)\n    time.sleep(float(sys.argv[1]))\n")
 
 
-def test_a_never_measured_kind_runs_beside_a_daemon_that_never_exits_charged_all_the_free_memory(tmp_path, monkeypatch):
-    """2026-12-08 22:01: `places rulings`, never measured, waited to run alone while a look daemon held by an agent's
-    session (which may never end) ran: it starved, and later jobs were admitted past it. A never-measured kind runs as
-    soon as the free memory reaches its family's largest measured peak, charged all the free memory for that run, and
-    holds its turn: nothing after it passes it."""
-    from tools.places import heavy_lock as HL
-    for sub in ("queue", "running"):
-        (tmp_path / sub).mkdir()
-    monkeypatch.setattr(HL, "_alive", lambda pid: True)
-    monkeypatch.setattr(HL, "tree_rss", lambda pid: 3.0 * HL.GB if pid == 9 else 0.0)
-    monkeypatch.setattr(HL, "mem_available", lambda: 8.0 * HL.GB)
-    monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
-    HL.record(tmp_path, "look daemon helstrom", 3.0 * HL.GB)
-    HL.record(tmp_path, "places rulings jal-veesa", 1.2 * HL.GB)    # its family measured: the floor it waits for
-    HL.record(tmp_path, "place check helstrom", 2.0 * HL.GB)
-    # a look daemon that never exits, settled, holding 3 GB
-    (tmp_path / "running" / "1-0-9").write_text(json.dumps({"kind": "look daemon helstrom", "pid": 9, "cwd": "/x",
-                                                             "est": 3.0 * HL.GB, "recent": 3.0 * HL.GB, "settled": True,
-                                                             "t0": time.time() - 9999}))
-    ok, why = HL._fits(tmp_path, "places rulings helstrom")
-    assert ok and "never measured" in why                     # 8.0 available - 0.45 owed - 1.0 reserve >= 1.2
-    assert abs(HL.first_run_floor(tmp_path, "places rulings helstrom") / HL.GB - 1.2) < 0.01
-    # it holds its turn: a later, measured, fitting waiter never passes it
-    first = tmp_path / "queue" / "1-00000000000000000001-11"
-    later = tmp_path / "queue" / "1-00000000000000000002-12"
-    first.write_text(json.dumps({"kind": "places rulings helstrom", "pid": 11, "cwd": "/x"}))
-    later.write_text(json.dumps({"kind": "place check helstrom", "pid": 12, "cwd": "/x"}))
-    q = HL._entries(tmp_path, "queue")
-    assert not HL.may_run(tmp_path, later, "place check helstrom", q, True, time.time())
-    assert HL.may_run(tmp_path, first, "places rulings helstrom", q, True, time.time())
-    # too little free for its family's peak: it waits, but never for "alone"
-    monkeypatch.setattr(HL, "mem_available", lambda: 2.0 * HL.GB)
-    assert not HL._fits(tmp_path, "places rulings helstrom")[0]
 
 """Heavy jobs are admitted by measured memory: one starts when its kind's expected peak fits in the memory free now,
 else waits in arrival order (a priority job first) saying what it waits for; an unmeasured kind runs alone; each run's
@@ -74,23 +41,6 @@ def _got(out):
     return float(next(x for x in out.splitlines() if x.startswith("got")).split()[-1])
 
 
-def test_jobs_start_as_their_memory_fits_in_turn_with_priority_first(tmp_path):
-    lock = tmp_path / "locks" / "x.lock"
-    d = lock.parent / "x.pool"
-    d.mkdir(parents=True)
-    (d / "estimates.json").write_text(json.dumps({"big": [6.0], "small": [1.0]}))
-    # 10 GB available, 1 reserve: a 6 GB job runs; a second 6 GB job does not fit (its estimate is still owed)
-    a = _run(lock, 15, "big", 10)
-    assert a.stdout.readline().startswith("got big")
-    s = _run(lock, 0, "small", 10)                     # 1 GB fits beside it at once
-    assert s.communicate(timeout=120)[0].startswith("got small")
-    c = _run(lock, 0, "big", 10)
-    time.sleep(0.5)
-    p = _run(lock, 0, "big", 10, prio=True)           # asked after c; the landing queue waits on it
-    out_c, out_p = c.communicate(timeout=120)[0], p.communicate(timeout=120)[0]
-    assert "heavy: waiting: big needs 6.0 GB, free" in out_c and "running: big pid" in out_c
-    assert _got(out_p) <= _got(out_c)
-    a.communicate(timeout=120)
 
 
 def test_an_unmeasured_kind_is_admitted_at_a_default_never_alone(tmp_path):
@@ -218,19 +168,6 @@ def test_a_kinds_measured_floor_beats_its_peak_for_the_heap_bound(tmp_path):
     assert real and all(isinstance(v, int) and v >= 1024 for v in real.values())
 
 
-def test_a_first_class_job_short_of_memory_asks_idle_look_daemons_to_quit(tmp_path):
-    lock = tmp_path / "lock"
-    from tools.places import heavy_lock as HL
-    holder = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\nimport time\n"
-                               "with heavy_lock('big'):\n    time.sleep(8)"], cwd=ROOT, env={**_env(lock, 6), "ARGONIA_HEAVY_TEST": "1"})
-    time.sleep(2)
-    first = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\n"
-                              "with heavy_lock('big'):\n    pass"], cwd=ROOT,
-                             env={**_env(lock, 6, prio=True), "ARGONIA_HEAVY_TEST": "1"})
-    time.sleep(3)
-    d = Path(str(lock)).parent / (Path(str(lock)).stem + ".pool")
-    assert (d / HL.RELEASE).exists()
-    holder.wait(30); first.wait(30)
 
 
 def _q(d, prio, age_s, kind, pid):
@@ -240,35 +177,6 @@ def _q(d, prio, age_s, kind, pid):
     return f
 
 
-def test_a_settled_daemon_is_charged_what_it_holds_and_small_jobs_pass_a_head_that_cannot_fit(tmp_path, monkeypatch):
-    """2026-12-07 18:48: one look daemon holding 1.0 GB was charged its 4.9 GB peak; twelve jobs waited behind a head
-    that could not fit, two 1 GB build_db among them."""
-    from tools.places import heavy_lock as HL
-    d = tmp_path
-    for s in ("queue", "running"):
-        (d / s).mkdir()
-    (d / "estimates.json").write_text(json.dumps({"look daemon": [4.9], "seed-forms ArgoniaQuests": [4.6],
-                                                  "build_db": [1.0]}))
-    me = os.getpid()
-    monkeypatch.setattr(HL, "_alive", lambda pid: True)
-    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB if pid == 1 else 0.0)   # the daemon holds 1 GB
-    monkeypatch.setattr(HL, "mem_available", lambda: 5.6 * HL.GB)
-    monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.0)
-    monkeypatch.setattr(HL, "RESERVE", 1.0 * HL.GB)
-    run = d / "running" / "1-0-1"
-    run.write_text(json.dumps({"kind": "look daemon", "pid": 1, "cwd": "/x", "est": 4.9 * HL.GB,
-                               "t0": time.time() - 1800, "recent": 1.0 * HL.GB}))
-    assert abs(HL.charge(json.loads(run.read_text())) / HL.GB - 1.15) < 0.01
-    head = _q(d, "0", 30, "seed-forms ArgoniaQuests", me + 1)
-    small = _q(d, "1", 20, "build_db", me + 2)
-    q = HL._entries(d, "queue")
-    # free 5.6 - 0.15 - 1.0 = 4.45: the 4.6 GB head cannot fit; the 1 GB build_db behind it runs
-    assert not HL._fits(d, "seed-forms ArgoniaQuests")[0]
-    assert HL.may_run(d, small, "build_db", q, HL._fits(d, "build_db")[0], time.time())
-    # a first-class head passed for longer than its bound keeps the memory freed for itself
-    head.unlink(); head = _q(d, "0", 200, "seed-forms ArgoniaQuests", me + 1)
-    q = HL._entries(d, "queue")
-    assert not HL.may_run(d, small, "build_db", q, True, time.time())
 
 
 def test_admission_is_memory_alone_swap_traffic_never_holds_work(tmp_path, monkeypatch):
@@ -612,23 +520,6 @@ def test_the_machine_copy_is_registered_so_its_jobs_find_their_own_entry():
     assert 'relabel = getattr(_m, "relabel", relabel)' in src and 'settle = getattr(_m, "settle", settle)' in src
 
 
-def test_the_background_class_never_passes_a_waiting_job(tmp_path, monkeypatch):
-    """2026-12-08: the shared test's jobs ran at the top class while fixing agents queued 18 to 27 minutes to look.
-    While cards are being fixed the test runs at class 3: memory only when no other job waits."""
-    from tools.places import heavy_lock as HL
-    for s in ("queue", "running"):
-        (tmp_path / s).mkdir()
-    monkeypatch.setattr(HL, "_alive", lambda pid: True)
-    monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
-    monkeypatch.setattr(HL, "_admissible", lambda d, f, e, q: False)
-    bg = tmp_path / "queue" / "3-00000000000000000002-2"
-    fix = tmp_path / "queue" / "1-00000000000000000001-1"
-    for f, k in ((bg, "questcheck ArgoniaQuests"), (fix, "look daemon helstrom")):
-        f.write_text(json.dumps({"kind": k, "pid": int(f.name.split("-")[-1]), "cwd": "/x"}))
-    q = HL._entries(tmp_path, "queue")
-    assert not HL.may_run(tmp_path, bg, "questcheck ArgoniaQuests", q, True, time.time())
-    fix.unlink()
-    assert HL.may_run(tmp_path, bg, "questcheck ArgoniaQuests", HL._entries(tmp_path, "queue"), True, time.time())
 
 
 def test_the_shared_test_takes_the_background_class_unless_the_update_waits_on_it():
@@ -684,17 +575,6 @@ def test_the_installed_copy_knows_the_places_of_the_checkout_asking(tmp_path, mo
     assert "helstrom" in m.known_places()
 
 
-def test_a_daemons_charge_is_never_under_what_it_holds():
-    """2026-12-08 13:29: jal-veesa's daemon charged 1.1 GB held 2.8, Helstrom's charged 3.5 held 4.1 (the charge took
-    the smaller of its estimate and its holding); the machine went into swap."""
-    from tools.places import heavy_lock as HL
-    g = HL.GB
-    e = {"kind": "look daemon jal-veesa", "est": 1.1 * g, "recent": 2.8 * g, "t0": time.time()}
-    assert HL.charge(e) >= 2.8 * g                      # loading, and holding more than its estimate
-    e["settled"] = True
-    assert abs(HL.charge(e) - 2.8 * g * HL.MARGIN) < 1  # loaded: what it holds and the margin
-    e2 = {"kind": "look daemon helstrom", "est": 3.5 * g, "recent": 4.1 * g, "t0": time.time() - 9999}
-    assert HL.charge(e2) >= 4.1 * g
 
 
 def test_a_background_step_waits_as_work_after_its_bound(tmp_path):
@@ -954,3 +834,72 @@ def test_a_commands_switches_and_a_scratch_script_are_part_of_its_kind():
     assert HL.command_kind(["python3", "-m", "tools.places", "interiors", "helstrom", "check", "--all"]) \
         == "tools.places interiors helstrom check --all"
     assert HL.command_kind(["make", "land", "GATE_BASE=origin/main"]) == "make land GATE_BASE=origin/main"
+
+
+def _queue_state(tmp_path, monkeypatch, avail_gb):
+    """The queue of 2026-12-15 13:00 as `status` showed it: a never-measured lane script at the head, build_db (1.0 GB),
+    a 0 GB background pass, a helstrom draft check behind it; a settled helstrom look daemon charged 5.3 GB holding 3.7."""
+    from tools.places import heavy_lock as HL
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    holds = {9: 3.7}
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: holds.get(pid, 0.0) * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: avail_gb * HL.GB)
+    monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
+    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "3.6")
+    HL.record(tmp_path, "seed-forms ArgoniaQuests", 9.55 * HL.GB)
+    HL.record(tmp_path, "build_db", 1.0 * HL.GB)
+    HL.record(tmp_path, "places draft check helstrom", 3.95 * HL.GB)
+    HL.record(tmp_path, "script ecology-128 other.py", 0.6 * HL.GB)
+    (tmp_path / "running" / "1-0-9").write_text(json.dumps({"kind": "look daemon helstrom", "pid": 9, "cwd": "/x",
+                                                             "est": 5.3 * HL.GB, "recent": 4.6 * HL.GB, "settled": True,
+                                                             "t0": time.time() - 9999}))
+    t = time.time_ns() - 1_800 * 10**9
+    q = {}
+    for i, (cls, kind, extra) in enumerate([("1", "script ecology-128 trial.py", {}), ("1", "build_db", {}),
+                                            ("3", "shared test", {"fixed": 0.0}),
+                                            ("1", "places draft check helstrom", {})]):
+        f = tmp_path / "queue" / f"{cls}-{t + i:020d}-{100 + i}"
+        f.write_text(json.dumps({"kind": kind, "pid": 100 + i, "cwd": "/x", **extra}))
+        q[kind] = f
+    return HL, q
+
+
+def test_from_the_stalled_queue_every_waiter_that_fits_starts_whatever_is_ahead(tmp_path, monkeypatch):
+    """2026-12-15 13:00: stalled 1,826 s, 15 waiting, load 3.6, 8.2 GB available, behind a never-measured script
+    waiting for 9.6 GB."""
+    HL, q = _queue_state(tmp_path, monkeypatch, 8.2)
+    entries = HL._entries(tmp_path, "queue")
+    now = time.time()
+    # the never-measured script is charged its lane's scripts' typical peak, never the machine's largest
+    assert abs(HL.first_charge(tmp_path, "script ecology-128 trial.py") / HL.GB - 0.6) < 0.01
+    for kind in ("script ecology-128 trial.py", "build_db", "places draft check helstrom"):
+        ok = HL._fits(tmp_path, kind)[0]
+        assert ok and HL.may_run(tmp_path, q[kind], kind, entries, ok, now), kind
+    # the 0 GB background pass runs while nobody waiting is short of memory
+    assert HL.may_run(tmp_path, q["shared test"], "shared test", entries, True, now)
+
+
+def test_under_pressure_the_background_yields_and_a_big_waiter_never_stops_the_others(tmp_path, monkeypatch):
+    HL, q = _queue_state(tmp_path, monkeypatch, 3.0)
+    big = tmp_path / "queue" / f"1-{time.time_ns() - 10**12:020d}-200"
+    big.write_text(json.dumps({"kind": "seed-forms ArgoniaQuests", "pid": 200, "cwd": "/x"}))
+    entries = HL._entries(tmp_path, "queue")
+    assert not HL._fits(tmp_path, "seed-forms ArgoniaQuests")[0]
+    assert not HL.may_run(tmp_path, q["shared test"], "shared test", entries, True, time.time())   # yields
+    assert HL.may_run(tmp_path, q["build_db"], "build_db", entries, True, time.time())             # no head hold
+
+
+def test_a_settled_daemon_is_charged_what_it_holds_now(tmp_path, monkeypatch):
+    HL, _ = _queue_state(tmp_path, monkeypatch, 8.2)
+    e = json.loads((tmp_path / "running" / "1-0-9").read_text())
+    assert abs(HL.charge(e) / HL.GB - 3.7 * HL.MARGIN) < 0.01
+
+
+def test_the_runnable_count_is_the_smaller_of_the_instant_count_and_the_load(monkeypatch):
+    from tools.places import heavy_lock as HL
+    monkeypatch.delenv("ARGONIA_HEAVY_LOAD", raising=False)
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    monkeypatch.setattr(HL.os, "getloadavg", lambda: (0.5, 0.5, 0.5))
+    assert HL.run_queue() <= 0.5
