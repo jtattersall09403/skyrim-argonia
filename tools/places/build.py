@@ -87,7 +87,9 @@ PATH_WALK_REACH = 96.0  # units beyond a path's half width that count as the pat
 PATH_SEAM_FADE = 4.0  # vertices over which a texture a repainted quadrant cannot keep fades out toward it
 PLACE_MASTERS = {"Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Black Marsh.esm"}  # Write.cs Masters
 NAV_RING = 3  # the navmesh window: the touched cells plus this many rings (ring 1 overridden, ring 2 must match)
+# the C# steps' heap held close to what is live (heavy_lock.DOTNET_GC: a ground extract 2.1 GB to 1.5 GB, same output)
 DOTNET_ENV = dict(os.environ, DOTNET_ROOT=str(Path.home() / ".dotnet"), DOTNET_NOLOGO="1", DOTNET_CLI_TELEMETRY_OPTOUT="1",
+                  **__import__("tools.places.heavy_lock", fromlist=["DOTNET_GC"]).DOTNET_GC,
                   PATH=f"{Path.home() / '.dotnet'}:{os.environ.get('PATH', '')}")
 
 

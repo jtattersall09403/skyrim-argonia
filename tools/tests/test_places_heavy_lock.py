@@ -1022,3 +1022,16 @@ def test_own_rss_leaves_out_a_child_admitted_on_its_own(tmp_path, monkeypatch):
         assert H.tree_rss(os.getpid()) - H.own_rss(os.getpid()) > 150 << 20
     finally:
         child.kill()
+
+
+def test_admitted_job_gives_its_dotnet_tools_the_lean_heap(monkeypatch):
+    """A .NET tool started by an admitted job conserves memory with no background collection (a ground extract 2.14
+    to 1.55 GB, the same bundle); a setting already given wins."""
+    from tools.places import heavy_lock as H
+    monkeypatch.delenv("DOTNET_gcConcurrent", raising=False)
+    monkeypatch.setenv("DOTNET_GCConserveMemory", "5")
+    monkeypatch.setenv("ARGONIA_PLACES_NO_LOCK", "1")
+    with H.heavy_lock("probe"):
+        import os
+        assert os.environ["DOTNET_gcConcurrent"] == "0"
+        assert os.environ["DOTNET_GCConserveMemory"] == "5"

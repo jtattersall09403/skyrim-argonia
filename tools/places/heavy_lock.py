@@ -172,6 +172,13 @@ def _descendants(pid: int) -> set:
     return seen
 
 
+# Every .NET tool an admitted job starts keeps its heap close to what is live: conserving memory (compacts the large
+# object heap rather than growing) and no background collection (its heap grows beside the work). Measured on a
+# ground extract (tribal-camp-m2-m68): 2.14 GB to 1.55 GB, the bundle's files byte-identical (2026-12-15). A setting
+# already in the environment (plugin.sh's seed bound) wins.
+DOTNET_GC = {"DOTNET_GCConserveMemory": "7", "DOTNET_gcConcurrent": "0"}
+
+
 def _alive(pid: int) -> bool:
     try:
         os.kill(pid, 0)
@@ -997,6 +1004,8 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                fixed_gb: float | None = None, declared_gb: float | None = None):
     """Admitted for memory and the world together. `world`: what the job does to the world (none, read, write; by default
     by its kind, world_mode); `fixed_gb`: the peak it declares instead of its kind's measure (never recorded)."""
+    for k, v in DOTNET_GC.items():   # the .NET tools it starts (an extract, a place build step)
+        os.environ.setdefault(k, v)
     global _depth, _held
     if os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1" or os.environ.get("ARGONIA_HEAVY_HELD") == "1":
         yield      # a job started inside an admitted job is that job: it never queues behind its own parent
