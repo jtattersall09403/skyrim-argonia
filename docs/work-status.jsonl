@@ -607,6 +607,7 @@
 {"item": "ask:i128-11", "state": "start", "by": "barge place-drafter ac4789a6abf50a8de", "evidence": "barge place-drafter ac4789a6abf50a8de", "at": "2026-12-15T12:18:39Z"}
 {"item": "ask:i128-30", "state": "start", "by": "karsh-naal place-drafter ad0934a42f03b8fd1", "evidence": "karsh-naal place-drafter ad0934a42f03b8fd1", "at": "2026-12-15T12:19:13Z"}
 {"item": "ask:i128-31", "state": "start", "by": "karsh-naal place-drafter ad0934a42f03b8fd1", "evidence": "karsh-naal place-drafter ad0934a42f03b8fd1", "at": "2026-12-15T12:19:45Z"}
+{"item": "ask:i128-1", "state": "start", "by": "process-128 deliver a82a261362503ce3c", "evidence": "process-128 deliver a82a261362503ce3c", "at": "2026-12-15T12:20:10Z"}
 {"item": "ask:i128-15", "state": "start", "by": "ground-128", "evidence": "ground-128", "at": "2026-12-15T12:15:52Z", "lane": "worktree-agent-a4469a3540d5d38a7"}
 {"item": "ask:i128-54", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T12:00:22Z", "lane": "worktree-agent-a8a5445874da04897"}
 {"item": "ask:i128-54:landed", "state": "done", "evidence": "5707ab96a: music: our own versions of Skyrim's other stings, wired as Skyrim wires its own (#128 item 54)", "at": "2026-12-15T12:10:28Z"}
