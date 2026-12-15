@@ -31,6 +31,30 @@ RELEASE_WINDOW_S = 300.0   # an ask for memory older than this is spent
 # (Helstrom 2026-12-15: median 2 s between calls, nine in ten under 41 s), and a daemon that leaves mid-room costs a
 # fresh admission (311 s mean wait over 15 restarts) and a scene load
 RELEASE_IDLE_S = float(os.environ.get("LOOK_RELEASE_IDLE", "60"))
+# a room's daemon (RELEASE_SMALL_GB or less) stays this long after its last call, a release ask included: the Helstrom
+# agent's gaps between look calls (timelogs 0007-0008, 1,115 gaps) are p90 17 s, p95 102 s, and 23 over 900 s (the
+# ends of passes); a start costs a re-admission (279 to 618 s measured) and a page load
+WORKING_IDLE_S = float(os.environ.get("LOOK_WORKING_IDLE", "900"))
+STARTS = LOOK_OUT / "starts.jsonl"
+
+
+def note_start(secs: float) -> None:
+    """The seconds a start took from the call that asked for it to the daemon's answer ready (admission wait included)."""
+    try:
+        STARTS.parent.mkdir(parents=True, exist_ok=True)
+        with STARTS.open("a") as f:
+            f.write(json.dumps({"at": time.time(), "s": round(secs, 1)}) + "\n")
+    except OSError:
+        pass
+
+
+def expected_start_s() -> float | None:
+    """The median of this checkout's last five starts, or None before the first."""
+    try:
+        xs = [json.loads(ln)["s"] for ln in STARTS.read_text().splitlines()[-5:] if ln.strip()]
+    except (OSError, ValueError, KeyError):
+        return None
+    return sorted(xs)[len(xs) // 2] if xs else None
 RELEASE_SMALL_GB = 3.0   # more than one room drawing holds (2.3 to 2.8 GB measured: daemon, studio, browser): a whole place's page gives it back after the call in hand
 
 
@@ -292,7 +316,7 @@ class Daemon:
         place, verb, args = req["place"], req["verb"], list(req.get("args") or [])
         if place:   # charged and measured as the place it opens (Helstrom's scene is not an outpost's)
             from tools.places import heavy_lock
-            heavy_lock.relabel(f"look daemon {place}")
+            heavy_lock.relabel(kind_of(place, verb, args))
         sess = load_session(place)
         t0 = time.time()
         stamp = files_stamp(place)
@@ -377,12 +401,13 @@ def uncommitted(place: str, places=None) -> bool:
 def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
     """Why the daemon should leave now, or None: no request for IDLE seconds, its checkout gone, its browser or its
     studio server dead."""
-    if now - last >= IDLE:
+    room = held_gb() <= RELEASE_SMALL_GB   # a room's daemon: kept through its agent's pauses
+    if now - last >= (WORKING_IDLE_S if room else IDLE):
         return f"idle {now - last:.0f} s"
     owner = getattr(d, "owner", None)   # the agent session that started it (CLAUDE_PID): gone, nobody will call again
     if owner and not _pid_alive(owner):
         return f"its caller's session {owner} ended"
-    if now - last >= SHORT_IDLE and (short := machine_short()):
+    if not room and now - last >= SHORT_IDLE and (short := machine_short()):
         return f"idle {now - last:.0f} s while {short}"
     # a job the play machine waits on is short of memory (tools/places/heavy_lock.py): the daemon finishes the call in
     # hand and gives its memory back (its session is on disk; the next call reopens it in about 35 s); a daemon
@@ -390,7 +415,7 @@ def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
     from tools.places import heavy_lock
     asked = heavy_lock.release_asked()
     if asked and asked > getattr(d, "t_start", 0.0) and now - asked < RELEASE_WINDOW_S and \
-            (now - last >= RELEASE_IDLE_S or held_gb() > RELEASE_SMALL_GB):
+            (now - last >= WORKING_IDLE_S or not room):
         return f"memory asked for by {heavy_lock.release_by()}"
     if not (root / "tools" / "places").is_dir():
         return f"its checkout {root} is gone"
@@ -427,7 +452,20 @@ def machine_short() -> str | None:
     return None
 
 
-def needs_readmit(place: str) -> str | None:
+def kind_of(place: str, verb: str = "", args=None) -> str:
+    """The admission kind a call charges: `look daemon <place> room <space>` for a call inside a room (each room its
+    own measured peak, a small room a small charge), else `look daemon <place>`."""
+    args = list(args or [])
+    if place and verb == "in" and args and not str(args[0]).startswith("-"):
+        return f"look daemon {place} room {args[0]}"
+    return f"look daemon {place}" if place else "look daemon"
+
+
+ROOM_GROWTH_GB = 1.0   # a room call in a daemon admitted for another room of the place grows its charge by relabel up
+                       # to this much past what it was admitted for; past it, the daemon starts again for that room
+
+
+def needs_readmit(place: str, room: str | None = None) -> str | None:
     """Why a call for `place` must not load into this daemon, or None: its kind (`look daemon <place>`) was never
     measured, or measured larger than this daemon was admitted for. The daemon leaves and the caller starts it again
     for that place, so admission charges it that peak (or admits it alone as a measuring run) before it loads
@@ -440,13 +478,18 @@ def needs_readmit(place: str) -> str | None:
         e = json.loads(held.read_text())
     except (OSError, ValueError):
         return None
-    kind = f"look daemon {place}"
+    kind = f"look daemon {place} room {room}" if room else f"look daemon {place}"
     if e.get("kind") == kind:
         return None
     est = heavy_lock.estimate(heavy_lock.lock_dir(), kind)
+    margin = 0.0
+    if room:
+        margin = ROOM_GROWTH_GB * heavy_lock.GB
+        if est is None:   # a room never measured: its place's own peak bounds it
+            est = heavy_lock.estimate(heavy_lock.lock_dir(), f"look daemon {place}")
     if est is None:
         return f"{kind} was never measured"
-    if est > float(e.get("est") or 0.0):
+    if est > float(e.get("est") or 0.0) + margin:
         return f"{kind} peaks at {est / heavy_lock.GB:.1f} GB, more than the {float(e.get('est') or 0) / heavy_lock.GB:.1f} GB it was admitted for"
     return None
 
@@ -540,7 +583,8 @@ def answer(d, conn) -> str | None:
         if req.get("verb") == "_stop":
             _send(conn, b'{"ok": true}\n')
             return "stop"
-        why = needs_readmit(req.get("place") or "")
+        rq = list(req.get("args") or [])
+        why = needs_readmit(req.get("place") or "", rq[0] if req.get("verb") == "in" and rq else None)
         if why:
             _send(conn, (json.dumps({"ok": False, "readmit": True, "error": why}) + "\n").encode())
             return "stop"
@@ -576,8 +620,9 @@ def serve() -> int:
     from tools.places import heavy_lock
     # charged from the start as the place it is opened for (ARGONIA_LOOK_PLACE, set by the first call): Helstrom's
     # scene is not the proving ground's; a daemon with no place yet is the plain kind until its first call relabels it
-    first = os.environ.get("ARGONIA_LOOK_PLACE", "").strip()
-    with heavy_lock.heavy_lock(f"look daemon {first}" if first else "look daemon"):
+    first = os.environ.get("ARGONIA_LOOK_KIND", "").strip() or \
+        (f"look daemon {os.environ['ARGONIA_LOOK_PLACE'].strip()}" if os.environ.get("ARGONIA_LOOK_PLACE", "").strip() else "look daemon")
+    with heavy_lock.heavy_lock(first):
         d = Daemon()
         d.code = code_stamp()
         d.owner = int(os.environ["CLAUDE_PID"]) if os.environ.get("CLAUDE_PID", "").isdigit() else None
@@ -589,6 +634,7 @@ def serve() -> int:
             d.start_server()
             d.start_browser()
             d.timing["start_s"] = round(time.time() - t0, 1)
+            note_start(time.time() - float(os.environ.get("ARGONIA_LOOK_ASKED_AT") or t0))
             try:
                 SOCK.unlink()
             except OSError:

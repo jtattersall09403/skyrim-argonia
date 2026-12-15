@@ -128,6 +128,8 @@ def call(req: dict, timeout: float = 900.0) -> dict:
     if out.get("readmit"):   # a place larger than the daemon was admitted for: it left; started again for this place
         print(f"look: the daemon starts again for {req.get('place')}: {out.get('error')}", file=sys.stderr)
         FIRST_PLACE["place"] = req.get("place") or ""
+        from tools.places.look.daemon import kind_of
+        FIRST_PLACE["kind"] = kind_of(req.get("place") or "", req.get("verb") or "", req.get("args"))
         ensure()
         out = _call_once(req, timeout)
     return out
@@ -163,12 +165,16 @@ def ensure() -> float:
         time.sleep(0.1)
     t0 = time.time()
     from tools.places.look import daemon as _daemon
+    exp = _daemon.expected_start_s()
+    print(f"look: the viewer starts ({FIRST_PLACE.get('kind') or FIRST_PLACE.get('place') or 'no place'}): "
+          f"{'expect about %d s (median of the last starts)' % exp if exp else 'its first start here'}", file=sys.stderr, flush=True)
     _daemon.reap()   # what a deleted checkout left running (a studio on this checkout's port) goes first
     LOOK_OUT.mkdir(parents=True, exist_ok=True)
     log = open(LOOK_OUT / "daemon.log", "a")
     proc = subprocess.Popen([sys.executable, "-m", "tools.places.look.daemon"], stdout=log, stderr=subprocess.STDOUT,
                             start_new_session=True, cwd=os.getcwd(),
-                            env={**os.environ, "ARGONIA_LOOK_PLACE": FIRST_PLACE.get("place", "")})   # its charge: that place's
+                            env={**os.environ, "ARGONIA_LOOK_PLACE": FIRST_PLACE.get("place", ""),
+                                 "ARGONIA_LOOK_KIND": FIRST_PLACE.get("kind", ""), "ARGONIA_LOOK_ASKED_AT": str(t0)})   # its charge: that place's
     # a daemon waiting its turn for memory (tools/places/heavy_lock.py) is waited for in the foreground as long as it
     # lives; only one that has died, or that never opens its socket in START_S once admitted, is a failure
     told = False
@@ -231,6 +237,8 @@ def main(argv: list[str]) -> int:
         return 0
     place, verb, args = argv[0], argv[1], argv[2:]
     FIRST_PLACE["place"] = place
+    from tools.places.look.daemon import kind_of
+    FIRST_PLACE["kind"] = kind_of(place, verb, args)
     started = ensure()
     if verb == "versus":   # two places on one source, the same views on one sheet (look/versus.py)
         from tools.places.look import versus
