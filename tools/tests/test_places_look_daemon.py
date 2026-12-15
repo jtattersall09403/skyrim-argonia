@@ -369,3 +369,8 @@ def test_a_start_says_its_expected_seconds(tmp_path, monkeypatch):
     for s_ in (40, 300, 60):
         daemon.note_start(s_)
     assert daemon.expected_start_s() == 60
+
+
+def test_the_daemons_studio_outlives_the_daemons_own_idle():
+    src = open(daemon.__file__).read()
+    assert "STUDIO_IDLE_S=str(WORKING_IDLE_S + 300)" in src

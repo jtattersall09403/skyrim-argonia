@@ -184,6 +184,9 @@ class Daemon:
             time.sleep(0.1)
         # the working tree as it stands (the numbers read it too), never the last commit
         env = dict(os.environ, PLACES_OUT=str(data_out()), STUDIO_COMMIT="0", STUDIO_BUCKET_SYNC="0", STUDIO_AWAKE="0", STUDIO_WARM_SEARCH="0",
+                   # the studio sees no request while the daemon probes, moves or settles: it leaves with the daemon,
+                   # never on its own idle clock first (2026-12-15: it left after 320 s mid-room and took the daemon)
+                   STUDIO_IDLE_S=str(WORKING_IDLE_S + 300),
                    PLACES_DRAFT_FROM="worktree")
         log = open(LOOK_OUT / "studio.log", "a")
         self.server = subprocess.Popen([sys.executable, "-m", "tools.places", "studio", "--port", str(PORT)], cwd=ROOT,
