@@ -130,6 +130,14 @@ void CaptureQuests(Json& j) {
   j.close(']');
 }
 
+// CommonLibSSE-NG v15.2.0's own GetTintList (src/RE/P/PlayerCharacter.cpp:182) is compiled out of the VR-enabled
+// prebuilt bundle we link (#ifndef ENABLE_SKYRIM_VR, :160; PREBUILT.md:33): the same reading through the header's
+// runtime-data accessor, the overlay list when set, else the base list (include/RE/P/PlayerCharacter.h:904-905, :1082).
+RE::BSTArray<RE::TintMask*>* TintList(RE::PlayerCharacter* p) {
+  auto& rd = p->GetPlayerRuntimeData();
+  return rd.overlayTintMasks ? rd.overlayTintMasks : &rd.tintMasks;
+}
+
 void CaptureFace(Json& j, RE::PlayerCharacter* p) {
   auto* npc = p->GetActorBase();
   j.key("face").open('{');
@@ -149,11 +157,7 @@ void CaptureFace(Json& j, RE::PlayerCharacter* p) {
     j.key("weight").num(npc->weight);
   }
   j.key("tints").open('[');
-  // CommonLibSSE-NG v15.2.0's own GetTintList (src/RE/P/PlayerCharacter.cpp:182) is compiled out of the VR-enabled
-  // prebuilt bundle (#ifndef ENABLE_SKYRIM_VR, :160); the same reading through the header's runtime-data accessor:
-  // the overlay list when set, else the base list (include/RE/P/PlayerCharacter.h:904-905, accessor :1082).
-  auto& rd = p->GetPlayerRuntimeData();
-  if (auto* tints = rd.overlayTintMasks ? rd.overlayTintMasks : &rd.tintMasks)
+  if (auto* tints = TintList(p))
     for (auto* t : *tints)
       if (t) j.open('{').key("type").num(static_cast<int>(t->type.get())).key("r").num(t->color.red).key("g").num(t->color.green)
              .key("b").num(t->color.blue).key("alpha").num(t->alpha).close('}');
@@ -339,7 +343,7 @@ std::string Native(const Line& l) {
     return "done";
   }
   if (l.verb == "tint" && a.size() == 6) {   // @tint INDEX TYPE R G B ALPHA
-    auto* tints = p->GetTintList();
+    auto* tints = TintList(p);
     auto i = std::stoul(a[0]);
     if (!tints || i >= tints->size() || !(*tints)[i]) return "no such tint";
     auto* t = (*tints)[i];
