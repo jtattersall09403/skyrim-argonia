@@ -50,6 +50,7 @@ if spec.get("end_trim"):
     for sgn in (1, -1):
         g = bm.verts[:] + bm.edges[:] + bm.faces[:]
         bmesh.ops.bisect_plane(bm, geom=g, plane_co=(sgn * L / 2, 0, 0), plane_no=(sgn, 0, 0), clear_outer=True)
+    bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)  # close the cut ends
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < 1e-12], context="FACES")
     bm.to_mesh(me); bm.free(); me.update()

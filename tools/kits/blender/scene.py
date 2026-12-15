@@ -110,25 +110,33 @@ def figure(x, y, z):
         bpy.context.active_object.data.materials.append(mat)
 
 def bank():
-    # wet earth under the buildings and paving (kit.json trial "bank": [x0, x1, y0, y1] rectangles)
+    # wet earth under the buildings and paving (kit.json trial "bank": [x0, x1, y0, y1] rectangles): two scales of
+    # noise for colour, wet patches for gloss and a bump, so the ground reads as mud with grain, not a flat colour
     mat = bpy.data.materials.new("bank"); mat.use_nodes = True; nt = mat.node_tree; bs = nt.nodes["Principled BSDF"]
-    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.0; nz.inputs["Detail"].default_value = 8
+    big = nt.nodes.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 0.35; big.inputs["Detail"].default_value = 6
+    fine = nt.nodes.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 18.0; fine.inputs["Detail"].default_value = 10
+    mix = nt.nodes.new("ShaderNodeMath"); mix.operation = "MULTIPLY_ADD"; mix.inputs[1].default_value = 0.35
+    nt.links.new(fine.outputs["Fac"], mix.inputs[0]); nt.links.new(big.outputs["Fac"], mix.inputs[2])
     ramp = nt.nodes.new("ShaderNodeValToRGB"); el = ramp.color_ramp.elements
-    el[0].color = (0.03, 0.025, 0.015, 1); el[1].color = (0.06, 0.055, 0.03, 1)
-    nt.links.new(nz.outputs["Fac"], ramp.inputs[0]); nt.links.new(ramp.outputs[0], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.85
+    el[0].position = 0.3; el[0].color = (0.004, 0.004, 0.002, 1); el[1].position = 0.9; el[1].color = (0.06, 0.05, 0.026, 1)
+    nt.links.new(mix.outputs[0], ramp.inputs[0]); nt.links.new(ramp.outputs[0], bs.inputs["Base Color"])
+    wet = nt.nodes.new("ShaderNodeMapRange"); wet.inputs[1].default_value = 0.4; wet.inputs[2].default_value = 0.6; wet.inputs[3].default_value = 0.8; wet.inputs[4].default_value = 1.0
+    nt.links.new(big.outputs["Fac"], wet.inputs[0]); nt.links.new(wet.outputs[0], bs.inputs["Roughness"])
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.4
+    nt.links.new(fine.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], bs.inputs["Normal"])
     for x0, x1, y0, y1 in TRIAL.get("bank", []):
         bpy.ops.mesh.primitive_cube_add(location=((x0 + x1) / 2, (y0 + y1) / 2, TRIAL.get("bank_top", 0.0) - 0.15)); b = bpy.context.active_object
         b.scale = ((x1 - x0) / 2, (y1 - y0) / 2, 0.15); b.data.materials.append(mat)
 
-def put(src, x, y, z, r, out, sx=1.0, sz=1.0, sy=1.0):
-    o = src.copy(); bpy.context.collection.objects.link(o); o.location = (x, y, z); o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, math.radians(r))
+def put(src, x, y, z, r, out, sx=1.0, sz=1.0, sy=1.0, rx=0.0):
+    o = src.copy(); bpy.context.collection.objects.link(o); o.location = (x, y, z); o.rotation_mode = "XYZ"; o.rotation_euler = (math.radians(rx), 0, math.radians(r))
     o.scale = (sx, sy, sz); o.hide_render = False; out.append(o); return o
 
 def assemble(S):
     out = []
     for pl in TRIAL["placements"]:
         n = pl["piece"][4:] if pl["piece"].startswith("own:") else pl["piece"]
-        put(S[n], pl["x"], pl["y"], pl["z"], pl["rot"], out, pl.get("sx", 1.0), pl.get("sz", 1.0), pl.get("sy", 1.0))
+        put(S[n], pl["x"], pl["y"], pl["z"], pl["rot"], out, pl.get("sx", 1.0), pl.get("sz", 1.0), pl.get("sy", 1.0), pl.get("rx", 0.0))
     return out
 
 def moss_on(mat):
@@ -168,7 +176,7 @@ def dress(S, placed):
         if any(a < x < b and c < y < d for a, b, c, d in D.get("keep_out", [])): continue
         near = any(abs((x if ax == "x" else y) - v) < r for v, ax, r in D.get("dense_near", [])) or bool(bx and bx[0] < x < bx[1] and bx[2] < y < bx[3])
         if not near and rnd.random() < 0.6: continue
-        n = rnd.choice(["fern", "fern", "sword"]); p(n, x, y, (0.4 if n == "fern" else 1.0) * rnd.uniform(0.8, 1.3))
+        n = "fern"; p(n, x, y, (0.4 if n == "fern" else 1.0) * rnd.uniform(0.8, 1.3))
     for it in D.get("ivy", []): p("ivy", it[0], it[1], it[3] if len(it) > 3 else 0.6, it[2] if len(it) > 2 else 0.0)
     for (x, y) in D.get("rubble", []): p("rubble", x, y, 0.3)
     for (x, y, z) in D.get("on_top", []): p("fern", x, y, 0.3, z)
