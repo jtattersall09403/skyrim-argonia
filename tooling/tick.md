@@ -56,6 +56,13 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   with its evidence, where the work is finished, or given to the agent whose set it belongs to.
 - inbox: each owner reply split into items and acknowledged on its issue; nothing is confirmed when it lands
   (confirmation is one comment per issue at the close); no status comments, ever.
+- memory: read the machine's line (memory available, swap, load against the cores) and the memory reading (each
+  command family's newest peak and trend, the tools not yet optimised by rank, processes over 0.5 GB outside the
+  admission with their lane); stop or queue a job that got past the admission and cure the gap in the tool that tick;
+  give the next tools on the list, every tool and not only the heaviest, to the process agent to cut their memory,
+  so more work runs in parallel; the build machine is never called too small and no count of lanes or jobs is ever
+  the cure (owner, #128, 2026-12-15: "not just the heaviest. Add memory optimisation to your list of things to check
+  at the tick").
 - jobs and the bottleneck: finished work waiting more than one tick, or one step refused twice for a cause that is
   not in the work, is a process fault: remove its cause at the root that tick.
 
