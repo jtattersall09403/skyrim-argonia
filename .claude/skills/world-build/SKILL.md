@@ -219,7 +219,11 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
 Change the source file, the rule's code or the database's source, never an output. [changes.md](changes.md) names,
 for each kind of change, the source to edit, the stages it makes stale, the stages it leaves alone, and what
 follows on the other machines. The plan (next section) is the authority: the table tells you what to expect, the
-plan tells you what is so.
+plan tells you what is so, and it knows only what each stage's `reads` in `tools/newworld/rebuild.py` lists. So a
+change that makes a stage's tool read a file or import a module it did not before (a new table, a `stylesdb.py`)
+adds that file to the stage's `reads` in the same commit; `python -m pytest tools/tests/test_newworld_rebuild.py`
+fails a stage whose tool runs on a file its `reads` leaves out. A stage's tool never imports another stage's code: the
+code both need moves into a module each stage reads.
 
 A change of ground is a patch, never a change to a base stage's rule or source:
 
