@@ -232,6 +232,10 @@ scratch copy of the build, the origin moved by (-10, 164) cells; the same steps 
 | `tools.navmesh build` over the whole province (remade after a move) | 1.6 GB, 32 min under load (about 17 alone) |
 | `rebuild.sh small` after a move (`navmesh`, `esm`, `readback` alone) | 4 min |
 
+`tools.places interiors helstrom check --all`, 2026-12-15: 7.53 GB, 24 min (952 s of processor) before; 1.41 GB,
+40 min under heavier load (1,004 s of processor) after; each room's output identical. One step held all of it: a
+bed's distance to the walls computed every sampled point against every near wall at once (8.47 GB in one room).
+
 These are history: what a command is charged now is its own kind's measured peaks, kept by the admission.
 
 ### How a lane runs a heavy job

@@ -1,6 +1,37 @@
 {
- "place check": {"date": "2026-11-29", "what": "the world kept as plain values (WorldTables.cs)", "before": "9.6 GB, 134 s", "after": "1.6 GB, 45 s", "source": "docs/machine-moves.md, What the heavy tools need"},
- "place build": {"date": "2026-11-29", "what": "places write over seven shards read lean", "before": "5.6 GB", "after": "3.4 GB", "source": "docs/machine-moves.md"},
- "seed-forms": {"date": "2026-11-29", "what": "records read when a step asks", "before": "7.7 GB, 70 s", "after": "3.5 GB, 60-79 s", "source": "docs/machine-moves.md"},
- "questform-read": {"date": "2026-11-29", "what": "records read when a step asks", "before": "9.5 GB, 51 s", "after": "2.0-2.6 GB", "source": "docs/machine-moves.md"}
+ "place check": {
+  "date": "2026-11-29",
+  "what": "the world kept as plain values (WorldTables.cs)",
+  "before": "9.6 GB, 134 s",
+  "after": "1.6 GB, 45 s",
+  "source": "docs/machine-moves.md, What the heavy tools need"
+ },
+ "place build": {
+  "date": "2026-11-29",
+  "what": "places write over seven shards read lean",
+  "before": "5.6 GB",
+  "after": "3.4 GB",
+  "source": "docs/machine-moves.md"
+ },
+ "seed-forms": {
+  "date": "2026-11-29",
+  "what": "records read when a step asks",
+  "before": "7.7 GB, 70 s",
+  "after": "3.5 GB, 60-79 s",
+  "source": "docs/machine-moves.md"
+ },
+ "questform-read": {
+  "date": "2026-11-29",
+  "what": "records read when a step asks",
+  "before": "9.5 GB, 51 s",
+  "after": "2.0-2.6 GB",
+  "source": "docs/machine-moves.md"
+ },
+ "places interiors": {
+  "date": "2026-12-15",
+  "what": "blocking(): a bed's least plan distance to the walls read in slices (interiors._seg_dist_min)",
+  "before": "7.53 GB peak, 24:16 wall, 952 s user (helstrom check --all)",
+  "after": "1.41 GB peak, 40:30 wall under heavier load, 1004 s user; 48 rooms' output identical line for line",
+  "source": "~/.argonia/state/admission-128.md"
+ }
 }
