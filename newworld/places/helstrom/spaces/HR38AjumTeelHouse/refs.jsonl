@@ -1,4 +1,4 @@
-{"id":"King of the Murkmire.esp:198D37","base":"King of the Murkmire.esp:1AD5D1","kind":"clutter","pos":[8422.412,-3271.8696,6810.8184],"rot":[0,0,1.883194],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp","seat":{"mode":"free"},"why":"a pot that rolled and could never be taken (clutter MSTT): the Argonian pot as an item a player takes (#128 item 9)","swapped_from":"King of the Murkmire.esp:1AD60D"}
+{"id":"King of the Murkmire.esp:198D37","base":"King of the Murkmire.esp:1AD5D1","kind":"clutter","pos":[8422.412,-3271.8696,6810.8184],"rot":[0,0,1.883194],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:198D37","seat":{"mode":"free"},"why":"a pot that rolled and could never be taken (clutter MSTT): the Argonian pot as an item a player takes (#128 item 9)","swapped_from":"King of the Murkmire.esp:1AD60D"}
 {"id":"helstrom.3M945XZ46PTRKF8GXX49MHN5D9","src":"King of the Murkmire.esp:198CDF","removed":true}
 {"id":"helstrom.3NNSJN00WXHJFF3DMQWD1EZCTA","src":"King of the Murkmire.esp:198CDA","removed":true}
 {"id":"helstrom.64ERRBDE37TPFWMSH2C6HQHRVJ","src":"King of the Murkmire.esp:198D32","removed":true}

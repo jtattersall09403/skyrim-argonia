@@ -2630,14 +2630,6 @@
    {
     "check": "overlap",
     "ids": [
-     "01ArgonianHouseinside.13/King of the Murkmire.esp:1C1D1D",
-     "helstrom.LOOK683PLACE"
-    ],
-    "why": "the source's woven rug lies under the bed, which is set on it as a bed is set on a rug; the rug is a floor covering, nothing a sleeper stands inside"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.BYTMNX7Q8WSC0HGGRKJYBE21WF",
      "helstrom.HNZ57ZW8PJPXDEZKGPCPN37D2S"
     ],
@@ -3638,14 +3630,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.STEWPOTSPIT",
-     "helstrom.STEWPOTSPITFRAME"
-    ],
-    "why": "the Stew Pot's pot hangs from its spit frame's bar over the fire, inside the frame as Skyrim hangs it (at, from the east, 2026-12-04)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.RP23390",
      "CarversHall/King of the Murkmire.esp:768312"
     ],
@@ -3730,6 +3714,21 @@
     ],
     "why": "the Xanmeer's door at the foot of the temple's battered base wall (#126 item 1): seated on the ground (feet 2.8 under it in the files); the game's built land stands a few units over the files' ground, 9 at one corner of the frame, as STATE.md's footing note measured",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/efbe0289fd779e38.png"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.LOOKT128A01PLACE",
+     "helstrom.LOOK033RJPLACE"
+    ],
+    "why": "the alchemy tabletop sits on the healers' table in the Tree-Minders' Hall, as Skyrim sets a tabletop station on a table"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "01ArgonianHouseinside.14/King of the Murkmire.esp:1C1D25"
+    ],
+    "why": "the Seekhat guest hut's cupboard at its maker's own scale 1.39 (King of the Murkmire), carried unchanged with the hut"
    }
   ],
   "accepted_faults": [

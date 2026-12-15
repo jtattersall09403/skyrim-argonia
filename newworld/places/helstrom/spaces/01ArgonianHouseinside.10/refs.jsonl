@@ -44,7 +44,7 @@
 {"id":"helstrom.4YR2XDD6QBV05AJD9J5BCE0MN0","src":"King of the Murkmire.esp:19DF85","removed":true}
 {"id":"helstrom.5YKP2218VBYPX3BAGFRCBQRF9S","src":"King of the Murkmire.esp:19DF83","removed":true}
 {"id":"helstrom.6XJP9GMN52GN540ARBKEMKASZM","src":"King of the Murkmire.esp:19DF7C","removed":true}
-{"id":"helstrom.LOOK037RJPLACE","base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[8000.0,-4530.0,6747.353],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a bed of the household's, the town's bare rustic Argonian bed: a house sleeps in beds, never bedrolls","tier":"AGENT_INVENTED","swapped_from":"Skyrim.esm:036ED3"}
+{"id":"helstrom.LOOK037RJPLACE","base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[8000.0,-4440.0,6747.353],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a bed of the household's, the town's bare rustic Argonian bed: a house sleeps in beds, never bedrolls","tier":"AGENT_INVENTED","swapped_from":"Skyrim.esm:036ED3"}
 {"base":"King of the Murkmire.esp:0259D2","kind":"door","scale":1.1,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","lock":{"level":"RequiresKey","key":null,"flags":"0"},"id":"helstrom.LOOKT128D10PLACE","pos":[7620.588,-4148.1987,6828.874],"rot":[0.0,-0.104720384,4.712389],"why":"its maker's leaf where its maker sets it in this frame, shut and barred (the room's one way out is the other door; owner, 2026-12-08: the doors that ship with the building, where its maker put them)"}
 {"id":"helstrom.M9TXG6AZ3NAT9BF1X4TTVAKJFZ","src":"King of the Murkmire.esp:19DFB3","removed":true}
 {"id":"helstrom.MQ081MH0PBE3Y4EVRKFE0RGWAZ","src":"King of the Murkmire.esp:19DF7E","removed":true}
