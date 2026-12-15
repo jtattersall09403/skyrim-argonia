@@ -116,3 +116,24 @@ def test_the_couple_shares_the_double_and_a_sleeper_past_the_beds_keeps_no_old_b
     rows = {p["id"]: p for p in map(json.loads, (pdir / "people.jsonl").read_text().splitlines())}
     assert rows["head"]["bed"]["ref"] == rows["wife"]["bed"]["ref"] == "double"
     assert "ref" not in rows["kin"]["bed"] and got["without_a_bed"] == ["kin"]
+
+
+def test_an_added_room_rehoused_keeps_its_outer_door_pointed_at_the_new_plan(tmp_path):
+    ext = tmp_path / "spaces" / "exterior"
+    ext.mkdir(parents=True)
+    door = {"id": "d", "pos": [1, 2, 3], "door": {"to_space": "R", "to_ref": "old", "to_pos": [0, 0, 0]}}
+    other = {"id": "o", "pos": [5, 5, 5]}
+    before = {"spaces/exterior/refs.jsonl": "".join(json.dumps(r) + "\n" for r in (door, other))}
+    moved = {**door, "pos": [9, 9, 9], "door": {"to_space": "R", "to_ref": "new", "to_pos": [7, 7, 7]}}
+    (ext / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (moved, {**other, "pos": [6, 6, 6]})))
+    assert rehouse.keep_others(tmp_path, "R", before) == ["spaces/exterior/refs.jsonl"]
+    rows = [json.loads(ln) for ln in (ext / "refs.jsonl").read_text().splitlines()]
+    assert rows[0]["pos"] == [1, 2, 3] and rows[0]["door"]["to_ref"] == "new" and rows[0]["door"]["to_pos"] == [7, 7, 7]
+    assert rows[1] == other
+
+
+def test_the_new_way_out_keeps_the_old_ones_arrival_kept():
+    old = [{"id": "b", "kind": "door", "door": {"to_ref": "d"}, "arrival_kept": "why"}]
+    new = [{"id": "n", "kind": "door", "door": {"to_ref": "d"}}, {"id": "x", "kind": "door", "door": {"to_ref": "e"}}]
+    got = rehouse.carry_arrival_kept(old, new, "d")
+    assert got[0]["arrival_kept"] == "why" and "arrival_kept" not in got[1]

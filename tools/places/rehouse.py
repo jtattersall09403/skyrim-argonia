@@ -103,6 +103,7 @@ def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | N
     spec = {"copy_of": copy_of, "space": space, **({"door": door_src} if door_src else {}),
             **({"cut": {"box": list(cut)}} if cut else {})}
     sid, info, refs = adds.room(place_id, door, spec, src, replace, nordic, None, arrival)
+    refs = carry_arrival_kept(old_refs, refs, door["id"])
     if not info_old.get("added"):
         info.pop("added", None)     # a room added by hand stays marked added: no stage takes it out
     info.update(name=info_old.get("name") or info.get("name"), rehoused={"from": info_old.get("copy_of"), "why": why})
@@ -111,6 +112,16 @@ def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | N
     _write_jsonl(ext_p, [door if r["id"] == door["id"] else r for r in ext])
     return dict(sleep(pdir, space, beds_of(list(src.spaces[cell].refs), bases)),
                 space=space, was=info_old.get("copy_of"), now=copy_of)
+
+
+def carry_arrival_kept(old_refs: list[dict], refs: list[dict], outer: str) -> list[dict]:
+    """The new way out keeps the old one's `arrival_kept`: the spot it lands on outside is the same, and so is the
+    reason the maker's own spot was not taken there."""
+    kept = next((r["arrival_kept"] for r in old_refs if r.get("arrival_kept")
+                 and (r.get("door") or {}).get("to_ref") == outer), None)
+    if not kept:
+        return refs
+    return [{**r, "arrival_kept": kept} if (r.get("door") or {}).get("to_ref") == outer else r for r in refs]
 
 
 def rehouse_added(place_id: str, space: str, copy_of: str, why: str, door_src: str | None,
@@ -158,10 +169,32 @@ def keep_others(pdir: Path, space: str, before: dict[str, str]) -> list[str]:
         p = pdir / rel
         if rel in before:
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(before[rel], encoding="utf-8")
+            p.write_text(door_into(before[rel], after.get(rel), space), encoding="utf-8")
         else:
             p.unlink()
     return back
+
+
+def door_into(before: str, after: str | None, space: str) -> str:
+    """A row file put back as it was, but for the pointing (`door`) of each door into the re-housed room, which the
+    add stage set to the new plan's way out: the outer door then lands the player in the new room and is paired with
+    its door back out, while its own place and turn stay as the hand left them."""
+    if not after or not before.lstrip().startswith("{"):
+        return before
+    new = {}
+    for ln in after.splitlines():
+        r = json.loads(ln) if ln.strip() else {}
+        if (r.get("door") or {}).get("to_space") == space:
+            new[r["id"]] = r["door"]
+    if not new:
+        return before
+    out = []
+    for ln in before.splitlines():
+        r = json.loads(ln) if ln.strip() else None
+        if r and r.get("id") in new:
+            ln = json.dumps({**r, "door": new[r["id"]]}, separators=(",", ":"), ensure_ascii=False)
+        out.append(ln)
+    return "\n".join(out) + ("\n" if before.endswith("\n") else "")
 
 
 def sleep(pdir: Path, space: str, beds: list[tuple[str, int]]) -> dict:
