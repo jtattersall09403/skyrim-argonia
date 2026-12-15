@@ -311,3 +311,31 @@ def test_faces_an_update_baked_never_void_the_mark(tmp_path):
         "derived/argonia-faces/stamps.json": hashlib.sha256(b"one").hexdigest()}}))
     f.write_text("baked")
     assert "is already ready" in again(tmp_path, env).stdout
+
+
+def test_two_passes_never_run_in_the_tree_at_once(tmp_path):
+    """2026-12-15: two passes started a minute apart both ran in the one tree (1,752 s and 2,048 s, each building
+    the same files). The background job that finds the tree's lock held leaves its mark and ends; a pass somebody
+    waits on waits its turn; the pass at work then judges the newest main once more."""
+    import time
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    slow = (repo / "infra/gpu-box/places_deploy.sh").read_text()
+    (repo / "infra/gpu-box/places_deploy.sh").write_text(
+        'echo $$ >> "$ARGONIA_STATE/passes"; [ -f "$ARGONIA_STATE/in-pass" ] && echo TWO >> "$ARGONIA_STATE/passes"; '
+        'touch "$ARGONIA_STATE/in-pass"; python3 -c "import time; time.sleep(3)"; rm -f "$ARGONIA_STATE/in-pass"\n' + slow)
+    git(repo, env, "git add -A && git -c user.email=a@b -c user.name=a commit -qm slow && git push -q origin main")
+    sh = ["bash", str(repo / "tooling/ready_build.sh")]
+    first = subprocess.Popen(sh, cwd=repo, env=env, stdout=subprocess.PIPE, text=True)
+    while not (state / "in-pass").exists():
+        time.sleep(0.1)
+    bg = subprocess.run(sh, cwd=repo, env={**env, "READY_BG": "1", "READY_LOCK_WAIT": "0"}, capture_output=True, text=True)
+    assert bg.returncode == 0 and "a pass is running" in bg.stdout and (state / "ready-build.again").exists()
+    fg = subprocess.Popen(sh, cwd=repo, env=env, stdout=subprocess.PIPE, text=True)   # waits its turn
+    first.communicate(); fg.communicate()
+    assert "TWO" not in (state / "passes").read_text()
+
+
+def test_a_start_from_inside_a_pass_takes_the_lock_itself():
+    s = SH.read_text()
+    assert "env -u READY_LOCKED -u READY_IN_TREE" in s and 'exec flock -o "$lock" env READY_LOCKED=1' in s

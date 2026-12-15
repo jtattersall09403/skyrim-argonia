@@ -34,7 +34,25 @@ if [ "${1:-}" = --start ]; then
      || { [ -f "$state/ready-build.running" ] && kill -0 "$(cat "$state/ready-build.running")" 2>/dev/null; }; then
     mkdir -p "$state"; touch "$again"; exit 0
   fi
-  exec env JOB_FIRST=1 "$repo/tooling/job_guard.sh" run ready-build -- "$repo/tooling/ready_build.sh"
+  # a start made from inside a pass (its own commits, the update's handover) is a new job: it takes the lock itself
+  exec env -u READY_LOCKED -u READY_IN_TREE JOB_FIRST=1 READY_BG=1 "$repo/tooling/job_guard.sh" run ready-build -- "$repo/tooling/ready_build.sh"
+fi
+# One pass at a time in the test's tree, by a lock on the tree's own lock file, held by this process and none of its
+# children: the tree and its out/ have one writer (2026-12-15: two passes started a minute apart both ran in it, each
+# building the same files, 1,752 s and 2,048 s; the pid file the start reads had missed the first). The background
+# job that finds a pass running leaves its mark and ends: that pass judges the newest main when it ends. A pass
+# somebody waits on (the update's) waits its turn.
+if [ -z "${READY_LOCKED:-}" ]; then
+  mkdir -p "$state"; lock=$state/ready-build.lock
+  if [ -n "${READY_BG:-}" ]; then
+    # the mark first, then a short wait for the lock: a pass in its last seconds, past its look for the mark, ends
+    # inside the wait and this one runs; a pass still at work sees the mark at its end
+    touch "$again"
+    flock -w "${READY_LOCK_WAIT:-10}" -o -E 75 "$lock" env READY_LOCKED=1 bash "$0" "$@"; rc=$?
+    [ $rc != 75 ] || { echo "ready-build: a pass is running in $tree: it judges the newest main when it ends"; exit 0; }
+    exit $rc
+  fi
+  exec flock -o "$lock" env READY_LOCKED=1 bash "$0" "$@"
 fi
 
 note() {   # $1 the cause (the fault lines), $2 the whole message (the notice), $3 the one wake line. One notice and one wake per new cause: the same
