@@ -162,7 +162,7 @@ CAMS = {int(k): v for k, v in TRIAL["cameras"].items()}
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; cam = world(sc); ground()
     S = {p: made(p) for p in MADE}
-    grade([S[p] for p in MADE])
+    grade([S[p] for p in MADE if KIT["pieces"][p].get("grade", True)])
     for n in OWNED: S[n] = owned(n)
     placed = assemble(S); [figure(*f) for f in TRIAL.get("figures", [])]
     json.dump(GRADE, open(f"{K}/trial/grade.json", "w"), indent=1)
