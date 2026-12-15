@@ -532,14 +532,15 @@
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (successor 2)", "at": "2026-12-15T02:47:09Z"}
 {"item": "ask:kit-structures-skill:landed", "state": "open", "evidence": "owner rejected the published page 2026-12-14 (thatch, hovering stairs, known faults listed); lane ae08bcb3c03a8e101 is reworking it", "at": "2026-12-15T02:48:15Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (stone structures, successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (stone structures, successor 2)", "at": "2026-12-15T02:48:41Z"}
-{"item": "ask:i128-54", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:32Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-55", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:33Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-56", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:35Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-5", "state": "start", "by": "save-128", "evidence": "save-128", "at": "2026-12-15T10:41:45Z", "lane": "worktree-agent-a5a98231fa90e031b"}
 {"item": "ask:i128-26", "state": "start", "by": "ground-128", "evidence": "ground-128", "at": "2026-12-15T10:40:02Z", "lane": "worktree-agent-a4469a3540d5d38a7"}
 {"item": "ask:i128-45", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T10:38:52Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
 {"item": "ask:i128-45:landed", "state": "done", "evidence": "354d40fd0: owner #128 item 45: the game is The Elder Scrolls Argonia; Elder Souls removed everywhere", "at": "2026-12-15T10:40:34Z"}
 {"item": "ask:i128-26:landed", "state": "done", "evidence": "ec4e9d62c: road fences lie along their road: place.fence_rz (rz = -yaw), flora-patch op road-fence-turn over the 78 cells holding t", "at": "2026-12-15T10:41:03Z"}
+{"item": "ask:i128-6", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:11:12Z"}
+{"item": "ask:i128-54", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:32Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-55", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:33Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-56", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:35Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-5", "state": "start", "by": "save-128", "evidence": "save-128", "at": "2026-12-15T10:41:45Z", "lane": "worktree-agent-a5a98231fa90e031b"}
 {"item": "ask:i128-55:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-56:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-50", "state": "start", "by": "worktree-agent-abe8d370ec4e85dc8", "lane": "worktree-agent-abe8d370ec4e85dc8", "evidence": "named in a commit of worktree-agent-abe8d370ec4e85dc8", "at": "2026-12-15T10:52:50Z"}
