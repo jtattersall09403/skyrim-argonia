@@ -332,3 +332,4 @@
 {"kind": "ack", "issue": 128, "at": "2026-12-15T10:32:51Z", "url": ""}
 {"kind": "item", "issue": 128, "k": 57, "comment": 7734607688, "date": "2026-12-15", "item": "The build machine is not too small: never ask me to resize it; set a rule; orchestrate and sequence lanes so the machine is not overloaded without arbitrary numerical caps; keep improving the memory management tooling and memory-optimise tools to allow more parallel work", "state": "open", "commit": "", "confirm": ""}
 {"kind": "ack", "issue": 128, "at": "2026-12-15T12:18:57Z", "url": ""}
+{"kind": "item", "issue": 128, "k": 58, "comment": 7734701575, "date": "2026-12-15", "item": "Memory optimisation is for every tool, not just the heaviest, and is checked at every tick", "state": "doing", "commit": "14aee7c54", "confirm": ""}
