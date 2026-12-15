@@ -530,13 +530,24 @@ def first_run_floor(d: Path, kind: str) -> float:
 
 
 def run_queue() -> float:
-    """Runnable tasks now, measured: the one-minute load average (ARGONIA_HEAVY_LOAD under a test; 0 inside pytest
-    when not given, so a test of memory is not judged by the machine it runs on)."""
+    """Tasks running or ready to run now, measured: `procs_running` of /proc/stat, the mean of five reads a tenth of a
+    second apart, less this reader. Never the load average: it lags a minute and counts tasks waiting on the disk
+    (2026-12-15 12:53: load 11 with 2 tasks runnable, thirteen jobs held for twenty minutes by it). ARGONIA_HEAVY_LOAD
+    under a test; 0 inside pytest when not given, so a test of memory is not judged by the machine it runs on."""
     if os.environ.get("ARGONIA_HEAVY_LOAD") not in (None, ""):
         return float(os.environ["ARGONIA_HEAVY_LOAD"])
     if os.environ.get("PYTEST_CURRENT_TEST"):
         return 0.0
-    return os.getloadavg()[0]
+    reads = []
+    for i in range(5):
+        if i:
+            time.sleep(0.1)
+        try:
+            with open("/proc/stat") as f:
+                reads.append(next(int(x.split()[1]) for x in f if x.startswith("procs_running")))
+        except (OSError, StopIteration, ValueError):
+            return os.getloadavg()[0]
+    return max(0.0, sum(reads) / len(reads) - 1)
 
 
 def cpu_need(d: Path, kind: str) -> float:
@@ -910,7 +921,8 @@ def flags_of(argv) -> list[str]:
 
 def command_kind(argv) -> str:
     """The kind of any command run through `heavy`: its words, an interpreter dropped, a path by its last part, a
-    lane's scratch script by its lane and name, at most six words: each family of command keeps its own measured peak."""
+    lane's scratch script as `script <lane> <name>` (its first run waits for the largest
+    peak of that lane's scripts, else of every script), at most six words: each family of command keeps its own measured peak."""
     out = []
     scratch = str(Path.home() / ".argonia" / "scratch") + "/"
     for x in map(str, argv):
@@ -920,7 +932,7 @@ def command_kind(argv) -> str:
         if x == "-m" or (x.startswith("-") and not x.startswith("--")):
             continue
         if x.startswith(scratch):
-            out.append("script " + "/".join(x[len(scratch):].split("/")[:1] + [base]))
+            out += ["script", x[len(scratch):].split("/")[0], base]   # its family: the lane's scripts, then all scripts
         elif "/" in x and "=" not in x:
             out.append(base)
         else:

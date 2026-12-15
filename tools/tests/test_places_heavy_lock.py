@@ -950,7 +950,7 @@ def test_a_commands_switches_and_a_scratch_script_are_part_of_its_kind():
     assert HL.flags_of(["helstrom", "check", "--all", "--only", "x", "--room=A"]) == ["--all", "--room"]
     home = str(Path.home())
     assert HL.command_kind(["/home/u/.argonia/venv/bin/python", f"{home}/.argonia/scratch/relief/proto.py", "--n", "3"]) \
-        == "script relief/proto.py --n 3"
+        == "script relief proto.py --n 3"
     assert HL.command_kind(["python3", "-m", "tools.places", "interiors", "helstrom", "check", "--all"]) \
         == "tools.places interiors helstrom check --all"
     assert HL.command_kind(["make", "land", "GATE_BASE=origin/main"]) == "make land GATE_BASE=origin/main"
