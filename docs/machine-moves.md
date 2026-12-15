@@ -246,8 +246,9 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
    measured starts on the typical peak of its family (the lane's scripts, then every script, then every kind) and is
    charged more as soon as it holds more. `HEAVY_NEED_MB` says what a new kind expects until it is measured.
 2. A job starts when its charge fits the memory free now (less what running jobs are still owed and a 1 GB reserve)
-   and the tasks runnable now plus its cores are within two per core, whatever waits ahead of it: no turn order idles
-   the machine. Under pressure the background class (the shared test) yields to work short of memory, and a job short
+   whatever waits ahead of it: no turn order idles the machine. A running job is owed its growth only until its
+   kind's measured seconds to peak (unmeasured: less and less over five minutes). Full processors never hold a job:
+   it starts at a lower priority. A head short only of that growth, passed past its time, goes next. Under pressure the background class (the shared test) yields to work short of memory, and a job short
    of memory past its pass time asks idle look daemons to leave. A job alone always starts. No count of jobs or lanes
    decides. A settled daemon is charged what it holds now.
 3. A lane's studio and a look daemon are admitted, charged what they hold, and leave after five minutes with no
