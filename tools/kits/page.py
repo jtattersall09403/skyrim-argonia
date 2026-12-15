@@ -77,7 +77,10 @@ def carried(title_file: tuple[str, str], out: Path, n: int) -> tuple[str, str]:
 
 
 def kit_tab(k: Path, kit: dict, T: dict, img: Img) -> str:
-    o = [f"<h1>{e(T['kit_title'])}</h1>"] + [f"<p>{e(p)}</p>" for p in T.get("intro", [])]
+    o = [f"<h1>{e(T['kit_title'])}</h1>"]
+    if T.get("top_note"):
+        o.append(f'<div class="card"><p>{e(T["top_note"])}</p></div>')
+    o += [f"<p>{e(p)}</p>" for p in T.get("intro", [])]
     R = k / "trial" / "renders"
     cams = sorted(kit["trial"]["cameras"], key=int)
     o.append(f"<h2>{e(T['trial_heading'])}</h2>" + "".join(f"<p>{e(p)}</p>" for p in T.get("trial", [])))
@@ -94,7 +97,10 @@ def kit_tab(k: Path, kit: dict, T: dict, img: Img) -> str:
     o.append("<ul>" + "".join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in T.get("links", [])) + "</ul>")
     o.append(f"<h2>{e(T['pieces_heading'])}</h2>")
     grade = json.loads((k / "trial" / "grade.json").read_text()) if (k / "trial" / "grade.json").exists() else {}
+    left_out = kit.get("not_yet_made_well", {})
     for p, spec in kit["pieces"].items():
+        if p in left_out:
+            continue
         meta = json.loads((k / "pieces" / p / "piece.json").read_text()) if (k / "pieces" / p / "piece.json").exists() else {}
         cl = meta.get("clean", {})
         con = next((k / "pieces" / p / f for f in ("concept.png", "concept.jpg") if (k / "pieces" / p / f).exists()), k / "pieces" / p / "concept.png")
@@ -108,10 +114,12 @@ def kit_tab(k: Path, kit: dict, T: dict, img: Img) -> str:
         cost = sum(float(meta.get(s, {}).get("cost_usd", 0) or 0) for s in ("concept", "mesh"))
         facts.append(f"Cost ${cost:.2f}.")
         o.append(f'<div class="card"><h3>{e(T["piece_names"].get(p, p))}</h3><p class="mute">{e(" ".join(facts))}</p>'
-                 f'<p><b>What is wrong:</b> {e(T["faults"].get(p, "Not yet read."))}</p><div class="g3">'
+                 '<div class="g3">'
                  + fig(img(con, f"concept_{p}", 700), "The concept painting it was made from.")
                  + fig(img(R / f"piece_{p}.png", f"piece_{p}", 700), "The model.")
                  + fig(img(R / f"piece_{p}_wire.png", f"wire_{p}", 700), "The same with its triangles drawn.") + "</div></div>")
+    if left_out:
+        o.append(f"<h2>{e(T.get('left_out_heading', 'Not yet made well'))}</h2><ul>" + "".join(f"<li>{e(T['piece_names'].get(p, p))}: {e(w)}</li>" for p, w in left_out.items()) + "</ul>")
     o.append(f"<h2>{e(T['cost_heading'])}</h2>" + "".join(f"<p>{e(p)}</p>" for p in T.get("cost", [])))
     o.append(f"<h2>{e(T['rec_heading'])}</h2>" + "".join(f"<p>{e(p)}</p>" for p in T.get("recommendation", [])))
     return "".join(o)

@@ -103,3 +103,15 @@ def spent(k: Path) -> float:
     if cj.exists():
         tot += sum(float(r.get("cost_usd", 0)) for r in json.loads(cj.read_text()))
     return round(tot, 4)
+
+
+def end_trim_scale(xs: list[float], length: float, q: float = 0.03, cap: float = 1.15) -> float:
+    """The x stretch that carries a piece's ragged ends past its grid length, so the ends cut square at the grid meet
+    their neighbours with no daylight: the q quantile of the vertices at each end is taken as the end's inner face,
+    and the piece is stretched until both inner faces reach the grid end, never more than cap (a piece whose ends
+    taper away, such as a crest of roots, is stretched only that far). 1.0 when the ends already reach it."""
+    s = sorted(xs)
+    n = len(s)
+    lo, hi = s[int(q * (n - 1))], s[int((1 - q) * (n - 1))]
+    inner = min(-lo, hi)
+    return min(cap, max(1.0, (length / 2) / inner)) if inner > 0 else cap

@@ -68,7 +68,19 @@ def test_page_is_self_contained_with_every_tab(tmp_path):
     (old / "index.html").write_text('<html><body><h1>Ruin</h1><img src="x.jpg"></body></html>')
     out = page.build(k, b, kt, [("Ruin", str(old / "index.html"))])
     doc = out.read_text()
-    assert all(t in doc for t in (">Ruin<", ">House<", ">Concept art<", "thick", "https://s"))
+    assert all(t in doc for t in (">Ruin<", ">House<", ">Concept art<", "https://s"))
     assert "img/t0_x.jpg" in doc and (out.parent / "img" / "t0_x.jpg").exists()
     srcs = __import__("re").findall(r'src="([^"]+)"', doc)
     assert srcs and all(not s.startswith(("http", "/")) for s in srcs)
+
+
+def test_end_trim_scale_stretches_ragged_ends_past_the_grid():
+    xs = [-1.9] * 3 + [i / 100 - 1.7 for i in range(341)] + [1.9] * 3
+    s = K.end_trim_scale(xs, 3.64)
+    assert s > 1.0 and min(-xs[3], xs[-4]) * s >= 1.82 - 1e-9
+    assert K.end_trim_scale([-1.82, 0.0, 1.82] * 50, 3.64) == 1.0
+
+
+def test_end_trim_scale_is_capped_for_tapering_ends():
+    xs = [i / 100 - 0.5 for i in range(101)]
+    assert K.end_trim_scale(xs, 3.64) == 1.15

@@ -5,7 +5,7 @@
   take   <kit> <piece> concept|mesh <request id> <url> <cost>
                                      fetch one result into the piece's folder and note it
   clean  <kit> [piece ...]           each piece with a raw mesh and no cut piece (or the named ones): cleaned, fitted, cut
-  render <kit> test|all              the trial scene, bare and dressed, and each piece alone and in wireframe
+  render <kit> test|house|all        the trial scene, bare and dressed (house: every camera, no piece views), and each piece alone and in wireframe
   page   <kit> [--extra-tab title=<html file>]   the kit's page, tabs from <kit>/page_text.json
   spent  <kit>                       dollars spent on the kit by its request records
 Blender and pymeshlab come from KITS_BLENDER and KITS_PY (defaults under ~/.argonia/tools/)."""

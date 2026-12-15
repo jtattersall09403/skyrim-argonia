@@ -99,19 +99,36 @@ def ground():
     nt.links.new(nz.outputs["Fac"], rr.inputs[0]); nt.links.new(rr.outputs[0], bs.inputs["Roughness"]); g.data.materials.append(mat)
 
 def figure(x, y, z):
-    mat = bpy.data.materials.new("fig"); mat.use_nodes = True; mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.42, 0.42, 0.42, 1)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.22, depth=1.55, location=(x, y, z + 0.775)); a = bpy.context.active_object
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.14, location=(x, y, z + 1.66)); b = bpy.context.active_object
-    for o in (a, b): o.data.materials.append(mat)
+    # a plain grey 1.8 m person: legs, body, arms, head (scale only, never a kit piece)
+    mat = bpy.data.materials.new("fig"); mat.use_nodes = True; mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.08, 0.08, 0.08, 1)
+    parts = [("cyl", 0.08, 0.85, (x - 0.1, y, z + 0.425)), ("cyl", 0.08, 0.85, (x + 0.1, y, z + 0.425)),
+             ("cyl", 0.19, 0.65, (x, y, z + 1.17)), ("cyl", 0.06, 0.62, (x - 0.26, y, z + 1.17)), ("cyl", 0.06, 0.62, (x + 0.26, y, z + 1.17)),
+             ("sph", 0.12, 0, (x, y, z + 1.67))]
+    for kind, r, d, loc in parts:
+        if kind == "cyl": bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, location=loc)
+        else: bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc)
+        bpy.context.active_object.data.materials.append(mat)
 
-def put(src, x, y, z, r, out):
-    o = src.copy(); bpy.context.collection.objects.link(o); o.location = (x, y, z); o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, math.radians(r)); o.hide_render = False; out.append(o); return o
+def bank():
+    # wet earth under the buildings and paving (kit.json trial "bank": [x0, x1, y0, y1] rectangles)
+    mat = bpy.data.materials.new("bank"); mat.use_nodes = True; nt = mat.node_tree; bs = nt.nodes["Principled BSDF"]
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.0; nz.inputs["Detail"].default_value = 8
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); el = ramp.color_ramp.elements
+    el[0].color = (0.03, 0.025, 0.015, 1); el[1].color = (0.06, 0.055, 0.03, 1)
+    nt.links.new(nz.outputs["Fac"], ramp.inputs[0]); nt.links.new(ramp.outputs[0], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.85
+    for x0, x1, y0, y1 in TRIAL.get("bank", []):
+        bpy.ops.mesh.primitive_cube_add(location=((x0 + x1) / 2, (y0 + y1) / 2, TRIAL.get("bank_top", 0.0) - 0.15)); b = bpy.context.active_object
+        b.scale = ((x1 - x0) / 2, (y1 - y0) / 2, 0.15); b.data.materials.append(mat)
+
+def put(src, x, y, z, r, out, sx=1.0, sz=1.0, sy=1.0):
+    o = src.copy(); bpy.context.collection.objects.link(o); o.location = (x, y, z); o.rotation_mode = "XYZ"; o.rotation_euler = (0, 0, math.radians(r))
+    o.scale = (sx, sy, sz); o.hide_render = False; out.append(o); return o
 
 def assemble(S):
     out = []
     for pl in TRIAL["placements"]:
         n = pl["piece"][4:] if pl["piece"].startswith("own:") else pl["piece"]
-        put(S[n], pl["x"], pl["y"], pl["z"], pl["rot"], out)
+        put(S[n], pl["x"], pl["y"], pl["z"], pl["rot"], out, pl.get("sx", 1.0), pl.get("sz", 1.0), pl.get("sy", 1.0))
     return out
 
 def moss_on(mat):
@@ -152,7 +169,7 @@ def dress(S, placed):
         near = any(abs((x if ax == "x" else y) - v) < r for v, ax, r in D.get("dense_near", [])) or bool(bx and bx[0] < x < bx[1] and bx[2] < y < bx[3])
         if not near and rnd.random() < 0.6: continue
         n = rnd.choice(["fern", "fern", "sword"]); p(n, x, y, (0.4 if n == "fern" else 1.0) * rnd.uniform(0.8, 1.3))
-    for (x, y) in D.get("ivy", []): p("ivy", x, y, 0.6)
+    for it in D.get("ivy", []): p("ivy", it[0], it[1], it[3] if len(it) > 3 else 0.6, it[2] if len(it) > 2 else 0.0)
     for (x, y) in D.get("rubble", []): p("rubble", x, y, 0.3)
     for (x, y, z) in D.get("on_top", []): p("fern", x, y, 0.3, z)
     return out
@@ -160,13 +177,14 @@ def dress(S, placed):
 CAMS = {int(k): v for k, v in TRIAL["cameras"].items()}
 
 def main():
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; cam = world(sc); ground()
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; cam = world(sc); ground(); bank()
     S = {p: made(p) for p in MADE}
     grade([S[p] for p in MADE if KIT["pieces"][p].get("grade", True)])
     for n in OWNED: S[n] = owned(n)
     placed = assemble(S); [figure(*f) for f in TRIAL.get("figures", [])]
     json.dump(GRADE, open(f"{K}/trial/grade.json", "w"), indent=1)
-    cams = CAMS if STAGE != "test" else dict(list(CAMS.items())[:2])
+    tc = [int(c) for c in TRIAL.get("test_cams", [])] or list(CAMS)[:2]
+    cams = CAMS if STAGE != "test" else {c: CAMS[c] for c in tc}
     for k, (l, t) in cams.items():
         cam.location = Vector(l); cam.rotation_euler = (Vector(t) - cam.location).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = f"{OUT}/house_bare_cam{k}.png"; bpy.ops.render.render(write_still=True)
@@ -174,7 +192,7 @@ def main():
     for k, (l, t) in cams.items():
         cam.location = Vector(l); cam.rotation_euler = (Vector(t) - cam.location).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = f"{OUT}/house_dressed_cam{k}.png"; bpy.ops.render.render(write_still=True)
-    if STAGE == "test": return
+    if STAGE in ("test", "house"): return
     for o in placed + dressed: o.hide_render = True
     for o in bpy.data.objects:
         if o.type == "MESH" and o.name.startswith(("Cylinder", "Sphere")): o.hide_render = True
