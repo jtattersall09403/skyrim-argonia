@@ -702,3 +702,4 @@
 {"item": "ask:i128-11:landed", "state": "done", "evidence": "3d28c75ea: Nothing cooks aboard a ship: Okeeh behind her table at a browse marker, the fireless pot out; one cooking-pot rule", "at": "2026-12-15T19:14:39Z"}
 {"item": "ask:i128-9:landed", "state": "done", "evidence": "55a2b7a67: places: the takeable check; the dump carries each base's name", "at": "2026-12-15T19:14:39Z"}
 {"item": "ask:i128-12:landed", "state": "done", "evidence": "ec2d29aac: Okeeh sells what she says: the cook's food, dried fish and salted meat, healing potions from Jal-Veesa, cooking herbs", "at": "2026-12-15T19:14:39Z"}
+{"item": "ask:style-one-home:landed", "state": "done", "evidence": "feb885a47, 2f6bb1d23; kit page v 1797362545-ed68", "at": "2026-12-15T19:22:30Z"}
