@@ -281,6 +281,9 @@ if [ -n "$ready" ]; then
     say "Changes on main not in it yet ($(grep -c . <<<"$missing"); the background check is making them ready or found faults in them):"
     while IFS= read -r l; do say "    $l"; done < <(head -5 <<<"$missing")
   else say "Every change on main is in it."; fi
+  # his playthrough (#128 item 5): his newest save copied, never written, and checked against these game files;
+  # it only says, never stops the update (docs/design/save-carry.md)
+  while IFS= read -r l; do say "$l"; done < <(cd "$repo" && timeout 300 python3 -m tools.savecarry.update_check --seal "$state/seals/$build" 2>&1 | tail -5)
 fi
 
 # 3. our SKSE plugins, the mods and the profile, from a tree of the ready commit's own: never the main working tree,
