@@ -71,7 +71,7 @@ def test_a_live_walk_is_never_shown_as_nothing_being_checked():
 def test_the_page_draws_every_figure_from_the_one_state():
     page = (Path(P.__file__).parent / "projection_page.html").read_text()
     assert "LB=D.state" in page and "D.board" not in page and "D.checking" not in page
-    assert "LB.cards" in page and "LB.as_of" in page   # this session's tab: live from the one state
+    assert "sub(LB,tb.card_prefix)" in page and "LB.as_of" in page   # this session's tab: live from the one state
 
 
 def test_the_closing_steps_are_only_those_truly_once_at_the_end():
