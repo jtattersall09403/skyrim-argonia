@@ -1,0 +1,858 @@
+{
+ "save_id": "agent-20261215T235202",
+ "place_id": "helstrom",
+ "name": "The Smokehouse is a workshop, not a home: its household's clothes, books, clothes chest, dining table and chairs with their meal, rugs and dish shelf's dishes out; a fish rack in their place (#128 item 39: it was a near copy of Poles-Upriver's house, one source plan)",
+ "at": "2026-12-15T23:52:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1BCAEF",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1BCAEF",
+    "edid": null,
+    "base": "King of the Murkmire.esp:086677",
+    "kind": "clutter",
+    "pos": [
+     8771.828,
+     -3146.3027,
+     6858.4316
+    ],
+    "rot": [
+     0,
+     0,
+     4.48319
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1BCAEF",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1BCAF0",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1BCAF0",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0008D1",
+    "kind": "clutter",
+    "pos": [
+     8752.426,
+     -3149.1064,
+     6821.5015
+    ],
+    "rot": [
+     -0.00089444837,
+     8.7249886e-05,
+     3.1299515
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1BCAF0",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1BCAF1",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1BCAF1",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0AD638",
+    "kind": "clutter",
+    "pos": [
+     8786.161,
+     -3137.6963,
+     6821.4043
+    ],
+    "rot": [
+     0.015405848,
+     -0.026711453,
+     2.9001613
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1BCAF1",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:989C1F",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:989C1F",
+    "edid": null,
+    "base": "King of the Murkmire.esp:9849B0",
+    "kind": "clutter",
+    "pos": [
+     8751.788,
+     -3131.5454,
+     6891.0117
+    ],
+    "rot": [
+     0,
+     0,
+     5.283186
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:989C1F",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:989C20",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:989C20",
+    "edid": null,
+    "base": "King of the Murkmire.esp:9849C4",
+    "kind": "clutter",
+    "pos": [
+     8776.243,
+     -3130.5076,
+     6891.031
+    ],
+    "rot": [
+     0,
+     0,
+     4.3831887
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:989C20",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C95",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C95",
+    "edid": null,
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     8156.9165,
+     -3297.8218,
+     6806.1235
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C95",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C87",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C87",
+    "edid": null,
+    "base": "King of the Murkmire.esp:1C1C86",
+    "kind": "clutter",
+    "pos": [
+     8193.845,
+     -3441.2905,
+     6854.182
+    ],
+    "rot": [
+     0.054057,
+     -0.036367826,
+     5.686767
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C87",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C8A",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C8A",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     8178.81,
+     -3474.733,
+     6850.9336
+    ],
+    "rot": [
+     -0.016896188,
+     0.037721403,
+     1.2758437
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C8A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C8B",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C8B",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0FD893",
+    "kind": "clutter",
+    "pos": [
+     8148.873,
+     -3431.3027,
+     6859.6904
+    ],
+    "rot": [
+     -0.17990637,
+     0.027182503,
+     1.0867308
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C8B",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C8C",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C8C",
+    "edid": null,
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     8148.679,
+     -3432.061,
+     6851.3433
+    ],
+    "rot": [
+     0.025969274,
+     0.0087608965,
+     2.8029962
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C8C",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1BCAFC",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1BCAFC",
+    "edid": null,
+    "base": "King of the Murkmire.esp:08EAC8",
+    "kind": "static",
+    "pos": [
+     8164.78,
+     -3459.778,
+     6819.352
+    ],
+    "rot": [
+     0,
+     0,
+     0.3
+    ],
+    "scale": 1.27,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1BCAFC",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1BCAFD",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1BCAFD",
+    "edid": null,
+    "base": "King of the Murkmire.esp:08EACD",
+    "kind": "furniture",
+    "pos": [
+     8145.0293,
+     -3371.7883,
+     6788.132
+    ],
+    "rot": [
+     0,
+     0,
+     2.8831892
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1BCAFD",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1BCAFE",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1BCAFE",
+    "edid": null,
+    "base": "King of the Murkmire.esp:08EACE",
+    "kind": "furniture",
+    "pos": [
+     8246.379,
+     -3481.7305,
+     6788.132
+    ],
+    "rot": [
+     0,
+     0,
+     4.983191
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1BCAFE",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C90",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C90",
+    "edid": null,
+    "base": "ccBGSSSE001-Fish.esm:000D73",
+    "kind": "clutter",
+    "pos": [
+     8696.193,
+     -3447.1792,
+     6788.132
+    ],
+    "rot": [
+     0,
+     0,
+     4.6831884
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C90",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C91",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C91",
+    "edid": null,
+    "base": "ccBGSSSE001-Fish.esm:000D74",
+    "kind": "clutter",
+    "pos": [
+     8596.651,
+     -3304.8516,
+     6788.132
+    ],
+    "rot": [
+     0,
+     0,
+     3.166381
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C91",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C92",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C92",
+    "edid": null,
+    "base": "ccBGSSSE001-Fish.esm:000D6B",
+    "kind": "clutter",
+    "pos": [
+     8262.866,
+     -3208.594,
+     6787.599
+    ],
+    "rot": [
+     0,
+     0,
+     0.08318958
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C92",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C93",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C93",
+    "edid": null,
+    "base": "Skyrim.esm:093D3D",
+    "kind": "clutter",
+    "pos": [
+     8357.748,
+     -3446.653,
+     6788.287
+    ],
+    "rot": [
+     0,
+     0,
+     4.783189
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C93",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C80",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C80",
+    "edid": null,
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     8513.48,
+     -3491.598,
+     6856.792
+    ],
+    "rot": [
+     0.0020408432,
+     0.0004056153,
+     3.2813227
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C80",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C81",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C81",
+    "edid": null,
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     8513.894,
+     -3492.5854,
+     6860.7866
+    ],
+    "rot": [
+     0.0010955561,
+     0.0015713052,
+     0.016350107
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C81",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C82",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C82",
+    "edid": null,
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     8549.852,
+     -3490.8352,
+     6890.1226
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C82",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C83",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C83",
+    "edid": null,
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     8550.525,
+     -3491.916,
+     6895.269
+    ],
+    "rot": [
+     0.12003689,
+     0.08872872,
+     0.6974745
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C83",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C84",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C84",
+    "edid": null,
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     8551.08,
+     -3491.7463,
+     6900.5137
+    ],
+    "rot": [
+     0.1618255,
+     0.2263119,
+     4.6798196
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C84",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR17Smokehouse",
+   "id": "King of the Murkmire.esp:1C1C85",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:1C1C85",
+    "edid": null,
+    "base": "King of the Murkmire.esp:005C43",
+    "kind": "clutter",
+    "pos": [
+     8546.953,
+     -3492.181,
+     6821.4844
+    ],
+    "rot": [
+     -0.0016060462,
+     -0.0048178653,
+     0.9063824
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:1C1C85",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR17Smokehouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK001ZJPLACE",
+    "base": "Skyrim.esm:0A56FD",
+    "kind": "clutter",
+    "pos": [
+     8165.0,
+     -3455.0,
+     6788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smokehouse's fish rack where a household's dining table stood: the room is a workshop, not a home (#128 item 39, near copy of Poles-Upriver's house)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR17Smokehouse",
+   "id": "helstrom.LOOK001ZJPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0A56FD",
+    "pos": [
+     8165.0,
+     -3455.0,
+     6788.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smokehouse's fish rack where a household's dining table stood: the room is a workshop, not a home (#128 item 39, near copy of Poles-Upriver's house)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:000036",
+    "pos": [
+     8165.0,
+     -3455.0,
+     6787.867
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the small fish rack: Skyrim's rack is 4.3 m and stands through the hut's walls",
+    "swapped_from": "Skyrim.esm:0A56FD"
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-15T23:52:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR17Smokehouse",
+   "id": "helstrom.LOOK001ZJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8165.0,
+     -3455.0,
+     6787.867
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8185.0,
+     -3384.0,
+     6772.867
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-15T23:52:02Z"
+  }
+ ]
+}

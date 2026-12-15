@@ -1,3 +1,26 @@
+{"id":"King of the Murkmire.esp:1BCAEF","src":"King of the Murkmire.esp:1BCAEF","removed":true}
+{"id":"King of the Murkmire.esp:1BCAF0","src":"King of the Murkmire.esp:1BCAF0","removed":true}
+{"id":"King of the Murkmire.esp:1BCAF1","src":"King of the Murkmire.esp:1BCAF1","removed":true}
+{"id":"King of the Murkmire.esp:1BCAFC","src":"King of the Murkmire.esp:1BCAFC","removed":true}
+{"id":"King of the Murkmire.esp:1BCAFD","src":"King of the Murkmire.esp:1BCAFD","removed":true}
+{"id":"King of the Murkmire.esp:1BCAFE","src":"King of the Murkmire.esp:1BCAFE","removed":true}
+{"id":"King of the Murkmire.esp:1C1C80","src":"King of the Murkmire.esp:1C1C80","removed":true}
+{"id":"King of the Murkmire.esp:1C1C81","src":"King of the Murkmire.esp:1C1C81","removed":true}
+{"id":"King of the Murkmire.esp:1C1C82","src":"King of the Murkmire.esp:1C1C82","removed":true}
+{"id":"King of the Murkmire.esp:1C1C83","src":"King of the Murkmire.esp:1C1C83","removed":true}
+{"id":"King of the Murkmire.esp:1C1C84","src":"King of the Murkmire.esp:1C1C84","removed":true}
+{"id":"King of the Murkmire.esp:1C1C85","src":"King of the Murkmire.esp:1C1C85","removed":true}
+{"id":"King of the Murkmire.esp:1C1C87","src":"King of the Murkmire.esp:1C1C87","removed":true}
+{"id":"King of the Murkmire.esp:1C1C8A","src":"King of the Murkmire.esp:1C1C8A","removed":true}
+{"id":"King of the Murkmire.esp:1C1C8B","src":"King of the Murkmire.esp:1C1C8B","removed":true}
+{"id":"King of the Murkmire.esp:1C1C8C","src":"King of the Murkmire.esp:1C1C8C","removed":true}
+{"id":"King of the Murkmire.esp:1C1C90","src":"King of the Murkmire.esp:1C1C90","removed":true}
+{"id":"King of the Murkmire.esp:1C1C91","src":"King of the Murkmire.esp:1C1C91","removed":true}
+{"id":"King of the Murkmire.esp:1C1C92","src":"King of the Murkmire.esp:1C1C92","removed":true}
+{"id":"King of the Murkmire.esp:1C1C93","src":"King of the Murkmire.esp:1C1C93","removed":true}
+{"id":"King of the Murkmire.esp:1C1C95","src":"King of the Murkmire.esp:1C1C95","removed":true}
+{"id":"King of the Murkmire.esp:989C1F","src":"King of the Murkmire.esp:989C1F","removed":true}
+{"id":"King of the Murkmire.esp:989C20","src":"King of the Murkmire.esp:989C20","removed":true}
 {"id":"helstrom.0PYK5S895DQRP9RDWPSC1JZQZC","src":"King of the Murkmire.esp:1C1C99","removed":true}
 {"id":"helstrom.129NZJTBYNRHNW4AJN18R0GHJ2","src":"King of the Murkmire.esp:1BCAE4","removed":true}
 {"id":"helstrom.4J8Z1TWDF5QVKSN35PGVFRH8PN","src":"King of the Murkmire.esp:1BCAE3","removed":true}
@@ -8,6 +31,7 @@
 {"id":"helstrom.DN423HJM4NW5ZQ351C0F7X210G","src":"King of the Murkmire.esp:1BCAE6","removed":true}
 {"id":"helstrom.HCJ2AYHRE8FRKJ18RNVGP90AE1","src":"King of the Murkmire.esp:1BCADA","removed":true}
 {"id":"helstrom.JK7WDV6CNZPDP91XGAHF5KHW9G","src":"King of the Murkmire.esp:1BCAD9","removed":true}
+{"id":"helstrom.LOOK001ZJPLACE","base":"ArgonianLakeHouse.esl:000036","kind":"clutter","pos":[8185.0,-3384.0,6772.867],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the small fish rack: Skyrim's rack is 4.3 m and stands through the hut's walls","tier":"AGENT_INVENTED","swapped_from":"Skyrim.esm:0A56FD"}
 {"id":"helstrom.MV1BCAD7","edid":null,"base":"Skyrim.esm:0A56A9","kind":"light","pos":[8960.3,-2740.6,6903.2],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:1BCAD7","radius":161.9917,"light_data":{"fov":0,"fade":0,"end_cap":0,"shadow_bias":23.211624},"why":"the smoking fire's light, moved with it"}
 {"id":"helstrom.MV989C1D","edid":null,"base":"King of the Murkmire.esp:1AD5CF","kind":"clutter","pos":[8959.5,-2749.9,6787.1],"rot":[0,0,3.7000127],"scale":1.1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:989C1D","why":"the smoking fire moved off the doorway to beside the fish table"}
 {"id":"helstrom.MV989C1E","edid":null,"base":"Skyrim.esm:033DA4","kind":"other","pos":[8960.0,-2749.3,6828.9],"rot":[0,0,5.3000107],"scale":0.71,"layer":"place","flags":[],"src":"King of the Murkmire.esp:989C1E","why":"the smoking fire's flames, moved with it"}

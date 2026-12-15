@@ -4,8 +4,41 @@
 {"id":"King of the Murkmire.esp:89DDE7","src":"King of the Murkmire.esp:89DDE7","removed":true}
 {"id":"King of the Murkmire.esp:89DDE8","src":"King of the Murkmire.esp:89DDE8","removed":true}
 {"id":"King of the Murkmire.esp:89DDEB","src":"King of the Murkmire.esp:89DDEB","removed":true}
+{"id":"King of the Murkmire.esp:89DE24","src":"King of the Murkmire.esp:89DE24","removed":true}
+{"id":"King of the Murkmire.esp:89DE27","src":"King of the Murkmire.esp:89DE27","removed":true}
+{"id":"King of the Murkmire.esp:89DE28","src":"King of the Murkmire.esp:89DE28","removed":true}
+{"id":"King of the Murkmire.esp:89DE29","src":"King of the Murkmire.esp:89DE29","removed":true}
+{"id":"King of the Murkmire.esp:89DE2C","src":"King of the Murkmire.esp:89DE2C","removed":true}
+{"id":"King of the Murkmire.esp:89DE2F","src":"King of the Murkmire.esp:89DE2F","removed":true}
+{"id":"King of the Murkmire.esp:89DE30","src":"King of the Murkmire.esp:89DE30","removed":true}
+{"id":"King of the Murkmire.esp:89DE32","src":"King of the Murkmire.esp:89DE32","removed":true}
+{"id":"King of the Murkmire.esp:89DE33","src":"King of the Murkmire.esp:89DE33","removed":true}
+{"id":"King of the Murkmire.esp:89DE35","src":"King of the Murkmire.esp:89DE35","removed":true}
+{"id":"King of the Murkmire.esp:89DE36","src":"King of the Murkmire.esp:89DE36","removed":true}
+{"id":"King of the Murkmire.esp:89DE37","src":"King of the Murkmire.esp:89DE37","removed":true}
+{"id":"King of the Murkmire.esp:89DE3A","src":"King of the Murkmire.esp:89DE3A","removed":true}
+{"id":"King of the Murkmire.esp:89DE3C","src":"King of the Murkmire.esp:89DE3C","removed":true}
+{"id":"King of the Murkmire.esp:89DE3D","src":"King of the Murkmire.esp:89DE3D","removed":true}
+{"id":"King of the Murkmire.esp:89DE40","src":"King of the Murkmire.esp:89DE40","removed":true}
+{"id":"King of the Murkmire.esp:89DE41","src":"King of the Murkmire.esp:89DE41","removed":true}
+{"id":"King of the Murkmire.esp:89DE42","src":"King of the Murkmire.esp:89DE42","removed":true}
+{"id":"King of the Murkmire.esp:89DE43","src":"King of the Murkmire.esp:89DE43","removed":true}
+{"id":"King of the Murkmire.esp:89DE44","src":"King of the Murkmire.esp:89DE44","removed":true}
+{"id":"King of the Murkmire.esp:89DE45","src":"King of the Murkmire.esp:89DE45","removed":true}
+{"id":"King of the Murkmire.esp:89DE47","src":"King of the Murkmire.esp:89DE47","removed":true}
+{"id":"King of the Murkmire.esp:89DE48","src":"King of the Murkmire.esp:89DE48","removed":true}
+{"id":"King of the Murkmire.esp:89DE49","src":"King of the Murkmire.esp:89DE49","removed":true}
+{"id":"King of the Murkmire.esp:89DE4A","src":"King of the Murkmire.esp:89DE4A","removed":true}
+{"id":"King of the Murkmire.esp:89DE4B","src":"King of the Murkmire.esp:89DE4B","removed":true}
 {"id":"King of the Murkmire.esp:89DE54","edid":null,"base":"Skyrim.esm:0C842B","kind":"clutter","pos":[7683.85,-5320.118,5711.614],"rot":[0,0,5.983187],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:89DE54","seat":{"mode":"free"}}
-{"id":"King of the Murkmire.esp:89DE61","edid":null,"base":"King of the Murkmire.esp:0F7AF5","kind":"container","pos":[7675.204,-5227.715,6054.789],"rot":[0,0,2.0000029],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:89DE61","seat":{"mode":"free"}}
+{"id":"King of the Murkmire.esp:89DE59","src":"King of the Murkmire.esp:89DE59","removed":true}
+{"id":"King of the Murkmire.esp:89DE5A","src":"King of the Murkmire.esp:89DE5A","removed":true}
+{"id":"King of the Murkmire.esp:89DE5B","src":"King of the Murkmire.esp:89DE5B","removed":true}
+{"id":"King of the Murkmire.esp:89DE5C","src":"King of the Murkmire.esp:89DE5C","removed":true}
+{"id":"King of the Murkmire.esp:89DE5D","src":"King of the Murkmire.esp:89DE5D","removed":true}
+{"id":"King of the Murkmire.esp:89DE5E","src":"King of the Murkmire.esp:89DE5E","removed":true}
+{"id":"King of the Murkmire.esp:89DE5F","src":"King of the Murkmire.esp:89DE5F","removed":true}
+{"id":"King of the Murkmire.esp:89DE61","src":"King of the Murkmire.esp:89DE61","removed":true}
 {"id":"helstrom.8KTMGAVSHEJP9YW76RV74HQQDT","src":"King of the Murkmire.esp:89DD56","removed":true}
 {"id":"helstrom.FACEU07T001","base":"King of the Murkmire.esp:0C41DA","kind":"static","pos":[7026.4,-5146.9,5669.5],"rot":[0.0,0.0,3.14159],"scale":0.225,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","why":"board facing a field of plaster (-y at -5143)"}
 {"id":"helstrom.FACEU07T002","base":"King of the Murkmire.esp:0C41DA","kind":"static","pos":[7122.9,-5146.9,5669.5],"rot":[0.0,0.0,3.14159],"scale":0.225,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","why":"board facing a field of plaster (-y at -5143)"}
@@ -158,6 +191,9 @@
 {"id":"helstrom.FACEWWQD05","base":"King of the Murkmire.esp:0C41DA","kind":"static","pos":[7045.0,-5222.0,5950.0],"rot":[0.0,0.0,3.14159],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","why":"board facing the plaster right of the door above the cupboard, behind the frame's head beam and the jamb post"}
 {"id":"helstrom.FACEWWQFARTERS001","base":"King of the Murkmire.esp:0C41DA","kind":"building","pos":[7211.36,-5156.39,6339.52],"rot":[0.0,0.0,3.14159],"scale":0.8,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","why":"boards over a field of plaster"}
 {"id":"helstrom.FACEWWQFARTERS002","base":"King of the Murkmire.esp:0C41DA","kind":"building","pos":[7282.26,-5156.39,6339.52],"rot":[0.0,0.0,3.14159],"scale":0.8,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","why":"boards over a field of plaster"}
+{"id":"helstrom.LOOK002ZJPLACE","base":"King of the Murkmire.esp:1C1C5F","kind":"clutter","pos":[7295.0,-5190.0,5649.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the council wardens' spears: a watch barracks, not a family home (#128 item 39, near copy of Jaxuul-Em's house)","tier":"AGENT_INVENTED"}
+{"id":"helstrom.LOOK003ZJPLACE","base":"King of the Murkmire.esp:1C1C5F","kind":"clutter","pos":[7400.0,-5600.0,5649.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the council wardens' spears: a watch barracks, not a family home (#128 item 39, near copy of Jaxuul-Em's house)","tier":"AGENT_INVENTED"}
+{"id":"helstrom.LOOK004ZJPLACE","base":"King of the Murkmire.esp:1C1C75","kind":"static","pos":[7410.0,-5149.0,5800.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the council wardens' spears: a watch barracks, not a family home (#128 item 39, near copy of Jaxuul-Em's house)","tier":"AGENT_INVENTED"}
 {"id":"helstrom.LOOK589SWAP","base":"ArgoniaOwn.esp:000A4F","kind":"furniture","pos":[7092.674,-5454.717,6260.713],"rot":[0,0,0],"scale":1,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the wardens double on the bare plank double: no fur in a barracks (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259E0","swapped_src":"King of the Murkmire.esp:89DDE2"}
 {"id":"helstrom.LOOK590SWAP","base":"ArgoniaOwn.esp:000A4B","kind":"furniture","pos":[7610.73,-5236.765,5648.728],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:7630CE","rank":null},"seat":{"mode":"free"},"why":"the wardens on the bare plank bed: no fur in a barracks (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259DC","swapped_src":"King of the Murkmire.esp:89DDE5"}
 {"id":"helstrom.LOOK591SWAP","base":"ArgoniaOwn.esp:000A4B","kind":"furniture","pos":[7140.259,-5262.064,5917.692],"rot":[0,0,3.1415927],"scale":1,"layer":"place","flags":[],"owner":{"owner":"King of the Murkmire.esp:864C87","rank":null},"seat":{"mode":"free"},"why":"the wardens on the bare plank bed: no fur in a barracks (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_from":"King of the Murkmire.esp:0259DC","swapped_src":"King of the Murkmire.esp:89DDE8"}
