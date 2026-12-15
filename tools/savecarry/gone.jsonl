@@ -1,0 +1,1 @@
+{"plugin": "ArgoniaQuests.esp", "key": "questform/ref:door.mn05.boatmens-lodge", "id": "0x8001A1", "why": "c4fd673b5: quests never place a door (#126 item 2); landed before this check"}

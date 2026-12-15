@@ -829,6 +829,11 @@ def main(argv=None) -> int:
     if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):
         ok = step("sick Hist", [_py(), "-m", "tools.places.sick_hist"],
                   "python -m tools.places.sick_hist names the line or village; fix the line's stage or build the state")
+    if ok and any("formids" in p or p.startswith("tools/savecarry/") for p in paths):
+        # the owner's save names records by form id: a landed key never moves, goes or gives its id away
+        ok = step("save-safe form ids", [_py(), "-m", "tools.savecarry.compat", "--base", a.base or "origin/main"],
+                  "python -m tools.savecarry.compat names each key: give it back its id, or record a removal in "
+                  "tools/savecarry/gone.jsonl (docs/design/save-carry.md)")
     bad = parse_faults([p for p in paths if p.endswith((".json", ".jsonl", ".yaml", ".yml"))]) if ok else []
     if bad:
         print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
