@@ -232,12 +232,12 @@ def build():
                 ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname = 0, 0, 0, "", ""
                 with open(f, "rb") as fh:
                     tf.addfile(ti, fh)
-            # the level-up sting is a sound descriptor's file (records.json levelup_sound): a copy under sound/, where a
+            # the level-up sting and the interface's stings are sound descriptors' files (records.json levelup_sound, ui_sounds): a copy under sound/, where a
             # SNDR's paths start
             rec = json.loads((ROOT / "newworld/sources/music/records.json").read_text())
-            if rec.get("levelup_sound"):
-                f = out / f"{rec['levelup_sound']}.wav"
-                ti = tf.gettarinfo(f, "sound/" + rec["levelup_sound_file"].replace("\\", "/").format(slot=rec["levelup_sound"]))
+            for slot in sorted({rec.get("levelup_sound"), *(rec.get("ui_sounds") or {}).values()} - {None}):
+                f = out / f"{slot}.wav"
+                ti = tf.gettarinfo(f, "sound/" + rec["levelup_sound_file"].replace("\\", "/").format(slot=slot))
                 ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname = 0, 0, 0, "", ""
                 with open(f, "rb") as fh:
                     tf.addfile(ti, fh)

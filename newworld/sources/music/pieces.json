@@ -1638,6 +1638,112 @@
           ]
         }
       }
+    },
+    {
+      "id": "sting-newgame",
+      "role": "sting: newgame",
+      "minutes": 0.1,
+      "axes": "A 6-second opening sting for confirming a new game. [0:00] one bright, full arrival chord at once: conch horn and humming choir sound the four-note call (rise a perfect fourth, fall a half step, fall a whole step, hold), C major, a single deep log drum hit with it. [0:01-0:06] the held chord rings out and fades to silence, brightest at the start.",
+      "feel": "Skyrim's, measured: UIStartNewGame (SNDR 0B5691, UI_StartNewGame.wav): 5.7 s, loudest at once (-11 dB) then a steady fall to -65 dB, C major, centroid 583 Hz. Ours: the same length, the same shape (the loudest moment at or near the start, then a fall), in our palette.",
+      "reference": {
+        "title": "the stock interface and music stings (feel and shape only: no melody, harmony or audio taken)",
+        "sources": "docs/design/music.md#sources",
+        "length": "0:06"
+      },
+      "kept": "t2 from 7.0 s",
+      "cut_s": 5.7,
+      "fade_from_s": 2.0
+    },
+    {
+      "id": "sting-quest",
+      "role": "sting: quest",
+      "minutes": 0.08,
+      "axes": "A 5-second quest-update sting. [0:00] a quiet soft log drum and plucked thumb-piano, then at 0:01 a warm low swell of bowed strings and humming choir sounding the first three notes of the four-note call, F major. [0:02-0:05] the chord decays to silence. Low and dark in tone, soft, a page turning in a story.",
+      "feel": "Skyrim's, measured: UIQuestNew, UIQuestUpdate, UIQuestComplete (SNDR 03C7D0, 03C7D1, 03D127; ui_quest_update.wav): 4.8 s, peak at 0.5 s then a fall, F major, dark (centroid 95 Hz). Ours: the same length, the same shape (the loudest moment at or near the start, then a fall), in our palette.",
+      "reference": {
+        "title": "the stock interface and music stings (feel and shape only: no melody, harmony or audio taken)",
+        "sources": "docs/design/music.md#sources",
+        "length": "0:05"
+      },
+      "kept": "t1 from 0 s",
+      "cut_s": 4.8,
+      "fade_from_s": 1.5
+    },
+    {
+      "id": "sting-objective",
+      "role": "sting: objective",
+      "minutes": 0.05,
+      "axes": "A 3-second very quiet sting for a new task: two soft plucked thumb-piano notes over a low drone, G minor, then fading out at once. Soft, low, brief.",
+      "feel": "Skyrim's, measured: UIObjectiveNew (SNDR 0BEE60, UI_Objective_New_01-03): 2.9 s, quiet (-24.5 LUFS, 12 LU under the quest sound), a fall from the start, G minor. Ours: the same length, the same shape (the loudest moment at or near the start, then a fall), in our palette.",
+      "reference": {
+        "title": "the stock interface and music stings (feel and shape only: no melody, harmony or audio taken)",
+        "sources": "docs/design/music.md#sources",
+        "length": "0:03"
+      },
+      "kept": "t2 from 4.0 s",
+      "cut_s": 2.9,
+      "fade_from_s": 1.0,
+      "target_lufs": -30.0
+    },
+    {
+      "id": "sting-skill",
+      "role": "sting: skill",
+      "minutes": 0.08,
+      "axes": "A 5-second skill-increase sting: [0:00] a clear plucked thumb-piano figure rising three notes, C major, a soft wooden clacker, over low bowed strings; [0:01-0:05] decaying to silence, the loudest moment at the very start.",
+      "feel": "Skyrim's, measured: UISkillIncrease, UISkillNewShoutLearned (SNDR 03C7CF, 0ABEF4; ui_skill_increase.wav): 5.0 s, loudest at once then a fall, C major. Ours: the same length, the same shape (the loudest moment at or near the start, then a fall), in our palette.",
+      "reference": {
+        "title": "the stock interface and music stings (feel and shape only: no melody, harmony or audio taken)",
+        "sources": "docs/design/music.md#sources",
+        "length": "0:05"
+      },
+      "kept": "t1 from 8.0 s",
+      "cut_s": 5.0,
+      "fade_from_s": 1.5
+    },
+    {
+      "id": "sting-learn",
+      "role": "sting: learn",
+      "minutes": 0.09,
+      "axes": "A 6-second sting for learning a new power or spell: [0:00-0:01] a deep held drone and low throat-singing choir swell in, at 0:01 the loudest point, a low conch horn sounds once, C major; [0:02-0:06] the choir chord holds and fades to silence. Mysterious, low, reverent.",
+      "feel": "Skyrim's, measured: UISpellLearned, UIShoutLearnSingle/All (SNDR 0ECF93, 068D83, 068D8A; UI_ShoutLearn_Single_01): 5.6 s, peak at 0.5-1 s then a fall, C major; and MUSSpecialWordOfPower (017415, 27 s). Ours: the same length, the same shape (the loudest moment at or near the start, then a fall), in our palette.",
+      "reference": {
+        "title": "the stock interface and music stings (feel and shape only: no melody, harmony or audio taken)",
+        "sources": "docs/design/music.md#sources",
+        "length": "0:06"
+      },
+      "kept": "t1 from 5.0 s",
+      "cut_s": 5.6,
+      "fade_from_s": 2.5
+    },
+    {
+      "id": "sting-reward",
+      "role": "sting: reward",
+      "minutes": 0.18,
+      "axes": "An 11-second reward sting for finishing a task or clearing a ruin: [0:00-0:02] a deep log drum roll rising into a full low chord of conch horns, bowed strings and humming choir, D minor turning to its major, the four-note call sung once by the choir; [0:02-0:11] the chord held, slowly fading to silence. Low and warm, satisfied, the loudest point in the first two seconds.",
+      "feel": "Skyrim's, measured: MUSReward and MUSDungeonCleared (MUSC 07F810, 10963F; MUS_Reward_01-04): 9-12 s, loudest in the first second, a slow fall to silence, D minor and G major, dark (centroid 90-180 Hz). Ours: the same length, the same shape (the loudest moment at or near the start, then a fall), in our palette.",
+      "reference": {
+        "title": "the stock interface and music stings (feel and shape only: no melody, harmony or audio taken)",
+        "sources": "docs/design/music.md#sources",
+        "length": "0:11"
+      },
+      "kept": "t2 from 8.0 s",
+      "cut_s": 11.0,
+      "fade_from_s": 2.0
+    },
+    {
+      "id": "sting-danger",
+      "role": "sting: danger",
+      "minutes": 0.13,
+      "axes": "An 8-second danger sting, a sudden alarm when something goes wrong: [0:00] a sharp hit of low bowed strings, log drums and a growling conch horn together, D minor, the loudest moment; [0:00-0:08] dissonant low drone and tremolo strings falling away and fading to silence. Tense, dark, sudden.",
+      "feel": "Skyrim's, measured: MUSStinger (MUSC 0950D0, MUS_Stinger_01-04): 7-11 s, loudest at once, a fall of about 50 dB, D minor and F major. Ours: the same length, the same shape (the loudest moment at or near the start, then a fall), in our palette.",
+      "reference": {
+        "title": "the stock interface and music stings (feel and shape only: no melody, harmony or audio taken)",
+        "sources": "docs/design/music.md#sources",
+        "length": "0:08"
+      },
+      "kept": "t2 from 8.5 s",
+      "cut_s": 8.0,
+      "fade_from_s": 1.0
     }
   ]
 }

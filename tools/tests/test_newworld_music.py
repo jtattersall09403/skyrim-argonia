@@ -262,3 +262,14 @@ def test_skyrims_default_music_in_one_of_our_interiors_fails_the_read_back():
     # outdoors in our world ours play and Skyrim's do not; in Skyrim's world the reverse
     assert readback.plays_in(new["MUSCombat"]["tracks"][0], W, has) and not readback.plays_in(new["MUSCombat"]["tracks"][1], W, has)
     assert readback.plays_in(new["MUSCombat"]["tracks"][1], "00003C:Skyrim.esm", has)
+
+
+def test_skyrims_other_stings_and_interface_sounds_play_our_slots():
+    """#128 item 54: MUSReward, MUSDungeonCleared, MUSStinger, MUSSpecialWordOfPower and the interface's musical sounds
+    (UIStartNewGame, the quest and objective, skill and learning sounds) each name a made slot of ours."""
+    stings, ui = RECORDS["stings"], RECORDS["ui_sounds"]
+    assert {"07F810", "10963F", "0950D0", "017415"} <= set(stings)
+    assert {"0B5691", "03C7D0", "03C7D1", "03D127", "0BEE60", "03C7CF", "0ABEF4", "0ECF93", "068D83", "068D8A"} <= set(ui)
+    made = {p["id"] for p in PIECES["pieces"] if not p.get("pending")}
+    assert {s for v in stings.values() for s in v} | set(ui.values()) <= made
+    assert all(p["role"].startswith("sting") and p.get("cut_s") for p in PIECES["pieces"] if p["id"] in set(ui.values()))

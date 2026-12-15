@@ -287,7 +287,15 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
 - level-up, in Skyrim's two parts: the UI sound UILevelUp (SNDR 057B44; Skyrim.esm is the load order's winner),
   heard when the level-up notice appears, plays the short slot sting-levelup from
   `Data\Sound\fx\argonia\sting-levelup.wav` (the pack carries that copy beside its music file); the level-up music type
-  (MUSSpecialSuccess), heard when the level-up menu opens, plays the longer slot music-levelup, Skyrim's tracks kept out.
+  (MUSSpecialSuccess), heard when the level-up menu opens, plays the longer slot music-levelup, Skyrim's tracks kept out;
+- Skyrim's other stings, measured from Skyrim.esm and its sounds archive (owner, #128 item 54): the music types
+  MUSReward and MUSDungeonCleared (MUS_Reward_01-04, 9-12 s, peak in the first second, a slow fall) play sting-reward,
+  MUSStinger (MUS_Stinger_01-04, 7-11 s, loudest at once, a fall) sting-danger and MUSSpecialWordOfPower (27 s)
+  sting-learn, each joined as the default types above (records.json `stings`); the interface's musical sounds
+  (records.json `ui_sounds`) play our slot's copy under `Data\Sound\fx\argonia` as UILevelUp does: UIStartNewGame
+  (UI_StartNewGame, 5.7 s, loudest at once) sting-newgame; UIQuestNew, UIQuestUpdate and UIQuestComplete (one file,
+  4.8 s) sting-quest; UIObjectiveNew (2.9 s, quiet) sting-objective; UISkillIncrease and UISkillNewShoutLearned (5 s)
+  sting-skill; UISpellLearned, UIShoutLearnSingle and UIShoutLearnAll (5.6 s) sting-learn.
 
 | Class (regions) | Day exploration |
 |---|---|

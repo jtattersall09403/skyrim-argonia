@@ -143,6 +143,30 @@ static class NewWorldMusic
             foreach (var s in L(rec.GetProperty(key))) { o.Tracks.Add(Track(s, null)); joined++; }
             mod.MusicTypes.Add(o);
         }
+        // Skyrim's other stings (records.json `stings`: music type form id in Skyrim.esm -> our slots): MUSReward,
+        // MUSDungeonCleared, MUSStinger, MUSSpecialWordOfPower, joined the same way
+        if (rec.TryGetProperty("stings", out var stings))
+            foreach (var sp in stings.EnumerateObject())
+            {
+                var fk = new FormKey(sky.ModKey, Convert.ToUInt32(sp.Name, 16));
+                var src = sky.MusicTypes.First(m => m.FormKey == fk);
+                var o = src.DeepCopy();
+                foreach (var t in src.Tracks ?? []) if (guarded.Add(t.FormKey)) Guard(mod, sky, t.FormKey, ws.FormKey);
+                o.Tracks ??= new();
+                foreach (var s in L(sp.Value)) { o.Tracks.Add(Track(s, null)); joined++; }
+                mod.MusicTypes.Add(o);
+            }
+        // the interface's musical sounds (records.json `ui_sounds`: sound descriptor form id in Skyrim.esm -> slot), each
+        // playing our slot's copy under Data\Sound (ui_sound_file), every other field as Skyrim.esm's, as UILevelUp below
+        if (rec.TryGetProperty("ui_sounds", out var uis))
+            foreach (var u in uis.EnumerateObject())
+            {
+                var fk = new FormKey(sky.ModKey, Convert.ToUInt32(u.Name, 16));
+                var d = sky.SoundDescriptors.First(x => x.FormKey == fk).DeepCopy();
+                d.SoundFiles.Clear();
+                d.SoundFiles.Add(new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimSoundAssetType>(rec.GetProperty("levelup_sound_file").GetString()!.Replace("{slot}", u.Value.GetString()!)));
+                mod.SoundDescriptors.Add(d);
+            }
         // the level-up sting the player hears is the UI sound UILevelUp (SOUN 057B45 -> SNDR 057B44), not the level-up
         // music type: the descriptor plays our slot's copy under Data\Sound (a SNDR names files under Sound\), every
         // other field as Skyrim.esm's (the load order's winner: no plugin of the NewWorld profile overrides it, measured
