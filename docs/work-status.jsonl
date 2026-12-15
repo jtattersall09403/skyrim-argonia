@@ -542,3 +542,4 @@
 {"item": "ask:i128-26:landed", "state": "done", "evidence": "ec4e9d62c: road fences lie along their road: place.fence_rz (rz = -yaw), flora-patch op road-fence-turn over the 78 cells holding t", "at": "2026-12-15T10:41:03Z"}
 {"item": "ask:i128-55:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-56:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
+{"item": "ask:i128-50", "state": "start", "by": "worktree-agent-abe8d370ec4e85dc8", "lane": "worktree-agent-abe8d370ec4e85dc8", "evidence": "named in a commit of worktree-agent-abe8d370ec4e85dc8", "at": "2026-12-15T10:52:50Z"}
