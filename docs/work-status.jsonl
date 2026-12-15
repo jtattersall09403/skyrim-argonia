@@ -549,3 +549,13 @@
 {"item": "ask:i128-41:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
 {"item": "ask:i128-42:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
 {"item": "ask:i128-43:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
+{"item": "ask:i124-1:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:32Z"}
+{"item": "ask:i124-2:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:33Z"}
+{"item": "ask:i124-3:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:33Z"}
+{"item": "ask:i124-4:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:34Z"}
+{"item": "ask:i124-5:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:34Z"}
+{"item": "ask:i126-1:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:35Z"}
+{"item": "ask:i126-2:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:35Z"}
+{"item": "ask:i126-3:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:36Z"}
+{"item": "ask:i126-4:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:36Z"}
+{"item": "ask:roll-distance-slider:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:37Z"}
