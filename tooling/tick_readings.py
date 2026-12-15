@@ -104,6 +104,61 @@ def duty_gap() -> tuple[list[str], list[str], list[str]]:
     return lines, owed, []
 
 
+AGENT_ID = re.compile(r"\ba[0-9a-f]{16}\b")
+LEAD_HOLD_H = 6
+
+
+def agent_alive(aid: str, now: float) -> bool:
+    """An agent is running or warm when its transcript (any session of the project) was written within the store's
+    hour (tooling/agent_idle.py); no transcript, or an older one, is ended."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import agent_idle as AI
+    import glob
+    common = os.popen(f"git -C '{REPO}' rev-parse --path-format=absolute --git-common-dir 2>/dev/null").read().strip()
+    root = os.path.dirname(common) if common else str(REPO)
+    pd = AI.st.project_dir(root)
+    for path in glob.glob(os.path.join(pd, "*", "subagents", f"agent-{aid}.jsonl")):
+        if (now - AI.read_agent(path)["last_t"]) / 60 <= AI.EXPIRY_MIN:
+            return True
+    return False
+
+
+def ended_cards(cards: list[dict], marks: list[dict], alive, now: float) -> list[str]:
+    """Cards being fixed (the board's "fixing" column) whose latest `by` names agent ids none of which is running or
+    warm, or names none and was started over LEAD_HOLD_H hours ago (held by the lead). `alive(id)` says an agent is."""
+    import calendar
+    out = []
+    for c in cards:
+        if c.get("column") != "fixing":
+            continue
+        starts = [m for m in marks if m.get("state") == "start" and m.get("item") == c["id"]]
+        if not starts:
+            continue
+        m = max(starts, key=lambda r: r["at"])
+        by = str(m.get("by") or m.get("evidence") or "")
+        hours = (now - calendar.timegm(time.strptime(m["at"], "%Y-%m-%dT%H:%M:%SZ"))) / 3600
+        ids = AGENT_ID.findall(by)
+        if ids and not any(alive(i) for i in ids):
+            pass
+        elif not ids and hours > LEAD_HOLD_H:
+            by = f"by the lead, started {hours:.0f} h ago: {by}"
+        else:
+            continue
+        out.append(f"{c['id']}  {str(c.get('title') or '')[:70]}  [{by[:60]}]  {hours:.0f} h since started")
+    return out
+
+
+def duty_ended() -> tuple[list[str], list[str], list[str]]:
+    sys.path.insert(0, str(REPO / "tooling"))
+    import projection as P
+    now = time.time()
+    rows = ended_cards(P.state(now)["cards"], P.load_marks(P.ROOT), lambda i: agent_alive(i, now), now)
+    if not rows:
+        return ["cards whose agent has ended: 0"], [], []
+    return [f"cards whose agent has ended: {len(rows)}"] + [f"  {r}" for r in rows], \
+        [f"cards whose agent has ended: {r}" for r in rows], []
+
+
 def cure_rows(since: float, path: Path = LESSONS) -> list[dict]:
     rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
     out = []
@@ -172,7 +227,7 @@ def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
     prev = last_row(ledger)
     since = prev.get("t", now - TICK_S)
     duties = {"jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
-              "cures": lambda: duty_cures(since), "reds": duty_reds, "inbox": duty_inbox, "walk": duty_walk}
+              "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "inbox": duty_inbox, "walk": duty_walk}
     got = {}
     for name, fn in duties.items():
         try:

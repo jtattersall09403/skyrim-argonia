@@ -52,7 +52,8 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   that tick; a second patch to the same mechanism means the first was the wrong fix: redesign.
 - gap: each card nobody is on goes to the agent whose set of tasks it belongs to (one agent per set: a place, the
   quests, the talk, the process), started and marked (`work_status.py start <card> --by "<agent>"`), unless a stated
-  dependency or a measured limit (`free -g`, `uptime`, `heavy_lock status`) holds it; never hold work back by a count.
+  dependency or a measured limit (`free -g`, `uptime`, `heavy_lock status`) holds it; never hold work back by a count. Each card whose agent has ended (the "cards whose agent has ended" reading) is either marked done
+  with its evidence, where the work is finished, or given to the agent whose set it belongs to.
 - inbox: each owner reply split into items and acknowledged on its issue; nothing is confirmed when it lands
   (confirmation is one comment per issue at the close); no status comments, ever.
 - jobs and the bottleneck: finished work waiting more than one tick, or one step refused twice for a cause that is

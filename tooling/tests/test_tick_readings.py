@@ -2,12 +2,13 @@
 and what a tick skipped said first at the next (2026-12-11: for most of a night the tick ran three readings of nine)."""
 import json
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tick_readings as T  # noqa: E402
 
-DUTIES = ("jobs", "lost", "skills", "churn", "gap", "cures", "reds", "inbox", "walk")
+DUTIES = ("jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk")
 
 
 def _fake(monkeypatch, owed_skill=()):
@@ -81,3 +82,40 @@ def test_an_open_walk_record_hours_old_with_the_machine_stopped_is_owed():
         "python3 -m tools.ingame.walklist end) (the lead)"]
     assert T.walk_unended(rec, late, "running") == []
     assert T.walk_unended({"steps": [{"state": "seen"}], "updated": "2026-12-12T05:09:17Z"}, late, "stopped") == []
+
+
+NOW = 1_800_000_000.0
+
+
+def _iso(hours_ago):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - hours_ago * 3600))
+
+
+def _card(cid, column="fixing"):
+    return {"id": cid, "column": column, "title": "T" * 90}
+
+
+def _start(cid, by, hours_ago):
+    return {"item": cid, "state": "start", "by": by, "at": _iso(hours_ago)}
+
+
+def test_ended_cards_listed_by_agent_state_and_lead_age():
+    cards = [_card("a"), _card("b"), _card("c"), _card("d"), _card("e", "done"), _card("f")]
+    marks = [_start("a", "research a1111111111111111 (round 2)", 12),
+             _start("b", "deliver a2222222222222222", 1),
+             _start("c", "with lead: fixing", 7),
+             _start("d", "with lead: fixing", 2),
+             _start("e", "research a1111111111111111", 12),
+             _start("f", "x a1111111111111111 and a2222222222222222", 3)]
+    got = T.ended_cards(cards, marks, lambda i: i == "a2222222222222222", NOW)
+    ids = [ln.split()[0] for ln in got]
+    assert ids == ["a", "c"]   # warm agent b, recent lead d, done e and card f (one id warm) are not listed
+    assert got[0].startswith("a  " + "T" * 70 + "  [research a1111111111111111 (round 2)]  12 h")
+    assert "by the lead, started 7 h ago" in got[1]
+
+
+def test_duty_ended_says_zero(monkeypatch):
+    import projection as P
+    monkeypatch.setattr(P, "state", lambda now: {"cards": []})
+    monkeypatch.setattr(P, "load_marks", lambda repo: [])
+    assert T.duty_ended() == (["cards whose agent has ended: 0"], [], [])
