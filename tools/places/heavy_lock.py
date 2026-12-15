@@ -86,11 +86,19 @@ def swap_free() -> float:
     return 0.0
 
 
-# a small job is admitted against what is held now (memory available less the reserve), not what running jobs may yet
-# grow to: the growth it could meet is less than the swap behind it, so it pages, never kills (2026-12-10 14:50: 3.7 GB
-# promised to running jobs' peaks lay idle while a 2.1 GB step and smaller ones waited, 8 GB of swap, 0.9 used)
+def swap_used() -> float:
+    if os.environ.get("ARGONIA_HEAVY_SWAP_USED_GB"):                 # tests
+        return float(os.environ["ARGONIA_HEAVY_SWAP_USED_GB"]) * GB
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return 0.0
+    info = {ln.split(":")[0]: int(ln.split()[1]) * 1024 for ln in Path("/proc/meminfo").read_text().splitlines()
+            if ln.startswith(("SwapTotal:", "SwapFree:"))}
+    return max(0.0, info.get("SwapTotal", 0) - info.get("SwapFree", 0))
+
+
+# a job of this size or less always passes a head that drains the machine for itself (_admissible); it is still
+# admitted only against what is truly free (_fits)
 SMALL_GB = float(os.environ.get("ARGONIA_HEAVY_SMALL_GB", "1.5"))
-SWAP_FLOOR_GB = 3.0   # the swap kept free behind a small job admitted this way
 
 
 def tree_swap(pid: int) -> float:
@@ -573,18 +581,14 @@ def owed(e: dict, d: Path | None = None) -> float:
     charged 15.6 while 11.1 GB stood available and a 7.6 GB job waited 34 minutes)."""
     if long_lived(e.get("kind")):
         return 0.0
-    grow = max(0.0, charge(e) - tree_rss(e["pid"]))
-    if not grow:
-        return 0.0
+    held = tree_rss(e["pid"])
     ran = time.time() - float(e.get("t0") or time.time())
-    if holds_children(e) or (ran > YOUNG_S and tree_rss(e["pid"]) < 0.1 * charge(e)):
+    if holds_children(e) or (ran > YOUNG_S and held < 0.1 * charge(e)):
         return 0.0   # a wrapper whose work runs in children admitted on their own (the shared test): owed nothing
-    tpk = ((estimates(d or lock_dir()).get("_tpk") or {}).get(e.get("kind", "")) or [])
-    # owed only while young, at most YOUNG_S whatever the kind's time to peak: a growth reserved for the whole of a
-    # slow climb is memory held back that is free now (2026-12-15, the shared test's pass of e5624c8cf: place check
-    # helstrom owed up to 6 GB for its 20-minute climb while 5.5 GB stood available, and 1.6 GB checks waited 1,584 s);
-    # a job that grows past what was free is met by the pressure brake
-    return grow if ran <= (min(max(tpk) * MARGIN, YOUNG_S) if tpk else YOUNG_S) else 0.0
+    # owed for its whole run until it has reached its kind's measured peak (its charge): a job admitted on a small early
+    # reading grows to its known peak later (2026-12-15 21:50: eight jobs admitted with under 1 GB available, memory
+    # pressure full 62% over ten minutes, the processors 36% busy); a job that peaked and fell is owed nothing more
+    return max(0.0, charge(e) - max(held, float(e.get("held_peak") or 0.0)))
 
 
 def mem_pressure() -> float:
@@ -600,6 +604,24 @@ def mem_pressure() -> float:
         return 0.0
 
 
+def mem_pressure_full() -> float:
+    """/proc/pressure/memory `full avg10`: the share of the last ten seconds every runnable task waited for memory
+    (ARGONIA_HEAVY_PSI_FULL under a test; 0 inside pytest)."""
+    if os.environ.get("ARGONIA_HEAVY_PSI_FULL") not in (None, ""):
+        return float(os.environ["ARGONIA_HEAVY_PSI_FULL"])
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return 0.0
+    try:
+        full = next(ln for ln in Path("/proc/pressure/memory").read_text().splitlines() if ln.startswith("full"))
+        return float(full.split()[1].split("=")[1])
+    except (OSError, IndexError, ValueError, StopIteration):
+        return 0.0
+
+
+# new starts stop at this "full" pressure, measured (sar, 14 and 15 Dec, ten-minute rows with 4 or more runnable): at
+# full 0-10% the processors were 86-93% busy, at 10-15% 77% (iowait 14%), 30-35% 64%, 60-75% 26-36%: past 10% wall
+# time measurably exceeds processor time
+BRAKE_START_FULL = float(os.environ.get("ARGONIA_HEAVY_BRAKE_START_FULL", "10"))
 BRAKE_PSI = float(os.environ.get("ARGONIA_HEAVY_BRAKE_PSI", "10"))   # some avg10, %: tasks stalled on memory a tenth of the time
 # new starts stop only at this pressure: in the shared test's pass of e5624c8cf, 10 to 49% came with 3 to 10 GB
 # available and held jobs that fitted (most lines 10-25%); 50 to 98% was the swap storm (available 3.0 GB at 85-98%)
@@ -649,7 +671,9 @@ BRAKE_HOLD_S = 60.0
 def brake() -> str:
     """Why nothing new starts now, or '': memory pressure past BRAKE_PSI. The brake, not a reservation, is what stops
     the machine swapping."""
-    p = mem_pressure()
+    p, f = mem_pressure(), mem_pressure_full()
+    if f >= BRAKE_START_FULL:
+        return f"memory pressure full {f:.0f}% (avg10) past {BRAKE_START_FULL:.0f}%: nothing new starts until it eases"
     return (f"memory pressure {p:.0f}% (some avg10) past {BRAKE_START_PSI:.0f}%: nothing new starts until it eases"
             if p >= BRAKE_START_PSI else "")
 
@@ -757,15 +781,14 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
 
     # a running job is owed its growth; pages it left in swap cost nothing while they stay there (2026-12-07: 3.5 GB of
     # an idle daemon's stale swap held three waiters for half an hour); pages coming back in gate by the swap-in rate
+    # truly free: available, less the swap in use (pages that come back in take memory), what running jobs are owed
+    # to their measured peaks and the reserve; never a small job admitted past it (21:52: 1.2 GB in swap, eight jobs)
     owe = sum(owed(e, d) for _, e in running)
-    avail = mem_available()
-    free = avail - owe - RESERVE
-    if est > free and est <= SMALL_GB * GB and est <= avail - RESERVE and swap_free() - owe >= SWAP_FLOOR_GB * GB:
-        return True, (f"{kind} needs {est / GB:.1f} GB: small, admitted against what is held (available "
-                      f"{avail / GB:.1f} GB, reserve {RESERVE / GB:.1f}); the {owe / GB:.1f} GB running jobs may yet grow "
-                      f"by has the swap behind it")
-    return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, still "
-                         f"owe to running jobs {owe / GB:.1f}, reserve {RESERVE / GB:.1f}); running: {names}")
+    avail, swapped = mem_available(), swap_used()
+    free = avail - swapped - owe - RESERVE
+    return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, swap in "
+                         f"use {swapped / GB:.1f}, still owe to running jobs {owe / GB:.1f}, reserve {RESERVE / GB:.1f}); "
+                         f"running: {names}")
 
 
 
@@ -1038,7 +1061,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
             import resource
             _ru0 = [resource.getrusage(w) for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
 
-            grown, tpeak = [0.0], [0.0]
+            grown, tpeak, held_peak = [0.0], [0.0], [0.0]
 
             def sample():
                 window, last_w = [], 0.0
@@ -1048,6 +1071,15 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                         tpeak[0] = time.time() - t_run
                     peak[0] = max(peak[0], now_rss)
                     window = [(t, r) for t, r in window if time.time() - t < 600] + [(time.time(), now_rss)]
+                    if not long_lived(kind) and _held is not None and peak[0] > held_peak[0] * 1.05 + 0.02 * GB:
+                        held_peak[0] = peak[0]
+                        try:   # the peak it reached so far: what it is owed is its charge less this (owed)
+                            e = json.loads(_held.read_text())
+                            e["held_peak"] = peak[0]
+                            tmp = _held.parent.parent / f"tmp-{_held.name}"
+                            tmp.write_text(json.dumps(e)); tmp.replace(_held)
+                        except (OSError, ValueError):
+                            pass
                     if not long_lived(kind) and _held is not None and now_rss * MARGIN > grown[0]:
                         try:   # a job holding more than it was charged is charged what it holds and the margin
                             e = json.loads(_held.read_text())

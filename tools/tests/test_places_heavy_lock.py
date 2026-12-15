@@ -741,18 +741,20 @@ def test_a_writer_short_of_memory_bars_new_readers_once_it_has_waited_its_pass_t
     assert HL.world_free(d, r, re_, _queue(HL, d))[0]         # a writer just come bars no one it cannot serve yet
 
 
-def test_a_small_job_is_admitted_against_what_is_held_with_swap_behind_it(tmp_path, monkeypatch):
-    """2026-12-10 14:50: 3.7 GB promised to running jobs' peaks lay idle while small steps waited, 8 GB of swap free."""
+def test_a_small_job_is_admitted_only_against_what_is_truly_free(tmp_path, monkeypatch):
+    """2026-12-15 21:52: small jobs admitted against what was held, past what running jobs would grow to, took the
+    machine to eight jobs with under 1 GB available and 1.2 GB in swap. A small job waits like any other."""
     HL, d = _pool(tmp_path, monkeypatch, mem_gb=4.0)
     _running(d, "1-0001-1", "place check helstrom", "read", 4.4)     # charged 4.4, holding nothing yet (tree_rss 0)
     HL.record(d, "small step", 1.0 * HL.GB)
-    HL.record(d, "big step", 2.5 * HL.GB)
-    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_GB", "8")
+    assert not HL._fits(d, "small step")[0]                           # 4.0 - 4.4 owed - 1.0 reserve
+    (d / "running" / "1-0001-1").unlink()
+    assert HL._fits(d, "small step")[0]
+    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "2.5")            # swap in use counts against free
+    _running(d, "1-0002-1", "other", "read", 0.5)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.5 * HL.GB)
     ok, why = HL._fits(d, "small step")
-    assert ok and "small, admitted against what is held" in why    # 4.0 available - 1.0 reserve >= 1.15
-    assert not HL._fits(d, "big step")[0]                            # a large one still waits for the owed growth
-    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_GB", "4")                  # too little swap behind the growth: it waits
-    assert not HL._fits(d, "small step")[0]
+    assert not ok and "swap in use 2.5" in why                         # 4.0 - 2.5 - 1.0 < 1.0
 
 
 def test_a_waiter_declaring_its_peak_sorts_and_shows_by_it(tmp_path, monkeypatch):
@@ -800,9 +802,9 @@ def test_a_holders_step_short_of_memory_beside_a_waiting_writer_is_no_cycle_and_
 
 
 def test_full_processors_never_hold_a_job_and_a_run_past_its_peak_is_owed_nothing(tmp_path, monkeypatch):
-    """2026-12-15: a processor gate held jobs for an hour; seven jobs holding 3.7 GB were charged 11 GB. A job that fits
-    for memory starts whatever the processors show (cpu_fits only lowers its priority); a running job is owed its
-    growth only until its kind's measured seconds to peak, and an unmeasured one less and less over SETTLE_S."""
+    """2026-12-15: a processor gate held jobs for an hour. A job that fits for memory starts whatever the processors
+    show (cpu_fits only lowers its priority); a running job is owed its growth to its charge for its whole run (21:50:
+    jobs admitted on early readings grew to their peaks and the machine thrashed), and nothing once it has reached it."""
     from tools.places import heavy_lock as HL
     for sub in ("queue", "running"):
         (tmp_path / sub).mkdir()
@@ -816,13 +818,13 @@ def test_full_processors_never_hold_a_job_and_a_run_past_its_peak_is_owed_nothin
     assert not HL.cpu_fits(tmp_path, "seed-forms ArgoniaQuests")[0]
     old = {"kind": "maps.py", "pid": 9, "cwd": "/x", "est": 2.4 * HL.GB, "t0": time.time() - 600}
     new = {"kind": "never seen", "pid": 8, "cwd": "/x", "est": 2.3 * HL.GB, "t0": time.time() - 10}
-    assert HL.owed(old, tmp_path) == 0.0                                       # past 20 s x margin
-    assert abs(HL.owed(new, tmp_path) / HL.GB - 1.8) < 0.05                    # young: 2.3 - 0.5
-    assert HL.owed({**new, "t0": time.time() - HL.YOUNG_S - 1}, tmp_path) == 0.0
-    (tmp_path / "running" / "1-0-9").write_text(json.dumps(old))
+    assert abs(HL.owed(old, tmp_path) / HL.GB - 1.9) < 0.05                    # old, not yet at its peak: 2.4 - 0.5
+    assert HL.owed({**old, "held_peak": 2.4 * HL.GB}, tmp_path) == 0.0          # it reached its peak and fell
+    assert abs(HL.owed(new, tmp_path) / HL.GB - 1.8) < 0.05                    # 2.3 - 0.5
+    (tmp_path / "running" / "1-0-9").write_text(json.dumps({**old, "held_peak": 2.4 * HL.GB}))
     (tmp_path / "running" / "1-0-8").write_text(json.dumps(new))
     ok, why = HL._fits(tmp_path, "seed-forms ArgoniaQuests")
-    assert ok, why                                                             # 11 - 1.8 - 1.0 >= 6.6 * margin
+    assert ok, why                                                             # 11 - 1.8 - 1.0 >= 7.6 * margin
 
 
 def test_a_commands_switches_and_a_scratch_script_are_part_of_its_kind():
@@ -958,7 +960,8 @@ def test_a_never_measured_small_script_passes_a_draining_head(tmp_path, monkeypa
 def test_the_state_of_14_37_the_seed_and_the_daemon_both_start(tmp_path, monkeypatch):
     """14:37: 11.1 GB available; five running jobs holding 3.0 GB charged 15.6 (shared test 4.9/0.1, draft check
     helstrom 3.7/0.9, runvoxel 3.8/1.1, blender 2.0/0.4, prof_room 1.2/0.5), all past a minute; seed-forms ArgoniaQuests
-    (7.6) waited 2,058 s and a look daemon 1,066 s. Against what is truly free, both start."""
+    (7.6) waited 2,058 s and a look daemon 1,066 s. Each running job is owed its growth to its measured peak (21:50:
+    jobs admitted on early readings grew and the machine thrashed): the seed waits; the daemon fits."""
     from tools.places import heavy_lock as HL
     for sub in ("queue", "running"):
         (tmp_path / sub).mkdir()
@@ -972,8 +975,8 @@ def test_the_state_of_14_37_the_seed_and_the_daemon_both_start(tmp_path, monkeyp
         (tmp_path / "running" / f"1-0-{pid}").write_text(json.dumps({"kind": k, "pid": pid, "cwd": "/x",
                                                                      "est": c * HL.GB, "t0": time.time() - 300}))
     HL.record(tmp_path, "seed-forms ArgoniaQuests", 6.6 * HL.GB)
-    HL.record(tmp_path, "look daemon helstrom", 4.5 * HL.GB)
-    assert HL._fits(tmp_path, "seed-forms ArgoniaQuests")[0]
+    HL.record(tmp_path, "look daemon helstrom", 1.0 * HL.GB)
+    assert not HL._fits(tmp_path, "seed-forms ArgoniaQuests")[0]     # 11.1 - 7.8 owed - 1.0 = 2.3 free
     assert HL._fits(tmp_path, "look daemon helstrom")[0]
     monkeypatch.setenv("ARGONIA_HEAVY_PSI", "60")
     ok, why = HL._fits(tmp_path, "look daemon helstrom")
@@ -1064,7 +1067,10 @@ def test_the_e5624c8cf_queue_a_fitting_check_starts_and_mild_pressure_never_hold
     me = tmp_path / "queue" / f"1-{t:020d}-22"
     me.write_text(json.dumps({"kind": "place check tribal-camp-m2-m68", "pid": 22, "cwd": "/x"}))
     HL.record(tmp_path, "place check jal-veesa big", 9.1 * HL.GB)
-    assert HL.owed(json.loads((tmp_path / "running" / "1-0-11").read_text()), tmp_path) == 0.0   # past YOUNG_S
+    for f in ("1-0-11", "1-0-12"):   # both have reached their measured peaks
+        e = json.loads((tmp_path / "running" / f).read_text())
+        (tmp_path / "running" / f).write_text(json.dumps({**e, "held_peak": e["est"]}))
+    assert HL.owed(json.loads((tmp_path / "running" / "1-0-11").read_text()), tmp_path) == 0.0
     q = HL._entries(tmp_path, "queue")
     ok, why = HL._fits(tmp_path, "place check tribal-camp-m2-m68")
     assert ok, why
@@ -1073,3 +1079,48 @@ def test_the_e5624c8cf_queue_a_fitting_check_starts_and_mild_pressure_never_hold
     assert HL._fits(tmp_path, "place check tribal-camp-m2-m68")[0]                              # mild pressure
     monkeypatch.setenv("ARGONIA_HEAVY_PSI", "85")
     assert not HL._fits(tmp_path, "place check tribal-camp-m2-m68")[0]                          # the swap storm
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI", "23")
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "12")
+    ok, why = HL._fits(tmp_path, "place check tribal-camp-m2-m68")
+    assert not ok and "full 12%" in why                                     # tasks all stalled: wall past processor
+
+
+def test_the_state_of_21_50_thrashing_nothing_new_starts(tmp_path, monkeypatch):
+    """2026-12-15 21:50Z: memory pressure full 62% over ten minutes (sar), the processors 36% busy; available 0.9 GB with
+    1.2 GB in swap; the shared test charged 7.2 GB holding 2.9 and eight admitted jobs running, place check jal-veesa at
+    the queue's head. Replayed: nothing new starts, by the full-pressure brake and, with it eased, by memory: swap in use
+    and the growth still owed to the running jobs' measured peaks count against free."""
+    from tools.places import heavy_lock as HL
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    jobs = [("seed-forms ArgoniaScenes", 3.2, 1.4), ("place check outpost-m6-m66", 1.6, 0.6),
+            ("places draft check helstrom --no-build", 3.0, 0.8), ("places draft check helstrom --no-build", 3.0, 1.2),
+            ("tools.newworld.world.texcheck --out", 3.1, 2.0), ("script mem3 prof.py", 2.4, 1.0),
+            ("shared test replay", 1.5, 0.7), ("shared test", 7.2, 2.9)]
+    holds = {}
+    for pid, (k, c, h) in enumerate(jobs, 1):
+        holds[pid] = h * HL.GB
+        (tmp_path / "running" / f"1-0-{pid}").write_text(json.dumps({"kind": k, "pid": pid, "cwd": "/x",
+                                                                     "est": c * HL.GB, "t0": time.time() - 400}))
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: holds.get(pid, 0.0))
+    monkeypatch.setattr(HL, "mem_available", lambda: 0.9 * HL.GB)
+    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "1.2")
+    HL.record(tmp_path, "place check jal-veesa", 1.6 * HL.GB)
+    HL.record(tmp_path, "build_db", 0.6 * HL.GB)
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "62")
+    ok, why = HL._fits(tmp_path, "build_db")
+    assert not ok and "full 62%" in why
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "0")
+    for k in ("place check jal-veesa", "build_db"):
+        ok, why = HL._fits(tmp_path, k)
+        assert not ok and "swap in use 1.2" in why, why
+    # memory frees: the jobs end, swap drains; a fitting job starts
+    for f in (tmp_path / "running").iterdir():
+        f.unlink()
+    _running(tmp_path, "1-0-9", "shared test", "read", 7.2)
+    holds[os.getpid()] = 6.5 * HL.GB
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 6.5 * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: 5.0 * HL.GB)
+    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "0")
+    assert HL._fits(tmp_path, "place check jal-veesa")[0]                 # 5.0 - 0.7 owed - 1.0 >= 1.84
