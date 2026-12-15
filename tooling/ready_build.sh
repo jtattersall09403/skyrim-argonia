@@ -32,7 +32,17 @@ if [ "${1:-}" = --start ]; then
   # a pass running, the background job's or the update's own (state/ready-build.running): it runs once more after
   if { [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; } \
      || { [ -f "$state/ready-build.running" ] && kill -0 "$(cat "$state/ready-build.running")" 2>/dev/null; }; then
-    mkdir -p "$state"; touch "$again"; exit 0
+    mkdir -p "$state"; touch "$again"
+    # the job's pass at work judges what main no longer holds (something a pass reads has moved since it started, the
+    # judge's own code among it): it is stopped and a pass of the newest main starts now, the steps it finished kept
+    # by their keys. Never the update's own pass. (Owner, chat, 2026-12-15: a pass of the old judge ran over two hours
+    # while the new one waited behind it: "that is so dumb that you let it go rather than stopping it and using the
+    # new one".)
+    if [ -f "$state/ready-build.running" ] && kill -0 "$(cat "$state/ready-build.running")" 2>/dev/null; then exit 0; fi
+    git -C "$repo" fetch -q origin main 2>/dev/null || true
+    ( cd "$repo" && python3 tooling/judged.py stale "$state/ready-build.pass" origin/main --world "$repo/out/newworld/plugin/ArgoniaNewWorld.esm" ) || exit 0
+    echo "ready-build: the pass at work judges what main no longer holds: stopped, a pass of the newest main starts"
+    "$repo/tooling/job_guard.sh" stop ready-build --keep-machine >/dev/null 2>&1 || true
   fi
   # a start made from inside a pass (its own commits, the update's handover) is a new job: it takes the lock itself
   # started from the state folder, never the main tree: a job whose folder is the main tree stops that tree being
@@ -156,6 +166,7 @@ while :; do
     # verdict of the commit last judged, green or red, with no pass, no admission and no lock but the tree's own
     # (2026-12-15: sixty landings in two hours, most of them ledger rows, each started a whole pass while main was red)
     digest=$(python3 tooling/judged.py digest HEAD --world "$world" 2>/dev/null) || digest=""
+    [ -n "${READY_FINAL:-}" ] || echo "$digest $head" > "$state/ready-build.pass"   # what this pass judges, for a later start
     jd=$state/judged.json; carried=""; built=""; key=""
     if [ -n "$digest" ] && [ "$(jget "$jd" digest)" = "$digest" ]; then
       jgame=$(jget "$jd" game); key=$(jget "$jd" build)

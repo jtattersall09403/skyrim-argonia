@@ -12,6 +12,8 @@ gates round it are in [gate](gate.md).
 1. **One pass at a time.** A pass takes the lock `~/.argonia/state/ready-build.lock`. A landing that finds it taken
    leaves a mark and ends; the running job, at the end of its pass, judges the newest main once more. So there are
    never two passes, and a queued landing is always judged as the newest commit, never one by one.
+   A landing that moves something a pass reads stops the job's pass at work and starts one of the newest main; the
+   steps the stopped pass finished stand by their keys. The update's own pass is never stopped.
 2. **Nothing a pass reads moved: no pass.** `python3 tooling/judged.py digest` is the content of every tracked file a
    pass can read (documents, skills, tests and walk ledgers are left out) with the world file's size and time. When
    the digest equals that of the commit last judged (`state/judged.json`), that commit's verdict stands for the new

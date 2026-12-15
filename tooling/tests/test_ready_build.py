@@ -425,3 +425,28 @@ def test_the_background_job_never_runs_from_the_main_tree():
     s = SH.read_text()
     start = s[s.index('if [ "${1:-}" = --start ]; then'):s.index("# One pass at a time in the test's tree")]
     assert start.index('cd "$state" || exit 1') < start.index('"$repo/tooling/job_guard.sh" run ready-build')
+
+
+def test_a_start_stops_the_jobs_pass_that_judges_what_main_no_longer_holds(tmp_path):
+    """Owner, chat, 2026-12-15: a pass of the old judge ran over two hours while the new one waited behind it: "that
+    is so dumb that you let it go rather than stopping it and using the new one". A pass is stale when what a pass
+    reads has moved since it started (or it left no word of what it judges); a ledger row never stops one."""
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    judged = ["python3", str(repo / "tooling/judged.py")]
+    at = subprocess.run(judged + ["digest", "HEAD"], cwd=repo, env=env, capture_output=True, text=True).stdout.strip()
+    f = state / "ready-build.pass"
+    assert subprocess.run(judged + ["stale", str(f), "HEAD"], cwd=repo, env=env).returncode == 0        # no word: stale
+    f.write_text(f"{at} abc\n")
+    assert subprocess.run(judged + ["stale", str(f), "HEAD"], cwd=repo, env=env).returncode == 1
+    (repo / "docs").mkdir(exist_ok=True); (repo / "docs/work-status.jsonl").write_text("{}\n")
+    git(repo, env, "git add -A && git -c user.email=a@b -c user.name=a commit -qm ledger")
+    assert subprocess.run(judged + ["stale", str(f), "HEAD"], cwd=repo, env=env).returncode == 1        # a ledger row
+    (repo / "tooling/ready_build.sh").write_text((repo / "tooling/ready_build.sh").read_text() + "# moved\n")
+    git(repo, env, "git add -A && git -c user.email=a@b -c user.name=a commit -qm judge")
+    assert subprocess.run(judged + ["stale", str(f), "HEAD"], cwd=repo, env=env).returncode == 0        # the judge moved
+    s = SH.read_text()
+    start = s[s.index('if [ "${1:-}" = --start ]; then'):s.index("# One pass at a time in the test's tree")]
+    assert 'judged.py stale "$state/ready-build.pass" origin/main' in start
+    assert start.index('ready-build.running') < start.index("judged.py stale") < start.index("job_guard.sh\" stop ready-build")
+    assert 'echo "$digest $head" > "$state/ready-build.pass"' in s

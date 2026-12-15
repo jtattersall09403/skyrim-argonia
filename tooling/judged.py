@@ -59,6 +59,17 @@ def main(argv=None) -> int:
             del argv[i:i + 2]
         print(digest(argv[1] if len(argv) > 1 else "HEAD", world, cwd=str(Path.cwd())))
         return 0
+    if argv[:1] == ["stale"]:
+        # stale PASSFILE COMMIT [--world FILE]: exit 0 when the pass at work (its digest in PASSFILE) is not judging
+        # what COMMIT holds: the file absent (a judge older than this rule) or a digest that has moved
+        world = None
+        if "--world" in argv:
+            i = argv.index("--world")
+            world = argv[i + 1]
+            del argv[i:i + 2]
+        f = Path(argv[1])
+        was = f.read_text().split()[:1] if f.exists() else []
+        return 0 if was != [digest(argv[2], world, cwd=str(Path.cwd()))] else 1
     print(__doc__)
     return 2
 
