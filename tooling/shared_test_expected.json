@@ -1,3 +1,17 @@
 {
- "_": "each kind of change with the processor seconds and the wall seconds (waits for memory apart) a run of it is expected to take, measured: tooling/run_summary.py --over flags a run past 1.5 times its kind; a kind with no row is not judged"
+ "_": "each kind of change with the processor seconds and the wall seconds (waits for memory apart) a run of it is expected to take, measured: tooling/run_summary.py --over flags a run past 1.5 times its kind; a kind with no row is not judged",
+ "a tool, nothing remade": {
+  "cpu_s": 33,
+  "seconds": 48,
+  "from": "replay many-b, 2026-12-15 22:19Z: a pass at 5c9b6ad6e's code with nothing changed, no step run"
+ },
+ "nothing a pass reads": {
+  "seconds": 174,
+  "from": "real row 7f10da692, 2026-12-15 20:16Z: verdict carried, the unit tests alone"
+ },
+ "a quest": {
+  "cpu_s": 400,
+  "seconds": 864,
+  "from": "replay many-a, 2026-12-15 22:04Z: every quest seeded, read back and checked, the world checks run (887 s, 23 of them waiting for memory)"
+ }
 }
