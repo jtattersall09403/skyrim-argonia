@@ -667,3 +667,4 @@
 {"item": "ask:building-styles-by-region", "state": "start", "by": "styles-128", "evidence": "styles-128", "at": "2026-12-15T13:49:17Z", "lane": "worktree-agent-ab279e4ddd24bef66"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "efb0fc593: admission: a passed head that fits once the running jobs end goes next", "at": "2026-12-15T13:50:51Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "2799a6a5a: admission: a daemon head never drains the machine; a small job always passes a draining head", "at": "2026-12-15T14:02:13Z"}
+{"item": "ask:building-styles-by-region:landed", "state": "done", "evidence": "b12dd7eb2: Building style per culture, region, ruin kind and Tsonac: building_style table, places inherit it (tools.places style), ", "at": "2026-12-15T14:04:15Z"}
