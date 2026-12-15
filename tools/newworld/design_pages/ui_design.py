@@ -150,43 +150,45 @@ OVERWRITES = [("r4-changes", "What changed since round 2"), ("r4-menu", "The mai
               ("r4-lettering", "The title lettering")]
 # placed after the named round 3 section, overwriting nothing (new subjects)
 AFTER = [("r4-fonts", "r4-lettering"), ("r4-loading", "r4-fonts"), ("r4-kuxeesh", "r4-loading")]
-PATCH = r"""<script>(() => {
-  const t = document.getElementById('r4-sections'); if (!t) return;
+PATCH = r"""(async () => {
+  const r = await fetch('r4.html'); if (!r.ok) return;
+  const t = document.createElement('template'); t.innerHTML = await r.text();
+  for (const st of t.content.querySelectorAll('style')) document.head.append(st);
   const s4 = id => t.content.getElementById(id).cloneNode(true);
   const byHead = h => [...document.querySelectorAll('section')].find(x => x.querySelector('h2')?.textContent.trim() === h);
   for (const [id, h] of OVER) { const old = byHead(h); if (old) old.replaceWith(s4(id)); else document.body.append(s4(id)); }
   for (const [id, after] of AFTER) document.getElementById(after).after(s4(id));
-  // Kuxeesh's lines and the loading mock-up in round 3's screens: the claim and the picture are superseded
   for (const f of document.querySelectorAll('figure')) {
     const c = f.querySelector('figcaption'); if (!c) continue;
-    if (/no lines written yet/.test(c.textContent)) c.innerHTML = c.innerHTML.replace(/He has no lines written yet, so the subtitle says so\./, 'He has 39 written lines (see <a href="#r4-kuxeesh">Kuxeesh’s lines</a>); this mock-up shows a stand-in.');
+    if (/no lines written yet/.test(c.textContent)) c.innerHTML = c.innerHTML.replace(/He has no lines written yet, so the subtitle says so\./, 'He has 39 written lines (see <a href="#r4-kuxeesh">Kuxeesh\u2019s lines</a>); this mock-up shows a stand-in.');
     if (/^Loading screen\./.test(c.textContent.trim()) && !f.closest('#r4-loading')) c.innerHTML += ' <i>Superseded: the screen as built is in <a href="#r4-loading">The loading screen, as built</a>.</i>';
   }
-  // the name: round 3 was made under the old one
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) if (n.nodeValue.includes('Elder Souls')) n.nodeValue = n.nodeValue.replace(/Elder Souls:? ?/g, 'The Elder Scrolls ');
   document.title = TITLE;
   const h1 = document.querySelector('h1'); if (h1) h1.textContent = TITLE;
   const toc = document.querySelector('.toc ol');
   if (toc) toc.innerHTML = [...document.querySelectorAll('section[id]')].map(x => `<li><a href="#${x.id}">${x.querySelector('h2').textContent}</a></li>`).join('');
-})();</script>"""
+  dispatchEvent(new Event('resize'));  // the notes widget places its buttons on the new pictures
+})();"""
 TITLE = "The Elder Scrolls Argonia: the main menu and the interface, round 4"
 
 
 def bridge(out: Path) -> Path:
-    """The edits that overwrite round 3's named sections on the live page, the rest kept: out/edits.json for the
-    artifact tool edit_version (old_text, new_text), applied on the server to the page as published."""
+    """What overwrites round 3's named sections on the live page, the rest kept: out/r4.html (the sections and their
+    style) and out/r4.js (the replacing-in), added as files beside the page, and out/edits.json, two small edits of
+    the page for the artifact tool edit_version (the round, and the script tag)."""
     import json
     import re
     page = (out / "index.html").read_text()
     secs = "".join(re.findall(r'<section id="r4-[^"]+">.*?</section>', page, re.S))
     style = re.search(r"<style>(.*?)</style>", page, re.S).group(1)
     style = re.sub(r"body\{[^}]*\}|h1\{[^}]*\}|h2\{[^}]*\}", "", style)  # round 3's own page styles stand
-    patch = (PATCH.replace("OVER", json.dumps(OVERWRITES)).replace("AFTER)", json.dumps(AFTER) + ")")
-             .replace("TITLE", json.dumps(TITLE)))
-    tail = f'<style>{style}</style><template id="r4-sections">{secs}</template>{patch}'
+    (out / "r4.html").write_text(f"<style>{style}</style>{secs}")
+    (out / "r4.js").write_text(PATCH.replace("OVER)", json.dumps(OVERWRITES) + ")").replace("AFTER)", json.dumps(AFTER) + ")")
+                               .replace("TITLE", json.dumps(TITLE)))
     edits = [{"old_text": '<meta name="pn-round" content="r3">', "new_text": f'<meta name="pn-round" content="{ROUND}">'},
-             {"old_text": "</script></body></html>", "new_text": "</script>" + tail + "</body></html>"}]
+             {"old_text": "</script></body></html>", "new_text": '</script><script src="r4.js"></script></body></html>'}]
     (out / "edits.json").write_text(json.dumps(edits))
     return out / "edits.json"
 
