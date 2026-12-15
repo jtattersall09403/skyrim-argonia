@@ -4,7 +4,7 @@ Binding rules, one line each; the why lives in the linked record.
 
 ## Goal
 
-Elder Souls: Argonia is vanilla Skyrim SE + our own world of the whole of Black Marsh ("the new world", generated
+The Elder Scrolls Argonia is vanilla Skyrim SE + our own world of the whole of Black Marsh ("the new world", generated
 from Project Tamriel's map, its places carried from source places in the mods we depend on) + the soulslike
 collection xyf1u3 + FreeClimb, with our storyline, quests and factions built in it ([PLAN](docs/PLAN.md),
 [0042](docs/decisions/0042-the-new-world-is-the-project.md)). The Black Marsh & Valenwood version is retired

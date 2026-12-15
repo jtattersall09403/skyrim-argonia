@@ -2129,3 +2129,9 @@ A made kit is one culture's kit, and the whole route to it (brief, gap, referenc
 "Very confused by your question on 125. The whole point of the work you are doing now is to try assembling and creating new buildings (and develop a skill or skills for it), so I can judge whether you're any good at it, and if you are, then I will change the ruling. So obviously I can't answer that question until I've seen the results of your work!"
 
 The work on assembling buildings from an owned kit and on making a kit of our own is a trial of whether we can make new buildings well, with the skill or skills for it. He judges the results when they are shown; if they are good he changes the ruling that a place gets no new building. Until he has seen the results he is asked nothing about it, the ruling stands and no such building goes into a real place. The question put on issue 125 on 2026-12-14 is withdrawn.
+
+## 2026-12-15: G-the-game-is-the-elder-scrolls-argonia (owner, #128)
+
+"No longer Elder Souls: The Elder Scrolls Argonia; remove every Elder Souls mention anywhere" (#128, item 45)
+
+2026-12-15, #128: the game is called The Elder Scrolls Argonia; no Elder Souls anywhere. The name of the third-party Nexus mod "Elder Souls" (a dependency, its files and archives) is that mod's own name and stays.

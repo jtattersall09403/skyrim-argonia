@@ -19,7 +19,7 @@ static class SeedForms
         var forms = QuestForm.Load(dirs.Split(':', StringSplitOptions.RemoveEmptyEntries));
         var key = ModKey.FromFileName(Path.GetFileName(outPath));
         var mod = new SkyrimMod(key, SkyrimRelease.SkyrimSE);
-        mod.ModHeader.Author = "Elder Souls: Argonia";
+        mod.ModHeader.Author = "The Elder Scrolls Argonia";
         mod.ModHeader.Description = "Quest forms seeded over the new world by tools/ArgoniaPlugin seed-forms.";
         var ids = FormIds.Load(idsPath); List<string>? prebuilt = null;
         // SEED_DRY=1: every form's refusal in one pass, nothing written while any is refused: a refused form is named and left out, and the

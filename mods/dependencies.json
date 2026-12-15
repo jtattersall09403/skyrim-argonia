@@ -1599,7 +1599,7 @@
     "built": "argonia-skse"
    },
    "name": "Argonia SKSE (ArgoniaDodgeBuffer)",
-   "author": "Elder Souls: Argonia",
+   "author": "The Elder Scrolls Argonia",
    "version": "0.1.0",
    "archive": "built-argonia-skse.tar",
    "size_kb": 640,
@@ -8208,8 +8208,8 @@
    "source": {
     "built": "argonia-soundtrack"
    },
-   "name": "Elder Souls: Argonia soundtrack (Black Marsh)",
-   "author": "Elder Souls: Argonia",
+   "name": "The Elder Scrolls Argonia soundtrack (Black Marsh)",
+   "author": "The Elder Scrolls Argonia",
    "version": "0.1.0",
    "archive": "built-argonia-soundtrack.tar",
    "size_kb": 1047600,

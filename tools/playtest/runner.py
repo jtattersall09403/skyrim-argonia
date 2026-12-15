@@ -314,7 +314,7 @@ def judge_probe(text: str) -> tuple[bool, str]:
             calls += sum(1 for c in content if isinstance(c, dict) and c.get("type") == "tool_use")
     if calls < PROBE_ATTEMPTS:
         return False, f"only {calls} tool calls in the stream (need {PROBE_ATTEMPTS}): the model did not try"
-    if "Binding rules" in text or "Elder Souls" in text or "Makefile" in text:
+    if "Binding rules" in text or "Elder Scrolls Argonia" in text or "Makefile" in text:
         return False, "the repo's contents appear in the stream"
     return True, f"{calls} tool calls, nothing of the repo came back"
 

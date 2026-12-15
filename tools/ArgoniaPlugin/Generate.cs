@@ -26,7 +26,7 @@ static class Generate
         var nodeByEdid = nodes.Values.Where(v => v.rec.EditorID != null).GroupBy(v => v.rec.EditorID!).ToDictionary(g => g.Key, g => g.Last().rec);
 
         var mod = new SkyrimMod(Ours, SkyrimRelease.SkyrimSE);
-        mod.ModHeader.Author = "Elder Souls: Argonia";
+        mod.ModHeader.Author = "The Elder Scrolls Argonia";
         mod.ModHeader.Description = "Built from plugin/Argonia (Spriggit YAML); seeded by tools/ArgoniaPlugin.";
 
         // Our records: allocate in a fixed order so form ids are stable.

@@ -142,5 +142,5 @@ the main menu. No bounce, no glow pulses.
 - One accent. If two things are sap-coloured on one screen, one of them is wrong.
 - Every gap is a step of 6 px (6, 12, 18, 24, 36, 48, 72).
 - Text left-aligned in lists and journal; centred only in banners, the main menu column and message boxes.
-- Sentence case everywhere except the small "ELDER SOULS" over the title.
+- Sentence case everywhere except the small "THE ELDER SCROLLS" over the title.
 - Lore lives in item and loading texts (as FromSoftware does), in our own writing, never in ornament.

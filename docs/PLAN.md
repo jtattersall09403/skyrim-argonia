@@ -1,4 +1,4 @@
-# The plan: Elder Souls: Argonia
+# The plan: The Elder Scrolls Argonia
 
 Read this whole at the start of every session, then [PROGRESS.md](PROGRESS.md) and the current phase's file in
 [phases/](phases/README.md).

@@ -4,7 +4,7 @@ SpriggitSource:
 ModKey: Argonia.esp
 GameRelease: SkyrimSE
 ModHeader:
-  Author: 'Elder Souls: Argonia'
+  Author: 'The Elder Scrolls Argonia'
   Description: Built from plugin/Argonia (Spriggit YAML); seeded by tools/ArgoniaPlugin.
   MasterReferences:
   - Master: Skyrim.esm

@@ -1,4 +1,4 @@
-# Elder Souls: Argonia
+# The Elder Scrolls Argonia
 
 A free Skyrim Special Edition mod: our own world of the whole of Black Marsh, generated from Project Tamriel's
 map and built from places carried out of the mods we depend on, with soulslike combat from the Nexus collection

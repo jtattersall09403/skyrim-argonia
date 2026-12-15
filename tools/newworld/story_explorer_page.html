@@ -343,7 +343,7 @@ function viewHome() {
   const others = CAT.lines.filter(l => l.id !== "main" && l.id !== "main-plot");
   const counts = Object.fromEntries(Object.keys(STATUS).map(s => [s, CAT.quests.filter(q => q.status === s).length]));
   CUR = {item: "home", label: "The story home page"};
-  return `<div class="read"><p class="eyebrow">Elder Souls: Argonia, the new world</p>
+  return `<div class="read"><p class="eyebrow">The Elder Scrolls Argonia, the new world</p>
     <h1>The story</h1>
     <p class="lede">This page holds every story line written for the new world. It has the main quest, the faction lines and the people and places they use.${CAT.quests.length ? ` Of the ${CAT.quests.length} quests written out on their own, ${Object.entries(counts).filter(([, n]) => n).map(([s, n]) => `${n} ${n === 1 ? "is" : "are"} ${STATUS[s].toLowerCase()}`).join(", ")}.` : ""}</p></div>
     <p class="lede">Highlight any words to note them or react to them. Tap an underlined name to see who or what it is. Your notes gather in the tray at the top until you send them as one batch. <a href="#map">The link map</a> shows where the lines meet.</p>

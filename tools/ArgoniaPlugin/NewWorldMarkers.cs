@@ -68,7 +68,7 @@ static class NewWorldMarkers
                 held[r.EditorID!] = (w, r);
 
         var mod = new SkyrimMod(ModKey.FromFileName(Path.GetFileName(outEsp)), Rel);
-        mod.ModHeader.Author = "Elder Souls: Argonia";
+        mod.ModHeader.Author = "The Elder Scrolls Argonia";
         mod.ModHeader.Description = $"The world map's markers ArgoniaNewWorld.esm lacks (tools/ArgoniaPlugin/NewWorldMarkers.cs); {KeyWord}{Sha(esm)}";
         var over = new Dictionary<string, Worldspace>();
         Worldspace Over(IWorldspaceGetter w)
