@@ -663,3 +663,4 @@
 {"item": "ask:i128-21:landed", "state": "done", "evidence": "2b8dce984: map-128: the world map's warm marsh haze; the race menu's pose a plain stand; roads on the map planned in world-lod's te", "at": "2026-12-15T13:04:56Z"}
 {"item": "ask:i128-14:landed", "state": "done", "evidence": "0a81a69c2: ArgoniaLocalMap: no quest marker on the local map with quest markers off", "at": "2026-12-15T13:04:56Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "50f8bb51d: admission: a job that fits starts whatever waits ahead; never-measured kinds start on their family's typical peak and gr", "at": "2026-12-15T13:08:15Z"}
+{"item": "ask:i128-57:landed", "state": "done", "evidence": "be41ebb55: admission: a kind starts charged the median of its last three runs and the margin, never one outlier (#128 item 57)", "at": "2026-12-15T13:34:56Z"}
