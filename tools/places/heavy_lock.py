@@ -503,14 +503,17 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     # a waiter that fits runs now, whatever its place in the queue: turn order never idles the machine (2026-12-15: a
     # 0 GB pass waited 711 s "in turn"). Only a head short of memory and passed past its time has freed memory kept
     # for it, and only when this waiter would take what the head lacks.
-    # a head short of memory only for what running jobs may still grow by (which ends within SETTLE_S, or at its
-    # kind's measured peak), and passed past its time, goes next: nothing new starts until it has, so a stream of
-    # small jobs never starves it (2026-12-15: seed-forms waited 70 minutes). A head that would not fit even then is
-    # served by asking idle look daemons to leave (acquire), never by idling the machine.
+    # a head short of memory and passed past its time goes next: nothing new starts until it has, so a stream of
+    # small jobs never starves it (2026-12-15: seed-forms waited 70 minutes); it also asks idle look daemons to leave
+    # (acquire).
     head = q[0][1]
     if now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0) and world_free(d, q[0][0], head, q)[0] \
-            and not _admissible(d, q[0][0], head, q) and _need(d, head) <= mem_available() - RESERVE:
-        return False
+            and not _admissible(d, q[0][0], head, q):
+        # it fits once the running jobs that end (all but long-lived daemons) have ended: new starts wait for it; a
+        # head that could never fit (a daemon holds too much) is not waited for
+        ending = sum(tree_rss(e["pid"]) for _, e in _entries(d, "running") if not long_lived(e.get("kind")))
+        if _need(d, head) <= mem_available() + ending - RESERVE:
+            return False
     return True
 
 
