@@ -620,3 +620,10 @@
 {"item": "ask:i128-1", "state": "start", "by": "process-128 deliver a82a261362503ce3c", "evidence": "process-128 deliver a82a261362503ce3c", "at": "2026-12-15T12:20:10Z"}
 {"item": "ask:i128-15", "state": "start", "by": "ground-128", "evidence": "ground-128", "at": "2026-12-15T12:15:52Z", "lane": "worktree-agent-a4469a3540d5d38a7"}
 {"item": "ask:i128-15:landed", "state": "done", "evidence": "acb3b385b: signposts at both forks Jal-Veesa to Teel-Fen Weir: patch rows signs.0003/0004; a patch post follows the way past a fork", "at": "2026-12-15T12:19:19Z"}
+{"item": "ask:i128-33:landed", "state": "done", "evidence": "0324f8747: copies out of localized plugins keep their names (#128 item 33)", "at": "2026-12-15T12:21:01Z"}
+{"item": "ask:i128-29:landed", "state": "done", "evidence": "6de820303: every trader buys stolen goods (#128 item 29)", "at": "2026-12-15T12:21:01Z"}
+{"item": "ask:i128-52:landed", "state": "done", "evidence": "2e3a70816: nw-magic: spell crafting stays out (#128 item 52)", "at": "2026-12-15T12:21:01Z"}
+{"item": "ask:i128-28:landed", "state": "done", "evidence": "bfb7a446d: smithing perks name the materials they forge (#128 item 28)", "at": "2026-12-15T12:21:01Z"}
+{"item": "ask:i128-27:landed", "state": "done", "evidence": "cb7ed9ac9: cooking recipes for our world's creatures and plants (#128 item 27)", "at": "2026-12-15T12:21:01Z"}
+{"item": "ask:i128-16:landed", "state": "done", "evidence": "d77e29ff3: Precision covers the giant snake again (#128 item 16)", "at": "2026-12-15T12:21:01Z"}
+{"item": "ask:i128-53:landed", "state": "done", "evidence": "488be76dd: Every player spell has a way to it (#128 item 53)", "at": "2026-12-15T12:21:01Z"}
