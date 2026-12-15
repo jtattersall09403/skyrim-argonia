@@ -561,3 +561,4 @@
 {"item": "ask:i126-4:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:36Z"}
 {"item": "ask:roll-distance-slider:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:37Z"}
 {"item": "ask:i128-10", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:15:44Z"}
+{"item": "ask:i128-12", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:18:07Z"}
