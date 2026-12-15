@@ -99,7 +99,7 @@ def ground():
     nt.links.new(nz.outputs["Fac"], rr.inputs[0]); nt.links.new(rr.outputs[0], bs.inputs["Roughness"]); g.data.materials.append(mat)
 
 def figure(x, y, z):
-    mat = bpy.data.materials.new("fig"); mat.use_nodes = True; mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.55, 0.18, 0.1, 1)
+    mat = bpy.data.materials.new("fig"); mat.use_nodes = True; mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.42, 0.42, 0.42, 1)
     bpy.ops.mesh.primitive_cylinder_add(radius=0.22, depth=1.55, location=(x, y, z + 0.775)); a = bpy.context.active_object
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.14, location=(x, y, z + 1.66)); b = bpy.context.active_object
     for o in (a, b): o.data.materials.append(mat)
