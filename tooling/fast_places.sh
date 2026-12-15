@@ -18,6 +18,9 @@
 #   tooling/fast_places.sh <tip> <place,place|-> [--quests] [--dry-run]   prints "fast set: <key>" last when made
 set -uo pipefail
 tip=$1; places=${2//,/ }; [ "$places" = - ] && places=""; dry=0; quests=0
+# the blackout trial (tooling/blackout.py): built and read back only; every chosen check skipped and logged
+bo=""; [ -f "${ARGONIA_STATE:-$HOME/.argonia/state}/blackout" ] && [ -z "${ARGONIA_BLACKOUT_AUDIT:-}" ] && bo=1
+bolog() { python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import blackout; blackout.log("update_play_machine", sys.argv[2], sys.argv[3], ref=sys.argv[4])' "$repo/tooling" "$1" "$2" "$tip" 2>/dev/null || true; }
 for a in "${@:3}"; do case "$a" in --dry-run) dry=1 ;; --quests) quests=1 ;; esac; done
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}; cd "$repo" || exit 1
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
@@ -28,6 +31,7 @@ CHECKS=${FAST_PLACE_CHECKS:-doors,plugin,parity}
 T=$SECONDS; tick() { echo "fast places: $1: $(( SECONDS - T )) s"; T=$SECONDS; }
 stop() { echo "fast places STOPPED: $1" >&2; exit 1; }
 [ -n "${places// }" ] || [ $quests = 1 ] || stop "no place named and no --quests"
+[ "$places" = all ] && places=$(python3 -c 'from tools.places import variant; print(" ".join(variant.game_places()))')
 for p in $places; do [ -d "newworld/places/$p" ] || stop "no place $p (newworld/places/$p)"; done
 mark=$state/copyable.json; [ -f "$mark" ] || mark=$state/ready.json
 base=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["build"])' "$mark" 2>/dev/null)
@@ -51,12 +55,16 @@ if [ -n "$places" ]; then
   # where that plan is of these files and this world file; a place it would leave out stops the update
   # whatever build code made that plan (ARGONIA_PLACES_ANY_CODE): a change of the place build never makes a fast
   # update wait on the shared test to plan the unnamed places again
+  [ -z "$bo" ] || { export ARGONIA_REFRESH_NO_CHECKS=1; bolog "place checks ($CHECKS) of $places" "python -m tools.places refresh $places --checks $CHECKS"; }
   ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places \
     "$py" -m tools.places refresh $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the build failed (above)"
   tick "build and checks $CHECKS"
+  if [ -n "$bo" ]; then bolog "draft checks and the place-count guard" "python -m tools.places draft check <each of $places>"
+  else
   lost=$("$py" -m tools.places.plugin_places missing "$SEAL_DIR/$base/places/plugin/build.json" out/places/plugin/build.json)
   [ -z "$lost" ] || stop "the places plugin built here leaves out places the last checked set holds: $lost (their plans stand on other files or another world file: build them with $places)"
   for p in $places; do "$py" -m tools.places draft check "$p" || stop "the draft check of $p is red (above)"; done
+  fi
   tick "draft checks"
 fi
 gen=$(tree_generated)

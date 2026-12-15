@@ -333,6 +333,9 @@ def main(argv: list[str]) -> int:
     if rc:
         print(f"refresh: the build failed (rc {rc}); nothing checked", file=sys.stderr)
         return rc
+    if os.environ.get("ARGONIA_REFRESH_NO_CHECKS"):   # the blackout trial's update: built, checked by nothing here
+        print(f"refresh: built {len(ids)} places; checks skipped (blackout)", flush=True)
+        return 0
     if a.checks:
         names = tuple(n for n in a.checks.split(",") if n)
         unknown = [n for n in names if n not in C.CHECKS]

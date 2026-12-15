@@ -60,6 +60,12 @@ carry=""; [ -z "$places" ] || carry="the places $places"; [ $quests = 0 ] || car
 qarg=(); [ $quests = 0 ] || qarg=(--quests)
 case "${1:-}" in -h|--help) sed -n '2,/^set -uo/p' "$self" | sed '$d'; exit 0 ;; esac
 log=$(mktemp); summary=(); owed=()
+# the blackout trial (tooling/blackout.py; owner, chat, 2026-12-15): a full update builds main's newest commit's game
+# files and reads them back, and skips every other check (the shared test's pass, the table, the save check, the world
+# file's check before sending, the start proof, the plugins' load check, the new-game proof), each logged; the stream
+# guard, the machine's own stop and his saves untouched as always
+bo=""; [ -f "$state/blackout" ] && [ -z "${ARGONIA_BLACKOUT_AUDIT:-}" ] && [ $fast = 0 ] && bo=1
+bon=0; bolog() { bon=$((bon + 1)); python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import blackout; blackout.log("update_play_machine", sys.argv[2], sys.argv[3], ref=sys.argv[4])' "$repo/tooling" "$1" "$2" "${tip:-}" 2>/dev/null || true; }
 say() { summary+=("$1"); }
 # what the checks owe that is no fault of the files copied: said first, loudly, and never a reason to stop
 finish() { echo; echo "Summary:"
@@ -238,7 +244,14 @@ fi
 mark_read() { [ -f "$state/copyable.json" ] && mark=$state/copyable.json; ready=$(ready_field commit); build=$(ready_field build); }
 mark_read
 git fetch -q origin 2>/dev/null; tip=$(git rev-parse origin/main 2>/dev/null)
-if [ $dry = 0 ] && [ -n "$tip" ] && { [ "$ready" != "$tip" ] || ! whole 2>/dev/null; }; then
+if [ -n "$bo" ] && [ $dry = 0 ] && [ -n "$tip" ]; then
+  echo "== BLACKOUT: building main at ${tip:0:9}'s game files, read back only (tooling/fast_places.sh all --quests)"
+  bolog "shared test pass of the copied commit" "READY_FINAL=1 READY_PIN=$tip tooling/ready_build.sh"
+  bash "$repo/tooling/fast_places.sh" "$tip" all --quests 2>&1 | tee "$log"
+  [ "${PIPESTATUS[0]}" = 0 ] || { say "Nothing changed on the play machine: main at ${tip:0:9}'s game files did not build or read back (above)."; finish 1; }
+  build=$(sed -n 's/^fast set: //p' "$log" | tail -1); ready=$(git rev-parse HEAD)
+  say "BLACKOUT: game files of main at ${ready:0:9} built and read back (set $build); scenes and faces are the last checked set's."
+elif [ $dry = 0 ] && [ -n "$tip" ] && { [ "$ready" != "$tip" ] || ! whole 2>/dev/null; }; then
   while [ "$(cat "$HOME/.argonia/jobs/ready-build.state" 2>/dev/null)" = running ]; do
     "$repo/tooling/job_guard.sh" wait ready-build >/dev/null 2>&1 || true
   done
@@ -258,7 +271,7 @@ elif [ $dry = 1 ] && [ -n "$tip" ] && [ "$ready" != "$tip" ]; then
 fi
 # what the checks of the copied version owe, said first
 while IFS= read -r l; do [ -n "$l" ] && owed+=("$l"); done < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1])).get("owed", [])))' "$mark" 2>/dev/null)
-if [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; then
+if [ -z "$bo" ] && { [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; }; then
   if [ $dry = 1 ]; then say "No version of main is ready yet: the update would make one first (about 5 to 15 minutes)."; ready=""
   else
     echo "== No version of main is ready yet: making one now"
@@ -267,7 +280,10 @@ if [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; then
     [ -n "$ready" ] || { say "Nothing changed on the play machine: main failed its checks (above; the notice names the faults)."; finish 1; }
   fi
 fi
-if [ -n "$ready" ]; then
+if [ -n "$bo" ] && [ -n "$ready" ]; then
+  bolog "the version's table" "python3 tooling/ready_table.py $state/seals/$build"
+  bolog "his save checked against the game files" "python3 -m tools.savecarry.update_check --seal $state/seals/$build"
+elif [ -n "$ready" ]; then
   missing=$(git log --format='%h %s' "$ready..HEAD" -- newworld plugin papyrus tools mods infra 2>/dev/null | cut -c1-90)
   say "Ready version: main at ${ready:0:9}, checked $(ready_field at). What it was judged on:"
   # the table inside the game files: every place, each check, the game files each was run against; a row not green,
@@ -336,9 +352,10 @@ elif map_moved; then
   else
     echo "== The world file and its map"
     "$gpu/run.sh" up >/dev/null || { say "The play machine could not be started; the world file and the places were not copied."; finish 1; }
+    [ -z "$bo" ] || bolog "the world file is the one the checks read" "python3 tooling/seal_whole.py $state/seals/$build"
     python3 -m tools.places.heavy_lock run --kind "play machine update: the world file sent" --world read --gb 0 -- \
-      bash -c 'SEAL_SKIP=derived/argonia-faces/ python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
-               PLACES_NEXT=1 bash "$1/infra/gpu-box/lod.sh" send' _ "$repo" "$state/seals/$build"; rc=$?
+      bash -c '[ -n "$3" ] || SEAL_SKIP=derived/argonia-faces/ python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
+               PLACES_NEXT=1 bash "$1/infra/gpu-box/lod.sh" send' _ "$repo" "$state/seals/$build" "$bo"; rc=$?
     [ $rc = 3 ] && { say "Nothing more was copied: the world file was rewritten after the checks read it (above); the next update checks it first."; finish 1; }
     [ $rc = 0 ] || { say "The world file could not be sent (above); the places were not copied."; finish 1; }
     world_key > "$state/play-machine-map.key"; say "World file and its map: sent as the checks read them."
@@ -353,7 +370,8 @@ if [ $dry = 1 ]; then
   fi
 else
   echo "== Copying the ready version onto the play machine"
-  bash "$gpu/places_deploy.sh" --seal="$build" 2>&1 | tee "$log" || { say "Copying stopped part way (above); run the update again: it carries on where it stopped."; finish 1; }
+  [ -z "$bo" ] || bolog "start proof" "bash infra/gpu-box/places_deploy.sh --seal=$build"
+  env ${bo:+PLACES_NO_PROOF=1} bash "$gpu/places_deploy.sh" --seal="$build" 2>&1 | tee "$log" || { say "Copying stopped part way (above); run the update again: it carries on where it stopped."; finish 1; }
   say "Places, quests, scenes, scripts and faces of main at ${ready:0:9}: copied (only files that differ); the game reached its main menu."
   # what the play machine now holds, read by the board and the session's list (tooling/projection.py play_machine)
   gf=$(python3 -c 'import json,sys; print((json.load(open(sys.argv[1])).get("judged") or {}).get("game_files", ""))' "$mark" 2>/dev/null)
@@ -361,7 +379,8 @@ else
   # each of our SKSE plugins as the game loaded it, read from its SKSE log at the start proof (a start of its own when
   # the proof was done for this build already and the plugins were compiled again)
   if ! grep -q "step start-proof: start" "$log" && [ $rebuilt = 1 ]; then python3 "$gpu/stack.py" menu --world NewWorld >> "$log" 2>&1 || true; fi
-  if grep -q "loaded correctly" "$log"; then
+  if [ -n "$bo" ]; then bolog "our SKSE plugins loaded" "python3 infra/gpu-box/skse_source.py loaded"
+  elif grep -q "loaded correctly" "$log"; then
     got=$(python3 "$gpu/skse_source.py" loaded < "$log"); rc=$?
     while IFS= read -r l; do say "${l^}."; done <<<"$got"
     [ $rc = 0 ] || { say "The game started without one of our SKSE plugins (above): the update is not complete."; finish 1; }
@@ -369,11 +388,13 @@ else
   # the game's load order as it numbers forms: the start states type their form ids by it (tools/questform/startstate.py)
   bash "$gpu/load_order.sh" "$state/loadorder.json" 2>/dev/null || say "The game's load order could not be read: start states keep the last one read."
   # a new game, Done by its key at the race menu, and the game running on after it: reported, never refusing the update
-  while IFS= read -r l; do say "$l"; done < <(HAND_ALLOW_BUILD=1 bash "$repo/tools/ingame/newgame_proof.sh" 2>/dev/null | tail -2)
+  if [ -n "$bo" ]; then bolog "new-game proof" "HAND_ALLOW_BUILD=1 bash tools/ingame/newgame_proof.sh"
+  else while IFS= read -r l; do say "$l"; done < <(HAND_ALLOW_BUILD=1 bash "$repo/tools/ingame/newgame_proof.sh" 2>/dev/null | tail -2); fi
   # every piece of work that reached main at or before this version is now on the play machine: its step is marked
   while IFS= read -r l; do say "$l"; done < <(cd "$repo" && python3 tooling/work_status.py deployed "$ready" 2>&1 | grep -E "^(deployed|landed with no commit)")
 fi
 
 # 6. the far landscape
 say "Far landscape (LOD): not copied; it is made once at the very end."
+[ -z "$bo" ] || say "BLACKOUT: skipped $bon checks, kept: assets guard, build (python3 tooling/blackout.py off restores them)"
 finish 0
