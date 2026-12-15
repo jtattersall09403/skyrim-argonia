@@ -126,6 +126,20 @@ def test_the_engine_view_hides_a_seventh_texture():
     assert lost[0, :, 6].min() == 1
 
 
+def test_decode_row_keeps_only_the_asked_columns_of_the_lost_weights_in_slices():
+    # memory: a row's lost weights only for the road materials, its loss read in slices; the same values as whole
+    maxl, nm, nq = 7, 9, 150
+    rng = np.random.default_rng(3)
+    qb = 1 + maxl + (maxl - 1) * 289
+    a = rng.integers(0, 256, (nq, qb)).astype(np.uint8)
+    a[:, 0] = rng.integers(1, maxl + 1, nq)
+    a[:, 1:1 + maxl] = rng.integers(0, nm, (nq, maxl))
+    d1, n1, l1, lost1 = tc.decode_row(a.tobytes(), maxl, nm)
+    cols = np.array([1, 4, 6])
+    d2, n2, l2, lost2 = tc.decode_row(a.tobytes(), maxl, nm, lost_cols=cols)
+    assert (d1 == d2).all() and (n1 == n2).all() and (l1 == l2).all() and (lost1[..., cols] == lost2).all()
+
+
 def test_steps_count_the_triangle_diagonal_per_vertex_spacing():
     g = np.zeros((17, 17, 1), np.float32)
     g[1, 0] = 1  # one vertex: its diagonal neighbour (0, 1) steps by 1 over 1.41 spacings

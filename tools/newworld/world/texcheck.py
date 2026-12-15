@@ -99,9 +99,14 @@ def materials(out: Path) -> list[dict]:
     return mats
 
 
-def decode_row(data: bytes, maxl: int, nm: int, slots: int | None = SLOTS):
+SLICE_C = 16   # cells a slice of a row's steps
+SLICE_Q = 64   # quadrants a slice: a row's full weights (856 quadrants x 289 x 252 materials, 0.25 GB) never copied whole
+
+
+def decode_row(data: bytes, maxl: int, nm: int, slots: int | None = SLOTS, lost_cols=None):
     """All quadrants of one shard -> (dense weights [nq, 289, nm] as the engine shows them, layer counts [nq], weight
-    the engine cannot show [nq, 289], dense of the dropped layers [nq, 289, nm])."""
+    the engine cannot show [nq, 289], dense of the dropped layers [nq, 289, nm], or only of the materials `lost_cols`
+    when given: [nq, 289, len(lost_cols)], the same values as those columns of the whole)."""
     qb = 1 + maxl + (maxl - 1) * Q * Q
     a = np.frombuffer(data, np.uint8).reshape(-1, qb)
     n = a[:, 0].astype(int)
@@ -119,15 +124,22 @@ def decode_row(data: bytes, maxl: int, nm: int, slots: int | None = SLOTS):
     full = stack(maxl)
     eng = stack(slots or maxl)
     dense = np.zeros((nq, Q * Q, nm), np.float32)
-    lost = np.zeros((nq, Q * Q, nm), np.float32)
+    col = np.arange(nm) if lost_cols is None else np.full(nm, -1)
+    if lost_cols is not None:
+        col[np.asarray(lost_cols)] = np.arange(len(lost_cols))
+    lost = np.zeros((nq, Q * Q, nm if lost_cols is None else len(lost_cols)), np.float32)
     qi = np.arange(nq)
     for k in range(maxl):
         ok = k < n
         mk = np.where(ok, mats[:, k], 0)
         np.add.at(dense, (qi[ok][:, None], np.arange(Q * Q)[None], mk[ok][:, None]), eng[ok, k])
         if slots and k >= slots:
-            np.add.at(lost, (qi[ok][:, None], np.arange(Q * Q)[None], mk[ok][:, None]), full[ok, k])
-    shown_loss = 0.5 * np.abs(full_dense(full, mats, n, nm) - dense).sum(-1)
+            keep = ok & (col[mk] >= 0)
+            np.add.at(lost, (qi[keep][:, None], np.arange(Q * Q)[None], col[mk[keep]][:, None]), full[keep, k])
+    shown_loss = np.empty((nq, Q * Q), np.float32)
+    for a in range(0, nq, SLICE_Q):
+        b = min(a + SLICE_Q, nq)
+        shown_loss[a:b] = 0.5 * np.abs(full_dense(full[a:b], mats[a:b], n[a:b], nm) - dense[a:b]).sum(-1)
     return dense, n, shown_loss, lost
 
 
@@ -191,6 +203,7 @@ def check(out: Path, rows: list[int] | None = None) -> dict:
     regions = legend["regions"]
     nreg = len(regions) + 1
     road_m = np.array([m["road"] for m in mats])
+    road_cols = np.flatnonzero(road_m)
     grass_key = {}
     gid = np.array([grass_key.setdefault(tuple(sorted(m["grass"])), len(grass_key)) for m in mats])
     nx = g["cells_x"]
@@ -221,7 +234,7 @@ def check(out: Path, rows: list[int] | None = None) -> dict:
         cy = int(name[2:-4])
         data = (out / "tex" / name).read_bytes()
         north = (g["cy_top"] - cy) * 32
-        dense, n, loss, lost = decode_row(data, maxl, nm)
+        dense, n, loss, lost = decode_row(data, maxl, nm, lost_cols=road_cols)
         D = dense.reshape(nx, 4, Q, Q, nm)
         # landcover at each quadrant's vertices (y from the south)
         fl = np.asarray(flags[north:north + 33])[::-1]
@@ -254,7 +267,8 @@ def check(out: Path, rows: list[int] | None = None) -> dict:
         oc = n > SLOTS
         over_cap += int(oc.sum())
         lost_max = max(lost_max, float(loss.max()))
-        lq = lost.reshape(nx, 4, Q, Q, nm)[..., road_m].sum(-1)
+        lq = lost.reshape(nx, 4, Q, Q, -1).sum(-1)
+        del lost
         rq = roadv.any((2, 3)) & oc.reshape(nx, 4)
         if rq.any():
             road_cap += int((rq & (lq.max((2, 3)) > 0.05)).sum())
@@ -263,12 +277,17 @@ def check(out: Path, rows: list[int] | None = None) -> dict:
                 i, q = np.unravel_index(np.argmax(np.where(roadv, lq, 0).max((2, 3))), (nx, 4))
                 road_lost_max, road_lost_at = v, [g["cx0"] + int(i), cy, int(q)]
         # edges (all materials, pairs where either side has weight)
-        st = np.abs(steps(D))
-        s = st[st > 0]
-        hist += np.bincount(np.minimum((s * 100).astype(int), 101), minlength=102)
-        mx = float(st.max())
+        # in slices of cells: the steps of a whole row are three times its weights (0.7 GB), and again for abs
+        cmax = np.empty((nx, 4), np.float32)
+        for c0 in range(0, nx, SLICE_C):
+            st = np.abs(steps(D[c0:c0 + SLICE_C]))
+            s = st[st > 0]
+            hist += np.bincount(np.minimum((s * 100).astype(int), 101), minlength=102)
+            cmax[c0:c0 + SLICE_C] = st.reshape(st.shape[0], 4, -1).max(-1)
+            del st, s
+        mx = float(cmax.max())
         if mx > maxstep:
-            i, q = np.unravel_index(np.argmax(st.reshape(nx, 4, -1).max(-1)), (nx, 4))
+            i, q = np.unravel_index(np.argmax(cmax), (nx, 4))
             maxstep, max_at = mx, [g["cx0"] + int(i), cy, int(q)]
         # roads
         R = D[..., road_m].sum(-1)
@@ -310,13 +329,13 @@ def check(out: Path, rows: list[int] | None = None) -> dict:
         pairs = [(bl[:, :, 16], br[:, :, 0]), (tl[:, :, 16], tr[:, :, 0]), (bl[:, 16], tl[:, 0]), (br[:, 16], tr[:, 0]),
                  (br[:-1, :, 16], bl[1:, :, 0]), (tr[:-1, :, 16], tl[1:, :, 0])]
         if prev is not None and prev_cy == cy + 1:
-            pairs += [(prev[:, 0, 0], tl[:, 16]), (prev[:, 1, 0], tr[:, 16])]
+            pairs += [(prev[:, 0], tl[:, 16]), (prev[:, 1], tr[:, 16])]
         for a_, b_ in pairs:
             d = np.abs(a_ - b_).max(-1)
             if d.size and float(d.max()) > seam_max:
                 seam_max = float(d.max())
                 seam_at = [g["cx0"] + int(np.unravel_index(np.argmax(d), d.shape)[0]), cy]
-        prev, prev_cy = D, cy
+        prev, prev_cy = D[:, :2, 0].copy(), cy   # only its south edge is read by the next row's seams
         # dominant texture and grass list, region shares, textures per land quadrant
         dm_ = np.argmax(D, -1).astype(np.uint8)
         for q in range(4):
