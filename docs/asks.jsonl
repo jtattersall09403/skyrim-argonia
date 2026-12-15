@@ -179,3 +179,4 @@
 {"slug": "i128-58", "title": "Memory optimisation is for every tool, not just the heaviest, and is checked at every tick", "steps": ["landed", "deployed", "seen"], "evidence": "issue #128 item 58", "at": "2026-12-15T12:23:36Z"}
 {"slug": "shared-test-once-and-for-all", "title": "The shared test: a small change costs a small test", "steps": ["landed"], "evidence": "owner, chat, 2026-12-15", "at": "2026-12-15T12:45:48Z"}
 {"slug": "building-styles-by-region", "title": "Building style recorded per region and culture, inherited by places, shown on the kit page", "steps": ["landed"], "evidence": "owner, chat, 2026-12-15", "at": "2026-12-15T13:49:15Z"}
+{"slug": "wfc-city-side-lane", "title": "Side lane: wave function collapse city generator (marian42): run it, explore its parameters, adapt it towards our cities' structure", "steps": ["landed"], "evidence": "owner, chat, 2026-12-15 15:2xZ", "at": "2026-12-15T15:10:59Z"}
