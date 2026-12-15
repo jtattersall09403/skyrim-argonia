@@ -2123,3 +2123,9 @@ Our own concept art is made with Fal and is the style source for made pieces and
 "With all of this fal stuff, if it's successful then eventually all of this will be like one cultural kit right, and we will then want to package up the whole of what we've done to get to that point and treat that as essentially one module, that we can then repeat for other cultural kits for other parts of the game. Plan for that from now. Different ones will need different concept art etc for example"
 
 A made kit is one culture's kit, and the whole route to it (brief, gap, references, our concept art, the lead's comparison, kit design, pieces, clean-up, trial, page) is one module run again per culture: everything that differs per culture lives in that kit's brief, the tool is generic (tools/kits), and the proven steps become one skill.
+
+## 2026-12-15: G-new-building-trials-are-judged-by-results-then-the-ruling-changes (owner, chat)
+
+"Very confused by your question on 125. The whole point of the work you are doing now is to try assembling and creating new buildings (and develop a skill or skills for it), so I can judge whether you're any good at it, and if you are, then I will change the ruling. So obviously I can't answer that question until I've seen the results of your work!"
+
+The work on assembling buildings from an owned kit and on making a kit of our own is a trial of whether we can make new buildings well, with the skill or skills for it. He judges the results when they are shown; if they are good he changes the ruling that a place gets no new building. Until he has seen the results he is asked nothing about it, the ruling stands and no such building goes into a real place. The question put on issue 125 on 2026-12-14 is withdrawn.
