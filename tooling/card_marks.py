@@ -203,6 +203,16 @@ def main_hook(argv: list[str]) -> int:
     """card_marks.py msg FILE: the commit-msg hook's entry."""
     import os
     msg = Path(argv[0]).read_text()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import blackout
+    except ImportError:
+        blackout = None
+    if blackout and blackout.active():   # the trial: the wording rules skipped, logged; the no-assets hook stays
+        blackout.log("commit-msg hook", "commit-line rules", ["python3", "tooling/card_marks.py", "check", "origin/main"],
+                      ref="", cwd=str(Path.cwd()))
+        print(blackout.banner(1), file=sys.stderr)
+        return 0
     bad = message_faults(msg, Path.cwd(), amend="amend" in os.environ.get("GIT_REFLOG_ACTION", ""))
     for b in bad:
         print(f"commit message refused: {b}", file=sys.stderr)

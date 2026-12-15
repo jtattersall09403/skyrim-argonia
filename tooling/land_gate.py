@@ -644,6 +644,48 @@ def tooling_behind(base: str, repo: Path = REPO) -> list[str]:
     return r.stdout.split()
 
 
+def blackout_on() -> bool:
+    sys.path.insert(0, str(REPO / "tooling"))
+    try:
+        import blackout
+    except ImportError:
+        return False
+    return blackout.active()
+
+
+def blackout_gate(a, paths: list[str]) -> int:
+    """The lane check under the blackout trial (tooling/blackout.py): the no-assets guard, the changed data parses and
+    the records plugin built and read back; every other step logged to the skipped log with the command that runs it."""
+    import blackout
+    ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
+              "remove the game or mod file it names from the commit (git rm --cached <file>)")
+    bad = parse_faults([p for p in paths if p.endswith((".json", ".jsonl", ".yaml", ".yml"))]) if ok else []
+    if bad:
+        print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
+        ok = False
+    if ok:
+        good, why = blackout.build(REPO)
+        print(f"land gate: build {'ok' if good else 'RED'}: {why}", flush=True)
+        ok = good
+    head = _git("rev-parse", "HEAD")
+    whole = [_py(), "tooling/land_gate.py", *(["--base", a.base] if a.base else []), *([] if not a.paths else a.paths)]
+    skipped = [(n, None) for n in PREFLIGHT if n != "no-assets guard"] + [
+        ("ruff, tests, place and draft checks, promises, prose lints, stamps, papyrus/skse compiled", whole)]
+    for name, cmd in skipped:
+        blackout.log("land_gate", name, cmd or whole, ref=head)
+    print(blackout.banner(len(skipped)))
+    print("LAND GATE " + ("GREEN" if ok else "RED") + f" ({len(paths)} changed files, blackout)")
+    if ok and a.base and not a.paths:
+        wrote = commit_tool_written()
+        if wrote:
+            print(f"land gate: committed what its own runs wrote: {' '.join(wrote)}")
+    if ok and a.base and not a.paths and not _git("status", "--porcelain", "--untracked-files=no"):
+        stamp_path().write_text(json.dumps({"tree": _git("rev-parse", "HEAD^{tree}"), "patch": patch_id(a.base),
+                                            "main": _git("rev-parse", a.base), "inputs": [], "blackout": True,
+                                            "at": time.strftime("%H:%M:%S")}))
+    return 0 if ok else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base")
@@ -660,12 +702,24 @@ def main(argv=None) -> int:
     ap.add_argument("--tooling-behind", metavar="BASE", help="exit 1, said why, when main changed a file the checks run "
                     "since this lane began (check_my_place asks it in its first second)")
     a = ap.parse_args(argv)
+    if (a.tooling_behind or a.preflight is not None) and blackout_on():
+        import blackout
+        blackout.log("land_gate", "preflight" if a.preflight is not None else "rebase first (checks' code behind main)",
+                     [_py(), "tooling/land_gate.py", *(["--preflight", a.preflight] if a.preflight is not None
+                                                      else ["--tooling-behind", a.tooling_behind])])
+        print(blackout.banner(1))
+        print("land gate preflight: ok (blackout)")
+        return 0
     if a.tooling_behind:
         behind = tooling_behind(a.tooling_behind)
         if behind:
             print(f"rebase first: main changed what the checks run ({', '.join(behind[:4])}{' ...' if len(behind) > 4 else ''}): "
                   f"`git rebase {a.tooling_behind}`, then run the check")
         return 1 if behind else 0
+    if a.holds and blackout_on():
+        restamp(json.loads(stamp_path().read_text()), a.holds)
+        print("re-ran nothing: blackout (tooling/blackout.py)")
+        return 0
     if a.holds:
         return after_rebase(a.holds)
     if a.base and not a.paths and (why := holds(a.base)):
@@ -696,6 +750,8 @@ def main(argv=None) -> int:
         print(f"land gate preflight: {'RED: ' + ', '.join(red) if red else 'ok'}")
         return 1 if red else 0
     paths = a.paths or changed(a.base)
+    if blackout_on():
+        return blackout_gate(a, paths)
     red = preflight(a.base)   # every refusal that needs no build, all at once, before anything long
     if red:
         print(f"LAND GATE RED (preflight: {', '.join(red)})")

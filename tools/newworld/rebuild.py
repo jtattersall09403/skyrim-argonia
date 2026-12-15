@@ -1525,7 +1525,7 @@ class Run:
                         tree.write_stamp(s, {"built": bkey, "at": at, **tree.owned(s)})
                 # every check runs, red or not, so one pass names every failing row
                 reds = []
-                for argv in s.checks:
+                for argv in s.checks if not blackout_on() else ():
                     ck = tree.check_key(s, argv, inputs, bkey)
                     name = json.dumps(list(argv))
                     if passed.get(name) == ck:
@@ -1539,6 +1539,10 @@ class Run:
                         passed[name] = ck
                     if state != "proved":
                         tree.write_stamp(s, {"built": bkey, "at": at, **tree.owned(s), "checks": passed})
+                if blackout_on() and s.checks:
+                    for argv in s.checks:
+                        blackout_log(f"check of stage {s.name}", list(argv), s.name)
+                    self._say(s.name, f"BLACKOUT: skipped {len(s.checks)} checks, kept: assets guard, build")
                 if reds:
                     res.update(result="red", failed="check", line="\n".join(ln for r in reds for ln in r), rc=1)
                     return
@@ -1716,6 +1720,83 @@ def patch_todo(tree: Tree, todo: list[str], patch: str) -> list[str]:
     return [n for n in todo if n in down or n in feeds or n in tree.by_name[patch].after]
 
 
+def blackout_on() -> bool:
+    """The blackout trial (tooling/blackout.py) is on: preflight beyond disk, memory and the one-run lock, the
+    small-world requirement and each stage's checks are skipped and logged; the world file is copied before a run."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tooling"))
+    try:
+        import blackout
+    except ImportError:
+        return False
+    return blackout.active()
+
+
+def blackout_log(step: str, cmd, stage: str = "") -> None:
+    import blackout
+    blackout.log("rebuild", step, cmd, ref=stage)
+
+
+BLACKOUT_KEEP = ("disk:", "memory:", "no other rebuild")
+
+
+def blackout_preflight(rows: list[tuple[str, bool, str]]) -> list[tuple[str, bool, str]]:
+    if not blackout_on():
+        return rows
+    kept = [r for r in rows if r[0].startswith(BLACKOUT_KEEP)]
+    skipped = [r for r in rows if not r[0].startswith(BLACKOUT_KEEP)]
+    for what, _, _ in skipped:
+        blackout_log(f"preflight: {what}", ["tools/newworld/rebuild.sh", "preflight"])
+    print(f"BLACKOUT: skipped {len(skipped)} checks, kept: assets guard, build (preflight: disk, memory, one run)")
+    return kept
+
+
+def copy_dir() -> Path:
+    return Path(os.environ.get("ARGONIA_WORLD_COPY", Path.home() / ".argonia/backup/blackout-world"))
+
+
+def copy_world(tree: Tree) -> str | None:
+    """One copy of the world's plugin folder and the stages' stamps, the previous copy replaced; None when made."""
+    plugin, stamps = tree.out / "newworld/plugin", tree.state
+    need = sum(f.stat().st_size for d in (plugin, stamps) if d.exists() for f in d.rglob("*") if f.is_file())
+    dst = copy_dir()
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    old = sum(f.stat().st_size for f in dst.rglob("*") if f.is_file()) if dst.exists() else 0
+    free = shutil.disk_usage(dst.parent).free + old
+    if free < need * 1.1:
+        return f"{need / 1e9:.1f} GB needed, {free / 1e9:.1f} GB free at {dst.parent}"
+    part = dst.with_name(dst.name + ".part")
+    shutil.rmtree(part, ignore_errors=True)
+    try:
+        if plugin.exists():
+            shutil.copytree(plugin, part / "plugin")
+        if stamps.exists():
+            shutil.copytree(stamps, part / "rebuild")
+        (part / "copy.json").write_text(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                                    "plugin": str(plugin), "stamps": str(stamps)}))
+    except OSError as e:
+        shutil.rmtree(part, ignore_errors=True)
+        return str(e)
+    shutil.rmtree(dst, ignore_errors=True)
+    part.rename(dst)
+    print(f"blackout: the world file and its stamps copied to {dst} ({need / 1e9:.1f} GB)")
+    return None
+
+
+def restore_copy(tree: Tree) -> int:
+    """Put the copy taken before the last blackout run back over the world's plugin folder and the stamps."""
+    src = copy_dir()
+    if not (src / "copy.json").exists():
+        print(f"no copy at {src}", file=sys.stderr)
+        return 1
+    meta = json.loads((src / "copy.json").read_text())
+    for sub, to in (("plugin", Path(meta["plugin"])), ("rebuild", Path(meta["stamps"]))):
+        if (src / sub).exists():
+            shutil.rmtree(to, ignore_errors=True)
+            shutil.copytree(src / sub, to)
+    print(f"restored the world file and its stamps from {src} (copied {meta['at']})")
+    return 0
+
+
 def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float | None = None, check_first: bool = True,
         patch: str | None = None) -> int:
     for n in (*force, *([to] if to else []), *([patch] if patch else [])):
@@ -1773,7 +1854,7 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
                 if tree.stages is STAGES:
                     wait_turn(tree, todo=todo)
                 print("preflight")
-                pre = preflight(tree, pre_rows)
+                pre = blackout_preflight(preflight(tree, pre_rows))
                 if not print_preflight(pre):
                     # a job that began between the turn and the preflight, or a landing that moved main: wait again
                     if tree.stages is not STAGES or any(not ok and what not in TURN_ROWS for what, ok, _ in pre):
@@ -1788,6 +1869,12 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
                 if check_first and tree.stages is STAGES and differ(tree, todo):
                     print("turn: main moved under the run's files as it was admitted: given back, its turn again")
                     continue
+                if writes and blackout_on():
+                    why = copy_world(tree)
+                    if why:
+                        print(f"refused: blackout: the copy of the world file before the run could not be made: {why}",
+                              file=sys.stderr)
+                        return 2
                 budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
                 print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
                 done = Run(tree, writes or reads, budget).go(force)
@@ -2062,6 +2149,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("plan", help="the order and each stage's state; writes nothing but the digest cache, which no run reads")
     sub.add_parser("preflight", help="everything checkable before the first long stage")
+    sub.add_parser("restore-copy", help="put back the world file and stamps copied before the last blackout run")
     sub.add_parser("settled", help="exit 0 when the world file cannot change under a long job that reads it; else why")
     r = sub.add_parser("run", help="run the stale stages")
     r.add_argument("--to", help="only the stale stages this stage needs, and itself")
@@ -2095,6 +2183,8 @@ def main(argv=None) -> int:
         print_plan(rows, tree=tree)
         edit_notes(rows, tree.out / "newworld/plugin", tree.repo / EDITS_FILE, tree.repo / "newworld/places")
         return 0
+    if a.cmd == "restore-copy":
+        return restore_copy(tree)
     if a.cmd == "preflight":
         return 0 if print_preflight(preflight(tree, plan(tree))) else 1
     if a.cmd == "settled":

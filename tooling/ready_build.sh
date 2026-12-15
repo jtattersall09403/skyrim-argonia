@@ -29,6 +29,13 @@ tree=${READY_TREE:-$HOME/.argonia/wt/ready}
 again=$state/ready-build.again
 case "${1:-}" in -h|--help) sed -n 2,20p "$0"; exit 0 ;; --start|"") ;; *) echo "ready_build.sh: unknown argument $1 (--help)" >&2; exit 2 ;; esac
 if [ "${1:-}" = --start ]; then
+  # the blackout trial (tooling/blackout.py): no background pass and no red wake; the update's own pass still runs
+  if [ -f "$state/blackout" ] && [ -z "${ARGONIA_BLACKOUT_AUDIT:-}" ]; then
+    python3 "$repo/tooling/blackout.py" status >/dev/null 2>&1
+    python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import blackout; blackout.log("ready_build", "shared test", [sys.argv[2], "--start"], ref="", cwd=sys.argv[3]); print(blackout.banner(1))' \
+      "$repo/tooling" "$repo/tooling/ready_build.sh" "$repo" 2>/dev/null || true
+    exit 0
+  fi
   # a pass running, the background job's or the update's own (state/ready-build.running): it runs once more after
   if { [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; } \
      || { [ -f "$state/ready-build.running" ] && kill -0 "$(cat "$state/ready-build.running")" 2>/dev/null; }; then
