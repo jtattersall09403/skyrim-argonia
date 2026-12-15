@@ -1,0 +1,334 @@
+{
+ "save_id": "agent-20261215T180110",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "two ring rock piles that stood inside the south cliff's rocks moved out to open ground east (#128 item 25)",
+ "at": "2026-12-15T18:01:10Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK012HKPLACE",
+   "call": "fault",
+   "before": {
+    "id": "tribal-camp-m2-m68.LOOK012HKPLACE",
+    "base": "King of the Murkmire.esp:46D660",
+    "kind": "rock",
+    "pos": [
+     -43285.0,
+     124831.0,
+     304.177
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.23402
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -0.523
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T18:01:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK049HKPLACE",
+   "call": "fault",
+   "before": {
+    "id": "tribal-camp-m2-m68.LOOK049HKPLACE",
+    "base": "King of the Murkmire.esp:18E64D",
+    "kind": "rock",
+    "pos": [
+     -43165.0,
+     125021.0,
+     302.904
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89725
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -18.806
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T18:01:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK051HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -42465.0,
+     126141.0,
+     748.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T18:01:10Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK051HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42465.0,
+     126141.0,
+     748.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -42465.0,
+     126141.0,
+     737.816
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -10.344
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-15T18:01:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK052HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -41835.0,
+     126421.0,
+     611.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-15T18:01:10Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK052HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -41835.0,
+     126421.0,
+     611.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -41835.0,
+     126421.0,
+     588.816
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -22.464
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-15T18:01:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK053HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -42705.0,
+     126341.0,
+     730.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-15T18:01:10Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK053HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -42705.0,
+     126341.0,
+     730.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -42705.0,
+     126341.0,
+     561.378
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -168.932
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-15T18:01:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK053HKPLACE",
+   "call": "fault",
+   "before": {
+    "id": "tribal-camp-m2-m68.LOOK053HKPLACE",
+    "base": "King of the Murkmire.esp:46D666",
+    "kind": "rock",
+    "pos": [
+     -42705.0,
+     126341.0,
+     561.378
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -168.932
+    },
+    "why": "a rock pile in the camp's edge ring (3-10 m out), as Skyrim's camps have them (#128 item 25)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-15T18:01:10Z"
+  }
+ ]
+}

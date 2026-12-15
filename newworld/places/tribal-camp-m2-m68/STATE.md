@@ -33,9 +33,11 @@ settled for #118 items 28, 29 (2026-12-04).
 - Landed f719a9925 (31 cured, 30 stocked). Successor pass (2026-12-15 pm):
   - 25 bare: done 7f488f9ee (`draft bare` then `--only` the 46 mud_track rows: 42 twins, 4 let go; 6 added).
   - Tool fix: `python3 -m tools.places` re-execs in ~/.argonia/venv (system python3 lacked scipy, aiohttp).
-  - Next: longhouse table 097E3E (an Argonian table swapped for the Orcish long table, moved 22,9,0): its 15
-    things (check5 log) moved with it, judged by eye on the smaller top; 25 hand work (16 rock piles, 15 shrubs at
-    3-10 m, 10 at 10-20 m; spots ~/.argonia/state/karsh-naal-128-spots.json); 30 after the barge name cure lands.
+  - Longhouse table 097E3E's 15 things moved with it (22,9,0), f798ce3b2; seen sitting on it.
+  - 25 ring by hand 8d4dd6bc1: 16 rock piles + 14 ferns at 3-10 m, 10 ferns at 10-20 m (spots in the river or
+    under the south cliff dropped, four rocks re-placed on dry ground); probe --all 0.
+  - 30: the name cure is on main (0324f8747); confirm Stock001-006 FULL in this tree's built plugin.
+  - Next: full check (job karsh128b-check), then 30 confirm, land.
 ## In-game list (next lay)
 - All five attack on sight (hostile camp, no law): Jeeta-Sakka by day 9-21, Mazh-Teel by night 20-9, guard-1 at the
   fire, Hesseth and Vuxalt from the longhouse; stand at the fire's edge and count five fighting.
