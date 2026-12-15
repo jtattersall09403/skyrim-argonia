@@ -65,7 +65,7 @@ bounded area:
   once (`thicken`); `{"op": "approach", "places": "built"}`, a
   built place's own wild life, its insects and birds as critter spawners only, a bird critter at every way in (no
   actor a place's people would fight; no wild animal inside a town; its domestic animals are its own files'), round its ways in and along the roads near it, at the surrounding country's density carried in as
-  Skyrim's villages carry theirs (Skyrim's counts the floor), and no hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place). The
+  Skyrim's villages carry theirs (Skyrim's counts the floor), and no hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place); `{"op": "foes"}`, the main quest's ways through D1 and D2 given D1 encounters (a ford, a pair, the dead, a nest) within reach of the way at Skyrim's number a km along its roads, 69 m from anything a place built, and the check fails a way short of them (`tools/newworld/ecology/foes.py`; docs/design/ecology.md, Encounters on the ways): a hostile counts only where its record attacks and its reach covers the way, so read each record's aggression and attack radius before counting a kind as one the player meets. The
   approach row stands before the landing row, so its insects get their landing markers. It reads each built place's
   arrival, ways in, walks, own ground and own critters, so a place's change to those makes the stage stale; the
   stage's check fails a built place with a hostile nearer its arrival than Skyrim's median, or a point of its walks or

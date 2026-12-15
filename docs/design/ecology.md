@@ -406,6 +406,36 @@ with a hostile within 69 m of its arrival.
 The place's own files never place wildlife round its ways in (place-streets); its critters are its dressing (a Hist's
 torchbugs, a pool's), counted here.
 
+## Encounters on the ways
+
+The country round a built place takes no hostile, so a way between built places close together would run its whole
+length with nothing to fight (owner #128 item 32: the first four quests' ways ran 87 to 100% through held cells and
+carried ground, 0 to 4 hostiles within 100 m a leg). The patch row `{"op": "foes"}` (tools/newworld/ecology/foes.py)
+gives each walked leg of the main quest's routes through D1 and D2 (never a swim) its encounters, as Skyrim sets them
+along its roads.
+
+Skyrim.esm, measured (`python3 -m tools.newworld.ecology.foes measure`, skyrim_roads.json): placed aggressive actors
+(guards, soldiers, corpses and tame beasts left out) within 100 m of the line between two towns, 250 m clear of each,
+over eleven roads, a median 8.6 a km (0 to 26.5: Riverwood to Whiterun 0, Ivarstead to Riften 16.1); its people stand
+a median 51 m off the line (lower quartile 36 m), its creatures 51 m (19 m).
+
+1. A leg wants Skyrim's 8.6 a km in groups of two, at least two encounters, no more than fit 60 m apart on its stretch
+   in D1 and D2 beyond 69 m (Skyrim's median nearest hostile to a village edge) of anything a place built, its ways in
+   and its landings; none where that stretch is under 60 m.
+2. An encounter is met only when its reach covers the way: its record's attack radius (AIDT, aggro radius behaviour
+   on), or, for a record that attacks on detection, Skyrim's people distance off a road (36 m). It stands within 0.8
+   of its reach and at least 3 m off the line and off a road surface. A record its author made Unaggressive never
+   counts (the kotu-gava is calm by the `relabel` row).
+3. Kinds, the least used on the leg first: a ford (the region's hostile water kind in water within reach), a pair
+   crossing (two of the region's hostile people, its lore groups), the dead (one to three of its undead group), a
+   nest (its other hostile kinds of D1's size weights). Encounters are spread along the leg and stand 60 m apart; a
+   base hostile 30 m off.
+4. Every encounter is D1's whatever the cell's band (D1 or D2): Skyrim's first animals' blow (7.5), level 1 people in
+   the band's lowest kit, no group spell (the groups' strongest, Firebolt and Ice Spike, land 25, over D1's 15). The
+   placer lets a `foes/` row stand in held ground and on a place's carried ground, and one band under its cell's.
+5. The patch check fails a leg under its number in reach, naming the nearest hostiles, and an encounter within 69 m of
+   a place.
+
 ## Checks
 
 The stage's check (fails the stage): every walk spot's promised kinds within its distance; every actor on ground or water of its kind; none in a margin cell or on a place's

@@ -27,7 +27,10 @@ everything after it reads. A row is one of:
   (tools/newworld/ecology/thicken.py; docs/design/ecology.md, The countryside's density);
 - {"op": "approach", "places": "built"}: calm animals and critter spawners round every built place's ways in and
   along the roads near it, and no hostile near a way in, at Skyrim's numbers round its villages
-  (tools/newworld/ecology/approach.py).
+  (tools/newworld/ecology/approach.py);
+- {"op": "foes"}: hostile encounters (a ford, a pair crossing, the dead, a nest) within reach of every way of the main
+  quest's routes through bands D1 and D2, at Skyrim's number a km along its roads, never near a built place
+  (tools/newworld/ecology/foes.py; docs/design/ecology.md, Encounters on the ways).
 
 `swap` and `remove` may name "cells" to act there only. Every row names "why" and "by". With no rows the patched
 ecology is the base, byte for byte.
@@ -57,7 +60,7 @@ OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
 SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
 BODY = 100.0      # a creature this far under the ground at its x, y is inside it
-OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken")
+OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken", "foes")
 
 
 def rows(path: Path | None = None) -> list[dict]:
@@ -208,6 +211,9 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
             from tools.newworld.ecology import thicken
             n.update({f"{k}:added": v for k, v in thicken.lay(shards, actors, taken, Path(base).parents[1], log,
                                                                      [(x["base"], _cells(x)) for x in pats if x["op"] == "remove"]).items()})
+        elif r["op"] == "foes":
+            from tools.newworld.ecology import foes
+            n.update({f"{k}:added": v for k, v in foes.lay(shards, actors, taken, Path(base).parents[1], log).items()})
         elif r["op"] == "landing":
             n["added"] = _landing(shards, r, taken, ground)
             log(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")
@@ -389,6 +395,9 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
             from tools.newworld.ecology import thicken
             acts = {a["name"]: a for a in json.loads((out / "actors.json").read_text())["actors"]}
             faults += thicken.shortfall(out, acts, Path(out).parents[0])
+        if r["op"] == "foes":
+            from tools.newworld.ecology import foes
+            faults += foes.faults(Path(out), Path(out).parents[0])
     for x in faults[:20]:
         log(f"FAIL {x}")
     log(f"ecology patch check: {len(pats)} rows, {len(fids)} things: {'FAIL' if faults else 'PASS'}")

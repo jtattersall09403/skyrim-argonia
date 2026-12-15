@@ -924,7 +924,9 @@ def row_faults(o: dict, cells: dict, acts: dict, foe: dict, g: dict, arr: dict, 
     out = []
     cx, cy = o["cell"]
     c = cells.get((cx // 2, cy // 2), {})
-    if c.get("danger_band_id") != o["band"]:
+    if c.get("danger_band_id") != o["band"] and not (str(o["id"]).startswith("foes/") and o["band"] == "D1"
+                                                      and c.get("danger_band_id") in ("D1", "D2")):
+        # a way's encounter in D1 and D2 takes D1's strength, as a band is lower along the roads (foes.py)
         out.append(f"{o['id']}: band {o['band']} is not its cell's {c.get('danger_band_id')}")
     if o["hostile"] and o["band"] == "D0":
         out.append(f"{o['id']}: hostile in D0")
@@ -1082,8 +1084,9 @@ def check(out: Path) -> int:
 
 def pad_flags(o: dict) -> int:
     """The landcover flags a walker may not stand on: a road surface (8) and a place pad (2); the approach rule's calm
-    life round a built place (ids `approach/...`) is held off what the place built instead of the pad guessed for it."""
-    return 8 if str(o["id"]).startswith("approach/") else 10
+    life round a built place (ids `approach/...`) and the ways' encounters (ids `foes/...`, 69 m off) are held off what
+    the place built instead of the pad guessed for it."""
+    return 8 if str(o["id"]).startswith(("approach/", "foes/")) else 10
 
 
 # what of the wild may stand inside a place, on its own carried ground: its insects and birds (owner, 2026-12-10: "there
@@ -1104,6 +1107,8 @@ def clear_faults(o: dict, held: set, carried: set, clear_pts: dict) -> list:
     if "actor" in o and str(o["id"]).startswith("approach/"):
         return [f"{o['id']}: a place's approach lays critter spawners only (insects and birds no person fights), "
                 f"not a {o.get('kind')} actor"]
+    if str(o["id"]).startswith("foes/"):   # a way's encounter: foes.py holds it Skyrim's 69 m off all a place built
+        return []
     if cell in carried and not str(o["id"]).startswith("approach/"):
         return [f"{o['id']}: a wild {o.get('kind')} inside a place, on its carried ground"]
     if cell not in held and cell not in carried:
