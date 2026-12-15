@@ -82,8 +82,8 @@
   ]
  },
  "seq": {
-  "version": 1,
-  "why": "keys by version from 2026-12-14",
+  "version": 2,
+  "why": "Argonia.esp carries the loading screens (Loading.cs, owner #128, 2026-12-15)",
   "code": [
    "tools/ArgoniaPlugin/*.cs"
   ]
