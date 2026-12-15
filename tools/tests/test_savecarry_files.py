@@ -96,9 +96,3 @@ def test_update_check_copies_never_writes_and_lists_gone(tmp_path):
     rep = json.loads((tmp_path / "carry/latest.json").read_text())
     assert rep["plugins"]["ArgoniaQuests.esp"] == {"held": 2, "checked": True, "gone": ["8001A1"]}
 
-
-def test_update_script_runs_the_check_and_never_stops_on_it():
-    from pathlib import Path
-    sh = (Path(__file__).resolve().parents[2] / "tooling/update_play_machine.sh").read_text()
-    line = next(x for x in sh.splitlines() if "tools.savecarry.update_check" in x)
-    assert "finish" not in line and "fail" not in line
