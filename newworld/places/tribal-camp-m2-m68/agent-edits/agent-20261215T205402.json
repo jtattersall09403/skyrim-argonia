@@ -1,0 +1,44 @@
+{
+ "save_id": "agent-20261215T205402",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the ruins pot 099E68 on the longhouse's lower shelf taken out (#128 item 9): Skyrim's static of it carries a free moving body the falls check cannot see resting on a lower shelf board",
+ "at": "2026-12-15T20:54:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E68",
+   "call": "fault",
+   "before": {
+    "id": "Skyrim.esm:099E68",
+    "edid": null,
+    "base": "Skyrim.esm:0B1B75",
+    "kind": "clutter",
+    "pos": [
+     -427.56424,
+     -253.21738,
+     62.733
+    ],
+    "rot": [
+     -0.0010684382,
+     0.0011758012,
+     2.4499128
+    ],
+    "scale": 0.65999997,
+    "layer": "place",
+    "flags": [],
+    "src": "Skyrim.esm:099E68",
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a RuinsPot05 that rolled when nudged and could never be taken (clutter MSTT): Skyrim's static of the same model, so it stands still as it looks (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:03BC46"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T20:54:02Z"
+  }
+ ]
+}
