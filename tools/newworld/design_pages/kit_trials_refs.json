@@ -1,0 +1,154 @@
+{
+ "_about": "References on the kit trials page (tools/newworld/design_pages/kit_trials.py). The pictures are reference only, kept on the build VM under ~/.argonia/state/kit-trials/refs (never in the repo); this lists where each came from.",
+ "owner": [
+  {
+   "file": "owner/owner-01.webp",
+   "title": "A carved stone xanmeer front with a central tower, braziers and two doors (Elder Scrolls Online).",
+   "why": "The whole front read as one mass: a tall central tower over a wide base, carved panels in bands, two doors set deep under heavy lintels, steps rising to them.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-02.jpg",
+   "title": "A carved stone gateway arch standing alone.",
+   "why": "A free-standing gate: a thick square frame of stacked blocks, a carved face over the opening, a flat stepped crest; how deep the jambs are against the opening.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-03.jpg",
+   "title": "A stilted reed watch platform and a palisade over swamp water.",
+   "why": "Posts straight out of the water, a thatched platform on top, a fence of lashed poles following the bank: how reed and timber meet the water.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-04.webp",
+   "title": "An Argonian stilt village on boardwalks, with reed boats (Elder Scrolls Online, Murkmire).",
+   "why": "Boardwalks with rails linking houses on stilts, steep thatched roofs, hulls of bound reed moored alongside: the joinery and the spacing of a village over water.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-05.jpg",
+   "title": "Two carved totem posts before thatched huts.",
+   "why": "Posts as markers at a way in: carved heads at the top, plain shafts, huts behind with low thatch to the ground.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-06.jpg",
+   "title": "A painting of overgrown jungle temples with a stone bridge and falls.",
+   "why": "Temples in tiers with carved faces, a bridge across a gorge, water falling behind: how the jungle and the light take carved stone.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-07.jpg",
+   "title": "A reed houseboat with a thatched hut and a roof deck.",
+   "why": "A floating house: two bound-reed floats under a plank deck, a round thatched hut, a ladder to a railed lookout on top.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-08.webp",
+   "title": "An ivy-grown carved stela beside classical columns.",
+   "why": "A carved stone slab weathered and taken by ivy, broken columns beside it: how creepers hang off and settle on old stonework.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-09.jpg",
+   "title": "Concept art of Argonian mud-dome huts (Elder Scrolls Online).",
+   "why": "Round, swollen domes of mud with small round openings and doors, a village of them along a path: a house shape with no corners and no stone.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-10.webp",
+   "title": "The inside of an Argonian hut, dressed (Elder Scrolls Online).",
+   "why": "A room as it is lived in: a fire pot in the middle, carved posts, hangings, tables and shelves crowded with things.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-11.jpg",
+   "title": "A concept sheet of thatched stone houses by size: houses, a tannery, a market, storage.",
+   "why": "One family of buildings at many sizes: the same stone walls and thatch made into a hut, a long house, a workshop, a stall, a store.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  },
+  {
+   "file": "owner/owner-12.jpg",
+   "title": "A stepped xanmeer with stairs and a gate tower, in mist.",
+   "why": "A stepped pyramid with a broad stair up its face and a gate tower in front: the slope, the stair's width against the steps, the shrine on top.",
+   "author": "chosen by the owner",
+   "source_url": "",
+   "licence": "the owner's own choice; he says permissions are fine"
+  }
+ ],
+ "headings": [
+  {
+   "slug": "stepped-pyramids",
+   "title": "Stepped pyramids and xanmeers",
+   "intro": "Temple pyramids: how the tiers step back, how wide the stair runs against the face, the shrine on top."
+  },
+  {
+   "slug": "plazas-and-terraces",
+   "title": "Raised plazas, terraces and stairs",
+   "intro": "Platforms that lift a town off the ground: their edges, their stairs, how buildings stand round a plaza."
+  },
+  {
+   "slug": "causeways-gates-walls",
+   "title": "Causeways, gates, arches and walls",
+   "intro": "Raised roads, free-standing arches and corbel vaults, walls round a town."
+  },
+  {
+   "slug": "ball-courts-and-yards",
+   "title": "Ball courts and walled yards",
+   "intro": "Long yards between sloped walls: a kind of public space we could give a town."
+  },
+  {
+   "slug": "shrines-stelae-carving",
+   "title": "Shrines, stelae and carved faces",
+   "intro": "Carved slabs, masks on walls, roof combs and altars: how carving sits on plain stone."
+  },
+  {
+   "slug": "stone-houses-and-palaces",
+   "title": "Stone houses and palaces",
+   "intro": "Long stone ranges with many doors, mouldings in bands, rooms round courts."
+  },
+  {
+   "slug": "villages-on-stilts-and-water",
+   "title": "Villages of thatch, stilts and water",
+   "intro": "Thatched houses, houses on stilts, reed islands and towns on water."
+  },
+  {
+   "slug": "overgrown-ruins",
+   "title": "Ruins the jungle has taken",
+   "intro": "How roots, creepers and soil take stone: what an old xanmeer looks like after centuries."
+  },
+  {
+   "slug": "reconstruction-and-concept",
+   "title": "Reconstructions and concept art",
+   "intro": "Drawings of how the towns looked when lived in, and other artists' and games' takes on the same."
+  },
+  {
+   "slug": "morrowind",
+   "title": "Morrowind: swamp, mushroom and southern places",
+   "intro": "The parts of Morrowind that bear on a swamp land: giant mushrooms, Telvanni grown towers, the Bitter Coast, the southern mainland at the Black Marsh border."
+  }
+ ],
+ "gathered": []
+}

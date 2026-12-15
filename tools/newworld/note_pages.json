@@ -2,6 +2,7 @@
   "_about": "Private design pages that take the owner's notes through tools/newworld/page_notes.js; their batches are picked up and answered by the skill story-feedback. The story explorer has its own notes and is listed in tools/newworld/story_explorer.json.",
   "pages": [
     {"name": "The main menu and the interface", "page": "ui-design", "slug": "04fdcf0d-d372-474b-a397-c09b2e426792", "source": "tools/newworld/design_pages/ui_design.py"},
+    {"name": "Kit trials, as they stand", "page": "kit-trials", "slug": "f4a0f43d-e6d7-4748-b283-37f4dc42b377", "source": "tools/newworld/design_pages/kit_trials.py"},
     {"name": "Map markers for Black Marsh", "page": "map-markers", "slug": "aeccaa9e-c5ce-4738-8918-d7ca59262261", "source": "~/.argonia/scratch/map-markers (map-marker lane)"}
   ]
 }

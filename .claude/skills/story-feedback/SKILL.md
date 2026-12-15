@@ -1,6 +1,6 @@
 ---
 name: story-feedback
-description: Pick up the owner's note batches from the story explorer and from the design pages that take notes (the main menu and interface, the map markers), act on each note through the skill that owns its subject, and write the answer back per note. Use at session start, and whenever the owner says he has submitted notes on a page. Also how to regenerate and republish the explorer after a story change, and how a design page is given notes.
+description: Pick up the owner's note batches from the story explorer and from the design pages that take notes and thumbs (the main menu and interface, the map markers, the kit trials), act on each note through the skill that owns its subject, and write the answer back per note. Use at session start, and whenever the owner says he has submitted notes on a page. Also how to regenerate and republish the explorer after a story change, and how a design page is given notes.
 ---
 
 # Story feedback and page notes
@@ -98,8 +98,22 @@ and `round` (the round the page showed), and each note one of three anchors:
 - `kind: text`: `quote` (the words he selected) and `section` (the slug of the heading above them); search for the
   quote in the page's current round.
 - `kind: image`: `image` (the picture's id: its file name, or its card and place, never a character offset) and
-  `x`, `y`, `w`, `h` as fractions of the picture (`w` and `h` 0 for a spot), with `label`.
-- `kind: card`: `card` (a figure's or a table row's id) and `label`: the whole option.
+  `x`, `y`, `w`, `h` as fractions of the picture (`w` and `h` 0 for a spot), with `label`; `whole: true` for the
+  whole picture.
+- `kind: card`: `card` (a figure's, a table row's or a paragraph's id) and `label`: the whole thing.
+
+Every note also carries `verdict`: `up`, `down` or null. He gives it with the thumbs on every picture, card and
+paragraph, or in the note box; a thumb alone is a note with empty `note`. Read it so:
+
+- `up`: he likes it. Keep it as it is, and make more like it: the owning lane reads what the liked thing shares with
+  its neighbours (its kind, look, massing, the source it came from) and leans the next round that way.
+- `down`: he does not like it. The owning lane changes or drops it in the next round. With words, the words say why;
+  a bare thumb down is read against the things he liked beside it, and he is asked why only where no reason can be
+  told from his own notes and thumbs, as a call on his issue.
+- null: the words alone carry the note.
+
+No agent sets a verdict for him. `page_notes show` prints each verdict as `THUMB UP` or `THUMB DOWN`, and each
+reply answers a thumb as it answers words: what changed, or what the next round keeps or does more of.
 
 Pick up and answer exactly as for the explorer, above, with the artifacts database tools: `db_query` with the page's
 slug, collection `batches`, where `status` is `submitted`; mark it picked up with `db_write` (`update`, `ifVersion`);
@@ -112,8 +126,13 @@ menu and interface, `python3 -m tools.newworld.design_pages.ui_design`): each se
 so a new round replaces a section by changing it in the builder and building again. A page is never built from a
 scratch folder or edited only on its published copy: a scratch folder is deleted by the tidy, and a page without its
 builder can only be patched. A design page is given notes by `python3 -m tools.newworld.page_notes inject <page> <out> --page <key> --round <r>`
-(the widget `tools/newworld/page_notes.js`, ids on every picture and card), then declared with the `db` and `user`
-capabilities and republished as a new version of the same artifact. A new round is injected the same way; picture
+(the widget `tools/newworld/page_notes.js`, ids on every picture, card and paragraph), then declared with the `db`
+and `user` capabilities (`declare_capabilities` with `{"db": {}, "user": {}}`, which also gives a page with no
+runtime contract the current one) and republished as a new version of the same artifact. A page made of many files
+(the kit trials: `python3 -m tools.newworld.design_pages.kit_trials`, pictures beside the page) is published from its
+out folder with `publish_files` in patch mode, naming only the files it changed. Pictures we did not make are
+reference only: they stay on the build VM (`~/.argonia/state/<page>/refs`), never in the repo, and the builder's
+manifest in the repo lists each one's source, author and licence. A new round is injected the same way; picture
 ids come from the file names and labels, so notes stay pinned.
 
 ## After the story changes

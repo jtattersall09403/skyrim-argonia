@@ -2,13 +2,14 @@
 
   python3 -m tools.newworld.page_notes inject <in.html> <out.html> --page <key> --round <round>
       adds the notes widget (page_notes.js) to a page: a data-pn-id on every picture and a data-pn-card on every card
-      (a <figure>, or a table row with a label), both derived from the page's own headings and labels so they stay the
+      (a <figure>, a table row with a label, a paragraph with words), each taking thumbs up or down and notes, derived from the page's own headings and labels so they stay the
       same when a later round is published; ids already on the page are kept.
   python3 -m tools.newworld.page_notes pages
       lists the pages that take notes (the story explorer, its Dialogue page among it, and note_pages.json) and the one
       read that finds their submitted batches.
   python3 -m tools.newworld.page_notes show <batch.json> [--root <tree>]
-      prints each note of a batch (a db_query answer saved to a file, one batch or a list of them): for a note made on
+      prints each note of a batch (a db_query answer saved to a file, one batch or a list of them), with its verdict
+      (up: he likes it, keep it and do more like it; down: he does not like it; none: words only): for a note made on
       the Dialogue page, the speaker, place, quest, prompt, row, the words selected with their offsets, the whole answer
       as it stood, the store file and line, and whether that row's text has changed since.
 
@@ -68,6 +69,22 @@ def inject(html: str, page: str, round_: str, search: str = "") -> str:
     out.append(html[last:])
     html = "".join(out)
 
+    # paragraphs with words: a card each, named by section and first words, tapped to take a note
+    out, last = [], 0
+    for m in re.finditer(r"<p\b([^>]*)>(.*?)</p>", html, re.S):
+        words = _text(m.group(2))
+        if "data-pn-card" in m.group(1) or len(words) < 3:
+            continue
+        out.append(html[last:m.start()])
+        cid = f"{section(m.start())}/p-{slug(words)[:32].strip('-')}"
+        cards[cid] = cards.get(cid, 0) + 1
+        cid = cid if cards[cid] == 1 else f"{cid}-{cards[cid]}"
+        label = words[:80].replace('"', "")
+        out.append(f'<p data-pn-card="{cid}" data-pn-kind="p" data-pn-label="{label}"{m.group(1)}>{m.group(2)}</p>')
+        last = m.end()
+    out.append(html[last:])
+    html = "".join(out)
+
     # pictures: keep an id already given; else section, nearest label, and its place among the pictures there
     out, last = [], 0
     for m in re.finditer(r"<img\b([^>]*)>", html):
@@ -119,9 +136,12 @@ def show(d, root: Path) -> str:
                    f"data {b.get('dataVersion', '?')}  {len(b.get('notes') or [])} notes")
         for n in b.get("notes") or []:
             dl = n.get("dl")
-            out.append(f"- [{n.get('kind', 'text')}] {n.get('note')}")
+            v = n.get("verdict")
+            out.append(f"- [{n.get('kind', 'text')}] {('THUMB ' + v.upper() + ' ') if v else ''}{n.get('note') or ''}")
             if not dl:
-                out.append(f"    on {n.get('label')} / {n.get('field')}  block {n.get('block')}  quote: {n.get('quote', '')[:200]}")
+                at = n.get("card") or n.get("image") or n.get("section")
+                out.append(f"    on {n.get('label')} ({at})" + (f"  quote: {n.get('quote', '')[:200]}" if n.get("quote") else "")
+                           + (f"  field {n['field']} block {n.get('block')}" if n.get("field") else ""))
                 continue
             row = dl.get("row")
             out.append(f"    speaker {dl.get('speakerName')} ({dl.get('speaker')}), {dl.get('placeName')} ({dl.get('place')})"
