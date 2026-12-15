@@ -272,9 +272,14 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
   `\Data\Music\Special\MUS_MainTheme.xwm`, read from SkyrimSE.exe) names the laid theme slot
   `\Data\Music\argonia\theme.wav`, set in Skyrim.ini by `infra/gpu-box/stack.ps1`; no game file is replaced;
 - the battle pieces join MUSCombat (battle-last and battle-deep also MUSCombatBoss), the death sting joins
-  MUSSpecialDeath and the discovery sting the four MUSDiscovery types, each with `GetInWorldspace(new world) == 1`; every Skyrim track in those
-  types gets `GetInWorldspace(new world) == 0` put first, so Skyrim's music is not heard
-  in the new world and is unchanged everywhere else. A music track has no subject, so these conditions run on the
+  MUSSpecialDeath and the discovery sting the four MUSDiscovery types; each of our tracks (these, and every room type's:
+  dungeon, hall, tavern, start) is held to the new world, outdoors or in a room: `GetInWorldspace(new world) == 1` OR
+  (`IsInInterior == 1` AND `GetQuestRunning(ANW_TravelGive) == 1`), written as the two OR groups the condition list
+  allows. GetInWorldspace never holds in an interior cell (owner, #128: Skyrim's combat music in the Karsh-Naal long
+  house and Skyrim's level-up music on the opening barge, both rooms, while ours played outdoors), so a room is told by
+  IsInInterior and our game by the world file's start-enabled quest, which never stops. Every Skyrim track in those
+  types gets the negation put first, so Skyrim's music is not heard in the new world or its rooms and is unchanged in
+  Skyrim's world. The read-back's interior rows judge it for a room. A music track has no subject, so these conditions run on the
   player reference (PlayerRef 000014), as every actor condition on a track of Skyrim.esm, Dawnguard and Dragonborn
   does (MUSCombat01-06: ActorTypeDragon on PlayerRef); run on the subject they never hold and the type is silent.
   The read-back's `music` rows judge it from the written file. No plugin of the NewWorld profile overrides these records, so

@@ -75,6 +75,10 @@ place's `spaces/`.
    slots took about fifteen minutes).
 6. **Check.** The place check's plugin row fails a hall or tavern room whose pieces are made but which does not play
    its type (`tools/places/room_music.py kind_faults`); `tools/tests/test_newworld_hall_music.py` holds the data.
+   A room is an interior cell, where GetInWorldspace never holds: a track of ours that a room plays (and every track
+   in Skyrim's combat, death, level-up and discovery types) carries the room clause `NewWorldMusic.Ours`/`Theirs`,
+   never a bare world condition; the world read-back's interior rows (`readback.interior_rows`) fail a room type
+   that is silent indoors or a default type that plays Skyrim's track in a room.
 7. **Close.** Add the place to the `made_at` list of the `hall-music` or `tavern-music` row in
    `newworld/sources/art/at-draft.json`, so the promise list no longer shows it owed.
 

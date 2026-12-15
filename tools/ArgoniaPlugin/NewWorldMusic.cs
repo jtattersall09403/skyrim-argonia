@@ -73,7 +73,7 @@ static class NewWorldMusic
             };
             if (night == false) { t.Conditions.Add(Hour(CompareOperator.GreaterThanOrEqualTo, 6)); t.Conditions.Add(Hour(CompareOperator.LessThan, 20)); }
             if (night == true) { t.Conditions.Add(Hour(CompareOperator.GreaterThanOrEqualTo, 20, or: true)); t.Conditions.Add(Hour(CompareOperator.LessThan, 6)); }
-            if (night is null) t.Conditions.Add(InWorld(ws.FormKey, true));
+            if (night is null) t.Conditions.AddRange(Ours(ws.FormKey));
             mod.MusicTracks.Add(t);
             return made[(slot, night == true)] = t.FormKey;
         }
@@ -296,9 +296,32 @@ static class NewWorldMusic
         var src = sky.MusicTracks.FirstOrDefault(t => t.FormKey == fk) ?? throw new InvalidDataException($"music: {fk} not in Skyrim.esm");
         var t = src.DeepCopy();
         t.Conditions ??= new();
-        t.Conditions.Insert(0, InWorld(world, false));
+        t.Conditions.InsertRange(0, Theirs(world));
         mod.MusicTracks.Add(t);
         foreach (var s in src.Tracks ?? []) Guard(mod, sky, s.FormKey, world);
+    }
+
+    // Ours: in our world, or in an interior of a game our world file runs. A track's GetInWorldspace never holds in an
+    // interior (owner, #128: Skyrim's combat music in the Karsh-Naal long house and Skyrim's level-up music on the opening
+    // barge, both interior cells of ours, while ours played outdoors), so an interior is told by IsInInterior on the player
+    // and the game by our start-enabled quest ANW_TravelGive (NewWorldTravel.GiveId, never stopped) running. A condition
+    // list is ANDed groups of OR'd conditions, so (W or (I and Q)) is written (W or I) and (W or Q); Skyrim's tracks get
+    // its negation, not W and (not I or not Q), ahead of their own conditions.
+    static ConditionFloat[] Ours(FormKey world) =>
+        [Or(InWorld(world, true)), Interior(true), Or(InWorld(world, true)), Running(world.ModKey, true)];
+    static ConditionFloat[] Theirs(FormKey world) => [InWorld(world, false), Or(Interior(false)), Running(world.ModKey, false)];
+    static ConditionFloat Or(ConditionFloat c) { c.Flags |= Condition.Flag.OR; return c; }
+    static ConditionFloat Interior(bool inside)
+    {
+        var d = new IsInInteriorConditionData { RunOnType = Condition.RunOnType.Reference };
+        d.Reference.SetTo(PlayerRef);
+        return new() { Data = d, CompareOperator = CompareOperator.EqualTo, ComparisonValue = inside ? 1 : 0 };
+    }
+    static ConditionFloat Running(ModKey mod, bool on)
+    {
+        var d = new GetQuestRunningConditionData();
+        d.Quest.Link.SetTo(new FormKey(mod, NewWorldTravel.GiveId));
+        return new() { Data = d, CompareOperator = CompareOperator.EqualTo, ComparisonValue = on ? 1 : 0 };
     }
 
     static ConditionFloat Hour(CompareOperator op, float h, bool or = false) =>

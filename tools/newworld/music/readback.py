@@ -23,23 +23,37 @@ def music_key(path: str) -> str:
     return p[5:] if p.startswith("data\\") else p
 
 
-def plays_in(track: dict, world: str, has) -> bool:
-    """Whether a track can play in the world: its file is laid, every actor condition runs on the player, and its
-    GetInWorldspace conditions (on the world) admit this world. OR-joined conditions are read as Skyrim's only use
-    (GetCurrentTime spans), which never shut a world out."""
+def plays_in(track: dict, world: str, has, interior: bool = False) -> bool:
+    """Whether a track can play in the world, outdoors or (interior) in one of its rooms, in a game our world file runs:
+    its file is laid, every actor condition runs on the player, and its conditions can hold. A condition list is ANDed
+    groups of OR'd conditions (a condition flagged OR joins the next). GetInWorldspace never holds in an interior,
+    IsInInterior holds there alone, GetQuestRunning of our start quest (the world file's own) holds; every other
+    condition (GetCurrentTime spans) is read as able to hold."""
     if track.get("type") == "missing":
         return False
     if track.get("type") != "SingleTrack" or not track.get("file"):
         return False   # palettes and silent spacers do not count as a track that plays
     if not has(music_key(track["file"])):
         return False
-    for c in track.get("conds") or []:
-        if c["fn"] in ACTOR_FNS and not (c["runon"] == "Reference" and c.get("reference") == PLAYER):
+    mod = world.split(":", 1)[-1]
+
+    def holds(c) -> bool:
+        if c["fn"] in ACTOR_FNS | {"IsInInterior"} and not (c["runon"] == "Reference" and c.get("reference") == PLAYER):
             return False
-        if c["fn"] == "GetInWorldspace" and c["op"] == "EqualTo" and not c["or"]:
-            if (c["value"] == 1) != (c.get("world") == world):
+        if c["op"] != "EqualTo":
+            return True
+        truth = {"GetInWorldspace": not interior and c.get("world") == world, "IsInInterior": interior,
+                 "GetQuestRunning": (c.get("quest") or "").endswith(":" + mod)}.get(c["fn"])
+        return True if truth is None else truth == (c["value"] == 1)
+
+    group: list[bool] = []
+    for c in track.get("conds") or []:
+        group.append(holds(c))
+        if not c["or"]:
+            if not any(group):
                 return False
-    return True
+            group = []
+    return not group or any(group)
 
 
 def cell_music(H: dict, c: dict) -> str | None:
@@ -134,7 +148,26 @@ def music_rows(H: dict, cells: dict, has) -> list[tuple]:
         theirs = [tr["edid"] for tr in tracks if tr.get("edid") and not tr["edid"].startswith("ANW_") and plays_in(tr, world, has)]
         rows.append((f"{t} plays our pieces in the new world, none of Skyrim's", f"{len(ours) - len(theirs)} ours, {len(theirs)} Skyrim's",
                      bool(ours) and not theirs, f"Skyrim's playing: {theirs[:3]}" if theirs else ""))
+    rows += interior_rows(H, world, has)
     return rows + [area_row(H, cells), soundscape_row(H, cells)]
+
+
+def interior_rows(H: dict, world: str, has) -> list[tuple]:
+    """In every room of ours (an interior cell, where GetInWorldspace never holds) the default types play our pieces and
+    none of Skyrim's, and the room types of ours (dungeon, hall, tavern, start) have a track that plays."""
+    types = H.get("music_types") or {}
+    rows = []
+    for t in DEFAULT_TYPES:
+        tracks = (types.get(t) or {}).get("tracks") or []
+        ours = [tr["edid"] for tr in tracks if (tr.get("edid") or "").startswith("ANW_") and plays_in(tr, world, has, True)]
+        theirs = [tr["edid"] for tr in tracks if tr.get("edid") and not tr["edid"].startswith("ANW_") and plays_in(tr, world, has, True)]
+        rows.append((f"{t} plays our pieces in our interiors, none of Skyrim's", f"{len(ours)} ours, {len(theirs)} Skyrim's",
+                     bool(ours) and not theirs, f"Skyrim's playing: {theirs[:3]}" if theirs else ""))
+    rooms = [e for e in types if e in ("ANW_MUSDungeon", "ANW_MUSStart") or e.startswith(("ANW_MUSHall_", "ANW_MUSTavern_"))]
+    silent = [e for e in rooms if not any(plays_in(tr, world, has, True) for tr in types[e].get("tracks") or [])]
+    rows.append(("every room type of ours (dungeon, hall, tavern, start) plays a track in an interior", f"{len(rooms) - len(silent)}/{len(rooms)}",
+                 bool(rooms) and not silent, f"silent: {silent[:4]}" if silent else ""))
+    return rows
 
 
 def area_row(H: dict, cells: dict) -> tuple:

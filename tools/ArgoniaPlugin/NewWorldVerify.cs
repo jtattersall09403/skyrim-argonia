@@ -329,6 +329,7 @@ static class NewWorldVerify
                 fn = c.Data.GetType().Name.Replace("BinaryOverlay", "").Replace("ConditionData", ""), runon = c.Data.RunOnType.ToString(),
                 reference = c.Data.RunOnType == Condition.RunOnType.Reference ? c.Data.Reference.FormKey.ToString() : null,
                 world = c.Data is IGetInWorldspaceConditionDataGetter gw ? gw.WorldspaceOrList.Link.FormKey.ToString() : null,
+                quest = c.Data is IGetQuestRunningConditionDataGetter gq ? gq.Quest.Link.FormKey.ToString() : null,
                 op = c.CompareOperator.ToString(), or = c.Flags.HasFlag(Condition.Flag.OR),
                 value = c is IConditionFloatGetter f ? f.ComparisonValue : (float?)null,
             }).ToList(),

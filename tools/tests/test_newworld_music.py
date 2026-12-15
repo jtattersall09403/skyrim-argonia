@@ -238,3 +238,27 @@ def test_a_place_s_cells_are_left_out_of_the_region_s_map_named_area():
     start proof at ANWHelstrom read 'Murkwood'); a place's cells stay out of its region's areas."""
     cs = (REPO / "tools/ArgoniaPlugin/RegionAreas.cs").read_text()
     assert "PlaceCell(c, r.FormKey)" in cs and "c.Location" in cs and "Map?.Name" in cs
+
+
+def test_skyrims_default_music_in_one_of_our_interiors_fails_the_read_back():
+    """#128: Skyrim's combat music in the Karsh-Naal long house and its level-up music on the opening barge, rooms where
+    GetInWorldspace never holds. The world-only guard fails the interior row; the interior clause passes it."""
+    from tools.newworld.music import readback
+    W, P = "000800:ArgoniaNewWorld.esm", readback.PLAYER
+    Q = "090000:ArgoniaNewWorld.esm"
+    c = lambda fn, v, o=False, **k: {"fn": fn, "op": "EqualTo", "value": v, "or": o, "runon": "Reference" if fn != "GetQuestRunning" else "Subject",
+                                    "reference": P if fn != "GetQuestRunning" else None, **k}
+    tr = lambda e, conds: {"edid": e, "type": "SingleTrack", "file": f"Data\\Music\\x\\{e}.wav", "conds": conds}
+    old = {"MUSCombat": {"tracks": [tr("ANW_MUS_c", [c("GetInWorldspace", 1, world=W)]), tr("MUSCombat01", [c("GetInWorldspace", 0, world=W)])]}}
+    has = lambda k: True
+    rows = readback.interior_rows({"music_types": old}, W, has)
+    assert not rows[0][2] and "MUSCombat01" in rows[0][3]
+    ours = [c("GetInWorldspace", 1, True, world=W), c("IsInInterior", 1), c("GetInWorldspace", 1, True, world=W), c("GetQuestRunning", 1, quest=Q)]
+    theirs = [c("GetInWorldspace", 0, world=W), c("IsInInterior", 0, True), c("GetQuestRunning", 0, quest=Q)]
+    new = {"MUSCombat": {"tracks": [tr("ANW_MUS_c", ours), tr("MUSCombat01", theirs)]},
+           "ANW_MUSDungeon": {"tracks": [tr("ANW_MUS_d", ours)]}}
+    assert readback.interior_rows({"music_types": new}, W, has)[0][2]
+    assert readback.interior_rows({"music_types": new}, W, has)[-1][2]
+    # outdoors in our world ours play and Skyrim's do not; in Skyrim's world the reverse
+    assert readback.plays_in(new["MUSCombat"]["tracks"][0], W, has) and not readback.plays_in(new["MUSCombat"]["tracks"][1], W, has)
+    assert readback.plays_in(new["MUSCombat"]["tracks"][1], "00003C:Skyrim.esm", has)
