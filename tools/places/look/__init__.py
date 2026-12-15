@@ -146,6 +146,26 @@ def _alive() -> bool:
 FIRST_PLACE: dict = {}   # the place of the call that starts the daemon (call sets it)
 
 
+def own_scope(systemd_up=None) -> list[str]:
+    """The words that start the daemon in a systemd scope of its own: a call made inside a job_guard job (a transient
+    unit) would otherwise put the daemon in the job's cgroup, and systemd ends the whole cgroup when the job's command
+    returns, so every next call loaded the place again (2026-12-15). The scope runs the command in this process's
+    environment and working folder; the daemon still leaves by itself when idle, and its admission is its own lock
+    entry, held for its life. No systemd for this user: nothing (setsid alone, as before)."""
+    import shutil
+    if systemd_up is None:
+        try:
+            st = subprocess.run(["systemctl", "--user", "is-system-running"], capture_output=True, text=True,
+                                timeout=5).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            st = ""
+        systemd_up = st in ("running", "degraded", "starting", "initializing") and bool(shutil.which("systemd-run"))
+    if os.environ.get("LOOK_NO_SCOPE") or not systemd_up:
+        return []
+    return ["systemd-run", "--user", "--scope", "--collect", "--quiet",
+            f"--unit=look-daemon-{LOOK_OUT.name}-{os.getpid()}"]
+
+
 def ensure() -> float:
     """The daemon up; returns the seconds it took to start (0 when it was warm)."""
     try:
@@ -171,12 +191,31 @@ def ensure() -> float:
     _daemon.reap()   # what a deleted checkout left running (a studio on this checkout's port) goes first
     LOOK_OUT.mkdir(parents=True, exist_ok=True)
     log = open(LOOK_OUT / "daemon.log", "a")
-    proc = subprocess.Popen([sys.executable, "-m", "tools.places.look.daemon"], stdout=log, stderr=subprocess.STDOUT,
+    proc = subprocess.Popen(own_scope() + [sys.executable, "-m", "tools.places.look.daemon"], stdout=log, stderr=subprocess.STDOUT,
                             start_new_session=True, cwd=os.getcwd(),
                             env={**os.environ, "ARGONIA_LOOK_PLACE": FIRST_PLACE.get("place", ""),
                                  "ARGONIA_LOOK_KIND": FIRST_PLACE.get("kind", ""), "ARGONIA_LOOK_ASKED_AT": str(t0)})   # its charge: that place's
     # a daemon waiting its turn for memory (tools/places/heavy_lock.py) is waited for in the foreground as long as it
     # lives; only one that has died, or that never opens its socket in START_S once admitted, is a failure
+    # the caller stopped while the daemon still waits for memory (a job_guard stop): the daemon, in a scope of its own,
+    # would wait on with nobody to serve, so it goes with its caller until its socket is open
+    import signal
+    prev = signal.signal(signal.SIGTERM, lambda *_: (_kill_group(proc.pid), sys.exit(143)))
+    try:
+        return _wait_open(proc, t0)
+    finally:
+        signal.signal(signal.SIGTERM, prev)
+
+
+def _kill_group(pid: int) -> None:
+    import signal
+    try:
+        os.killpg(pid, signal.SIGTERM)
+    except OSError:
+        pass
+
+
+def _wait_open(proc, t0: float) -> float:
     told = False
     while proc.poll() is None or (_alive() and not SOCK.exists()):
         if SOCK.exists():

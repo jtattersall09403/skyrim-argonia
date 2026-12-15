@@ -172,7 +172,7 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
         rows = [geom.probe_piece(p, sc.ground, sc.everything(), boxes) for p in th["pieces"]]
         if len(rows) == 1:   # what the piece's real triangles pass through, whoever laid either
             from tools.places import interiors
-            rows[0]["crosses"] = interiors.crossings(sc.pieces, {rows[0]["id"]})
+            rows[0]["crosses"] = interiors.crossings_of(sc.pieces, rows[0]["id"])
         if len(rows) > 1:   # a structure: each piece short, its faults whole
             fl = {x["id"] for x in sc.faults()}
             rows = [{k: r[k] for k in ("id", "edid", "kind", "resolved", "box", "lowest_over_ground", "feet_over_ground",
@@ -294,7 +294,7 @@ def moved_cam(cam: dict | None, d) -> dict | None:
 
 def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") -> dict:
     t0 = time.time()
-    d.open(place)
+    d.open(place, space)
     d.sync(strokes)
     d.go(space)
     d.page_state()
@@ -1182,7 +1182,7 @@ def voids(d, place, strokes, sc, n: int = 16, size: int = 48) -> list[dict]:
         return [{"why": "the room has no walkable mesh to look out from: openings not tested"}]
     pts = room.spread(C, n, sc.ground.area())
     pts = [[round(float(p[0]), 1), round(float(p[1]), 1), round(float(p[2]) + geom.EYE, 1)] for p in pts]
-    d.open(place)
+    d.open(place, sc.space)
     d.sync(strokes)
     d.go(sc.space)
     looks = d.page.evaluate("([p, s]) => agent.voids(p, s)", [pts, size])

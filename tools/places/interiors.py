@@ -366,6 +366,23 @@ def crossings(pieces: list[dict], ids: set[str], tol: float = CROSS_TOL) -> list
     return sorted(out, key=lambda x: -x["edges"])
 
 
+def crossings_of(pieces: list[dict], pid: str, tol: float = CROSS_TOL) -> list[dict]:
+    """Every crossing one piece is part of, either way round: laid through another (`crossings` of it) and another
+    laid thing through it (a blade through a wall's facing is read from the blade). `probe <piece>` gives this, so it
+    names every cross `probe --all` names with that piece in it (2026-12-15: `--all` named a facing a jug was laid
+    through and the facing's own probe named nothing)."""
+    from tools.places import shape
+    me = next((p for p in pieces if p["id"] == pid), None)
+    if me is None or me.get("m") is None:
+        return []
+    near = {pid}
+    for p in pieces:
+        if p["id"] != pid and p.get("kind") in LAID_KINDS and p.get("m") is not None and p.get("model"):
+            if not shape.boxes_apart(shape.posed(me), shape.posed(p), tol):
+                near.add(p["id"])
+    return [c for c in crossings(pieces, near, tol) if pid in (c["id"], c["into"])]
+
+
 def lone(pieces: list[dict], near: float = NEAR, cluster: float = CLUSTER, group: int = GROUP) -> list[dict]:
     """Loose things standing on their own: no wall, furniture or structure within `near` of their mesh, and fewer
     than group-1 other loose things within `cluster`. [{id, edid, nearest, nearest_edid, gap, group}]."""
@@ -1172,6 +1189,11 @@ def main(argv: list[str]) -> int:
 
     def Scene(place, space="exterior"):
         return _Scene(place, ops if place == a.place else None, space=space)
+    if a.cmd == "check" and a.space and a.space != "exterior":   # one room loads that room alone, never the town
+        sc = Scene(a.place, space=a.space)
+        r = check_space(sc, None if a.all else hand_made(sc, touched))
+        print(json.dumps(r))
+        return 1 if sum(len(r[k]) for k in FAULTS) else 0
     sc0 = Scene(a.place)
     spaces = [s for s in sc0.files["spaces"] if s != "exterior"]
     if a.cmd == "check":

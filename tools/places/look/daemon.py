@@ -199,6 +199,16 @@ class Daemon:
                 time.sleep(0.1)
         raise RuntimeError("the look studio server did not start (out/places/look/studio.log)")
 
+    def up(self):
+        """The studio server and the browser, started by the first call that draws (a view, the openings): a call of
+        numbers or hands alone (probe, move, commit) never starts either, so a room's daemon holds its scene and no
+        more (2026-12-15: server and browser were 2 GB of a room's 2.8)."""
+        if self.server is None:
+            t0 = time.time()
+            self.start_server()
+            self.start_browser()
+            self.timing["start_s"] = round(time.time() - t0, 1)
+
     def start_browser(self):
         from playwright.sync_api import sync_playwright
         self.pw = sync_playwright().start()
@@ -223,11 +233,16 @@ class Daemon:
                 pass
 
     # ---------- the page ----------
-    def open(self, place: str):
+    def open(self, place: str, space: str = "exterior"):
         """The page on the place as its files stand now: reloaded whenever the place files, the commit or a bundle
-        changed since it was loaded (a redraft, a stage rerun, a commit, an edit by another hand)."""
+        changed since it was loaded (a redraft, a stage rerun, a commit, an edit by another hand). A call inside a room
+        loads that room alone (`&room=`: no town, land or source drawn), unless the page holds the whole place already;
+        a call outside on a page of one room loads the whole place. LOOK_WHOLE=1 (set for the daemon's start) draws
+        every room on the page of the whole place, as before."""
+        self.up()
         st = state(place)
-        if self.place == place and self.page is not None and st == self.drew:
+        room = None if space == "exterior" or os.environ.get("LOOK_WHOLE") else space
+        if self.place == place and self.page is not None and st == self.drew and getattr(self, "room", None) in (None, room):
             return
         if self.shared_out is not None:
             own_out(self.shared_out, data_out())
@@ -241,14 +256,15 @@ class Daemon:
         self.page.on("console", lambda m: (m.type == "error" or m.text.startswith("studio: mesh") or "Failed to parse" in m.text or (m.type == "info" and m.text.startswith("studio: ") and "texture" not in m.text)) and "Failed to load resource" not in m.text
                      and self.page_errors.append(f"console: {m.text}"[:300]))
         self.page.on("response", lambda r: r.status >= 400 and self.page_errors.append(f"{r.status}: {r.url}"[:300]))
-        self.page.goto(f"http://127.0.0.1:{PORT}/?place={place}&agent=1")
+        from urllib.parse import quote
+        self.page.goto(f"http://127.0.0.1:{PORT}/?place={place}&agent=1" + (f"&room={quote(room)}" if room else ""))
         try:
             self.page.wait_for_function("window.agent !== undefined", timeout=60000)
         except Exception as e:     # say why the page never came up: its own errors, not only the timeout
             raise RuntimeError(f"the studio page did not come up on {place} ({type(e).__name__}); its errors: "
                                f"{self.page_errors[:10] or 'none reported'}") from None
         info = self.page.evaluate("agent.ready()")
-        self.place, self.page_strokes, self.space, self.drew = place, [], "exterior", st
+        self.place, self.page_strokes, self.space, self.drew, self.room = place, [], "exterior", st, room
         self.timing["load_s"] = round(time.time() - t0, 1)
         self.timing["load_page_ms"] = info.get("ms")
 
@@ -316,7 +332,7 @@ class Daemon:
     # ---------- requests ----------
     def handle(self, req: dict) -> dict:
         place, verb, args = req["place"], req["verb"], list(req.get("args") or [])
-        if place:   # charged and measured as the place it opens (Helstrom's scene is not an outpost's)
+        if place:   # charged and measured as the place it opens (Helstrom's scene is not an outpost's), one room as a room
             from tools.places import heavy_lock
             heavy_lock.relabel(kind_of(place, verb, args))
         if verb == "in":   # working a room: kept through pauses until a call looks at the place outside
@@ -637,9 +653,6 @@ def serve() -> int:
         signal.signal(signal.SIGTERM, lambda *_: (d.stop(), sys.exit(0)))
         t0 = time.time()
         try:
-            d.start_server()
-            d.start_browser()
-            d.timing["start_s"] = round(time.time() - t0, 1)
             note_start(time.time() - float(os.environ.get("ARGONIA_LOOK_ASKED_AT") or t0))
             try:
                 SOCK.unlink()

@@ -49,3 +49,15 @@ def test_a_blade_a_hair_into_the_counter_top_is_resting_not_crossing():
     pieces = _room(40)
     pieces[2]["m"] = xform.matrix([40, 0, 89.2], [0, 0, 0], 1)
     assert interiors.crossings(pieces, {"blade"}) == []
+
+
+def test_a_pieces_own_probe_names_a_cross_either_way_round():
+    """`probe --all` names the blade through the candle; the candle's own probe names it too (crossings_of), and the
+    blade's names the same one."""
+    pieces = _room(-60)
+    pieces[1]["kind"] = "static"   # a thing a hand does not lay: read only as what is crossed
+    every = {frozenset((c["id"], c["into"])) for c in interiors.crossings(pieces, {"blade"})}
+    assert every == {frozenset(("blade", "candle"))}
+    for pid in ("candle", "blade"):
+        assert {frozenset((c["id"], c["into"])) for c in interiors.crossings_of(pieces, pid)} == every, pid
+    assert interiors.crossings(pieces, {"candle"}) == []   # the old single probe: nothing from the candle's side

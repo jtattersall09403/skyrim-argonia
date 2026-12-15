@@ -54,6 +54,9 @@ const $ = (s) => document.querySelector(s);
 // The agent view (/?place=<id>&agent=1): the same scene, no interface, no dialog, no loop, nothing saved; drawn only
 // when tools/places/look.py asks (agent.js).
 export const AGENT = new URLSearchParams(location.search).get('agent') === '1';
+// One room alone (/?place=<id>&agent=1&room=<space id>): the look inside a room loads that room, never the town, its
+// land or its source (2026-12-15: Helstrom's town took about 5 GB to show one room).
+export const ROOM = AGENT ? new URLSearchParams(location.search).get('room') : null;
 if (AGENT) document.documentElement.classList.add('agent');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
@@ -149,7 +152,7 @@ class Studio {
     const stock = api.stock(id).catch((e) => { report('stock-failed', { message: String(e?.message || e) }); return null; });
     // the things the quests put here and their spots (the place's quests.jsonl): the quest ops apply to those spots
     const quests = this.quests.load(id).catch(() => null);
-    const [ground, draft] = await Promise.all([loadBundle(`ground.${id}`), loadBundle(`draft.${id}`, { extras: true, optional: true, terrain: false })]);
+    const [ground, draft] = await Promise.all([loadBundle(`ground.${id}`, { terrain: !ROOM }), loadBundle(`draft.${id}`, { extras: true, optional: true, terrain: false })]);
     // the world's frame the bundles were built in: work is stamped with it; online, a place whose bundles are not
     // yet in the world's frame now does not open for editing (frame_gate.js)
     const gate = frameGate([ground?.meta, draft?.meta], { offline: off.active });
@@ -185,7 +188,7 @@ class Studio {
     this.log.on((kind, ops) => this.afterEdit(kind, ops)); this.noteBar.render();
     this.loadStates(); this.showGameLine();
     this.leavePlace();
-    this.worldRefs = (ground.spaces.exterior?.refs || []).filter((r) => r.layer !== 'place'); this._wbk = null;
+    this.worldRefs = ROOM ? [] : (ground.spaces.exterior?.refs || []).filter((r) => r.layer !== 'place'); this._wbk = null;
     const origin = ground.meta.anchor ? ground.meta.anchor.map(Math.round) : [0, 0, 0];
     this.ours.origin = origin;
     this.ours.world = new ObjectLayer(origin, this.bases); this.ours.place = new ObjectLayer(origin, this.bases);
@@ -204,7 +207,7 @@ class Studio {
     this.sourceIds.forEach((s, i) => srcSel.add(new Option(i === 0 ? `${s} (allocated)` : `${s} (similar)`, s)));
     srcSel.onchange = () => this.openSource(srcSel.value);
     await this.openSource(this.place.source_id);
-    this.showSpace(this.ours, 'exterior', true);
+    this.showSpace(this.ours, ROOM && this.model.spaces[ROOM] ? ROOM : 'exterior', true);
     // link every shader the scene uses now, behind the loading screen, so no link stalls a later touch
     this.loading('Preparing the views');
     for (const v of [this.ours.view, this.src.view]) {
@@ -287,7 +290,14 @@ class Studio {
   async openSource(sid) {
     this.loading(`Loading the source place ${sid}`);
     const bid = `src.${sid}`;
-    this.srcBundle = await loadBundle(bid);
+    this.srcBundle = await loadBundle(bid, { terrain: !ROOM });
+    if (ROOM) {   // a room alone: the source's bases for the room's pieces, none of its town drawn
+      this.fit = sid === this.place.source_id && this.placeFit ? this.placeFit : this.fitFromAnchors();
+      this.srcBases = this.srcBundle.bases; this.sourceId = sid; this.pathStyles = {};
+      this.src.origin = this.srcBundle.meta.anchor ? this.srcBundle.meta.anchor.map(Math.round) : [0, 0, 0];
+      this.src.layer = new ObjectLayer(this.src.origin, this.srcBases); this.src.space = 'exterior'; this.srcSel = [];
+      this.loading(false); return;
+    }
     for (const l of [this.src.layer, this.src.grass]) l?.dispose();
     this.src.terrainMesh?.dispose();
     this.fit = sid === this.place.source_id && this.placeFit ? this.placeFit : this.fitFromAnchors();

@@ -532,17 +532,15 @@
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (successor 2)", "at": "2026-12-15T02:47:09Z"}
 {"item": "ask:kit-structures-skill:landed", "state": "open", "evidence": "owner rejected the published page 2026-12-14 (thatch, hovering stairs, known faults listed); lane ae08bcb3c03a8e101 is reworking it", "at": "2026-12-15T02:48:15Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (stone structures, successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (stone structures, successor 2)", "at": "2026-12-15T02:48:41Z"}
-{"item": "ask:i128-30", "state": "start", "by": "karsh-naal place-drafter", "evidence": "karsh-naal place-drafter", "at": "2026-12-15T10:56:23Z", "lane": "worktree-agent-ad0934a42f03b8fd1"}
-{"item": "ask:i128-31", "state": "start", "by": "karsh-naal place-drafter", "evidence": "karsh-naal place-drafter", "at": "2026-12-15T10:56:25Z", "lane": "worktree-agent-ad0934a42f03b8fd1"}
-{"item": "ask:i128-25", "state": "start", "by": "karsh-naal place-drafter", "evidence": "karsh-naal place-drafter", "at": "2026-12-15T10:56:27Z", "lane": "worktree-agent-ad0934a42f03b8fd1"}
-{"item": "ask:i128-54", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:32Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-55", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:33Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-56", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:35Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-5", "state": "start", "by": "save-128", "evidence": "save-128", "at": "2026-12-15T10:41:45Z", "lane": "worktree-agent-a5a98231fa90e031b"}
 {"item": "ask:i128-26", "state": "start", "by": "ground-128", "evidence": "ground-128", "at": "2026-12-15T10:40:02Z", "lane": "worktree-agent-a4469a3540d5d38a7"}
 {"item": "ask:i128-45", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T10:38:52Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
 {"item": "ask:i128-45:landed", "state": "done", "evidence": "354d40fd0: owner #128 item 45: the game is The Elder Scrolls Argonia; Elder Souls removed everywhere", "at": "2026-12-15T10:40:34Z"}
 {"item": "ask:i128-26:landed", "state": "done", "evidence": "ec4e9d62c: road fences lie along their road: place.fence_rz (rz = -yaw), flora-patch op road-fence-turn over the 78 cells holding t", "at": "2026-12-15T10:41:03Z"}
+{"item": "ask:i128-6", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:11:12Z"}
+{"item": "ask:i128-54", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:32Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-55", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:33Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-56", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:35Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-5", "state": "start", "by": "save-128", "evidence": "save-128", "at": "2026-12-15T10:41:45Z", "lane": "worktree-agent-a5a98231fa90e031b"}
 {"item": "ask:i128-55:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-56:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-50", "state": "start", "by": "worktree-agent-abe8d370ec4e85dc8", "lane": "worktree-agent-abe8d370ec4e85dc8", "evidence": "named in a commit of worktree-agent-abe8d370ec4e85dc8", "at": "2026-12-15T10:52:50Z"}
@@ -552,7 +550,6 @@
 {"item": "ask:i128-41:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
 {"item": "ask:i128-42:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
 {"item": "ask:i128-43:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
-{"item": "ask:i128-6", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:11:12Z"}
 {"item": "ask:i124-1:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:32Z"}
 {"item": "ask:i124-2:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:33Z"}
 {"item": "ask:i124-3:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:33Z"}
@@ -666,6 +663,7 @@
 {"item": "ask:i128-21:landed", "state": "done", "evidence": "2b8dce984: map-128: the world map's warm marsh haze; the race menu's pose a plain stand; roads on the map planned in world-lod's te", "at": "2026-12-15T13:04:56Z"}
 {"item": "ask:i128-14:landed", "state": "done", "evidence": "0a81a69c2: ArgoniaLocalMap: no quest marker on the local map with quest markers off", "at": "2026-12-15T13:04:56Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "50f8bb51d: admission: a job that fits starts whatever waits ahead; never-measured kinds start on their family's typical peak and gr", "at": "2026-12-15T13:08:15Z"}
+{"item": "ask:place-tools-single-room", "state": "start", "by": "place-tools-128", "evidence": "place-tools-128", "at": "2026-12-15T14:16:34Z", "lane": "worktree-agent-aa7ef0e417ce8ab60"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "be41ebb55: admission: a kind starts charged the median of its last three runs and the margin, never one outlier (#128 item 57)", "at": "2026-12-15T13:34:56Z"}
 {"item": "ask:building-styles-by-region", "state": "start", "by": "styles-128", "evidence": "styles-128", "at": "2026-12-15T13:49:17Z", "lane": "worktree-agent-ab279e4ddd24bef66"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "efb0fc593: admission: a passed head that fits once the running jobs end goes next", "at": "2026-12-15T13:50:51Z"}
@@ -675,6 +673,9 @@
 {"item": "ask:i128-32", "state": "proven", "by": "world-build ecology patch: placed creatures and the stage's people groups", "evidence": "world-build ecology patch: placed creatures and the stage's people groups", "at": "2026-12-15T14:17:38Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "95ea601cf: admission redesigned: against what is truly free now, a memory-pressure brake, a drain only when what must end is due (#", "at": "2026-12-15T14:36:44Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "13ab76e4e: admission: the background never waits for a class; a head past three pass times drains for jobs of no measured duration;", "at": "2026-12-15T15:01:59Z"}
+{"item": "ask:i128-30", "state": "start", "by": "karsh-naal place-drafter", "evidence": "karsh-naal place-drafter", "at": "2026-12-15T10:56:23Z", "lane": "worktree-agent-ad0934a42f03b8fd1"}
+{"item": "ask:i128-31", "state": "start", "by": "karsh-naal place-drafter", "evidence": "karsh-naal place-drafter", "at": "2026-12-15T10:56:25Z", "lane": "worktree-agent-ad0934a42f03b8fd1"}
+{"item": "ask:i128-25", "state": "start", "by": "karsh-naal place-drafter", "evidence": "karsh-naal place-drafter", "at": "2026-12-15T10:56:27Z", "lane": "worktree-agent-ad0934a42f03b8fd1"}
 {"item": "ask:wfc-city-side-lane", "state": "start", "by": "wfc-city deliver a66d4b2af79f14242", "evidence": "wfc-city deliver a66d4b2af79f14242", "at": "2026-12-15T15:11:31Z"}
 {"item": "ask:i128-32:landed", "state": "done", "evidence": "d4e8aacdf: ecology: hostile people groups hold only looks that attack, no test actor (owner #128 item 32)", "at": "2026-12-15T15:14:12Z"}
 {"item": "ask:i128-31:landed", "state": "done", "evidence": "734138f4b: Karsh-Naal: the longhouse's chests hold the camp's reward; every carried item with its maker's story script taken out of", "at": "2026-12-15T15:18:25Z"}

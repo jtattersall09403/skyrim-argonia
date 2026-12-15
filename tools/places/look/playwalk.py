@@ -1241,7 +1241,7 @@ def run(d, place: str, strokes, args: list[str], space: str = "exterior") -> dic
     (root / "plan.json").write_text(json.dumps(plan_out, indent=1, default=float))
     if o.get("plan"):
         return {"plan": lines, "plan_json": str(root / "plan.json")}
-    d.open(place)
+    d.open(place, space)
     d.sync(strokes)
     d.go(space)
     passes = [("lit", True)]

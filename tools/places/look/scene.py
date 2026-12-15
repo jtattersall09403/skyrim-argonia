@@ -174,6 +174,39 @@ def _static(place_id: str, source_id: str, out: Path) -> dict:
     return _STATIC[key]
 
 
+def _room_static(place_id: str, source_id: str, out: Path) -> dict:
+    """What a room's scene needs read once per place: the bases and the models' extents, never the town's refs,
+    ground or world (2026-12-15: a room's scene parsed the source's and the ground's whole bundles, 10 of its 20 s).
+    The bases are the bundles' base tables alone, as `_static` composes them."""
+    from types import SimpleNamespace
+
+    from tools.places.draft import io
+    bdir = out / "bundles"
+    stamps = []
+    for b in (f"src.{source_id}", f"ground.{place_id}"):
+        try:
+            stamps.append((bdir / b / "bases.jsonl").stat().st_mtime_ns)
+        except OSError:
+            stamps.append(None)
+    key = f"room|{place_id}|{source_id}|{stamps}"
+    if key not in _STATIC:
+        for k in [k for k in _STATIC if k.startswith(f"room|{place_id}|")]:
+            del _STATIC[k]
+        src = SimpleNamespace(bases={b["key"]: b for b in _jsonl(bdir / f"src.{source_id}" / "bases.jsonl")})
+        grd = SimpleNamespace(bases={b["key"]: b for b in _jsonl(bdir / f"ground.{place_id}" / "bases.jsonl")})
+        bases: dict[str, dict] = {}
+        for bid in (f"ground.{place_id}", f"draft.{place_id}"):
+            for b in _jsonl(bdir / bid / "bases.jsonl"):
+                bases[b["key"]] = b
+        try:
+            fp = json.loads((out / "footprints.json").read_text())
+        except (OSError, ValueError):
+            fp = {}
+        _STATIC[key] = {"bases": bases | io.place_bases(src, grd, {"place_id": place_id, "source_id": source_id}
+                                                        | _place_json(place_id)), "footprints": fp}
+    return _STATIC[key]
+
+
 def _place_json(place_id: str) -> dict:
     return json.loads((PLACES / place_id / "place.json").read_text())
 
@@ -210,11 +243,13 @@ class Scene:
             self.files["spaces"] = {k: {**sp, "refs": [r for r in sp["refs"] if quest_states.enabled(r, st, named)]}
                                     for k, sp in self.files["spaces"].items()}
         self.state = (st or {}).get("id")
-        st = _static(place_id, self.files["place"]["source_id"], out)
-        self.bases, self.footprints = st["bases"], st["footprints"]
-        if space != "exterior":
+        if space != "exterior":   # a room reads the bases and its own rows, never the town
+            st = _room_static(place_id, self.files["place"]["source_id"], out)
+            self.bases, self.footprints = dict(st["bases"]), st["footprints"]
             self._room(place_id, space, out)
             return
+        st = _static(place_id, self.files["place"]["source_id"], out)
+        self.bases, self.footprints = st["bases"], st["footprints"]
         self.ring = self.files["place"].get("look_ring")   # a source view's footprint ring (look/srcview.py)
         g = st["ground"]
         self.ground = Ground({k: list(v) for k, v in g.cells.items()}, g.water_by_cell, g.default_water, g.sha)

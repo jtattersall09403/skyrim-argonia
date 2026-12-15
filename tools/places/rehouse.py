@@ -121,15 +121,38 @@ def rehouse_added(place_id: str, space: str, copy_of: str, why: str, door_src: s
     rows[0]["room"]["rehoused"] = {"from": was, "why": why}
     pj.write_text(json.dumps(place, indent=1, ensure_ascii=False) + "\n")
     from tools.places.draft import stages
-    try:      # the add stage copies this room again (its row names another cell) and leaves every other row as it is
+    before = stages.snapshot(pdir)
+    try:      # the add stage copies this room again (its row names another cell)
         stages.run("add", place_id, places, bundles, log=lambda *_: None)
     except (ValueError, stages.StageError) as e:
         raise ValueError(f"draft add {place_id} failed: {e}") from e
+    keep_others(pdir, space, before)
     source_id, cell = copy_of.split("/", 1)
     src = io.load(f"src.{source_id}", bundles)
     keys = {x["base"] for x in src.spaces[cell].refs}
     return dict(sleep(pdir, space, beds_of(list(src.spaces[cell].refs), io.catalogue_bases(keys))),
                 space=space, was=was, now=copy_of)
+
+
+def keep_others(pdir: Path, space: str, before: dict[str, str]) -> list[str]:
+    """Every place file outside the re-housed room's own folder put back exactly as it was before the add stage ran:
+    the stage runs over every added row, and once re-placed other rooms' rows and outdoor adds over an agent's hand
+    moves (2026-12-15). Returns the files put back."""
+    from tools.places.draft import stages
+    own = f"spaces/{space}/"
+    after = stages.snapshot(pdir)
+    books = ("ledger", "timelog", "formids")   # the run's own record and ids, never a room's rows
+    back = sorted(rel for rel in set(before) | set(after)
+                  if not rel.startswith(own) and not rel.rsplit("/", 1)[-1].startswith(books)
+                  and before.get(rel) != after.get(rel))
+    for rel in back:
+        p = pdir / rel
+        if rel in before:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(before[rel], encoding="utf-8")
+        else:
+            p.unlink()
+    return back
 
 
 def sleep(pdir: Path, space: str, beds: list[tuple[str, int]]) -> dict:

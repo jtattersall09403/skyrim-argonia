@@ -182,10 +182,10 @@ def test_the_daemon_asks_the_machines_memory_admission_for_its_life(monkeypatch,
     monkeypatch.setattr(daemon, "LOOK_OUT", tmp_path)
     monkeypatch.setattr(daemon, "PIDF", tmp_path / "pid")
 
-    def stop(self):
-        raise RuntimeError("stop before the server starts")
+    def stop(*a, **k):
+        raise RuntimeError("stop before the socket opens (the server and browser start with the first view)")
 
-    monkeypatch.setattr(daemon.Daemon, "start_server", stop)
+    monkeypatch.setattr(daemon.socket, "socket", stop)
     monkeypatch.setattr(daemon.Daemon, "stop", lambda self: None)
     monkeypatch.setattr(daemon, "code_stamp", lambda: "c")
     monkeypatch.setattr(daemon, "data_out", lambda: tmp_path)
@@ -206,6 +206,7 @@ def test_a_daemon_waiting_its_turn_for_memory_is_waited_for(tmp_path, monkeypatc
     monkeypatch.setattr(L, "SOCK", tmp_path / "daemon.sock")
     monkeypatch.setattr(L, "PIDF", tmp_path / "daemon.pid")
     monkeypatch.setattr(D, "reap", lambda: None)
+    monkeypatch.setattr(L, "own_scope", lambda: [])
     ticks = {"n": 0}
 
     class Proc:
@@ -379,3 +380,28 @@ def test_the_daemons_studio_outlives_the_daemons_own_idle():
 def test_undo_and_status_keep_a_room_daemon_a_room_daemon():
     src = open(daemon.__file__).read()
     assert 'if verb == "in":' in src and 'elif verb in ("at", "orbit"' in src
+def test_the_daemon_starts_in_a_scope_of_its_own_so_it_outlives_a_job(monkeypatch):
+    """A call inside a job_guard job (a systemd unit) starts the daemon in its own scope: the job's end no longer ends
+    it; without systemd, or with LOOK_NO_SCOPE, it starts as before."""
+    import tools.places.look as L
+    monkeypatch.delenv("LOOK_NO_SCOPE", raising=False)
+    words = L.own_scope(systemd_up=True)
+    assert words[:3] == ["systemd-run", "--user", "--scope"] and any(w.startswith("--unit=look-daemon-") for w in words)
+    assert L.own_scope(systemd_up=False) == []
+    monkeypatch.setenv("LOOK_NO_SCOPE", "1")
+    assert L.own_scope(systemd_up=True) == []
+
+
+def test_the_server_and_browser_start_with_the_first_call_that_draws(monkeypatch):
+    """A daemon holds no studio server or browser until a call opens the page: probe, move and commit run on the
+    scene alone; the first view starts both, once."""
+    from tools.places.look import daemon as D
+    n = {"server": 0, "browser": 0}
+    monkeypatch.setattr(D.Daemon, "start_server", lambda self: (n.__setitem__("server", n["server"] + 1),
+                                                                setattr(self, "server", object())))
+    monkeypatch.setattr(D.Daemon, "start_browser", lambda self: n.__setitem__("browser", n["browser"] + 1))
+    d = D.Daemon()
+    assert d.server is None and d.browser is None
+    d.up()
+    d.up()
+    assert n == {"server": 1, "browser": 1}

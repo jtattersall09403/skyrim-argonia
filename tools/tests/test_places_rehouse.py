@@ -49,3 +49,37 @@ def test_refit_takes_only_an_agents_own_furnishing(tmp_path):
     with pytest.raises(ValueError, match="placed by hand"):
         rehouse.rehouse("pl", "R", "c/d", "a reason of more than six words here", places=tmp_path, refit=True)
     assert rehouse.agents_hand({"id": "pl.LOOK12PLACE"}) and not rehouse.agents_hand({"id": "pl.OWNERS1"})
+
+
+def test_rehousing_an_added_room_leaves_every_other_room_byte_identical(tmp_path, monkeypatch):
+    """The add stage runs over every added row; a re-house keeps only what it made in the room named."""
+    from types import SimpleNamespace
+
+    from tools.places.draft import io, stages
+    pdir = tmp_path / "pl"
+    files = {"spaces/R/space.json": json.dumps({"space_id": "R", "copy_of": "a/old", "added": True}) + "\n",
+             "spaces/R/refs.jsonl": "",
+             "spaces/S/space.json": json.dumps({"space_id": "S", "copy_of": "a/s"}) + "\n",
+             "spaces/S/refs.jsonl": json.dumps({"id": "pl.LOOK007MOVE", "pos": [1, 2, 3]}) + "\n",
+             "spaces/exterior/refs.jsonl": json.dumps({"id": "pl.add.door", "pos": [5, 5, 0]}) + "\n",
+             "people.jsonl": "",
+             "place.json": json.dumps({"draft": {"add": [{"key": 1, "room": {"space": "R", "copy_of": "a/old"}}]}})}
+    for rel, text in files.items():
+        (pdir / rel).parent.mkdir(parents=True, exist_ok=True)
+        (pdir / rel).write_text(text)
+    before = {rel: (pdir / rel).read_text() for rel in files if not rel.startswith(("spaces/R/", "place.json"))}
+
+    def stage(name, place_id, places, bundles, log):   # a stage that re-places everything it touches
+        (pdir / "spaces/R/refs.jsonl").write_text(json.dumps({"id": "pl.R.1", "pos": [0, 0, 0]}) + "\n")
+        (pdir / "spaces/S/refs.jsonl").write_text(json.dumps({"id": "pl.LOOK007MOVE", "pos": [9, 9, 9]}) + "\n")
+        (pdir / "spaces/exterior/refs.jsonl").write_text(json.dumps({"id": "pl.add.door", "pos": [0, 0, 0]}) + "\n")
+        (pdir / "spaces/T").mkdir()
+        (pdir / "spaces/T/refs.jsonl").write_text("{}\n")
+    monkeypatch.setattr(stages, "run", stage)
+    monkeypatch.setattr(io, "load", lambda *a, **k: SimpleNamespace(spaces={"new": SimpleNamespace(refs=[])}))
+    monkeypatch.setattr(io, "catalogue_bases", lambda keys: {})
+    rehouse.rehouse_added("pl", "R", "a/new", "a sentence of why this plan fits", None, tmp_path, tmp_path)
+    for rel, text in before.items():
+        assert (pdir / rel).read_text() == text, rel
+    assert not (pdir / "spaces/T").joinpath("refs.jsonl").exists()
+    assert "pl.R.1" in (pdir / "spaces/R/refs.jsonl").read_text()

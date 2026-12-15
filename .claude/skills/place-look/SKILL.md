@@ -41,7 +41,7 @@ code changes.
 | Need | Verb |
 |---|---|
 | Every fault in the place | `probe --all` (floats, missing base, unresolved model, walkway end with nothing under it, door with no ground) |
-| One piece's feet, rest and neighbours | `probe <thing>`; its `crosses` lists every piece its real triangles pass through (a lit candle and its holder too); `in <room> probe --all` lists them for every piece of ours |
+| One piece's feet, rest and neighbours | `probe <thing>`; its `crosses` lists every crossing its real triangles are part of, either way round (it laid through a lit candle and its holder, or a jug laid through it): the same crossings `in <room> probe --all` lists with that piece for every piece of ours |
 | Every leg of every structure on the ground, every door's sill clear of it | `python -m tools.places footing <place>` (the seating measure, `place-site`) |
 | Where each stair, bridge and walkway end meets its deck or the ground | `python -m tools.places units <place> --joints`, then a `section` through each end it names |
 | Heights at a glance; proof a piece is seated | `section <thing> --axis` or `section <x1,y1> <x2,y2>` |
@@ -167,7 +167,10 @@ A stage run rewrites the rows it owns: commit the look session first.
 ## Inside a room
 
 `look <place> in <room> <verb> ...` runs every verb inside a room, named by its space id or the name its door
-shows; `door` names its way out. The room is drawn in its own light, as the game lights it (`--lit`
+shows; `door` names its way out. A daemon whose first call is inside a room loads that room alone (its rows, its
+own light, the bases it uses; never the town, its land or its source): work a room's whole pass with `in <room>`
+calls, one room after another, and make a call outside only when the pass needs the outside, since from then on
+the daemon holds the whole place. The room is drawn in its own light, as the game lights it (`--lit`
 adds a neutral fill for judging shape; the plan from above always has it); its shell (walls, a cave dome round it) is the backdrop, never a
 blocker, and its plan view is framed on its furnishing with what roofs it left out.
 
@@ -181,7 +184,7 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
    seen only from floor behind a closed door is one the player meets only by opening it: say which.
 3. `in <room> at <thing> --eye` for what a player sees; `in <room> walk door <thing>` from the way in.
 4. The hands work there as outside; a copy keeps its height.
-5. `python -m tools.places interiors <place> check --space <room> --session`: floaters, hard things cut into
+5. `python -m tools.places interiors <place> check --space <room> --session` (it loads that room alone): floaters, hard things cut into
    another or into a wall, loose things alone, ruled rows, scale against the rule, picked-up things sunk into a
    table, shelf or wall's collision (thrown: the game pushes them out to the floor at cell load, though the studio
    draws them in place; lift them clear), furniture half on a rug, books
@@ -242,10 +245,13 @@ Before a place goes to the owner (the bar in `place-system`):
 
 ## The machine
 
-The first call starts the daemon (its own studio server and a headless browser), admitted by the machine's memory
-for the place it opens; a call for a place it was not admitted for restarts it for that place. It holds that memory
-(a large source, a city: many GB) until it leaves: after 20 minutes idle, after 2 minutes idle when the machine is
-short, or when the agent session ends. Every agent that looked (a place or a source) runs `look stop` (with no place;
+The first call starts the daemon, admitted by the machine's memory for what it opens: a place, or one room of it
+(`look daemon <place> room <space>`, each room its own measured peak); a call for more than it was admitted for
+(another place, the outside of a place whose room it holds) restarts it for that. Numbers and hands (probe, move, commit, undo) run on its scene alone; its studio
+server and headless browser start with the first call that draws, so a room's daemon that only probes and moves
+holds its scene and no more. It holds that memory until it leaves: 15 minutes after its last call inside a room (5 outside), a
+memory ask honoured only after a minute with no call, or when the agent session ends; a call made inside a job_guard
+job starts it in a scope of its own, so it outlives that job and the next call finds it warm. Every agent that looked (a place or a source) runs `look stop` (with no place;
 `look --source stop` for a source's) as the last step before it returns. The pictures and the numbers both draw the place's working files with
 the session's strokes on them, so the loop is edit, look, and commit only what you keep; each still's caption and
 each answer's `drew_from` say which (`commit <sha>`, or `working files (uncommitted changes) on <sha>`). The daemon
