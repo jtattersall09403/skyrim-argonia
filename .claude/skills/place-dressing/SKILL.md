@@ -73,8 +73,9 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    and cords clear of the beams and ceiling. A loose thing that looks takeable is either an item a player takes or a
    fixed static, never a moveable static made as clutter (a rag, a hook, a pot, a skull, a chisel: Skyrim's MSTT),
    which rolls when nudged and gives no prompt: swap it for the item of its model (`look swap`, the candidates tool),
-   a static of it, or take it out. The build's `takeable` check fails one, and a thing to take or open whose record
-   carries no name.
+   a static of it (Skyrim keeps one for most clutter pots: `RuinsPot02` has `RuinsPot02Static`), or take it out. A
+   pot hung on a cook fire's spit (`SpitPotOpen01`) is hinged to its hook in its model and swings as a lantern does:
+   it stays. The build's `takeable` check fails one, and a thing to take or open whose record carries no name.
 4. **Lay each thing as it rests under gravity.** A fish, a blade, a tool or a feather lies on its side, its thinnest
    axis upright; a jar, a bottle or a bundle stands on a face of its own shape that holds its centre over what it
    stands on, never on a point, an edge or its fins. Choose the face from the mesh, never its bounds:

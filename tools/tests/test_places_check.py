@@ -1239,14 +1239,17 @@ def test_a_loose_thing_to_take_is_named_and_none_rolls_untakeable(tmp_path):
     from tools.places import takeable as T
     rows = {"A:1": {"id": "p.chest", "space": "hold"}, "A:2": {"id": "p.named", "space": "hold"},
             "A:3": {"id": "p.rag", "space": "hold"}, "A:4": {"id": "p.banner", "space": "hold"},
-            "A:5": {"id": "p.vanilla", "space": "hold"}}
+            "A:5": {"id": "p.vanilla", "space": "hold"}, "A:6": {"id": "p.hung", "space": "hold"},
+            "A:7": {"id": "p.loose", "space": "hold"}}
     refs = {"A:1": {"base": "ArgoniaNWPlaces.esp:000001", "base_type": "CONT", "base_name": "", "pos": [1, 2, 3]},
             "A:2": {"base": "ArgoniaNWPlaces.esp:000002", "base_type": "CONT", "base_name": "Chest"},
             "A:3": {"base": "Skyrim.esm:06E7A4", "base_type": "MSTT", "base_edid": "Rag01", "model": "meshes/clutter/common/rag01.nif"},
             "A:4": {"base": "Skyrim.esm:000003", "base_type": "MSTT", "model": "meshes/clutter/banners/genericbannerred01.nif"},
-            "A:5": {"base": "Skyrim.esm:000004", "base_type": "MISC", "base_name": None}}
+            "A:5": {"base": "Skyrim.esm:000004", "base_type": "MISC", "base_name": None},
+            "A:6": {"base": "Skyrim.esm:054173", "base_type": "MSTT", "base_edid": "SpitPotOpen01", "model": "meshes/clutter/woodfires/spitpotopen01.nif"},
+            "A:7": {"base": "Skyrim.esm:054181", "base_type": "MSTT", "base_edid": "SpitPotOpenLoose01", "model": "meshes/clutter/woodfires/spitpotopenloose01.nif"}}
     found = T.findings(rows, refs)
-    assert sorted(T._ref_of(f) for f in found) == ["p.chest", "p.rag"]
+    assert sorted(T._ref_of(f) for f in found) == ["p.chest", "p.loose", "p.rag"]
     fails, owed = T.apply_owed(found, [{"id": "p.rag"}, {"id": "p.gone"}])
     assert [T._ref_of(f) for f in owed] == ["p.rag"]
     assert any("p.chest" in f for f in fails) and any("p.gone" in f and "delete the row" in f for f in fails)

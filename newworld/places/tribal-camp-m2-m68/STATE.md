@@ -38,6 +38,10 @@ settled for #118 items 28, 29 (2026-12-04).
     under the south cliff dropped, four rocks re-placed on dry ground); probe --all 0.
   - 30: the name cure is on main (0324f8747); confirm Stock001-006 FULL in this tree's built plugin.
   - Next: full check (job karsh128b-check), then 30 confirm, land.
+- Takeable rows (#128 item 9), pass 2026-12-15 night: 10 swaps (agent-20261215T200024): longhouse spit pots
+  097E79, 0EBA37 -> Saxhleel Pot (item); ruins pots 06791F, 067920, 097E9F, 099E68 and cellar 0678B5, 0678B6, 0678BC
+  -> Skyrim's RuinsPotNNStatic of the same model; cellar rag 0C809B -> Rag (item). Spit pot 097E6C over the longhouse
+  fire kept: its model holds two bhkLimitedHingeConstraint (swings on its hook); the check now passes it. Owed list empty.
 ## In-game list (next lay)
 - All five attack on sight (hostile camp, no law): Jeeta-Sakka by day 9-21, Mazh-Teel by night 20-9, guard-1 at the
   fire, Hesseth and Vuxalt from the longhouse; stand at the fire's edge and count five fighting.

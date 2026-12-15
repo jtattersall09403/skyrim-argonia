@@ -1,0 +1,360 @@
+{
+ "save_id": "agent-20261215T200024",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the longhouse and cellar's untakeable clutter (#128 item 9): two loose spit pots now Saxhleel Pots to take, the rag an item, six ruins pots Skyrim's statics of the same model",
+ "at": "2026-12-15T20:00:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E79",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:054181",
+    "pos": [
+     345.1786,
+     253.3827,
+     83.733536
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1AD5D1",
+    "pos": [
+     345.1786,
+     253.3827,
+     83.734
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a loose spit pot on the shelf that rolled and could never be taken (clutter MSTT): the Argonian pot of its size as an item a player takes, as on the barge (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:054181"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:0EBA37",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:054181",
+    "pos": [
+     314.133,
+     91.34638,
+     22.474789
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1AD5D1",
+    "pos": [
+     314.133,
+     91.34638,
+     22.475
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a loose spit pot on the shelf that rolled and could never be taken (clutter MSTT): the Argonian pot of its size as an item a player takes, as on the barge (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:054181"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:06791F",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03BC48",
+    "pos": [
+     -528,
+     -264,
+     0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0B1B74",
+    "pos": [
+     -528,
+     -264,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a RuinsPot06 that rolled when nudged and could never be taken (clutter MSTT): Skyrim's static of the same model, so it stands still as it looks (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:03BC48"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:067920",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03BC40",
+    "pos": [
+     -518.99176,
+     -296.5405,
+     61.99793
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0B1B71",
+    "pos": [
+     -518.99176,
+     -296.5405,
+     61.998
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a RuinsPot02 that rolled when nudged and could never be taken (clutter MSTT): Skyrim's static of the same model, so it stands still as it looks (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:03BC40"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:097E9F",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03BC40",
+    "pos": [
+     413.7779,
+     207.98326,
+     16.969858
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0B1B71",
+    "pos": [
+     413.7779,
+     207.98326,
+     16.97
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a RuinsPot02 that rolled when nudged and could never be taken (clutter MSTT): Skyrim's static of the same model, so it stands still as it looks (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:03BC40"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E68",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03BC46",
+    "pos": [
+     -427.56424,
+     -253.21738,
+     62.732697
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0B1B75",
+    "pos": [
+     -427.56424,
+     -253.21738,
+     62.733
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a RuinsPot05 that rolled when nudged and could never be taken (clutter MSTT): Skyrim's static of the same model, so it stands still as it looks (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:03BC46"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:0678B5",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03BC40",
+    "pos": [
+     290.17676,
+     -869.3744,
+     252.91994
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0B1B71",
+    "pos": [
+     290.17676,
+     -869.3744,
+     252.92
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a RuinsPot02 that rolled when nudged and could never be taken (clutter MSTT): Skyrim's static of the same model, so it stands still as it looks (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:03BC40"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:0678B6",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03BC40",
+    "pos": [
+     376.29276,
+     -880.6301,
+     236.0905
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0B1B71",
+    "pos": [
+     376.29276,
+     -880.6301,
+     236.09
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a RuinsPot02 that rolled when nudged and could never be taken (clutter MSTT): Skyrim's static of the same model, so it stands still as it looks (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:03BC40"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:0678BC",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03BC3E",
+    "pos": [
+     187.88757,
+     -476.17795,
+     297.8834
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0B1B70",
+    "pos": [
+     187.88757,
+     -476.17795,
+     297.883
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a RuinsPot01 that rolled when nudged and could never be taken (clutter MSTT): Skyrim's static of the same model, so it stands still as it looks (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:03BC3E"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-15T20:00:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalCellar",
+   "id": "Skyrim.esm:0C809B",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:06E7A4",
+    "pos": [
+     186.43878,
+     -657.78186,
+     299.63824
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:07DC85",
+    "pos": [
+     186.43878,
+     -657.78186,
+     299.638
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rag that rolled and could never be taken (clutter MSTT): the same rag as an item, as on the barge (#128 item 9, takeable)",
+    "swapped_from": "Skyrim.esm:06E7A4"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-15T20:00:24Z"
+  }
+ ]
+}

@@ -9,7 +9,7 @@ Two faults, read from the built game files (the place check `takeable`, tools/pl
             plugin read without its strings carries an empty name; our stock names every container copy itself,
             tools/places/stock/plan.py)
   rolls     a moveable static (MSTT) made as clutter (its model under a clutter folder): it moves when nudged and can
-            never be taken; a banner, lantern, torch or fire made so is meant to sway or burn and is not judged
+            never be taken; a banner, lantern, torch, fire or pot hung on a spit made so is meant to sway or burn and is not judged
 Each finding is `takeable: <ref id> | <what>`; the place's `takeable_owed.jsonl` lists the findings owed on the day the
 check landed, each cured by the place's agent and its row deleted (OWED_LISTS).
 """
@@ -23,7 +23,10 @@ OWED = "takeable_owed.jsonl"
 OURS = ("ArgoniaNWPlaces.esp", "ArgoniaNewWorld.esm", "ArgoniaQuests.esp", "ArgoniaScenes.esp", "Argonia.esp")
 TAKE = {"CONT", "MISC", "ALCH", "INGR", "BOOK", "WEAP", "ARMO", "AMMO", "KEYM", "SCRL", "SLGM"}
 CLUTTER = re.compile(r"(^|/)clutter/", re.I)
-MEANT_TO_MOVE = re.compile(r"^fx|banner|lantern|torch|campfire|fxfire|flame|candle|chain|rope|cobweb", re.I)   # of its file name and editor id
+# of its file name and editor id; spitpotopen01 is the pot hung on a cook fire's spit, its model holding two
+# bhkLimitedHingeConstraint blocks (meshes/clutter/woodfires/spitpotopen01.nif, Skyrim - Meshes0.bsa, read 2026-12-15):
+# made to swing on its hook as a lantern does, where spitpotopenloose01, with no constraint, is the loose one
+MEANT_TO_MOVE = re.compile(r"^fx|banner|lantern|torch|campfire|fxfire|flame|candle|chain|rope|cobweb|^spitpotopen01\.nif", re.I)
 
 
 def findings(rows: dict[str, dict], refs: dict[str, dict]) -> list[str]:
