@@ -26,11 +26,10 @@ if ! grep -q "MAIN-MENU OK" "$mlog"; then
   quit; echo "A new game was not tried: its own start of the game with the hand plugin did not reach the main menu (the update's start proof, a separate start, did); last line: ${why:-none} (log $mlog)."; exit 0
 fi
 # the main menu takes letter keys: S from Continue to New, Enter, Enter for "Start a new game?"; the opening opens the
-# race, face and body screen on Nord, Argonian six entries up (W); R is Done
+# race, face and body screen on Argonian (the player's race in Argonia.esp); R is Done
 hand ng-new -Keys S -Settle 2 >/dev/null
 hand ng-enter -Keys ENTER -Settle 2 >/dev/null
 hand ng-yes -Keys ENTER -Settle 25 >/dev/null
-hand ng-race -Keys 'W,W,W,W,W,W' -Settle 2 >/dev/null
 hand ng-done -Keys R -Settle 3 >/dev/null
 first=$(state_of ng-proof-1 1)
 later=$(state_of ng-proof-2 10)

@@ -16,8 +16,11 @@
 //                                       one; every marker the game moves the player to (the start, the travel
 //                                       power's targets, the map markers, those of the plugins named, read over the
 //                                       file) inside its worldspace's border and bounds
+//   Both take `--boxes=<map-boxes.json>` (tools/newworld/border.py writes it from worldspaces.json): each worldspace's map pan
+//   box (WRLD MNAM NW and SE cells); apply writes it, check fails where the file's differs.
 //   nwborders bethesda <data>           the rule measured on Skyrim.esm and Dragonborn.esm: PASS when it names
 //                                       exactly the cells Bethesda listed (5610 and 599)
+using System.Text.Json;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
@@ -36,10 +39,31 @@ static class NewWorldBorders
     static bool Blank(IWorldspaceGetter w) => string.Equals(w.CloudModel?.File.DataRelativePath.Path, @"meshes\" + CloudModel, StringComparison.OrdinalIgnoreCase)
                                               || string.Equals(w.CloudModel?.File.GivenPath, CloudModel, StringComparison.OrdinalIgnoreCase);
 
-    public static int Run(string[] a) => a[0] switch
+    public static int Run(string[] all)
     {
-        "apply" => Apply(a[1], a[2]),
-        "check" => Check(a[1], a[2..]),
+        var a = all.Where(x => !x.StartsWith("--boxes=")).ToArray();
+        var boxes = all.Where(x => x.StartsWith("--boxes=")).Select(x => x["--boxes=".Length..]).FirstOrDefault();
+        return Dispatch(a, boxes);
+    }
+
+    // worldspace editor id -> (NW x, NW y, SE x, SE y), from the boxes json
+    static Dictionary<string, int[]> LoadBoxes(string? path)
+    {
+        var d = new Dictionary<string, int[]>();
+        if (path is null) return d;
+        foreach (var p in JsonDocument.Parse(File.ReadAllText(path)).RootElement.EnumerateObject())
+            d[p.Name] = new[] { p.Value.GetProperty("nw")[0].GetInt32(), p.Value.GetProperty("nw")[1].GetInt32(),
+                                p.Value.GetProperty("se")[0].GetInt32(), p.Value.GetProperty("se")[1].GetInt32() };
+        return d;
+    }
+
+    static bool BoxIs(IWorldspaceGetter w, int[] b) =>
+        w.MapData is { } m && m.NorthwestCellCoords.X == b[0] && m.NorthwestCellCoords.Y == b[1] && m.SoutheastCellCoords.X == b[2] && m.SoutheastCellCoords.Y == b[3];
+
+    static int Dispatch(string[] a, string? boxes) => a[0] switch
+    {
+        "apply" => Apply(a[1], a[2], LoadBoxes(boxes)),
+        "check" => Check(a[1], a[2..], LoadBoxes(boxes)),
         "bethesda" => Bethesda(a[1]),
         "selftest" => SelfTest(),
         _ => throw new ArgumentException("nwborders apply <esm> <data> | check <esm> [<plugin>...] | bethesda <data> | selftest"),
@@ -117,12 +141,21 @@ static class NewWorldBorders
         mod.Regions.Where(r => r.MajorFlags.HasFlag(Region.MajorFlag.BorderRegion) && r.Worldspace.FormKey == ws)
             .Select(r => (r, (IReadOnlyList<P2Float>)r.RegionAreas.SelectMany(x => x.RegionPointListData).ToList())).ToList();
 
-    static int Apply(string esm, string data)
+    static int Apply(string esm, string data, Dictionary<string, int[]> boxes)
     {
         var mod = SkyrimMod.CreateFromBinary(esm, Rel);
-        int added = 0, removed = 0, listed = 0, clouds = 0;
+        int added = 0, removed = 0, listed = 0, clouds = 0, panned = 0;
         foreach (var w in mod.Worldspaces)
+        {
             if (!Blank(w)) { w.CloudModel = new Model { File = CloudModel }; clouds++; }
+            if (w.EditorID is { } id && boxes.TryGetValue(id, out var bx) && !BoxIs(w, bx))
+            {
+                w.MapData ??= new WorldspaceMap();
+                w.MapData.NorthwestCellCoords = new P2Int16((short)bx[0], (short)bx[1]);
+                w.MapData.SoutheastCellCoords = new P2Int16((short)bx[2], (short)bx[3]);
+                panned++;
+            }
+        }
         foreach (var w in mod.Worldspaces)
             foreach (var (r, poly) in Borders(mod, w.FormKey))
                 foreach (var c in CellsOf<Cell>(w))
@@ -133,9 +166,9 @@ static class NewWorldBorders
                     if (want && !has) { (c.Regions ??= new ExtendedList<IFormLinkGetter<IRegionGetter>>()).Add(new FormLink<IRegionGetter>(r.FormKey)); added++; }
                     else if (!want && has) { c.Regions!.RemoveWhere(l => l.FormKey == r.FormKey); if (c.Regions.Count == 0) c.Regions = null; removed++; }
                 }
-        if (added + removed + clouds == 0)
+        if (added + removed + clouds + panned == 0)
         {
-            Console.WriteLine($"nwborders apply: every border is listed in its {listed} cells already and every map cloud is blank; the file is left as it is");
+            Console.WriteLine($"nwborders apply: every border is listed in its {listed} cells already and every map cloud is blank and every map pan box is as planned; the file is left as it is");
             return 0;
         }
         var lo = mod.ModHeader.MasterReferences.Select(m => m.Master).Append(mod.ModKey).ToList();
@@ -145,7 +178,7 @@ static class NewWorldBorders
         mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data).SingleThread().Write();
         File.Move(tmp, esm, true);
         Directory.Delete(tmpDir);
-        Console.WriteLine($"nwborders apply: {added} cells given their border, {removed} that lay outside it cleared; {listed} cells list a border; {clouds} worldspaces given the blank map cloud");
+        Console.WriteLine($"nwborders apply: {added} cells given their border, {removed} that lay outside it cleared; {listed} cells list a border; {clouds} worldspaces given the blank map cloud; {panned} map pan boxes written");
         return 0;
     }
 
@@ -163,7 +196,7 @@ static class NewWorldBorders
         return (ok, extra, missing, n);
     }
 
-    static int Check(string esm, string[] more)
+    static int Check(string esm, string[] more, Dictionary<string, int[]> boxes)
     {
         using var mod = SkyrimMod.CreateFromBinaryOverlay(esm, Rel);
         var fails = new List<string>();
@@ -173,6 +206,12 @@ static class NewWorldBorders
             var blank = Blank(w);
             Console.WriteLine($"  {(blank ? "PASS" : "FAIL")} {w.EditorID}: map cloud model {(w.CloudModel is null ? "none (the game's Skyrim cloud bank)" : w.CloudModel.File.GivenPath)}, {(blank ? "the blank one" : "not " + CloudModel)}");
             if (!blank) fails.Add($"{w.EditorID} map cloud");
+            if (w.EditorID is { } wid && boxes.TryGetValue(wid, out var bx))
+            {
+                var ok = BoxIs(w, bx);
+                Console.WriteLine($"  {(ok ? "PASS" : "FAIL")} {wid}: map pan box NW({w.MapData?.NorthwestCellCoords.X},{w.MapData?.NorthwestCellCoords.Y}) SE({w.MapData?.SoutheastCellCoords.X},{w.MapData?.SoutheastCellCoords.Y}), the plan gives NW({bx[0]},{bx[1]}) SE({bx[2]},{bx[3]})");
+                if (!ok) fails.Add($"{wid} map pan box");
+            }
             var bs = Borders(mod, w.FormKey);
             if (bs.Count == 0) { Console.WriteLine($"  -    {w.EditorID}: no border region"); continue; }
             foreach (var (r, poly) in bs)

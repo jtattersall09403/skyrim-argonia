@@ -4,10 +4,9 @@
         -> <plugin>/map/markers.json  one map marker per place of place.jsonl: name, kind, its
                                        MapMarker type (marker_type), x, y, z on the limited land
                                        (or the water surface), discovered only for the start place
-           <plugin>/map/map.json      the WRLD's map fields: the camera's pan box over the whole province (the
-                                       scope less its margin, out/newworld/scope_cells.json and margin_cells.json:
-                                       land, sea and islands), kept MAP_MARGIN cells inside the built cells; the
-                                       camera's heights scaled from Tamriel's for the box's size; usable size 0,0 as
+           <plugin>/map/map.json      the WRLD's map fields: the camera's pan box over the mainland's play box
+                                       (its border's cells), SOUTH_MARGIN cells further south as Tamriel's is, held
+                                       inside the built cells; the camera's heights scaled from Tamriel's for the box's size; usable size 0,0 as
                                        Tamriel's (map_box, camera)
            <plugin>/map/LODSettings/ArgoniaBlackMarsh.lod   the 16-byte LOD settings the engine and xLODGen read
                                        (Data\\LODSettings\\<world>.lod; lodsettings.py's format and rule)
@@ -20,7 +19,7 @@
     python3 -m tools.newworld.world.mapdata expect [--plugin ...]   the terrain LOD files the world needs, per level
     python3 -m tools.newworld.world.mapdata check <listing.txt> [--plugin ...]   expected vs found per level (a
         listing of the LOD mod's files, one relative path a line, as lod.sh fetches it); exit 1 on any missing
-    python3 -m tools.newworld.world.mapdata checkmap [--plugin ...]   the pan box against the province; exit 1 on a fault
+    python3 -m tools.newworld.world.mapdata checkmap [--plugin ...]   the pan box against the mainland's play box; exit 1 on a fault
 
 The expected set: for each level L in 4, 8, 16, 32, every L x L chunk on the .lod's grid that holds a LAND cell,
 as meshes\\terrain\\<W>\\<W>.<L>.<x>.<y>.btr and textures\\terrain\\<W>\\<W>.<L>.<x>.<y>.dds (+ _n.dds), the names
@@ -47,8 +46,6 @@ WORLD = "ArgoniaBlackMarsh"
 PLACES = REPO / "newworld/places"
 START_PLACE = "outpost-m13-m65"  # teleports.py START_PLACE: a new game starts there, its marker discovered at the start
 LEVELS = (4, 8, 16, 32)
-SCOPE = REPO / "out/newworld"  # scope_cells.json, margin_cells.json (tools/newworld/tiles.py scope)
-MAP_MARGIN = 3  # cells the pan box keeps inside the built cells: Tamriel's least (south: box -40, LAND to -43)
 TAMRIEL_BOX = (70, 55)  # Tamriel's MNAM box NW(-30,15) SE(40,-40), measured in Skyrim.esm
 # Every place has a map marker. Its type (a Mutagen MapMarker.MarkerType name) is its kind's, as Skyrim.esm gives the
 # same sort of place (measured 2026-12-11, docs/research/new-art/map-markers/assignment.md): towns and villages of a
@@ -194,26 +191,26 @@ def expected(g: su.Grid) -> dict[int, list[str]]:
     return out
 
 
-def province_cells(scope_dir: Path) -> set[tuple[int, int]]:
-    """The province's Skyrim cells: scope_cells.json less margin_cells.json (tools/newworld/tiles.py), whose map
-    cells are 2 x 2 Skyrim cells."""
-    scope = {tuple(c) for c in json.loads((scope_dir / "scope_cells.json").read_text())}
-    margin = {tuple(c) for c in json.loads((scope_dir / "margin_cells.json").read_text())}
-    return {(2 * mx + i, 2 * my + j) for mx, my in scope - margin for i in (0, 1) for j in (0, 1)}
+def mainland_limit(config: Path | None = None) -> list[int]:
+    """The mainland's play box [x0, y0, x1, y1] in cells, as the worldspaces plan makes it (newworld/sources/worldspaces.json:
+    `limit_box` moved to the world's numbering, else `limit` cells about its origin)."""
+    from tools.newworld import worldspaces
+    cfg = json.loads((config or worldspaces.CONFIG).read_text())["mainland"]
+    if "limit_box" in cfg:
+        from tools.newworld import frame
+        dx, dy = frame.SHIFT
+        x0, y0, x1, y1 = cfg["limit_box"]
+        return [x0 + dx, y0 + dy, x1 + dx, y1 + dy]
+    return [-cfg["limit"], -cfg["limit"], cfg["limit"] - 1, cfg["limit"] - 1]
 
 
-def map_box(g: su.Grid, scope_dir: Path) -> dict:
-    """The map camera's pan box (MNAM NW/SE cells): the whole province, its sea and islands included, so the camera
-    can centre on any of it; held at least MAP_MARGIN cells inside the built cells (Tamriel's box sits 3 cells inside
-    its LAND on the south, its least margin), so beyond the box the camera looks over built land and sea."""
-    prov = province_cells(scope_dir)
-    px0, px1 = min(c[0] for c in prov), max(c[0] for c in prov)
-    py0, py1 = min(c[1] for c in prov), max(c[1] for c in prov)
-    gx0, gx1 = g.cx0 + MAP_MARGIN, g.cx0 + g.cells_x - 1 - MAP_MARGIN
-    gy0, gy1 = g.cy_bottom + MAP_MARGIN, g.cy_top - MAP_MARGIN
-    nw = [max(px0, gx0), min(py1, gy1)]
-    se = [min(px1, gx1), max(py0, gy0)]
-    return {"nw": nw, "se": se, "province": [px0, px1, py0, py1]}
+def map_box(g: su.Grid, limit: list[int]) -> dict:
+    """The map camera's pan box (MNAM NW/SE cells) of the mainland: its play box (the border's cells), reaching
+    worldspaces.SOUTH_MARGIN cells further south as Tamriel's does, held within the built cells (worldspaces.pan_box).
+    "province" is the play box's extent [x0, x1, y0, y1] for map.json."""
+    from tools.newworld import worldspaces
+    b = worldspaces.pan_box(limit, [g.cx0, g.cy_bottom, g.cx0 + g.cells_x - 1, g.cy_top])
+    return {"nw": [b[0], b[3]], "se": [b[2], b[1]], "province": [limit[0], limit[2], limit[1], limit[3]]}
 
 
 def camera(box: dict) -> dict:
@@ -262,23 +259,19 @@ def wrld_mnam(esm: Path, edid: str = WORLD) -> dict:
             raise ValueError(f"no WRLD {edid} in {esm}")
 
 
-def check_map(plugin: Path, scope_dir: Path) -> list[str]:
-    """Faults of the written map against the province: the ESM's MNAM (read from the ESM, not the plan) against the
-    box and camera the scope gives, a province cell the box leaves out by more than MAP_MARGIN, a box outside the
-    built cells."""
+def check_map(plugin: Path, limit: list[int]) -> list[str]:
+    """Faults of the written map against the mainland's play box: the ESM's MNAM (read from the ESM, not the plan) against the
+    box and camera its play box gives, a box outside the built cells."""
     g, _ = grid(plugin)
     esm = plugin / "ArgoniaNewWorld.esm"
     mp = wrld_mnam(esm)
-    want = map_box(g, scope_dir)
+    want = map_box(g, limit)
     cam = camera(want)
     bad = []
     if mp["nw"] != want["nw"] or mp["se"] != want["se"]:
-        bad.append(f"the ESM's pan box NW{mp['nw']} SE{mp['se']}, the province gives NW{want['nw']} SE{want['se']}")
+        bad.append(f"the ESM's pan box NW{mp['nw']} SE{mp['se']}, the mainland's play box gives NW{want['nw']} SE{want['se']}")
     if mp["max_height"] != cam["max_height"] or mp["min_height"] != cam["min_height"]:
         bad.append(f"the ESM's camera {mp['min_height']:.0f}/{mp['max_height']:.0f}, the box gives {cam['min_height']:.0f}/{cam['max_height']}")
-    px0, px1, py0, py1 = want["province"]
-    if mp["nw"][0] - px0 > MAP_MARGIN or px1 - mp["se"][0] > MAP_MARGIN or py1 - mp["nw"][1] > MAP_MARGIN or mp["se"][1] - py0 > MAP_MARGIN:
-        bad.append(f"province x {px0}..{px1} y {py0}..{py1} reaches past the box NW{mp['nw']} SE{mp['se']} by more than {MAP_MARGIN} cells")
     if mp["nw"][0] < g.cx0 or mp["se"][0] > g.cx0 + g.cells_x - 1 or mp["se"][1] < g.cy_bottom or mp["nw"][1] > g.cy_top:
         bad.append("pan box outside the built cells")
     return bad
@@ -297,8 +290,8 @@ def marker_xy(p: dict, places: Path | None = None) -> tuple[float, float]:
     return (a["x"], a["y"]) if a else (p["world_x"], p["world_y"])
 
 
-def build(plugin: Path, scope_dir: Path = None) -> dict:
-    scope_dir = scope_dir or SCOPE
+def build(plugin: Path, limit: list[int] | None = None) -> dict:
+    limit = limit or mainland_limit()
     g, man = grid(plugin)
     h = np.load(plugin / "land" / "limited.npy", mmap_mode="r")
     markers = []
@@ -327,7 +320,7 @@ def build(plugin: Path, scope_dir: Path = None) -> dict:
     rows, cols = np.nonzero(cell_dry)
     lx0, lx1 = g.cx0 + int(cols.min()), g.cx0 + int(cols.max())
     ly1, ly0 = g.cy_top - int(rows.min()), g.cy_top - int(rows.max())
-    box = map_box(g, scope_dir)
+    box = map_box(g, limit)
     lod = lod_settings(g)
     mp = {"build_id": g.build_id, "world": WORLD, "land_cells": [lx0, lx1, ly0, ly1],
           "nw": box["nw"], "se": box["se"], "province_cells": box["province"], "usable": [0, 0], "lod": list(lod),
@@ -405,14 +398,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("cmd", choices=("build", "expect", "check", "checkmap"))
     ap.add_argument("listing", nargs="?")
     ap.add_argument("--plugin", default=str(REPO / "out/newworld/plugin"))
-    ap.add_argument("--scope", default=str(SCOPE), help="the folder of scope_cells.json and margin_cells.json")
     a = ap.parse_args(argv)
     plugin = Path(a.plugin)
     if a.cmd == "build":
-        print(json.dumps(build(plugin, Path(a.scope))))
+        print(json.dumps(build(plugin)))
         return 0
     if a.cmd == "checkmap":
-        bad = check_map(plugin, Path(a.scope))
+        bad = check_map(plugin, mainland_limit())
         mp = wrld_mnam(plugin / "ArgoniaNewWorld.esm")
         print(f"ESM map box NW{mp['nw']} SE{mp['se']} camera {mp['min_height']:.0f}/{mp['max_height']:.0f}: {len(bad)} faults")
         for b in bad:

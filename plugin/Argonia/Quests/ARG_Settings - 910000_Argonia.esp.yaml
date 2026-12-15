@@ -8,21 +8,21 @@ VirtualMachineAdapter:
       Name: Cities
       Objects:
       - Name: ''
-        Object: FF0003:ArgoniaNewWorld.esm
-      - Name: ''
         Object: FF0009:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF000C:ArgoniaNewWorld.esm
+        Object: FF0015:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF0010:ArgoniaNewWorld.esm
+        Object: FF0035:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF001F:ArgoniaNewWorld.esm
+        Object: FF0039:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF005F:ArgoniaNewWorld.esm
+        Object: FF0061:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF0060:ArgoniaNewWorld.esm
+        Object: FF00D0:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF0065:ArgoniaNewWorld.esm
+        Object: FF00D2:ArgoniaNewWorld.esm
+      - Name: ''
+        Object: FF00DF:ArgoniaNewWorld.esm
   FileName: ''
   Aliases:
   - Property:

@@ -1,7 +1,7 @@
 Scriptname ARG_Settings extends MCM_ConfigBase
 {The player's settings page "Argonia" (MCM Helper: mcm/MCM/Config/Argonia/config.json, its defaults in settings.ini),
 applied on the first start, on every game load and on every change: quest markers on the compass, map and over the
-target (off by default); the compass bar; map fast travel; the major cities shown on the map from the start. Held by the quest ARG_Settings
+target (off by default); the compass bar; the major cities shown on the map from the start. Held by the quest ARG_Settings
 (tools/ArgoniaPlugin/Settings.cs).}
 
 ObjectReference[] Property Cities Auto
@@ -29,9 +29,9 @@ Function Apply()
 	; the compass bar at the top of the screen (SkyrimPrefs.ini [Interface], the game's own setting); off by default, as
 	; Simple Compass Hud Widget's dial shows the facing
 	Utility.SetINIBool("bShowCompass:Interface", GetModSettingBool("bCompassBar:Main"))
-	; fast travel from the map, as Bethesda's survival mode turns it off; a boatman's passage turns it on for its trip
-	; (TIF_ARG_BoatTravel)
-	Game.EnableFastTravel(GetModSettingBool("bFastTravel:Main"))
+	; the map never offers fast travel (owner, #128), as Bethesda's survival mode turns it off; a boatman's passage turns
+	; it on for its trip (TIF_ARG_BoatTravel)
+	Game.EnableFastTravel(false)
 	; the cities: shown on the map without fast travel until found (AddToMap(false)), or hidden as the civil war hides
 	; a marker (Disable)
 	bool shown = GetModSettingBool("bCitiesOnMap:Main")

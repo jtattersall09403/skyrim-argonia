@@ -31,6 +31,35 @@ ROOT = REPO / "out/newworld"
 DB = REPO / "newworld/story/data/db"
 CELL = 4096
 MAINLAND = -1
+# Cells the map's pan box reaches south of a worldspace's border. Measured on Skyrim.esm: Tamriel's box (MNAM) south edge
+# sits 7.6 cells beyond its border region's south (-40 against -32.4) and 9.4 beyond its southernmost map marker, while on
+# the other sides it lies inside the border; the camera looks ahead of its target and the HUD covers the view's bottom, so
+# the south needs the target past the land. 8 is 7.6 rounded up (docs/research/world/nw-02-walk5-L.md, owner #128).
+SOUTH_MARGIN = 8
+
+
+def pan_box(box: list[int], bounds: list[int] | None = None) -> list[int]:
+    """The map's pan box [x0, y0, x1, y1] (MNAM NW x, SE y; cells) of a worldspace whose border's cells span `box`: the
+    border on the north, west and east, SOUTH_MARGIN cells beyond it on the south, cut to `bounds` (the built cells) if given."""
+    x0, y0, x1, y1 = box
+    out = [x0, y0 - SOUTH_MARGIN, x1, y1]
+    if bounds:
+        out = [max(out[0], bounds[0]), max(out[1], bounds[1]), min(out[2], bounds[2]), min(out[3], bounds[3])]
+    return out
+
+
+def map_boxes(plan: dict, bounds: list[int] | None = None) -> dict[str, dict]:
+    """Each worldspace's pan box of the plan, by editor id: {"nw": [x, y], "se": [x, y]} in cells. The mainland's is its
+    limit box (`bounds`: the built cells' [x0, y0, x1, y1]); an isle's is its own border's box. Empty while unsplit."""
+    out = {}
+    lim = plan["mainland"].get("limit_box")
+    if lim:
+        b = pan_box(lim, bounds)
+        out[plan["mainland"]["edid"]] = {"nw": [b[0], b[3]], "se": [b[2], b[1]]}
+    for s in plan.get("isles", []):
+        b = s["map_box"]
+        out[s["edid"]] = {"nw": [b[0], b[3]], "se": [b[2], b[1]]}
+    return out
 
 
 def _even(v: float) -> int:
@@ -155,7 +184,7 @@ def make(cfg: dict, land: set, regions: dict, places: list[dict]) -> dict:
         poly = [[(p[0] + dx) * CELL, (p[1] + dy) * CELL] for p in outline(mask)]
         bx0, by0, bx1, by1 = s["box"]
         plan_isles.append({k: s[k] for k in ("index", "id", "edid", "name", "regions", "box", "offset", "scenery_box")}
-                          | {"border": poly, "map_box": [bx0 + dx, by0 + dy, bx1 + dx, by1 + dy],
+                          | {"border": poly, "map_box": pan_box([bx0 + dx, by0 + dy, bx1 + dx, by1 + dy]),
                              "water_left_cells": _water_left(mask, mainland_land)})
     plan = {"schema": 1, "mainland": {"edid": m["edid"], "name": m.get("name", m["edid"]), "limit_box": [lx0, ly0, lx1, ly1],
                                       "border": [[p[0] * CELL, p[1] * CELL] for p in outline(main_mask)],

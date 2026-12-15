@@ -53,6 +53,23 @@ DynDOLOD does not decimate, so what a rule adds to one LOD block is capped at wh
 there. Dynamic LOD, occlusion data and the terrain underside are not made: only DynDOLOD's own plugins use them,
 and none is enabled.
 
+### The world map
+
+The world map is drawn from this LOD alone, as Tamriel's is (Skyrim.esm and its LOD archives, read 2026-12-15): the
+ground at LOD32, the objects at LOD16 (the game's `[MapMenu] uLockedObjectMapLOD`), roads as part of the ground's
+texture (Tamriel's road meshes carry no LOD; its roads are painted ground baked into the far ground's texture). So the
+build that gives the map its trees, buildings and roads must hold:
+
+- the ground's textures at LOD8, LOD16 and LOD32 with their mip levels (Tamriel's: 256 px, eight mips), built after the
+  world file's road paint, so the roads show on the map as Skyrim's do;
+- objects at LOD16 beyond the landmarks: each place's key buildings flagged as landmarks (`place-adapt`), or model rules
+  at LOD8 and LOD16 for a place's large buildings, within the LOD budgets; a place with nothing at LOD16 is bare on the
+  map;
+- trees on the map: Tamriel's tree LOD is at LOD4 only, none at LOD16, so trees reach its map only as objects at
+  LOD16 or as the ground's colour; ours are planned the same way, a tree drawn on the map only as a landmark;
+- a map session in the read-back (section 8): a still of the map over the province, the south coast at the camera's
+  lowest pan, and a road between two places, judged against a still of Skyrim's map.
+
 ## 2. The worldspace rule
 
 LOD is built for our worldspaces alone, never for another world in the load order. Ours are the mainland and the

@@ -32,25 +32,27 @@ def test_expected_covers_every_cell_once_per_level():
         assert {(cx, cy) for cx in range(-3, 7) for cy in range(-1, 5)} <= covered
 
 
-def scope(tmp_path, cells, margin):
-    import json
-    (tmp_path / "scope_cells.json").write_text(json.dumps(cells))
-    (tmp_path / "margin_cells.json").write_text(json.dumps(margin))
-    return tmp_path
+PLAN = {"mainland": {"edid": "ArgoniaBlackMarsh", "limit_box": [-64, -64, 63, 63]},
+        "isles": [{"edid": "Aphon", "map_box": [-9, -13, 8, 12]}, {"edid": "Skeith", "map_box": [-9, -11, 8, 10]}]}
 
 
-def test_map_box_spans_the_whole_province_inside_the_built_cells(tmp_path):
-    # the walk-5 fault: the box sat a quarter in from each side, so the far west, south and east could not be reached
-    g = grid(-84, -95, 182, 148)  # x -84..97, y -242..-95
-    prov = [[mx, my] for mx in range(-38, 44) for my in range(-116, -51)]  # Skyrim cells x -76..87, y -232..-103
-    margin = [[-42, -60], [47, -100]]
-    box = mapdata.map_box(g, scope(tmp_path, prov + margin, margin))
-    assert box["nw"] == [-76, -103] and box["se"] == [87, -232]
-    # a province wider than the built cells is held MAP_MARGIN inside them
-    wide = [[mx, my] for mx in range(-45, 50) for my in range(-125, -45)]
-    box = mapdata.map_box(g, scope(tmp_path, wide, []))
-    assert box["nw"] == [-84 + mapdata.MAP_MARGIN, -95 - mapdata.MAP_MARGIN]
-    assert box["se"] == [97 - mapdata.MAP_MARGIN, -242 + mapdata.MAP_MARGIN]
+def test_pan_boxes_reach_south_of_each_border_as_tamriels_does():
+    # Tamriel's box sits 7.6 cells south of its border; the owner could not pan the HUD off the south
+    from tools.newworld import worldspaces
+    plan = {"mainland": PLAN["mainland"], "isles": [
+        {"edid": "Aphon", "map_box": worldspaces.pan_box([-9, -13, 8, 12])},
+        {"edid": "Skeith", "map_box": worldspaces.pan_box([-9, -11, 8, 10])}]}
+    g = grid(-108, 88, 215, 181)  # the built cells x -108..106, y -92..88
+    boxes = worldspaces.map_boxes(plan, [g.cx0, g.cy_bottom, g.cx0 + g.cells_x - 1, g.cy_top])
+    assert boxes == {"ArgoniaBlackMarsh": {"nw": [-64, 63], "se": [63, -72]},
+                     "Aphon": {"nw": [-9, 12], "se": [8, -21]}, "Skeith": {"nw": [-9, 10], "se": [8, -19]}}
+    assert mapdata.map_box(g, [-64, -64, 63, 63])["se"] == [63, -72]
+    assert mapdata.camera(mapdata.map_box(g, [-64, -64, 63, 63]))["max_height"] == 160000
+
+
+def test_a_pan_box_is_held_inside_the_built_cells():
+    from tools.newworld import worldspaces
+    assert worldspaces.pan_box([-5, -5, 5, 5], [-10, -10, 10, 10]) == [-5, -10, 5, 5]
 
 
 def test_wrld_mnam_is_read_from_the_esm_itself(tmp_path):

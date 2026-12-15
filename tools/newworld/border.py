@@ -10,7 +10,9 @@ does (Bethesda's rule, measured on Skyrim.esm and Dragonborn.esm by `check`). Ea
 cloud model (WRLD MODL), so the world map draws no cloud over our land: without one the game draws Skyrim's own cloud
 bank at the origin, clear only over Skyrim's outline. `apply` writes the lists and the cloud model into
 ArgoniaNewWorld.esm in place (ArgoniaPlugin `nwborders apply`); a file already so is not written, so the step run
-again changes nothing, and it touches no other record. `check` reads the file back: every border cell by the
+again changes nothing, and it touches no other record. It also writes each worldspace's map pan box (WRLD MNAM NW and SE
+cells, worldspaces.map_boxes: its border's cells, SOUTH_MARGIN further south) from <plugin>/worldspaces.json, so a world
+file made before the rule takes it without a rebuild; `check` fails while an MNAM differs. `check` reads the file back: every border cell by the
 rule, every worldspace's cloud model the blank one, every marker the game moves a player to inside its worldspace's border and bounds, and the rule against
 Bethesda's own borders (5610 cells of Tamriel, 599 of Solstheim).
 """
@@ -42,6 +44,18 @@ def cloud_laid(stack: Path = STACK, profile: str = "NewWorld") -> str | None:
     return None
 
 
+def write_boxes(plugin_dir: Path) -> str:
+    """<plugin>/map-boxes.json, each worldspace's pan box from the worldspaces plan and the built cells; its path."""
+    import json
+    from tools.newworld import worldspaces
+    from tools.newworld.world import mapdata
+    g, _ = mapdata.grid(plugin_dir)
+    plan = json.loads((plugin_dir / "worldspaces.json").read_text())
+    path = plugin_dir / "map-boxes.json"
+    path.write_text(json.dumps(worldspaces.map_boxes(plan, [g.cx0, g.cy_bottom, g.cx0 + g.cells_x - 1, g.cy_top]), indent=1))
+    return str(path)
+
+
 def plugin(*a: str) -> int:
     env = {**os.environ, "DOTNET_ROOT": str(Path.home() / ".dotnet"), "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1",
            "PATH": f"{Path.home() / '.dotnet'}:{os.environ.get('PATH', '')}"}
@@ -55,10 +69,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     esm = str((REPO / a.plugin / ESM) if not Path(a.plugin).is_absolute() else Path(a.plugin) / ESM)
     if a.step == "apply":
-        return plugin("apply", esm, str(DATA))
+        return plugin("apply", esm, str(DATA), write_boxes(Path(esm).parent))
     with open(Path(esm).parent / "border-check.txt", "w") as out:
         rc = 0
-        for args in (("check", esm), ("bethesda", str(DATA))):
+        for args in (("check", esm, write_boxes(Path(esm).parent)), ("bethesda", str(DATA))):
             p = subprocess.run(["dotnet", str(DLL), "nwborders", *args], cwd=REPO, capture_output=True, text=True,
                                env={**os.environ, "DOTNET_ROOT": str(Path.home() / ".dotnet")})
             sys.stdout.write(p.stdout + p.stderr)

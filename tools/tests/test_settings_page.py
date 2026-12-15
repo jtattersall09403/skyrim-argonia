@@ -18,9 +18,16 @@ def test_menu_defaults_and_script_agree():
     ini.read(CFG / "settings.ini")
     defaults = {f"{k}:{s}": v for s in ini.sections() for k, v in ini[s].items() if k.startswith("b")}
     script = set(re.findall(r'GetModSettingBool\("([^"]+)"\)', (REPO / "papyrus" / "ARG_Settings.psc").read_text()))
-    assert menu == set(defaults) == script == {"bQuestMarkers:Main", "bCompassBar:Main", "bFastTravel:Main", "bCitiesOnMap:Main"}
-    # quest markers off (owner, 2026-12-12), fast travel on, cities shown; the compass bar off (Simple Compass Hud Widget's dial)
+    assert menu == set(defaults) == script == {"bQuestMarkers:Main", "bCompassBar:Main", "bCitiesOnMap:Main"}
+    # quest markers off (owner, 2026-12-12), cities shown; the compass bar off (Simple Compass Hud Widget's dial)
     assert {k for k, v in defaults.items() if v == "0"} == {"bCompassBar:Main", "bQuestMarkers:Main"}
+
+
+def test_map_never_offers_fast_travel():
+    """The map never offers fast travel and no switch turns it on (owner, #128); boats turn it on for their trip."""
+    script = (REPO / "papyrus" / "ARG_Settings.psc").read_text()
+    assert "Game.EnableFastTravel(false)" in script and "bFastTravel" not in script
+    assert "Game.EnableFastTravel(true)" in (REPO / "papyrus" / "TIF_ARG_BoatTravel.psc").read_text()
 
 
 def test_stack_lays_quest_markers_off():

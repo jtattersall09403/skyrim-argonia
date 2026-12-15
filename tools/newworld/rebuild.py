@@ -583,22 +583,28 @@ STAGES: tuple[Stage, ...] = (
           agree=(("out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/land/manifest.json#key", "starts"),),
           after=("tools",), gb=6.0, minutes=3.0, lock="dotnet"),
     Stage("border", "two things: the border in the cells and the map's cloud model. Each worldspace's border region listed "
-                    "in the cells that meet its inside, as Bethesda's are, and each worldspace given the blank map cloud model: "
+                    "in the cells that meet its inside, as Bethesda's are, each worldspace given the blank map cloud model and its map pan box: "
                     "a patch over the world file as it stands (docs/design/worldspaces.md, Borders)",
           cmds=((PY, "-m", "tools.newworld.border", "apply", "--plugin", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.border", "check", "--plugin", PLUGIN),),
-          reads=(ESM, "src:tools/newworld/border.py", "src:tools/ArgoniaPlugin/NewWorldBorders.cs"),
+          reads=(ESM, "out:newworld/plugin/worldspaces.json", LAND, "src:tools/newworld/border.py", "src:tools/ArgoniaPlugin/NewWorldBorders.cs",
+                 "src:tools/newworld/worldspaces.py", "src:tools/newworld/world/mapdata.py"),
           check_reads=(f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Dragonborn.esm", f"ext:{STACK}/MO2/profiles/NewWorld/modlist.txt"),
           adds=(ESM,), writes=(ESM,), after=("tools",), gb=6.5, minutes=1.0, lock="dotnet", patch=True),
     Stage("markers", "the marker plugin laid after the world file (ArgoniaMapMarkers.esp, Spriggit YAML in "
                      "plugin/ArgoniaMapMarkers, NewWorldMarkers.cs) written again over the new world file: the markers it "
                      "lacks or holds with another type, keyed on its sha256; after a rebuild that gave the file every "
                      "marker it holds no record; round-tripped and checked with the world file (plugin.sh markers)",
-          cmds=(("bash", "tools/ArgoniaPlugin/plugin.sh", "markers"),),
+          cmds=(("bash", "tools/ArgoniaPlugin/plugin.sh", "markers"),
+                # the settings page's major cities, pointed again at the markers this world file numbered
+                (PY, "-m", "tools.newworld.settings_cities", "fix")),
+          checks=((PY, "-m", "tools.newworld.settings_cities", "check"),),
           reads=(ESM, "out:newworld/plugin/worldspaces.json",   # the map data it makes fresh itself, as the map check does
                  "src:tools/ArgoniaPlugin/NewWorldMarkers.cs", "src:tools/ArgoniaPlugin/NewWorldMap.cs",
-                 "src:tooling/map_owed.py"),
-          writes=("src:plugin/ArgoniaMapMarkers/RecordData.yaml", "src:plugin/ArgoniaMapMarkers.formids.json"),
+                 "src:tooling/map_owed.py", "src:tools/newworld/settings_cities.py", "src:tools/argonia_world/esm.py",
+                 "src:newworld/sources/map/cities_on_map.json"),
+          writes=("src:plugin/ArgoniaMapMarkers/RecordData.yaml", "src:plugin/ArgoniaMapMarkers.formids.json",
+                  "src:plugin/Argonia/Quests/ARG_Settings - 910000_Argonia.esp.yaml"),
           proof=("bash", "tools/ArgoniaPlugin/plugin.sh", "markers", "--check"),
           after=("tools", "border"), gb=1.0, minutes=1.0, lock="dotnet"),
     Stage("readback", "the read-back of the written file: every requirement with a number",

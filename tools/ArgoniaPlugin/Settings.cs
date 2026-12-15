@@ -4,8 +4,8 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 using Noggog;
 
-// The player's settings page "Argonia" (MCM Helper's menu, mcm/MCM/Config/Argonia/config.json): quest markers, map fast
-// travel and the major cities on the map. One start-game-enabled quest, ARG_Settings, holds papyrus/ARG_Settings.psc
+// The player's settings page "Argonia" (MCM Helper's menu, mcm/MCM/Config/Argonia/config.json): quest markers, the compass
+// bar and the major cities on the map. One start-game-enabled quest, ARG_Settings, holds papyrus/ARG_Settings.psc
 // (extends MCM_ConfigBase), which reads the three settings and applies them on every game load and every change; its
 // player alias carries SkyUI's SKI_PlayerLoadGameAlias, which is how an MCM menu hears a game load. The cities are
 // newworld/sources/map/cities_on_map.json, each found by its map marker's editor id in the load order (the world file).

@@ -60,7 +60,7 @@ else
   for i in $(seq 1 30); do [ "$(field ng-wait menu)" = True ] && break; done
   # the main menu takes letter keys, never the arrows or the mouse: S moves from Continue to New (Enter on Continue
   # loads the last save, and a loaded save refuses every engine save after it); Enter, then Enter for "Start a new
-  # game?"; the race menu opens at once (no cart ride) on Nord, and Argonian is six entries up (W); R is Done, Enter
+  # game?"; the race menu opens at once (no cart ride) on Argonian, the player's race in Argonia.esp; R is Done, Enter
   # is Ok on "Finish and name your character?"; the name box takes key codes; Enter accepts and the game starts
   hand ng-new -Keys S -Settle 2
   hand ng-enter -Keys ENTER -Settle 2
@@ -72,14 +72,13 @@ else
   [ "$try" = 2 ] && { echo "walk_ready: NEW GAME FAILED twice; the walk is not in a new game" >&2; exit 1; }
   "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null
   done
-  # a new game opens the race, face and body screen itself (ANW_TravelGive), Argonian six entries up (W), R is Done; with
+  # a new game opens the race, face and body screen itself (ANW_TravelGive) on Argonian, R is Done; with
   # the opening, Done closes it and the name is asked later by the opening's first speaker (ArgoniaNaming). A build
   # before that opened no menu: the console's showracemenu stands in for the opening's line, and the menu ends in
   # "Finish and name your character?" (Enter), the name box (key codes) and Enter
   menu_open() { "$HOME/.argonia/venv/bin/python" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; print("yes" if s.get("menu") else "")' "$("$here/tools/ingame/hand.sh" "$1" -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')"; }
   opened=$(menu_open ng-look)
   [ -n "$opened" ] || hand ng-menu -Console showracemenu -Settle 4
-  hand ng-race -Keys 'W,W,W,W,W,W' -Settle 2
   hand ng-done -Keys R -Settle 3
   if [ -n "$(menu_open ng-asked)" ]; then
     hand ng-ok -Keys ENTER -Settle 2

@@ -256,7 +256,10 @@ hold every marker as the places give it". Commit `plugin/ArgoniaMapMarkers` and 
 (a place's form id there is never changed or removed) with the change. Then `bash tooling/map_check.sh <the lane's
 tree>` exits 0 with no `owed:` line. A line `FAIL` left is a marker the world file already holds that the change
 moved or dropped, a fault to mend in the change. The rebuild's `markers` stage writes the plugin again over every new
-world file, so a rebuild that gives the file every marker leaves the plugin with no record.
+world file, so a rebuild that gives the file every marker leaves the plugin with no record. A record of ours that names
+a world-file marker by form id is written by that stage too: the settings page's major cities
+(`python3 -m tools.newworld.settings_cities fix`, then `check`), since a new world file numbers its markers afresh;
+any other such record is added to the stage the same way, never left to a seed run by hand.
 
 ## 4. Plan
 
@@ -387,7 +390,10 @@ Then the full run:
   changed (a change to `tools/newworld/teleports.py` makes `map` stale, as the landings and markers are computed
   there). The patch stages are those marked `patch` in
   `rebuild.py`: `border`, which lists each worldspace's border region in its cells and gives each worldspace the
-  blank map cloud (docs/design/worldspaces.md, Borders in the cells, The world map's cloud). The small world takes the same flag (`rebuild.sh small run --patch border`) and proves the
+  blank map cloud and its map pan box (docs/design/worldspaces.md, Borders in the cells, The world map's cloud). A
+  pan box is its border's box with `worldspaces.SOUTH_MARGIN` cells more on the south, as Tamriel's is
+  (`worldspaces.pan_box`); a change to a pan box is made there and reaches the world file by this patch, never by a
+  rebuild, and the stage's check fails while a worldspace's MNAM differs. The small world takes the same flag (`rebuild.sh small run --patch border`) and proves the
   stage's code first, as for any run. A change to a patch stage's own code is shipped this way, without waiting for a
   world rebuild.
 - Never run a stage's tool by hand in the main tree to move the game files on: the plan cannot tell what it read.
