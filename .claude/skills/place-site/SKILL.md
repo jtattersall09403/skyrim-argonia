@@ -115,7 +115,7 @@ metres ([place-system](../place-system/SKILL.md), The working method).
   one (a post in a rock or a deck), never a plant or a lantern; a leg more than the float tolerance over the land and
   seated on nothing is a fault, even when the piece touches a wall or a roof (a lean-to resting on a house still needs its front poles in
   the ground). A piece with no legs (a crate on a deck, a chimney in a roof, a lantern on its arm, a span between two
-  decks) is held as a whole by what it rests on, is set into or hangs from, through a chain that reaches the ground.
+  decks) is held as a whole by what it rests on, is set into or hangs from, through a chain that reaches the ground. Whatever its seat rule, a piece or a tree left `free` with its foot above the land and nothing under it is a fault too: seat it on the land, or on what carries it, before the check runs.
   Every outside door's sill is measured against the ground at both jambs and the middle, on the sill line and two
   paces either side: ground over the sill by more than the door tolerance is a sunk building (a bank against an arch,
   a house set too deep), judged by its door, never by its floor, unless its source sinks it so, which stands. The two tolerances are Skyrim's own, measured over
