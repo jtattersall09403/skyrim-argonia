@@ -916,8 +916,8 @@ def test_one_outlying_run_never_charges_every_later_run(tmp_path):
 
 def test_a_head_short_only_of_growth_still_owed_goes_next_once_passed(tmp_path, monkeypatch):
     HL, q = _queue_state(tmp_path, monkeypatch, 9.0)
-    monkeypatch.setattr(HL, "admit_estimate", lambda d, k: 7.6 * HL.GB if k.startswith("seed") else 1.0 * HL.GB)
-    monkeypatch.setattr(HL, "estimate", lambda d, k: 7.6 * HL.GB if k.startswith("seed") else 1.0 * HL.GB)
+    monkeypatch.setattr(HL, "admit_estimate", lambda d, k: 7.6 * HL.GB if k.startswith("seed") else 2.0 * HL.GB)
+    monkeypatch.setattr(HL, "estimate", lambda d, k: 7.6 * HL.GB if k.startswith("seed") else 2.0 * HL.GB)
     (tmp_path / "running" / "1-0-7").write_text(json.dumps({"kind": "fresh", "pid": 7, "cwd": "/x", "est": 3.0 * HL.GB,
                                                              "t0": time.time()}))
     big = tmp_path / "queue" / f"1-{time.time_ns() - 3600 * 10**9:020d}-200"
@@ -925,3 +925,12 @@ def test_a_head_short_only_of_growth_still_owed_goes_next_once_passed(tmp_path, 
     entries = HL._entries(tmp_path, "queue")
     assert not HL._fits(tmp_path, "seed-forms ArgoniaQuests")[0]       # short by the fresh job's growth
     assert not HL.may_run(tmp_path, q["build_db"], "build_db", entries, True, time.time())
+
+
+def test_a_daemon_at_the_head_and_a_small_job_never_wait_for_a_drain(tmp_path, monkeypatch):
+    """14:05: kit_trials, an interiors check of one space and `places rulings` waited behind a 4.5 GB daemon head."""
+    HL, q = _queue_state(tmp_path, monkeypatch, 3.0)
+    d = tmp_path / "queue" / f"1-{time.time_ns() - 3600 * 10**9:020d}-300"
+    d.write_text(json.dumps({"kind": "look daemon helstrom", "pid": 300, "cwd": "/x", "fixed": 4.5 * HL.GB}))
+    entries = HL._entries(tmp_path, "queue")
+    assert HL.may_run(tmp_path, q["build_db"], "build_db", entries, True, time.time())
