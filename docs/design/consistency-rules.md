@@ -133,6 +133,15 @@ fails when a culture or region has no row, a place resolves to none, or a row na
 look prose (region_note look, culture about) that contradicts its style is worked with the ladder in
 [consistency](consistency.md): the cheaper prose gives way.
 
+## WFC suitability: how well a town-like place suits a block generator
+
+Not a rule of `consistency.py`: the home is the `wfc_suitability` table (source
+`newworld/sources/wfc/wfc_suitability.jsonl`), one row per town-like place (score 0 to 5, the variant that suits it,
+what it is built as, why), scored from the place's record on the side lane's trials. It changes no record's prose and
+orders no rebuild: a carried place stays carried (decision 0041). `python3 -m tools.newworld.wfcdb check` (and
+`tools/tests/test_newworld_wfc.py`) fails when a town-like place has no row or a row is invalid; a new town-like place
+is scored when its record is written. `python3 -m tools.newworld.wfcdb list [--min N] [--variant V]` lists them.
+
 ## Names in prose
 
 Quest records and line pages name places and people by plain name in their prose (about 3,200 mentions of 141 place

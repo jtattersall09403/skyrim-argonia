@@ -1422,6 +1422,18 @@ CREATE TABLE "building_style" (
           + ("place_id" IS NOT NULL)) = 1)
 );
 
+-- How well a town-like place suits a wave function collapse block generator (the side lane of 2026-12-15, card
+-- ask:wfc-city-side-lane): score 5 (the generator would do most of the layout well) to 0, the variant that suits it,
+-- what it is built as, and why. About suitability only: a carried place stays carried (decision 0041). Source:
+-- newworld/sources/wfc/wfc_suitability.jsonl (tools/newworld/wfcdb.py).
+CREATE TABLE "wfc_suitability" (
+  "place_id" TEXT NOT NULL PRIMARY KEY REFERENCES "place"("id"),
+  "score" INTEGER NOT NULL CHECK ("score" BETWEEN 0 AND 5),
+  "variant" TEXT NOT NULL CHECK ("variant" IN ('labyrinth', 'custom kit', 'plan and fill', 'not suited')),
+  "form" TEXT NOT NULL,                  -- what it is built as, from its record or building style
+  "reason" TEXT NOT NULL                 -- one sentence
+);
+
 -- A material's standing in a region: local (made or found there), traded (carried in), scarce, or absent (never held
 -- there without a stock row's exception).
 CREATE TABLE "region_material" (
