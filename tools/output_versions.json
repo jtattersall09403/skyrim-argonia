@@ -108,5 +108,47 @@
   "code": [
    "tools/newart/signs.py"
   ]
+ },
+ "map-check": {
+  "version": 1,
+  "why": "the update's map check, keyed by what it reads from 2026-12-15 (run every pass before)",
+  "code": [
+   "tooling/map_check.sh",
+   "tooling/map_owed.py",
+   "tools/newworld/world/mapdata.py",
+   "tools/ArgoniaPlugin/NewWorldMap*.cs"
+  ]
+ },
+ "markers": {
+  "version": 1,
+  "why": "the marker plugin's build and check, keyed by what they read from 2026-12-15 (run every pass before)",
+  "code": [
+   "tools/ArgoniaPlugin/plugin.sh",
+   "tooling/map_owed.py",
+   "tools/newworld/world/mapdata.py",
+   "tools/ArgoniaPlugin/NewWorldMap*.cs"
+  ]
+ },
+ "packs": {
+  "version": 1,
+  "why": "the packs' presence, asked when their rows or folder move, from 2026-12-15",
+  "code": [
+   "infra/gpu-box/stack.py"
+  ]
+ },
+ "doors-cache": {
+  "version": 1,
+  "why": "the kept door readings read again only when the bundles or the kept readings move, from 2026-12-15",
+  "code": [
+   "tools/places/draft/doors.py",
+   "tools/places/draft/rowcache.py"
+  ]
+ },
+ "menus": {
+  "version": 1,
+  "why": "the menus' build keyed by what it reads from 2026-12-15",
+  "code": [
+   "tools/newart/menus.py"
+  ]
  }
 }

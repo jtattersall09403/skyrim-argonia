@@ -239,13 +239,22 @@ def duty_memory() -> tuple[list[str], list[str], list[str]]:
     return grown + lines[:15], grown, []
 
 
+def duty_shared_test(since: float) -> tuple[list[str], list[str], list[str]]:
+    """Each run of the shared test since the last tick over its kind's expected time, with the part that cost most,
+    and each step that ran though none of its inputs had moved (tooling/run_summary.py --over)."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import run_summary
+    owed = run_summary.over(since, STATE / "shared-test-runs.jsonl")
+    return owed or ["no run over its kind's expected time"], owed, []
+
+
 def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
     now = now or time.time()
     prev = last_row(ledger)
     since = prev.get("t", now - TICK_S)
     duties = {"jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
               "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "inbox": duty_inbox, "walk": duty_walk,
-              "bypass": duty_bypass, "memory": duty_memory}
+              "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since)}
     got = {}
     for name, fn in duties.items():
         try:

@@ -99,7 +99,8 @@ def test_argonia_esp_is_rebuilt_when_its_source_moves_and_is_sealed_and_laid():
     assert "plugin.sh build" in s
     for key in ("scenes_in()", "quests_in()", "lay_key=$(input_key"):
         line = next(ln for ln in s.splitlines() if ln.lstrip().startswith(key))
-        assert '"$argonia"' in line, key
+        # the scenes and the quests read its records as a view (tools/questform/argonia_view.py), the build its bytes
+        assert ('"$argonia"' if key.startswith("lay_key") else '"$(argonia_view)"') in line, key
     assert 'Argonia.esp="$argonia"' in s
     assert 'C:/argonia/ours/Argonia.esp' in s
 

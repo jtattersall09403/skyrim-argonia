@@ -87,14 +87,27 @@ traced() {   # <names, space-separated> <dir>: the union of their kept lists, or
     | while read -r p; do [ -f "$p" ] && echo "$p"; done
 }
 
+# keyed <name> <inputs...> -- <command...>: the command runs only when the content of its inputs has moved since it
+# last finished green (tooling/steps.py: --version, --in, --tree, --names, --dir, --reads), and leaves its row (ran or
+# kept, why, wall and processor seconds) in $ARGONIA_STEPS_LOG. Every command of the game files check goes through
+# it or through key_fresh below: none runs for a change that moves nothing it reads
+keyed() { python3 "$(dirname "${BASH_SOURCE[0]}")/../../tooling/steps.py" run "$@"; }
+# a row of the run's step log for a step keyed here: <name> <ran: true|false> [the inputs that moved, one a line]
+steps_row() {
+  [ -n "${ARGONIA_STEPS_LOG:-}" ] || return 0
+  python3 -c 'import json,sys; print(json.dumps({"step": sys.argv[1], "ran": sys.argv[2] == "true", **({"why": sys.argv[3].split("\n")[:12]} if sys.argv[2] == "true" else {})}))' \
+    "$1" "$2" "${3:-}" >> "$ARGONIA_STEPS_LOG"
+}
+
 # a stale step names the inputs that moved since it last finished green (the listing key_mark kept), at most eight
 key_fresh() {
-  [ "$(cat "$KEY_DIR/$1.key" 2>/dev/null)" = "$2" ] && return 0
-  local was="$KEY_DIR/$1.inputs" now="$KEY_DIR/inputs/$2.txt"
+  [ "$(cat "$KEY_DIR/$1.key" 2>/dev/null)" = "$2" ] && { steps_row "$1" false; return 0; }
+  local was="$KEY_DIR/$1.inputs" now="$KEY_DIR/inputs/$2.txt" moved="never finished green here"
   if [ -f "$was" ] && [ -f "$now" ]; then
-    local moved; moved=$(diff <(sort "$was") <(sort "$now") | awk '/^[<>]/{print $NF}' | sort -u)
+    moved=$(diff <(sort "$was") <(sort "$now") | sed -n 's/^[<>] [^ ]* //p' | sort -u)   # the path whole, spaces and all
     echo "$1: stale: $(grep -c . <<<"$moved") input(s) moved: $(head -8 <<<"$moved" | tr '\n' ' ')" >&2
   fi
+  steps_row "$1" true "$moved"
   return 1
 }
 key_mark() { mkdir -p "$KEY_DIR"; echo "$2" > "$KEY_DIR/$1.key"; [ ! -f "$KEY_DIR/inputs/$2.txt" ] || cp "$KEY_DIR/inputs/$2.txt" "$KEY_DIR/$1.inputs"; }

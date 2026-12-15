@@ -224,8 +224,9 @@ def test_no_pool_pick(tmp_path):
 
 def test_lane_jobs_run_at_low_priority_and_what_the_play_machine_waits_on_does_not(tmp_path):
     """2026-12-07: the shared test before an update ran 41 minutes beside five lane checks (it took 404 s alone)."""
-    # 2026-12-10: the film cut and the shared test (not its run for an update) take only idle cores: lane checks first
-    for name, want, env in (("cmq-naming", "10", {}), ("ready-build", "19", {}), ("ready-build", "0", {"READY_FINAL": "1"}),
+    # 2026-12-10: the film cut takes only idle cores: lane checks first. 2026-12-15: the shared test is a job like a
+    # lane's (at the idle class under load its Argonia.esp build took 1,199 s against 113 s), first for an update
+    for name, want, env in (("cmq-naming", "10", {}), ("ready-build", "10", {}), ("ready-build", "0", {"READY_FINAL": "1"}),
                             ("film-cut-session-x", "19", {}), ("upm3", "0", {})):
         r = guard(tmp_path, "run", name, "--", "bash", "-c", "ps -o ni= -p $$ | tr -d ' '",
                   env={"JOB_GUARD_NO_SYSTEMD": "1", **env})

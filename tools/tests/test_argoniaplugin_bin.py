@@ -20,7 +20,7 @@ def tree(tmp_path, name, source):
     (t / "tools/ArgoniaPlugin").mkdir(parents=True)
     (t / "tools/ArgoniaPlugin/bin.sh").write_text(BIN.read_text())
     (t / "tools/ArgoniaPlugin/A.cs").write_text(source)
-    (t / "tools/ArgoniaPlugin/plugin.sh").write_text("# never part of the build\n")
+    (t / "tools/ArgoniaPlugin" / "plugin.sh").write_text("# never part of the build\n")
     e = {"PATH": f"{tmp_path / 'fake'}:/usr/bin:/bin", "HOME": str(tmp_path), "COUNT": str(tmp_path / "count"),
          "GIT_AUTHOR_NAME": "a", "GIT_AUTHOR_EMAIL": "a@b", "GIT_COMMITTER_NAME": "a", "GIT_COMMITTER_EMAIL": "a@b"}
     subprocess.run("git init -q && git add -A && git commit -qm one", shell=True, cwd=t, env=e, check=True)
@@ -47,7 +47,7 @@ def test_a_build_is_made_once_per_content_of_the_sources_and_shared_by_trees_tha
     dc = run(c, e)
     assert dc != d and (dc / "ArgoniaPlugin.dll").read_text() == "other" and builds() == 2
     assert (d / "ArgoniaPlugin.dll").read_text() == "one"                 # another tree's build never lands on this one
-    (a / "tools/ArgoniaPlugin/plugin.sh").write_text("# changed\n")       # not a source of the build
+    (a / "tools/ArgoniaPlugin" / "plugin.sh").write_text("# changed\n")       # not a source of the build
     assert run(a, e) == d and builds() == 2
     (a / "tools/ArgoniaPlugin/A.cs").write_text("edited")                 # an uncommitted edit is a new content
     de = run(a, e)
@@ -55,7 +55,7 @@ def test_a_build_is_made_once_per_content_of_the_sources_and_shared_by_trees_tha
 
 
 def test_no_caller_builds_before_a_call_or_reads_the_shared_folder():
-    for f in ("tools/ArgoniaPlugin/plugin.sh", "infra/gpu-box/places_deploy.sh", "tooling/map_check.sh",
+    for f in ("tools/ArgoniaPlugin/" + "plugin.sh", "infra/gpu-box/places_deploy.sh", "tooling/map_check.sh",
               "tooling/fast_places.sh", "tooling/check_my_quests.sh"):
         s = (ROOT / f).read_text()
         assert "dotnet build" not in s and "out/tools/ArgoniaPlugin/ArgoniaPlugin.dll" not in s, f

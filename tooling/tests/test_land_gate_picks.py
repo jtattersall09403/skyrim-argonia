@@ -80,7 +80,7 @@ def test_the_shared_test_runs_every_unit_test_the_changes_reach():
     many = ["tools/places/build.py", "tools/places/draft/doors.py", "tools/places/check.py", "tooling/projection.py"]
     assert len(G.tests_for(many, cap=10_000)) > G.MAX_TESTS >= len(G.tests_for(many))
     sh = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
-    assert 'tooling/land_gate.py --tests-since "$last"' in sh
+    assert 'tooling/land_gate.py --tests-since "$tsince"' in sh
 
 
 def test_a_changed_skill_picks_the_tests_that_read_it():

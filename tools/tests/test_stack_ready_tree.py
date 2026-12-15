@@ -66,7 +66,7 @@ def test_ready_tree_reads_the_mark_the_update_copies(tmp_path, monkeypatch):
     assert stack.ready_tree(args(True)) is True
 
 
-def test_a_ledger_only_carry_moves_both_marks():
+def test_a_carried_verdict_moves_both_marks():
     s = (pathlib.Path(__file__).resolve().parents[2] / "tooling" / "ready_build.sh").read_text()
-    i = s.index('elif [ -n "$ledger_only" ]')
-    assert '"$state/ready.json" "$state/copyable.json"' in s[i:i + 900]
+    i = s.index("its verdict stands for")
+    assert 'mark "$state/copyable.json"' in s[i:] and 'mark "$state/ready.json"' in s[i:]

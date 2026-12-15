@@ -60,20 +60,23 @@ foreign_slot() { # lock lane
 # launch <script> <args...>: runs `bash -c script _ args` detached, output to the job's log; sets jpid. Under a user
 # systemd it is a transient unit (its own cgroup, outside the caller's session scope), because setsid nohup jobs were
 # all killed when the harness session died (2026-11-02, three 20-minute builds). Without one: setsid nohup.
-# Every job but the shared test and the update of the play machine (JOB_FIRST=1: what the play machine waits on) runs
+# Every job but the update of the play machine and the shared test's pass for it (JOB_FIRST=1: what the play machine waits on) runs
 # at low CPU and disk priority and first in line for the kernel's out-of-memory killer (OOMScoreAdjust 500), so a
 # lane's checks never slow, or outlive, what the play machine waits for.
 launch() {
   local script=$1; shift
   local low=(--property=OOMScoreAdjust=500 --property=Nice=10 --property=CPUWeight=20 --property=IOSchedulingClass=best-effort --property=IOSchedulingPriority=7)
   local lowc=(nice -n 10 ionice -c2 -n7)
-  case "$name" in ready-build|update-play*|upm*) JOB_FIRST=1 ;; esac
+  case "$name" in update-play*|upm*) JOB_FIRST=1 ;; esac
+  if [ "$name" = ready-build ] && [ -n "${READY_FINAL:-}" ]; then JOB_FIRST=1; fi
   if [ -n "${JOB_FIRST:-}" ]; then low=(); lowc=(); fi
-  # the film cut and the shared test (but its run for an update, READY_FINAL) take only cores nobody else wants: a lane's
-  # check, which an agent waits on, gets the processor first (2026-12-10: load 12 on 4 cores, a lane check 59 minutes)
-  case "$name" in film-cut-*|ready-build) if [ -z "${READY_FINAL:-}" ]; then
+  # the film cut takes only cores nobody else wants: a lane's check, which an agent waits on, gets the processor first
+  # (2026-12-10: load 12 on 4 cores, a lane check 59 minutes). The shared test is a job like a lane's: its pass is
+  # short and keyed, and at Nice 19 and CPUWeight 1 under load 28 to 45 its Argonia.esp build took 1,199 s against
+  # 113 s and a pass that remade nothing 233 to 494 s (2026-12-15)
+  case "$name" in film-cut-*)
     low=(--property=OOMScoreAdjust=500 --property=Nice=19 --property=CPUWeight=1 --property=IOSchedulingClass=idle)
-    lowc=(nice -n 19 ionice -c3); fi ;; esac
+    lowc=(nice -n 19 ionice -c3) ;; esac
   if [ -z "${JOB_GUARD_NO_SYSTEMD:-}" ] && command -v systemd-run >/dev/null && case $(systemctl --user is-system-running 2>/dev/null) in running|degraded|starting|initializing) true ;; *) false ;; esac; then
     local unit="jg-$name-$(date +%s)" env=() v
     for v in $(compgen -e); do [[ $v =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] && env+=(--setenv="$v"); done

@@ -47,7 +47,7 @@ def run(tmp_path, ok, helstrom="green", files=None):
     (repo / "infra/gpu-box/places_deploy.sh").write_text(OUT + fake + "\n")
     (repo / ".gitignore").write_text("out/\n__pycache__/\n")
     (repo / "tooling").mkdir()
-    for f in ("ready_build.sh", "ready_table.py", "seal_whole.py"):
+    for f in ("ready_build.sh", "ready_table.py", "seal_whole.py", "judged.py"):
         (repo / "tooling" / f).write_text((SH.parent / f).read_text())
     for f, text in (files or {}).items():
         (repo / f).write_text(text)
@@ -112,7 +112,8 @@ def test_a_failure_wakes_with_one_line_and_keeps_the_last_ready(tmp_path):
 def test_the_same_fault_wakes_once(tmp_path):
     r, state = run(tmp_path, False)
     repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
-    git(repo, env, "git -c user.email=a@b -c user.name=a commit -qm two --allow-empty && git push -q origin main")
+    git(repo, env, "echo '{}' >> newworld/places/helstrom/people.jsonl && git add -A && "
+                   "git -c user.email=a@b -c user.name=a commit -qm two && git push -q origin main")
     r2 = again(tmp_path, env)
     assert "no new notice" in r2.stdout
     assert len((state / "agent-wake-pending").read_text().splitlines()) == 1
@@ -223,14 +224,18 @@ def test_a_quest_change_touching_no_place_writes_this_commits_places_never_anoth
     assert "could not be written for this commit" in out and str(tmp_path / "main") not in out
 
 
-def test_the_shared_test_yields_to_the_lanes_unless_the_update_waits_on_it():
-    """2026-12-09: lanes' place checks waited 117 to 151 s each behind the shared test's, which ran at the top class
-    whenever no card read 'being fixed'."""
+def test_the_shared_test_queues_in_turn_with_the_lanes_and_first_only_for_the_update():
+    """2026-12-09: lanes' place checks waited 117 to 151 s each behind the shared test's, which ran at the top class.
+    2026-12-15: in the background class each of its steps waited the class's ten minutes behind every lane job (711 s
+    to start, 802, 1,080 and 640 s for three seeds, with 10 GB free), at the lowest processor class. It is a job like
+    a lane's, and first only when the update waits on it."""
     from pathlib import Path
     s = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
     assert 'if [ -n "${READY_FINAL:-}" ]; then export ARGONIA_HEAVY_PRIORITY=1; cls=top' in s
-    assert 'else export ARGONIA_HEAVY_PRIORITY=3; cls=background; fi' in s
+    assert 'else unset ARGONIA_HEAVY_PRIORITY; cls=ordinary; fi' in s
     assert 'fixing=$(' not in s
+    g = (Path(__file__).resolve().parents[1] / "job_guard.sh").read_text()
+    assert 'case "$name" in update-play*|upm*) JOB_FIRST=1 ;; esac' in g and "film-cut-*|ready-build" not in g
 
 
 def test_check_my_place_runs_the_draft_check_first_and_stops_at_its_red():
@@ -252,7 +257,7 @@ def test_ready_means_the_updates_map_step_passes():
     from pathlib import Path
     d = Path(__file__).resolve().parents[1]
     s = (d / "ready_build.sh").read_text()
-    assert 'bash tooling/map_check.sh "$repo"' in s
+    assert 'bash tooling/map_check.sh "$1"' in s and 'run map-check --version map-check' in s
     m = (d / "map_check.sh").read_text()
     assert "mapdata build --plugin \"$tmp\"" in m and "nwmap check" in m and 'cp -r "$plug/map" "$tmp/map"' in m
 
@@ -339,3 +344,84 @@ def test_two_passes_never_run_in_the_tree_at_once(tmp_path):
 def test_a_start_from_inside_a_pass_takes_the_lock_itself():
     s = SH.read_text()
     assert "env -u READY_LOCKED -u READY_IN_TREE" in s and 'exec flock -o "$lock" env READY_LOCKED=1' in s
+
+
+def passes(state):
+    f = state / "passes"
+    return len(f.read_text().split()) if f.exists() else 0
+
+
+WHOLE = ('; python3 -c \'import hashlib, json, sys; from pathlib import Path; d = Path(sys.argv[1]); '
+         'f = "places/plugin/ArgoniaNWPlaces.esp"; (d / "manifest.json").write_text(json.dumps({"key": d.name, "outside": {}, '
+         '"files": {f: hashlib.sha256((d / f).read_bytes()).hexdigest()}}))\' "$ARGONIA_STATE/seals/a900000000000000"\n')
+
+
+def counted(repo, env):
+    """The fake game files check counts its runs and leaves a whole set of checked game files."""
+    f = repo / "infra/gpu-box/places_deploy.sh"
+    f.write_text('echo run >> "$ARGONIA_STATE/passes"\n' + f.read_text().rstrip("\n") + (WHOLE if "GAME FILES CHECK OK" in f.read_text() else "\n"))
+    git(repo, env, "git add -A && git -c user.email=a@b -c user.name=a commit -qm counted && git push -q origin main")
+
+
+def land(repo, env, path, text="x\n"):
+    (repo / path).parent.mkdir(parents=True, exist_ok=True)
+    (repo / path).write_text(text)
+    git(repo, env, "git add -A && git -c user.email=a@b -c user.name=a commit -qm change && git push -q origin main")
+
+
+def test_a_commit_that_moves_nothing_a_pass_reads_takes_the_last_verdict_with_no_pass(tmp_path):
+    """2026-12-15: about sixty landings in two hours, most of them ledger rows ("Cards marked", "work status"), each
+    started a whole pass, and while main was red the skip for ledgers never fired."""
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    counted(repo, env)
+    assert "is ready" in again(tmp_path, env).stdout and passes(state) == 1       # a game file moved: a pass
+    for path in ("docs/work-status.jsonl", "docs/design/gate.md", ".claude/skills/x/SKILL.md",
+                 "tooling/tests/test_x.py", "newworld/places/helstrom/walk-faults.jsonl"):
+        land(repo, env, path)
+        r2 = again(tmp_path, env)
+        head = subprocess.run(["git", "-C", str(repo), "rev-parse", "origin/main"], capture_output=True, text=True).stdout.strip()
+        assert "its verdict stands" in r2.stdout and "is ready" in r2.stdout, r2.stdout + r2.stderr
+        assert passes(state) == 1 and json.loads((state / "ready.json").read_text())["commit"] == head
+        assert json.loads((state / "copyable.json").read_text())["commit"] == head
+    land(repo, env, "newworld/places/helstrom/people.jsonl", "{}\n{}\n")           # a place's own file: a pass
+    assert "is ready" in again(tmp_path, env).stdout and passes(state) == 2
+    rows = [json.loads(ln) for ln in (state / "shared-test-runs.jsonl").read_text().splitlines()] \
+        if (state / "shared-test-runs.jsonl").exists() else []
+    assert all("carried" in x["verdict"] for x in rows[1:-1])
+
+
+def test_a_red_main_is_not_judged_again_until_something_a_pass_reads_moves(tmp_path):
+    r, state = run(tmp_path, False)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    counted(repo, env)
+    again(tmp_path, env)
+    assert passes(state) == 1
+    land(repo, env, "docs/work-status.jsonl")
+    r2 = again(tmp_path, env)
+    assert passes(state) == 1 and "is red as" in r2.stdout and not (state / "ready.json").exists()
+    assert len((state / "agent-wake-pending").read_text().splitlines()) == 1      # no second wake
+    land(repo, env, "newworld/places/helstrom/people.jsonl", "{}\n{}\n")
+    again(tmp_path, env)
+    assert passes(state) == 2
+
+
+def test_a_carried_green_verdict_needs_its_checked_game_files_whole(tmp_path):
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    counted(repo, env)
+    again(tmp_path, env)
+    (state / "seals/a900000000000000/places/plugin/ArgoniaNWPlaces.esp").write_text("rewritten")
+    (state / "seals/a900000000000000/manifest.json").write_text(json.dumps({"key": "a900000000000000", "outside": {}, "files": {
+        "places/plugin/ArgoniaNWPlaces.esp": "0" * 64}}))
+    land(repo, env, "docs/work-status.jsonl")
+    again(tmp_path, env)
+    assert passes(state) == 2                                                      # the files moved: judged afresh
+
+
+def test_the_background_job_never_runs_from_the_main_tree():
+    """2026-12-15: the job's folder was the main tree, so a pass of three hours stopped the tree the studio serves
+    being levelled (level_main.py leaves a tree alone while a job runs from it): four commits behind."""
+    s = SH.read_text()
+    start = s[s.index('if [ "${1:-}" = --start ]; then'):s.index("# One pass at a time in the test's tree")]
+    assert start.index('cd "$state" || exit 1') < start.index('"$repo/tooling/job_guard.sh" run ready-build')

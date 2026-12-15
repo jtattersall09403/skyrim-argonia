@@ -8,13 +8,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tick_readings as T  # noqa: E402
 
-DUTIES = ("jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk")
+DUTIES = ("jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk", "bypass", "memory",
+          "shared_test")
 
 
 def _fake(monkeypatch, owed_skill=()):
     for n in DUTIES:
         if n == "cures":
             monkeypatch.setattr(T, "duty_cures", lambda since: (["cure rows: nothing owed"], [], []))
+        elif n == "shared_test":
+            monkeypatch.setattr(T, "duty_shared_test", lambda since: (["no run over its kind's expected time"], [], []))
         elif n == "skills":
             monkeypatch.setattr(T, "duty_skills", lambda: (["lesson owed: x"], list(owed_skill), []))
         else:
@@ -119,3 +122,21 @@ def test_duty_ended_says_zero(monkeypatch):
     monkeypatch.setattr(P, "state", lambda now: {"cards": []})
     monkeypatch.setattr(P, "load_marks", lambda repo: [])
     assert T.duty_ended() == (["cards whose agent has ended: 0"], [], [])
+
+
+def test_a_shared_test_run_over_its_kinds_expected_time_is_owed_with_the_part_that_cost_most(tmp_path):
+    """Owner, chat, 2026-12-15: "we are PLAGUED by this shared test slowing us down": a slow run is read at the tick
+    it happens, with its cause, never found days later."""
+    import run_summary
+    runs = tmp_path / "shared-test-runs.jsonl"
+    row = {"commit": "abc123456", "start": "2026-12-15T10:00:00Z", "seconds": 900, "waited_s": 100, "cpu_s": 400,
+           "kind": "a tool, nothing remade", "remade": [], "unmoved": ["menus-build"], "verdict": "ready",
+           "parts": [{"part": "refresh", "wall": 5, "wait": 0, "cpu": 3}, {"part": "quests", "wall": 700, "wait": 100, "cpu": 380}]}
+    ok = {**row, "commit": "def123456", "cpu_s": 30, "unmoved": [], "parts": []}
+    runs.write_text(json.dumps(row) + "\n" + json.dumps(ok) + "\n")
+    exp = tmp_path / "expected.json"
+    exp.write_text(json.dumps({"a tool, nothing remade": {"cpu_s": 40, "seconds": 60}}))
+    got = run_summary.over(0.0, runs, exp)
+    assert len(got) == 2 and "step menus-build ran though none of its inputs had moved" in got[0]
+    assert "abc123456 (a tool, nothing remade): 400 s of processor against 40 s expected; most in `quests` (380 s)" in got[1]
+    assert run_summary.over(4e9, runs, exp) == []                    # only the runs since the last tick

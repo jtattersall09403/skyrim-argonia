@@ -522,9 +522,9 @@ def test_the_machine_copy_is_registered_so_its_jobs_find_their_own_entry():
 
 
 
-def test_the_shared_test_takes_the_background_class_unless_the_update_waits_on_it():
+def test_the_shared_test_queues_in_the_ordinary_class_and_first_when_the_update_waits_on_it():
     s = (ROOT / "tooling/ready_build.sh").read_text()
-    assert 'export ARGONIA_HEAVY_PRIORITY=3' in s and "READY_FINAL" in s
+    assert 'unset ARGONIA_HEAVY_PRIORITY; cls=ordinary' in s and "READY_FINAL" in s
     assert "export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}" in (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
     u = (ROOT / "tooling/update_play_machine.sh").read_text()
     assert 'READY_FINAL=1 READY_PIN=$tip "$repo/tooling/ready_build.sh"' in u and '[ "$ready" != "$tip" ]' in u

@@ -634,6 +634,8 @@ def main(argv=None) -> int:
                     "all at once (check_my_place asks it before its long run)")
     ap.add_argument("--tests-since", metavar="COMMIT", help="the shared test's step: every test the changes since COMMIT "
                     "reach, uncapped; each red said as `  RED unit test <file>`")
+    ap.add_argument("--tests-also", metavar="TEST", action="append", default=[], help="with --tests-since: a test file to "
+                    "run as well (one still red when the tests were last judged)")
     ap.add_argument("--tooling-behind", metavar="BASE", help="exit 1, said why, when main changed a file the checks run "
                     "since this lane began (check_my_place asks it in its first second)")
     a = ap.parse_args(argv)
@@ -653,6 +655,8 @@ def main(argv=None) -> int:
         paths = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", f"{a.tests_since}..HEAD"],
                                capture_output=True, text=True).stdout.split()
         tests = [t for t in tests_for(paths, cap=10_000) if (REPO / t).exists()]
+        # and the tests still red at the commit they were last judged at (the shared test passes them: --tests-also)
+        tests += [t for t in a.tests_also if t not in tests and (REPO / t).exists()]
         print(f"unit tests the changes since {a.tests_since[:9]} reach: {len(tests)}")
         red = []
         for t in tests:

@@ -44,8 +44,12 @@ export ARGONIA_HEAVY_STEPLOG=${ARGONIA_HEAVY_STEPLOG:-$(mktemp)}
 step_t=$SECONDS; step() {
   local w jobs; w=$(python3 -c 'import json,sys; print(sum(json.loads(l)["wait_s"] for l in open(sys.argv[1]) if l.strip()))' "$ARGONIA_HEAVY_STEPLOG" 2>/dev/null || echo 0)
   jobs=$(python3 -c 'import json,sys; print("; ".join(f"{r["kind"]} {r["run_s"]} s, peak {r["peak_gb"]} GB, charged {r["charge_gb"]} GB" for r in map(json.loads, filter(str.strip, open(sys.argv[1])))))' "$ARGONIA_HEAVY_STEPLOG" 2>/dev/null)
-  echo "-- $1: $(( SECONDS - step_t )) s, of them ${w:-0} s waiting for memory, at $(date +%T)${jobs:+ [$jobs]}"
-  : > "$ARGONIA_HEAVY_STEPLOG"; step_t=$SECONDS; }
+  # the processor seconds of everything this part ran and waited for (the shell's own `times`): what the part costs
+  # whatever else the machine is doing, where its wall seconds stretch with the load
+  local c; times > "$ARGONIA_HEAVY_STEPLOG.times"; c=$(awk 'NR==2{split($1,a,/[ms]/); split($2,b,/[ms]/); printf "%d", a[1]*60+a[2]+b[1]*60+b[2]}' "$ARGONIA_HEAVY_STEPLOG.times")
+  echo "-- $1: $(( SECONDS - step_t )) s, of them ${w:-0} s waiting for memory, $(( c - step_c )) s of processor, at $(date +%T)${jobs:+ [$jobs]}"
+  : > "$ARGONIA_HEAVY_STEPLOG"; step_t=$SECONDS; step_c=$c; }
+step_c=0
 # every red of the run, gathered: no step stops the run for an earlier step's red; the reds come out in one table at
 # the end, and nothing is saved as checked game files (nothing copied, nothing marked ready) unless there are none
 reds=(); red() { reds+=("$1"); echo "RED: $1" >&2; }
@@ -80,8 +84,12 @@ step "Argonia.esp"
 # when it is keyed to the world file this update sends and owes no marker (plugin.sh markers --check)
 markers=out/ArgoniaMapMarkers.esp
 if [ -d plugin/ArgoniaMapMarkers ]; then
-  bash tools/ArgoniaPlugin/plugin.sh markers-esp || red "ArgoniaMapMarkers.esp: plugin.sh markers-esp failed (above)"
-  bash tools/ArgoniaPlugin/plugin.sh markers --check \
+  # built again only when its YAML moved; checked again only when the YAML, the world file, its map folder, a file the
+  # map data's build read last time, or which places exist has moved (2026-12-15: 31 s of processor every pass)
+  keyed markers-esp --version markers --tree plugin/ArgoniaMapMarkers --in "$markers" -- bash tools/ArgoniaPlugin/plugin.sh markers-esp \
+    || red "ArgoniaMapMarkers.esp: plugin.sh markers-esp failed (above)"
+  keyed markers-check --version markers --tree plugin/ArgoniaMapMarkers --in "$esm" --dir "$(dirname "$esm")/map" \
+    --names newworld/places --reads -- bash tools/ArgoniaPlugin/plugin.sh markers --check \
     || red "ArgoniaMapMarkers.esp: plugin.sh markers --check failed (above): its key is not the world file's sha256, or a marker is owed"
 fi
 # the scenes and the quests read of the places plugin only what tools/questform/places_view.py digests (every form, every
@@ -92,7 +100,12 @@ fi
 view() { "$hs_py" -m tools.questform.places_view "$esp" "$scenes" "$quests" > "$KEY_DIR/places-view.txt" || sha256sum < "$esp" > "$KEY_DIR/places-view.txt"
   echo "$KEY_DIR/places-view.txt"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
-scenes_in() { input_key @scenes "$(view)" "$esm" "$argonia" out/questform-windows.json "$scenes" \
+# and of Argonia.esp only its records (tools/questform/argonia_view.py): never its header, never a loading screen
+# (2026-12-15: the header's author line alone rebuilt 74 scenes and every quest); a view that cannot be read keys the
+# step on the whole plugin
+argonia_view() { "$hs_py" -m tools.questform.argonia_view "$argonia" > "$KEY_DIR/argonia-view.txt" 2>/dev/null || sha256sum < "$argonia" > "$KEY_DIR/argonia-view.txt"
+  echo "$KEY_DIR/argonia-view.txt"; }
+scenes_in() { input_key @scenes "$(view)" "$esm" "$(argonia_view)" out/questform-windows.json "$scenes" \
   -- newworld/story story tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}"; }
 scenes_key=$(scenes_in)
 if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
@@ -108,8 +121,8 @@ quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=o
 # of the place folders, what the quest build reads (their spaces, people, records, form ids, quest spots): never the
 # owner's and agents' edit saves (applied into the spaces' rows, which are read), the walk's ledgers or the rulings
 QUESTS_PLACE_NOISE=(':(exclude,glob)newworld/places/*/edits/**' ':(exclude,glob)newworld/places/*/agent-edits/**'
-  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude,glob)newworld/places/*/walk-*')
-quests_in() { input_key @quests "$(view)" "$esm" "$argonia" "$scenes" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${QUESTS_PLACE_NOISE[@]}"; }
+  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude)newworld/places/rulings.jsonl' ':(exclude,glob)newworld/places/*/walk-*')
+quests_in() { input_key @quests "$(view)" "$esm" "$(argonia_view)" "$scenes" "$quests" -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${QUESTS_PLACE_NOISE[@]}"; }
 quests_key=$(quests_in)
 if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"
   [ -f out/questform-nw-verdicts.prev ] && mv out/questform-nw-verdicts.prev out/questform-nw-verdicts.jsonl
@@ -248,7 +261,9 @@ step "refresh (plan, write, dump, checks of the places that changed)"
 python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || red "SKSE pack: stack.py fetch argonia-skse"
 # every pack of ours the update will copy (argonia-skse, argonia-soundtrack) is here or cached by its recorded hash:
 # a version is never called ready while a pack its update needs is absent
-python3 "$(dirname "$0")/stack.py" packs-present || red "packs: a pack of ours the update copies is missing (stack.py packs-present)"
+# asked again only when the packs' rows or the folder that holds them moved
+keyed packs-present --version packs --in mods/dependencies.json --in "$HOME/.argonia/mods" -- python3 "$(dirname "$0")/stack.py" packs-present \
+  || red "packs: a pack of ours the update copies is missing (stack.py packs-present)"
 # staged again only when the pack or its row changed (the push below sends that row alone)
 stage_key=$(cat mods/dependencies.json "$HOME/.argonia/mods/built-argonia-skse-$(python3 -c 'import json; print(next(m["sha256"][:12] for m in json.load(open("mods/dependencies.json"))["mods"] if m["id"] == "argonia-skse"))').tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
 if [ "$(cat "$HOME/.argonia/state/places-deploy-stage.key" 2>/dev/null)" != "$stage_key" ]; then
@@ -420,7 +435,8 @@ else red "signs: python -m tools.newart.signs check"; fi
 "$hs_py" -m tools.newart.still build >/dev/null && "$hs_py" -m tools.newart.still check >/dev/null \
   || red "still copies: python -m tools.newart.still build, then check"
 # the main menu and the loading screens (tools/newart/menus.py): the plates, the planes, the fonts and the loading menu
-"$hs_py" -m tools.newart.menus build || red "menus: python -m tools.newart.menus build failed (above)"
+keyed menus-build --version menus --tree newworld/sources/art --dir "$mn_dir" --reads -- "$hs_py" -m tools.newart.menus build \
+  || red "menus: python -m tools.newart.menus build failed (above)"
 mn_key=$(made_key menus "$mn_dir" newworld/sources/art/menus.json)
 if key_fresh menus "$mn_key"; then echo "menus: the made menus and their check unchanged: kept"
 elif trace_imports menus "$hs_py" -m tools.newart.menus check >/dev/null; then key_mark menus "$(made_key menus "$mn_dir" newworld/sources/art/menus.json)"
@@ -430,7 +446,7 @@ if [ -n "${ARGONIA_ROWCACHE_REDS:-}" ] && [ -s "$ARGONIA_ROWCACHE_REDS" ]; then
   while IFS= read -r l; do red "kept result: $l"; done < "$ARGONIA_ROWCACHE_REDS"
 fi
 # a cache a lane's check reuses is read afresh by this whole run: a difference is a red of the cache (and drops it)
-"$hs_py" -m tools.places.draft.doors --cache-verify >/dev/null \
+keyed doors-cache --version doors-cache --reads -- "$hs_py" -m tools.places.draft.doors --cache-verify >/dev/null \
   || red "doors cache: a kept source reading differs from a fresh one (python -m tools.places.draft.doors --cache-verify)"
 # the one table of every red this run found: any red, and nothing is saved, copied or marked ready
 reds_out || exit 1
