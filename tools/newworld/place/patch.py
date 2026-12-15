@@ -57,6 +57,57 @@ def fence_cells(path: Path | None = None) -> set[tuple[int, int]]:
     return {(int(c[0]), int(c[1])) for r in rows(path) if r.get("op") == "road-fence-turn" for c in r["cells"]}
 
 
+VERGE_CLS = ("road_shrub", "road_flower")
+
+
+def verge_cells(path: Path | None = None) -> set[tuple[int, int]]:
+    """The cells whose road runs gain the verge's plants (rows with op `road-verge`, place.verge_dressing)."""
+    return {(int(c[0]), int(c[1])) for r in rows(path) if r.get("op") == "road-verge" for c in r["cells"]}
+
+
+def verge_rows(base: Path, out: Path, cells: set, taken: set, log=print) -> dict[int, list[str]]:
+    """{cy: new shard lines}: the verge's plants of the cells, from the bases the cell's own natural things use, 1 m
+    from anything the cell already holds, clear of its fences and the world's signposts."""
+    from scipy.spatial import cKDTree
+    import numpy as np
+    P._init()
+    local, have, keep = defaultdict(lambda: defaultdict(set)), defaultdict(list), []
+    near = {(c[0] + dx, c[1] + dy): c for c in cells for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    for cy in sorted({c[1] for c in near}):
+        for ln in base_rows(out, cy):
+            o = json.loads(ln)
+            c = tuple(o["cell"])
+            if c in cells:
+                have[c].append(o["pos"][:2])
+            if c in near and "\\trees\\" not in o.get("model", "").lower():
+                # the bases the cell and its neighbours grow, never a tree (the verge keeps trees back)
+                for k in (c, *[(c[0] + dx, c[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]):
+                    if k in cells:
+                        local[k][o["cls"]].add(o["db"])
+            if o["cls"] == "road_fence":
+                keep.append(("road_fence", o["pos"][0], o["pos"][1]))
+    for f in (P.OUT / "plugin/refs/signs").glob("cy*.jsonl"):
+        for ln in f.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                keep.append((o["cls"], o["x"], o["y"]))
+    refs = P.verge_dressing(P._W, P._P, P._R, cells, local, keep)
+    trees = {c: cKDTree(np.array(v)) for c, v in have.items() if v}
+    new = defaultdict(list)
+    n = 0
+    for r in refs:
+        c = tuple(r["cell"])
+        if c not in cells or (c in trees and trees[c].query(r["pos"][:2])[0] < P.MIN_SPACING_M * P.UPM):
+            continue
+        r.pop("_r", None)
+        r["id"] = P.ident(r["base"], r["pos"][0], r["pos"][1], r["cell"]) + "/verge"
+        r["fid"] = f"{free_fid(r['id'], taken):06X}"
+        new[c[1]].append(P.shard_line(r, P._P.rec[r["base"]]))
+        n += 1
+    log(f"flora patch: {n} verge plants along the roads of {len(cells)} cells")
+    return new
+
+
 def turn_fence(ln: str) -> str:
     """A base road fence's shard line with its z turn moved a quarter turn back: pi/2 - yaw becomes -yaw."""
     o = json.loads(ln)
@@ -177,8 +228,26 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
             lines = [turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln
                      for ln in base_rows(base, int(f.stem[2:]))]
             (out / f.name).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    verge = verge_cells(patches)
+    if verge:
+        taken = {int(json.loads(ln)["fid"], 16) for f in base.glob("cy*.jsonl") for ln in f.read_text().splitlines() if ln}
+        add = verge_rows(base, out, verge, taken, log)
+        bases = json.loads((out / "bases.json").read_text())
+        have = {b["key"] for b in bases["bases"]}
+        db_of = {v: k for k, v in P._P.key_of.items()}
+        for cy, lines in add.items():
+            f = out / shard(cy)
+            old = [ln for ln in f.read_text().splitlines() if ln] if f.exists() else []
+            f.write_text("\n".join(old + lines) + "\n", encoding="utf-8")
+            for ln in lines:
+                k = json.loads(ln)["key"]
+                if k not in have:
+                    rec = P._P.rec[k]
+                    bases["bases"].append(P.base_row(k, rec, P._P.tex_audit(rec["model"]), db_of.get(k), P._P.class_of.get(db_of.get(k))))
+                    have.add(k)
+        (out / "bases.json").write_text(json.dumps(bases, indent=1))
     if not pl["cells"]:
-        return {"cells": 0, "fence_cells": len(turn)}
+        return {"cells": 0, "fence_cells": len(turn), "verge_cells": len(verge)}
     taken = set()
     for f in base.glob("cy*.jsonl"):
         taken |= {int(json.loads(ln)["fid"], 16) for ln in f.read_text().splitlines() if ln}
@@ -232,6 +301,7 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
     base, out = Path(base or P.PLACED), Path(out or PATCHED)
     want = cells(patches)
     turn = fence_cells(patches)
+    verge = verge_cells(patches)
     faults = []
     for f in sorted(base.iterdir()):
         if not f.is_file() or f.name.startswith("."):
@@ -241,14 +311,24 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
             faults.append(f"{f.name}: missing from the patched placement")
             continue
         if not f.name.startswith("cy"):
-            if f.name not in ("manifest.json", "bases.json") or not want:
+            if f.name not in ("manifest.json", "bases.json") or not (want or verge):
                 if f.read_bytes() != g.read_bytes():
                     faults.append(f"{f.name}: not the base's")
             continue
         keep = lambda ln: not (tuple(json.loads(ln)["cell"]) in want and not json.loads(ln)["cls"].startswith("road_"))  # noqa: E731
         a = [turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln
              for ln in f.read_text().splitlines() if ln and keep(ln)]
-        b = [ln for ln in g.read_text().splitlines() if ln and keep(ln)]
+        b = []
+        for ln in g.read_text().splitlines():
+            if not ln:
+                continue
+            o = json.loads(ln)
+            if o["cls"] in VERGE_CLS:
+                if tuple(o["cell"]) not in verge:
+                    faults.append(f"{g.name}: a verge plant {o['id']} outside the road-verge cells")
+                continue
+            if keep(ln):
+                b.append(ln)
         if a != b:
             faults.append(f"{f.name}: rows outside the patched cells differ from the base's")
     seen = set()

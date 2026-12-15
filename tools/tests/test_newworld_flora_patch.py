@@ -84,3 +84,32 @@ def test_road_fences_are_turned_to_lie_along_their_road(tmp_path):
     assert all(abs(o["rz"] - P.fence_rz(0.3)) < 1e-4 and o["rot"][2] == o["rz"] for o in got if o["cls"] == "road_fence")
     assert patch.check(b, out, pf, log=lambda *a: None) == 0
     assert patch.check(b, b, pf, log=lambda *a: None) == 1   # the unturned base fails its check
+
+
+def test_road_verge_adds_plants_only_in_its_cells_from_the_cells_own_bases(tmp_path, monkeypatch):
+    b, out, pf = base(tmp_path), tmp_path / "patched", tmp_path / "p.jsonl"
+    rows = [json.loads(ln) for ln in (b / "cy+001.jsonl").read_text().splitlines()]
+    rows[1] = dict(rows[1], cls="fern", db="fernbase")
+    (b / "cy+001.jsonl").write_text("\n".join(json.dumps(r, separators=(",", ":")) for r in rows) + "\n")
+    pf.write_text(json.dumps({"op": "road-verge", "cells": [[0, 1]], "why": "w", "by": "t"}) + "\n")
+    seen = {}
+
+    def dress(W, Pp, R, cells, local, keep):
+        seen["local"] = {c: {k: set(v) for k, v in d.items()} for c, d in local.items()}
+        return [{"base": "000001:Skyrim.esm", "pos": [500.0, 500.0, 0.0], "rot": [0, 0, 0], "scale": 1, "cls": "road_shrub",
+                 "db": "fernbase", "cell": [0, 1], "_r": 1.0},
+                {"base": "000001:Skyrim.esm", "pos": [2.0, 2.0, 0.0], "rot": [0, 0, 0], "scale": 1, "cls": "road_shrub",
+                 "db": "fernbase", "cell": [0, 1], "_r": 1.0}]       # within 1 m of a thing the cell holds: dropped
+    monkeypatch.setattr(P, "_init", lambda: None)
+    monkeypatch.setattr(P, "verge_dressing", dress)
+    pal = type("Pal", (), {"rec": {"000001:Skyrim.esm": {"plugin": "Skyrim.esm", "edid": "Tree", "model": "m.nif"}},
+                           "key_of": {}, "class_of": {}})()
+    monkeypatch.setattr(P, "_P", pal)
+    monkeypatch.setattr(P, "_W", None)
+    monkeypatch.setattr(P, "_R", None)
+    patch.apply(b, out, pf, log=lambda *a: None)
+    assert "fernbase" in seen["local"][(0, 1)]["fern"]
+    got = [json.loads(ln) for ln in (out / "cy+001.jsonl").read_text().splitlines()]
+    assert [o["cls"] for o in got if o["cls"] in patch.VERGE_CLS] == ["road_shrub"]
+    assert (out / "cy+000.jsonl").read_bytes() == (b / "cy+000.jsonl").read_bytes()
+    assert patch.check(b, out, pf, log=lambda *a: None) == 0

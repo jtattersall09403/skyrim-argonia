@@ -40,6 +40,7 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld.world import groundmosaic as gm
 from tools.newworld.world import roadpaint as rp
 from tools.newworld.world import texture as tx
 
@@ -306,6 +307,87 @@ def patch_quad(row: np.ndarray, maxl: int, slots: int, road_m: np.ndarray, commo
     return row
 
 
+def companion(a: np.ndarray, i: int, q: int, maxl: int, road_m) -> int | None:
+    """A quadrant's companion ground for a swathe's spots: its own second heaviest ground material, else the heaviest
+    ground material of a neighbouring quadrant in the row that is not its own dominant one."""
+    mats, W = gm.decode(a[i * 4 + q], maxl)
+    if not mats:
+        return None
+    tot = W.sum(1)
+    order = [mats[k] for k in np.argsort(-tot) if not road_m[mats[k]]]
+    if len(order) > 1:
+        return order[1]
+    for j in (i * 4 + (q ^ 1), (i - 1) * 4 + q, (i + 1) * 4 + q):
+        if 0 <= j < a.shape[0]:
+            m2, W2 = gm.decode(a[j], maxl)
+            for k in np.argsort(-W2.sum(1)):
+                if m2[k] not in order[:1] and not road_m[m2[k]]:
+                    return m2[k]
+    return None
+
+
+def swathe_lattice(plugin: Path, F: "Fields", g: dict, maxl: int, qb: int) -> np.ndarray:
+    """[y from the south, x] the vertices of the base's one-texture areas over gm.SWATHE_M2 on land, 30 m or more
+    from the shore: the dominant material where it weighs gm.SWATHE_MIN_W or more, 4-connected."""
+    man = json.loads((plugin / "tex/manifest.json").read_text())
+    H, Wd = (g["cy_top"] - g["cy_bottom"] + 1) * 32 + 1, g["cells_x"] * 32 + 1
+    dom = np.full((H, Wd), -1, np.int16)
+    land = np.zeros((H, Wd), bool)
+    for name in man["shards"]:
+        cy = int(name[2:-4])
+        a = np.frombuffer((plugin / "tex" / name).read_bytes(), np.uint8).reshape(-1, qb)
+        _, _, sh, ld = F.row(cy)
+        y0 = (cy - g["cy_bottom"]) * 32
+        for j in range(a.shape[0]):
+            i, q = divmod(j, 4)
+            qy, qx = divmod(q, 2)
+            mats, W = gm.decode(a[j], maxl)
+            if not mats:
+                continue
+            k = W.argmax(0)
+            d = np.where(W.max(0) >= gm.SWATHE_MIN_W, np.array(mats)[k], -1).reshape(Q, Q)
+            ys, xs = y0 + qy * 16, i * 32 + qx * 16
+            dom[ys:ys + Q, xs:xs + Q] = d
+            land[ys:ys + Q, xs:xs + Q] = ld[i, q] & (sh[i, q] >= 30)
+    n = int(np.ceil(gm.SWATHE_M2 / (rp.VERTEX_M ** 2)))
+    return gm.one_texture_areas(dom, land, n)
+
+
+EDGE_V = [v for v in range(Q * Q) if v // Q == Q - 1 or v % Q == Q - 1]
+
+
+def mosaic(row: np.ndarray, maxl: int, slots: int, road_m, verge_m, grassy, rd, rc, T, Z, S, cx: int, cy: int,
+           q: int, companion: int | None, canon=None) -> np.ndarray:
+    """A quadrant's bytes after the ragged road edge, the verge's spots and a swathe's spots (groundmosaic). Each
+    vertex is worked from its owner quadrant's weights (`canon(mats)`: [layers, Q*Q] in this quadrant's layer order,
+    and where they serve), so a vertex shared by quadrants comes out the same in each."""
+    mats, W = gm.decode(row, maxl)
+    if not mats:
+        return row
+    Wown = W
+    if canon is not None:
+        Wc, ok = canon(mats, W)
+        W = np.where(ok[None, :], Wc, W)
+    qy, qx = divmod(q, 2)
+    r, c = np.divmod(np.arange(Q * Q), Q)
+    xm = (cx * 4096 + qx * 2048 + c * 128) / 70.0
+    ym = (cy * 4096 + qy * 2048 + r * 128) / 70.0
+    rcv, rdv = rc.reshape(-1), rd.reshape(-1)
+    half = np.where(rcv == 1, rp.HALF_M["major"], rp.HALF_M["minor"])
+    scale = np.where(rcv == 1, rp.SCALE["major"], rp.SCALE["minor"])
+    e_m = np.where(rcv > 0, rdv - half, 1e4)
+    z, t, s = Z.reshape(-1), T.reshape(-1), S.reshape(-1)
+    if (e_m < gm.VERGE_OUT + 4).any():
+        W = gm.edge(W, mats, road_m, e_m, scale, xm, ym, z, grassy)
+        W = gm.verge(W, mats, road_m, verge_m, e_m, xm, ym, z, grassy, t)
+    if s.any():
+        comp = companion if len(mats) < min(maxl, slots) or companion in mats else None
+        mats, W = gm.swathe(W, mats, road_m, grassy, z, s & ~t, xm, ym, comp)
+    if len(mats) == int(row[0]) and np.abs(W - Wown).max() < 0.5 / 255:
+        return row
+    return gm.encode(row, maxl, mats, W)
+
+
 def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, list]:
     """{shard: the base's row with the patched quadrants rewritten}, [patched (cx, cy, q)], [quadrants that cannot],
     [the grassless twins]."""
@@ -329,24 +411,90 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
     qb = int(man["quad_bytes"])
     F = Fields(lc, g)
     nx = g["cells_x"]
+    verge_m = np.zeros(256, bool)
+    for i, m in enumerate(mats):
+        verge_m[i] = m["id"].split("~")[0] in {v for *_, v in rp.ROAD_SETS.values()}
+    for t in tw:
+        verge_m[t["index"]] = verge_m[t["of"]]
+    SW = swathe_lattice(plugin, F, g, maxl, qb)
+    shard_names = set(man["shards"])
+    dense_cache: dict = {}
+
+    def dense(cy_: int, j: int) -> dict:
+        """The base's quadrant j of row cy_ as {material: [Q, Q] weight}."""
+        key = (cy_, j)
+        if key not in dense_cache:
+            if len(dense_cache) > 20000:
+                dense_cache.clear()
+            a_ = np.frombuffer((plugin / "tex" / f"cy{cy_:+04d}.bin").read_bytes()[j * qb:(j + 1) * qb], np.uint8)
+            ms, Wd = gm.decode(a_, maxl)
+            d = {}
+            for k, m in enumerate(ms):
+                d[m] = d.get(m, 0) + Wd[k].reshape(Q, Q)
+            dense_cache[key] = d
+        return dense_cache[key]
+
+    def canon_for(cy_: int, i: int, q: int):
+        qy, qx = divmod(q, 2)
+
+        def f(mats_, W_):
+            Wc = W_.copy()
+            ok = np.ones(Q * Q, bool)
+            for v in EDGE_V:     # a vertex inside the quadrant's south-west 16 x 16 is its own
+                r, c = divmod(v, Q)
+                Wc[:, v] = 0.0
+                Yl, Xl, cyo = qy * 16 + r, i * 32 + qx * 16 + c, cy_
+                if Yl == 32:
+                    if f"cy{cy_ + 1:+04d}.bin" in shard_names:
+                        Yl, cyo = 0, cy_ + 1
+                    else:
+                        Yl = 32
+                ci = min(Xl // 32, nx - 1)
+                xl, yl = Xl - ci * 32, Yl
+                oq = (min(yl // 16, 1)) * 2 + min(xl // 16, 1)
+                rr, cc = yl - min(yl // 16, 1) * 16, xl - min(xl // 16, 1) * 16
+                d = dense(cyo, ci * 4 + oq)
+                tot = 0.0
+                for k, m in enumerate(mats_):
+                    if m in d and k == mats_.index(m):
+                        Wc[k, v] = d[m][rr, cc]
+                        tot += d[m][rr, cc]
+                ok[v] = tot >= 0.99
+            return Wc, ok
+        return f
     shards, done, cannot = {}, [], []
     for name in man["shards"]:
         cy = int(name[2:-4])
         fields = F.row(cy)
-        T, Sf = targets(*fields), F.zero_row(cy)
-        if not Sf.any():
+        rd, rc, sh, land = fields
+        T, Sf, Su = targets(*fields), F.zero_row(cy), surface(*fields)
+        y0 = (cy - g["cy_bottom"]) * 32
+        Sq = np.zeros((nx, 4, Q, Q), bool)
+        for q in range(4):
+            qy, qx = divmod(q, 2)
+            for i in range(nx):
+                Sq[i, q] = SW[y0 + qy * 16:y0 + qy * 16 + Q, i * 32 + qx * 16:i * 32 + qx * 16 + Q]
+        band = (rc > 0) & (rd < np.where(rc == 1, rp.HALF_M["major"], rp.HALF_M["minor"]) + gm.VERGE_OUT + 4)
+        if not (Sf.any() or band.any() or Sq.any()):
             continue
         base = (plugin / "tex" / name).read_bytes()
         a = np.frombuffer(base, np.uint8).reshape(-1, qb).copy()
         changed = False
         for i in range(nx):
             for q in range(4):
-                if not Sf[i, q].any():
+                if not (Sf[i, q].any() or band[i, q].any() or Sq[i, q].any()):
                     continue
-                new = patch_quad(a[i * 4 + q], maxl, tc.SLOTS, road_m, common, T[i, q], Sf[i, q], grassy, twin)
+                # the mosaic first, on the base's seam-true weights (each of its steps is a function of the vertex
+                # alone), then the corridor's grass moved to the twins
+                comp = companion(a, i, q, maxl, road_m)
+                new = mosaic(a[i * 4 + q], maxl, tc.SLOTS, road_m, verge_m, grassy, rd[i, q], rc[i, q], Su[i, q],
+                             Sf[i, q], Sq[i, q], g["cx0"] + i, cy, q, comp, canon_for(cy, i, q))
+                if Sf[i, q].any():
+                    new = patch_quad(new, maxl, tc.SLOTS, road_m, common, T[i, q], Sf[i, q], grassy, twin)
                 if new is None:
                     cannot.append((g["cx0"] + i, cy, q))
-                elif not np.array_equal(new, a[i * 4 + q]):
+                    continue
+                if not np.array_equal(new, a[i * 4 + q]):
                     a[i * 4 + q] = new
                     done.append((g["cx0"] + i, cy, q))
                     changed = True

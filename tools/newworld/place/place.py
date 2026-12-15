@@ -902,6 +902,54 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
     return placed, tally
 
 
+# Skyrim lines a road's edge with shrubs and flowers (docs/research/skyrim/roads.md rules 12, 14): per 100 m2 in the
+# first three metres outside the edge, shrubs and ferns 2.8, 2.2, 1.2 and flowers 1.6, 1.0, 0.5, 13 and 21 times the
+# open ground's: 12.4 shrubs and 6.2 flowers per 100 m of road, both sides. Ours: (kind, candidates per km of road
+# both sides, metres beyond the corridor, the natural classes whose bases the cell and its neighbours grow, never a
+# tree). Only some candidates seat (wet, steep, within 1 m of another thing): on the roads by Jal-Veesa these rates
+# give 11.3 shrubs and 7.1 flowers per 100 m. The corridor (the walked width and a grass blade's reach) stays bare.
+VERGE = (("shrub", 420.0, 0.0, 3.0, ("understorey", "fern", "reed")),
+         ("flower", 330.0, 0.0, 3.0, ("herb",)))
+VERGE_CLEAR_M = {"road_fence": 2.0, "road_signpost": 4.0, "road_signarm": 4.0}
+
+
+def verge_dressing(W: World, P: Palette, R: Roads, cells: set, local: dict, keep_clear=()) -> list[dict]:
+    """The verge's plants along every dry road run whose middle lies in `cells`, from the bases the cell's own
+    natural things use (`local`: (cx, cy) -> {class: [db ids]}), seated as road dressing, and none within
+    VERGE_CLEAR_M of a fence or a signpost (`keep_clear`: [(cls, x, y)])."""
+    from tools.newworld.world.roadpatch import GRASS_REACH_M
+    out = []
+    for si, (p0, p1, edge, rid) in enumerate(R.segs):
+        mid = (p0 + p1) / 2
+        cell = (int(math.floor(mid[0] / CELL)), int(math.floor(mid[1] / CELL)))
+        if cell not in cells:
+            continue
+        L = float(np.linalg.norm(p1 - p0)) / UPM
+        if L <= 0:
+            continue
+        t = (p1 - p0) / (L * UPM); nrm = np.array([-t[1], t[0]])
+        rng = stream("verge", rid, si)
+        for kind, per_km, lo, hi, classes in VERGE:
+            ids = sorted({d for c in classes for d in local.get(cell, {}).get(c, ()) if d in P.key_of})
+            if not ids:
+                continue
+            for _ in range(rng.poisson(per_km * L / 1000.0)):
+                s_ = rng.uniform(0, L); side = rng.choice((-1, 1))
+                off = edge + GRASS_REACH_M + rng.uniform(lo, hi)
+                q = p0 + t * s_ * UPM + nrm * side * off * UPM
+                out.append(("dress", kind, ids[rng.integers(len(ids))], q, None))
+    if keep_clear and out:
+        kc = [(c, x, y) for c, x, y in keep_clear if c in VERGE_CLEAR_M]
+        if kc:
+            tree = cKDTree(np.array([[x, y] for _, x, y in kc]))
+            far = max(VERGE_CLEAR_M.values()) * UPM
+            def clear_of(q):
+                return all(math.hypot(q[0] - kc[j][1], q[1] - kc[j][2]) >= VERGE_CLEAR_M[kc[j][0]] * UPM
+                           for j in tree.query_ball_point(q[:2], far))
+            out = [o for o in out if clear_of(o[3])]
+    return seat_dressing(W, P, R, out)
+
+
 def dressing(W: World, P: Palette, R: Roads) -> list[dict]:
     """Road dressing along every dry road run (deterministic by seed and road)."""
     out = []
@@ -933,6 +981,14 @@ def dressing(W: World, P: Palette, R: Roads) -> list[dict]:
                     q = p0 + t * s * UPM + nrm * side * (edge + 2.0) * UPM
                     out.append(("fence", "fence", fk, q, yaw_road))
     out = [o for o in out if o[0] == "dress" or o[2] in P.dress_ok]
+    return seat_dressing(W, P, R, out)
+
+
+def seat_dressing(W: World, P: Palette, R: Roads, out: list) -> list[dict]:
+    """Road dressing candidates (src, kind, base, spot, yaw) seated: off the road's clear width, not wet, on no pad,
+    not steep; a rock tilted with the slope and sunk; 1 m apart, first come first kept; off a cell's edge."""
+    if not out:
+        return []
     refs = []
     xs = np.array([o[3][0] for o in out]); ys = np.array([o[3][1] for o in out])
     z0 = W.ground(xs, ys); flags = W.at("flags", xs, ys); slope = W.at("slope", xs, ys)
@@ -992,6 +1048,8 @@ def dressing(W: World, P: Palette, R: Roads) -> list[dict]:
                      "rot": [round(rx, 5), round(ry, 5), round(rz, 5)], "scale": round(float(sc), 4),
                      "cls": f"road_{kind}", "db": db,
                      "_r": max(abs(rec["obnd"][0]), abs(rec["obnd"][1])) * sc})
+    if not refs:
+        return []
     # 1 m between dressing refs: first come first kept, in a fixed order
     tree = cKDTree(np.array([r["pos"][:2] for r in refs]))
     drop = set()

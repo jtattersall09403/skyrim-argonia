@@ -25,7 +25,12 @@ bounded area:
   triangle a road's walked corridor touches (its half width plus a grass blade's reach, `GRASS_REACH_M`, then
   `tri_ring`), to the water's edge, its weight moved to the texture set's grassless twin (`twins.json`), in rows
   of quadrants of its own beside the base's; its check holds every other quadrant to the base and reads every such
-  vertex to the byte (`roadclear paint`).
+  vertex to the byte (`roadclear paint`). Before that, the same stage breaks the ground as Skyrim's is broken
+  (`tools/newworld/world/groundmosaic.py`, measured in docs/research/skyrim/roads.md and place-ground.md): the road's
+  edge wanders, the verge gives way in spots to the ground at each vertex, and a one-texture area over 2,000 m2
+  takes spots of a companion ground. Each choice is made from the vertex's owner quadrant's weights, ties by
+  material index, so a vertex shared by quadrants comes out the same in each; a change to these steps is judged by
+  the seams of the patched rows against the base patch's, never by look alone.
 
 - the world's plants follow a changed placement rule only where a row of `newworld/sources/flora_patches.jsonl`
   names the cells (`{"cells": [[cx, cy], ...], "why": ..., "by": ...}`): the `flora-patch` stage
@@ -39,7 +44,8 @@ bounded area:
   placement is the base byte for byte, and so is every output after it: a change to the placer's code alone
   moves no plant. A change to how road dressing is laid is made twice in one commit: in the placer, and as a row
   with an `op` that carries it onto the base's dressing in the cells it names (`road-fence-turn`: every road fence
-  laid along its road); the check fails while under 90% of road fences lie end to end with their nearest piece.
+  laid along its road; `road-verge`: the verge's shrubs and flowers, from the bases each cell grows, clear of fences
+  and signposts); the check fails while under 90% of road fences lie end to end with their nearest piece.
   Before a turn rule is written, the piece's long axis is read from its bounds and the turn from the convention
   (Skyrim turns z clockwise from above: +x goes to (cos rz, -sin rz); `place.fence_rz`).
 
