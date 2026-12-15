@@ -1374,6 +1374,7 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                           "name": sp.get("name") or src.get("name") or sid, "copy": {"plugin": plugin, "cell": src.get("fk")} if plugin else None,
                           "copy_of": sp.get("copy_of"), "room": sp.get("room"), "music": sp.get("music"),
                           "light": sp.get("light"), "sky": sp.get("sky") is True, "owner": sp.get("owner"), "room_mesh": room and room["mesh"],
+                          "cut": sp.get("cut") if plugin else None,
                           "parent": sp.get("parent") or "exterior",
                           "src_navmesh": list(dict.fromkeys(n["fk"] for n in src.get("navmesh", []))),
                           "src_plugins": src_plugins, "fk_of_src": fk_of_src})
@@ -1675,6 +1676,41 @@ def source_interior_navmesh(I: dict) -> dict[str, dict]:
     return out
 
 
+def cut_navmesh(meshes: dict[str, dict], cut: dict) -> dict[str, dict]:
+    """The source cell's navmeshes cut to a copy's box (in_cut) as the copy's refs are, each triangle by its centre
+    (a floor piece kept by its origin reaches past the box, and its triangles with it): each neighbour, edge link and
+    cover triangle into a triangle left out dropped, those kept renumbered."""
+    from tools.navmesh import nvnm
+    keep, newidx = {}, {}
+    for key, m in meshes.items():
+        V = np.asarray(m["verts"], float)
+        mid = V[np.asarray(m["tris"]["v"], np.int64)].mean(1) if len(m["tris"]) else np.zeros((0, 3))
+        k = np.flatnonzero([in_cut(cut, c) for c in mid]).astype(np.int64)
+        keep[key] = k
+        newidx[key] = {int(old): new for new, old in enumerate(k)}
+    out = {}
+    for key, m in meshes.items():
+        t = m["tris"][keep[key]].copy()
+        new, links = newidx[key], []
+        for i in range(len(t)):
+            for k in range(3):
+                e = int(t["e"][i][k])
+                if t["flags"][i] & nvnm.EDGE_LINK[k]:
+                    ty, target, tri = m["links"][e]
+                    nt = newidx.get(target, {}).get(int(tri))
+                    if nt is None:
+                        t["flags"][i] &= ~nvnm.EDGE_LINK[k] & 0xFFFF
+                        t["e"][i][k] = -1
+                    else:
+                        links.append((ty, target, nt))
+                        t["e"][i][k] = len(links) - 1
+                elif e >= 0:
+                    t["e"][i][k] = new.get(e, -1)
+        cover = np.array([new[int(c)] for c in m["cover"] if int(c) in new], "<i2")
+        out[key] = {"tris": t, "verts": m["verts"], "cover": cover, "links": links}
+    return {key: m for key, m in out.items() if len(m["tris"])}
+
+
 def nav_islands(meshes: dict[str, dict]) -> int:
     """How many walkable islands a cell's navmeshes make: triangles joined by a shared edge or an edge link are one."""
     from tools.navmesh import nvnm
@@ -1738,16 +1774,19 @@ def uncovered(meshes: dict[str, dict], points: list) -> int:
 
 
 def interior_navmesh(I: dict, S: dict, ids: Ids) -> list[dict]:
-    """An interior's navmesh: its room's island (a `room` copy); else the source cell's own navmeshes when they make
-    one walkable island (a source cell meshed in pieces that do not join is meshed again from its collision by the
+    """An interior's navmesh: its room's island (a `room` copy); else the source cell's own navmeshes (a cut copy's
+    cut to its box, cut_navmesh) when they make one walkable island (a source cell meshed in pieces that do not join is meshed again from its collision by the
     caller: `src_islands` on the interior says how many it had)."""
     from tools.navmesh import nvnm
     rm = I.get("room_mesh")
     if rm and rm["tris"]:
         return [mesh_navm(I, ids, rm["verts"], rm["tris"])]
-    if rm or not I["copy"] or not I["src_navmesh"]:
+    cut = I.get("cut")
+    if (rm and not cut) or not I["copy"] or not I["src_navmesh"] or (cut and cut.get("empty")):
         return []
     meshes = source_interior_navmesh(I)
+    if cut:   # a cut copy walks on the source's own mesh inside its box, when that is one island over its stands
+        meshes = cut_navmesh(meshes, cut)
     I["src_islands"] = nav_islands(meshes)
     if I["src_islands"] != 1:
         return []

@@ -136,7 +136,8 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   set them (at the walls, by the dead, before the altar); the `lights` stage gives each its paired light, and the
   header's lighting template does the rest.
 - **The name** its door shows: `draft.room_names` (`place-rooms`, Room names), for what a player finds inside.
-- **The navmesh**: the build meshes a cut or empty room from our pieces' collision, and in a room made new walks
+- **The navmesh**: a cut copy walks on its source's own mesh cut to its box where that is one island over every
+  arrival and piece of furniture (`place-rooms`); otherwise, and in a room made new, the build meshes the room from our pieces' collision, and in a room made new walks
   each stair as a ramp over its treads (the Ayleid stairs' risers stand over the agent's climb, as Bethesda's own
   hand-laid stair meshes run as ramps) and keeps only the mesh its way in reaches; it says so in its notes
   ("generated (N triangles)"). Before any build,

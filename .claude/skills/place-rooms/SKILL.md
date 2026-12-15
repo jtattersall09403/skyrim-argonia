@@ -15,8 +15,10 @@ the source cell, the pair of doors, the way out landing where the source landed 
 the one room behind its way out, and a house given a room of its own keeps its source leaf, re-pointed to the new
 room (place-doors); a room's inner doors are the source room's own leaves in their own frames, Nordic or not, never
 swapped or stripped, and only the pairs and arrivals are ours; a cell whose ways out all serve one building is copied whole
-(`--whole <room,...>`). A copied room keeps the source's lights and its source navmesh when that is one island
-reaching every arrival and every piece of furniture; else the build meshes it again and says why. Every room takes
+(`--whole <room,...>`). A copied room keeps the source's lights and its source navmesh (a cut copy's cut to its box, each triangle by
+its centre) when that is one island reaching every arrival and every piece of furniture; else the build meshes it
+again and says why: set a cut copy's furniture on the source's own walked floor, never in a dead end its maker left
+unmeshed. Every room takes
 the location of the ground its way out opens onto (a room reached only from another room, that room's), as Skyrim's
 rooms do: the map, the save list and an arrival trigger read it. The `doors` check fails a room left with none, which
 means no door from the ground leads to it.
