@@ -851,7 +851,7 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
                      "pos": pos, "rot": [float(r["rx"]), float(r["ry"]), float(r["rz"])], "scale": float(r["scale"]), "model": b["model"]})
     rep.row("refs", "every placed ref maps to a catalogued base", unmapped, unmapped == 0,
             f"not catalogued: {listed(unmapped_at)}" if unmapped_at else "")
-    rows = edit_rows(rep, natural, rows)
+    rows = edit_rows(rep, natural, rows, jload(plugin / "land/manifest.json")["grid"])
     # a base the edits seat by its own mesh (placed_edits.jsonl seat rows) sits by that rule, not by its catalogued
     # sink window: the edits check judges it, so the seating row here leaves it out
     from tools.newworld.place import edits as E
@@ -1123,28 +1123,34 @@ def critter_rows(rep: Report, eco: Path, crit: dict) -> None:
             "(tools/newworld/world/vmad.py)", f"{n_props - len(bad)}/{n_props}", not bad, "; ".join(bad[:3]))
 
 
-def edit_rows(rep: Report, natural: list[dict], rows: list[dict]) -> list[dict]:
+def edit_rows(rep: Report, natural: list[dict], rows: list[dict], grid: dict | None = None) -> list[dict]:
     """The edits of single placed things (tools/newworld/place/edits.py) read back from the ESM: every reference of
     the shards stands in the file under its own form id, a removed thing is gone, an edited thing stands where its
     edit put it. Returns `rows` without the things an owner's edit made what they are: the placement's rules are
-    the rules of what the rules placed, and a rule the owner's edit breaks is the owner's choice."""
+    the rules of what the rules placed, and a rule the owner's edit breaks is the owner's choice. A thing whose cell
+    lies off the file's grid (`grid`, the land manifest's: on the small world's block, a verge plant over the block's
+    edge) has no cell to stand in and is counted apart, never judged absent."""
     from tools.newworld.place import place as P
     by_fid = {r["fid"]: r for r in natural if r.get("fid")}
     if not by_fid:
         rep.row("refs", "every placed thing stands under its own form id", "the dump carries no form ids", False)
         return rows
-    n = miss = moved = 0
+    n = miss = moved = off = 0
     for f in sorted(P.REFS.glob("cy*.jsonl")):
         for ln in f.read_text(encoding="utf-8").splitlines():
             if not ln:
                 continue
             o = json.loads(ln)
+            cx, cy = o["cell"]
+            if grid and not (grid["cx0"] <= cx <= grid["cx1"] and grid["cy_bottom"] <= cy <= grid["cy_top"]):
+                off += 1
+                continue
             n += 1
             r = by_fid.get(o["fid"])
             miss += r is None
             moved += r is not None and (abs(float(r["x"]) - o["x"]) > 0.11 or abs(float(r["y"]) - o["y"]) > 0.11)
     rep.row("refs", "every placed thing of the shards stands in the ESM under its own form id, where the shards put it",
-            f"{n - miss - moved}/{n}", n > 0 and not miss and not moved, f"{miss} absent, {moved} elsewhere" if miss or moved else "")
+            f"{n - miss - moved}/{n}", n > 0 and not miss and not moved, (f"{miss} absent, {moved} elsewhere" if miss or moved else "") + (f"; {off} off the file's grid, not judged" if off else ""))
     ed = P.REFS / "edits.json"
     things = jload(ed)["things"] if ed.exists() else []
     gone = [t for t in things if t["now"] is None]

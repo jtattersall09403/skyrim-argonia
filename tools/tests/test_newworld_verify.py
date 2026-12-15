@@ -270,3 +270,21 @@ def test_a_failing_row_says_what_is_there():
     assert V.refs_detail(c, "regional variety: distinct bases in every region >= 10", v) == "regions under 10: a 4"
     assert "a|b" in V.refs_detail(c, "regional variety: Jaccard max <= 0.5", v)
     assert V.failing_lines("level 4: ok\nlevel 8: 3 missing\n") == ["level 8: 3 missing"]
+
+
+def test_a_shard_thing_off_the_grid_is_not_judged_absent(tmp_path, monkeypatch):
+    """The small world's block: a verge plant over the block's edge sits in a shard but has no cell in the file; it is
+    counted apart, while a thing in the grid that the file lacks still fails."""
+    import json
+    from tools.newworld.place import place as P
+    monkeypatch.setattr(P, "REFS", tmp_path)
+    (tmp_path / "cy+032.jsonl").write_text("\n".join(json.dumps(o) for o in (
+        {"fid": "A", "cell": [0, 32], "x": 1.0, "y": 2.0}, {"fid": "B", "cell": [-5, 32], "x": 0.0, "y": 0.0})) + "\n")
+    grid = {"cx0": -4, "cx1": 11, "cy_bottom": 32, "cy_top": 47}
+    rep = v.Report()
+    v.edit_rows(rep, [{"fid": "A", "x": "1.0", "y": "2.0"}], [], grid)
+    row = next(r for r in rep.rows if "where the shards put it" in r["requirement"])
+    assert row["result"] == "PASS" and "1 off the file's grid" in row["detail"]
+    rep = v.Report()
+    v.edit_rows(rep, [{"fid": "Z", "x": "1.0", "y": "2.0"}], [], grid)
+    assert next(r for r in rep.rows if "where the shards put it" in r["requirement"])["result"] == "FAIL"
