@@ -858,7 +858,7 @@
    ]
   },
   {
-   "ref": "King of the Murkmire.esp:09B559",
+   "ref": "King of the Murkmire.esp:19DFDF",
    "space": "01ArgonianHouseinside.10",
    "kind": "dresser",
    "security": "S1",
@@ -879,7 +879,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.10"
   },
   {
-   "ref": "King of the Murkmire.esp:89DCA0",
+   "ref": "King of the Murkmire.esp:1C6F26",
    "space": "01ArgonianHouseinside.11",
    "kind": "dresser",
    "security": "S1",
@@ -921,7 +921,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.12"
   },
   {
-   "ref": "King of the Murkmire.esp:1C1D25",
+   "ref": "King of the Murkmire.esp:89DCA1",
    "space": "01ArgonianHouseinside.13",
    "kind": "dresser",
    "security": "S1",
@@ -942,7 +942,7 @@
    "owner_household": "helstrom.household.01ArgonianHouseinside.13"
   },
   {
-   "ref": "King of the Murkmire.esp:0A5B55",
+   "ref": "King of the Murkmire.esp:1C1D6F",
    "space": "01ArgonianHouseinside.14",
    "kind": "dresser",
    "security": "S1",

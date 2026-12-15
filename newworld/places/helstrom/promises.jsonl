@@ -30,7 +30,7 @@
 {"id": "p030", "what": "give tanning-rack", "said": [{"key": "59f26aead1", "where": "place give 13", "words": "tanning-rack: the market smithy"}], "show": "give", "give": "tanning-rack", "verdict": "built"}
 {"id": "p031", "what": "give alchemy-lab", "said": [{"key": "ef92d6eb2d", "where": "place give 14", "words": "alchemy-lab: the sap-seller's stall"}], "show": "give", "give": "alchemy-lab", "verdict": "built"}
 {"id": "p032", "what": "give arcane-enchanter", "said": [{"key": "ea6bfd0656", "where": "place give 15", "words": "arcane-enchanter: the tree-minders' hall"}], "show": "give", "give": "arcane-enchanter", "verdict": "built"}
-{"id": "p033", "what": "give cooking-pot", "said": [{"key": "7fa359531a", "where": "place give 16", "words": "cooking-pot: the boatmen's lodge"}], "show": "give", "give": "cooking-pot", "verdict": "built"}
+{"id": "p033", "what": "give cooking-pot", "said": [{"key": "3a1f9c75e1", "where": "place give 16", "words": "cooking-pot: the Stew Pot's pot by its oven"}], "show": "give", "give": "cooking-pot", "verdict": "built"}
 {"id": "p034", "what": "give trainer", "said": [{"key": "3f5ae2fceb", "where": "place give 17", "words": "trainer: Expert Restoration (a tree-minder)"}], "show": "give", "give": "trainer", "verdict": "built"}
 {"id": "p035", "what": "give trainer", "said": [{"key": "11c2c9d45e", "where": "place give 18", "words": "trainer: Journeyman Alchemy (the sap-seller)"}], "show": "give", "give": "trainer", "verdict": "built"}
 {"id": "p036", "what": "give shrine-blessing", "said": [{"key": "250cf11bad", "where": "place give 19", "words": "shrine-blessing: a blessing of the Hist (Resist Disease for eight hours), given at the Helstrom Hist"}], "show": "give", "give": "shrine-blessing", "verdict": "built"}
