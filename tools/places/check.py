@@ -2952,7 +2952,29 @@ def check_stamp(pdir: Path, shard: Path) -> dict:
     travel and world records: build.place_key), each file the build or the checks read by its sha256, and this code."""
     kp = shard / "key.txt"
     return {"plan_key": kp.read_text() if kp.exists() else None, "files": B.checked_files(pdir), "check_code": check_code_key(),
-            "check_codes": check_codes()}
+            "check_codes": check_codes(), "plan_sha": plan_sha(shard)}
+
+
+def plan_sha(shard: Path) -> str | None:
+    """The content of what the plan step made for the place (its plan, its world records, its form ids): a check
+    stands for a plan made again when this is as it was, whatever the plan's key says of the code that made it."""
+    h = hashlib.sha256()
+    for name in ("plan.json", "world.json", "formids.sha"):
+        f = shard / name
+        if not f.exists():
+            if name == "plan.json":
+                return None
+            continue
+        data = f.read_bytes()
+        if name == "plan.json":   # without the seconds the planning took (stats.plan_s), which no check reads
+            try:
+                plan = json.loads(data)
+                (plan.get("stats") or {}).pop("plan_s", None)
+                data = json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()
+            except (ValueError, AttributeError):
+                pass
+        h.update(name.encode() + b"\0" + hashlib.sha256(data).digest())
+    return h.hexdigest()
 
 
 CHECK_CODE_CHANGED = "the checks' code changed (tools/places/check.py)"
@@ -2989,6 +3011,15 @@ def stamp_stale(stamp: dict | None, pdir: Path, shard: Path) -> list[str]:
     held = stamp.get("plan_key")
     now_key = B.key_stands(held, pdir, wk, shard=shard) or B.key_stands(held, pdir, wk, ":nonav", shard)
     if now_key is None:
+        # the plan was made again by other code (a declared output version moved its key) and came out as it was:
+        # the check stands for it and takes its key (owner, 2026-12-14: "a tool change must never remake every
+        # place"; 2026-12-15: one version bump planned seven places again and every check of every one ran, 3,536 s)
+        kp = shard / "key.txt"
+        made = kp.read_text() if kp.exists() else None
+        if made and made != held and stamp.get("plan_sha") and stamp["plan_sha"] == plan_sha(shard):
+            migrate_key(shard, held, made)
+            stamp["plan_key"] = made
+            return []
         return [PLAN_CODE_CHANGED]
     if now_key != held:
         migrate_key(shard, held, now_key)

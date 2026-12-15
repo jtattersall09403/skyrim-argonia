@@ -169,3 +169,18 @@ def test_a_changed_script_picks_every_reader_up_to_the_shared_script_bound(tmp_p
     monkeypatch.setattr(g, "MAX_TESTS", 2)
     got = g.tests_for(["tools/x/run.sh"])
     assert all(f"tooling/tests/test_r{i}.py" in got for i in range(g.READERS_MAX))
+
+
+def test_a_test_the_shared_test_recorded_red_on_main_never_stops_a_lane_that_did_not_change_it(tmp_path, monkeypatch):
+    """2026-12-15: test_newworld_rebuild.py, red on main from another lane's landing, stopped every lane whose change
+    reached it (250 s a try). The lane's own change to that test, or a record of a commit the lane does not stand on,
+    leaves it in."""
+    import json
+    import subprocess
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=g.REPO, capture_output=True, text=True).stdout.strip()
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path))
+    (tmp_path / "tests-judged.json").write_text(json.dumps({"commit": head, "red": ["tools/tests/test_x.py"]}))
+    assert g.mains_red(["tools/a.py"]) == {"tools/tests/test_x.py": head}
+    assert g.mains_red(["tools/tests/test_x.py"]) == {}
+    (tmp_path / "tests-judged.json").write_text(json.dumps({"commit": "0" * 40, "red": ["tools/tests/test_x.py"]}))
+    assert g.mains_red(["tools/a.py"]) == {}

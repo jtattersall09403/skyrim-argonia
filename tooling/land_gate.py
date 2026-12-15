@@ -168,6 +168,22 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     return keep + rest[:max((MAX_TESTS if cap is None else cap) - len(keep), 0)]
 
 
+def mains_red(paths: list[str]) -> dict[str, str]:
+    """The test files the shared test last recorded red on main (state/tests-judged.json), at a commit this lane
+    stands on, that the lane itself did not change: a lane is stopped only by a red its own change makes, and main's
+    red is the shared test's to report (2026-12-15: one stage's key test, red on main from another lane's landing,
+    stopped every lane whose change reached it, 250 s a try)."""
+    f = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "tests-judged.json"
+    try:
+        d = json.loads(f.read_text())
+        commit = d["commit"]
+        if subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=REPO, capture_output=True).returncode:
+            return {}
+        return {t: commit for t in d.get("red") or [] if t not in paths}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
 # a place's files no draft check reads: its edits, its append-only logs (merged by union, read by projection.py) and its
 # in-game walk's fault ledger (tools/ingame/faults.py; never built: tools/places/build.py NOT_BUILT)
 LOGS = ("edits", "timelog.jsonl", "walk-faults.jsonl")
@@ -703,6 +719,10 @@ def main(argv=None) -> int:
             print(f"WARNING output version: {w} changed and its version in tools/output_versions.json is not bumped: "
                   "bump it with the reason, or put `Output: none - <why>` in the commit")
     tests = tests_for(paths)
+    held = mains_red(paths)
+    for t in [t for t in tests if t in held]:
+        print(f"  already red on main (not this lane's; the shared test recorded it at {held[t][:9]}): {t}: not run here")
+    tests = [t for t in tests if t not in held]
     if ok and tests:
         ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "-m", "not deploy", *tests],
                   f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)

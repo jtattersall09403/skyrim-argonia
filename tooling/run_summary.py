@@ -31,6 +31,8 @@ def kind(remade: list[dict], verdict: str) -> str:
         return "nothing a pass reads"
     steps = {r["step"] for r in remade}
     places = next((r["why"] for r in remade if r["step"] == "places"), "")
+    if len(places.split()) > 2:
+        return "every place (a tool's declared version, or the world)"
     if "helstrom" in places.split():
         return "helstrom"
     if places:
@@ -46,9 +48,9 @@ def summary(log: Path, commit: str, start: float, verdict: str, steps_log: Path 
     text = log.read_text(errors="replace") if log.exists() else ""
     waits = sum(int(m) for m in re.findall(r"of them (\d+) s waiting for memory", text))
     remade = []
-    m = re.search(r"refreshing first: (.+)", text)
+    m = re.search(r"refreshing first: (.+(?:\n[a-z0-9][a-z0-9-]*$)*)", text, re.M)   # one place a line after the first
     if m:
-        remade.append({"step": "places", "why": m.group(1).strip()[:200]})
+        remade.append({"step": "places", "why": " ".join(m.group(1).split())[:400]})
     for step, n, what in re.findall(r"^([\w-]+): stale: (\d+) input\(s\) moved: (.+)$", text, re.M):
         remade.append({"step": step, "why": f"{n} inputs moved: {what.strip()[:200]}"})
     # each part of the pass as places_deploy.sh timed it: wall, waiting for memory, processor

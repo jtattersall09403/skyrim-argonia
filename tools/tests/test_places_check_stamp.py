@@ -180,3 +180,24 @@ def test_a_recheck_never_calls_the_accepted_rows_of_checks_it_did_not_run_stale(
     monkeypatch.setattr(C, "CHECKS", {**C.CHECKS, "promises": lambda ctx: []})
     assert C.recheck("fen", out, pdir.parent, ("promises",)) == 0
     assert "draft" not in json.loads((shard / "check.json").read_text())["results"]
+
+
+def test_a_plan_made_again_by_other_code_that_came_out_as_it_was_leaves_its_check_standing(tmp_path, monkeypatch):
+    """Owner, 2026-12-14: "a tool change must never remake every place". 2026-12-15: one bump of the plan's declared
+    version planned seven places again and ran every check of every one (3,536 s), though the change touched only the
+    places with a storied item. The check stands by the plan's content; a plan that came out different is checked."""
+    root, pdir = setup(tmp_path, monkeypatch)
+    shard = root / "out/places/shards/fen"
+    (shard / "plan.json").write_text('{"refs": [1], "stats": {"plan_s": 461.9}}')
+    (shard / "check.json").write_text(json.dumps({"stamp": C.check_stamp(pdir, shard)}))
+    monkeypatch.setattr(B, "key_stands", lambda held, pdir, wk, *a, **k: None)      # the plan's code version moved
+    assert handover.built_check_current(root, root / "out", "fen")[0] is False      # not yet made again: to plan
+    (shard / "key.txt").write_text("K2")                                            # made again, the same plan
+    (shard / "plan.json").write_text('{"refs": [1], "stats": {"plan_s": 12.0}}')    # in other seconds
+    ok, line = handover.built_check_current(root, root / "out", "fen")
+    assert ok, line
+    assert json.loads((shard / "check.json").read_text())["stamp"]["plan_key"] == "K2"
+    (shard / "key.txt").write_text("K3")
+    (shard / "plan.json").write_text('{"refs": [1, 2]}')                            # made again, another plan
+    ok, line = handover.built_check_current(root, root / "out", "fen")
+    assert not ok and "changed" in line

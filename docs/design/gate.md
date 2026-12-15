@@ -44,6 +44,9 @@ read, and each of the eighteen checks with its own code, so an edit reruns only 
 a promise row reruns the promises check, and nothing else. A file no build reads (a draft-check row's `*_owed` file,
 the time log, rulings rows, form ids) never makes a place stale.
 
+A test file the shared test recorded red on main (`state/tests-judged.json`) is not run by a lane that did not change
+it: the lane check says so and goes on; main's red is the shared test's to report and its cure a lane of its own.
+
 ## Landing: `tooling/land.sh <worktree>`
 
 The lane's own agent lands it, in seconds. There is no queue and no runner.
