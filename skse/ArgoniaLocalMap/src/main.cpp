@@ -27,6 +27,7 @@ struct MapMarkerView {
 };
 static_assert(sizeof(MapMarkerView) == 0x38);
 
+constexpr std::size_t kLocalMapMenu = 0x40 + 0x20;
 constexpr std::size_t kRuntimeData = 0x303A0;
 constexpr std::size_t kIconDisplay = kRuntimeData + 0x30;
 
@@ -37,7 +38,8 @@ bool QuestMarkersOn() {
 }
 
 void HideQuestMarkers(RE::MapMenu* self) {
-  auto* local = reinterpret_cast<std::byte*>(&self->GetRuntimeData().localMapMenu);
+  // MapMenu's RUNTIME_DATA sits at +0x40 (SE/AE), its localMapMenu 0x20 in (CommonLibSSE-NG MapMenu.h)
+  auto* local = reinterpret_cast<std::byte*>(self) + kLocalMapMenu;
   auto& markers = *reinterpret_cast<RE::BSTArray<MapMarkerView>*>(local);
   auto& icons = *reinterpret_cast<RE::GFxValue*>(local + kIconDisplay);
   if (markers.empty() || !icons.IsObject()) return;
@@ -46,11 +48,16 @@ void HideQuestMarkers(RE::MapMenu* self) {
   const auto n = std::min<std::uint32_t>(markers.size(), list.GetArraySize());
   static bool logged = false;
   for (std::uint32_t i = 0; i < n; ++i) {
-    const auto& m = markers[i];
-    if (!is_quest_marker(m.type, m.quest != nullptr)) continue;
+    const MapMarkerView& m = markers[i];
+    const std::uint32_t kind = m.type;
+    const bool has_quest = m.quest != nullptr;
+    if (!argonia::localmap::is_quest_marker(kind, has_quest)) continue;
     RE::GFxValue clip;
     if (!list.GetElement(i, &clip)) continue;
-    if (!logged) { SKSE::log::info("local map: hiding quest marker {} type {}", i, m.type); logged = true; }
+    if (!logged) {
+      SKSE::log::info("local map: hiding quest marker {} type {}", static_cast<unsigned>(i), static_cast<unsigned>(kind));
+      logged = true;
+    }
     clip.SetMember("_visible", false);
   }
 }
