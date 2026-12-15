@@ -692,3 +692,4 @@
 {"item": "ask:i128-58:landed", "state": "done", "evidence": "e0b5d9e36: the .NET tools an admitted job starts conserve memory with no background collection: ground extract 2.14 GB to 1.55 GB, ", "at": "2026-12-15T18:11:46Z"}
 {"item": "ask:i128-58", "state": "start", "by": "memory deliver adfec540fdd2b9ed1", "evidence": "memory deliver adfec540fdd2b9ed1", "at": "2026-12-15T18:12:42Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "fe6d2b542: admission: a running job is owed its growth for 60 s at most and new starts stop only at 50% memory pressure, from the e", "at": "2026-12-15T18:30:32Z"}
+{"item": "ask:i128-30:landed", "state": "done", "evidence": "b748693ce: Karsh-Naal: the longhouse and cellar chests show their names again, so they open (#128 item 30)", "at": "2026-12-15T18:44:40Z"}
