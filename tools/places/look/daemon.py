@@ -31,7 +31,7 @@ RELEASE_WINDOW_S = 300.0   # an ask for memory older than this is spent
 # (Helstrom 2026-12-15: median 2 s between calls, nine in ten under 41 s), and a daemon that leaves mid-room costs a
 # fresh admission (311 s mean wait over 15 restarts) and a scene load
 RELEASE_IDLE_S = float(os.environ.get("LOOK_RELEASE_IDLE", "60"))
-RELEASE_SMALL_GB = 1.5   # a daemon holding more than this (a whole place's page) gives it back after the call in hand
+RELEASE_SMALL_GB = 3.0   # more than one room drawing holds (2.3 to 2.8 GB measured: daemon, studio, browser): a whole place's page gives it back after the call in hand
 
 
 def held_gb(pid: int | None = None) -> float:
@@ -285,7 +285,7 @@ class Daemon:
                                                                "noon": bool(cam.get("noon") or getattr(self, "noon", False)),
                                                                "clear": bool(cam.get("clear") or getattr(self, "clear", False)),
                                                                "hour": getattr(self, "hour", None)})
-        return draw.from_data_url(r["png"]), r
+        return (draw.from_data_url(r["png"]) if r.get("png") else None), r
 
     # ---------- requests ----------
     def handle(self, req: dict) -> dict:

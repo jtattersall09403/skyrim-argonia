@@ -420,6 +420,18 @@ export function install(studio) {
         }
       }
       const counts = census(studio.ours.place);
+      // cam.ids_only: a framing try judged by its id buffer alone: no colour render, no picture (the colour render is
+      // four fifths of a software-rendered shot); the try that is good is shot again whole
+      if (cam.ids_only) {
+        const tid = performance.now();
+        const idp = idPass(view, studio, c, w, h, cam.subject, cam.ref_w);
+        for (const m of hidden) m.visible = true;
+        r.clippingPlanes = []; r.setScissorTest(true);
+        floraBack?.(); offOverlay?.();
+        if (grass?.pin) { grass.pin = null; grass.on = grass.wasOn; grass.invalidate(); }
+        const tdone = performance.now();
+        return { png: null, ms: Math.round(tdone - t0), draw_ms: Math.round(tdone - tid), waits, census: counts, people: [], render_ms: 0, png_ms: 0, ids_ms: Math.round(tdone - tid), ...(idp || {}) };
+      }
       const tw = performance.now();
       r.setPixelRatio(1); r.setSize(w, h, false); r.setScissorTest(false); r.setViewport(0, 0, w, h);
       // cam.noon: an outside still lit at midday by the place's own weather (its day colours, the sun near overhead);

@@ -356,7 +356,8 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             counted.update(r_["census"])
         if "ids" in r_:
             r_["score"], ids_ = judge(sc, c, r_, th_, inside)
-            img_ = capture.hatch(img_, ids_, r_["table"], r_["id0"], helper_label(sc))
+            if img_ is not None:   # an ids-only try has no picture
+                img_ = capture.hatch(img_, ids_, r_["table"], r_["id0"], helper_label(sc))
             r_["ids_arr"] = ids_
         spent["page_s"] = round(spent.get("page_s", 0) + t2 - t1, 2)
         spent["page_draw_ms"] = spent.get("page_draw_ms", 0) + r_.get("draw_ms", 0)
@@ -874,6 +875,9 @@ def make_cam(sc, place, th, side, height, w, h, o, inside, scale, gz) -> dict | 
     return c
 
 
+TRY_IDS_ONLY = os.environ.get("LOOK_TRY_IDS_ONLY", "1") != "0"   # `at`'s framing tries scored without a colour render
+
+
 def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, shot, past_trees) -> dict:
     """`at`: the asked view, judged; when it fails, the next try (other sides, further, higher, the canopy cut) until
     one is good or none is to be had. A tall thing (a great tree, a pyramid) is framed whole, and a second view shows
@@ -885,6 +889,7 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
 
     def first_good(sub, hh0, title, part=False):
         best = None
+        best_try: list = [None]   # the ids-only try that saw most of its subject
         for s, hh, scale, cut in framing.candidates(side, hh0, bool(o.get("no-canopy")), n=1 if o.get("once") else 12,
                                                    distance=float(o.get("distance") or 1.0)):
             c = make_cam(sc, place, sub, s, hh, w, h, o, inside, scale, gz)
@@ -894,6 +899,14 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
                 continue
             c |= {"grass": not o.get("no-grass"), "space": space, "part": part}
             c = (c | {"canopy": {"z": canopy.cut_height(gz)}}) if cut and not inside else past_trees(c, th)
+            if TRY_IDS_ONLY and not o.get("once"):   # the try judged by its id buffer alone; the good one drawn whole
+                _, r = shot(c | {"ids_only": True}, th)
+                if (r.get("score") or {"capture": "good"})["capture"] != "good":
+                    att |= {k: v for k, v in (r.get("score") or {}).items()}
+                    attempts.append(att)
+                    if best_try[0] is None or att.get("subject_seen", 0) > best_try[0][1].get("subject_seen", 0):
+                        best_try[0] = (c, att)
+                    continue
             img, r = shot(c, th)
             sco = r.get("score") or {"capture": "good"}
             if not plain:
@@ -907,6 +920,13 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
             attempts.append(att)
             if best is None or sco.get("subject_seen", 0) > best[3].get("subject_seen", 0):
                 best = got
+        if best is None and best_try[0] is not None:   # no try was good: the best of them drawn whole, marked
+            c, _ = best_try[0]
+            img, r = shot(c, th)
+            att = {"view": title, **(r.get("score") or {})}
+            if not plain:
+                img, _ = draw.annotate(img, c, sc, sub, faults, f"{th['name']}{title}", grid=bool(o.get("grid")))
+            best = (img, r, c, att)
         if best is None:
             return None
         img, r, c, att = best
@@ -1135,14 +1155,20 @@ def room_overview(sc, w, h, o) -> tuple[dict, dict]:
 
 
 def wall_cams(sc, top: dict, w: int, h: int) -> list[dict]:
-    """Four eye-height views from the middle of the room's furnished plan (the overview's top frame), one to each
-    wall: the room's sheet (`overview --walls`)."""
+    """Four eye-height views, one to each wall, each stood on the room's walkable floor farthest from that wall and
+    looking across the room to it (a stand in the middle of a narrow room's box can fall in a partition): the room's
+    sheet (`overview --walls`)."""
     (x1, y1, _), (x2, y2, _) = top["box"]
-    mid = first_step_in(sc, np.array([(x1 + x2) / 2, (y1 + y2) / 2]), (x1, y1, x2, y2))
-    z = _floor_at(sc, *mid) + geom.EYE
+    C = sc.ground.centres() if len(sc.ground.T) else np.array([[(x1 + x2) / 2, (y1 + y2) / 2, 0.0]])
+    C = C[(C[:, 0] >= x1) & (C[:, 0] <= x2) & (C[:, 1] >= y1) & (C[:, 1] <= y2)] if len(C) else C
+    if not len(C):
+        C = np.array([[(x1 + x2) / 2, (y1 + y2) / 2, 0.0]])
     cams = []
     for label, (dx, dy) in (("north wall", (0, 1)), ("east wall", (1, 0)), ("south wall", (0, -1)), ("west wall", (-1, 0))):
-        cams.append({"pos": [float(mid[0]), float(mid[1]), z], "target": [float(mid[0]) + dx * 500, float(mid[1]) + dy * 500, z - 40],
+        far = C[int(np.argmin(C[:, 0] * dx + C[:, 1] * dy))]   # the floor farthest from the wall it faces
+        at = first_step_in(sc, np.array([float(far[0]), float(far[1])]), (x1, y1, x2, y2))
+        z = _floor_at(sc, *at) + geom.EYE
+        cams.append({"pos": [float(at[0]), float(at[1]), z], "target": [float(at[0]) + dx * 500, float(at[1]) + dy * 500, z - 60],
                      "up": [0, 0, 1], "fov": 75, "w": w, "h": h, "near": 4, "far": 20000, "space": sc.space, "label": label})
     return cams
 

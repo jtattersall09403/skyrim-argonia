@@ -247,7 +247,7 @@ def test_a_daemon_gives_its_memory_back_after_its_call_when_a_first_class_job_as
     heavy_lock.ask_release("seed-forms ArgoniaQuests")
     monkeypatch.setattr(daemon, "held_gb", lambda: 4.0)    # a whole place's page: given back after its call
     assert "memory asked for by seed-forms ArgoniaQuests" in daemon.why_leave(d, now - 1, now, ROOT)
-    monkeypatch.setattr(daemon, "held_gb", lambda: 0.9)    # one room: given back once its agent pauses
+    monkeypatch.setattr(daemon, "held_gb", lambda: 2.6)    # one room: given back once its agent pauses
     assert daemon.why_leave(d, now - 1, now, ROOT) is None
     assert "memory asked" in daemon.why_leave(d, now - daemon.RELEASE_IDLE_S - 1, now, ROOT)
     fresh = D(); fresh.t_start = time.time() + 1
