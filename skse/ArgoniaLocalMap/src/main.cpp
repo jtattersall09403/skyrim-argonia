@@ -1,0 +1,73 @@
+// ArgoniaLocalMap: with quest markers off (SkyrimPrefs [GamePlay] bShowQuestMarkers=0, set by the MCM switch), the
+// local map shows no quest marker. The game's setting covers the world map and the compass only. MapMenu's
+// AdvanceMovie (vtable slot 0x05) is wrapped: after the original, each local-map marker that is a quest marker (core/
+// localmap.h decides) has its Scaleform clip hidden, every frame, as the map's own refresh sets the clips visible again.
+// Layouts as DragonsEyeMinimap and CommonLibSSE-NG give them (LocalMapMenu: marker array at +0x00, RUNTIME_DATA at
+// +0x303A0 with the icon display GFxValue 0x30 in); each is logged once when first seen. Address Library only
+// (decision 0003); no engine function is patched.
+#include "pch.h"
+
+#include "localmap.h"
+
+using namespace argonia::localmap;
+
+namespace {
+
+// local views of the engine's types, not in CommonLibSSE-NG v15.2.0 (DragonsEyeMinimap's LocalMapMenu.h)
+struct MapMarkerView {
+  void* data;                 // 00
+  RE::RefHandle ref;          // 08
+  RE::BSFixedString desc;     // 10
+  std::uint32_t type;         // 18
+  std::int32_t isDoor;        // 1C
+  std::int32_t unk20;         // 20
+  std::int32_t pad24;         // 24
+  RE::TESQuest* quest;        // 28
+  bool unk30;                 // 30
+};
+static_assert(sizeof(MapMarkerView) == 0x38);
+
+constexpr std::size_t kRuntimeData = 0x303A0;
+constexpr std::size_t kIconDisplay = kRuntimeData + 0x30;
+
+bool QuestMarkersOn() {
+  auto* c = RE::INIPrefSettingCollection::GetSingleton();
+  auto* s = c ? c->GetSetting("bShowQuestMarkers:GamePlay") : nullptr;
+  return !s || s->GetBool();  // read each time: a changed setting shows at the next frame
+}
+
+void HideQuestMarkers(RE::MapMenu* self) {
+  auto* local = reinterpret_cast<std::byte*>(&self->GetRuntimeData().localMapMenu);
+  auto& markers = *reinterpret_cast<RE::BSTArray<MapMarkerView>*>(local);
+  auto& icons = *reinterpret_cast<RE::GFxValue*>(local + kIconDisplay);
+  if (markers.empty() || !icons.IsObject()) return;
+  RE::GFxValue list;
+  if (!icons.GetMember("_markerList", &list) || !list.IsArray()) return;
+  const auto n = std::min<std::uint32_t>(markers.size(), list.GetArraySize());
+  static bool logged = false;
+  for (std::uint32_t i = 0; i < n; ++i) {
+    const auto& m = markers[i];
+    if (!is_quest_marker(m.type, m.quest != nullptr)) continue;
+    RE::GFxValue clip;
+    if (!list.GetElement(i, &clip)) continue;
+    if (!logged) { SKSE::log::info("local map: hiding quest marker {} type {}", i, m.type); logged = true; }
+    clip.SetMember("_visible", false);
+  }
+}
+
+struct AdvanceMovie {
+  static void thunk(RE::MapMenu* self, float dt, std::uint32_t time) {
+    func(self, dt, time);
+    if (!QuestMarkersOn()) HideQuestMarkers(self);
+  }
+  static inline REL::Relocation<decltype(thunk)> func;
+};
+
+}  // namespace
+
+SKSEPluginLoad(const SKSE::LoadInterface* skse) {
+  SKSE::Init(skse);
+  REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_MapMenu[0] };
+  AdvanceMovie::func = vtbl.write_vfunc(0x05, AdvanceMovie::thunk);
+  return true;
+}

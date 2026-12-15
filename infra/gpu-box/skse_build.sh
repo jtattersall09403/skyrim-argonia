@@ -25,7 +25,7 @@ if [ "$stage" != pack ] && [ -z "${SKSE_ALLOW_LIVE:-}" ] && (cd "$repo" && pytho
 fi
 run="$here/run.sh"
 
-# pack: the built player DLLs, ArgoniaDodgeBuffer, ArgoniaDoorNames, ArgoniaSignNames and ArgoniaNaming (and the inis from the tree) fetched back as the tar stack.py lays, ~/.argonia/mods/built-argonia-skse-<sha12>.tar
+# pack: the built player DLLs, ArgoniaDodgeBuffer, ArgoniaDoorNames, ArgoniaSignNames, ArgoniaNaming and ArgoniaLocalMap (and the inis from the tree) fetched back as the tar stack.py lays, ~/.argonia/mods/built-argonia-skse-<sha12>.tar
 # (reproducible: sorted, mtime 0, owner 0). Then: stack.py record-built argonia-skse <sha256> (writes this tree's row).
 if [ "$stage" = pack ]; then
   work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
@@ -34,6 +34,7 @@ if [ "$stage" = pack ]; then
   "$run" get "C:/argonia/skse/out/$preset/dist/SKSE/Plugins/ArgoniaDoorNames.dll" "$work/SKSE/Plugins/ArgoniaDoorNames.dll"
   "$run" get "C:/argonia/skse/out/$preset/dist/SKSE/Plugins/ArgoniaSignNames.dll" "$work/SKSE/Plugins/ArgoniaSignNames.dll"
   "$run" get "C:/argonia/skse/out/$preset/dist/SKSE/Plugins/ArgoniaNaming.dll" "$work/SKSE/Plugins/ArgoniaNaming.dll"
+  "$run" get "C:/argonia/skse/out/$preset/dist/SKSE/Plugins/ArgoniaLocalMap.dll" "$work/SKSE/Plugins/ArgoniaLocalMap.dll"
   cp "$repo/skse/ArgoniaDodgeBuffer/ArgoniaDodgeBuffer.ini" "$work/SKSE/Plugins/"
   cp "$repo/skse/ArgoniaSignNames/ArgoniaSignNames.ini" "$work/SKSE/Plugins/"
   # named by its content hash, beside every other pack: main's recorded pack is never overwritten by a lane's

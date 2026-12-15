@@ -22,7 +22,8 @@ EndEvent
 
 Function Apply()
 	; the game's own settings for quest markers: the compass and map markers, and the marker floating over the target
-	; (SkyrimPrefs.ini [GamePlay], as the game's Settings menu sets them); the compass itself stays
+	; (SkyrimPrefs.ini [GamePlay], as the game's Settings menu sets them); the compass itself stays. The game's setting
+	; leaves the local map's quest markers, so our plugin ArgoniaLocalMap reads it and hides them: the switch covers the local map too.
 	bool markers = GetModSettingBool("bQuestMarkers:Main")
 	Utility.SetINIBool("bShowQuestMarkers:GamePlay", markers)
 	Utility.SetINIBool("bShowFloatingQuestMarkers:GamePlay", markers)

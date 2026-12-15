@@ -27,7 +27,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 MODS = Path(os.environ.get("ARGONIA_MODS", Path.home() / ".argonia" / "mods"))
-PACKED = ("ArgoniaDodgeBuffer", "ArgoniaDoorNames", "ArgoniaSignNames", "ArgoniaNaming")   # skse_build.sh pack's DLLs
+PACKED = ("ArgoniaDodgeBuffer", "ArgoniaDoorNames", "ArgoniaSignNames", "ArgoniaNaming", "ArgoniaLocalMap")   # skse_build.sh pack's DLLs
 SHARED = ("cmake", "CMakeLists.txt", "CMakePresets.json", "vcpkg.json")
 
 

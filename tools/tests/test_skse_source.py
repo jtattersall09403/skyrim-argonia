@@ -47,9 +47,11 @@ def test_the_start_proof_reads_each_packed_plugin_s_loaded_version():
            "plugin ArgoniaDoorNames.dll (00000001 ArgoniaDoorNames 00010000) loaded correctly (handle 4)\n"
            "plugin ArgoniaSignNames.dll (00000001 ArgoniaSignNames 00020100) loaded correctly (handle 5)\n"
            "plugin ArgoniaNaming.dll (00000001 ArgoniaNaming 00010000) disabled, fatal error occurred while querying plugin\n"
+           "plugin ArgoniaLocalMap.dll (00000001 ArgoniaLocalMap 00010000) loaded correctly (handle 7)\n"
            "plugin ArgoniaHandState.dll (00000001 ArgoniaHandState 00010000) loaded correctly (handle 6)\n")
     got, missing = S.loaded(out)
-    assert got == {"ArgoniaDodgeBuffer": "0.1.0.0", "ArgoniaDoorNames": "0.1.0.0", "ArgoniaSignNames": "0.2.1.0"}
+    assert got == {"ArgoniaDodgeBuffer": "0.1.0.0", "ArgoniaDoorNames": "0.1.0.0", "ArgoniaSignNames": "0.2.1.0",
+                   "ArgoniaLocalMap": "0.1.0.0"}
     assert missing == ["ArgoniaNaming"]
 
 

@@ -1,4 +1,4 @@
-# Argonia's SKSE tree: six small plugins, ArgoniaDodgeBuffer, ArgoniaDoorNames (a door into one of our cities reads the city), ArgoniaSignNames (our signs show their name with no key), ArgoniaNaming (the opening's race menu without its name prompt, and the name entry alone), ArgoniaRecorder (the proving ground's, walk only) and ArgoniaHandState (the in-game hand check's, hand only) (owner ruling #51: our own SKSE code is allowed).
+# Argonia's SKSE tree: seven small plugins, ArgoniaDodgeBuffer, ArgoniaDoorNames (a door into one of our cities reads the city), ArgoniaSignNames (our signs show their name with no key), ArgoniaLocalMap (no quest marker on the local map with quest markers off), ArgoniaNaming (the opening's race menu without its name prompt, and the name entry alone), ArgoniaRecorder (the proving ground's, walk only) and ArgoniaHandState (the in-game hand check's, hand only) (owner ruling #51: our own SKSE code is allowed).
 #   Linux (build VM):    the pure logic (core/) and its tests, plain C++, run by skse/check.sh
 #   Windows (game box):  the same, plus the plugin against CommonLibSSE-NG with MSVC (preset windows-dev)
 # Address Library ids only; never decompiled code or retail offsets (decision 0003).
@@ -28,6 +28,7 @@ add_subdirectory(ArgoniaHandState/core)
 add_subdirectory(ArgoniaDoorNames/core)
 add_subdirectory(ArgoniaSignNames/core)
 add_subdirectory(ArgoniaNaming/core)
+add_subdirectory(ArgoniaLocalMap/core)
 
 if(ARGONIA_PLUGINS)
   include(cmake/CommonLib.cmake)
@@ -37,4 +38,5 @@ if(ARGONIA_PLUGINS)
   add_subdirectory(ArgoniaDoorNames)
   add_subdirectory(ArgoniaSignNames)
   add_subdirectory(ArgoniaNaming)
+  add_subdirectory(ArgoniaLocalMap)
 endif()

@@ -42,6 +42,9 @@ else
   c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaNaming/core" \
     "$here/ArgoniaNaming/tests/test_naming.cpp" -o "$out/test_naming"
   "$out/test_naming"
+  c++ -std=c++23 -Wall -Wextra -Wpedantic -Werror -I"$here/ArgoniaLocalMap/core" \
+    "$here/ArgoniaLocalMap/tests/test_localmap.cpp" -o "$out/test_localmap"
+  "$out/test_localmap"
 fi
 # ArgoniaCarry's core, built straight with c++ either way (its plugin compiles alone, outside the default build), and
 # the plugin's writer against the state file tools/savecarry's tests read (tools/tests/test_savecarry.py)
