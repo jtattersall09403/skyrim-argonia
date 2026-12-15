@@ -187,16 +187,17 @@
     "kind": "container",
     "space": "01BlackRoseJail",
     "pos": [
-     10000.0,
-     -2420.0,
-     7537.0
+     1260.0,
+     768.0,
+     6331.0
     ],
-    "rot_z": 0.0,
+    "rot_z": 4.71239,
     "need": 9,
     "name": "Urn Case",
     "tier": "AGENT_INVENTED",
     "why": "the case that holds the order's sealed urn (Sisei-Xul, quests 5 to 10 and the ending; House Cardruhn, 9. The Urn): King of the Murkmire's rustic chest beside the hall's arcane enchanter inside the door, named so a player reads what it is; owned by the town and locked at Expert in the stock source; the urn itself is the quests' own thing put inside it",
-    "key": "2"
+    "key": "2",
+    "scale": 1.0
    },
    {
     "base": "King of the Murkmire.esp:0CF38A",
@@ -4846,7 +4847,9 @@
   "agent-20261215T124728",
   "agent-20261215T130756",
   "agent-20261215T132517",
-  "agent-20261215T133540"
+  "agent-20261215T133540",
+  "agent-20261215T140335",
+  "agent-20261215T170804"
  ],
  "wholesale": {
   "offset": 180.0,

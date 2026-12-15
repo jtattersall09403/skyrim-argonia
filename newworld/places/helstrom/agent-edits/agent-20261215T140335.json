@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261215T140335",
+ "place_id": "helstrom",
+ "name": "the Tree-Minders' Hall's two cut ends closed with the root hall's own dead ends",
+ "at": "2026-12-15T14:03:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK026RJPLACE",
+    "base": "King of the Murkmire.esp:09E0DB",
+    "kind": "static",
+    "pos": [
+     5232.0,
+     -768.0,
+     6272.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the root hall's own dead end closing the south passage where the cut leaves the rest of Keeba Hollow's roots",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T14:03:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK027RJPLACE",
+    "base": "King of the Murkmire.esp:09E0DB",
+    "kind": "static",
+    "pos": [
+     4976.0,
+     128.0,
+     6272.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the root hall's own dead end closing the east way of the lower crossing where the cut leaves the rest of Keeba Hollow's roots",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T14:03:35Z"
+  }
+ ]
+}

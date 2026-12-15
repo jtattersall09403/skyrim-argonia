@@ -1,0 +1,732 @@
+{
+ "save_id": "agent-20261215T170804",
+ "place_id": "helstrom",
+ "name": "the Tree-Minders' Hall dressed: Taleeka-Ma's teaching end (the enchanter, a learners' bench, a stand), the healing end (two sickbeds, the healers' table and alchemy set), each lit by the root halls' own gland light; the urn case seated",
+ "at": "2026-12-15T17:08:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.JH7GJQBX839W4R6CB06KEZ9QAY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     1260.0,
+     768.0,
+     6273.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     1260.0,
+     768.0,
+     6331.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.PPBSD8NSK1CS8SC67JGHX7N490",
+   "call": "fault",
+   "before": {
+    "pos": [
+     3580.0,
+     128.0,
+     6017.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     3620.0,
+     128.0,
+     6057.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.PPBSD8NSK1CS8SC67JGHX7N490",
+   "call": "fault",
+   "before": {
+    "pos": [
+     3620.0,
+     128.0,
+     6057.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     3008.0,
+     1100.0,
+     6275.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.PPBSD8NSK1CS8SC67JGHX7N490",
+   "call": "fault",
+   "before": {
+    "pos": [
+     3008.0,
+     1100.0,
+     6275.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     5150.0,
+     -768.0,
+     6017.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK028RJPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     4790.0,
+     -860.0,
+     6013.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:0A3270",
+     "dz": -258.03
+    },
+    "why": "the learners' bench in Taleeka-Ma's teaching end, facing the arcane enchanter where she teaches spells",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK029RJPLACE",
+    "base": "King of the Murkmire.esp:0259F7",
+    "kind": "static",
+    "pos": [
+     5150.0,
+     -940.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a low stand beside the enchanter for the lesson's book and candles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK030RJPLACE",
+    "base": "King of the Murkmire.esp:09E0F0",
+    "kind": "light",
+    "pos": [
+     4990.0,
+     -640.0,
+     6225.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Hist gland's glow over the teaching end, the root halls' own light as Keeba Hollow hangs it over each sitting place",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK031RJPLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     4860.0,
+     250.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a sickbed in the tree-minders' healing end: the sick are brought here to be healed (design: is healed, trains Restoration)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK032RJPLACE",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     5040.0,
+     250.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second sickbed beside the first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK033RJPLACE",
+    "base": "Skyrim.esm:0D54FF",
+    "kind": "furniture",
+    "pos": [
+     5120.0,
+     -20.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the healers' tabletop alchemy set where the tree-minders make their draughts for the sick",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK034RJPLACE",
+    "base": "King of the Murkmire.esp:09E0F0",
+    "kind": "light",
+    "pos": [
+     4950.0,
+     -40.0,
+     6225.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Hist gland's glow over the healing end, the root halls' own light",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.PPBSD8NSK1CS8SC67JGHX7N490",
+   "before": {
+    "pos": [
+     5150.0,
+     -768.0,
+     6017.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4870,
+     -740,
+     6022
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "call": "fault",
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.LOOK028RJPLACE",
+   "before": {
+    "pos": [
+     4790.0,
+     -860.0,
+     6013.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:0A3270",
+     "dz": -258.03
+    }
+   },
+   "after": {
+    "pos": [
+     4640,
+     -860,
+     6012
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "call": "fault",
+   "n": 13,
+   "stroke": 12,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.LOOK029RJPLACE",
+   "before": {
+    "pos": [
+     5150.0,
+     -940.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4880,
+     -885,
+     6018
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "call": "fault",
+   "n": 14,
+   "stroke": 12,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.LOOK031RJPLACE",
+   "before": {
+    "pos": [
+     4860.0,
+     250.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4700,
+     250,
+     6018
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "call": "fault",
+   "n": 15,
+   "stroke": 12,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.LOOK032RJPLACE",
+   "before": {
+    "pos": [
+     5040.0,
+     250.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4880,
+     250,
+     6027
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "call": "fault",
+   "n": 16,
+   "stroke": 12,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.LOOK033RJPLACE",
+   "before": {
+    "pos": [
+     5120.0,
+     -20.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4910,
+     -20,
+     6091
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "call": "fault",
+   "n": 17,
+   "stroke": 12,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01BlackRoseJail",
+   "ref": {
+    "id": "helstrom.LOOKT128A01PLACE",
+    "base": "King of the Murkmire.esp:0259F5",
+    "kind": "static",
+    "pos": [
+     4910,
+     -20,
+     6028
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the healers' work table at the end of the healing way, the alchemy set on it",
+    "tier": "AGENT_INVENTED"
+   },
+   "call": "fault",
+   "n": 18,
+   "stroke": 12,
+   "at": "2026-12-15T17:08:04Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.LOOK033RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4910,
+     -20,
+     6091
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4910.0,
+     -20.0,
+     6027.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 13,
+   "at": "2026-12-15T17:08:04Z"
+  }
+ ]
+}
