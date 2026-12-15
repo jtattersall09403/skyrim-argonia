@@ -882,14 +882,17 @@ def test_from_the_stalled_queue_every_waiter_that_fits_starts_whatever_is_ahead(
     assert HL.may_run(tmp_path, q["shared test"], "shared test", entries, True, now)
 
 
-def test_under_pressure_the_background_yields_and_a_big_waiter_never_stops_the_others(tmp_path, monkeypatch):
+def test_the_state_of_14_55_the_background_seed_that_fits_starts_behind_a_head_that_does_not(tmp_path, monkeypatch):
+    """14:55: the shared test's seed (class 3, holding 4 GB of its 7.6, so needing 3.6 with 7.0 free) waited 1,463 s
+    behind seed-forms ArgoniaQuests (class 1, 7.6 GB, waited 3,338 s, no drain due). The 14:37 fixture had no
+    background waiter behind a work waiter short of memory, so the class rule was never exercised."""
     HL, q = _queue_state(tmp_path, monkeypatch, 3.0)
-    big = tmp_path / "queue" / f"1-{time.time_ns() - 10**12:020d}-200"
+    big = tmp_path / "queue" / f"1-{time.time_ns() - 3338 * 10**9:020d}-200"
     big.write_text(json.dumps({"kind": "seed-forms ArgoniaQuests", "pid": 200, "cwd": "/x"}))
     entries = HL._entries(tmp_path, "queue")
     assert not HL._fits(tmp_path, "seed-forms ArgoniaQuests")[0]
-    assert not HL.may_run(tmp_path, q["shared test"], "shared test", entries, True, time.time())   # yields
-    assert HL.may_run(tmp_path, q["build_db"], "build_db", entries, True, time.time())             # no head hold
+    assert HL.may_run(tmp_path, q["shared test"], "shared test", entries, True, time.time())
+    assert HL.may_run(tmp_path, q["build_db"], "build_db", entries, True, time.time())
 
 
 def test_a_settled_daemon_is_charged_what_it_holds_now(tmp_path, monkeypatch):
@@ -984,3 +987,18 @@ def test_a_wrapper_holding_almost_nothing_is_owed_nothing(tmp_path, monkeypatch)
     HL.record(tmp_path, "shared test", 4.9 * HL.GB, to_peak=3000.0)
     e = {"kind": "shared test", "pid": 1, "est": 4.9 * HL.GB, "t0": time.time() - 120}
     assert HL.owed(e, tmp_path) == 0.0
+
+
+def test_a_head_waiting_past_three_pass_times_drains_even_for_jobs_of_no_measured_duration(tmp_path, monkeypatch):
+    """15:00: seed-forms ArgoniaQuests (7.6 GB) had waited 3,791 s; the jobs holding the memory had no measured run
+    time, so no drain was ever due."""
+    HL, q = _queue_state(tmp_path, monkeypatch, 6.5)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.5 * HL.GB if pid == 7 else 0.0)
+    (tmp_path / "running" / "1-0-7").write_text(json.dumps({"kind": "unmeasured", "pid": 7, "cwd": "/x",
+                                                             "est": 2.5 * HL.GB, "t0": time.time() - 900}))
+    big = tmp_path / "queue" / f"1-{time.time_ns() - 3791 * 10**9:020d}-200"
+    big.write_text(json.dumps({"kind": "seed-forms ArgoniaQuests", "pid": 200, "cwd": "/x", "fixed": 7.6 * HL.GB}))
+    HL.record(tmp_path, "places draft check helstrom", 3.95 * HL.GB)
+    entries = HL._entries(tmp_path, "queue")
+    assert not HL.may_run(tmp_path, q["places draft check helstrom"], "places draft check helstrom", entries, True,
+                          time.time())

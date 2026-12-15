@@ -493,8 +493,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         return False   # the world is not free for it: memory and the world are granted together or not at all
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
-    if ticket.name.startswith("3-") and any(not f.name.startswith("3-") and not _fits_entry(d, e)[0] for f, e in q):
-        return False   # under pressure the background yields: a fixing job short of memory is never passed by it
+    # the background never waits for a class: under pressure the brake pauses it (brake_step), never a standing yield
+    # (2026-12-15 14:55: the shared test's seed, needing 3.6 GB with 7.0 free, waited 1,463 s behind a 7.6 GB head)
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]
@@ -515,8 +515,10 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         # head that could never fit (a daemon holds too much) is not waited for
         ending = [e for _, e in _entries(d, "running") if not long_lived(e.get("kind")) and not holds_children(e)]
         durs = estimates(d).get("_dur") or {}
-        soon = all(durs.get(e.get("kind", "")) and max(durs[e["kind"]]) - (now - float(e.get("t0") or now))
-                   <= PASS_HEAD_S.get(hp, 600.0) for e in ending)
+        pass_s = PASS_HEAD_S.get(hp, 600.0)
+        long_wait = now - int(ht) / 1e9 > 3 * pass_s   # past three pass times a job of no measured duration counts as due
+        soon = all(max(durs[e["kind"]]) - (now - float(e.get("t0") or now)) <= pass_s if durs.get(e.get("kind", ""))
+                   else long_wait for e in ending)
         if soon and _need(d, head) <= mem_available() + sum(tree_rss(e["pid"]) for e in ending) - RESERVE:
             return False
     return True

@@ -868,6 +868,17 @@ def _seg_dist(P, A, B):
     return np.linalg.norm(P[:, None, :] - X, axis=2)
 
 
+def _seg_dist_min(P, A, B, pairs: int = 1 << 20) -> float:
+    """The least plan distance from points P (n, 2) to segments A->B (m, 2), read in slices of about `pairs` point and
+    segment pairs: the same number as _seg_dist(P, A, B).min() without its (n, m, 2) arrays, which for a detailed bed
+    beside a carried room's walls reached 8.5 GB (Helstrom 01ArgonianHouseinside.8, 2026-12-15)."""
+    import numpy as np
+    if not len(P) or not len(A):
+        return math.inf
+    step = max(1, pairs // len(A))
+    return float(min(_seg_dist(P[i:i + step], A, B).min() for i in range(0, len(P), step)))
+
+
 def _stair_ends(T):
     """The two ends of a stair's walk line: [(plan segment A, B, z)] for its top and its bottom, each the plan extent of
     the triangle vertices lying in the highest (lowest) tenth of its height."""
@@ -1000,7 +1011,7 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
             k = ln.argmax(0)
             a = np.stack([A[r, ij[c][0]] for r, c in enumerate(k)])
             b = np.stack([A[r, ij[c][1]] for r, c in enumerate(k)])
-            best = float(_seg_dist(S, a, b).min())
+            best = _seg_dist_min(S, a, b)
         if best > BED_WALL:
             out.append({"id": p["id"], "edid": p.get("edid"), "rule": "free", "blocks": "no wall within " + _say(BED_WALL) + " of its sides or ends",
                         "dist": None if best == math.inf else round(best, 1),
