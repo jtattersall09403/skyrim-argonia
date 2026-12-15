@@ -44,7 +44,7 @@ def _own_lock_dir(tmp_path, monkeypatch):
 def test_why_leave():
     now = time.time()
     assert daemon.why_leave(D(), now, now, ROOT) is None
-    assert "idle" in daemon.why_leave(D(), now - daemon.WORKING_IDLE_S - 1, now, ROOT)
+    assert "idle" in daemon.why_leave(D(), now - daemon.IDLE - 1, now, ROOT)
     assert "gone" in daemon.why_leave(D(), now, now, Path("/nonexistent/tree"))
     assert "browser" in daemon.why_leave(D(browser=False), now, now, ROOT)
     assert "server" in daemon.why_leave(D(server=1), now, now, ROOT)
@@ -245,9 +245,9 @@ def test_a_daemon_gives_its_memory_back_after_its_call_when_a_first_class_job_as
     d = D(); d.t_start = now - 100
     assert daemon.why_leave(d, now - 5, now, ROOT) is None              # nothing asked
     heavy_lock.ask_release("seed-forms ArgoniaQuests")
-    monkeypatch.setattr(daemon, "held_gb", lambda: 4.0)    # a whole place's page: given back after its call
+    d.in_room = False    # a whole place's page: given back after its call
     assert "memory asked for by seed-forms ArgoniaQuests" in daemon.why_leave(d, now - 1, now, ROOT)
-    monkeypatch.setattr(daemon, "held_gb", lambda: 2.6)    # one room: given back once its agent pauses
+    d.in_room = True     # an agent working in a room: given back once it has stopped calling
     assert daemon.why_leave(d, now - 1, now, ROOT) is None
     assert daemon.why_leave(d, now - daemon.RELEASE_IDLE_S - 1, now, ROOT) is None   # an agent's pause, not its end
     assert daemon.why_leave(d, now - daemon.WORKING_IDLE_S + 30, now, ROOT) is None
@@ -270,7 +270,6 @@ def test_a_daemon_gives_freed_memory_back_and_keeps_two_scenes_at_most():
 def test_a_daemon_leaves_soon_when_the_machine_is_short_and_when_its_session_ends(monkeypatch):
     """2026-12-14: a finished agent's daemon held 13 GB with swap full until its 1200 s idle ran out."""
     from tools.places import heavy_lock
-    monkeypatch.setattr(daemon, "held_gb", lambda: 4.0)   # a whole place's daemon
     monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "64")
     now = time.time()
     last = now - daemon.SHORT_IDLE - 1
@@ -318,8 +317,8 @@ def test_an_ask_for_memory_waits_for_the_agent_to_pause(monkeypatch):
     monkeypatch.setattr(heavy_lock, "release_asked", lambda: now - 1)
     monkeypatch.setattr(heavy_lock, "release_by", lambda: "a big job")
     monkeypatch.setattr(daemon, "machine_short", lambda: None)
-    monkeypatch.setattr(daemon, "held_gb", lambda: 0.9)
     d = D()
+    d.in_room = True
     d.t_start = now - 100
     assert daemon.why_leave(d, now - 5, now, ROOT) is None
     assert daemon.why_leave(d, now - daemon.RELEASE_IDLE_S - 1, now, ROOT) is None   # an agent's pause, not its end
@@ -342,9 +341,9 @@ def test_a_room_daemon_stays_through_its_agents_pauses(monkeypatch):
     after IDLE."""
     monkeypatch.setattr(daemon, "machine_short", lambda: "short")
     now = time.time()
-    monkeypatch.setattr(daemon, "held_gb", lambda: 1.0)
-    assert daemon.why_leave(D(), now - 600, now, ROOT) is None
-    monkeypatch.setattr(daemon, "held_gb", lambda: 4.0)
+    d = D()
+    d.in_room = True
+    assert daemon.why_leave(d, now - 600, now, ROOT) is None
     assert "idle" in daemon.why_leave(D(), now - 600, now, ROOT)
 
 

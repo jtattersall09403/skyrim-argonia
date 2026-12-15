@@ -31,7 +31,7 @@ RELEASE_WINDOW_S = 300.0   # an ask for memory older than this is spent
 # (Helstrom 2026-12-15: median 2 s between calls, nine in ten under 41 s), and a daemon that leaves mid-room costs a
 # fresh admission (311 s mean wait over 15 restarts) and a scene load
 RELEASE_IDLE_S = float(os.environ.get("LOOK_RELEASE_IDLE", "60"))
-# a room's daemon (RELEASE_SMALL_GB or less) stays this long after its last call, a release ask included: the Helstrom
+# a daemon whose agent works inside a room stays this long after its last call, a release ask included: the Helstrom
 # agent's gaps between look calls (timelogs 0007-0008, 1,115 gaps) are p90 17 s, p95 102 s, and 23 over 900 s (the
 # ends of passes); a start costs a re-admission (279 to 618 s measured) and a page load
 WORKING_IDLE_S = float(os.environ.get("LOOK_WORKING_IDLE", "900"))
@@ -55,7 +55,6 @@ def expected_start_s() -> float | None:
     except (OSError, ValueError, KeyError):
         return None
     return sorted(xs)[len(xs) // 2] if xs else None
-RELEASE_SMALL_GB = 3.0   # more than one room drawing holds (2.3 to 2.8 GB measured: daemon, studio, browser): a whole place's page gives it back after the call in hand
 
 
 def held_gb(pid: int | None = None) -> float:
@@ -317,6 +316,7 @@ class Daemon:
         if place:   # charged and measured as the place it opens (Helstrom's scene is not an outpost's)
             from tools.places import heavy_lock
             heavy_lock.relabel(kind_of(place, verb, args))
+        self.in_room = verb == "in"
         sess = load_session(place)
         t0 = time.time()
         stamp = files_stamp(place)
@@ -401,7 +401,7 @@ def uncommitted(place: str, places=None) -> bool:
 def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
     """Why the daemon should leave now, or None: no request for IDLE seconds, its checkout gone, its browser or its
     studio server dead."""
-    room = held_gb() <= RELEASE_SMALL_GB   # a room's daemon: kept through its agent's pauses
+    room = bool(getattr(d, "in_room", False))   # an agent working inside a room: kept through its pauses
     if now - last >= (WORKING_IDLE_S if room else IDLE):
         return f"idle {now - last:.0f} s"
     owner = getattr(d, "owner", None)   # the agent session that started it (CLAUDE_PID): gone, nobody will call again
