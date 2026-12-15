@@ -2,9 +2,14 @@
 
 Every room behind a Helstrom door, judged against the building outside it, its use and its household. Sizes are
 measured from the pieces in game units (70 to a metre): the room is the extent of its shell pieces, the building is its
-model's own bounds at its scale. The rule (place-rooms, Fitting the building outside): a room may be a little larger
-than outside, as Skyrim's are, and larger where the building gives it room (a mound, a cave, a tower); a room twice
-the building's width or more, or two storeys behind a one-storey hut, is wrong.
+model's own bounds at its scale.
+
+The bar is Skyrim's own, measured over 66 vanilla buildings with their rooms (Skyrim.esm read, 2026-12-15;
+`docs/research/skyrim/interior-to-exterior-size.md`): a farmhouse, inn or longhouse holds a room 0.89 to 1.42 times its own width; a city house 1.0 to
+1.6 times, the 90th percentile 2.06 and Riften's largest 2.26; only Markarth, whose rooms are cut into the rock behind
+a facade, runs 2 to 10 times. So a room here is wrong for its building when it is more than 2.3 times the building's
+width (no Skyrim house behind a freestanding building goes past it), or when its shape cannot be that building (two
+storeys behind a one-storey hut, a cave behind a house door). The width ratio is in each row.
 
 The buildings outside are of four kinds, all mud:
 - **Tower**: the Velothi mud dome tower with its entrance porch, 1,360 x 1,700 (19 x 24 m), 15 m high.
@@ -18,19 +23,19 @@ arrival; a bed free of every wall), filled in as each room is done.
 
 | Room | Outside | Room's source | Room size | Fits? | Hand dressed | Beds (sleepers) | People | Verdict, worst for a player first |
 |---|---|---|---|---|---|---|---|---|
-| The Singing House | Tower | KotM Keeba Hollow's root caverns (KeebaRoots) | 9,129 x 9,211 (130 x 132 m), a maze of root tunnels | NO: kind (a cave network behind a house door) and size (7 times the tower) | no (16 rows: grave stakes down the ramp) | none | Huzeel-Tan, one shift | Re-house: KotM Keeba Hollow's Snail-Minder's house, 1,305 x 1,585, the tower's own size and shape; dress as the house of the dead |
+| The Singing House | Tower | KotM Keeba Hollow's root caverns (KeebaRoots) | 9,129 x 9,211 (130 x 132 m), a maze of root tunnels | NO: kind (a cave network behind a house door), width 5.4 times | no (16 rows: grave stakes down the ramp) | none | Huzeel-Tan, one shift | Re-house: KotM Keeba Hollow's Snail-Minder's house, 1,305 x 1,585, the tower's own size and shape; dress as the house of the dead |
 | The Tree-Minders' Hall | Cave mouth in mud rocks | Black Marsh's Black Rose jail (01BlackRoseJail) | the jail's whole cell, 40,000 units across | NO: kind (a stone jail) and size | no (2 rows: the enchanter and the urn case) | none | Taleeka-Ma | Re-house: the living-root hall the record promises (p046), KotM's Hist root halls (KeebaRoots) cut to its first halls, ends capped |
-| The Offering House (2) | Hut | KotM Lilmoth bakery | 1,901 x 1,329, two storeys | NO: 3.4 times the hut, two storeys behind one | yes (153 rows) | none | Meeja-Tsoi (quest) | Judge by its still; re-house or move the trade to a bigger building |
-| The Pottery (12) | Hut | KotM Lilmoth glass foundry | 1,475 x 1,497 | NO: 2.6 times | yes (73 rows) | none | 2 | as above |
-| Gaxeel-Oru's House (.10) | Hut | KotM Keeba crafter's house | 1,542 x 1,766 | NO: 2.8 times | no (9 rows) | 5 (4) | 4 | Re-house into a hut-sized plan, dress |
-| Hameel-Jo's House (.14) | Hut | KotM Keeba fisher's house | 1,640 x 1,537 | NO: 2.8 times | yes (Mud Lane .14) | 6 (4) | 4 | as above |
-| Xaleet-Ur's House (.16) | Hut | KotM Lilmoth lumberworks barracks | 1,402 x 1,526 | NO: 2.6 times | yes (154 rows) | 6 (3) | 3 | as above |
-| Beelum-Sah's House (.11) | Hut | KotM Lilmoth stablemaster's house | 1,101 x 964, 17 m high | NO: two levels behind a hut | yes (Mud Lane .11) | 6 (4) | 4 | as above |
-| The Hide House (6) | Hut | KotM Lilmoth carpenters | 1,049 x 1,264 | borderline: 2 times | yes (Gate) | none | 3 | judge by its still |
-| The Net Loft (8) | Hut | KotM Lilmoth fishery | 1,049 x 914 | borderline: 1.8 times | yes | none | 3 | judge by its still |
-| The Smokehouse (17) | Hut | KotM Seekhat fisher's hut | 1,129 x 563 | borderline: twice as long | yes | none | 2 | judge by its still |
-| Ajum-Teel's House (38) | Hut | KotM Seekhat tree-minder's hut | 1,148 x 615 | borderline: twice as long | yes | 1 (1) | 1 | judge by its still |
-| The Market Smithy | Dome | KotM Lilmoth ironworks | 4,624 x 2,429 | NO: 3.4 times; record names this room | no (11 rows) | none | Bexeeh-Tul | cut to the forge hall (room.cut) or re-house |
+| The Offering House (2) | Hut | KotM Lilmoth bakery | 1,901 x 1,329, two storeys | NO: width 3.5 times, two storeys behind one | yes (153 rows) | none | Meeja-Tsoi (quest) | Re-house into a plan of the hut's size; its trade dressed again |
+| The Pottery (12) | Hut | KotM Lilmoth glass foundry | 1,475 x 1,497 | NO: width 2.7 times | yes (73 rows) | none | 2 | Re-house into a plan of the hut's size; its trade dressed again |
+| Gaxeel-Oru's House (.10) | Hut | KotM Keeba crafter's house | 1,542 x 1,766 | NO: width 3.2 times | no (9 rows) | 5 (4) | 4 | Re-house into a hut-sized plan, dress |
+| Hameel-Jo's House (.14) | Hut | KotM Keeba fisher's house | 1,640 x 1,537 | NO: width 2.9 times | yes (Mud Lane .14) | 6 (4) | 4 | as above |
+| Xaleet-Ur's House (.16) | Hut | KotM Lilmoth lumberworks barracks | 1,402 x 1,526 | NO: width 2.6 times | yes (154 rows) | 6 (3) | 3 | as above |
+| Beelum-Sah's House (.11) | Hut | KotM Lilmoth stablemaster's house | 1,101 x 964, 17 m high | NO: width 2.0 times, but three levels behind a one-storey hut | yes (Mud Lane .11) | 6 (4) | 4 | as above |
+| The Hide House (6) | Hut | KotM Lilmoth carpenters | 1,049 x 1,264 | yes: width 2.3 times, Skyrim's top | yes (Gate) | none | 3 | look |
+| The Net Loft (8) | Hut | KotM Lilmoth fishery | 1,049 x 914 | yes: width 1.9 times | yes | none | 3 | look |
+| The Smokehouse (17) | Hut | KotM Seekhat fisher's hut | 1,129 x 563 | yes: width 2.1 times | yes | none | 2 | look |
+| Ajum-Teel's House (38) | Hut | KotM Seekhat tree-minder's hut | 1,148 x 615 | yes: width 1.9 times | yes | 1 (1) | 1 | look; bed |
+| The Market Smithy | Dome | KotM Lilmoth ironworks | 4,624 x 2,429 | NO: width 4.7 times; the record names this room | no (11 rows) | none | Bexeeh-Tul | cut to the forge hall (room.cut) or re-house |
 | Wujeel's House (.4) | Mound | KotM Lilmoth healer's hut | 914 x 1,049 | yes | partly (beds by the people stage, not by hand) | 6 (5) | 5 | owner: beds random; re-lay the beds by hand, dress for an apothecary's household |
 | Poles-Upriver's House (.0) | Mound | KotM Seekhat fisher's hut | 1,129 x 563 | yes | no (6 rows) | 6 (6) | 6 | dress by hand; beds |
 | Weighs-Every-Coin's House (.2) | Mound | KotM Alten general store | 1,494 x 559 | yes | no (4 rows) | 4 beds, 6 places (5) | 5 | dress; beds |

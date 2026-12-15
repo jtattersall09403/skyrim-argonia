@@ -55,19 +55,26 @@ def assign(sleepers: list[str], beds: list[tuple[str, int]]) -> dict[str, str]:
 
 
 def agents_hand(row: dict) -> bool:
-    """A row an agent's hand made in the room (placed or swapped in by `look`): its id says so."""
-    return ".LOOK" in str(row.get("id") or "")
+    """A row an agent's hand made in the room: placed or swapped in by `look` (its id says so), or laid by an agent's
+    draft row (its tier an agent's, `AGENT_...`), and never one carrying the owner's own words (`why_tier`)."""
+    if "OWNER" in str(row.get("why_tier") or "") or "OWNER" in str(row.get("tier") or ""):
+        return False
+    return ".LOOK" in str(row.get("id") or "") or str(row.get("tier") or "").startswith("AGENT")
 
 
 def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | None = None,
-            places: Path = PLACES, bundles: Path = io.BUNDLES, refit: bool = False) -> dict:
+            places: Path = PLACES, bundles: Path = io.BUNDLES, refit: bool = False, cut: list | None = None) -> dict:
     pdir = places / place_id
     sdir = pdir / "spaces" / space
     info_old = json.loads((sdir / "space.json").read_text())
     old_refs = _jsonl(sdir / "refs.jsonl")
     placed = [r for r in old_refs if r.get("kind") != "door" and not r.get("removed")
               and (not r.get("src") or r.get("why"))]
-    if placed and not (refit and all(agents_hand(r) for r in placed)):
+    hands = {r["id"] for r in placed if agents_hand(r)}
+    # a light the lights stage laid for an agent's fixture (its id the fixture's with "L") goes with the fixture
+    hands |= {r["id"] for r in placed if r.get("kind") == "light" and str(r["id"])[:-1] in hands
+              and str(r["id"]).endswith("L")}
+    if placed and not (refit and all(r["id"] in hands for r in placed)):
         raise ValueError(f"{space} holds things placed by hand ({len(placed)}): re-house a room before furnishing it"
                          + ("" if refit else ", or give --refit to take an agent's own furnishing out with the old plan"))
     if refit and placed:
@@ -75,7 +82,7 @@ def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | N
     place = json.loads((pdir / "place.json").read_text())
     if info_old.get("added") and any((a.get("room") or {}).get("space") == space
                                      for a in (place.get("draft") or {}).get("add") or []):
-        return rehouse_added(place_id, space, copy_of, why, door_src, places, bundles)
+        return rehouse_added(place_id, space, copy_of, why, door_src, places, bundles, cut)
     # a carried room, or a room added by hand (no draft.add row leads into it): re-housed behind its door outside
     ext_p = pdir / "spaces" / "exterior" / "refs.jsonl"
     ext = _jsonl(ext_p)
@@ -93,7 +100,8 @@ def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | N
     nordic = adds.room_nordic(keys, bases, io.nordic_review())
     replace = io.replacements(place.get("draft") or {}, {**bases})
     arrival = (door.get("door") or {}).get("arrival")
-    spec = {"copy_of": copy_of, "space": space, **({"door": door_src} if door_src else {})}
+    spec = {"copy_of": copy_of, "space": space, **({"door": door_src} if door_src else {}),
+            **({"cut": {"box": list(cut)}} if cut else {})}
     sid, info, refs = adds.room(place_id, door, spec, src, replace, nordic, None, arrival)
     if not info_old.get("added"):
         info.pop("added", None)     # a room added by hand stays marked added: no stage takes it out
@@ -106,7 +114,7 @@ def rehouse(place_id: str, space: str, copy_of: str, why: str, door_src: str | N
 
 
 def rehouse_added(place_id: str, space: str, copy_of: str, why: str, door_src: str | None,
-                  places: Path, bundles: Path) -> dict:
+                  places: Path, bundles: Path, cut: list | None = None) -> dict:
     """An added room (a `draft.add` door's `room`): its row's room takes the other plan (its way out and drops,
     which named the old cell's refs, go), the add stage copies it again, and the household sleeps in its beds."""
     pdir = places / place_id
@@ -117,7 +125,8 @@ def rehouse_added(place_id: str, space: str, copy_of: str, why: str, door_src: s
         raise ValueError(f"{space}: {len(rows)} draft.add rows lead into it; re-house a room with one way in")
     was = rows[0]["room"].get("copy_of")
     rows[0]["room"] = {k: v for k, v in rows[0]["room"].items() if k not in ("door", "drop", "strip", "cut", "whole")}
-    rows[0]["room"].update(copy_of=copy_of, **({"door": door_src} if door_src else {}))
+    rows[0]["room"].update(copy_of=copy_of, **({"door": door_src} if door_src else {}),
+                           **({"cut": {"box": list(cut)}} if cut else {}))
     rows[0]["room"]["rehoused"] = {"from": was, "why": why}
     pj.write_text(json.dumps(place, indent=1, ensure_ascii=False) + "\n")
     from tools.places.draft import stages
@@ -192,13 +201,15 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--why", default="")
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--refit", action="store_true", help="take an agent's own furnishing of the room out with its old plan")
+    ap.add_argument("--cut", help="x1,y1,x2,y2: only the part of the new plan's cell inside this box (place-kit-rooms, Grown)")
     a = ap.parse_args(argv)
     if a.show or not a.copy_of:
         print(json.dumps(show(a.place, a.space), indent=1, ensure_ascii=False))
         return 0
     if len(a.why.split()) < 6:
         ap.error("--why takes a sentence: why this plan fits the building and its household")
-    got = rehouse(a.place, a.space, a.copy_of, a.why, a.door, refit=a.refit)
+    cut = [float(v) for v in a.cut.split(",")] if a.cut else None
+    got = rehouse(a.place, a.space, a.copy_of, a.why, a.door, refit=a.refit, cut=cut)
     # the room's doors seated again in the plan they now stand in, by the code restoredoor uses (place-doors)
     from tools.places.draft import doors
     rows = _jsonl(PLACES / a.place / "spaces" / a.space / "refs.jsonl")

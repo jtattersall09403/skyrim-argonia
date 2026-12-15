@@ -160,11 +160,14 @@ A room fits the building it is behind, judged early, once its shell is chosen an
   `"directional"` (`[r, g, b]`) and `"directional_fade"` (0 to 1) written on the cell itself. A room whose source
   throws a hard directional light and sharp shadows is softened with a dim directional (about `[40, 36, 30]`) and a
   low `"directional_fade"` (about 0.2), its warmth left to its fixtures.
-- **Shape and size.** The room is the size the outside promises; its footprint follows the building's (a small square house never opens on a star of halls);
-  it may be a little larger than the outside, as Skyrim's are, and larger where the building gives the room: a
-  house built into a bank or a cliff, a cellar under it, a hut whose stilts stand over a deck below. Compare the
-  two from real meshes: `look <place> at <building>` and `section` outside, `in <room> overview` inside, the
-  room's plan against the building's. A cave or a ruin under a mound is compared with the relief over it.
+- **Shape and size.** The room is the size the outside promises; its footprint follows the building's (a small square house never opens on a star of halls).
+  Skyrim's rooms run 0.9 to 1.6 times their building's width (a farmhouse or inn 0.89 to 1.42, a city house up to
+  2.26 in Riften; `docs/research/skyrim/interior-to-exterior-size.md`): a room more than 2.3 times its building's
+  width, or with more storeys than the building shows, takes another plan; it is larger only where the building
+  gives the room, as Markarth's rooms cut into the rock behind a facade: a house built into a bank or a cliff, a
+  cellar under it, a hut whose stilts stand over a deck below. Compare the two from real meshes: `look <place> at
+  <building>` and `section` outside, `in <room> overview` inside, the room's plan against the building's. A cave or a
+  ruin under a mound is compared with the relief over it.
 - **Floors.** A two-storey building has its upper room above the ground floor and its cellar below, joined by
   stairs or a ladder laid without a gap, never by a trapdoor where the source has a stair.
 - **The door and the arrival.** The room's way in stands on the side of the room that matches the building's door

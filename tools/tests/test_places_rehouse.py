@@ -83,3 +83,23 @@ def test_rehousing_an_added_room_leaves_every_other_room_byte_identical(tmp_path
         assert (pdir / rel).read_text() == text, rel
     assert not (pdir / "spaces/T").joinpath("refs.jsonl").exists()
     assert "pl.R.1" in (pdir / "spaces/R/refs.jsonl").read_text()
+
+
+def test_an_agents_draft_row_is_its_hand_and_the_owners_words_are_not():
+    assert rehouse.agents_hand({"id": "pl.RPHR11001", "tier": "AGENT_INVENTED"})
+    assert not rehouse.agents_hand({"id": "pl.RPHR11002", "tier": "AGENT_INVENTED", "why_tier": "OWNER_STATED"})
+    assert not rehouse.agents_hand({"id": "pl.X1", "src": "a:1", "why": "moved"})
+
+
+def test_refit_takes_an_agents_lantern_with_the_light_laid_for_it(tmp_path):
+    sdir = tmp_path / "pl" / "spaces" / "R"
+    sdir.mkdir(parents=True)
+    (sdir / "space.json").write_text(json.dumps({"space_id": "R", "copy_of": "a/b"}))
+    rows = [{"id": "pl.RP1", "kind": "clutter", "base": "k:lan", "tier": "AGENT_INVENTED", "why": "a lantern"},
+            {"id": "pl.RP1L", "kind": "light", "base": "k:light", "why": "the light k:lan carries"}]
+    (sdir / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (tmp_path / "pl" / "place.json").write_text(json.dumps({"draft": {}}))
+    (tmp_path / "pl" / "spaces" / "exterior").mkdir()
+    (tmp_path / "pl" / "spaces" / "exterior" / "refs.jsonl").write_text("")
+    with pytest.raises(ValueError, match="doors outside"):   # past the hand check: no door outside in this tree
+        rehouse.rehouse("pl", "R", "c/d", "a reason of more than six words here", places=tmp_path, refit=True)
