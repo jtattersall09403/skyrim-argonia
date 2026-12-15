@@ -282,8 +282,9 @@ def build() -> db.World:
                  why=r.get("why", "unresearched"), statement_tier_id=r.get("statement_tier_id", "EXTRAPOLATED"))
 
     # regions
-    g = np.asarray(Image.open(f.REGION_MAP).convert("RGB")).astype(int)
-    a = np.asarray(Image.open(f.BASE_MAP).convert("RGB")).astype(int)
+    # the two maps kept as bytes, each cell's box widened to int when read: whole maps as int were 0.48 GB of the 1.0 GB peak
+    g = np.asarray(Image.open(f.REGION_MAP).convert("RGB"))
+    a = np.asarray(Image.open(f.BASE_MAP).convert("RGB"))
     by_region = defaultdict(list)
     xs_on, ys_on = f.cell_range()
     for c, r in cell_region.items():
@@ -295,18 +296,20 @@ def build() -> db.World:
         cols = []
         for c in by_region[rid]:
             l, t, rr, b = f.cell_px_box(*c)
-            A, G = a[t:b, l:rr], g[t:b, l:rr]
+            A, G = a[t:b, l:rr].astype(int), g[t:b, l:rr].astype(int)
             plain = (np.abs(A - (216, 193, 177)).sum(-1) < 20)
             if plain.any():
                 cols.append(np.median(G[plain], 0))
         if not cols:
             for c in by_region[rid]:
                 l, t, rr, b = f.cell_px_box(*c)
-                cols.append(np.median(g[t:b, l:rr].reshape(-1, 3), 0))
+                cols.append(np.median(g[t:b, l:rr].astype(int).reshape(-1, 3), 0))
         r = regions_r.get(rid, {})
         w.insert("region", id=rid, name=name, map_label=label, kind=kind, map_hex=hexrgb(np.median(cols, 0)),
                  label_px=px, label_py=py, **{k: r.get(k) for k in region_cols})
         write_notes(w, "region", rid, r, source)
+
+    del g, a
 
     # cells (their danger bands are set by danger.py once places and roads are in); margin cells are border scenery
     mfile = f.OUT / "margin_cells.json"
