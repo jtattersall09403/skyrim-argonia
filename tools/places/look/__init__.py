@@ -3,7 +3,7 @@
 started on first use and gone when idle; prints JSON (a PNG path and/or numbers) on stdout.
 
 Views: at <thing> [--from n|ne|e|se|s|sw|w|nw] [--eye|--high|--top]; orbit <thing>; walk <from> <to>;
-section <x1,y1> <x2,y2> | section <thing> [--axis] [--slab u]; overview. Every view: [--plain] [--size WxH] [--grid] [--mesh]
+section <x1,y1> <x2,y2> | section <thing> [--axis] [--slab u]; overview (in a room: --walls adds each wall, the room's sheet). Every view: [--plain] [--size WxH] [--grid] [--mesh]
 [--no-canopy | --canopy] [--stage R (a clean stage: nothing placed past R units of the subject drawn)] [--lit] [--ceiling u] [--noon | --clear (a clear midday for stills shown to people)]. Every verb: [--people] draws people as named stand-ins; [--state <quest state>] sees the place as the player
 does in that state of the place's states.jsonl (`python -m tools.places states <place>` lists them; none: the game's start).
 Inside a room: look <place> in <room id or the name its door shows> <verb> ... (every verb; `door` is its way out).

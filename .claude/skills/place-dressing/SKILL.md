@@ -14,13 +14,25 @@ Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is 
 Every room of every interior, carried or made, is dressed by hand for what it is in the game, for the household
 `place-rooms` gave it; a carried room is never stripped to start again. Each room goes round one loop:
 
-- **Inventory**: list what the room holds (`look <place> in <room> overview`, `interiors <place> check --space <room>`).
+- **Inventory**: `look <place> in <room> overview --walls` (the room's sheet: plan, door view, each wall) and
+  `interiors <place> check --space <room>`.
 - **Analyse**: hold each thing against the room's use and household (the rules below): what serves it, what belongs to
   another use or culture, what is missing, what is out of place.
-- **Plan and design**: write the room's use, what goes, what moves and what comes, by the rules below and the
-  interior guidance (`place-rooms`, [room goods](../../../docs/design/room-goods.md)).
-- **Implement**: remove, move and add by hand in a scratch session.
-- **Review and iterate**: look again from the way in and round the room, and go round the loop until it reads as its use.
+- **Plan on paper**: from the sheet's plan (its coordinates) and the check, write every removal, move and addition with its spot
+  (x,y,z on a named surface) before touching the room, by the rules below and the interior guidance (`place-rooms`,
+  [room goods](../../../docs/design/room-goods.md)).
+- **Implement in one batch**: every hand of the plan in a scratch session, `probe` after each placing (numbers,
+  seconds; never a still), then `settle` the room once.
+- **One look, mend, one look**: `interiors <place> check --space <room> --session`, then the room's sheet again;
+  mend what both show, then `at <thing> --eye` only for the few things the sheet cannot settle (a thing seated on a
+  rough top, a vignette); the hand-over look last.
+
+**Working a room in a few calls.** A still is the dear call (a render, seconds to minutes when the machine is busy); a number is cheap. A room is done
+in about four looks: the sheet to inventory it, the sheet after the batch, `at` for the one or two close questions,
+and the hand-over sheet. Placing is judged by `probe`, `settle` and the check (real triangles, numbers); a still is
+taken to judge what numbers cannot (how the room reads, a thing's seat by eye), never once per piece. Keep calling:
+the viewer stays up while calls come within a minute of each other and leaves after five idle minutes, so a room is
+worked through without long pauses between its calls.
 
 The room is judged looking from the way in at eye
 level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands

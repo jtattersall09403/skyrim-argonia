@@ -172,7 +172,9 @@ adds a neutral fill for judging shape; the plan from above always has it); its s
 blocker, and its plan view is framed on its furnishing with what roofs it left out.
 
 1. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
-   facing as the arrival turns the player (what the game shows first).
+   facing as the arrival turns the player (what the game shows first). `overview --walls` is the room's sheet: those
+   two and each wall at eye height from the furnished middle, six tiles in one call; it is the look a room's work is
+   judged by (`place-dressing`, Working a room in a few calls).
 2. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
    floor under it): floating and unresolved pieces, a door with no floor, and every **opening onto the
    void** (a cut room's edge left open, a hole in the shell), each with the side it lies to and where. An opening

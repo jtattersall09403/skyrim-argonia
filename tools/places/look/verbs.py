@@ -305,7 +305,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                           "mesh": False, "lit": False, "ceiling": True, "no-canopy": False, "canopy": False,
                           "once": False, "grid": False, "distance": True, "stand": True, "face": True, "own-light": False, "stand-report": False,
                           "no-plants": False, "stations": True, "no-grass": False, "no-inside": False,
-                          "arrival": True, "street": True, "sheet": False, "figure": True})
+                          "arrival": True, "street": True, "sheet": False, "figure": True, "walls": False})
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
@@ -604,8 +604,16 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             th = {"name": name, "lo": c2["box"][0], "hi": c2["box"][1]}
             i1, _ = draw.annotate(i1, c1, sc, None, faults, f"{name}: from its door, eye height", grid=False)
             i2, _ = draw.annotate(i2, c2, sc, th, faults, f"{name} from above, ceiling cut at {c2['ceiling']:.0f}", grid=bool(o.get("grid")))
-        img = draw.sheet([i2, i1], 2)
-        timing |= {"shot_ms": [r1["ms"], r2["ms"]]}
+        tiles, rms = [i2, i1], [r1["ms"], r2["ms"]]
+        if o.get("walls"):   # the room's sheet: each wall at eye height from the furnished middle, in the same call
+            for cw in wall_cams(sc, c2, w, h):
+                iw, rw = shot(cw)
+                if not plain:
+                    iw, _ = draw.annotate(iw, cw, sc, None, faults, f"{name}: {cw['label']}, eye height", grid=False)
+                tiles.append(iw)
+                rms.append(rw["ms"])
+        img = draw.sheet(tiles, 2 if len(tiles) <= 2 else 3)
+        timing |= {"shot_ms": rms}
         res = {"cam": None, "img": img}
         if not keep:
             res = {"png": _save(img, _out(place, f"overview-{_slug(space)}"), c2 | {"tiles": [c2, c1]}), "space": space,
@@ -1124,6 +1132,19 @@ def room_overview(sc, w, h, o) -> tuple[dict, dict]:
     eye = {"pos": [float(at[0]), float(at[1]), z], "target": [float(look[0]), float(look[1]), z - 20], "up": [0, 0, 1],
            "fov": 75, "w": w, "h": h, "near": 4, "far": 20000, "space": sc.space}
     return eye, top
+
+
+def wall_cams(sc, top: dict, w: int, h: int) -> list[dict]:
+    """Four eye-height views from the middle of the room's furnished plan (the overview's top frame), one to each
+    wall: the room's sheet (`overview --walls`)."""
+    (x1, y1, _), (x2, y2, _) = top["box"]
+    mid = first_step_in(sc, np.array([(x1 + x2) / 2, (y1 + y2) / 2]), (x1, y1, x2, y2))
+    z = _floor_at(sc, *mid) + geom.EYE
+    cams = []
+    for label, (dx, dy) in (("north wall", (0, 1)), ("east wall", (1, 0)), ("south wall", (0, -1)), ("west wall", (-1, 0))):
+        cams.append({"pos": [float(mid[0]), float(mid[1]), z], "target": [float(mid[0]) + dx * 500, float(mid[1]) + dy * 500, z - 40],
+                     "up": [0, 0, 1], "fov": 75, "w": w, "h": h, "near": 4, "far": 20000, "space": sc.space, "label": label})
+    return cams
 
 
 def voids(d, place, strokes, sc, n: int = 16, size: int = 48) -> list[dict]:
