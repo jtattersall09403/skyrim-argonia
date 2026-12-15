@@ -19,21 +19,23 @@
   ]
  },
  "places-write": {
-  "version": 1,
-  "why": "the plugin writer keys by version from 2026-12-14",
+  "version": 2,
+  "why": "2026-12-15 (#128 item 9): the dump carries each base's name (base_name) for the takeable check",
   "code": [
-   "tools/ArgoniaPlaces/Build/*.cs"
+   "tools/ArgoniaPlaces/Build/*.cs",
+   "tools/ArgoniaPlugin/ForeignCopy.cs"
   ]
  },
  "places-check": {
-  "version": 1,
-  "why": "every place check keys by version from 2026-12-14",
+  "version": 2,
+  "why": "2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name",
   "checks": {},
   "code": [
    "tools/places/check.py",
    "tools/places/footing.py",
    "tools/places/outline_overlap.py",
-   "tools/places/facing.py"
+   "tools/places/facing.py",
+   "tools/places/takeable.py"
   ]
  },
  "argonia": {

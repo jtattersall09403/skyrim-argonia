@@ -177,6 +177,9 @@ static class C
         if (d["base"] is string bk && bk != "" && Any(Fk(bk), cache, placed, recs) is { } b)
         {
             d["base_type"] = Sig(b); d["base_edid"] = b.EditorID; d["model"] = Model(b);
+            // the base's own name as its plugin carries it inline (a localized plugin read without its strings gives none):
+            // the place check `takeable` reads it for a base of ours
+            d["base_name"] = b is Mutagen.Bethesda.Plugins.Aspects.INamedGetter nb ? nb.Name : null;
             if (b is IObjectBoundedGetter ob && ob.ObjectBounds is { } bb) d["bounds"] = new[] { bb.First.X, bb.First.Y, bb.First.Z, bb.Second.X, bb.Second.Y, bb.Second.Z };
         }
         return d;

@@ -9,7 +9,8 @@ function of one context dict, so tools/tests can feed it a small broken fixture 
 
 Checks: seat, overlap, doors, people, population (people against Skyrim's for the kind), navmesh, land, clear, services, nordic, rooms, levelled, plugin (masters, links),
 jail, primitives, stock and promises (a stocked place: tools/places/stock/verify.py), and parity (the game shows
-what the studio shows: enabled at the start, models and textures laid, load doors with teleports, sane scales).
+what the studio shows: enabled at the start, models and textures laid, load doors with teleports, sane scales), and
+takeable (a thing to take or open is named; nothing laid as clutter rolls yet cannot be taken).
 """
 from __future__ import annotations
 
@@ -2819,6 +2820,19 @@ def check_owners(ctx) -> list[str]:
     return fails
 
 
+def check_takeable(ctx) -> list[str]:
+    """Every loose thing to take or open shows its name and prompt, and nothing laid as clutter rolls when nudged yet
+    can never be taken (tools/places/takeable.py), less the place's owed list."""
+    from tools.places import takeable
+    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"])
+    m = mine(ctx)
+    fails, owed = takeable.apply_owed(takeable.findings(m["rows"], m["refs"]), takeable.owed_rows(pdir))
+    NOTES.extend(f"takeable owed ({takeable.OWED}): {o}" for o in owed)
+    if owed:
+        NOTES.append(f"takeable: {len(owed)} owed in {pdir.name}/{takeable.OWED}, each to be cured and its row deleted")
+    return fails
+
+
 def footing_found(ctx) -> list[dict]:
     """The footing measure's findings for the place on the game's own land and the built poses."""
     from tools.places import footing
@@ -2858,13 +2872,14 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
           "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity,
-          "faces": check_faces, "wildlife": check_wildlife, "footing": check_footing, "owners": check_owners}
+          "faces": check_faces, "wildlife": check_wildlife, "footing": check_footing, "owners": check_owners,
+          "takeable": check_takeable}
 
 
 # a place check added since 2026-12-07 lands with its owed list in every drafted place (one row a finding it makes there
 # on the day it lands, each cured by the place's agent and its row deleted), never red on them
 # (docs/design/what-your-change-is-tested-on.md; tools/tests/test_places_owed_lists.py)
-OWED_LISTS = {"footing": "footing_owed.jsonl", "owners": "owners_owed.jsonl"}
+OWED_LISTS = {"footing": "footing_owed.jsonl", "owners": "owners_owed.jsonl", "takeable": "takeable_owed.jsonl"}
 CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "population", "navmesh", "streets", "land", "clear",
                       "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
                       "parity", "faces", "wildlife")

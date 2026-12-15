@@ -444,6 +444,9 @@ def broken(name):
         lean = {"id": "t.leanto", "model": "test/leanto-check.nif", "m": xform.matrix([0, 0, 64], [0, 0, 0], 1.0),
                 "lo": [0, 0, 0], "hi": [300, 120, 220], "resolved": True, "kind": "building", "edid": "leanto"}
         c["footing_scene"], c["ground_fn"] = ([lean], []), (lambda x, y: 0.0)
+    elif name == "takeable":   # the hut's base made a chest of ours with no name: no prompt to open it
+        r = next(r for r in c["dump"]["refs"] if r["fk"] == k(1))
+        r.update(base="ArgoniaNWPlaces.esp:000999", base_type="CONT", base_name="")
     return c
 
 
@@ -1228,3 +1231,22 @@ def test_a_trader_who_says_other_hours_than_their_record_fails(tmp_path):
     assert any("trades in The Offering House" in b for b in C.said_hours_problems(ctx, [npc], tmp_path))
     ctx["dump"]["factions"][0]["plvd"] = {"cell": k(0x920)}
     assert C.said_hours_problems(ctx, [npc], tmp_path) == []
+
+
+def test_a_loose_thing_to_take_is_named_and_none_rolls_untakeable(tmp_path):
+    """A thing of ours to take or open with no name, and a clutter moveable static, are found; a named one, a vanilla
+    base and a banner are not; an owed row holds its finding and a cured one is called stale (owner, #128)."""
+    from tools.places import takeable as T
+    rows = {"A:1": {"id": "p.chest", "space": "hold"}, "A:2": {"id": "p.named", "space": "hold"},
+            "A:3": {"id": "p.rag", "space": "hold"}, "A:4": {"id": "p.banner", "space": "hold"},
+            "A:5": {"id": "p.vanilla", "space": "hold"}}
+    refs = {"A:1": {"base": "ArgoniaNWPlaces.esp:000001", "base_type": "CONT", "base_name": "", "pos": [1, 2, 3]},
+            "A:2": {"base": "ArgoniaNWPlaces.esp:000002", "base_type": "CONT", "base_name": "Chest"},
+            "A:3": {"base": "Skyrim.esm:06E7A4", "base_type": "MSTT", "base_edid": "Rag01", "model": "meshes/clutter/common/rag01.nif"},
+            "A:4": {"base": "Skyrim.esm:000003", "base_type": "MSTT", "model": "meshes/clutter/banners/genericbannerred01.nif"},
+            "A:5": {"base": "Skyrim.esm:000004", "base_type": "MISC", "base_name": None}}
+    found = T.findings(rows, refs)
+    assert sorted(T._ref_of(f) for f in found) == ["p.chest", "p.rag"]
+    fails, owed = T.apply_owed(found, [{"id": "p.rag"}, {"id": "p.gone"}])
+    assert [T._ref_of(f) for f in owed] == ["p.rag"]
+    assert any("p.chest" in f for f in fails) and any("p.gone" in f and "delete the row" in f for f in fails)
