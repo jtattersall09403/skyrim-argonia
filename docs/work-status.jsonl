@@ -679,3 +679,4 @@
 {"item": "ask:i128-32:landed", "state": "done", "evidence": "d4e8aacdf: ecology: hostile people groups hold only looks that attack, no test actor (owner #128 item 32)", "at": "2026-12-15T15:14:12Z"}
 {"item": "ask:i128-31:landed", "state": "done", "evidence": "734138f4b: Karsh-Naal: the longhouse's chests hold the camp's reward; every carried item with its maker's story script taken out of", "at": "2026-12-15T15:18:25Z"}
 {"item": "ask:room-look-speed", "state": "start", "by": "room-look deliver abcd4e55715079c5d", "evidence": "room-look deliver abcd4e55715079c5d", "at": "2026-12-15T15:41:08Z"}
+{"item": "ask:i128-41:landed", "state": "done", "evidence": "4d43af49c: board: every tab one template from one shape; this session's chart hourly from its cards (owner, #128)", "at": "2026-12-15T15:55:30Z"}
