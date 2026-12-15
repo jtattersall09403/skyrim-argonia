@@ -322,3 +322,37 @@ def test_a_shape_swapped_by_alternate_textures_needs_none_of_its_own():
         assert a.swapped("meshes\\x.nif", [("MODL", b"x.nif")]) == set()
     finally:
         texsets.shapes = orig
+
+
+def _sub(sig: bytes, data: bytes) -> bytes:
+    import struct
+    return sig + struct.pack("<H", len(data)) + data
+
+
+def _rec(sig: bytes, fid: int, body: bytes) -> bytes:
+    import struct
+    return sig + struct.pack("<III", len(body), 0, fid) + b"\0" * 8 + body
+
+
+def _grup(label: bytes, gtype: int, inner: bytes) -> bytes:
+    import struct
+    return b"GRUP" + struct.pack("<I", 24 + len(inner)) + label + struct.pack("<i", gtype) + b"\0" * 8 + inner
+
+
+def test_a_streamed_plugin_yields_what_a_whole_read_holds(tmp_path):
+    """2026-12-15: the assets audit and the landing check read the world file whole (2.9 and 2.6 GB); streamed, each
+    pass walks the mapped file and gives the same records, in order, with their groups, the top-level filter kept."""
+    import struct
+    hdr = _rec(b"TES4", 0, _sub(b"HEDR", b"\0" * 12) + _sub(b"MAST", b"Skyrim.esm\0"))
+    stat = _grup(b"STAT", 0, _rec(b"STAT", 0x01000800, _sub(b"EDID", b"Rock\0") + _sub(b"MODL", b"r.nif\0")))
+    refs = _rec(b"REFR", 0x01000900, _sub(b"NAME", struct.pack("<I", 0x01000800)))
+    wrld = _grup(b"WRLD", 0, _rec(b"WRLD", 0x01000801, _sub(b"EDID", b"W\0")) + _grup(struct.pack("<I", 0x01000801), 1, refs))
+    f = tmp_path / "W.esm"
+    f.write_bytes(hdr + stat + wrld)
+    whole, lazy = Plugin.read(f), Plugin.stream(f)
+    assert lazy.masters == whole.masters == ["Skyrim.esm"]
+    pick = lambda rs: [(r.sig, r.formid, r.subs, r.parents) for r in rs]
+    assert pick(lazy.records()) == pick(whole.records()) and len(whole.records()) == 3
+    assert pick(lazy.records("REFR")) == pick(whole.records("REFR"))              # a second pass walks it again
+    assert pick(Plugin.stream(f, {"STAT"}).records()) == pick(Plugin.read(f, {"STAT"}).records())
+    assert next(iter(lazy.records("REFR"))).ref("NAME") == "000800:W.esm"

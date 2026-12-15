@@ -52,7 +52,7 @@ def insect_edids() -> set[str]:
 def points(path: Path, plant: set[int]) -> tuple[list, list]:
     """(spawners, plants) in our worldspace (local id 0x800 of the world file): x, y of each reference."""
     from tools.argonia_world.esm import Plugin
-    p = Plugin.read(path, {"REFR", "CELL", "WRLD", "ACTI"})
+    p = Plugin.stream(path, {"REFR", "CELL", "WRLD", "ACTI"})   # walked, never held whole (2.6 GB read whole)
     # our own insect spawners: the Flesh Flies' (ANW_CritterSpawn_), and the copies that spawn in rain of Skyrim's insect
     # spawners alone (ANW_CritterRain_<its editor id>; a fish or dragonfly spawner's copy flies to no plant)
     insects = insect_edids()

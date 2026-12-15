@@ -76,7 +76,25 @@ class Plugin:
         return (formid >> 24) >= len(self.masters)
 
     def records(self, sig: str | None = None) -> list[Record]:
+        if getattr(self, "_lazy", None):    # a streamed plugin: read from the file afresh, nothing kept (stream)
+            data, off, sigs = self._lazy
+            return (r for r in self._gen(data, off, len(data), (), sigs) if sig is None or r.sig == sig)
         return [r for r in self._records if sig is None or r.sig == sig]
+
+    @classmethod
+    def stream(cls, path: Path | str, sigs: set[str] | None = None) -> "Plugin":
+        """As read, but each call of records() walks the mapped file and yields its records one by one, keeping none:
+        a pass over the world file holds one record at a time (the assets audit held all 789,000: 2.9 GB)."""
+        import mmap
+        with open(path, "rb") as f:
+            data = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
+        p = cls(Path(path).name, [], [])
+        hdr = _record(data, 0)
+        p.masters = [d.split(b"\0", 1)[0].decode("cp1252") for s, d in hdr.subs if s == "MAST"]
+        if hdr.flags & LOCALIZED:
+            p.strings = strings(Path(path), p.name)
+        p._lazy = (data, 24 + struct.unpack_from("<I", data, 4)[0], sigs)
+        return p
 
     @classmethod
     def read(cls, path: Path | str, sigs: set[str] | None = None) -> "Plugin":
@@ -92,21 +110,24 @@ class Plugin:
         return p
 
     def _walk(self, data: bytes, off: int, end: int, parents: tuple, sigs: set[str] | None = None) -> None:
+        self._records.extend(self._gen(data, off, end, parents, sigs))
+
+    def _gen(self, data, off: int, end: int, parents: tuple, sigs: set[str] | None = None):
         while off < end:
-            sig = data[off:off + 4].decode("ascii")
+            sig = bytes(data[off:off + 4]).decode("ascii")
             size = struct.unpack_from("<I", data, off + 4)[0]
             if sig == "GRUP":
                 label = struct.unpack_from("<I", data, off + 8)[0]
                 gtype = struct.unpack_from("<i", data, off + 12)[0]
-                if sigs is not None and not parents and data[off + 8:off + 12].decode("ascii") not in sigs:
+                if sigs is not None and not parents and bytes(data[off + 8:off + 12]).decode("ascii") not in sigs:
                     off += size
                     continue
-                self._walk(data, off + 24, off + size, parents + ((gtype, label),))
+                yield from self._gen(data, off + 24, off + size, parents + ((gtype, label),))
                 off += size
             else:
                 rec = _record(data, off)
                 rec.parents, rec.plugin = parents, self
-                self._records.append(rec)
+                yield rec
                 off += 24 + size
 
 

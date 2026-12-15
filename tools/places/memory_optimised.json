@@ -33,5 +33,19 @@
   "before": "7.53 GB peak, 24:16 wall, 952 s user (helstrom check --all)",
   "after": "1.41 GB peak, 40:30 wall under heavier load, 1004 s user; 48 rooms' output identical line for line",
   "source": "~/.argonia/state/admission-128.md"
+ },
+ "assets_audit": {
+  "date": "2026-12-15",
+  "what": "the world file streamed (esm.Plugin.stream: records walked from the mapped file, none kept) and Skyrim.esm kept once, lowered",
+  "before": "2.93 GB, 89 s",
+  "after": "0.93 GB, 87 s; its JSON byte-identical",
+  "source": "~/.argonia/state/admission-128.md"
+ },
+ "landing_check": {
+  "date": "2026-12-15",
+  "what": "the world file streamed (esm.Plugin.stream)",
+  "before": "2.60 GB, 37 s",
+  "after": "0.50 GB, 63 s under load; the same verdict line",
+  "source": "~/.argonia/state/admission-128.md"
  }
 }

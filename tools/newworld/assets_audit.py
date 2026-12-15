@@ -635,14 +635,16 @@ def main(argv=None) -> int:
     from tools.argonia_world.esm import Plugin
     from tools.places.assets.resolve import Resolver, STACK
     from tools.places.assets.resolve import DATA
-    plugins = [Plugin.read(p) for p in (a.plugin or PLUGINS) if p.exists()]
+    # streamed: Audit.run walks each file once and keeps only the base records it names (a whole read held 2.9 GB)
+    plugins = [Plugin.stream(p) for p in (a.plugin or PLUGINS) if p.exists()]
     names = {m for p in plugins for m in p.masters} - {p.name for p in plugins}
-    masters = [Plugin.read(DATA / n, MODEL_SIGS) for n in sorted(names) if (DATA / n).exists()]
-    vanilla = (DATA / "Skyrim.esm").read_bytes() if (DATA / "Skyrim.esm").exists() else b""
+    masters = [Plugin.stream(DATA / n, MODEL_SIGS) for n in sorted(names) if (DATA / n).exists()]
     aliases = json.loads(ALIASES.read_text())["aliases"] if ALIASES.exists() else {}
     allowed = json.loads(ALLOWED.read_text())["allowed"] if ALLOWED.exists() else {}
     R = Resolver()
-    rep = Audit(R, active_plugins(STACK / "MO2/profiles/NewWorld"), masters, vanilla, aliases, allowed).run(plugins)
+    rep = Audit(R, active_plugins(STACK / "MO2/profiles/NewWorld"), masters,
+                (DATA / "Skyrim.esm").read_bytes() if (DATA / "Skyrim.esm").exists() else b"",   # kept lowered only
+                aliases, allowed).run(plugins)
     sky = Plugin.read(DATA / "Skyrim.esm", ENGINE_SIGS) if (DATA / "Skyrim.esm").exists() else None
     rep["engine_overrides"] = engine_overrides(R, sky) if sky else []
     print(f"assets audit: {rep['records']} records, {rep['assets']} asset paths; missing "
