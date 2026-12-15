@@ -10,7 +10,8 @@ of tools/newworld/rebuild.py.
 - `items`: every ladder item (gear of item_material), which the writer copies as ours (ForeignCopy) so the recipes and
   the places' stock name one record;
 - `recipes`: every forge and tempering recipe (a forge row with no station is a relic's: none is written);
-- `new_items`: the MISC records of ours an ingredient needs (ANW_Flint).
+- `new_items`: the MISC records of ours an ingredient needs (ANW_Flint);
+- `perk_text`: each smithing perk a forge recipe asks for -> its description naming our materials it forges.
 The writer (tools/ArgoniaPlugin/NewWorld.cs `Smithing`) copies each item, sets the overrides, adds the new items and one
 COBJ per recipe, and writes `smithing/copies.json` (each source key -> our copy's key), which the places' build links
 to and this check reads. The asset-only mods' own recipes never load (their plugins are not active), so every recipe,
@@ -58,7 +59,28 @@ def records() -> dict:
                 "ingredients": r["ingredients"]} for r in rdoc["recipes"] if r["station"]]
     rules = json.loads((STOCK / "recipe_rules.json").read_text())
     names = {r["item"]: r["name"] for r in split.item_materials()["wares"].values() if r.get("name")}
-    return {"items": items, "overrides": overrides, "recipes": recipes, "new_items": rules["new_items"], "ware_names": names}
+    return {"items": items, "overrides": overrides, "recipes": recipes, "new_items": rules["new_items"], "ware_names": names,
+            "perk_text": perk_text(rdoc["recipes"], rules["perk_text"])}
+
+
+def perk_text(recipes: list[dict], rules: dict) -> dict[str, str]:
+    """Each perk a forge recipe asks for -> its description naming the materials it forges, in Skyrim's sentence."""
+    mat = {k: g["material"] for k, g in split.item_materials()["gear"].items()}
+    by = {}
+    for r in recipes:
+        if r["kind"] == "forge" and r.get("station"):
+            for p in r.get("perk") or []:
+                by.setdefault(p, set()).add(mat.get(r["item"]) or r["item"])
+    out = {}
+    for p, ms in sorted(by.items()):
+        names = [rules["names"].get(m, m) for m in sorted(ms)]
+        things = [n[1:] for n in names if n.startswith("+")]
+        mats = [n for n in names if not n.startswith("+")]
+        said = mats[0] if len(mats) == 1 else ", ".join(mats[:-1]) + " and " + mats[-1]
+        what = "armor" if p in rules["armour_only"] else "armor and weapons"
+        extra = "".join(f", {t}" for t in things)
+        out[p] = f"Can create {said} {what}{extra} at forges, and improve them twice as much."
+    return out
 
 
 def run(out: Path = OUT) -> int:
@@ -140,6 +162,11 @@ def check(out: Path = OUT, esm: Path | None = None) -> int:
         want = sorted((copies.get(i, i), n) for i, n in r["ingredients"])    # a vanilla ingredient is linked as it is
         if got != want:
             bad.append(f"{r['item']} {r['kind']}: ingredients {got}, want {want}")
+    from tools.argonia_world import esm as E
+    built = {r.edid: r.zstr("DESC") for r in E.Plugin.read(esm, {"PERK"}).records()}
+    for p, text in (doc.get("perk_text") or {}).items():
+        if built.get(p) != text:
+            bad.append(f"perk {p}: description {built.get(p)!r}, want {text!r}")
     for b in bad[:60]:
         print(b)
     n_c = sum(len(v) for v in by_out.values() if v and v[0]["out"] in ours.values())

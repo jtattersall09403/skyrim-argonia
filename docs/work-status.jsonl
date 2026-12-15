@@ -552,6 +552,10 @@
 {"item": "ask:i128-41:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
 {"item": "ask:i128-42:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
 {"item": "ask:i128-43:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
+{"item": "ask:i128-28", "state": "start", "by": "gameplay-128", "evidence": "gameplay-128", "at": "2026-12-15T11:23:29Z", "lane": "worktree-agent-af450098ec2347c7f"}
+{"item": "ask:i128-27", "state": "start", "by": "gameplay-128", "evidence": "gameplay-128", "at": "2026-12-15T11:23:32Z", "lane": "worktree-agent-af450098ec2347c7f"}
+{"item": "ask:i128-16", "state": "start", "by": "gameplay-128", "evidence": "gameplay-128", "at": "2026-12-15T11:23:34Z", "lane": "worktree-agent-af450098ec2347c7f"}
+{"item": "ask:i128-53", "state": "start", "by": "gameplay-128", "evidence": "gameplay-128", "at": "2026-12-15T11:23:36Z", "lane": "worktree-agent-af450098ec2347c7f"}
 {"item": "ask:i128-6", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:11:12Z"}
 {"item": "ask:i124-1:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:32Z"}
 {"item": "ask:i124-2:seen", "state": "done", "evidence": "owner, #128, 2026-12-15", "at": "2026-12-15T11:05:33Z"}

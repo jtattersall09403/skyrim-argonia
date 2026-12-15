@@ -868,6 +868,18 @@ static class NewWorld
         fc.Kind = kind;
         File.WriteAllText(Path.Combine(dir, "copies.json"), JsonSerializer.Serialize(copies, new JsonSerializerOptions { WriteIndented = true }));
         Console.WriteLine("  smithing: " + line);
+        // each smithing perk's description names our materials it forges (smithing.py perk_text; owner, #128 item 28):
+        // an override of Skyrim.esm's perk, read with its strings so its name stays
+        var n = 0;
+        if (JsonDocument.Parse(File.ReadAllText(rj)).RootElement.TryGetProperty("perk_text", out var pt))
+            foreach (var p in pt.EnumerateObject())
+            {
+                var perk = (Perk)((IPerkGetter)fc.Plugin("Skyrim.esm").Perks.First(x => x.EditorID == p.Name)).DeepCopy();
+                perk.Description = new TranslatedString(Language.English, p.Value.GetString()!);
+                mod.Perks.Set(perk);
+                n++;
+            }
+        Console.WriteLine($"  smithing: {n} perk descriptions");
     }
 
     // The small signature things (<plugin dir>/dressing/cy*.jsonl, tools/newworld/dressing/place.py): one reference a line,

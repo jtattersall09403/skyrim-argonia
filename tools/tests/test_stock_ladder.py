@@ -369,3 +369,23 @@ def test_every_culture_has_its_own_leaning(w):
     culture = w.get("place", person.place_id).culture_id
     if culture:
         assert any(k.cultures and culture in k.cultures.split() for k in reach.kits_for(w, person))
+
+
+def test_each_smithing_perk_names_the_materials_it_forges():
+    """A forge perk's description lists every material of ours it forges, in Skyrim's sentence (owner, #128 item 28)."""
+    from tools.newworld.world.smithing import perk_text
+    rules = {"names": {"bog-iron": "bog iron", "crossbow": "+crossbows and bolts"}, "armour_only": ["AdvancedArmors"]}
+    import tools.places.stock.split as split
+    gear = {"a": {"material": "bog-iron"}, "b": {"material": "crossbow"}, "c": {"material": "scale"}}
+    orig = split.item_materials
+    split.item_materials = lambda: {"gear": gear}
+    try:
+        t = perk_text([{"item": "a", "kind": "forge", "station": "F", "perk": ["SteelSmithing"]},
+                       {"item": "b", "kind": "forge", "station": "F", "perk": ["SteelSmithing"]},
+                       {"item": "c", "kind": "forge", "station": "F", "perk": ["AdvancedArmors"]},
+                       {"item": "c", "kind": "temper", "station": "T", "perk": ["ArcaneBlacksmith"]}], rules)
+    finally:
+        split.item_materials = orig
+    assert t == {"SteelSmithing": "Can create bog iron armor and weapons, crossbows and bolts at forges, and improve "
+                                  "them twice as much.",
+                 "AdvancedArmors": "Can create scale armor at forges, and improve them twice as much."}

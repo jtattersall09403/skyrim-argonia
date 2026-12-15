@@ -159,5 +159,39 @@
    "model_from": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
    "why": "a knapped flint nodule: no owned mod has flint; a MISC record of ours, built through the plugin's record pipeline, its model HTBM's Obsidian (a dark knapped stone; no new art)"
   }
- ]
+ ],
+ "perk_text": {
+  "about": "Each smithing perk's description says which of our materials it forges, in Skyrim's own sentence (measured from Skyrim.esm's DESC: 'Can create Steel armor and weapons at forges, and improve them twice as much.'); `tools/newworld/world/smithing.py` lists the materials from the forge recipes, by these names (owner, #128 item 28). A name starting with + is a thing, not a material, said after the materials.",
+  "names": {
+   "bog-iron": "bog iron",
+   "bone": "bone",
+   "bone-plate": "bone plate",
+   "bonemold": "bonemold",
+   "bronze": "bronze",
+   "caravan-steel": "caravan steel",
+   "chitin": "chitin",
+   "copper-steel": "copper steel",
+   "corsair": "corsairs'",
+   "crossbow": "+crossbows and bolts",
+   "flint": "flint",
+   "greenwood": "greenwood",
+   "hide": "hide",
+   "hist-amber": "Hist amber",
+   "imperial": "Imperial",
+   "leather": "leather",
+   "masu-plate": "masu plate",
+   "moonstone": "moonstone",
+   "netch-leather": "netch leather",
+   "obsidian": "obsidian",
+   "saxhleel": "Saxhleel",
+   "scale": "scale",
+   "shadowscale": "Shadowscale",
+   "shell": "shell",
+   "wood": "wood"
+  },
+  "armour_only": [
+   "AdvancedArmors",
+   "DragonArmor"
+  ]
+ }
 }
