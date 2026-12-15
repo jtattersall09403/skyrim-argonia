@@ -245,12 +245,14 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
    switches included); its charge is its own measured peaks, its processor use its own measured cores. A kind never
    measured starts on the typical peak of its family (the lane's scripts, then every script, then every kind) and is
    charged more as soon as it holds more. `HEAVY_NEED_MB` says what a new kind expects until it is measured.
-2. A job starts when its charge fits the memory free now (less what running jobs are still owed and a 1 GB reserve)
-   whatever waits ahead of it: no turn order idles the machine. A running job is owed its growth only until its
-   kind's measured seconds to peak (unmeasured: less and less over five minutes). Full processors never hold a job:
-   it starts at a lower priority. A head short only of that growth, passed past its time, goes next. Under pressure the background class (the shared test) yields to work short of memory, and a job short
-   of memory past its pass time asks idle look daemons to leave. A job alone always starts. No count of jobs or lanes
-   decides. A settled daemon is charged what it holds now.
+2. A job starts when its charge fits what is truly free now: MemAvailable less a 1 GB reserve less the growth still
+   to come of jobs younger than their kind's measured time to peak (60 s for a kind not yet measured; a wrapper whose
+   work runs in its own admitted children is owed nothing), whatever waits ahead of it. The safety is a brake, not a
+   reservation: memory pressure (`/proc/pressure/memory` some avg10) past 10% stops new starts, and past it for a
+   minute the youngest measurement or background job is paused (SIGSTOP) until pressure is under half (SIGCONT); never
+   a kill, never work. Full processors never hold a job: it starts at a lower priority. A head short of memory past
+   its pass time drains the machine (no new start above 1.5 GB) only when every job that must end has a measured
+   duration due within that time; a look daemon at the head never drains. A job alone always starts.
 3. A lane's studio and a look daemon are admitted, charged what they hold, and leave after five minutes with no
    request; the owner's studio (port 8765) is never queued or closed.
 4. What escapes it is seen: the tick lists every process over 0.5 GB outside the admission with its lane
