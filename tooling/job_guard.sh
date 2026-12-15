@@ -134,6 +134,8 @@ case "$cmd" in
   run)
     parse_gpu "$@"; shift $shiftn
     name=$1; shift; [ "${1:-}" = "--" ] && shift
+    # a place check on tooling older than main's is refused here, before any queueing, with the command to run
+    case "${1:-}" in *check_my_place.sh) [ -f "$(dirname "$1")/land_gate.py" ] && { python3 "$(dirname "$1")/land_gate.py" --tooling-behind origin/main >&2 || exit 1; } ;; esac
     # a pid is live only if it was written this boot (.boot beside it) and the process exists: a reboot kills every job,
     # and its pid is reused after (r6-chain29, 2026-11-05); an old-boot pid file is cleared. No .boot file: pre-change job.
     if [ -f "$JOBS/$name.pid" ]; then

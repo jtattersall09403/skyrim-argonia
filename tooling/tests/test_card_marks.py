@@ -238,3 +238,45 @@ def test_an_ask_slug_with_a_colon_is_one_card():
     import card_marks as CM
     assert CM.CARD.findall("ask:tool:update-wipes-mcm-settings, ask:i124-5") == [
         "ask:tool:update-wipes-mcm-settings", "ask:i124-5"]
+
+
+def _stage_skill(r, text):
+    sk = r / ".claude/skills/s/SKILL.md"
+    sk.parent.mkdir(parents=True, exist_ok=True)
+    sk.write_text("A camp fire goes by every hall.\nA door stands in its frame.\n")
+    sh(r, f"git add -A && {G} commit -qm skill")
+    sk.write_text(text)
+    sh(r, "git add -A")
+
+
+SKL = "Skill: .claude/skills/s/SKILL.md - read whole and rewritten so the recipe prevents this: x"
+
+
+def test_the_commit_message_hook_applies_the_lane_checks_rules(tmp_path):
+    r = repo(tmp_path)
+    _stage_skill(r, "A fire goes in the hold.\nA door stands in its frame.\n")
+    base = "fix\n\nCures: fault:helstrom:F039\n"
+    assert CM.message_faults("no cure at all", r) == []
+    assert any("Guard:" in b for b in CM.message_faults(base, r))                                   # no Guard line
+    g = base + "Guard: none - x\n"
+    assert any("add `Skill:" in b for b in CM.message_faults(g, r))                                 # no Skill line
+    gs = g + SKL + "\n"
+    miss = CM.message_faults(gs, r)
+    assert any("Caused-by" in b and "paste: `Caused-by: .claude/skills/s/SKILL.md" in b for b in miss)   # says what to paste
+    bad = CM.message_faults(gs + 'Caused-by: .claude/skills/s/SKILL.md - "A camp fires goes by every hall."\n', r)
+    assert any("not in" in b and "A camp fire goes by every hall." in b for b in bad)               # the verbatim line shown
+    assert CM.message_faults(gs + 'Caused-by: .claude/skills/s/SKILL.md - "A camp fire goes by every hall."\n', r) == []
+
+
+def test_the_installed_hook_refuses_a_bad_message_and_lets_a_good_one_through(tmp_path):
+    r = repo(tmp_path)
+    (r / "tooling").mkdir()
+    sh(r, f"cp {Path(CM.__file__)} tooling/card_marks.py")
+    (r / "t.txt").write_text("x")
+    sh(r, "git add -A")
+    hook = r / ".git/hooks/commit-msg"
+    hook.write_text(f'#!/usr/bin/env bash\npython3 "{Path(CM.__file__)}" msg "$1"\n')
+    hook.chmod(0o755)
+    p = subprocess.run(["bash", "-c", f"{G} commit -q -m x -m 'Cures: fault:helstrom:F039'"], cwd=r, capture_output=True, text=True)
+    assert p.returncode != 0 and "Guard:" in p.stderr
+    sh(r, f"{G} commit -q -m x -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' -m 'Skill: none - nothing to teach'")

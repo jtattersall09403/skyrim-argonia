@@ -30,6 +30,14 @@ CARD = re.compile(r"(?:fault:[a-z0-9-]+:F\d+|ask:[a-z0-9-]+(?::[a-z0-9-]+)?|item
 LEDGER = "docs/red-lessons.jsonl"   # the one ledger of cures and their guards and lessons (tooling/red_lesson.py's)
 
 
+def parse_body(body: str) -> dict:
+    """The commit-line fields of one message: its cards, Guard, Skill, Came-from, Trials and Caused-by."""
+    get = lambda k: next((m.group(1).strip() for m in re.finditer(rf"^\s*{k}:\s*(.+)$", body, re.M)), None)   # noqa: E731
+    cards = [c for m in re.finditer(r"^\s*Cures:\s*(.+)$", body, re.M) for c in CARD.findall(m.group(1))]
+    return {"cards": cards, "guard": get("Guard"), "skill": get("Skill"), "came_from": get("Came-from"),
+            "trials": get("Trials"), "caused_by": get("Caused-by")}
+
+
 def cure_commits(base: str, cwd: Path) -> list[dict]:
     """Each commit of base..HEAD that names a cure: its sha, the cards, and its Guard:, Skill: and Came-from: lines."""
     out = _git("log", "--reverse", "--format=%H%x00%B%x01", f"{base}..HEAD", cwd=cwd)
@@ -38,11 +46,9 @@ def cure_commits(base: str, cwd: Path) -> list[dict]:
         if "\x00" not in chunk:
             continue
         sha, body = chunk.strip().split("\x00", 1)
-        get = lambda k: next((m.group(1).strip() for m in re.finditer(rf"^\s*{k}:\s*(.+)$", body, re.M)), None)   # noqa: E731
-        cards = [c for m in re.finditer(r"^\s*Cures:\s*(.+)$", body, re.M) for c in CARD.findall(m.group(1))]
-        if cards:
-            rows.append({"sha": sha, "cards": cards, "guard": get("Guard"), "skill": get("Skill"), "came_from": get("Came-from"),
-                         "trials": get("Trials"), "caused_by": get("Caused-by")})
+        r = parse_body(body)
+        if r["cards"]:
+            rows.append({"sha": sha, **r})
     return rows
 
 
@@ -84,51 +90,79 @@ def guard_faults(base: str, cwd: Path) -> list[str]:
     repeat' thing again"); a red of the shared test always teaches a skill."""
     bad = []
     for r in cure_commits(base, cwd):
-        short = r["sha"][:9]
-        if not r["guard"] or (r["guard"].lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", r["guard"], re.I)):
-            bad.append(f"{short} cures {', '.join(r['cards'])}: add `Guard: <what in a tool now stops or catches a "
-                       "repeat, and its test's name>` or `Guard: none - <why>`")
-        elif r["guard"] and not r["guard"].lower().startswith("none"):
-            # the ledger's own rule (red_lesson.cure_problems), so the lane check and the ledger never differ
-            if any("guard names" in p for p in _cure_problems(r["sha"], r["guard"], r["skill"] or "", cwd)):
-                bad.append(f"{short} cures {', '.join(r['cards'])}: its Guard: names no test file that exists; write "
-                           "`Guard: <what stops a repeat>; test <path to the test file, such as tools/tests/test_x.py>` "
-                           "or `Guard: none - <why>`")
-        # a walked fault whose cause was tried in the game is cured from its trials file, named in the commit
-        for c in r["cards"]:
-            m = re.fullmatch(r"fault:([a-z0-9-]+):(F\d+)", c)
-            tf = f"newworld/places/{m.group(1)}/walk-trials-{m.group(2)}.md" if m else ""
-            if tf and (cwd / tf).exists() and tf not in (r.get("trials") or ""):
-                bad.append(f"{short} cures {c}: its cause was tried in the game; start the cure from {tf} and name it "
-                           f"in the commit (`Trials: {tf}`)")
-        sk = r["skill"] or ""
-        reds = [c for c in r["cards"] if c.startswith("red-")]
-        if not sk or (sk.lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", sk, re.I)):
-            bad.append(f"{short} cures {', '.join(r['cards'])}: add `Skill: <skill file> - read whole and rewritten so "
-                       "the recipe prevents this: <what a follower now does differently>` or `Skill: none - <why>`")
-        elif reds and sk.lower().startswith("none"):
-            bad.append(f"{short} cures the shared test's red {', '.join(reds)}: `Skill: none` is not accepted for a red; "
-                       "read the skill that owns the work whole and rewrite its recipe so a follower cannot make this fault, and "
-                       "name it: `Skill: .claude/skills/<s>/SKILL.md - read whole and rewritten so the recipe prevents this: ...`")
-        elif not sk.lower().startswith("none"):
-            path = sk.split()[0].rstrip(":,")
-            files = _git("show", "--name-only", "--format=", r["sha"], cwd=cwd).split()
-            gone = subprocess.run(["git", "-C", str(cwd), "cat-file", "-e", f"{r['sha']}:{path}"],
-                                  capture_output=True).returncode != 0
-            if path.startswith(".claude/skills/") and gone:
-                bad.append(f"{short}: its Skill: {path} names a skill that does not exist (renamed or merged? name the "
-                           "skill that holds its part now; `skill_lessons.py rename OLD NEW` records a rename)")
-            elif path not in files:
-                bad.append(f"{short}: its Skill: {path} is not changed in that commit (read it whole and rewrite its recipe)")
-            else:
-                diff = _git("show", "--format=", "-U0", r["sha"], "--", path, cwd=cwd).splitlines()
-                # the file headers only: a recipe line may itself begin "--" (a flag wrapped to a line's start)
-                added = [ln[1:] for ln in diff if ln.startswith("+") and not re.match(r"\+\+\+ (b/|/dev/null)", ln)]
-                removed = [ln[1:] for ln in diff if ln.startswith("-") and not re.match(r"--- (a/|/dev/null)", ln)]
-                bad += [f"{short}: {path} reads as history, not a clean recipe: {h}" for h in skill_lint(added)]
-                bad += caused_by_faults(short, r.get("caused_by"), path, removed,
-                                        _git("show", f"{r['sha']}^:{path}", cwd=cwd))
+        bad += record_faults(r, r["sha"][:9], cwd, r["sha"])
     return bad
+
+
+def record_faults(r: dict, short: str, cwd: Path, sha: str | None, parent: str = "HEAD") -> list[str]:
+    """The rules of one commit's lines (Guard, Skill, Trials, Caused-by), the one implementation: the lane check asks it of
+    every commit of the branch (sha), the commit-msg hook of the commit being made (sha None: the staged change against
+    `parent`), so the two never differ."""
+    bad = []
+    if sha:
+        files = _git("show", "--name-only", "--format=", sha, cwd=cwd).split()
+        exists = lambda path: subprocess.run(["git", "-C", str(cwd), "cat-file", "-e", f"{sha}:{path}"],   # noqa: E731
+                                             capture_output=True).returncode == 0
+        diff_of = lambda path: _git("show", "--format=", "-U0", sha, "--", path, cwd=cwd).splitlines()   # noqa: E731
+        before_of = lambda path: _git("show", f"{sha}^:{path}", cwd=cwd)   # noqa: E731
+    else:
+        files = _git("diff", "--cached", "--name-only", parent, cwd=cwd).split()
+        exists = lambda path: subprocess.run(["git", "-C", str(cwd), "cat-file", "-e", f":{path}"],   # noqa: E731
+                                             capture_output=True).returncode == 0
+        diff_of = lambda path: _git("diff", "--cached", "-U0", parent, "--", path, cwd=cwd).splitlines()   # noqa: E731
+        before_of = lambda path: _git("show", f"{parent}:{path}", cwd=cwd)   # noqa: E731
+    named = ", ".join(r["cards"])
+    if not r["guard"] or (r["guard"].lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", r["guard"], re.I)):
+        bad.append(f"{short} cures {named}: add `Guard: <what in a tool now stops or catches a "
+                   "repeat, and its test's name>` or `Guard: none - <why>`")
+    elif not r["guard"].lower().startswith("none"):
+        # the ledger's own rule (red_lesson.cure_problems), so the lane check and the ledger never differ
+        if any("guard names" in p for p in _cure_problems(sha or "", r["guard"], r["skill"] or "", cwd)):
+            bad.append(f"{short} cures {named}: its Guard: names no test file that exists; write "
+                       "`Guard: <what stops a repeat>; test <path to the test file, such as tools/tests/test_x.py>` "
+                       "or `Guard: none - <why>`")
+    # a walked fault whose cause was tried in the game is cured from its trials file, named in the commit
+    for c in r["cards"]:
+        m = re.fullmatch(r"fault:([a-z0-9-]+):(F\d+)", c)
+        tf = f"newworld/places/{m.group(1)}/walk-trials-{m.group(2)}.md" if m else ""
+        if tf and (cwd / tf).exists() and tf not in (r.get("trials") or ""):
+            bad.append(f"{short} cures {c}: its cause was tried in the game; start the cure from {tf} and name it "
+                       f"in the commit (`Trials: {tf}`)")
+    sk = r["skill"] or ""
+    reds = [c for c in r["cards"] if c.startswith("red-")]
+    if not sk or (sk.lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", sk, re.I)):
+        bad.append(f"{short} cures {named}: add `Skill: <skill file> - read whole and rewritten so "
+                   "the recipe prevents this: <what a follower now does differently>` or `Skill: none - <why>`")
+    elif reds and sk.lower().startswith("none"):
+        bad.append(f"{short} cures the shared test's red {', '.join(reds)}: `Skill: none` is not accepted for a red; "
+                   "read the skill that owns the work whole and rewrite its recipe so a follower cannot make this fault, and "
+                   "name it: `Skill: .claude/skills/<s>/SKILL.md - read whole and rewritten so the recipe prevents this: ...`")
+    elif not sk.lower().startswith("none"):
+        path = sk.split()[0].rstrip(":,")
+        gone = not exists(path)
+        if path.startswith(".claude/skills/") and gone:
+            bad.append(f"{short}: its Skill: {path} names a skill that does not exist (renamed or merged? name the "
+                       "skill that holds its part now; `skill_lessons.py rename OLD NEW` records a rename)")
+        elif path not in files:
+            bad.append(f"{short}: its Skill: {path} is not changed in that commit (read it whole and rewrite its recipe)")
+        else:
+            diff = diff_of(path)
+            # the file headers only: a recipe line may itself begin "--" (a flag wrapped to a line's start)
+            added = [ln[1:] for ln in diff if ln.startswith("+") and not re.match(r"\+\+\+ (b/|/dev/null)", ln)]
+            removed = [ln[1:] for ln in diff if ln.startswith("-") and not re.match(r"--- (a/|/dev/null)", ln)]
+            bad += [f"{short}: {path} reads as history, not a clean recipe: {h}" for h in skill_lint(added)]
+            bad += caused_by_faults(short, r.get("caused_by"), path, removed, before_of(path))
+    return bad
+
+
+def message_faults(msg: str, cwd: Path = ROOT, amend: bool = False) -> list[str]:
+    """What the commit-msg hook refuses: the same rules the lane check applies to the commits, asked of the message
+    being written and the change staged for it."""
+    body = "\n".join(ln for ln in msg.splitlines() if not ln.startswith("#"))
+    r = parse_body(body)
+    if not r["cards"]:
+        return []
+    return record_faults(r, "this commit", cwd, None, "HEAD^" if amend else "HEAD")
 
 
 def caused_by_faults(short: str, cb: str | None, skill: str, removed: list[str], before: str) -> list[str]:
@@ -137,6 +171,9 @@ def caused_by_faults(short: str, cb: str | None, skill: str, removed: list[str],
     our skills causing a fault")."""
     form = (f"add `Caused-by: {skill} - <the step that produced the fault, quoted or by its heading>` or "
             "`Caused-by: no skill step - <why>`")
+    sugg = next((l.strip().replace('"', "'") for l in removed if len(l.strip()) >= 8), "")
+    if sugg:
+        form += f"; paste: `Caused-by: {skill} - \"{sugg[:100]}\"`"
     if not cb:
         return [f"{short}: {form}"]
     if re.match(r"no skill step\s+[-\u2013\u2014]\s+\S", cb, re.I):
@@ -154,9 +191,24 @@ def caused_by_faults(short: str, cb: str | None, skill: str, removed: list[str],
     quoted = [q for q in re.findall(r"[\"`\u201c](.{6,}?)[\"`\u201d]", step)] or [step.lstrip("#").strip()]
     flat = lambda t: " ".join(t.split()).lower()   # noqa: E731
     if not any(flat(q) in flat(before) for q in quoted):
+        import difflib
+        near = difflib.get_close_matches(quoted[0].strip(), [l.strip() for l in before.splitlines() if len(l.strip()) >= 8], 1, 0.3)
+        hint = f"; closest line as it stood, paste: `Caused-by: {skill} - \"{near[0][:100].replace(chr(34), chr(39))}\"`" if near else ""
         return [f"{short}: its Caused-by: step ({step[:80]}) is not in {skill} before the commit; quote its words or "
-                "its heading as they stood"]
+                f"its heading as they stood{hint}"]
     return []
+
+
+def main_hook(argv: list[str]) -> int:
+    """card_marks.py msg FILE: the commit-msg hook's entry."""
+    import os
+    msg = Path(argv[0]).read_text()
+    bad = message_faults(msg, Path.cwd(), amend="amend" in os.environ.get("GIT_REFLOG_ACTION", ""))
+    for b in bad:
+        print(f"commit message refused: {b}", file=sys.stderr)
+    if bad:
+        print("fix the message above; git commit -e -F .git/COMMIT_EDITMSG keeps what you wrote", file=sys.stderr)
+    return 1 if bad else 0
 
 
 def _git(*a: str, cwd: Path = ROOT) -> str:
@@ -392,6 +444,8 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
+    if len(argv) == 2 and argv[0] == "msg":   # the commit-msg hook (tooling/guards/install_hooks.sh)
+        return main_hook(argv[1:])
     if len(argv) != 2 or argv[0] not in ("check", "mark"):
         print(__doc__)
         return 2

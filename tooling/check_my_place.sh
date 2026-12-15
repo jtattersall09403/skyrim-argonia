@@ -15,6 +15,7 @@ case "${1:-}" in -h|--help) sed -n 2,12p "$0"; exit 0 ;; esac
 # first, in seconds: a lane whose check code is older than main's rebases before any long check
 # (and every other refusal of the lane check that needs no build: the commits' trailers, the ledgers, the no-assets
 # guard, all said at once)
+python3 "$(dirname "$0")/land_gate.py" --tooling-behind origin/main || exit 1   # "rebase first", said in the first second
 python3 "$(dirname "$0")/land_gate.py" --preflight origin/main || exit 1
 # a run on inputs already judged gives that result again (tooling/same_inputs.sh)
 source "$(dirname "$0")/same_inputs.sh" "$0" "$@"
