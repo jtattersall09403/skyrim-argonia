@@ -1,0 +1,115 @@
+{
+ "save_id": "agent-20261215T195140",
+ "place_id": "jal-veesa",
+ "name": "the loose rag in the Levy Bunkhouse and the carpenter's two chisels, which rolled and could never be taken, swapped for the same rag and chisel as items (#128 item 9)",
+ "at": "2026-12-15T19:51:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7ACC",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:06E7A4",
+    "pos": [
+     7444.219,
+     -4032.8674,
+     5896.319
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:07DC85",
+    "pos": [
+     7444.219,
+     -4032.8674,
+     5896.319
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rag on the bar's shelf that rolled and could never be taken (clutter MSTT): the same rag as an item (#128 item 9)",
+    "swapped_from": "Skyrim.esm:06E7A4"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T19:51:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatCarpenterHut",
+   "id": "King of the Murkmire.esp:1A31CF",
+   "call": "fault",
+   "before": {
+    "base": "Dragonborn.esm:028B3E",
+    "pos": [
+     8211.474,
+     -2929.7295,
+     6880.356
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "pos": [
+     8211.474,
+     -2929.7295,
+     6880.356
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a carpenter's chisel that rolled and could never be taken (clutter MSTT): the same chisel as an item (#128 item 9)",
+    "swapped_from": "Dragonborn.esm:028B3E"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T19:51:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatCarpenterHut",
+   "id": "King of the Murkmire.esp:1A31D0",
+   "call": "fault",
+   "before": {
+    "base": "Dragonborn.esm:028B3E",
+    "pos": [
+     8004.48,
+     -2827.022,
+     6864.2837
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "pos": [
+     8004.48,
+     -2827.022,
+     6864.284
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a carpenter's chisel that rolled and could never be taken (clutter MSTT): the same chisel as an item (#128 item 9)",
+    "swapped_from": "Dragonborn.esm:028B3E"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T19:51:40Z"
+  }
+ ]
+}
