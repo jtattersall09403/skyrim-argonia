@@ -38,7 +38,7 @@ if [ "${1:-}" = --start ]; then
     # by their keys. Never the update's own pass. (Owner, chat, 2026-12-15: a pass of the old judge ran over two hours
     # while the new one waited behind it: "that is so dumb that you let it go rather than stopping it and using the
     # new one".)
-    if [ -f "$state/ready-build.running" ] && kill -0 "$(cat "$state/ready-build.running")" 2>/dev/null; then exit 0; fi
+    if [ -f "$state/ready-build.final" ] && kill -0 "$(cat "$state/ready-build.final")" 2>/dev/null; then exit 0; fi
     git -C "$repo" fetch -q origin main 2>/dev/null || true
     ( cd "$repo" && python3 tooling/judged.py stale "$state/ready-build.pass" origin/main --world "$repo/out/newworld/plugin/ArgoniaNewWorld.esm" ) || exit 0
     echo "ready-build: the pass at work judges what main no longer holds: stopped, a pass of the newest main starts"
@@ -114,6 +114,8 @@ fi
 cd "$tree" || exit 1
 mkdir -p "$state"; echo $$ > "$state/ready-build.running"
 trap 'rm -f "$state/ready-build.running"' EXIT
+# the update's own pass says so: a start never stops it
+if [ -n "${READY_FINAL:-}" ]; then echo $$ > "$state/ready-build.final"; trap 'rm -f "$state/ready-build.running" "$state/ready-build.final"' EXIT; fi
 # a mark stands only while its checked game files still hold what they checked (tooling/seal_whole.py)
 jget() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2]) or "")' "$1" "$2" 2>/dev/null || true; }
 seal_ok() {   # $1 the checked game files' key
@@ -322,7 +324,7 @@ PY
   fi
   [ -f "$again" ] || break
   # the update's pinned pass leaves what arrived meanwhile to the background job, started as it ends
-  if [ -n "${READY_PIN:-}" ]; then rm -f "$state/ready-build.running"; trap - EXIT; rm -f "$again"; bash "$repo/tooling/ready_build.sh" --start >/dev/null 2>&1 & break; fi
+  if [ -n "${READY_PIN:-}" ]; then rm -f "$state/ready-build.running" "$state/ready-build.final"; trap - EXIT; rm -f "$again"; bash "$repo/tooling/ready_build.sh" --start >/dev/null 2>&1 & break; fi
   # changes arrived during the pass: the next pass judges the newest commit
   git fetch -q origin 2>/dev/null || true; git reset -q --hard origin/main || exit 1
   exec env READY_IN_TREE=1 bash "$tree/tooling/ready_build.sh"

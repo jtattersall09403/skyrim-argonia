@@ -1,6 +1,7 @@
 """tooling/ready_build.sh: main is made ready for the play machine in the test's own tree after each arrival; a pass
 wakes no one, a failure wakes with one line."""
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -448,5 +449,42 @@ def test_a_start_stops_the_jobs_pass_that_judges_what_main_no_longer_holds(tmp_p
     s = SH.read_text()
     start = s[s.index('if [ "${1:-}" = --start ]; then'):s.index("# One pass at a time in the test's tree")]
     assert 'judged.py stale "$state/ready-build.pass" origin/main' in start
-    assert start.index('ready-build.running') < start.index("judged.py stale") < start.index("job_guard.sh\" stop ready-build")
+    assert start.index('ready-build.final') < start.index("judged.py stale") < start.index("job_guard.sh\" stop ready-build")
+    # every pass writes ready-build.running, so that mark never spares a pass from the stop: only the update's own does
+    assert 'if [ -f "$state/ready-build.running" ] && kill -0 "$(cat "$state/ready-build.running")" 2>/dev/null; then exit 0; fi' not in s
+    assert 'if [ -n "${READY_FINAL:-}" ]; then echo $$ > "$state/ready-build.final"' in s
     assert 'echo "$digest $head" > "$state/ready-build.pass"' in s
+
+
+def test_a_landing_that_moves_what_a_pass_reads_stops_the_pass_at_work_and_starts_one_of_the_newest_main(tmp_path):
+    """2026-12-15: the first rule for this spared every pass (each writes ready-build.running), so a stale pass ran on."""
+    import shutil
+    import time
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = {**ENV(tmp_path, state, repo), "JOB_GUARD_NO_SYSTEMD": "1", "READY_LOCK_WAIT": "0"}
+    shutil.copy(SH.parent / "job_guard.sh", repo / "tooling/job_guard.sh")
+    for x in ("job_guard.sh", "ready_build.sh"):
+        (repo / "tooling" / x).chmod(0o755)
+    f = repo / "infra/gpu-box/places_deploy.sh"
+    f.write_text('echo $$ >> "$ARGONIA_STATE/passes"; touch "$ARGONIA_STATE/in-pass"; '
+                 '[ -f "$ARGONIA_STATE/quick" ] || python3 -c "import time; time.sleep(60)"\n' + f.read_text())
+    git(repo, env, "git add -A && git -c user.email=a@b -c user.name=a commit -qm slow && git push -q origin main")
+    start = ["bash", str(repo / "tooling/ready_build.sh"), "--start"]
+    p = subprocess.run(start, cwd=repo, env=env, capture_output=True, text=True)
+    t = time.time()
+    while not (state / "in-pass").exists() and time.time() - t < 30:
+        time.sleep(0.1)
+    logs = "".join(x.read_text() for x in (tmp_path / ".argonia/jobs").glob("ready-build*") if x.is_file())
+    assert (state / "passes").exists(), p.stdout + p.stderr + logs
+    first = (state / "passes").read_text().split()[0]
+    (state / "in-pass").unlink()
+    land(repo, env, "docs/work-status.jsonl", "{}\n")                    # a ledger row: the pass at work goes on
+    subprocess.run(start, cwd=repo, env=env, capture_output=True, text=True)
+    assert os.path.exists(f"/proc/{first}") and passes(state) == 1
+    (state / "quick").write_text("")
+    land(repo, env, "newworld/places/fen/place.json", '{"id": "fen"}\n')     # something a pass reads
+    subprocess.run(start, cwd=repo, env=env, capture_output=True, text=True)
+    t = time.time()
+    while passes(state) < 2 and time.time() - t < 30:
+        time.sleep(0.1)
+    assert passes(state) == 2 and not os.path.exists(f"/proc/{first}")
