@@ -330,3 +330,5 @@
 {"kind": "item", "issue": 128, "k": 55, "comment": 0, "date": "", "item": "Skyrim's level-up music and sting played on my first level-up (on the opening barge after choosing profession skills), ours the next time", "state": "open", "commit": "", "confirm": ""}
 {"kind": "item", "issue": 128, "k": 56, "comment": 0, "date": "", "item": "Skyrim's combat music played in combat in the Karsh-Naal long house", "state": "open", "commit": "", "confirm": ""}
 {"kind": "ack", "issue": 128, "at": "2026-12-15T10:32:51Z", "url": ""}
+{"kind": "item", "issue": 128, "k": 57, "comment": 7734607688, "date": "2026-12-15", "item": "The build machine is not too small: never ask me to resize it; set a rule; orchestrate and sequence lanes so the machine is not overloaded without arbitrary numerical caps; keep improving the memory management tooling and memory-optimise tools to allow more parallel work", "state": "open", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 128, "at": "2026-12-15T12:18:57Z", "url": ""}
