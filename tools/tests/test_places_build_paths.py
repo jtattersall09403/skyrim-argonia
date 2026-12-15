@@ -245,3 +245,18 @@ def test_a_zero_set_quadrant_of_only_grassy_textures_takes_a_twin_and_fails_noth
             g = sum((v for k, v in composite(q).items() if k in grassy), np.zeros(289))
             assert g[z].max(initial=0) == 0
     assert out
+
+
+def test_tool_cache_builds_the_tool_a_fresh_worktree_lacks(tmp_path, monkeypatch):
+    """The cache key is over the tool's bytes: where the tool is not built yet it is built first, never a stat error."""
+    from tools.places import build
+    tool = tmp_path / "tool" / "ArgoniaPlacesBuild.dll"
+    monkeypatch.setattr(build, "TOOL", tool)
+    monkeypatch.setenv("ARGONIA_PLACES_CACHE", str(tmp_path / "cache"))
+
+    def made():
+        tool.parent.mkdir(parents=True, exist_ok=True)
+        tool.write_bytes(b"tool")
+    monkeypatch.setattr(build, "build_tool", made)
+    got = build.tool_cache("interior_navmesh", ["k"])
+    assert tool.exists() and got.parent == tmp_path / "cache" / "interior_navmesh"

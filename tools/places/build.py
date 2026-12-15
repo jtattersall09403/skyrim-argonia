@@ -525,6 +525,8 @@ def tool_cache(kind: str, key_parts: list) -> Path:
     """Where a dotnet tool's answer is kept: out/places/cache/<kind>/<key>.json, the key over what the answer is a
     function of (the asked, the files read by their sha256, the tool's own bytes)."""
     h = hashlib.sha256(json.dumps(key_parts, sort_keys=True).encode())
+    if not TOOL.exists():   # a fresh worktree has not built it yet: the key is over its bytes, so build it first
+        build_tool()
     h.update(file_sha(TOOL).encode())
     return Path(os.environ.get("ARGONIA_PLACES_CACHE") or OUT / "cache") / kind / f"{h.hexdigest()[:32]}.json"
 
