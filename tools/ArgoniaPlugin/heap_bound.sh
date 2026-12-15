@@ -6,7 +6,7 @@
 #       shows the live heap; seed-forms ArgoniaQuests and ArgoniaScenes ran at 2.5 GB, not at 2.0 or 2.25), else its
 #       measured peak and a quarter (heavy_lock bound); a kind never measured keeps 2.5 GB
 heap_bound() {
-  case "$1" in questcheck|placecheck|queststarts|coreholds) echo "${ARGONIA_SEED_HEAP:-}"; return ;; esac
+  case "$1" in questcheck|placecheck|queststarts|coreholds|many) echo "${ARGONIA_SEED_HEAP:-}"; return ;; esac
   local b="${ARGONIA_SEED_HEAP:-$(python3 -m tools.places.heavy_lock bound --kind "$1 $(basename "$2" .esp)" 2>/dev/null)}"
   echo "${b:-0xA0000000}"
 }

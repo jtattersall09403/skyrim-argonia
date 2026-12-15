@@ -27,6 +27,7 @@ def repo(tmp_path):
     for d in ("tooling/importlog", "tools", "data/places/a", "data/places/b"):
         (r / d).mkdir(parents=True)
     (r / "tooling/steps.py").write_text((ROOT / "tooling/steps.py").read_text())
+    (r / "tooling/judged.py").write_text((ROOT / "tooling/judged.py").read_text())
     (r / "tooling/importlog/sitecustomize.py").write_text((ROOT / "tooling/importlog/sitecustomize.py").read_text())
     (r / "tools/__init__.py").write_text("")
     (r / "tools/output_versions.py").write_text((ROOT / "tools/output_versions.py").read_text())
@@ -137,3 +138,25 @@ def test_a_step_red_on_these_very_inputs_is_red_as_it_was_with_no_run_until_an_i
     (r / "data/places/a/rows.json").write_text("[cured]")
     assert go()[:2] == (0, 1)
     assert go()[:2] == (0, 0)
+
+
+def test_a_seeds_kept_reads_leave_out_plugins_and_what_no_pass_reads(tmp_path):
+    """The scenes' and quests' seeds are keyed on what their Python checks read (reads-keep, reads-sum): never a
+    plugin, which enters by its view, and never a ledger (2026-12-15: the quests' last command reads the work
+    ledger, which moves at every landing)."""
+    r, env = repo(tmp_path)
+    (r / "docs").mkdir(); (r / "docs/work-status.jsonl").write_text("{}\n")
+    (r / "out").mkdir(); (r / "out/Argonia.esp").write_text("p")
+    (r / "newworld/places/p").mkdir(parents=True); (r / "newworld/places/p/quests.jsonl").write_text("{}\n")
+    log = tmp_path / "reads.new"
+    log.write_text("".join(f"{r / p}\n" for p in ("docs/work-status.jsonl", "out/Argonia.esp", "newworld/places/p/quests.jsonl", "newworld/places/p")))
+    run = lambda *a: subprocess.run([sys.executable, "tooling/steps.py", *a], cwd=r, env=env, capture_output=True, text=True)   # noqa: E731
+    assert run("reads-sum", "quests").stdout.strip() == "none"               # no list kept: the step runs
+    assert run("reads-keep", "quests", str(log)).returncode == 0
+    was = run("reads-sum", "quests").stdout
+    assert [ln.split()[-1] for ln in was.splitlines()] == ["newworld/places/p", "newworld/places/p/quests.jsonl"]
+    (r / "newworld/places/p/walk-faults.jsonl").write_text("{}\n")                 # a walk's ledger in a folder it listed
+    (r / "docs/work-status.jsonl").write_text("{}\n{}\n")
+    assert run("reads-sum", "quests").stdout == was
+    (r / "newworld/places/p/quests.jsonl").write_text("{}\n{}\n")
+    assert run("reads-sum", "quests").stdout != was

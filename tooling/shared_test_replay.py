@@ -47,7 +47,8 @@ def one_pass(d: Path, label: str) -> int:
     for f in (steps, trace):
         f.write_text("")
     env = dict(os.environ, ARGONIA_STATE=str(state), DEPLOY_KEY_DIR=str(tree / "out/deploy-keys"),
-               ARGONIA_STEPS_LOG=str(steps), ARGONIA_STEP_TRACE=str(trace), PREFLIGHT_REPLAY="1")
+               ARGONIA_STEPS_LOG=str(steps), ARGONIA_STEP_TRACE=str(trace), PREFLIGHT_REPLAY="1",
+               READY_IN_TREE="1")   # the refresh makes every stale place, as in the test's own tree (refresh.lane_places)
     env.pop("ARGONIA_HEAVY_PRIORITY", None)
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     t0 = time.time()

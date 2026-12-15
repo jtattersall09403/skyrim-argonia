@@ -12,7 +12,7 @@ static class QuestStarts
 {
     public static int Run(string[] a)
     {
-        var mods = a.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE, Survey.NoStrings)).ToList();
+        var mods = Survey.Load(a);
         var esp = mods[0];
         var order = mods.Skip(1).Append(esp).ToList();
         // the player (000014, PlayerRef) is the engine's own reference, in no plugin's records, and always fills a

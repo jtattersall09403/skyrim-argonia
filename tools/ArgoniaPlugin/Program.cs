@@ -1,62 +1,69 @@
-switch (args.FirstOrDefault())
+return Dispatch(args);
+
+// one command of the tool; `many` runs several in one process (Many.cs)
+int Dispatch(string[] a)
 {
-    case "study": Study.Run(args[1]); break;
-    case "fixup": Fixup.Run(args[1], args[2..]); break;
-    case "seq": return Seq.Run(args[1], args[2]);
-    case "nwverify": return NewWorldVerify.Run(args[1..]);
-    case "probe": Probe.Run(args[1], args[2]); break;
-    case "list": return Listing.Run(args[1], args[2], args[3..]);
-    case "find": Find.Run(args[1], args[2]); break;
-    case "seed": Surface.Paths = args[2..]; Generate.Run(args[1], args[2..]); break;
-    case "cell": CellStudy.Run(args[1], args[2]); break;
-    case "waterblend": return args[1] == "flows" ? WaterBlend.Flows(args[2]) : WaterBlend.Study(args[2]);
-    case "waterstudy": return WaterStudy.Run(args[1..]);
-    case "survey":Survey.Run(args[1..]); break;
-    case "gives": GiveStudy.Run(args[1..]); break;
-    case "lockstudy": LockStudy.Run(args[1..]); break;
-    case "havokstudy": return HavokStudy.Run(args[1..]);
-    case "spells": return SpellStudy.Run(args[1..]);
-    case "magicstudy": return MagicStudy.Run(args[1..]);
-    case "seat": Seat.Run(args[1..]); break;
-    case "blockstudy": BlockTestStudy.Run(args[1]); break;
-    case "locationstudy": return LocationStudy.Run(args[1..]);
-    case "doornamestudy": return DoorNameStudy.Run(args[1..]);
-    case "precedentstudy": PrecedentStudy.Run(args[1]); break;
-    case "captivestudy": return CaptiveStudy.Run(args[1..]);
-    case "queststarts": return QuestStarts.Run(args[1..]);
-    case "surface": Surface.Run(args[1..]); break;
-    case "asset": File.WriteAllBytes(args[2], new Surface.Assets(args[3..]).Read(args[1]) ?? throw new FileNotFoundException(args[1])); break; // read only, to a scratch path
-    case "inspect": Inspect.Run(args[1], args[2..]); break;
-    case "quests": Study2.Run(args[1], args[2..]); break;
-    case "newworld": return NewWorld.Run(args[1..]);
-    case "nwborders": return NewWorldBorders.Run(args[1..]);
-    case "formids": return FormIds.Run(args[1..]);
-    case "atmos": return NewWorldAtmosphere.Run(args[1..]);
-    case "sound": return SoundStudy.Run(args[1..]);
-    case "scenestudy": return SceneStudy.Run(args[1..]);
-    case "musicstudy": return MusicStudy.Run(args[1..]);
-    case "auditstudy": return AuditStudy.Run(args[1..]);
-    case "alarmstudy":return AlarmStudy.Run(args[1..]);
-    case "soundfiles": return SoundFiles.Run(args[1..]);
-    case "soundcal": return SoundCal.Run(args[1..]);
-    case "wavestudy": return WaveStudy.Run(args[1..]);
-    case "nwmap": return NewWorldMap.Run(args[1..]);
-    case "nwmarkers": return NewWorldMarkers.Run(args[1..]);
-    case "placecheck": return args.Length > 1 && args[1] == "--selftest" ? PlaceCheck.SelfTest() : PlaceCheck.Run(args[1], args[2..]);
-    case "questcheck": return args.Length > 1 && args[1] == "--selftest" ? QuestCheck.SelfTest() : QuestCheck.Run(args[1], args[2], args[3..]);
-    case "mortal": return args.Length > 1 && args[1] == "--selftest" ? MortalityTest.Run() : 2;
-    case "talkreach": return TalkReach.Run(args[1..]);
-    case "vanillatalk": return VanillaTalk.Run(args[1..]);
-    case "npcfac": return NpcFactions.Run(args[1..]);
-    case "refsof": return RefsOf.Run(args[1], args[2]);
-    case "infos": return InfoDump.Run(args[1], args[2]);
-    case "speaksfirst": return SpeaksFirstCheck.Run(args[1]);
-    case "coreholds": return args.Length > 1 && args[1] == "--selftest" ? CoreHolds.SelfTest()
-        : args.Length > 5 && args[1] == "--check" ? (CoreHolds.CheckBuilt(args[2], args[5..], args[3], args[4], Environment.GetEnvironmentVariable("VERBOSE") == "1") == 0 ? 0 : 1) : 2;
-    case "talk": return args.Length > 1 && args[1] == "--selftest" ? Talk.SelfTest() : 2;
-    case "questform": return QuestFormTest.Run(args[1..]);
-    case "questform-read": return QuestFormRead.Run(args[1], args[2], args[3..]);
-    case "seed-forms": return SeedForms.Run(args[1], args[2], args[3], args[4..]);
-    default: Console.Error.WriteLine("ArgoniaPlugin seed <out.esp> <plugins...> | list <esp> <md> | survey <plugins...> | study|quests|cell|find ..."); return 2;
+    switch (a.FirstOrDefault())
+    {
+        case "study": Study.Run(a[1]); break;
+        case "fixup": Fixup.Run(a[1], a[2..]); break;
+        case "seq": return Seq.Run(a[1], a[2]);
+        case "nwverify": return NewWorldVerify.Run(a[1..]);
+        case "probe": Probe.Run(a[1], a[2]); break;
+        case "list": return Listing.Run(a[1], a[2], a[3..]);
+        case "find": Find.Run(a[1], a[2]); break;
+        case "seed": Surface.Paths = a[2..]; Generate.Run(a[1], a[2..]); break;
+        case "cell": CellStudy.Run(a[1], a[2]); break;
+        case "waterblend": return a[1] == "flows" ? WaterBlend.Flows(a[2]) : WaterBlend.Study(a[2]);
+        case "waterstudy": return WaterStudy.Run(a[1..]);
+        case "survey":Survey.Run(a[1..]); break;
+        case "gives": GiveStudy.Run(a[1..]); break;
+        case "lockstudy": LockStudy.Run(a[1..]); break;
+        case "havokstudy": return HavokStudy.Run(a[1..]);
+        case "spells": return SpellStudy.Run(a[1..]);
+        case "magicstudy": return MagicStudy.Run(a[1..]);
+        case "seat": Seat.Run(a[1..]); break;
+        case "blockstudy": BlockTestStudy.Run(a[1]); break;
+        case "locationstudy": return LocationStudy.Run(a[1..]);
+        case "doornamestudy": return DoorNameStudy.Run(a[1..]);
+        case "precedentstudy": PrecedentStudy.Run(a[1]); break;
+        case "captivestudy": return CaptiveStudy.Run(a[1..]);
+        case "queststarts": return QuestStarts.Run(a[1..]);
+        case "surface": Surface.Run(a[1..]); break;
+        case "asset": File.WriteAllBytes(a[2], new Surface.Assets(a[3..]).Read(a[1]) ?? throw new FileNotFoundException(a[1])); break; // read only, to a scratch path
+        case "inspect": Inspect.Run(a[1], a[2..]); break;
+        case "quests": Study2.Run(a[1], a[2..]); break;
+        case "newworld": return NewWorld.Run(a[1..]);
+        case "nwborders": return NewWorldBorders.Run(a[1..]);
+        case "formids": return FormIds.Run(a[1..]);
+        case "atmos": return NewWorldAtmosphere.Run(a[1..]);
+        case "sound": return SoundStudy.Run(a[1..]);
+        case "scenestudy": return SceneStudy.Run(a[1..]);
+        case "musicstudy": return MusicStudy.Run(a[1..]);
+        case "auditstudy": return AuditStudy.Run(a[1..]);
+        case "alarmstudy":return AlarmStudy.Run(a[1..]);
+        case "soundfiles": return SoundFiles.Run(a[1..]);
+        case "soundcal": return SoundCal.Run(a[1..]);
+        case "wavestudy": return WaveStudy.Run(a[1..]);
+        case "nwmap": return NewWorldMap.Run(a[1..]);
+        case "nwmarkers": return NewWorldMarkers.Run(a[1..]);
+        case "placecheck": return a.Length > 1 && a[1] == "--selftest" ? PlaceCheck.SelfTest() : PlaceCheck.Run(a[1], a[2..]);
+        case "questcheck": return a.Length > 1 && a[1] == "--selftest" ? QuestCheck.SelfTest() : QuestCheck.Run(a[1], a[2], a[3..]);
+        case "mortal": return a.Length > 1 && a[1] == "--selftest" ? MortalityTest.Run() : 2;
+        case "talkreach": return TalkReach.Run(a[1..]);
+        case "vanillatalk": return VanillaTalk.Run(a[1..]);
+        case "npcfac": return NpcFactions.Run(a[1..]);
+        case "refsof": return RefsOf.Run(a[1], a[2]);
+        case "infos": return InfoDump.Run(a[1], a[2]);
+        case "speaksfirst": return SpeaksFirstCheck.Run(a[1]);
+        case "coreholds": return a.Length > 1 && a[1] == "--selftest" ? CoreHolds.SelfTest()
+            : a.Length > 5 && a[1] == "--check" ? (CoreHolds.CheckBuilt(a[2], a[5..], a[3], a[4], Environment.GetEnvironmentVariable("VERBOSE") == "1") == 0 ? 0 : 1) : 2;
+        case "talk": return a.Length > 1 && a[1] == "--selftest" ? Talk.SelfTest() : 2;
+        case "questform": return QuestFormTest.Run(a[1..]);
+        case "questform-read": return QuestFormRead.Run(a[1], a[2], a[3..]);
+        case "many": return Many.Run(a[1], Dispatch);
+        case "seed-forms": return SeedForms.Run(a[1], a[2], a[3], a[4..]);
+        default: Console.Error.WriteLine("ArgoniaPlugin seed <out.esp> <plugins...> | list <esp> <md> | survey <plugins...> | study|quests|cell|find ..."); return 2;
+    }
+    return 0;
 }
-return 0;

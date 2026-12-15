@@ -37,7 +37,7 @@ static class PlaceCheck
 
     public static int Run(string esp, string[] paths)
     {
-        var mods = Survey.Load(paths); var ours = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE, Survey.NoStrings);
+        var mods = Survey.Load(paths); var ours = Survey.One(esp);
         var results = Check(mods.Append(ours).ToList(), ours.ModKey, new Surface.Assets(paths));
         foreach (var r in results)
             Console.WriteLine($"  {(r.Fail != null ? "FAIL" : r.Warn ? "WARN" : "PASS")} {r.Where} {r.EditorId} ({r.Ref.IDString()}) at {r.At.X:F0},{r.At.Y:F0},{r.At.Z:F0}: {r.Fail ?? r.Detail}");

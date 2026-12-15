@@ -52,6 +52,11 @@ only as its step's declared output version in `tools/output_versions.json`.
   for the places plugin and `tools/questform/argonia_view.py` for Argonia.esp (its records and masters; never its
   header or its loading screens).
 
+- The scenes and the quests are compiled to their forms first, alone (`scenes-forms`, `quests-forms`: seconds, no
+  load order), and each seed with its read-back and checks is keyed on those forms' content, the two views, the world
+  file, the talk, the form ids, the scripts and what its Python checks opened last time (`with_reads`, `reads_of`).
+  A change of the story's records or a place's files that compiles to the same forms seeds nothing. The quests'
+  checks against the built places are their own step (`quests-world`), keyed on what they read.
 - The key that judges a step is the key that marks it: one function computes both (`faces_in`, `scenes_in`,
   `quests_in`). Two spellings of one key never match, and the step then runs every pass.
 - A file over a megabyte is read once: its sum is kept by its path, size, time and inode (`file_sum`,

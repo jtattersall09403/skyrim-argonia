@@ -36,7 +36,7 @@ static class QuestFormRead
     public static int Run(string esp, string outDir, string[] paths)
     {
         var mods = Survey.Load(paths);
-        var mod = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE, Survey.NoStrings);
+        var mod = Survey.One(esp);
         var all = mods.Append(mod).ToList();
         Directory.CreateDirectory(outDir);
         var formed = mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && q.VirtualMachineAdapter?.FileName == QuestForm.StagesScript).ToList();

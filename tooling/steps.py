@@ -6,6 +6,8 @@ each step leaves a row saying whether it ran, why, and what it cost.
                                              finished green with; otherwise runs CMD and, on exit 0, keeps the new key
     steps.py key NAME [inputs]               prints the key the step has now
     steps.py audit LOG                       exit 1, each named, for a step that ran with no input moved
+    steps.py reads-keep NAME LOG             for a step keyed in deploy_keys.sh: keeps what its Python processes read
+    steps.py reads-sum NAME                  those files and folders, each with its content's hash now (`none`: no list)
 
 Inputs (any number of each):
     --version STEP     the step's declared output version (tools/output_versions.json): what stands for its tool's code
@@ -67,7 +69,8 @@ def file_sha(p: Path) -> str:
         return "missing"
     if p.is_dir():
         # which files a folder holds, a tool's source and the interpreter's own files apart (code is never an input)
-        names = sorted(n for n in os.listdir(p) if n != "__pycache__" and not n.endswith(CODE_SUFFIX))
+        # nor, in the repository, a file no pass reads (a walk's ledger, a note: tooling/judged.py)
+        names = sorted(n for n in os.listdir(p) if n != "__pycache__" and not n.endswith(CODE_SUFFIX) and _pass_reads(p / n))
         return "dir " + hashlib.sha256("\0".join(names).encode()).hexdigest()[:16]
     if st.st_size < 1 << 20:
         return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
@@ -90,6 +93,17 @@ def file_sha(p: Path) -> str:
     tmp.write_text(json.dumps(_SHA))
     os.replace(tmp, f)
     return _SHA[str(p)][1]
+
+
+def _pass_reads(p: Path) -> bool:
+    """False for a file of the repository that no pass reads (tooling/judged.py UNREAD: ledgers, notes, tests)."""
+    try:
+        rel = str(p.resolve().relative_to(REPO.resolve()))
+    except ValueError:
+        return True
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import judged
+    return not judged.UNREAD.search(rel)
 
 
 def _git(*a: str) -> str:
@@ -166,10 +180,17 @@ def key_of(ps: dict[str, str]) -> str:
 # (a copy staged there is declared by --in or --dir), and files that only record a run
 NOT_INPUT = ("/usr/", "/lib/", "/lib64/", "/bin/", "/sbin/", "/proc/", "/sys/", "/dev/", "/etc/", "/run/", "/tmp/",
              "/var/", "/opt/", "/snap/")
-VOLATILE = ("timelog.jsonl", "heavy-estimates.json", "heavy-lock.json")
+VOLATILE = ("timelog.jsonl", "heavy-estimates.json", "heavy-lock.json", "heap_floor.json")
+# never a file: a database opened by address or in memory, a file being written; and a tool's kept answers, each
+# already kept under the hash of what it read (out/places/cache, ~/.argonia/cache)
+NOT_A_FILE = (":memory:", "file:")
+KEPT_ANSWERS = ("/out/places/cache/", "/.argonia/cache/")
 
 
-def kept_reads(log: Path) -> list[str]:
+PLUGINS = (".esp", ".esm", ".esl", ".bsa")
+
+
+def kept_reads(log: Path, plugins: bool = True) -> list[str]:
     """The files and folders a run's Python processes read, as inputs: a file of the repository by its path in it, any
     other by its full path; never a tool's source, git's own files, the system's or an interpreter's files, or
     anything in a temporary folder."""
@@ -183,11 +204,16 @@ def kept_reads(log: Path) -> list[str]:
     out = set()
     for ln in log.read_text().splitlines() if log.exists() else []:
         p = Path(ln)
+        if ln.startswith(NOT_A_FILE) or ".tmp" in p.name or any(k in ln + "/" for k in KEPT_ANSWERS):
+            continue
         if (p.suffix in CODE_SUFFIX or p.suffix == ".log" or p.name in VOLATILE or "__pycache__" in p.parts
                 or ".git" in p.parts or "site-packages" in p.parts or ln.startswith(keys)):
             continue
+        if not plugins and p.suffix.lower() in PLUGINS:   # a plugin the step declares as a file or as a view of it
+            continue
         if ln.startswith(repo + os.sep):   # the repository's own files, wherever the repository stands
-            out.add(os.path.relpath(ln, repo))
+            if _pass_reads(p):
+                out.add(os.path.relpath(ln, repo))
         elif not ln.startswith(skip) and ln != repo:
             out.add(ln)
     return sorted(out)
@@ -266,6 +292,31 @@ def run(a, cmd: list[str]) -> int:
     return rc
 
 
+def reads_keep(name: str, log: Path) -> int:
+    """Keeps what a step's Python processes read (their read log) as <name>.reads, for a step keyed in
+    deploy_keys.sh: the plugins apart, which such a step declares by file or by view."""
+    f = key_dir() / f"{name}.reads"
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(kept_reads(log, plugins=False)))
+    os.replace(tmp, f)
+    log.unlink(missing_ok=True)
+    return 0
+
+
+def reads_sum(name: str) -> int:
+    """One line for each file and folder the step read the last time it ran green, with its content's hash now;
+    `none` when no list is kept (the step then runs)."""
+    try:
+        reads = json.loads((key_dir() / f"{name}.reads").read_text())
+    except (OSError, ValueError):
+        print("none")
+        return 0
+    for r in reads:
+        p = Path(r)
+        print(file_sha(p if p.is_absolute() else REPO / p), r)
+    return 0
+
+
 def audit(log: Path) -> int:
     bad = []
     for ln in log.read_text().splitlines() if log.exists() else []:
@@ -284,6 +335,10 @@ def main(argv=None) -> int:
         i = argv.index("--")
         argv, cmd = argv[:i], argv[i + 1:]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    if argv[:1] == ["reads-keep"] and len(argv) == 3:
+        return reads_keep(argv[1], Path(argv[2]))
+    if argv[:1] == ["reads-sum"] and len(argv) == 2:
+        return reads_sum(argv[1])
     ap.add_argument("verb", choices=("run", "key", "audit"))
     ap.add_argument("name")
     ap.add_argument("--version")

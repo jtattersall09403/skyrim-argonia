@@ -6,8 +6,17 @@ using Mutagen.Bethesda.Skyrim;
 // survey <plugin paths in load order...>: the Start Game Enabled quests (load-order winners) and the story-manager tree.
 static class Survey
 {
-    public static List<ISkyrimModGetter> Load(IEnumerable<string> paths) =>
-        paths.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE, NoStrings)).ToList();
+    /// Set by `many` (Many.cs): a plugin opened once is kept for the process's later commands, by its full path.
+    public static bool Keep;
+    static readonly Dictionary<string, ISkyrimModGetter> Kept = new(StringComparer.Ordinal);
+    public static ISkyrimModGetter One(string p)
+    {
+        if (!Keep) return SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE, NoStrings);
+        var full = Path.GetFullPath(p);
+        if (!Kept.TryGetValue(full, out var m)) Kept[full] = m = SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE, NoStrings);
+        return m;
+    }
+    public static List<ISkyrimModGetter> Load(IEnumerable<string> paths) => paths.Select(One).ToList();
 
     /// With ARGONIA_MEMLOG set, one stderr line per step: seconds since start, the managed heap and the process's peak.
     static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();

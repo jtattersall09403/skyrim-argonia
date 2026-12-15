@@ -54,10 +54,13 @@ forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out
 # the kind's measured floor and a quarter (heap_floor.json; ARGONIA_SEED_HEAP overrides): an unbounded heap let a seed's garbage
 # reach 4 to 6 GB over live data of 1.3 to 2.5 GB (ARGONIA_MEMLOG=gc); one that outgrows the bound runs once more unbounded, and says so
 . "$(dirname "${BASH_SOURCE[0]}")/heap_bound.sh"
+# one line of a `many` list (Many.cs): many_row <output file> <command and its arguments...>
+many_row() { python3 -c 'import json,sys; print(json.dumps({"out": sys.argv[1], "args": sys.argv[2:]}))' "$@"; }
+many_rc() { cat "$1.rc" 2>/dev/null || echo 1; }   # a command's return code; one that never ran failed
 # the tool is the build of this tree's own sources, made once per content of them and found again by every call
 # (bin.sh): no call builds, and no tree runs another tree's build
 tool() { [ -n "$bin" ] || bin=$(bash "$(dirname "${BASH_SOURCE[0]}")/bin.sh") || { bin=""; echo "plugin.sh: the build failed (above)" >&2; return 1; }
-  case "$1" in seed-forms|questform-read|questcheck|placecheck|queststarts|coreholds) ;; *) dotnet "$bin/ArgoniaPlugin.dll" "$@"; return ;; esac
+  case "$1" in seed-forms|questform-read|questcheck|placecheck|queststarts|coreholds|many) ;; *) dotnet "$bin/ArgoniaPlugin.dll" "$@"; return ;; esac
   mkdir -p "$HOME/.argonia/state/seed-phases"
   local err; err=$(mktemp)
   run() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} \
@@ -124,7 +127,28 @@ markers() {  # plugin.sh markers [--check]
   [ $rc = 0 ] && echo "markers: the world file and the marker plugin hold every marker as the places give it"
   return $rc
 }
+# The quests against the built places, read from the compiled forms (out/questform-nw), the place files and the built
+# plans, never from the quests plugin: quests_world <verdicts file> marks each check's row there; 1 when one fails
+quests_world() {
+  local qv=$1 bad=0
+  wmark() { printf '{"quest": "", "check": "%s", "ok": %s}\n' "$1" "$2" >> "$qv"; }
+  set +e
+  # a hostile a stage switches on stands out of reach of the place's friendly people (tools/questform/worldcheck.py)
+  "$py" -m tools.questform.worldcheck --only hostiles | grep -E "^(FAIL|hostiles)"
+  [ "${PIPESTATUS[0]}" = 0 ] && wmark "hostiles at switch-on" true || { wmark "hostiles at switch-on" false; bad=1; }
+  # every quest thing and person reached on foot from the place's way in, a thing taken and seen from a standing point
+  "$py" -m tools.questform.worldcheck --only reach ${ARGONIA_PLACES_DIR:+--out "$(dirname "$ARGONIA_PLACES_DIR")"} | grep -E "^(FAIL|reach)"
+  [ "${PIPESTATUS[0]}" = 0 ] && wmark "reach" true || { wmark "reach" false; bad=1; }
+  # every price a quest asks is within the gold the quests before it and its own stages give (tools/questform/startstate.py)
+  "$py" -m tools.questform.startstate --check --forms out/questform-nw | grep -E "^ *(NO|start states)"
+  [ "${PIPESTATUS[0]}" = 0 ] && wmark "start states" true || { wmark "start states" false; bad=1; }
+  set -e
+  return $bad
+}
 case "${1:-}" in
+  quests-world)   # the quests' checks against the built places alone, their rows in out/questform-nw-verdicts-world.jsonl
+    : > out/questform-nw-verdicts-world.jsonl
+    quests_world out/questform-nw-verdicts-world.jsonl || { echo "quests: hostiles at switch-on, reach or start states failed (above)" >&2; exit 1; } ;;
   build) build ;;
   markers) markers "$@" ;;
   markers-esp)   # the marker plugin built from its YAML alone, for the places deploy to check and send (nothing rewritten)
@@ -185,30 +209,48 @@ case "${1:-}" in
     "$py" -m tools.questform proven --note-build out/ArgoniaProvingGround.esp $(ls "$tmp"/forms/*.json | xargs -n1 basename | sed 's/[a-z]*\.json$//; s/\.json$//' | sort -u)
     "$py" -m tools.questform proven "$tmp"/read
     "$py" -m tools.questform.provingground.stations green "$tmp/forms" ;;
+  scenes-forms)   # scenes-forms <forms dir> <rumour forms dir>: the scenes' forms and the quest forms their rumours read, compiled
+    # alone (seconds, no load order): the game files check keys the seed and its checks on these forms' content, so a
+    # change of the story's records that compiles to the same forms seeds nothing
+    rm -rf "$2" "$3"; mkdir -p "$2" "$3"
+    "$py" -m tools.questform.scenes build --out "$2"
+    "$py" -m tools.questform compile --all --out "$3" --owed-ok >/dev/null ;;
+  quests-forms)   # the quests' forms and the gated scenes' into out/questform-nw, compiled alone (as scenes-forms)
+    rm -rf out/questform-nw; mkdir -p out/questform-nw
+    "$py" -m tools.questform compile --world --out out/questform-nw | grep -v "^  " || true
+    "$py" -m tools.questform.scenes build --gated --out out/questform-nw | grep -E "[1-9][0-9]* forms|^SCENE" || true ;;
   scenes)
     mapfile -t lo < <("$py" -m tools.questform.provingground.loadorder ${ARGONIA_PLACES_DIR:+--places "$ARGONIA_PLACES_DIR"})
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    # SCENES_FORMS and SCENES_RUMOURS: the forms already compiled (scenes-forms), read in place of a compile here
+    if [ -n "${SCENES_FORMS:-}" ] && [ -n "${SCENES_RUMOURS:-}" ]; then
+      mkdir -p "$tmp/forms" "$tmp/quests"; cp -r "$SCENES_FORMS/." "$tmp/forms/"; cp -r "$SCENES_RUMOURS/." "$tmp/quests/"
+      ls "$tmp"/forms/*.json >/dev/null 2>&1 || { echo "scenes: no scene to build"; exit 0; }
+    else
     "$py" -m tools.questform.scenes build --out "$tmp/forms" "${@:2}"
     ls "$tmp"/forms/*.json >/dev/null 2>&1 || { echo "scenes: no scene to build"; exit 0; }
     rm -rf "$tmp/quests"; "$py" -m tools.questform compile --all --out "$tmp/quests" --owed-ok >/dev/null
+    fi
     [ -f out/questform-windows.json ] || echo "scenes: no out/questform-windows.json (plugin.sh seed writes it): no rumours built"
     TALK_DIR=newworld/story/talk RUMOUR_FORMS="$tmp/quests" QUEST_WINDOWS=out/questform-windows.json tool seed-forms out/ArgoniaScenes.esp newworld/story/scenes/formids.json "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality|^talk"
     [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: the seed or the talk read-back failed (above)"; exit 1; }
     tool seq out/ArgoniaScenes.esp out/SEQ/ArgoniaScenes.seq   # ARG_PlaceTalk and the scenes are Start Game Enabled: no SEQ, no talk on a new game
     tool talkreach out/ArgoniaScenes.esp --seq out/SEQ/ArgoniaScenes.seq | grep -E "^(FAIL|talkreach)"
     [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: talk the engine would not offer (above)"; exit 1; }
-    # the plugin is written: its questcheck reads only it, so it runs beside the read-back (each admitted by the heavy
-    # lock on its measured memory), and its lines are printed after
-    (tool questcheck out/ArgoniaScenes.esp papyrus "${lo[@]}" > "$tmp/questcheck.txt" 2>&1) & qc=$!
-    (tool queststarts out/ArgoniaScenes.esp "${lo[@]}" > "$tmp/starts.txt" 2>&1; echo $? > "$tmp/starts.rc") & qs=$!
-    tool questform-read out/ArgoniaScenes.esp "$tmp/read" "${lo[@]}" | grep -E "^(FAIL|questform-read)"
-    [ "${PIPESTATUS[0]}" = 0 ] || { wait $qc || true; echo "scenes: a built scene did not read back (FAIL above)"; exit 1; }
+    # the plugin is written: its read-back, its questcheck and its start check only read it and the load order, so
+    # one process runs the three in turn over one opening of the plugins (Many.cs), admitted once
+    many_row "$tmp/read.txt" questform-read out/ArgoniaScenes.esp "$tmp/read" "${lo[@]}" > "$tmp/ArgoniaScenes-checks"
+    many_row "$tmp/questcheck.txt" questcheck out/ArgoniaScenes.esp papyrus "${lo[@]}" >> "$tmp/ArgoniaScenes-checks"
+    many_row "$tmp/starts.txt" queststarts out/ArgoniaScenes.esp "${lo[@]}" >> "$tmp/ArgoniaScenes-checks"
+    tool many "$tmp/ArgoniaScenes-checks" >/dev/null || true
+    grep -E "^(FAIL|questform-read)" "$tmp/read.txt" || true
+    [ "$(many_rc "$tmp/read.txt")" = 0 ] || { echo "scenes: a built scene did not read back (FAIL above)"; exit 1; }
     # every scene against its read-back in one process (diff --each: each pair as its own call would compare it)
     "$py" -m tools.questform diff --each --quiet-zero "$tmp/forms" "$tmp/read" || diffs=1
-    [ -z "${diffs:-}" ] || { wait $qc || true; echo "scenes: the designed and built forms differ (above)"; exit 1; }
+    [ -z "${diffs:-}" ] || { echo "scenes: the designed and built forms differ (above)"; exit 1; }
     "$py" -m tools.questform check "$tmp"/read/*.json | grep -v ": passes$" || true
-    wait $qc || true; grep -E "^(FAIL|questcheck)" "$tmp/questcheck.txt" || true
-    wait $qs || true; grep -v "^heavy: " "$tmp/starts.txt" || true; exit "$(cat "$tmp/starts.rc")" ;;
+    grep -E "^(FAIL|questcheck)" "$tmp/questcheck.txt" || true
+    grep -v "^heavy: " "$tmp/starts.txt" || true; exit "$(many_rc "$tmp/starts.txt")" ;;
   quests)
     # the new world's quests (their YAML views, newworld/story/quests): every one that fits the form, or the ids given,
     # seeded alone by the forms-only seed over the new world's load order into out/ArgoniaQuests.esp (its form ids kept
@@ -220,15 +262,20 @@ case "${1:-}" in
     scenes=${ARGONIA_SCENES:-out/ArgoniaScenes.esp}; [ -f "$scenes" ] || { echo "quests: no $scenes (plugin.sh scenes first): its talk is held during core exchanges"; exit 1; }
     lo+=("$scenes")
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-    rm -rf out/questform-nw out/questform-nw-read
+    # QUESTS_FORMS_READY=1: out/questform-nw is already compiled (quests-forms), read as it stands
+    [ -n "${QUESTS_FORMS_READY:-}" ] || rm -rf out/questform-nw
+    rm -rf out/questform-nw-read
     # each check's verdict as it is reached, for the table the game files are judged on (tools/questform/quest_table.py)
     qv=out/questform-nw-verdicts.jsonl; : > "$qv"
     mark() { printf '{"quest": "%s", "check": "%s", "ok": %s}\n' "$1" "$2" "$3" >> "$qv"; }
+    if [ -n "${QUESTS_FORMS_READY:-}" ]; then :
+    else
     if [ $# -gt 1 ]; then "$py" -m tools.questform compile "${@:2}" --out out/questform-nw || { echo "quests: a named quest does not fit (above)"; exit 1; }
     else "$py" -m tools.questform compile --world --out out/questform-nw | grep -v "^  " || true; fi
     # the places' scenes that follow a quest (an overheard scene, a hearing of the main quest), built with the quests
     # since their plugin loads after the scenes' (tools/questform/scenes.py build --gated)
     "$py" -m tools.questform.scenes build --gated --out out/questform-nw | grep -E "[1-9][0-9]* forms|^SCENE" || true
+    fi
     ls out/questform-nw/*.json >/dev/null 2>&1 || { echo "quests: no quest fits the form"; exit 1; }
     "$py" -m tools.questform check --set out/questform-nw | grep -v ": passes$" || true
     # QUESTS_FAST=1 (the fast update, tooling/fast_places.sh --quests): the set check stops it on a red
@@ -253,17 +300,18 @@ case "${1:-}" in
     ok=0
     tool talkreach out/ArgoniaQuests.esp --seq out/SEQ/ArgoniaQuests.seq | grep -E "^(FAIL|talkreach)"
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" talk true || { mark "" talk false; ok=1; echo "quests: talk the engine would not offer (above)"; }
-    # questcheck, placecheck, queststarts and coreholds read only the written plugin, the forms and the load order: they
-    # run beside the read-back, each
-    # admitted by the heavy lock on its measured memory, their lines printed and marked in order after (the fast update
-    # stops before them and starts neither)
+    # the read-back, questcheck, placecheck, queststarts and coreholds read only the written plugin, the forms and the
+    # load order: one process runs them in turn over one opening of the plugins (Many.cs), admitted once, their lines
+    # printed and marked in order after (the fast update runs the read-back alone)
+    many_row "$tmp/rd.txt" questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" > "$tmp/ArgoniaQuests-checks"
     if [ -z "${QUESTS_FAST:-}" ]; then
-      (tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" > "$tmp/qc.txt" 2>&1) & qcp=$!
-      (tool placecheck out/ArgoniaQuests.esp "${lo[@]}" > "$tmp/pc.txt" 2>&1) & pcp=$!
-      (tool queststarts out/ArgoniaQuests.esp "${lo[@]}" > "$tmp/qs.txt" 2>&1) & qsp=$!
-      (tool coreholds --check out/ArgoniaQuests.esp "${lo[-3]}" out/questform-nw "${lo[@]}" out/ArgoniaQuests.esp > "$tmp/ch.txt" 2>&1) & chp=$!
+      many_row "$tmp/qc.txt" questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" >> "$tmp/ArgoniaQuests-checks"
+      many_row "$tmp/pc.txt" placecheck out/ArgoniaQuests.esp "${lo[@]}" >> "$tmp/ArgoniaQuests-checks"
+      many_row "$tmp/qs.txt" queststarts out/ArgoniaQuests.esp "${lo[@]}" >> "$tmp/ArgoniaQuests-checks"
+      many_row "$tmp/ch.txt" coreholds --check out/ArgoniaQuests.esp "${lo[-3]}" out/questform-nw "${lo[@]}" out/ArgoniaQuests.esp >> "$tmp/ArgoniaQuests-checks"
     fi
-    tool questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" | grep -E "^FAIL|read back"
+    tool many "$tmp/ArgoniaQuests-checks" >/dev/null
+    grep -E "^FAIL|read back" "$tmp/rd.txt"
     # each quest against its read-back in one process (diff --each: each pair as its own call would compare it)
     "$py" -m tools.questform diff --each out/questform-nw out/questform-nw-read --results "$tmp/diff.txt" || diffs=1
     while read -r q rb m; do
@@ -274,27 +322,21 @@ case "${1:-}" in
     # the fast update's chosen checks end here: the seed's round-trip and each quest read back to its design
     [ -z "${QUESTS_FAST:-}" ] || { [ -z "${diffs:-}" ] || exit 1; echo "quests: fast: seeded, read back, matches its design; the other quest checks skipped"; exit 0; }
     "$py" -m tools.questform check out/questform-nw-read/*.json | grep -v ": passes$" || true
-    o=$ok; wait $qcp; qrc=$?; grep -E "^(FAIL|questcheck|mortal)" "$tmp/qc.txt" || ok=1; [ "$qrc" = 0 ] || ok=1
+    o=$ok; qrc=$(many_rc "$tmp/qc.txt"); grep -E "^(FAIL|questcheck|mortal)" "$tmp/qc.txt" || ok=1; [ "$qrc" = 0 ] || ok=1
     [ "$ok" = "$o" ] && mark "" "quest records" true || mark "" "quest records" false
-    o=$ok; wait $pcp; prc=$?; grep -E "^ *(FAIL|placecheck)" "$tmp/pc.txt" || ok=1; [ "$prc" = 0 ] || ok=1
+    o=$ok; prc=$(many_rc "$tmp/pc.txt"); grep -E "^ *(FAIL|placecheck)" "$tmp/pc.txt" || ok=1; [ "$prc" = 0 ] || ok=1
     [ "$ok" = "$o" ] && mark "" placements true || mark "" placements false
     # will each quest start: every alias that is not Optional fills from what the plugin loads with (QuestStarts.cs)
-    o=$ok; wait $qsp || ok=1; grep -v "^heavy: " "$tmp/qs.txt"
+    o=$ok; [ "$(many_rc "$tmp/qs.txt")" = 0 ] || ok=1; grep -v "^heavy: " "$tmp/qs.txt"
     [ "$ok" = "$o" ] && mark "" "every quest starts" true || mark "" "every quest starts" false
     "$py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)"
-    wait $chp; chrc=$?; grep -E "^core holds check" "$tmp/ch.txt"
+    chrc=$(many_rc "$tmp/ch.txt"); grep -E "^core holds check" "$tmp/ch.txt"
     [ "$chrc" = 0 ] && mark "" "core holds" true || { mark "" "core holds" false; ok=1; }
     tool speaksfirst out/ArgoniaQuests.esp | grep -E "^(FAIL|speaks-first)"
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" "speaks first" true || { mark "" "speaks first" false; ok=1; }
-    # a hostile a stage switches on stands out of reach of the place's friendly people (tools/questform/worldcheck.py)
-    "$py" -m tools.questform.worldcheck --only hostiles | grep -E "^(FAIL|hostiles)"
-    [ "${PIPESTATUS[0]}" = 0 ] && mark "" "hostiles at switch-on" true || { mark "" "hostiles at switch-on" false; ok=1; }
-    # every quest thing and person reached on foot from the place's way in, a thing taken and seen from a standing point
-    "$py" -m tools.questform.worldcheck --only reach ${ARGONIA_PLACES_DIR:+--out "$(dirname "$ARGONIA_PLACES_DIR")"} | grep -E "^(FAIL|reach)"
-    [ "${PIPESTATUS[0]}" = 0 ] && mark "" "reach" true || { mark "" "reach" false; ok=1; }
-    # every price a quest asks is within the gold the quests before it and its own stages give (tools/questform/startstate.py)
-    "$py" -m tools.questform.startstate --check --forms out/questform-nw | grep -E "^ *(NO|start states)"
-    [ "${PIPESTATUS[0]}" = 0 ] && mark "" "start states" true || { mark "" "start states" false; ok=1; }
+    # the checks of the quests against the built places (quests_world): here, or as their own step when the caller
+    # runs `plugin.sh quests-world` (QUESTS_WORLD_APART=1: the game files check, which keys them on what they read)
+    [ -n "${QUESTS_WORLD_APART:-}" ] || quests_world "$qv" || ok=1
     set -e
     [ "$ok" = 0 ] || { echo "quests: talk, read-back, questcheck, placecheck, core holds, speaks-first, hostiles at switch-on, reach or start states failed (above)" >&2; exit 1; }
     # a clean seed and read-back: each quest built marks its step on the work dashboard
