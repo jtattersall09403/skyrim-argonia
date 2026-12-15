@@ -81,3 +81,21 @@ def test_a_failed_cure_reopens_its_own_item_and_a_refound_ask_merges(tmp_path, m
         ["ask:directions-in-quests:seen", "ask:directions-in-quests:landed", "ask:directions-in-quests:deployed"]
     W.merge("ask:directions-no-paces", "ask:directions-in-quests", "a rule of the same directions work", tmp_path)
     assert len(P.ask_items(tmp_path)) == before - 1
+
+
+def test_a_proven_shape_card_is_seen_once_its_fix_is_on_the_play_machine(tmp_path, monkeypatch):
+    """Owner, #128, 2026-12-15: a fix of a shape already proven in the game is done when it is deployed, unwalked."""
+    g = lambda *a: subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True, text=True).stdout.strip()  # noqa: E731
+    g("init", "-q")
+    g("-c", "user.email=a@b", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", "one")
+    one = g("rev-parse", "HEAD")
+    pile = {"items": [{"id": f"ask:{x}:{s}", "category": "ask", "what": x, **({"check": True} if s != "landed" else {})}
+                      for x in ("p", "n") for s in ("landed", "deployed", "seen")]}
+    monkeypatch.setattr(W.P, "load_pile", lambda repo: pile)
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/work-status.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [
+        {"item": "ask:p", "state": "proven", "by": "quest-build", "evidence": "x", "at": "2026-01-01T00:00:00Z"},
+        {"item": "ask:p:landed", "state": "done", "evidence": one[:9], "at": "2026-01-01T00:00:00Z"},
+        {"item": "ask:n:landed", "state": "done", "evidence": one[:9], "at": "2026-01-01T00:00:00Z"}]))
+    marked, _ = W.mark_deployed(one, tmp_path)
+    assert sorted(marked) == ["ask:n:deployed", "ask:p:deployed", "ask:p:seen"]

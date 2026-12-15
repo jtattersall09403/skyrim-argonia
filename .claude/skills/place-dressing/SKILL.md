@@ -11,7 +11,18 @@ Stages: `primitives`. Part of step 9 of the place path ([place-system](../place-
 
 Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece.
 
-Each room is furnished by hand inside it, for the household `place-rooms` gave it, looking from the way in at eye
+Every room of every interior, carried or made, is dressed by hand for what it is in the game, for the household
+`place-rooms` gave it; a carried room is never stripped to start again. Each room goes round one loop:
+
+- **Inventory**: list what the room holds (`look <place> in <room> overview`, `interiors <place> check --space <room>`).
+- **Analyse**: hold each thing against the room's use and household (the rules below): what serves it, what belongs to
+  another use or culture, what is missing, what is out of place.
+- **Plan and design**: write the room's use, what goes, what moves and what comes, by the rules below and the
+  interior guidance (`place-rooms`, [room goods](../../../docs/design/room-goods.md)).
+- **Implement**: remove, move and add by hand in a scratch session.
+- **Review and iterate**: look again from the way in and round the room, and go round the loop until it reads as its use.
+
+The room is judged looking from the way in at eye
 level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands
 (`move`, `turn`, `tilt`, `roll`, `sink`, `scale`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.
 The shell is right first (`place-rooms`, Fitting the building outside), and the large pieces are settled before

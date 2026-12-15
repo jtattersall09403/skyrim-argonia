@@ -60,8 +60,8 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   not in the work, is a process fault: remove its cause at the root that tick.
 
 The play machine runs one loop and is off whenever it is not needed: everything fixed; then all of it put on the play
-machine (`tooling/update_play_machine.sh`); then, only when the owner has asked for a walk session, all of it walked in one session, each card kept open or
-marked done; then again. Without his ask (`python3 -m tools.ingame.walklist asked`) no agent enters the game and no tick
+machine (`tooling/update_play_machine.sh`); then, only when the owner has asked for a walk session, every new-shape card walked in one session, each kept open or
+marked done (a proven-shape card, `work_status.py proven`, is done once on the play machine, never walked: owner, #128); then again. Without his ask (`python3 -m tools.ingame.walklist asked`) no agent enters the game and no tick
 starts a walk (owner, chat, 2026-12-13: "Change the wake command, it shouldn't do that unless we're in a planner session where I've asked for it"); while his ask is recorded the lead is woken once, "a full update is ready: N
 cards", when nothing is being fixed and main is ready;
 where the only reds are tooling faults or miscounts, not genuine faults in the game files, the lead runs the update at

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Argonia: time left</title>
+<title>Argonia: the work</title>
 <style>
 /* VOICE: a station departures board: plain, exact, nothing decorative.
-   IDEA: a timetable for one train: when it left, when it is due, how late it has been running.
-   PICTURE: the burn-up, its dotted line running on to the due time with the range drawn on the time axis.
-   COLOUR and TYPE: white, black, signal red for the projection, one grey; a grotesque, numerals large.
-   LAYOUT: three equal tiles on a thick top rule, a confidence meter, two full-width charts, a short table. */
+   IDEA: what is done, what is fixed and waiting, what is being fixed; no time left is reckoned (owner, #128).
+   COLOUR and TYPE: white, black, one grey; a grotesque, numerals large.
+   LAYOUT: two tabs on a thick top rule: this session (four tiles, two lines, its cards) and last week's work,
+   frozen as it stood on 2026-12-15. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#a0a0a0);
 --rule:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff4d5e);--soft:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.10));
 --grey:light-dark(#999,#888);--fix:light-dark(#8a8a8a,#9a9a9a)}
@@ -58,25 +58,40 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 #box figure{margin:0;max-width:min(1280px,100%);display:flex;flex-direction:column;gap:8px}#box img{width:100%;height:auto;max-height:calc(100vh - 130px);object-fit:contain}
 #box figcaption{color:#eee;font-size:15px}#box button{align-self:flex-end;font:inherit;padding:6px 14px;background:#222;color:#eee;border:1px solid #666;cursor:pointer}
 @media(max-width:600px){.fig{height:420px}td.b,th.b{display:none}svg text{font-size:11px}}
+.tabs{display:flex;gap:4px;margin-top:18px;border-bottom:2px solid var(--ink)}.tabs button{font:inherit;font-weight:700;padding:8px 16px;border:1px solid var(--rule);border-bottom:0;background:var(--bg);color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}[role=tabpanel][hidden]{display:none}
 </style></head><body>
 <header class="band">
-<h1>Issue 118: time spent and time left</h1>
+<h1 id="title">The work</h1>
 <p class="sub" id="asof"></p>
-<div class="tiles">
- <div class="tile"><div class="k">Spent</div><b id="spent"></b><p id="spentp"></p></div>
- <div class="tile red"><div class="k">Left</div><b id="left"></b><p id="leftp"></p></div>
- <div class="tile"><div class="k">Finish</div><b id="fin"></b><p id="finp"></p></div>
-</div>
-<div class="filt" id="filt" role="group" aria-label="Which work to show"></div>
-<div class="conf"><strong id="verdict"></strong><strong>How sure</strong><div class="meter" id="meter"><span>low</span><span>medium</span><span>high</span></div><p id="why"></p></div>
+<div class="tabs" role="tablist"><button role="tab" id="t-now" aria-controls="p-now" aria-selected="true">This session</button><button role="tab" id="t-week" aria-controls="p-week" aria-selected="false">Last week's work</button></div>
 </header>
+<div role="tabpanel" id="p-now">
+<section class="band">
+<div class="tiles">
+ <div class="tile"><div class="k">Done</div><b id="n-done"></b><p>seen right in the game, or done on your word</p></div>
+ <div class="tile"><div class="k">Fixed, waiting</div><b id="n-waiting"></b><p>the fix is made; it waits for the play machine or its check there</p></div>
+ <div class="tile"><div class="k">Being fixed</div><b id="n-doing"></b><p>an agent has it</p></div>
+ <div class="tile"><div class="k">Not started</div><b id="n-not_started"></b><p>no agent has it yet</p></div>
+</div>
+</section>
+<section class="band">
+<h2>Done, and fixed and waiting</h2>
+<p class="lede">Two lines, one point every two hours from the start of this session: the pieces done, and the pieces fixed and waiting for the play machine or for their check in the game.</p>
+<div class="fig" id="f3"><svg></svg><div class="tip"></div></div>
+<div class="key"><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Fixed, waiting</span></div>
+</section>
+<section class="band">
+<h2>This session's pieces of work</h2>
+<div class="board" id="sboard"></div>
+</section>
+</div>
+<div role="tabpanel" id="p-week" hidden>
 <section class="band">
 <h2>Progress</h2>
-<p class="lede">Only work that our agents do and check for you is counted. New work turns up while work is finished; the finish is where the two lines meet, and the bars there show the range.</p>
-<p class="lede">Each card counts once: a fault a walk finds in work already delivered reopens that work's card and adds nothing, and only something new that stops a player going on or looks very broken adds a card. <span id="later"></span></p>
+<p class="lede">Last week's work, issue 118, frozen as it stood on 15 December. Each card counts once: a fault a walk finds in work already delivered reopens that work's card and adds nothing.</p>
 <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
-<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus those fixed and not yet seen in the game</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
-<p class="lede" id="catnote"></p>
+<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus those fixed and not yet seen in the game</span></div>
 <p class="small" id="churn"></p>
 <ul class="ev" id="ev"></ul>
 </section>
@@ -85,21 +100,8 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <p class="now" id="bnow"></p>
 <p class="lede">Each card is one piece of work, in one column only. Not started: no agent has it. Being fixed: an agent has it, named on the card. Fixed, waiting for the next update: the fix is made and goes onto the play machine with its next update. On the play machine, waiting for its check: an agent will look at it in the game. Being checked in the game now: the card in the agent's hands. Done: seen right in the game, or closed on your word.</p>
 <div class="board" id="board"></div>
-<h3 style="margin-top:18px">Once at the end, after every card above is seen right in the game</h3><p class="lede">Each of these happens once, when nothing above is left; they are not counted in the columns above.</p>
+<h3 style="margin-top:18px">Once at the end, after every card above is seen right in the game</h3>
 <div class="board" id="last"></div>
-</section>
-<section class="band">
-<h2>Is the estimate coming down as it should?</h2>
-<p class="lede">Each dot is an estimate of the hours left, placed at the time it was made. If the work were on track, each new dot would sit on the falling line, one hour lower for each hour that passed.</p>
-<div class="fig" id="f2"><svg></svg><div class="tip"></div></div>
-<div class="key"><span><b>&#9679;</b> Estimate made at the time</span><span><b>&#9675;</b> Worked out later from the logs of that time</span><span><b>&#10005;</b> First estimate, partly guessed</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>If on track</span><span><i style="border-color:var(--grey);width:2px;height:12px;border-top:0;border-left:2px solid"></i>Range of that estimate</span><span><i style="border-color:var(--soft);border-top-width:10px"></i>Gap between the estimates and the on-track line</span><span><i style="width:6px;height:12px;border:0;background:var(--grey)"></i>New work found since the estimate before</span><span><i style="width:6px;height:12px;border:0;background:var(--red);opacity:.7"></i>The same work costing more than estimated</span></div>
-<p class="lede" id="splitline" style="margin-top:10px"></p>
-</section>
-<section class="band">
-<h2>What the time left is made of</h2>
-<table><thead><tr><th>Work</th><th style="text-align:right">Hours</th><th class="b" style="width:45%"></th></tr></thead><tbody id="tb"></tbody></table>
-<div id="pile"></div>
-<details><summary>How these numbers are made</summary><p id="how"></p><p id="places"></p></details>
 </section>
 <section class="band" id="showcase" hidden>
 <h2>The showcase film</h2>
@@ -117,11 +119,12 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <p class="lede">For each place: a view of the whole place from the air, then the latest stills from the game. Bad stills show a fault still to fix. Good stills show a fault that was fixed and then seen fixed in the game, from the spot where it was found, in game files whose contents are on record. Only stills that someone has read and judged are shown. Tap a place to open or close it, and a still to see it large.</p>
 <div id="places-shots"></div>
 </section>
+</div>
 <div id="box" hidden role="dialog" aria-modal="true"><figure><img alt=""><figcaption></figcaption><button>Close</button></figure></div>
 <script>
 {
 const D=/*DATA*/null;
-const $=id=>document.getElementById(id),T=s=>new Date(s).getTime(),H=3600e3,now=T(D.now),start=T(D.start),bu=D.bottom_up;
+const $=id=>document.getElementById(id),T=s=>new Date(s).getTime(),H=3600e3,now=T(D.now),start=T(D.start);
 const p2=n=>String(n).padStart(2,'0');
 const fmtD=(t,min)=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+', '+p2(d.getUTCHours())+':'+(min?p2(d.getUTCMinutes()):'00')+' UTC'};
 const fmtS=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
@@ -136,127 +139,40 @@ function mdats(a){const v=new DataView(a),o=[];let i=0;while(i+8<=a.byteLength){
 function playShowcase(S){const v=$('showvid');if(!window.MediaSource||!MediaSource.isTypeSupported(S.codecs||'video/mp4; codecs="avc1.640028,mp4a.40.2"')){v.replaceWith(Object.assign(document.createElement('p'),{textContent:'This browser cannot play the film here: save it with the button below.'}));return}const ms=new MediaSource();v.src=URL.createObjectURL(ms);ms.addEventListener('sourceopen',async()=>{const sb=ms.addSourceBuffer(S.codecs||'video/mp4; codecs="avc1.640028,mp4a.40.2"');const add=b=>new Promise((ok,no)=>{sb.addEventListener('updateend',ok,{once:true});sb.addEventListener('error',no,{once:true});sb.appendBuffer(b)});try{for(const f of [S.init,...S.parts]){const r=await fetch(f);if(!r.ok)break;await add(await r.arrayBuffer())}ms.endOfStream()}catch(e){}},{once:true})}
 async function saveShowcase(b,S){const say=t=>{b.nextElementSibling.textContent=t};const d=window.claude&&await claude.use("downloads").catch(()=>null);if(!d){b.hidden=true;say("Open this page in claude.ai to download the film.");return}b.disabled=true;try{const bufs=await showParts(S,say);say("Saving...");await d.save({filename:"argonia-showcase.mp4",data:new Blob(bufs,{type:"video/mp4"})});say("")}catch(e){const c=e&&e.code;say(c==="declined"?"Download cancelled.":c==="rate_limited"?"Another download is waiting: try again in a moment.":c==="host_unavailable"?"This app cannot save files: open the page in a browser or on a computer.":`The download did not work: ${(e&&e.message)||c||e}`)}finally{b.disabled=false}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CATS=D.categories||[],BY=bu.by_cat||{},sumAll=Math.max(bu.parts['place loop'],bu.parts.items+(bu.parts.pile||0))+bu.parts.tail;
-// the one state (board.json beside the page, made at every change; the copy inside the page until it is read): every
-// number, the headline, the cards and the chart's newest point come from it
-let LB=D.state;
-const Z={scope:0,done:0,fixed:0};
-const pointOf=c=>{if(c==='all')return LB.point;const C=LB.cards.filter(k=>k.category===c);return {t:LB.as_of,scope:C.length,done:C.filter(k=>k.column==='done').length,fixed:C.filter(k=>['waiting_update','on_machine','checking'].includes(k.column)).length}};
-const withNow=cv=>{const p=pointOf(cat);return cv.filter(k=>T(k.t)<T(p.t)).concat([p])};
-let cat='all',CV=withNow(D.curve),sum=sumAll,last=CV[CV.length-1],cal=D.calibrated;
-function setCat(c){cat=CATS.some(k=>k.id===c)?c:'all';
- if(cat==='all'){CV=withNow(D.curve);sum=sumAll;cal=D.calibrated}
- else{CV=withNow(D.curve.map(k=>({t:k.t,...((k.by||{})[cat]||Z)})));sum=(BY[cat]||{}).hours||0;const sc=v=>v==null?null:v*sum/sumAll;cal={...D.calibrated,p5:sc(D.calibrated.p5),p25:sc(D.calibrated.p25),p50:sc(D.calibrated.p50),p75:sc(D.calibrated.p75),p95:sc(D.calibrated.p95)}}
- last=CV[CV.length-1]}
-const obsLine=o=>{const d=o.change_h,h=o.hours.toFixed(1),mv=d>0.5?`has risen ${Math.abs(d).toFixed(0)} h`:d<-0.5?`has fallen ${Math.abs(d).toFixed(0)} h`:'has not moved';return `The estimate ${mv} in ${h} h; on track it would have fallen ${h} h.`};
-let nf,f50,f25,f75,f5,f95;function tiles(){nf=cal.p50==null||sum<=0;f50=now+cal.p50*H,f25=now+cal.p25*H,f75=now+cal.p75*H,f5=now+cal.p5*H,f95=cal.p95==null?null:now+cal.p95*H;
-$('asof').textContent='Time left reckoned at '+fmtD(now,1)+'; the cards and the newest point of the chart as of '+fmtD(T(LB.as_of),1)+'. Hours are clock hours.';
-$('spent').innerHTML=Math.round(D.spent_h)+'<small> h</small>';$('spentp').textContent='since '+fmtD(start,1);
-if(nf){$('left').innerHTML='no finish';$('leftp').textContent=Math.round(sum)+' h of known work in the logs, but at the rate so far work is being found faster than it is done';
-$('fin').textContent='none yet';$('finp').textContent='a finish date appears once the estimate starts coming down'}
-else{$('left').innerHTML='about '+Math.round(cal.p50)+'<small> h</small>';$('leftp').textContent=Math.round(sum)+' h of known work, plus the new work that walks keep finding; likely '+Math.round(cal.p25)+' to '+Math.round(cal.p75)+' h';
-$('fin').textContent=fmtW(f50);$('finp').textContent='about '+p2(new Date(f50).getUTCHours())+':00 UTC; likely '+fmtS(f25)+' to '+fmtS(f75)}
-$('verdict').textContent=nf?'No finish at this rate.':cal.burn>=0.9?'On track.':cal.burn>0.05?'Slipping.':'Stuck.';[...$('meter').children].forEach(s=>s.classList.toggle('on',!nf&&s.textContent===cal.confidence));if(nf){$('meter').style.display='none';$('meter').previousElementSibling.style.display='none'}
-$('why').textContent=nf&&cat!=='all'&&sum<=0?'No measured hours are left in this category'+((BY[cat]||{}).unestimated?'; its open items are not yet estimated (see below).':'.'):nf?D.confidence+(D.observed?' '+obsLine(D.observed):''):`The work left adds up to ${Math.round(sum)} h in the logs, but past estimates fell only ${cal.burn.toFixed(2)} h per hour passed, not 1, as new faults turned up; so it is stretched to ${Math.round(cal.p50)} h. Medium means 0.4 to 0.75.`;}
-function tipper(fig){const tp=fig.querySelector('.tip');return{show(x,y,h){tp.innerHTML=h;tp.style.display='block';tp.style.left=Math.max(0,Math.min(fig.clientWidth-tp.offsetWidth,x+12))+'px';tp.style.top=Math.max(0,y-44)+'px'},hide(){tp.style.display='none'}}}
-function chart1(){
- const fig=$('f1'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:40,r:W<520?12:120,t:18,b:58},tp=tipper(fig);
- const Tm=cal.p50,left0=last.scope-last.done,dr=left0/sum,gr=nf?0:dr-left0/Tm,M=nf?last.scope:last.done+dr*Tm,fFlat=now+sum*H;
- const xmax=Math.max(nf?fFlat+12*H:f75+12*H,now+(now-start)*0.5),ymax=Math.ceil(M*1.12/20)*20;
- const x=t=>m.l+(Math.min(t,xmax)-start)/(xmax-start)*(W-m.l-m.r),y=v=>Hh-m.b-v/ymax*(Hh-m.t-m.b),base=Hh-m.b;
- const path=f=>CV.map((c,i)=>(i?'L':'M')+x(T(c.t)).toFixed(1)+','+y(f(c)).toFixed(1)).join('');
- let g='';
- for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
- const day=24*H,step=(xmax-start)/day>W/(W<520?110:80)?2*day:day;for(let t=Math.ceil(start/day)*day;t<=xmax;t+=step)g+=`<text x="${x(t)}" y="${base+16}" text-anchor="middle">${fmtS(t)}</text>`;
- g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">pieces of work (each card below counts one)</text>`;
- g+=`<path d="${path(c=>c.scope)}" fill="none" stroke="var(--grey)" stroke-width="2"/><path d="${path(c=>c.done+c.fixed)}" fill="none" stroke="var(--fix)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(c=>c.done)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
- if(!nf){g+=`<line x1="${x(now)}" y1="${y(last.scope)}" x2="${x(f50)}" y2="${y(M)}" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 5"/>`;
- g+=`<text x="${x(now)+(x(f50)-x(now))*0.3}" y="${y(last.scope+(M-last.scope)*0.3)-12}" text-anchor="middle" style="fill:var(--ink)">new work still being found: ${(gr).toFixed(1)} pieces an hour</text>`;
- g+=`<line x1="${x(now)}" y1="${y(last.done)}" x2="${x(f50)}" y2="${y(M)}" stroke="var(--red)" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>`;
- g+=`<text x="${x(now)+(x(f50)-x(now))*0.3+12}" y="${y(last.done+(M-last.done)*0.3)+16}" style="fill:var(--ink)">finishing: ${dr.toFixed(1)} pieces an hour</text>`;}
- g+=`<line x1="${x(now)}" x2="${x(fFlat)}" y1="${y(last.scope)}" y2="${y(last.scope)}" stroke="var(--grey)" stroke-dasharray="1 4"/><circle cx="${x(fFlat)}" cy="${y(last.scope)}" r="4" fill="var(--grey)"/><text x="${x(fFlat)-8}" y="${y(last.scope)+(W<520?20:-8)}" text-anchor="end">if no new work turned up: ${fmtS(fFlat)}, ${p2(new Date(fFlat).getUTCHours())}:00</text>`;
- g+=`<line x1="${x(now)}" x2="${x(now)}" y1="${m.t}" y2="${base}" stroke="var(--ink)"/><text class="lab" x="${x(now)-6}" y="${m.t+10}" text-anchor="end">now</text>`;
- const lx=x(now)-8,lab=(v,txt,dy)=>`<text x="${lx}" y="${y(v)+4+dy}" text-anchor="end" class="lab">${txt}</text>`;
- g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' fixed, not yet seen in the game',-8)+lab(last.done,last.done+' done',-8);
- // the range on the time axis, at the meeting level
- const yb=y(M);
- if(!nf){g+=`<line x1="${x(f5)}" x2="${x(f95==null?xmax:f95)}" y1="${yb}" y2="${yb}" stroke="var(--red)" stroke-width="2"/>`;
- if(f95==null||f95>xmax)g+=`<path d="M${x(xmax)},${yb}l-8,-5v10z" fill="var(--red)"/>`;
- g+=`<line x1="${x(f25)}" x2="${x(f75)}" y1="${yb}" y2="${yb}" stroke="var(--red)" stroke-width="10" opacity=".45"/><circle cx="${x(f50)}" cy="${yb}" r="7" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`;
- g+=`<text class="red" x="${W<520?x(f50)-10:x(f50)+10}" y="${yb+22}" text-anchor="${W<520?'end':'start'}">they meet: most likely ${fmtS(f50)}</text>`;
- g+=`<text x="${W<520?W-m.r:x(f25)}" y="${yb-30}" text-anchor="${W<520?'end':'start'}" style="fill:var(--ink)">thick: likely ${fmtS(f25)} to ${fmtS(f75)}</text>`;
- g+=`<text x="${W<520?W-m.r:x(f25)}" y="${yb-16}" text-anchor="${W<520?'end':'start'}">thin: nine in ten${f95==null||f95>xmax?', may run past '+fmtS(xmax):', by '+fmtS(f95)}</text>`;}
- let n=0,li='',px=-99,up=0;for(const e of D.events){const t=T(e.at);if(t<start||t>now)continue;n++;up=x(t)-px<24?up+20:0;px=x(t);const cy=base-12-up;
-  g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${cy+8}" y2="${base}" stroke="var(--ink)"/><circle cx="${x(t)}" cy="${cy}" r="8" fill="var(--bg)" stroke="var(--ink)"/><text x="${x(t)}" y="${cy+4}" text-anchor="middle" class="lab" style="font-size:11px">${n}</text>`;
-  li+=`<li><b>${n}</b> ${esc(fmtD(t,1))}: ${esc(e.what)}</li>`}
- $('ev').innerHTML=li;
- {const c=D.churn;$('churn').textContent=c?`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression} (${c.proven_rounds?'walks of game files whose contents are on record':'no walk of recorded game files yet'}).`:''}
- g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" id="h1"/>`;s.innerHTML=g;
- const h=s.querySelector('#h1');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=start+(px-m.l)/(W-m.l-m.r)*(xmax-start);
-  if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=CV[0];for(const k of CV)if(T(k.t)<=t)c=k;
-  tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, fixed and not yet seen in the game ${c.fixed}`)};h.onpointerleave=tp.hide;
-}
-function chart2(){
- const fig=$('f2'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:44,r:W<520?12:40,t:18,b:30},tp=tipper(fig);
- const E=(cat==='all'?D.estimates:D.estimates.filter(e=>e.by&&e.by[cat]!=null).map(e=>({...e,central:e.by[cat],low:e.by[cat],high:e.by[cat]}))).map(e=>({...e,t:T(e.at)})),ok=E.filter(e=>e.kind!=='guess'),a=ok[0];
- if(ok.length<2){s.innerHTML=`<text x="${m.l}" y="40" style="fill:var(--ink)">Estimates for this category are kept from ${fmtD(now,1)} on; the chart fills in as they are made.</text>`;return}
- const x0=a.t-2*H,x1=now+2*H,ymax=Math.ceil(Math.max(...E.map(e=>Math.min(e.high,e.central*1.6)))/10)*10;
- const x=t=>m.l+(t-x0)/(x1-x0)*(W-m.l-m.r),y=v=>Hh-m.b-Math.max(0,Math.min(v,ymax))/ymax*(Hh-m.t-m.b);
- const track=t=>a.central-(t-a.t)/H;
- let g='';for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
- const xs=(x1-x0)/H>14?(W<520?6:3):2;for(let t=Math.ceil(x0/(xs*H))*xs*H;t<=x1;t+=xs*H)g+=`<text x="${x(t)}" y="${Hh-8}" text-anchor="middle">${fmtS(t)} ${p2(new Date(t).getUTCHours())}:00</text>`;
- g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">hours left, as estimated</text>`;
- g+=`<path d="M${x(a.t)},${y(a.central)} ${ok.map(e=>`L${x(e.t)},${y(e.central)}`).join(' ')} L${x(ok[ok.length-1].t)},${y(track(ok[ok.length-1].t))} Z" fill="var(--soft)"/>`;
- g+=`<line x1="${x(a.t)}" y1="${y(a.central)}" x2="${x(x1)}" y2="${y(track(x1))}" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 4"/>`;
- g+=`<text x="${x(x1)}" y="${y(track(x1))+16}" text-anchor="end" class="lab">if on track</text>`;
- const lt=ok[ok.length-1],mid=a.t+(lt.t-a.t)*0.72;
- if(W>=520)g+=`<text class="lab" x="${W<520?W-m.r:x(mid)}" y="${y(ymax*0.94)}" text-anchor="middle">${esc(D.observed?obsLine(D.observed):'')}</text>`.replace('text-anchor="middle"',W<520?'text-anchor="end"':'text-anchor="middle"');
- g+=`<path d="${ok.map((e,i)=>(i?'L':'M')+x(e.t)+','+y(e.central)).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
- for(const e of E){g+=`<line x1="${x(e.t)}" x2="${x(e.t)}" y1="${y(e.low)}" y2="${y(e.high)}" stroke="var(--ink)" stroke-width="1.5" opacity=".35"/>`;
-  g+=e.kind==='guess'?`<path d="M${x(e.t)-5},${y(e.central)-5}l10,10m0,-10l-10,10" stroke="var(--ink)" stroke-width="2"/>`:`<circle cx="${x(e.t)}" cy="${y(e.central)}" r="5" fill="${e.kind==='backcast'?'var(--bg)':'var(--ink)'}" stroke="var(--ink)" stroke-width="2"/>`}
- // each estimate's rise or fall from the one before, split: new work found (grey) and the same work costing more (red)
- const SP=cat==='all'?((D.split||{}).steps||[]):[];for(const st of SP){const t=T(st.at),bw=W<520?3:5;
-  if(st.scope_h>0)g+=`<rect x="${x(t)-bw-1}" y="${y(st.scope_h)}" width="${bw}" height="${y(0)-y(st.scope_h)}" fill="var(--grey)"/>`;
-  if(st.slip_h>0)g+=`<rect x="${x(t)+1}" y="${y(st.slip_h)}" width="${bw}" height="${y(0)-y(st.slip_h)}" fill="var(--red)" opacity=".7"/>`}
- s.innerHTML=g+'<g id="pts"></g>';const pts=s.querySelector('#pts');
- for(const e of E){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x(e.t));c.setAttribute('cy',y(e.central));c.setAttribute('r',14);c.setAttribute('fill','transparent');
-  const k={made:'made at the time',backcast:'worked out later',guess:'first estimate, partly guessed'}[e.kind];
-  const st=SP.find(q=>T(q.at)===e.t),sp=st?`<br>since the one before: ${st.passed_h.toFixed(1)} h passed, ${st.new_units} new pieces of work (${st.scope_h.toFixed(1)} h), ${st.slip_h>=0?'the same work costing '+st.slip_h.toFixed(1)+' h more':'the same work costing '+(-st.slip_h).toFixed(1)+' h less'}`:'';
-  c.onpointerenter=()=>tp.show(x(e.t),y(e.central),`${esc(k)}, ${fmtD(e.t)}<br>${Math.round(e.central)} h left (range ${Math.round(e.low)} to ${Math.round(e.high)} h)${sp}`);c.onpointerleave=tp.hide;pts.appendChild(c)}
-}
-function table(){
- if(cat!=='all')return pileTable();
- $('pile').innerHTML='';
- const rows=[['Fixing the places and checking each fix in the game',bu.parts['place loop']],['Items of the owner\'s issue 118 not yet done, at their pace so far',bu.parts.items],['Quest and dialogue steps, timed from like work already done'+(bu.unestimated&&bu.unestimated.length?` (${bu.unestimated.length} more not yet estimated, counted apart)`:''),bu.parts.pile||0],['The last steps, once at the very end: the far landscape, the SKSE plugin and quests made into game files, the full test, the last update of the play machine, telling you on each issue what was done, and the Atlas and story explorer pages',bu.parts.tail],
-  ['tot','Sum from the logs: the longer of the place work and the items with their steps (they run side by side), then the last steps',sum],...(nf?[]:[['tot','Stretched by the slip: about the sum divided by '+cal.burn.toFixed(2),cal.p50]])];
- const mx=Math.max(...rows.map(r=>r[r.length-1]));
- $('tb').innerHTML=rows.map(r=>{const c=r.length>2?r[0]:'',v=r[r.length-1];return `<tr class="${c}"><td>${r[r.length-2]}</td><td class="n">${v.toFixed(1)}</td><td class="b"><div class="bar" style="width:${(v/mx*100).toFixed(1)}%"></div></td></tr>`}).join('');
- const i=bu.inputs;
- $('how').textContent=`Every number comes from the logs. An open fault costs ${(i.hours_per_fault[1]*60).toFixed(0)} minutes of place work; ${Math.round(i.reopen_share[1]*100)}% of fixes come back at the retake; each round of fixes adds the time to finish them, one update of the play machine and one picture per fault to check, until under one fault is expected. The last steps are counted at the longest measured run of each; a step with no timed run yet counts as the longest step. There is no single whole walk at the end: each quest is walked alone when it is owed, and each place is walked in its own checks, so their time is in the work above. The stretch is a Bayesian straight-line fit to how the estimates' finish dates have moved, starting from the usual finding that projects take about one and a half times their estimate. Walk 3 tested out-of-date game files, so its judgements are left out.`;
- $('places').textContent='Each place alone, in hours ('+(bu.parts.lanes||1)+' places are worked at once, as many as the machine\'s memory has room for side by side): '+Object.entries(bu.parts.chains).map(([k,v])=>k.replace(/-/g,' ')+' '+v.toFixed(1)).join(', ')+'.';
-}
-function pileTable(){
- const b=BY[cat]||{hours:0,open:0,unestimated:0,how:[]},lab=(CATS.find(c=>c.id===cat)||{}).label||cat;
- $('tb').innerHTML=`<tr><td>${esc(lab)}: ${b.open} open pieces of work, ${b.open-b.unestimated} of them estimated from measured work</td><td class="n">${b.hours.toFixed(1)}</td><td class="b"></td></tr>`+(b.unestimated?`<tr><td>${b.unestimated} open pieces not yet estimated: no like work has been measured yet, so they carry no hours and are counted apart</td><td class="n">&ndash;</td><td class="b"></td></tr>`:'');
- const P=(D.pile||[]).filter(i=>i.category===cat);
- const IH=bu.item_hours||{},SM=bu.samples||{},ks=[...new Set(P.map(i=>i.like).filter(Boolean))],hr=s=>s==null?'':(s/3600).toFixed(2)+' h';
- const smp=ks.length?`<h2 style="margin-top:18px">What each kind of step costs, measured</h2><p class="lede">Each kind is timed from like work the logs hold; with fewer than three runs it is marked thin.</p><table><thead><tr><th>Kind of step</th><th>Runs</th><th style="text-align:right">Typical</th><th class="b">Where from</th></tr></thead><tbody>${ks.map(k=>{const s=SM[k]||{n:0,from:[]};return `<tr><td>${esc(s.label||k)}</td><td>${s.n?(s.thin?'thin (n='+s.n+')':s.n):'none: not yet estimated'}</td><td class="n">${hr(s.median_s)}</td><td class="b">${esc(s.from.join('; '))}</td></tr>`}).join('')}</tbody></table>`:'';
- const un=P.filter(i=>!i.done&&IH[i.id]&&IH[i.id][0]==null);
- $('pile').innerHTML=smp+(un.length?`<p class="lede">Not yet estimated, because no like work has been measured: ${un.map(i=>esc(i.what)).join('; ')}.</p>`:'')+(P.length?`<h2 style="margin-top:18px">Each piece of work</h2><table><thead><tr><th>Work</th><th>State</th><th style="text-align:right">Hours</th></tr></thead><tbody>${P.map(i=>{const h=IH[i.id];return `<tr><td>${esc(i.what)}${h&&h[1]?`<br><small style="color:var(--mute)">${esc(h[1])}</small>`:''}</td><td>${i.done?'done '+esc(fmtS(T(i.done))):'open'}</td><td class="n">${h&&h[0]!=null?h[0].toFixed(1):'&ndash;'}</td></tr>`}).join('')}</tbody></table>`:'');
-}
-const CLS={not_started:'ns',fixing:'dg',waiting_update:'qd',on_machine:'qd',checking:'ck',done:'dn'},OPEN={};
-async function live(){try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&j.columns&&T(j.as_of)>=T(LB.as_of)){LB=j;setCat(cat);tiles();draw();boardView()}}catch(e){}}
+const CLS={not_started:'ns',fixing:'dg',waiting_update:'qd',on_machine:'qd',checking:'ck',done:'dn',waiting:'qd',doing:'dg'},OPEN={};
 const hm=t=>{const d=new Date(t);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+' UTC'};
-function boardView(){
- const B=LB.cards.filter(c=>cat==='all'||c.category===cat);
- $('bhead').textContent=cat==='all'?LB.headline.split('. ')[0]+'.':LB.columns.map(k=>`${B.filter(c=>c.column===k.key).length} ${k.label.toLowerCase()}`).join(', ')+'.';
- $('bnow').textContent=`As of ${hm(T(LB.as_of))}: ${LB.walk.sentence}`;
- {const L=LB.later||{n:0};$('later').innerHTML=L.n?`${L.n} other new thing${L.n>1?'s':''} the walks saw ${L.n>1?'are':'is'} kept <a href="${esc(L.url)}">on the later list</a>, outside this work.`:''}
- const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line)}${c.column==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;
- const col=(k,lab,C,show)=>{const all=OPEN[k],vis=all?C:C.slice(0,show);return `<div class="col ${CLS[k]||'ns'}"><h3><span>${lab}</span><b>${C.length}</b></h3><ul class="cards">${vis.map(card).join('')||`<li class="none">${k==='checking'&&LB.walk.live?esc(LB.walk.sentence):'None.'}</li>`}</ul>${C.length>show?`<button type="button" class="more" data-col="${k}" aria-expanded="${!!all}">${all?'Show fewer':'Show all '+C.length}</button>`:''}</div>`};
- $('board').innerHTML=LB.columns.map(k=>col(k.key,k.label,B.filter(c=>c.column===k.key),k.key==='done'?4:8)).join('');
- $('last').innerHTML=col('last','Once at the end',LB.last_steps,8)}
-['board','last'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b){OPEN[b.dataset.col]=!OPEN[b.dataset.col];boardView()}}));
+const W0=D.last_week||{curve:D.curve,events:D.events,churn:D.churn,state:D.state,now:D.now,start:D.start};
+const LW=W0.state,wstart=T(W0.start),wnow=T(W0.now);
+// this session: its cards are read live from the one state (board.json beside the page), filtered to the issue's asks
+let LB=D.state;const S=D.session,SC=['done','waiting','doing','not_started'],SL={done:'Done',waiting:'Fixed, waiting',doing:'Being fixed',not_started:'Not started'};
+const scol=c=>({done:'done',not_started:'not_started',fixing:'doing'})[c.column]||'waiting';
+const scards=()=>LB.cards.filter(c=>String(c.id).startsWith('ask:i'+S.issue+'-'));
+function tipper(fig){const tp=fig.querySelector('.tip');return{show(x,y,h){tp.innerHTML=h;tp.style.display='block';tp.style.left=Math.max(0,Math.min(fig.clientWidth-tp.offsetWidth,x+12))+'px';tp.style.top=Math.max(0,y-44)+'px'},hide(){tp.style.display='none'}}}
+const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line||'')}${c.column==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;
+const col=(k,lab,C,show,live)=>{const all=OPEN[k],vis=all?C:C.slice(0,show);return `<div class="col ${CLS[k]||'ns'}"><h3><span>${lab}</span><b>${C.length}</b></h3><ul class="cards">${vis.map(card).join('')||`<li class="none">${k==='checking'&&live&&live.live?esc(live.sentence):'None.'}</li>`}</ul>${C.length>show?`<button type="button" class="more" data-col="${k}" aria-expanded="${!!all}">${all?'Show fewer':'Show all '+C.length}</button>`:''}</div>`};
+function lines(fig,P,series,x0,x1,ylabel){const s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:40,r:W<520?12:40,t:18,b:40},tp=tipper(fig);
+ const ymax=Math.max(4,Math.ceil(Math.max(...P.flatMap(c=>series.map(z=>z.f(c))))*1.12/4)*4);
+ const x=t=>m.l+(t-x0)/Math.max(1,x1-x0)*(W-m.l-m.r),y=v=>Hh-m.b-v/ymax*(Hh-m.t-m.b),base=Hh-m.b;
+ let g='';for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v)}</text>`;
+ const day=24*H,step=(x1-x0)/day>W/90?2*day:day;for(let t=Math.ceil(x0/day)*day;t<=x1;t+=step)g+=`<text x="${x(t)}" y="${base+16}" text-anchor="middle">${fmtS(t)}</text>`;
+ g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">${ylabel}</text>`;
+ for(const z of series)g+=P.length>1?`<path d="${P.map((c,i)=>(i?'L':'M')+x(T(c.t)).toFixed(1)+','+y(z.f(c)).toFixed(1)).join('')}" fill="none" stroke="${z.c}" stroke-width="${z.w}"${z.d?` stroke-dasharray="${z.d}"`:''}/>`:`<circle cx="${x(T(P[0].t))}" cy="${y(z.f(P[0]))}" r="4" fill="${z.c}"/>`;
+ const lp=P[P.length-1];for(const z of series)g+=`<text class="lab" x="${x(T(lp.t))-6}" y="${y(z.f(lp))-6}" text-anchor="end">${z.f(lp)} ${z.n}</text>`;
+ g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" class="hov"/>`;s.innerHTML=g;
+ const h=s.querySelector('.hov');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=x0+(px-m.l)/(W-m.l-m.r)*(x1-x0);let c=P[0];for(const k of P)if(T(k.t)<=t)c=k;tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t),1)}<br>`+series.map(z=>`${z.n} ${z.f(c)}`).join(', '))};h.onpointerleave=tp.hide}
+function nowTab(){const C=scards(),n=Object.fromEntries(SC.map(k=>[k,C.filter(c=>scol(c)===k).length]));
+ SC.forEach(k=>$('n-'+k).textContent=n[k]);
+ $('sboard').innerHTML=SC.map(k=>col('s-'+k,SL[k],C.filter(c=>scol(c)===k),k==='done'?6:10)).join('');
+ const P=S.line.filter(p=>T(p.t)<T(LB.as_of)).concat([{t:LB.as_of,...n}]);
+ lines($('f3'),P,[{f:c=>c.done,c:'var(--ink)',w:3,n:'done'},{f:c=>c.waiting,c:'var(--fix)',w:2,d:'5 4',n:'fixed, waiting'}],T(S.start),Math.max(T(LB.as_of),T(S.start)+2*24*H),'pieces of work of issue '+S.issue)}
+function weekTab(){const CV=W0.curve;
+ lines($('f1'),CV,[{f:c=>c.scope,c:'var(--grey)',w:2,n:'known'},{f:c=>c.done+c.fixed,c:'var(--fix)',w:2,d:'5 4',n:'done or fixed'},{f:c=>c.done,c:'var(--ink)',w:3,n:'done'}],wstart,wnow,'pieces of work (each card below counts one)');
+ let n=0,li='';for(const e of (W0.events||[])){const t=T(e.at);if(t<wstart||t>wnow)continue;n++;li+=`<li><b>${n}</b> ${esc(fmtD(t,1))}: ${esc(e.what)}</li>`}$('ev').innerHTML=li;
+ {const c=W0.churn;$('churn').textContent=c?`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression}.`:''}
+ $('bhead').textContent=LW.headline.split('. ')[0]+'.';$('bnow').textContent=`As it stood at ${fmtD(T(LW.as_of),1)}.`;
+ $('board').innerHTML=LW.columns.map(k=>col(k.key,k.label,LW.cards.filter(c=>c.column===k.key),k.key==='done'?4:8,LW.walk)).join('');
+ $('last').innerHTML=col('last','Once at the end',LW.last_steps,8)}
+['board','last','sboard'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b){OPEN[b.dataset.col]=!OPEN[b.dataset.col];draw()}}));
 function stills(){
  const S=D.stills;if(!S||!S.places.length)return;$('stills').hidden=false;
  const fig=(x,cls='')=>`<figure class="shot ${cls}"><button data-src="${esc(x.file)}" data-cap="${esc(x.caption)}" aria-label="See this still large"><img src="${esc(x.file)}" width="${x.w}" height="${x.h}" loading="lazy" alt="${esc(x.caption)}"></button><figcaption>${esc(x.caption)}</figcaption></figure>`;
@@ -267,14 +183,13 @@ function stills(){
  $('places-shots').onclick=e=>{const b=e.target.closest('button[data-src]');if(!b)return;bi.src=b.dataset.src;bi.alt=b.dataset.cap;bc.textContent=b.dataset.cap;box.hidden=false;box.querySelector('button').focus()};
  box.onclick=e=>{if(e.target===box||e.target.tagName==='BUTTON')box.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
 }
-{const o=D.observed,sp=D.split&&D.split.total;if(o&&sp){const r=sp.rows||{},rows=Object.values(r).reduce((a,b)=>a+b,0),why=Object.entries(r).filter(([,v])=>v).map(([k,v])=>`${v} ${k==='missed'?'missed by earlier walks':k==='new-scope'?'new scope':k==='regression'?'made by a fix':'with no origin recorded'}`).join(', ');
- $('splitline').textContent=`${obsLine(o)} So the last estimate sits ${(sp.scope_h+sp.slip_h).toFixed(1)} h above the on-track line, and that gap has two parts: ${sp.scope_h.toFixed(1)} h of new work found (${sp.items} new owner item${sp.items===1?'':'s'} and ${rows} new fault${rows===1?'':'s'}${why?': '+why:''}); and ${Math.abs(sp.slip_h).toFixed(1)} h because the same work cost ${sp.slip_h>=0?'more':'less'} than estimated.`}}
 if(D.showcase){const S=D.showcase;$('showcase').hidden=false;$('showabout').innerHTML=`Filmed ${esc(S.made||'')} UTC, ${Math.floor(S.secs/60)} min ${Math.round(S.secs%60)} s${S.sound===false?', without sound':''}. <button type="button" id="showsave">Download the film (${S.mib.toFixed(0)} MB, one file)</button> <span role="status"></span>`;$('showsave').addEventListener('click',e=>saveShowcase(e.target,S));playShowcase(S)}
 if(D.films&&D.films.length){$('film').hidden=false;const fcard=f=>`<h3>${esc(f.name)}</h3><video controls preload="metadata" playsinline src="${esc(f.file)}" style="width:100%;max-width:1280px;aspect-ratio:16/9;background:#000"></video><p class="none">Filmed ${esc(f.made||'')} UTC${f.secs?`, ${Math.round(f.secs/60)} min ${Math.round(f.secs%60)} s`:''}${f.parts>1?`, ${f.parts} parts joined`:''}${f.sound===false?', without sound':''}. <button type="button" data-film="${esc(f.file)}" data-name="${esc(f.place)}-walk.mp4">Download the film${f.mib?` (${f.mib.toFixed(1)} MB)`:''}</button> <span role="status"></span></p>`;const fg=(t,g)=>{const l=D.films.filter(f=>(f.group||'place')===g);return l.length?`<h3 style="margin-top:1.2em">${t}</h3>`+l.map(fcard).join(''):''};$('films').innerHTML=fg('Place walks','place')+fg('Quest walks','quest')}
-const filt=$('filt');filt.innerHTML=[{id:'all',label:'Everything'},...CATS].map(c=>`<button type="button" data-cat="${esc(c.id)}">${esc(c.label)}</button>`).join('');
-const draw=()=>{chart1();chart2()};
-const go=()=>{setCat(decodeURIComponent((location.hash.match(/cat=([^&]+)/)||[])[1]||'all'));$('splitline').hidden=$('churn').hidden=cat!=='all';[...filt.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));const b=BY[cat];$('catnote').textContent=cat==='all'?'':`Showing ${((CATS.find(c=>c.id===cat)||{}).label||cat).toLowerCase()} only: its own pieces of work and its own hours. The finish line is stretched by the same slip as the whole.`+(b&&b.unestimated?` ${b.unestimated} open pieces are not yet estimated and add no hours.`:'');tiles();table();boardView();draw()};
-filt.onclick=e=>{const b=e.target.closest('button[data-cat]');if(b)location.hash=b.dataset.cat==='all'?'':'cat='+encodeURIComponent(b.dataset.cat)};addEventListener('hashchange',go);
-stills();go();live();setInterval(live,60000);const ro=new ResizeObserver(draw);ro.observe($('f1'));
+async function live(){try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&j.columns&&T(j.as_of)>=T(LB.as_of)){LB=j;head();nowTab()}}catch(e){}}
+const head=()=>{$('title').textContent='Issue '+S.issue+': the work';$('asof').textContent='As of '+fmtD(T(LB.as_of),1)+'. This session started '+fmtD(T(S.start),1)+'.'};
+const draw=()=>{if(!$('p-now').hidden)nowTab();else weekTab()};
+const tabs=[['t-now','p-now'],['t-week','p-week']],pick=id=>{tabs.forEach(([t,p])=>{$(t).setAttribute('aria-selected',t===id);$(p).hidden=t!==id});draw()};
+tabs.forEach(([t])=>$(t).onclick=()=>{location.hash=t==='t-week'?'week':'';pick(t)});
+pick(location.hash==='#week'?'t-week':'t-now');head();stills();live();setInterval(live,60000);new ResizeObserver(draw).observe(document.body);
 }
 </script></body></html>

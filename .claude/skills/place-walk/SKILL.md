@@ -11,8 +11,8 @@ Step 11a of the place path ([place-system](../place-system/SKILL.md)). Before: t
 ## The loop
 
 Every known item is fixed first; only then is the play machine updated once, with everything
-(`tooling/update_play_machine.sh`); then one session walks all of it, every place and quest whose cards the
-update carries, and each card is kept open or marked done. Each fault's fix is started as soon as the walk records
+(`tooling/update_play_machine.sh`); then one session walks every new-shape card the update carries (a card its owner marked a proven
+shape, `work_status.py proven <card> --by <block or skill>`, is done once on the play machine and is never listed), and each card is kept open or marked done. Each fault's fix is started as soon as the walk records
 it, by the agent that owns that kind of work; nothing goes to the play machine until the walk is over and every known
 fix is in; then the loop goes round again. The play machine is off between; nothing starts it for part of a batch, and the walk agent never
 waits on a reader: readers work while it walks the next place. The closing steps (the far view and the other final
@@ -33,7 +33,7 @@ so a place's open items are kept current in `STATE.md` and the fault rows for an
 ## One session, one list, one film
 
 The play machine is started for a full update and then one session that checks every card on it; it is off between.
-`python3 -m tools.ingame.walklist` prints the session's list: every card whose fix is in the game files the machine
+`python3 -m tools.ingame.walklist` prints the session's list: every new-shape card whose fix is in the game files the machine
 holds (cured fault rows, owner items, asks, a place's talk, quests), each with where to stand and what to look for.
 Its order is a suggestion: every card that needs a fresh new game first, together, in one new game; then place by
 place; then each quest whole, start to end, from its own console start state, laid on a new game with

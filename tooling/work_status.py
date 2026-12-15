@@ -16,6 +16,10 @@
                                                     the card's owner says no change can come before the next walk
                                                     judges it: the board shows it fixed, "unproven", waiting for the
                                                     update, until it is reopened or a lane takes it up again
+    python3 tooling/work_status.py proven <card> --by "<block or skill seen working in the game>"
+                                                    the fix is a shape already proven in the game: it is done once
+                                                    it is on the play machine, and no walk lists it (owner, #128,
+                                                    2026-12-15); a card without it is a new shape, walked
     python3 tooling/work_status.py add ask:<slug> --title "<plain words>" [--steps landed,deployed,seen]
                                                     --evidence "<issue #N item K, or the chat date>"
                                                     an owner ask enters the pile (docs/asks.jsonl) when it is
@@ -76,7 +80,7 @@ def card_id(item: str) -> str:
 
 def mark(item: str, state: str, evidence: str, repo: Path = P.ROOT, at: str | None = None, by: str = "") -> dict:
     ids = {i["id"] for i in P.load_pile(repo)["items"]}
-    if state in ("start", "judge"):
+    if state in ("start", "judge", "proven"):
         item = card_id(item)
         if item not in ids and item not in card_ids(repo):
             raise SystemExit(f"work_status: no card or pile item {item!r} (python3 tooling/projection.py --gap)")
@@ -191,9 +195,24 @@ def mark_deployed(commit: str, repo: Path = P.ROOT) -> tuple[list[str], list[str
         if shas and all(held(s) for s in shas) or not shas and newest <= at_commit:
             mark(dep, "done", f"the play machine updated with main at {commit[:9]}", repo)
             marked.append(dep)
+            pv = proven_by(base, rows)
+            if pv and f"{base}:seen" in {i["id"] for i in items}:   # a proven shape is done once on the machine
+                mark(f"{base}:seen", "done", f"proven shape ({pv}): on the play machine at {commit[:9]}", repo)
+                marked.append(f"{base}:seen")
         elif not shas:
             unknown.extend(r["item"] for r in top)
     return marked, unknown
+
+
+def proven_by(card: str, rows: list[dict]) -> str:
+    """The block or skill a card's fix is made from when its owner marked it a proven shape (`proven <card> --by`),
+    the latest mark winning; "" when it is a new shape (owner, #128, 2026-12-15: agent walks are reserved for new
+    shapes)."""
+    out = ""
+    for r in rows:
+        if r.get("item") == card and r.get("state") == "proven":
+            out = r.get("by", "")
+    return out
 
 
 def reopen(item: str, why: str, redo: bool = False, repo: Path = P.ROOT) -> list[str]:
@@ -259,7 +278,7 @@ def drop(item: str, why: str, repo: Path = P.ROOT) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("start", "done", "open", "judge", "list", "quests", "add", "deployed", "reopen", "merge", "drop"))
+    ap.add_argument("verb", choices=("start", "done", "open", "judge", "proven", "list", "quests", "add", "deployed", "reopen", "merge", "drop"))
     ap.add_argument("--into", default="")
     ap.add_argument("--redo", action="store_true", help="reopen: the cure must be made again (landed, deployed too)")
     ap.add_argument("item", nargs="?")
@@ -311,6 +330,8 @@ def main(argv=None) -> int:
         if not a.why.strip():
             ap.error("judge needs --why: what only the walk can show, and why no change can come first")
         a.evidence = a.why
+    if a.verb == "proven" and not a.by.strip():
+        ap.error("proven needs --by: the block or skill already seen working in the game that the fix is made from")
     if a.verb == "add":
         print(json.dumps(add_ask(a.item, a.title, [x for x in a.steps.split(",") if x], a.evidence, at=a.at)))
         commit_mark(f"{a.item} add", ["docs/work-status.jsonl", "docs/asks.jsonl"])

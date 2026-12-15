@@ -1,6 +1,6 @@
 ---
 name: place-system
-description: The map of Argonia's place skills. What a place draft of ours is (its source carried whole and adapted by hand), the order of work from a place's record to the owner's studio check with the sub-skill for each step, who decides what, the working method, the hand-over bar, and how the lead briefs and continues the one agent that owns a place. Read it first, before drafting, changing, checking or handing over any place of the new world, and before briefing a place agent.
+description: The map of Argonia's place skills. What a place draft of ours is (its source carried whole and adapted by hand), the order of work from a place's record to its game files with the sub-skill for each step, who decides what, the working method, the hand-over bar, and how the lead briefs and continues the one agent that owns a place. Read it first, before drafting, changing, checking or handing over any place of the new world, and before briefing a place agent.
 ---
 
 # The place system
@@ -66,7 +66,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | Step | What | Skill |
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's) | `place-research` |
-| 2 | Read the record as the brief; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
+| 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
 | 2b | Find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
@@ -86,9 +86,9 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 11a | Walked in the game by an agent, the place's tree laid by the bench (no deploy in the loop): each way in, each front, each door and room, stills read by an inspector; each fault a row with the spot it was seen from, a block forced past by console so everything owed behind it is checked in the same turn, back to the drafter in one batch, re-checked by one still there; each fault class given an earlier check; the deploy last, then one whole walk of every place; only what an agent cannot judge goes to the owner | `place-walk` |
 | 12 | Who each person is: race and sex cast to the place's demographics, each built on a source actor of that race and sex, names, households; after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
-| 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed (a place is never silent while it waits on a finalise), and by the finalise chain's `talk` step for anyone still without lines | `talk-write` |
+| 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed, before hand-over | `talk-write` |
 | 14 | Any change to a drafted place; the owner's notes and variants | `place-change` |
-| 15 | The owner finalises a save: record, build, one commit, the Atlas redrawn, lessons, talk (step 13a for each person still without lines), report | `place-lessons` (the finalise chain) |
+| 15 | Only when the owner chooses to finalise a save of his own studio edits: record, build, one commit, the Atlas redrawn, lessons, talk for anyone still without lines, report. No step waits on it: the place's game files are made from the agents' committed draft | `place-lessons` (the finalise chain) |
 
 Steps 3 to 13 build against the promise list: each turns its rows `built` with their evidence, and `draft check`
 fails what is still unsaid or unbuilt, so nothing promised is first found missing at the end.
@@ -197,10 +197,11 @@ with builds and checks run beside his editing:
 9. The final build and check come after the LAST edit of any kind to the place's files; `python3 -m tools.places
    handover <place_id>` says "built check current" (the consistency stage's rule, `edits/` aside).
 10. Every note the owner submitted is answered and closed (`notes done`), its change landed on main over his open
-   session: `handover` fails while one stays open past its answer time. Nothing waits for his Save or finalise,
-   which are his alone.
-11. The place's people are not given lines at hand-over: their general lines are written by the finalise chain's
-   `talk` step once the owner finalises (`talk-write`), and quest lines when each quest is built.
+   session: `handover` fails while one stays open past its answer time. No step waits on his studio review, Save
+   or finalise: the place goes on to its game files from the agents' committed draft. His studio is his to use when he
+   wishes; Save and finalise are his alone, and an agent never finalises, above all over his studio edits.
+11. Every person of the place has general lines at hand-over (step 13a, `talk-write`); quest lines come when each
+   quest is built.
 12. The hand-back names each structure added or swapped in the pass and, for each, the rulings rows it was held to
    (`rulings <place> <its words>`), with how it meets each.
 

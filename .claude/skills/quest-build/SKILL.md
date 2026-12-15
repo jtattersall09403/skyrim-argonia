@@ -181,7 +181,10 @@ To put newer work on the play machine, run step 1 again first.
 
 The walker moves by console to beside each thing and walks only its last few steps and the act; whether a way exists on foot is measured by `python -m tools.places reach`, never judged by the walk (`place-walk`, "Reaching a thing").
 
-Before the owner sees a quest, an agent walks it in the deployed game by hand, as
+A change to a quest made only of blocks already seen working in the game (a proven shape: its lines, stages,
+objectives and stand-ins all of kinds walked before) is not walked: mark its card `python3 tooling/work_status.py
+proven <card> --by "<the blocks>"` and it is done once on the play machine. A quest or change with a new shape is
+walked: before the owner sees it, an agent walks it in the deployed game by hand, as
 [agent-walks](../../../docs/design/agent-walks.md) "A quest's walk" sets out. The lane writes the walk plan from the
 read-back form, one row per stage: the stage with its journal entry and objective text, the player's action, the
 stand-in command that makes the game see that action (then the action itself done by hand), what must be seen on

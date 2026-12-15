@@ -1,4 +1,4 @@
-"""The projection's calibration on synthetic estimate sequences, and its ledger readers on small fixtures."""
+"""The dashboard's ledger readers on small fixtures; no time left is calculated (owner, #128)."""
 import json
 import time
 import os
@@ -13,47 +13,18 @@ import projection as P  # noqa: E402
 NOW = 1_800_000_000.0
 
 
-def seq(slope_of_remaining, start=40.0, n=8, step=2.0):
-    """Estimates every `step` hours ending now; remaining changes by `slope_of_remaining` per hour."""
-    out = []
-    for i in range(n):
-        h_ago = (n - 1 - i) * step
-        e = start + slope_of_remaining * (n - 1 - i) * step * -1
-        out.append({"at": NOW - h_ago * 3600, "central": e, "low": e * 0.8, "high": e * 1.25, "weight": 1.0})
-    return out
 
 
-def run(s):
-    cur = s[-1]
-    return P.calibrate(s, NOW, cur)
 
 
-def test_honest_estimator_is_trusted():
-    s = seq(-1.0, start=20.0)                # comes down one hour per hour
-    c = run(s)
-    assert abs(c["k"]) < 0.1 and c["burn"] > 0.9 and c["confidence"] == "high"
-    assert 17 < c["p50"] < 24 and c["p_endless"] < 0.01
 
 
-def test_stuck_estimator_has_no_finite_end():
-    c = run(seq(0.0, start=20.0))            # says 20 h left every time
-    assert c["k"] > 0.9 and c["confidence"] == "low" and c["p_endless"] > 0.3
 
 
-def test_slipping_estimator_is_worse_than_stuck():
-    stuck, slip = run(seq(0.0)), run(seq(+0.5))
-    assert slip["k"] > stuck["k"] and slip["p_endless"] >= stuck["p_endless"]
-    assert all(p["burn"] < 0 for p in slip["pairs"])
 
 
-def test_half_burn_doubles_the_estimate():
-    c = run(seq(-0.5, start=20.0, n=12))
-    assert 0.4 < c["burn"] < 0.6 and 32 < c["p50"] < 50
 
 
-def test_prior_rules_a_single_estimate():
-    c = run(seq(-1.0, n=1))
-    assert abs(c["k"] - P.PRIOR_K) < 1e-6
 
 
 def write(p, rows):
@@ -103,14 +74,11 @@ def test_two_runs_fifteen_minutes_apart_agree(tmp_path):
     (tmp_path / "stills").mkdir()
     runs = [P.compute(P.ts(t), repo=tmp_path, jobs_dir=tmp_path / "jobs", stills_dir=tmp_path / "stills")
             for t in ("2026-12-04T09:20:00Z", "2026-12-04T09:35:00Z")]
-    a, b = (r["calibrated"] for r in runs)
-    assert abs(a["k"] - b["k"]) <= 0.01 and (a["p50"] is None) == (b["p50"] is None)
-    assert a["p50"] is None or abs(a["p50"] - b["p50"]) <= 0.25
+    assert runs[0]["curve"][-1]["scope"] == runs[1]["curve"][-1]["scope"]
+    assert runs[0]["session"]["counts"] == runs[1]["session"]["counts"]
+    assert not {"calibrated", "bottom_up", "estimates", "finish"} & set(runs[0])   # no time left (owner, #128)
 
 
-def test_working_hours_drops_long_gaps():
-    iv = [(0, 600), (900, 1200), (1200 + 3600, 1200 + 3900)]
-    assert abs(P.working_hours(iv, 0, 10_000) - (1200 + 300) / 3600) < 1e-9
 
 
 def test_churn_faults_drops_void_events_and_void_only_rows(tmp_path):
@@ -125,35 +93,10 @@ def test_churn_faults_drops_void_events_and_void_only_rows(tmp_path):
     assert [s for _, s in rows[0]["events"]] == ["open"]
 
 
-def test_rising_record_has_no_finish_and_the_prior_does_not_rescue_it():
-    c = run(seq(+1.0, start=30.0, n=10))     # rises one hour per hour, ten points
-    assert c["k"] >= 1 and c["p50"] is None and c["p_endless"] > 0.5
-    assert P.confidence_line(c).startswith("At the rate so far there is no finish")
 
 
-def test_observed_label_agrees_with_the_first_and_last_dot():
-    est = [{"at": "2026-12-03T00:00:00Z", "central": 99.0, "kind": "guess"},
-           {"at": "2026-12-03T21:00:00Z", "central": 31.0, "kind": "made"},
-           {"at": "2026-12-04T05:00:00Z", "central": 40.0, "kind": "backcast"},
-           {"at": "2026-12-04T12:30:00Z", "central": 47.0, "kind": "made"}]
-    o = P.observed(est)
-    assert o["change_h"] == 16.0 and o["hours"] == 15.5 and o["change_h"] > 0
-    assert P.observed_line(o) == "The estimate has risen 16 h in 15.5 h; on track it would have fallen 15.5 h."
-    page = P.PAGE.read_text()
-    assert "falls only" not in page and "obsLine(D.observed)" in page   # the chart's label is the dots' own figure
 
 
-def test_split_adds_up_to_the_change():
-    t0, t1 = P.ts("2026-12-04T00:00:00Z"), P.ts("2026-12-04T10:00:00Z")
-    faults = [{"place": "p", "events": [(t0 - 60, "open")]},
-              {"place": "p", "origin": {"kind": "missed"}, "events": [(t0 + 3600, "open")]}]
-    items = [{"added": t0 - 60, "done": None}]
-    est = [{"at": P.iso(t0), "central": 20.0, "kind": "made"}, {"at": P.iso(t1), "central": 25.0, "kind": "made"}]
-    sp = P.split(est, faults, items)
-    st = sp["steps"][0]
-    assert st["new_units"] == 1 and st["passed_h"] == 10.0
-    assert abs(-st["passed_h"] + st["scope_h"] + st["slip_h"] - 5.0) < 0.01
-    assert sp["total"]["rows"] == {"not recorded": 0, "missed": 1}
 
 
 def test_work_known_never_falls():
@@ -236,33 +179,8 @@ def test_curve_keeps_totals_by_category_that_sum_to_all():
         assert c[k] == sum(b[k] for b in c["by"].values())
 
 
-def test_like_work_is_measured_from_jobs_agents_timelogs_and_finished_items():
-    pile = {"kinds": {"dep": {"measure": [{"jobs": "deploy"}]},
-                      "talk": {"measure": [{"agents": "dialogue-writer", "says": "writers"}]},
-                      "proof": {"measure": [{"timelog": "block proof"}]},
-                      "none": {"measure": [{"jobs": "quest"}]}}}
-    jobs = [{"kind": "deploy", "end": NOW - 1, "start": NOW - 3601, "secs": 3600.0, "rc": 0, "stem": "d"}]
-    agents = [{"type": "dialogue-writer", "desc": "x", "start": NOW - 600 * k, "end": NOW - 1} for k in (1, 2, 3)]
-    passes = [{"what": "block proof of the stations", "start": NOW - 900, "end": NOW - 100}]
-    s = P.like_samples(pile, NOW, jobs, agents, passes, [], {"proof": [300.0, 500.0]})
-    assert s["dep"]["n"] == 1 and s["dep"]["thin"] and s["dep"]["median_s"] == 3600
-    assert s["talk"]["n"] == 3 and not s["talk"]["thin"]
-    assert s["proof"]["n"] == 3 and s["proof"]["median_s"] == 500 and "finished items" in s["proof"]["from"][0]
-    assert s["none"]["median_s"] is None
-    h, how = P.like_hours(s, {"like": "dep"})
-    assert h == 1.0 and how.startswith("thin (n=1)") and "3600 s" in how
-    h, how = P.like_hours(s, {"like": "talk", "scale": "batches20", "count": 105})
-    assert abs(h - 6 * s["talk"]["median_s"] / 3600) < 1e-9 and "6 batches" in how
-    assert P.like_hours(s, {"like": "none"})[0] is None
 
 
-def test_finished_items_give_their_real_durations(tmp_path):
-    pile = _pile(tmp_path, [{"category": "quest", "each": ["MN01"],
-                             "steps": [{"id": "quest:{x}:fit", "what": "f", "like": "record_fit"}]}])
-    (tmp_path / "docs" / "work-status.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [
-        {"item": "quest:MN01:fit", "state": "start", "at": "2026-12-05T10:00:00Z"},
-        {"item": "quest:MN01:fit", "state": "done", "at": "2026-12-05T12:30:00Z"}]))
-    assert P.status_durations(tmp_path, pile) == {"record_fit": [9000.0]}
 
 
 def test_categories_for_the_filter_come_from_the_data():
@@ -611,3 +529,28 @@ def test_the_showcase_plays_its_parts_as_one_film_and_saves_them_as_one_file():
     assert 'id="showcase"' in page and "MediaSource" in page and 'filename:"argonia-showcase.mp4"' in page
     assert "new Blob(bufs" in page
     assert 'd["showcase"] = showcase_film(out / "film")' in (Path(P.__file__)).read_text()
+
+
+def test_no_time_left_on_the_page_and_two_tabs():
+    page = P.PAGE.read_text()
+    for gone in ("no finish", "coming down as it should", "time left is made of", "calibrated", "bottom_up"):
+        assert gone not in page
+    assert "Last week's work" in page and "This session" in page
+
+
+def test_a_proven_shape_card_on_the_play_machine_is_done_and_a_new_shape_waits():
+    marks = [{"item": "ask:a", "state": "proven", "by": "place-doors", "at": "2026-12-15T10:00:00Z"}]
+    cards = [{"id": "ask:a", "state": "queued", "line": P.ON_MACHINE}, {"id": "ask:b", "state": "queued", "line": P.ON_MACHINE},
+             {"id": "ask:a2", "state": "queued", "line": "fixed"}]
+    out = {c["id"]: c for c in P.proven_done(cards, marks)}
+    assert out["ask:a"]["state"] == "done" and "place-doors" in out["ask:a"]["line"]
+    assert out["ask:b"]["state"] == "queued"
+
+
+def test_the_session_tab_counts_only_its_issues_cards_in_four_columns():
+    st = {"cards": [{"id": "ask:i128-1", "column": "done"}, {"id": "ask:i128-2", "column": "on_machine"},
+                    {"id": "ask:i128-3", "column": "fixing"}, {"id": "ask:i128-4", "column": "not_started"},
+                    {"id": "ask:other", "column": "done"}]}
+    v = P.session_view(P.SESSION_START + 3600, st, [{"at": P.iso(P.SESSION_START - 60), "session": {"done": 9}}])
+    assert v["counts"] == {"done": 1, "waiting": 1, "doing": 1, "not_started": 1}
+    assert len(v["line"]) == 1   # rows before the session start are last week's

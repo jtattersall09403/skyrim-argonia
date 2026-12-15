@@ -16,6 +16,13 @@ of it (the quests' rooms, things and persons at the place). In the database (`db
 `place_give`, `place_source` (rank 0 the allocated source, 1 to 3 the next most similar), `source_place`. Skyrim's
 town rules: `docs/research/skyrim/town-life.md`.
 
+Before any work on the place starts, read with the record everything the lore holds of it: its lore dossier (the
+router `story/lore/README.md`; a city's own `story/lore/<city>.md`, its region's `story/lore/regions/<region>.md`,
+the topics under `story/lore/topics/`) and its UESP page where it has one, looked up and read through the UESP API
+as `newworld/sources/research/FORMAT.md` (Sources) sets out; there is no local UESP copy, and a name with no page is
+said so. Note in `draft.plan` what each says that the
+record does not.
+
 Read our ground at the place's position before anything is chosen or drafted: `python -m tools.places site <place_id>
 [--radius <units>]` reads the built world in game units (70 to the metre) and gives notes: the margin band (no walking
 mesh is built there), dry cells with no world navmesh, the places and road nearby, inland footprints under the sea,

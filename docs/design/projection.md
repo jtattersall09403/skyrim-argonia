@@ -1,8 +1,8 @@
-# How long is left: the projection and its calibration
+# The work dashboard
 
-`tooling/projection.py` measures how long the #118 delivery has taken and how long it has left, every two hours, with
-no hand input. It appends one row to `docs/projection-history.jsonl` and writes the dashboard page. This page says what
-it computes, why, and what would make it wrong.
+`tooling/projection.py` counts the work every two hours, with no hand input: each card's one column, the done and
+fixed lines, this session's tab and last week's. It appends one row to `docs/projection-history.jsonl` and writes the
+dashboard page. This page says what it counts and how.
 
 ## What is being finished
 
@@ -12,8 +12,7 @@ steps: one world rebuild, LOD, the SKSE build, the quest build, the full gate, t
 ## Scope and done over time
 
 The unit is one piece of work: an item on #118, a fault row in a place ledger (not counting rows ruled not a fault),
-or one final step. Pieces are counted, not weighted, because only fault rows have a measured cost each; the hours come
-from the estimate below, and the chart shows only how much is known and how much is done. Scope at a time is every
+or one final step. Pieces are counted, not weighted; the chart shows how much is known, done, and fixed and waiting. Scope at a time is every
 piece that existed then, so it climbs when a walk opens new rows. Done is an item marked done (its first done state in
 the ledger's git history, or its confirmation time) plus a fault row seen cured in the game. The chart counts only
 what agents do and check: the owner's own confirmations are no pieces of work (a step marked `owner` in
@@ -65,85 +64,24 @@ A walk whose judgements are void (`kind: void` in
 `docs/projection-events.jsonl`, with its still range) gives no evidence: its seen and reopen events and the rows it
 opened are left out.
 
-## The bottom-up estimate (B)
+## No time left
 
-As of any time t, using only data that existed at t:
+No time left, finish or estimate is calculated or shown (owner, #128, 2026-12-15: "Stop calculating time left. Get rid
+of the bit at the top of the dashboard with "no finish," etc and the whole "is the estimate coming down as it should"
+section."). The history row holds counts only.
 
-- m, hours per fault: the place agents' working time (place-tool commands, plus gaps under 15 minutes) from each place's
-  first ledger row to t, over the cures made. The 25th and 75th percentiles across places give the range.
-- r, the share of cures that come back at the retake: Beta(reopened + 2, held + 2), its mean and 5th and 95th
-  percentiles. The prior Beta(2, 2) has its mean of 0.5 in the middle of the first measured shares (0.32 to 0.75).
-- Each place loops: fix the open rows (rows x m), land it, deploy its bench, retake one still per row, then expect
-  r x (rows checked) back; stop when under one row is expected. Landing and bench are median green job times; the
-  still cost is the median seconds per still of the walk sessions. The place chains are dealt to as many places at once as
-  the machine's memory holds side by side: total memory less the heavy admission's reserve, over the measured peak of
-  a place build (`python3 -m tools.places.heavy_lock status`), never a fixed count.
-- Items: the items not done, divided by the rate at which items have been done since the start.
-- Tail: rebuild + max(LOD + SKSE, gate + quest build) + deploy + the whole walk. Each step is its longest run to green
-  with red tries counted; LOD from docs/phases/nw-02 (5,208 s); a step with no timed run counts as the longest step.
+## The two tabs
 
-B = max(place loop, items) + tail. B leaves out brand-new faults found at each walk, so it runs short. That is what
-the next part corrects.
+This session's tab (from `SESSION_START`, issue `SESSION_ISSUE`, its cards those whose id starts with
+`SESSION_CARDS`): four tiles (done; fixed and waiting, for the play machine or its check there; being fixed; not
+started), the done and fixed-and-waiting lines from the history rows' `session` counts since the session started,
+and its cards in those four columns, read live from `board.json`. A card marked a proven shape
+(`work_status.py proven <card> --by <block or skill>`) is done once its fix is on the play machine
+(`projection.proven_done`; `work_status.py deployed` marks an ask's `seen` step).
 
-## The calibration (what the headline shows)
-
-Each past estimate i, made at t_i with remaining E_i, projects a finish F_i = t_i + E_i. The sequence has one point
-per two-hour slot of a grid anchored at the start, never at now: the estimate really made in that slot if there is
-one, else a backcast of B at the slot's grid time (weight one half). A run between grid points therefore reuses the
-same fit and moves only with B; the items' pace is likewise taken over whole slots. Fit
-
-    F_i = a + k (t_i - now) + noise
-
-by weighted least squares with a normal prior on k. An honest estimator has k = 0 (the finish stays put); a stuck one,
-saying the same hours left every time, has k = 1; a slipping one has k > 1. The burn ratio b = 1 - k is how many hours
-the estimate of time left comes down per hour that passes. If the drift continues, the finish T solves T = F(T), so
-
-    remaining = E_now / (1 - k)
-
-The prior on k is N(0.33, 1.0²): the reference class of project forecasts (the planning fallacy: Buehler, Griffin and
-Ross 1994; Flyvbjerg 2006) finishes in about one and a half times the forecast, and 1 - 1/1.5 = 0.33. It is weak on
-purpose: with one estimate the prior rules, but a few hours of estimates outweigh it, so a record whose estimate rises
-is read as rising, never pulled back to "slipping". The headline range draws 20,000 pairs
-of k from its posterior and E_now from a log-normal fitted to B's low and high (as its 5% and 95%), and reports the 5th,
-25th, 50th, 75th and 95th percentiles of E/(1 - k); draws with k at 0.95 or above have no finite end and are reported
-as that chance. Confidence in words: high when b is 0.75 or more, medium from 0.4, low below. When k is 1 or more
-there is no finish at the rate so far: the headline says so in those words ("work is being found faster than it is
-done") with the chance of no end, and shows no finish date.
-
-The estimates chart is labelled from its dots alone, never from the fit: the change from the first estimate made or
-worked out later to the last, against the hours between them ("The estimate has risen 16 h in 15.5 h; on track it
-would have fallen 15.5 h"). Each step from one estimate to the next is split into three parts that add up to its
-change: the hours that passed (an honest estimate falls by them), new work found (the pieces of work added since,
-owner items and fault rows by how they arose, each costed at the earlier estimate's hours per piece left) and slip
-(the rest: the same work costing more than it was estimated to). The chart draws the new work and the slip of each
-step as bars, and a line under it totals them; each history row records the pieces of work it saw (`units`).
-
-The tests (`tooling/tests/test_projection.py`) check that an honest sequence keeps its estimate with high confidence,
-that a stuck one gets low confidence and a large chance of no end, that a slipping one is worse than a stuck one, and
-that a sequence coming down at half the rate about doubles the estimate, that a rising record of ten estimates has no
-finish whatever the prior says, that the chart's words agree in sign and size with its first and last dot, and that the
-three parts of a step add up to its change.
-
-## How the progress chart draws it
-
-The progress chart shows the stretch as what it is: work found while work is finished. With L = known minus done
-(pieces left now), B the bottom-up hours and T the calibrated hours left, the done line runs forward at d = L / B
-pieces an hour (the pace B assumes), and the known line rises at g = d - L / T pieces an hour. The two meet after T
-hours, at the calibrated finish; with g = 0 they would meet after B hours, which the chart marks as "if no new work
-turned up". Since T = B / (1 - k), g = k x d: work is found at k times the finishing pace.
-
-## What would make it wrong
-
-- A change of method: when the work changes (place agents seeing each cure in the game, a void walk), past drift
-  says less about the future. The fit weights all points alike in time, so it is slow to forget; the events file marks
-  such changes on the page.
-- A straight-line drift: if the faults per walk start falling, k falls and the estimate comes down faster than the
-  fit expects; if they grow, the reverse.
-- Working time from the time logs counts place-tool commands only, so m is short of an agent's whole time; the drift
-  fit absorbs a steady bias of this kind, but not one that changes.
-- Items are counted by their past pace and run beside the places, so an item that waits on the owner, or that is the
-  same work as a fault row, distorts that chain.
-- Steps never timed (the SKSE build, the quest build) count as the longest timed final step until a run is recorded.
+Last week's work: the page as it stood on 2026-12-15 (progress chart, every card, the closing steps, the films and
+stills), drawn from `docs/projection-last-week.json`, frozen; the next session's start freezes this session the same
+way and moves `SESSION_*` on.
 
 ## Recent stills
 
@@ -184,7 +122,7 @@ which runs `tooling/projection.py` from origin/main as it is, in a detached chec
 on the main tree levelling; with `--out` a folder the session may attach files from (its scratchpad), it writes
 `index.html` and the places' stills under `stills/`; publish every file of that folder to the dashboard artifact
 (slug in `SLUG`, mode replace; the command prints the call)
-and commit `docs/projection-history.jsonl`. `--dry-run` prints the estimate and writes nothing.
+and commit `docs/projection-history.jsonl`. `--dry-run` prints the counts and writes nothing.
 
 ## Categories and the work pile
 
@@ -194,12 +132,5 @@ the ledgers do not list (each main quest's steps, the block proof's stations, ea
 groups expanded item by item. A new category is a new row there. An owner item the pile breaks down is counted by
 its breakdown, not again on its own. A pile item is done when `docs/work-status.jsonl` holds a done row for it
 (`tooling/work_status.py`, written by the quest and talk skills as each step finishes), when its station is recorded
-in `proven.json`, or when its named path is first committed. Its hours come from its `like` kind, measured as the pile's
-`kinds` say: the kind's own finished items (work-status `start` to `done`) first, then job records, finished agent
-runs by type and description (their transcripts' first and last timestamps), place time-log passes, and walks read
-from the stills; the median of all, times the item's scale (a place's people written in batches of at most 20
-writers). Under three samples it is marked thin (n=...). A kind with no like work is "not yet estimated", listed by
-name and counted apart with no hours. The page shows each kind's sample: n, median and where from. The curve and each
-history row keep totals by category (`by`, `by_cat`); rows made before them count only under "all". The page's
-filter (`#cat=<id>`) redraws the burn-up, the tiles and the tables for one category, its finish stretched by the
-same slip as the whole.
+in `proven.json`, or when its named path is first committed. The curve and each history row keep counts by
+category (`by`, `by_cat`).

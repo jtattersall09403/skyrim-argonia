@@ -2135,3 +2135,33 @@ The work on assembling buildings from an owned kit and on making a kit of our ow
 "No longer Elder Souls: The Elder Scrolls Argonia; remove every Elder Souls mention anywhere" (#128, item 45)
 
 2026-12-15, #128: the game is called The Elder Scrolls Argonia; no Elder Souls anywhere. The name of the third-party Nexus mod "Elder Souls" (a dependency, its files and archives) is that mod's own name and stays.
+## 2026-12-15: W-walks-only-for-new-shapes (owner, #128)
+
+"The play machine is expensive though so prioritise keeping play machine run time down, even if it means slower time to final completion of the work. e.g. do a whole round of fixing everything, all the off-game checking you can do, then get everything on the play machine and do one walk to look at whatever needs looking at. Lots of shapes of things have already been proven in-game (e.g. like how to do various things with dialogue and quests and whatever) and we have proven-working skills for them. For anything in this category, you can just make and deploy the fix and *do not* have to check in-game in an agent walk. Agent walks are reserved for new shapes/types of thing that we don't have a known-good skill for yet. As before, save end of chain stuff (like LOD, if it's necessary) to the end after everything else is completed and checked."
+
+Play machine run time is kept down even where completion is slower: a whole round of fixing everything and every off-game check, then one update with everything, then one agent hand walk of only the new shapes. A fix made from a block or skill already seen working in the game (a proven shape) is made and deployed with no walk: its card is marked `python3 tooling/work_status.py proven <card> --by "<block or skill>"` and is done once its fix is on the play machine; the walk list holds only new-shape cards. Every lane's report marks each item PROVEN-SHAPE (citing the block or skill) or NEW-SHAPE (what the walker stands at and sees). End-of-chain work (LOD) comes last, after everything else is completed and checked.
+
+## 2026-12-15: A-every-room-hand-dressed-for-its-use (owner, #128)
+
+"Going forward if not in skills already, need to make it explicitly say every interior needs every room to be hand dressed for what it is supposed to be in game. Doesn't mean get rid of everything and start again. Means inventory, analyse, think critically, plan, follow the interior guidance, design, and then implement (removing, moving, adding as appropriate, reviewing and iterating)."
+
+Every room of every interior is hand dressed for what it is in the game: inventory what is there, analyse it against the room's use and household, think critically, plan, follow the interior guidance, design, then implement by removing, moving and adding, reviewing and iterating. Never strip a room and start again (place-dressing).
+
+## 2026-12-15: A-place-work-reads-its-uesp-page-first (owner, #128)
+
+"Also for place skills, if the place has a UESP page (we have a UESP dump locally I think and lore dossiers and you can find online) then it should be read in addition to the place record (and any other relevant info) before work on it starts."
+
+Before work on a place starts, its UESP page (the local dump, else online) and its lore dossier are read with the place record and any other relevant information (place-plan, step 0).
+
+## 2026-12-15: D-dashboard-time-projection, restated (owner, #128)
+
+"Stop calculating time left. Get rid of the bit at the top of the dashboard with "no finish," etc and the whole "is the estimate coming down as it should" section. Then make whole of that current page a tab for last week's work, and start a new tab for this next session."
+
+The work page reads the actual truth and agrees with itself: it is one state made by one function (tools projection.state/assemble) at one moment from the ledgers, the cards' marks and the live walk record, and every number on it (each card's one column, the counts, the headline, the lines' newest points) is drawn from that state. An item whose every step before the look in the game is done counts as fixed and waiting; an item with a fix owed is the gap, listed by projection.py --gap; the owner's own confirmations are counted nowhere. No time left is calculated or shown, no finish and no estimate (owner, #128, 2026-12-15: "Stop calculating time left. Get rid of the bit at the top of the dashboard with \"no finish,\" etc and the whole \"is the estimate coming down as it should\" section. Then make whole of that current page a tab for last week's work, and start a new tab for this next session."). The page has a tab for this session (its issue's cards: done, fixed and waiting, being fixed, not started; the done and fixed lines) and a tab of last week's work frozen as it stood on 2026-12-15 (docs/projection-last-week.json). Nothing known shows as not being worked on unless a stated dependency or a measured limit stops it.
+
+## 2026-12-15: D-autosave-not-in-game-automatically, restated (owner, #128)
+
+"Building next slice places: cut out the stage from workflow where I need to review them in the studio and do save and finalise."
+
+His autosaved studio edits are not put in the game automatically: Save and finalise brings his own edits in, and is his alone, done when he chooses. No place waits on it: a place's game files, its people's general lines and its checks are made from the agents' committed draft without his studio review or finalise (owner, #128, 2026-12-15: "Building next slice places: cut out the stage from workflow where I need to review them in the studio and do save and finalise."); his studio stays his to use when he wishes, and nothing is ever finalised over his studio edits by an agent.
+
