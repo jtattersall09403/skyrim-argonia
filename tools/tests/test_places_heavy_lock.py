@@ -917,3 +917,40 @@ def test_a_holders_step_short_of_memory_beside_a_waiting_writer_is_no_cycle_and_
     q = _queue(HL, d)
     assert HL.may_run(d, step, "place check helstrom", q, HL._fits_entry(d, json.loads(step.read_text()))[0], time.time())
     assert not HL.may_run(d, w, "world rebuild", q, True, time.time())  # the writer still waits for the pass
+
+
+def test_a_full_processor_holds_a_job_that_fits_for_memory_and_a_lone_job_still_runs(tmp_path, monkeypatch):
+    """2026-12-15: load 28 to 45 on 4 cores for an hour while every job was admitted for memory. A job waits while the
+    runnable tasks and the cores its kind keeps busy pass two per core; alone on the machine it runs."""
+    from tools.places import heavy_lock as HL
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: 12.0 * HL.GB)
+    monkeypatch.setattr(HL.os, "cpu_count", lambda: 4)
+    HL.record(tmp_path, "places draft check helstrom", 2.0 * HL.GB, cores=1.5)
+    assert HL.cpu_need(tmp_path, "places draft check helstrom") == 1.5
+    assert HL.cpu_need(tmp_path, "never seen") == 1.0
+    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "7.0")
+    ok, why = HL._fits(tmp_path, "places draft check helstrom")
+    assert ok and "alone" in why                                 # nothing charged runs: waiting makes no room
+    (tmp_path / "running" / "1-0-9").write_text(json.dumps({"kind": "x", "pid": 9, "cwd": "/x", "est": 1.0 * HL.GB}))
+    ok, why = HL._fits(tmp_path, "places draft check helstrom")
+    assert not ok and "processors are full" in why              # 7 + 1.5 > 8
+    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "6.0")
+    assert HL._fits(tmp_path, "places draft check helstrom")[0]   # 6 + 1.5 <= 8
+    e = json.loads((tmp_path / "estimates.json").read_text())
+    assert e["_n"]["places draft check helstrom"] == 1
+
+
+def test_a_commands_switches_and_a_scratch_script_are_part_of_its_kind():
+    """2026-12-15: `interiors helstrom check --all` (4.8 GB) was charged the plain check's 0.76 GB."""
+    from tools.places import heavy_lock as HL
+    assert HL.flags_of(["helstrom", "check", "--all", "--only", "x", "--room=A"]) == ["--all", "--room"]
+    home = str(Path.home())
+    assert HL.command_kind(["/home/u/.argonia/venv/bin/python", f"{home}/.argonia/scratch/relief/proto.py", "--n", "3"]) \
+        == "script relief/proto.py --n 3"
+    assert HL.command_kind(["python3", "-m", "tools.places", "interiors", "helstrom", "check", "--all"]) \
+        == "tools.places interiors helstrom check --all"
+    assert HL.command_kind(["make", "land", "GATE_BASE=origin/main"]) == "make land GATE_BASE=origin/main"

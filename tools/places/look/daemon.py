@@ -21,7 +21,7 @@ from tools.places.look import draw
 from tools.places.look.scene import LOOK_OUT, LOOK_PORT, ROOT, Scene, data_out, state
 
 PORT = int(os.environ.get("LOOK_PORT", LOOK_PORT))
-IDLE = float(os.environ.get("LOOK_IDLE", "1200"))   # seconds with no request: the daemon leaves
+IDLE = float(os.environ.get("LOOK_IDLE", "300"))   # seconds with no request: the daemon leaves
 # seconds with no request after which it leaves when the machine is short: another job waits for memory, or less than
 # SHORT_GB is available (2026-12-14: a source's daemon held 13 GB with swap full for 20 minutes until IDLE ran out)
 SHORT_IDLE = float(os.environ.get("LOOK_SHORT_IDLE", "120"))

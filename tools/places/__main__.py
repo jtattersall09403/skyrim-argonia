@@ -43,6 +43,8 @@ def main(argv: list[str]) -> int:
             kind = ["places", name, *[a for a in argv[1:] if not a.startswith("-") and "/" not in a][:2]]
             if "--only" in argv:   # a few rules alone: its own measured kind, far lighter than the whole check
                 kind += ["only", argv[argv.index("--only") + 1] if argv.index("--only") + 1 < len(argv) else ""]
+            from tools.places.heavy_lock import flags_of
+            kind += flags_of(argv[1:])
             with heavy_lock(" ".join(kind)):
                 rc = int(mod.main(argv[1:]) or 0)
         else:

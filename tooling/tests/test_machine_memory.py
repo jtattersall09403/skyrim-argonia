@@ -1,0 +1,52 @@
+"""The build machine's memory as the tick reads it, the lane check's budget under load, and keep-busy's quiet test."""
+import importlib.util
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tooling"))
+import machine_memory as MM  # noqa: E402
+import land_gate  # noqa: E402
+
+GB = 2**30
+
+
+def test_a_big_process_outside_the_admission_is_listed_with_its_lane_and_one_inside_is_not():
+    """2026-12-15: scratch scripts of 1.2 to 1.9 GB ran with the venv python outside any admission, unseen."""
+    procs = {
+        10: {"ppid": 1, "rss": 2 * GB, "args": "/v/bin/python proto.py", "cwd": "/home/u/.argonia/scratch/relief"},
+        20: {"ppid": 1, "rss": 1 * GB, "args": "python3 heavy_lock.py run -- x", "cwd": "/w"},
+        21: {"ppid": 20, "rss": 3 * GB, "args": "dotnet tool.dll", "cwd": "/x/.claude/worktrees/lane-a"},
+        30: {"ppid": 1, "rss": 1 * GB, "args": "python -m tools.places interiors helstrom check", "cwd": "/x/.claude/worktrees/lane-b"},
+        40: {"ppid": 1, "rss": 0.2 * GB, "args": "small", "cwd": "/"},
+        50: {"ppid": 1, "rss": 1 * GB, "args": "python -m tools.places studio --port 8765", "cwd": "/home/u/skyrim-argonia"},
+    }
+    out = MM.bypass(procs, inside={20})
+    assert len(out) == 2
+    assert "pid 10" in out[0] and "scratch relief" in out[0]
+    assert "pid 30" in out[1] and "worktree lane-b" in out[1]
+
+
+def test_the_memory_reading_ranks_families_by_peak_times_runs_and_says_what_grew():
+    est = {"look daemon helstrom": [4.0, 4.1], "look daemon jal-veesa": [3.0], "places rulings": [0.05] * 5,
+           "places interiors helstrom check": [0.6, 0.6, 8.0], "_n": {"places rulings": 400, "look daemon helstrom": 10}}
+    lines, grown, newest = MM.memory(est, {"look daemon": {"date": "2026-12-15"}}, {"places interiors helstrom check": 0.6})
+    assert lines[0].startswith(" 1. look daemon") and "optimised 2026-12-15" in lines[0]
+    assert "places interiors" in lines[1] and "places rulings" in lines[2] and "NOT YET OPTIMISED" in lines[2]   # 24 > 20
+    assert grown == ["grew since the last reading: places interiors helstrom check 0.60 -> 8.00 GB"]
+
+
+def test_a_steps_budget_is_spent_at_the_share_of_a_core_one_task_gets():
+    """2026-12-15: the lane check's tests missed their 120 s at 189 s under load 28 to 45 on 4 cores."""
+    sleep = [sys.executable, "-c", "import time; time.sleep(3)"]
+    assert land_gate.step("t", sleep, "cure", budget=1, share=lambda: 0.1)        # 3 s at a tenth: 0.3 s spent
+    assert not land_gate.step("t", sleep, "cure", budget=1, share=lambda: 1.0)
+    assert land_gate.fair_share(load=40.0, cores=4) == 0.1 and land_gate.fair_share(load=2.0, cores=4) == 1.0
+
+
+def test_keep_busy_reads_the_machines_use_between_two_reads():
+    spec = importlib.util.spec_from_file_location("keep_busy", ROOT / "infra" / "build-vm" / "keep-busy.py")
+    kb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(kb)
+    assert kb.machine_pct((1000, 900), (2000, 1850)) == 5.0
+    assert kb.machine_pct((1000, 900), (1000, 900)) == 0.0

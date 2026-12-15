@@ -514,19 +514,41 @@ def preflight(base: str | None) -> list[str]:
 PREFLIGHT = ("no-assets guard", "ledgers one row a key", "red lesson", "skill lessons", "cards named")
 
 
-def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> bool:
-    """Run one step; a step past its budget is stopped and is red: a check cut off has not passed."""
+def fair_share(load: float | None = None, cores: int | None = None) -> float:
+    """The share of a core one task gets now, measured: the cores over the runnable tasks (the one-minute load), at
+    most 1. A step's budget is spent at this rate, so a loaded machine never turns a test's speed red."""
+    cores = cores or os.cpu_count() or 1
+    load = os.getloadavg()[0] if load is None else load
+    return min(1.0, cores / max(load, 1e-9))
+
+
+def step(name: str, cmd: list[str], cure: str, budget: int | None = None, share=fair_share) -> bool:
+    """Run one step; a step past its budget is stopped and is red: a check cut off has not passed. The budget is in
+    seconds of a machine of its own: each second of wall time counts as the share of a core one task gets now
+    (fair_share), so the same tests under load 40 on 4 cores have ten times the wall time (2026-12-15: a 120 s
+    budget missed at 189 s while load ran 28 to 45)."""
     t = time.time()
-    try:
-        r = subprocess.run(cmd, cwd=REPO, timeout=budget)
-    except subprocess.TimeoutExpired:
-        print(f"land gate: {name} RED: stopped at its {budget}s budget, unfinished; the slow test is the fault "
-              f"(run: {cure} --durations=5; a test must not touch a machine, write a big file or sleep)", flush=True)
-        return False
-    print(f"land gate: {name} {'ok' if r.returncode == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)
-    if r.returncode:
+    p = subprocess.Popen(cmd, cwd=REPO)
+    spent, last = 0.0, t
+    while True:
+        try:
+            p.wait(timeout=1.0)
+            break
+        except subprocess.TimeoutExpired:
+            now = time.time()
+            spent += (now - last) * share()
+            last = now
+            if budget is not None and spent > budget:
+                p.kill()
+                p.wait()
+                print(f"land gate: {name} RED: stopped at its {budget}s budget ({now - t:.0f}s of wall time under "
+                      f"load), unfinished; the slow test is the fault (run: {cure} --durations=5; a test must not "
+                      "touch a machine, write a big file or sleep)", flush=True)
+                return False
+    print(f"land gate: {name} {'ok' if p.returncode == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)
+    if p.returncode:
         print(f"land gate: cure: {cure}", flush=True)
-    return r.returncode == 0
+    return p.returncode == 0
 
 
 def after_rebase(base: str) -> int:

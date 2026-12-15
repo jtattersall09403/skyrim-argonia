@@ -1,143 +1,25 @@
 #!/usr/bin/env python3
-"""heavy <command...>: run a heavy command (a gate, pytest, a place build, a studio or browser capture run) when the
-machine has room for it, waiting until it does. Admission is by measured memory, not a fixed number of slots:
+"""heavy <command...>: run any command of 0.5 GB or more (a scratch script, a render, a gate, a studio) inside the
+machine's one admission, tools/places/heavy_lock.py, the same one every place tool takes for itself. It waits until
+the machine has room by measurement: the memory free now (less what running jobs are still owed) covers the
+command's kind's measured peak, and the runnable tasks plus the cores the kind keeps busy are within two per core.
+No count of jobs decides. Its kind is its own words (heavy_lock.command_kind: a scratch script by its lane and name),
+its peak and its processor use are measured each run and become the kind's charge; a kind never measured runs its
+first time charged all the free memory there is.
 
-  - each command has a need, by what it is: the world-reading commands measured since the plugin tools read only
-    what they need (MEASURED below: a place check 3 GB, a place build 5 GB, the stations' read-back 4 GB, questcheck 5 GB, pg-test
-    8 GB; measured peaks on the 15.7 GB build machine, 2026-11-29, docs/machine-moves.md "What the heavy tools
-    need"); any other job that loads the whole world through dotnet about 10 GB; a job of 6 GB or more is a
-    whole-world job; a gate or a test run about 3 GB; anything else 1.5 GB;
-  - a lighter command starts when the memory available now, less what the commands admitted in the last minute have
-    not yet taken, covers its need (and leaves room for a whole-world job that is waiting);
-  - whole-world jobs take turns, the longest waiting first: one starts when the memory available now, less what the
-    commands admitted in the last minute have not yet taken, covers its need, or when nothing else runs; while one
-    waits, lighter commands leave it room, so none is starved by a stream of lighter jobs. No count of jobs decides.
+    heavy <command...>                       HEAVY_NEED_MB=1900 heavy ...   (the peak expected until it is measured)
 
-HEAVY_NEED_MB overrides the need for one call. The state is ~/.argonia/locks/heavy.* (held locks die with the process).
-The copy that runs is ~/.argonia/bin/heavy (every worktree uses the same one); this file is its source.
-"""
-import fcntl
-import json
+The copy that runs is ~/.argonia/bin/heavy (tooling/heavy_install.sh); it runs the installed admission
+(~/.argonia/lib/heavy_lock/heavy_lock.py), so it and the place tools book in one registry."""
 import os
-import subprocess
 import sys
-import time
+from pathlib import Path
 
-D = os.path.expanduser("~/.argonia/locks")
-os.makedirs(D, exist_ok=True)
+lib = Path(os.environ.get("ARGONIA_HEAVY_LIB") or Path.home() / ".argonia" / "lib" / "heavy_lock") / "heavy_lock.py"
+if not lib.is_file():                                   # a checkout without the machine copy: its own
+    lib = Path(__file__).resolve().parents[1] / "tools" / "places" / "heavy_lock.py"
 argv = sys.argv[1:]
-line = " ".join(argv)
-# `draft add` and the other draft verbs are light (measured: draft add 231 MB, 3 s, no dotnet); only the draft CHECK builds
-BIG = ("tools.places check", "tools.places build", "tools.places draft check", "draft_check", "plugin.sh", "ArgoniaPlugin", "ArgoniaPlaces",
-       "dotnet", "checks.sh", "pg-test", "questform")
-GATE = ("make check", "pytest", "integ108", "lane_land", "lane_commit", "make consistency")
-# compiling is not loading the world: `dotnet build`, `restore`, `test` and `publish` are ordinary jobs
-COMPILE = any(k in line for k in ("dotnet build", "dotnet restore", "dotnet test", "dotnet publish", "dotnet format"))
-# measured light although they run the plugin tools: they never load the new world
-# (atmos sample 0.7 GB; auditstudy over Bethesda's files 1.8 GB; ownfurn; the soundscape read-back)
-LIGHT = any(k in line for k in ("atmos sample", "auditstudy", "ownfurn", "soundscape_readback"))
-big = any(k in line for k in BIG) and not COMPILE and not LIGHT
-need = 10000 if big else 3000 if (COMPILE or LIGHT or any(k in line for k in GATE)) else 1500
-# measured needs of the world-reading commands since the plugin tools read only what they need (row M1 of
-# docs/phases/owner-108.md; the table in docs/machine-moves.md, "What the heavy tools need"): peak memory with
-# headroom; only what still peaks above about 6 GB takes the whole-world turn
-MEASURED = (("tools.places check", 3000), ("tools.places build", 5000), ("draft_check", 3000), ("tools.places draft check", 3000),
-            ("questform-read", 4000), ("questcheck", 5000), ("pg-test", 8000),
-            # the world file's steps, measured over the whole province (2026-11-29, docs/machine-moves.md): the
-            # writer 6.0 GB and the map step 5.2 GB take the whole-world turn; the read-back 1.6 GB does not
-            ("world.sh write", 7000), ("world.sh map", 6500), ("world.sh check", 2500),
-            # the origin's move: its relabel 0.12 GB; its world-file comparer 3.5 GB
-            ("tools.newworld.origin compare", 4000), ("tools.newworld.origin", 1500),
-            # the navmesh over the whole province: 1.6 GB, 17 to 32 minutes
-            ("tools.navmesh build", 2500),
-            # the world rebuild loads the whole province: the whole-world turn
-            ("world.sh", 10000), ("rebuild.sh", 10000), ("newworld write", 10000))
-if not COMPILE and not LIGHT:
-    for k, mb in MEASURED:
-        if k in line:
-            need, big = mb, mb >= 6000
-            break
-if os.environ.get("HEAVY_NEED_MB"):       # the caller knows better: its number decides, and whether it is a big job
-    need = int(os.environ["HEAVY_NEED_MB"])
-    big = need >= 6000
-SETTLE = 60          # seconds an admitted command's need stays reserved before its real use shows in the numbers
-CORES = os.cpu_count() or 4
-
-
-def mem_available_mb() -> int:
-    for row in open("/proc/meminfo"):
-        if row.startswith("MemAvailable:"):
-            return int(row.split()[1]) // 1024
-    return 0
-
-
-t0 = time.time()
-BIG_FLOOR = 5000      # the room lighter commands leave free while a whole-world job waits for its turn
-
-
-def held(prefix: str) -> list:
-    """The live files of one kind (run: admitted commands; wait: whole-world jobs queuing), each locked by its owner."""
-    out = []
-    for n in os.listdir(D):
-        if not n.startswith(prefix):
-            continue
-        p = os.path.join(D, n)
-        try:
-            f = open(p, "r+")
-            try:
-                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)   # nobody holds it: its owner is gone
-                os.unlink(p)
-            except OSError:
-                out.append(json.loads(f.read() or "{}"))
-            f.close()
-        except (OSError, ValueError):
-            pass
-    return out
-
-
-gate = open(os.path.join(D, "heavy.admit"), "w")     # one admission decision at a time
-ticket = None
-if big:                                               # whole-world jobs take turns, the longest waiting first
-    ticket = open(os.path.join(D, f"heavy.wait.{os.getpid()}"), "w+")
-    fcntl.flock(ticket, fcntl.LOCK_EX)
-    ticket.write(json.dumps({"t0": t0, "pid": os.getpid()}))
-    ticket.flush()
-mine = None
-live = []
-while mine is None:
-    fcntl.flock(gate, fcntl.LOCK_EX)
-    live = held("heavy.run.")
-    waiting = held("heavy.wait.")
-    reserved = sum(r.get("need", 0) for r in live if time.time() - r.get("at", 0) < SETTLE)
-    room = mem_available_mb() - reserved
-    calm = os.getloadavg()[0] < 4 * CORES
-    if big:
-        first = min((w.get("t0", t0) for w in waiting), default=t0) >= t0     # nobody has waited longer than I
-        fits = first and (room >= need or not live)
-    else:
-        # a lighter job never takes the memory a waiting whole-world job is about to need
-        keep = BIG_FLOOR if waiting else 0
-        fits = (room - keep >= need and calm) or not live
-    if fits:
-        mine = open(os.path.join(D, f"heavy.run.{os.getpid()}"), "w+")
-        fcntl.flock(mine, fcntl.LOCK_EX)
-        mine.write(json.dumps({"need": need, "big": big, "at": time.time(), "cmd": line[:120]}))
-        mine.flush()
-        if ticket is not None:
-            name = ticket.name
-            ticket.close()
-            try:
-                os.unlink(name)
-            except OSError:
-                pass
-    fcntl.flock(gate, fcntl.LOCK_UN)
-    if mine is None:
-        time.sleep(5)
-print(f"heavy: admitted after {time.time() - t0:.0f}s (needs {need} MB, {mem_available_mb()} MB available, "
-      f"{len(live)} others running)", file=sys.stderr, flush=True)
-rc = subprocess.call(argv)
-try:
-    os.unlink(mine.name)
-except OSError:
-    pass
-sys.exit(rc)
+if not argv:
+    sys.exit(__doc__)
+extra = ["--declare", str(int(os.environ["HEAVY_NEED_MB"]) / 1024)] if os.environ.get("HEAVY_NEED_MB") else []
+os.execv(sys.executable, [sys.executable, str(lib), "run", *extra, "--", *argv])

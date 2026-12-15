@@ -222,12 +222,30 @@ def walk_unended(rec: dict | None = None, now: float | None = None, machine: str
             "python3 -m tools.ingame.walklist end) (the lead)"]
 
 
+def duty_bypass() -> tuple[list[str], list[str], list[str]]:
+    """Every process over 0.5 GB outside the admission, with its lane: owed until the lane runs it through `heavy`."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import machine_memory
+    owed = machine_memory.bypass()
+    return owed or ["nothing over 0.5 GB outside the admission"], owed, []
+
+
+def duty_memory() -> tuple[list[str], list[str], list[str]]:
+    """Each command family by measured peak times runs, optimised or not; a kind grown since the last reading is owed
+    (the lead gives the family's optimisation to a lane, worked from the top of the list)."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import machine_memory
+    lines, grown = machine_memory.memory_reading()
+    return grown + lines[:15], grown, []
+
+
 def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
     now = now or time.time()
     prev = last_row(ledger)
     since = prev.get("t", now - TICK_S)
     duties = {"jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
-              "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "inbox": duty_inbox, "walk": duty_walk}
+              "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "inbox": duty_inbox, "walk": duty_walk,
+              "bypass": duty_bypass, "memory": duty_memory}
     got = {}
     for name, fn in duties.items():
         try:

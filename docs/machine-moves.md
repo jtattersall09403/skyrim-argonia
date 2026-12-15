@@ -232,7 +232,37 @@ scratch copy of the build, the origin moved by (-10, 164) cells; the same steps 
 | `tools.navmesh build` over the whole province (remade after a move) | 1.6 GB, 32 min under load (about 17 alone) |
 | `rebuild.sh small` after a move (`navmesh`, `esm`, `readback` alone) | 4 min |
 
-tooling/heavy's needs (MEASURED) are these peaks with headroom; a need of 6 GB or more takes the whole-world turn.
+These are history: what a command is charged now is its own kind's measured peaks, kept by the admission.
+
+### How a lane runs a heavy job
+
+One admission decides for the whole machine, `tools/places/heavy_lock.py` (installed at
+`~/.argonia/lib/heavy_lock/` by `tooling/heavy_install.sh` after each landing). Every place tool takes it for itself;
+anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a capture, a gate, a lane's studio) runs as
+`~/.argonia/bin/heavy <command>`, under `tooling/job_guard.sh` when it is long. Nothing else is owed:
+
+1. The kind is the command's own words (`heavy_lock.command_kind`: a scratch script by its lane and name, switches
+   included); its charge is its own measured peaks, its processor use its own measured cores. A kind never measured
+   runs its first time charged all the free memory there is. `HEAVY_NEED_MB` says what a new kind expects until
+   then; it is never its charge afterwards.
+2. A job starts when its charge fits the memory free now (less what running jobs are still owed and a 1 GB reserve)
+   and the runnable tasks plus its cores are within two per core. A job alone on the machine always starts. No count
+   of jobs or lanes decides.
+3. A lane's studio and a look daemon are admitted, charged what they hold, and leave after five minutes with no
+   request; the owner's studio (port 8765) is never queued or closed.
+4. What escapes it is seen: the tick lists every process over 0.5 GB outside the admission with its lane
+   (`python3 tooling/machine_memory.py bypass`), and a script in a scratch folder that passes 0.5 GB outside it says
+   so on its own stderr (`tooling/scratch_guard.py`, loaded by the venv). The tick also ranks every command family by
+   measured peak times runs (`machine_memory.py memory`); the family at the top not yet in
+   `tools/places/memory_optimised.json` is the next to be made lighter, its before and after measured.
+5. The lane check's test budget is seconds of a machine of its own: wall time counts at the share of a core one task
+   gets (`land_gate.fair_share`), so load never turns a landing red.
+
+Lessons (2026-12-15, load 28 to 45 on 4 cores for an hour, 7.3 of 8 GB swap): two admissions that do not read each
+other each see the other's jobs as nothing running; a charge guessed from keywords is not a measurement; a memory
+gate alone lets processor-bound jobs pile up until every one of them misses its time; a command's switches change
+its peak (`--all` 4.8 GB against 0.76); a rule asking lanes to use `heavy` is not enforcement without a reading that
+shows who did not.
 
 ## For the owner: what "staging" is (#98, #108)
 

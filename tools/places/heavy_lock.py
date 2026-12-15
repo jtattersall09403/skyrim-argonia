@@ -43,7 +43,7 @@ GB = 2**30
 RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "1.0")) * GB
 # a job that lives on after its work is loaded (a look daemon holds its scene between looks) is charged, once settled,
 # what it measurably holds (its largest resident size of the last ten minutes and the margin), never its lifetime peak
-LONG_LIVED = ("look daemon",)
+LONG_LIVED = ("look daemon", "studio")
 SETTLE_S = 300.0
 # when the head of the queue cannot fit, a job behind it that fits now runs, the smallest first; the head is passed
 # only this long (a first-class head: what the play machine waits on) before memory freed is kept for it alone
@@ -529,6 +529,34 @@ def first_run_floor(d: Path, kind: str) -> float:
     return max(top.values(), default=0.0) * GB
 
 
+def run_queue() -> float:
+    """Runnable tasks now, measured: the one-minute load average (ARGONIA_HEAVY_LOAD under a test; 0 inside pytest
+    when not given, so a test of memory is not judged by the machine it runs on)."""
+    if os.environ.get("ARGONIA_HEAVY_LOAD") not in (None, ""):
+        return float(os.environ["ARGONIA_HEAVY_LOAD"])
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return 0.0
+    return os.getloadavg()[0]
+
+
+def cpu_need(d: Path, kind: str) -> float:
+    """The cores a kind keeps busy, measured: its runs' processor seconds over their wall seconds (record), largest of
+    the last five; a kind never measured, one core."""
+    runs = (estimates(d).get("_cpu") or {}).get(kind) or []
+    return max(runs) if runs else 1.0
+
+
+def cpu_fits(d: Path, kind: str) -> tuple[bool, str]:
+    """Processor room, measured, never a count of jobs: the runnable tasks now plus the cores this kind keeps busy are
+    within two per core (each core running one task and at most one waiting). Past that every running job only slows
+    the others (2026-12-15: load 28 to 45 on 4 cores for an hour, the lane check's tests past their budget)."""
+    cores = os.cpu_count() or 1
+    load, need = run_queue(), cpu_need(d, kind)
+    ok = load + need <= 2 * cores
+    return ok, ("" if ok else f"the processors are full: {load:.1f} runnable on {cores} cores, {kind} keeps "
+                f"{need:.1f} busy (room up to {2 * cores})")
+
+
 def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None) -> tuple[bool, str]:
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
@@ -551,6 +579,9 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     # a 9.1 GB head behind a 0.0 GB holder waited forever, six fitting jobs behind it)
     if not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB]:
         return True, f"{kind} runs alone (nothing charged is running)"
+    cok, cwhy = cpu_fits(d, kind)
+    if not cok:
+        return False, f"{cwhy}; running: {names}"
     # a running job is owed its growth; pages it left in swap cost nothing while they stay there (2026-12-07: 3.5 GB of
     # an idle daemon's stale swap held three waiters for half an hour); pages coming back in gate by the swap-in rate
     owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
@@ -719,7 +750,7 @@ def fits_now(kind: str) -> tuple[bool, str]:
     return _rules()._fits(lock_dir(), kind)
 
 
-def record(d: Path, kind: str, peak: float) -> None:
+def record(d: Path, kind: str, peak: float, cores: float | None = None) -> None:
     with open(d / "admit.lock", "w") as m:
         fcntl.flock(m, fcntl.LOCK_EX)
         e = estimates(d)
@@ -731,6 +762,12 @@ def record(d: Path, kind: str, peak: float) -> None:
         vs = [1] * (len(old) - len(vs)) + vs
         e[kind] = old[-4:] + [round(peak / GB, 2)]
         ver[kind] = vs[-4:] + [memory_version()]
+        n = e.setdefault("_n", {})
+        n[kind] = int(n.get(kind, 0)) + 1      # runs ever recorded: how often a kind runs, for the memory reading
+        e.setdefault("_at", {})[kind] = round(time.time())
+        if cores is not None:
+            c = e.setdefault("_cpu", {})
+            c[kind] = (c.get(kind) or [])[-4:] + [round(max(cores, 0.05), 2)]
         tmp = d / "estimates.json.tmp"
         tmp.write_text(json.dumps(e, indent=1, sort_keys=True) + "\n")
         tmp.replace(d / "estimates.json")
@@ -805,6 +842,8 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                 os.environ[GRANT] = mode
                 granted = True
             t_run = time.time()
+            import resource
+            _ru0 = [resource.getrusage(w) for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
 
             def sample():
                 window, last_w = [], 0.0
@@ -855,8 +894,40 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                 # `places rulings`, a fraction of a second, was charged 7.8 to 8.6 GB each time); one that failed
                 # at once measures nothing
                 if fixed_gb is None and (peak[0] > 0.2 * GB or completed):
-                    record(lock_dir(), kind, max(peak[0], 0.05 * GB))
+                    import resource
+                    _ru1 = [resource.getrusage(w) for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
+                    cpu_s = sum((b.ru_utime + b.ru_stime) - (a.ru_utime + a.ru_stime) for a, b in zip(_ru0, _ru1))
+                    record(lock_dir(), kind, max(peak[0], 0.05 * GB), cpu_s / max(time.time() - t_run, 1.0))
 
+
+
+def flags_of(argv) -> list[str]:
+    """The switches a command was given (`--all`, `--no-build`), sorted: they are part of its kind, as a run with
+    `--all` is not the run without it (2026-12-15: `interiors helstrom check --all` peaked at 4.8 GB charged 0.76, the
+    plain check's measure)."""
+    return sorted({str(x).split("=")[0] for x in argv if str(x).startswith("--") and str(x) != "--only"})
+
+
+def command_kind(argv) -> str:
+    """The kind of any command run through `heavy`: its words, an interpreter dropped, a path by its last part, a
+    lane's scratch script by its lane and name, at most six words: each family of command keeps its own measured peak."""
+    out = []
+    scratch = str(Path.home() / ".argonia" / "scratch") + "/"
+    for x in map(str, argv):
+        base = x.rsplit("/", 1)[-1]
+        if not out and (base.startswith("python") or base in ("env", "nice", "ionice", "bash", "sh")):
+            continue
+        if x == "-m" or (x.startswith("-") and not x.startswith("--")):
+            continue
+        if x.startswith(scratch):
+            out.append("script " + "/".join(x[len(scratch):].split("/")[:1] + [base]))
+        elif "/" in x and "=" not in x:
+            out.append(base)
+        else:
+            out.append(x.split("=")[0] if x.startswith("--") else x)
+        if len(out) >= 6:
+            break
+    return " ".join(out) or "heavy"
 
 
 LIGHT_GB = {"rulings": 0.2}   # verbs that read a few small files: what each declares until its runs are measured
@@ -870,7 +941,7 @@ def heavy_main(verb: str):
     def deco(f):
         def main(argv=None, *a, **k):
             args = [x for x in (sys.argv[1:] if argv is None else argv) if not str(x).startswith("-") and "/" not in str(x)]
-            kind = " ".join(["places", verb, *map(str, args[:2])])
+            kind = " ".join(["places", verb, *map(str, args[:2]), *flags_of(sys.argv[1:] if argv is None else argv)])
             with heavy_lock(kind, declared_gb=LIGHT_GB.get(verb)):
                 return f(argv, *a, **k)
         main.__wrapped__ = f
@@ -885,6 +956,7 @@ def main(argv=None) -> int:
     r.add_argument("--kind", default="heavy")
     r.add_argument("--world", choices=WORLD_MODES, help="what the command does to the world (by its kind if not given)")
     r.add_argument("--gb", type=float, help="the peak it declares, instead of its kind's measure (never recorded)")
+    r.add_argument("--declare", type=float, help="the peak it expects, used only until its kind is measured")
     r.add_argument("--children", action="store_true",
                    help="its children queue for memory themselves, covered by its world grant (a parent that only "
                         "holds the world: the shared test's pass); else they are the command and never queue")
@@ -926,7 +998,8 @@ def main(argv=None) -> int:
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
     if a.children:
         os.environ[CHILDREN] = "1"
-    with heavy_lock(a.kind, world=a.world, fixed_gb=a.gb):
+    kind = command_kind(cmd) if a.kind == "heavy" else a.kind
+    with heavy_lock(kind, world=a.world, fixed_gb=a.gb, declared_gb=a.declare):
         os.environ.pop(CHILDREN, None)
         env = dict(os.environ) if a.children else {**os.environ, "ARGONIA_HEAVY_HELD": "1"}
         return subprocess.run(cmd, env=env).returncode
