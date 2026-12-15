@@ -171,7 +171,11 @@ Quote a key in the shell: it holds a space.
 | XanmeerPedestal01 (a wide step) | King of the Murkmire.esp:0468DD |
 | XanmeerLDoor03 | King of the Murkmire.esp:5E249E |
 | XanmeerNewSet02Column02 | King of the Murkmire.esp:2C6FEE |
-| ImpStableRoofPiece01Morr (thatch slab) | Journey to Baan Malur.esp:07C5E6 |
+| XanmeerExtFloor01 (solid slab) | King of the Murkmire.esp:05BF20 |
+| XanmeerExtWallPiece01 / 02 (solid blocks) | King of the Murkmire.esp:05BF27 / 05BF28 |
+| XanmeerExtWallMantle02 (rough beam) | King of the Murkmire.esp:05BF36 |
+| XanmeerNewSet02LedgeStraight (lattice frieze) | King of the Murkmire.esp:2C6FE2 |
+| XanmeerExtStructure07 (Cipactli pavilion, with collision) | King of the Murkmire.esp:045C44 |
 | XanmeerRubblePile08Moss | King of the Murkmire.esp:3FC826 |
 | XanmeerRubbleBlocks05Moss / 06Moss | King of the Murkmire.esp:83AE96 / 83AE93 |
 | ArgoniaTreeMossCluster01 | King of the Murkmire.esp:3B3484 |
@@ -211,24 +215,45 @@ King of the Murkmire's `XanmeerExt...` statics are the same meshes: use the King
 | XanmeerNewSet02Roof02CorOut / Straight01 | 6.6 x 6.5 x 4.7 | top 332 at the ridge side | hip roof, 0.945 over a 3 by 2 Wall05 plan |
 | XanmeerExtObelisk01 | 0.9 x 0.9 x 6.9 | | marker on a top tier |
 | XanmeerBustSnake01Moss | 5.1 x 5.1 x 10.8 | | shrine head at 0.45 |
-| XanmeerExtWallSmall01 | 5.66 x 0.59 x 3.51 | finished both sides; collision | a house wall at 1.2 (2 modules long) |
-| XanmeerExtWallPillar04 | 1.1 x 1.12 x 4.95 | | a house's corner pier at 1.2, its foot 76 under the floor |
-| XanmeerExtWallMantle01 | 5.3 x 1.15 x 0.54 | | cornice, two courses at 1.25 under a thatch eave |
-| XanmeerPedestal01 | 3.71 x 3.71 x 0.46 | | a wide step up to a house's platform |
-| XanmeerNewSet02Column02 | 1.8 x 1.8 x 5.5 | | porch column at 0.7 (3.85 m) |
-| ImpStableRoofPiece01Morr | 5.1 x 5.16, nearly flat | origin 241 under the slab; top-edge anchor (-7, 187, 280) | thatch: tilted, see below |
+| XanmeerExtWallSmall01 | 5.66 x 0.59 x 3.51 | finished both sides; collision | a free-standing wall at 1.2 (2 modules long) |
+| XanmeerExtWallPillar04 | 1.1 x 1.12 x 4.95 | | a corner pier at 1.2, its foot 76 under the floor |
+| XanmeerExtWallMantle01 | 5.3 x 1.15 x 0.54 | | lintel at 0.5; medial moulding at 0.55 to 0.75 |
+| XanmeerPedestal01 | 3.71 x 3.71 x 0.46 | | a stair course at 0.95, a plinth at 1.0 |
+| XanmeerNewSet02Column02 | 1.8 x 1.8 x 5.5 | | portico column at 0.4 (2.2 m) |
 
-## Tilted pieces (thatch)
+## House pieces, measured (2026-12-14)
 
-A thatch slab is posed, not placed: choose where its top edge's anchor `(-7, 187, 280)` (model units) must land and
-its tilt, then set its origin so the anchor lands there. With `R = Rz(heading) * Rx(pitch)` (`Rx` positive lifts the
-slab's `+Y` edge, so the anchor edge is the high one), origin = target - R * (anchor * scale), and the record's
-rotation comes from `tools.places.xform.decompose` of the 4 by 4 matrix (R * scale, origin); its `rot` is written
-whole in a `ref.add` row of an `op` file. For a ridge along x over a square of half-width h (in units): the two long
-slabs at headings 0 and 180, pitch 56, scale 1.8 * h / 256, anchor at the apex, apex = eave + 361 * scale *
-sin(pitch); the two end slabs at 90 and 270, pitch 66, scale 1.35 * h / 256, their anchor (h + 106 - run) out from
-the centre and 110 * h / 256 under the end's apex, run = 361 * scale * cos(66). Turn every heading by 90 for a ridge
-along y.
+Tops and faces from the real triangles (units; z from the piece's origin):
+
+| piece | size at 1.0 | measured | used as |
+|---|---|---|---|
+| XanmeerExtFloor01 | 8.2 x 8.3 x 2.1 m, x +-287, y +-291, z -10..141 | every face finished; its top is broken paving at z 128 (72 m2) and z 136 (41 m2) | a platform slab at 1.2 (688 x 700, top 166 over its origin), always capped; a dark block stands proud of its face at its local (-x, -y) corner |
+| XanmeerExteriorFloor | 3.66 m square, x 0..256 (origin on its west edge), y +-128, z -1..2 | flat top, no underside | the platform's and roof's walking surface: 3 x 3 per slab at 688/768 = 0.896, origin z = slab top + 1 |
+| XanmeerExtWallPiece01 | 3.6 x 3.3 x 3.4 m, x +-126, y -115..119, z -18..220 | sides and top finished, open below | a closing wall block at 0.93 |
+| XanmeerExtWallPiece02 | 12.2 x 3.4 x 3.3 m, x +-426, y +-117, z -16..219 | top at 208 with crenels to 216, open below | the house block at 1.35 (1153 x 324 x 296); upper zone at 0.45 |
+| XanmeerPedestal01 | 3.7 x 3.7 x 0.46 m, x +-130, z -1..32 | raised centre 200 square at 32, rim at 0 | stair course at 0.95, pitch 248, 30 a riser, 40 a tread; plinth course |
+| XanmeerExtWallMantle01 | 5.3 x 1.15 x 0.54 m, x +-186, y +-40, z -17..21 | | moulding at 1.11 (front, back) and 1.09 (ends); a platform's apron, its top the walking surface, runs of at most 420 |
+
+The block house, for a deck top d and the block's middle (x, b), front to local -Y: the block at z d - 6 + 16s
+(s 1.35), its top t = that + 296; the door group's origin 466 in front of the middle at z d + 2; the moulding at z
+t - 2, front and back runs at local x -412.7, 0, 412.7 and y -158, 158, ends at x -578, 578 at z t - 1, turned 90;
+the upper zone at z t - 4 + 7.2, local x -384, 0, 384 by y -105, 0, 105; its roof tiles at 1112/1024 across local x
+-556..556, z its top + 1.
+
+## Ready buildings
+
+Cipactli's small buildings, King of the Murkmire's copies with collision, measured and seen:
+- `XanmeerExtStructure07` (building2, 15.8 x 8.4 x 6.9 m): a columned pavilion with a flat roof and a deep upper
+  zone; base course z -240..-166, columns to 55, upper zone 55..240; four columns along the front (y -260) and
+  corner piers at the back, otherwise open. Set on a capped deck at z deck + 236; its hall floor is deck + 70.
+  Closed with `WallPiece01` at 0.93 at z floor + 16 (back row at y +188, x -440..440 by 220; ends at x +-447, y -10
+  and 120, turned 90; an inner front wall at y -12, x -331.5, 0, 331.5, leaving two 100-unit doorways, under
+  `Mantle02` lintels at 0.5 at y -114, z floor + 190) it is a house with a portico whose doorways open into its
+  hall. Ceiling 3.2 m: the owned door does not fit.
+- `XanmeerExtStructure10` (building6, 25.7 x 9.7 x 6.8 m): a long range with a colonnade and a side wing, a palace.
+- `XanmeerExtStructure09` (building5, 12.1 x 12.1 x 3.4 m): a stepped platform with a stair on each side and a
+  4.8 m top: a shrine base, too small for a house.
+- Cipactli `CIPHTBMRuinsXanBuilding4` (building4, 8 x 5 x 6.5 m): a battered stepped shrine; no collision.
 
 ## The maker's door group (King of the Murkmire, Ixtaxh-Thtithil-Meht)
 
@@ -265,10 +290,9 @@ BustSnake01, BustArgonian01, Pedestal02, Arch01, Wayshrine, rubble. The outer se
 
 ## Missing shapes
 
-Among the 171 pieces measured and the 24 more used for the houses: no window piece; no small single door frame in
-the outer set under the 3.6 m `XanmeerLDoor03`; no gable infill (a house's gable is closed only by a steeper thatch
-slab); no true hip or ridge thatch (two slabs meet with their bare wooden edge boards showing at the verge and the
-ridge); no thatch for a span under 2 modules; no roof edge or barge board to hide a slab's underside; no wall end or
-quoin (corners need a pier); no mossy outer-set wall. A made kit would supply, first: a thatch ridge cap and verge
-board, a gable infill panel, a small door frame of 2.5 m, a window frame for `XanmeerExtWallSmall01`, and a mossy
-variant of the outer walls.
+For stone houses, among the owned pieces (sizes on the 256 grid; kept current with the made kit in
+`~/.argonia/state/kit-structures.md`): a house doorway 84 to 96 wide and 150 to 170 tall with jambs, lintel and a
+2.2 to 2.6 m stone door leaf (the owned door is 4.2 m); a thin flat roof slab 256 square, 24 to 40 thick; a standing
+frieze panel 256 x 96 to 128 in the outer set's stone, with its corner; a medial moulding 256 long with its corner; a
+plain wall 256 x 192 finished both sides, with a wall end; a house stair of 3 to 4 treads, 128 to 192 wide; a merlon
+parapet 256 long. Also no window piece and no mossy outer-set wall.

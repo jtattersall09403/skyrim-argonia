@@ -1,6 +1,6 @@
 ---
 name: place-kit-structures
-description: Build an outdoor structure by hand from a modular stone kit we own - a raised plaza, a terrace wall with its stairs, a shrine platform, a quay edge, a stone house with its owned door - measured from the pieces' real triangles, laid piece by piece in the studio scene so every finished face looks out and every open back is hidden, dressed with the kit's mossy variants and the maker's own plants, and looked at from far, near and eye height. Use when a place's design or adaptation adds a stone structure that no source holds whole.
+description: Build an outdoor structure by hand from a modular stone kit we own - a raised plaza, a terrace wall with its stairs, a shrine platform, a quay edge, a Mesoamerican stone house - measured from the pieces' real triangles, laid piece by piece in the studio scene so every finished face looks out and every open back is hidden, dressed with the kit's mossy variants and the maker's own plants, and looked at from far, near and eye height. Use when a place's design or adaptation adds a stone structure that no source holds whole.
 ---
 
 # Structures built from a kit
@@ -43,14 +43,30 @@ Before placing anything write the plan on the kit's module (256 units, 3.66 m): 
 level's height in courses, which face of each wall looks out, where the flights climb, where a person walks, and for
 a house the door's wall. Size against a person (128 units).
 
-A house reads as a home, not a tomb or shrine, by four things, all kept: it stands on a low platform (1.4 m, so the
-marsh grass does not swallow its foot) with steps up to the door; its walls are plain (the outer set's
-`XanmeerExtWallSmall01` at 1.2, finished both sides) with square piers at the corners; its door is a small owned door
-group (`XanmeerLDoor03` with its pillars); and its roof is steep thatch (section 4, step 4), never the second set's
-stone hip roof, whose mass and frieze read as a temple. A footprint of 2 by 2 modules is enough; a bigger house is
-two blocks joined (a hall and a lower room whose ridge turns the other way), a porch of two columns under a thatch
-lean-to, or a row of houses stepping up a terrace with their doors on different faces and their roofs at different
-pitches.
+A house here is Mesoamerican stone throughout, in the kit's own language: no thatch, no timber roof, no piece of
+another culture. It is the Maya range house: a long, low block on a low platform with a flat roof, and a way in
+that a player can see is one. Its parts, from the ground up (offsets and scales in reference.md, "House pieces"):
+- the platform: `XanmeerExtFloor01` slabs at 1.2 (688 x 700, finished on every face) laid edge to edge, 1.2 m of
+  solid face showing, the foot sunk into the ground, and capped by `XanmeerExteriorFloor` tiles in one plane, three
+  by three per slab, 1 unit above the slabs' highest top. The slab's own top is broken paving at two heights (8
+  units apart, measured) and is never the walking surface. An apron of `XanmeerExtWallMantle01` runs round its
+  edge, its top the walking surface, broken where a stair climbs: it covers the tile edges and the slabs' rough rim;
+- the stair: solid courses of `XanmeerPedestal01` (section 4), three wide, never a slab in the air;
+- the block: one `XanmeerExtWallPiece02` at 1.35 (11.5 x 3.2 x 4.2 m), solid stone, tall enough for the owned door
+  group `XanmeerLDoor03` (4.2 m) with its two pillars set as its maker set them (`place-doors`);
+- the medial moulding: `XanmeerExtWallMantle01` on all four faces at the block's top, the front and back runs
+  reaching past the end runs, the ends 1 unit higher and 2 further out, so no two faces share a plane at a corner;
+- the upper zone: three by three `XanmeerExtWallPiece02` at 0.45 on the block's top, their crenellated rims the
+  parapet, and a flat roof of `XanmeerExteriorFloor` tiles inside the parapet;
+- a portico: the kit's own, on King of the Murkmire's copy of Cipactli's pavilion (below). A portico built of
+  columns, a beam and slabs shows seams and sky between its slabs from below, so it is not built from pieces.
+Several houses stand round a paved court on one shared platform at different heights: one on a terrace a metre up
+(its own capped platform on the court, with two courses of steps), one on a one-course plinth of pedestals, one on
+the court. King of the Murkmire's copy of Cipactli's small building `XanmeerExtStructure07` (a columned pavilion
+with a 3.2 m ceiling, too low for the door group) becomes a house when closed by a back wall, end walls and an inner
+front wall of `XanmeerExtWallPiece01` at 0.93 with two open doorways under `Mantle02` lintels into its hall
+(reference.md, "Ready buildings"). A carved frieze panel, a thin roof slab and a house-sized door are not in the
+kit (reference.md, "Missing shapes"): a house is designed without them, never shown with a stand-in.
 
 ## 3. Choose the site
 
@@ -77,25 +93,29 @@ is useless. Leave one or two farther off to frame it.
    After each stroke, probe one piece of each base it added: a base given by a wrong key places a ref with no
    model (`edid` null), and whatever was to stand on it floats.
 2. Order: the ground course, then each level's floor on the top the measure gives, then flights, then the crown
-   (obelisk, bust, braziers), then the roof.
-3. Ends and corners: a wall end never shows. A house's corners are square piers (`XanmeerExtWallPillar04` at 1.2,
-   their foot 76 units under the floor) set on the corner, covering both wall ends; a platform's or terrace's corners
-   are `XanmeerExtWallCor`. After the walls, take a near still of each corner: a black hole at a join means a pier or
-   corner is off its point.
-4. A house's roof is thatch: King of the Murkmire's stable roof slab (`ImpStableRoofPiece01Morr`, from Journey to
-   Baan Malur, reference.md) set as a tilted piece. Two long slabs meet at the ridge (pitch 56, scale 1.8 over a
-   2-module wall), and two steeper slabs (66, 1.35) close the ends, tucked under the long ones. The eave stands on
-   two courses of cornice (`XanmeerExtWallMantle01` at 1.25) so the thatch fringe clears the door's top. The pose
-   maths and the slab's top-edge anchor are in reference.md, "Tilted pieces"; a tilted piece is placed by `look
-   <place> op <file>` with a `ref.add` row whose `rot` holds all three angles, never by `place`, which turns about
-   the vertical only. A porch roof is one slab at 22 degrees from just under the eave to the column tops.
+   (obelisk, bust, braziers), then the upper zone and roof.
+3. Ends and corners: a wall end never shows. A house of solid blocks has none; a platform's or terrace's corners
+   are `XanmeerExtWallCor`. After the walls, take a near still of each corner: a black hole at a join means a piece
+   is off its point.
+4. Steps and platforms, solid to the ground. A stair is the kit's own flight (`XanmeerExtStairs01`, scaled to
+   meet the course it climbs) or courses of `XanmeerPedestal01` at 0.95 on a 248 pitch (the piece is 247 wide, so no
+   two side faces share a plane): the lowest course sunk 8 units under the lowest ground of its footprint, each next
+   course 30 higher and 40 further back, each running back under the platform, as many courses as leave the last
+   riser 30 or less, three pedestals wide, and a head course whose top is the walking surface, 20 in front of the
+   edge, over the slab's front face (`XanmeerExtFloor01` has a dark block proud of its face at one corner, measured).
+   A floor or paving slab is never a step. A platform is solid slabs on
+   every side that can be seen, its walking surface the tile cap of section 2. Check each stair by
+   `look <place> section` along it (each course's bottom on the top of the one below, the lowest under the ground)
+   and by stills at standing eye height at its foot and from its side without grass (`--no-grass`).
 5. A house's door is an owned door group set exactly as its maker set it (`place-doors`): King of the Murkmire's
-   `XanmeerLDoor03` (3.6 m) with its two pillars at the offsets in reference.md, the slab's back on the wall face and
-   the wall left whole behind it. Never a door made up from pieces.
+   `XanmeerLDoor03` (4.2 m) with its two pillars at the offsets in reference.md, the slab's back on the wall face and
+   the wall left whole behind it, on a house built tall enough for it; or a doorway with no leaf where the building
+   was never made for a door. Never a door made up from pieces.
 6. A hole in paving (round a tree) is lined with walls turned finished face in, so it reads as a well, not a pit.
 7. After each course, take a still (section 6). Move, turn or swap what reads wrong before the next. `look <place>
    undo` takes back the session's last stroke, whatever structure it belonged to: build one structure at a time and
-   undo only while it is the last one built.
+   undo only while it is the last one built. `look <place> move` carries every piece touching the one moved: to
+   shift one piece, delete it and place it again.
 
 ## 5. Dress it
 
@@ -105,7 +125,7 @@ or a plant laid first stops the next:
 1. Growth on the stone, by `look <place> flush <base> <wall id> <heading> --height h`: `--height` counts from the
    wall's own floor (a retaining wall's floor is a course under its top: about 210 to 230 for a moss cluster under the
    cornice). Creepers (`DA13VineWall01` at 0.55, `WTIvyWall01`), moss clusters and hanging moss on some faces, never
-   all; on a house the roof stops a ray at the wall's top, so hang growth on its walls below 160.
+   all; on a house hang growth on the lower wall below the moulding.
 2. Ruins only: fallen mossy rubble of the same stone (`XanmeerRubblePile08Moss`, `XanmeerRubbleBlocks05Moss` and
    `06Moss`) at the wall feet and corners, sunk 12 units, never on a flight or a path; never a world boulder.
 3. Clumps at the wall feet: three to six ferns and broad-leaved plants (sword and forest ferns, Cipactli jungle
@@ -114,32 +134,50 @@ or a plant laid first stops the next:
    two clumps match and no wall foot is an even carpet.
 4. Bigger growth behind and beside: a date palm, a tree fern or a swamp cypress framing it (palms 0.5 to 0.6,
    cypress 0.4), never in front of the face it is seen by; a tree stands on earth, never on paving.
-5. Bare trodden earth where people walk, painted (`look <place> paint ArgoniaNewWorld.esm:010039 --stroke ...`, size
+5. On decks and tiers, plants and household things stand on the paving at its measured height (`place` with z = the
+   walking surface + 1), never with `--above 0`, which seats them on the ground under the deck.
+6. Bare trodden earth where people walk, painted (`look <place> paint ArgoniaNewWorld.esm:010039 --stroke ...`, size
    150 to 200) from each flight's or step's foot out along the way in, so grass stops at the path.
 
-Mix the mossy and clean variants of a piece where both exist. A house gets no clutter. No piece flagged Nordic in
+Mix the mossy and clean variants of a piece where both exist. A house shows that someone lives there: two or three
+pots and baskets by its door and in its room (`place-dressing` owns the room). No piece flagged Nordic in
 the bases (`TreeReachFern`, the farmhouse ivy, Windhelm's loose blocks).
 
-## 6. Look
+## 6. Look, part by part, until nothing is wrong
 
 Take a still after each course from one fixed three-quarter camera (`look <place> at <x,y,z> --stand <x,y,z> --plain
---noon`). Then the review set, clean (`--plain`, no box, ruler or label drawn over it): far (15 to 25 m out and
-10 m up, the whole structure and its framing), near (8 to 12 m, the stone and its joins), and eye height on the
-path a person walks up, its stand 112 units above the ground at that spot (the ground probed there, not the
-structure's base). Move any camera whose line passes through a canopy, trunk or boulder. Crop the studio's commit
-stamp (the bottom 48 pixels) before a still goes to anyone; the marsh's overcast noon renders near-black, so
-stretch its levels (auto-contrast at 0.5%, then gamma 0.7) for daylight, and say so beside it.
+--clear`). Stills shown to people are lit `--clear` (a clear midday: blue sky, high sun), never stretched; it is the
+studio's presentation light, and the game's light is judged in the game. The studio draws no shadows (its lighting,
+"No shadows"), so a doorway recess shows as lit stone, not dark: say so beside the still, never darken it by hand.
+Crop the studio's commit stamp (the bottom 48 pixels) before a still goes to anyone.
 
-Read each still cold (`place-look`, The cold look): a seam, two faces fighting, an open back, a black hole at a
-join, a piece floating or buried, scale against a person, growth hiding the face, dirt between a flight and the face
-it climbs (move the flight onto the face until `look <place> section A B` across the join shows them touching).
-Anything floating in the sky is picked (`look <place> pick <still> px py`) before it is judged: if it is ours, fix
-it; if it is a world plant of the ground (some world trees draw only their leaf clusters in the studio), turn the
-camera so it is out of frame and say so with the pick. A fault the recipe made is cured by rewriting the step that
-made it.
+1. Overviews: far (15 to 25 m out and 10 m up, the whole structure and its framing), three-quarter (8 to 12 m), eye
+   height on the path a person walks up (`--stand x,y` with no z puts the eye over the ground there), and the stair
+   from its side without grass (`--no-grass`). A structure is never judged from overviews.
+2. Close inspection of every part by its name, each a still at 2 to 4 m and one at eye height, enlarged and read tile
+   by tile: each join line, each corner, each foot where stone meets ground, each stair tread and its sides, each
+   doorway and its lintel seats, each roof edge and its underside, each floor. Where two pieces meet, a
+   `look <place> section A B` across the join as well: the faces touch, neither passes through the other.
+3. Every floor and deck: a low raking still along its surface, a top-down at 3 to 5 m, a section through two joins,
+   and each slab's measured top (`look <place> probe <id>`, box top): all slabs of one floor share one top to the
+   unit unless a step is meant, no two slabs share space (two faces in one plane flicker), no gap shows ground,
+   edges sit on the grid of section 2.
+4. Read each still cold (`place-look`, The cold look): a seam, two faces fighting, an open back, a black hole at a
+   join, a piece floating or buried, a piece hanging past the edge it should sit within, scale against a person,
+   growth hiding the face, dirt between a flight and the face it climbs. Anything floating in the sky is picked
+   (`look <place> pick <still> px py`): if it is ours, fix it. If it is a world piece, take a still aimed at its
+   position: the world's giant trees (scale up to 11) reach branches kilometres from their trunks, so a branch whose
+   trunk stands outside the frame reads as floating. Frame the still so such a tree is wholly in or out; a world
+   piece that floats in its own still is a fault of the ground, sent to `world-build`.
+5. Fix each fault by rewriting the step of this skill that made it, rebuild that part, and take its stills again.
+6. Done is an empty list: a fresh `inspector` with no brief but the kind of structure reads the final overviews and
+   every close still and reports no fault a player would see, and your own cold read agrees. Until then fix and
+   rebuild, round after round, with no cap on rounds. Only a shape no owned piece can make (the piece index
+   searched, the alternatives tried and measured) is a missing shape for the made kit: the structure is redesigned
+   so it does not need it, or it is not shown; a structure is never shown with a fault or a lack visible.
 
 The film of a build is its per-course stills in order, crossfaded, each with a short plain caption of what that
-course did and what is still wrong, ending on the eye still.
+course did, ending on the eye still.
 
 ## Where to build: the scratch session
 
