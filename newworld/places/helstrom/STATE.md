@@ -9,34 +9,35 @@
 - Signs and banners (lane helstrom-signs): 15 Xeech-Leel banners on poles, 10 Xanmeer banners inside the Xanmeer (6 in the hall, 2 in the Runners' Room, 2 in the Name Room; refs.jsonl of HelstromXanmeer, F065), 2 Sisei-Xul at
   the Tree-Minders' Hall; trade discs on posts and walls; the general trader's disc where a trade has no mark.
 - Seating: 22 sunk doors cut to the sill with a level yard; floating lean-tos and lamps seated; built check 23 of 23.
-## Doors and porches (owner, 2026-12-08: the maker's doors, where the maker put them; porches)
-- Rows 43 to 83 of doors_owed.jsonl are this lane's (the helper has 1 to 42, the Lodge, the Market Cave, signs):
-  20 by restoredoor, 2 tower doors by restoredoor --frame, 6 room frames take MudHutLDoor02; PQWZ (ship) stays; TP78
-  (Xanmeer) in the temple's base wall (#126); the 11 empty tower frames stay open as Black Marsh leaves 14 of its 16.
-- The Mat-Keepers' room door stays on the floor (owed, F044): raised to the threshold, its frame cut the room's
-  generated mesh and the beds' bench was an island; with the frame at 104 or 110 the bench joins.
-- Porches: the doorstep rule (walkclear: door to its step-out line is a walk) bares each porch floor of grass.
-- Dressing, the maker's: Black Marsh's 21 uses of the entrance hold their door (19 its own leaf, 1 Solitude's,
-  1 none) and, in 4, a light; nothing else. Helstrom carries those 4 lights; nothing added.
-- Walls faced in every room, door surrounds included; F055 (sawhorse, drum), F065 (Xanmeer banners), F078 (shops
-  open at the hour: Unlock doors at package start), F087 (arrivals on floors), the Market Cave's three sellers and
-  the T5/S5 restock landed at c0ef49ea4; F077 hatch swapped to Black Marsh North's farm pair, cause unproven.
+## Doors: the maker's doors where the maker put them (owner, 2026-12-08); doors_owed.jsonl rows 43 to 83 done; the
+  Mat-Keepers' room door stays on the floor (F044); walls faced in every room, door surrounds included.
 ## Open, reported to the lead: hearings never start (chance-based starts); arrest uses the Orc line (guards-no-jarl).
-## 2026-12-11 Market Cave (card ask:market-cave-light-and-wares, F135, F096)
-- Wares and light of the Market Cave set (F135, F096): real goods on the stalls, one measured light per chandelier.
-- Cook pots the Skyrim way (fires.cook_fire): Mat-Keepers, Stew Pot, Causeway Watch; no fire aboard the ship.
-- F137 (lane helstrom-f137): sabre LOOK004JFPLACE moved to -159,1076 on the counter, clear of the floor lamp's
-  candles; Calm scroll off the Candlelight scroll; Meshu-Ka's house: beds 663/664 turned across, out of the armour
-  workbench, shelf and cooking stone; 511 out of the doorway. `probe` now lists `crosses` (real triangles, lights in).
+## 2026-12-11: Market Cave wares and light (F135, F096); cook pots the Skyrim way; F137 beds and sabre.
 ## 2026-12-12 F122 arrivals: set from the rooms' triangles (lane helstrom-f122); door check 0 failing.
 ## 2026-12-15 #128 items 38, 39 (lane helstrom-128; report ~/.argonia/state/helstrom-128.md)
-- Done: Singing House (lumberworks hall, dressed); Tree-Minders' Hall (Keeba root halls cut and capped, dressed,
-  walks on its source mesh cut to its box); Wujeel's and Dasheel-Ko's beds off the stair heads; re-housed to fit
-  their huts: .10 egg-tenders' hut, .11 elders' hut, .14 Seekhat guest hut, .13 Lilmoth stablemaster's house.
-- Near copies left (`interiors helstrom alike`): .0/Smokehouse, .12/Wardens' Quarters, Feather Exchange/Weavers' Hall.
-- Owed from the barge lane: takeable_owed.jsonl (42) and the Boatmen's Lodge hold pot (cooks_owed.jsonl).
-- Room looks since the room-alone tools: one overview (.14, 2 min); beds laid by op files, no looks; no whole room
-  dressed the new way yet, so no rooms-per-hour figure. Before them: .17, 5 looks, 45 min.
+- Done, 7 of 13 rows, each with its proof (stills under out/places/look/5fcbcdf1/helstrom/ of that lane):
+  Singing House (lumberworks hall, dressed); Tree-Minders' Hall (root halls cut, capped: `kit leaks` sealed;
+  walks its source mesh cut to its box: one island over arrival and seats); .4 and .17 beds off the stair heads;
+  re-housed to fit their huts and bedded: .10, .11 (overview 193554023-0002), .14, .13 (stablemaster's house);
+  .4 Sakka-Zuul's bed (at 193056689-0001). Last place check (hel128check8): only takeable and bed reds, cured after.
+- Barge lane's owed: cooks_owed emptied (the hold's pot out, Sleeps-Last at a browse marker behind her serving
+  table, at 202115645-0003; give 16 now the Stew Pot's pot). takeable_owed emptied, but the swaps' rows were
+  re-keyed after the last check: unproven; the next build's `takeable` check is their proof.
+- Successor's list, in order: (1) build and check; if the Market Smithy's rags, chisels and hoe (or any other
+  takeable) still fail, swap them for their item twins as ~/.argonia/state/barge-128.md words it; a spit pot hung
+  over a fire stays. (2) Bed moves made by numbers, unlooked: .4 LOOK665/668 (668 now on the ground floor),
+  .10 LOOK037, .17 LOOK690: look at each. (3) Near copies (`interiors helstrom alike`): Smokehouse/.0 (strip the
+  Smokehouse's household things, ~/.argonia/scratch/helstrom-128/smoke_strip.py, add fish racks; .0 cannot be
+  re-housed: Jeelixus's chest 1C1C95 is named by stock and scenes), .12/Wardens' Quarters, Feather Exchange/
+  Weavers' Hall. (4) interiors-audit.md: shells re-measured (Offering House kept for Meeja-Tsoi's quest; Pottery,
+  .16, Market Smithy fit). (5) .3 one sleeper short; free beds in .0 .2 .3 .5 .8 .15. (6) Dress by hand .0 .2 .3
+  .5 .6 .15, Root Talk House, Causeway Watch, Strongroom. (7) A tanning rack if a tanner needs one.
+- Room-alone tools: a room daemon starts in 4 min, then a swap 34 s, an `at` look 1 to 2 min; .11's overview 10 min
+  with the start; the exterior daemon 10 min. No whole room dressed this way yet, so no rooms-per-hour figure.
+- Traps: a row written for a source ref carries `src` = the ref's own id (the bundle's `src` is the plugin name);
+  a re-house leaves stock rows on the old plan's containers (re-key in sources/stock/places/helstrom.json, then
+  `stockdb load`) and needs the hut's second frame's leaf hung shut; a give promise keeps its key (`key(where, "")`);
+  a load door carries no `name`; a look commit in .4 moved 11 facings off the door surround (diff moved rows).
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
