@@ -21,13 +21,27 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
+import os
 import json
 import sys
+from pathlib import Path
 
 from tools.places.search.index import Index, catalogue_path
 
 
+VENV_PY = Path.home() / ".argonia" / "venv" / "bin" / "python"   # where studio-install.sh puts onnxruntime
+
+
+def in_venv(argv: list[str], venv: Path = VENV_PY, execv=os.execv) -> None:
+    """The text model's runtime (onnxruntime, tokenizers) is installed in the project's venv only
+    (infra/build-vm/studio-install.sh): a run under another python is run again under the venv's, before any work."""
+    if importlib.util.find_spec("onnxruntime") is None and venv.exists() and Path(sys.executable) != venv:
+        execv(str(venv), [str(venv), "-m", "tools.places", "search", *argv])
+
+
 def main(argv: list[str]) -> int:
+    in_venv(argv)
     ap = argparse.ArgumentParser(prog="python -m tools.places search")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
