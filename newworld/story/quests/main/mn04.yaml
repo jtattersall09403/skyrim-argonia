@@ -226,6 +226,13 @@ cast:
     fact.mn04.rootworm: knows
   name: Weeltul
 things:
+- id: item.naga-leathers
+  kind: item
+  name: 'Naga Leathers'
+  source: 'Here There Be Monsters - Curse of Cipactli.esp:073E7D (CIPHTBMNagaLightCuirass), the Naga''s own light hide cuirass, as it is: armour 26, value 125, stock tier T2 (newworld/sources/stock/items.json; item_material.json gives it to the Naga), one step above the iron-tier pick of MN01; fixed, never levelled'
+  states:
+    all: with Sesk until she pays, then carried
+  where: given by Sesk at Helstrom's city landing
 - id: thing.mn04.cage
   kind: door
   name: Sesk's Cage
@@ -1022,9 +1029,31 @@ topics:
   stages:
   - 90
   essential: false
+  when:
+    flag:
+    - flag.mn04.sesk-paid
+    - false
   intent: 'Sesk, at Helstrom''s city landing. Tells: she walked south through the marsh by night and came here for the
     rafts; she waits for one going down the river, as far from the Unbound as the water runs. She has not forgotten the
-    cage: she owes the player, and a Naga pays what she owes. Checks: nothing. Does: nothing.'
+    cage: she owes the player, and a Naga pays what she owes. She gives the player a cuirass of Naga leathers, the light
+    hide armour her people wear in the deep swamp, the best thing she carried out of the camp (owner, #128). Does: gives
+    item.naga-leathers once. Checks: she has not paid yet.'
+  grants:
+  - giveItem: [item.naga-leathers, 1]
+  - setFlag: [flag.mn04.sesk-paid, true]
+  new: true
+- id: topic.mn04-sesk-landing-paid
+  label: You got out of the camp, then.
+  person: npc.mn04.sesk-landing
+  stages:
+  - 90
+  essential: false
+  when:
+    flag:
+    - flag.mn04.sesk-paid
+    - true
+  intent: 'Sesk, at Helstrom''s city landing, once she has paid. Tells: she is still waiting for a raft down the river;
+    the debt for the cage is paid, and she hopes the leathers serve the player well. Checks: she has paid. Does: nothing.'
   new: true
 - id: topic.mn-unbound
   label: Who are the Unbound?

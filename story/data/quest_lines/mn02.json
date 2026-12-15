@@ -53,7 +53,7 @@
      "Thank you. I will lay it in the pool. After that you can go back to Vosh-Leera. Look at the bark. It should be pale, but it is dry and dark.",
      "The scar where I draw its sap has closed. The egg-pool is cooling too. The moss will warm the pool for a few days, but it cannot open the scar.",
      "No minder on the river knows why the tree is sick. If it dies, no egg in its pools will hatch. In a generation Jal-Veesa will be empty.",
-     "You brought the moss, so lay a hand on the bark. The tree will bless you for it. For a while you will be able to breathe under water. If you are Argonian, the blessing will help you resist poison instead."
+     "You brought the moss, so lay a hand on the bark. The tree will bless you for it. Poison and sickness will do you no harm for a minute. Any spell cast on you is lifted."
     ],
     "facts": [
      "fact.mn02.sick",
@@ -413,7 +413,7 @@
     "lines": [
      "Vosh-Leera! Every buyer from Stormhold meets her sooner or later, because she is the one who speaks for our elders.",
      "Walk up from the jetty market and you will see the Hist above the walks before anything else.",
-     "From the tree, go a short way east. Her name is on the door of the elders' hut. Then come back to me for a mat or a coil of rope."
+     "From the tree, go a short way east. Her name is on the door of the elders' hut. Then come back to me for dried fish or a fishing knife."
     ],
     "facts": []
    }

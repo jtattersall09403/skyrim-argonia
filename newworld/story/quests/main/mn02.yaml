@@ -76,8 +76,8 @@ foundation: 'Built from main-plot.md §5 quest 2 and §2. Starts as MN01 ends, w
   order: a player who meets Weeltul first is told the moss goes to Vosh-Leera first; a player who goes to Vosh-Leera
   without the moss is greeted and sent back for it; Weeltul takes the moss once Vosh-Leera has sent the player. She shows the sick tree (dry dark
   bark, a closed scar, a cooling egg-pool), makes a poultice that warms the pool but does not open the scar, says what the
-  town loses if the tree dies, and has the player lay a hand on the bark for the tree''s blessing (the town''s own shrine-blessing:
-  waterbreathing, or resist poison for an Argonian). Vosh-Leera then tells the player who they now work for, how the An-Xileel
+  town loses if the tree dies, and has the player lay a hand on the bark for the tree''s blessing (the town''s own communion of Cleanse:
+  poison and disease do no harm for a minute, and a spell cast on the player is lifted). Vosh-Leera then tells the player who they now work for, how the An-Xileel
   used Lilmoth''s mad tree to call Umbriel down, and why a stranger with no kin was chosen; she pays 50 gold and asks the
   player back to her house for a second task, which starts MN03. The jal-veesa-minder of the line is named Weeltul here.'
 recordSources:
@@ -947,8 +947,7 @@ topics:
     the bark where she draws a little sap, has closed and gives nothing; its egg-pool, where the town''s eggs lie among
     the roots, is cooling. The moss warms the sap for a few days but does not open the scar. She does not know the cause;
     no minder on the river does. If the tree dies, no egg in its pools will ever hatch again, and in a generation Jal-Veesa
-    is empty. She asks the player to lay a hand on the bark for its blessing, because the player brought the moss (the town''s shrine-blessing: waterbreathing for a time, or, for an Argonian,
-    who already breathes water, resist poison). Vosh-Leera is waiting in her house on the bank. Does: sets stage 30, whose
+    is empty. She asks the player to lay a hand on the bark for its blessing, because the player brought the moss (the town''s communion of Cleanse: poison and disease do no harm for a minute, and a spell cast on the player is lifted). Vosh-Leera is waiting in her house on the bank. Does: sets stage 30, whose
     start takes the moss.'
   uses:
   - fact.mn02.sick
@@ -1227,7 +1226,7 @@ review:
     severity: lore
     ids:
     - topics.topic.mn02-give-moss
-    finding: The blessing is the town's shrine-blessing (waterbreathing; resist poison for an Argonian).
+    finding: The blessing is the town's communion of Cleanse (poison and disease immune for a minute, magic dispelled).
     answer: 'sourced: jal-veesa place card "gives shrine-blessing"'
 rumours:
 - place: outpost-m11-m63

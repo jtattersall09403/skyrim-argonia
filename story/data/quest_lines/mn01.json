@@ -37,10 +37,9 @@
     "variant": "main",
     "prompt": "What do you mean, my trade?",
     "lines": [
-     "Whatever trade you followed before, you will be good at it here. Tell me which trade it was. From today, the five skills of that trade will come more easily to you. You will also know the first spell of each school of magic. Or, if you would rather, tell me five skills of your own choosing.",
-     "A warrior: One-Handed, Two-Handed, Block, Heavy Armour, Smithing. A hunter: Archery, Sneak, Light Armour, Alchemy, One-Handed.",
-     "A thief: Sneak, Lockpicking, Pickpocket, Speech, Light Armour. A battlemage: Destruction, Alteration, Conjuration, One-Handed, Heavy Armour.",
-     "A healer: Restoration, Alchemy, Illusion, Alteration, Speech. A nightblade: Illusion, Sneak, One-Handed, Destruction, Light Armour."
+     "Whatever trade you followed before, you will be good at it here. From today, the five skills of your trade will come more easily to you. If any of them is a school of magic, you will also know its first spell.",
+     "We have our own words for trades in the marsh. Shellback, Reed-Stalker, Quick-Claw, Spell-Fang, Sap-Mender, Dusk-Scale. Tell me which one you were and I will say what it means.",
+     "If none of them fits you, tell me five skills of your own choosing instead."
     ],
     "facts": []
    }
@@ -51,7 +50,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I was a warrior.",
+    "prompt": "Yes. I was a Shellback.",
     "lines": [
      "Then you can carry a blade and a shield.",
      "The bar is off the door now. Dralin Uveran, the gang-master, is waiting for you out on the landing."
@@ -65,7 +64,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I was a hunter.",
+    "prompt": "Yes. I was a Reed-Stalker.",
     "lines": [
      "There is game enough in the reeds for a hunter.",
      "I hear the bar lift outside, so the door is open now. Dralin Uveran, the man who runs this gang, is out there waiting for you."
@@ -79,7 +78,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I was a thief.",
+    "prompt": "Yes. I was a Quick-Claw.",
     "lines": [
      "Then I will count my spoons.",
      "That was the bar going, so the door is open. Dralin Uveran, our gang-master, is out on the landing. He will want a word with you."
@@ -93,7 +92,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I was a battlemage.",
+    "prompt": "Yes. I was a Spell-Fang.",
     "lines": [
      "So you are a mage with a blade. Now you will be cutting reed. Sludge, Lesser Swift Swim and Conjure Mudcrab are yours.",
      "Now the bar is gone from the door. Up on the landing you will find Dralin Uveran, the Dunmer in charge of this gang."
@@ -107,7 +106,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I was a healer.",
+    "prompt": "Yes. I was a Sap-Mender.",
     "lines": [
      "The gang will want you when the reed cuts their hands. Healing, Clairvoyance and Lesser Swift Swim will be yours from today.",
      "That is the bar lifting, so you may go. Dralin Uveran, master of this gang, is on the landing, expecting you."
@@ -121,7 +120,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I was a nightblade.",
+    "prompt": "Yes. I was a Dusk-Scale.",
     "lines": [
      "I will not ask what you did by night. Clairvoyance and Sludge come to you now.",
      "Listen. The bar is coming off the door. Go out on the landing, where Dralin Uveran, the Dunmer who runs this gang, is waiting to see you."
@@ -135,7 +134,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "None of those. I'll choose my own five.",
+    "prompt": "Yes. I'll choose my own five.",
     "lines": [
      "Then tell me them one at a time, until you have five. Once you have told me all five, say so.",
      "Any skill will do, Enchanting as much as Archery. Every skill you choose will rise by five from today.",
@@ -700,6 +699,124 @@
     "lines": [
      "Awake at last. I have been watching you sleep.",
      "I have never seen you before. What is your name?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-consider-warrior": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a Shellback.",
+    "lines": [
+     "A Shellback. That is what the people of Stormhold call the soldiers of the city levy, for the hard shells they wear.",
+     "A Shellback is good with a blade in one hand or two, with a shield, in heavy armour and at the forge. One-Handed, Two-Handed, Block, Heavy Armour and Smithing.",
+     "Is that what you were?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-consider-hunter": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a Reed-Stalker.",
+    "lines": [
+     "A Reed-Stalker hunts in the reeds. She lies still until the bird lands, then she shoots it.",
+     "That is Archery, Sneak, Light Armour, Alchemy, because she gathers herbs as she goes. One-Handed is for the knife.",
+     "Was that your life?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-consider-thief": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a Quick-Claw.",
+    "lines": [
+     "Quick-Claw is what my mother called anyone whose claws went into other people's purses.",
+     "A Quick-Claw knows Sneak, Lockpicking, Pickpocket and Speech. She wears Light Armour, because heavy armour is loud.",
+     "Shall I tell the gang that is what you were?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-consider-battlemage": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a Spell-Fang.",
+    "lines": [
+     "A Spell-Fang fights with a blade in one hand and a spell in the other.",
+     "That is Destruction, Alteration, Conjuration, One-Handed and Heavy Armour. You would also know the first spells of those three schools: Sludge, Lesser Swift Swim and Conjure Mudcrab.",
+     "Is that your trade?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-consider-healer": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a Sap-Mender.",
+    "lines": [
+     "In my village the Sap-Mender closed wounds with spells and with balms of sap and herbs.",
+     "A Sap-Mender knows Restoration, Alchemy, Illusion, Alteration and Speech. Healing, Clairvoyance and Lesser Swift Swim would be yours as well.",
+     "Were you one?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-consider-nightblade": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I was a Dusk-Scale.",
+    "lines": [
+     "A Dusk-Scale works after the sun goes down, with a short blade and a few quiet spells. I do not ask what the work is.",
+     "That is Illusion, Sneak, One-Handed, Destruction and Light Armour, with Clairvoyance and Sludge to start.",
+     "Is that what you were?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-consider-own": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "None of those. I'll choose my own five.",
+    "lines": [
+     "Then you will tell me five skills, one at a time. Any skill will do, Enchanting as much as Archery.",
+     "From today, every one of those skills will come more easily to you. I will not take the same one twice.",
+     "Do you want to choose your own five?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn01-trade-back": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "No. Let me think again.",
+    "lines": [
+     "Take your time. Tell me again when you are sure."
     ],
     "facts": []
    }

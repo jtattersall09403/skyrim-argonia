@@ -362,8 +362,8 @@ stages:
 - id: 10
   place: outpost-m13-m65
   journal: text.journal.mn01.10
-  journalText: "I woke in the hold of a barge among a gang of strangers. The door is locked. An Argonian woman named
-    Okeeh is watching me. I should speak to her and find out where I am."
+  journalText: "I woke in the hold of a barge among a gang of strangers. The door is locked. I should find the Argonian
+    woman named Okeeh and ask her where I am."
   onEnter:
   - giveItem:
     - item.lockpick
@@ -391,7 +391,7 @@ stages:
         npcAlive: npc.mn.okeeh
   information:
     going: I am in a locked ship's hold with strangers and know nothing else.
-    next: Speak to Okeeh, the woman watching me.
+    next: Find Okeeh in the hold and speak to her.
     ways: There is one way on, to talk to her. I carry two lockpicks, but the door has no lock I can pick.
     carriers:
     - know: I am locked in a hold with strangers
@@ -465,8 +465,7 @@ stages:
   information:
     going: I am locked in a barge's hold among strangers, and I have told Okeeh my name.
     next: Tell Okeeh what my trade was.
-    ways: 'Seven answers: warrior, hunter, thief, battlemage, healer, nightblade (each names its five skills, raised by five), or naming my own five skills one by one. Each school of magic among the five also teaches me its first
-      spell.'
+    ways: 'Seven answers: Shellback, Reed-Stalker, Quick-Claw, Spell-Fang, Sap-Mender, Dusk-Scale (Okeeh says what each is and its five skills, raised by five, and I confirm or go back to the list), or choosing my own five skills one by one. Each school of magic among the five also teaches me its first spell.'
     carriers:
     - know: tell her my trade, and what each trade gives
       by:
@@ -474,8 +473,8 @@ stages:
       - objective
       - marker:npc.mn.okeeh
       - ask:topic.mn01-trade
-      - line:topic.mn01-trade-warrior
-      - line:topic.mn01-trade-own
+      - line:topic.mn01-consider-warrior
+      - line:topic.mn01-consider-own
     - know: a school of magic among my five also gives me its first spell
       by:
       - ask:topic.mn01-trade
@@ -483,7 +482,7 @@ stages:
 - id: 31
   place: outpost-m13-m65
   journal: text.journal.mn01.31
-  journalText: "I told Okeeh I was a warrior. Just then we heard the bar being lifted from the hold's door. Okeeh told me I can go out onto the landing now, where the gang-master waits."
+  journalText: "I told Okeeh I was a Shellback, a soldier. Just then we heard the bar being lifted from the hold's door. Okeeh told me I can go out onto the landing now, where the gang-master waits."
   onEnter:
   - raiseSkill:
     - OneHanded
@@ -558,7 +557,7 @@ stages:
 - id: 32
   place: outpost-m13-m65
   journal: text.journal.mn01.32
-  journalText: "I told Okeeh I had been a hunter. As I finished, the bar on the hold's door was lifted; we both heard it. Okeeh says I may go out onto the landing now. The gang-master is waiting for me there."
+  journalText: "I told Okeeh I had been a Reed-Stalker, a hunter of the reeds. As I finished, the bar on the hold's door was lifted; we both heard it. Okeeh says I may go out onto the landing now. The gang-master is waiting for me there."
   onEnter:
   - raiseSkill:
     - Archery
@@ -633,7 +632,7 @@ stages:
 - id: 33
   place: outpost-m13-m65
   journal: text.journal.mn01.33
-  journalText: "When I told Okeeh I was a thief, we heard someone lift the bar from the hold's door. She said I can go out onto the landing now. The gang-master waits for me out there."
+  journalText: "When I told Okeeh I was a Quick-Claw, a thief, we heard someone lift the bar from the hold's door. She said I can go out onto the landing now. The gang-master waits for me out there."
   onEnter:
   - raiseSkill:
     - Sneak
@@ -708,7 +707,7 @@ stages:
 - id: 34
   place: outpost-m13-m65
   journal: text.journal.mn01.34
-  journalText: "I told Okeeh that I was a battlemage. A moment later we heard the bar lifted from the hold's door. Okeeh told me that I can go out onto the landing now; the gang-master waits for me there."
+  journalText: "I told Okeeh that I was a Spell-Fang, a battlemage. A moment later we heard the bar lifted from the hold's door. Okeeh told me that I can go out onto the landing now; the gang-master waits for me there."
   onEnter:
   - raiseSkill:
     - Destruction
@@ -792,7 +791,7 @@ stages:
 - id: 35
   place: outpost-m13-m65
   journal: text.journal.mn01.35
-  journalText: "I told Okeeh I was a healer. Then we both heard the hold's door being unbarred. Okeeh says I can go out onto the landing now to see the gang-master, who is waiting there."
+  journalText: "I told Okeeh I was a Sap-Mender, a healer. Then we both heard the hold's door being unbarred. Okeeh says I can go out onto the landing now to see the gang-master, who is waiting there."
   onEnter:
   - raiseSkill:
     - Restoration
@@ -876,7 +875,7 @@ stages:
 - id: 36
   place: outpost-m13-m65
   journal: text.journal.mn01.36
-  journalText: "My trade, I told Okeeh, was a nightblade's. As I said it, we heard the bar lift from the hold's door. Okeeh told me I can go out onto the landing now. The gang-master is out there waiting."
+  journalText: "My trade, I told Okeeh, was a Dusk-Scale's, a nightblade's. As I said it, we heard the bar lift from the hold's door. Okeeh told me I can go out onto the landing now. The gang-master is out there waiting."
   onEnter:
   - raiseSkill:
     - Illusion
@@ -1357,7 +1356,7 @@ topics:
   essential: false
   intent: 'Okeeh, once the name is given. Tells: she says the name is a good one, she will shout it at mealtimes; then
     she asks what the player did before the marsh caught them: "Every gang has a fighter, a hunter, a thief and someone
-    who knows a poultice. What were you?" (its answers are the seven trade topics). Checks: nothing. Does: nothing.'
+    who knows a poultice. What were you?" (its answers are the seven topic.mn01-consider topics). Checks: nothing. Does: nothing.'
   uses: []
   new: true
 - id: topic.mn01-trade
@@ -1367,17 +1366,149 @@ topics:
   stages:
   - 20
   essential: true
-  intent: 'Okeeh. Tells: what the player did before is what they will be good at here; she lists the answers heard before and what each is good for: a warrior (One-Handed, Two-Handed, Block, Heavy Armor, Smithing), a hunter (Archery, Sneak,
-    Light Armor, Alchemy, One-Handed), a thief (Sneak, Lockpicking, Pickpocket, Speech, Light Armor), a battlemage (Destruction,
-    Alteration, Conjuration, One-Handed, Heavy Armor), a healer (Restoration, Alchemy, Illusion, Alteration, Speech), a
-    nightblade (Illusion, Sneak, One-Handed, Destruction, Light Armor), or "none of those: name me your own five". The five
-    skills of the player''s answer come a little easier from today, and each school of magic among them brings its
-    first spell (Sludge, Lesser Swift Swim, Conjure Mudcrab, Clairvoyance or Healing, one for each school).
-    Checks: nothing. Does: nothing.'
+  intent: 'Okeeh. Tells: what the player did before is what they will be good at here; the five skills of their trade come a little easier from today, and each school of magic among them brings its first spell. The marsh has its own words for trades: Shellback (a soldier of a city levy), Reed-Stalker (a hunter), Quick-Claw (a thief), Spell-Fang (a battlemage), Sap-Mender (a healer), Dusk-Scale (a nightblade); the player tells her one and she says what it means and its five skills, then the player confirms or goes back to the list (topic.mn01-consider-*, the trade lines, topic.mn01-trade-back); or they tell her five skills of their own. Names: Shellback is canon (story/lore/stormhold.md, topics/guilds-and-orders.md, the city levies); the rest are translated-Argonian compounds in the canon form of Bright-Throat and Dead-Water (story/lore/tribes.md), Sap-Mender from the sap balms of story/lore/topics/hist-and-sap.md. Checks: nothing. Does: nothing.'
   uses: []
   new: true
+- id: topic.mn01-consider-warrior
+  label: I was a Shellback.
+  person: npc.mn.okeeh
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    flag:
+    - flag.mn01.considering
+    - false
+  intent: 'Okeeh. Tells: what a Shellback is in the marsh (a soldier of a city levy) and its five skills (One-Handed, Two-Handed, Block, Heavy Armor and Smithing), then asks whether that was the player''s trade (its answers are the confirm line and topic.mn01-trade-back). Does: sets flag.mn01.consider-warrior, so only the confirm and back lines show. Checks: no trade is being considered.'
+  grants:
+  - setFlag: [flag.mn01.considering, true]
+  - setFlag: [flag.mn01.consider-warrior, true]
+  new: true
+- id: topic.mn01-consider-hunter
+  label: I was a Reed-Stalker.
+  person: npc.mn.okeeh
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    flag:
+    - flag.mn01.considering
+    - false
+  intent: 'Okeeh. Tells: what a Reed-Stalker is in the marsh (a hunter of the reeds) and its five skills (Archery, Sneak, Light Armor, Alchemy and One-Handed), then asks whether that was the player''s trade (its answers are the confirm line and topic.mn01-trade-back). Does: sets flag.mn01.consider-hunter, so only the confirm and back lines show. Checks: no trade is being considered.'
+  grants:
+  - setFlag: [flag.mn01.considering, true]
+  - setFlag: [flag.mn01.consider-hunter, true]
+  new: true
+- id: topic.mn01-consider-thief
+  label: I was a Quick-Claw.
+  person: npc.mn.okeeh
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    flag:
+    - flag.mn01.considering
+    - false
+  intent: 'Okeeh. Tells: what a Quick-Claw is in the marsh (a thief) and its five skills (Sneak, Lockpicking, Pickpocket, Speech and Light Armor), then asks whether that was the player''s trade (its answers are the confirm line and topic.mn01-trade-back). Does: sets flag.mn01.consider-thief, so only the confirm and back lines show. Checks: no trade is being considered.'
+  grants:
+  - setFlag: [flag.mn01.considering, true]
+  - setFlag: [flag.mn01.consider-thief, true]
+  new: true
+- id: topic.mn01-consider-battlemage
+  label: I was a Spell-Fang.
+  person: npc.mn.okeeh
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    flag:
+    - flag.mn01.considering
+    - false
+  intent: 'Okeeh. Tells: what a Spell-Fang is in the marsh (a battlemage) and its five skills (Destruction, Alteration, Conjuration, One-Handed and Heavy Armor), and the first spells it brings, then asks whether that was the player''s trade (its answers are the confirm line and topic.mn01-trade-back). Does: sets flag.mn01.consider-battlemage, so only the confirm and back lines show. Checks: no trade is being considered.'
+  grants:
+  - setFlag: [flag.mn01.considering, true]
+  - setFlag: [flag.mn01.consider-battlemage, true]
+  new: true
+- id: topic.mn01-consider-healer
+  label: I was a Sap-Mender.
+  person: npc.mn.okeeh
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    flag:
+    - flag.mn01.considering
+    - false
+  intent: 'Okeeh. Tells: what a Sap-Mender is in the marsh (a healer) and its five skills (Restoration, Alchemy, Illusion, Alteration and Speech), and the first spells it brings, then asks whether that was the player''s trade (its answers are the confirm line and topic.mn01-trade-back). Does: sets flag.mn01.consider-healer, so only the confirm and back lines show. Checks: no trade is being considered.'
+  grants:
+  - setFlag: [flag.mn01.considering, true]
+  - setFlag: [flag.mn01.consider-healer, true]
+  new: true
+- id: topic.mn01-consider-nightblade
+  label: I was a Dusk-Scale.
+  person: npc.mn.okeeh
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    flag:
+    - flag.mn01.considering
+    - false
+  intent: 'Okeeh. Tells: what a Dusk-Scale is in the marsh (a nightblade) and its five skills (Illusion, Sneak, One-Handed, Destruction and Light Armor), and the first spells it brings, then asks whether that was the player''s trade (its answers are the confirm line and topic.mn01-trade-back). Does: sets flag.mn01.consider-nightblade, so only the confirm and back lines show. Checks: no trade is being considered.'
+  grants:
+  - setFlag: [flag.mn01.considering, true]
+  - setFlag: [flag.mn01.consider-nightblade, true]
+  new: true
+- id: topic.mn01-consider-own
+  label: None of those. I'll choose my own five.
+  person: npc.mn.okeeh
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    flag:
+    - flag.mn01.considering
+    - false
+  intent: 'Okeeh. Tells: the player will tell her five skills one at a time, any skill at all, each coming more easily from today, none twice; asks whether they want that (its answers are the confirm line and topic.mn01-trade-back). Does: sets flag.mn01.consider-own. Checks: no trade is being considered.'
+  grants:
+  - setFlag: [flag.mn01.considering, true]
+  - setFlag: [flag.mn01.consider-own, true]
+  new: true
+- id: topic.mn01-trade-back
+  label: No. Let me think again.
+  person: npc.mn.okeeh
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    flag:
+    - flag.mn01.considering
+    - true
+  intent: 'Okeeh. Tells: then she waits while the player thinks, and the list of trades is open again. Does: clears every flag.mn01.consider flag, so the trades show again. Checks: a trade is being considered.'
+  grants:
+  - setFlag: [flag.mn01.consider-warrior, false]
+  - setFlag: [flag.mn01.consider-hunter, false]
+  - setFlag: [flag.mn01.consider-thief, false]
+  - setFlag: [flag.mn01.consider-battlemage, false]
+  - setFlag: [flag.mn01.consider-healer, false]
+  - setFlag: [flag.mn01.consider-nightblade, false]
+  - setFlag: [flag.mn01.consider-own, false]
+  - setFlag: [flag.mn01.considering, false]
+  new: true
 - id: topic.mn01-trade-warrior
-  label: I was a warrior.
+  label: Yes. I was a Shellback.
+  when:
+    flag:
+    - flag.mn01.consider-warrior
+    - true
   person: npc.mn.okeeh
   core: true
   stages:
@@ -1388,7 +1519,11 @@ topics:
     door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-hunter
-  label: I was a hunter.
+  label: Yes. I was a Reed-Stalker.
+  when:
+    flag:
+    - flag.mn01.consider-hunter
+    - true
   person: npc.mn.okeeh
   core: true
   stages:
@@ -1399,7 +1534,11 @@ topics:
     unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-thief
-  label: I was a thief.
+  label: Yes. I was a Quick-Claw.
+  when:
+    flag:
+    - flag.mn01.consider-thief
+    - true
   person: npc.mn.okeeh
   core: true
   stages:
@@ -1411,7 +1550,11 @@ topics:
     Checks: nothing."
   new: true
 - id: topic.mn01-trade-battlemage
-  label: I was a battlemage.
+  label: Yes. I was a Spell-Fang.
+  when:
+    flag:
+    - flag.mn01.consider-battlemage
+    - true
   person: npc.mn.okeeh
   core: true
   stages:
@@ -1422,7 +1565,11 @@ topics:
     five; Sludge, Lesser Swift Swim and Conjure Mudcrab taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-healer
-  label: I was a healer.
+  label: Yes. I was a Sap-Mender.
+  when:
+    flag:
+    - flag.mn01.consider-healer
+    - true
   person: npc.mn.okeeh
   core: true
   stages:
@@ -1434,7 +1581,11 @@ topics:
     raised by five; Healing, Clairvoyance and Lesser Swift Swim taught; the door unbarred). Checks: nothing."
   new: true
 - id: topic.mn01-trade-nightblade
-  label: I was a nightblade.
+  label: Yes. I was a Dusk-Scale.
+  when:
+    flag:
+    - flag.mn01.consider-nightblade
+    - true
   person: npc.mn.okeeh
   core: true
   stages:
@@ -1446,7 +1597,11 @@ topics:
     Checks: nothing."
   new: true
 - id: topic.mn01-trade-own
-  label: None of those. I'll choose my own five.
+  label: Yes. I'll choose my own five.
+  when:
+    flag:
+    - flag.mn01.consider-own
+    - true
   person: npc.mn.okeeh
   core: true
   stages:

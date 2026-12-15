@@ -1,10 +1,10 @@
 talk.greet-stranger	Hungry? I sell dried fish, if you need a meal.
-talk.greet-friend	You are back at my stall! It does me good to see you. Look over my mats and rope while we talk.
+talk.greet-friend	You are back at my stall! It does me good to see you. Look over my knives and bows while we talk.
 talk.self	I am Sells-Dry-Fish, a trader of Jal-Veesa. The buyers from Stormhold gave me that name. I took it as my own. I had a birth name, but it is not used in this town.
 talk.self	Weeltul is my mate. We share a household. I am the one who runs it.
 talk.place	Our town's eggs lie in the sap pool at the foot of the Hist. Some people walk there without looking and step on them. Do not be one of them.
 talk.place	A lane runs down to the jetty and to the weirs on the creek. You will see nets drying on racks, and fish smoking over a fire.
-talk.work	I sell what we make here: reed boats, mats, rope and dried fish. My buyers come from Stormhold. I trade with them at the market by the jetty.
+talk.work	I sell dried fish and eels here, with fishing knives and bows for those who fish. My buyers come from Stormhold. I trade with them at the market by the jetty.
 talk.work	From eight until nine I trade in the Jetty Market. From nine until noon I stand at the racks by the cooking fire and call my dried fish to the Stormhold buyers. At noon I go back to the market and trade there until eight in the evening.
 talk.news	Mizeera sells smoked fish on the lane to the jetty. Buyers who carry her fish home to Stormhold find it bad by the time they get there. They know it as well as I do. My fish is dried, so it lasts the journey.
 talk.directions	My fish are here in the Jetty Market. Mizeera smokes hers at the cooking fire. Follow the market lane down below the market to reach the start of the south road. The north road leaves the town beside the Weir-Warden's House, which stands north of the market.
@@ -15,5 +15,5 @@ talk.name:jal-veesa.66SDMA56E38FGAF0NT42B0GGE7	In Walks-To-Stormhold's House he 
 talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	I trade in the Jetty Market for an hour from eight in the morning. I am back there from noon until eight at night.
 talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	Between those hours I stand by Mizeera's racks and call my fish to the Stormhold buyers.
 talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	I eat my supper at home. After it I walk out until midnight.
-talk.services	My stall in the Jetty Market has boats of reed, rope, mats and dried fish. I am there from eight to nine in the morning and from noon until eight.
-talk.services	For a bed, ask for the guest mat at my house. To travel, ask my mate Weeltul at the sap pool. She can call the rootworm for you.
+talk.services	My stall in the Jetty Market has dried fish, eels, fishing knives and bows. I am there from eight to nine in the morning and from noon until eight.
+talk.services	To travel, ask my mate Weeltul at the sap pool. She can call the rootworm for you.
