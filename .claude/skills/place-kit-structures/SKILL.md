@@ -44,22 +44,20 @@ level's height in courses, which face of each wall looks out, where the flights 
 a house the door's wall. Size against a person (128 units).
 
 A house here is Mesoamerican stone throughout, in the kit's own language: no thatch, no timber roof, no piece of
-another culture. It is the Maya range house: a long, low block on a low platform with a flat roof, and a way in
+another culture. It is the Maya range house: a long, low block on a stepped base with a flat top, and a way in
 that a player can see is one. Its parts, from the ground up (offsets and scales in reference.md, "House pieces"):
-- the platform: `XanmeerExtFloor01` slabs at 1.2 (688 x 700, finished on every face) laid edge to edge, 1.2 m of
-  solid face showing, the foot sunk into the ground, and capped by `XanmeerExteriorFloor` tiles in one plane, three
-  by three per slab, 1 unit above the slabs' highest top. The slab's own top is broken paving at two heights (8
-  units apart, measured) and is never the walking surface. An apron of `XanmeerExtWallMantle01` runs round its
-  edge, its top the walking surface, broken where a stair climbs: it covers the tile edges and the slabs' rough rim;
-- the stair: solid courses of `XanmeerPedestal01` (section 4), three wide, never a slab in the air;
-- the block: one `XanmeerExtWallPiece02` at 1.35 (11.5 x 3.2 x 4.2 m), solid stone, tall enough for the owned door
-  group `XanmeerLDoor03` (4.2 m) with its two pillars set as its maker set them (`place-doors`);
-- the medial moulding: `XanmeerExtWallMantle01` on all four faces at the block's top, the front and back runs
-  reaching past the end runs, the ends 1 unit higher and 2 further out, so no two faces share a plane at a corner;
-- the upper zone: three by three `XanmeerExtWallPiece02` at 0.45 on the block's top, their crenellated rims the
-  parapet, and a flat roof of `XanmeerExteriorFloor` tiles inside the parapet;
-- a portico: the kit's own, on King of the Murkmire's copy of Cipactli's pavilion (below). A portico built of
-  columns, a beam and slabs shows seams and sky between its slabs from below, so it is not built from pieces.
+- the base: courses of `XanmeerPedestal01` at 0.75 (194 square on a 194 pitch, 24 a course), four tiers, each tier a
+  whole grid one pedestal wider and deeper than the one on it, so every side is a flight of broad treads and no
+  separate stair is needed; the lowest tier sunk 8 under the lowest ground of its footprint; the top tier's measured
+  tops are the deck. No apron of `Mantle01` (its rough runs ride over one another) and no paper-thin tile cap (two
+  paving patterns overlap, and a tile edge seen from the side is a wire);
+- the door: the maker's panel `XanmeerLDoor01` (4.2 m), whose arch is set in its own wall face, with its two pillars
+  (`place-doors`); `XanmeerLDoor03` leaves its arch arms ending in raw cuts above it and is not used on a house;
+- the block: one `XanmeerExtWallPiece02`, its scale measured from the door: (door panel's top + 60 - (deck - 6)) / 235,
+  so a band of wall stands over the door's head; no medial moulding (`Mantle01` runs read as planks piled at different
+  heights, and over the door they cut the arch);
+- the upper zone: three by three `XanmeerExtWallPiece02` at 0.45 x (block scale / 1.35), sunk 14 into the block's top
+  (its crenellated rim lets light through under a course set on it); its own top is the roof.
 Several houses stand round a paved court on one shared platform at different heights: one on a terrace a metre up
 (its own capped platform on the court, with two courses of steps), one on a one-course plinth of pedestals, one on
 the court. King of the Murkmire's copy of Cipactli's small building `XanmeerExtStructure07` (a columned pavilion
@@ -68,7 +66,14 @@ front wall of `XanmeerExtWallPiece01` at 0.93 with two open doorways under `Mant
 (reference.md, "Ready buildings"). A carved frieze panel, a thin roof slab and a house-sized door are not in the
 kit (reference.md, "Missing shapes"): a house is designed without them, never shown with a stand-in.
 
-## 3. Choose the site
+## 3. Choose the site and its stage
+
+Every still of a structure is shot on a clean stage: `look <place> at ... --stage R`, R a little over the camera's
+distance from the structure's middle (1400 for a house). The stage leaves out every placed piece past R of the subject's
+middle (the world's giant trees reach limbs kilometres from their trunks, and those limbs hang in the sky of a still)
+and the world's own small plants and ground cover (some draw as black specks), so only the structure and what was
+planted for it show. Before building, take an empty-site still on the stage and have it read: nothing in it but
+ground and sky.
 
 Build on open ground that falls by less than half a course under the footprint: probe the corners and the middle
 (`look <place> probe x,y`, ground at `box[0][2]`) and set the structure's base 16 units below the lowest. Where no spot
@@ -97,13 +102,11 @@ is useless. Leave one or two farther off to frame it.
 3. Ends and corners: a wall end never shows. A house of solid blocks has none; a platform's or terrace's corners
    are `XanmeerExtWallCor`. After the walls, take a near still of each corner: a black hole at a join means a piece
    is off its point.
-4. Steps and platforms, solid to the ground. A stair is the kit's own flight (`XanmeerExtStairs01`, scaled to
-   meet the course it climbs) or courses of `XanmeerPedestal01` at 0.95 on a 248 pitch (the piece is 247 wide, so no
-   two side faces share a plane): the lowest course sunk 8 units under the lowest ground of its footprint, each next
-   course 30 higher and 40 further back, each running back under the platform, as many courses as leave the last
-   riser 30 or less, three pedestals wide, and a head course whose top is the walking surface, 20 in front of the
-   edge, over the slab's front face (`XanmeerExtFloor01` has a dark block proud of its face at one corner, measured).
-   A floor or paving slab is never a step. A platform is solid slabs on
+4. Steps and platforms, solid to the ground. A house stands on the stepped base of section 2. Any other stair is the kit's own flight (`XanmeerExtStairs01`, scaled to
+   meet the course it climbs) or courses of `XanmeerPedestal01` at 0.95 (30.6 thick), one pedestal wide (side by side, their bevelled sides read as
+   separate flights): n courses with one uniform rise no more than a course's thickness, the lowest sunk 8 under the
+   lowest ground of its footprint, the top course's top the walking surface, its front 30 before the edge it climbs,
+   each next course 42 further back and running back under the platform. A floor or paving slab is never a step. A platform is solid slabs on
    every side that can be seen, its walking surface the tile cap of section 2. Check each stair by
    `look <place> section` along it (each course's bottom on the top of the one below, the lowest under the ground)
    and by stills at standing eye height at its foot and from its side without grass (`--no-grass`).
@@ -170,11 +173,16 @@ Crop the studio's commit stamp (the bottom 48 pixels) before a still goes to any
    trunk stands outside the frame reads as floating. Frame the still so such a tree is wholly in or out; a world
    piece that floats in its own still is a fault of the ground, sent to `world-build`.
 5. Fix each fault by rewriting the step of this skill that made it, rebuild that part, and take its stills again.
-6. Done is an empty list: a fresh `inspector` with no brief but the kind of structure reads the final overviews and
-   every close still and reports no fault a player would see, and your own cold read agrees. Until then fix and
-   rebuild, round after round, with no cap on rounds. Only a shape no owned piece can make (the piece index
-   searched, the alternatives tried and measured) is a missing shape for the made kit: the structure is redesigned
-   so it does not need it, or it is not shown; a structure is never shown with a fault or a lack visible.
+6. Done is an empty list, one structure at a time, smallest first: a fresh `inspector` with no brief but the kind of
+   structure and the bar "faults a player walking past or up to it would see" reads every still and lists them;
+   your own cold read agrees. Sort each row: stage or camera (cure once, in the stage or the shot), a piece seated
+   wrong (cure by hand, by section and measurement), a shape the owned kit cannot make (redesign so the structure
+   does not need it; record it in the missing-shapes list). Re-shoot only the stills whose rows changed. Keep the
+   count per structure per round in the ledger; when it does not fall two rounds running, change the design, not its
+   details. A structure whose list is empty is frozen and its stills filed; it is never shown with a fault.
+7. A row that names the maker's own mesh (a ruin wall's jutting quoins, its mirrored block pattern, a door panel's
+   rock infill) is cured by choosing another owned piece; when none serves, it is a missing shape, and the
+   structure is not shown until the made kit holds it.
 
 The film of a build is its per-course stills in order, crossfaded, each with a short plain caption of what that
 course did, ending on the eye still.
