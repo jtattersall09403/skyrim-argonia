@@ -165,7 +165,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   its commit. The shared test keys every step by content and that version, never by the tool's source, so an unbumped
   change is judged on the old output: `make land` warns of it and `make check-all` fails on it
   (`python -m tools.output_versions --since-deploy`); `tools/tests/test_step_keys.py` fails a step key that reads a
-  tool's source or a temporary path. A variable a shared-test step reads is set before the early scenes-and-quests run
+  tool's source or a temporary path. A new command in the game files check goes through `keyed` with its row in that
+  file ([shared-test](shared-test.md), "Adding a step"), then a pass run twice with nothing changed:
+  `python3 tooling/steps.py audit ~/.argonia/state/ready-build.steps.jsonl` lists no step that ran. A variable a shared-test step reads is set before the early scenes-and-quests run
   (`places_deploy.sh --early-quests`, started by the refresh beside the place checks), and the lane check's own code
   imports nothing the small repos of `tooling/tests/test_land.py` lack without a guard: run that file whole when
   `tooling/land_gate.py` changes.

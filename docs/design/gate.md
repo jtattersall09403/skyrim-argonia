@@ -69,7 +69,8 @@ command that puts work on the play machine is `tooling/update_play_machine.sh`; 
 ## After landing: the shared test is main's one judge
 
 Main has one verdict after landing: the shared test's table (`tooling/ready_build.sh`, started by `land.sh`; one
-background job at a time, coalesced). It makes the game files for what changed and runs every step whatever an earlier
+pass at a time, the newest main judged at each pass's end; a commit that moves nothing a pass reads takes the last
+verdict with no pass; [shared-test](shared-test.md) is its recipe). It makes the game files for what changed and runs every step whatever an earlier
 step found: every place's checks, the scenes, the quests and the made files, each red in one table
 (`infra/gpu-box/places_deploy.sh --preflight`). Green on every row, main is marked ready for the play machine; red,
 one notice and one wake name the red rows and the commits since the last ready version. It also writes main's own
@@ -80,7 +81,8 @@ Each step of it runs only when its inputs changed, and its inputs are content, n
 by the place's own files, the world records under it, its stock and travel; the scenes and the quests by what they
 read of the places plugin (`tools/questform/places_view.py`: every form, every actor, each placed thing's base, and
 all that is placed round their own placements), the story and their data; a file staged in a temporary folder by its
-bytes, never its path. A tool's code enters a key only as its step's declared output version in
+bytes, never its path; every other command of the pass by what it declares and what it read last time
+(`tooling/steps.py`). A tool's code enters a key only as its step's declared output version in
 `tools/output_versions.json`, which the author bumps, with the reason, in the commit that changes what the step writes
 or judges; an edit that changes no output bumps nothing and remakes nothing (owner, chat, 2026-12-14: a change to the
 place builder remade all seven places, 53 min: "this should never have happened, or anything that shape"). A green

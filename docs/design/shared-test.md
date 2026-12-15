@@ -1,69 +1,69 @@
-# The shared test: how main is judged (design note, 2026-12-15)
+# The shared test: how main is judged
 
-The owner, chat, 2026-12-15: "we are PLAGUED by this shared test slowing us down. Sort it out once and for all."
-The full diagnosis with its tables is the lane's report, `~/.argonia/state/shared-test-128.md`.
+After every landing one job judges main: are the game files the update would copy whole and checked, and is every
+unit test the changes reach green. It never blocks a landing. This page is how it works and how to add to it; the two
+gates round it are in [gate](gate.md).
 
-## What made it slow, each measured
+## What runs, and when
 
+`tooling/land.sh` starts the job `ready-build` (`tooling/ready_build.sh --start`). The job works only in its own tree,
+`~/.argonia/wt/ready`, and starts from the state folder, so the main tree is levelled while it runs.
 
-1. Two passes at once in one tree. Runs started 10:41:07 and 10:42:07 (pids 20350, 24852) both ran in
-   ~/.argonia/wt/ready over one out/, each building the same files; the start's guard reads a pid file
-   (job_guard) and missed the first. Every step ran twice against itself. Both verdicts are of a tree two
-   writers shared.
-2. The admission queue. The pass (needs 0 GB) waited 711 and 726 s "in turn behind" a research script; its
-   scenes seed waited 802 and 165 s, and both quests seeds had waited 640 s with 10 GB available and load 3.4:
-   the shared test is the background class and waits behind every never-measured lane script, which is charged
-   9.6 GB. (The admission lane a1254b1c18be116a5 owns the tool; numbers passed to the lead.)
-3. Lowest CPU class under load. The job runs at nice 19, CPUWeight 1, idle disk class. At load 28 to 45 the
-   Argonia.esp build took 1,199 s against 113 s (and 9 s when kept); every second of CPU the pass needs is
-   stretched by the load, so the cure is to need few CPU seconds.
-4. A red main reruns everything on every landing. The pass compares main with the last READY commit; while main
-   is red or owes anything, each landing (60 in two hours, most of them ledger rows) is "changed", the ledger
-   skip never fires (it needs a ready mark on the commit before), a red step is never kept so it reruns, and the
-   unit tests run for every change since the last ready commit, a set that grows.
-5. Steps with no key at all run every pass: the table above, about 110 CPU s when nothing changed. Under
-   cause 3 that is the 233 to 494 s "nothing changed" pass.
-6. Keys wider than what the step reads. Scenes and quests are keyed on whole folders (newworld/story, story,
-   newworld/places) and on Argonia.esp's bytes: a loading-screen fact, a rulings row, a plugin header line
-   (RecordData.yaml) each remade 74 scenes and every quest (scenes 163 s and quests 153 s alone, measured
-   yesterday; 2,891 s today).
-7. Work done twice. The map data is made and the world map checked in the pass (markers --check) and again
-   after it (map_check.sh). `dotnet build` runs before every tool call. The lane check already ran the unit
-   tests the pass runs again.
-8. One binary folder for every tree. out/tools is a link to the main tree's in every worktree and in the test's
-   tree: each tree's `dotnet build` copies its own build over the one ArgoniaPlugin.dll (my first build here
-   took 19 s and replaced main's), so trees with different C# rebuild in turn and a tool can start on another
-   tree's binary between its build and its run.
-9. Each quest tool is its own process and loads the whole load order again: seed, read-back, questcheck,
-   queststarts for the scenes; seed, read-back and four checks for the quests; each waits its own turn in the
-   admission queue (cause 2).
-10. Serial where independent: the unit tests and the map check wait for the whole pass though they read none
-    of its outputs.
+1. **One pass at a time.** A pass takes the lock `~/.argonia/state/ready-build.lock`. A landing that finds it taken
+   leaves a mark and ends; the running job, at the end of its pass, judges the newest main once more. So there are
+   never two passes, and a queued landing is always judged as the newest commit, never one by one.
+2. **Nothing a pass reads moved: no pass.** `python3 tooling/judged.py digest` is the content of every tracked file a
+   pass can read (documents, skills, tests and walk ledgers are left out) with the world file's size and time. When
+   the digest equals that of the commit last judged (`state/judged.json`), that commit's verdict stands for the new
+   one, green or red, and the line says which commit was judged. A green verdict is carried only while its checked
+   game files are whole. This costs under two seconds and takes no memory admission.
+3. **Otherwise the pass**: `infra/gpu-box/places_deploy.sh --preflight`, every step whatever an earlier one found,
+   each red in one table. The unit tests the changes reach run beside it, from the commit the tests were last judged
+   at, with the tests still red then (`state/tests-judged.json`).
+4. **The verdict.** Game files green: `state/copyable.json`. All green and nothing owed: `state/ready.json`. Red: one
+   notice and one wake with the red rows, and a row in `docs/red-lessons.jsonl`.
 
+The job is a job like a lane's: its heavy steps queue for memory in the ordinary class and it runs at an ordinary
+job's processor priority. For the update of the play machine (`READY_FINAL=1`) it is first in both.
 
-## The design
+## Every step has a key
 
+A step runs only when the content of what it reads has moved. A key holds content, never code: a tool's code enters
+only as its step's declared output version in `tools/output_versions.json`.
 
-- One pass per tree, by a lock on the tree itself (flock), never a pid file. A start that finds it held leaves
-  a mark; the pass, when it ends, judges the newest main. A count of runs is not capped: one build folder has
-  one writer.
-- The judge is keyed by content at two levels.
-  - Pass level: a digest of every tracked file the pass can read (game sources, tools, their declared output
-    versions), with ledgers, tests and prose left out. Same digest as the last judged commit: the verdict, green
-    or red, is carried to the new commit in seconds, before any lock or admission. Unit tests are judged from
-    the last commit they were judged at (not the last ready one), plus the tests still red.
-  - Step level: every command goes through one runner that keeps the step when the content
-    of its declared inputs, and of every file its Python processes read last time, is unchanged; it records
-    each step's wall seconds, CPU seconds, peak and why it ran. A step that ran though no input moved is a
-    fault the runner reports, and a test fails on it.
-- Scenes and quests cut off early: their forms are compiled first (seconds) and the seed, read-back and checks
-  run only when the compiled forms, the talk, the form ids, the scripts or the views of the plugins under them
-  moved. Argonia.esp enters as a view of its records (never its header).
-- The C# tool is built once per content of its source and never before each call.
-- The map is checked once.
-- The unit tests and the map check run beside the pass.
-- A red is pinned to its commit from the step's own record: the inputs that moved since the step was last
-  green, and the commits that moved them.
-- Readings: each run's row carries its kind, every step's wall and CPU, and the tick flags a run whose CPU is
-  over its kind's measured figure, with the step.
+- A step of the places, the scenes, the quests and the made files is keyed in `infra/gpu-box/deploy_keys.sh`
+  (`input_key`, `key_fresh`, `key_mark`).
+- Every other command of the pass goes through `keyed <name> --version <step> ... -- <command>` (the same file),
+  which is `tooling/steps.py run`. Its inputs are what you declare (`--in` a file, `--tree` tracked files under a
+  path, `--dir` every file of a folder outside the repository, `--env` a variable) and, with `--reads`, every file its
+  Python processes opened the last time it ran green.
+- A new file is never hidden by "what it read last time": the key also holds every folder listing the step made (a
+  new place in a listed folder moves it), every file it looked for and did not find, and, with `--names <path>`, the
+  set of file names under that path (for a step that only tests whether a file is there).
+- The scenes and the quests read the two plugins they stand on as views, never bytes: `tools/questform/places_view.py`
+  for the places plugin and `tools/questform/argonia_view.py` for Argonia.esp (its records and masters; never its
+  header or its loading screens).
 
+The C# tool is built once per content of its sources and found by `tools/ArgoniaPlugin/bin.sh`; no step builds it.
+
+## Adding a step
+
+1. Give it a row in `tools/output_versions.json` (version, why, the code that makes its output).
+2. Call it through `keyed` with its declared inputs; add `--reads` when it is Python and `--names` for each folder
+   whose new files it must see.
+3. Give it a test that changes one input and sees the step run, and changes nothing and sees it kept
+   (`tooling/tests/test_steps.py` is the pattern).
+4. Run a pass twice with nothing changed: `python3 tooling/steps.py audit ~/.argonia/state/ready-build.steps.jsonl`
+   must list no step that ran. A step that ran with no input moved has a volatile input (a cache, a log, a time):
+   take it out of the step's inputs.
+
+## Reading a run
+
+- `~/.argonia/state/shared-test-runs.jsonl`: one line a run (commit, start, seconds, seconds waiting for memory,
+  processor seconds, the kind of change, each part's wall, wait and processor seconds, each step remade and why, each
+  step that ran with no input moved, verdict).
+- `~/.argonia/state/ready-build.steps.jsonl`: one line a step (ran or kept, the inputs that moved, seconds, peak).
+- The tick's `shared_test` reading (`python3 tooling/run_summary.py --over`) lists each run over its kind's expected
+  processor seconds with the part that cost most, and each step that ran unmoved. The expected figures are measured
+  runs in `tooling/shared_test_expected.json`; a kind with no measured row is not judged.
+- Processor seconds say what a step costs; wall seconds say how loaded the machine was. Judge a step by the first.
