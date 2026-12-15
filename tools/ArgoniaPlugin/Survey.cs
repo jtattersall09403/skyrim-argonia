@@ -106,6 +106,23 @@ static class Survey
     /// records of that type once (one table per type asked for, never one of every record).
     public static RecordTable Records(List<ISkyrimModGetter> mods) => new(mods);
 
+    /// One world's winning record and its plugin: the last plugin whose Worldspaces group holds it, looked up by key
+    /// and kept per load order. Never Winners<IWorldspaceGetter>: that enumerates every world of every plugin, and in an
+    /// overlay each world's whole group is materialised (ArgoniaNewWorld.esm's world ran a 3.2 GB heap out of memory at
+    /// every quest placement, so every quests seed ran again unbounded at 6.6 to 9.6 GB; 2026-12-15).
+    public static (IWorldspaceGetter rec, ModKey from) WorldWinner(List<ISkyrimModGetter> mods, FormKey wk)
+    {
+        var byKey = worldsOf.GetValue(mods, _ => new());
+        lock (byKey)
+        {
+            if (byKey.TryGetValue(wk, out var hit)) return hit;
+            for (var i = mods.Count - 1; i >= 0; i--)
+                if (mods[i].Worldspaces.TryGetValue(wk, out var w)) return byKey[wk] = (w, mods[i].ModKey);
+            throw new KeyNotFoundException($"world {wk} is in no plugin of the load order");
+        }
+    }
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<List<ISkyrimModGetter>, Dictionary<FormKey, (IWorldspaceGetter, ModKey)>> worldsOf = new();
+
     public static Dictionary<FormKey, (T rec, ModKey from)> Winners<T>(List<ISkyrimModGetter> mods) where T : class, IMajorRecordGetter
     {
         var w = new Dictionary<FormKey, (T, ModKey)>();

@@ -62,13 +62,15 @@ tool() { [ -n "$bin" ] || bin=$(bash "$(dirname "${BASH_SOURCE[0]}")/bin.sh") ||
   local err; err=$(mktemp)
   run() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} \
       ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename -- "$3" .esp).jsonl}" \
-      python3 -m tools.places.heavy_lock run --kind "$2 $(basename -- "$3" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
+      python3 -m tools.places.heavy_lock run --kind "$2 $(basename -- "$3" .esp)${UNBOUND:+ unbounded}" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
   # questcheck and placecheck hold under 1.5 GB of live data and run unbounded
   local bound; bound=$(heap_bound "$1" "$2")   # heap_bound.sh: the kind's measured floor and a quarter
   local rc=0; run "$bound" "$@" || rc=$?
   if [ "$rc" != 0 ] && [ -n "$bound" ] && grep -qE "OutOfMemory|Out of memory" "$err"; then
     echo "plugin.sh: $1 outgrew its heap bound (ARGONIA_SEED_HEAP): run again unbounded (measure it: ARGONIA_MEMLOG=gc)" >&2
-    rc=0; run "" "$@" || rc=$?
+    # booked as its own kind, so an unbounded rerun's peak never becomes the bounded run's charge (2026-12-15: three
+    # reruns at 6.6 to 9.6 GB held every later seed in the queue for 7.5 GB it never used)
+    rc=0; UNBOUND=1 run "" "$@" || rc=$?
   fi
   rm -f "$err"; return $rc; }
 build() {

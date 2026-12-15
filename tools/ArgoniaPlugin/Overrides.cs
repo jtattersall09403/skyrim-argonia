@@ -15,7 +15,7 @@ public static class Overrides
     // The world's override with its persistent cell; the plugin its winner comes from is a master (Masters).
     public static Worldspace World(SkyrimMod mod, List<ISkyrimModGetter> mods, FormKey wk)
     {
-        var (win, from) = Survey.Winners<IWorldspaceGetter>(mods)[wk];
+        var (win, from) = Survey.WorldWinner(mods, wk);
         var w = mod.Worldspaces.FirstOrDefault(x => x.FormKey == wk);
         if (w == null)
         {
