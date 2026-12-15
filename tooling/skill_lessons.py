@@ -149,7 +149,7 @@ def rename(old: str, new: str, lessons: Path | None = None, table: Path | None =
     return n
 
 
-def ledger_skill(cures_line: str, repo: Path = REPO) -> str:
+def ledger_skill(cures_line: str, repo: Path = REPO, sha: str = "") -> str:
     """The skill a cure row of the ledger gives a card the commit's `Cures:` line names, where the commit itself had no
     Skill line (the row written after the fact by `red_lesson.py cure`), marked as the ledger's; '' when none does."""
     p = repo / "docs" / "red-lessons.jsonl"
@@ -157,7 +157,9 @@ def ledger_skill(cures_line: str, repo: Path = REPO) -> str:
     cards = re.findall(r"[a-z]+:[\w.:-]+", cures_line)
     for r in reversed(rows):
         sk = str(r.get("skill") or "")
-        if r.get("kind") == "cure" and r.get("card") in cards and sk and not sk.lower().startswith("none"):
+        cure = str(r.get("cure") or "")
+        ours = r.get("card") in cards or (sha and cure and (cure.startswith(sha) or sha.startswith(cure)))
+        if r.get("kind") == "cure" and ours and sk and not sk.lower().startswith("none"):
             return f"{sk} (the ledger's cure row {r.get('id')})"
     return ""
 
@@ -174,7 +176,7 @@ def fixes(hours: float, repo: Path = REPO) -> list[dict]:
             continue
         skill = renamed((re.findall(r"^Skill:\s*(.+)$", body, re.M) or ["(no Skill line)"])[0])
         if skill == "(no Skill line)":   # a cure row written after the fact (red_lesson.py cure) carries it
-            skill = ledger_skill(cures[0], repo) or skill
+            skill = ledger_skill(cures[0], repo, sha) or skill
         got.append({"sha": sha, "cures": cures[0].strip(), "skill": skill.strip(), "gone": skill_gone(skill, repo)})
     return got
 

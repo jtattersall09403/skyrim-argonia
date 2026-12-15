@@ -52,7 +52,9 @@ author it back with a reason.
 It writes a first stock source: a store per household by the head's band and the household's size, bodies' few
 things, each person's tool or weapon, the guard's gear, jewellery and carried gold by band, and each trader's gold and
 list, all with reasons. It also lists what it leaves open. Treat it as a draft: read every row against the facts and
-change what the facts say otherwise.
+change what the facts say otherwise. A trader's list comes from the trade's kind alone, so set it beside what the
+seller is said to sell (the place record's give, the person's trade and talk) and make the list hold each thing
+named there and nothing a reader of those words would not expect.
 
 ## 4. Materials: who holds what
 
@@ -368,8 +370,9 @@ place's goods reach, `reach.json`) lives in a file the build never reads, so cha
 The stock source is derived whole once. After that, change only the rows a change touches and leave every other
 row as it stands.
 
-- A person is recast, or their trade or band changes: rewrite that person's `possessions` row, their household's
-  store if they head it, and their `traders` row if they trade.
+- A person is recast, their trade or band changes, or what they are said to sell changes (a give, their trade's
+  words, their talk): rewrite that person's `possessions` row, their household's store if they head it, and their
+  `traders` row if they trade, so the list holds what the words now say.
 - A fact of the place changes (its wealth, its reward band, a promise): rewrite the rows whose reason names that
   fact.
 - The owner changed contents in the studio: those rows are the owner's and stand as finalised.

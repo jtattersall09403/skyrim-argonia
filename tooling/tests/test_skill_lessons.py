@@ -143,6 +143,16 @@ def test_a_cure_row_written_after_the_fact_gives_a_commit_its_skill(tmp_path):
     assert S.ledger_skill("fault:helstrom:F040", tmp_path) == ""
 
 
+def test_a_cure_row_naming_the_commit_gives_a_commit_with_no_card_its_skill(tmp_path):
+    """2026-12-15: b3b72d3fc (`Cures: none`) had its lesson written later; only a ledger row by its sha can say so."""
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/red-lessons.jsonl").write_text(
+        '{"kind": "cure", "id": "cure-none-b3b72d3fc", "card": "none", "cure": "b3b72d3fc1234", '
+        '"skill": ".claude/skills/world-build/SKILL.md (3. Make the change at its source)"}\n')
+    assert S.ledger_skill("none", tmp_path, "b3b72d3fc").startswith(".claude/skills/world-build/SKILL.md")
+    assert S.ledger_skill("none", tmp_path, "c0ffee123") == ""
+
+
 def test_a_fault_taught_with_a_skill_is_not_owed_and_teach_gives_its_class_a_row(tmp_path):
     """2026-12-12: F138 was taught (quest-write) but its class had no row, so the tick printed it owed for ever."""
     import json as _j
