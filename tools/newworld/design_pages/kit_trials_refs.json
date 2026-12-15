@@ -106,18 +106,13 @@
   },
   {
    "slug": "plazas-and-terraces",
-   "title": "Raised plazas, terraces and stairs",
-   "intro": "Platforms that lift a town off the ground: their edges, their stairs, how buildings stand round a plaza."
+   "title": "Raised plazas, terraces and ball courts",
+   "intro": "Platforms that lift a town off the ground, the plazas they ring, and the walled ball courts: their edges, their stairs, how big the open space is."
   },
   {
    "slug": "causeways-gates-walls",
    "title": "Causeways, gates, arches and walls",
    "intro": "Raised roads, free-standing arches and corbel vaults, walls round a town."
-  },
-  {
-   "slug": "ball-courts-and-yards",
-   "title": "Ball courts and walled yards",
-   "intro": "Long yards between sloped walls: a kind of public space we could give a town."
   },
   {
    "slug": "shrines-stelae-carving",
@@ -150,5 +145,555 @@
    "intro": "The parts of Morrowind that bear on a swamp land: giant mushrooms, Telvanni grown towers, the Bitter Coast, the southern mainland at the Black Marsh border."
   }
  ],
- "gathered": []
+ "gathered": [
+  {
+   "file": "gathered/stepped-pyramids/01.jpg",
+   "heading": "stepped-pyramids",
+   "title": "El Castillo, Chichen Itza, from across its plaza.",
+   "why": "Nine even tiers, a stair on every face, a small temple on top: the plainest reading of a stepped pyramid's proportions.",
+   "author": "Manuel de Corselas",
+   "source_url": "https://commons.wikimedia.org/wiki/File:001_El_Castillo_o_templo_de_Kukulkan._Chich%C3%A9n_Itz%C3%A1,_M%C3%A9xico._MPLC.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/stepped-pyramids/02.jpg",
+   "heading": "stepped-pyramids",
+   "title": "Temple I at Tikal.",
+   "why": "A very steep, narrow pyramid: tall tiers, one steep stair, a heavy roof comb over a tiny temple room.",
+   "author": "Raymond Ostertag",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tikal_Temple1_2006_08_11.JPG",
+   "licence": "CC BY-SA 2.5"
+  },
+  {
+   "file": "gathered/stepped-pyramids/03.jpg",
+   "heading": "stepped-pyramids",
+   "title": "El Castillo, Chichen Itza, west side.",
+   "why": "The tier edges close up: each tier is a sloped base with a flat band on top, the stair's balustrade running the full height.",
+   "author": "Luka Peternel",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Kukulcan-Temple-Chichen-Itza-west-side-2016-Luka-Peternel.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/stepped-pyramids/04.jpg",
+   "heading": "stepped-pyramids",
+   "title": "The Temple of the Inscriptions at Palenque, seen from the palace.",
+   "why": "A pyramid set into a jungle hillside, with a long-roomed temple on top; the trees come right up to its back.",
+   "author": "AlejandroLinaresGarcia",
+   "source_url": "https://commons.wikimedia.org/wiki/File:ViewPalaceXIIIInscriptions.JPG",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/stepped-pyramids/05.jpg",
+   "heading": "stepped-pyramids",
+   "title": "The top of the Temple of the Inscriptions, Palenque.",
+   "why": "The temple on the pyramid: five doorways between square piers, a sloped upper wall, the last steps of the stair.",
+   "author": "AlejandroLinaresGarcia",
+   "source_url": "https://commons.wikimedia.org/wiki/File:UpperPartTempleInscriptions.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/stepped-pyramids/06.jpg",
+   "heading": "stepped-pyramids",
+   "title": "The Pyramid of the Magician at Uxmal, with a long range below it.",
+   "why": "A pyramid with rounded ends rather than corners, and a stone range with a colonnade at its foot.",
+   "author": "Rob Young from United Kingdom",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Pyramid_of_the_Magician_(8264902976).jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/stepped-pyramids/07.jpg",
+   "heading": "stepped-pyramids",
+   "title": "An old photograph of the Pyramid of the Magician before clearing.",
+   "why": "What a stepped pyramid looks like when the bush has taken it: a mound of scrub with the temple showing at the top.",
+   "author": "Douglas C. McMurtrie",
+   "source_url": "https://commons.wikimedia.org/wiki/File:The_American_Indian_pg_10.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "file": "gathered/stepped-pyramids/08.jpg",
+   "heading": "stepped-pyramids",
+   "title": "The Pyramid of the Sun at Teotihuacan, a panorama.",
+   "why": "A broad, low pyramid of few big tiers at the head of a long avenue: a different massing from the steep Maya ones.",
+   "author": "Mariordo (Mario Roberto Durán Ortiz)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Panorama_Sun_Pyramid_Teotihuacan3.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/stepped-pyramids/09.jpg",
+   "heading": "stepped-pyramids",
+   "title": "The temple on top of Nohoch Mul at Coba.",
+   "why": "A rough-stone shrine with one door, a carved niche over it and bands of moulding at the top.",
+   "author": "Wolfgang Sauber",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Cob%C3%A1_-_Nohoch_Mul_Pyramide_3_Tempel.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/stepped-pyramids/10.jpg",
+   "heading": "stepped-pyramids",
+   "title": "A pyramid at Calakmul in forest, with stelae at its foot.",
+   "why": "A row of carved stelae standing before a stair, trees growing between them.",
+   "author": "August Dominus",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Majanski_grad_Calakmul.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/stepped-pyramids/11.jpg",
+   "heading": "stepped-pyramids",
+   "title": "Temple V at Tikal.",
+   "why": "A pyramid's rounded corners and the huge, steep stair against them, in deep forest.",
+   "author": "Ondřej Žváček",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Chr%C3%A1m_V.jpg",
+   "licence": "CC BY 2.5"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/01.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "The west platform at Monte Alban.",
+   "why": "A raised platform of wide terraces and broad stairs, built for standing on rather than climbing to a shrine.",
+   "author": "nsaum75 !Dígame¡‎",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Monte_Alban_West_Side_Platform.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/02.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "The main plaza of Monte Alban from above.",
+   "why": "A whole hilltop levelled into one plaza, ringed by platforms with stairs facing in.",
+   "author": "DavidConFran",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Borrala.JPG",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/03.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "Monte Alban, a second view of the plaza.",
+   "why": "How the platforms step down to the plaza in low walls, and how big the open space is against them.",
+   "author": "DavidConFran",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Panoramica_Monte_Alban.JPG",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/04.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "The Plaza of the Seven Temples at Tikal.",
+   "why": "A plaza with tall trees left standing in it, the temples half seen behind.",
+   "author": "Simon Burchell",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tikal_Plaza_of_the_Seven_Temples.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/05.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "The Great Plaza at Tikal, with Temple I and the North Acropolis.",
+   "why": "A plaza between two pyramids and a terraced acropolis crowded with small buildings and stelae.",
+   "author": "Mundo Maya",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tikal_3.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/06.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "The Great Ball Court at Chichen Itza, inside.",
+   "why": "A long walled yard with sloped footings and tall sheer walls: a public space a town could have.",
+   "author": "Brian Snelson",
+   "source_url": "https://commons.wikimedia.org/wiki/File:GreatBallCourt-interior.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/07.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "Chichen Itza from the air.",
+   "why": "How a pyramid sits in a cleared plaza with the forest all round its edges.",
+   "author": "Dronepicr",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Chichen_Itza-16.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/08.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "The ball court at Tehuacalco.",
+   "why": "A small sunken court: two sloping benches either side of a narrow alley, stone faced.",
+   "author": "AlejandroLinaresGarcia",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tehuacalco07.JPG",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/09.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "The ball court at Teotenango, grassed over.",
+   "why": "A court in an I shape with end yards, its walls now low grassed banks.",
+   "author": "Thelmadatter",
+   "source_url": "https://commons.wikimedia.org/wiki/File:MesoBallcourtTeotenango.JPG",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/plazas-and-terraces/10.jpg",
+   "heading": "plazas-and-terraces",
+   "title": "The Pyramid of the Moon and its plaza at Teotihuacan.",
+   "why": "A plaza ringed by small platforms, each with a stair, before a big pyramid.",
+   "author": "Daniel Case",
+   "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Pyramid_of_the_Moon_from_Pyramid_of_the_Sun,_Teotihuacan.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/causeways-gates-walls/01.jpg",
+   "heading": "causeways-gates-walls",
+   "title": "The arch at Labna.",
+   "why": "A gateway with a corbel arch, latticed panels and small doors either side: a gate as a building.",
+   "author": "HJPD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Labna_arco_W.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/causeways-gates-walls/02.jpg",
+   "heading": "causeways-gates-walls",
+   "title": "The arch at Kabah.",
+   "why": "A free-standing corbel arch at the start of a raised road: the pointed shape and thick jambs.",
+   "author": "Rob Young from United Kingdom",
+   "source_url": "https://commons.wikimedia.org/wiki/File:The_Arch_of_Kabah_(8263787579).jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/causeways-gates-walls/03.jpg",
+   "heading": "causeways-gates-walls",
+   "title": "A raised road (sacbe) at Dzibilchaltun.",
+   "why": "A straight white causeway, raised a little above the scrub, leading to a temple at its end.",
+   "author": "Photo by David Wohl",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sacbe_Dzibilchaltun.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/causeways-gates-walls/04.jpg",
+   "heading": "causeways-gates-walls",
+   "title": "The Temple of the Winds at Tulum, on a sea cliff.",
+   "why": "A small shrine on a rock above the water: how a building sits on broken ground at the shore.",
+   "author": "Martin Falbisoner",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tulum_-_God_of_the_Winds_Temple_03.JPG",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/causeways-gates-walls/05.jpg",
+   "heading": "causeways-gates-walls",
+   "title": "Tulum from the air.",
+   "why": "A walled town on the shore: the wall on three sides, buildings in rows inside it, the sea on the fourth.",
+   "author": "Dronepicr",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Tulum_Maya-13.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/01.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "The Mirador at Labna.",
+   "why": "A temple with a tall pierced roof comb on a rubble mound: a crest wall many times the room's height.",
+   "author": "Dge",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Labn%C3%A1_20.JPG",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/02.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "Masks on the Codz Poop at Kabah, close.",
+   "why": "A whole wall made of repeated carved masks with hooked noses: carving as the wall itself.",
+   "author": "Tooobsen",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Palace_of_the_Masks_detail_3.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/03.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "A carved head set in a wall at Copan.",
+   "why": "A monster head jutting from plain block walling: how a carving sits proud of the coursing.",
+   "author": "Dennis G. Jarvis",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Honduras-0153_(2213588425).jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/04.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "Stela H at Copan.",
+   "why": "A carved stela in the round, a figure from top to foot, standing alone in a court.",
+   "author": "HJPD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Copan_St_H.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/05.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "Stela F at Copan.",
+   "why": "A tall stela with deep carving under a shelter; the low walls of the court behind.",
+   "author": "Arian Zwegers from Brussels, Belgium",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Copan,_Stela_F,_18_Rabbit_(15771345348).jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/06.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "A ruin at Kohunlich.",
+   "why": "Rough rubble walls with a stepped top, partly fallen: the core under the lost facing.",
+   "author": "Victor Grigas (talk)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mayan_Ruin_at_Kohunlich.jpg",
+   "licence": "CC0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/07.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "An Olmec colossal head in a garden.",
+   "why": "A single huge carved head on the ground: a landmark that is one stone.",
+   "author": "Adam sk",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Olmec_Head_8.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/08.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "A carved mask on a stair wall at Ek' Balam.",
+   "why": "A face built into the stepped facing of a stair, in plaster over stone.",
+   "author": "Luis Miguel Bugallo Sánchez",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2010._Ek%27_balam._Quintana_Roo._M%C3%A9xico.-20.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/09.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "The acropolis at Ek' Balam, with thatched shelters over its carving.",
+   "why": "A long terraced front with doorways at each level and thatch roofs built to protect it.",
+   "author": "Adam Jones, Ph.D.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Acropolis_-_Ek_Balam_Archaeological_Site_-_Near_Valladolid_-_Yucatan_-_Mexico_-_01.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/shrines-stelae-carving/10.jpg",
+   "heading": "shrines-stelae-carving",
+   "title": "The Temple of the Feathered Serpent at Xochicalco.",
+   "why": "A low platform carved all round with serpents in relief, with a sloped base and an overhanging band.",
+   "author": "Magas777",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Feathered_Serpent.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/01.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "A carved frieze at Labna.",
+   "why": "The upper wall of a Puuc building: a stepped fret pattern in cut stone between two projecting mouldings.",
+   "author": "Bernard DUPONT from FRANCE",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Frieze_on_The_Arch_(22006024862).jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/02.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "The Codz Poop at Kabah.",
+   "why": "A long range with a plain lower wall and a mask-covered upper wall, standing figures by the door.",
+   "author": "HJPD",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Kabah_Codz_Pop_O.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/03.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "The House of the Turtles at Uxmal, detail.",
+   "why": "A plain smooth wall and a projecting cornice band with a carved turtle: how little decoration a plain house needs.",
+   "author": "Dennis G. Jarvis",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Detail_of_the_House_of_the_Turtles_-_Uxmal_by_archer10_(Dennis)_SLOW_-_001.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/04.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "The Governor's Palace at Uxmal, from its terrace.",
+   "why": "A long range of many doors on a raised terrace, its upper wall a deep band of fretwork.",
+   "author": "Dennis G. Jarvis",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mexico-6366_-_Throne_of_the_Jaguar_(4691171977).jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/05.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "The Governor's Palace at Uxmal, corner.",
+   "why": "The whole building on its platform: three ranges joined by tall corbel arches, the corner stacked with masks.",
+   "author": "Dennis G. Jarvis",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mexico-6362_-_Governor%27s_Palace_(4690921713).jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/06.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "The Temple of the Count at Palenque.",
+   "why": "A small house-temple on a stepped base, with a sloped roof over three doors.",
+   "author": "Bernard DUPONT",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Count_-_Palenque_Maya_Site,_Feb_2020.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/07.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "A low ruined range at Sayil.",
+   "why": "A one-storey range of doorways in rubble walls, half buried in its own fall.",
+   "author": "Dennis G. Jarvis",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mexico-6537_(4714522869).jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/08.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "The hall of columns at Mitla.",
+   "why": "Plain round columns down the middle of a long hall, the walls of fitted stone.",
+   "author": "Thayne Tuason",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mitla-_palace_column_room.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "file": "gathered/stone-houses-and-palaces/09.jpg",
+   "heading": "stone-houses-and-palaces",
+   "title": "A fret-mosaic wall at Mitla.",
+   "why": "Panels of small cut stones set into geometric frets: a wall pattern made by repeating one piece.",
+   "author": "Uploaded into English Wikipedia by en:User:Bobak Ha'Eri",
+   "source_url": "https://commons.wikimedia.org/wiki/File:12-05oaxaca077.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/villages-on-stilts-and-water/01.jpg",
+   "heading": "villages-on-stilts-and-water",
+   "title": "A rebuilt stilt house in Taiwan.",
+   "why": "A round thatched house on a forest of poles, with braces and a ladder: the joinery of a raised floor.",
+   "author": "CEphoto, Uwe Aranas",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Beinan_Taitung_Taiwan_Aboriginal-Stilt-House-01.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/villages-on-stilts-and-water/02.jpg",
+   "heading": "villages-on-stilts-and-water",
+   "title": "A rebuilt pile dwelling at Lake Ledro.",
+   "why": "A steep thatched hut on a platform over reeds at the water's edge, reached by a walkway.",
+   "author": "Niederkasseler",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Italien,_Molina_di_Ledro_by_Niederkasseler_-_panoramio.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/villages-on-stilts-and-water/03.jpg",
+   "heading": "villages-on-stilts-and-water",
+   "title": "Reed huts on a floating island at Lake Titicaca.",
+   "why": "Small houses of bound reed on a floor of reed, with reed arches and boats.",
+   "author": "Tobias Deml",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Island_Chief_explaining_the_structure_of_an_Uros_Floating_Island,_with_reeds_and_roots_added.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/villages-on-stilts-and-water/04.jpg",
+   "heading": "villages-on-stilts-and-water",
+   "title": "A floating reed island, Lake Titicaca.",
+   "why": "Where the island meets the water: reed beds, a boat pulled up, people working.",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Iles_Flottantes_Titicaca_(pixinn.net).jpg",
+   "licence": "CC BY-SA 2.5"
+  },
+  {
+   "file": "gathered/villages-on-stilts-and-water/05.jpg",
+   "heading": "villages-on-stilts-and-water",
+   "title": "Inside a reed guest house (mudhif) in the Iraqi marshes.",
+   "why": "A long hall of bundled-reed arches with reed matting between: a big room made with no stone or timber.",
+   "author": "Hassan Janali, U.S. Army Corps of Engineers",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Iraqi_mudhif_interior.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "file": "gathered/villages-on-stilts-and-water/06.jpg",
+   "heading": "villages-on-stilts-and-water",
+   "title": "A stilt house at Ganvie, the lake village in Benin.",
+   "why": "A thatched hut of poles and mats standing in the lake, water plants round its legs.",
+   "author": "Manu25 at French Wikipedia",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ganvie1.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/villages-on-stilts-and-water/07.jpg",
+   "heading": "villages-on-stilts-and-water",
+   "title": "A sailing canoe at Ganvie.",
+   "why": "A dugout with a patched sail and a pole: the boats of a town on water.",
+   "author": "Original uploader was Manu25 at fr.wikipedia",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Bateau_ganvie.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/overgrown-ruins/01.jpg",
+   "heading": "overgrown-ruins",
+   "title": "Ruins at Yaxchilan in forest.",
+   "why": "Terraces and a stair with grass and roots in every joint, a ruined temple above.",
+   "author": "ZoRrO0880",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Foto_en_la_Zona_Arqueol%C3%B3gica_de_Yaxchilan_01.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/overgrown-ruins/02.jpg",
+   "heading": "overgrown-ruins",
+   "title": "Building 6 at Yaxchilan.",
+   "why": "A small temple with its roof comb, moss and shade over it, trees all round.",
+   "author": "Noche de la pena",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Yaxchilan_Edificio_6.JPG",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "file": "gathered/overgrown-ruins/03.jpg",
+   "heading": "overgrown-ruins",
+   "title": "The acropolis at Bonampak.",
+   "why": "A tall terraced hillside of stairs with small temples on top, the forest at its back.",
+   "author": "Dbannasch",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Zona_arqueologica_Bonampak_01_ID_ZA30_DBannasch.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/overgrown-ruins/04.jpg",
+   "heading": "overgrown-ruins",
+   "title": "Frederick Catherwood's drawing of Tulum, 1844.",
+   "why": "A temple as the first explorers found it: trees growing from its stairs, roots over its door.",
+   "author": "Frederick Catherwood",
+   "source_url": "https://commons.wikimedia.org/wiki/File:TulumCatherwood1844.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "file": "gathered/overgrown-ruins/05.jpg",
+   "heading": "overgrown-ruins",
+   "title": "The High Temple at Lamanai.",
+   "why": "A big terraced pyramid cleared of trees but still green with grass, the jungle close round it.",
+   "author": "Martin Falbisoner",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lamanai_-_High_Temple.JPG",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/overgrown-ruins/06.jpg",
+   "heading": "overgrown-ruins",
+   "title": "The Jaguar Temple at Lamanai.",
+   "why": "A wide low pyramid partly restored, partly a grassy mound.",
+   "author": "Martin Falbisoner",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lamanai_-_Jaguar_Temple.JPG",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "file": "gathered/overgrown-ruins/07.jpg",
+   "heading": "overgrown-ruins",
+   "title": "A fallen building at Sayil.",
+   "why": "A wall standing alone on its rubble, the scrub growing over the fall.",
+   "author": "Dennis G. Jarvis",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mexico-6526_(4715111920).jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/reconstruction-and-concept/01.jpg",
+   "heading": "reconstruction-and-concept",
+   "title": "A painting of Tenochtitlan's sacred precinct.",
+   "why": "The whole centre of a town on water as it was: twin-temple pyramid, plaza, smaller temples, canals at the edge.",
+   "author": "Attributed to Diego Rivera",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Templo_Mayor_in_Mexico-Tenochtitlan_16th_century_(illustration_1900).jpg",
+   "licence": "Public domain"
+  },
+  {
+   "file": "gathered/reconstruction-and-concept/02.jpg",
+   "heading": "reconstruction-and-concept",
+   "title": "A model of the sacred precinct of Tenochtitlan.",
+   "why": "The same precinct in a model: how the platforms and pyramids crowd together inside a wall.",
+   "author": "Gary Todd from Xinzheng, China",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Model_of_Tenochtitlan_Ceremonial_Center_Great_Temple_(9755406755).jpg",
+   "licence": "CC0"
+  }
+ ]
 }
