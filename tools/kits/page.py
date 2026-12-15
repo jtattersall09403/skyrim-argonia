@@ -123,20 +123,12 @@ def concept_tab(k: Path, T: dict, img: Img) -> str:
     verdicts = json.loads(vf.read_text()) if vf.exists() else {}
     if verdicts.get("text"):
         o.append('<div class="card"><h3>The comparison</h3>' + "".join(f"<p>{e(p)}</p>" for p in verdicts["text"]) + "</div>")
-    for r in verdicts.get("rounds", []):
-        o.append(f'<div class="card"><h3>{e(r["title"])}</h3>' + "".join(f"<p>{e(p)}</p>" for p in r["text"]) + "</div>")
     passed = set(verdicts.get("passed", []))
     cs = json.loads((k / "concepts" / "concepts.json").read_text())
     shown = [c for c in cs if not passed or c["file"] in passed]
     o.append(f"<h2>{e(T.get('concept_ours', 'Ours'))}</h2>")
     for c in shown:
         o.append(fig(img(k / "concepts" / c["file"], "c_" + c["file"].replace("/", "_").rsplit(".", 1)[0], 1600), c.get("caption") or c.get("prompt_summary", "")))
-    rest = [c for c in cs if passed and c["file"] not in passed]
-    if rest:
-        o.append(f"<h2>{e(T.get('concept_rest', 'The other rounds'))}</h2><div class='g3'>")
-        for c in rest:
-            o.append(fig(img(k / "concepts" / c["file"], "c_" + c["file"].replace("/", "_").rsplit(".", 1)[0], 600), f"Round {c.get('round', '')}: " + (c.get("caption") or c.get("prompt_summary", ""))))
-        o.append("</div>")
     if T.get("refs_note"):
         o.append(f"<p class='mute'>{e(T['refs_note'])}</p>")
     refs = json.loads((k / "refs" / "refs.json").read_text())
@@ -146,6 +138,14 @@ def concept_tab(k: Path, T: dict, img: Img) -> str:
             cap = f'{r["title"]}. {r["artist"]}.'
             o.append(f'<figure>{img(k / "refs" / r["file"], "r_" + Path(r["file"]).stem, 900)}<figcaption>{e(cap)} '
                      f'<a href="{e(r["source_page_url"])}">Source</a></figcaption></figure>')
+        o.append("</div>")
+    rest = [c for c in cs if passed and c["file"] not in passed]
+    if rest:
+        for r in verdicts.get("rounds", []):
+            o.append(f'<div class="card"><h3>{e(r["title"])}</h3>' + "".join(f"<p>{e(p)}</p>" for p in r["text"]) + "</div>")
+        o.append(f"<h2>{e(T.get('concept_rest', 'The other rounds'))}</h2><div class='g3'>")
+        for c in rest:
+            o.append(fig(img(k / "concepts" / c["file"], "c_" + c["file"].replace("/", "_").rsplit(".", 1)[0], 600), f"Round {c.get('round', '')}: " + (c.get("caption") or c.get("prompt_summary", ""))))
         o.append("</div>")
     return "".join(o)
 
