@@ -27,6 +27,39 @@ IDLE = float(os.environ.get("LOOK_IDLE", "300"))   # seconds with no request: th
 SHORT_IDLE = float(os.environ.get("LOOK_SHORT_IDLE", "120"))
 SHORT_GB = 2.0
 RELEASE_WINDOW_S = 300.0   # an ask for memory older than this is spent
+# an ask for memory is honoured only after this long with no request: an agent working a room calls every few seconds
+# (Helstrom 2026-12-15: median 2 s between calls, nine in ten under 41 s), and a daemon that leaves mid-room costs a
+# fresh admission (311 s mean wait over 15 restarts) and a scene load
+RELEASE_IDLE_S = float(os.environ.get("LOOK_RELEASE_IDLE", "60"))
+RELEASE_SMALL_GB = 1.5   # a daemon holding more than this (a whole place's page) gives it back after the call in hand
+
+
+def held_gb(pid: int | None = None) -> float:
+    """What the daemon and every process under it (studio server, browser) hold now, in GB."""
+    pid = pid or os.getpid()
+    kids: dict[int, list[int]] = {}
+    for st in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            f = st.read_text().rsplit(")", 1)[1].split()
+            kids.setdefault(int(f[1]), []).append(int(st.parent.name))
+        except (OSError, IndexError, ValueError):
+            continue
+    total, todo = 0, [pid]
+    while todo:
+        p = todo.pop()
+        todo += kids.get(p, [])
+        try:
+            for ln in Path(f"/proc/{p}/status").read_text().splitlines():
+                if ln.startswith("VmRSS:"):
+                    total += int(ln.split()[1])
+        except OSError:
+            pass
+    return total / 1024 / 1024
+
+
+# verbs that read numbers or move pieces and draw nothing: they never wait for processor room to render
+NO_DRAW = {"probe", "move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "place", "commit",
+           "undo", "status", "op", "restoredoor", "doors", "land", "settle", "surfaces"}
 SOCK = LOOK_OUT / "daemon.sock"
 PIDF = LOOK_OUT / "daemon.pid"
 LOG = LOOK_OUT / "session.log"
@@ -127,7 +160,7 @@ class Daemon:
                 break
             time.sleep(0.1)
         # the working tree as it stands (the numbers read it too), never the last commit
-        env = dict(os.environ, PLACES_OUT=str(data_out()), STUDIO_COMMIT="0", STUDIO_BUCKET_SYNC="0", STUDIO_AWAKE="0",
+        env = dict(os.environ, PLACES_OUT=str(data_out()), STUDIO_COMMIT="0", STUDIO_BUCKET_SYNC="0", STUDIO_AWAKE="0", STUDIO_WARM_SEARCH="0",
                    PLACES_DRAFT_FROM="worktree")
         log = open(LOOK_OUT / "studio.log", "a")
         self.server = subprocess.Popen([sys.executable, "-m", "tools.places", "studio", "--port", str(PORT)], cwd=ROOT,
@@ -270,8 +303,12 @@ class Daemon:
             self.stamps = {**getattr(self, "stamps", {}), place: stamp}
         from tools.browser_slots import browser_slot
         from tools.places.look import verbs
-        with browser_slot(f"look {place} {verb}"):   # admitted by the machine's measured processor room
+        inner = args[1] if verb == "in" and len(args) > 1 else verb
+        if inner in NO_DRAW:
             out = verbs.run(self, place, sess, verb, args)
+        else:   # a render: admitted by the machine's processor room, niced batch work counted as room
+            with browser_slot(f"look {place} {verb}", interactive=True):
+                out = verbs.run(self, place, sess, verb, args)
         out["ms"] = round((time.time() - t0) * 1000)
         out["drew"] = drew_of(self, place)
         out["drew_from"] = drew_from(out["drew"], uncommitted(place))
@@ -352,7 +389,8 @@ def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
     # started after the ask is left alone
     from tools.places import heavy_lock
     asked = heavy_lock.release_asked()
-    if asked and asked > getattr(d, "t_start", 0.0) and now - asked < RELEASE_WINDOW_S:
+    if asked and asked > getattr(d, "t_start", 0.0) and now - asked < RELEASE_WINDOW_S and \
+            (now - last >= RELEASE_IDLE_S or held_gb() > RELEASE_SMALL_GB):
         return f"memory asked for by {heavy_lock.release_by()}"
     if not (root / "tools" / "places").is_dir():
         return f"its checkout {root} is gone"

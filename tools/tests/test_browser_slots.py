@@ -2,6 +2,8 @@
 frees, and the look daemon renders inside a slot."""
 import os
 import threading
+
+import pytest
 from pathlib import Path
 
 from tools import browser_slots as S
@@ -44,3 +46,14 @@ def test_a_render_admitted_a_moment_ago_is_reserved(tmp_path, monkeypatch):
 def test_the_look_daemon_renders_in_a_slot():
     src = (Path(__file__).resolve().parents[1] / "places/look/daemon.py").read_text()
     assert "with browser_slot(" in src
+
+
+def test_niced_work_is_room_for_an_interactive_render(monkeypatch):
+    """A render an agent waits on counts niced batch work as free: the scheduler gives it the processors first."""
+    from tools import cpu_room
+    lines = iter(["cpu 100 1000 0 0 0 0 0 0\n", "cpu 200 2000 0 0 0 0 0 0\n"] * 2)
+    monkeypatch.delenv("ARGONIA_BUSY_CORES", raising=False)
+    monkeypatch.setattr("builtins.open", lambda *a, **k: __import__("io").StringIO(next(lines)))
+    monkeypatch.setattr(cpu_room.time, "sleep", lambda s: None)
+    assert cpu_room.busy_cores() == pytest.approx(os.cpu_count())               # all busy, most of it niced
+    assert cpu_room.busy_cores(nice_free=True) == pytest.approx(os.cpu_count() / 11)

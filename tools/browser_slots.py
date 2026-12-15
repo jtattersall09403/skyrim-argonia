@@ -29,7 +29,7 @@ def slot_dir() -> Path:
     return Path(os.environ.get("ARGONIA_BROWSER_SLOT_DIR") or Path.home() / ".argonia" / "locks")
 
 
-def _try(what: str) -> int | None:
+def _try(what: str, interactive: bool = False) -> int | None:
     """Claim a holder file if the processor room allows, else None."""
     d = slot_dir()
     d.mkdir(parents=True, exist_ok=True)
@@ -55,7 +55,7 @@ def _try(what: str) -> int | None:
             except (ValueError, IndexError):
                 pass
             os.close(fd)
-        if running and not cpu_room.fits(recent):
+        if running and not cpu_room.fits(recent, nice_free=interactive):
             return None
         fd = os.open(d / f"browser-run-{os.getpid()}-{time.time_ns()}.lock", os.O_RDWR | os.O_CREAT, 0o644)
         fcntl.flock(fd, fcntl.LOCK_EX)
@@ -65,21 +65,23 @@ def _try(what: str) -> int | None:
 
 
 @contextmanager
-def browser_slot(what: str = "a headless browser"):
-    """Be admitted by the machine's processor room for the body; waits (in the foreground) until there is room."""
+def browser_slot(what: str = "a headless browser", interactive: bool = False):
+    """Be admitted by the machine's processor room for the body; waits (in the foreground) until there is room.
+    `interactive`: a render an agent waits on at the normal priority (the look daemon): niced batch work counts as
+    room, since the scheduler gives the processors to the render first."""
     if os.environ.get("ARGONIA_BROWSER_SLOTS") == "0":
         yield
         return
     with _mutex:
         if _held["depth"] == 0:
             said = False
-            fd = _try(what)
+            fd = _try(what, interactive)
             while fd is None:
                 if not said:
                     print(f"waiting for a browser slot (no processor room machine-wide): {what}", flush=True)
                     said = True
                 threading.Event().wait(0.5)
-                fd = _try(what)
+                fd = _try(what, interactive)
             _held["fd"] = fd
         _held["depth"] += 1
         try:

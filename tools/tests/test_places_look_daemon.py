@@ -245,7 +245,11 @@ def test_a_daemon_gives_its_memory_back_after_its_call_when_a_first_class_job_as
     d = D(); d.t_start = now - 100
     assert daemon.why_leave(d, now - 5, now, ROOT) is None              # nothing asked
     heavy_lock.ask_release("seed-forms ArgoniaQuests")
-    assert "memory asked for by seed-forms ArgoniaQuests" in daemon.why_leave(d, now - 1, now, ROOT)   # busy: after its call
+    monkeypatch.setattr(daemon, "held_gb", lambda: 4.0)    # a whole place's page: given back after its call
+    assert "memory asked for by seed-forms ArgoniaQuests" in daemon.why_leave(d, now - 1, now, ROOT)
+    monkeypatch.setattr(daemon, "held_gb", lambda: 0.9)    # one room: given back once its agent pauses
+    assert daemon.why_leave(d, now - 1, now, ROOT) is None
+    assert "memory asked" in daemon.why_leave(d, now - daemon.RELEASE_IDLE_S - 1, now, ROOT)
     fresh = D(); fresh.t_start = time.time() + 1
     assert daemon.why_leave(fresh, time.time(), time.time() + 2, ROOT) is None   # started after the ask: kept
 
@@ -303,3 +307,28 @@ def test_help_starts_no_daemon():
     r = subprocess.run([sys.executable, "-m", "tools.places.look.daemon", "--help"], cwd=ROOT, capture_output=True,
                        text=True, timeout=60)
     assert r.returncode == 0 and "look daemon" in r.stdout
+
+
+def test_an_ask_for_memory_waits_for_the_agent_to_pause(monkeypatch):
+    """A daemon an agent is calling every few seconds finishes its room: the ask is honoured only once it is idle."""
+    from tools.places import heavy_lock
+    now = time.time()
+    monkeypatch.setattr(heavy_lock, "release_asked", lambda: now - 1)
+    monkeypatch.setattr(heavy_lock, "release_by", lambda: "a big job")
+    monkeypatch.setattr(daemon, "machine_short", lambda: None)
+    monkeypatch.setattr(daemon, "held_gb", lambda: 0.9)
+    d = D()
+    d.t_start = now - 100
+    assert daemon.why_leave(d, now - 5, now, ROOT) is None
+    assert "memory asked" in daemon.why_leave(d, now - daemon.RELEASE_IDLE_S - 1, now, ROOT)
+
+
+def test_numbers_and_hands_never_wait_for_render_room():
+    for v in ("probe", "move", "sink", "delete", "commit", "settle"):
+        assert v in daemon.NO_DRAW
+    for v in ("at", "overview", "section", "orbit", "walk", "sheet"):
+        assert v not in daemon.NO_DRAW
+
+
+def test_held_gb_counts_this_process():
+    assert 0.0 < daemon.held_gb() < 64

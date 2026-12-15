@@ -860,7 +860,9 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                     run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
                                                "since": time.strftime("%H:%M:%S"), **({"measuring": True} if first else {})}))
                     WAITED += time.time() - t0
-                    if hasattr(rules, "cpu_fits") and not rules.cpu_fits(d, kind)[0]:
+                    # an agent waits on a look daemon's every answer: it keeps the normal priority (a niced daemon and
+                    # its browser rendered at batch speed, 2026-12-15: 2.5 of 4 cores were niced work)
+                    if hasattr(rules, "cpu_fits") and not kind.startswith("look daemon") and not rules.cpu_fits(d, kind)[0]:
                         try:   # the processors are full: it starts at once, at a lower priority, never waits for them
                             os.setpriority(os.PRIO_PROCESS, 0, min(19, os.getpriority(os.PRIO_PROCESS, 0) + 10))
                         except OSError:

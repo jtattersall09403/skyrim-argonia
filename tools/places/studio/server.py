@@ -967,7 +967,8 @@ def warm_search(out: Path) -> None:
 
 
 async def on_start(app: web.Application) -> None:
-    asyncio.get_running_loop().run_in_executor(None, warm_search, app["cfg"].out)
+    if os.environ.get("STUDIO_WARM_SEARCH") != "0":   # a look daemon's studio never searches: 12 s and 0.35 GB saved
+        asyncio.get_running_loop().run_in_executor(None, warm_search, app["cfg"].out)
     app["tasks"] = [asyncio.create_task(commit_worker(app))]
     if app["cfg"].bucket:
         app["tasks"].append(asyncio.create_task(bucket_worker(app)))
