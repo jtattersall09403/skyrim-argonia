@@ -819,6 +819,11 @@ def main(argv=None) -> int:
         ok = step("sellers' goods (every trader row)", [_py(), "-m", "tools.newworld.seller_lint"],
                   "python -m tools.newworld.seller_lint lists each row: name goods the player can use "
                   "(place-research, step 8)")
+    if ok and any(p.startswith("newworld/sources/magic/") or p.startswith("newworld/sources/stock/places/")
+                  or p == "tools/newworld/spell_ways.py" for p in paths):
+        ok = step("every player spell has a way", [_py(), "-m", "tools.newworld.spell_ways", "check"],
+                  "python -m tools.newworld.spell_ways check lists each spell: add its seller row to sellers.json or a "
+                  "site to magic.json tomes_found, then `python -m tools.newworld.spell_ways run` (place-stock, Magic in stock)")
     if ok and any(p == "newworld/story/data/db/place_give.jsonl" or p.endswith("/people.jsonl")
                   or (p.startswith("newworld/story/talk/") and p.endswith(".tsv"))
                   or (p.startswith("newworld/sources/research/") and p.endswith(".json")) for p in paths):

@@ -293,13 +293,25 @@ drafting pass (`place-story`), the placed people at a fixed level, the container
 build the spot, or edit the record. Editing the record is the owner's call. When the owner rules it, change the
 record, mark the delivery row `dropped` and name the edit in its `why` (the record's own narrow change is in the skill `place-research`).
 
-**Magic in stock.** A spell seller's list is the sheet of their row in `newworld/sources/magic/magic.json`
-(`sellers`): the tomes named, to the tier named, from the mods named there and never a spell of a mod's `never`
-list; scrolls, soul gems and staves at the place's tier. Masters are never on a list. Mark and Recall and their
-scrolls only where `recost.mark_and_recall.sold_by` names the place. Tomes found follow `tomes_found` by the place's
-kind and culture (a ruin's, a camp's, a wreck's), each a container or loose row with its reason. A ruin or cave takes
-Skyrim's own disease and poison traps at its tier (`ecology.traps`). Apothecaries and Black-Tongue Brews sell
-potions and poisons from their kits; a deed's things (`communion.things`) are place-story's spots, not stock.
+**Magic in stock.** Every spell a player can cast has a way to the player, in Skyrim's shape: sold, found or taught by a
+quest, never levelled to the player. The table that says which is `newworld/sources/magic/distribution.json`, generated
+(never edited) from the spell tomes of the load order, the spells `magic.json` takes (`mods[].lines`), our authored spells
+and powers, and the sellers' sheets.
+- A spell seller's list is derived: `stock derive` gives each `trader-spells` give the tomes `distribution.json` lists for
+  its place and seq, one of each. Never write a seller's tomes by hand.
+- A seller is a row of `newworld/sources/magic/sellers.json`: the give's place and seq, `schools` (each school to the
+  highest tier sold: Novice, Apprentice, Adept or Expert, never Master), `spells` (names the give's detail names beyond
+  the schools, each a spell `magic.json` takes) and `why` (the give's detail). A sheet of a school sells every tome of that
+  school up to its tier; Skyrim sells no Master tome at any vendor.
+- Adding or changing a seller: edit its row, run `python -m tools.newworld.spell_ways run`, then `check` (it exits 1 listing
+  each spell with no way and each name of a sheet outside the set), then `stock derive` for the place and carry the
+  seller's rows over narrowly (section 9).
+- A Master, or a spell no sheet covers, is found: its site class is in `magic.json` `tomes_found` (a ruin's, a camp's, a
+  wreck's), laid as a container or loose row with its reason. Spells the story teaches are `quest` ways.
+- Mark and Recall are sold only where `recost.mark_and_recall.sold_by` names the place. A ruin or cave takes Skyrim's own
+  disease and poison traps at its tier (`ecology.traps`). Scrolls, soul gems and staves stand at the place's tier.
+  Apothecaries and Black-Tongue Brews sell potions and poisons from their kits; a deed's things (`communion.things`) are
+  place-story's spots, not stock.
 
 A service promise (a trade, a trainer, a travel stop) is delivered by the person whose `people.jsonl` service names
 its seq; the place files give it (the skill `place-npcs`). When the place's people hold the right person but the

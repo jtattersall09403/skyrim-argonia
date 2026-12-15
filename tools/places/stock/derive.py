@@ -484,6 +484,18 @@ def derive(p: Place) -> dict:
         gold = int(sc["traders"]["gold"].get(g.give_kind_id, 500) * (band["trader_gold_mult"] if band else 1))
         items, budget = [], sc["traders"]["list_value"].get(pw.place_wealth_band_id or "P1", 400)
         spec = TRADER_LISTS.get(g.give_kind_id)
+        if g.give_kind_id == "trader-spells":   # the tomes the distribution gives this seller (tools/newworld/spell_ways.py)
+            from tools.newworld import spell_ways
+            seller = next((x for x in spell_ways.read_json(spell_ways.SELLERS) if (x["place"], x["seq"]) == (pid, g.seq)), None)
+            if seller is None:
+                out["open"].append(f"give {g.seq} trader-spells ({g.detail}): no row in newworld/sources/magic/sellers.json")
+            else:
+                caps = ", ".join(f"{k} to {v}" for k, v in seller["schools"].items()) or "named spells"
+                for r in spell_ways.tomes_for(pid, g.seq):
+                    fid, pl = r["tome"].split(":", 1)
+                    items.append({"item": f"{pl}:{fid}", "count": 1,
+                                  "why": f"sold by {who['name']}: {r['school']} {r['tier']}, {caps} (newworld/sources/magic/sellers.json)"})
+            spec = []
         if spec is None:
             out["open"].append(f"give {g.seq} {g.give_kind_id} ({g.detail}): its list is written by hand (the derive "
                                f"cannot tell a spell's school or a dish from the records it reads)")

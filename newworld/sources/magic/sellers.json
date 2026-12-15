@@ -1,0 +1,311 @@
+[
+ {
+  "place": "archon",
+  "seq": 4,
+  "schools": {
+   "Restoration": "Adept",
+   "Alteration": "Adept",
+   "Illusion": "Apprentice"
+  },
+  "spells": [
+   "Rapids",
+   "Waterball",
+   "Water Rune",
+   "Geyser",
+   "Water Walking",
+   "Swift Swim"
+  ],
+  "why": "Wandering hedge-mage (no Mages Guild survives): Restoration and Alteration tomes to Adept, Illusion to Apprentice, scrolls, soul gems and staves; magic sheet: adds the water spells (EDM Rapids to Geyser, Magic Expanded's Water Walking and Swift Swim)"
+ },
+ {
+  "place": "aroxhu",
+  "seq": 10,
+  "schools": {},
+  "spells": [
+   "Viperbolt",
+   "Potent Viperbolt",
+   "Deadly Viperbolt",
+   "Toxic Cloud",
+   "Poison Cloak",
+   "Sludge",
+   "Sludge Bolt",
+   "Mire",
+   "Black Hand",
+   "Leech Seed",
+   "Horrid Wilting",
+   "Necroplague",
+   "Decompose"
+  ],
+  "why": "the Sisei-Xul's alchemists by the Hist: Viperbolt line, Toxic Cloud, Poison Cloak, Sludge, Sludge Bolt, Mire (Destruction); Black Hand, Leech Seed, Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank (Restoration)"
+ },
+ {
+  "place": "blackrose",
+  "seq": 18,
+  "schools": {
+   "Illusion": "Apprentice",
+   "Restoration": "Apprentice"
+  },
+  "spells": [
+   "Detect Life"
+  ],
+  "why": "a boardwalk hedge-witch: Illusion and Restoration to Apprentice, Detect Life"
+ },
+ {
+  "place": "gideon",
+  "seq": 11,
+  "schools": {
+   "Restoration": "Adept",
+   "Illusion": "Adept"
+  },
+  "spells": [
+   "Courage",
+   "Calm"
+  ],
+  "why": "the Temple of Dibella's priestess: Restoration and Illusion tomes up to Adept, Courage and Calm among them"
+ },
+ {
+  "place": "gideon",
+  "seq": 18,
+  "schools": {
+   "Destruction": "Adept",
+   "Conjuration": "Adept"
+  },
+  "spells": [],
+  "why": "the Topal Bay Company's mage: classic Destruction and Conjuration to Adept"
+ },
+ {
+  "place": "helstrom",
+  "seq": 5,
+  "schools": {
+   "Restoration": "Adept",
+   "Alteration": "Adept"
+  },
+  "spells": [
+   "Regeneration",
+   "Ghostwalk"
+  ],
+  "why": "tree-minder's healer: Restoration and Alteration tomes to Adept; magic sheet: Restoration and Alteration to Adept at joining; to Expert from Grave-Singer: Regeneration, Rapid Regeneration, Ghostwalk"
+ },
+ {
+  "place": "helstrom",
+  "seq": 38,
+  "schools": {},
+  "spells": [
+   "Sparks",
+   "Lightning Bolt",
+   "Chain Lightning",
+   "Lightning Cloak",
+   "Wall of Storms",
+   "Thunderbolt",
+   "Lightning Grasp",
+   "Charged Storm",
+   "Thundering Grasp",
+   "Soul Trap",
+   "Conjure Familiar",
+   "Reanimate Lesser Corpse",
+   "Reanimate Corpse",
+   "Reanimate Greater Corpse",
+   "Conjure Mudcrab",
+   "Conjure Swamp Leech",
+   "Conjure Kotu Gava",
+   "Conjure Bog Dog",
+   "Conjure Crocodile",
+   "Conjure Giant Centipede",
+   "Conjure Hackwing",
+   "Hush",
+   "Mute",
+   "Muffle",
+   "Calm",
+   "Fear",
+   "Pacify",
+   "Invisibility"
+  ],
+  "why": "the grave-singer's stall in the Market Cave: tomes and scrolls of the marsh's Conjuration, Illusion and Destruction to Expert"
+ },
+ {
+  "place": "hirecan",
+  "seq": 0,
+  "schools": {
+   "Illusion": "Expert"
+  },
+  "spells": [
+   "Hush",
+   "Mute",
+   "Conjure Crocodile",
+   "Conjure Giant Centipede",
+   "Conjure Hackwing"
+  ],
+  "why": "an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons"
+ },
+ {
+  "place": "icalca",
+  "seq": 1,
+  "schools": {
+   "Illusion": "Apprentice"
+  },
+  "spells": [],
+  "why": "Illusion tomes to Apprentice, scrolls of calm and fear"
+ },
+ {
+  "place": "jal-veesa",
+  "seq": 9,
+  "schools": {
+   "Restoration": "Apprentice"
+  },
+  "spells": [
+   "Cure Disease",
+   "Cure Poison",
+   "Swift Swim",
+   "Rapids"
+  ],
+  "why": "the weir-warden: Water and Cure spells to Apprentice"
+ },
+ {
+  "place": "jarecai",
+  "seq": 9,
+  "schools": {},
+  "spells": [
+   "Fire Rune",
+   "Firebolt",
+   "Fireball"
+  ],
+  "why": "the tender of the sacred fire: Fire Rune, Firebolt, Fireball"
+ },
+ {
+  "place": "korydon",
+  "seq": 16,
+  "schools": {},
+  "spells": [
+   "Muffle",
+   "Calm",
+   "Throw Noise",
+   "Darkness"
+  ],
+  "why": "the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness"
+ },
+ {
+  "place": "lilmoth",
+  "seq": 4,
+  "schools": {
+   "Conjuration": "Adept",
+   "Illusion": "Adept",
+   "Restoration": "Apprentice"
+  },
+  "spells": [],
+  "why": "Breton dock mage: Conjuration and Illusion tomes to Adept, Restoration to Apprentice, scrolls, soul gems; magic sheet: poisons and potions from the kits (no tomes)"
+ },
+ {
+  "place": "seafalls",
+  "seq": 9,
+  "schools": {},
+  "spells": [],
+  "why": "the potion seller: Waterbreathing and Swift Swim scrolls"
+ },
+ {
+  "place": "soulrest",
+  "seq": 5,
+  "schools": {
+   "Alteration": "Adept",
+   "Restoration": "Adept",
+   "Destruction": "Expert",
+   "Conjuration": "Expert"
+  },
+  "spells": [
+   "Mark",
+   "Recall"
+  ],
+  "why": "Imperial-descended mage selling Alteration and Restoration tomes to Adept; magic sheet: Alteration and Restoration to Adept; Destruction and Conjuration to Expert; Mark, Recall and their scrolls"
+ },
+ {
+  "place": "stormhold",
+  "seq": 4,
+  "schools": {
+   "Alteration": "Adept",
+   "Illusion": "Adept",
+   "Destruction": "Expert",
+   "Conjuration": "Expert"
+  },
+  "spells": [
+   "Mark",
+   "Recall",
+   "Lightning Grasp",
+   "Charged Storm",
+   "Thundering Grasp"
+  ],
+  "why": "a Dunmer mage selling Alteration and Illusion tomes up to Adept, scrolls and soul gems; magic sheet: Alteration and Illusion to Adept; Destruction and Conjuration to Expert with the lightning line; Mark, Recall and their scrolls"
+ },
+ {
+  "place": "thorn",
+  "seq": 11,
+  "schools": {
+   "Illusion": "Adept",
+   "Alteration": "Adept",
+   "Destruction": "Adept"
+  },
+  "spells": [
+   "Mark",
+   "Recall",
+   "Bone Spirit"
+  ],
+  "why": "a Dunmer enchanter in the Conclave of the One selling Illusion and Alteration tomes up to Adept, soul gems and scrolls; magic sheet: Illusion and Alteration to Adept; classic Destruction to Adept; Mark, Recall and their scrolls; Bone Spirit"
+ },
+ {
+  "place": "tsonac",
+  "seq": 10,
+  "schools": {
+   "Alteration": "Expert",
+   "Restoration": "Adept"
+  },
+  "spells": [
+   "Gravel",
+   "Rock Blast",
+   "Stalagmite",
+   "Boulder"
+  ],
+  "why": "the tree-minder's pupil, selling Alteration tomes up to Expert (the Stone-Sleepers' stone magic: Stoneflesh, Ironflesh, Ebonyflesh) and Restoration to Adept; magic sheet: Stoneflesh, Ironflesh, Ebonyflesh; Gravel, Rock Blast, Stalagmite, Boulder"
+ },
+ {
+  "place": "uluo",
+  "seq": 14,
+  "schools": {},
+  "spells": [
+   "Muffle",
+   "Invisibility",
+   "Swift Swim"
+  ],
+  "why": "the tree-minder's herb stall: Muffle, Invisibility and Swift Swim to Apprentice"
+ },
+ {
+  "place": "xibcan",
+  "seq": 1,
+  "schools": {
+   "Illusion": "Novice"
+  },
+  "spells": [],
+  "why": "Illusion tomes to Novice, scrolls"
+ },
+ {
+  "place": "yina",
+  "seq": 0,
+  "schools": {
+   "Illusion": "Novice"
+  },
+  "spells": [],
+  "why": "Illusion tomes to Novice, scrolls"
+ },
+ {
+  "place": "yulca",
+  "seq": 4,
+  "schools": {
+   "Illusion": "Adept",
+   "Alteration": "Novice",
+   "Conjuration": "Novice"
+  },
+  "spells": [
+   "Conjure Crocodile",
+   "Conjure Giant Centipede",
+   "Conjure Hackwing"
+  ],
+  "why": "the hall's hedge-mage: Illusion tomes to Adept, Alteration and Conjuration to Novice, scrolls, soul gems; magic sheet: adds the Adept marsh summons (Conjure Crocodile, Giant Centipede, Hackwing)"
+ }
+]
