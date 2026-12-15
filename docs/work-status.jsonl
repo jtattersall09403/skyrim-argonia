@@ -600,5 +600,6 @@
 {"item": "ask:i128-24", "state": "start", "by": "ground-128 deliver a4469a3540d5d38a7", "evidence": "ground-128 deliver a4469a3540d5d38a7", "at": "2026-12-15T12:10:56Z"}
 {"item": "ask:i128-25", "state": "start", "by": "ground-128 deliver a4469a3540d5d38a7", "evidence": "ground-128 deliver a4469a3540d5d38a7", "at": "2026-12-15T12:11:26Z"}
 {"item": "ask:i128-26", "state": "start", "by": "ground-128 deliver a4469a3540d5d38a7", "evidence": "ground-128 deliver a4469a3540d5d38a7", "at": "2026-12-15T12:11:48Z"}
+{"item": "ask:i128-32", "state": "start", "by": "ecology-128 deliver a223718a44155f694", "evidence": "ecology-128 deliver a223718a44155f694", "at": "2026-12-15T12:12:09Z"}
 {"item": "ask:i128-54", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T12:00:22Z", "lane": "worktree-agent-a8a5445874da04897"}
 {"item": "ask:i128-54:landed", "state": "done", "evidence": "5707ab96a: music: our own versions of Skyrim's other stings, wired as Skyrim wires its own (#128 item 54)", "at": "2026-12-15T12:10:28Z"}
