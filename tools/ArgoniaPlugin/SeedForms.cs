@@ -71,6 +71,7 @@ static class SeedForms
         Survey.Lap("build");
         Console.WriteLine($"questform: {built.Count} quests built from forms ({string.Join(", ", built)})");
         ids.Save();
+        Survey.Lap("ids saved");
         // a voiceless base of the load order would leave a person with no dialogue (Talk.Voices); our stations' and
         // quests' people take voiced bases, and a seed that made the silent voice gives it to any that is not
         if (mod.VoiceTypes.Any(v => v.EditorID == "ARG_TalkSilentVoice")) Talk.Voices(mod, mods);
@@ -84,6 +85,7 @@ static class SeedForms
         Console.WriteLine($"empty script arrays dropped: {DropEmptyArrays(mod)}");
         var order = mods.Select(m => m.ModKey).Append(key).ToList();
         mod.BeginWrite.ToPath(outPath).WithLoadOrder(order).WithNoDataFolder().WithExtraIncludedMasters([.. Overrides.Masters]).Write();
+        Survey.Lap("written");
         Console.WriteLine($"wrote {outPath}: {mod.EnumerateMajorRecords().Count()} records");
         if (talkDir != null)
         {

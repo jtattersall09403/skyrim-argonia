@@ -140,6 +140,7 @@ public static class CoreHolds
     {
         var w = Windows(forms);
         if (w.Count == 0) return 0;
+        Survey.Lap("core holds: windows");
         FormKey? QuestKey(string edid) => mod.Quests.FirstOrDefault(q => q.EditorID == edid)?.FormKey
             ?? mods.SelectMany(m => m.Quests).LastOrDefault(q => q.EditorID == edid)?.FormKey;
         var top = mods.Append(mod).SelectMany(m => m.DialogBranches).Where(b => (b.Flags & DialogBranch.Flag.TopLevel) != 0).Select(b => b.FormKey).ToHashSet();
@@ -157,6 +158,7 @@ public static class CoreHolds
         var infosOf = new Dictionary<FormKey, List<IDialogResponsesGetter>>();
         foreach (var m in mods) foreach (var t in m.DialogTopics.Where(t => winT.ContainsKey(t.FormKey)))
             foreach (var i in t.Responses) { winI[i.FormKey] = i; if (!infosOf.TryGetValue(t.FormKey, out var l)) infosOf[t.FormKey] = l = []; if (l.All(x => x.FormKey != i.FormKey)) l.Add(i); }
+        Survey.Lap("core holds: winning topics");
         var foreign = winT.Values.Where(t => !Hello(t)).ToList();
         var foreignHello = winT.Values.Where(Hello).ToList();
         var held = 0;
@@ -198,6 +200,7 @@ public static class CoreHolds
                 Each(o);
             }
         }
+        Survey.Lap("core holds: held");
         Console.WriteLine($"core holds: {w.Count} core window(s), {held} other response(s) held while one is open");
         return held;
     }
