@@ -959,7 +959,7 @@
 {"place_id":"outpost-m11-m63","seq":2,"give_kind_id":"combat-creature","detail":"mudcrabs on the bank and two young crocodiles below the weir","count":4,"reward_kind_id":"treasure"}
 {"place_id":"outpost-m11-m63","seq":3,"give_kind_id":"treasure","detail":"a thief's sack of eels from the robbed traps and coin hidden in the reeds","count":1}
 {"place_id":"outpost-m11-m63","seq":4,"give_kind_id":"harvest-rare","detail":"Sithis' beard, a grey moss hanging on the woven weir","count":2}
-{"place_id":"outpost-m13-m65","seq":0,"give_kind_id":"trader-general","detail":"the cook's stall in the barge's hold: daggers and bows carried in from the neighbours, healing potions and soul gems, with dried fish and lamp oil","count":1}
+{"place_id":"outpost-m13-m65","seq":0,"give_kind_id":"trader-general","detail":"the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs that are alchemy ingredients","count":1}
 {"place_id":"outpost-m13-m65","seq":1,"give_kind_id":"free-bed","detail":"a bench in the hut","count":1}
 {"place_id":"outpost-m13-m65","seq":2,"give_kind_id":"cooking-pot","detail":"the cook's fire among the tents","count":1}
 {"place_id":"outpost-m13-m65","seq":3,"give_kind_id":"harvest-common","detail":"sedge and swamp fungus on the reed beds","count":2}

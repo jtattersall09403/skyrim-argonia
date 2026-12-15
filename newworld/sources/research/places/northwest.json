@@ -6432,7 +6432,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cut reed goes downriver to Stormhold's mat-makers by barge. The cook sells daggers, bows, healing potions and soul gems from the neighbours, with dried fish and lamp oil, in the barge's hold, where she cooks and sleeps.",
+     "text": "Cut reed goes downriver to Stormhold's mat-makers by barge. The cook sells the gang's food in the barge's hold, where she cooks and sleeps: cooked fish and stew that restore a tired body, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and the herbs she cooks with, which an alchemist can use too.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6558,7 +6558,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the cook's stall in the barge's hold: daggers and bows carried in from the neighbours, healing potions and soul gems, with dried fish and lamp oil",
+     "detail": "the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs that are alchemy ingredients",
      "count": 1
     },
     {

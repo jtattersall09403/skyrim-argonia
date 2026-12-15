@@ -230,47 +230,52 @@
    "gold": 562,
    "items": [
     {
-     "item": "Skyrim.esm:01397E",
-     "count": 2,
-     "why": "T1 dagger (from a neighbour (an import gate or maker, 8 km by road))"
+     "item": "King of the Murkmire.esp:1C1C86",
+     "count": 3,
+     "why": "Murkmire Stew, the gang's stew, cooked at her table in the hold (made here)"
     },
     {
-     "item": "Skyrim.esm:03B562",
+     "item": "King of the Murkmire.esp:005C41",
      "count": 2,
-     "why": "T1 bow (from a neighbour (an import gate or maker, 8 km by road))"
+     "why": "Marshmerrow Soup, cooked at her table in the hold (made here)"
     },
     {
-     "item": "Skyrim.esm:02E4E2",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
      "count": 2,
-     "why": "T1 soul gem"
+     "why": "Trogfish Steak, river fish cooked at her table in the hold (made here)"
+    },
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 5,
+     "why": "dried fish of the gang's catch, the store aboard a work barge (as Jal-Veesa's racks' dried fish)"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081D",
+     "count": 3,
+     "why": "Scrib Jerky, the salted meat a work barge keeps, bought from Jal-Veesa, the market town up the river"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "Garlic, a cooking herb of her table, bought from Jal-Veesa, the market town up the river"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00082E",
+     "count": 2,
+     "why": "Hackle-Lo Leaf, the marsh's cooking herb, gathered on the banks by the landing"
     },
     {
      "item": "Skyrim.esm:03EADD",
      "count": 2,
-     "why": "T1 RestoreHealth (grade 1)"
-    },
-    {
-     "item": "Skyrim.esm:013986",
-     "count": 1,
-     "why": "T2 dagger (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Dawnguard.esm:0037E5",
-     "count": 1,
-     "why": "T2 bow (from a neighbour (an import gate or maker, 8 km by road))"
-    },
-    {
-     "item": "Skyrim.esm:02E4E4",
-     "count": 1,
-     "why": "T2 soul gem"
+     "why": "T1 Restore Health potion, bought from Jal-Veesa, the market town up the river"
     },
     {
      "item": "Skyrim.esm:03EADE",
      "count": 1,
-     "why": "T2 RestoreHealth (grade 2)"
+     "why": "T2 Restore Health potion, bought from Jal-Veesa, the market town up the river"
     }
    ],
-   "why": "the cook's stall of dried fish and lamp oil: vanilla's trader-general gold times P2's 0.75; tiers T1 to T2, fewer of each tier upward, within a list value of 900",
+   "why": "the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat, a few healing potions bought from Jal-Veesa, and cooking herbs (owner, #128 item 12); vanilla's trader-general gold times P2's 0.75; tiers T1 to T2, nothing levelled",
    "cites": [
     "place_wealth:outpost-m13-m65",
     "place_give:outpost-m13-m65/0"
