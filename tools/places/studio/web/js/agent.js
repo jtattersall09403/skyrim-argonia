@@ -390,6 +390,8 @@ export function install(studio) {
       // --no-canopy: tree crowns and hanging moss cut away over a height (game z), their trunks kept
       r.clippingPlanes = (cam.clip || []).map(([nx, ny, nz, d]) => new THREE.Plane(new THREE.Vector3(nx, ny, nz), d + nx * o[0] + ny * o[1] + nz * o[2]));
       // every model the camera can see, loaded and switched on; the land's near cells baked
+      // cam.stage: a clean stage, every placed piece farther than r across the ground from (x, y) left out of the shot
+      for (const lay of view.objects || []) { lay.stage = cam.stage ? { x: cam.stage.x - o[0], y: cam.stage.y - o[1], r: cam.stage.r } : null; lay.dirty?.(); }
       let waits = 0;
       for (;;) {
         for (const lay of view.objects || []) lay.cull(c);

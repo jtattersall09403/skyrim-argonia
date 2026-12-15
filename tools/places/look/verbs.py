@@ -91,6 +91,23 @@ def take_hour(args: list[str]) -> tuple[list[str], float | None]:
     return args[:i] + args[i + 2:], h
 
 
+def take_stage(args: list) -> tuple[list, float | None]:
+    """`--stage R`: the radius (units) of a clean stage round the subject; (args without it, R or None)."""
+    if "--stage" not in args:
+        return args, None
+    i = args.index("--stage")
+    return args[:i] + args[i + 2:], float(args[i + 1])
+
+
+def stage_of(r: float | None, th: dict | None) -> dict:
+    """The shot's stage: every placed piece (world or ours) whose origin stands farther than r across the ground from
+    the subject's middle is left out of the shot, so a far giant tree's limbs never hang in the sky of a still."""
+    if not r or not th or th.get("lo") is None:
+        return {}
+    lo, hi = th["lo"], th["hi"]
+    return {"stage": {"x": (lo[0] + hi[0]) / 2, "y": (lo[1] + hi[1]) / 2, "r": float(r)}}
+
+
 def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
     from tools.places.look.daemon import save_session
     space = "exterior"
@@ -102,6 +119,7 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
     args = [x for x in args if x != "--noon"]
     d.clear = "--clear" in args   # the same midday under a clear sky: stills shown to people (never the game's light)
     args = [x for x in args if x != "--clear"]
+    args, d.stage = take_stage(args)   # --stage R: a clean stage, every piece farther than R from the subject's middle left out
     if d.qstate:
         from tools.places import states
         from tools.places.look.scene import PLACES
@@ -329,6 +347,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         t1 = time.time()
         c = c | ({"noplants": True} if o.get("no-plants") else {})
         c = c | {"grass": c.get("grass", True) and not o.get("no-grass")}   # every view grows the grass the game grows
+        c = c | stage_of(getattr(d, "stage", None), th_)
         img_, r_ = raw_shot(c | {"ids": True, "subject": [p_["id"] for p_ in (th_ or {}).get("pieces", [])][:400]})
         t2 = time.time()
         if r_.get("census"):
