@@ -159,7 +159,11 @@ while :; do
     { [ -n "$tsince" ] && git cat-file -e "$tsince^{commit}" 2>/dev/null; } || tsince=$last
     ut=$(mktemp); utpid=""
     if [ -n "$tsince" ] && [ -f tooling/land_gate.py ]; then
-      also=(); while IFS= read -r t; do [ -n "$t" ] && also+=(--tests-also "$t"); done \
+      # a test still red runs again when something a pass reads has moved, or the changes reach it; else its red is
+      # said again with no run (2026-12-15: a pass that carried its verdict took 174 s running one red test again)
+      how=--tests-also
+      [ "$(python3 tooling/judged.py digest HEAD --world "$world" 2>/dev/null)" != "$(jget "$state/judged.json" digest)" ] || how=--tests-carry
+      also=(); while IFS= read -r t; do [ -n "$t" ] && also+=("$how" "$t"); done \
         < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1])).get("red", [])))' "$tj" 2>/dev/null)
       # the tests write no row into the pass's step log (a test of a key once left its own step there)
       ( env -u ARGONIA_STEPS_LOG "$upy" tooling/land_gate.py --tests-since "$tsince" "${also[@]}" > "$ut" 2>&1; echo $? > "$ut.rc" ) & utpid=$!

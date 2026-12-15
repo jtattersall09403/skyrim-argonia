@@ -21,7 +21,9 @@ gates round it are in [gate](gate.md).
    game files are whole. This costs under two seconds and takes no memory admission.
 3. **Otherwise the pass**: `infra/gpu-box/places_deploy.sh --preflight`, every step whatever an earlier one found,
    each red in one table. The unit tests the changes reach run beside it, from the commit the tests were last judged
-   at, with the tests still red then (`state/tests-judged.json`).
+   at, with the tests still red then (`state/tests-judged.json`). A test still red is not run again while nothing
+   that could cure it has moved (nothing a pass reads, nothing that reaches it, not the test itself): its red is said
+   again.
 4. **The verdict.** Game files green: `state/copyable.json`. All green and nothing owed: `state/ready.json`. Red: one
    notice and one wake with the red rows, and a row in `docs/red-lessons.jsonl`.
 

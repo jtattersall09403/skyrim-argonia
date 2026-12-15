@@ -653,6 +653,8 @@ def main(argv=None) -> int:
                     "all at once (check_my_place asks it before its long run)")
     ap.add_argument("--tests-since", metavar="COMMIT", help="the shared test's step: every test the changes since COMMIT "
                     "reach, uncapped; each red said as `  RED unit test <file>`")
+    ap.add_argument("--tests-carry", metavar="TEST", action="append", default=[], help="with --tests-since: a test file "
+                    "red when last judged: run only if the changes reach it or changed it, else said red again with no run")
     ap.add_argument("--tests-also", metavar="TEST", action="append", default=[], help="with --tests-since: a test file to "
                     "run as well (one still red when the tests were last judged)")
     ap.add_argument("--tooling-behind", metavar="BASE", help="exit 1, said why, when main changed a file the checks run "
@@ -678,6 +680,10 @@ def main(argv=None) -> int:
         tests += [t for t in a.tests_also if t not in tests and (REPO / t).exists()]
         print(f"unit tests the changes since {a.tests_since[:9]} reach: {len(tests)}")
         red = []
+        for t in a.tests_carry:   # red when last judged, and nothing that could cure it has moved: red as it was
+            if t not in tests and t not in paths and (REPO / t).exists():
+                red.append(t)
+                print(f"  RED unit test {t}: red as it was at {a.tests_since[:9]}: nothing the changes reach it by has moved")
         for t in tests:
             r = subprocess.run([_py(), "-m", "pytest", "-q", "-p", "no:cacheprovider", "-m", "not deploy", t], cwd=REPO,
                                capture_output=True, text=True)

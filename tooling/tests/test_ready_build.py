@@ -488,3 +488,12 @@ def test_a_landing_that_moves_what_a_pass_reads_stops_the_pass_at_work_and_start
     while passes(state) < 2 and time.time() - t < 30:
         time.sleep(0.1)
     assert passes(state) == 2 and not os.path.exists(f"/proc/{first}")
+
+
+def test_a_red_unit_test_is_not_run_again_while_nothing_that_could_cure_it_has_moved():
+    """2026-12-15: a pass that carried its verdict (a ledger row) took 174 s running test_stock_ladder.py, red before,
+    again. It runs again when something a pass reads moved, when the changes reach it or when it changed itself."""
+    s = SH.read_text()
+    assert 'how=--tests-also' in s and '|| how=--tests-carry' in s and 'also+=("$how" "$t")' in s
+    g = (SH.parent / "land_gate.py").read_text()
+    assert "if t not in tests and t not in paths and (REPO / t).exists():" in g and "red as it was at" in g
