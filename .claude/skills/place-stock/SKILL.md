@@ -229,8 +229,12 @@ skill (a trainer, or someone whose story gives it), most rooms none, the excepti
 in a nearby place. `interiors <place> check` names two copies of one book in a room and more than three in a home.
 
 **Unique and quest things** stay where their story placed them: never a source's unique or another quest's thing in a
-room of ours (the split takes them out, section 2). A thing of our own made for the room (a named ledger, a household
-key) is a new row with its reason, named for the place.
+room of ours. The split takes them out, section 2: an item whose maker attached a story script (a book that sets a
+Skyrim quest stage when read, a letter, a treasure map, a Hearthfire building piece) is significant whatever its
+value, so it leaves every room, container and body unless a row authors it back; only the scripts listed in
+`scale.json` `split.harmless_scripts` (a sound, a living ingredient's look) stay as dressing. Read the split's list for
+`carries its maker's story script` and record each such loose thing under `taken_out` with its reason. A thing of our
+own made for the room (a named ledger, a household key) is a new row with its reason, named for the place.
 
 **Traders' lists.** What a seller offers is chosen for the player and for the seller together:
 

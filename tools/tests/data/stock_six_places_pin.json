@@ -194,10 +194,11 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "bone": 1,
-    "flint": 3,
     "hide": 5,
-    "leather": 2
+    "leather": 3,
+    "flint": 3,
+    "scale": 1,
+    "bone": 1
    },
    "targets": [
     [

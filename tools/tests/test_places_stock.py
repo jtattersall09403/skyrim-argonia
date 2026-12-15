@@ -24,6 +24,30 @@ def test_split_items():
     assert split.item_class({**item("ARMO", 5, ("ArmorClothing",)), "ench": "Skyrim.esm:000001"}, r)[1]
 
 
+def test_an_item_carrying_its_makers_story_script_is_taken_out():
+    """Owner #128: a carried book that starts a Skyrim quest when read (Lost Legends, DefaultOnReadSetQuestStageNotAlias)
+    is significant whatever its value, so the split takes it out; a script that only plays a sound is not story."""
+    r = split.rules()
+    lost_legends = {**item("BOOK", 11), "scripts": ["DefaultOnReadSetQuestStageNotAlias"]}
+    assert split.item_class(lost_legends, r)[:2] == ("book", True)
+    assert "DefaultOnReadSetQuestStageNotAlias" in split.item_class(lost_legends, r)[2]
+    jar = {**item("MISC", 4, ("VendorItemClutter",)), "scripts": ["ItemWithSoudScript"]}
+    assert split.item_class(jar, r)[:2] == ("clutter", False)
+
+
+def test_vmad_script_names_are_read_past_their_properties():
+    import struct
+    from tools.places.stock.records import vmad_scripts
+
+    def w(s):
+        return struct.pack("<H", len(s)) + s.encode()
+    prop = w("Quest") + bytes([1, 1]) + struct.pack("<IHH", 0x123, 0xFFFF, 0) + w("Stage") + bytes([3, 1]) + struct.pack("<i", 10)
+    vmad = struct.pack("<hhH", 5, 2, 2) + w("DefaultOnReadSetQuestStageNotAlias") + b"\0" + struct.pack("<H", 2) + prop
+    vmad += w("ItemWithSoudScript") + b"\0" + struct.pack("<H", 0)
+    assert vmad_scripts(vmad) == ["DefaultOnReadSetQuestStageNotAlias", "ItemWithSoudScript"]
+    assert vmad_scripts(None) == []
+
+
 def test_split_containers():
     r = split.rules()
     assert split.container_kind({"edid": "TreasBanditChestBoss"}, r) == ("boss-chest", True)

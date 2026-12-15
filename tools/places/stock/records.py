@@ -61,6 +61,49 @@ def _f32(d: bytes | None, off: int = 0) -> float | None:
     return round(struct.unpack_from("<f", d, off)[0], 3) if d and len(d) >= off + 4 else None
 
 
+def vmad_scripts(d: bytes | None) -> list[str]:
+    """The names of the Papyrus scripts a record's VMAD attaches (UESP Skyrim Mod:Mod File Format/VMAD): version,
+    object format, script count, then per script its name, status and properties."""
+    if not d or len(d) < 6:
+        return []
+    _ver, fmt, n = struct.unpack_from("<hhH", d, 0)
+    o, names = 6, []
+
+    def wstr(o: int) -> tuple[str, int]:
+        ln = struct.unpack_from("<H", d, o)[0]
+        return d[o + 2:o + 2 + ln].decode("latin-1"), o + 2 + ln
+
+    size = {1: 8, 3: 4, 4: 4, 5: 1}   # an object is 8 bytes in either object format
+    try:
+        for _ in range(n):
+            name, o = wstr(o)
+            names.append(name)
+            o += 1                                   # status
+            (props,) = struct.unpack_from("<H", d, o)
+            o += 2
+            for _ in range(props):
+                _pn, o = wstr(o)
+                t = d[o]
+                o += 2                               # type, status
+                if t == 2:
+                    _s, o = wstr(o)
+                elif t in size:
+                    o += size[t]
+                elif t in (11, 13, 14, 15):
+                    (cnt,) = struct.unpack_from("<I", d, o)
+                    o += 4 + cnt * size[t - 10]
+                elif t == 12:
+                    (cnt,) = struct.unpack_from("<I", d, o)
+                    o += 4
+                    for _ in range(cnt):
+                        _s, o = wstr(o)
+                else:
+                    return names                     # a kind this reader does not walk: the names so far
+    except (struct.error, IndexError):
+        pass
+    return names
+
+
 class Records:
     def __init__(self):
         self.raw: dict[str, esm.Record] = {}
@@ -111,7 +154,8 @@ class Records:
             kws = [self.kw.get(place_key(rec.plugin.form_key(v)), place_key(rec.plugin.form_key(v)))
                    for v in struct.unpack_from(f"<{len(d) // 4}I", d)]
         out = {"key": key, "sig": rec.sig, "edid": rec.edid, "name": rec.name, "keywords": kws,
-               "ench": self._ref(rec, rec.sub("EITM")), "value": 0, "weight": 0.0}
+               "ench": self._ref(rec, rec.sub("EITM")), "value": 0, "weight": 0.0,
+               "scripts": vmad_scripts(rec.sub("VMAD"))}
         g = re.search(r"(\d\d)$", self.edid(out["ench"]) or "") if out["ench"] else None
         if g:   # the enchantment's grade, by vanilla's naming of its enchantments (EnchWeaponShockDamage03 is 3)
             out["ench_grade"] = int(g.group(1))

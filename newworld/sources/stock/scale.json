@@ -250,6 +250,8 @@
   "value_min_why": "A thing of real value is worth 50 gold or more: five nights at an inn (10 each); measured, only 10% of Skyrim's misc items and 9% of its books reach it, so clutter stays clutter.",
   "gold": ["Skyrim.esm:00000F"],
   "always_significant_sigs": ["WEAP", "AMMO", "SLGM", "SCRL", "KEYM"],
+  "harmless_scripts": ["ItemWithSoudScript", "briarheartIngredientScript", "defaultDisableHavokOnLoad"],
+  "harmless_scripts_why": "Scripts an item carries that only make a sound, a living ingredient's look or settle its physics, measured on every item of the built places (2026-12-15): they tie the item to no story. Any other script on a carried item is its maker's story (a book that sets a quest stage when read, a treasure map, a letter, a Hearthfire building piece), and the split takes the item out (owner, #128: 'Long house has a book that starts a Skyrim quest').",
   "jewellery_keywords": ["ArmorJewelry", "VendorItemJewelry", "ClothingRing", "ClothingNecklace", "ClothingCirclet"],
   "gem_keywords": ["VendorItemGem"],
   "clothing_keywords": ["ArmorClothing", "VendorItemClothing"],

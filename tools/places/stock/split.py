@@ -28,8 +28,19 @@ def rules() -> dict:
 
 
 def item_class(it: dict, r: dict | None = None) -> tuple[str, bool, str]:
-    """(kind, significant, reason) of one item record (records.Records.item)."""
+    """(kind, significant, reason) of one item record (records.Records.item). An item whose maker attached a script
+    of its own story (a book that sets a quest stage when read, a letter, a treasure map, a Hearthfire building piece)
+    is significant whatever its value: the split takes it out of every place unless a row authors it back, as a
+    source's unique or another quest's thing is (place-stock, Unique and quest things)."""
     r = r or rules()
+    kind, sig, why = _item_class(it, r)
+    story = [s for s in it.get("scripts") or [] if s not in r.get("harmless_scripts", ())]
+    if story:
+        return kind, True, f"carries its maker's story script {story[0]}"
+    return kind, sig, why
+
+
+def _item_class(it: dict, r: dict) -> tuple[str, bool, str]:
     kws = set(it.get("keywords") or [])
     sig, value = it["sig"], it.get("value") or 0
     vmin = r["value_min"]
