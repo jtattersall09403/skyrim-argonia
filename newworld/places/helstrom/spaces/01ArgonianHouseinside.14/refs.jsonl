@@ -16,6 +16,7 @@
 {"id":"helstrom.GJAH8ZSYCTCW381JNRKN4SWAZ2","edid":null,"base":"King of the Murkmire.esp:0259D2","kind":"door","pos":[7620.588,-4361.197,6828.874],"rot":[-3.5210616e-07,-0.104720384,4.712389],"scale":1.1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:1C1CE0","door":{"to_space":"exterior","to_ref":"helstrom.WAEXC2DP3KNA8GWK9GFVDBGD07","to_pos":[-83179.0,73421.0,180.05],"to_rot":[0.0,0.0,4.10165],"flags":"0"},"seat":{"mode":"free"}}
 {"id":"helstrom.GKNKAM2EE14KSE7WPSW6ED6S9M","src":"King of the Murkmire.esp:1C1CA3","removed":true}
 {"id":"helstrom.KA2WQRFFN8485G2P8V0WCHAGCC","src":"King of the Murkmire.esp:1C1D30","removed":true}
+{"base":"King of the Murkmire.esp:0259D2","kind":"door","scale":1.1,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","lock":{"level":"RequiresKey","key":null,"flags":"0"},"id":"helstrom.LOOKT128D14PLACE","pos":[8296.037,-4411.4814,6828.874],"rot":[0.104720384,0.0,3.1415927],"why":"its maker's leaf where its maker sets it in this frame, shut and barred (the room's one way out is the other door; owner, 2026-12-08: the doors that ship with the building, where its maker put them)"}
 {"id":"helstrom.N5M85H1B6A3MPT1XMK23CDJGXN","src":"King of the Murkmire.esp:1C1CA8","removed":true}
 {"id":"helstrom.VA3531GBQCRXMPSBMRT1THWHZ2","src":"King of the Murkmire.esp:1C1CCA","removed":true}
 {"id":"helstrom.WSPXTS6Q5H8R5THHBTHXWH41KX","src":"King of the Murkmire.esp:1C1D0E","removed":true}

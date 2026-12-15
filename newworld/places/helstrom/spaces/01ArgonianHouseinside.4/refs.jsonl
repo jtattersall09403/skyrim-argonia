@@ -1,3 +1,4 @@
+{"id":"King of the Murkmire.esp:4161C3","edid":null,"base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[4776.192,-7294.645,5840.151],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent","ignored_by_sandbox"],"src":"King of the Murkmire.esp:4161C3","seat":{"mode":"free"},"why":"x","swapped_from":"Skyrim.esm:0E2826"}
 {"id":"King of the Murkmire.esp:4161C9","src":"King of the Murkmire.esp:4161C9","removed":true}
 {"id":"King of the Murkmire.esp:4161F0","edid":null,"base":"Skyrim.esm:04318B","kind":"other","pos":[4184.388,-7066.606,5870.641],"rot":[0,0,1.6],"scale":0.49,"layer":"place","flags":[],"src":"King of the Murkmire.esp:4161F0","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:4161F4","src":"King of the Murkmire.esp:4161F4","removed":true}

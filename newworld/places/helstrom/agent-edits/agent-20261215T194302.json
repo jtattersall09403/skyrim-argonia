@@ -1,0 +1,121 @@
+{
+ "save_id": "agent-20261215T194302",
+ "place_id": "helstrom",
+ "name": "Beds, never bedrolls, in Beelum-Sah's and Gaxeel-Oru's houses",
+ "at": "2026-12-15T19:43:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK035RJPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:036ED3",
+    "pos": [
+     8230.0,
+     -3215.0,
+     6800.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Dru-Kaleel's bedroll on the rug by the hearth: the hut has one double bed, for Beelum-Sah and Ishaxa",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8230.0,
+     -3215.0,
+     6800.353
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed: a house sleeps in beds, never bedrolls",
+    "swapped_from": "Skyrim.esm:036ED3"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T19:43:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.11",
+   "id": "helstrom.LOOK036RJPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:036ED3",
+    "pos": [
+     8670.0,
+     -3335.0,
+     6800.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Neeta-Pho's bedroll along the east wall, between the spinning wheel and the table",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8670.0,
+     -3335.0,
+     6800.353
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed: a house sleeps in beds, never bedrolls",
+    "swapped_from": "Skyrim.esm:036ED3"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T19:43:02Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.10",
+   "id": "helstrom.LOOK037RJPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:036ED3",
+    "pos": [
+     8000.0,
+     -4530.0,
+     6747.0
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Xeeko-Dul's bedroll on the rug in the west room beside Tseeja-Num's bed: the hut holds three beds for four",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     8000.0,
+     -4530.0,
+     6747.353
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bed of the household's, the town's bare rustic Argonian bed: a house sleeps in beds, never bedrolls",
+    "swapped_from": "Skyrim.esm:036ED3"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T19:43:02Z"
+  }
+ ]
+}

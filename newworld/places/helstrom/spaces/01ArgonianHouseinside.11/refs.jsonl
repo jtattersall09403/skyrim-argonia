@@ -8,8 +8,8 @@
 {"id":"helstrom.8FYFDS6RK7E5GP54J8PNE3WM43","src":"King of the Murkmire.esp:1C6EF7","removed":true}
 {"id":"helstrom.A22D8M82A3TG29MPZENG4K0FYN","src":"King of the Murkmire.esp:1C6F0D","removed":true}
 {"id":"helstrom.KJT87GV0842VDTXPPP2K17634H","src":"King of the Murkmire.esp:1C6F15","removed":true}
-{"id":"helstrom.LOOK035RJPLACE","base":"Skyrim.esm:036ED3","kind":"furniture","pos":[8230.0,-3215.0,6800.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Dru-Kaleel's bedroll on the rug by the hearth: the hut has one double bed, for Beelum-Sah and Ishaxa","tier":"AGENT_INVENTED"}
-{"id":"helstrom.LOOK036RJPLACE","base":"Skyrim.esm:036ED3","kind":"furniture","pos":[8670.0,-3335.0,6800.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Neeta-Pho's bedroll along the east wall, between the spinning wheel and the table","tier":"AGENT_INVENTED"}
+{"id":"helstrom.LOOK035RJPLACE","base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[8230.0,-3215.0,6800.353],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a bed of the household's, the town's bare rustic Argonian bed: a house sleeps in beds, never bedrolls","tier":"AGENT_INVENTED","swapped_from":"Skyrim.esm:036ED3"}
+{"id":"helstrom.LOOK036RJPLACE","base":"ArgoniaOwn.esp:000A53","kind":"furniture","pos":[8670.0,-3335.0,6800.353],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a bed of the household's, the town's bare rustic Argonian bed: a house sleeps in beds, never bedrolls","tier":"AGENT_INVENTED","swapped_from":"Skyrim.esm:036ED3"}
 {"id":"helstrom.R016KG2DVJGFTFJR4R0P8TD5R3","src":"King of the Murkmire.esp:1C6EFD","removed":true}
 {"id":"helstrom.RQEV7XYYZK6SHRQPBZMT3HC9XR","src":"King of the Murkmire.esp:1C6F0B","removed":true}
 {"id":"helstrom.THN0HBRDHN3ZDEJNHTQCXCFTMW","src":"King of the Murkmire.esp:1C6F08","removed":true}

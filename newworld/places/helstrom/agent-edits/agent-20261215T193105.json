@@ -1,0 +1,80 @@
+{
+ "save_id": "agent-20261215T193105",
+ "place_id": "helstrom",
+ "name": "Sakka-Zuul's bed: the healer's cot in Wujeel's house swapped for the town's rustic bed (a house sleeps in beds)",
+ "at": "2026-12-15T19:31:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:4161C3",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0E2826",
+    "pos": [
+     4776.192,
+     -7294.645,
+     5839.798
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     4776.192,
+     -7294.645,
+     5840.151
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Sakka-Zuul's bed, the town's bare rustic Argonian bed where the healer's cot stood: a house sleeps in beds",
+    "swapped_from": "Skyrim.esm:0E2826"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T19:31:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:4161C3",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     4776.192,
+     -7294.645,
+     5840.151
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Sakka-Zuul's bed, the town's bare rustic Argonian bed where the healer's cot stood: a house sleeps in beds",
+    "swapped_from": "Skyrim.esm:0E2826"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A53",
+    "pos": [
+     4776.192,
+     -7294.645,
+     5840.151
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "x",
+    "swapped_from": "Skyrim.esm:0E2826"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T19:31:05Z"
+  }
+ ]
+}

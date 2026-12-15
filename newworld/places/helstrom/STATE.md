@@ -30,14 +30,13 @@
   workbench, shelf and cooking stone; 511 out of the doorway. `probe` now lists `crosses` (real triangles, lights in).
 ## 2026-12-12 F122 arrivals: set from the rooms' triangles (lane helstrom-f122); door check 0 failing.
 ## 2026-12-15 #128 items 38, 39 (lane helstrom-128; report ~/.argonia/state/helstrom-128.md)
-- interiors-audit.md: every room against its building, by Skyrim's measured bar (rooms 0.9 to 2.3 times their
-  building's width, docs/research/skyrim/interior-to-exterior-size.md). Wrong: Singing House, Tree-Minders' Hall,
-  Offering House, Pottery, .10, .14, .16, .11, Market Smithy. Not hand dressed: listed there.
-- Singing House: re-housed into Lilmoth's lumberworks hall (mill, smelters, coal stripped by the row's strip/drop).
-- Next: Singing House dressed (stakes, singing floor, Huzeel-Tan's bench); Tree-Minders' Hall to KeebaRoots cut;
-  Wujeel's beds (668 off the stair head, ground beds to walls, cot for the guard lodger); then the rest by the audit.
-- Tool fault: `rehouse` of an added room re-runs the whole add stage, which rewrites other rooms' rows (hand moves
-  undone, rows added): keep only the re-housed room's files after it, the rest from HEAD.
+- Done: Singing House (lumberworks hall, dressed); Tree-Minders' Hall (Keeba root halls cut and capped, dressed,
+  walks on its source mesh cut to its box); Wujeel's and Dasheel-Ko's beds off the stair heads; re-housed to fit
+  their huts: .10 egg-tenders' hut, .11 elders' hut, .14 Seekhat guest hut, .13 Lilmoth stablemaster's house.
+- Near copies left (`interiors helstrom alike`): .0/Smokehouse, .12/Wardens' Quarters, Feather Exchange/Weavers' Hall.
+- Owed from the barge lane: takeable_owed.jsonl (42) and the Boatmen's Lodge hold pot (cooks_owed.jsonl).
+- Room looks since the room-alone tools: one overview (.14, 2 min); beds laid by op files, no looks; no whole room
+  dressed the new way yet, so no rooms-per-hour figure. Before them: .17, 5 looks, 45 min.
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
