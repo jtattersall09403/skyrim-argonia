@@ -36,11 +36,14 @@ def test_the_memory_reading_ranks_families_by_peak_times_runs_and_says_what_grew
     assert grown == ["grew since the last reading: places interiors helstrom check 0.60 -> 8.00 GB"]
 
 
-def test_a_steps_budget_is_spent_at_the_share_of_a_core_one_task_gets():
-    """2026-12-15: the lane check's tests missed their 120 s at 189 s under load 28 to 45 on 4 cores."""
-    sleep = [sys.executable, "-c", "import time; time.sleep(3)"]
-    assert land_gate.step("t", sleep, "cure", budget=1, share=lambda: 0.1)        # 3 s at a tenth: 0.3 s spent
-    assert not land_gate.step("t", sleep, "cure", budget=1, share=lambda: 1.0)
+def test_a_steps_budget_is_processor_seconds_and_a_step_that_only_waits_is_stopped_as_hung():
+    """2026-12-15: the lane check's tests missed their 120 s of wall time at 189 s under load 28 to 45 on 4 cores, and
+    again at load 3 on a test file that waits 78 s on 2 s of processor."""
+    wait = [sys.executable, "-c", "import time; time.sleep(3)"]
+    burn = [sys.executable, "-c", "import time; t = time.time()\nwhile time.time() - t < 6: pass"]
+    assert land_gate.step("t", wait, "cure", budget=1, share=lambda: 1.0)         # 3 s of waiting is no processor
+    assert not land_gate.step("t", burn, "cure", budget=1, share=lambda: 0.1)     # over 1 s of processor, whatever the load
+    assert not land_gate.step("t", wait, "cure", budget=1, share=lambda: 2.0)     # hung: 4 budgets of fair wall time
     assert land_gate.fair_share(load=40.0, cores=4) == 0.1 and land_gate.fair_share(load=2.0, cores=4) == 1.0
 
 

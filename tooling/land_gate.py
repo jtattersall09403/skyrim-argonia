@@ -522,14 +522,42 @@ def fair_share(load: float | None = None, cores: int | None = None) -> float:
     return min(1.0, cores / max(load, 1e-9))
 
 
-def step(name: str, cmd: list[str], cure: str, budget: int | None = None, share=fair_share) -> bool:
-    """Run one step; a step past its budget is stopped and is red: a check cut off has not passed. The budget is in
-    seconds of a machine of its own: each second of wall time counts as the share of a core one task gets now
-    (fair_share), so the same tests under load 40 on 4 cores have ten times the wall time (2026-12-15: a 120 s
-    budget missed at 189 s while load ran 28 to 45)."""
+def tree_cpu(pid: int) -> float:
+    """The processor seconds a process and everything under it have used so far (user and system, with the children
+    each has already reaped), read from /proc: what a step costs whatever else the machine is doing."""
+    tick = os.sysconf("SC_CLK_TCK")
+    kids: dict[int, list[int]] = {}
+    use: dict[int, float] = {}
+    for d in os.listdir("/proc"):
+        if not d.isdigit():
+            continue
+        try:
+            f = open(f"/proc/{d}/stat").read().rsplit(")", 1)[1].split()
+        except (OSError, IndexError):
+            continue
+        kids.setdefault(int(f[1]), []).append(int(d))
+        use[int(d)] = sum(int(x) for x in f[11:15]) / tick   # utime, stime, cutime, cstime
+    todo, live = [pid], set()
+    while todo:
+        q = todo.pop()
+        live.add(q)
+        todo += kids.get(q, [])
+    # a live child's own time is in its row; its parent's row holds only the children it has reaped
+    return sum(use.get(q, 0.0) for q in live)
+
+
+WALL_FACTOR = 4   # a step whose fair-share wall time passes this many budgets is hung or asleep, not slow
+
+
+def step(name: str, cmd: list[str], cure: str, budget: int | None = None, share=fair_share, cpu=tree_cpu) -> bool:
+    """Run one step; a step past its budget is stopped and is red: a check cut off has not passed. The budget is
+    processor seconds of the step's own processes (tree_cpu), which a loaded machine does not stretch (2026-12-15: a
+    120 s wall budget missed at 189 s while load ran 28 to 45, and again at load 3 on a test file that waits 78 s
+    using 2 s of processor). A step that uses no processor is stopped as hung when its wall time, counted at the
+    share of a core one task gets now (fair_share), passes WALL_FACTOR budgets."""
     t = time.time()
     p = subprocess.Popen(cmd, cwd=REPO)
-    spent, last = 0.0, t
+    spent, last, used = 0.0, t, 0.0
     while True:
         try:
             p.wait(timeout=1.0)
@@ -538,11 +566,13 @@ def step(name: str, cmd: list[str], cure: str, budget: int | None = None, share=
             now = time.time()
             spent += (now - last) * share()
             last = now
-            if budget is not None and spent > budget:
+            used = max(used, cpu(p.pid))
+            if budget is not None and (used > budget or spent > budget * WALL_FACTOR):
                 p.kill()
                 p.wait()
-                print(f"land gate: {name} RED: stopped at its {budget}s budget ({now - t:.0f}s of wall time under "
-                      f"load), unfinished; the slow test is the fault (run: {cure} --durations=5; a test must not "
+                why = (f"{used:.0f}s of processor" if used > budget else f"hung or waiting: {used:.0f}s of processor in")
+                print(f"land gate: {name} RED: stopped at its {budget}s budget ({why} {now - t:.0f}s of wall time), "
+                      f"unfinished; the slow test is the fault (run: {cure} --durations=5; a test must not "
                       "touch a machine, write a big file or sleep)", flush=True)
                 return False
     print(f"land gate: {name} {'ok' if p.returncode == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)
