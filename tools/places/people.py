@@ -25,9 +25,11 @@ level, no levelled lists: decision 0035) placed once as a persistent actor, with
                       vanilla spouse/merchant chest of that trade with every levelled list flattened to fixed items;
                       a stocked place's chest holds its trader row's list and gold instead: tools/places/stock/plan.py)
                       plus our barter faction (BARTER_TALK) and the trade's vanilla Job faction (none for general
-                      goods: JobMerchantFaction is never ours);
+                      goods: JobMerchantFaction is never ours); a give that service_gates.json lists (opened
+                      by a quest number) is not given BARTER_TALK: the quest seed adds its one line;
       trainer         a class of ours (the base's class with Teaches and the maximum training level) plus
-                      our trainer faction (TRAIN_TALK) and JobTrainer<Skill>Faction;
+                      our trainer faction (TRAIN_TALK, not for a give service_gates.json lists) and
+                      JobTrainer<Skill>Faction;
       inn-room        the innkeeper's JobInnkeeperFaction and the rented bed: a bed ref of the place in
                       `room_bed`, owned by the innkeeper's vendor faction until rented (vanilla: the room's bed is
                       owned by the inn, and DialogueGeneric's rent-room line gives it to the player for a day);
@@ -43,6 +45,8 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+
+from tools.places import service_gates
 
 TEMPLATE = {  # routine kind -> the vanilla package copied (Skyrim.esm)
     "sleep": "Skyrim.esm:10F979",   # WhiterunBraithSleep21x12 (Sleep)
@@ -456,6 +460,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
         scripts, voice_list, travel = [], None, {}
         for sv in p.get("services", []):
             g = give_kind.get(sv.get("seq"), sv.get("give_kind_id") or sv["kind"])
+            gate = service_gates.opened_by(pid, sv.get("seq"))   # a quest number opens it: no talk faction here, the quest seed adds the line
             if g in TRADE:
                 job, flst, chest = TRADE[g]
                 chest_base = ids(f"cont:{who}:{g}")
@@ -485,7 +490,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 # line (Random, shown in only some conversations) passes for our people; the trade's job faction
                 # stays for the trade's other vanilla lines
                 factions += [{"faction": fk, "rank": 0}] + ([{"faction": sk(job), "rank": 0}] if job != MERCHANT_JOB else [])
-                if not any(f["faction"] == BARTER_TALK for f in factions):
+                if not gate and not any(f["faction"] == BARTER_TALK for f in factions):
                     factions.append({"faction": BARTER_TALK, "rank": 0})
                 gives.append(g)
             elif g == "trainer":
@@ -500,7 +505,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 out["classes"].append(cls)
                 # our own training line (ServiceTalk.cs): our trainer faction and the skill's faction, never
                 # JobTrainerFaction, so none of Skyrim's Random training lines passes for our people
-                factions += [{"faction": TRAIN_TALK, "rank": 0}, {"faction": sk(TRAINER_SKILL[skill]), "rank": 0}]
+                factions += ([] if gate else [{"faction": TRAIN_TALK, "rank": 0}]) + [{"faction": sk(TRAINER_SKILL[skill]), "rank": 0}]
                 gives.append(g)
             elif g == "inn-room":
                 rb = by_id.get(sv.get("room_bed", "")) if sv.get("room_bed") else None

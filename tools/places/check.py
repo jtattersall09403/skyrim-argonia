@@ -31,6 +31,7 @@ from pathlib import Path
 import numpy as np
 
 from tools.places import build as B
+from tools.places import service_gates
 from tools.places.people import TRAVEL_STOP
 from tools.game_units import say
 
@@ -1798,7 +1799,7 @@ def barter_line_problems(dump: dict, npcs: list[dict]) -> list[str]:
         if "JobMerchantFaction" in (n.get("factions") or []):
             bad.append(f"{n.get('edid')}: in JobMerchantFaction: Skyrim's Random barter lines pass for them and show "
                        f"the sale topic in only some conversations; our barter faction alone (people.py BARTER_TALK)")
-        if vendor and BARTER_TALK not in (n.get("factions") or []):
+        if vendor and BARTER_TALK not in (n.get("factions") or []) and n.get("edid") not in service_gates.person_edids():
             bad.append(f"{n.get('edid')}: a trader not in {BARTER_TALK}: our sale line never passes for them")
         if "JobTrainerFaction" in (n.get("factions") or []):
             bad.append(f"{n.get('edid')}: in JobTrainerFaction: Skyrim's Random training lines pass for them; our "
@@ -1862,7 +1863,7 @@ def work_stop_problems(ctx, npcs: list[dict]) -> list[str]:
                                                          for x in (ctx.get("plan") or {}).get("notes") or []) if m}
     bad = []
     for n in npcs:
-        if BARTER_TALK not in n.get("factions", []) and TRAIN_TALK not in n.get("factions", []):
+        if BARTER_TALK not in n.get("factions", []) and TRAIN_TALK not in n.get("factions", []) and n.get("edid") not in service_gates.person_edids():
             continue
         for k in n.get("packages") or []:
             p = pk.get(k)
@@ -1967,10 +1968,10 @@ def check_services(ctx) -> list[str]:
         ok = False
         if k in TRADE_JOB:
             # our own barter line (ServiceTalk.cs) asks for our barter faction; a vendor faction with its chest
-            ok = any(BARTER_TALK in n["factions"]
+            ok = any((BARTER_TALK in n["factions"] or n.get("edid") in service_gates.person_edids())
                      and any(facts.get(f, {}).get("vendor") and facts[f].get("chest") for f in n["faction_keys"]) for n in npcs)
         elif k == "trainer":
-            ok = any(TRAIN_TALK in n["factions"] and classes.get(n["class"], {}).get("teaches") for n in npcs)
+            ok = any((TRAIN_TALK in n["factions"] or n.get("edid") in service_gates.person_edids()) and classes.get(n["class"], {}).get("teaches") for n in npcs)
         elif k == "inn-room":
             tried = [inn_room_problems(n, m, facts, ctx["dump"]) for n in npcs if "JobInnkeeperFaction" in n["factions"]]
             ok = any(not t for t in tried)

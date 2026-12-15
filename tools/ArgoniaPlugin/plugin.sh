@@ -237,7 +237,7 @@ case "${1:-}" in
     # every quest's refusal named in one pass before anything is written, then the seed in the same load (SEED_DRY:
     # SeedForms.cs)
     set +e
-    SEED_DRY=1 QUEST_TALK=1 tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | tee "$tmp/seed.txt" | grep -E "^questform|^wrote|^mortality|^empty script|^form ids"; seedrc=${PIPESTATUS[0]}
+    SEED_DRY=1 QUEST_TALK=1 SERVICE_GATES=newworld/story/data/service_gates.json tool seed-forms out/ArgoniaQuests.esp newworld/story/quests/formids.json out/questform-nw "${lo[@]}" | tee "$tmp/seed.txt" | grep -E "^questform|^wrote|^mortality|^empty script|^form ids"; seedrc=${PIPESTATUS[0]}
     set -e
     if grep -q "NOT GIVEN" "$tmp/seed.txt"; then
       owes=$(git log -1 --format='%h %s' "$(git log -1 --format=%H -- newworld/story/quests/formids.json)..HEAD" -- newworld/story/quests story/data/quest_lines tools/questform | cut -c1-80)

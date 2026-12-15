@@ -1,0 +1,9 @@
+{
+ "_": "A service opened by a quest number: a person's trade or training the player may use only once a quest number (a global of the quest form's `numbers`) is 1. One row per give of a place record (place, seq); the person is the people source's id. tools/places/service_gates.py reads it; the places build leaves the person out of our barter / trainer faction and the quest seed adds the opening line (tools/ArgoniaPlugin/ServiceGate.cs). docs/design/blocks.md, 'A service opened by a quest number'.",
+ "gates": [
+  {"place": "outpost-m6-m66", "seq": 3, "person": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V", "number": "flag.mn03.truth",
+   "why": "Heem-Jasa trades only with those straight with her: the player has told her the truth about her tree (main quest 3); owner #128 item 23"},
+  {"place": "outpost-m6-m66", "seq": 4, "person": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V", "number": "flag.mn03.truth",
+   "why": "she trains only those straight with her: the same number (main quest 3); owner #128 item 23"}
+ ]
+}

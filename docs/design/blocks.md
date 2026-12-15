@@ -483,6 +483,22 @@ in JobMerchantFaction, whose Random lines showed the topic in only some conversa
 (the Feather Exchange: locked before 08:00, open with Ishaxa inside and trading from her arrival, locked after she
 leaves), then copied to every shop.
 
+### A service opened by a quest number
+
+A person's trade or training that a quest opens. Skyrim gates a person's service on a quest's state in the service
+line's own conditions, never in the person's factions (measured: `plugin.sh inspect` on Skyrim.esm, vanilla line
+below). The data is a row of `newworld/story/data/service_gates.json` (place, the give's seq in the place record,
+the person's id, the quest number's id: a global some quest form sets) beside the place's gives; the place record and
+`place_give.jsonl` are unchanged. The places build (`tools/places/people.py`) keeps a gated person out of our barter
+and trainer factions (their vendor faction, Job faction, class and skill faction stay, so barter and training work once
+a line passes), so none of ServiceTalk's lines passes for them. The quest seed (`tools/ArgoniaPlugin/ServiceGate.cs`,
+run by `plugin.sh quests`) overrides ServiceTalk's topic in the quests plugin and adds a copy of the barter line, or
+of the training line of the person's skill, conditioned on GetIsID of the person's base, GetGlobalValue of the
+number == 1 and, for barter, GetOffersServicesNow (for training, the skill faction as the original). The check reads a
+gated person as served (`check.py`). The proof is the quest's walk: the service is refused before the number is 1 and
+offered after.
+
+
 ## Ask around
 
 While a stage sends the player to a place (its `sends`, quest-form.md "Directions"), people who would know the place

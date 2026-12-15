@@ -63,6 +63,10 @@ static class SeedForms
             if (rumourForms != null) Talk.Rumours(mod, rumourForms, talkPlaces, ids, Talk.LoadWindows(windows!), Talk.PlaceQuest);
             // a person in a core exchange tells no place talk or rumour while it is open (blocks.md: core exchange first)
         }
+        // a person's trade or training a quest number opens (ServiceGate.cs): the line that passes once the number is 1
+        // (SERVICE_GATES names the gates file: the new world's quests seed, plugin.sh quests, sets it)
+        if (talkDir == null && Environment.GetEnvironmentVariable("SERVICE_GATES") is { Length: > 0 } sg)
+            ServiceGate.Apply(mod, mods, ids, sg, Path.Combine("newworld", "story", "data", "db", "place_give.jsonl"), talkPlaces);
         // a person in a core exchange offers no other player-chosen topic while it is open (blocks.md: core exchange
         // first). The holding quests are built here, so the holds are made here: on this plugin's own topics, and on
         // every earlier plugin's player-chosen topics (place talk, rumours, travel, the game's services and training)

@@ -270,9 +270,15 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      not-sell-buy flag, as Belethor's); the Only Buys Stolen Items flag on every trader, so any trader buys stolen
      goods (in Skyrim only the fences carry it); its merchant chest a chest of ours in the place's chest cell (VENC: list and
      gold from `place-stock`); the keeper in it at rank 0, with the trade's vanilla Job faction beside it (none for
-     general goods) and our barter faction.
+     general goods) and our barter faction, unless a quest number opens the trade (below).
    - A trainer is a class of ours with Teaches (the skill's place in the game's list, One-handed 0 to Enchanting 17,
-     never its actor value), our trainer faction and the skill's JobTrainer<Skill>Faction.
+     never its actor value), our trainer faction (unless a quest number opens the training) and the skill's
+     JobTrainer<Skill>Faction.
+   - A trade or training a story holds back until the player has done something (a person who trades only with those
+     straight with her) is a row of `newworld/story/data/service_gates.json` (place, give seq, person, the quest
+     number's id), never a line in the person's talk: the build then leaves that person out of our barter or trainer
+     faction, and the quest seed adds the one line that passes once the number is 1 (`docs/design/blocks.md`, A service
+     opened by a quest number). The number is one a quest form sets (`numbers`); the talk tells the player how to open it.
    - An innkeeper is JobInnkeeperFaction with the rented bed owned by the inn's vendor faction until rented.
    - An operator's destinations and fares are the travel network's (`docs/design/travel-network.md`): every route is
      a pair; a ride is offered once its far end's operator is drafted; each operator has a fare-short line of their
@@ -293,7 +299,8 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      placed.
 6. **What they say.** Our sale and training lines are our own (`ServiceTalk.cs`, words in
    `tools/places/service_talk.json`), never Random: the sale line one line for our barter faction and
-   GetOffersServicesNow (true only inside the vendor faction's hours and place), the training lines one per skill.
+   GetOffersServicesNow (true only inside the vendor faction's hours and place), the training lines one per skill; a
+   gated person's line is the quest seed's copy of it for that person alone.
    Our people are never in JobMerchantFaction or JobTrainerFaction. Their own Services lines (talk.services) name the
    post and the hours their vendor faction trades: the work stops in the room they sell from, never the work after
    it elsewhere (a smith selling 8 to 20 and at the yard forge 20 to 21 says "until eight at night"). When the day,

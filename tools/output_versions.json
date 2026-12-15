@@ -2,7 +2,7 @@
  "_": "A step's output version: bump a step's number, with the reason, in the commit that changes what its tool writes or judges. A tool's source is never a key: an edit that changes no output bumps nothing (docs/design/gate.md, Keys). The deploy check (make check-all) remakes and rechecks every step whatever these say. `code` lists the tool files whose change the lane check asks about: bump the step, or say `Output: none - <why>` in the commit.",
  "places-plan": {
   "version": 2,
-  "why": "2026-12-15: the stock split takes out every carried item whose maker attached a story script (Lost Legends starts a Skyrim quest when read; owner #128); 1: the plan keys by version from 2026-12-14 (the build code's source hash before)",
+  "why": "2026-12-15: a person whose give newworld/story/data/service_gates.json lists is no longer in our barter or trainer faction (owner #128 item 23); the stock split takes out every carried item whose maker attached a story script (owner #128); 1: the plan keys by version from 2026-12-14",
   "code": [
    "tools/places/build.py",
    "tools/places/stock/*.py",
