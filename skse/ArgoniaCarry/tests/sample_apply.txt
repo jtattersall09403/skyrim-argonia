@@ -1,0 +1,91 @@
+; 1 quests
+setstage ARG_MN01 40
+setobjectivecompleted ARG_MN01 10 1
+setobjectivedisplayed ARG_MN01 20 1
+@wait 3
+; 2 character
+player.setrace ArgonianRace
+player.setlevel 5
+player.setav Alchemy 15
+player.setav Alteration 15
+player.setav Block 15
+player.setav Conjuration 15
+player.setav Destruction 15
+player.setav Enchanting 15
+player.setav Health 100
+player.setav HeavyArmor 15
+player.setav Illusion 15
+player.setav LightArmor 15
+player.setav Lockpicking 15
+player.setav Magicka 100
+player.setav Marksman 15
+player.setav OneHanded 15
+player.setav Pickpocket 15
+player.setav Restoration 15
+player.setav Smithing 15
+player.setav Sneak 15
+player.setav Speechcraft 15
+player.setav Stamina 100
+player.setav TwoHanded 15
+player.addperk {0BABE4:Skyrim.esm}
+player.addspell {012FCD:Skyrim.esm}
+@wait 3
+; 3 inventory
+player.removeallitems
+player.additem {012EB7:Skyrim.esm} 1
+player.additem {00000F:Skyrim.esm} 120
+@wait 3
+@temper 012EB7:Skyrim.esm 1.4
+@newenchant 012EB7:Skyrim.esm weapon 500 04605A:Skyrim.esm|10|0|1
+player.equipitem {012EB7:Skyrim.esm}
+@wait 3
+; 4 face
+@headpart 0D6B7A:Skyrim.esm
+@morph 0 0.5
+@morph 1 -0.25
+@part 0 3
+@tint 0 6 80 120 60 0.8
+@weight 50
+@face3d
+@wait 3
+; 5 world
+{0184E1:ArgoniaNWPlaces.esp}.kill
+@marker FF0010:ArgoniaNewWorld.esm
+set gamedayspassed to 3.5
+set gamehour to 14
+@wait 3
+; 6 location
+cow ArgoniaNewWorld 1 -2
+@wait 9
+player.setpos x 4100
+player.setpos y -8000
+player.setpos z 120.5
+player.setangle z 90
+@wait 3
+; read back
+@expect stage ARG_MN01 40
+@expect level 5
+@expect av Alchemy 15
+@expect av Alteration 15
+@expect av Block 15
+@expect av Conjuration 15
+@expect av Destruction 15
+@expect av Enchanting 15
+@expect av HeavyArmor 15
+@expect av Illusion 15
+@expect av LightArmor 15
+@expect av Lockpicking 15
+@expect av Marksman 15
+@expect av OneHanded 15
+@expect av Pickpocket 15
+@expect av Restoration 15
+@expect av Smithing 15
+@expect av Sneak 15
+@expect av Speechcraft 15
+@expect av TwoHanded 15
+@expect perk 0BABE4:Skyrim.esm yes
+@expect spell 012FCD:Skyrim.esm yes
+@expect items 012EB7:Skyrim.esm 1
+@expect items 00000F:Skyrim.esm 120
+@expect pos 4100 -8000 120.5
+save ArgoniaCarry-replayed

@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import json
-import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -49,20 +47,13 @@ def test_gone_rows_ids_parse():
 REPO = Path(__file__).resolve().parents[2]
 
 
-_SAMPLE: list[dict] = []
+FIX = REPO / "skse/ArgoniaCarry/tests"
 
 
-def sample_state(tmp_path) -> dict:
-    """The state as the plugin's own JSON writer writes it (skse/ArgoniaCarry/tests/emit_sample.cpp), compiled once."""
-    if not _SAMPLE:
-        cxx = shutil.which("c++")
-        if not cxx:
-            pytest.skip("no C++ compiler")
-        exe = tmp_path / "emit"
-        core = REPO / "skse/ArgoniaCarry"
-        subprocess.run([cxx, "-std=c++23", "-I", str(core / "core"), str(core / "tests/emit_sample.cpp"), "-o", str(exe)], check=True)
-        _SAMPLE.append(json.loads(subprocess.run([str(exe)], capture_output=True, text=True, check=True).stdout))
-    return json.loads(json.dumps(_SAMPLE[0]))
+def sample_state(tmp_path=None) -> dict:
+    """The state as the plugin's own JSON writer writes it: skse/check.sh proves emit_sample.cpp's output equals this
+    file, so what the plugin writes is what these tests read."""
+    return json.loads((FIX / "sample_state.json").read_text())
 
 
 def test_the_plugins_capture_reads_back(tmp_path):
@@ -97,21 +88,9 @@ def carry_verbs() -> set[str]:
     return {"setstage", "setobjectivecompleted", "setobjectivedisplayed", "completequest", "coc", "cow", "set", "save"}
 
 
-def test_apply_file_parses_in_the_plugins_reader(tmp_path):
-    """Every line the replay writes is one the plugin's parser takes as meant: console, wait, expect or native."""
-    lines = carry.replay(sample_state(tmp_path))
-    (tmp_path / "apply.txt").write_text("\n".join(lines) + "\n")
-    src = tmp_path / "parse.cpp"
-    src.write_text('#include "carry.h"\n#include <fstream>\n#include <iostream>\n#include <iterator>\n'
-                   'int main(int, char** v){std::ifstream in(v[1]);std::string t((std::istreambuf_iterator<char>(in)),{});'
-                   'for(auto& l: argonia::carry::parse(t)) std::cout<<int(l.kind)<<" "<<l.verb<<"\\n";}')
-    exe = tmp_path / "parse"
-    subprocess.run([shutil.which("c++"), "-std=c++23", "-I", str(REPO / "skse/ArgoniaCarry/core"), str(src), "-o", str(exe)], check=True)
-    kinds = subprocess.run([str(exe), str(tmp_path / "apply.txt")], capture_output=True, text=True, check=True).stdout.split("\n")
-    for line, k in zip(lines, kinds):
-        want = "0" if line.startswith(";") else "1" if line.startswith("@wait") else "2" if line.startswith("@expect") \
-            else "3" if line.startswith("@") else "4"
-        assert k.split()[0] == want, line
+def test_apply_fixture_is_what_the_replay_writes():
+    """skse/check.sh parses sample_apply.txt with the plugin's own reader; it must be exactly what the replay writes."""
+    assert carry.replay(sample_state()) == (FIX / "sample_apply.txt").read_text().splitlines()
 
 
 def test_replay_refuses_a_bad_form():

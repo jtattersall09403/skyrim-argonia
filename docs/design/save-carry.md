@@ -80,8 +80,10 @@ Not carried, because nothing on the console or in the plugin sets them: dialogue
 containers, shouts and words of power. Each is a line of the trial 4 tally.
 
 **Tested off the game**:
-- `tools/tests/test_savecarry.py`: the ledger check; the plugin's own JSON writer compiled and read by Python, as a
-  round trip; the replay; every apply line parsed by the plugin's own reader.
+- `tools/tests/test_savecarry.py`: the ledger check; the state file the plugin's own writer makes
+  (`skse/ArgoniaCarry/tests/sample_state.json`) checked and replayed; the replay equal to `sample_apply.txt`.
+- `bash skse/check.sh`: the plugin's writer makes exactly `sample_state.json`, and its own reader takes every line of
+  `sample_apply.txt` as the kind meant: the round trip between the plugin and tools/savecarry.
 - `tools/tests/test_savecarry_files.py`: a save and a plugin made in the test and read back; the copy step on a fake
   folder, which it never writes.
 - `tools/tests/test_carry_plugin.py`: the machine script, with the machine and the build stood in for.

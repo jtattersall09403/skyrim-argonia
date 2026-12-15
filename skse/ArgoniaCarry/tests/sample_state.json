@@ -1,0 +1,121 @@
+{
+ "schema": 1,
+ "source_save": "loaded copy",
+ "player": {
+  "name": "Seeks-Far",
+  "race": "013746:Skyrim.esm",
+  "race_edid": "ArgonianRace",
+  "sex": "male",
+  "level": 5,
+  "skills": {
+   "OneHanded": 15,
+   "TwoHanded": 15,
+   "Marksman": 15,
+   "Block": 15,
+   "Smithing": 15,
+   "HeavyArmor": 15,
+   "LightArmor": 15,
+   "Pickpocket": 15,
+   "Lockpicking": 15,
+   "Sneak": 15,
+   "Alchemy": 15,
+   "Speechcraft": 15,
+   "Alteration": 15,
+   "Conjuration": 15,
+   "Destruction": 15,
+   "Illusion": 15,
+   "Restoration": 15,
+   "Enchanting": 15
+  },
+  "attributes": {
+   "Health": 100,
+   "Magicka": 100,
+   "Stamina": 100
+  },
+  "perks": [
+   "0BABE4:Skyrim.esm"
+  ],
+  "spells": [
+   "012FCD:Skyrim.esm"
+  ]
+ },
+ "quests": [
+  {
+   "edid": "ARG_MN01",
+   "stage": 40,
+   "completed": false,
+   "objectives_done": [
+    10
+   ],
+   "objectives_shown": [
+    20
+   ]
+  }
+ ],
+ "inventory": [
+  {
+   "form": "012EB7:Skyrim.esm",
+   "count": 1,
+   "equipped": true,
+   "temper": 1.4,
+   "enchant_effects": [
+    {
+     "effect": "04605A:Skyrim.esm",
+     "magnitude": 10,
+     "area": 0,
+     "duration": 1
+    }
+   ],
+   "enchant_kind": "weapon",
+   "charge": 500
+  },
+  {
+   "form": "00000F:Skyrim.esm",
+   "count": 120
+  }
+ ],
+ "world": {
+  "dead": [
+   "0184E1:ArgoniaNWPlaces.esp"
+  ],
+  "days_passed": 3.5,
+  "hour": 14
+ },
+ "native": {
+  "markers": [
+   "FF0010:ArgoniaNewWorld.esm"
+  ],
+  "face": {
+   "headparts": [
+    "0D6B7A:Skyrim.esm"
+   ],
+   "morphs": [
+    0.5,
+    -0.25
+   ],
+   "parts": [
+    3
+   ],
+   "weight": 50,
+   "tints": [
+    {
+     "type": 6,
+     "r": 80,
+     "g": 120,
+     "b": 60,
+     "alpha": 0.8
+    }
+   ]
+  }
+ },
+ "location": {
+  "worldspace": "000800:ArgoniaNewWorld.esm",
+  "worldspace_edid": "ArgoniaNewWorld",
+  "cx": 1,
+  "cy": -2,
+  "x": 4100,
+  "y": -8000,
+  "z": 120.5,
+  "angle": 90
+ }
+}

@@ -2,12 +2,33 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
+#include <iterator>
 
 using namespace argonia::carry;
 
 #define CHECK(x) do { if (!(x)) { std::printf("FAIL %s:%d %s\n", __FILE__, __LINE__, #x); std::exit(1); } } while (0)
 
-int main() {
+// the apply file tools/savecarry/carry.py writes from sample_state.json (kept beside this test): every line is read
+// as the kind its first character means
+void check_apply_file(const char* path) {
+  std::ifstream in(path);
+  CHECK(in.good());
+  std::string text((std::istreambuf_iterator<char>(in)), {});
+  int n = 0;
+  for (auto& l : parse(text)) {
+    if (l.text.empty()) continue;
+    ++n;
+    char c = l.text[0];
+    Kind want = c == ';' ? Kind::comment : l.text.rfind("@wait", 0) == 0 ? Kind::wait
+              : l.text.rfind("@expect", 0) == 0 ? Kind::expect : c == '@' ? Kind::native : Kind::console;
+    CHECK(l.kind == want);
+  }
+  CHECK(n > 50);
+}
+
+int main(int argc, char** argv) {
+  if (argc > 1) check_apply_file(argv[1]);
   auto l = parse_line("setstage ARG_MN01 40\r");
   CHECK(l.kind == Kind::console && l.text == "setstage ARG_MN01 40");
   l = parse_line("@expect stage ARG_MN01 40");
