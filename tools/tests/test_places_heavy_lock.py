@@ -903,3 +903,12 @@ def test_the_runnable_count_is_the_smaller_of_the_instant_count_and_the_load(mon
     monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
     monkeypatch.setattr(HL.os, "getloadavg", lambda: (0.5, 0.5, 0.5))
     assert HL.run_queue() <= 0.5
+
+
+def test_one_outlying_run_never_charges_every_later_run(tmp_path):
+    """2026-12-15 13:32: `interiors helstrom check --all` charged 8.2 GB (one run of 7.98 among 0.6) holding 1.1."""
+    from tools.places import heavy_lock as HL
+    for gb in (0.59, 0.57, 0.59, 0.76, 7.98):
+        HL.record(tmp_path, "places interiors helstrom check", gb * HL.GB)
+    assert abs(HL.admit_estimate(tmp_path, "places interiors helstrom check") / HL.GB - 0.76 * HL.MARGIN) < 0.01
+    assert abs(HL.estimate(tmp_path, "places interiors helstrom check") / HL.GB - 7.98) < 0.01   # the heap bound's

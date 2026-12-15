@@ -237,6 +237,17 @@ def _estimate(d: Path, kind: str) -> float | None:
     return max(runs) * GB if runs else None
 
 
+def admit_estimate(d: Path, kind: str) -> float | None:
+    """What a kind is charged to start: the median of its last three runs and the margin, at most its largest run. One
+    outlying run (an `interiors check` of 7.98 GB among runs of 0.6) charged every later run 8.2 GB and held the
+    machine (2026-12-15 13:32); a run that grows past its charge is charged what it holds as it runs (the sampler).
+    The heap bound a seed is given stays its largest run (heap_bound)."""
+    import statistics
+    raw = estimates(d)
+    runs = current_runs(raw, strict=True).get(kind) or current_runs(raw).get(kind)
+    return min(max(runs), statistics.median(runs[-3:]) * MARGIN) * GB if runs else None
+
+
 def _fresh(f: Path, now: float) -> bool:
     """A waiter's ticket touched within STUCK_S. Another waiter removes its own ticket outside the admission lock (it was
     admitted, or it ended), so a ticket listed a moment ago may be gone: a gone ticket waits for nothing."""
@@ -584,7 +595,7 @@ def first_charge(d: Path, kind: str) -> float:
 def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None) -> tuple[bool, str]:
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
-    est = estimate(d, kind) if fixed is None else fixed
+    est = admit_estimate(d, kind) if fixed is None else fixed
     if est is None:   # never measured: charged the typical measured peak of the machine's kinds, grown as it runs
         est = first_charge(d, kind)
     # what the waiter already holds (a refresh loads its place before it asks) is part of its need, not memory missing
@@ -737,7 +748,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                         except OSError:
                             pass
                 if rules.may_run(d, ticket, kind, q, ok, now):
-                    est = estimate(d, kind) if fixed is None else fixed
+                    est = (rules.admit_estimate(d, kind) if hasattr(rules, "admit_estimate") else estimate(d, kind)) \
+                        if fixed is None else fixed
                     first = est is None
                     if first:   # its measuring run: charged its family's typical peak, grown by the sampler as it runs
                         est = rules.first_charge(d, kind) if hasattr(rules, "first_charge") else 0.5 * GB
