@@ -905,11 +905,11 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
 # Skyrim lines a road's edge with shrubs and flowers (docs/research/skyrim/roads.md rules 12, 14): per 100 m2 in the
 # first three metres outside the edge, shrubs and ferns 2.8, 2.2, 1.2 and flowers 1.6, 1.0, 0.5, 13 and 21 times the
 # open ground's: 12.4 shrubs and 6.2 flowers per 100 m of road, both sides. Ours: (kind, candidates per km of road
-# both sides, metres beyond the corridor, the natural classes whose bases the cell and its neighbours grow, never a
+# both sides, metres beyond the surface edge, the natural classes whose bases the cell and its neighbours grow, never a
 # tree). Only some candidates seat (wet, steep, within 1 m of another thing): on the roads by Jal-Veesa these rates
-# give 11.3 shrubs and 7.1 flowers per 100 m. The corridor (the walked width and a grass blade's reach) stays bare.
-VERGE = (("shrub", 420.0, 0.0, 3.0, ("understorey", "fern", "reed")),
-         ("flower", 330.0, 0.0, 3.0, ("herb",)))
+# give 12.7 shrubs and 8.0 flowers per 100 m. The walked width and its first half metre stay bare.
+VERGE = (("shrub", 420.0, 0.5, 3.5, ("understorey", "fern", "reed")),
+         ("flower", 330.0, 0.5, 3.5, ("herb",)))
 VERGE_CLEAR_M = {"road_fence": 2.0, "road_signpost": 4.0, "road_signarm": 4.0}
 
 
@@ -917,7 +917,6 @@ def verge_dressing(W: World, P: Palette, R: Roads, cells: set, local: dict, keep
     """The verge's plants along every dry road run whose middle lies in `cells`, from the bases the cell's own
     natural things use (`local`: (cx, cy) -> {class: [db ids]}), seated as road dressing, and none within
     VERGE_CLEAR_M of a fence or a signpost (`keep_clear`: [(cls, x, y)])."""
-    from tools.newworld.world.roadpatch import GRASS_REACH_M
     out = []
     for si, (p0, p1, edge, rid) in enumerate(R.segs):
         mid = (p0 + p1) / 2
@@ -935,7 +934,7 @@ def verge_dressing(W: World, P: Palette, R: Roads, cells: set, local: dict, keep
                 continue
             for _ in range(rng.poisson(per_km * L / 1000.0)):
                 s_ = rng.uniform(0, L); side = rng.choice((-1, 1))
-                off = edge + GRASS_REACH_M + rng.uniform(lo, hi)
+                off = edge + rng.uniform(lo, hi)
                 q = p0 + t * s_ * UPM + nrm * side * off * UPM
                 out.append(("dress", kind, ids[rng.integers(len(ids))], q, None))
     if keep_clear and out:
