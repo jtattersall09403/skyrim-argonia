@@ -7590,6 +7590,10 @@
     {
      "path": "SKSE/Plugins/CommunityShaders/Weathers/0x80BBD~ArgoniaNewWorld.esm.json",
      "text": "{\"_argonia\": {\"weather\": \"ANW_W_ValleyOfStorms_Steam\", \"class\": \"river-corridor\", \"band\": \"north\", \"kind\": \"steam\", \"region\": \"valley-of-storms\", \"look\": \"A\"}, \"featureSettings\": {\"ExponentialHeightFog\": {\"__enabled\": true, \"Fog Density\": 0.1079, \"Fog Height\": -380.0, \"Fog Height Falloff\": 2.0, \"Directional Inscattering Multiplier\": 1.0, \"volumetricFogEnabled\": true, \"disableVanillaFog\": true, \"Original Fog Color Amount\": 1.0, \"Fog Inscattering Color\": [0.0, 0.0, 0.0, 0.0], \"Inscattering Cubemap Tint\": [1.0, 1.0, 1.0, 0.0], \"Volumetric Albedo\": [1.0, 0.962, 0.87, 1.0]}}}\n"
+    },
+    {
+     "path": "SKSE/Plugins/CommunityShaders/Weathers/0xA6858~Skyrim.esm.json",
+     "text": "{\"_argonia\": {\"weather\": \"WorldMapWeather\", \"map\": true}, \"featureSettings\": {\"ExponentialHeightFog\": {\"__enabled\": true, \"Fog Density\": 0.00298, \"Fog Height\": 22000.0, \"Fog Height Falloff\": 0.001, \"Start Distance\": 0.0, \"disableVanillaFog\": true, \"volumetricFogEnabled\": false, \"Directional Inscattering Multiplier\": 0.6, \"Original Fog Color Amount\": 0.25, \"Fog Inscattering Color\": [0.8, 0.74, 0.5, 1.0], \"Inscattering Cubemap Tint\": [1.0, 1.0, 1.0, 0.0], \"Volumetric Albedo\": [0.8, 0.74, 0.5, 1.0]}}}\n"
     }
    ],
    "ai_clause_evidence": {
