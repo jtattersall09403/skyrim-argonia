@@ -34,7 +34,7 @@ function(argonia_plugin name)
   cmake_parse_arguments(P "" "COMPONENT" "SOURCES" ${ARGN})
   add_commonlibsse_plugin(${name}
     NAME "${name}"
-    AUTHOR "The Elder Scrolls Argonia"
+    AUTHOR "Elder Souls: Argonia"
     VERSION ${PROJECT_VERSION}
     USE_ADDRESS_LIBRARY
     SOURCES ${P_SOURCES})
