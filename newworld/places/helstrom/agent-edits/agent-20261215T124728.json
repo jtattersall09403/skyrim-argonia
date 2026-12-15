@@ -1,0 +1,514 @@
+{
+ "save_id": "agent-20261215T124728",
+ "place_id": "helstrom",
+ "name": "the Singing House dressed as the house of the dead (#128 item 39): six grave stakes lining the walk from the door, newest nearest it, a child's among them, candle lanterns and mourners' candles at their feet, two mourners' benches on the singing floor at the north end; the carving bench and the cypress logs kept for Huzeel-Tan's stakes",
+ "at": "2026-12-15T12:47:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK001RJPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF781",
+    "kind": "building",
+    "pos": [
+     4330.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a grave stake of Helstrom's dead, its mark new-carved by Huzeel-Tan, the most lately sung nearest the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK002RJPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF782",
+    "kind": "building",
+    "pos": [
+     4670.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a new stake across the walk from it, the mark still pale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK003RJPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF785",
+    "kind": "building",
+    "pos": [
+     4330.0,
+     -6750.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stake waiting for its singing, the mark carved and not yet blackened",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK004RJPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF783",
+    "kind": "building",
+    "pos": [
+     4670.0,
+     -6750.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a child's short stake, carved for a hatchling of the Mud Lane",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK005RJPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF784",
+    "kind": "building",
+    "pos": [
+     4330.0,
+     -6500.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an older stake, sung and not yet taken out to the roots",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK006RJPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF781",
+    "kind": "building",
+    "pos": [
+     4670.0,
+     -6500.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the last stake of the walk, nearest the singing floor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK007RJPLACE",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     4385.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle lantern at the foot of the newest stake, lit through the singing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK007RJPLACEL",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     4387.6,
+     -6999.2,
+     5823.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:02D847 carries where the game places it"
+   },
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK008RJPLACE",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     4615.0,
+     -6750.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle lantern at the child's stake",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 8,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK008RJPLACEL",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     4617.6,
+     -6749.2,
+     5823.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:02D847 carries where the game places it"
+   },
+   "n": 10,
+   "stroke": 8,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK009RJPLACE",
+    "base": "Skyrim.esm:0C841C",
+    "kind": "clutter",
+    "pos": [
+     4615.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "candles left by mourners at a new stake",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 9,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK009RJPLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     4616.6,
+     -6999.7,
+     5906.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C841C carries where the game places it"
+   },
+   "n": 12,
+   "stroke": 9,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK010RJPLACE",
+    "base": "Skyrim.esm:0C841C",
+    "kind": "clutter",
+    "pos": [
+     4385.0,
+     -6500.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "candles left at the old stake",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 10,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK010RJPLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     4386.6,
+     -6499.7,
+     5906.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C841C carries where the game places it"
+   },
+   "n": 14,
+   "stroke": 10,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK011RJPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     4400.0,
+     -6330.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bench for the mourners on the singing floor, facing where the grave-singer sings",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 11,
+   "at": "2026-12-15T12:47:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK012RJPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     4600.0,
+     -6330.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second mourners' bench beside it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 12,
+   "at": "2026-12-15T12:47:28Z"
+  }
+ ]
+}
