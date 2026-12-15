@@ -518,3 +518,4 @@
 {"item": "ask:tsonac-design:landed", "state": "done", "evidence": "c88ba319a newworld/places/tsonac/design.md", "at": "2026-12-14T23:35:57Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver a2e7907f3610a0967 (successor)", "evidence": "deliver a2e7907f3610a0967 (successor)", "at": "2026-12-15T00:53:55Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (successor 2)", "at": "2026-12-15T02:18:40Z"}
+{"item": "ask:i125-1:landed", "state": "done", "evidence": "answered in the one results comment on #125 (issuecomment-7715900164); a research ask with nothing to deploy or see", "at": "2026-12-15T02:42:25Z"}
