@@ -1,0 +1,1019 @@
+{
+ "save_id": "agent-20261215T133540",
+ "place_id": "helstrom",
+ "name": "the Singing House given its singing floor (#128 item 39): the stake of the one being sung stands on a rug at the hall's north end with candles at its foot, six mourners' benches face it, the stakes of the other dead line the side walls with mourners' candles, three lanterns hung on ropes over the walk and benches in place of lanterns on the floor",
+ "at": "2026-12-15T13:35:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK001RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4330.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4180.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK003RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4330.0,
+     -6750.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4180.0,
+     -6750.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK005RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4330.0,
+     -6500.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4180.0,
+     -6500.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK002RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4670.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4820.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK004RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4670.0,
+     -6750.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4820.0,
+     -6750.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK007RJPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK007RJPLACE",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     4385.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle lantern at the foot of the newest stake, lit through the singing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK008RJPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK008RJPLACE",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     4615.0,
+     -6750.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle lantern at the child's stake",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK009RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4615.0,
+     -7000.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4820.0,
+     -6955.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK010RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4385.0,
+     -6500.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4180.0,
+     -6455.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK006RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4670.0,
+     -6500.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4500.0,
+     -6180.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK006RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4500.0,
+     -6180.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4500.0,
+     -6180.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK011RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4400.0,
+     -6330.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4400.0,
+     -6420.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR11SingingHouse",
+   "id": "helstrom.LOOK012RJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4600.0,
+     -6330.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4600.0,
+     -6420.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK016RJPLACE",
+    "base": "King of the Murkmire.esp:03608B",
+    "kind": "clutter",
+    "pos": [
+     4500.0,
+     -6180.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the singing floor: a rug under the stake of the one being sung, where the grave-singer stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK017RJPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     4400.0,
+     -6570.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a mourners' bench facing the singing floor, the households of the dead sit here while their dead are sung",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK018RJPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     4600.0,
+     -6570.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a mourners' bench facing the singing floor, the households of the dead sit here while their dead are sung",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK019RJPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     4400.0,
+     -6720.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a mourners' bench facing the singing floor, the households of the dead sit here while their dead are sung",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK020RJPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     4600.0,
+     -6720.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a mourners' bench facing the singing floor, the households of the dead sit here while their dead are sung",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK021RJPLACE",
+    "base": "Skyrim.esm:0C841C",
+    "kind": "clutter",
+    "pos": [
+     4420.0,
+     -6150.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "candles at the foot of the stake being sung",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK021RJPLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     4421.6,
+     -6149.7,
+     5906.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C841C carries where the game places it"
+   },
+   "n": 20,
+   "stroke": 19,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK022RJPLACE",
+    "base": "Skyrim.esm:0C841C",
+    "kind": "clutter",
+    "pos": [
+     4580.0,
+     -6150.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "candles at the other side of the stake being sung",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 20,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK022RJPLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     4581.6,
+     -6149.7,
+     5906.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C841C carries where the game places it"
+   },
+   "n": 22,
+   "stroke": 20,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK023RJPLACE",
+    "base": "King of the Murkmire.esp:2F01D6",
+    "kind": "clutter",
+    "pos": [
+     4500.0,
+     -6250.0,
+     6250.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern hung on its rope over the hall, lighting the walk and the benches",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 21,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK023RJPLACEL",
+    "base": "Dragonborn.esm:0336E8",
+    "kind": "light",
+    "pos": [
+     4501.0,
+     -6250.5,
+     6123.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:2F01D6 carries where the game places it"
+   },
+   "n": 24,
+   "stroke": 21,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK024RJPLACE",
+    "base": "King of the Murkmire.esp:2F01D6",
+    "kind": "clutter",
+    "pos": [
+     4500.0,
+     -6650.0,
+     6250.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern hung on its rope over the hall, lighting the walk and the benches",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 22,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK024RJPLACEL",
+    "base": "Dragonborn.esm:0336E8",
+    "kind": "light",
+    "pos": [
+     4501.0,
+     -6650.5,
+     6123.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:2F01D6 carries where the game places it"
+   },
+   "n": 26,
+   "stroke": 22,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK025RJPLACE",
+    "base": "King of the Murkmire.esp:2F01D6",
+    "kind": "clutter",
+    "pos": [
+     4500.0,
+     -7050.0,
+     6250.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern hung on its rope over the hall, lighting the walk and the benches",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 23,
+   "at": "2026-12-15T13:35:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR11SingingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK025RJPLACEL",
+    "base": "Dragonborn.esm:0336E8",
+    "kind": "light",
+    "pos": [
+     4501.0,
+     -7050.5,
+     6123.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:2F01D6 carries where the game places it"
+   },
+   "n": 28,
+   "stroke": 23,
+   "at": "2026-12-15T13:35:40Z"
+  }
+ ]
+}
