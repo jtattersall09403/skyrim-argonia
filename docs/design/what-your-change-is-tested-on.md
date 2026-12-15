@@ -34,6 +34,12 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   registers how, and `make land` runs it); where one still stops on a ledger, `python3 tooling/ledgers.py single
   <file>`, never both sides' lines kept.
 
+- The owner plays one character on through the updates, and his save finds our records by form id: in every form-id
+  ledger (the places', the quests', the scenes', the world's, the markers', Argonia.esp's) a key main holds never
+  moves, goes or gives its id to another key. `make land` runs `python -m tools.savecarry.compat --base origin/main`
+  (1 s) on every ledger change; a rename that keeps its id passes; a record taken out on purpose keeps its id dead by a
+  row in `tools/savecarry/gone.jsonl`. Never renumber a landed key.
+
 ## A place's people, work stops, walks or outdoor pieces
 
 A change to any of these is finished only when you have made that place's game files in your own tree and run its
@@ -255,6 +261,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   (`skse/ArgoniaNaming`) is proven at every update by the new-game proof (`tools/ingame/newgame_proof.sh`): a new
   game, Done by its key, and the plugin's log and the game's state read after it; its one line is in the update's
   summary ("A new game stays paused after Done" when it fails). The update is never refused for it.
+- `skse/ArgoniaCarry` is never in the default build (EXCLUDE_FROM_ALL): `infra/gpu-box/carry_plugin.sh` compiles it
+  alone in a walk session, so a fault in it never holds an update up. Its core runs in `bash skse/check.sh`, and the
+  round trip of what it writes and reads with tools/savecarry runs in `tools/tests/test_savecarry.py`.
 
 ## The world map's markers
 
