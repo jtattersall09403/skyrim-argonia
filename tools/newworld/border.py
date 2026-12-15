@@ -69,10 +69,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     esm = str((REPO / a.plugin / ESM) if not Path(a.plugin).is_absolute() else Path(a.plugin) / ESM)
     if a.step == "apply":
-        return plugin("apply", esm, str(DATA), write_boxes(Path(esm).parent))
+        return plugin("apply", esm, str(DATA), f"--boxes={write_boxes(Path(esm).parent)}")
     with open(Path(esm).parent / "border-check.txt", "w") as out:
         rc = 0
-        for args in (("check", esm, write_boxes(Path(esm).parent)), ("bethesda", str(DATA))):
+        for args in (("check", esm, f"--boxes={write_boxes(Path(esm).parent)}"), ("bethesda", str(DATA))):
             p = subprocess.run(["dotnet", str(DLL), "nwborders", *args], cwd=REPO, capture_output=True, text=True,
                                env={**os.environ, "DOTNET_ROOT": str(Path.home() / ".dotnet")})
             sys.stdout.write(p.stdout + p.stderr)

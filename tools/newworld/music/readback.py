@@ -12,6 +12,11 @@ as "here"; a location's parent is the larger area (WhiterunLocation -> WhiterunH
 region has a location of its name under the world's, set on every cell of the region."""
 from __future__ import annotations
 
+from pathlib import Path
+
+# the places table; the small world points it at the block's own places (tools.newworld.small reroot)
+DB = Path(__file__).resolve().parents[3] / "newworld/story/data/db"
+
 PLAYER = "000014:Skyrim.esm"
 ACTOR_FNS = {"GetInWorldspace", "GetInCurrentLocation", "GetIsID", "HasKeyword", "GetInCell"}
 DEFAULT_TYPES = ("MUSCombat", "MUSCombatBoss", "MUSSpecialDeath", "MUSSpecialSuccess", "MUSDiscoveryGeneric")
@@ -87,7 +92,8 @@ def place_rows(H: dict, cells: dict, has, places: dict) -> list[tuple]:
         if not ok:
             bad.append(edid)
     rows = [("every city and town plays its own piece in its music cells (each cell sets the place's type itself)",
-             f"{len(places) - len(bad)}/{len(places)}", bool(places) and not bad, f"wrong: {bad[:4]}" if bad else f"{laid} cells")]
+             f"{len(places) - len(bad)}/{len(places)}", not bad,
+             f"wrong: {bad[:4]}" if bad else f"{laid} cells" if places else "no city or town with its piece in this world")]
     return rows + [priority_row(H, places), start_row(H)]
 
 
@@ -103,7 +109,7 @@ def priority_row(H: dict, places: dict) -> tuple:
             and ((types.get(regs[e].get("music")) or {}).get("priority") is None or land is None
                  or types[regs[e]["music"]]["priority"] >= land)]
     return ("every city and town music type cuts in over the land's (a lower priority number than every exploring type)",
-            f"{len(places) - len(slow)}/{len(places)}", bool(places) and land is not None and not slow,
+            f"{len(places) - len(slow)}/{len(places)}", not places or (land is not None and not slow),
             f"same or behind the land's {land}: {slow[:4]}" if slow else f"land {land}")
 
 
@@ -241,12 +247,12 @@ def location_rows(H: dict, cells: dict, places: list | None = None) -> list[tupl
 def expected_places(repo=None) -> dict:
     """region edid -> slot for every city and town whose piece is made (records.json cities, towns; pieces.json)."""
     import json
-    from pathlib import Path
+    db = Path(repo) / "newworld/story/data/db" if repo else DB
     repo = Path(repo or Path(__file__).resolve().parents[3])
     rec = json.loads((repo / "newworld/sources/music/records.json").read_text())
     made = {p["id"] for p in json.loads((repo / "newworld/sources/music/pieces.json").read_text())["pieces"] if not p.get("pending")}
     out = {}
-    for line in (repo / "newworld/story/data/db/place.jsonl").read_text().splitlines():
+    for line in (db / "place.jsonl").read_text().splitlines():
         p = json.loads(line)
         slot = rec.get("cities", {}).get(p["id"]) if p["place_kind_id"] == "city" else \
             rec.get("towns", {}).get(p["region_id"]) if p["place_kind_id"] == "town" else None

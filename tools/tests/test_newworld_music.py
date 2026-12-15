@@ -293,3 +293,16 @@ def test_music_overrides_copy_the_winner_through_foreign_copy():
     assert "CreateFromBinaryOverlay" not in CS
     assert 'fc.Plugin("Skyrim.esm")' in CS
     assert "sky.SoundDescriptors.First" not in CS and "sky.MusicTypes.First(m => m.FormKey == fk)" not in CS
+
+
+def test_the_small_world_judges_its_own_places():
+    """The read-back's city and town rows judge the world's own places table: the province holds them all, the small
+    world's block only its own (often none), so a block with no city or town passes them instead of failing 0/21."""
+    from tools.newworld import small, verify  # noqa: F401  verify loads the read-back, so the reroot reaches it
+    from tools.newworld.music import readback
+    assert len(readback.expected_places()) >= 10
+    with small.rerooted(root=Path(small.ROOT)):
+        small_db = readback.DB
+    assert small_db == Path(small.ROOT) / "db"
+    assert readback.place_rows({}, {}, lambda k: True, {})[0][2]
+    assert readback.priority_row({}, {})[2]

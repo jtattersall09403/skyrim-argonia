@@ -41,6 +41,8 @@ import traceback
 from collections import Counter
 from pathlib import Path
 
+from tools.newworld.music import readback as music_readback  # loaded here, so the small world reroots its places table
+
 
 def behaves_as_authored(b: dict, auth: dict) -> list[str]:
     """How a built creature's behaviour (eco_npcs.tsv row) differs from its author's record (eco_authored.tsv row) with
@@ -586,7 +588,7 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
 
     @section(rep, "music", want)
     def _music():
-        from tools.newworld.music import readback  # what plays where, and combat in the world (walk 2 L9, L14)
+        readback = music_readback  # what plays where, and combat in the world (walk 2 L9, L14)
         for req, v, ok, det in readback.music_rows(H, cells, assets().has):
             rep.row("music", req, v, ok, det)
         for req, v, ok, det in readback.place_rows(H, cells, assets().has, readback.expected_places()):
@@ -596,7 +598,7 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
 
     @section(rep, "location", want)
     def _location():
-        from tools.newworld.music import readback  # the region's name where the player is told it (walk 2 L29)
+        readback = music_readback  # the region's name where the player is told it (walk 2 L29)
         lp = plugin / "map/locations.json"
         places = json.loads(lp.read_text())["locations"] if lp.exists() else None
         for req, v, ok, det in readback.location_rows(H, cells, places):
