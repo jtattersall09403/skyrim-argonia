@@ -120,6 +120,30 @@ def heading(rid: str, at: str, roads, poly, look_m: float = ARM_LOOK_M) -> float
     return math.atan2(y - y0, x - x0)
 
 
+def route(at: str, rid: str, to: str, nodes, roads, adj, poly, places) -> list:
+    """The polyline from node `at` along road `rid` and on, junction by junction, by the branch that reaches place
+    `to` soonest, to `to`: a fork inside `at`'s built area is passed, so the post stands where the way to `to`
+    leaves the built area, past the fork."""
+    pts, n, r, seen = [], at, rid, {at}
+    while True:
+        seg = poly[r] if roads[r]["from_node_id"] == n else list(reversed(poly[r]))
+        pts += seg if not pts else seg[1:]
+        n = roads[r]["to_node_id"] if roads[r]["from_node_id"] == n else roads[r]["from_node_id"]
+        if nodes[n].get("place_id") == to or n in seen:
+            return pts
+        seen.add(n)
+        best = None
+        for r2, m, L in sorted(adj[n]):
+            if r2 == r:
+                continue
+            got = first_place(m, L, n, nodes, adj, places)
+            if got and got[0] == to and (best is None or got[1] < best[0]):
+                best = (got[1], r2)
+        if best is None:
+            return pts
+        r = best[1]
+
+
 def patched(row: dict, nodes, roads, adj, poly, places, fp) -> dict:
     """A patch row's post: where the road from place `at` to place `to` leaves `at`'s built area (OUT_M beyond the
     widest footprint round its node), one arm down the road to `to` and one back to `at`, as a walker leaving the
@@ -127,7 +151,7 @@ def patched(row: dict, nodes, roads, adj, poly, places, fp) -> dict:
     at = next(k for k, n in nodes.items() if n.get("kind") == "place" and n.get("place_id") == row["at"])
     rid, other, length = next((r, m, L) for r, m, L in sorted(adj[at])
                               if (first_place(m, L, at, nodes, adj, places) or ("",))[0] == row["to"])
-    pts = poly[rid] if roads[rid]["from_node_id"] == at else list(reversed(poly[rid]))
+    pts = route(at, rid, row["to"], nodes, roads, adj, poly, places)
     x0, y0 = nodes[at]["world_x"], nodes[at]["world_y"]
     r = max([rr for a, b, rr in fp if math.hypot(a - x0, b - y0) < rr] + [0.0]) + OUT_M * UPM
     walked, (px, py) = 0.0, pts[0]
@@ -145,6 +169,7 @@ def patched(row: dict, nodes, roads, adj, poly, places, fp) -> dict:
             fx, fy = px + (x - px) * hi, py + (y - py) * hi
             walked += seg * hi
             ahead = math.atan2(y - py, x - px)
+            on = [(fx, fy)] + [q for q in pts[pts.index((x, y)):]]
             break
         walked, px, py = walked + seg, x, y
     else:
@@ -156,7 +181,27 @@ def patched(row: dict, nodes, roads, adj, poly, places, fp) -> dict:
              "heading": round((ahead + math.pi) % (2 * math.pi), 5)}]
     arms.sort(key=lambda a: (-a["road_m"], a["place"]))
     return {"node": row["id"].replace(".", "").replace("-", ""), "x": fx, "y": fy, "px": None, "py": None,
-            "arms": arms, "all_headings": [a["heading"] for a in arms], "patch": row["id"], "road": rid}
+            "arms": arms, "all_headings": [a["heading"] for a in arms], "patch": row["id"], "road": rid, "on": on}
+
+
+def slide(p: dict, within, step_m: float = 5.0, max_m: float | None = None) -> dict | None:
+    """A patch post moved on down its way (`on`) in step_m steps until `within` no longer refuses its spot (a
+    place's pad reaching past its footprint), its arms' distances kept true; None past max_m."""
+    line, moved = p["on"], 0.0
+    for (ax, ay), (bx, by) in zip(line, line[1:]):
+        L = math.hypot(bx - ax, by - ay)
+        t = 0.0
+        while t < L:
+            t = min(t + step_m * UPM, L)
+            moved += min(step_m * UPM, L)
+            x, y = ax + (bx - ax) * t / L, ay + (by - ay) * t / L
+            if moved > (max_m or SLIDE_MAX_M) * UPM:
+                return None
+            if not within(x, y):
+                d = moved / UPM
+                arms = [dict(a, road_m=round(a["road_m"] + (-d if a.get("lead") else d), 1)) for a in p["arms"]]
+                return dict(p, x=x, y=y, arms=arms)
+    return None
 
 
 def patch_rows(path: Path = PATCHES) -> list[dict]:
@@ -195,6 +240,9 @@ def plan(db: Path = DB, patches: Path | None = None) -> list[dict]:
         fp = footprints(db)
         out += [patched(r, nodes, roads, adj, poly, places, fp) for r in rows]
     return out
+
+
+SLIDE_MAX_M = 100.0   # a patch post walks at most this far on to leave a place's pad
 
 
 def arm_edid(place_id: str) -> str:
@@ -253,6 +301,9 @@ def lay(posts: list[dict], ground, clear, ok, within=lambda x, y: None) -> tuple
     refs, refused = [], []
     for p in posts:
         w = within(p["x"], p["y"])
+        if w and p.get("on"):
+            q = slide(p, within)
+            p, w = (q, None) if q else (p, w)
         if w:
             refused.append({"node": p["node"], "why": w, "fault": False})
             continue

@@ -134,3 +134,35 @@ def test_an_arm_texture_is_read_under_textures_and_found_in_the_load_order():
                 for b in good]
     assert any("starts with textures" in f for f in S.texture_faults(prefixed, where))
     assert any("in no loose file" in f for f in S.texture_faults(good, lambda p: None))
+
+
+def test_a_patch_post_passes_a_fork_inside_the_place_and_stands_on_the_way_on(tmp_path):
+    db = _db(tmp_path)
+    pl = [json.loads(x) for x in (db / "place.jsonl").read_text().splitlines()]
+    for p in pl:
+        if p["id"] == "a":
+            p["footprint_radius_m"] = 520      # the fork J (500 m from Alpha) lies inside Alpha's built area
+    (db / "place.jsonl").write_text("\n".join(json.dumps(p) for p in pl) + "\n")
+    rows = tmp_path / "patches.jsonl"
+    rows.write_text(json.dumps({"id": "signs.0009", "at": "a", "to": "b", "why": "t", "by": "t"}) + "\n")
+    p = [q for q in S.plan(db, rows) if q.get("patch") == "signs.0009"][0]
+    # past J the way to Beta is road 2 north: the post stands where road 2 is 520 m + OUT_M from Alpha
+    y = math.sqrt((520 + S.OUT_M) ** 2 - 500 ** 2)
+    assert math.isclose(p["x"], 0, abs_tol=1) and math.isclose(p["y"], y * U, abs_tol=1)
+    arms = {a["place"]: a for a in p["arms"]}
+    assert math.isclose(arms["b"]["road_m"], 300 - y, abs_tol=0.2)
+    assert math.isclose(arms["b"]["heading"], math.pi / 2, abs_tol=1e-4)
+
+
+def test_a_patch_post_on_a_pad_past_the_footprint_slides_on_down_its_way(tmp_path):
+    db = _db(tmp_path)
+    rows = tmp_path / "patches.jsonl"
+    rows.write_text(json.dumps({"id": "signs.0001", "at": "b", "to": "a", "why": "t", "by": "t"}) + "\n")
+    p = [q for q in S.plan(db, rows) if q.get("patch") == "signs.0001"][0]
+    pad = lambda x, y: "inside a place's pad or built area" if y > 220 * U else None  # noqa: E731  Beta's pad to 80 m
+    q = S.slide(p, pad)
+    assert q is not None and q["y"] <= 220 * U and q["y"] > 210 * U
+    d = (p["y"] - q["y"]) / U
+    arms = {a["place"]: a["road_m"] for a in q["arms"]}
+    assert math.isclose(arms["a"], {a["place"]: a["road_m"] for a in p["arms"]}["a"] - d, abs_tol=0.2)
+    assert S.slide(p, lambda x, y: "on water") is None       # never past SLIDE_MAX_M
