@@ -531,3 +531,4 @@
 {"item": "ask:dawnstar-gideon-riften-archon:landed", "state": "done", "evidence": "answered in the one results comment on #125 (issuecomment-7715900164); a research ask with nothing to deploy or see", "at": "2026-12-15T02:44:50Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (successor 2)", "at": "2026-12-15T02:47:09Z"}
 {"item": "ask:kit-structures-skill:landed", "state": "open", "evidence": "owner rejected the published page 2026-12-14 (thatch, hovering stairs, known faults listed); lane ae08bcb3c03a8e101 is reworking it", "at": "2026-12-15T02:48:15Z"}
+{"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (stone structures, successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (stone structures, successor 2)", "at": "2026-12-15T02:48:41Z"}
