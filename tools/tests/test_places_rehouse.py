@@ -103,3 +103,16 @@ def test_refit_takes_an_agents_lantern_with_the_light_laid_for_it(tmp_path):
     (tmp_path / "pl" / "spaces" / "exterior" / "refs.jsonl").write_text("")
     with pytest.raises(ValueError, match="doors outside"):   # past the hand check: no door outside in this tree
         rehouse.rehouse("pl", "R", "c/d", "a reason of more than six words here", places=tmp_path, refit=True)
+
+
+def test_the_couple_shares_the_double_and_a_sleeper_past_the_beds_keeps_no_old_bed(tmp_path):
+    pdir = tmp_path / "pl"
+    pdir.mkdir()
+    folk = [{"id": "kin", "household": {"relation": "kin"}, "bed": {"space": "R", "ref": "old1"}},
+            {"id": "head", "household": {"relation": "head"}, "bed": {"space": "R", "ref": "old2"}},
+            {"id": "wife", "household": {"relation": "partner"}, "bed": {"space": "R", "ref": "old3"}}]
+    (pdir / "people.jsonl").write_text("".join(json.dumps(p) + "\n" for p in folk))
+    got = rehouse.sleep(pdir, "R", [("double", 2)])
+    rows = {p["id"]: p for p in map(json.loads, (pdir / "people.jsonl").read_text().splitlines())}
+    assert rows["head"]["bed"]["ref"] == rows["wife"]["bed"]["ref"] == "double"
+    assert "ref" not in rows["kin"]["bed"] and got["without_a_bed"] == ["kin"]

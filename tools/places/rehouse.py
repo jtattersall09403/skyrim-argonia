@@ -168,9 +168,15 @@ def sleep(pdir: Path, space: str, beds: list[tuple[str, int]]) -> dict:
     """The household of a room put in its beds, each sleeper's sleep stop following its bed."""
     pp = pdir / "people.jsonl"
     folk = _jsonl(pp)
-    sleepers = [p["id"] for p in folk if (p.get("bed") or {}).get("space") == space]
+    order = {"head": 0, "partner": 1}   # the couple first: they take the first double bed together
+    home = sorted((p for p in folk if (p.get("bed") or {}).get("space") == space),
+                  key=lambda p: order.get((p.get("household") or {}).get("relation"), 2))
+    sleepers = [p["id"] for p in home]
     got = assign(sleepers, beds)
     for p in folk:
+        if p["id"] in sleepers and p["id"] not in got:   # no bed here yet: never a ref to the old plan's bed
+            p["bed"] = {k: v for k, v in p["bed"].items() if k != "ref"}
+            continue
         if p["id"] not in got:
             continue
         old = (p.get("bed") or {}).get("ref")
