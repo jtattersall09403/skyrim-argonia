@@ -95,7 +95,7 @@ def build(out: Path) -> Path:
     stills = out / "stills"; r = render(stills)
     from PIL import Image
     parts = []
-    parts.append(section("s0", "What changed in round 4", """<ul>
+    parts.append(section("r4-changes", "What changed in round 4", """<ul>
 <li>The game is called The Elder Scrolls Argonia. The old name is gone from the lettering, the page and the project.</li>
 <li>The gap in the R is filled: the leg now joins the bowl.</li>
 <li>Seven faces are compared for the menu's words, Pelagiad, Mayan 2 and Caveat Brush among them.</li>
@@ -103,27 +103,27 @@ def build(out: Path) -> Path:
 The loading screen keeps its own face, as you asked.</li>
 <li>Kuxeesh has 39 written lines. The last round said he had none, which was wrong.</li>
 </ul>"""))
-    parts.append(section("s1", "The name and the lettering",
+    parts.append(section("r4-lettering", "The name and the lettering",
         figure(jpg(menuplate().crop((740, 130, 1480, 330))), "THE ELDER SCROLLS over ARGONIA, set in Alegreya at the old line's size", "lettering-r4")
         + figure(png(r_closeup()), "The R where its leg meets the bowl: round 3 on the left, now on the right", "r-join")))
     cards = "".join(
         f'<figure class="font{"" if ok else " nogo"}">' + f'<img src="{png(font_card(n, f))}" alt="{html.escape(n)}" data-name="font-{n.lower().replace(" ", "-")}">'
         + f"<figcaption><b>{html.escape(n)}</b>. {html.escape(note)}</figcaption></figure>"
         for n, f, note, ok in FONTS)
-    parts.append(section("s2", "Faces for the menu's words",
+    parts.append(section("r4-fonts", "Faces for the menu's words",
         "<p>Each card sets the title and the menu's words in one face. Pelagiad is in the game first, as the closest to the"
         " Elder Scrolls' own book type; tell me which you prefer and it is a one-line change.</p>" + cards))
-    parts.append(section("s3", "The main menu, as built for the game",
+    parts.append(section("r4-menu", "The main menu, as built for the game",
         figure(jpg(Image.open(r["main-menu"])), "The plate and lettering as the game will show them, the list in Pelagiad where the game puts it", "main-menu-built")))
     facts = json.loads((ROOT / "story/lore/loading-facts.json").read_text())["facts"]
     wide = sum(1 for f in facts if not f.get("regions"))
-    parts.append(section("s4", "The loading screen, as built for the game",
+    parts.append(section("r4-loading", "The loading screen, as built for the game",
         figure(jpg(Image.open(r["loading"])), "The Hist plate with one fact, in the mock-up's face", "loading-built")
         + f"<p>{len(facts)} facts rotate. {wide} can show anywhere; the rest show only in the regions they are about,"
           " so a fact about Stormhold comes up near Stormhold.</p>"))
     lines = kuxeesh_lines()
     sample = "".join(f"<li>{html.escape(v)}</li>" for _, v in lines[:6])
-    parts.append(section("s5", "Kuxeesh's lines",
+    parts.append(section("r4-kuxeesh", "Kuxeesh's lines",
         f"<p>Kuxeesh, the pilgrim host of the Pilgrims' Rest in Helstrom, has {len(lines)} written lines: greetings, talk"
         " about his neighbours and the hearing. The first few:</p><ul>" + sample + "</ul>"))
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -140,7 +140,55 @@ figure{{margin:16px 0}}img{{max-width:100%;display:block}}figcaption{{color:#b9a
     from tools.newworld import page_notes
     page_notes.main(["inject", str(raw), str(out / "index.html"), "--page", "ui-design", "--round", ROUND])
     raw.unlink()
+    bridge(out)
     return out / "index.html"
+
+
+# Which round 3 section each round 4 section overwrites, found on the live page by its heading. Round 3's other
+# sections (the marks, the screens, the emblem, the models) stay as they are until he has reviewed them.
+OVERWRITES = [("r4-changes", "What changed since round 2"), ("r4-menu", "The main menu"),
+              ("r4-lettering", "The title lettering")]
+# placed after the named round 3 section, overwriting nothing (new subjects)
+AFTER = [("r4-fonts", "r4-lettering"), ("r4-loading", "r4-fonts"), ("r4-kuxeesh", "r4-loading")]
+PATCH = r"""<script>(() => {
+  const t = document.getElementById('r4-sections'); if (!t) return;
+  const s4 = id => t.content.getElementById(id).cloneNode(true);
+  const byHead = h => [...document.querySelectorAll('section')].find(x => x.querySelector('h2')?.textContent.trim() === h);
+  for (const [id, h] of OVER) { const old = byHead(h); if (old) old.replaceWith(s4(id)); else document.body.append(s4(id)); }
+  for (const [id, after] of AFTER) document.getElementById(after).after(s4(id));
+  // Kuxeesh's lines and the loading mock-up in round 3's screens: the claim and the picture are superseded
+  for (const f of document.querySelectorAll('figure')) {
+    const c = f.querySelector('figcaption'); if (!c) continue;
+    if (/no lines written yet/.test(c.textContent)) c.innerHTML = c.innerHTML.replace(/He has no lines written yet, so the subtitle says so\./, 'He has 39 written lines (see <a href="#r4-kuxeesh">Kuxeesh’s lines</a>); this mock-up shows a stand-in.');
+    if (/^Loading screen\./.test(c.textContent.trim()) && !f.closest('#r4-loading')) c.innerHTML += ' <i>Superseded: the screen as built is in <a href="#r4-loading">The loading screen, as built</a>.</i>';
+  }
+  // the name: round 3 was made under the old one
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) if (n.nodeValue.includes('Elder Souls')) n.nodeValue = n.nodeValue.replace(/Elder Souls:? ?/g, 'The Elder Scrolls ');
+  document.title = TITLE;
+  const h1 = document.querySelector('h1'); if (h1) h1.textContent = TITLE;
+  const toc = document.querySelector('.toc ol');
+  if (toc) toc.innerHTML = [...document.querySelectorAll('section[id]')].map(x => `<li><a href="#${x.id}">${x.querySelector('h2').textContent}</a></li>`).join('');
+})();</script>"""
+TITLE = "The Elder Scrolls Argonia: the main menu and the interface, round 4"
+
+
+def bridge(out: Path) -> Path:
+    """The edits that overwrite round 3's named sections on the live page, the rest kept: out/edits.json for the
+    artifact tool edit_version (old_text, new_text), applied on the server to the page as published."""
+    import json
+    import re
+    page = (out / "index.html").read_text()
+    secs = "".join(re.findall(r'<section id="r4-[^"]+">.*?</section>', page, re.S))
+    style = re.search(r"<style>(.*?)</style>", page, re.S).group(1)
+    style = re.sub(r"body\{[^}]*\}|h1\{[^}]*\}|h2\{[^}]*\}", "", style)  # round 3's own page styles stand
+    patch = (PATCH.replace("OVER", json.dumps(OVERWRITES)).replace("AFTER)", json.dumps(AFTER) + ")")
+             .replace("TITLE", json.dumps(TITLE)))
+    tail = f'<style>{style}</style><template id="r4-sections">{secs}</template>{patch}'
+    edits = [{"old_text": '<meta name="pn-round" content="r3">', "new_text": f'<meta name="pn-round" content="{ROUND}">'},
+             {"old_text": "</script></body></html>", "new_text": "</script>" + tail + "</body></html>"}]
+    (out / "edits.json").write_text(json.dumps(edits))
+    return out / "edits.json"
 
 
 def main(argv=None) -> int:
