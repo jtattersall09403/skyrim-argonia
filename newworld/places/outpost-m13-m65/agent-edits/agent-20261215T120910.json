@@ -1,0 +1,488 @@
+{
+ "save_id": "agent-20261215T120910",
+ "place_id": "outpost-m13-m65",
+ "name": "the hold: Okeeh behind her table at a browse marker, the fireless pot out (#128 item 11); the hold's untakeable rags, spit pot and hook swapped for items and a static, the deer skull and the unnamed fine clothes out (#128 item 9)",
+ "at": "2026-12-15T12:09:10Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "outpost-m13-m65.LOOK037PLACE",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.LOOK037PLACE",
+    "base": "King of the Murkmire.esp:1AD602",
+    "kind": "furniture",
+    "pos": [
+     3260.0,
+     3700.0,
+     7012.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hold's cook-pot (main quest 1: Okeeh sits by the hold's cook-pot a few steps from where the player wakes): King of the Murkmire's small cooking pot by the mess table and its food barrels; aboard a ship a pot stands with no fire under it (owner, 2026-12-11)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T12:09:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01dock3to4",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK001RTPLACE",
+    "base": "Skyrim.esm:0A2BBF",
+    "kind": "marker",
+    "pos": [
+     3228.0,
+     3745.0,
+     7012.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh's work spot: behind her table of food facing it, a browse marker as Skyrim's kitchen cooks stand at a table (Blue Palace, Understone Keep, Thalmor Embassy); the fireless pot taken out (owner, #128)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T12:09:10Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC60",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:054181",
+    "pos": [
+     3166.8567,
+     3696.9653,
+     7083.123
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1AD5D1",
+    "pos": [
+     3166.8567,
+     3696.9653,
+     7083.123
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a loose spit pot that rolled and could never be taken (clutter MSTT): the Argonian pot as an item a player takes (#128 item 9)",
+    "swapped_from": "Skyrim.esm:054181"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T12:09:10Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC96",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:06E7A4",
+    "pos": [
+     2724.3389,
+     3688.7207,
+     7378.5093
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:07DC85",
+    "pos": [
+     2724.3389,
+     3688.7207,
+     7378.509
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rag that rolled and could never be taken (clutter MSTT): the same rag as an item (#128 item 9)",
+    "swapped_from": "Skyrim.esm:06E7A4"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-15T12:09:10Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BECFE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:06E7A4",
+    "pos": [
+     3399.6387,
+     4627.6875,
+     7072.841
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:07DC85",
+    "pos": [
+     3399.6387,
+     4627.6875,
+     7072.841
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a rag that rolled and could never be taken (clutter MSTT): the same rag as an item (#128 item 9)",
+    "swapped_from": "Skyrim.esm:06E7A4"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-15T12:09:10Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC59",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:06D617",
+    "pos": [
+     2721.7324,
+     3666.227,
+     7378.9565
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Dawn of Skyrim.esp:00F2F4",
+    "pos": [
+     2721.7324,
+     3666.227,
+     7378.957
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a wall hook that rolled when nudged (clutter MSTT): a fixed hook static (#128 item 9)",
+    "swapped_from": "Skyrim.esm:06D617"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-15T12:09:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEC00",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEC00",
+    "edid": null,
+    "base": "Skyrim.esm:073CC1",
+    "kind": "clutter",
+    "pos": [
+     3046.6858,
+     4112.5806,
+     7115.2017
+    ],
+    "rot": [
+     -0.009791038,
+     -0.014167619,
+     3.7032895
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEC00",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-15T12:09:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01dock3to4",
+   "id": "Black Marsh.esm:1BEADA",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1BEADA",
+    "edid": null,
+    "base": "Skyrim.esm:086991",
+    "kind": "clutter",
+    "pos": [
+     2479.5168,
+     4940.069,
+     7090.444
+    ],
+    "rot": [
+     0,
+     0,
+     0.05
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1BEADA",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-15T12:09:10Z"
+  },
+  {
+   "op": "person.edit",
+   "person": {
+    "id": "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S",
+    "name": "Okeeh",
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "merchant",
+    "home": "01dock3to4",
+    "bed": {
+     "space": "01dock3to4",
+     "ref": "Black Marsh.esm:1BEBB1",
+     "radius": 128
+    },
+    "work": {
+     "space": "01dock3to4",
+     "ref": "outpost-m13-m65.LOOK001RTPLACE",
+     "radius": 128
+    },
+    "services": [
+     {
+      "seq": 0,
+      "kind": "trader-general"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m13-m65.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m13-m65.town",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m13-m65.vendor.01",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01dock3to4",
+       "ref": "Black Marsh.esm:1BEBB1",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01dock3to4",
+       "ref": "Black Marsh.esm:1BEBB1",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "01dock3to4",
+       "ref": "outpost-m13-m65.LOOK001RTPLACE",
+       "radius": 128
+      },
+      "why": "she works behind her table of food at a browse marker facing it, as Skyrim's kitchen cooks do (owner, #128: no pot with no fire)"
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01dock3to4",
+       "ref": "Black Marsh.esm:1BEBB1",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01dock3to4",
+       "pos": [
+        3167,
+        3640,
+        7020
+       ],
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m13-m65.household.hold",
+     "relation": "lodger"
+    }
+   },
+   "before": {
+    "id": "outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S",
+    "name": "Okeeh",
+    "base_from": "Black Marsh.esm:160E6A",
+    "role": "merchant",
+    "home": "01dock3to4",
+    "bed": {
+     "space": "01dock3to4",
+     "ref": "Black Marsh.esm:1BEBB1",
+     "radius": 128
+    },
+    "work": {
+     "space": "01dock3to4",
+     "pos": [
+      3167,
+      3640,
+      7020
+     ],
+     "radius": 256
+    },
+    "services": [
+     {
+      "seq": 0,
+      "kind": "trader-general"
+     }
+    ],
+    "faction_ranks": [
+     {
+      "faction": "outpost-m13-m65.crime",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m13-m65.town",
+      "rank": 0
+     },
+     {
+      "faction": "outpost-m13-m65.vendor.01",
+      "rank": 0
+     }
+    ],
+    "routine": [
+     {
+      "start": 23,
+      "hours": 8,
+      "kind": "sleep",
+      "at": {
+       "space": "01dock3to4",
+       "ref": "Black Marsh.esm:1BEBB1",
+       "radius": 128
+      }
+     },
+     {
+      "start": 7,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01dock3to4",
+       "ref": "Black Marsh.esm:1BEBB1",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 8,
+      "hours": 12,
+      "kind": "work",
+      "at": {
+       "space": "01dock3to4",
+       "ref": "outpost-m13-m65.LOOK037PLACE",
+       "radius": 128
+      },
+      "why": "she stirs the hold's pot at its own furniture marker, the pot ahead of her"
+     },
+     {
+      "start": 20,
+      "hours": 1,
+      "kind": "eat",
+      "at": {
+       "space": "01dock3to4",
+       "ref": "Black Marsh.esm:1BEBB1",
+       "radius": 1024
+      }
+     },
+     {
+      "start": 21,
+      "hours": 2,
+      "kind": "wander",
+      "at": {
+       "space": "01dock3to4",
+       "pos": [
+        3167,
+        3640,
+        7020
+       ],
+       "radius": 256
+      }
+     }
+    ],
+    "household": {
+     "id": "outpost-m13-m65.household.hold",
+     "relation": "lodger"
+    }
+   },
+   "why": "Okeeh works behind her table, the fireless pot gone (owner, #128 item 11)",
+   "call": "fault",
+   "space": "exterior",
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-15T12:09:10Z"
+  }
+ ]
+}

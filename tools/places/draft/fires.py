@@ -7,13 +7,15 @@ effect FXfireWithEmbersLogs01 FLAME_UP above the base; the light at the measured
 (light_pairs.json); the embers' sound at the flame. What cooks is laid the Skyrim way (`cook_fire`): the pot on its
 spit, the cooking stand, whose own ring of stones lies under the pot's bowl, with a small flame in that ring under the
 bowl (Skyrim's own: CookingSpitSm01 over CookingStone01 with FXfireWithEmbersLight at 0.6, 24 over the stones, under
-the bowl of 37 of its pots), indoors and out, the cook at the pot's own furniture marker on its origin; aboard a ship
-or a barge nothing burns and the pot stands with no fire under it (no ship of Skyrim's cooks below deck).
+the bowl of 37 of its pots), indoors and out, the cook at the pot's own furniture marker on its origin. Aboard a ship
+or a barge nothing burns, so nothing cooks there: no pot or spit of ours aboard (no ship of Skyrim's cooks below deck;
+a ship's cook works at a table, by a browse marker); a brazier on an open deck for warmth is a standing lamp, not a
+cook fire (owner, #128, 2026-12-15).
 
 The check (`faults`), on every flame but a lamp's own (a lamp, lantern, sconce or torch within LAMP_REACH): a flame
 with no hearth base within REACH; a camp fire's light or embers with no flame, lamp or forge within REACH; a standing lamp (a brazier) with a foot on
 nothing, by its real triangles; a flame on planks with no hearth under it; a pot not hung over its own flame under its bowl, a fire
-spit with no fire in it, any fire of ours aboard a ship, and a flame's ember bed past its hearth's rim or floating over
+spit with no fire in it, any fire, pot or spit of ours aboard a ship, and a flame's ember bed past its hearth's rim or floating over
 it (`cook_faults`); a fire with nothing under it (its base more than AIR over the ground or
 any deck under it).
 """
@@ -228,7 +230,7 @@ def cook_faults(live: list[dict], bases: dict, where: str = "", on_ship: bool = 
     """What cooks, laid the Skyrim way, read on what we lay (a row whose id is the place's own; a carried room's pieces
     hang as their maker hung them). A pot hangs over its own flame: a flame within BOWL_FIRE of its bowl in plan and
     BOWL_UP over its origin, never a pot stood beside a burner, an oven or a camp fire. A fire spit has its fire within
-    SPIT_FIRE. Aboard a ship (`on_ship`) nothing of ours burns, and a pot stands with no fire. A flame of ours by a
+    SPIT_FIRE. Aboard a ship (`on_ship`) nothing of ours burns or cooks: no flame, pot or spit. A flame of ours by a
     hearth lays its ember bed in it (bed_faults), never past the rim nor floating."""
     ours = [r for r in live if not any(t in r["id"] for t in (".esp:", ".esm:", ".esl:"))]
     hearths = [r for r in live if HEARTH.search(_edid(r, bases)) or RING.search(_edid(r, bases))]
@@ -237,8 +239,7 @@ def cook_faults(live: list[dict], bases: dict, where: str = "", on_ship: bool = 
     for r in ours:
         e = _edid(r, bases)
         if on_ship and (is_flame(r, bases) or OPEN.search(e)):
-            out.append(f"fire {r['id']}{where}: a fire aboard a ship (no ship cooks or burns below deck: a pot there "
-                       f"stands with no fire under it)")
+            out.append(f"fire {r['id']}{where}: a fire aboard a ship (no ship of Skyrim's burns below deck)")
             continue
         if is_flame(r, bases):
             hb = min(hearths, key=lambda h: math.dist(h["pos"][:2], r["pos"][:2]), default=None)
@@ -246,6 +247,9 @@ def cook_faults(live: list[dict], bases: dict, where: str = "", on_ship: bool = 
                 out += bed_faults(r, hb, bases, where)
             continue
         if on_ship:
+            if re.search(r"firespit", e, re.I) or POT.search(e):
+                out.append(f"pot {r['id']}{where}: a cooking pot or spit aboard a ship, where nothing burns: no pot stands "
+                           f"with no fire under it (owner, #128); take it out, the cook works at a table by a browse marker")
             continue
         if re.search(r"firespit", e, re.I):
             d = min((math.dist(f["pos"][:2], r["pos"][:2]) for f in flames), default=math.inf)

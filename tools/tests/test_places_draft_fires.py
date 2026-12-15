@@ -109,9 +109,10 @@ def test_a_stand_keeps_clear_of_a_fires_stones(monkeypatch):
     assert not any("npc.g" in b for b in bad)
 
 
-def test_a_room_fails_a_pot_beside_a_fire_and_a_ship_fails_any_fire():
+def test_a_room_fails_a_pot_beside_a_fire_and_a_ship_fails_any_fire_or_pot():
     """Indoors and out a pot hangs over its own flame under its bowl (pots stood beside burners and ovens looked silly:
-    owner, 2026-12-11); aboard a ship nothing burns and the pot stands with no fire (the barge hold's camp fire)."""
+    owner, 2026-12-11); aboard a ship nothing burns, so no pot of ours stands there, fire or none (owner, #128:
+    "Okeeh stiring the pot not over a fire does look stupid actually")."""
     bases = dict(BASES)
     laid = fires.cook_fire("p", "1", (0.0, 0.0), 0.0, 0.0, BASES, "pot")
     alone = [row("p.POT", "pot", (500, 500, 0), "furniture")]
@@ -119,7 +120,7 @@ def test_a_room_fails_a_pot_beside_a_fire_and_a_ship_fails_any_fire():
     beside = [row("p.B", fires.BURNER, (0, 98, 0)), row("p.F", fires.FIRE, (0, 98, 45), "static"),
               row("p.POT", "pot", (0, 0, 0), "furniture")]
     assert any("p.POT" in f and "52 units from the bowl" in f for f in fires.faults(beside, bases, None, room="R"))
-    assert fires.faults(alone, bases, None, room="R", on_ship=True) == []           # aboard: a pot with no fire
+    assert any("p.POT" in f and "aboard a ship" in f for f in fires.faults(alone, bases, None, room="R", on_ship=True))
     got = fires.faults(laid, bases, None, room="R", on_ship=True)
     assert any("COOKFIRE1FIRE" in f and "aboard a ship" in f for f in got)
     assert any("p.B" in f and "aboard" in f for f in fires.faults(beside, bases, None, room="R", on_ship=True))
