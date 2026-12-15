@@ -1768,9 +1768,9 @@ def copy_world(tree: Tree) -> str | None:
     shutil.rmtree(part, ignore_errors=True)
     try:
         if plugin.exists():
-            shutil.copytree(plugin, part / "plugin")
+            shutil.copytree(plugin, part / "plugin", symlinks=True)
         if stamps.exists():
-            shutil.copytree(stamps, part / "rebuild")
+            shutil.copytree(stamps, part / "rebuild", symlinks=True)
         (part / "copy.json").write_text(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                                                     "plugin": str(plugin), "stamps": str(stamps)}))
     except OSError as e:
@@ -1792,7 +1792,7 @@ def restore_copy(tree: Tree) -> int:
     for sub, to in (("plugin", Path(meta["plugin"])), ("rebuild", Path(meta["stamps"]))):
         if (src / sub).exists():
             shutil.rmtree(to, ignore_errors=True)
-            shutil.copytree(src / sub, to)
+            shutil.copytree(src / sub, to, symlinks=True)
     print(f"restored the world file and its stamps from {src} (copied {meta['at']})")
     return 0
 
