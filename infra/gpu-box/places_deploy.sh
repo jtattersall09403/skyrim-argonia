@@ -390,7 +390,11 @@ made_key() { local name=$1 dir=$2 a files=() dirs=() seen=0; shift 2; tree_manif
   for a in "$@"; do if [ "$a" = -- ]; then seen=1; elif [ $seen = 1 ]; then dirs+=("$a"); else files+=("$a"); fi; done
   input_key "@$name" "$KEY_DIR/$name.manifest" "${files[@]}" ${dirs[@]:+--} "${dirs[@]}"; }
 export MADE_FACES="faces faces-check faces-whole"
-faces_key=$(MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places)
+# of the places' files, never a walk's ledger, a time log or a rulings ledger: no face reads one (2026-12-15: seven walk
+# fault ledgers made every face stale)
+faces_key=$(MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places \
+  ':(exclude,glob)newworld/places/*/walk-*' ':(exclude,glob)newworld/places/*/timelog.jsonl' \
+  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude)newworld/places/rulings.jsonl' ':(exclude,glob)newworld/places/*/STATE.md')
 if key_fresh faces "$faces_key" && [ -s "$KEY_DIR/faces.json" ]; then
   echo "faces: inputs unchanged, the faces kept"; cp "$KEY_DIR/faces.json" "$stg/faces.json"
 else

@@ -159,7 +159,8 @@ while :; do
     if [ -n "$tsince" ] && [ -f tooling/land_gate.py ]; then
       also=(); while IFS= read -r t; do [ -n "$t" ] && also+=(--tests-also "$t"); done \
         < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1])).get("red", [])))' "$tj" 2>/dev/null)
-      ( "$upy" tooling/land_gate.py --tests-since "$tsince" "${also[@]}" > "$ut" 2>&1; echo $? > "$ut.rc" ) & utpid=$!
+      # the tests write no row into the pass's step log (a test of a key once left its own step there)
+      ( env -u ARGONIA_STEPS_LOG "$upy" tooling/land_gate.py --tests-since "$tsince" "${also[@]}" > "$ut" 2>&1; echo $? > "$ut.rc" ) & utpid=$!
     fi
     # The pass is keyed by content: the digest of every tracked file a pass can read, with the world file's size and
     # time (tooling/judged.py). A commit that moves none of it (a ledger row, a document, a skill, a test) takes the
