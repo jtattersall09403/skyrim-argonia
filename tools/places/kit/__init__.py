@@ -355,6 +355,7 @@ def room_walk(place_id: str, space: str, points: list) -> dict:
     from pathlib import Path
     from tools.places import build
     from tools.places.draft import io
+    (io.BUNDLES.parent / "tmp").mkdir(parents=True, exist_ok=True)     # a fresh worktree's out/ has none yet
     with tempfile.TemporaryDirectory(dir=io.BUNDLES.parent / "tmp") as work:
         V, T = build.recast_refs(room_rows(place_id, space), Path(work), space, ground=True, ramps=True)
     isl = islands(V, T)

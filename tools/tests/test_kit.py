@@ -153,3 +153,20 @@ def test_kit_faces_reads_a_one_sided_wall_and_its_top():
     assert s["+X"]["finished"] == 0 and s["+X"]["back"] > 0
     t = faces.tops(tris, normals)
     assert t[0]["z"] == 256.0 and t[0]["area"] == 65536
+
+
+def test_room_walk_makes_its_work_folder_in_a_fresh_out(tmp_path, monkeypatch):
+    """A fresh worktree's out/places has no tmp/ yet: room_walk makes it, never fails on a missing folder."""
+    from tools.places import build
+    from tools.places.draft import io
+    monkeypatch.setattr(io, "BUNDLES", tmp_path / "places" / "bundles")
+    monkeypatch.setattr(kit, "room_rows", lambda place, space: [])
+    seen = {}
+
+    def recast(rows, work, space, **kw):
+        seen["work"] = work
+        assert work.is_dir()
+        return [(0.0, 0.0, 0.0), (64.0, 0.0, 0.0), (0.0, 64.0, 0.0)], [(0, 1, 2)]
+    monkeypatch.setattr(build, "recast_refs", recast)
+    kit.room_walk("p", "s", [])
+    assert seen["work"].parent == tmp_path / "places" / "tmp"
