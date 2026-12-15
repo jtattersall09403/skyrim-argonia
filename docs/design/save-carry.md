@@ -25,6 +25,11 @@ of master records the places share), numbered as Mutagen counts them and held in
 between the builds of 14 Dec 14:43 and 22:18. Fifteen of them are among those his save has changed. The update's check
 below catches any of them that moves.
 
+Where things stand: everything below is on main except two pieces held on the branch `save-128-plugin`:
+ArgoniaCarry's Windows source (`skse/ArgoniaCarry/src`), and the update's call of `update_check`. The lane check lands
+a plugin's source only once it has been compiled on the play machine. They land after
+`SKSE_ALLOW_LIVE=1 SKSE_TARGET=ArgoniaCarry infra/gpu-box/skse_build.sh build` at the next time the machine is up.
+
 ## 1. Changes that never need a new game
 
 | Rule | Check |
