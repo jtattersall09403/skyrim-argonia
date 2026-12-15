@@ -104,7 +104,9 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    lit fire, the pot on a hook or an arm over it, never a pot over a glow disc or kindling stacked above the flame.
 8. **Keep it walkable.** The way from the door to every bed, seat and work spot stays open (`in <room> walk door
    <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again (`place-streets`,
-   A room's walking mesh).
+   A room's walking mesh). The interiors check's `blocking` names furniture at a stair's head or foot, a doorway or
+   an arrival (each with its distance in units and metres), and a bed standing free of every wall; each is moved
+   until the check is quiet.
 9. **Settle the seats.** Place each piece by hand where it belongs, near enough; then `python -m tools.places
    interiors <place> settle --space <room> [--ids <id> ...]` finishes every seat at once from the meshes' real
    triangles: each piece drops (or comes up out of a sink) onto the surface truly under it (floor, table top, shelf

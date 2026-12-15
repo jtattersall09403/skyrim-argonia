@@ -836,6 +836,195 @@ def outside(pieces: list[dict], mine: set | None = None) -> list[dict]:
     return out
 
 
+BLOCK_NEAR = 40.0       # a walker's half-width and a margin (the player's collision capsule radius, the check's chosen margin); to be re-measured against the game's own furniture
+BED_WALL = 24.0         # a bed stands against a wall when its mesh lies this near one
+DOOR_STEP = 60.0        # the walk-through point of a door: this far out of it into the room
+STAIR_WORDS = re.compile(r"stair|steps|ramp|ladder", re.I)
+BED_WORDS = re.compile(r"bed(?!side|post|stand|ding)|bedroll|hammock", re.I)
+BED_NOT = re.compile(r"marker|rug|pelt|fur(?!n)|^fx", re.I)
+FURNITURE_WORDS = re.compile(r"bed|bench|table|shelf|shelves|chest|cupboard|dresser|wardrobe|desk|counter|crate|barrel|mat\b|hammock|chair|stool|cabinet", re.I)
+WALL_NOT = re.compile(r"floor|ceil|roof|rug|marker|^fx|stair|steps|ramp|ladder|door", re.I)
+
+
+def _sample(T, n: int = 4):
+    """Points on triangles T (k, 3, 3): vertices, and a barycentric grid of n steps, so a large low-poly face is
+    not read by its corners alone."""
+    import numpy as np
+    pts = [T.reshape(-1, 3)]
+    for i in range(1, n):
+        for j in range(1, n - i):
+            u, v = i / n, j / n
+            pts.append(T[:, 0] * (1 - u - v) + T[:, 1] * u + T[:, 2] * v)
+    return np.concatenate(pts)
+
+
+def _seg_dist(P, A, B):
+    """Plan distance (n, m) from points P (n, 2) to segments A->B (m, 2)."""
+    import numpy as np
+    d = B - A
+    L = np.maximum((d * d).sum(1), 1e-9)
+    t = np.clip(((P[:, None, :] - A[None]) * d[None]).sum(2) / L[None], 0, 1)
+    X = A[None] + t[..., None] * d[None]
+    return np.linalg.norm(P[:, None, :] - X, axis=2)
+
+
+def _stair_ends(T):
+    """The two ends of a stair's walk line: [(plan segment A, B, z)] for its top and its bottom, each the plan extent of
+    the triangle vertices lying in the highest (lowest) tenth of its height."""
+    import numpy as np
+    N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    up = N[:, 2] / np.maximum(np.linalg.norm(N, axis=1), 1e-9)
+    T = T[up > 0.3]     # treads only: a stair's undersides and risers are no walk line
+    if not len(T):
+        return []
+    V = T.reshape(-1, 3)
+    z0, z1 = float(V[:, 2].min()), float(V[:, 2].max())
+    if z1 - z0 < 20:
+        return []
+    out = []
+    for sel, z in ((V[:, 2] >= z1 - 0.1 * (z1 - z0), z1), (V[:, 2] <= z0 + 0.1 * (z1 - z0), z0)):
+        Q = V[sel][:, :2]
+        c = Q.mean(0)
+        u, s, vt = np.linalg.svd(Q - c, full_matrices=False)
+        ax = vt[0]
+        t = (Q - c) @ ax
+        out.append((c + ax * t.min(), c + ax * t.max(), z))
+    return out
+
+
+def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None) -> list[dict]:
+    """Furniture that stands where a walker must go, and a bed standing free of every wall, from the pieces' real
+    triangles (a box of bounds only decides what is worth reading). Furniture (furniture, containers and the
+    furniture-like statics; clutter is walked over) within BLOCK_NEAR of a stair's head or foot (the two ends of its
+    walk line), of a door's walk-through point (DOOR_STEP out of it into the room) or of a door's arrival point
+    (`arrivals`: [(to_pos, label)]); a bed (BED_WORDS) with no wall within BED_WALL of its mesh. With `mine`, furniture of
+    the hand's own and every bed. [{id, edid, rule, blocks, dist}]."""
+    import numpy as np
+    tris = tris or _solid_tris
+    cache: dict = {}
+
+    def T(p):
+        if p["id"] not in cache:
+            cache[p["id"]] = tris(p) if p.get("model") is not None or tris is not _solid_tris else None
+        return cache[p["id"]]
+
+    def name(p):
+        return (p.get("edid") or "") + " " + str(p.get("model") or "")
+
+    def bed(p):
+        return p.get("kind") == "furniture" and BED_WORDS.search(name(p)) and not BED_NOT.search(name(p))
+
+    def furn(p):
+        if p.get("m") is None or re.search(r"marker|^fx|light|lantern|candle", p.get("edid") or "", re.I) or STAIR_WORDS.search(name(p)):
+            return False
+        return p.get("kind") in ("furniture", "container") or (p.get("kind") == "static" and FURNITURE_WORDS.search(p.get("edid") or ""))
+    fs = [p for p in pieces if furn(p)]
+    # the ways: (label, plan A, plan B, z) each a segment (a point is a segment of no length)
+    ways = []
+    for p in pieces:
+        if p.get("m") is None:
+            continue
+        if STAIR_WORDS.search(name(p)) and p.get("kind") in ("building", "static", "furniture"):
+            t = T(p)
+            for k, (a, b, z) in zip(("head", "foot"), _stair_ends(t) if t is not None else []):
+                ways.append((f"the {k} of stair {p['id']}", a, b, z))
+    solid = [p for p in pieces if p.get("m") is not None and p.get("model") is not None and p.get("kind") in ("building", "static")]
+    pts = [np.asarray(p["m"], float)[:2, 3] for p in solid] or [np.zeros(2)]
+    mid = np.mean(pts, axis=0)
+    for p in pieces:
+        if p.get("kind") != "door" or p.get("m") is None:
+            continue
+        M = np.asarray(p["m"], float)
+        o = M[:2, 3]
+        f = M[:2, 1] / (np.linalg.norm(M[:2, 1]) or 1.0)
+        pt = o + f * DOOR_STEP
+        if np.linalg.norm(o - f * DOOR_STEP - mid) < np.linalg.norm(pt - mid):
+            pt = o - f * DOOR_STEP
+        ways.append((f"the doorway of door {p['id']}", pt, pt, float(M[2, 3])))
+    for to_pos, label in arrivals:
+        a = np.asarray(to_pos[:2], float)
+        ways.append((f"the arrival from {label}", a, a, float(to_pos[2]) if len(to_pos) > 2 else 0.0))
+    out = []
+    for f in fs:
+        if mine is not None and f["id"] not in mine and not bed(f):
+            continue
+        t = T(f)
+        if t is None:
+            continue
+        S = None
+        for label, a, b, z in ways:
+            if label.endswith(f" {f['id']}"):
+                continue
+            lo, hi = np.minimum(a, b) - BLOCK_NEAR, np.maximum(a, b) + BLOCK_NEAR
+            keep = t[((t[:, :, :2].max(1) >= lo) & (t[:, :, :2].min(1) <= hi)).all(1) & (t[:, :, 2].max(1) > z + 10) & (t[:, :, 2].min(1) < z + 180)]
+            if not len(keep):
+                continue
+            S = _sample(keep)
+            S = S[(S[:, 2] > z + 10) & (S[:, 2] < z + 180)]
+            if not len(S):
+                continue
+            d = float(_seg_dist(S[:, :2], a[None], b[None]).min())
+            if d <= BLOCK_NEAR:
+                out.append({"id": f["id"], "edid": f.get("edid"), "rule": "way", "blocks": label, "dist": round(d, 1), "say": _say(d)})
+    walls = []
+    for p in solid:
+        if WALL_NOT.search(name(p)) or bed(p) or furn(p) or p["id"] in {x["id"] for x in fs}:
+            continue
+        t = T(p)
+        if t is None:
+            continue
+        N = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        n = np.linalg.norm(N, axis=1)
+        up = np.abs(N[:, 2]) / np.maximum(n, 1e-9)
+        v = t[(n > 1e-6) & (up < 0.5)]
+        if len(v):
+            walls.append(v)
+    W = np.concatenate(walls) if walls else None
+    for p in pieces:
+        if not bed(p):
+            continue
+        t = T(p)
+        if t is None or W is None:
+            continue
+        z0 = float(t[:, :, 2].min())
+        w = W[(W[:, :, 2].max(1) > z0 + 5) & (W[:, :, 2].min(1) < z0 + 120)]
+        lo, hi = t[:, :, :2].reshape(-1, 2).min(0) - BED_WALL, t[:, :, :2].reshape(-1, 2).max(0) + BED_WALL
+        near = w[((w[:, :, :2].max(1) >= lo) & (w[:, :, :2].min(1) <= hi)).all(1)]
+        S = _sample(t)[:, :2]
+        best = math.inf
+        if len(near):
+            A = near[:, :, :2]
+            # a vertical face is a segment in plan: its two farthest corners
+            ij = [(0, 1), (0, 2), (1, 2)]
+            ln = np.stack([np.linalg.norm(A[:, i] - A[:, j], axis=1) for i, j in ij])
+            k = ln.argmax(0)
+            a = np.stack([A[r, ij[c][0]] for r, c in enumerate(k)])
+            b = np.stack([A[r, ij[c][1]] for r, c in enumerate(k)])
+            best = float(_seg_dist(S, a, b).min())
+        if best > BED_WALL:
+            out.append({"id": p["id"], "edid": p.get("edid"), "rule": "free", "blocks": "no wall within " + _say(BED_WALL) + " of its sides or ends",
+                        "dist": None if best == math.inf else round(best, 1),
+                        "say": None if best == math.inf else _say(best)})
+    return out
+
+
+def _say(u: float) -> str:
+    from tools.game_units import say
+    return say(u)
+
+
+def _arrivals(sc) -> list:
+    """Where each outer door's way in lands in this room: [(to_pos, the door's id)], read from the exterior's door rows
+    that open to this space."""
+    out = []
+    for sp in (getattr(sc, "files", None) or {}).get("spaces", {}).values():
+        for r in sp.get("refs") or []:
+            d = r.get("door") or {}
+            if d.get("to_space") == sc.space and d.get("to_pos"):
+                out.append((list(d["to_pos"]), r.get("id")))
+    return out
+
+
 def check_space(sc, mine: set | None = None) -> dict:
     """The space's floaters, bleeders, lone loose things and ruled rows. With `mine` (hand_made), bleeders, lone things
     and rows are of the hand's own pieces: a source's own arrangement (Bethesda hooks a chandelier into its beam and
@@ -873,15 +1062,16 @@ def check_space(sc, mine: set | None = None) -> dict:
         hg = [x for x in hg if set(x["bases"]) & hand_bases]
         og = [x for x in og if x["id"] in mine]
     cx = crossings(sc.pieces, mine if mine is not None else {p["id"] for p in sc.pieces}) if room else []
+    bk2 = blocking(sc.pieces, _arrivals(sc), mine) if room else []
     north = any(re.search(r"northmarker", p.get("edid") or "", re.I) for p in sc.pieces)
     return {"space": sc.space, "pieces": len(sc.pieces), "over_refs": room and len(sc.pieces) > REFS_P90,
             "north_marker": north if room else None, "floaters": floats, "bleeders": bl, "lone": ln, "rows": rw,
             "scaled": sz, "thrown": tw, "straddles": st, "books": bk, "hangings": hg, "off_grid": og, "lights": cl,
-            "outside": ot, "crosses": cx}
+            "outside": ot, "crosses": cx, "blocking": bk2}
 
 
 FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "thrown", "straddles", "books", "hangings", "off_grid", "lights",
-          "outside", "crosses")
+          "outside", "crosses", "blocking")
 
 
 def room_open_glaze(place: str, space: str) -> list[dict]:
