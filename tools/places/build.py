@@ -2696,9 +2696,18 @@ TRAVEL = {  # vanilla's carriage (Skyrim.esm DialogueCarriageSystem), measured: 
         "coach": {"hub": "I need a ride.", "hub_reply": "We keep to the old road. Where to?",
                   "prompt": "Take me to {name} ({fare} gold).", "reply": "{name}, then. Climb up and hold on."},
         "rootworm": {"hub": "I would ride the rootworm.", "hub_reply": "The worm follows the roots. Which tree?",
-                     "prompt": "To the tree at {name} ({fare} gold).", "reply": "{name}. Breathe out. Do not fight it."},
+                     "prompt": "To the tree at {name} ({fare} gold).", "reply": "{name}. Breathe out. Do not fight it.",
+                     # the passage as vanilla's carriage does it (CarriageSystemScript: fade out, hold, move, fade back),
+                     # with a camera shake (Game.ShakeCamera) and a box of text while the screen is held black; the
+                     # imods are Skyrim.esm's, measured by editor id: FadeToBlackImod 0F756D, FadeToBlackHoldImod
+                     # 0F756E, FadeToBlackBackImod 0F756F
+                     "journey": "The rootworm takes you into its mouth. Then there is only the dark, and warm mud pressing on every side. You feel the worm drive itself through the tunnels among the Hist's roots, faster than any boat could carry you. At last it turns upward. Light breaks through the mud above you.",
+                     "shake": 0.5},
     },
 }
+
+
+TRAVEL_IMODS = {"FadeOut": "Skyrim.esm:0F756D", "FadeHold": "Skyrim.esm:0F756E", "FadeBack": "Skyrim.esm:0F756F"}
 
 
 FARE_SHORT = ROOT / "newworld" / "sources" / "travel" / "fare_short.json"
@@ -2839,7 +2848,11 @@ def plan_travel(P: dict, people: dict, ids: Ids, facts: dict) -> tuple[list[dict
                 if end is not None:   # the destination's heading marker at its stop: this line's own copy lands there
                     end = {"fk": ids(f"marker:arrival:{mode}:{did}"), "base": XMARKER_HEADING, **end}
                     mk = end["fk"]
-                dests.append({"place": did, "name": names[did], "marker": mk, "arrival": end, "fare": r["fare"],
+                jny = None
+                if words.get("journey"):
+                    jny = {"fk": ids(f"mesg:journey:{mode}:{did}"), "edid": f"ANP_{pid}_{mode.title()}_{ppl._edid(did)}Journey",
+                           "text": words["journey"], "shake": words.get("shake", 0.0), "imods": dict(TRAVEL_IMODS)}
+                dests.append({"place": did, "name": names[did], "marker": mk, "arrival": end, "fare": r["fare"], "journey": jny,
                               "topic": ids(f"dial:boat:{key}:{did}"), "info": ids(f"info:boat:{key}:{did}"),
                               "edid": f"ANP_{pid}_{mode.title()}_{e}_{ppl._edid(did)}",
                               "prompt": words["prompt"].format(name=names[did], fare=r["fare"]),

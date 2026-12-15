@@ -19,8 +19,8 @@
   ]
  },
  "places-write": {
-  "version": 2,
-  "why": "2026-12-15 (#128 item 9): the dump carries each base's name (base_name) for the takeable check",
+  "version": 3,
+   "why": "2026-12-15: a rootworm travel INFO carries a Journey message and the fade imods and shake as properties (Boat.cs); before 3 (#128 item 9): the dump carries each base's name (base_name) for the takeable check",
   "code": [
    "tools/ArgoniaPlaces/Build/*.cs",
    "tools/ArgoniaPlugin/ForeignCopy.cs"

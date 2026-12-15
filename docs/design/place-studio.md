@@ -1863,7 +1863,7 @@ their own cell (interior), as vanilla files them.
    mode's words ("I need passage.", "I need a ride.", "I would ride the rootworm.") whose line links one topic per
    route of the stop; a route's INFO needs the faction and the gold and carries `TIF_ARG_BoatTravel`
    (`Destination` = the destination's arrival point, its `ANW_MapMarker_<place>` ref in the world ESM; `Fare` = the
-   route's fare; `Gold001` = Skyrim.esm 00000F) with fragment `Fragment_0` on OnEnd, which takes the fare and calls
+   route's fare; `Gold001` = Skyrim.esm 00000F; a rootworm line adds `Journey`, `FadeOut`, `FadeHold`, `FadeBack` and `ShakeStrength`, see blocks.md) with fragment `Fragment_0` on OnEnd, which takes the fare and calls
    Game.FastTravel (it works with map travel turned off, as vanilla's carriages do in Survival). A route whose
    destination has no arrival point in the world ESM is not offered: the build lists it as waiting on that place
    (`travel_waiting`) and the record keeps the promise. A stop nobody serves is a problem. check reads quests,

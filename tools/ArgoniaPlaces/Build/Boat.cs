@@ -82,12 +82,22 @@ static class Boat
                         C.World(mod.Worldspaces, People.WorldEdid, mod.ModKey.FileName).TopCell!.Persistent.Add(o);
                     }
                     var info = Info(ctx, Str(d, "info"), Str(d, "prompt"), Str(d, "reply"), faction, d.GetProperty("fare").GetInt32());
-                    var props = JsonSerializer.SerializeToElement(new[] { new Dictionary<string, object> { ["name"] = script, ["props"] = new object[]
+                    var plist = new List<object>
                     {
                         new { name = "Destination", type = "object", value = Str(d, "marker") },
                         new { name = "Fare", type = "int", value = d.GetProperty("fare").GetInt32() },
                         new { name = "Gold001", type = "object", value = Str(b, "gold") },
-                    } } });
+                    };
+                    if (d.TryGetProperty("journey", out var jy) && jy.ValueKind == JsonValueKind.Object)
+                    {   // a rootworm ride: the journey's text in a message box (one OK, Skyrim's default) shown while the
+                        // screen is held black, and the three fade imods and the shake the script reads
+                        mod.Messages.Add(new Message(C.Fk(Str(jy, "fk")), C.Rel) { EditorID = Str(jy, "edid"), Description = T(Str(jy, "text")), Flags = Message.Flag.MessageBox });
+                        plist.Add(new { name = "Journey", type = "object", value = Str(jy, "fk") });
+                        foreach (var im in jy.GetProperty("imods").EnumerateObject())
+                            plist.Add(new { name = im.Name, type = "object", value = im.Value.GetString()! });
+                        plist.Add(new { name = "ShakeStrength", type = "float", value = (float)jy.GetProperty("shake").GetDouble() });
+                    }
+                    var props = JsonSerializer.SerializeToElement(new[] { new Dictionary<string, object> { ["name"] = script, ["props"] = plist } });
                     var vm = C.Vmad(props);
                     var ad = new DialogResponsesAdapter { Version = vm.Version, ObjectFormat = vm.ObjectFormat };
                     ad.Scripts.AddRange(vm.Scripts);

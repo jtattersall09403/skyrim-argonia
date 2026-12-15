@@ -280,6 +280,10 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      place's stop lists back every place whose stop lists this one (the promise list's `route` rows, place-plan, Make
      the promise list): drafting it is what builds each waiting route at both ends, the first end's build going stale
      by itself and built again in the same update.
+     A rootworm ride is told as a journey: `TRAVEL["lines"]["rootworm"]` in `tools/places/build.py` holds its text
+     (`journey`) and the camera shake's strength (`shake`); the rootworm's INFO then carries `Journey` (a message box),
+     the three fade imods and `ShakeStrength`, and the one script shakes the camera, fades to black, shows the text and
+     fades back in after the move. A boat or a coach line has none and moves at once.
    - The shop's room is owned by the shop's household faction and not public; its way-in door holds the lock on its
      inner side (Adept, the shop's key, owned by the same faction) and its Lock List names its keepers. A market hall
      (traders of two or more households under one roof) is public and unlocked, owned by the hall's own faction with

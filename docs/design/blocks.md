@@ -164,6 +164,15 @@ before its first use. The middle column is where each was first asked for:
 | a hearing after a fade | the Lampbearers' cases and the Chainbreakers' last quest | a fade, the player moved to the hearing room, the magistrate speaking first |
 | a place that changes after a line ends | Gideon held by the pirates; the merchants' post on Skeith Isle growing in three steps | sets of people and things on one enable parent each, switched away from the player |
 
+### Travel with a fade, a shake and a journey text
+
+A travel line's INFO runs `TIF_ARG_BoatTravel` with `Journey` (a message box of ours), `FadeOut`, `FadeHold`,
+`FadeBack` (Skyrim.esm FadeToBlackImod 0F756D, FadeToBlackHoldImod 0F756E, FadeToBlackBackImod 0F756F, read by editor
+id) and `ShakeStrength`. The script takes the fare, shakes the camera (`Game.ShakeCamera`), applies FadeOut, waits 2 s,
+pops to FadeHold, shows Journey, fast-travels, then shakes again, pops FadeHold to FadeBack and removes FadeHold.
+Precedent: vanilla's CarriageSystemScript (the fade, hold, move, fade back, with no text) and
+DLC1VQ04BloodbowlFurnitureScript (the shake). Used by the rootworm ride; proven by the walk of a rootworm ride.
+
 ## How each approved block is built
 
 The recipe each approved block is built to, from how Skyrim's own quests build the same thing. Each is proven by a quest walk that uses it; the block test's walk note names the station that narrows down a fault. What every
