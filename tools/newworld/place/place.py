@@ -182,6 +182,12 @@ ROAD_BODY_CLEAR = 48.0  # units from a blocked column's centre to the road's wal
 # navmesh is made for (tools.navmesh.params.AGENT_RADIUS, 32) and one voxel of its grid (CELL_SIZE, 16)
 
 
+def fence_rz(yaw: float) -> float:
+    """The z turn that lays a fence piece (its length on the mesh's +x, as every FENCES base's bounds) along a road
+    heading `yaw` (math angle). Skyrim turns z clockwise seen from above, so +x goes to (cos rz, -sin rz)."""
+    return (-yaw) % (2 * math.pi)
+
+
 def ident(base_key: str, x: float, y: float, cell) -> str:
     """The identity of the reference the rules put at (x, y) of `cell` with this base (the base's `XXXXXX:<plugin>`)."""
     sx, sy = _frame.source_xy(x, y)       # the map's own frame: moving the world's origin renames no reference
@@ -956,7 +962,7 @@ def dressing(W: World, P: Palette, R: Roads) -> list[dict]:
             sink = P.sink_m(base, rng)
             rz = rng.uniform(0, 2 * math.pi)
         else:
-            rz = (math.pi / 2 - yaw) % (2 * math.pi)  # clockwise yaw that turns the mesh +X along the road
+            rz = fence_rz(yaw)
         got = seat(q, src, key, sc, sink, rz)
         for _ in range(5):  # step 6: its collision's near side keeps the walking width clear, or it moves straight out
             short = road_shortfall(W, P, R, got[1]) if got else 0.0

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import shutil
 from collections import defaultdict
 from pathlib import Path
@@ -27,6 +28,7 @@ from tools.newworld.place import place as P
 
 PATCHES = P.REPO / "newworld/sources/flora_patches.jsonl"
 PATCHED = P.OUT / "plugin/patch/flora"
+FENCE_ALONG_MIN = 0.9   # measured: 94.8% once turned; the rest are run ends whose nearest piece is across the road
 
 
 def rows(path: Path | None = None) -> list[dict]:
@@ -45,7 +47,41 @@ def rows(path: Path | None = None) -> list[dict]:
 
 
 def cells(path: Path | None = None) -> set[tuple[int, int]]:
-    return {(int(c[0]), int(c[1])) for r in rows(path) for c in r["cells"]}
+    """The cells whose natural things are placed again (rows without an op)."""
+    return {(int(c[0]), int(c[1])) for r in rows(path) if not r.get("op") for c in r["cells"]}
+
+
+def fence_cells(path: Path | None = None) -> set[tuple[int, int]]:
+    """The cells whose road fences are turned to today's rule (rows with op `road-fence-turn`): the base laid each
+    piece's +x across the road (rz = pi/2 - yaw); today's rule lays it along (place.fence_rz, rz = -yaw)."""
+    return {(int(c[0]), int(c[1])) for r in rows(path) if r.get("op") == "road-fence-turn" for c in r["cells"]}
+
+
+def turn_fence(ln: str) -> str:
+    """A base road fence's shard line with its z turn moved a quarter turn back: pi/2 - yaw becomes -yaw."""
+    o = json.loads(ln)
+    rz = round((o["rot"][2] - math.pi / 2) % (2 * math.pi), 5)
+    o["rot"] = [o["rot"][0], o["rot"][1], rz]
+    o["rz"] = rz
+    return json.dumps(o, separators=(",", ":"))
+
+
+def fence_alignment(out: Path) -> tuple[int, float]:
+    """(road fences, share whose +x lies within 25 degrees of the line to its nearest fence): a fence run reads
+    as one fence only when its pieces lie end to end."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    fs = [json.loads(ln) for g in Path(out).glob("cy*.jsonl") for ln in g.read_text().splitlines()
+          if ln and '"road_fence"' in ln]
+    if len(fs) < 2:
+        return len(fs), 1.0
+    xy = np.array([o["pos"][:2] for o in fs], float)
+    _, j = cKDTree(xy).query(xy, 2)
+    v = xy[j[:, 1]] - xy
+    v /= np.maximum(np.linalg.norm(v, axis=1), 1e-9)[:, None]
+    rz = np.array([o["rot"][2] for o in fs], float)
+    along = np.abs(v[:, 0] * np.cos(rz) - v[:, 1] * np.sin(rz))   # Skyrim's z turn is clockwise: +x -> (cos, -sin)
+    return len(fs), float((along >= math.cos(math.radians(25))).mean())
 
 
 def shard(cy: int) -> str:
@@ -90,8 +126,12 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print) -> di
     """Per patched cell, the base's natural things against today's rules: kept (same identity), added, removed."""
     base = Path(base or P.PLACED)
     want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
+    turn = fence_cells(patches)
+    if turn:
+        log(f"flora patch: road fences turned along their road in {len(turn)} cells")
     if not want:
-        log("flora patch: no patched cells; the patched placement is the base, byte for byte")
+        if not turn:
+            log("flora patch: no patched cells; the patched placement is the base, byte for byte")
         return {"cells": {}, "new": {}}
     man = json.loads((base / "manifest.json").read_text())
     factor = {i: d["factor"] for i, d in enumerate_habitats(man)}
@@ -131,8 +171,14 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     for f in sorted(base.iterdir()):
         if f.is_file() and not f.name.startswith("."):
             shutil.copyfile(f, out / f.name)
+    turn = fence_cells(patches)
+    if turn:
+        for f in sorted(base.glob("cy*.jsonl")):
+            lines = [turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln
+                     for ln in base_rows(base, int(f.stem[2:]))]
+            (out / f.name).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     if not pl["cells"]:
-        return {"cells": 0}
+        return {"cells": 0, "fence_cells": len(turn)}
     taken = set()
     for f in base.glob("cy*.jsonl"):
         taken |= {int(json.loads(ln)["fid"], 16) for ln in f.read_text().splitlines() if ln}
@@ -150,10 +196,10 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     for f in sorted(base.glob("cy*.jsonl"), key=lambda p: -int(p.stem[2:])):
         cy = int(f.stem[2:])
         if cy not in by_row:
-            h.update(f.read_bytes())
+            h.update((out / f.name).read_bytes())
             continue
         lines = []
-        for ln in base_rows(base, cy):
+        for ln in base_rows(out, cy):
             o = json.loads(ln)
             if o["cell"][0] in by_row[cy] and not o["cls"].startswith("road_"):
                 continue    # the patched cell's natural things come from today's rules, below
@@ -185,6 +231,7 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
     and every form id given once."""
     base, out = Path(base or P.PLACED), Path(out or PATCHED)
     want = cells(patches)
+    turn = fence_cells(patches)
     faults = []
     for f in sorted(base.iterdir()):
         if not f.is_file() or f.name.startswith("."):
@@ -199,7 +246,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                     faults.append(f"{f.name}: not the base's")
             continue
         keep = lambda ln: not (tuple(json.loads(ln)["cell"]) in want and not json.loads(ln)["cls"].startswith("road_"))  # noqa: E731
-        a = [ln for ln in f.read_text().splitlines() if ln and keep(ln)]
+        a = [turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln
+             for ln in f.read_text().splitlines() if ln and keep(ln)]
         b = [ln for ln in g.read_text().splitlines() if ln and keep(ln)]
         if a != b:
             faults.append(f"{f.name}: rows outside the patched cells differ from the base's")
@@ -211,6 +259,10 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                 if fid in seen:
                     faults.append(f"form id {fid} given twice")
                 seen.add(fid)
+    n, share = fence_alignment(out)
+    if n and share < FENCE_ALONG_MIN:
+        faults.append(f"road fences: {share:.1%} of {n} lie end to end with their neighbour (< {FENCE_ALONG_MIN:.0%})")
+    log(f"flora patch: road fences end to end {share:.1%} of {n}")
     for x in faults[:20]:
         log(f"FAIL {x}")
     log(f"flora patch check: {len(want)} patched cells, {len(seen)} things: {'FAIL' if faults else 'PASS'}")

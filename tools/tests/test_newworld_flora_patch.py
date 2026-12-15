@@ -63,3 +63,24 @@ def test_streams_are_independent_per_cell_and_stratum():
     assert a == P.stream(1, 2, 3, 4, "rest").random(4).tolist()
     assert a != P.stream(1, 2, 3, 4, "verge").random(4).tolist()
     assert a != P.stream(1, 3, 3, 4, "rest").random(4).tolist()
+
+
+def test_road_fences_are_turned_to_lie_along_their_road(tmp_path):
+    import math
+    b, out, pf = tmp_path / "placed", tmp_path / "patched", tmp_path / "p.jsonl"
+    b.mkdir()
+    rz_old = (math.pi / 2 - 0.3) % (2 * math.pi)        # the base's rule for a road heading 0.3 rad
+    fences = [dict(row(0, 1, n, "road_fence", fid=f"20000{n}"), pos=[n * 280 * math.cos(0.3), n * 280 * math.sin(0.3), 0],
+                   rot=[0, 0, rz_old], rz=rz_old) for n in range(4)]
+    (b / "cy+001.jsonl").write_text("\n".join(json.dumps(r, separators=(",", ":")) for r in fences + [row(1, 1, 7)]) + "\n")
+    (b / "bases.json").write_text(json.dumps({"bases": []}))
+    (b / "manifest.json").write_text(json.dumps({"key": "k"}))
+    assert patch.fence_alignment(b)[1] == 0.0                 # the base: every piece across the road
+    pf.write_text(json.dumps({"op": "road-fence-turn", "cells": [[0, 1]], "why": "w", "by": "t"}) + "\n")
+    assert patch.cells(pf) == set()                          # a turn re-places nothing
+    patch.apply(b, out, pf, log=lambda *a: None)
+    assert patch.fence_alignment(out) == (4, 1.0)
+    got = [json.loads(ln) for ln in (out / "cy+001.jsonl").read_text().splitlines()]
+    assert all(abs(o["rz"] - P.fence_rz(0.3)) < 1e-4 and o["rot"][2] == o["rz"] for o in got if o["cls"] == "road_fence")
+    assert patch.check(b, out, pf, log=lambda *a: None) == 0
+    assert patch.check(b, b, pf, log=lambda *a: None) == 1   # the unturned base fails its check

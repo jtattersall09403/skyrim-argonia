@@ -37,7 +37,11 @@ bounded area:
   habitat, shore, verge or open ground) and each candidate thing draws from a random stream of its own
   (`place.stream`), so a rule that changes one kind in one cell moves nothing else. With no rows the patched
   placement is the base byte for byte, and so is every output after it: a change to the placer's code alone
-  moves no plant.
+  moves no plant. A change to how road dressing is laid is made twice in one commit: in the placer, and as a row
+  with an `op` that carries it onto the base's dressing in the cells it names (`road-fence-turn`: every road fence
+  laid along its road); the check fails while under 90% of road fences lie end to end with their nearest piece.
+  Before a turn rule is written, the piece's long axis is read from its bounds and the turn from the convention
+  (Skyrim turns z clockwise from above: +x goes to (cos rz, -sin rz); `place.fence_rz`).
 
 - the world's creatures change only by a row of `newworld/sources/ecology_patches.jsonl`, laid by the
   `ecology-patch` stage (`tools/newworld/ecology/patch.py`) from the base (`out/newworld/plugin/placed/ecology`) into
