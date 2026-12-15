@@ -85,11 +85,11 @@ there and for a domed one-door house outside; no plan is used twice. Nesh-Deeka'
 | Cheeval-Xu's | rootworm caller, W3 | Alten Meerhleel bunkhouse | a household of six: two slept in the tree-minder's hut; rows of plain beds for the Hist's servants, who take turns on watch |
 | Nolu-Jeel's | by the tree, W3 | Lilmoth lodging house | a broad room of sleeping places |
 | Kuxeesh's | east district, W3 | Lilmoth Pusbottom bunkhouse 3 | sleeping places along both walls |
-| Gaxeel-Oru's | handwork, W3 | Keeba Hollow crafter's house | bench and baskets |
-| Beelum-Sah's | W3 | Lilmoth stablemaster's house | kitchen by the door, sleeping behind |
+| Gaxeel-Oru's | handwork, W3 | Seekhat Yol egg-tenders' hut | bench and baskets |
+| Beelum-Sah's | W3 | Seekhat Yol elders' hut | hearth in the middle, the double bed and bedrolls round it |
 | Jaxuul-Em's | head of the east lane, W3 | Lilmoth merchant manor's second hall | a household of six: the elder's hut had one bed; a broad hall of six sleeping places with a table for the lane's head |
-| Kehluk-Aa's | east terraces, W3 | Seekhat Yol guest hut | sleeping places round a hearth |
-| Hameel-Jo's | fishes the channel, W3 | Keeba Hollow fisher's house | nets and traps |
+| Kehluk-Aa's | east terraces, W3 | Lilmoth stablemaster's house | kitchen by the door, sleeping behind |
+| Hameel-Jo's | fishes the channel, W3 | Seekhat Yol guest hut | sleeping places round a hearth; nets and traps |
 | Zhasa-Lok's | woodworkers, W3 | Seekhat Yol carpenter's hut | bench, timber and tools |
 | Xaleet-Ur's | snails and eggs, W3 | Lilmoth lumberworks house | a household of six: three slept in the snail-minder's house; a timber house of seven beds |
 | Dasheel-Ko's | a trade on the West Road, W3 | Lilmoth Pusbottom bunkhouse 1 | a household of six: two slept in the workshop; five beds and a floor for a mat |

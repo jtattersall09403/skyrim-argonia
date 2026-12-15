@@ -722,15 +722,15 @@
     "dz": 0.0,
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.seekhatyollocation/SeekhatAccommodationHut",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt",
      "space": "01ArgonianHouseinside.13",
      "arrival": [
       -79832.3,
       69960.8
      ],
      "rehoused": {
-      "from": "bmv.helstrom/01ArgonianHouseinside",
-      "why": "Kehluk-Aa's household on the east terraces: Seekhat Yol's guest hut, sleeping places around a central hearth, reed and mud as the dome outside"
+      "from": "kingofthemurkmire.seekhatyollocation/SeekhatAccommodationHut",
+      "why": "Kehluk-Aa's household in the Lilmoth stablemaster's three-floor house, which fits the tall mud tower outside; the Seekhat lodging hut it held is now Hameel-Jo's, and two of one plan made near copies"
      }
     },
     "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
