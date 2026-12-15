@@ -9,8 +9,8 @@ gathered pictures under the building kinds we mean to make, then game art, conce
 place we have, then southern Morrowind (the Telvanni, the giant mushrooms, the Bitter Coast); Moebius and
 Beyond Skyrim: Argonia stay. The pictures are reference only and never enter the repo: they are read from
 ~/.argonia/state/kit-trials/refs, written beside the page as r/<file>.jpg, and listed with source, author and licence
-in kit_trials_refs.json. Given --regions (the building styles by region, written by the styles work), a section of one
-card per region goes first. The notes widget goes on last (page_notes inject, page kit-trials).
+in kit_trials_refs.json. The building styles by region (newworld/sources/styles/styles-by-region.json) go first, one
+card per region. The notes widget goes on last (page_notes inject, page kit-trials).
 
 An artifact holds at most 512 files, so the gathered references and the made kit's sections are packed: each such
 section's pictures go into one file, f/<section>.html (the pictures inside as data, at most about 100 a file), fetched
@@ -90,21 +90,50 @@ def _pack(page: str, out: Path, sids: list[str]) -> tuple[str, list[str]]:
     return page, made
 
 
+REGIONS = Path(__file__).parents[3] / "newworld/sources/styles/styles-by-region.json"
+
+
+def _grounding(st: dict) -> str:
+    """Where a style comes from, in plain words: the owner's own words quoted, the lore, or our reading."""
+    g = st.get("grounding")
+    if g == "OWNER":
+        q = re.search(r'"([^"]+)"', st.get("source") or "")
+        return "The owner's own words" + (f": \u201c{H.escape(q.group(1))}\u201d" if q else ".")
+    if g == "LORE":
+        return "From the lore."
+    return "Our reading of the records, not yet the owner's ruling."
+
+
+def _style(st: dict) -> str:
+    parts = [st.get("form"), st.get("builds"), ("Built of " + st["materials"][0].lower() + st["materials"][1:])
+             if st.get("materials") else None, ("After: " + st["reference"]) if st.get("reference") else None]
+    return " ".join(H.escape(x.rstrip(".") + ".") for x in parts if x)
+
+
 def _regions(path: Path | None, first_gallery: str) -> tuple[str, str]:
-    """The building styles by region: one card each (thumbs and a note), opening to its style. A region whose
-    pictures flag is set links down to the galleries and the kit trials; every other says it has none yet."""
-    if not path:
+    """The building styles by region (styles-by-region.json): one card each (thumbs and a note), opening to the
+    region's style and where it comes from, then each people's style where it differs from the region's. A region
+    with pictures or kit trials links down to them; every other says it has none yet."""
+    if not path or not Path(path).exists():
         return "", ""
     data = json.loads(Path(path).read_text())
-    regs = data["regions"] if isinstance(data, dict) else data
+    regs = data["regions"]
     cards = []
     for r in regs:
         name = H.escape(r.get("name") or r["id"])
-        peoples = ", ".join(H.escape(p if isinstance(p, str) else p.get("name", "")) for p in r.get("peoples", []))
-        kinds = r.get("place_kinds") or {}
-        kinds_t = ", ".join(f"{H.escape(str(k))} {n}" for k, n in kinds.items()) if isinstance(kinds, dict) else H.escape(str(kinds))
-        kits = ", ".join(H.escape(k if isinstance(k, str) else k.get("name", "")) for k in r.get("kits", []))
-        if r.get("pictures"):
+        st = r.get("style") or {}
+        cults = r.get("cultures") or []
+        peoples = ", ".join(H.escape(c["name"]) for c in cults)
+        kinds = ", ".join(f'{H.escape(k["label"])} {k["count"]}' for k in r.get("place_kinds") or [])
+        kits = ", ".join(H.escape(k.replace("-", " ")) for k in r.get("kits_held") or [])
+        own = []
+        for c in cults:
+            cs = c.get("style") or {}
+            if cs and cs.get("form") != st.get("form"):
+                own.append(f'<div class="rg-c"><b>{H.escape(c["name"])}</b> ({c.get("places", 0)} places): {_style(cs)}'
+                           f' <i>{_grounding(cs)}</i></div>')
+        has = r.get("pictures") or r.get("concept_art") or r.get("kit_trials")
+        if has:
             tag = '<span class="rg-has">pictures and kit trials below</span>'
             more = (f'<div class="rg-l">See <a href="#ref-owner">the owner\'s references</a>, <a href="#{first_gallery}">'
                     'the Mesoamerican galleries</a> and <a href="#kit-pieces">the kit trials</a>.</div>')
@@ -113,14 +142,15 @@ def _regions(path: Path | None, first_gallery: str) -> tuple[str, str]:
             more = '<div class="rg-l">No pictures, concept art or kits for this region yet.</div>'
         cards.append(
             f'<details class="rg" data-pn-card="region/{H.escape(r["id"])}" data-pn-label="Region: {name}">'
-            f'<summary><b>{name}</b> {tag}<span class="rg-p">{peoples}</span></summary>'
-            f'<div class="rg-s">{H.escape(r.get("style", ""))}</div>'
-            f'<div class="rg-k">Places: {kinds_t or "none counted"}</div>'
-            f'<div class="rg-k">Kits held: {kits or "none"}</div>{more}</details>')
+            f'<summary><b>{name}</b> {tag}<span class="rg-p">{peoples or "no settled people"}</span></summary>'
+            f'<div class="rg-s">{_style(st)} <i>{_grounding(st)}</i></div>'
+            + (f'<div class="rg-k">Peoples who build their own way here:</div>{"".join(own)}' if own else "")
+            + f'<div class="rg-k">Places: {r.get("places", 0)} ({kinds or "none"})</div>'
+            f'<div class="rg-k">Building sets we hold for it: {kits or "none"}</div>{more}</details>')
+    named = [H.escape(r["name"]) for r in regs if r.get("pictures") or r.get("concept_art") or r.get("kit_trials")]
     sec = ('<section id="regions"><h2>Building styles by region</h2><p class="i">Each of the province\'s regions, with the '
-           'peoples who live there and how they build. Open a region to read its style. '
-           + (("Pictures and kits so far: " + ", ".join(H.escape(r.get("name") or r["id"]) for r in regs if r.get("pictures"))
-               + ".") if any(r.get("pictures") for r in regs) else "No region has pictures or kits yet.")
+           'peoples who live there and how they build. Open a region to read its style and where it comes from. '
+           + (f"Pictures and kit trials so far: {', '.join(named)}." if named else "No region has pictures or kits yet.")
            + '</p><div class="rgs">' + "".join(cards) + "</div></section>")
     return sec, f'<a href="#regions">Building styles by region <span>{len(regs)}</span></a>'
 
@@ -128,7 +158,7 @@ def _regions(path: Path | None, first_gallery: str) -> tuple[str, str]:
 REGION_CSS = (".rgs{display:grid;gap:6px}.rg{border:1px solid #8884;border-radius:6px;padding:6px 10px}"
               ".rg summary{cursor:pointer;padding-right:96px}.rg summary b{color:var(--tx)}.rg-p{display:block;font-size:12px;opacity:.8}"
               ".rg-has{font-size:12px;color:#5fae6b;margin-left:6px}.rg-none{font-size:12px;opacity:.6;margin-left:6px}"
-              ".rg-s{margin:6px 0}.rg-k,.rg-l{font-size:13px;margin:3px 0}")
+              ".rg-s{margin:6px 0}.rg-k,.rg-l{font-size:13px;margin:3px 0}.rg-c{font-size:13px;margin:3px 0 3px 12px}")
 
 
 def build(live: str, out: Path, regions: Path | None = None) -> str:
@@ -188,8 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kit_trials")
     ap.add_argument("--live", default=str(STATE / "page/live-index.html"))
     ap.add_argument("--out", default=str(STATE / "page/out"))
-    ap.add_argument("--regions", help="the building styles by region (json: regions, each with id, name, peoples, style, "
-                    "place_kinds, kits, pictures)")
+    ap.add_argument("--regions", default=str(REGIONS), help="the building styles by region (styles-by-region.json)")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
