@@ -157,3 +157,15 @@ def test_a_stand_rule_or_trader_list_change_checks_every_places_stands():
     assert g.stands_changed(["tools/places/displays.py"])
     assert g.stands_changed(["newworld/sources/stock/places/outpost-m13-m65.json"])
     assert not g.stands_changed(["newworld/sources/research/places/northwest.json", "tools/places/check.py"])
+
+
+def test_a_changed_script_picks_every_reader_up_to_the_shared_script_bound(tmp_path, monkeypatch):
+    """A sixth test naming a script once switched the pick off (the bound was five) and the rule went red on main."""
+    (tmp_path / "tooling/tests").mkdir(parents=True)
+    for i in range(g.READERS_MAX):
+        (tmp_path / f"tooling/tests/test_r{i}.py").write_text('"tools/x/run.sh"')
+    monkeypatch.setattr(g, "REPO", tmp_path)
+    monkeypatch.setattr(g, "TEST_DIRS", ("tooling/tests",))
+    monkeypatch.setattr(g, "MAX_TESTS", 2)
+    got = g.tests_for(["tools/x/run.sh"])
+    assert all(f"tooling/tests/test_r{i}.py" in got for i in range(g.READERS_MAX))

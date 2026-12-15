@@ -153,3 +153,15 @@ def test_a_change_stitches_its_ring_as_a_whole_build_would(built, tmp_path):
     whole = nav.build(tmp_path / "whole", box, run_check=False, objects=obj, cells=cells, land=ld, heights=h, polylines=road)
     assert whole["totals"]["reused"] == 0
     assert lines(inc) == lines(tmp_path / "whole")
+
+
+def test_one_build_at_a_time_writes_an_output_folder(tmp_path):
+    """Two builds of one folder together read each other's deleted raw rasters (KeyError in the stitch, 2026-12-15): the
+    folder's lock is exclusive."""
+    import fcntl
+    with nav.out_lock(tmp_path / "o"):
+        with open(tmp_path / ".o.lock", "w") as lk:
+            with pytest.raises(BlockingIOError):
+                fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with open(tmp_path / ".o.lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)

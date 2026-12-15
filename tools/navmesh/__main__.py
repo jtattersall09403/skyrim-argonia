@@ -24,6 +24,8 @@ so a rerun after a stop redoes only the cells not yet written.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import hashlib
 import json
 import os
@@ -137,7 +139,23 @@ def rebuild_for_check(out: Path) -> dict:
     return {**res["check"], "check_s": res["times"].get("check_s", 0)}
 
 
-def build(out: Path, box=None, plugin: Path = world.PLUGIN, run_check: bool = True, objects=None, cells=None,
+@contextlib.contextmanager
+def out_lock(out: Path):
+    """One build at a time writes an output folder: its raw rasters are deleted when a build ends, so a second build of
+    the same folder (a place's check and a quest check run in one tree together) read cells that went missing under it
+    and stopped with a KeyError in the stitch. The later build waits, then reuses what the first one cached."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out.parent / f".{out.name}.lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        yield
+
+
+def build(out: Path, *a, **kw) -> dict:
+    with out_lock(out):
+        return _build(out, *a, **kw)
+
+
+def _build(out: Path, box=None, plugin: Path = world.PLUGIN, run_check: bool = True, objects=None, cells=None,
           land=None, heights=None, polylines=None, after_inputs=None, refs: Path | None = None, resolver=None,
           cleared=None) -> dict:
     from tools.navmesh import inputs, stitch

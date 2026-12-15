@@ -30,6 +30,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 MAX_TESTS = 12
+# a script named by more tests than this is a shared one (a deploy script), whose readers the cap ranks; below it every reader runs
+READERS_MAX = 8
 TEST_BUDGET = int(os.environ.get("LAND_GATE_TEST_BUDGET", "120"))   # seconds of tests, at most
 TEST_DIRS = ("tools/tests", "tooling/tests")
 SKIP_TESTS = ("tools/places/studio/web/test/",)
@@ -155,11 +157,12 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
            or Path(t).stem.startswith(f"test_{Path(g).stem}_")]
     # a changed script's tests that read it by its path (or test_<its name>.py) run whatever the cap: the fast update's
     # quests step (tools/ArgoniaPlugin/plugin.sh) moved its checks and test_update_play_machine.py, which reads that
-    # script, was cut by the cap and went red on main (red-3098b8)
+    # script, was cut by the cap and went red on main (red-3098b8); every reader of a script read by up to
+    # READERS_MAX tests is kept (a sixth reader of plugin.sh once turned the pick off at five and the rule went red)
     sh = []
     for sc in sorted(p for p in paths if p.endswith((".sh", ".ps1")) and p.startswith(("tools/", "tooling/", "infra/"))):
         readers = [t for t in pool if sc in (REPO / t).read_text(errors="ignore")]
-        sh += [t for t in pool if Path(t).stem == f"test_{Path(sc).stem}"] + (readers if len(readers) <= 5 else [])
+        sh += [t for t in pool if Path(t).stem == f"test_{Path(sc).stem}"] + (readers if len(readers) <= READERS_MAX else [])
     keep = list(dict.fromkeys(sweeps + own + sh))
     rest = [t for t in dict.fromkeys(ranked) if t not in keep]
     return keep + rest[:max((MAX_TESTS if cap is None else cap) - len(keep), 0)]
