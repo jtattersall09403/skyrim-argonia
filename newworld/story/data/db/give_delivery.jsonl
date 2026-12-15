@@ -371,7 +371,7 @@
 {"place_id":"helstrom","give_seq":13,"seq":0,"by":"ref","ref_id":"helstrom.WY5Z0Z38ZC52P6PFFY7EBQ29JJ","status":"delivered","why":"the place's tanning-rack (place.json stations)"}
 {"place_id":"helstrom","give_seq":14,"seq":0,"by":"ref","ref_id":"helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS","status":"delivered","why":"the place's alchemy-lab (place.json stations)"}
 {"place_id":"helstrom","give_seq":15,"seq":0,"by":"ref","ref_id":"helstrom.PPBSD8NSK1CS8SC67JGHX7N490","status":"delivered","why":"the place's arcane-enchanter (place.json stations)"}
-{"place_id":"helstrom","give_seq":16,"seq":0,"by":"ref","ref_id":"helstrom.DZ16WVDNRWQN5F83QYDVS9YM8G","status":"delivered","why":"the place's cooking-pot (place.json stations)"}
+{"place_id":"helstrom","give_seq":16,"seq":0,"by":"ref","ref_id":"helstrom.RP18152","status":"delivered","why":"the place's cooking-pot (place.json stations)"}
 {"place_id":"helstrom","give_seq":17,"seq":0,"by":"person","person_id":"helstrom.V7CK5843EKQS34ZEHS9HJ39CHN","status":"delivered","why":"Taleeka-Ma (spell-trader) gives it (people.jsonl services)"}
 {"place_id":"helstrom","give_seq":18,"seq":0,"by":"person","person_id":"helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY","status":"delivered","why":"Wujeel (apothecary) gives it (people.jsonl services)"}
 {"place_id":"helstrom","give_seq":19,"seq":0,"by":"ref","ref_id":"helstrom.LOOK001PLACE","status":"delivered","why":"the place's shrine (place.json stations)"}

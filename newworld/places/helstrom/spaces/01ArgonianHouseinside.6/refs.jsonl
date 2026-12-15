@@ -3,6 +3,7 @@
 {"id":"King of the Murkmire.esp:0F2778","src":"King of the Murkmire.esp:0F2778","removed":true}
 {"id":"King of the Murkmire.esp:0F2788","src":"King of the Murkmire.esp:0F2788","removed":true}
 {"id":"King of the Murkmire.esp:0F2789","src":"King of the Murkmire.esp:0F2789","removed":true}
+{"id":"King of the Murkmire.esp:0F7ACC","base":"Journey to Baan Malur.esp:07DC85","kind":"clutter","pos":[7444.219,-4032.8674,5896.319],"rot":[3.1438057,0.05129348,3.4927616],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp","seat":{"mode":"free"},"why":"a rag that rolled and could never be taken (clutter MSTT): the same rag as an item (#128 item 9)","swapped_from":"Skyrim.esm:06E7A4"}
 {"id":"helstrom.8MEJ24GGQ5RZH38AAP4W9STGD3","src":"King of the Murkmire.esp:0F7A7F","removed":true}
 {"id":"helstrom.8YJN18DPGF2WWFB71ASM2Z9N9T","src":"King of the Murkmire.esp:0F7A80","removed":true}
 {"id":"helstrom.EEPBAMR5CYAKR9J4038VZJ7ZDN","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[8098.461,-3895.973,5840],"rot":[0,0,1.5707963],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:0F2755","door":{"to_space":"exterior","to_ref":"helstrom.JWD2FXF2XBHP13DNV5D2CT1DE1","to_pos":[-73242.2,52868.28,208.0],"to_rot":[0.0,0.0,1.39856],"flags":"0"},"seat":{"mode":"free"},"arrival_kept":"the maker's own fails: faces 68 off the way out"}

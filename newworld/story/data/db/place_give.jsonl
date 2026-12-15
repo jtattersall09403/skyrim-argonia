@@ -371,7 +371,7 @@
 {"place_id":"helstrom","seq":13,"give_kind_id":"tanning-rack","detail":"the market smithy","count":1}
 {"place_id":"helstrom","seq":14,"give_kind_id":"alchemy-lab","detail":"the sap-seller's stall","count":1}
 {"place_id":"helstrom","seq":15,"give_kind_id":"arcane-enchanter","detail":"the tree-minders' hall","count":1}
-{"place_id":"helstrom","seq":16,"give_kind_id":"cooking-pot","detail":"the boatmen's lodge","count":1}
+{"place_id":"helstrom","seq":16,"give_kind_id":"cooking-pot","detail":"the Stew Pot's pot by its oven","count":1}
 {"place_id":"helstrom","seq":17,"give_kind_id":"trainer","detail":"Expert Restoration (a tree-minder)","count":1}
 {"place_id":"helstrom","seq":18,"give_kind_id":"trainer","detail":"Journeyman Alchemy (the sap-seller)","count":1}
 {"place_id":"helstrom","seq":19,"give_kind_id":"shrine-blessing","detail":"a blessing of the Hist (Resist Disease for eight hours), given at the Helstrom Hist","count":1}

@@ -4102,7 +4102,7 @@
     "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z"
    ],
    "cooking-pot": [
-    "helstrom.DZ16WVDNRWQN5F83QYDVS9YM8G"
+    "helstrom.RP18152"
    ],
    "forge": [
     "helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T"
@@ -4129,13 +4129,6 @@
     "base": "Black Marsh.esm:1DE5F6",
     "space": "01BlackRoseJail",
     "by": "helstrom.V7CK5843EKQS34ZEHS9HJ39CHN"
-   },
-   {
-    "station": "cooking-pot",
-    "id": "helstrom.DZ16WVDNRWQN5F83QYDVS9YM8G",
-    "base": "King of the Murkmire.esp:1AD601",
-    "space": "01Ship",
-    "by": "helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F"
    },
    {
     "station": "forge",
