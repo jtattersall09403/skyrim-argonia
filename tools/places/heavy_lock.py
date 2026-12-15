@@ -291,8 +291,8 @@ def _need(d: Path, e: dict) -> float:
     machine (2026-12-10: the shared test, declaring 0 GB, sorted and showed as never measured)."""
     if e.get("fixed") is not None:
         return float(e["fixed"])
-    est = estimate(d, e.get("kind", ""))
-    return est if est is not None else float("inf")
+    est = admit_estimate(d, e.get("kind", ""))
+    return est if est is not None else first_charge(d, e.get("kind", ""))   # a never-measured kind: what it starts on
 
 
 WORLD_MODES = ("none", "read", "write")
@@ -513,25 +513,97 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
             and not _admissible(d, q[0][0], head, q):
         # it fits once the running jobs that end (all but long-lived daemons) have ended: new starts wait for it; a
         # head that could never fit (a daemon holds too much) is not waited for
-        ending = sum(tree_rss(e["pid"]) for _, e in _entries(d, "running") if not long_lived(e.get("kind")))
-        if _need(d, head) <= mem_available() + ending - RESERVE:
+        ending = [e for _, e in _entries(d, "running") if not long_lived(e.get("kind")) and not holds_children(e)]
+        durs = estimates(d).get("_dur") or {}
+        soon = all(durs.get(e.get("kind", "")) and max(durs[e["kind"]]) - (now - float(e.get("t0") or now))
+                   <= PASS_HEAD_S.get(hp, 600.0) for e in ending)
+        if soon and _need(d, head) <= mem_available() + sum(tree_rss(e["pid"]) for e in ending) - RESERVE:
             return False
     return True
 
 
+YOUNG_S = 60.0   # a job of a kind with no measured time to peak counts as still growing this long
+
+
 def owed(e: dict, d: Path | None = None) -> float:
-    """What a running job can still grow by: its charge less what it holds, while it is still before the point its
-    kind peaks (the measured seconds to its peak, `_tpk`, and the margin); past that point, nothing. A kind whose
-    point is not measured yet is owed less and less over its first SETTLE_S seconds. Never its whole estimate for its
-    whole life (2026-12-15 13:46: seven jobs holding 3.7 GB were charged 11, and 10 GB sat unused for an hour)."""
+    """What a running job may still take: its charge less what it holds, only while it is younger than its kind's
+    measured seconds to peak and the margin (`_tpk`), or YOUNG_S for a kind with none; after that it is what it holds,
+    which MemAvailable already counts. A daemon is what it holds. Admission is against what is truly free now; the
+    safety is the pressure brake (brake), never a standing reservation (2026-12-15 14:37: five jobs holding 3.0 GB were
+    charged 15.6 while 11.1 GB stood available and a 7.6 GB job waited 34 minutes)."""
+    if long_lived(e.get("kind")):
+        return 0.0
     grow = max(0.0, charge(e) - tree_rss(e["pid"]))
-    if long_lived(e.get("kind")) or not grow:
-        return grow
+    if not grow:
+        return 0.0
     ran = time.time() - float(e.get("t0") or time.time())
+    if holds_children(e) or (ran > YOUNG_S and tree_rss(e["pid"]) < 0.1 * charge(e)):
+        return 0.0   # a wrapper whose work runs in children admitted on their own (the shared test): owed nothing
     tpk = ((estimates(d or lock_dir()).get("_tpk") or {}).get(e.get("kind", "")) or [])
-    if tpk:
-        return grow if ran <= max(tpk) * MARGIN else 0.0
-    return grow * max(0.0, 1.0 - ran / SETTLE_S)
+    return grow if ran <= (max(tpk) * MARGIN if tpk else YOUNG_S) else 0.0
+
+
+def mem_pressure() -> float:
+    """/proc/pressure/memory `some avg10`: the share of the last ten seconds some task waited for memory (ARGONIA_HEAVY_PSI
+    under a test; 0 inside pytest)."""
+    if os.environ.get("ARGONIA_HEAVY_PSI") not in (None, ""):
+        return float(os.environ["ARGONIA_HEAVY_PSI"])
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return 0.0
+    try:
+        return float(Path("/proc/pressure/memory").read_text().split()[1].split("=")[1])
+    except (OSError, IndexError, ValueError):
+        return 0.0
+
+
+BRAKE_PSI = float(os.environ.get("ARGONIA_HEAVY_BRAKE_PSI", "10"))   # some avg10, %: tasks stalled on memory a tenth of the time
+
+
+def brake_step(d: Path, since: list) -> None:
+    """Under memory pressure past BRAKE_PSI for BRAKE_HOLD_S, the youngest running job of the lowest class (2: a
+    measurement, 3: the background) is paused (SIGSTOP); every paused job goes on (SIGCONT) once pressure is under half
+    the line. Never a kill, never work (class 0 or 1)."""
+    import signal
+    p = mem_pressure()
+    run = _entries(d, "running")
+    if p < BRAKE_PSI / 2:
+        since[0] = 0.0
+        for f, e in run:
+            if e.get("braked"):
+                try:
+                    os.kill(int(e["pid"]), signal.SIGCONT)
+                except OSError:
+                    pass
+                e.pop("braked", None)
+                f.write_text(json.dumps(e))
+        return
+    if p < BRAKE_PSI:
+        return
+    since[0] = since[0] or time.time()
+    if time.time() - since[0] < BRAKE_HOLD_S:
+        return
+    low = [(f, e) for f, e in run if f.name[0] in "23" and not e.get("braked")]
+    if low:
+        f, e = max(low, key=lambda fe: (fe[0].name[0], float(fe[1].get("t0") or 0)))
+        try:
+            os.kill(int(e["pid"]), signal.SIGSTOP)
+            e["braked"] = time.time()
+            f.write_text(json.dumps(e))
+            print(f"heavy: memory pressure {p:.0f}%: paused {e['kind']} pid {e['pid']} until it eases",
+                  file=sys.stderr, flush=True)
+        except OSError:
+            pass
+        since[0] = time.time()
+
+
+BRAKE_HOLD_S = 60.0
+
+
+def brake() -> str:
+    """Why nothing new starts now, or '': memory pressure past BRAKE_PSI. The brake, not a reservation, is what stops
+    the machine swapping."""
+    p = mem_pressure()
+    return f"memory pressure {p:.0f}% (some avg10) past {BRAKE_PSI:.0f}%: nothing new starts until it eases" if p >= BRAKE_PSI else ""
 
 
 def _free(running) -> float:
@@ -632,6 +704,8 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     # a 9.1 GB head behind a 0.0 GB holder waited forever, six fitting jobs behind it)
     if not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB]:
         return True, f"{kind} runs alone (nothing charged is running)"
+    if (why := brake()):
+        return False, f"{why}; running: {names}"
 
     # a running job is owed its growth; pages it left in swap cost nothing while they stay there (2026-12-07: 3.5 GB of
     # an idle daemon's stale swap held three waiters for half an hour); pages coming back in gate by the swap-in rate
@@ -726,6 +800,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
     t0, said, cycled = time.time(), "", False
+    _brake_since = [0.0]
     need = estimate(d, kind) if fixed is None else fixed
     if need is not None:
         # what the machine could give with every admitted job ended: a need above it would wait for ever
@@ -740,6 +815,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             with open(d / "admit.lock", "w") as m:
                 fcntl.flock(m, fcntl.LOCK_EX)
                 ticket.touch()   # this waiter is alive and runs this code: its ticket is fresh
+                if hasattr(_rules(), "brake_step"):
+                    _rules().brake_step(d, _brake_since)
                 # a measurement waiting longer than AGE_S is served as work, in its arrival order (main's own check
                 # after a landing waited 2.8 hours behind lanes' work, 2026-12-08)
                 # the background (the shared test while cards are being fixed) waits at most BG_AGE_S a step, then
@@ -807,7 +884,8 @@ def fits_now(kind: str) -> tuple[bool, str]:
     return _rules()._fits(lock_dir(), kind)
 
 
-def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak: float | None = None) -> None:
+def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak: float | None = None,
+           run_s: float | None = None) -> None:
     with open(d / "admit.lock", "w") as m:
         fcntl.flock(m, fcntl.LOCK_EX)
         e = estimates(d)
@@ -822,6 +900,9 @@ def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak:
         n = e.setdefault("_n", {})
         n[kind] = int(n.get(kind, 0)) + 1      # runs ever recorded: how often a kind runs, for the memory reading
         e.setdefault("_at", {})[kind] = round(time.time())
+        if run_s is not None:     # a run's seconds: how long what is running may yet take (the drain)
+            t = e.setdefault("_dur", {})
+            t[kind] = (t.get(kind) or [])[-4:] + [round(run_s, 1)]
         if to_peak is not None:   # seconds into the run its peak came: past it, a run of this kind is owed nothing
             t = e.setdefault("_tpk", {})
             t[kind] = (t.get(kind) or [])[-4:] + [round(to_peak, 1)]
@@ -972,7 +1053,8 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                     import resource
                     _ru1 = [resource.getrusage(w) for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
                     cpu_s = sum((b.ru_utime + b.ru_stime) - (a.ru_utime + a.ru_stime) for a, b in zip(_ru0, _ru1))
-                    record(lock_dir(), kind, max(peak[0], 0.05 * GB), cpu_s / max(time.time() - t_run, 1.0), tpeak[0])
+                    record(lock_dir(), kind, max(peak[0], 0.05 * GB), cpu_s / max(time.time() - t_run, 1.0), tpeak[0],
+                           time.time() - t_run)
 
 
 

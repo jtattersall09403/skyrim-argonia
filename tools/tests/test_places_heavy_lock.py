@@ -763,7 +763,7 @@ def test_a_waiter_declaring_its_peak_sorts_and_shows_by_it(tmp_path, monkeypatch
         (tmp_path / s).mkdir()
     HL.record(tmp_path, "shared test helstrom", 9.1 * HL.GB)
     assert HL._need(tmp_path, {"kind": "shared test", "fixed": 0.0}) == 0.0
-    assert HL._need(tmp_path, {"kind": "shared test"}) == float("inf")
+    assert abs(HL._need(tmp_path, {"kind": "shared test"}) / HL.GB - 9.1) < 0.01   # its family's typical peak
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
     monkeypatch.setattr(HL, "mem_available", lambda: 9.7 * HL.GB)
@@ -808,20 +808,21 @@ def test_full_processors_never_hold_a_job_and_a_run_past_its_peak_is_owed_nothin
         (tmp_path / sub).mkdir()
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.5 * HL.GB)
-    monkeypatch.setattr(HL, "mem_available", lambda: 10.0 * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: 11.0 * HL.GB)
     monkeypatch.setattr(HL.os, "cpu_count", lambda: 4)
     monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "30.0")
     HL.record(tmp_path, "seed-forms ArgoniaQuests", 7.6 * HL.GB, cores=1.0, to_peak=60.0)
     HL.record(tmp_path, "maps.py", 2.4 * HL.GB, cores=1.0, to_peak=20.0)
     assert not HL.cpu_fits(tmp_path, "seed-forms ArgoniaQuests")[0]
     old = {"kind": "maps.py", "pid": 9, "cwd": "/x", "est": 2.4 * HL.GB, "t0": time.time() - 600}
-    new = {"kind": "never seen", "pid": 8, "cwd": "/x", "est": 2.3 * HL.GB, "t0": time.time() - HL.SETTLE_S / 2}
+    new = {"kind": "never seen", "pid": 8, "cwd": "/x", "est": 2.3 * HL.GB, "t0": time.time() - 10}
     assert HL.owed(old, tmp_path) == 0.0                                       # past 20 s x margin
-    assert abs(HL.owed(new, tmp_path) / HL.GB - 0.9) < 0.05                    # (2.3 - 0.5) x half
+    assert abs(HL.owed(new, tmp_path) / HL.GB - 1.8) < 0.05                    # young: 2.3 - 0.5
+    assert HL.owed({**new, "t0": time.time() - HL.YOUNG_S - 1}, tmp_path) == 0.0
     (tmp_path / "running" / "1-0-9").write_text(json.dumps(old))
     (tmp_path / "running" / "1-0-8").write_text(json.dumps(new))
     ok, why = HL._fits(tmp_path, "seed-forms ArgoniaQuests")
-    assert ok, why                                                             # 10 - 0.9 - 1.0 >= 7.6 * margin
+    assert ok, why                                                             # 11 - 1.8 - 1.0 >= 6.6 * margin
 
 
 def test_a_commands_switches_and_a_scratch_script_are_part_of_its_kind():
@@ -918,6 +919,7 @@ def test_a_head_short_only_of_growth_still_owed_goes_next_once_passed(tmp_path, 
     HL, q = _queue_state(tmp_path, monkeypatch, 9.0)
     monkeypatch.setattr(HL, "admit_estimate", lambda d, k: 7.6 * HL.GB if k.startswith("seed") else 2.0 * HL.GB)
     monkeypatch.setattr(HL, "estimate", lambda d, k: 7.6 * HL.GB if k.startswith("seed") else 2.0 * HL.GB)
+    HL.record(tmp_path, "fresh", 3.0 * HL.GB, run_s=30.0)    # it ends within the head's pass time: worth draining for
     (tmp_path / "running" / "1-0-7").write_text(json.dumps({"kind": "fresh", "pid": 7, "cwd": "/x", "est": 3.0 * HL.GB,
                                                              "t0": time.time()}))
     big = tmp_path / "queue" / f"1-{time.time_ns() - 3600 * 10**9:020d}-200"
@@ -934,3 +936,51 @@ def test_a_daemon_at_the_head_and_a_small_job_never_wait_for_a_drain(tmp_path, m
     d.write_text(json.dumps({"kind": "look daemon helstrom", "pid": 300, "cwd": "/x", "fixed": 4.5 * HL.GB}))
     entries = HL._entries(tmp_path, "queue")
     assert HL.may_run(tmp_path, q["build_db"], "build_db", entries, True, time.time())
+
+
+def test_a_never_measured_small_script_passes_a_draining_head(tmp_path, monkeypatch):
+    """14:40: a 1.1 GB never-measured script waited 13 minutes behind a draining seed-forms head (its need read as
+    infinite)."""
+    HL, q = _queue_state(tmp_path, monkeypatch, 9.0)
+    big = tmp_path / "queue" / f"1-{time.time_ns() - 3600 * 10**9:020d}-200"
+    big.write_text(json.dumps({"kind": "seed-forms ArgoniaQuests", "pid": 200, "cwd": "/x", "fixed": 7.6 * HL.GB}))
+    (tmp_path / "running" / "1-0-7").write_text(json.dumps({"kind": "x", "pid": 7, "cwd": "/x", "est": 3.0 * HL.GB,
+                                                             "t0": time.time()}))
+    entries = HL._entries(tmp_path, "queue")
+    me = q["script ecology-128 trial.py"]
+    assert HL._need(tmp_path, {"kind": "script ecology-128 trial.py"}) < HL.SMALL_GB * HL.GB
+    assert HL.may_run(tmp_path, me, "script ecology-128 trial.py", entries, True, time.time())
+
+
+def test_the_state_of_14_37_the_seed_and_the_daemon_both_start(tmp_path, monkeypatch):
+    """14:37: 11.1 GB available; five running jobs holding 3.0 GB charged 15.6 (shared test 4.9/0.1, draft check
+    helstrom 3.7/0.9, runvoxel 3.8/1.1, blender 2.0/0.4, prof_room 1.2/0.5), all past a minute; seed-forms ArgoniaQuests
+    (7.6) waited 2,058 s and a look daemon 1,066 s. Against what is truly free, both start."""
+    from tools.places import heavy_lock as HL
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    holds = {1: 0.1, 2: 0.9, 3: 1.1, 4: 0.4, 5: 0.5}
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: holds.get(pid, 0.0) * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: 11.1 * HL.GB)
+    monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
+    for pid, (k, c) in enumerate([("shared test", 4.9), ("places draft check helstrom", 3.7), ("runvoxel.py", 3.8),
+                                  ("blender", 2.0), ("script admission-128 prof_room.py", 1.2)], 1):
+        (tmp_path / "running" / f"1-0-{pid}").write_text(json.dumps({"kind": k, "pid": pid, "cwd": "/x",
+                                                                     "est": c * HL.GB, "t0": time.time() - 300}))
+    HL.record(tmp_path, "seed-forms ArgoniaQuests", 6.6 * HL.GB)
+    HL.record(tmp_path, "look daemon helstrom", 4.5 * HL.GB)
+    assert HL._fits(tmp_path, "seed-forms ArgoniaQuests")[0]
+    assert HL._fits(tmp_path, "look daemon helstrom")[0]
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI", "25")
+    ok, why = HL._fits(tmp_path, "look daemon helstrom")
+    assert not ok and "memory pressure" in why
+
+
+def test_a_wrapper_holding_almost_nothing_is_owed_nothing(tmp_path, monkeypatch):
+    """14:50: the shared test charged 4.9 GB holding 0.1 kept a 7.6 GB seed waiting with 8.7 GB available."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.1 * HL.GB)
+    HL.record(tmp_path, "shared test", 4.9 * HL.GB, to_peak=3000.0)
+    e = {"kind": "shared test", "pid": 1, "est": 4.9 * HL.GB, "t0": time.time() - 120}
+    assert HL.owed(e, tmp_path) == 0.0
