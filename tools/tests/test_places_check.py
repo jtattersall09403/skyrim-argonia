@@ -1253,3 +1253,12 @@ def test_a_loose_thing_to_take_is_named_and_none_rolls_untakeable(tmp_path):
     fails, owed = T.apply_owed(found, [{"id": "p.rag"}, {"id": "p.gone"}])
     assert [T._ref_of(f) for f in owed] == ["p.rag"]
     assert any("p.chest" in f for f in fails) and any("p.gone" in f and "delete the row" in f for f in fails)
+
+
+def test_every_built_checks_owed_list_stales_its_check():
+    """An owed list a built check reads (check.OWED_LISTS) is in the check's stamp and reruns that check when edited:
+    a row deleted from takeable_owed.jsonl was once judged on the old check, still calling it stale (2026-12-15)."""
+    from tools.places import build as B, check as C
+    for name, f in C.OWED_LISTS.items():
+        assert f in B.CHECKED_TOO, f
+        assert name in B.CHECK_READS.get(f, ()), f
