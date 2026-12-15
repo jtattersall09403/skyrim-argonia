@@ -728,3 +728,4 @@
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "3397fc8b0 admission: fitting jobs start; replay test", "at": "2026-12-15T21:06:48Z"}
 {"item": "ask:i128-9:landed", "state": "done", "evidence": "ba5ae42aa: Karsh-Naal: the 11 takeable rows settled; a pot hung on a spit passes the check", "at": "2026-12-15T22:17:29Z"}
 {"item": "ask:place-tools-cluster-and-shelves", "state": "start", "by": "place-tools-128b", "evidence": "place-tools-128b", "at": "2026-12-15T22:28:45Z", "lane": "worktree-agent-a5ec2c057d9d283de"}
+{"item": "ask:place-tools-cluster-and-shelves:landed", "state": "done", "evidence": "f46cd00ab: look move/sink by a piece's id carries only what rests on it; falls sees every shelf board", "at": "2026-12-15T22:35:27Z"}
