@@ -670,3 +670,4 @@
 {"item": "ask:building-styles-by-region:landed", "state": "done", "evidence": "b12dd7eb2: Building style per culture, region, ruin kind and Tsonac: building_style table, places inherit it (tools.places style), ", "at": "2026-12-15T14:04:15Z"}
 {"item": "ask:i128-32:landed", "state": "done", "evidence": "abe9dc780: ecology: foes op - D1 encounters within reach of the main quest's low-band ways (owner #128 item 32)", "at": "2026-12-15T14:17:27Z"}
 {"item": "ask:i128-32", "state": "proven", "by": "world-build ecology patch: placed creatures and the stage's people groups", "evidence": "world-build ecology patch: placed creatures and the stage's people groups", "at": "2026-12-15T14:17:38Z"}
+{"item": "ask:i128-57:landed", "state": "done", "evidence": "95ea601cf: admission redesigned: against what is truly free now, a memory-pressure brake, a drain only when what must end is due (#", "at": "2026-12-15T14:36:44Z"}
