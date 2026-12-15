@@ -52,7 +52,7 @@ The full diagnosis with its tables is the lane's report, `~/.argonia/state/share
     versions), with ledgers, tests and prose left out. Same digest as the last judged commit: the verdict, green
     or red, is carried to the new commit in seconds, before any lock or admission. Unit tests are judged from
     the last commit they were judged at (not the last ready one), plus the tests still red.
-  - Step level: every command goes through one runner (tooling/steps.py) that keeps the step when the content
+  - Step level: every command goes through one runner that keeps the step when the content
     of its declared inputs, and of every file its Python processes read last time, is unchanged; it records
     each step's wall seconds, CPU seconds, peak and why it ran. A step that ran though no input moved is a
     fault the runner reports, and a test fails on it.
