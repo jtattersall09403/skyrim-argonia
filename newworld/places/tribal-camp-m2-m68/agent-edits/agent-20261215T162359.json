@@ -1,0 +1,625 @@
+{
+ "save_id": "agent-20261215T162359",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the longhouse table's 15 things (plates, cups, food, candlesticks) moved with it by (22, 9, 0) when it was swapped and moved, so they sit on it again",
+ "at": "2026-12-15T16:23:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E36",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -300.69556,
+     250.48729,
+     64
+    ],
+    "rot": [
+     0.0020940173,
+     -0.015880952,
+     3.3939807
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -278.696,
+     259.487,
+     64.0
+    ],
+    "rot": [
+     0.0020940173,
+     -0.015880952,
+     3.3939807
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E40",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -312.31006,
+     205.90521,
+     64
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -290.31,
+     214.905,
+     64.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E41",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -275.59637,
+     209.48546,
+     64
+    ],
+    "rot": [
+     -0.015501505,
+     0.06937736,
+     6.249363
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -253.596,
+     218.485,
+     64.0
+    ],
+    "rot": [
+     -0.015501505,
+     0.06937736,
+     6.249363
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E42",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -251.26584,
+     264.31122,
+     62.704
+    ],
+    "rot": [
+     0.039241873,
+     -0.022059556,
+     6.28152
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -229.266,
+     273.311,
+     62.704
+    ],
+    "rot": [
+     0.039241873,
+     -0.022059556,
+     6.28152
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:099E4A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -225.8208,
+     250.08165,
+     62.75544
+    ],
+    "rot": [
+     -0.002868083,
+     0.002692612,
+     6.059531
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -203.821,
+     259.082,
+     62.755
+    ],
+    "rot": [
+     -0.002868083,
+     0.002692612,
+     6.059531
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:0EBA2A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -246.04857,
+     210.0697,
+     62.593155
+    ],
+    "rot": [
+     0.0028668037,
+     -0.0009137924,
+     6.056883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -224.049,
+     219.07,
+     62.593
+    ],
+    "rot": [
+     0.0028668037,
+     -0.0009137924,
+     6.056883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:0EBA2B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -319.9963,
+     177.76125,
+     62.671448
+    ],
+    "rot": [
+     0.0004914759,
+     0.0017149805,
+     6.056542
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -297.996,
+     186.761,
+     62.671
+    ],
+    "rot": [
+     0.0004914759,
+     0.0017149805,
+     6.056542
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:0EBA2E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -225.24852,
+     247.38966,
+     74.25554
+    ],
+    "rot": [
+     -0.44825488,
+     -0.09678469,
+     0.51953614
+    ],
+    "scale": 0.66999996,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -203.249,
+     256.39,
+     74.256
+    ],
+    "rot": [
+     -0.44825488,
+     -0.09678469,
+     0.51953614
+    ],
+    "scale": 0.66999996,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:0EBA30",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -253.39992,
+     202.01648,
+     67.97835
+    ],
+    "rot": [
+     0,
+     0,
+     0.35
+    ],
+    "scale": 0.72999996,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -231.4,
+     211.016,
+     67.978
+    ],
+    "rot": [
+     0,
+     0,
+     0.35
+    ],
+    "scale": 0.72999996,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:0EBA31",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -237.06908,
+     213.48563,
+     68.781715
+    ],
+    "rot": [
+     0,
+     0,
+     0.5
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -215.069,
+     222.486,
+     68.782
+    ],
+    "rot": [
+     0,
+     0,
+     0.5
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:0EBA32",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -314.87158,
+     182.32846,
+     66.72091
+    ],
+    "rot": [
+     0.0007191577,
+     0.0017994279,
+     2.1011953
+    ],
+    "scale": 0.74,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -292.872,
+     191.328,
+     66.721
+    ],
+    "rot": [
+     0.0007191577,
+     0.0017994279,
+     2.1011953
+    ],
+    "scale": 0.74,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:103264",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -385.87024,
+     197.93034,
+     63.43065
+    ],
+    "rot": [
+     -0.004205412,
+     -0.0033111037,
+     6.0224657
+    ],
+    "scale": 0.59999996,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -363.87,
+     206.93,
+     63.431
+    ],
+    "rot": [
+     -0.004205412,
+     -0.0033111037,
+     6.0224657
+    ],
+    "scale": 0.59999996,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:103265",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -395.9259,
+     195.42932,
+     75.1245
+    ],
+    "rot": [
+     -0.4217445,
+     -0.005099527,
+     0.79540235
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -373.926,
+     204.429,
+     75.124
+    ],
+    "rot": [
+     -0.4217445,
+     -0.005099527,
+     0.79540235
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:103266",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -381.81113,
+     200.32373,
+     65.33071
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -359.811,
+     209.324,
+     65.331
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "DushnikhYalLonghouse",
+   "id": "Skyrim.esm:103267",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -387.02075,
+     184.7338,
+     66.2
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -365.021,
+     193.734,
+     66.2
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-15T16:23:59Z"
+  }
+ ]
+}
