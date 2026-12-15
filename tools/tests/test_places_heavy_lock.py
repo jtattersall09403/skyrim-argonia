@@ -1002,3 +1002,23 @@ def test_a_head_waiting_past_three_pass_times_drains_even_for_jobs_of_no_measure
     entries = HL._entries(tmp_path, "queue")
     assert not HL.may_run(tmp_path, q["places draft check helstrom"], "places draft check helstrom", entries, True,
                           time.time())
+
+
+def test_own_rss_leaves_out_a_child_admitted_on_its_own(tmp_path, monkeypatch):
+    """A job's measured peak is its own: a descendant with its own running entry records its own peak and is never
+    counted again in its parent's (2026-12-15: a place build's parent recorded 6.2 GB with its steps inside)."""
+    import subprocess
+    import sys
+    import time
+    from tools.places import heavy_lock as H
+    child = subprocess.Popen([sys.executable, "-c", "b = bytearray(200 << 20); import time; time.sleep(30)"])
+    try:
+        for _ in range(100):
+            if H.tree_rss(child.pid) > 150 << 20:
+                break
+            time.sleep(0.05)
+        monkeypatch.setattr(H, "_entries", lambda d, sub: [(None, {"pid": child.pid, "kind": "x"})])
+        import os
+        assert H.tree_rss(os.getpid()) - H.own_rss(os.getpid()) > 150 << 20
+    finally:
+        child.kill()

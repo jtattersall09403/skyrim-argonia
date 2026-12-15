@@ -141,6 +141,37 @@ def tree_rss(pid: int) -> float:
     return float(total)
 
 
+def own_rss(pid: int) -> float:
+    """What a job holds itself: its tree less every descendant admitted as a job of its own (a place build's source,
+    dump and write steps), which records its own peak. Counting them twice made a place build's parent 6.2 GB when
+    its own planning held 2 GB (2026-12-15)."""
+    try:
+        others = frozenset(int(e["pid"]) for _, e in _entries(lock_dir(), "running") if int(e.get("pid") or 0) != pid)
+    except (OSError, ValueError):
+        others = frozenset()
+    mine = _descendants(pid) & others
+    # an admitted descendant's own tree is left out once (a nested one lies inside an outer one already left out)
+    tops = {o for o in mine if not any(o in _descendants(t) - {t} for t in mine)}
+    return max(0.0, tree_rss(pid) - sum(tree_rss(o) for o in tops))
+
+
+def _descendants(pid: int) -> set:
+    """The pids of a process's tree, itself among them."""
+    seen, todo = set(), [pid]
+    while todo:
+        p = todo.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        try:
+            for t in os.listdir(f"/proc/{p}/task"):
+                with open(f"/proc/{p}/task/{t}/children") as f:
+                    todo += [int(x) for x in f.read().split()]
+        except (OSError, ValueError):
+            continue
+    return seen
+
+
 def _alive(pid: int) -> bool:
     try:
         os.kill(pid, 0)
@@ -995,7 +1026,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
             def sample():
                 window, last_w = [], 0.0
                 while not stop.wait(2.0):
-                    now_rss = tree_rss(os.getpid())
+                    now_rss = own_rss(os.getpid())
                     if now_rss > peak[0]:
                         tpeak[0] = time.time() - t_run
                     peak[0] = max(peak[0], now_rss)
@@ -1032,7 +1063,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                 os.environ.pop(GRANT, None)
             if _depth == 0:
                 stop.set()
-                peak[0] = max(peak[0], tree_rss(os.getpid()))
+                peak[0] = max(peak[0], own_rss(os.getpid()))
                 charged = 0.0
                 try:   # the kind it ends as (relabel): a daemon's peak is its place's
                     ent = json.loads(_held.read_text())
