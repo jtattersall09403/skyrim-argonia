@@ -101,6 +101,19 @@ def _place_rows(place_id: str, bundles: Path, places: Path) -> dict:
 UNNAMED_USE = ("DOOR", "CONT")
 
 
+def swapped_in(src_refs: list[dict], rows: list[dict]) -> list[dict]:
+    """A copied room's source refs with each row's own base and place over its source's, and those the rows take out
+    gone: a source cot swapped for a bed sleeps a person, a source bed swapped for a bench no longer does."""
+    over = {r["src"]: r for r in rows if r.get("src")}
+    out = []
+    for r in src_refs:
+        o = over.get(r["id"])
+        if o and o.get("removed"):
+            continue
+        out.append({**r, **{k: o[k] for k in ("base", "pos") if o and o.get(k)}})
+    return out
+
+
 def unnamed_use(refs: list[dict], bases: dict) -> list[str]:
     """A door or container we add (no source ref) is one the player uses: its base must have a name, or the game shows
     no prompt on it (MetalCageDoor01NoName, a ruin prop on MetalCageDoor01's mesh, cannot be opened)."""
@@ -542,7 +555,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         sj = json.loads(sj.read_text())
         copied = io.copied_space(sj["copy_of"], src, bundles)
         known = {**io.catalogue_bases({r["base"] for r in copied.refs} - set(bases)), **bases} if sj.get("added") and copied else bases
-        for b in interiors.beds_in(copied.refs if copied else [], known, sj.get("room"), sj["copy_of"], sj.get("cut")):
+        rows_ = io.read_jsonl(sdir / "refs.jsonl") if (sdir / "refs.jsonl").exists() else []
+        as_built = swapped_in(copied.refs if copied else [], rows_)
+        known = {**io.catalogue_bases({r["base"] for r in as_built if r.get("base")} - set(known)), **known}
+        for b in interiors.beds_in(as_built, known, sj.get("room"), sj["copy_of"], sj.get("cut")):
             beds_total += b["sleeps"]
             bed_refs[(sdir.name, b["ref"])] = b["sleeps"]
         own = [r for r in io.read_jsonl(sdir / "refs.jsonl") if not r.get("src") and not r.get("removed")] \
