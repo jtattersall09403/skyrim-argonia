@@ -115,3 +115,23 @@ def test_a_brazier_is_a_fire_set_bared_under():
     # a low stone brazier stood in reeds reads as a pale lump on the reed tops: its ground is bared like a fire's
     assert bare.what({"kind": "static", "base": "b"}, {"edid": "XanmeerBrazier",
                                                        "model": "architecture/xanmeer/furniture/xanmeer_murkmire_brazier.nif"}) == "fire"
+
+
+def test_bare_ground_is_the_grassless_twin_of_the_ground_round_it_and_a_kept_row_takes_it(tmp_path, monkeypatch):
+    st = standing(tmp_path, monkeypatch)
+    TWIN_KEY = "T.esm:000003"
+    t = tmp_path / "ground" / "spaces" / "exterior" / "terrain.json"
+    d = json.loads(t.read_text())
+    d["ltex"][TWIN_KEY] = {"edid": "ANW_Ground_meadow~nograss", "grasses": []}
+    d["ltex"][GRASS_KEY]["edid"] = "ANW_Ground_meadow~valley"
+    # cell 0,0 grows the meadow over its whole land: its base layer (the decks and the fire stand in it)
+    d["cells"] = [{"cell": [0, 0], "layers": [{"quad": q, "layer": -1, "tex": GRASS_KEY}
+                                              for q in ("BottomLeft", "BottomRight", "TopLeft", "TopRight")]}]
+    t.write_text(json.dumps(d))
+    bare.apply(st, log=lambda *_: None)
+    tex = {r["under"]: r["texture"] for r in st.files["paint"]}
+    assert tex["p.DECK"] == TWIN_KEY and tex["p.FIRE"] == TWIN_KEY
+    for r in st.files["paint"]:
+        r["texture"] = BARE_KEY                    # rows laid before: the street's texture
+    bare.apply(st, log=lambda *_: None)
+    assert {r["under"]: r["texture"] for r in st.files["paint"]}["p.DECK"] == TWIN_KEY

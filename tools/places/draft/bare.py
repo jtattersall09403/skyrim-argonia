@@ -91,6 +91,64 @@ def grassless(grd) -> dict[str, str]:
     return out
 
 
+TWIN = "~nograss"
+
+
+class GroundTwins:
+    """The place's land as the engine adds its layers, read from the place's ground (spaces/*/terrain.json): at a
+    land vertex, the grassless twin of the heaviest ground texture there (its own texture when it grows no grass),
+    so ground bared under a piece is the same picture as the ground round it (Skyrim clears with the no-grass twin
+    of the surrounding texture: docs/research/skyrim/place-ground.md rule 1)."""
+    QUAD = {"BottomLeft": (0, 0), "BottomRight": (1, 0), "TopLeft": (0, 1), "TopRight": (1, 1)}
+
+    def __init__(self, grd):
+        import base64
+        self.at: dict = {}
+        self.ltex: dict = {}
+        for t in sorted(grd.path.glob("spaces/*/terrain.json")):
+            d = json.loads(t.read_text(encoding="utf-8"))
+            self.ltex.update(d.get("ltex") or {})
+            cells = d["cells"] if isinstance(d.get("cells"), list) else list((d.get("cells") or {}).values())
+            for c in cells:
+                quads: dict = {}
+                for lay in c.get("layers") or []:
+                    quads.setdefault(lay["quad"], []).append(lay)
+                for q, ls in quads.items():
+                    qx, qy = self.QUAD[q]
+                    over = [lay for lay in ls if lay["layer"] >= 0 and lay.get("alpha")]
+                    A = {lay["tex"]: np.frombuffer(base64.b64decode(lay["alpha"]), np.uint8) / 255.0 for lay in over}
+                    base = [lay["tex"] for lay in ls if lay["layer"] < 0]
+                    W = dict(A)
+                    if base:
+                        W[base[0]] = W.get(base[0], 0) + np.clip(1 - sum(A.values()) if A else np.ones(289), 0, 1)
+                    if not W:
+                        continue
+                    keys = list(W)
+                    M = np.stack([np.broadcast_to(W[k], (289,)) for k in keys])
+                    top = M.argmax(0)
+                    for k in range(289):
+                        r, cc = divmod(k, 17)
+                        self.at[(c["cell"][0] * 32 + qx * 16 + cc, c["cell"][1] * 32 + qy * 16 + r)] = keys[top[k]]
+        self.by_edid = {str(v.get("edid") or "").lower(): k for k, v in self.ltex.items()}
+
+    def twin(self, key: str) -> str | None:
+        lt = self.ltex.get(key) or {}
+        if not lt.get("grasses"):
+            return key if lt else None
+        edid = str(lt.get("edid") or "")
+        return self.by_edid.get((edid.split("~")[0] + TWIN).lower())
+
+    def for_piece(self, V: np.ndarray, vx0: float, vy0: float) -> str | None:
+        """The grassless twin most of a piece's bared vertices stand on (None: the place's ground is not read)."""
+        votes: dict = {}
+        for i, j in zip(*np.nonzero(V)):
+            k = self.at.get((int(round((vx0 + i * STEP) / STEP)), int(round((vy0 + j * STEP) / STEP))))
+            t = self.twin(k) if k else None
+            if t:
+                votes[t] = votes.get(t, 0) + 1
+        return max(sorted(votes), key=lambda t: votes[t]) if votes else None
+
+
 def street_texture(st) -> str:
     """The grassless land texture the place's streets are painted with: a street's own picked key, its one-texture
     style, or the first track of the ground's road set (build.plan_paths' own rule)."""
@@ -306,10 +364,18 @@ def apply(st, log=print) -> None:
     roads = road_ways_in(st)
     want.update(roads)
     tex = street_texture(st) if got["pieces"] else None
+    twins = GroundTwins(st.grd) if got["pieces"] else None
+    for p in got["pieces"].values():
+        p["texture"] = twins.for_piece(p["V"], p["x0"], p["y0"]) or tex
     keep = [r for r in rows if r.get("stage") != STAGE]
-    kept = added = skipped = 0
+    kept = added = skipped = retex = 0
     for rid, rs in mine.items():
         if rid in want:
+            t = want[rid].get("texture") or tex
+            for r in rs:
+                if r.get("by") == "agent" and r.get("texture") != t:
+                    r["texture"] = t      # the ground's own grassless twin, the one narrow change to a kept row
+                    retex += 1
             keep += rs
             kept += 1
     have = {r.get("under") for r in keep if r.get("stage") == STAGE}
@@ -334,7 +400,8 @@ def apply(st, log=print) -> None:
     gone = len(mine) - kept
     st.files["paint"] = keep
     log(f"draft bare {st.place_id}: tallest grass {got['tall']:.0f}; {len(want)} pieces want bare ground: {kept} keep "
-        f"their rows, {added} new, {skipped} under a hand's paint already; {gone} rows let go; "
+        f"their rows ({retex} given the ground's grassless twin), {added} new, {skipped} under a hand's paint already; "
+        f"{gone} rows let go; "
         f"{len(got['left'])} left as they stand")
     for s in got["left"][:12]:
         log(f"  left: {s}")
