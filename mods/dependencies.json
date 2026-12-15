@@ -2759,7 +2759,13 @@
      "that alter the weapon's reach stat won't have any effect on the collision length, but they still have an effect on AI. You can keep using them, it shouldn't hurt and it might improve things a bit.﻿[/*]"
     ],
     "panel": "owner to read: the page refuses automated reading (HTTP 403; a Cloudflare challenge to a browser) and the API has no permissions field; listed in docs/research/licences-reading-list.md"
-   }
+   },
+   "files": [
+    {
+     "path": "SKSE/Plugins/Precision/Precision_Argonia.toml",
+     "text": "# Argonia: the world file copies Dragonborn's dragon body part data (0x1BC4A) as 0x020CB6 for the giant snake and\n# Kaj-Thux race of Curse of Cipactli, whose attacks are the dragon's; the same collisions as Precision_base.toml's\n# dragon definition, named to our copy (owner, #128 item 16).\n[[AttackDefinitions]]\n    BodyPartDataFormIDs = [ { FormID = 0x020CB6, Plugin = \"ArgoniaNewWorld.esm\" } ]\n    [[AttackDefinitions.Attacks]]\n        EventNames = [\"attackStartBite\", \"attackStartBiteLeft\", \"attackStartBiteRight\"]\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC Head\"\n            ID = 1\n            Scale = 1.5\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC Jaw\"\n            ID = 1\n            Scale = 1.5\n    [[AttackDefinitions.Attacks]]\n        EventNames = [\"attackStartTail\", \"attackStartTailLeft\", \"attackStartTailRight\"]\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC Tail4\"\n            ID = 1\n            Scale = 1.5\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC Tail5\"\n            ID = 1\n            Scale = 1.5\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC Tail6\"\n            ID = 1\n            Scale = 1.5\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC Tail7\"\n            ID = 1\n            Scale = 2\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC Tail8\"\n            ID = 1\n            Scale = 1.5\n    [[AttackDefinitions.Attacks]]\n        EventNames = [\"attackStartWingLeft\"]\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC LHand\"\n            Rotation = { x = 0, y = -90, z = 90 }\n            Translation = { x = 100, y = -100, z = 0 }\n            RadiusMult = 4\n            LengthMult = 4\n    [[AttackDefinitions.Attacks]]\n        EventNames = [\"attackStartWingRight\"]\n        [[AttackDefinitions.Attacks.Collisions]]\n            NodeName = \"NPC RHand\"\n            Rotation = { x = 0, y = -90, z = 90 }\n            Translation = { x = 100, y = -100, z = 0 }\n            RadiusMult = 4\n            LengthMult = 4\n"
+    }
+   ]
   },
   {
    "id": "elden-parry",
