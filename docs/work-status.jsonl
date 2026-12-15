@@ -543,3 +543,9 @@
 {"item": "ask:i128-55:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-56:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-50", "state": "start", "by": "worktree-agent-abe8d370ec4e85dc8", "lane": "worktree-agent-abe8d370ec4e85dc8", "evidence": "named in a commit of worktree-agent-abe8d370ec4e85dc8", "at": "2026-12-15T10:52:50Z"}
+{"item": "ask:i128-2:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
+{"item": "ask:i128-3:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
+{"item": "ask:i128-4:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
+{"item": "ask:i128-41:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
+{"item": "ask:i128-42:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
+{"item": "ask:i128-43:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
