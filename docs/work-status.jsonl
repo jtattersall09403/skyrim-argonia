@@ -568,6 +568,19 @@
 {"item": "ask:i128-39:landed", "state": "done", "evidence": "d9dd0c45c: interiors check: room rule blocking (furniture at a stair head or foot, a doorway, an arrival; a bed free of every wall)", "at": "2026-12-15T11:24:29Z"}
 {"item": "ask:i128-23", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:27:31Z"}
 {"item": "ask:i128-36", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:32:24Z"}
-{"item": "ask:i128-45:landed", "state": "done", "evidence": "d855b3bb6: Plugin headers as Spriggit writes them: the author unquoted in plugin/Argonia and plugin/ArgoniaMapMarkers (main red sin", "at": "2026-12-15T11:54:27Z"}
 {"item": "ask:i128-37", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:37:59Z"}
 {"item": "ask:i128-40", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:45:55Z"}
+{"item": "ask:i128-7", "state": "start", "by": "map-128 deliver a8a4bb1882d723f9a", "evidence": "map-128 deliver a8a4bb1882d723f9a", "at": "2026-12-15T11:56:40Z"}
+{"item": "ask:i128-8", "state": "start", "by": "map-128 deliver a8a4bb1882d723f9a", "evidence": "map-128 deliver a8a4bb1882d723f9a", "at": "2026-12-15T11:57:03Z"}
+{"item": "ask:i128-14", "state": "start", "by": "map-128 deliver a8a4bb1882d723f9a", "evidence": "map-128 deliver a8a4bb1882d723f9a", "at": "2026-12-15T11:57:04Z"}
+{"item": "ask:i128-17", "state": "start", "by": "map-128 deliver a8a4bb1882d723f9a", "evidence": "map-128 deliver a8a4bb1882d723f9a", "at": "2026-12-15T11:57:05Z"}
+{"item": "ask:i128-18", "state": "start", "by": "map-128 deliver a8a4bb1882d723f9a", "evidence": "map-128 deliver a8a4bb1882d723f9a", "at": "2026-12-15T11:57:05Z"}
+{"item": "ask:i128-19", "state": "start", "by": "map-128 deliver a8a4bb1882d723f9a", "evidence": "map-128 deliver a8a4bb1882d723f9a", "at": "2026-12-15T11:57:06Z"}
+{"item": "ask:i128-20", "state": "start", "by": "map-128 deliver a8a4bb1882d723f9a", "evidence": "map-128 deliver a8a4bb1882d723f9a", "at": "2026-12-15T11:57:16Z"}
+{"item": "ask:i128-21", "state": "start", "by": "map-128 deliver a8a4bb1882d723f9a", "evidence": "map-128 deliver a8a4bb1882d723f9a", "at": "2026-12-15T11:57:25Z"}
+{"item": "ask:i128-16", "state": "start", "by": "gameplay-128 deliver af450098ec2347c7f", "evidence": "gameplay-128 deliver af450098ec2347c7f", "at": "2026-12-15T11:57:26Z"}
+{"item": "ask:i128-27", "state": "start", "by": "gameplay-128 deliver af450098ec2347c7f", "evidence": "gameplay-128 deliver af450098ec2347c7f", "at": "2026-12-15T11:57:27Z"}
+{"item": "ask:i128-28", "state": "start", "by": "gameplay-128 deliver af450098ec2347c7f", "evidence": "gameplay-128 deliver af450098ec2347c7f", "at": "2026-12-15T11:57:28Z"}
+{"item": "ask:i128-29", "state": "start", "by": "gameplay-128 deliver af450098ec2347c7f", "evidence": "gameplay-128 deliver af450098ec2347c7f", "at": "2026-12-15T11:57:28Z"}
+{"item": "ask:i128-33", "state": "start", "by": "gameplay-128 deliver af450098ec2347c7f", "evidence": "gameplay-128 deliver af450098ec2347c7f", "at": "2026-12-15T11:57:29Z"}
+{"item": "ask:i128-45:landed", "state": "done", "evidence": "d855b3bb6: Plugin headers as Spriggit writes them: the author unquoted in plugin/Argonia and plugin/ArgoniaMapMarkers (main red sin", "at": "2026-12-15T11:54:27Z"}
