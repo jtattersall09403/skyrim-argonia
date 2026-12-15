@@ -60,9 +60,7 @@ fi
 for f in "$places/ArgoniaNWPlaces.esp" "$scenes"; do
   echo "check_my_quests: judged on $f ($(sha256sum < "$f" | cut -c1-8), made $(date -r "$f" '+%Y-%m-%d %H:%M'))"
 done
-# the builder this tree builds, in a folder of its own: out/tools is shared by every worktree, and another lane's
-# build there between this build and its run would check this change with that lane's builder
-export ARGONIA_PLUGIN_BIN="${ARGONIA_PLUGIN_BIN:-$HOME/.argonia/plugin-bin/$(basename "$(git rev-parse --show-toplevel)")}"
+# the builder is this tree's own build, kept by the content of its sources (tools/ArgoniaPlugin/bin.sh)
 ARGONIA_PLACES_DIR="$places" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests "$@"
 echo "What your change was checked on:"
 "$py" -m tools.places.verdicts --out "$places/.." --commit "$(git rev-parse HEAD)" --quests-only; rc=$?

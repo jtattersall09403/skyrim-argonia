@@ -333,7 +333,7 @@ borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/Ar
 # checked once per set of plugins: the same files passed before need no second read
 border_key=$(input_key @borders "${borders[@]}" -- tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
 if ! key_fresh borders "$border_key"; then
-  DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
+  DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet "$(bash tools/ArgoniaPlugin/bin.sh)/ArgoniaPlugin.dll" nwborders check "${borders[@]}" \
     && key_mark borders "$border_key" \
     || [ -n "${PLACES_FORCE:-}" ] || red "borders: a plugin's cells or markers miss their border (above)"
 fi
@@ -349,8 +349,7 @@ if ! key_fresh vmad "$vmad_key"; then
 fi
 step "script properties"
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
-bin=out/tools/ArgoniaPlugin
-mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
+bin=$(bash tools/ArgoniaPlugin/bin.sh)   # this tree's own build of the tool, made once per content of its sources
 seq_key=$(input_key @seq "$esp" "$seq")
 key_fresh seq "$seq_key" || { dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
   key_mark seq "$(input_key @seq "$esp" "$seq")"; }

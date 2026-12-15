@@ -67,7 +67,7 @@ fi
 esp=out/places/plugin/ArgoniaNWPlaces.esp; seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq
 if [ -n "$places" ]; then
   dotnet=("$HOME/.dotnet/dotnet"); [ -x "${dotnet[0]}" ] || dotnet=(dotnet)
-  if ! DOTNET_ROOT="$HOME/.dotnet" "${dotnet[@]}" out/tools/ArgoniaPlugin/ArgoniaPlugin.dll seq "$esp" "$seq" >/dev/null; then rm -f "$seq"; fi
+  if ! DOTNET_ROOT="$HOME/.dotnet" "${dotnet[@]}" "$(bash tools/ArgoniaPlugin/bin.sh)/ArgoniaPlugin.dll" seq "$esp" "$seq" >/dev/null; then rm -f "$seq"; fi
   pdir=$repo/out/places/plugin
 else pdir=$SEAL_DIR/$base/places/plugin; fi
 if [ $quests = 1 ]; then

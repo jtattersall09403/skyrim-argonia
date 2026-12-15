@@ -45,7 +45,7 @@ repo=$(cd "$(dirname "$0")/../.." && pwd); cd "$repo"
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 spriggit=("$HOME/.argonia/spriggit/0.41.0/Spriggit.CLI")  # pinned in infra/build-vm/toolchain.lock
 spr=(-p Spriggit.Yaml -v 0.41.0)
-yaml=plugin/Argonia; esp=${ARGONIA_ESP:-out/Argonia.esp}; bin=${ARGONIA_PLUGIN_BIN:-out/tools/ArgoniaPlugin}
+yaml=plugin/Argonia; esp=${ARGONIA_ESP:-out/Argonia.esp}; bin=""   # the tool's folder, found at its first call (bin.sh)
 py=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || echo python3)
 rewriting=  # quests being rewritten whole (comma-separated ids): the seed may leave these out
 forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out/questform --owed-ok >/dev/null; }  # every record that fits
@@ -54,8 +54,9 @@ forms() { rm -rf out/questform; "$py" -m tools.questform compile --all --out out
 # the kind's measured floor and a quarter (heap_floor.json; ARGONIA_SEED_HEAP overrides): an unbounded heap let a seed's garbage
 # reach 4 to 6 GB over live data of 1.3 to 2.5 GB (ARGONIA_MEMLOG=gc); one that outgrows the bound runs once more unbounded, and says so
 . "$(dirname "${BASH_SOURCE[0]}")/heap_bound.sh"
-tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin > "$HOME/.argonia/dotnet-build.out" \
-  || { grep -E " error " "$HOME/.argonia/dotnet-build.out" | sort -u >&2; echo "plugin.sh: the build failed (above)" >&2; return 1; }
+# the tool is the build of this tree's own sources, made once per content of them and found again by every call
+# (bin.sh): no call builds, and no tree runs another tree's build
+tool() { [ -n "$bin" ] || bin=$(bash "$(dirname "${BASH_SOURCE[0]}")/bin.sh") || { bin=""; echo "plugin.sh: the build failed (above)" >&2; return 1; }
   case "$1" in seed-forms|questform-read|questcheck|placecheck|queststarts|coreholds) ;; *) dotnet "$bin/ArgoniaPlugin.dll" "$@"; return ;; esac
   mkdir -p "$HOME/.argonia/state/seed-phases"
   local err; err=$(mktemp)

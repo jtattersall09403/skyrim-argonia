@@ -21,7 +21,7 @@ for f in "$plug"/*; do [ "$(basename "$f")" = map ] || ln -s "$f" "$tmp/"; done
 # the map's own fields, the LOD plan); a link wrote the LOD plan through to out/ once (2026-12-10 18:19)
 cp -r "$plug/map" "$tmp/map"
 "$py" -m tools.newworld.world.mapdata build --plugin "$tmp" >/dev/null || { echo "map check: the map data could not be made (above)"; exit 1; }
-mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o out/tools/ArgoniaPlugin tools/ArgoniaPlugin >/dev/null 2>&1
+bin=$(bash tools/ArgoniaPlugin/bin.sh 2>/dev/null) || { echo "map check: the C# tool did not build (bash tools/ArgoniaPlugin/bin.sh)"; exit 1; }
 mesp=()
 if [ -d plugin/ArgoniaMapMarkers ]; then
   mkdir -p "$tmp/mk"
@@ -29,7 +29,7 @@ if [ -d plugin/ArgoniaMapMarkers ]; then
     || { echo "map check: plugin/ArgoniaMapMarkers could not be built (spriggit deserialize)"; exit 1; }
   mesp=("$tmp/mk/ArgoniaMapMarkers.esp")
 fi
-res=$(dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwmap check "$esm" "$tmp/map" "${mesp[@]}" 2>&1)
+res=$(dotnet "$bin/ArgoniaPlugin.dll" nwmap check "$esm" "$tmp/map" "${mesp[@]}" 2>&1)
 # the markers, the teleports and the map's own fields: what the update's map step makes; the LOD plan's rules (made once,
 # at the very end, with the far landscape) read files this scratch copy does not hold and are not judged here. A marker
 # of a place the built map data never held (out/newworld/plugin/map/markers.json: what the world's map stage applied),
