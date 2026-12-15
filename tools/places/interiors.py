@@ -872,7 +872,6 @@ def _seg_dist_min(P, A, B, pairs: int = 1 << 20) -> float:
     """The least plan distance from points P (n, 2) to segments A->B (m, 2), read in slices of about `pairs` point and
     segment pairs: the same number as _seg_dist(P, A, B).min() without its (n, m, 2) arrays, which for a detailed bed
     beside a carried room's walls reached 8.5 GB (Helstrom 01ArgonianHouseinside.8, 2026-12-15)."""
-    import numpy as np
     if not len(P) or not len(A):
         return math.inf
     step = max(1, pairs // len(A))
