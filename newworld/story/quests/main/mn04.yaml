@@ -1039,7 +1039,7 @@ topics:
     hide armour her people wear in the deep swamp, the best thing she carried out of the camp (owner, #128). Does: gives
     item.naga-leathers once. Checks: she has not paid yet.'
   grants:
-  - giveItem: [item.naga-leathers, 1]
+  - giveItem: ['073E7D:Here There Be Monsters - Curse of Cipactli.esp', 1]
   - setFlag: [flag.mn04.sesk-paid, true]
   new: true
 - id: topic.mn04-sesk-landing-paid
