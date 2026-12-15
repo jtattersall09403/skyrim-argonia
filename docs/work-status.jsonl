@@ -688,3 +688,5 @@
 {"item": "ask:i128-58:landed", "state": "done", "evidence": "698637268: seed-forms ArgoniaQuests: one world looked up by key, never every world enumerated; bounded run 3.0 GB, no unbounded rer", "at": "2026-12-15T17:05:24Z"}
 {"item": "ask:place-tools-single-room:landed", "state": "done", "evidence": "dfbeb165a: place tools: one room loads one room; the look daemon outlives its job; rehouse touches its room alone; probe names a cr", "at": "2026-12-15T17:50:27Z"}
 {"item": "ask:lane-check-stamp-128:landed", "state": "done", "evidence": "fa0a94e6a: Lane place checks stand across a rebase onto other lanes' code: judged by the lane's own shared-code patch id", "at": "2026-12-15T17:56:35Z"}
+{"item": "ask:i128-57:landed", "state": "done", "evidence": "e65ecd877: admission: a job's measured peak is its own, never its separately admitted steps' again", "at": "2026-12-15T18:11:46Z"}
+{"item": "ask:i128-58:landed", "state": "done", "evidence": "e0b5d9e36: the .NET tools an admitted job starts conserve memory with no background collection: ground extract 2.14 GB to 1.55 GB, ", "at": "2026-12-15T18:11:46Z"}
