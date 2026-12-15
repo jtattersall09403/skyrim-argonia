@@ -229,7 +229,7 @@ things:
 - id: item.naga-leathers
   kind: item
   name: 'Naga Leathers'
-  source: 'Here There Be Monsters - Curse of Cipactli.esp:073E7D (CIPHTBMNagaLightCuirass), the Naga''s own light hide cuirass, as it is: armour 26, value 125, stock tier T2 (newworld/sources/stock/items.json; item_material.json gives it to the Naga), one step above the iron-tier pick of MN01; fixed, never levelled'
+  source: 'ArgoniaNewWorld.esm:020217, the world file''s copy of Here There Be Monsters - Curse of Cipactli.esp:073E7D (CIPHTBMNagaLightCuirass), the Naga''s own light hide cuirass, as it is: armour 26, value 125, stock tier T2 (newworld/sources/stock/items.json; item_material.json gives it to the Naga), one step above the iron-tier pick of MN01; fixed, never levelled'
   states:
     all: with Sesk until she pays, then carried
   where: given by Sesk at Helstrom's city landing
@@ -1039,7 +1039,7 @@ topics:
     hide armour her people wear in the deep swamp, the best thing she carried out of the camp (owner, #128). Does: gives
     item.naga-leathers once. Checks: she has not paid yet.'
   grants:
-  - giveItem: ['073E7D:Here There Be Monsters - Curse of Cipactli.esp', 1]
+  - giveItem: ['020217:ArgoniaNewWorld.esm', 1]
   - setFlag: [flag.mn04.sesk-paid, true]
   new: true
 - id: topic.mn04-sesk-landing-paid
