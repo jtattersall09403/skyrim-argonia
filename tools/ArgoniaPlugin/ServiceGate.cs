@@ -11,8 +11,8 @@ using Mutagen.Bethesda.Skyrim;
 // for them. This pass overrides ServiceTalk's topic in the quests plugin and adds one copy of its line (a barter line,
 // or the training line of the skill whose JobTrainer<Skill>Faction the person is in), conditioned on the person's
 // base (GetIsID), the quest number's global == 1 and, for barter, GetOffersServicesNow: as Bethesda gates a person's
-// service on a quest's state in its own lines, a service line conditioned on the quest (measured with
-// `plugin.sh inspect`, see blocks.md). The skill's trainer line keeps its skill-faction condition.
+// service on a quest's state in its own lines (Skyrim.esm's DA06 gates a trainer's training line on its quest's stage:
+// CoreHolds.cs cites it, read with `plugin.sh inspect infos:<topic>`). The skill's trainer line keeps its skill-faction condition.
 static class ServiceGate
 {
     const string BarterTopic = "ANP_ServiceTalkOfferServicesTopic", TrainTopic = "ANP_ServiceTalkOffersTrainingTopic";

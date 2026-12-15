@@ -945,6 +945,8 @@
    "ref:zone.mn04.tribal-camp-m2-m68": "0x80016B",
    "ref:zone.scene.tribal-camp-m2-m68.approach": "0x800A37",
    "scene:quest.scene.tribal-camp-m2-m68.approach:scene.tribal-camp-m2-m68.approach": "0x800A18",
+   "servicegate:outpost-m6-m66:3": "0x800A65",
+   "servicegate:outpost-m6-m66:4": "0x800A66",
    "spell:012FCD:Skyrim.esm": "0x800007",
    "spell:05AD5C:Skyrim.esm": "0x800008",
    "talk:heard:helstrom.70XB8VD8S4A3J2CHESHXF26B2C": "0x800A29",
