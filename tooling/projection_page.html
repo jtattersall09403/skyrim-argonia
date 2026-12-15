@@ -5,8 +5,8 @@
 /* VOICE: a station departures board: plain, exact, nothing decorative.
    IDEA: what is done, what is fixed and waiting, what is being fixed; no time left is reckoned (owner, #128).
    COLOUR and TYPE: white, black, one grey; a grotesque, numerals large.
-   LAYOUT: two tabs on a thick top rule: this session (four tiles, two lines, its cards) and last week's work,
-   frozen as it stood on 2026-12-15. */
+   LAYOUT: tabs on a thick top rule, one per session, every tab drawn by the one template (tabPanel) from the one
+   tab shape (projection.TAB_KEYS): tiles, the progress chart, every piece of work; then the films and stills. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#a0a0a0);
 --rule:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff4d5e);--soft:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.10));
 --grey:light-dark(#999,#888);--fix:light-dark(#8a8a8a,#9a9a9a)}
@@ -64,45 +64,9 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <header class="band">
 <h1 id="title">The work</h1>
 <p class="sub" id="asof"></p>
-<div class="tabs" role="tablist"><button role="tab" id="t-now" aria-controls="p-now" aria-selected="true">This session</button><button role="tab" id="t-week" aria-controls="p-week" aria-selected="false">Last week's work</button></div>
+<div class="tabs" role="tablist" id="tabs"></div>
 </header>
-<div role="tabpanel" id="p-now">
-<section class="band">
-<div class="tiles">
- <div class="tile"><div class="k">Done</div><b id="n-done"></b><p>seen right in the game, or done on your word</p></div>
- <div class="tile"><div class="k">Fixed, waiting</div><b id="n-waiting"></b><p>the fix is made; it waits for the play machine or its check there</p></div>
- <div class="tile"><div class="k">Being fixed</div><b id="n-doing"></b><p>an agent has it</p></div>
- <div class="tile"><div class="k">Not started</div><b id="n-not_started"></b><p>no agent has it yet</p></div>
-</div>
-</section>
-<section class="band">
-<h2>Done, and fixed and waiting</h2>
-<p class="lede">Two lines, one point every two hours from the start of this session: the pieces done, and the pieces fixed and waiting for the play machine or for their check in the game.</p>
-<div class="fig" id="f3"><svg></svg><div class="tip"></div></div>
-<div class="key"><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Fixed, waiting</span></div>
-</section>
-<section class="band">
-<h2>This session's pieces of work</h2>
-<div class="board" id="sboard"></div>
-</section>
-</div>
-<div role="tabpanel" id="p-week" hidden>
-<section class="band">
-<h2>Progress</h2>
-<p class="lede">Last week's work, issue 118, frozen as it stood on 15 December. Each card counts once: a fault a walk finds in work already delivered reopens that work's card and adds nothing.</p>
-<div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
-<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus those fixed and not yet seen in the game</span></div>
-<p class="small" id="churn"></p>
-<ul class="ev" id="ev"></ul>
-</section>
-<section class="band">
-<h2 id="bhead">Every piece of work</h2>
-<p class="now" id="bnow"></p>
-<p class="lede">Each card is one piece of work, in one column only. Not started: no agent has it. Being fixed: an agent has it, named on the card. Fixed, waiting for the next update: the fix is made and goes onto the play machine with its next update. On the play machine, waiting for its check: an agent will look at it in the game. Being checked in the game now: the card in the agent's hands. Done: seen right in the game, or closed on your word.</p>
-<div class="board" id="board"></div>
-<h3 style="margin-top:18px">Once at the end, after every card above is seen right in the game</h3>
-<div class="board" id="last"></div>
-</section>
+<div id="panels"></div>
 <section class="band" id="showcase" hidden>
 <h2>The showcase film</h2>
 <p class="lede">The province so far, filmed in the game at full high definition (1920 by 1080, 30 frames a second). The page plays it in parts, one straight after another; the button saves it as one film.</p>
@@ -119,7 +83,6 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <p class="lede">For each place: a view of the whole place from the air, then the latest stills from the game. Bad stills show a fault still to fix. Good stills show a fault that was fixed and then seen fixed in the game, from the spot where it was found, in game files whose contents are on record. Only stills that someone has read and judged are shown. Tap a place to open or close it, and a still to see it large.</p>
 <div id="places-shots"></div>
 </section>
-</div>
 <div id="box" hidden role="dialog" aria-modal="true"><figure><img alt=""><figcaption></figcaption><button>Close</button></figure></div>
 <script>
 {
@@ -141,38 +104,52 @@ async function saveShowcase(b,S){const say=t=>{b.nextElementSibling.textContent=
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CLS={not_started:'ns',fixing:'dg',waiting_update:'qd',on_machine:'qd',checking:'ck',done:'dn',waiting:'qd',doing:'dg'},OPEN={};
 const hm=t=>{const d=new Date(t);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+' UTC'};
-const W0=D.last_week||{curve:D.curve,events:D.events,churn:D.churn,state:D.state,now:D.now,start:D.start};
-const LW=W0.state,wstart=T(W0.start),wnow=T(W0.now);
-// this session: its cards are read live from the one state (board.json beside the page), filtered to the issue's asks
-let LB=D.state;const S=D.session,SC=['done','waiting','doing','not_started'],SL={done:'Done',waiting:'Fixed, waiting',doing:'Being fixed',not_started:'Not started'};
-const scol=c=>({done:'done',not_started:'not_started',fixing:'doing'})[c.column]||'waiting';
-const scards=()=>LB.cards.filter(c=>String(c.id).startsWith('ask:i'+S.issue+'-'));
+// the tabs: one per session, each the same shape (projection.TAB_KEYS), drawn by the one template below
+const TABS=D.tabs;let LB=D.state;
+const sub=(st,pre)=>{const cards=st.cards.filter(c=>String(c.id).startsWith(pre)),n=k=>cards.filter(c=>c.column===k).length;return{...st,cards,columns:st.columns.map(k=>({...k,n:n(k.key)}))}};
+const TILES=[['Done',['done'],'seen right in the game, or done on your word'],['Fixed, waiting',['waiting_update','on_machine','checking'],'the fix is made; it waits for the play machine or its check there'],['Being fixed',['fixing'],'an agent has it'],['Not started',['not_started'],'no agent has it yet']];
 function tipper(fig){const tp=fig.querySelector('.tip');return{show(x,y,h){tp.innerHTML=h;tp.style.display='block';tp.style.left=Math.max(0,Math.min(fig.clientWidth-tp.offsetWidth,x+12))+'px';tp.style.top=Math.max(0,y-44)+'px'},hide(){tp.style.display='none'}}}
 const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line||'')}${c.column==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;
 const col=(k,lab,C,show,live)=>{const all=OPEN[k],vis=all?C:C.slice(0,show);return `<div class="col ${CLS[k]||'ns'}"><h3><span>${lab}</span><b>${C.length}</b></h3><ul class="cards">${vis.map(card).join('')||`<li class="none">${k==='checking'&&live&&live.live?esc(live.sentence):'None.'}</li>`}</ul>${C.length>show?`<button type="button" class="more" data-col="${k}" aria-expanded="${!!all}">${all?'Show fewer':'Show all '+C.length}</button>`:''}</div>`};
 function lines(fig,P,series,x0,x1,ylabel){const s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:40,r:W<520?12:40,t:18,b:40},tp=tipper(fig);
- const ymax=Math.max(4,Math.ceil(Math.max(...P.flatMap(c=>series.map(z=>z.f(c))))*1.12/4)*4);
+ const vmax=Math.max(4,...P.flatMap(c=>series.map(z=>z.f(c))))*1.08,e10=10**Math.floor(Math.log10(vmax/4)),ys=[1,2,2.5,5,10].map(k=>k*e10).find(k=>k*4>=vmax),ymax=ys*4;
  const x=t=>m.l+(t-x0)/Math.max(1,x1-x0)*(W-m.l-m.r),y=v=>Hh-m.b-v/ymax*(Hh-m.t-m.b),base=Hh-m.b;
  let g='';for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v)}</text>`;
- const day=24*H,step=(x1-x0)/day>W/90?2*day:day;for(let t=Math.ceil(x0/day)*day;t<=x1;t+=step)g+=`<text x="${x(t)}" y="${base+16}" text-anchor="middle">${fmtS(t)}</text>`;
+ const day=24*H,span=x1-x0,room=Math.max(2,Math.floor((W-m.l-m.r)/70));
+ if(span<=2*day){const st=[1,2,3,4,6,12].map(h=>h*H).find(v=>span/v<=room)||12*H;for(let t=Math.ceil(x0/st)*st;t<=x1;t+=st){const d=new Date(t),lab=d.getUTCHours()===0?fmtS(t):p2(d.getUTCHours())+':00';g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${base}" y2="${base+4}" stroke="var(--mute)"/><text x="${x(t)}" y="${base+18}" text-anchor="middle">${lab}</text>`}g+=`<text x="${W-m.r}" y="${base+34}" text-anchor="end">hours, UTC, ${fmtS(x0)}${fmtS(x0)!==fmtS(x1)?' to '+fmtS(x1):''}</text>`}
+ else{const step=span/day>room?2*day:day;for(let t=Math.ceil(x0/day)*day;t<=x1;t+=step)g+=`<text x="${x(t)}" y="${base+18}" text-anchor="middle">${fmtS(t)}</text>`}
  g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">${ylabel}</text>`;
  for(const z of series)g+=P.length>1?`<path d="${P.map((c,i)=>(i?'L':'M')+x(T(c.t)).toFixed(1)+','+y(z.f(c)).toFixed(1)).join('')}" fill="none" stroke="${z.c}" stroke-width="${z.w}"${z.d?` stroke-dasharray="${z.d}"`:''}/>`:`<circle cx="${x(T(P[0].t))}" cy="${y(z.f(P[0]))}" r="4" fill="${z.c}"/>`;
- const lp=P[P.length-1];for(const z of series)g+=`<text class="lab" x="${x(T(lp.t))-6}" y="${y(z.f(lp))-6}" text-anchor="end">${z.f(lp)} ${z.n}</text>`;
+ const lp=P[P.length-1],ly=series.map(z=>({z,v:y(z.f(lp))-6})).sort((a,b)=>a.v-b.v);for(let i=1;i<ly.length;i++)ly[i].v=Math.max(ly[i].v,ly[i-1].v+15);for(const {z,v} of ly)g+=`<text class="lab" x="${x(T(lp.t))-6}" y="${v}" text-anchor="end">${z.f(lp)} ${z.n}</text>`;
  g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" class="hov"/>`;s.innerHTML=g;
  const h=s.querySelector('.hov');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=x0+(px-m.l)/(W-m.l-m.r)*(x1-x0);let c=P[0];for(const k of P)if(T(k.t)<=t)c=k;tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t),1)}<br>`+series.map(z=>`${z.n} ${z.f(c)}`).join(', '))};h.onpointerleave=tp.hide}
-function nowTab(){const C=scards(),n=Object.fromEntries(SC.map(k=>[k,C.filter(c=>scol(c)===k).length]));
- SC.forEach(k=>$('n-'+k).textContent=n[k]);
- $('sboard').innerHTML=SC.map(k=>col('s-'+k,SL[k],C.filter(c=>scol(c)===k),k==='done'?6:10)).join('');
- const P=S.line.filter(p=>T(p.t)<T(LB.as_of)).concat([{t:LB.as_of,...n}]);
- lines($('f3'),P,[{f:c=>c.done,c:'var(--ink)',w:3,n:'done'},{f:c=>c.waiting,c:'var(--fix)',w:2,d:'5 4',n:'fixed, waiting'}],T(S.start),Math.max(T(LB.as_of),T(S.start)+2*24*H),'pieces of work of issue '+S.issue)}
-function weekTab(){const CV=W0.curve;
- lines($('f1'),CV,[{f:c=>c.scope,c:'var(--grey)',w:2,n:'known'},{f:c=>c.done+c.fixed,c:'var(--fix)',w:2,d:'5 4',n:'done or fixed'},{f:c=>c.done,c:'var(--ink)',w:3,n:'done'}],wstart,wnow,'pieces of work (each card below counts one)');
- let n=0,li='';for(const e of (W0.events||[])){const t=T(e.at);if(t<wstart||t>wnow)continue;n++;li+=`<li><b>${n}</b> ${esc(fmtD(t,1))}: ${esc(e.what)}</li>`}$('ev').innerHTML=li;
- {const c=W0.churn;$('churn').textContent=c?`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression}.`:''}
- $('bhead').textContent=LW.headline.split('. ')[0]+'.';$('bnow').textContent=`As it stood at ${fmtD(T(LW.as_of),1)}.`;
- $('board').innerHTML=LW.columns.map(k=>col(k.key,k.label,LW.cards.filter(c=>c.column===k.key),k.key==='done'?4:8,LW.walk)).join('');
- $('last').innerHTML=col('last','Once at the end',LW.last_steps,8)}
-['board','last','sboard'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b){OPEN[b.dataset.col]=!OPEN[b.dataset.col];draw()}}));
+function tabState(tb){return tb.card_prefix?sub(LB,tb.card_prefix):tb.state}
+// the one tab template: every tab has these sections in this order, whatever its data
+function tabPanel(tb){const k=tb.key;return `<section class="band" data-sec="tiles"><div class="tiles" id="${k}-tiles"></div></section>
+<section class="band" data-sec="progress"><h2>Progress</h2><p class="lede" id="${k}-lede"></p>
+<div class="fig" id="${k}-fig"><svg></svg><div class="tip"></div></div>
+<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus those fixed and not yet seen in the game</span></div>
+<p class="small" id="${k}-churn"></p><ul class="ev" id="${k}-ev"></ul></section>
+<section class="band" data-sec="board"><h2 id="${k}-bhead">Every piece of work</h2><p class="now" id="${k}-bnow"></p>
+<p class="lede">Each card is one piece of work, in one column only. Not started: no agent has it. Being fixed: an agent has it, named on the card. Fixed, waiting for the next update: the fix is made and goes onto the play machine with its next update. On the play machine, waiting for its check: an agent will look at it in the game. Being checked in the game now: the card in the agent's hands. Done: seen right in the game, or closed on your word.</p>
+<div class="board" id="${k}-board"></div>
+<h3 style="margin-top:18px">Once at the end, after every card above is seen right in the game</h3>
+<div class="board" id="${k}-last"></div></section>`}
+function drawTab(tb){const k=tb.key,st=tabState(tb),s0=T(tb.start),s1=T(tb.card_prefix?st.as_of:tb.now);
+ const N=Object.fromEntries(st.columns.map(c=>[c.key,c.n]));
+ $(k+'-tiles').innerHTML=TILES.map(([l,ks,p])=>`<div class="tile"><div class="k">${l}</div><b>${ks.reduce((a,c)=>a+(N[c]||0),0)}</b><p>${p}</p></div>`).join('');
+ const live=tb.card_prefix?[{t:st.as_of,scope:st.cards.length,done:N.done||0,fixed:(N.waiting_update||0)+(N.on_machine||0)+(N.checking||0)}]:[];
+ let P=tb.curve.filter(c=>!live.length||T(c.t)<T(live[0].t)).concat(live);const f=P.findIndex(c=>c.scope>0);if(f>1)P=P.slice(f-1);
+ $(k+'-lede').textContent=`Issue ${tb.issue}, from ${fmtD(s0,1)}${tb.card_prefix?' to now':' to '+fmtD(T(tb.now),1)+(tb.frozen?', frozen as it stood then':'')}. ${P.length>1?(()=>{const m=Math.round((T(P[1].t)-T(P[0].t))/60e3);return 'One point every '+(m===60?'hour':m%60?m+' minutes':m/60+' hours')+'.'})():''} Each card counts once: a fault a walk finds in work already delivered reopens that work's card and adds nothing.`;
+ lines($(k+'-fig'),P,[{f:c=>c.scope,c:'var(--grey)',w:2,n:'known'},{f:c=>c.done+c.fixed,c:'var(--fix)',w:2,d:'5 4',n:'done or fixed'},{f:c=>c.done,c:'var(--ink)',w:3,n:'done'}],T(P[0].t),Math.max(s1,T(P[P.length-1].t)),'pieces of work (each card below counts one)');
+ let n=0,li='';for(const e of tb.events){n++;li+=`<li><b>${n}</b> ${esc(fmtD(T(e.at),1))}: ${esc(e.what)}</li>`}$(k+'-ev').innerHTML=li||'<li>No walk in the game yet in this stretch.</li>';
+ {const c=tb.churn;$(k+'-churn').textContent=`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression}.`}
+ $(k+'-bhead').textContent=st.headline.split('. ')[0]+'.';$(k+'-bnow').textContent=`As it stood at ${fmtD(T(st.as_of),1)}.`;
+ $(k+'-board').innerHTML=st.columns.map(c=>col(k+c.key,c.label,st.cards.filter(x=>x.column===c.key),c.key==='done'?4:8,st.walk)).join('');
+ $(k+'-last').innerHTML=col(k+'last','Once at the end',st.last_steps,8)}
+$('tabs').innerHTML=TABS.map((tb,i)=>`<button role="tab" id="t-${tb.key}" aria-controls="p-${tb.key}" aria-selected="${!i}">${esc(tb.label)}</button>`).join('');
+$('panels').innerHTML=TABS.map((tb,i)=>`<div role="tabpanel" id="p-${tb.key}"${i?' hidden':''}>${tabPanel(tb)}</div>`).join('');
+$('panels').addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b){OPEN[b.dataset.col]=!OPEN[b.dataset.col];draw()}});
 function stills(){
  const S=D.stills;if(!S||!S.places.length)return;$('stills').hidden=false;
  const fig=(x,cls='')=>`<figure class="shot ${cls}"><button data-src="${esc(x.file)}" data-cap="${esc(x.caption)}" aria-label="See this still large"><img src="${esc(x.file)}" width="${x.w}" height="${x.h}" loading="lazy" alt="${esc(x.caption)}"></button><figcaption>${esc(x.caption)}</figcaption></figure>`;
@@ -185,11 +162,11 @@ function stills(){
 }
 if(D.showcase){const S=D.showcase;$('showcase').hidden=false;$('showabout').innerHTML=`Filmed ${esc(S.made||'')} UTC, ${Math.floor(S.secs/60)} min ${Math.round(S.secs%60)} s${S.sound===false?', without sound':''}. <button type="button" id="showsave">Download the film (${S.mib.toFixed(0)} MB, one file)</button> <span role="status"></span>`;$('showsave').addEventListener('click',e=>saveShowcase(e.target,S));playShowcase(S)}
 if(D.films&&D.films.length){$('film').hidden=false;const fcard=f=>`<h3>${esc(f.name)}</h3><video controls preload="metadata" playsinline src="${esc(f.file)}" style="width:100%;max-width:1280px;aspect-ratio:16/9;background:#000"></video><p class="none">Filmed ${esc(f.made||'')} UTC${f.secs?`, ${Math.round(f.secs/60)} min ${Math.round(f.secs%60)} s`:''}${f.parts>1?`, ${f.parts} parts joined`:''}${f.sound===false?', without sound':''}. <button type="button" data-film="${esc(f.file)}" data-name="${esc(f.place)}-walk.mp4">Download the film${f.mib?` (${f.mib.toFixed(1)} MB)`:''}</button> <span role="status"></span></p>`;const fg=(t,g)=>{const l=D.films.filter(f=>(f.group||'place')===g);return l.length?`<h3 style="margin-top:1.2em">${t}</h3>`+l.map(fcard).join(''):''};$('films').innerHTML=fg('Place walks','place')+fg('Quest walks','quest')}
-async function live(){try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&j.columns&&T(j.as_of)>=T(LB.as_of)){LB=j;head();nowTab()}}catch(e){}}
-const head=()=>{$('title').textContent='Issue '+S.issue+': the work';$('asof').textContent='As of '+fmtD(T(LB.as_of),1)+'. This session started '+fmtD(T(S.start),1)+'.'};
-const draw=()=>{if(!$('p-now').hidden)nowTab();else weekTab()};
-const tabs=[['t-now','p-now'],['t-week','p-week']],pick=id=>{tabs.forEach(([t,p])=>{$(t).setAttribute('aria-selected',t===id);$(p).hidden=t!==id});draw()};
-tabs.forEach(([t])=>$(t).onclick=()=>{location.hash=t==='t-week'?'week':'';pick(t)});
-pick(location.hash==='#week'?'t-week':'t-now');head();stills();live();setInterval(live,60000);new ResizeObserver(draw).observe(document.body);
+async function live(){try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&j.columns&&T(j.as_of)>=T(LB.as_of)){LB=j;head();draw()}}catch(e){}}
+const head=()=>{const tb=TABS[0];$('title').textContent='Issue '+tb.issue+': the work';$('asof').textContent='As of '+fmtD(T(LB.as_of),1)+'. This session started '+fmtD(T(tb.start),1)+'.'};
+const draw=()=>{const tb=TABS.find(t=>!$('p-'+t.key).hidden);if(tb)drawTab(tb)};
+const pick=key=>{TABS.forEach(t=>{$('t-'+t.key).setAttribute('aria-selected',t.key===key);$('p-'+t.key).hidden=t.key!==key});draw()};
+TABS.forEach((t,i)=>$('t-'+t.key).onclick=()=>{location.hash=i?t.key:'';pick(t.key)});
+pick(TABS.some(t=>'#'+t.key===location.hash)?location.hash.slice(1):TABS[0].key);head();stills();live();setInterval(live,60000);new ResizeObserver(draw).observe(document.body);
 }
 </script></body></html>

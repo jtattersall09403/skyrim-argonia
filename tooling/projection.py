@@ -1373,7 +1373,8 @@ def gap(t: float, faults, items, pits, marks=()) -> list[dict]:
 
 # ---- (a) scope and done over time --------------------------------------------------------------------------------
 
-def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), roles=None, marks=()) -> list[dict]:
+def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), roles=None, marks=(),
+          keep=None) -> list[dict]:
     """Work known, done and fixed-waiting over time, in all and by category (each piece counts one). Every point is
     the board's own cards at that time counted by state (board), so the chart and the board's columns cannot differ:
     scope is all cards, done the done column, fixed the cards whose fix is made and waiting to be seen in the game
@@ -1382,7 +1383,7 @@ def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), 
     while True:
         by: dict[str, dict] = {}
         for c in board(t, faults, items, list(pile_its), list(marks)):
-            if c.get("category") == "chain":   # the last steps of the whole job: their own row, never a card
+            if c.get("category") == "chain" or (keep and not keep(c)):   # the last steps: their own row, never a card
                 continue
             b = by.setdefault(c["category"], {"scope": 0, "done": 0, "fixed": 0})
             b["scope"] += 1
@@ -1448,21 +1449,76 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
                 not any(abs(v - s["start"]) < 3 * 3600 for v in voids):
             events.append({"at": iso(s["start"]), "what": f"Agent walk: {s['n']} stills", "kind": "walk"})
     st = state(now, repo, stills_dir)
+    marks = load_marks(repo)
+    cv = [{**c, "t": iso(c["t"])} for c in curve(START, now, faults + closed_rows(repo), items, pile_its=pits,
+                                                  roles=roles, marks=marks)]
+    events = sorted(events, key=lambda e: e["at"])
+    week = json.loads(LAST_WEEK.read_text()) if LAST_WEEK.exists() else None
+    tabs = [session_tab(now, st, faults + closed_rows(repo), items, pits, marks, events)]
+    if week:
+        tabs.append(tab("week", "Last week's work", ISSUE, ts(week["start"]), ts(week["now"]), week["curve"],
+                        week["events"], week["churn"], week["state"], frozen=week.get("frozen", "")))
     return {
         "now": iso(now), "start": iso(START), "spent_h": round((now - START) / 3600, 2),
-        "curve": [{**c, "t": iso(c["t"])} for c in curve(START, now, faults + closed_rows(repo), items,
-                                                         pile_its=pits, roles=roles, marks=load_marks(repo))],
+        "curve": cv,
         "categories": categories(pile, items, pits),
         "pile": [{k: i[k] for k in ("id", "what", "category", "like")} | {"done": iso(i["done"]) if i["done"] else None}
                  for i in pits],
-        "events": sorted(events, key=lambda e: e["at"]),
+        "events": events,
         "tail_steps": list(TAIL_STEPS),
         "churn": churn_summary(repo),
         "units": units_at(now, faults, items),
         "state": st,
         "session": session_view(now, st, read_history(repo / "docs" / "projection-history.jsonl")),
-        "last_week": json.loads(LAST_WEEK.read_text()) if LAST_WEEK.exists() else None,
+        "tabs": tabs,
     }
+
+
+TAB_KEYS = ("key", "label", "issue", "start", "now", "frozen", "card_prefix", "curve", "events", "churn", "state")
+
+
+def tab(key: str, label: str, issue: int, start: float, now: float, curve_pts: list[dict], events: list[dict],
+        churn: dict | None, st: dict, frozen: str = "", card_prefix: str = "") -> dict:
+    """One tab of the page, every tab the same shape (TAB_KEYS), drawn by the page's one tab template: its tiles from
+    the state's columns, its chart from the curve (known, done or fixed, done), its churn and events, its board."""
+    pts = [{k: c[k] for k in ("t", "scope", "done", "fixed")} for c in curve_pts]
+    return {"key": key, "label": label, "issue": issue, "start": iso(start), "now": iso(now), "frozen": frozen,
+            "card_prefix": card_prefix, "curve": pts,
+            "events": [e for e in events if start <= ts(e["at"]) <= now],
+            "churn": churn or {"seen": 0, "reopened": 0, "regression": 0},
+            "state": {k: st[k] for k in ("as_of", "columns", "headline", "walk", "cards", "last_steps")}}
+
+
+def sub_state(st: dict, keep) -> dict:
+    """The state narrowed to the cards `keep` takes, its columns and headline recounted from them."""
+    cards = [c for c in st["cards"] if keep(c)]
+    n = counts(cards)
+    return {**st, "cards": cards, "counts": n, "headline": headline(n, st["walk"]),
+            "columns": [{"key": k, "label": lab, "n": n[k]} for k, lab in COLUMNS]}
+
+
+def session_churn(faults, t0: float, t1: float) -> dict:
+    """Cures seen holding, reopened and new faults made by cures, from the walk rows' events inside [t0, t1]."""
+    out = {"seen": 0, "reopened": 0, "regression": 0}
+    for r in faults:
+        ev = [(a, s) for a, s in r.get("events", []) if t0 <= a <= t1]
+        out["seen"] += any(s == "seen" for _, s in ev)
+        out["reopened"] += any(s == "reopened" for _, s in ev)
+        out["regression"] += bool(ev) and ev[0][1] == "open" and (r.get("origin") or {}).get("kind") == "regression"
+    return out
+
+
+def session_tab(now: float, st: dict, faults, items, pits, marks, events) -> dict:
+    """This session's tab: the page's one tab shape, its cards the session's asks, its curve hourly from the session's
+    start, every point the board's own cards at that time, the newest point the state's own counts."""
+    cv = curve(SESSION_START, now, faults, items, step=3600, pile_its=pits, marks=marks, keep=in_session)
+    sst = sub_state(st, in_session)
+    n = sst["counts"]
+    cv[-1] = {"t": now, "scope": n["total"], "done": n["done"],
+              "fixed": n["waiting_update"] + n["on_machine"] + n["checking"]}
+    cv = [{**c, "t": iso(c["t"])} for c in cv]
+    return tab("now", "This session", SESSION_ISSUE, SESSION_START, now, cv, events,
+               session_churn(faults, SESSION_START, now), sst, card_prefix=SESSION_CARDS[0])
 
 
 def categories(pile: dict, items, pits) -> list[dict]:

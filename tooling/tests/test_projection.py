@@ -535,7 +535,8 @@ def test_no_time_left_on_the_page_and_two_tabs():
     page = P.PAGE.read_text()
     for gone in ("no finish", "coming down as it should", "time left is made of", "calibrated", "bottom_up"):
         assert gone not in page
-    assert "Last week's work" in page and "This session" in page
+    src = Path(P.__file__).read_text()
+    assert "Last week's work" in src and "This session" in src   # the tabs' labels come with their data (P.tab)
 
 
 def test_a_proven_shape_card_on_the_play_machine_is_done_and_a_new_shape_waits():
@@ -554,3 +555,19 @@ def test_the_session_tab_counts_only_its_issues_cards_in_four_columns():
     v = P.session_view(P.SESSION_START + 3600, st, [{"at": P.iso(P.SESSION_START - 60), "session": {"done": 9}}])
     assert v["counts"] == {"done": 1, "waiting": 1, "doing": 1, "not_started": 1}
     assert len(v["line"]) == 1   # rows before the session start are last week's
+
+
+def test_every_tab_has_one_shape_and_the_page_one_tab_template():
+    """Each session's tab is drawn by the page's one template from the one shape (owner, #128, 2026-12-15: "the tabs
+    should have exactly the same structure"): two tabs' keys and the sections the template draws cannot differ."""
+    import re
+    st = {"as_of": "2026-12-15T12:00:00Z", "columns": [], "headline": "h. w", "walk": {}, "cards": [], "last_steps": []}
+    pts = [{"t": "2026-12-15T10:00:00Z", "scope": 1, "done": 0, "fixed": 1, "by": {}}]
+    a = P.tab("now", "This session", 128, P.ts("2026-12-15T00:00:00Z"), P.ts("2026-12-15T12:00:00Z"), pts, [], None,
+              st, card_prefix="ask:i128-")
+    b = P.tab("week", "Last week's work", 118, P.ts("2026-12-02T00:00:00Z"), P.ts("2026-12-14T00:00:00Z"), pts, [],
+              {"seen": 1, "reopened": 0, "regression": 0}, st)
+    assert tuple(a) == tuple(b) == P.TAB_KEYS and set(a["state"]) == set(b["state"]) and set(a["curve"][0]) == set(b["curve"][0])
+    page = P.PAGE.read_text()
+    assert re.findall(r'data-sec="(\w+)"', page) == ["tiles", "progress", "board"]   # drawn once, inside tabPanel
+    assert page.count("function tabPanel(") == 1 and 'role="tabpanel" id="p-' not in page.split("<script>")[0]
