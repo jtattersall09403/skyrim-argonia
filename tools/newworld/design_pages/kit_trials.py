@@ -8,8 +8,13 @@ under i/. This builder replaces the page's references with: the owner's own twel
 gathered pictures under the building kinds we mean to make, then Morrowind's swamp and mushroom places; Moebius and
 Beyond Skyrim: Argonia stay. The pictures are reference only and never enter the repo: they are read from
 ~/.argonia/state/kit-trials/refs, written beside the page as r/<file>.jpg, and listed with source, author and licence
-in kit_trials_refs.json. The notes widget goes on last (page_notes inject, page kit-trials). The lead publishes the
-out folder with publish_files in patch mode: index.html and every r/ file; i/ and ruin.html are kept."""
+in kit_trials_refs.json. The notes widget goes on last (page_notes inject, page kit-trials).
+
+An artifact holds at most 512 files, so the gathered references and the made kit's sections are packed: each such
+section's pictures go into one file, f/<section>.html (the pictures inside as data, at most about 100 a file), fetched
+when the reader nears it; the widget is told to draw its thumbs again once a section arrives. The packed trial stills
+are read from ~/.argonia/state/kit-trials/page/i (copied from the artifact). `main` writes publish.json beside the
+out folder: the files to send and the artifact files to remove, for publish_files in patch mode."""
 from __future__ import annotations
 
 import argparse
@@ -25,6 +30,13 @@ STATE = Path.home() / ".argonia/state/kit-trials"
 REFS = STATE / "refs"
 MANIFEST = HERE / "kit_trials_refs.json"
 ROUND = "r1"
+PACKED_TRIALS = ("kit-pieces", "kit-dressed", "kit-bare", "kit-crops")
+TRIAL_STILLS = STATE / "page/i"
+LOADER = """<script>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const g=e.target;io.unobserve(g);
+fetch(g.dataset.frag).then(r=>r.text()).then(t=>{g.innerHTML=t;dispatchEvent(new Event('pn-refresh'))}).catch(()=>{g.textContent='These pictures did not load: reload the page.'})}),{rootMargin:'1500px 0px'});
+document.querySelectorAll('[data-frag]').forEach(g=>io.observe(g))}</script>"""
+LIGHTBOX_OLD = "document.querySelectorAll('figure').forEach(f=>f.addEventListener('click',()=>{set=[...f.parentNode.children];ix=set.indexOf(f);show();lb.classList.add('o')}));"
+LIGHTBOX_NEW = "document.addEventListener('click',e=>{const f=e.target.closest('main figure');if(!f)return;set=[...f.parentNode.children];ix=set.indexOf(f);show();lb.classList.add('o')});"
 SEARCH = ("A picture archive of building trials for a game: stone houses assembled from mod pieces and from a kit of "
           "our own, with reference pictures of Mesoamerican temples, towns and stilt villages, concept art and every "
           "round of stills. Each picture and paragraph takes a thumb up or down and a note, sent in one batch.")
@@ -53,6 +65,27 @@ def _fig(rel: str, r: dict, full: bool = False) -> str:
 def _section(sid: str, title: str, intro: str, figs: list[str], full: bool = False) -> str:
     return (f'<section id="{sid}"><h2>{H.escape(title)}</h2><p class="i">{H.escape(intro)}</p>'
             f'<div class="grid{" one" if full else ""}">{"".join(figs)}</div></section>')
+
+
+def _pack(page: str, out: Path, sids: list[str]) -> tuple[str, list[str]]:
+    """Move each named section's pictures into f/<sid>.html with the pictures inside; the page keeps an empty grid."""
+    import base64
+    made = []
+    for sid in sids:
+        m = re.search(rf'(<section id="{re.escape(sid)}">.*?<div class="(grid[^"]*)">)(.*?)(</div></section>)', page, re.S)
+        if not m:
+            continue
+
+        def data(mm):
+            src = mm.group(1)
+            f = (TRIAL_STILLS / src[2:]) if src.startswith("i/") else (out / src)
+            return 'src="data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() + '"'
+        frag = re.sub(r'src="((?:i|r)/[^"]+)"', data, m.group(3))
+        (out / "f").mkdir(exist_ok=True)
+        (out / f"f/{sid}.html").write_text(frag)
+        made.append(f"f/{sid}.html")
+        page = page[:m.start()] + m.group(1)[:-1] + f' data-frag="f/{sid}.html">' + m.group(4) + page[m.end():]
+    return page, made
 
 
 def build(live: str, out: Path) -> str:
@@ -93,7 +126,12 @@ def build(live: str, out: Path) -> str:
                         "object-fit:contain;max-height:90vh}figcaption b{color:var(--tx);font-weight:600}"
                         "figcaption .src{display:block;margin-top:2px;font-size:11px}figcaption a{color:var(--ac)}"
                         "</style>", 1)
-    return page_notes.inject(page, "kit-trials", ROUND, "")
+    page = page.replace(LIGHTBOX_OLD, LIGHTBOX_NEW)
+    page = page_notes.inject(page, "kit-trials", ROUND, "")
+    gathered = ["ref-" + h["slug"] for h in m["headings"] if any(r["heading"] == h["slug"] for r in m["gathered"])]
+    page, _ = _pack(page, out, gathered + list(PACKED_TRIALS))
+    at = page.rfind("</body>")
+    return page[:at] + LOADER + page[at:]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -103,9 +141,18 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(build(Path(a.live).read_text(), out))
-    files = sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file())
-    print(f"{out}: {len(files)} files, {sum((out / f).stat().st_size for f in files) // 1024} KB")
+    live = Path(a.live).read_text()
+    (out / "index.html").write_text(build(live, out))
+    packed = set()
+    for sid in PACKED_TRIALS:
+        sec = re.search(rf'<section id="{sid}">(.*?)</section>', live, re.S)
+        packed |= set(re.findall(r'src="(i/[^"]+)"', sec.group(1))) if sec else set()
+    send = ["index.html"] + sorted(str(p.relative_to(out)) for p in (out / "f").glob("*.html"))
+    pub = {"files": [{"as": f, "path": str(out / f)} for f in send], "remove": sorted(packed)}
+    (out.parent / "publish.json").write_text(json.dumps(pub, indent=1))
+    big = max((out / f).stat().st_size for f in send)
+    print(f"{out}: send {len(send)} files ({sum((out / f).stat().st_size for f in send) // 1024} KB, largest {big // 1024} KB), "
+          f"remove {len(packed)}; {out.parent / 'publish.json'}")
     return 0
 
 

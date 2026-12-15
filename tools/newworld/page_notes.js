@@ -216,7 +216,7 @@ data-pn-card. A note is {kind, note, verdict: "up" | "down" | null, ...}; a thum
       else if (n.kind === 'image') { const img = imgById(n.image); if (!img) return;
         if (n.w) { const bx = document.createElement('div'); bx.className = 'pn-box pn-ui' + (isSub ? ' sub' : ''); place(bx, img, n.x, n.y, n.w, n.h); layer.appendChild(bx); }
         place(pin, img, n.x + (n.w || 0), n.y); pin.style.marginLeft = '-11px'; pin.style.marginTop = '-11px'; }
-      else if (n.kind === 'card') { const c = cardById(n.card); if (!c) return; const r = c.getBoundingClientRect(); pin.style.left = (r.right + scrollX - 30) + 'px'; pin.style.top = (r.top + scrollY + 4) + 'px'; }
+      else if (n.kind === 'card') { const c = cardById(n.card); if (!c) return; const r = c.getBoundingClientRect(); pin.style.left = (r.left + scrollX + 4) + 'px'; pin.style.top = (r.top + scrollY + 4) + 'px'; }  /* the thumbs sit top right */
       layer.appendChild(pin);
     });
     if (window.CSS && CSS.highlights && window.Highlight) { CSS.highlights.set('pn-draft', new Highlight(...hd)); CSS.highlights.set('pn-sub', new Highlight(...hs)); }
@@ -277,6 +277,7 @@ data-pn-card. A note is {kind, note, verdict: "up" | "down" | null, ...}; a thum
   }
 
   addEventListener('resize', () => render()); addEventListener('load', () => render());
+  addEventListener('pn-refresh', () => render());  /* a page that fetches a section of pictures later says so */
   render();
   (async () => {
     try { db = window.claude ? await window.claude.use('db') : null; } catch (e) { db = null; }

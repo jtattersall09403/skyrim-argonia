@@ -130,7 +130,7 @@ builder can only be patched. A design page is given notes by `python3 -m tools.n
 and `user` capabilities (`declare_capabilities` with `{"db": {}, "user": {}}`, which also gives a page with no
 runtime contract the current one) and republished as a new version of the same artifact. A page made of many files
 (the kit trials: `python3 -m tools.newworld.design_pages.kit_trials`, pictures beside the page) is published from its
-out folder with `publish_files` in patch mode, naming only the files it changed. Pictures we did not make are
+out folder with `publish_files` in patch mode, naming only the files it changed. An artifact holds at most 512 files, so a builder packs a section's pictures into one fragment file the page fetches as the reader nears it, and writes `publish.json` (the files to send and the old files to remove) beside its out folder for the lead. Pictures we did not make are
 reference only: they stay on the build VM (`~/.argonia/state/<page>/refs`), never in the repo, and the builder's
 manifest in the repo lists each one's source, author and licence. A new round is injected the same way; picture
 ids come from the file names and labels, so notes stay pinned.
