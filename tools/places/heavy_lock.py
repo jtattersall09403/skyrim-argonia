@@ -503,14 +503,35 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     # a waiter that fits runs now, whatever its place in the queue: turn order never idles the machine (2026-12-15: a
     # 0 GB pass waited 711 s "in turn"). Only a head short of memory and passed past its time has freed memory kept
     # for it, and only when this waiter would take what the head lacks.
-    # a head short of memory is served by asking idle look daemons to leave (acquire), never by idling the machine
+    # a head short of memory only for what running jobs may still grow by (which ends within SETTLE_S, or at its
+    # kind's measured peak), and passed past its time, goes next: nothing new starts until it has, so a stream of
+    # small jobs never starves it (2026-12-15: seed-forms waited 70 minutes). A head that would not fit even then is
+    # served by asking idle look daemons to leave (acquire), never by idling the machine.
+    head = q[0][1]
+    if now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0) and world_free(d, q[0][0], head, q)[0] \
+            and not _admissible(d, q[0][0], head, q) and _need(d, head) <= mem_available() - RESERVE:
+        return False
     return True
+
+
+def owed(e: dict, d: Path | None = None) -> float:
+    """What a running job can still grow by: its charge less what it holds, while it is still before the point its
+    kind peaks (the measured seconds to its peak, `_tpk`, and the margin); past that point, nothing. A kind whose
+    point is not measured yet is owed less and less over its first SETTLE_S seconds. Never its whole estimate for its
+    whole life (2026-12-15 13:46: seven jobs holding 3.7 GB were charged 11, and 10 GB sat unused for an hour)."""
+    grow = max(0.0, charge(e) - tree_rss(e["pid"]))
+    if long_lived(e.get("kind")) or not grow:
+        return grow
+    ran = time.time() - float(e.get("t0") or time.time())
+    tpk = ((estimates(d or lock_dir()).get("_tpk") or {}).get(e.get("kind", "")) or [])
+    if tpk:
+        return grow if ran <= max(tpk) * MARGIN else 0.0
+    return grow * max(0.0, 1.0 - ran / SETTLE_S)
 
 
 def _free(running) -> float:
     """Available memory less what running jobs are still owed and the reserve."""
-    owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
-    return mem_available() - owed - RESERVE
+    return mem_available() - sum(owed(e) for _, e in running) - RESERVE
 
 
 def first_run_floor(d: Path, kind: str) -> float:
@@ -606,20 +627,18 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     # a 9.1 GB head behind a 0.0 GB holder waited forever, six fitting jobs behind it)
     if not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB]:
         return True, f"{kind} runs alone (nothing charged is running)"
-    cok, cwhy = cpu_fits(d, kind)
-    if not cok:
-        return False, f"{cwhy}; running: {names}"
+
     # a running job is owed its growth; pages it left in swap cost nothing while they stay there (2026-12-07: 3.5 GB of
     # an idle daemon's stale swap held three waiters for half an hour); pages coming back in gate by the swap-in rate
-    owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
+    owe = sum(owed(e, d) for _, e in running)
     avail = mem_available()
-    free = avail - owed - RESERVE
-    if est > free and est <= SMALL_GB * GB and est <= avail - RESERVE and swap_free() - owed >= SWAP_FLOOR_GB * GB:
+    free = avail - owe - RESERVE
+    if est > free and est <= SMALL_GB * GB and est <= avail - RESERVE and swap_free() - owe >= SWAP_FLOOR_GB * GB:
         return True, (f"{kind} needs {est / GB:.1f} GB: small, admitted against what is held (available "
-                      f"{avail / GB:.1f} GB, reserve {RESERVE / GB:.1f}); the {owed / GB:.1f} GB running jobs may yet grow "
+                      f"{avail / GB:.1f} GB, reserve {RESERVE / GB:.1f}); the {owe / GB:.1f} GB running jobs may yet grow "
                       f"by has the swap behind it")
     return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, still "
-                         f"owed to running jobs {owed / GB:.1f}, reserve {RESERVE / GB:.1f}); running: {names}")
+                         f"owe to running jobs {owe / GB:.1f}, reserve {RESERVE / GB:.1f}); running: {names}")
 
 
 
@@ -757,6 +776,11 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                     run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
                                                "since": time.strftime("%H:%M:%S"), **({"measuring": True} if first else {})}))
                     WAITED += time.time() - t0
+                    if hasattr(rules, "cpu_fits") and not rules.cpu_fits(d, kind)[0]:
+                        try:   # the processors are full: it starts at once, at a lower priority, never waits for them
+                            os.setpriority(os.PRIO_PROCESS, 0, min(19, os.getpriority(os.PRIO_PROCESS, 0) + 10))
+                        except OSError:
+                            pass
                     print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run
             if not wait:
@@ -778,7 +802,7 @@ def fits_now(kind: str) -> tuple[bool, str]:
     return _rules()._fits(lock_dir(), kind)
 
 
-def record(d: Path, kind: str, peak: float, cores: float | None = None) -> None:
+def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak: float | None = None) -> None:
     with open(d / "admit.lock", "w") as m:
         fcntl.flock(m, fcntl.LOCK_EX)
         e = estimates(d)
@@ -793,6 +817,9 @@ def record(d: Path, kind: str, peak: float, cores: float | None = None) -> None:
         n = e.setdefault("_n", {})
         n[kind] = int(n.get(kind, 0)) + 1      # runs ever recorded: how often a kind runs, for the memory reading
         e.setdefault("_at", {})[kind] = round(time.time())
+        if to_peak is not None:   # seconds into the run its peak came: past it, a run of this kind is owed nothing
+            t = e.setdefault("_tpk", {})
+            t[kind] = (t.get(kind) or [])[-4:] + [round(to_peak, 1)]
         if cores is not None:
             c = e.setdefault("_cpu", {})
             c[kind] = (c.get(kind) or [])[-4:] + [round(max(cores, 0.05), 2)]
@@ -873,12 +900,14 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
             import resource
             _ru0 = [resource.getrusage(w) for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
 
-            grown = [0.0]
+            grown, tpeak = [0.0], [0.0]
 
             def sample():
                 window, last_w = [], 0.0
                 while not stop.wait(2.0):
                     now_rss = tree_rss(os.getpid())
+                    if now_rss > peak[0]:
+                        tpeak[0] = time.time() - t_run
                     peak[0] = max(peak[0], now_rss)
                     window = [(t, r) for t, r in window if time.time() - t < 600] + [(time.time(), now_rss)]
                     if not long_lived(kind) and _held is not None and now_rss * MARGIN > grown[0]:
@@ -938,7 +967,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                     import resource
                     _ru1 = [resource.getrusage(w) for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
                     cpu_s = sum((b.ru_utime + b.ru_stime) - (a.ru_utime + a.ru_stime) for a, b in zip(_ru0, _ru1))
-                    record(lock_dir(), kind, max(peak[0], 0.05 * GB), cpu_s / max(time.time() - t_run, 1.0))
+                    record(lock_dir(), kind, max(peak[0], 0.05 * GB), cpu_s / max(time.time() - t_run, 1.0), tpeak[0])
 
 
 

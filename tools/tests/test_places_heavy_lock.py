@@ -799,29 +799,29 @@ def test_a_holders_step_short_of_memory_beside_a_waiting_writer_is_no_cycle_and_
     assert not HL.may_run(d, w, "world rebuild", q, True, time.time())  # the writer still waits for the pass
 
 
-def test_a_full_processor_holds_a_job_that_fits_for_memory_and_a_lone_job_still_runs(tmp_path, monkeypatch):
-    """2026-12-15: load 28 to 45 on 4 cores for an hour while every job was admitted for memory. A job waits while the
-    runnable tasks and the cores its kind keeps busy pass two per core; alone on the machine it runs."""
+def test_full_processors_never_hold_a_job_and_a_run_past_its_peak_is_owed_nothing(tmp_path, monkeypatch):
+    """2026-12-15: a processor gate held jobs for an hour; seven jobs holding 3.7 GB were charged 11 GB. A job that fits
+    for memory starts whatever the processors show (cpu_fits only lowers its priority); a running job is owed its
+    growth only until its kind's measured seconds to peak, and an unmeasured one less and less over SETTLE_S."""
     from tools.places import heavy_lock as HL
     for sub in ("queue", "running"):
         (tmp_path / sub).mkdir()
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
-    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB)
-    monkeypatch.setattr(HL, "mem_available", lambda: 12.0 * HL.GB)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.5 * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: 10.0 * HL.GB)
     monkeypatch.setattr(HL.os, "cpu_count", lambda: 4)
-    HL.record(tmp_path, "places draft check helstrom", 2.0 * HL.GB, cores=1.5)
-    assert HL.cpu_need(tmp_path, "places draft check helstrom") == 1.5
-    assert HL.cpu_need(tmp_path, "never seen") == 1.0
-    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "7.0")
-    ok, why = HL._fits(tmp_path, "places draft check helstrom")
-    assert ok and "alone" in why                                 # nothing charged runs: waiting makes no room
-    (tmp_path / "running" / "1-0-9").write_text(json.dumps({"kind": "x", "pid": 9, "cwd": "/x", "est": 1.0 * HL.GB}))
-    ok, why = HL._fits(tmp_path, "places draft check helstrom")
-    assert not ok and "processors are full" in why              # 7 + 1.5 > 8
-    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "6.0")
-    assert HL._fits(tmp_path, "places draft check helstrom")[0]   # 6 + 1.5 <= 8
-    e = json.loads((tmp_path / "estimates.json").read_text())
-    assert e["_n"]["places draft check helstrom"] == 1
+    monkeypatch.setenv("ARGONIA_HEAVY_LOAD", "30.0")
+    HL.record(tmp_path, "seed-forms ArgoniaQuests", 7.6 * HL.GB, cores=1.0, to_peak=60.0)
+    HL.record(tmp_path, "maps.py", 2.4 * HL.GB, cores=1.0, to_peak=20.0)
+    assert not HL.cpu_fits(tmp_path, "seed-forms ArgoniaQuests")[0]
+    old = {"kind": "maps.py", "pid": 9, "cwd": "/x", "est": 2.4 * HL.GB, "t0": time.time() - 600}
+    new = {"kind": "never seen", "pid": 8, "cwd": "/x", "est": 2.3 * HL.GB, "t0": time.time() - HL.SETTLE_S / 2}
+    assert HL.owed(old, tmp_path) == 0.0                                       # past 20 s x margin
+    assert abs(HL.owed(new, tmp_path) / HL.GB - 0.9) < 0.05                    # (2.3 - 0.5) x half
+    (tmp_path / "running" / "1-0-9").write_text(json.dumps(old))
+    (tmp_path / "running" / "1-0-8").write_text(json.dumps(new))
+    ok, why = HL._fits(tmp_path, "seed-forms ArgoniaQuests")
+    assert ok, why                                                             # 10 - 0.9 - 1.0 >= 7.6 * margin
 
 
 def test_a_commands_switches_and_a_scratch_script_are_part_of_its_kind():
@@ -912,3 +912,16 @@ def test_one_outlying_run_never_charges_every_later_run(tmp_path):
         HL.record(tmp_path, "places interiors helstrom check", gb * HL.GB)
     assert abs(HL.admit_estimate(tmp_path, "places interiors helstrom check") / HL.GB - 0.76 * HL.MARGIN) < 0.01
     assert abs(HL.estimate(tmp_path, "places interiors helstrom check") / HL.GB - 7.98) < 0.01   # the heap bound's
+
+
+def test_a_head_short_only_of_growth_still_owed_goes_next_once_passed(tmp_path, monkeypatch):
+    HL, q = _queue_state(tmp_path, monkeypatch, 9.0)
+    monkeypatch.setattr(HL, "admit_estimate", lambda d, k: 7.6 * HL.GB if k.startswith("seed") else 1.0 * HL.GB)
+    monkeypatch.setattr(HL, "estimate", lambda d, k: 7.6 * HL.GB if k.startswith("seed") else 1.0 * HL.GB)
+    (tmp_path / "running" / "1-0-7").write_text(json.dumps({"kind": "fresh", "pid": 7, "cwd": "/x", "est": 3.0 * HL.GB,
+                                                             "t0": time.time()}))
+    big = tmp_path / "queue" / f"1-{time.time_ns() - 3600 * 10**9:020d}-200"
+    big.write_text(json.dumps({"kind": "seed-forms ArgoniaQuests", "pid": 200, "cwd": "/x"}))
+    entries = HL._entries(tmp_path, "queue")
+    assert not HL._fits(tmp_path, "seed-forms ArgoniaQuests")[0]       # short by the fresh job's growth
+    assert not HL.may_run(tmp_path, q["build_db"], "build_db", entries, True, time.time())
