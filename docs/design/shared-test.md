@@ -46,6 +46,11 @@ only as its step's declared output version in `tools/output_versions.json`.
   for the places plugin and `tools/questform/argonia_view.py` for Argonia.esp (its records and masters; never its
   header or its loading screens).
 
+- A step that failed is red as it was, its lines said again with no run, until one of its inputs moves: a red is
+  cured by a change, and the change moves an input.
+- A file under `~/.argonia/state` or a scratch folder is never an input: results and ledgers there change with every
+  run.
+
 The C# tool is built once per content of its sources and found by `tools/ArgoniaPlugin/bin.sh`; no step builds it.
 
 ## Adding a step

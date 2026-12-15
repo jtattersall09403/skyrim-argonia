@@ -172,7 +172,7 @@ def kept_reads(log: Path) -> list[str]:
     other by its full path; never a tool's source, git's own files, the system's or an interpreter's files, or
     anything in a temporary folder."""
     home = str(Path.home())
-    skip = NOT_INPUT + tuple(f"{home}/{d}/" for d in (".dotnet", ".cache", ".nuget", ".local", ".argonia/venv", ".argonia/jobs"))
+    skip = NOT_INPUT + tuple(f"{home}/{d}/" for d in (".dotnet", ".cache", ".nuget", ".local", ".argonia/venv", ".argonia/jobs", ".argonia/state", ".argonia/scratch"))
     tmp = os.environ.get("TMPDIR")
     if tmp:
         skip += (os.path.realpath(tmp) + os.sep,)
@@ -215,6 +215,19 @@ def run(a, cmd: list[str]) -> int:
         print(f"{a.name}: inputs unchanged, kept")
         log_row({"step": a.name, "ran": False})
         return 0
+    # a step that failed on these very inputs is red as it was, its lines said again, with no run: a red is cured by a
+    # change, and the change moves an input (2026-12-15: a marker check red on a world file nothing had touched ran
+    # again every pass, 31 s of processor and 133 to 363 s under load)
+    redf = kd / f"{a.name}.red.json"
+    try:
+        red = json.loads(redf.read_text())
+    except (OSError, ValueError):
+        red = None
+    if red and red.get("key") == key_of(parts(a, red.get("reads") if a.reads else None)):
+        sys.stdout.write(red.get("out", ""))
+        print(f"{a.name}: inputs unchanged, red as it was (rc {red['rc']})")
+        log_row({"step": a.name, "ran": False, "red": True})
+        return red["rc"]
     why = moved(last["parts"], now) if last else ["never run green here"]
     if last:
         print(f"{a.name}: stale: {len(why)} input(s) moved: {' '.join(why[:8])} ", file=sys.stderr)
@@ -226,7 +239,14 @@ def run(a, cmd: list[str]) -> int:
                    PYTHONPATH=f"{REPO / 'tooling/importlog'}{os.pathsep}{env['PYTHONPATH']}" if env.get("PYTHONPATH")
                    else str(REPO / "tooling/importlog"))
     t = time.time()
-    rc = subprocess.run(cmd, env=env).returncode
+    p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    said: list[str] = []
+    for ln in p.stdout:
+        sys.stdout.write(ln)
+        sys.stdout.flush()
+        said.append(ln)
+        del said[:-400]
+    rc = p.wait()
     u = resource.getrusage(resource.RUSAGE_CHILDREN)
     log_row({"step": a.name, "ran": True, "why": why[:12], "wall": round(time.time() - t, 1),
              "cpu": round(u.ru_utime + u.ru_stime, 1), "peak_gb": round(u.ru_maxrss / 1e6, 2), "rc": rc})
@@ -236,6 +256,10 @@ def run(a, cmd: list[str]) -> int:
         tmp = rec.with_suffix(".tmp")
         tmp.write_text(json.dumps({"key": key_of(after), "parts": after, "reads": new_reads}))
         os.replace(tmp, rec)
+        redf.unlink(missing_ok=True)
+    else:
+        new_reads = kept_reads(rlog) if a.reads else None
+        redf.write_text(json.dumps({"key": key_of(parts(a, new_reads)), "reads": new_reads, "rc": rc, "out": "".join(said)}))
     rlog.unlink(missing_ok=True)
     return rc
 

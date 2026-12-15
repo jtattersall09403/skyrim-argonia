@@ -114,3 +114,26 @@ def test_the_audit_fails_a_step_that_ran_with_no_input_moved(tmp_path):
     log.write_text(log.read_text() + '{"step": "c", "ran": true, "why": []}\n')
     bad = subprocess.run([sys.executable, str(ROOT / "tooling/steps.py"), "audit", str(log)], capture_output=True, text=True)
     assert ok.returncode == 0 and bad.returncode == 1 and "step c ran though no input" in bad.stdout
+
+
+def test_a_step_red_on_these_very_inputs_is_red_as_it_was_with_no_run_until_an_input_moves(tmp_path):
+    """2026-12-15: the marker check, red on a world file nothing had touched, ran again every pass (31 s of processor,
+    133 to 363 s under load)."""
+    r, env = repo(tmp_path)
+    (r / "tools/failer.py").write_text(
+        "import sys\nfrom pathlib import Path\nPath(sys.argv[1]).open('a').write('ran\\n')\n"
+        "print('FAIL the marker of ' + Path('data/places/a/rows.json').read_text())\n"
+        "sys.exit(0 if Path('data/places/a/rows.json').read_text() == '[cured]' else 3)\n")
+    ran = tmp_path / "ran.txt"
+
+    def go():
+        n = len(ran.read_text().split()) if ran.exists() else 0
+        p = subprocess.run([sys.executable, "tooling/steps.py", "run", "chk", "--version", "thing", "--tree", "data", "--",
+                            sys.executable, "tools/failer.py", str(ran)], cwd=r, env=env, capture_output=True, text=True)
+        return p.returncode, len(ran.read_text().split()) - n, p.stdout
+    assert go()[:2] == (3, 1)
+    rc, runs, said = go()
+    assert (rc, runs) == (3, 0) and "FAIL the marker of [1]" in said and "red as it was" in said
+    (r / "data/places/a/rows.json").write_text("[cured]")
+    assert go()[:2] == (0, 1)
+    assert go()[:2] == (0, 0)
