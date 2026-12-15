@@ -3,6 +3,7 @@ wakes no one, a failure wakes with one line."""
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 SH = Path(__file__).resolve().parents[1] / "ready_build.sh"
@@ -48,7 +49,7 @@ def run(tmp_path, ok, helstrom="green", files=None):
     (repo / "infra/gpu-box/places_deploy.sh").write_text(OUT + fake + "\n")
     (repo / ".gitignore").write_text("out/\n__pycache__/\n")
     (repo / "tooling").mkdir()
-    for f in ("ready_build.sh", "ready_table.py", "seal_whole.py", "judged.py"):
+    for f in ("ready_build.sh", "ready_table.py", "seal_whole.py", "judged.py", "sums.py"):
         (repo / "tooling" / f).write_text((SH.parent / f).read_text())
     for f, text in (files or {}).items():
         (repo / f).write_text(text)
@@ -497,3 +498,19 @@ def test_a_red_unit_test_is_not_run_again_while_nothing_that_could_cure_it_has_m
     assert 'how=--tests-also' in s and '|| how=--tests-carry' in s and 'also+=("$how" "$t")' in s
     g = (SH.parent / "land_gate.py").read_text()
     assert "if t not in tests and t not in paths and (REPO / t).exists():" in g and "red as it was at" in g
+
+def test_a_tools_source_is_not_what_a_pass_reads_but_its_version_and_the_judge_are():
+    """Owner, chat, 2026-12-15: "a small change costs a small test". Every step is keyed by its declared output
+    version, never its tool's source, so a pass started by a tool change found every step kept and still cost its
+    fixed time (602 s and 872 s for 45 s of work, 5eba38478 and 7ca87eb28). The digest follows the keys."""
+    sys.path.insert(0, str(SH.parent))
+    import judged
+    for unread in ("tools/places/draft/doors.py", "tooling/projection.py", "tools/ArgoniaPlugin/SeedForms.cs",
+                   "infra/gpu-box/stack.py", "tools/ArgoniaPlugin/ArgoniaPlugin.csproj", "docs/PLAN.md",
+                   ".claude/skills/place-doors/SKILL.md", "tools/tests/test_faces.py"):
+        assert not judged.reads(unread), unread
+    for read in ("tools/output_versions.json", "tooling/ready_build.sh", "infra/gpu-box/places_deploy.sh",
+                 "infra/gpu-box/deploy_keys.sh", "tooling/steps.py", "newworld/places/helstrom/people.jsonl",
+                 "plugin/Argonia/RecordData.yaml", "papyrus/ARG_Settings.psc", "newworld/story/data/db/person.jsonl",
+                 "mods/dependencies.json", "newworld/sources/roads.json", "infra/gpu-box/stack.ps1"):
+        assert judged.reads(read), read

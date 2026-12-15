@@ -153,5 +153,12 @@
   "code": [
    "tools/newart/menus.py"
   ]
+ },
+ "papyrus": {
+  "version": 1,
+  "why": "the scripts' compiled copies asked for by the scripts' content, never a file's time, from 2026-12-15",
+  "code": [
+   "infra/gpu-box/records_jobs.sh"
+  ]
  }
 }

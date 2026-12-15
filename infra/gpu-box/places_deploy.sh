@@ -32,6 +32,11 @@ export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}
 # result a lane reused that differs is a red of the cache, listed and dropped
 for a in "$@"; do [ "$a" = --preflight ] && { export ARGONIA_ROWCACHE_VERIFY=1 ARGONIA_ROWCACHE_REDS="${TMPDIR:-/tmp}/rowcache-reds-$$.txt"; rm -f "$ARGONIA_ROWCACHE_REDS"; }; done
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
+# every command's start time and script line, when asked (ARGONIA_STEP_TRACE=<file>; the shared test asks for every
+# pass): tooling/step_trace.py sums the wall seconds by line, so a pass that does little work says where its time went
+if [ -n "${ARGONIA_STEP_TRACE:-}" ]; then
+  exec {trace_fd}>>"$ARGONIA_STEP_TRACE"; BASH_XTRACEFD=$trace_fd; PS4='+ $EPOCHREALTIME ${BASH_SOURCE##*/}:$LINENO '; set -x
+fi
 dry=0
 preflight=0
 seal_key=""
@@ -258,7 +263,9 @@ fi
 step "refresh (plan, write, dump, checks of the places that changed)"
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
 # below before the stack is copied, so a deploy of the places carries the pack main records
-python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || red "SKSE pack: stack.py fetch argonia-skse"
+# fetched again only when the packs' rows or the folder that holds them moved
+keyed skse-fetch --version packs --in mods/dependencies.json --in "$HOME/.argonia/mods" -- bash -c 'python3 "$1" fetch --only argonia-skse >/dev/null' _ "$(dirname "$0")/stack.py" \
+  || red "SKSE pack: stack.py fetch argonia-skse"
 # every pack of ours the update will copy (argonia-skse, argonia-soundtrack) is here or cached by its recorded hash:
 # a version is never called ready while a pack its update needs is absent
 # asked again only when the packs' rows or the folder that holds them moved
@@ -273,13 +280,20 @@ if [ "$(cat "$HOME/.argonia/state/places-deploy-stage.key" 2>/dev/null)" != "$st
 fi
 # and every compiled script of ours the world file's records name (ANW_*: the travel, unlock and light powers ...),
 # so the start proof's Papyrus read finds them bound before a full deploy has run
+# asked only when a script's content moved since the compiled copies were last found whole: never by a file's time,
+# which a checkout sets to now (2026-12-15: a fresh tree read every script as newer than its compiled copy)
+pap_key=$(input_key @papyrus -- papyrus)
+pap_ok=""; [ "$(cat "$KEY_DIR/papyrus.key" 2>/dev/null)" != "$pap_key" ] || pap_ok=1
 for s in papyrus/*.psc; do   # the quests plugin names the generic quest scripts and MQ101's opening too   # a script with no compiled copy, or an older one, is compiled first
-  c=out/gpu/papyrus/$(basename "$s" .psc).pex; [ -f "$c" ] && [ "$c" -nt "$s" ] && continue
+  c=out/gpu/papyrus/$(basename "$s" .psc).pex; [ -f "$c" ] && { [ "$c" -nt "$s" ] || [ -n "$pap_ok" ]; } && continue
   # the compiler is on the play machine: records_jobs.sh starts it when off (and stops it after), never while the owner streams
+  # a replay on a scratch tree never compiles: the compiler is on the play machine, which a replay never starts
+  [ -z "${PREFLIGHT_REPLAY:-}" ] || { echo "replay: $s is newer than its compiled copy: not compiled here"; break; }
   echo "papyrus: $s not compiled: records_jobs.sh papyrus"
   "$(dirname "$0")/records_jobs.sh" papyrus || red "papyrus: not compiled (above; out/gpu/compile.log): the steps below read the last compiled scripts"
   break
 done
+if [ ${#reds[@]} = 0 ] || ! printf '%s\n' "${reds[@]}" | grep -q '^papyrus:'; then key_mark papyrus "$pap_key"; fi
 for f in out/gpu/papyrus/*.pex; do [ -f "papyrus/$(basename "$f" .pex).psc" ] && pex+=("$f"); done
 # the update copies a copy taken now, with its build.json: a landing that rebuilds out/places meanwhile changes neither
 # what is copied nor what the record names (the record is this copy, whose readback must match)
@@ -392,9 +406,12 @@ made_key() { local name=$1 dir=$2 a files=() dirs=() seen=0; shift 2; tree_manif
 export MADE_FACES="faces faces-check faces-whole"
 # of the places' files, never a walk's ledger, a time log or a rulings ledger: no face reads one (2026-12-15: seven walk
 # fault ledgers made every face stale)
-faces_key=$(MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places \
+# the key that judges the step is the key that marks it: one function (2026-12-15: the mark was made without the
+# exclusions, so no key ever matched and the faces, with their dump of the plugin, ran every pass: 181 to 657 s)
+faces_in() { MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places \
   ':(exclude,glob)newworld/places/*/walk-*' ':(exclude,glob)newworld/places/*/timelog.jsonl' \
-  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude)newworld/places/rulings.jsonl' ':(exclude,glob)newworld/places/*/STATE.md')
+  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude)newworld/places/rulings.jsonl' ':(exclude,glob)newworld/places/*/STATE.md'; }
+faces_key=$(faces_in)
 if key_fresh faces "$faces_key" && [ -s "$KEY_DIR/faces.json" ]; then
   echo "faces: inputs unchanged, the faces kept"; cp "$KEY_DIR/faces.json" "$stg/faces.json"
 else
@@ -409,7 +426,7 @@ else
   "$hs_py" -c 'import sys; from tools.places import build; build._build_tool(); build.tool("faces", sys.argv[1], "-", str(build.WORLD_ESM))' "$esp" \
     || { faces_ok=0; red "faces: the bake's copy of the plugin failed its dry check (above)"; }
   trace_imports faces-whole "$hs_py" -m tools.places.faces whole > "$stg/faces.json" || { faces_ok=0; red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"; }
-  [ $faces_ok = 0 ] || { cp "$stg/faces.json" "$KEY_DIR/faces.json"; key_mark faces "$(MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places)"; }
+  [ $faces_ok = 0 ] || { cp "$stg/faces.json" "$KEY_DIR/faces.json"; key_mark faces "$(faces_in)"; }
 fi
 cat "$stg/faces.json"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
@@ -465,6 +482,8 @@ if [ $preflight = 1 ]; then
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
   # the files the game files check wrote (form ids) committed by path, so the checked game files' commit is exactly what was built
   gen=$(tree_generated)
+  # a replay on a scratch tree (tooling/shared_test_replay.py) commits and pushes nothing
+  [ -z "${PREFLIGHT_REPLAY:-}" ] || { [ -z "$gen" ] || echo "replay: form ids left uncommitted: $gen"; gen=""; }
   if [ -n "$gen" ]; then
     foreign=$(tree_foreign)
     [ -z "$foreign" ] || { echo "places game-files check refused: the tree changed under the game files:" >&2; echo "$foreign" >&2; exit 1; }

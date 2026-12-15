@@ -6,11 +6,14 @@ commit before it, green or red, in seconds, with no pass (tooling/ready_build.sh
                                                HEAD), with the world file's size and time
     judged.py reads PATH...                    exit 0 when a pass reads any of the paths, 1 when none
 
-A pass reads the game's sources, the tools and the data under them. It never reads the ledgers and documents
-(docs/), the skills and agents (.claude/), prose (*.md), the tests (the unit tests are judged apart, by the paths a
-change touched), or a place's walk rows, time log and state note. The digest errs wide: a file left in that no step
-reads costs one pass whose steps are all kept; a file left out that a step reads would hide a change, so only what
-is known unread is left out.
+A pass reads the game's sources and the data under them. It never reads the ledgers and documents (docs/), the
+skills and agents (.claude/), prose (*.md), the tests (the unit tests are judged apart, by the paths a change
+touched), or a place's walk rows, time log and state note. A tool's source is never content either: every step is
+keyed by its declared output version (tools/output_versions.json), so a tool change that bumps no version remakes
+nothing and takes the verdict before it; the bump moves the versions file, which is content. The lane check warns of
+a tool change with no bump and the deploy check is red on one (tools/output_versions.py). The judge's own scripts
+(JUDGE) stay in: a change to how main is judged is judged by a pass. Of data the digest errs wide: a file left in
+that no step reads costs one pass whose steps are all kept; a file left out that a step reads would hide a change.
 """
 from __future__ import annotations
 
@@ -27,8 +30,18 @@ UNREAD = re.compile(
     r"|^\.gitattributes$|^\.gitignore$")
 
 
+# a tool's source: what the step keys leave out too (infra/gpu-box/deploy_keys.sh KEY_CODE, tooling/steps.py CODE)
+CODE = re.compile(r"^(tools|tooling|infra)/.*\.(py|cs|sh|csproj)$")
+# the judge itself: the scripts that decide what a pass runs and how its verdict is kept
+JUDGE = {"tooling/ready_build.sh", "tooling/judged.py", "tooling/steps.py", "tooling/sums.py", "tooling/seal_whole.py",
+         "tooling/ready_table.py", "infra/gpu-box/places_deploy.sh", "infra/gpu-box/deploy_keys.sh",
+         "tools/ArgoniaPlugin/plugin.sh", "tools/output_versions.py"}
+
+
 def reads(path: str) -> bool:
-    return not UNREAD.search(path)
+    if path in JUDGE:
+        return True
+    return not UNREAD.search(path) and not CODE.search(path)
 
 
 def digest(commit: str = "HEAD", world: str | None = None, cwd: str | None = None) -> str:

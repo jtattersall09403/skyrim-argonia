@@ -36,6 +36,18 @@ KEY_BUILD_NOISE=(':(exclude,glob)**/tests/**' ':(exclude,glob)**/test_*.py' ':(e
 KEY_CODE=(':(exclude,glob)tools/**/*.py' ':(exclude,glob)tools/**/*.cs' ':(exclude,glob)tools/**/*.sh'
   ':(exclude,glob)tools/**/*.csproj' ':(exclude,glob)tools/*.py')
 
+# a file's sha256 as `sha256sum < file` prints it; a file over a megabyte is read once and its sum kept by its path,
+# size, time and inode (2026-12-15: the world file, 472 MB, was read whole for every key that holds it, eight times a
+# pass, each a read from the disk while the machine was short of memory)
+file_sum() {
+  local f=$1 st c
+  st=$(stat -Lc '%s %y %i' "$f" 2>/dev/null) || { echo "missing $f"; return; }
+  if [ "${st%% *}" -lt 1048576 ]; then sha256sum < "$f"; return; fi
+  mkdir -p "$KEY_DIR/.sums"; c="$KEY_DIR/.sums/$(realpath "$f" | sha1sum | cut -c1-20)"
+  if [ "$(sed -n 1p "$c" 2>/dev/null)" = "$st" ]; then sed -n 2p "$c"; return; fi
+  local sum; sum=$(sha256sum < "$f"); printf '%s\n%s\n' "$st" "$sum" > "$c.$$" && mv "$c.$$" "$c"; echo "$sum"
+}
+
 step_version() { python3 "$(dirname "${BASH_SOURCE[0]}")/../../tools/output_versions.py" "$1"; }
 
 input_key() {
@@ -48,7 +60,7 @@ input_key() {
   [ ${#dirs[@]} -eq 0 ] || [ -z "$ver" ] || dirs+=("${KEY_CODE[@]}")
   {
     [ -z "$ver" ] || echo "version $ver"
-    for a in "${files[@]}"; do if [ -f "$a" ]; then sha256sum < "$a"; else echo "missing $a"; fi; done
+    for a in "${files[@]}"; do if [ -f "$a" ]; then file_sum "$a"; else echo "missing $a"; fi; done
     if [ ${#dirs[@]} -gt 0 ]; then dirs+=("${KEY_NOISE[@]}")
       git ls-files -s -- "${dirs[@]}"; git diff HEAD -- "${dirs[@]}"; git ls-files -o --exclude-standard -- "${dirs[@]}" | xargs -r sha256sum; fi
   } | sha256sum | cut -c1-16 | tee "$KEY_DIR/.last-key"
@@ -57,7 +69,7 @@ input_key() {
   {
     [ -z "$ver" ] || echo "version $ver"
     for a in "${files[@]}"; do local l=$a; case "$a" in /*) l=staged/$(basename "$a") ;; esac
-      if [ -f "$a" ]; then echo "$(sha256sum < "$a" | cut -c1-16) $l"; else echo "missing $l"; fi; done
+      if [ -f "$a" ]; then echo "$(file_sum "$a" | cut -c1-16) $l"; else echo "missing $l"; fi; done
     if [ ${#dirs[@]} -gt 0 ]; then dirs+=("${KEY_NOISE[@]}")
       git ls-files -s -- "${dirs[@]}" | awk -F'\t' '{split($1, m, " "); print substr(m[2], 1, 16), $2}'
       git diff HEAD --name-only -- "${dirs[@]}" | sed 's/^/uncommitted /'
@@ -112,8 +124,10 @@ key_fresh() {
 }
 key_mark() { mkdir -p "$KEY_DIR"; echo "$2" > "$KEY_DIR/$1.key"; [ ! -f "$KEY_DIR/inputs/$2.txt" ] || cp "$KEY_DIR/inputs/$2.txt" "$KEY_DIR/$1.inputs"; }
 
+# each file's sum kept by its size, time and inode (tooling/sums.py): a made folder that did not change is not read
+# again (2026-12-15: the made files, 450 MB, were read whole every pass)
 tree_manifest() { local d=$1; shift; [ $# -gt 0 ] || set -- .
-  (cd "$d" && for s in "$@"; do [ -e "$s" ] && find "./${s#./}" -type f -print0; done | sed -z 's#^\./\./#./#' | sort -z | xargs -0 -r sha256sum); }
+  python3 "$(dirname "${BASH_SOURCE[0]}")/../../tooling/sums.py" manifest "$KEY_DIR/.sums/manifest.json" "$d" "$@"; }
 
 sync_plan() {
   python3 - "$1" "$2" <<'PY'
@@ -210,7 +224,7 @@ seal_make() {
   local key=$1 commit=$2 checks=$3; shift 3; local d="$SEAL_DIR/$key" a name src
   # the key is the game files' content: a whole set already under it is the same set, and an update may be shipping it
   # and baking faces into it this minute; it is kept as it is (made newest), never replaced under that update
-  if [ -f "$d/manifest.json" ] && [ ! -f "$d/bad" ] && SEAL_SKIP=derived/argonia-faces/ seal_verify "$d" >/dev/null 2>&1; then
+  if [ -f "$d/manifest.json" ] && [ ! -f "$d/bad" ] && SEAL_SKIP=derived/argonia-faces/ SEAL_QUICK="$SEAL_DIR/.whole-sums.json" seal_verify "$d" >/dev/null 2>&1; then
     touch "$d"; echo "checked game files $key: already whole, kept as it is"; return 0
   fi
   rm -rf "$d.part"; mkdir -p "$d.part"

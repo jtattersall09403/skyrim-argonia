@@ -15,10 +15,14 @@ gates round it are in [gate](gate.md).
    A landing that moves something a pass reads stops the job's pass at work and starts one of the newest main; the
    steps the stopped pass finished stand by their keys. The update's own pass is never stopped.
 2. **Nothing a pass reads moved: no pass.** `python3 tooling/judged.py digest` is the content of every tracked file a
-   pass can read (documents, skills, tests and walk ledgers are left out) with the world file's size and time. When
-   the digest equals that of the commit last judged (`state/judged.json`), that commit's verdict stands for the new
-   one, green or red, and the line says which commit was judged. A green verdict is carried only while its checked
-   game files are whole. This costs under two seconds and takes no memory admission.
+   pass can read, with the world file's size and time. Left out: documents, skills, tests, walk ledgers, and every
+   tool's source. A tool's source is left out because no step is keyed by it: a tool change that bumps no version in
+   `tools/output_versions.json` remakes nothing, so it takes the verdict of the commit before it and costs only its
+   unit tests; the bump moves the versions file, which is content, and the pass then runs the steps of that version.
+   The judge's own scripts (`judged.py` `JUDGE`) stay in. When the digest equals that of the commit last judged
+   (`state/judged.json`), that commit's verdict stands for the new one, green or red, and the line says which commit
+   was judged. A green verdict is carried only while its checked game files are whole (a file not rewritten since it
+   was last read is not read again). This takes no memory admission.
 3. **Otherwise the pass**: `infra/gpu-box/places_deploy.sh --preflight`, every step whatever an earlier one found,
    each red in one table. The unit tests the changes reach run beside it, from the commit the tests were last judged
    at, with the tests still red then (`state/tests-judged.json`). A test still red is not run again while nothing
@@ -48,6 +52,12 @@ only as its step's declared output version in `tools/output_versions.json`.
   for the places plugin and `tools/questform/argonia_view.py` for Argonia.esp (its records and masters; never its
   header or its loading screens).
 
+- The key that judges a step is the key that marks it: one function computes both (`faces_in`, `scenes_in`,
+  `quests_in`). Two spellings of one key never match, and the step then runs every pass.
+- A file over a megabyte is read once: its sum is kept by its path, size, time and inode (`file_sum`,
+  `tooling/sums.py`), for the world file, the plugins and the made files' folders.
+- Whether a step is due is asked by content, never by a file's time: a checkout sets every file's time to now.
+
 - A step that failed is red as it was, its lines said again with no run, until one of its inputs moves: a red is
   cured by a change, and the change moves an input.
 - A file under `~/.argonia/state` or a scratch folder is never an input: results and ledgers there change with every
@@ -62,9 +72,11 @@ The C# tool is built once per content of its sources and found by `tools/Argonia
    whose new files it must see.
 3. Give it a test that changes one input and sees the step run, and changes nothing and sees it kept
    (`tooling/tests/test_steps.py` is the pattern).
-4. Run a pass twice with nothing changed: `python3 tooling/steps.py audit ~/.argonia/state/ready-build.steps.jsonl`
-   must list no step that ran. A step that ran with no input moved has a volatile input (a cache, a log, a time):
-   take it out of the step's inputs.
+4. Replay it on a scratch tree, never on main's stamps: `python3 tooling/shared_test_replay.py setup <dir>`, then
+   `pass <dir> <label>` twice with nothing changed. The second pass must run no step (its line says `ran: nothing`)
+   and cost about what `tooling/shared_test_expected.json` gives for "a pass, nothing remade". A step that ran with no
+   input moved has a volatile input (a cache, a log, a lock, a time): take it out of the step's inputs. Then commit
+   one change of the kind the step reads in the scratch tree and pass again: only that step runs.
 
 ## Reading a run
 
@@ -75,4 +87,9 @@ The C# tool is built once per content of its sources and found by `tools/Argonia
 - The tick's `shared_test` reading (`python3 tooling/run_summary.py --over`) lists each run over its kind's expected
   processor seconds with the part that cost most, and each step that ran unmoved. The expected figures are measured
   runs in `tooling/shared_test_expected.json`; a kind with no measured row is not judged.
+- `~/.argonia/jobs/ready-build-runs/ready-build-<commit>.trace`: every shell command of the pass with its start
+  time. `python3 tooling/step_trace.py <trace>` lists the script lines that took the most wall time; the run's row
+  holds the worst six (`slowest`).
 - Processor seconds say what a step costs; wall seconds say how loaded the machine was. Judge a step by the first.
+  A step whose wall time is many times its processor time is waiting on the disk or on memory: read
+  `/proc/pressure/memory` and `/proc/pressure/io` at that moment before changing the step.

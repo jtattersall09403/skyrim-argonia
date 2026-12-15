@@ -65,10 +65,20 @@ def summary(log: Path, commit: str, start: float, verdict: str, steps_log: Path 
                 pass
     ran = [r for r in rows if r.get("ran")]
     cpu = sum(p.get("cpu", 0) for p in parts) or round(sum(r.get("cpu", 0) for r in ran))
+    # the script lines that took the most wall time (tooling/step_trace.py over the pass's trace)
+    slow = []
+    tr = os.environ.get("ARGONIA_STEP_TRACE")
+    if tr and Path(tr).exists():
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import step_trace
+            slow = step_trace.slowest(Path(tr), 6)
+        except Exception:   # a reading, never a reason to lose the run's row
+            slow = []
     return {"commit": commit[:9], "start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start)),
             "seconds": int(time.time() - start), "waited_s": waits, "cpu_s": cpu, "kind": kind(remade, verdict),
             "remade": remade, "parts": parts, "steps_ran": [{k: r[k] for k in ("step", "wall", "cpu", "why") if k in r} for r in ran],
-            "steps_kept": sum(1 for r in rows if not r.get("ran")),
+            "steps_kept": sum(1 for r in rows if not r.get("ran")), "slowest": slow,
             "unmoved": [r["step"] for r in ran if not r.get("why")], "verdict": verdict}
 
 

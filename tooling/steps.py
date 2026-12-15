@@ -66,7 +66,9 @@ def file_sha(p: Path) -> str:
     except OSError:
         return "missing"
     if p.is_dir():
-        return "dir " + hashlib.sha256("\0".join(sorted(os.listdir(p))).encode()).hexdigest()[:16]
+        # which files a folder holds, a tool's source and the interpreter's own files apart (code is never an input)
+        names = sorted(n for n in os.listdir(p) if n != "__pycache__" and not n.endswith(CODE_SUFFIX))
+        return "dir " + hashlib.sha256("\0".join(names).encode()).hexdigest()[:16]
     if st.st_size < 1 << 20:
         return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
     f = key_dir() / ".sha-cache.json"
@@ -172,7 +174,7 @@ def kept_reads(log: Path) -> list[str]:
     other by its full path; never a tool's source, git's own files, the system's or an interpreter's files, or
     anything in a temporary folder."""
     home = str(Path.home())
-    skip = NOT_INPUT + tuple(f"{home}/{d}/" for d in (".dotnet", ".cache", ".nuget", ".local", ".argonia/venv", ".argonia/jobs", ".argonia/state", ".argonia/scratch"))
+    skip = NOT_INPUT + tuple(f"{home}/{d}/" for d in (".dotnet", ".cache", ".nuget", ".local", ".argonia/venv", ".argonia/jobs", ".argonia/state", ".argonia/scratch", ".argonia/locks"))
     tmp = os.environ.get("TMPDIR")
     if tmp:
         skip += (os.path.realpath(tmp) + os.sep,)

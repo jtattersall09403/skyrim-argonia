@@ -140,7 +140,10 @@ def test_a_gate_file_change_runs_the_landing_tests_whatever_the_cap():
              "tools/output_versions.py", "docs/design/gate.md"]
     got = g.tests_for(paths)
     assert "tooling/tests/test_land.py" in got and "tooling/tests/test_land_gate_picks.py" in got
-    assert len(got) <= max(g.MAX_TESTS, len([t for t in got if "test_land" in t]) + len(g.SWEEPS))
+    # past the cap stand only what runs whatever the cap: the sweeps, the landing's tests, a changed script's readers
+    kept = [t for t in got if "test_land" in t or t in g.SWEEPS
+            or any(sc in (g.REPO / t).read_text(errors="ignore") for sc in paths if sc.endswith(".sh"))]
+    assert len(got) <= max(g.MAX_TESTS, len(kept))
 
 
 def test_a_changed_script_runs_the_tests_that_read_it_whatever_the_cap():

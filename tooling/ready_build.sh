@@ -121,7 +121,9 @@ jget() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(sys
 seal_ok() {   # $1 the checked game files' key
   [ -n "${1:-}" ] || return 1
   # the faces an update bakes into them are its own (places_deploy.sh: SEAL_SKIP); everything else must be as checked
-  local why; why=$(SEAL_SKIP=derived/argonia-faces/ python3 "$tree/tooling/seal_whole.py" "$state/seals/$1" 2>&1) && return 0
+  # asked at every landing: a file not rewritten since it was last read is not read again (the update reads all)
+  local quick=$state/seals/.whole-sums.json; [ -z "${READY_FINAL:-}" ] || quick=""
+  local why; why=$(SEAL_SKIP=derived/argonia-faces/ SEAL_QUICK=$quick python3 "$tree/tooling/seal_whole.py" "$state/seals/$1" 2>&1) && return 0
   sed 's/^/ready-build: /' <<<"$why"; return 1
 }
 export DEPLOY_KEY_DIR=$tree/out/deploy-keys
@@ -149,6 +151,10 @@ while :; do
     # each run keeps its own log, named for the commit it judged; the newest eight are kept
     logs=$HOME/.argonia/jobs/ready-build-runs; mkdir -p "$logs"; log=$logs/ready-build-${head:0:9}.log
     ls -1t "$logs"/ready-build-*.log 2>/dev/null | tail -n +8 | xargs -r rm -f
+    ls -1t "$logs"/ready-build-*.trace 2>/dev/null | tail -n +8 | xargs -r rm -f
+    # every command of the pass with its start time (places_deploy.sh), summed by script line into the run's row:
+    # a pass that does little work says where its wall seconds went
+    export ARGONIA_STEP_TRACE=$logs/ready-build-${head:0:9}.trace; : > "$ARGONIA_STEP_TRACE"
     # every step's row of this run: ran or kept, why, wall and processor seconds (tooling/steps.py, deploy_keys.sh)
     export ARGONIA_STEPS_LOG=$state/ready-build.steps.jsonl; : > "$ARGONIA_STEPS_LOG"
     # The unit tests the changes reach, uncapped (a test red on main is in the table: 2026-12-10, test_places_draft.py
