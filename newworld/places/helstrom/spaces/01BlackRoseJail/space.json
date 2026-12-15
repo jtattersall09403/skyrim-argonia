@@ -1,8 +1,20 @@
 {
  "space_id": "01BlackRoseJail",
- "copy_of": "bmv.helstrom/01BlackRoseJail",
+ "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaRoots",
  "name": "The Tree-Minders' Hall",
  "door_from": "helstrom.BEYD4B38BPBT4FQSB7KS4W1SW4",
  "parent": "exterior",
- "room": null
+ "room": null,
+ "cut": {
+  "box": [
+   1000.0,
+   -1100.0,
+   5000.0,
+   2700.0
+  ]
+ },
+ "rehoused": {
+  "from": "bmv.helstrom/01BlackRoseJail",
+  "why": "The Tree-Minders' Hall opens from a cave mouth in the mud rocks and is the Sisei-Xul's mother hall, where the order heals, teaches and communes with the Hist; it opened on a copy of the Black Rose jail cell (owner #128 item 39: wrong size, shape and very bare). Keeba Hollow's Hist-root halls, cut to the seventeen pieces nearest their own door (about 55 x 48 m, two levels, four meditation seats and the Hist gland lights), are the living roots the record promises (p016, p046)"
+ }
 }
