@@ -143,6 +143,61 @@
    "slug": "morrowind",
    "title": "Morrowind: swamp, mushroom and southern places",
    "intro": "The parts of Morrowind that bear on a swamp land: giant mushrooms, Telvanni grown towers, the Bitter Coast, the southern mainland at the Black Marsh border."
+  },
+  {
+   "slug": "k-forts",
+   "title": "Our forts, outposts and gates",
+   "intro": "About 72 of our 259 places are forts, outposts, towers or gates. Game art and photographs of wooden and stone strongholds in wet country."
+  },
+  {
+   "slug": "k-ruins",
+   "title": "Our ruins",
+   "intro": "About 52 of our places are ruins. Concept art from Shadow of the Tomb Raider, Bethesda's own jungle ruins and photographs of temples held in tree roots."
+  },
+  {
+   "slug": "k-camps",
+   "title": "Our camps",
+   "intro": "About 28 of our places are camps. Only one picture of a jungle camp could be gathered: the sites that hold more refused to serve it."
+  },
+  {
+   "slug": "k-caves",
+   "title": "Our caves, mines and dens",
+   "intro": "About 27 of our places are caves, mines or dens. Flooded caves, carved tunnels and the cenotes, the Maya's sacred wells."
+  },
+  {
+   "slug": "k-stilt",
+   "title": "Our stilt villages and towns on water",
+   "intro": "About 24 of our places are named as standing on stilts or over water, and many more sit on riverbanks and in swamps. Bethesda's Argonian village, Tomb Raider's jungle villages and real stilt villages on the Amazon."
+  },
+  {
+   "slug": "k-wrecks",
+   "title": "Our wrecks and sunken places",
+   "intro": "About 17 of our places are wrecks or sunken places. Ships in caves, in fog and in mangroves."
+  },
+  {
+   "slug": "k-cities",
+   "title": "Our cities and walled towns",
+   "intro": "About 16 of our places are cities or walled towns. City plans from games set in Mesoamerica and one fantasy temple city."
+  },
+  {
+   "slug": "k-hist",
+   "title": "Our Hist groves and shrines",
+   "intro": "About 15 of our places are Hist groves (the Argonians' sacred trees) or shrines. Carved shrines, the Maya's sacred ceiba tree and roots grown into stone."
+  },
+  {
+   "slug": "k-docks",
+   "title": "Our docks and quays",
+   "intro": "About 8 of our places are docks or quays. Harbours, landings in creeks and a timber wharf."
+  },
+  {
+   "slug": "k-xanmeers",
+   "title": "Our xanmeers",
+   "intro": "About 7 of our places are xanmeers, the Argonians' stepped temple pyramids. Painted and game pyramids, Bethesda's own Black Marsh ruins and Tikal."
+  },
+  {
+   "slug": "morrowind-south",
+   "title": "Morrowind: the Telvanni, the giant mushrooms and the swampy south",
+   "intro": "Morrowind is Black Marsh's neighbour to the north-east. These pictures are of the parts nearest our country: the Telvanni wizards' mushroom towers, the giant mushroom trees and the Bitter Coast's swamp towns."
   }
  ],
  "gathered": [
@@ -694,6 +749,609 @@
    "author": "Gary Todd from Xinzheng, China",
    "source_url": "https://commons.wikimedia.org/wiki/File:Model_of_Tenochtitlan_Ceremonial_Center_Great_Temple_(9755406755).jpg",
    "licence": "CC0"
+  },
+  {
+   "file": "gathered/k-xanmeers/01.jpg",
+   "heading": "k-xanmeers",
+   "title": "A painted temple pyramid over a busy street.",
+   "why": "Read the tier heights against a person, the stair's width and the shrine on top: the scale a xanmeer should have when people live round it.",
+   "author": "Mictlan: An Ancient Mythical Tale (Meta Studios)",
+   "source_url": "https://store.steampowered.com/app/1411900/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-xanmeers/02.jpg",
+   "heading": "k-xanmeers",
+   "title": "A twin-stair temple on a walled plaza, seen from above.",
+   "why": "Read the plaza's size against the pyramid and how the precinct wall closes it off: a plan for a xanmeer's forecourt.",
+   "author": "Tlatoani: Aztec Cities",
+   "source_url": "https://store.steampowered.com/app/3161270/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-xanmeers/03.jpg",
+   "heading": "k-xanmeers",
+   "title": "Two ruined stone towers in a flooded jungle (Murkmire).",
+   "why": "Bethesda's own Black Marsh ruins: carved stone towers standing in shallow water among palms, the closest official look for our sunken xanmeers.",
+   "author": "ZeniMax Online Studios, The Elder Scrolls Online (press image reposted on Flickr by instacodez)",
+   "source_url": "https://www.flickr.com/photos/161227653@N02/42725942302",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-xanmeers/04.jpg",
+   "heading": "k-xanmeers",
+   "title": "Temple I at Tikal with a ceiba tree beside it.",
+   "why": "A real stepped temple with the sacred tree of the Maya next to it: the pairing of xanmeer and great tree we use for Hist sites.",
+   "author": "Daniel Mennerich (Flickr)",
+   "source_url": "https://www.flickr.com/photos/29858421@N04/8361783522",
+   "licence": "CC BY-NC-ND 2.0"
+  },
+  {
+   "file": "gathered/k-xanmeers/05.jpg",
+   "heading": "k-xanmeers",
+   "title": "A carved temple front swallowed by jungle.",
+   "why": "Read the stepped carved bands round the door and how plants sit in each ledge: the dressing a xanmeer's face takes after centuries.",
+   "author": "Yann Maheust, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-cities/01.jpg",
+   "heading": "k-cities",
+   "title": "A city of canals and raised fields, seen from above.",
+   "why": "Read how canals, causeways and garden plots divide the ground into blocks: a plan for a walled town in wet country.",
+   "author": "Tlatoani: Aztec Cities",
+   "source_url": "https://store.steampowered.com/app/3161270/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-cities/02.jpg",
+   "heading": "k-cities",
+   "title": "A temple pyramid in a grid of flat-roofed houses.",
+   "why": "Read how small the houses are against the temple and how the streets run to it: the order of a city round its xanmeer.",
+   "author": "Tlatoani: Aztec Cities",
+   "source_url": "https://store.steampowered.com/app/3161270/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-cities/03.jpg",
+   "heading": "k-cities",
+   "title": "A Maya city on a bay, its temples among the houses.",
+   "why": "Read the mix of quays, temples and low houses on one shore: a coastal city of ours in one view.",
+   "author": "Civilization VI (Firaxis Games)",
+   "source_url": "https://store.steampowered.com/app/1253990/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-cities/04.jpg",
+   "heading": "k-cities",
+   "title": "A fantasy temple city of lizard-people on a jungle plateau.",
+   "why": "Read the gold-capped stepped temples, the walls round them and the jungle up to the walls: another game's take on a reptile people's city.",
+   "author": "Total War: Warhammer II (Creative Assembly)",
+   "source_url": "https://store.steampowered.com/app/594570/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-cities/05.jpg",
+   "heading": "k-cities",
+   "title": "A city with a pyramid, burning during a siege.",
+   "why": "Read the broad causeway leading to the pyramid and the low walls each side: how an attacker meets a temple city.",
+   "author": "Mictlan: An Ancient Mythical Tale (Meta Studios)",
+   "source_url": "https://store.steampowered.com/app/1411900/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-forts/01.jpg",
+   "heading": "k-forts",
+   "title": "A carved timber tower raised over water, with fires round it.",
+   "why": "Read the tower built of stacked carved logs on a platform: a watchtower of wood that a Saxhleel outpost could use.",
+   "author": "Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://store.steampowered.com/app/750920/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-forts/02.jpg",
+   "heading": "k-forts",
+   "title": "Rope bridges between camps on rock towers (Elsweyr).",
+   "why": "Read the plank bridges, the huts on the cliff tops and the long drops: a model for an outpost held on high ground above a swamp.",
+   "author": "ZeniMax Online Studios, The Elder Scrolls Online (press image reposted on Flickr by instacodez)",
+   "source_url": "https://www.flickr.com/photos/161227653@N02/48060155263",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-forts/03.jpg",
+   "heading": "k-forts",
+   "title": "A log blockhouse behind a timber palisade.",
+   "why": "Read the upright log wall and the two-storey corner tower: the plainest wooden fort, for a camp that has been made defensible.",
+   "author": "archer10 (Dennis) (Flickr)",
+   "source_url": "https://www.flickr.com/photos/22490717@N02/4958436756",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/k-stilt/01.jpg",
+   "heading": "k-stilt",
+   "title": "An Argonian village of stilt houses and plank walks (Murkmire).",
+   "why": "Bethesda's own Argonian village: thatched houses lifted on poles, walks of planks over water and reed boats tied below.",
+   "author": "ZeniMax Online Studios, The Elder Scrolls Online (press image reposted on Flickr by instacodez)",
+   "source_url": "https://www.flickr.com/photos/161227653@N02/28902013128",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-stilt/02.jpg",
+   "heading": "k-stilt",
+   "title": "Timber stilt buildings in a jungle (Kuwaq Yaku).",
+   "why": "Read the deep timber frames, the catwalks between them and how the jungle closes over the roofs.",
+   "author": "Maxime Chassé, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-stilt/03.jpg",
+   "heading": "k-stilt",
+   "title": "Carved timber towers with ladders and woven screens (Paititi).",
+   "why": "Read the carved posts, the woven panels between them and the ladders: details for a richer stilt house.",
+   "author": "Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://store.steampowered.com/app/750920/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-stilt/04.jpg",
+   "heading": "k-stilt",
+   "title": "A village of thatched round huts in a jungle clearing (Paititi).",
+   "why": "Read the steep thatch, the low walls and the space between houses: a village of ours on dry ground.",
+   "author": "Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://store.steampowered.com/app/750920/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-stilt/05.jpg",
+   "heading": "k-stilt",
+   "title": "A street of stilt houses joined by a raised plank walk, in flood (Amazon).",
+   "why": "Read the narrow plank walk on posts and the houses each side: what a lane looks like when the whole village stands in water.",
+   "author": "AmazonCARES (Flickr)",
+   "source_url": "https://www.flickr.com/photos/49679737@N00/3489309396",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/k-stilt/06.jpg",
+   "heading": "k-stilt",
+   "title": "Thatched stilt houses with a plank walk across open water (Amazon).",
+   "why": "Read how high the floors sit above the water and how long the walks run between houses.",
+   "author": "AmazonCARES (Flickr)",
+   "source_url": "https://www.flickr.com/photos/49679737@N00/3489309774",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/k-stilt/07.jpg",
+   "heading": "k-stilt",
+   "title": "A plank walk out to a row of thatched houses (Amazon).",
+   "why": "Read the walk's width, its posts and the long thatched roofs at its end.",
+   "author": "AmazonCARES (Flickr)",
+   "source_url": "https://www.flickr.com/photos/49679737@N00/3488495353",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/k-stilt/08.jpg",
+   "heading": "k-stilt",
+   "title": "A thatched house on a floating platform.",
+   "why": "A whole house on a raft: a home that rises and falls with the water.",
+   "author": "awsheffield (Flickr)",
+   "source_url": "https://www.flickr.com/photos/17160935@N03/12485163994",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/k-stilt/09.jpg",
+   "heading": "k-stilt",
+   "title": "River houses on stilts along a bank.",
+   "why": "Read how the houses line the bank with their floors at flood height.",
+   "author": "fishbone1 (Flickr)",
+   "source_url": "https://www.flickr.com/photos/93687832@N00/2505189970",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/k-docks/01.jpg",
+   "heading": "k-docks",
+   "title": "A Maya coastal city with ships off its harbour (Civilization VI).",
+   "why": "Read how the town crowds the shore and where ships come in: the harbour of a trading city of ours.",
+   "author": "Civilization VI (Firaxis Games)",
+   "source_url": "https://store.steampowered.com/app/1253990/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-docks/02.jpg",
+   "heading": "k-docks",
+   "title": "A ship moored in a jungle pool.",
+   "why": "Read the open water a ship needs and the bank it lies against: a landing with no quay at all.",
+   "author": "ZeniMax Online Studios, The Elder Scrolls Online (press image reposted on Flickr by instacodez)",
+   "source_url": "https://www.flickr.com/photos/161227653@N02/42725948052",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-docks/03.jpg",
+   "heading": "k-docks",
+   "title": "A boat tied up in a mangrove creek by a village.",
+   "why": "Read the narrow creek and the boat against the roots: the smallest landing place, for a fishing village.",
+   "author": "Daadi (Flickr)",
+   "source_url": "https://www.flickr.com/photos/33281000@N00/2307403871",
+   "licence": "CC BY-ND 2.0"
+  },
+  {
+   "file": "gathered/k-docks/04.jpg",
+   "heading": "k-docks",
+   "title": "A long timber wharf on piles.",
+   "why": "Read the piles, the deck and how far the wharf runs out to deep water: a quay for our coast towns.",
+   "author": "brentbat (Flickr)",
+   "source_url": "https://www.flickr.com/photos/7205246@N02/517575346",
+   "licence": "CC BY-ND 2.0"
+  },
+  {
+   "file": "gathered/k-ruins/01.jpg",
+   "heading": "k-ruins",
+   "title": "An overgrown stone court with a round stone door.",
+   "why": "Read the carved walls, the round door and the moss on every ledge: a ruin's way in.",
+   "author": "Charly Chive, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-ruins/02.jpg",
+   "heading": "k-ruins",
+   "title": "Broken stone walls round a jungle pool.",
+   "why": "Read how far the walls have fallen and how the water fills the court: a ruin half taken by the swamp.",
+   "author": "Maude Ariane Jubinville, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-ruins/03.jpg",
+   "heading": "k-ruins",
+   "title": "A carved round shaft with a light from above.",
+   "why": "Read the carved rings and the shaft's depth: a ruin's inner chamber, below ground.",
+   "author": "Clément Crocq, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-ruins/04.jpg",
+   "heading": "k-ruins",
+   "title": "A carved ruin glowing in a night jungle (Elsweyr).",
+   "why": "Read the stacked carved blocks and the trees growing from the top.",
+   "author": "ZeniMax Online Studios, The Elder Scrolls Online (press image reposted on Flickr by instacodez)",
+   "source_url": "https://www.flickr.com/photos/161227653@N02/48060202667",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-ruins/05.jpg",
+   "heading": "k-ruins",
+   "title": "A carved stone block with a glowing seal in a ruined jungle court (Elsweyr).",
+   "why": "Read the low stepped walls round the court and the carved block at its centre.",
+   "author": "ZeniMax Online Studios, The Elder Scrolls Online (press image reposted on Flickr by instacodez)",
+   "source_url": "https://www.flickr.com/photos/161227653@N02/48060151443",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-ruins/06.jpg",
+   "heading": "k-ruins",
+   "title": "Masked figures wading through a flooded ruin at night (Murkmire).",
+   "why": "Bethesda's own Murkmire ruins: stone towers in black water with fires on the banks.",
+   "author": "ZeniMax Online Studios, The Elder Scrolls Online (press image reposted on Flickr by instacodez)",
+   "source_url": "https://www.flickr.com/photos/161227653@N02/28901996968",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-ruins/07.jpg",
+   "heading": "k-ruins",
+   "title": "A temple gate held in the roots of a strangler fig (Cambodia).",
+   "why": "Read how roots split stone and hold it together at once: the look of a ruin centuries old.",
+   "author": "UweBKK (α 77 on ) (Flickr)",
+   "source_url": "https://www.flickr.com/photos/8136604@N05/25617381506",
+   "licence": "CC BY-NC-SA 2.0"
+  },
+  {
+   "file": "gathered/k-ruins/08.jpg",
+   "heading": "k-ruins",
+   "title": "Roots pouring over a temple's walls (Cambodia).",
+   "why": "Read where the roots run, over doors and down the walls, and how much stone stays standing.",
+   "author": "archer10 (Dennis) (Flickr)",
+   "source_url": "https://www.flickr.com/photos/22490717@N02/3608433547",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/k-caves/01.jpg",
+   "heading": "k-caves",
+   "title": "A diver in a flooded cave lit blue.",
+   "why": "Read the hanging rock and the shafts of light: a flooded cave run.",
+   "author": "Ricardo Lima, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-caves/02.jpg",
+   "heading": "k-caves",
+   "title": "A temple front carved into a cave beside a waterfall.",
+   "why": "Read the columns cut into the rock face and the water falling past: a shrine inside a cave mouth.",
+   "author": "Brandon Russell, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-caves/03.jpg",
+   "heading": "k-caves",
+   "title": "A carved round tunnel.",
+   "why": "Read the carved rings of the tunnel: a cave dressed as a passage of an old temple.",
+   "author": "Lucie Lavergne, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-caves/04.jpg",
+   "heading": "k-caves",
+   "title": "A carved stone head underwater in a dark cave.",
+   "why": "Read the sunken carving and the narrow way to it: a drowned shrine for a cave run.",
+   "author": "Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://store.steampowered.com/app/750920/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/k-caves/05.jpg",
+   "heading": "k-caves",
+   "title": "A cenote: a round pool under a hole in the cave roof, with roots hanging down (Yucatán).",
+   "why": "Read the shaft of light, the hanging roots and the pool: the Maya sacred well, a strong cave set piece.",
+   "author": "José Arnoldo (Flickr)",
+   "source_url": "https://www.flickr.com/photos/26304002@N00/35173864",
+   "licence": "CC BY-NC-ND 2.0"
+  },
+  {
+   "file": "gathered/k-caves/06.jpg",
+   "heading": "k-caves",
+   "title": "A cenote with hanging roots and stalactites.",
+   "why": "Read how the roots reach the water from the hole above.",
+   "author": "soyignatius (Flickr)",
+   "source_url": "https://www.flickr.com/photos/85777755@N00/4229747594",
+   "licence": "CC BY-NC-ND 2.0"
+  },
+  {
+   "file": "gathered/k-caves/07.jpg",
+   "heading": "k-caves",
+   "title": "Offering pots left in a cave (Balankanché, Mexico).",
+   "why": "Read the pots set round a stone pillar in the dark: a cave used for worship, with its offerings in place.",
+   "author": "archer10 (Dennis) (Flickr)",
+   "source_url": "https://www.flickr.com/photos/22490717@N02/4738730346",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/k-caves/08.jpg",
+   "heading": "k-caves",
+   "title": "A stair into a cave mouth (Balankanché, Mexico).",
+   "why": "Read the narrow stone stair and the opening: how a cave entrance is made easy to walk into.",
+   "author": "archer10 (Dennis) (Flickr)",
+   "source_url": "https://www.flickr.com/photos/22490717@N02/4736306467",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/k-hist/01.jpg",
+   "heading": "k-hist",
+   "title": "A carved seat on a stone ledge in a misty jungle.",
+   "why": "Read the carved seat high on its ledge, the steps to it and the mist below: an outdoor shrine of the kind a Hist grove (the Argonians' sacred trees) could hold.",
+   "author": "Vincenzo Barkasy, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-hist/02.jpg",
+   "heading": "k-hist",
+   "title": "A carved stone wall under a broken thatch roof, lit by one shaft of light.",
+   "why": "Read the carved pattern and the fallen thatch above it: a shrine wall inside a ruined hall.",
+   "author": "Maude Ariane Jubinville, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-hist/03.jpg",
+   "heading": "k-hist",
+   "title": "A carved stone mask.",
+   "why": "Read the deep stacked carving round the face: a carving for a shrine's centre.",
+   "author": "Éric Houde, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-hist/04.jpg",
+   "heading": "k-hist",
+   "title": "A ceiba, the Maya sacred tree, standing tall in a clearing (Tikal).",
+   "why": "Read its straight trunk and wide crown far above the forest: the shape we read for a Hist.",
+   "author": "Daniel Mennerich (Flickr)",
+   "source_url": "https://www.flickr.com/photos/29858421@N04/8360940284",
+   "licence": "CC BY-NC-ND 2.0"
+  },
+  {
+   "file": "gathered/k-hist/05.jpg",
+   "heading": "k-hist",
+   "title": "Temples rising out of the canopy at Tikal.",
+   "why": "Read the temple tops above the trees and the one great tree among them: a Hist grove seen from a height.",
+   "author": "szeke (Flickr)",
+   "source_url": "https://www.flickr.com/photos/43355249@N00/4170604076",
+   "licence": "CC BY-NC-SA 2.0"
+  },
+  {
+   "file": "gathered/k-hist/06.jpg",
+   "heading": "k-hist",
+   "title": "A strangler fig's roots over a temple's doors (Cambodia).",
+   "why": "Read the roots wrapping the stone: a sacred tree grown into a building.",
+   "author": "archer10 (Dennis) (Flickr)",
+   "source_url": "https://www.flickr.com/photos/22490717@N02/3609698807",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/k-hist/07.jpg",
+   "heading": "k-hist",
+   "title": "A tree with spreading roots at the edge of a cenote.",
+   "why": "Read the spreading roots over rock at the water's edge: the ground round a sap pool.",
+   "author": "Jim 03 (Flickr)",
+   "source_url": "https://www.flickr.com/photos/95684057@N06/47773231311",
+   "licence": "CC BY-NC-SA 2.0"
+  },
+  {
+   "file": "gathered/k-camps/01.jpg",
+   "heading": "k-camps",
+   "title": "A thatched shelter on stilts beside flooded forest (Amazon).",
+   "why": "Read the open sides, the steep thatch and the platform: a camp shelter for wet ground.",
+   "author": "water.alternatives (Flickr)",
+   "source_url": "https://www.flickr.com/photos/143925215@N04/50458439018",
+   "licence": "CC BY-NC 2.0"
+  },
+  {
+   "file": "gathered/k-wrecks/01.jpg",
+   "heading": "k-wrecks",
+   "title": "A wrecked sailing ship in a cave under a hole in the roof.",
+   "why": "Read the broken masts and the light from above: a wreck carried into a cave, a set piece for a dungeon.",
+   "author": "Nora Nirvaluce, Shadow of the Tomb Raider (Eidos Montréal)",
+   "source_url": "https://www.eidosmontreal.com/news/shadow-of-the-tomb-raider-art-blast/",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/k-wrecks/02.jpg",
+   "heading": "k-wrecks",
+   "title": "A ship in fog beyond a swamp (Elder Scrolls Online).",
+   "why": "Read the ship's outline beyond the reeds: a wreck seen from the shore.",
+   "author": "Linda Rain 714 (Flickr)",
+   "source_url": "https://www.flickr.com/photos/47246800@N03/53426378238",
+   "licence": "CC BY 2.0; the game's art is Bethesda's"
+  },
+  {
+   "file": "gathered/k-wrecks/03.jpg",
+   "heading": "k-wrecks",
+   "title": "A rusted ship with trees grown over it (Homebush Bay, Sydney).",
+   "why": "Read how a whole wood has grown from the hull: what a wreck long in still water turns into.",
+   "author": "mezuni (Flickr)",
+   "source_url": "https://www.flickr.com/photos/76104379@N00/5493531964",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/k-wrecks/04.jpg",
+   "heading": "k-wrecks",
+   "title": "A wrecked boat in mangroves.",
+   "why": "Read the hull among the roots: a wreck at a swamp's edge.",
+   "author": "mezuni (Flickr)",
+   "source_url": "https://www.flickr.com/photos/76104379@N00/5493577730",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "file": "gathered/k-wrecks/05.jpg",
+   "heading": "k-wrecks",
+   "title": "The rusted bow of a wreck in reeds.",
+   "why": "Read the broken ribs of the hull standing in reeds.",
+   "author": "mikecogh (Flickr)",
+   "source_url": "https://www.flickr.com/photos/89165847@N00/10205123303",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "gathered/k-wrecks/06.jpg",
+   "heading": "k-wrecks",
+   "title": "A grounded ship's hull on a mud flat.",
+   "why": "Read the hull's lean and the mud round it: a wreck left by the tide.",
+   "author": "AegirPhotography (Flickr)",
+   "source_url": "https://www.flickr.com/photos/78247877@N00/8773516603",
+   "licence": "CC BY-NC 2.0"
+  },
+  {
+   "file": "gathered/morrowind-south/01.jpg",
+   "heading": "morrowind-south",
+   "title": "A Telvanni town of giant mushroom towers (Elder Scrolls Online, Morrowind).",
+   "why": "Read the mushroom caps used as roofs, the lit windows in the stems and the town at their feet: the Telvanni look, the Dunmer house nearest Black Marsh.",
+   "author": "ZeniMax Online Studios, The Elder Scrolls Online",
+   "source_url": "https://store.steampowered.com/app/306130/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/morrowind-south/02.jpg",
+   "heading": "morrowind-south",
+   "title": "A painted Telvanni city of mushroom towers on a coast.",
+   "why": "Read the huge grown towers over a lagoon of small houses: a fan painting of a Telvanni port.",
+   "author": "artist not named (reposted on Flickr by kun530)",
+   "source_url": "https://www.flickr.com/photos/15331026@N02/12233577973",
+   "licence": "all rights reserved; reference only on a private page"
+  },
+  {
+   "file": "gathered/morrowind-south/03.jpg",
+   "heading": "morrowind-south",
+   "title": "Giant mushrooms against a sunset (Morrowind).",
+   "why": "Read the giant mushroom trees standing over ferns: the southern Morrowind growth Black Marsh borders.",
+   "author": "gramblosh (Flickr)",
+   "source_url": "https://www.flickr.com/photos/106818091@N02/10520373116",
+   "licence": "CC BY-NC-SA 2.0; the game's art is Bethesda's"
+  },
+  {
+   "file": "gathered/morrowind-south/04.jpg",
+   "heading": "morrowind-south",
+   "title": "A Telvanni tower on a rock (Skyrim, with a mod).",
+   "why": "Read the grown towers with round caps and green windows: a Telvanni tower made for Skyrim.",
+   "author": "TTRJN (Flickr)",
+   "source_url": "https://www.flickr.com/photos/127798135@N08/16039499567",
+   "licence": "CC BY-NC 2.0; the game's art is Bethesda's"
+  },
+  {
+   "file": "gathered/morrowind-south/05.jpg",
+   "heading": "morrowind-south",
+   "title": "A field of giant pale mushrooms before a walled town (Skyrim, with a mod).",
+   "why": "Read the mushroom field and the town wall behind it: Solstheim's Dunmer country.",
+   "author": "TTRJN (Flickr)",
+   "source_url": "https://www.flickr.com/photos/127798135@N08/16225330625",
+   "licence": "CC BY-NC 2.0; the game's art is Bethesda's"
+  },
+  {
+   "file": "gathered/morrowind-south/06.jpg",
+   "heading": "morrowind-south",
+   "title": "Giant mushroom trees among pines (Skyrim, with a mod).",
+   "why": "Read the mushroom trees with smaller caps up their stems.",
+   "author": "TTRJN (Flickr)",
+   "source_url": "https://www.flickr.com/photos/127798135@N08/16199438136",
+   "licence": "CC BY-NC 2.0; the game's art is Bethesda's"
+  },
+  {
+   "file": "gathered/morrowind-south/07.jpg",
+   "heading": "morrowind-south",
+   "title": "Seyda Neen: timber houses on piles and a silt strider (Morrowind).",
+   "why": "Read the houses on posts over water on the Bitter Coast, the swampy coast of southern Morrowind that faces Black Marsh.",
+   "author": "Bethesda Softworks, Morrowind",
+   "source_url": "https://store.steampowered.com/app/22320/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/morrowind-south/08.jpg",
+   "heading": "morrowind-south",
+   "title": "A ruined fort on a hill over swamp water (Morrowind, the Bitter Coast).",
+   "why": "Read the square fort and the bent trees round it: a southern Morrowind fort above a swamp.",
+   "author": "Bethesda Softworks, Morrowind",
+   "source_url": "https://store.steampowered.com/app/22320/",
+   "licence": "all rights reserved; reference only on a private page (store screenshot)"
+  },
+  {
+   "file": "gathered/morrowind-south/09.jpg",
+   "heading": "morrowind-south",
+   "title": "A Bitter Coast town over water at dusk (Morrowind).",
+   "why": "Read the timber houses at the water's edge and the twisted trees round them.",
+   "author": "Pentadact (Flickr)",
+   "source_url": "https://www.flickr.com/photos/55099282@N00/29900386",
+   "licence": "CC BY-SA 2.0; the game's art is Bethesda's"
+  },
+  {
+   "file": "gathered/morrowind-south/10.jpg",
+   "heading": "morrowind-south",
+   "title": "The Bitter Coast swamp at dawn (Morrowind).",
+   "why": "Read the still water and the trees with hanging moss: the swamp Black Marsh shares with southern Morrowind.",
+   "author": "esSarah (Flickr)",
+   "source_url": "https://www.flickr.com/photos/63127528@N07/8059684015",
+   "licence": "CC BY 2.0; the game's art is Bethesda's"
+  },
+  {
+   "file": "gathered/morrowind-south/11.jpg",
+   "heading": "morrowind-south",
+   "title": "A ship at a stone harbour wall with great trees behind (Morrowind).",
+   "why": "Read the quay of stone and the ship along it: a harbour of the south coast.",
+   "author": "Laiane (Flickr)",
+   "source_url": "https://www.flickr.com/photos/8515967@N04/515135075",
+   "licence": "CC BY-NC 2.0; the game's art is Bethesda's"
   }
  ]
 }

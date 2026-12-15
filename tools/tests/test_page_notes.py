@@ -59,3 +59,12 @@ def test_kit_trials_builder_puts_owner_refs_first(tmp_path, monkeypatch):
     assert (tmp_path / "out/r/owner/owner-01.jpg").exists()
     assert "ref-morrowind" not in out and out.index('id="ref-owner"') < out.index('id="ref-moebius"')
     assert 'name="pn-page" content="kit-trials"' in out and "Press a thumb" in out
+    regs = tmp_path / "regions.json"
+    regs.write_text(json.dumps({"regions": [
+        {"id": "arnesian-jungle", "name": "Arnesian Jungle", "peoples": ["Stone-Sleepers"], "style": "Stone.",
+         "place_kinds": {"ruins": 3}, "kits": ["stone kit"], "pictures": True},
+        {"id": "murkwood", "name": "Murkwood", "peoples": [], "style": "Wood.", "place_kinds": {}, "kits": []}]}))
+    out = kt.build(live, tmp_path / "out2", regs)
+    assert out.index('id="regions"') < out.index('id="ref-owner"') and out.count('class="rg"') == 2
+    assert 'data-pn-card="region/murkwood"' in out and "No pictures, concept art or kits for this region yet" in out
+    assert 'href="#kit-pieces"' in out and "Pictures and kits so far: Arnesian Jungle." in out

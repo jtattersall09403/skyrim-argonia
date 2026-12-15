@@ -5,10 +5,12 @@
 The archive part is the page as published (its first builder was a scratch script, lost): read once from the artifact
 with read_file into ~/.argonia/state/kit-trials/page/live-index.html, and its 493 trial stills stay on the artifact
 under i/. This builder replaces the page's references with: the owner's own twelve first, at full size, then the
-gathered pictures under the building kinds we mean to make, then Morrowind's swamp and mushroom places; Moebius and
+gathered pictures under the building kinds we mean to make, then game art, concept art and photographs under the kinds of
+place we have, then southern Morrowind (the Telvanni, the giant mushrooms, the Bitter Coast); Moebius and
 Beyond Skyrim: Argonia stay. The pictures are reference only and never enter the repo: they are read from
 ~/.argonia/state/kit-trials/refs, written beside the page as r/<file>.jpg, and listed with source, author and licence
-in kit_trials_refs.json. The notes widget goes on last (page_notes inject, page kit-trials).
+in kit_trials_refs.json. Given --regions (the building styles by region, written by the styles work), a section of one
+card per region goes first. The notes widget goes on last (page_notes inject, page kit-trials).
 
 An artifact holds at most 512 files, so the gathered references and the made kit's sections are packed: each such
 section's pictures go into one file, f/<section>.html (the pictures inside as data, at most about 100 a file), fetched
@@ -88,7 +90,48 @@ def _pack(page: str, out: Path, sids: list[str]) -> tuple[str, list[str]]:
     return page, made
 
 
-def build(live: str, out: Path) -> str:
+def _regions(path: Path | None, first_gallery: str) -> tuple[str, str]:
+    """The building styles by region: one card each (thumbs and a note), opening to its style. A region whose
+    pictures flag is set links down to the galleries and the kit trials; every other says it has none yet."""
+    if not path:
+        return "", ""
+    data = json.loads(Path(path).read_text())
+    regs = data["regions"] if isinstance(data, dict) else data
+    cards = []
+    for r in regs:
+        name = H.escape(r.get("name") or r["id"])
+        peoples = ", ".join(H.escape(p if isinstance(p, str) else p.get("name", "")) for p in r.get("peoples", []))
+        kinds = r.get("place_kinds") or {}
+        kinds_t = ", ".join(f"{H.escape(str(k))} {n}" for k, n in kinds.items()) if isinstance(kinds, dict) else H.escape(str(kinds))
+        kits = ", ".join(H.escape(k if isinstance(k, str) else k.get("name", "")) for k in r.get("kits", []))
+        if r.get("pictures"):
+            tag = '<span class="rg-has">pictures and kit trials below</span>'
+            more = (f'<div class="rg-l">See <a href="#ref-owner">the owner\'s references</a>, <a href="#{first_gallery}">'
+                    'the Mesoamerican galleries</a> and <a href="#kit-pieces">the kit trials</a>.</div>')
+        else:
+            tag = '<span class="rg-none">no pictures yet</span>'
+            more = '<div class="rg-l">No pictures, concept art or kits for this region yet.</div>'
+        cards.append(
+            f'<details class="rg" data-pn-card="region/{H.escape(r["id"])}" data-pn-label="Region: {name}">'
+            f'<summary><b>{name}</b> {tag}<span class="rg-p">{peoples}</span></summary>'
+            f'<div class="rg-s">{H.escape(r.get("style", ""))}</div>'
+            f'<div class="rg-k">Places: {kinds_t or "none counted"}</div>'
+            f'<div class="rg-k">Kits held: {kits or "none"}</div>{more}</details>')
+    sec = ('<section id="regions"><h2>Building styles by region</h2><p class="i">Each of the province\'s regions, with the '
+           'peoples who live there and how they build. Open a region to read its style. '
+           + (("Pictures and kits so far: " + ", ".join(H.escape(r.get("name") or r["id"]) for r in regs if r.get("pictures"))
+               + ".") if any(r.get("pictures") for r in regs) else "No region has pictures or kits yet.")
+           + '</p><div class="rgs">' + "".join(cards) + "</div></section>")
+    return sec, f'<a href="#regions">Building styles by region <span>{len(regs)}</span></a>'
+
+
+REGION_CSS = (".rgs{display:grid;gap:6px}.rg{border:1px solid #8884;border-radius:6px;padding:6px 10px}"
+              ".rg summary{cursor:pointer;padding-right:96px}.rg summary b{color:var(--tx)}.rg-p{display:block;font-size:12px;opacity:.8}"
+              ".rg-has{font-size:12px;color:#5fae6b;margin-left:6px}.rg-none{font-size:12px;opacity:.6;margin-left:6px}"
+              ".rg-s{margin:6px 0}.rg-k,.rg-l{font-size:13px;margin:3px 0}")
+
+
+def build(live: str, out: Path, regions: Path | None = None) -> str:
     m = json.loads(MANIFEST.read_text())
     secs, nav = [], []
 
@@ -116,6 +159,13 @@ def build(live: str, out: Path) -> str:
     page = page[:at] + "".join(secs) + page[at:]
     at = page.index('<a href="#ref-moebius">')
     page = page[:at] + "".join(nav) + page[at:]
+    first = next((h["slug"] for h in m["headings"] if any(r["heading"] == h["slug"] for r in m["gathered"])), "ref-owner")
+    rsec, rnav = _regions(regions, "ref-" + first)
+    if rsec:
+        at = page.index('<section id="ref-owner">')
+        page = page[:at] + rsec + page[at:]
+        at = page.index('<a href="#ref-owner">')
+        page = page[:at] + rnav + page[at:]
     page = re.sub(r'<meta name="claude:search" content="[^"]*">', f'<meta name="claude:search" content="{SEARCH}">', page)
     n = page.count("<img")
     page = re.sub(r"(Stopped 15 December 2026, unfinished\. )\d+ pictures\. Click any picture to open it large",
@@ -125,7 +175,7 @@ def build(live: str, out: Path) -> str:
     page = page.replace("</style>", ".grid.one{grid-template-columns:minmax(0,1fr)}.grid.one img{aspect-ratio:auto;"
                         "object-fit:contain;max-height:90vh}figcaption b{color:var(--tx);font-weight:600}"
                         "figcaption .src{display:block;margin-top:2px;font-size:11px}figcaption a{color:var(--ac)}"
-                        "</style>", 1)
+                        "" + REGION_CSS + "</style>", 1)
     page = page.replace(LIGHTBOX_OLD, LIGHTBOX_NEW)
     page = page_notes.inject(page, "kit-trials", ROUND, "")
     gathered = ["ref-" + h["slug"] for h in m["headings"] if any(r["heading"] == h["slug"] for r in m["gathered"])]
@@ -138,11 +188,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kit_trials")
     ap.add_argument("--live", default=str(STATE / "page/live-index.html"))
     ap.add_argument("--out", default=str(STATE / "page/out"))
+    ap.add_argument("--regions", help="the building styles by region (json: regions, each with id, name, peoples, style, "
+                    "place_kinds, kits, pictures)")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     live = Path(a.live).read_text()
-    (out / "index.html").write_text(build(live, out))
+    (out / "index.html").write_text(build(live, out, Path(a.regions) if a.regions else None))
     packed = set()
     for sid in PACKED_TRIALS:
         sec = re.search(rf'<section id="{sid}">(.*?)</section>', live, re.S)
