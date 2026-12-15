@@ -193,7 +193,10 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   `make land` asks for exactly that set, by the same function (`every_place_stamp.owed_places`), and refuses the
   change until those checks stand; every other place's check, the checks' own code changed or not, is made current by
   the shared test after the landing, never asked of the lane. A table only a check reads goes in a file the build
-  never reads (`newworld/sources/stock/reach.json`), so it makes nothing stale.
+  never reads (`newworld/sources/stock/reach.json`), so it makes nothing stale. The lane's checks are judged against
+  its own change, never main's movement: `check_my_place` records the patch id of the lane's own diff of shared code
+  against its merge-base, and a rebase that brings only other lanes' landed code leaves the checks standing; an edit
+  of the lane's own to shared code after the check owes those places again.
 - `check_my_place` (in its first second) and `make land` ask whether main changed a file the checks run
   (`tooling/gate_files.txt`) since the lane began: then they say "rebase first" and stop. A rebase over any other file
   no check reads keeps a check's kept result.

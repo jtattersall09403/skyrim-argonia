@@ -76,6 +76,7 @@ fi
 # green: a stamp of exactly these place files, which `make land` reads for a change to doors, units, land or people
 # red: the stamp all the same when every red it shows is already on main (the shared test's last check of the
 # place), each let through said; a red of this change's own refuses
-if [ "$rc" = 0 ]; then "$py" tooling/place_stamp.py write "$@"
-elif [ -z "${qfail:-}" ]; then "$py" tooling/place_stamp.py write-if-only-main-reds "$@" && echo "  stamped for landing: every red above is already on main"; fi
+# with it, the lane's own shared-code change as checked (every_place_stamp record), so a rebase onto others' code keeps it
+if [ "$rc" = 0 ]; then "$py" tooling/place_stamp.py write "$@" && "$py" tooling/every_place_stamp.py record "$@"
+elif [ -z "${qfail:-}" ]; then "$py" tooling/place_stamp.py write-if-only-main-reds "$@" && "$py" tooling/every_place_stamp.py record "$@" && echo "  stamped for landing: every red above is already on main"; fi
 exit $rc

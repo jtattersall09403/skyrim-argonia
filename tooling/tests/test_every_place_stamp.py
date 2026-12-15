@@ -117,3 +117,40 @@ def test_a_check_not_current_on_main_itself_is_mains_to_make_current(tmp_path, m
     (tmp_path / "root/newworld/places/outpost-m6-m66").mkdir(parents=True)
     monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
     assert eps.stale(tmp_path / "root", ready, paths=["tools/places/heavy_lock.py"]) == []
+
+
+def test_a_rebase_onto_other_lanes_code_keeps_the_lanes_own_check(tmp_path, monkeypatch):
+    """2026-12-15: the barge lane checked its seven places green, rebased onto four landings of other lanes' build
+    code, and make land called all seven NOT CURRENT: a 1.5 hour rerun that the next landing would stale again."""
+    import subprocess
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from tools.places import check as C, handover
+    root, ready = tmp_path / "root", tmp_path / "ready"
+    g = lambda *a: subprocess.run(["git", "-C", str(root), *a], check=True, capture_output=True)
+    root.mkdir()
+    g("init", "-q", "-b", "main"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+    (root / "tools/places").mkdir(parents=True)
+    (root / "tools/places/build.py").write_text("a = 1\n")
+    (root / "tools/places/util.py").write_text("u = 1\n")
+    for pid in ("barge", "helstrom", "outpost-m6-m66"):
+        (root / "newworld/places" / pid).mkdir(parents=True)
+        (root / "newworld/places" / pid / "refs.jsonl").write_text("{}\n")
+        (ready / "out/places/shards" / pid).mkdir(parents=True)
+        (ready / "out/places/shards" / pid / "check.json").write_text("{}")
+        (root / "out/places/shards" / pid).mkdir(parents=True)
+        (root / "out/places/shards" / pid / "check.json").write_text("{}")
+    g("add", "tools", "newworld"); g("commit", "-qm", "A")
+    g("checkout", "-qb", "lane")
+    (root / "tools/places/util.py").write_text("u = 2\n")          # the lane's own shared-code change
+    (root / "newworld/places/barge/refs.jsonl").write_text("{\"x\": 1}\n")
+    g("commit", "-qam", "lane"); monkeypatch.setenv("GATE_BASE", "main")
+    eps.record(["barge", "helstrom", "outpost-m6-m66"], root)       # check_my_place green at base A
+    g("checkout", "-q", "main")
+    (root / "tools/places/build.py").write_text("a = 2\n")          # another lane's landed build code
+    g("commit", "-qam", "B"); g("checkout", "-q", "lane"); g("rebase", "-q", "main")
+    monkeypatch.setattr(handover, "current_check", lambda r, out, pid: (None, r == ready, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
+    paths = ["tools/places/util.py", "newworld/places/barge/refs.jsonl"]
+    assert eps.stale(root, ready, paths=paths) == []                # rebased only: the lane's checks stand
+    (root / "tools/places/util.py").write_text("u = 3\n")           # the lane edits shared code again
+    assert sorted(b.split(":")[0] for b in eps.stale(root, ready, paths=paths)) == ["barge", "helstrom", "outpost-m6-m66"]
