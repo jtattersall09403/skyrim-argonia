@@ -79,6 +79,36 @@ FLAGS = ("respectVanillaFogFade", "disableVanillaFog", "volumetricFogEnabled")
 SKY_MIN = {"zenith": 0.95, "fair_15deg": 0.8}   # looks.FOG_ZENITH_MIN and FOG_LOW_MIN
 
 
+# The world map's one weather (Skyrim.esm DOBJ WMWE -> WTHR WorldMapWeather 0A6858, read 2026-12-15): with the vanilla
+# fog replaced, the map camera (50,000 to 160,000 units up, ArgoniaBlackMarsh MNAM) looks down through almost none of
+# the global fog, so the map draws bare (owner, #128: "hazy but warm and tropical"). Its own file gives it a warm marsh
+# haze: a near-level layer (the least falloff) whose floor is the highest the feature takes, thin enough that the
+# ground shows through at the highest camera (MAP_SEEN of it, the ray at the 50 degree pitch), coloured a warm green
+# gold in place of the weather's cool blue. The map only: no weather of the game world reads this file.
+MAP_WEATHER = (0x0A6858, "Skyrim.esm", "WorldMapWeather")
+MAP_CAMERA = (50000.0, 160000.0, 50.0)       # min and max height, pitch (mapdata.camera)
+MAP_SEEN = 0.65                              # the ground's share left through the haze at the highest camera
+MAP_HAZE = [0.80, 0.74, 0.50, 1.0]           # warm green gold, the marsh's air in sun
+
+
+def map_weather_file() -> str:
+    formid, plugin, _ = MAP_WEATHER
+    return f"{CS}/Weathers/0x{formid:X}~{plugin}.json"
+
+
+def map_settings() -> dict:
+    """The map weather's height-fog block: the ray from the highest camera to the ground keeps MAP_SEEN of the ground
+    (transmittance 2^(-d L), d = density / 1000, L = height / sin(pitch)); the lowest camera keeps more."""
+    lo, hi, pitch = MAP_CAMERA
+    length = hi / math.sin(math.radians(pitch))
+    density = round(math.log2(1 / MAP_SEEN) / length * 1000, 5)
+    return {"__enabled": True, "Fog Density": density, "Fog Height": RANGES["Fog Height"][1],
+            "Fog Height Falloff": RANGES["Fog Height Falloff"][0], "Start Distance": 0.0,
+            "disableVanillaFog": True, "volumetricFogEnabled": False, "Directional Inscattering Multiplier": 0.6,
+            "Original Fog Color Amount": 0.25, "Fog Inscattering Color": MAP_HAZE,
+            "Inscattering Cubemap Tint": [1.0, 1.0, 1.0, 0.0], "Volumetric Albedo": MAP_HAZE}
+
+
 def weather_file(formid: int) -> str:
     """The per-weather file of a weather of ours: Util::GetFormFileKey is 0x<local form id, hex upper, no padding>~<the
     plugin that defines it>."""
@@ -169,6 +199,8 @@ def fog_failures(files: dict[str, str], fl: dict) -> list[str]:
     bad = []
     for p, doc in parse_weathers(files).items():
         meta, s = doc.get("_argonia", {}), doc["featureSettings"][FEATURE]
+        if meta.get("map"):        # the world map looks down on the ground, never at a sky (map_settings)
+            continue
         name = meta.get("weather", p.rsplit("/", 1)[-1])
         if sky_transmittance(s, 90) < looks.FOG_ZENITH_MIN - 1e-9:
             bad.append(f"{name}: sky straight up {sky_transmittance(s, 90):.3f} through the fog")
@@ -255,6 +287,8 @@ def generate(spec: dict, fl: dict) -> list[dict]:
                             "region": w.get("region"), "look": w.get("look")},
                "featureSettings": {FEATURE: weather_settings(w, fl["floors"][w.get("region") or w["class"]])}}
         files.append({"path": weather_file(w["formid"]), "text": json.dumps(doc) + "\n"})   # one line: the manifest stays small
+    files.append({"path": map_weather_file(), "text": json.dumps(
+        {"_argonia": {"weather": MAP_WEATHER[2], "map": True}, "featureSettings": {FEATURE: map_settings()}}) + "\n"})
     return sorted(files, key=lambda f: f["path"])
 
 
@@ -310,6 +344,7 @@ def file_rows(want: dict[str, str], files: dict[str, str]) -> list[tuple[str, ob
     """Rows over the row's files (path -> text) against the weathers of the ESM (path, lower case -> editor id): one
     file per weather, naming it, parsed back, in the feature's ranges; the veil guard; the interior switch; the sky."""
     rows = []
+    want = {**want, map_weather_file().lower(): MAP_WEATHER[2]}   # the world map's own, warm haze (map_settings)
     docs = {p.lower(): d for p, d in parse_weathers(files).items()}
     got = {p: d["featureSettings"][FEATURE] for p, d in docs.items()}
     meta = {p: d.get("_argonia", {}) for p, d in docs.items()}
@@ -323,8 +358,8 @@ def file_rows(want: dict[str, str], files: dict[str, str]) -> list[tuple[str, ob
                  "; ".join(f"{p.rsplit('/', 1)[-1]} {k}={v}" for p, k, v in bad[:3])))
     off = [p for p, s in got.items() if s.get("__enabled") is not True]
     rows.append(("every per-weather block enabled (__enabled)", len(off), not off, ", ".join(off[:3])))
-    veil = [p for p, s in got.items() if s.get("disableVanillaFog") is not True or s.get("Original Fog Color Amount") != 1.0
-            or s.get("Fog Inscattering Color", [0, 0, 0, 0])[3] != 0 or s.get("Inscattering Cubemap Tint", [0, 0, 0, 0])[3] != 0]
+    veil = [p for p, s in got.items() if not meta[p].get("map") and (s.get("disableVanillaFog") is not True or s.get("Original Fog Color Amount") != 1.0
+            or s.get("Fog Inscattering Color", [0, 0, 0, 0])[3] != 0 or s.get("Inscattering Cubemap Tint", [0, 0, 0, 0])[3] != 0)]
     rows.append(("veil guard: vanilla fog replaced, colour the weather's own (no added colour, no sky cubemap)", len(veil),
                  not veil, ", ".join(veil[:3])))
     noalb = [p for p, s in got.items() if "Volumetric Albedo" not in s]
@@ -334,7 +369,7 @@ def file_rows(want: dict[str, str], files: dict[str, str]) -> list[tuple[str, ob
     keys = [k for k in inner if not k.startswith("_")]
     rows.append(("indoors the height fog is off (SceneSettings/InteriorOnly: one setting, enabled 0)", inner or "missing",
                  inner.get("_feature") == FEATURE and keys == ["enabled"] and inner["enabled"] == 0, ""))
-    zen = {p: sky_transmittance(s, 90) for p, s in got.items()}
+    zen = {p: sky_transmittance(s, 90) for p, s in got.items() if not meta[p].get("map")}   # the map shows no sky
     fair = {p: sky_transmittance(s, 15) for p, s in got.items() if meta[p].get("kind") in ("fair", "cloudy")}
     zmin, fmin = min(zen.values(), default=0), min(fair.values(), default=0)
     rows.append((f"sky at the zenith through the fog, every weather, >= {SKY_MIN['zenith']}", round(zmin, 3),
@@ -378,7 +413,7 @@ def stack_rows(stack: Path, want: dict[str, str], files: dict[str, str]) -> list
     ours_ar = sorted(k for k, v in ar.items() if v[0] == ROW)
     rows.append(("Argonia profile lays none of the height-fog row's files", len(ours_ar), not ours_ar, ", ".join(ours_ar[:3])))
     laid = {k for k, v in nw.items() if k.startswith(key(f"{CS}/Weathers/")) and v[0] == ROW}
-    wk = {key(p) for p in want}
+    wk = {key(p) for p in want} | {key(map_weather_file())}
     rows.append(("a per-weather file laid in NewWorld for every weather of the ESM, no other", f"{len(wk & laid)}/{len(wk)}",
                  laid == wk and bool(wk), f"{len(wk - laid)} missing, {len(laid - wk)} extra" if laid != wk else ""))
     stale = []

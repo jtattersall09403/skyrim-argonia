@@ -60,8 +60,11 @@ ground at LOD32, the objects at LOD16 (the game's `[MapMenu] uLockedObjectMapLOD
 texture (Tamriel's road meshes carry no LOD; its roads are painted ground baked into the far ground's texture). So the
 build that gives the map its trees, buildings and roads must hold:
 
-- the ground's textures at LOD8, LOD16 and LOD32 with their mip levels (Tamriel's: 256 px, eight mips), built after the
-  world file's road paint, so the roads show on the map as Skyrim's do;
+- the roads: the `terrain` step (xLODGen) bakes the world file's ground paint, the road paint among it, into the far
+  ground's textures, and the map draws the LOD32 ones; so the roads reach the map when `terrain` runs on a world file
+  that holds the road paint, with its textures at LOD8, LOD16 and LOD32 made with mip levels (Tamriel's: 256 px,
+  eight mips; ours of the last run, DXT1 with none). xLODGen keeps its texture options only in its window, so the
+  `terrain` step's settings must carry the mip choice and its check must read every LOD32 texture's mip count (owed);
 - objects at LOD16 beyond the landmarks: each place's key buildings flagged as landmarks (`place-adapt`), or model rules
   at LOD8 and LOD16 for a place's large buildings, within the LOD budgets; a place with nothing at LOD16 is bare on the
   map;

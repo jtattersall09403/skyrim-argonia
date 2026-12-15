@@ -22,8 +22,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   proves every quest built from them, like a proof by induction; if a block is too hard, re-author the quests
   around the blocks that work (2026-11-05).
 - Decided by the agents under the owner's hand-over (2026-11-05, "gate nothing on me; full permission"): the four
-  free Creation Club files' self-starting quests are stopped like vanilla's; our plugin ships `Argonia.ini` to blank
-  the race-menu bound-hands pose, as Live Another Life does; the Creation Kit EULA was accepted with the owner's OK.
+  free Creation Club files' self-starting quests are stopped like vanilla's; our plugin ships `Argonia.ini` to set
+  the race-menu pose to the plain standing state in place of the bound-hands one (a blank, as Live Another Life ships,
+  left the preview turned on its side: #128); the Creation Kit EULA was accepted with the owner's OK.
 - The play machine signs the Administrator in automatically at boot (Sysinternals Autologon, the password stored
   encrypted), so Sunshine's cards can start after any reboot (owner, 2026-11-06).
 - An agent may launch the game to warm Community Shaders' shader cache before the owner plays (owner, 2026-11-06);

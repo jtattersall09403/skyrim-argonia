@@ -176,8 +176,10 @@ other profile keeps the community-shaders row's files.
      0 the sky ray's integral grows without bound and the whole sky fogs. So the global fog is vanilla SkyrimClear's
      visibility (90 % at 80,000 units: density 0.0599) along a floor at sea level (height 0), with falloff 0.75, the
      least (in steps of 0.05) that leaves 0.8 of the sky at 15 degrees. It thins upward (half every 1,333 units):
-     ground high above sea level in another worldspace gets little fog, and the world map, its camera far above any
-     floor, draws with almost none;
+     ground high above sea level in another worldspace gets little fog. The world map draws with Skyrim's one map
+     weather (WorldMapWeather, Skyrim.esm 0A6858), whose camera sits far above any floor, so it has its own file
+     (`0xA6858~Skyrim.esm.json`, `atmosphere_cs.map_settings`): a near-level warm green-gold haze that leaves 0.65 of
+     the ground seen at the highest camera (owner, #128: "hazy but warm and tropical");
    - volumetric lighting on outdoors (`ExteriorEnabled`, medium quality). Community Shaders sets the engine's
      `bEnableVolumetricLighting` from it every time the player goes outdoors, so this switch is what lets our
      weathers' volumetric lighting records draw;

@@ -48,7 +48,7 @@ def test_generate_is_deterministic_and_reads_back_green():
     files = C.generate(SPEC, FLOORS)
     assert files == C.generate(SPEC, FLOORS)
     assert [f["path"] for f in files] == sorted(f["path"] for f in files)
-    assert len(files) == 3 + len(SPEC["weathers"])
+    assert len(files) == 3 + len(SPEC["weathers"]) + 1   # and the world map's own
     rows = C.file_rows(WANT, {f["path"]: f["text"] for f in files})
     assert all(ok for _, _, ok, _ in rows), [r for r in rows if not r[2]]
 
@@ -86,7 +86,7 @@ def test_the_global_fog_is_vanilla_clears_visibility_with_the_sky_kept():
 
 
 def test_each_block_is_the_features_own_names_and_ranges():
-    for f in [f for f in C.generate(SPEC, FLOORS) if "/Weathers/" in f["path"]]:
+    for f in [f for f in C.generate(SPEC, FLOORS) if "/Weathers/" in f["path"] and f["path"] != C.map_weather_file()]:
         doc = json.loads(f["text"])
         s = doc["featureSettings"]["ExponentialHeightFog"]
         assert s["__enabled"] is True and s["disableVanillaFog"] is True
@@ -216,3 +216,17 @@ def test_stack_rows_split_the_profiles_and_read_the_laid_bytes(tmp_path):
     (mods / next(x for x in files if x.lower() == p)).write_text(files[next(x for x in files if x.lower() == p)])
     (tmp_path / "installed.json").write_text(json.dumps({"files": {**ar, key(C.ADDON_INI): [C.ROW, "h"]}}))
     assert not all(ok for _, _, ok, _ in C.stack_rows(tmp_path, WANT, files))
+
+
+def test_the_map_has_a_warm_haze_the_ground_shows_through():
+    """The world map's own weather file (owner, #128): Skyrim's map weather by its key, a warm colour, the ground kept
+    to MAP_SEEN at the highest camera and more at the lowest, every value in the feature's ranges."""
+    f = next(f for f in C.generate(SPEC, FLOORS) if f["path"] == C.map_weather_file())
+    assert f["path"].endswith("/Weathers/0xA6858~Skyrim.esm.json")
+    s = json.loads(f["text"])["featureSettings"]["ExponentialHeightFog"]
+    assert all(C.in_range(k, v) for k, v in s.items()), s
+    r, g, b, _ = s["Fog Inscattering Color"]
+    assert r > b and g > b                     # warm, not Skyrim's cool blue
+    lo, hi, pitch = C.MAP_CAMERA
+    seen = lambda h: 2 ** (-s["Fog Density"] * 1e-3 * h / math.sin(math.radians(pitch)))  # noqa: E731
+    assert seen(hi) == pytest.approx(C.MAP_SEEN, abs=0.01) and seen(lo) > 0.85
