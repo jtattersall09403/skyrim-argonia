@@ -535,3 +535,4 @@
 {"item": "ask:i128-26", "state": "start", "by": "ground-128", "evidence": "ground-128", "at": "2026-12-15T10:40:02Z", "lane": "worktree-agent-a4469a3540d5d38a7"}
 {"item": "ask:i128-45", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T10:38:52Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
 {"item": "ask:i128-45:landed", "state": "done", "evidence": "354d40fd0: owner #128 item 45: the game is The Elder Scrolls Argonia; Elder Souls removed everywhere", "at": "2026-12-15T10:40:34Z"}
+{"item": "ask:i128-26:landed", "state": "done", "evidence": "ec4e9d62c: road fences lie along their road: place.fence_rz (rz = -yaw), flora-patch op road-fence-turn over the 78 cells holding t", "at": "2026-12-15T10:41:03Z"}
