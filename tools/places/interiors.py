@@ -956,11 +956,11 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
             if label.endswith(f" {f['id']}"):
                 continue
             lo, hi = np.minimum(a, b) - BLOCK_NEAR, np.maximum(a, b) + BLOCK_NEAR
-            keep = t[((t[:, :, :2].max(1) >= lo) & (t[:, :, :2].min(1) <= hi)).all(1) & (t[:, :, 2].max(1) > z + 10) & (t[:, :, 2].min(1) < z + 180)]
+            keep = t[((t[:, :, :2].max(1) >= lo) & (t[:, :, :2].min(1) <= hi)).all(1) & (t[:, :, 2].max(1) > z - 24) & (t[:, :, 2].min(1) < z + 180)]
             if not len(keep):
                 continue
             S = _sample(keep)
-            S = S[(S[:, 2] > z + 10) & (S[:, 2] < z + 180)]
+            S = S[(S[:, 2] > z - 24) & (S[:, 2] < z + 180)]
             if not len(S):
                 continue
             d = float(_seg_dist(S[:, :2], a[None], b[None]).min())

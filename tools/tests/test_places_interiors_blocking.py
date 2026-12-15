@@ -81,3 +81,12 @@ def test_a_door_and_an_arrival_are_ways():
     got = run(ps, shapes, arrivals=[([0, -150, 0], "x")])
     blocks = {x["blocks"] for x in got if x["rule"] == "way"}
     assert any("doorway" in b for b in blocks) or any("arrival" in b for b in blocks)
+
+
+def test_a_bed_standing_at_the_head_level_blocks_it():
+    # the bed's base a few units under the head tread (z 100): it stands on the same loft
+    ps, sh = room((0, 280), 94)
+    got = [x for x in run(ps, sh) if x["rule"] == "way"]
+    assert got and "head of stair" in got[0]["blocks"] and got[0]["dist"] <= 40
+    ps, sh = room((0, 280), -300)      # a floor below the loft is no block
+    assert [x for x in run(ps, sh) if x["rule"] == "way"] == []
