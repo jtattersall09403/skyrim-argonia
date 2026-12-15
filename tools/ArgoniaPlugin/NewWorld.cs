@@ -139,6 +139,7 @@ static class NewWorld
         "travel" => NewWorldTravel.Try(a[1], a[2], a.Length > 3 ? a[3] : null),
         "pluginpath" => PrintPath(ForeignCopy.PluginPath(a[1], a[2])),
         "addon-selftest" => ForeignCopy.AddonSelfTest(),
+        "copyname-selftest" => ForeignCopy.CopyNameSelfTest(a[1], a[2], a[3..]),
         _ => throw new ArgumentException("newworld write|check"),
     };
 

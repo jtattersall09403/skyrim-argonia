@@ -34,7 +34,7 @@ static class C
     public static ISkyrimModGetter Open(string fileOrPath)
     {
         var path = PluginPath(fileOrPath);
-        if (!open.TryGetValue(path, out var m)) open[path] = m = SkyrimMod.CreateFromBinaryOverlay(path, Rel, Survey.NoStrings);
+        if (!open.TryGetValue(path, out var m)) open[path] = m = SkyrimMod.CreateFromBinaryOverlay(path, Rel, Survey.Localized(path));  // a copy keeps its name
         return m;
     }
 

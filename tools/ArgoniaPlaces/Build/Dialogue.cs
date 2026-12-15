@@ -18,7 +18,7 @@ static class Dialogue
     public static int Run(string outDir, string[] plugins)
     {
         Directory.CreateDirectory(outDir);
-        var mods = plugins.Select(p => SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE, Strings(p, plugins))).ToList();
+        var mods = plugins.Select(p => SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE, Survey.Localized(p))).ToList();
         var cache = mods.ToImmutableLinkCache();
         string Ed(FormKey k) => cache.TryResolve<IMajorRecordGetter>(k, out var r) ? (r.EditorID ?? k.ToString()) : k.ToString();
         int n = 0;
@@ -57,37 +57,8 @@ static class Dialogue
                         factions = p.Factions.Select(f => Ed(f.Faction.FormKey)).ToList(),
                         unique = p.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Unique),
                     }));
-        if (stringsDir is not null) Directory.Delete(stringsDir, true);
         Console.WriteLine($"dialogue: {n} infos from {mods.Count} plugins -> {outDir}");
         return 0;
-    }
-
-    // A plugin's string tables are taken from its Strings folder or, failing that, from the BSAs beside it, copied
-    // to a throwaway folder (Mutagen's own BSA lookup needs the game's plugin list, which Linux has not got).
-    static string? stringsDir;
-    static Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters Strings(string plugin, string[] plugins)
-    {
-        var dir = Path.GetDirectoryName(Path.GetFullPath(plugin))!;
-        if (stringsDir is null)
-        {
-            stringsDir = Directory.CreateTempSubdirectory("argonia-strings").FullName;
-            var loose = Path.Combine(dir, "Strings");
-            if (Directory.Exists(loose)) foreach (var f in Directory.GetFiles(loose)) File.Copy(f, Path.Combine(stringsDir, Path.GetFileName(f)), true);
-            foreach (var bsa in Directory.GetFiles(dir, "*.bsa"))
-                foreach (var e in Mutagen.Bethesda.Archives.Archive.CreateReader(GameRelease.SkyrimSE, bsa).Files)
-                    if (e.Path.Replace('\\', '/').StartsWith("strings/", StringComparison.OrdinalIgnoreCase) && e.Path.Contains("_english.", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // Linux is case-sensitive and archives store names in lower case: write the spellings Mutagen may ask for
-                        var name = Path.GetFileName(e.Path.Replace('\\', '/'));
-                        var stem = Path.GetFileNameWithoutExtension(name); var ext = Path.GetExtension(name);
-                        var bytes = e.GetBytes();
-                        var mod = Path.GetFileNameWithoutExtension(plugins.FirstOrDefault(x => stem.StartsWith(Path.GetFileNameWithoutExtension(x).ToLowerInvariant() + "_")) ?? stem);
-                        var lang = stem[(stem.LastIndexOf('_') + 1)..];
-                        foreach (var n in new[] { name, $"{mod}_{lang}{ext}", $"{mod}_{char.ToUpper(lang[0])}{lang[1..]}{ext}", $"{mod}_{char.ToUpper(lang[0])}{lang[1..]}{ext.ToUpperInvariant()}", $"{mod}_{lang}{ext.ToUpperInvariant()}" })
-                            File.WriteAllBytes(Path.Combine(stringsDir, n), bytes);
-                    }
-        }
-        return new() { StringsParam = new StringsReadParameters { StringsFolderOverride = stringsDir, BsaFolderOverride = Directory.CreateTempSubdirectory("argonia-nobsa").FullName } };
     }
 
     static string? S(ITranslatedStringGetter? s) => s?.String;

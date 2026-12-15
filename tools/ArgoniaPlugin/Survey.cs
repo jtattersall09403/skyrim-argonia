@@ -40,12 +40,56 @@ static class Survey
         Console.Error.WriteLine($"memlog {step}: {Clock.Elapsed.TotalSeconds:F1} s, heap {GC.GetTotalMemory(false) >> 20} MB, peak {p.PeakWorkingSet64 >> 20} MB");
     }
 
-    // Localized masters' strings are never read: no game text reaches our plugin (decision 0003).
+    // NoStrings reads a localized plugin's names as empty: for surveys and reads only, never for a plugin a record is
+    // copied out of (Localized below), or the copy reaches the game with no name (a chest with no prompt, an
+    // ingredient shown as <missing name>; owner, #128 item 33).
     static readonly string Empty = Directory.CreateTempSubdirectory("argonia-nostrings").FullName;
     public static readonly Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters NoStrings = new()
     {
         StringsParam = new Mutagen.Bethesda.Strings.StringsReadParameters { StringsFolderOverride = Empty, BsaFolderOverride = Empty },
     };
+
+    // A plugin read with its own string tables, so a record copied out of a localized plugin (Skyrim.esm, the DLC,
+    // Creation Club files) carries its name into our plugin as plain text. The tables come from the Strings folder and
+    // the BSAs beside each plugin, copied once per plugin into one throwaway folder (Mutagen's own BSA lookup needs the
+    // game's ini, which Linux has not got). The plugin we write is a derived file made on the player's machine from
+    // his own game, never committed (decisions 0003, 0014).
+    static string? stringsDir;
+    static readonly HashSet<string> stringsFrom = new(StringComparer.Ordinal);
+    public static Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters Localized(string pluginPath)
+    {
+        var dir = Path.GetDirectoryName(Path.GetFullPath(pluginPath))!;
+        var stem = Path.GetFileNameWithoutExtension(pluginPath);
+        stringsDir ??= Directory.CreateTempSubdirectory("argonia-strings").FullName;
+        if (stringsFrom.Add(Path.GetFullPath(pluginPath)))
+        {
+            void Put(string name, byte[] bytes)
+            {
+                // Linux is case-sensitive and archives store names in lower case: write the spellings Mutagen may ask for
+                var nstem = Path.GetFileNameWithoutExtension(name); var ext = Path.GetExtension(name);
+                var cut = nstem.LastIndexOf('_'); if (cut < 1) return;
+                var mod = nstem[..cut]; var lang = nstem[(cut + 1)..].ToLowerInvariant();
+                var plugin = Directory.EnumerateFiles(dir).Select(Path.GetFileNameWithoutExtension)
+                    .FirstOrDefault(p => string.Equals(p, mod, StringComparison.OrdinalIgnoreCase)) ?? mod;
+                var Lang = char.ToUpper(lang[0]) + lang[1..];
+                foreach (var n in new[] { name, $"{plugin}_{lang}{ext}", $"{plugin}_{Lang}{ext}", $"{plugin}_{Lang}{ext.ToUpperInvariant()}", $"{plugin}_{lang}{ext.ToUpperInvariant()}" })
+                    File.WriteAllBytes(Path.Combine(stringsDir, n), bytes);
+            }
+            var loose = Path.Combine(dir, "Strings");
+            if (Directory.Exists(loose))
+                foreach (var f in Directory.GetFiles(loose)) if (f.Contains("_english.", StringComparison.OrdinalIgnoreCase)) Put(Path.GetFileName(f), File.ReadAllBytes(f));
+            // the archives the game opens for this plugin: those named after it, and Skyrim - Interface.bsa, which
+            // holds the string tables of the base game and its three DLCs (measured: Dragonborn.esm's are not in
+            // Dragonborn.bsa), each archive read once
+            bool Its(string bsa) => (Path.GetFileNameWithoutExtension(bsa).StartsWith(stem, StringComparison.OrdinalIgnoreCase)
+                || Path.GetFileName(bsa).Equals("Skyrim - Interface.bsa", StringComparison.OrdinalIgnoreCase)) && stringsFrom.Add(bsa);
+            foreach (var bsa in Directory.GetFiles(dir, "*.bsa").Where(Its))
+                foreach (var e in Mutagen.Bethesda.Archives.Archive.CreateReader(Mutagen.Bethesda.GameRelease.SkyrimSE, bsa).Files)
+                    if (e.Path.Replace('\\', '/').StartsWith("strings/", StringComparison.OrdinalIgnoreCase) && e.Path.Contains("_english.", StringComparison.OrdinalIgnoreCase))
+                        Put(Path.GetFileName(e.Path.Replace('\\', '/')), e.GetBytes());
+        }
+        return new() { StringsParam = new Mutagen.Bethesda.Strings.StringsReadParameters { StringsFolderOverride = stringsDir, BsaFolderOverride = Empty } };
+    }
 
     /// The load order's winning placed refs, as Winners<IPlacedGetter> gives them, without holding a record object of
     /// the world's refs: one pass keeps where each ref's winner stands (its plugin and its cell's place in that plugin's

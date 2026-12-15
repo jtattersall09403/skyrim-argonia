@@ -57,7 +57,8 @@ sealed class ForeignCopy : IDisposable
     public ISkyrimModGetter Plugin(string file)
     {
         if (plugins.TryGetValue(file, out var p)) return p;
-        return plugins[file] = SkyrimMod.CreateFromBinaryOverlay(PluginPath(data, file), SkyrimRelease.SkyrimSE, Survey.NoStrings);
+        var path = PluginPath(data, file);
+        return plugins[file] = SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE, Survey.Localized(path));  // a copy keeps its name
     }
 
     /// Where a plugin a record names lies: Data, the staged mods, the asset mods, the catalogue's unpacked plugins;
@@ -234,6 +235,30 @@ sealed class ForeignCopy : IDisposable
         Directory.Delete(empty);
         Console.WriteLine($"addon selftest: {(ok ? "PASS" : "FAIL")}");
         return ok ? 0 : 1;
+    }
+
+    /// `newworld copyname-selftest <data> <plugin> <edid>...`: each record, copied out of a localized plugin as the
+    /// world and place writers copy, written to a plugin of ours and read back, carries its name (owner, #128 item 33:
+    /// copies read without their string tables showed as <missing name> and chests gave no prompt).
+    public static int CopyNameSelfTest(string data, string file, string[] edids)
+    {
+        var mod = new SkyrimMod(ModKey.FromNameAndExtension("ArgoniaCopyNameTest.esp"), SkyrimRelease.SkyrimSE);
+        var fc = new ForeignCopy(mod, [], data, 0x800);
+        var made = edids.Select(e => (e, fk: fc.Get(file, e, forceCopy: true))).ToList();
+        var dir = Directory.CreateTempSubdirectory("copyname-selftest").FullName;
+        var path = Path.Combine(dir, mod.ModKey.FileName);
+        mod.WriteToBinary(path);
+        using var back = SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE, Survey.NoStrings);
+        var bad = 0;
+        foreach (var (e, fk) in made)
+        {
+            var name = back.EnumerateMajorRecords().FirstOrDefault(r => r.FormKey == fk) is Mutagen.Bethesda.Plugins.Aspects.ITranslatedNamedGetter n ? n.Name?.String : null;
+            if (string.IsNullOrEmpty(name)) bad++;
+            Console.WriteLine($"copyname: {e} -> \"{name}\"");
+        }
+        Directory.Delete(dir, true);
+        Console.WriteLine($"copyname selftest: {(bad == 0 ? "PASS" : $"FAIL ({bad} with no name)")}");
+        return bad == 0 ? 0 : 1;
     }
 
     void BeastAddonFirst(Armor armour, string file)
