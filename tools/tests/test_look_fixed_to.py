@@ -58,3 +58,55 @@ def test_a_blade_moved_on_a_counter_in_a_room_leaves_the_counter_and_takes_what_
     monkeypatch.setattr(D, "with_catalogue", lambda refs, bases: bases)
     monkeypatch.setattr(D, "_pose_pts", lambda r, b: (_cloud(r), None))
     assert {r["id"] for r in verbs.fixed_to(_Room(refs), [blade])} == {"ring"}
+
+
+def _flat(x0, x1, y0, y1, z, step=4):
+    """A thin flat plate of points (a table top, a plate, a rock pile's crown) at height z, units."""
+    g = np.mgrid[x0:x1 + 0.1:step, y0:y1 + 0.1:step].reshape(2, -1).T
+    return np.c_[g, np.full(len(g), float(z))]
+
+
+def test_a_plate_named_by_its_id_takes_its_cup_and_leaves_the_table_and_the_other_plates(monkeypatch):
+    """Karsh-Naal 2026-12-15: moving one plate on the longhouse table moved 11 things."""
+    clouds = {
+        "table": np.r_[_flat(0, 200, 0, 100, 80), _flat(0, 8, 0, 8, 0)],      # top at 80 units, a leg on the floor
+        "plate": _flat(20, 44, 20, 44, 80.5),                                  # on the table
+        "cup": _flat(28, 36, 28, 36, 81.0),                                    # on the plate
+        **{f"p{i}": _flat(46 + 26 * i, 70 + 26 * i, 20, 44, 80.5) for i in range(9)},   # its neighbours, rim to rim
+    }
+    refs = [{"id": k, "base": k, "kind": "clutter", "pos": [float(v[:, 0].mean()), float(v[:, 1].mean()), float(v[:, 2].min())]}
+            for k, v in clouds.items()]
+    monkeypatch.setattr(D, "with_catalogue", lambda refs, bases: bases)
+    monkeypatch.setattr(D, "_pose_pts", lambda r, b: (clouds[r["id"]], None))
+    sc = _Scene(refs)
+    plate = next(r for r in refs if r["id"] == "plate")
+    wide = {r["id"] for r in verbs.fixed_to(sc, [plate])}
+    assert len(wide) >= 2                         # the old reach: the neighbours touching it came along
+    extra, rep = verbs.carried_or_all(sc, {"kind": "piece"}, [plate], wide=False)
+    assert {r["id"] for r in extra} == {"cup"}
+    assert rep["carried"]["n"] == 1 and rep["left"]["n"] == len(wide - {"cup"})
+    extra, _ = verbs.carried_or_all(sc, {"kind": "piece"}, [plate], wide=True)
+    assert {r["id"] for r in extra} == wide
+
+
+def test_a_rock_pile_sunk_by_its_id_leaves_the_scaffold_tower_one_leg_of_which_stands_on_it(monkeypatch):
+    """Karsh-Naal 2026-12-15: sinking a new rock pile sank a scaffold tower of about 46 pieces by 12.7 units."""
+    clouds = {"rock": np.r_[_flat(0, 40, 0, 40, 30), _flat(0, 40, 0, 40, 0)]}
+    legs = [(20, 20, 30.0), (200, 20, 20.0), (20, 200, 20.0), (200, 200, 20.0)]   # one foot on the rock, three on blocks 20 units up
+    clouds["leg0"] = np.r_[_flat(16, 24, 16, 24, 30), _flat(16, 24, 16, 24, 300)]
+    for i, (x, y, z) in enumerate(legs[1:], 1):
+        clouds[f"leg{i}"] = np.r_[_flat(x - 4, x + 4, y - 4, y + 4, z), _flat(x - 4, x + 4, y - 4, y + 4, 300)]
+    clouds["deck"] = _flat(16, 204, 16, 204, 300)
+    refs = [{"id": k, "base": k, "kind": "static", "pos": [float(v[:, 0].mean()), float(v[:, 1].mean()), float(v[:, 2].min())]}
+            for k, v in clouds.items()]
+    # the tower as one piece in the fixture: leg0 carries the deck point cloud too
+    monkeypatch.setattr(D, "with_catalogue", lambda refs, bases: bases)
+    monkeypatch.setattr(D, "_pose_pts", lambda r, b: (clouds[r["id"]], None))
+    sc = _Scene(refs)
+    rock = refs[0]
+    tower = {"id": "tower", "base": "t", "kind": "static", "pos": [110.0, 110.0, 0.0]}
+    clouds["tower"] = np.r_[*(clouds[f"leg{i}"] for i in range(4)), clouds["deck"]]
+    sc.files["spaces"]["exterior"]["refs"] = [rock, tower]
+    assert {r["id"] for r in verbs.fixed_to(sc, [rock])} == {"tower"}       # the old reach took the tower
+    extra, rep = verbs.carried_or_all(sc, {"kind": "piece"}, [rock], wide=False)
+    assert extra == [] and rep["left"]["ids"] == ["tower"]

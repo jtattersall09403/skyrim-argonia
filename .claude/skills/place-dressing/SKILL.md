@@ -39,8 +39,8 @@ level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge s
 (`move`, `turn`, `tilt`, `roll`, `sink`, `scale`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.
 The shell is right first (`place-rooms`, Fitting the building outside), and the large pieces are settled before
 anything goes on them. Whatever rests on a piece, hangs from it or stands in it moves with it, always: move a stall,
-a table or a shelf only with `look move` (indoors as outdoors it carries every piece whose triangles touch the moved
-one and stand clear of the floor), never by writing a new `pos` on its row by hand. The draft check (15f, `python -m
+a table or a shelf only with `look move` (named by its id it carries what rests on it, each board of a shelf
+included, and lists in `left` what only touches it; `place-look`, step 3), never by writing a new `pos` on its row by hand. The draft check (15f, `python -m
 tools.places.riders <place>`) names every source piece a moved carrier left behind and does not bear where it now stands;
 `riders <place> --carry` moves each by its carrier's shift. A trader's stall or counter is dressed with the
 trader's own goods (`place-stock`, Goods on show), never with the source's display pieces.

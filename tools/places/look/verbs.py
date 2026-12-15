@@ -1665,8 +1665,13 @@ FIXED_LIFT = 12.0    # and whose lowest point stands this far over the ground is
 FIXED_REACH = 1500.0
 
 
-def fixed_to(sc, rows: list[dict]) -> list[dict]:
-    """The rows held by these (a light on its fixture, a sign or a banner with its rod and ties, a window, a pot on a
+def fixed_to(sc, rows: list[dict], on_only: bool = False) -> list[dict]:
+    """`on_only` (a piece named by its exact id): only what rests ON the movers rides, never a sibling beside them or
+    what they rest on: a row rides when at least ON_SHARE of its lowest points (those within ON_BAND units of its
+    lowest) have a mover's point within FIXED_TOUCH units under them (real triangles, never boxes); a door rides with
+    its building as ever.
+
+    Otherwise: The rows held by these (a light on its fixture, a sign or a banner with its rod and ties, a window, a pot on a
     porch, a ware on a stall's counter, a door in its opening): every other row of the space whose real triangles
     touch theirs and whose lowest point stands clear of the ground (in a room, its floor: the walking mesh or the
     shell's own walked top, whichever is higher under it), and every door whose building is among them; again over
@@ -1712,6 +1717,10 @@ def fixed_to(sc, rows: list[dict]) -> list[dict]:
             Q = c[0] if c is not None and len(c[0]) else np.asarray([r["pos"]], float)
             if float(T.query(Q, k=1)[0].min()) > FIXED_TOUCH:
                 continue
+            if on_only:
+                if _rests_on_movers(T, Q):
+                    new.append(r)
+                continue
             low = Q[int(np.argmin(Q[:, 2]))]
             gz = floor_at(float(low[0]), float(low[1]), float(low[2]))
             # with no floor under it at all, a row rides only when it stands on or over the movers: a blade moved on
@@ -1723,6 +1732,39 @@ def fixed_to(sc, rows: list[dict]) -> list[dict]:
         got += new
         todo = [r for r in new if r.get("kind") != "door"]
     return got
+
+
+ON_BAND = 2.0     # units: a row's bottom is its points this near its lowest
+ON_SHARE = 0.5    # a row rests on the movers when this share of its bottom has a mover's point just under it
+
+
+def _rests_on_movers(T, Q) -> bool:
+    """Q's bottom points (within ON_BAND units of its lowest) each with a point of the movers' cloud (KD-tree T)
+    within FIXED_TOUCH units and at most ON_BAND over it: the share of them is at least ON_SHARE. A plate beside a
+    plate touches it only at a rim; a cup on a plate has its whole foot over the plate."""
+    import numpy as np
+    B = Q[Q[:, 2] <= Q[:, 2].min() + ON_BAND]
+    hits = T.query_ball_point(B, FIXED_TOUCH)
+    P = T.data
+    ok = [any(P[j, 2] <= b[2] + ON_BAND for j in h) for b, h in zip(B, hits)]
+    return bool(len(ok)) and float(np.mean(ok)) >= ON_SHARE
+
+
+def carried_or_all(sc, th, rows: list[dict], wide: bool) -> tuple[list[dict], dict]:
+    """What rides with a move or sink of th beyond its own rows, and the report of it. A piece named by its exact id
+    (not a building) carries only what rests on it; `wide` (--with-touching) takes everything touching and held clear
+    of the ground as a building or a structure does. Report: carried {n, ids}, left {n, ids} (touching, not moved)."""
+    allrows = fixed_to(sc, rows)
+    if th.get("kind") != "piece" or wide or any(r.get("kind") == "building" for r in rows):
+        return allrows, {"carried": {"n": len(allrows), "ids": [r["id"] for r in allrows][:30]}}
+    on = fixed_to(sc, rows, on_only=True)
+    keep = {r["id"] for r in on}
+    left = [r["id"] for r in allrows if r["id"] not in keep]
+    rep = {"carried": {"n": len(on), "ids": [r["id"] for r in on][:30]}}
+    if left:
+        rep["left"] = {"n": len(left), "ids": left[:30],
+                       "why": "touching but not resting on the named piece; --with-touching moves them too"}
+    return on, rep
 
 
 def _rows(sc, th):
@@ -1792,7 +1834,7 @@ def _hand(sc, verb, args, sess) -> list[dict]:
                           "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True,
                           "grade": False, "width": True, "shoulder": True, "ends": True, "on": True, "radius": True,
                           "height": True, "roof": False, "sink": True, "roll": True, "face": True, "along": True,
-                          "frame": True})
+                          "frame": True, "with-touching": False})
     if verb == "flush":
         return _flush(sc, pos, o, sess)
     if verb == "steps":
@@ -1819,12 +1861,17 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     rows = _rows(sc, th)
     if not rows:
         raise ValueError(f"{pos[0]} has no pieces to act on")
-    if verb in ("move", "sink") and not o.get("piece"):
-        rows += fixed_to(sc, rows)   # a building or a stall moves whole with every row on it, hung on it or in it
+    report = {}
+    if verb in ("move", "sink") and not o.get("piece"):   # what rides: carried_or_all says which and reports it
+        extra, report = carried_or_all(sc, th, rows, bool(o.get("with-touching")))
+        rows += extra
     ids = {r["id"] for r in rows}   # a piece seated on one of these moves with it: its own dz stays
     if verb == "move":
         dx, dy, dz = (float(v) for v in pos[1:4])
-        return [_move_op(r, _shift(r, dx, dy, dz, moved=ids)) for r in rows]
+        ops = [_move_op(r, _shift(r, dx, dy, dz, moved=ids)) for r in rows]
+        if ops:
+            ops[0].update({"_" + k: v for k, v in report.items()})
+        return ops
     if verb == "turn":
         deg = float(pos[1])
         a = math.radians(deg)
@@ -1868,6 +1915,7 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         ops = [_move_op(r, _shift(r, 0, 0, dz, moved=ids)) for r in rows]
         if ops:
             ops[0]["_dz"] = round(dz, 1)
+            ops[0].update({"_" + k: v for k, v in report.items()})
         return ops
     if verb == "swap":
         return _swap(sc, rows, pos, o, sess)

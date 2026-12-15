@@ -186,3 +186,4 @@
 {"slug": "lane-check-stamp-128", "title": "Lane place checks stand across a rebase onto others' code", "steps": ["landed"], "evidence": "tooling/tests/test_every_place_stamp.py::test_a_rebase_onto_other_lanes_code_keeps_the_lanes_own_check", "at": "2026-12-15T17:54:45Z"}
 {"slug": "style-one-home", "title": "Building style recorded in one place", "steps": ["landed"], "evidence": "owner chat 2026-12-15", "at": "2026-12-15T18:49:51Z"}
 {"slug": "thorn-style-row", "title": "Thorn gets its own building style row, matching its record", "steps": ["landed"], "evidence": "owner chat 2026-12-15 (Thorn image prompt); lead found record and style table disagree", "at": "2026-12-15T18:48:51Z"}
+{"slug": "place-tools-cluster-and-shelves", "title": "Look moves one piece when one is named; a thing on a lower shelf is not called falling", "steps": ["landed"], "evidence": "Karsh-Naal agents, 2026-12-15, karsh-naal-128.md", "at": "2026-12-15T22:28:44Z"}

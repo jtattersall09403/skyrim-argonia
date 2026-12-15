@@ -133,7 +133,12 @@ how to tell the viewer from a real fault in one step; a question marked for the 
    inside the footprint, eased to nothing at the radius, refused past the land bound: a mud mound under legs that
    stop short, a ramp to an added door; when a mound would need more, bring the unit down instead; `land <x,y>
    <radius> --level <z>` makes the inner part level at z for a square, eased back at the radius). A structure named by its unit id (`units <place>`, `place-site`) moves, turns or sinks whole, and a house's body
-   is never moved without its deck unless `--piece` is given; `move` and
+   is never moved without its deck unless `--piece` is given. A piece named by its exact id that is not a building
+   moves or sinks with only what rests on it (a cup on the plate, the plates on the table: most of a thing's bottom
+   within 10 units over the piece's real triangles), never its neighbours or what it stands on; the answer's
+   `carried` lists what rode and `left` what touches it and stayed. Read both before the next stroke: `left` is
+   right for a plate among plates; when the named piece truly holds the `left` rows up (a post hung with a lamp),
+   `undo` and repeat with `--with-touching`; `--piece` moves the piece alone. `move` and
    `sink` answer with each deck's height over the ground before and after, which is the number to judge; a move's
    after tile is the same camera carried with the thing, so it shows the thing at its new spot. After every move,
    look at the thing where it now is (`at <thing>` from two sides) and `probe` its height over the real ground

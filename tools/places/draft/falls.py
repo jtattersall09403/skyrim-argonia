@@ -61,7 +61,8 @@ def animated(data: bytes) -> bool:
 
 
 def _rests(pieces: list[dict], x: float, y: float, z: float, skip: str) -> bool:
-    """A surface of another piece within reach of z, at (x, y): a mesh top or a floor at the body's foot, not a wall
+    """A surface of another piece within reach of z, at (x, y): a mesh top, a floor or any upward-facing board of its
+    real triangles (each shelf of a shelf) at the body's foot, not a wall
     rising past it (a disc hung on a hut's wall has the wall's top far above it and nothing under it)."""
     from tools.places import shape
     from tools.places.look import geom as lg
@@ -72,7 +73,10 @@ def _rests(pieces: list[dict], x: float, y: float, z: float, skip: str) -> bool:
         if not (lo[0] - 1 <= x <= hi[0] + 1 and lo[1] - 1 <= y <= hi[1] + 1 and lo[2] - REACH <= z <= hi[2] + REACH):
             continue
         # its top, or a floor it walks under its own roof (a hut's shell carries both), within reach of the foot
-        if shape.posed(q).surface_near(x, y, z, shape.CELL, REACH) is not None:
+        s = shape.posed(q)
+        if s.surface_near(x, y, z, shape.CELL, REACH) is not None:
+            return True
+        if s.shelf_near(x, y, z, shape.CELL, REACH) is not None:   # a lower board of a shelf, under its top
             return True
     return False
 

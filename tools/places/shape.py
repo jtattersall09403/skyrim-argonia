@@ -437,6 +437,26 @@ class Posed:
                     best = float(v)
         return best
 
+    def shelf_near(self, x: float, y: float, z: float, r: float, dz: float) -> float | None:
+        """The height of ANY upward-facing surface of this mesh's real triangles (normal within ~32 degrees of up)
+        within r units of (x, y) in plan and dz units of z, nearest z; None when none. Unlike surface_near (the
+        highest and lowest walked layers per cell), it sees every board of a shelf, the middle shelf too. Read
+        from the full cloud, so it is used only once surface_near finds nothing."""
+        if not (self.lo[0] - r <= x <= self.hi[0] + r and self.lo[1] - r <= y <= self.hi[1] + r
+                and min(self.lo[2], self.hi[2]) - dz <= z <= max(self.lo[2], self.hi[2]) + dz):
+            return None
+        P = self.P
+        if not len(P):
+            return None
+        m = (np.abs(P[:, 0] - x) <= r) & (np.abs(P[:, 1] - y) <= r) & (np.abs(P[:, 2] - z) <= dz)
+        if not m.any():
+            return None
+        m[m] &= self.N[m][:, 2] >= WALK_NZ
+        if not m.any():
+            return None
+        v = P[m, 2]
+        return float(v[np.argmin(np.abs(v - z))])
+
     def outline(self) -> list[list[float]]:
         """The true plan outline as the occupied cells' convex hull (for the drawing); occupancy is `occ`."""
         pts = self.cells("under")[:, :2]
