@@ -1,0 +1,1004 @@
+{
+ "save_id": "agent-20261215T232529",
+ "place_id": "helstrom",
+ "name": "Dasheel-Ko's house: Wethu-Zan's bed off the attic's crates and basket, between the crate row and the cupboard, the rug and basket moved for it; Dasheel-Ko's, Lassi-Oom's and Kuzuul-Se's beds out of the wall frame's posts and floor rails; two frame posts shifted clear of the attic cupboard (#128 item 38)",
+ "at": "2026-12-15T23:25:29Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FC2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7671.58,
+     -5364.41,
+     6165.319
+    ],
+    "rot": [
+     0.0006209565,
+     -0.00013422043,
+     5.784457
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7278.58,
+     -5196.41,
+     6165.319
+    ],
+    "rot": [
+     0.0006209565,
+     -0.00013422043,
+     5.784457
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.LOOK690PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7644.0,
+     -5289.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7644.0,
+     -5304.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781F94",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7672.3887,
+     -5453.2236,
+     6164.1675
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7672.389,
+     -5459.224,
+     6164.167
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FC3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7677.592,
+     -5481.225,
+     6270.222
+    ],
+    "rot": [
+     -2.7723157e-05,
+     0.010042767,
+     0.7816704
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7677.592,
+     -5487.225,
+     6270.222
+    ],
+    "rot": [
+     -2.7723157e-05,
+     0.010042767,
+     0.7816704
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FC4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7669.704,
+     -5433.7236,
+     6227.5713
+    ],
+    "rot": [
+     0.0008933533,
+     0.001156233,
+     4.464608
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7669.704,
+     -5439.724,
+     6227.571
+    ],
+    "rot": [
+     0.0008933533,
+     0.001156233,
+     4.464608
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FD0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7569.3896,
+     -5344.9404,
+     6164.1675
+    ],
+    "rot": [
+     0,
+     0,
+     1.3634561e-06
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7509.39,
+     -5344.94,
+     6164.167
+    ],
+    "rot": [
+     0,
+     0,
+     1.3634561e-06
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:787144",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7562.252,
+     -5343.1997,
+     6165.3755
+    ],
+    "rot": [
+     0,
+     0,
+     3.7831898
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7502.252,
+     -5343.2,
+     6165.376
+    ],
+    "rot": [
+     0,
+     0,
+     3.7831898
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.LOOK690PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7644.0,
+     -5304.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7619.0,
+     -5304.0,
+     6165.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FD0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7509.39,
+     -5344.94,
+     6164.167
+    ],
+    "rot": [
+     0,
+     0,
+     1.3634561e-06
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7489.39,
+     -5344.94,
+     6164.167
+    ],
+    "rot": [
+     0,
+     0,
+     1.3634561e-06
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 6,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:787144",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7502.252,
+     -5343.2,
+     6165.376
+    ],
+    "rot": [
+     0,
+     0,
+     3.7831898
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7482.252,
+     -5343.2,
+     6165.376
+    ],
+    "rot": [
+     0,
+     0,
+     3.7831898
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 6,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.LOOK649SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7102.917,
+     -5235.211,
+     5648.73
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7102.917,
+     -5260.211,
+     5648.73
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 7,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FC7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7222.2573,
+     -5194.9014,
+     6185.817
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7262.257,
+     -5194.901,
+     6185.817
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 8,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:989BB9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7226.854,
+     -5182.06,
+     6207.2236
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7266.854,
+     -5182.06,
+     6207.224
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 8,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FC2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7278.58,
+     -5196.41,
+     6165.319
+    ],
+    "rot": [
+     0.0006209565,
+     -0.00013422043,
+     5.784457
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7363.58,
+     -5196.41,
+     6165.319
+    ],
+    "rot": [
+     0.0006209565,
+     -0.00013422043,
+     5.784457
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 9,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:989BB9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7266.854,
+     -5182.06,
+     6207.224
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7351.854,
+     -5182.06,
+     6207.224
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 9,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.LOOK652SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7101.424,
+     -5200.763,
+     6164.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7141.424,
+     -5200.763,
+     6164.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 10,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.LOOK651SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7633.328,
+     -5410.383,
+     5907.98
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7608.328,
+     -5393.383,
+     5907.98
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 11,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:989BB9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7351.854,
+     -5182.06,
+     6207.224
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7266.854,
+     -5182.06,
+     6207.224
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 18,
+   "stroke": 12,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781F94",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7672.389,
+     -5459.224,
+     6164.167
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7672.389,
+     -5453.224,
+     6164.167
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 13,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FC3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7677.592,
+     -5487.225,
+     6270.222
+    ],
+    "rot": [
+     -2.7723157e-05,
+     0.010042767,
+     0.7816704
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7677.592,
+     -5481.225,
+     6270.222
+    ],
+    "rot": [
+     -2.7723157e-05,
+     0.010042767,
+     0.7816704
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 20,
+   "stroke": 13,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "King of the Murkmire.esp:781FC4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7669.704,
+     -5439.724,
+     6227.571
+    ],
+    "rot": [
+     0.0008933533,
+     0.001156233,
+     4.464608
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7669.704,
+     -5433.724,
+     6227.571
+    ],
+    "rot": [
+     0.0008933533,
+     0.001156233,
+     4.464608
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 13,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17IDE17037",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7682.97,
+     -5500.11,
+     5932.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7682.97,
+     -5500.11,
+     5892.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 14,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17IDE17075",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7674.91,
+     -5536.17,
+     6542.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7674.91,
+     -5536.17,
+     6587.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 15,
+   "at": "2026-12-15T23:25:29Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17IDE17079",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7674.93,
+     -5547.68,
+     6567.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7674.93,
+     -5547.68,
+     6612.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 24,
+   "stroke": 15,
+   "at": "2026-12-15T23:25:29Z"
+  }
+ ]
+}
