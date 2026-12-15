@@ -645,3 +645,4 @@
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "8f2197edd: one admission by measured memory and processor room; bypass and memory readings at the tick (#128 item 57)", "at": "2026-12-15T12:32:46Z"}
 {"item": "ask:i128-49:landed", "state": "done", "evidence": "2e3f2268a: owner #128 items 46-49: the design page built whole from its builder (round 4)", "at": "2026-12-15T12:34:35Z"}
 {"item": "ask:i128-39:landed", "state": "done", "evidence": "50f96cbb2: interiors blocking: furniture at the way's own level counts (z -24 to +180 of the stair head, door or arrival); test for", "at": "2026-12-15T12:38:40Z"}
+{"item": "ask:i128-57:landed", "state": "done", "evidence": "962262979: admission: processor room by tasks runnable now, not the load average; scratch scripts' family by lane (#128 item 57)", "at": "2026-12-15T12:55:29Z"}
