@@ -505,9 +505,18 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
 
 ## 8. Lanes in worktrees
 
-- The main tree is the one writer of `out/`. A lane in its own worktree changes code and sources, proves them
-  with tests on tmp paths and on the small world, and commits on its own branch; the rebuild runs in the main tree
-  after the lane has landed.
+- The main tree is the one writer of `out/`. A lane in its own worktree changes code and sources and commits on
+  its own branch; the rebuild runs in the main tree after the lane has landed. Any change a stage reads (a
+  `tools/ArgoniaPlugin/NewWorld*.cs` file and what it calls, `newworld/sources/`, a tool under `tools/newworld/`;
+  `tools/newworld/rebuild.sh plan` in the lane lists the stages it makes stale) lands only after
+  `tools/newworld/rebuild.sh small` has run green in the lane on exactly those files, as well as its unit tests: a
+  test reads a source, the small world runs the code against the real masters, and only the run meets what the
+  game's files hold (a localized string, a record another plugin overrides). A lane that skips it hands its red to
+  whoever runs the world next, and `rebuild.sh run` refuses every patch until someone mends it.
+- A record copied out of a master (an override, or a template duplicated) is read through the world writer's
+  `ForeignCopy` (`fc.Plugin`, `fc.InFile`), which reads the master with its own string tables, never by a new
+  `CreateFromBinaryOverlay` with no read parameters; an override's template is the last of the world file's masters
+  (Skyrim.esm, Update.esm) that holds the form id.
 - A lane reads the game files' outputs and writes none of them: each entry of its `out/newworld` is a link to the
   main tree's, except the folders its own tools write (the Atlas page build `map`, `place_renders`, `roads_check`),
   which are its own (`tools/places/outlink.py` lays out a worktree's `out/` on every run), so a file a lane's run would rewrite is

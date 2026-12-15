@@ -406,7 +406,7 @@ static class NewWorldMap
                 {
                     // a master's static tree: an override of ours carries the flag (the master's record, flag added)
                     if (!mod.ModHeader.MasterReferences.Any(m => m.Master == fk.ModKey)) throw new InvalidDataException($"lodplan: {fk} is not of a master");
-                    if (!masters.TryGetValue(fk.ModKey, out var m)) masters[fk.ModKey] = m = SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, fk.ModKey.FileName), Rel);
+                    if (!masters.TryGetValue(fk.ModKey, out var m)) masters[fk.ModKey] = m = SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, fk.ModKey.FileName), Rel, Survey.Localized(Path.Combine(data, fk.ModKey.FileName)));
                     var src = m.Statics.FirstOrDefault(s => s.FormKey == fk) ?? throw new InvalidDataException($"lodplan: {fk} is no STAT in {fk.ModKey}");
                     var ov = (Static)src.DeepCopy();
                     ov.MajorFlags |= Static.MajorFlag.HasTreeLOD;

@@ -205,7 +205,7 @@ static class WaterStudy
 
     static int Tamriel(string data)
     {
-        var lo = new[] { "Skyrim.esm", "Update.esm" }.Select(f => SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, f), Rel)).ToList();
+        var lo = new[] { "Skyrim.esm", "Update.esm" }.Select(f => SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, f), Rel, Survey.NoStrings)).ToList();
         var water = new Dictionary<FormKey, IWaterGetter>();
         var acti = new Dictionary<FormKey, IActivatorGetter>();
         foreach (var m in lo) { foreach (var w in m.Waters) water[w.FormKey] = w; foreach (var x in m.Activators) acti[x.FormKey] = x; }
@@ -301,7 +301,7 @@ static class WaterStudy
     static int Check(string esm, string data, string cellsJson, string flowJson, string? outJson)
     {
         var water = new Dictionary<FormKey, IWaterGetter>();
-        var lo = new[] { "Skyrim.esm", "Update.esm" }.Select(f => SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, f), Rel)).ToList();
+        var lo = new[] { "Skyrim.esm", "Update.esm" }.Select(f => SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, f), Rel, Survey.NoStrings)).ToList();
         using var m = SkyrimMod.CreateFromBinaryOverlay(esm, Rel);
         foreach (var x in lo.Append(m)) foreach (var w in x.Waters) water[w.FormKey] = w;
         var keys = JsonDocument.Parse(File.ReadAllText(cellsJson)).RootElement.GetProperty("cells");

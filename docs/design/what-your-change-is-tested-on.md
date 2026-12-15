@@ -236,6 +236,14 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A commit that cures a card (`Cures: <card>`) carries `Guard: ...` and `Skill: <skill file> - read whole and rewritten so the recipe prevents this: <what a follower now does differently>` lines (or `none - <why>`; never `Skill: none` for a red of the shared test, whose `Skill:` file is changed in the same commit); a commit whose `Skill:` names a file also carries `Caused-by: <that skill file> - <the step that produced the fault, its words quoted or its heading>` (or `Caused-by: no skill step - <why>`), and that file's diff changes or removes text, so the step that caused the fault is rewritten where it stands, never only added to; `make land` refuses one without; a `Guard:` is `<what stops a repeat>; test <path to an existing test file>` (a `tests/test_*.py` or a `check*.sh`) or `none - <why>`, the same rule the ledger applies.
 
+## The world file's stages
+
+- A change any world stage reads (a `tools/ArgoniaPlugin/NewWorld*.cs` file and what it calls, `newworld/sources/`,
+  `tools/newworld/`) lands only after `tooling/job_guard.sh run small-<lane> -- ~/.argonia/bin/heavy env
+  ARGONIA_NW_ROOT=/home/ubuntu/skyrim-argonia tools/newworld/rebuild.sh small` has ended green in the lane; until
+  then `rebuild.sh run` refuses every world patch. First, in a second: `pytest tools/tests/test_newworld_music.py -k
+  master`, which fails a master (Skyrim.esm, Update.esm, a DLC) opened with no read parameters.
+
 ## The world's creatures
 
 - A change to an ecology patch row, an op of `tools/newworld/ecology/` or a source the ecology reads (bindings,
@@ -305,6 +313,7 @@ Each became a sentence above the same day.
 | 2026-12-12 | **papyrus** (1): not compiled, refused for a live walk: the walk record kept two steps todo nine hours after the walk ended | A script | yes, now: `walklist end` at the walk's end, the tick owes an unended record, `make land` prints PAPYRUS COMPILE OWED |
 | 2026-12-12 | **test_papyrus_walk_live.py, test_places_deploy_every_step.py** (3): the live-walk rule changed in records_jobs.sh and its older test was not run: the lane check's twelve-test cap kept the first twelve in path order | A script | yes, now: under the cap the tests most changed paths reach go first; a test of a script reads `pytest tooling/tests tools/tests -k <its subject>` before landing |
 | 2026-12-14 | **test_land.py** (3, red-8a4f73): land_gate.py imported tools/output_versions, absent in the test's small repo; the change had nineteen paths, the cap kept twelve and test_land.py was cut | The lane check's own code | yes, now: a change to a gate file or land.sh always runs test_land.py and its own tests, whatever the cap |
+| 2026-12-15 | **rebuild.sh small, esm** (1): the interface stings' override deep-copied UISkillIncreaseSD out of a Skyrim.esm read with no read parameters, and Mutagen asked for the game's plugin listings; the music change landed on its unit tests alone | The world file's stages | yes, `rebuild.sh small` in the lane; `pytest tools/tests/test_newworld_music.py -k master` (1 s) |
 | 2026-12-14 | **test_update_play_machine.py** (1, red-3098b8): the quests step of tools/ArgoniaPlugin/plugin.sh moved its read-only checks beside the read-back and the test read their text order; the change had many paths and the cap cut the test | A script | yes, now: a changed script's tests that read it by its path always run whatever the cap, and the test asserts the fast branch skips the checks, not their text positions; a change to the quests step or places_deploy.sh runs `pytest tooling/tests/test_update_play_machine.py` first |
 
 - A unit test finishes in a second or two on its own: it reaches no machine, never sleeps, and writes no real large file (a file whose size is read is made sparse with `truncate`, in `tmp_path`); before landing, run the change's tests whole and see their pass line, because a lane check that cuts a test run off is red.

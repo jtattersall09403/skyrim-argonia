@@ -463,7 +463,7 @@ static class NewWorld
         // the travel menu (newworld/sources/travel/menu.json, beside the registry): the gamepad's way in, no console
         var menu = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(idsPath))!, "travel", "menu.json");
         if (File.Exists(menu)) NewWorldTravel.Attach(mod, ids, menu);
-        NewWorldMusic.Attach(mod, ws, Path.GetDirectoryName(Path.GetFullPath(idsPath))!, data);  // music records (newworld/sources/music/records.json)
+        NewWorldMusic.Attach(mod, ws, Path.GetDirectoryName(Path.GetFullPath(idsPath))!, fc);  // music records (newworld/sources/music/records.json)
         NewWorldAlarm.Attach(mod, ws, fc);  // the alarm calls (atmosphere.json "alarm"; docs/design/soundscape.md)
         NewWorldNavmesh.Attach(mod, ws, outPath, man.BuildId);  // nw-02 step 10: the navmesh, when built for this land
         if (IdCells + 2 * k > IdRefs || refId > IdRefsEnd + 1 || k > IdNavmeshEnd - IdNavmesh + 1) throw new InvalidDataException($"cells ran to {IdCells + 2 * k:X6} or counted references to {refId:X6}, out of their ranges");

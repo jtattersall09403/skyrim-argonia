@@ -2,6 +2,7 @@ using System.Text.Json;
 using Noggog;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 
 // The new world's music (docs/design/music.md "In game"; data newworld/sources/music/records.json), made Bethesda's
@@ -42,7 +43,7 @@ static class NewWorldMusic
     ];
 
     // Slots in pieces.json order: a slot's index is its id's offset, so a slot keeps its ids for life.
-    public static void Attach(SkyrimMod mod, Worldspace ws, string sourcesDir, string dataDir)
+    public static void Attach(SkyrimMod mod, Worldspace ws, string sourcesDir, ForeignCopy fc)
     {
         // the world's registry sits in newworld/sources; a test world's beside its ESM: then the repo's sources serve
         for (var d = new DirectoryInfo(Environment.CurrentDirectory); !File.Exists(Path.Combine(sourcesDir, "music", "records.json")) && d != null; d = d.Parent)
@@ -56,7 +57,12 @@ static class NewWorldMusic
         string Pattern = rec.GetProperty("files").GetString()!;
         List<string> L(JsonElement e) => e.EnumerateArray().Select(x => x.GetString()!).ToList();
         FormKey K(uint id) => new(mod.ModKey, id);
-        using var sky = SkyrimMod.CreateFromBinaryOverlay(Path.Combine(dataDir, "Skyrim.esm"), SkyrimRelease.SkyrimSE);
+        // Skyrim.esm read as every stage reads a plugin it copies out of (ForeignCopy.Plugin: its own string tables, so a
+        // record's localized text deep-copies without Mutagen's plugin listings, which Linux has not got)
+        var sky = fc.Plugin("Skyrim.esm");
+        // an override's template is the load order's winner among the world file's masters (Skyrim.esm, Update.esm)
+        T Win<T>(FormKey fk) where T : class, IMajorRecordGetter =>
+            (fc.InFile("Update.esm", fk) as T) ?? (fc.InFile("Skyrim.esm", fk) as T) ?? throw new InvalidDataException($"music: {fk} not in Skyrim.esm");
 
         var made = new Dictionary<(string, bool), FormKey>();
         FormKey Track(string slot, bool? night)
@@ -136,7 +142,7 @@ static class NewWorldMusic
         foreach (var (key, id) in Defaults)
         {
             var fk = new FormKey(sky.ModKey, Convert.ToUInt32(id, 16));
-            var src = sky.MusicTypes.First(m => m.FormKey == fk);
+            var src = Win<IMusicTypeGetter>(fk);
             var o = src.DeepCopy();
             foreach (var t in src.Tracks ?? []) if (guarded.Add(t.FormKey)) Guard(mod, sky, t.FormKey, ws.FormKey);
             o.Tracks ??= new();
@@ -149,7 +155,7 @@ static class NewWorldMusic
             foreach (var sp in stings.EnumerateObject())
             {
                 var fk = new FormKey(sky.ModKey, Convert.ToUInt32(sp.Name, 16));
-                var src = sky.MusicTypes.First(m => m.FormKey == fk);
+                var src = Win<IMusicTypeGetter>(fk);
                 var o = src.DeepCopy();
                 foreach (var t in src.Tracks ?? []) if (guarded.Add(t.FormKey)) Guard(mod, sky, t.FormKey, ws.FormKey);
                 o.Tracks ??= new();
@@ -162,7 +168,7 @@ static class NewWorldMusic
             foreach (var u in uis.EnumerateObject())
             {
                 var fk = new FormKey(sky.ModKey, Convert.ToUInt32(u.Name, 16));
-                var d = sky.SoundDescriptors.First(x => x.FormKey == fk).DeepCopy();
+                var d = Win<ISoundDescriptorGetter>(fk).DeepCopy();
                 d.SoundFiles.Clear();
                 d.SoundFiles.Add(new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimSoundAssetType>(rec.GetProperty("levelup_sound_file").GetString()!.Replace("{slot}", u.Value.GetString()!)));
                 mod.SoundDescriptors.Add(d);
@@ -174,7 +180,7 @@ static class NewWorldMusic
         if (rec.TryGetProperty("levelup_sound", out var lus))
         {
             var fk = FormKey.Factory("057B44:Skyrim.esm");
-            var d = sky.SoundDescriptors.First(x => x.FormKey == fk).DeepCopy();
+            var d = Win<ISoundDescriptorGetter>(fk).DeepCopy();
             d.SoundFiles.Clear();
             d.SoundFiles.Add(new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimSoundAssetType>(rec.GetProperty("levelup_sound_file").GetString()!.Replace("{slot}", lus.GetString()!)));
             mod.SoundDescriptors.Add(d);

@@ -273,3 +273,23 @@ def test_skyrims_other_stings_and_interface_sounds_play_our_slots():
     made = {p["id"] for p in PIECES["pieces"] if not p.get("pending")}
     assert {s for v in stings.values() for s in v} | set(ui.values()) <= made
     assert all(p["role"].startswith("sting") and p.get("cut_s") for p in PIECES["pieces"] if p["id"] in set(ui.values()))
+
+
+PLUGIN_CS = sorted((REPO / "tools/ArgoniaPlugin").glob("*.cs"))
+MASTER_READ = re.compile(r"CreateFromBinaryOverlay\((?=[^;]*(?:\.esm\"|\bf\b\)|ModKey\.FileName))[^;]*?\)\)?")
+
+
+def test_a_master_is_read_with_its_strings_settled():
+    """A localized master (Skyrim.esm, Update.esm, the DLC) opened with no read parameters makes Mutagen look for the
+    game's plugin listings when a record's text is touched, which Linux has not got: the `esm` stage died so on
+    UISkillIncreaseSD. Every read of a master names Survey.NoStrings (reads) or Survey.Localized / ForeignCopy.Plugin
+    (copies)."""
+    bad = [f"{p.name}: {m.group(0)[:90]}" for p in PLUGIN_CS for m in MASTER_READ.finditer(p.read_text())
+           if "Survey." not in p.read_text()[m.start():m.start() + 260].split(";")[0]]
+    assert not bad, bad
+
+
+def test_music_overrides_copy_the_winner_through_foreign_copy():
+    assert "CreateFromBinaryOverlay" not in CS
+    assert 'fc.Plugin("Skyrim.esm")' in CS
+    assert "sky.SoundDescriptors.First" not in CS and "sky.MusicTypes.First(m => m.FormKey == fk)" not in CS

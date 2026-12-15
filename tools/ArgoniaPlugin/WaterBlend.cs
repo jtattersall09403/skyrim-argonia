@@ -351,7 +351,7 @@ static class WaterBlend
 
     public static int Study(string data)
     {
-        var lo = new[] { "Skyrim.esm", "Update.esm" }.Select(f => SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, f), SkyrimRelease.SkyrimSE)).ToList();
+        var lo = new[] { "Skyrim.esm", "Update.esm" }.Select(f => SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, f), SkyrimRelease.SkyrimSE, Survey.NoStrings)).ToList();
         var water = new Dictionary<FormKey, IWaterGetter>();
         foreach (var m in lo) foreach (var w in m.Waters) water[w.FormKey] = w;
         var grid = new Dictionary<(int, int), FormKey>();
