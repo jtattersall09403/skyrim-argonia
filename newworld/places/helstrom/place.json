@@ -1628,12 +1628,43 @@
     "name": "The Singing House",
     "tier": "AGENT_INVENTED",
     "room": {
-     "copy_of": "kingofthemurkmire.keebahollowlocation/KeebaRoots",
+     "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLumberworks",
      "space": "HR11SingingHouse",
      "arrival": [
       -81871.3,
       62314.8
-     ]
+     ],
+     "rehoused": {
+      "from": "kingofthemurkmire.keebahollowlocation/KeebaRoots",
+      "why": "The Singing House is a Velothi mud tower 19 x 24 m (1,360 x 1,700 units) where the dead are sung and Huzeel-Tan carves their grave stakes; it opened on Keeba Hollow's root caverns, 130 m of tunnels (owner #128 item 39). Lilmoth's lumberworks is one open timber hall of 1,520 x 2,367 units (1.4 times the tower's width, inside Skyrim's measured 0.9 to 2.3), with its carpenters' benches and cypress woodpiles for the stakes; no other Helstrom room copies it"
+     },
+     "strip": {
+      "ResourceObjectSawmillArgonian": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "LeverPushAnimatingMetal": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "MurkmireLumbermill01WaterWheel01B": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "MurkmireLumbermill01WaterWheel02B": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "MurkmireCogs01A": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "MurkmireCogs01B": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "CraftingSmelterArgonianMarkerNPC": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "CoalPileSTATIC": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "BarrelCoal01": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "MiscSackLargeFlat01Coal": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "FXfireWithEmbersHeavy": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "FXSmokeWispsLg2x1": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "FXSmokeLargeClose01": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "MurkmireChimneyMetal": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "MurkmirePipe02": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "BlacksmithHammer01": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "BlacksmithTongs01": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes",
+      "TrollFat": "the lumberworks' mill machinery and smelting: the Singing House saws nothing and smelts nothing; its hall is for singing the dead and carving their stakes"
+     },
+     "drop": {
+      "King of the Murkmire.esp:247102": "the smelters' fire and its light go with the smelters",
+      "King of the Murkmire.esp:24712B": "the smelters' fire and its light go with the smelters",
+      "King of the Murkmire.esp:2470FB": "the smelters' fire and its light go with the smelters",
+      "King of the Murkmire.esp:24712C": "the smelters' fire and its light go with the smelters",
+      "King of the Murkmire.esp:2565E3": "the smelters' fire and its light go with the smelters"
+     }
     },
     "why": "the door of building 11, the Singing House: the house of the dead (the city design's 22 buildings), in its building's own doorway, into its own room (#118)"
    },

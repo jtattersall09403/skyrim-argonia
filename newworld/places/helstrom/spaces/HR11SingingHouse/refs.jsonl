@@ -1,34 +1,70 @@
-{"id":"helstrom.1C1F4798D30NBAAFDQMXWKGV5M","src":"King of the Murkmire.esp:0A849B","removed":true}
-{"id":"helstrom.2GS0SZXWPP2N6N0PKXZE5N7CP9","src":"King of the Murkmire.esp:0A32BF","removed":true}
-{"id":"helstrom.4PJZKGPYGVXSQ672APEK12M1MS","src":"King of the Murkmire.esp:0A3293","removed":true}
-{"id":"helstrom.6812S05ZXZ3QG2WS73KD86F22S","src":"King of the Murkmire.esp:0A3331","removed":true}
-{"id":"helstrom.6FA9TN6W6YE70SDE2NFJD98446","src":"King of the Murkmire.esp:0A849F","removed":true}
-{"id":"helstrom.7YW90ZC04XBCNBW3H0TBEHWBM3","src":"King of the Murkmire.esp:0A8495","removed":true}
-{"id":"helstrom.8ZFM13J6QGD573PFJC1S7AZA02","src":"King of the Murkmire.esp:0A84A2","removed":true}
-{"id":"helstrom.B5RQK41ZB5VCWWJJJDDW2N2HM7","src":"King of the Murkmire.esp:0A849C","removed":true}
-{"id":"helstrom.EE48T2Y56M56K37A2X60FAYCBY","src":"King of the Murkmire.esp:0A32BE","removed":true}
-{"id":"helstrom.ERZHT3W7C0ZJWVW3KPW4G6G1Y9","src":"King of the Murkmire.esp:0A32CD","removed":true}
-{"id":"helstrom.HDQGG482KM6ERN8MRSY687YPVF","src":"King of the Murkmire.esp:0A331C","removed":true}
-{"id":"helstrom.HGZF74XCXXNA4V2JZSJ6421VN9","src":"King of the Murkmire.esp:0A84C8","removed":true}
-{"id":"helstrom.HYG7JYYTZZE5MW3B8F5V77S4ZK","src":"King of the Murkmire.esp:0A84A3","removed":true}
-{"id":"helstrom.KG2ZEBK9JQHHMC9ZAPFCP1T7F6","src":"King of the Murkmire.esp:0A8496","removed":true}
-{"id":"helstrom.QN3XZT3FTKK02F0QP08YC0WR1B","edid":null,"base":"Dragonborn.esm:038BAD","kind":"door","pos":[1918.6038,2506.2998,6607.145],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:09E0D6","door":{"to_space":"exterior","to_ref":"helstrom.JMJN4SBHFB65J8HBCVPK9P5PC2","to_pos":[-81866.2,62419.24,181.37],"to_rot":[0.0,0.0,5.70577],"flags":"0"},"seat":{"mode":"free"}}
-{"id":"helstrom.RM0A84CD","src":"King of the Murkmire.esp:0A84CD","removed":true}
-{"id":"helstrom.RPHR11001","base":"Here There Be Monsters - Curse of Cipactli.esp:2EF781","kind":"clutter","pos":[2080.0,860.0,6280.76],"rot":[0.0,0.0,2.79253],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a grave stake of Helstrom's dead, its mark carved by Huzeel-Tan, at the foot of the way in","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11002","base":"Here There Be Monsters - Curse of Cipactli.esp:2EF782","kind":"clutter","pos":[2170.0,880.0,6279.43],"rot":[0.0,0.0,3.22886],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"another stake, newer, the mark still pale","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11003","base":"Here There Be Monsters - Curse of Cipactli.esp:2EF783","kind":"clutter","pos":[2255.0,850.0,6280.67],"rot":[0.0,0.0,3.57792],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a child's short stake","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11004","base":"Here There Be Monsters - Curse of Cipactli.esp:2EF785","kind":"clutter","pos":[2125.0,790.0,6272.0],"rot":[0.0,0.0,3.05433],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"an old stake, the mark worn","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11005","base":"Skyrim.esm:02D847","kind":"clutter","pos":[2130.0,900.0,6276.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern among the stakes, where Ekaneesh sings the dead","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11005L","base":"Skyrim.esm:0B735D","kind":"light","pos":[2132.6,900.8,6259.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
-{"id":"helstrom.RPHR11006","base":"Skyrim.esm:02D847","kind":"clutter","pos":[2215.0,905.0,6272.05],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second lantern among the stakes","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11006L","base":"Skyrim.esm:0B735D","kind":"light","pos":[2217.6,905.8,6259.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
-{"id":"helstrom.RPHR11007","base":"Skyrim.esm:0C841C","kind":"clutter","pos":[2100.0,890.0,6276.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"candles left by mourners at a stake","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11008","base":"Skyrim.esm:0C841C","kind":"clutter","pos":[2240.0,880.0,6273.32],"rot":[0.0,0.0,0.87266],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"candles left at the child's stake","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11009","base":"Here There Be Monsters - Curse of Cipactli.esp:2EF782","kind":"clutter","pos":[1830.0,1650.0,6401.39],"rot":[0.0,0.0,1.74533],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the newest stakes line the way down, the dead most lately sung nearest the door","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11010","base":"Here There Be Monsters - Curse of Cipactli.esp:2EF781","kind":"clutter","pos":[1995.0,1600.0,6356.5],"rot":[0.0,0.0,4.53786],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a stake across the way from it","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11011","base":"Skyrim.esm:02D847","kind":"clutter","pos":[1850.0,1610.0,6384.11],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern at the foot of the newest stake","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11011L","base":"Skyrim.esm:0B735D","kind":"light","pos":[1852.6,1610.8,6368.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
-{"id":"helstrom.RPHR11012","base":"Skyrim.esm:02D847","kind":"clutter","pos":[1975.0,1560.0,6375.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a candle lantern at the stake across the way","tier":"AGENT_INVENTED"}
-{"id":"helstrom.RPHR11012L","base":"Skyrim.esm:0B735D","kind":"light","pos":[1977.6,1560.8,6358.4],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:02D847 carries"}
-{"id":"helstrom.STEKCWWW2FJ0WC4TB88H6AVD3E","src":"King of the Murkmire.esp:0A84BA","removed":true}
-{"id":"helstrom.SV5GH0W2SRGDKJA2JMAEGFC0EC","src":"King of the Murkmire.esp:0A3336","removed":true}
+{"id":"helstrom.00V6HHYNC6WCX4M9J11FTFGD0B","src":"King of the Murkmire.esp:24C2B7","removed":true}
+{"id":"helstrom.0T9WV87B8M6RGQWE3FA4ERE4JB","src":"King of the Murkmire.esp:24711A","removed":true}
+{"id":"helstrom.12WAXD83V9FHATBF205AJXBH65","src":"King of the Murkmire.esp:24710D","removed":true}
+{"id":"helstrom.23XT9XTTWK3W6AWRA0R7MZKCH4","src":"King of the Murkmire.esp:2470F1","removed":true}
+{"id":"helstrom.2C80FMJTVTM49Q1VEWN8M4H3AD","src":"King of the Murkmire.esp:2470F9","removed":true}
+{"id":"helstrom.2C9YVCKB4K4Q3C5DRHPFKK1WBJ","src":"King of the Murkmire.esp:2470F2","removed":true}
+{"id":"helstrom.2TTTWHHGDJ0W3P3ZHM2Y9Y3J1Y","src":"King of the Murkmire.esp:241F1E","removed":true}
+{"id":"helstrom.352XBSV46K8A25K1TF55QZK6SF","src":"King of the Murkmire.esp:24C2CC","removed":true}
+{"id":"helstrom.3Q69BVJZPABYS66TBTGZQ2AEP4","src":"King of the Murkmire.esp:247113","removed":true}
+{"id":"helstrom.4FG4ZQZYCDDWR77D07RHNPV1RK","src":"King of the Murkmire.esp:247148","removed":true}
+{"id":"helstrom.4FYYBE4V0TFXFHQQCAVR8134Z2","src":"King of the Murkmire.esp:241F11","removed":true}
+{"id":"helstrom.4GDGPTD6A6SEVAH8Q7Q84FTT2B","src":"King of the Murkmire.esp:247140","removed":true}
+{"id":"helstrom.4RBBGZ8XYN17JET9117TF6DSQ7","src":"King of the Murkmire.esp:2470E8","removed":true}
+{"id":"helstrom.5DEW7GY1C75B3GBXW06QRAK287","src":"King of the Murkmire.esp:2470F0","removed":true}
+{"id":"helstrom.763YZ6KWTVFC3C0P009FDVDA4X","src":"King of the Murkmire.esp:247142","removed":true}
+{"id":"helstrom.78ZGHQ5QP5EJ4499Y7VWVJDSHK","src":"King of the Murkmire.esp:2470F5","removed":true}
+{"id":"helstrom.7A8K2XRGWV7HRS5HTFBT5PM365","src":"King of the Murkmire.esp:247116","removed":true}
+{"id":"helstrom.7TZ6FJHY32TV2SZ7XHX36MWF14","src":"King of the Murkmire.esp:2470EA","removed":true}
+{"id":"helstrom.9FX8N5EDRC3TX2HZ39QAGFC860","src":"King of the Murkmire.esp:247114","removed":true}
+{"id":"helstrom.9KFCQ3VP20DJS9DTHVANHSZKBD","src":"King of the Murkmire.esp:247138","removed":true}
+{"id":"helstrom.9N19FE8KBREF5C3X5JN08TVRWD","src":"King of the Murkmire.esp:247101","removed":true}
+{"id":"helstrom.BBKZJA3WE82126RYK4G23Z7NTE","src":"King of the Murkmire.esp:24C2B8","removed":true}
+{"id":"helstrom.BDMNZN2B790KM3XWB9KDFS2AHV","src":"King of the Murkmire.esp:24714A","removed":true}
+{"id":"helstrom.BPQ97GZ7H3SSDGAB8RBYBQ94GX","src":"King of the Murkmire.esp:247141","removed":true}
+{"id":"helstrom.CGZ3MPQPQM1W0T03VGY4Q2665B","src":"King of the Murkmire.esp:2470ED","removed":true}
+{"id":"helstrom.CKEDTEERAQQJWEGM9RYPCT37QJ","src":"King of the Murkmire.esp:2470F3","removed":true}
+{"id":"helstrom.CP79WRKV15B2S1TXTASVBV41CV","src":"King of the Murkmire.esp:2470FA","removed":true}
+{"id":"helstrom.CR9V0SE1W0WJJB4EWC8MFNGGYQ","src":"King of the Murkmire.esp:24712C","removed":true}
+{"id":"helstrom.D2CVRX4VHKTRE43ZH6KTQYZY5W","src":"King of the Murkmire.esp:24713E","removed":true}
+{"id":"helstrom.DMXV0RDT4P7WZZVHTRA906RCT2","src":"King of the Murkmire.esp:247133","removed":true}
+{"id":"helstrom.DPX50VBCQG156WDBX3TKR1YYFT","src":"King of the Murkmire.esp:2470FB","removed":true}
+{"id":"helstrom.EFB0WM1DQK5RHJ5JGTMQFJ22RV","src":"King of the Murkmire.esp:241F5F","removed":true}
+{"id":"helstrom.EVK1MPR0VAWB5NS1YVN35X3PJ9","src":"King of the Murkmire.esp:24711B","removed":true}
+{"id":"helstrom.F44BCEHYS3ET2MTADP9PJT54JW","src":"King of the Murkmire.esp:251445","removed":true}
+{"id":"helstrom.FD8RZMY3NFHQ72HX9BGB587ZW0","src":"King of the Murkmire.esp:241F5E","removed":true}
+{"id":"helstrom.FQP4EB6409Q0B1G7HGNYSD0PGV","src":"King of the Murkmire.esp:2470F4","removed":true}
+{"id":"helstrom.FSGT5MNH6G0W87XF280AD45W5T","src":"King of the Murkmire.esp:2470EF","removed":true}
+{"id":"helstrom.FXXKZAA0QEXK285HRFZGKRD1DE","src":"King of the Murkmire.esp:24713C","removed":true}
+{"id":"helstrom.GNV0HS4F5VRB278N2AJNPD45MT","src":"King of the Murkmire.esp:25144D","removed":true}
+{"id":"helstrom.GRX6YHCCAWZ7635CKE14CYAXK5","src":"King of the Murkmire.esp:241ED6","removed":true}
+{"id":"helstrom.HGHMTYKPBS2E0JJESHAAE3V0WP","src":"King of the Murkmire.esp:2565E3","removed":true}
+{"id":"helstrom.HRA4AY6FZM1YMJ4P5ZM3FRDG2H","src":"King of the Murkmire.esp:24710E","removed":true}
+{"id":"helstrom.HZZY1Y37W15RD5PVM3G99DD6TJ","src":"King of the Murkmire.esp:247136","removed":true}
+{"id":"helstrom.JRQJVKSE24QCF7RCYH90KK99ZM","src":"King of the Murkmire.esp:24C2C9","removed":true}
+{"id":"helstrom.JSXZTQMB8BY69GBR004479DJP1","src":"King of the Murkmire.esp:24711C","removed":true}
+{"id":"helstrom.K8RMHB7JGWJY4X97QT3NSD5XVM","src":"King of the Murkmire.esp:247115","removed":true}
+{"id":"helstrom.KF69MR9Z66D32H751BXBR3NQTE","src":"King of the Murkmire.esp:2470F7","removed":true}
+{"id":"helstrom.KTQGTWZ5S2QP3001GY98AHDZ53","src":"King of the Murkmire.esp:247100","removed":true}
+{"id":"helstrom.MC3Z7M783RYS0H3RX333W7NN4Y","src":"King of the Murkmire.esp:2470EE","removed":true}
+{"id":"helstrom.N5HFW60E808NPX7TMN6MWQSVNM","src":"King of the Murkmire.esp:24C2B9","removed":true}
+{"id":"helstrom.N8XGRNDK183EDETVY9CM7Q5R6W","src":"King of the Murkmire.esp:24C2B5","removed":true}
+{"id":"helstrom.NAARJJ79PCS2EC0S45XGDEDW2S","src":"King of the Murkmire.esp:251441","removed":true}
+{"id":"helstrom.QE3KS2VP9Q9VCPXEYZ3ERXSB4B","src":"King of the Murkmire.esp:25144E","removed":true}
+{"id":"helstrom.QETWKYBZV9ZWZK5XSBTRKHZMPY","src":"King of the Murkmire.esp:24713D","removed":true}
+{"id":"helstrom.QQW21PVTZYXSSGSNJ8HRVK8P2Q","src":"King of the Murkmire.esp:24710C","removed":true}
+{"id":"helstrom.R177MSMF90DHCVCX0HCNBE0BWA","src":"King of the Murkmire.esp:24713F","removed":true}
+{"id":"helstrom.R17JBR9KSRYWBDT963PQV5CTNC","src":"King of the Murkmire.esp:24712B","removed":true}
+{"id":"helstrom.RB0G5QSR5KFCMPSAPAZSK675QK","src":"King of the Murkmire.esp:24C2B6","removed":true}
+{"id":"helstrom.T436FXMKAH2FM1ZZG6T8ZPMPPK","src":"King of the Murkmire.esp:247135","removed":true}
+{"id":"helstrom.W4BBHEVVZBD7Z2S247CX2RP44T","src":"King of the Murkmire.esp:2470EB","removed":true}
+{"id":"helstrom.WHQZZTG5Y7PT2G6VFY4N7Z5SYZ","src":"King of the Murkmire.esp:2470E9","removed":true}
+{"id":"helstrom.X6BDQ5M9T6ZXYZ6ZBGJ3GQTX1C","src":"King of the Murkmire.esp:2470EC","removed":true}
+{"id":"helstrom.XE69QPJ049MSKRTDWM7V7Z3TQ6","src":"King of the Murkmire.esp:247102","removed":true}
+{"id":"helstrom.XRA70DZE4BKBX9TGWXF6YVBN5J","src":"King of the Murkmire.esp:251440","removed":true}
+{"id":"helstrom.YXEZ7T2M1BQR1KPMQRX3ZTKB2G","src":"King of the Murkmire.esp:24C2CD","removed":true}
+{"id":"helstrom.Z31R52VTXBVTHSAE9CGQRR8HDN","src":"King of the Murkmire.esp:24C2CB","removed":true}
+{"id":"helstrom.Z44N0TZVEKRAVSJKDA7VSGBEXS","src":"King of the Murkmire.esp:247134","removed":true}
+{"id":"helstrom.Z4H4H7VB5H19FPD877SVNRHDRQ","src":"King of the Murkmire.esp:24C2CA","removed":true}
+{"id":"helstrom.Z90TEVFHG64CJZMCFGYREHSRGB","src":"King of the Murkmire.esp:251444","removed":true}
+{"id":"helstrom.ZNBTME97S025TMEAHH33C2GNSK","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[4654.5737,-7403.8447,5835.8965],"rot":[0,0,1.5707964],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:241E51","door":{"to_space":"exterior","to_ref":"helstrom.JMJN4SBHFB65J8HBCVPK9P5PC2","to_pos":[-81866.2,62419.24,181.37],"to_rot":[0.0,0.0,5.76901],"flags":"0"},"seat":{"mode":"free"}}
