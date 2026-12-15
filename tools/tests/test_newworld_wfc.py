@@ -19,9 +19,9 @@ def test_table_is_its_source():
 
 
 def test_check_catches_bad_rows():
-    errs = wfcdb.check(src=[{"id": "no-such-place", "score": 7, "variant": "maze", "form": "", "reason": "x"}])
+    errs = wfcdb.check(src=[{"id": "no-such-place", "score": 7, "variant": "maze", "form": "stilts", "reason": ""}])
     text = "\n".join(errs)
-    assert "no such place" in text and "score must be" in text and "variant must be" in text and "form is empty" in text
+    assert "no such place" in text and "score must be" in text and "variant must be" in text and "reason is empty" in text and "form is stored here" in text
     assert "town-like and not scored" in text
 
 

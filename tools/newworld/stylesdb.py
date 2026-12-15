@@ -6,9 +6,14 @@ its own row (only where its record or a ruling says so), its kind's (ruins, wrec
 its culture's, then its region's. Every region and every culture has a row, so every place resolves.
 
     python3 -m tools.newworld.stylesdb load            # rewrite the table alone (build_db does it with the rest)
-    python3 -m tools.newworld.stylesdb check           # every place resolves; every kit id is a held mod
+    python3 -m tools.newworld.stylesdb check           # every place resolves; kits held; looks agree; no second copy
     python3 -m tools.newworld.stylesdb show <place>    # a place's style, where it comes from, its grounding
-    python3 -m tools.newworld.stylesdb page [--out P]  # the kit trials page's per-region data (styles-by-region.json)
+    python3 -m tools.newworld.stylesdb page --out P    # the per-region data the kit trials page reads, to a file
+
+This file is the only place a building style is stored. Everything else reads it through resolve() (show, page_data,
+region_markdown, wfcdb's "built as"); a place record's "look" note is the research text a row cites, and check() fails
+when a town-like place's look names a way of building its resolved row does not carry, or when any other file under
+newworld/sources carries a style's structured columns.
 """
 from __future__ import annotations
 
@@ -22,11 +27,30 @@ from tools.newworld import frame as f
 
 STYLES = f.ROOT / "sources" / "styles" / "building_styles.jsonl"
 DEPENDENCIES = f.ROOT.parent / "mods" / "dependencies.json"
-PAGE_OUT = f.ROOT / "sources" / "styles" / "styles-by-region.json"
 TABLE = "building_style"
 KEYS = ("place_id", "place_kind_id", "culture_id", "region_id")   # resolution order, first to last
 COLUMNS = ("builds", "materials", "form", "reference", "kits", "grounding", "source")
 BASE_GAME = "skyrim"
+RECORDS = f.ROOT / "sources" / "research" / "places"
+SOURCES = f.ROOT / "sources"
+# the kinds whose look is checked against their resolved style: places people build and live in as a town
+LOOK_KINDS = ("city", "town", "village", "fort", "keep")
+# a way of building a look can name (any of its words) and what the resolved row must then carry (any of its words)
+LOOK_TERMS = (
+    (("stilt", "on posts", "raised plank platform", "on grey pilings", "on piles"), ("stilt", "pile", "platform", "post")),
+    (("mound",), ("mound",)),
+    (("raft-mounted", "raft-house", "raft house", "on rafts"), ("raft",)),
+    (("thatch", "reed house", "reed hut", "reed roof", "reed-roofed", "reed buildings"), ("thatch", "reed")),
+    (("mud hut", "mud dome", "mud-plaster", "mud-brick", "clay-walled"), ("mud", "clay")),
+    (("brick",), ("brick",)),
+    (("plaster",), ("plaster",)),
+    (("stone wall", "stone keep", "stone fort", "walled city", "stone-footed", "stone footing", "imperial stone",
+      "ornate stone", "squared stone", "stone imperial", "stone customs", "grey stone", "of stone"), ("stone",)),
+    (("ayleid-founded",), ("ayleid",)),
+    (("dunmer-built", "dunmer ornate", "dunmer and imperial"), ("dunmer",)),
+    (("beached ship",), ("ship",)),
+)
+STRUCTURED = {"builds", "materials", "form", "kits"}
 
 
 def rows(path: Path = STYLES) -> list[dict]:
@@ -106,7 +130,60 @@ def check(w=None, styles: list[dict] | None = None) -> list[str]:
     for p in world_rows(w, "place"):
         if resolve(p, idx)[0] is None:
             errs.append(f"place {p['id']}: resolves to no building style")
+    lk = looks()
+    for p in world_rows(w, "place"):
+        r, by = resolve(p, idx)
+        if r is None or p["place_kind_id"] not in LOOK_KINDS or p["id"] not in lk:
+            continue
+        miss = look_disagrees(lk[p["id"]], r)
+        if miss:
+            errs.append(f"place {p['id']}: its record's look says {', '.join(repr(m) for m in miss)}, its style "
+                        f"{r['id']} (by its {by.replace('_id', '').replace('_', ' ')}) does not: give it its own row "
+                        f"from its record's words, or correct the row it inherits")
+    for fp in second_copies():
+        errs.append(f"{fp}: carries a building style's columns ({', '.join(sorted(STRUCTURED))}); the style table "
+                    f"({STYLES.relative_to(f.ROOT.parent)}) is their only home: read stylesdb.resolve instead")
     return errs
+
+
+def looks(path: Path = RECORDS) -> dict[str, str]:
+    """Each place record's look note (the research text a style row cites), by place id."""
+    out = {}
+    for fp in sorted(path.glob("*.json")):
+        for r in json.loads(fp.read_text()).get("records", []):
+            for n in r.get("notes", []):
+                if n.get("aspect") == "look":
+                    out[r["id"]] = n["text"]
+    return out
+
+
+def look_disagrees(look: str, row: dict) -> list[str]:
+    """The ways of building a look names that the style row does not carry (empty: they agree)."""
+    lk = look.lower()
+    have = " ".join((row.get(c) or "") for c in ("builds", "materials", "form")).lower()
+    return [said[0] for said, need in LOOK_TERMS
+            if any(s in lk for s in said) and not any(n in have for n in need)]
+
+
+def second_copies(root: Path = SOURCES) -> list[str]:
+    """Files under newworld/sources, other than the style table, that carry two or more of a style's columns."""
+    hits = []
+
+    def has(o) -> bool:
+        if isinstance(o, dict):
+            return len(STRUCTURED & set(o)) >= 2 or any(has(v) for v in o.values())
+        return isinstance(o, list) and any(has(v) for v in o)
+    for fp in sorted(list(root.rglob("*.json")) + list(root.rglob("*.jsonl"))):
+        if fp.resolve() == STYLES.resolve():
+            continue
+        try:
+            txt = fp.read_text(encoding="utf-8")
+            objs = [json.loads(x) for x in txt.splitlines() if x.strip()] if fp.suffix == ".jsonl" else [json.loads(txt)]
+        except (ValueError, UnicodeDecodeError):
+            continue
+        if any(has(o) for o in objs):
+            hits.append(str(fp.relative_to(root.parent)))
+    return hits
 
 
 def show(pid: str, w=None) -> str:
@@ -202,7 +279,10 @@ def main(argv: list[str]) -> int:
         print(show(argv[1]))
         return 0
     if argv[:1] == ["page"]:
-        out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else PAGE_OUT
+        if "--out" not in argv:
+            print(__doc__)
+            return 2
+        out = Path(argv[argv.index("--out") + 1])
         out.write_text(json.dumps(page_data(), indent=1, ensure_ascii=False) + "\n")
         print(out)
         return 0

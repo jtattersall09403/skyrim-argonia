@@ -22,10 +22,11 @@ from pathlib import Path
 
 from tools.argonia_world import db
 from tools.newworld import frame as f
+from tools.newworld import stylesdb
 
 SOURCE = f.ROOT / "sources" / "wfc" / "wfc_suitability.jsonl"
 TABLE = "wfc_suitability"
-COLUMNS = ("score", "variant", "form", "reason")
+COLUMNS = ("score", "variant", "reason")
 VARIANTS = ("labyrinth", "custom kit", "plan and fill", "not suited")
 # the place kinds that are town-like: every settlement kind with more than one household, stilt villages abandoned
 # or not, tribal camps, and forts and keeps that house people (place_kind.jsonl)
@@ -77,9 +78,10 @@ def check(w=None, src: list[dict] | None = None) -> list[str]:
             errs.append(f"{r['id']}: score must be a whole number 0 to 5")
         if r.get("variant") not in VARIANTS:
             errs.append(f"{r['id']}: variant must be one of {', '.join(VARIANTS)}")
-        for c in ("form", "reason"):
-            if not (r.get(c) or "").strip():
-                errs.append(f"{r['id']}: {c} is empty")
+        if not (r.get("reason") or "").strip():
+            errs.append(f"{r['id']}: reason is empty")
+        if "form" in r:
+            errs.append(f"{r['id']}: form is stored here; what a place is built as is its building style (stylesdb)")
     for p in town_places(w):
         if p["id"] not in ids:
             errs.append(f"place {p['id']} ({p['place_kind_id']}): town-like and not scored")
@@ -88,11 +90,15 @@ def check(w=None, src: list[dict] | None = None) -> list[str]:
 
 def listing(min_score: int = 0, variant: str | None = None, w=None) -> list[dict]:
     w = w or db.open(f.ROOT)
-    names = {p["id"]: (p["name"], p["place_kind_id"]) for p in world_rows(w, "place")}
+    places = {p["id"]: p for p in world_rows(w, "place")}
+    names = {i: (p["name"], p["place_kind_id"]) for i, p in places.items()}
+    idx = stylesdb.index(stylesdb.rows())
     out = []
     for r in world_rows(w, TABLE):
         if r["score"] >= min_score and (variant is None or r["variant"] == variant):
-            out.append(r | {"name": names.get(r["place_id"], ("?", "?"))[0], "kind": names.get(r["place_id"], ("?", "?"))[1]})
+            st = stylesdb.resolve(places[r["place_id"]], idx)[0] if r["place_id"] in places else None
+            out.append(r | {"name": names.get(r["place_id"], ("?", "?"))[0], "kind": names.get(r["place_id"], ("?", "?"))[1],
+                            "form": (st or {}).get("form", "-")})
     return sorted(out, key=lambda r: (-r["score"], r["name"]))
 
 
@@ -120,7 +126,7 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["show"] and len(argv) > 1:
         r = next((r for r in listing() if r["place_id"] == argv[1]), None)
         print(f"{argv[1]}: not scored" if r is None else
-              f"{r['name']} ({r['kind']}): {r['score']} of 5, {r['variant']}. Built as: {r['form']}. {r['reason']}")
+              f"{r['name']} ({r['kind']}): {r['score']} of 5, {r['variant']}. Built as: {r['form'].rstrip('.')}. {r['reason']}")
         return 0 if r else 1
     print(__doc__)
     return 2

@@ -898,6 +898,11 @@ def main(argv=None) -> int:
         ok = step("sellers' goods (every trader row)", [_py(), "-m", "tools.newworld.seller_lint"],
                   "python -m tools.newworld.seller_lint lists each row: name goods the player can use "
                   "(place-research, step 8)")
+    if ok and any(p.startswith(("newworld/sources/research/", "newworld/sources/styles/", "newworld/sources/wfc/"))
+                  for p in paths):
+        ok = step("building style in one home, agreeing with every town's look", [_py(), "-m", "tools.newworld.stylesdb", "check"],
+                  "python -m tools.newworld.stylesdb check names each place or file: correct the culture's row in "
+                  "building_styles.jsonl, or give the place its own row from its record's words (place-research, step 1)")
     if ok and any(p.startswith("newworld/sources/magic/") or p.startswith("newworld/sources/stock/places/")
                   or p == "tools/newworld/spell_ways.py" for p in paths):
         ok = step("every player spell has a way", [_py(), "-m", "tools.newworld.spell_ways", "check"],

@@ -125,19 +125,25 @@ same commit as the grep that brings every live file to the new name.
 
 ## styles: how a place builds
 
-Not a rule of `consistency.py`: the home is the `building_style` table (source
-`newworld/sources/styles/building_styles.jsonl`), and a place's style is derived, never stored on the place. A place
-takes its own row (only where a ruling or its record says so), else its kind's (ruins, wrecks, caves), its
-culture's, else its region's. `python3 -m tools.newworld.stylesdb check` (and `tools/tests/test_newworld_styles.py`)
-fails when a culture or region has no row, a place resolves to none, or a row names a mod we do not hold. A record's
-look prose (region_note look, culture about) that contradicts its style is worked with the ladder in
-[consistency](consistency.md): the cheaper prose gives way.
+Not a rule of `consistency.py`: the `building_style` table (source `newworld/sources/styles/building_styles.jsonl`)
+is the only place a building style (builds, materials, form, reference, kits) is stored. A place's style is derived
+by `stylesdb.resolve`, never stored on the place or anywhere else: its own row, else its kind's (ruins, wrecks,
+caves), its culture's, else its region's. Every other holder reads it through the resolver (`tools.places style`,
+the explorer's region pages, the kit trials page, `wfcdb`'s "built as"). A culture's row describes how the whole
+culture builds, its towns and its villages; a place whose record's look truly differs from its culture gets its own
+row, built from its record's words and citing them, and nothing else restates it. The place record's look note is
+the research text the rows cite and stays as written. `python3 -m tools.newworld.stylesdb check` (and
+`tools/tests/test_newworld_styles.py`) fails when a culture or region has no row, a place resolves to none, a row
+names a mod we do not hold, a city, town, village, fort or keep's look names a way of building (stilts, mounds,
+rafts, thatch, mud, brick, plaster, stone, Ayleid or Dunmer work, a beached ship) its resolved row does not carry,
+or any other file under `newworld/sources` carries a style's columns. On a look failure, correct the culture's row
+when the look is its culture's way (most of its places say it), else give the place its own row.
 
 ## WFC suitability: how well a town-like place suits a block generator
 
 Not a rule of `consistency.py`: the home is the `wfc_suitability` table (source
 `newworld/sources/wfc/wfc_suitability.jsonl`), one row per town-like place (score 0 to 5, the variant that suits it,
-what it is built as, why), scored from the place's record on the side lane's trials. It changes no record's prose and
+why; what it is built as is read from its building style), scored from the place's record on the side lane's trials. It changes no record's prose and
 orders no rebuild: a carried place stays carried (decision 0041). `python3 -m tools.newworld.wfcdb check` (and
 `tools/tests/test_newworld_wfc.py`) fails when a town-like place has no row or a row is invalid; a new town-like place
 is scored when its record is written. `python3 -m tools.newworld.wfcdb list [--min N] [--variant V]` lists them.

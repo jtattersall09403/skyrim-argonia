@@ -70,6 +70,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   words never do; a person's day, a trainer's skill or a stop's destinations do.
 - A seller's give in a place record names goods the player can use, a general trader two beyond food and plain
   wares (**sellers' goods**): `python3 -m tools.newworld.seller_lint` (seconds), run by `make land` on every record change.
+- A building style is stored only in `newworld/sources/styles/building_styles.jsonl`, and every city, town, village,
+  fort and keep's record look agrees with the style it resolves to (**building style**): `python3 -m
+  tools.newworld.stylesdb check` (seconds), run by `make land` on a change to a record, the styles or the WFC table;
+  a look that disagrees is cured by correcting its culture's row, or by the place's own row from its record's words.
 - Every spell a player can cast is sold, found or taught (**spell ways**): `python -m tools.newworld.spell_ways check` (seconds), run by `make land` on a change to `magic.json`, `sellers.json`, `distribution.json` or a stock source; a new seller is a row in `sellers.json`, then `python -m tools.newworld.spell_ways run`.
 - A place's people are cast by race to its record's `demographics`: a place whose people are cast has the entry in its
   record, and each race is cast within a whole person of its count, or the entry says why not (`strays`). The place's

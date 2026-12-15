@@ -38,8 +38,21 @@ def test_tsonac_and_its_people_are_owner_grounded():
     assert by["region.arnesian-jungle"]["grounding"] == "EXTRAPOLATED"
 
 
-def test_page_data_is_committed_and_fresh():
+def test_page_data_is_whole():
     data = stylesdb.page_data()
     assert len(data["regions"]) == len(stylesdb.world_rows(db.open(f.ROOT), "region"))
     assert all(g["style"] and g["summary"] for g in data["regions"])
-    assert json.loads(stylesdb.PAGE_OUT.read_text()) == json.loads(json.dumps(data, ensure_ascii=False))
+
+
+def test_look_disagreement_is_caught():
+    row = {"builds": "Mound villages.", "materials": "Red clay and reed thatch.", "form": "Clay houses on mounds."}
+    assert stylesdb.look_disagrees("Reed-thatched houses on red mounds.", row) == []
+    assert stylesdb.look_disagrees("Stilt houses round a beached ship.", row) == ["stilt", "beached ship"]
+
+
+def test_a_second_copy_is_caught(tmp_path):
+    (tmp_path / "styles").mkdir()
+    (tmp_path / "other.jsonl").write_text(json.dumps({"id": "x", "form": "stilts", "materials": "reed"}) + "\n")
+    (tmp_path / "fine.json").write_text(json.dumps({"form": "low"}))
+    assert stylesdb.second_copies(tmp_path) == [f"{tmp_path.name}/other.jsonl"]
+    assert stylesdb.second_copies() == []

@@ -1430,8 +1430,7 @@ CREATE TABLE "wfc_suitability" (
   "place_id" TEXT NOT NULL PRIMARY KEY REFERENCES "place"("id"),
   "score" INTEGER NOT NULL CHECK ("score" BETWEEN 0 AND 5),
   "variant" TEXT NOT NULL CHECK ("variant" IN ('labyrinth', 'custom kit', 'plan and fill', 'not suited')),
-  "form" TEXT NOT NULL,                  -- what it is built as, from its record or building style
-  "reason" TEXT NOT NULL                 -- one sentence
+  "reason" TEXT NOT NULL                 -- one sentence; what it is built as is its building style (stylesdb.resolve)
 );
 
 -- A material's standing in a region: local (made or found there), traded (carried in), scarce, or absent (never held

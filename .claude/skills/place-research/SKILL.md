@@ -31,9 +31,12 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    place follows by extrapolation from the lore, its kind, its culture, its region and its neighbours on the map.
    A neighbouring province may be drawn on with the reason (a wreck out of Morrowind, Cyrodiil, Elsweyr or
    Valenwood). Every extrapolation agrees with the one story and timeline in `story/lore/extrapolation/`.
-   How it looks is read from its building style (`python -m tools.places style <place>`: its culture's, its
-   kind's or its region's row of `newworld/sources/styles/building_styles.jsonl`) and agrees with it. A place that
-   builds otherwise than its people or region (a ruling, or its record's own reason) gets its own row there; a new
+   How it builds lives only in `newworld/sources/styles/building_styles.jsonl`, the one home of builds,
+   materials, form, reference and kits; a place reads it through `python -m tools.places style <place>` (its own
+   row, else its kind's, its culture's or its region's). The record's look note is research text (setting,
+   landmarks, the buildings seen) and agrees with that style. Where it does not: if the look is the culture's way
+   (most of its places say it), correct the culture's row, which describes its towns and villages alike; else give
+   the place its own row from the record's words, citing file and line. A culture row never restates one town. A new
    culture, region or ruin kind gets its row, grounded as LORE (file and line), OWNER (his words) or EXTRAPOLATED
    (what it rests on: the region's look, its local materials, its neighbours), with the held mods that carry it.
    Who holds it is written twice over: `held_by` in plain words, and `influences` (FORMAT.md, Influences), one row
@@ -148,8 +151,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 2. Build (`python3 -m tools.newworld.build_db`) and check: no note text appears twice across all research files,
    nor the same sentence with only names swapped; the build runs with no place left unresearched;
    `python3 -m tools.newworld.place_danger check`, `python3 -m tools.newworld.travel check`,
-   `python3 -m tools.newworld.stylesdb check` (every place resolves to a building style; `stylesdb page` rewrites
-   the kit trials page's per-region file, `newworld/sources/styles/styles-by-region.json`) and
+   `python3 -m tools.newworld.stylesdb check` (every place resolves to a building style, every town-like look
+   agrees with its style, no other source file stores a style's columns) and
    `python3 -m tools.newworld.record_check` (the consistency checker's place rules: population against its tier and, for villages and up, its peers, water words and siting against the
    ground, Hist pools as sap, and the gives against the disposition: no fight against people at a friendly lived
    place, no service at a hostile or abandoned one, a second loot store only as a fight's reward, a trade only

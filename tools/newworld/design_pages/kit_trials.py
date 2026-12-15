@@ -9,7 +9,7 @@ gathered pictures under the building kinds we mean to make, then game art, conce
 place we have, then southern Morrowind (the Telvanni, the giant mushrooms, the Bitter Coast); Moebius and
 Beyond Skyrim: Argonia stay. The pictures are reference only and never enter the repo: they are read from
 ~/.argonia/state/kit-trials/refs, written beside the page as r/<file>.jpg, and listed with source, author and licence
-in kit_trials_refs.json. The building styles by region (newworld/sources/styles/styles-by-region.json) go first, one
+in kit_trials_refs.json. The building styles by region (stylesdb.page_data(), read from the one style table) go first, one
 card per region. The notes widget goes on last (page_notes inject, page kit-trials).
 
 An artifact holds at most 512 files, so the gathered references and the made kit's sections are packed: each such
@@ -25,7 +25,7 @@ import json
 import re
 from pathlib import Path
 
-from tools.newworld import page_notes
+from tools.newworld import page_notes, stylesdb
 
 HERE = Path(__file__).parent
 STATE = Path.home() / ".argonia/state/kit-trials"
@@ -90,7 +90,6 @@ def _pack(page: str, out: Path, sids: list[str]) -> tuple[str, list[str]]:
     return page, made
 
 
-REGIONS = Path(__file__).parents[3] / "newworld/sources/styles/styles-by-region.json"
 
 
 def _grounding(st: dict) -> str:
@@ -110,13 +109,12 @@ def _style(st: dict) -> str:
     return " ".join(H.escape(x.rstrip(".") + ".") for x in parts if x)
 
 
-def _regions(path: Path | None, first_gallery: str) -> tuple[str, str]:
-    """The building styles by region (styles-by-region.json): one card each (thumbs and a note), opening to the
+def _regions(data: dict | None, first_gallery: str) -> tuple[str, str]:
+    """The building styles by region (stylesdb.page_data()): one card each (thumbs and a note), opening to the
     region's style and where it comes from, then each people's style where it differs from the region's. A region
     with pictures or kit trials links down to them; every other says it has none yet."""
-    if not path or not Path(path).exists():
+    if not data:
         return "", ""
-    data = json.loads(Path(path).read_text())
     regs = data["regions"]
     cards = []
     for r in regs:
@@ -161,7 +159,7 @@ REGION_CSS = (".rgs{display:grid;gap:6px}.rg{border:1px solid #8884;border-radiu
               ".rg-s{margin:6px 0}.rg-k,.rg-l{font-size:13px;margin:3px 0}.rg-c{font-size:13px;margin:3px 0 3px 12px}")
 
 
-def build(live: str, out: Path, regions: Path | None = None) -> str:
+def build(live: str, out: Path, regions: dict | None = None) -> str:
     m = json.loads(MANIFEST.read_text())
     secs, nav = [], []
 
@@ -218,12 +216,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kit_trials")
     ap.add_argument("--live", default=str(STATE / "page/live-index.html"))
     ap.add_argument("--out", default=str(STATE / "page/out"))
-    ap.add_argument("--regions", default=str(REGIONS), help="the building styles by region (styles-by-region.json)")
+    ap.add_argument("--no-regions", action="store_true", help="leave out the building styles by region")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     live = Path(a.live).read_text()
-    (out / "index.html").write_text(build(live, out, Path(a.regions) if a.regions else None))
+    (out / "index.html").write_text(build(live, out, None if a.no_regions else stylesdb.page_data()))
     packed = set()
     for sid in PACKED_TRIALS:
         sec = re.search(rf'<section id="{sid}">(.*?)</section>', live, re.S)

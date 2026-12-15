@@ -59,15 +59,14 @@ def test_kit_trials_builder_puts_owner_refs_first(tmp_path, monkeypatch):
     assert (tmp_path / "out/r/owner/owner-01.jpg").exists()
     assert "ref-morrowind" not in out and out.index('id="ref-owner"') < out.index('id="ref-moebius"')
     assert 'name="pn-page" content="kit-trials"' in out and "Press a thumb" in out
-    regs = tmp_path / "regions.json"
     sty = {"form": "Terraced stone towns.", "builds": "Stone towns.", "materials": "Quarried stone.", "grounding": "EXTRAPOLATED"}
-    regs.write_text(json.dumps({"regions": [
+    regs = {"regions": [
         {"id": "arnesian-jungle", "name": "Arnesian Jungle", "style": sty, "places": 9, "kits_held": ["xanmeer-tileset"],
          "place_kinds": [{"id": "city", "label": "City", "count": 2}], "pictures": False, "concept_art": False,
          "kit_trials": True, "cultures": [{"id": "sky-blue", "name": "The Stone-Sleepers", "places": 3, "style": {
              "form": "Mesoamerican stone.", "grounding": "OWNER", "source": 'owner, chat: "Mayan/Aztec style" (x)'}}]},
         {"id": "murkwood", "name": "Murkwood", "style": sty, "places": 0, "cultures": [{"id": "a", "name": "Same",
-                                                                                         "style": sty}]}]}))
+                                                                                         "style": sty}]}]}
     out = kt.build(live, tmp_path / "out2", regs)
     assert out.index('id="regions"') < out.index('id="ref-owner"') and out.count('class="rg"') == 2
     assert 'data-pn-card="region/murkwood"' in out and "No pictures, concept art or kits for this region yet" in out
