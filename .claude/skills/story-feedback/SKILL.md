@@ -107,7 +107,11 @@ act on each note through the skill or lane that owns that design (the design lan
 map-marker lane for the markers), never by putting anything into the game; write each `reply` and the batch's
 `status` back in one `update`. The page shows each answer beside its note.
 
-A design page is given notes by `python3 -m tools.newworld.page_notes inject <page> <out> --page <key> --round <r>`
+A design page is built whole by its builder in the repo, the `source` that `note_pages.json` gives it (for the main
+menu and interface, `python3 -m tools.newworld.design_pages.ui_design`): each section is made there from what it shows,
+so a new round replaces a section by changing it in the builder and building again. A page is never built from a
+scratch folder or edited only on its published copy: a scratch folder is deleted by the tidy, and a page without its
+builder can only be patched. A design page is given notes by `python3 -m tools.newworld.page_notes inject <page> <out> --page <key> --round <r>`
 (the widget `tools/newworld/page_notes.js`, ids on every picture and card), then declared with the `db` and `user`
 capabilities and republished as a new version of the same artifact. A new round is injected the same way; picture
 ids come from the file names and labels, so notes stay pinned.
