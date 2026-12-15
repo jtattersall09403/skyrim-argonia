@@ -532,24 +532,18 @@
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (successor 2)", "at": "2026-12-15T02:47:09Z"}
 {"item": "ask:kit-structures-skill:landed", "state": "open", "evidence": "owner rejected the published page 2026-12-14 (thatch, hovering stairs, known faults listed); lane ae08bcb3c03a8e101 is reworking it", "at": "2026-12-15T02:48:15Z"}
 {"item": "ask:kit-structures-skill", "state": "start", "by": "deliver ae08bcb3c03a8e101 (stone structures, successor 2)", "evidence": "deliver ae08bcb3c03a8e101 (stone structures, successor 2)", "at": "2026-12-15T02:48:41Z"}
-{"item": "ask:i128-54", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:32Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-55", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:33Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-56", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:35Z", "lane": "worktree-agent-a8a5445874da04897"}
-{"item": "ask:i128-5", "state": "start", "by": "save-128", "evidence": "save-128", "at": "2026-12-15T10:41:45Z", "lane": "worktree-agent-a5a98231fa90e031b"}
 {"item": "ask:i128-26", "state": "start", "by": "ground-128", "evidence": "ground-128", "at": "2026-12-15T10:40:02Z", "lane": "worktree-agent-a4469a3540d5d38a7"}
 {"item": "ask:i128-45", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T10:38:52Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
 {"item": "ask:i128-45:landed", "state": "done", "evidence": "354d40fd0: owner #128 item 45: the game is The Elder Scrolls Argonia; Elder Souls removed everywhere", "at": "2026-12-15T10:40:34Z"}
 {"item": "ask:i128-26:landed", "state": "done", "evidence": "ec4e9d62c: road fences lie along their road: place.fence_rz (rz = -yaw), flora-patch op road-fence-turn over the 78 cells holding t", "at": "2026-12-15T10:41:03Z"}
+{"item": "ask:i128-6", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:11:12Z"}
+{"item": "ask:i128-54", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:32Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-55", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:33Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-56", "state": "start", "by": "music-128", "evidence": "music-128", "at": "2026-12-15T10:44:35Z", "lane": "worktree-agent-a8a5445874da04897"}
+{"item": "ask:i128-5", "state": "start", "by": "save-128", "evidence": "save-128", "at": "2026-12-15T10:41:45Z", "lane": "worktree-agent-a5a98231fa90e031b"}
 {"item": "ask:i128-55:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-56:landed", "state": "done", "evidence": "3539107d6: music: our tracks play in our rooms, Skyrim's default music kept out of them (#128 items 55, 56)", "at": "2026-12-15T10:45:54Z"}
 {"item": "ask:i128-50", "state": "start", "by": "worktree-agent-abe8d370ec4e85dc8", "lane": "worktree-agent-abe8d370ec4e85dc8", "evidence": "named in a commit of worktree-agent-abe8d370ec4e85dc8", "at": "2026-12-15T10:52:50Z"}
-{"item": "ask:i128-46", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:52Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
-{"item": "ask:i128-47", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:53Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
-{"item": "ask:i128-48", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:54Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
-{"item": "ask:i128-49", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:54Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
-{"item": "ask:i128-50", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:55Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
-{"item": "ask:i128-51", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:56Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
-{"item": "ask:i128-6", "state": "start", "by": "quests-128 deliver a56ffe9eb24d22df6", "evidence": "quests-128 deliver a56ffe9eb24d22df6", "at": "2026-12-15T11:11:12Z"}
 {"item": "ask:i128-2:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
 {"item": "ask:i128-3:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
 {"item": "ask:i128-4:landed", "state": "done", "evidence": "0f7e53419: owner #128: rulings reconciled; walks only for new shapes (work_status proven); dashboard without time left, two tabs", "at": "2026-12-15T11:00:15Z"}
@@ -640,9 +634,18 @@
 {"item": "ask:i128-42", "state": "start", "by": "process-128 deliver a82a261362503ce3c", "evidence": "process-128 deliver a82a261362503ce3c", "at": "2026-12-15T12:22:11Z"}
 {"item": "ask:i128-43", "state": "start", "by": "process-128 deliver a82a261362503ce3c", "evidence": "process-128 deliver a82a261362503ce3c", "at": "2026-12-15T12:22:23Z"}
 {"item": "ask:i128-35", "state": "start", "by": "relief-explainer deliver a6b6b5741aeceb69c", "evidence": "relief-explainer deliver a6b6b5741aeceb69c", "at": "2026-12-15T12:22:37Z"}
+{"item": "ask:i128-57", "state": "start", "by": "admission-128 deliver a1254b1c18be116a5", "evidence": "admission-128 deliver a1254b1c18be116a5", "at": "2026-12-15T12:53:12Z"}
+{"item": "ask:i128-58", "state": "start", "by": "admission-128 deliver a1254b1c18be116a5", "evidence": "admission-128 deliver a1254b1c18be116a5", "at": "2026-12-15T12:53:41Z"}
+{"item": "ask:i128-46", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:52Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
+{"item": "ask:i128-47", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:53Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
+{"item": "ask:i128-48", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:54Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
+{"item": "ask:i128-49", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:54Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
+{"item": "ask:i128-50", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:55Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
+{"item": "ask:i128-51", "state": "start", "by": "ui-128", "evidence": "ui-128", "at": "2026-12-15T12:23:56Z", "lane": "worktree-agent-abe8d370ec4e85dc8"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "8f2197edd: one admission by measured memory and processor room; bypass and memory readings at the tick (#128 item 57)", "at": "2026-12-15T12:32:46Z"}
 {"item": "ask:i128-49:landed", "state": "done", "evidence": "2e3f2268a: owner #128 items 46-49: the design page built whole from its builder (round 4)", "at": "2026-12-15T12:34:35Z"}
 {"item": "ask:i128-39:landed", "state": "done", "evidence": "50f96cbb2: interiors blocking: furniture at the way's own level counts (z -24 to +180 of the stair head, door or arrival); test for", "at": "2026-12-15T12:38:40Z"}
+{"item": "ask:i128-1", "state": "start", "by": "lead (closing check A.6 at the end)", "evidence": "lead (closing check A.6 at the end)", "at": "2026-12-15T13:11:42Z"}
 {"item": "ask:shared-test-once-and-for-all", "state": "start", "by": "shared-test-128", "evidence": "shared-test-128", "at": "2026-12-15T12:45:49Z", "lane": "worktree-agent-a32dfa3ede310d50c"}
 {"item": "ask:i128-8", "state": "start", "by": "map-128", "evidence": "map-128", "at": "2026-12-15T10:51:30Z", "lane": "worktree-agent-a8a4bb1882d723f9a"}
 {"item": "ask:i128-18", "state": "start", "by": "map-128", "evidence": "map-128", "at": "2026-12-15T10:51:32Z", "lane": "worktree-agent-a8a4bb1882d723f9a"}
@@ -651,8 +654,6 @@
 {"item": "ask:i128-21", "state": "start", "by": "map-128", "evidence": "map-128", "at": "2026-12-15T10:53:33Z", "lane": "worktree-agent-a8a4bb1882d723f9a"}
 {"item": "ask:i128-7", "state": "start", "by": "map-128", "evidence": "map-128", "at": "2026-12-15T12:08:18Z", "lane": "worktree-agent-a8a4bb1882d723f9a"}
 {"item": "ask:i128-14", "state": "start", "by": "map-128", "evidence": "map-128", "at": "2026-12-15T12:08:20Z", "lane": "worktree-agent-a8a4bb1882d723f9a"}
-{"item": "ask:i128-57", "state": "start", "by": "admission-128 deliver a1254b1c18be116a5", "evidence": "admission-128 deliver a1254b1c18be116a5", "at": "2026-12-15T12:53:12Z"}
-{"item": "ask:i128-58", "state": "start", "by": "admission-128 deliver a1254b1c18be116a5", "evidence": "admission-128 deliver a1254b1c18be116a5", "at": "2026-12-15T12:53:41Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "962262979: admission: processor room by tasks runnable now, not the load average; scratch scripts' family by lane (#128 item 57)", "at": "2026-12-15T12:55:29Z"}
 {"item": "ask:i128-18:landed", "state": "done", "evidence": "e8427d46f: map-128: cities on the map point at the world file's markers again; the map never offers fast travel; the race menu open", "at": "2026-12-15T13:04:56Z"}
 {"item": "ask:i128-20:landed", "state": "done", "evidence": "e8427d46f: map-128: cities on the map point at the world file's markers again; the map never offers fast travel; the race menu open", "at": "2026-12-15T13:04:56Z"}
