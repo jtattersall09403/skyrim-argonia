@@ -265,6 +265,13 @@ def esm(step: str, root: Path = ROOT) -> int:
     file, man = plug / REAL_ESM, plug / "land/manifest.json"
     data = str(rb.GAME)
     if step == "write":
+        # the writer reads the travel menu beside the form-id registry (the province's newworld/sources/travel); the
+        # block's registry is plugin/formids.json and its menu root/travel (MENU_DIR rerooted): copied beside it, so
+        # the block's file holds ANW_TravelGive, which the music guards' conditions name
+        menu = root / "travel" / "menu.json"
+        if menu.exists():
+            (plug / "travel").mkdir(parents=True, exist_ok=True)
+            _atomic(plug / "travel" / "menu.json", menu.read_bytes())
         rc = _dotnet("newworld", "write", str(man), data, str(file))
         if rc == 0:
             key = json.loads(man.read_text())["key"]

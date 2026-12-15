@@ -207,3 +207,16 @@ def test_a_refresh_beside_the_run_is_not_the_runs_write(tmp_path):
     (tmp_path / "terrain").mkdir()
     (tmp_path / "terrain/x.bin").write_text("x")
     assert _small.untouched(t0, tmp_path) == ["terrain/x.bin"]
+
+
+def test_the_block_writer_finds_the_travel_menu(tmp_path, monkeypatch):
+    """The world writer reads the travel menu beside the form-id registry; on the block that is plugin/, while the
+    block's menu is root/travel: copied beside it, the block's file holds ANW_TravelGive, which the music guards name
+    (else 59 links to 090000 resolve nowhere and the read-back is red)."""
+    (tmp_path / "travel").mkdir()
+    (tmp_path / "travel" / "menu.json").write_text('{"pages": []}')
+    (tmp_path / "plugin" / "land").mkdir(parents=True)
+    (tmp_path / "plugin" / "land" / "manifest.json").write_text(json.dumps({"key": "k"}))
+    monkeypatch.setattr(small, "_dotnet", lambda *a, **k: 1)
+    small.esm("write", tmp_path)
+    assert (tmp_path / "plugin" / "travel" / "menu.json").read_text() == '{"pages": []}'
