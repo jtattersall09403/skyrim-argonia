@@ -653,3 +653,10 @@
 {"item": "ask:i128-49:landed", "state": "done", "evidence": "2e3f2268a: owner #128 items 46-49: the design page built whole from its builder (round 4)", "at": "2026-12-15T12:34:35Z"}
 {"item": "ask:i128-39:landed", "state": "done", "evidence": "50f96cbb2: interiors blocking: furniture at the way's own level counts (z -24 to +180 of the stair head, door or arrival); test for", "at": "2026-12-15T12:38:40Z"}
 {"item": "ask:i128-57:landed", "state": "done", "evidence": "962262979: admission: processor room by tasks runnable now, not the load average; scratch scripts' family by lane (#128 item 57)", "at": "2026-12-15T12:55:29Z"}
+{"item": "ask:i128-18:landed", "state": "done", "evidence": "e8427d46f: map-128: cities on the map point at the world file's markers again; the map never offers fast travel; the race menu open", "at": "2026-12-15T13:04:56Z"}
+{"item": "ask:i128-20:landed", "state": "done", "evidence": "e8427d46f: map-128: cities on the map point at the world file's markers again; the map never offers fast travel; the race menu open", "at": "2026-12-15T13:04:56Z"}
+{"item": "ask:i128-8:landed", "state": "done", "evidence": "e8427d46f: map-128: cities on the map point at the world file's markers again; the map never offers fast travel; the race menu open", "at": "2026-12-15T13:04:56Z"}
+{"item": "ask:i128-17:landed", "state": "done", "evidence": "e8427d46f: map-128: cities on the map point at the world file's markers again; the map never offers fast travel; the race menu open", "at": "2026-12-15T13:04:56Z"}
+{"item": "ask:i128-19:landed", "state": "done", "evidence": "2b8dce984: map-128: the world map's warm marsh haze; the race menu's pose a plain stand; roads on the map planned in world-lod's te", "at": "2026-12-15T13:04:56Z"}
+{"item": "ask:i128-21:landed", "state": "done", "evidence": "2b8dce984: map-128: the world map's warm marsh haze; the race menu's pose a plain stand; roads on the map planned in world-lod's te", "at": "2026-12-15T13:04:56Z"}
+{"item": "ask:i128-14:landed", "state": "done", "evidence": "0a81a69c2: ArgoniaLocalMap: no quest marker on the local map with quest markers off", "at": "2026-12-15T13:04:56Z"}
