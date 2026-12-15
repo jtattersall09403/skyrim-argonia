@@ -718,3 +718,10 @@
 {"item": "ask:i128-12:landed", "state": "done", "evidence": "ec2d29aac: Okeeh sells what she says: the cook's food, dried fish and salted meat, healing potions from Jal-Veesa, cooking herbs", "at": "2026-12-15T19:14:39Z"}
 {"item": "ask:style-one-home:landed", "state": "done", "evidence": "feb885a47, 2f6bb1d23; kit page v 1797362545-ed68", "at": "2026-12-15T19:22:30Z"}
 {"item": "ask:i128-12:landed", "state": "done", "evidence": "2537cc2b1: Cure rows: a ledger row by sha gives a commit with no Skill line its lesson (skill_lessons.ledger_skill); b3b72d3fc give", "at": "2026-12-15T20:23:29Z"}
+{"item": "ask:i128-36:landed", "state": "done", "evidence": "5d30e8ef9: rootworm travel: fade to black with camera shake, a journey text, fade back", "at": "2026-12-15T20:25:37Z"}
+{"item": "ask:i128-13:landed", "state": "done", "evidence": "efd25767c: owner #128 items 6, 10, 12, 13, 22, 40: opening professions with a confirm, journal, Okeeh's talk, services lines match ", "at": "2026-12-15T20:25:37Z"}
+{"item": "ask:i128-23:landed", "state": "done", "evidence": "b3a76a7a8: service gate: the two built lines' ids; the vanilla precedent cited", "at": "2026-12-15T20:25:37Z"}
+{"item": "ask:i128-6:landed", "state": "done", "evidence": "11e888daa: owner #128 quests cards: what this branch cures and what stays open", "at": "2026-12-15T20:25:37Z"}
+{"item": "ask:i128-10:landed", "state": "done", "evidence": "11e888daa: owner #128 quests cards: what this branch cures and what stays open", "at": "2026-12-15T20:25:37Z"}
+{"item": "ask:i128-22:landed", "state": "done", "evidence": "11e888daa: owner #128 quests cards: what this branch cures and what stays open", "at": "2026-12-15T20:25:37Z"}
+{"item": "ask:i128-40:landed", "state": "done", "evidence": "11e888daa: owner #128 quests cards: what this branch cures and what stays open", "at": "2026-12-15T20:25:37Z"}
