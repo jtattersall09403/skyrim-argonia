@@ -354,8 +354,11 @@ def main(argv: list[str]) -> int:
     sha = esp_sha(out)
     todo = [pid for pid in ids if not current(root, out, pid, sha)[0]]
     # a check stale only by files the checks alone read (a promise list's edit): those checks alone, on this plugin
+    # ...and the same for a green check of another plugin: it stands on a newer plugin while the place's own inputs are
+    # unchanged (current()), so a check whose code alone moved, or a new check, runs alone on the plugin in hand
+    # (2026-12-15: one new check ran all twenty-five of five places, Helstrom's 1,068 s, 1,147 s of processor)
     for pid in list(todo):
-        if exact(out, pid, sha):
+        if exact(out, pid, sha) or green(out, pid):
             names = C.rechecks(check_of(out, pid).get("stamp"), pdir / pid, out / "shards" / pid)
             if names:
                 print(f"refresh {pid}: only {', '.join(names)} read what changed: run again alone", flush=True)

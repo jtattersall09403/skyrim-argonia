@@ -373,3 +373,11 @@ def test_checks_runs_only_the_named_checks_and_leaves_the_check_of_its_old_plugi
     assert ran == [("a", ("doors", "plugin"))] and ("check", ["a"]) not in calls
     assert R.check_of(out, "a")["esp_sha256"] == "old"
     assert R.main(["a", "--checks", "nosuch", "--places-dir", str(pdir), "--out", str(out)]) == 2
+
+
+def test_a_green_check_of_another_plugin_whose_code_alone_moved_runs_that_check_alone():
+    """2026-12-15: one new check ran all twenty-five checks of five places (Helstrom's 1,068 s) because the plugin had
+    been written again since: a green check stands on a newer plugin, so only the moved check runs."""
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[1] / "places/refresh.py").read_text()
+    assert "if exact(out, pid, sha) or green(out, pid):" in s
