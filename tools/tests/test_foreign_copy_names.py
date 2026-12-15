@@ -12,6 +12,7 @@ DOTNET = Path.home() / ".dotnet"
 DATA = Path.home() / "games/skyrimse/Data"
 
 
+@pytest.mark.deploy
 def test_a_copy_of_a_localized_record_keeps_its_name():
     if not DOTNET.exists() or not (DATA / "ccBGSSSE037-Curios.esl").exists():
         pytest.skip("~/.dotnet or the game's Data is absent")
