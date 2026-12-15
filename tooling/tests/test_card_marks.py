@@ -280,3 +280,8 @@ def test_the_installed_hook_refuses_a_bad_message_and_lets_a_good_one_through(tm
     p = subprocess.run(["bash", "-c", f"{G} commit -q -m x -m 'Cures: fault:helstrom:F039'"], cwd=r, capture_output=True, text=True)
     assert p.returncode != 0 and "Guard:" in p.stderr
     sh(r, f"{G} commit -q -m x -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' -m 'Skill: none - nothing to teach'")
+
+
+def test_a_rebase_reword_is_judged_as_an_amend():
+    assert CM.rewrites_head("rebase (reword)") and CM.rewrites_head("commit (amend)")
+    assert not CM.rewrites_head("commit") and not CM.rewrites_head("rebase (pick)")

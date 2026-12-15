@@ -199,6 +199,12 @@ def caused_by_faults(short: str, cb: str | None, skill: str, removed: list[str],
     return []
 
 
+def rewrites_head(action: str) -> bool:
+    """Whether the commit being written replaces HEAD (an amend, or a rebase's reword, which commits as an amend), so
+    its change is HEAD's against HEAD^."""
+    return "amend" in action or "reword" in action
+
+
 def main_hook(argv: list[str]) -> int:
     """card_marks.py msg FILE: the commit-msg hook's entry."""
     import os
@@ -213,7 +219,7 @@ def main_hook(argv: list[str]) -> int:
                       ref="", cwd=str(Path.cwd()))
         print(blackout.banner(1), file=sys.stderr)
         return 0
-    bad = message_faults(msg, Path.cwd(), amend="amend" in os.environ.get("GIT_REFLOG_ACTION", ""))
+    bad = message_faults(msg, Path.cwd(), amend=rewrites_head(os.environ.get("GIT_REFLOG_ACTION", "")))
     for b in bad:
         print(f"commit message refused: {b}", file=sys.stderr)
     if bad:
