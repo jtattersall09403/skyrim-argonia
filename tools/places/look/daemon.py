@@ -319,7 +319,10 @@ class Daemon:
         if place:   # charged and measured as the place it opens (Helstrom's scene is not an outpost's)
             from tools.places import heavy_lock
             heavy_lock.relabel(kind_of(place, verb, args))
-        self.in_room = verb == "in"
+        if verb == "in":   # working a room: kept through pauses until a call looks at the place outside
+            self.in_room = True
+        elif verb in ("at", "orbit", "walk", "section", "overview", "along", "strip", "survey"):
+            self.in_room = False
         sess = load_session(place)
         t0 = time.time()
         stamp = files_stamp(place)

@@ -374,3 +374,8 @@ def test_a_start_says_its_expected_seconds(tmp_path, monkeypatch):
 def test_the_daemons_studio_outlives_the_daemons_own_idle():
     src = open(daemon.__file__).read()
     assert "STUDIO_IDLE_S=str(WORKING_IDLE_S + 300)" in src
+
+
+def test_undo_and_status_keep_a_room_daemon_a_room_daemon():
+    src = open(daemon.__file__).read()
+    assert 'if verb == "in":' in src and 'elif verb in ("at", "orbit"' in src
