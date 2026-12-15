@@ -101,7 +101,8 @@ def take_stage(args: list) -> tuple[list, float | None]:
 
 def stage_of(r: float | None, th: dict | None) -> dict:
     """The shot's stage: every placed piece (world or ours) whose origin stands farther than r across the ground from
-    the subject's middle is left out of the shot, so a far giant tree's limbs never hang in the sky of a still."""
+    the subject's middle is left out of the shot, so a far giant tree's limbs never hang in the sky of a still, and the
+    world's own small plants and ground cover are left out everywhere (the page), so only what the session planted shows."""
     if not r or not th or th.get("lo") is None:
         return {}
     lo, hi = th["lo"], th["hi"]

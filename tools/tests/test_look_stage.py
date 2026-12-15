@@ -18,6 +18,7 @@ def test_stage_is_centred_on_the_subject():
 
 def test_the_page_leaves_out_what_stands_past_the_stage():
     js = (Path(verbs.__file__).parents[1] / "studio/web/js/objects.js").read_text()
-    assert "this.layer.stage" in js and "> st.r) continue" in js
+    assert "this.layer.stage" in js and "> st.r ||" in js
     agent = (Path(verbs.__file__).parents[1] / "studio/web/js/agent.js").read_text()
-    assert "lay.stage = cam.stage" in agent
+    assert "lay.stage = cam.stage" in agent and "world: lay === studio.ours.world" in agent
+    assert "st.world && (this.kind === 'plant'" in js

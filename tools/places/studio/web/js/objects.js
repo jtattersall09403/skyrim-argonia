@@ -476,7 +476,7 @@ class Group {
       const d = tmpV.distanceTo(cam.position);
       if (!big && !always && d > farD + this.radius) continue;
       const st = this.layer.stage;   // an agent's --stage: nothing past the stage's radius drawn
-      if (st && Math.hypot(tmpV.x - st.x, tmpV.y - st.y) > st.r) continue;
+      if (st && (Math.hypot(tmpV.x - st.x, tmpV.y - st.y) > st.r || (st.world && (this.kind === 'plant' || this.kind === 'groundcover')))) continue;
       sphere.center.copy(tmpV); sphere.radius = this.radius * (this.refs[i].scale ?? 1) * 1.8 + 50;
       if (!frustum.intersectsSphere(sphere)) continue;
       if (skips && d > near * scale * 0.5 && i % detail.density) continue;
