@@ -1415,3 +1415,13 @@ def test_the_read_back_and_upload_hold_the_world_as_readers():
     assert all(R.ESM not in stages[n].writes for n in R.READS_WORLD_ONLY)
     src = inspect.getsource(R.run)
     assert 'admitted(tree, need, "write" if writes else "read")' in src and 'admitted(tree, rneed, "read")' in src
+
+
+def test_each_stage_records_its_own_commands_peak_memory(tmp_path):
+    big = (PY, "-c", "b = bytearray(300 * 1024 * 1024); b[::4096] = b'x' * len(b[::4096])")
+    small = (PY, "-c", "print('ok')")
+    stages = (Stage("big", "", cmds=(big,), gb=1.0),
+              Stage("small", "", cmds=(small,), gb=1.0))
+    t = Tree(repo=tmp_path, stages=stages, py=sys.executable)
+    assert R.run(t, budget_gb=8.0, check_first=False) == 0
+    assert t.stamp(stages[0])["peak_gb"] >= 0.29 > t.stamp(stages[1])["peak_gb"]

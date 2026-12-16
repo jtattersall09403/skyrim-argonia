@@ -1500,6 +1500,7 @@ class Run:
         self.q: queue.Queue = queue.Queue()
         self.red: str | None = None
         self.lock = threading.Lock()
+        self.peaks: dict[str, float] = {}   # each stage's largest command's peak resident set, GB
 
     def _say(self, name: str, line: str) -> None:
         with self.lock:
@@ -1526,7 +1527,12 @@ class Run:
                 tail.append(ln)
                 del tail[:-400]
             self._say(s.name, ln)
-        return p.wait(), tail
+        # the command's own peak: wait4 gives this child's largest resident set (its waited descendants' among it),
+        # apart from the stages running beside it in other threads
+        _, status, ru = os.wait4(p.pid, 0)
+        p.returncode = os.waitstatus_to_exitcode(status)
+        self.peaks[s.name] = max(self.peaks.get(s.name, 0.0), round(ru.ru_maxrss / 1024 / 1024, 2))
+        return p.returncode, tail
 
     def _stage(self, s: Stage) -> None:
         t0 = time.time()
@@ -1604,11 +1610,12 @@ class Run:
                 res.update(result="proved", line="its own record proves it" + ("; its checks are green" if s.checks else ""))
                 return
             tree.write_stamp(s, {"key": key, "built": bkey, "inputs": inputs, "seconds": round(time.time() - t0, 1), "at": at,
-                                 **tree.owned(s), "checks": passed})
+                                 "peak_gb": self.peaks.get(s.name), **tree.owned(s), "checks": passed})
         except Exception as e:  # a stage that cannot start is a red stage, never a hung run
             res.update(result="red", failed="stage", line=f"{type(e).__name__}: {e}")
         finally:
             res["seconds"] = round(time.time() - t0, 1)
+            res["peak_gb"] = self.peaks.get(s.name)
             self.q.put(res)
 
     def _stops(self, res: dict) -> bool:
@@ -1690,7 +1697,8 @@ def summary(tree: Tree, rows: list[dict], done: dict[str, dict]) -> dict:
            "not_run": [n for n, r in done.items() if r["result"] == "not run"],
            "checks_passed": checks_ok, "checks_failed": [f"{n}: {done[n]['failed']}" for n in red],
            "downstream": downstream(tree, ran), "tracked_changes": [t.strip() for t in tracked],
-           "seconds": {n: r["seconds"] for n, r in done.items() if r["seconds"]}}
+           "seconds": {n: r["seconds"] for n, r in done.items() if r["seconds"]},
+           "peak_gb": {n: r["peak_gb"] for n, r in done.items() if r.get("peak_gb")}}
     tree.state.mkdir(parents=True, exist_ok=True)
     (tree.state / "summary.json").write_text(json.dumps(doc, indent=1))
     return doc
