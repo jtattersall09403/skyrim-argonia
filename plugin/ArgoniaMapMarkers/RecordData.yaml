@@ -5,7 +5,7 @@ ModKey: ArgoniaMapMarkers.esp
 GameRelease: SkyrimSE
 ModHeader:
   Author: The Elder Scrolls Argonia
-  Description: The world map's markers ArgoniaNewWorld.esm lacks (tools/ArgoniaPlugin/NewWorldMarkers.cs); world file sha256 16bd610996af5883b64ff5855e6bbd3f8b3e2e7de6100deeb2e0f0f42f98b355
+  Description: The world map's markers ArgoniaNewWorld.esm lacks (tools/ArgoniaPlugin/NewWorldMarkers.cs); world file sha256 2a14a72bd26dee29b8261b0bf5a82f87723a39b2635babf24c702ab90a53edd8
   MasterReferences:
   - Master: ArgoniaNewWorld.esm
     FileSize: 0
