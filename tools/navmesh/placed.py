@@ -43,7 +43,7 @@ from tools.navmesh import esm, nif, params
 ROOT = Path(__file__).resolve().parents[2]
 INTERMEDIATE = ROOT / "out" / "build" / "argonia.json"
 CELL = 4096.0
-REACH_ROWS = 2  # a shard this many cell rows outside the box can still reach into it (the largest scaled mesh spans under two cells)
+REACH_ROWS = 3  # a shard this many cell rows outside the box can still reach into it (the largest scaled mesh, a mountain cliff at 1.15, reaches 8,073 units: under three cells)
 SOLID = {b"STAT", b"ACTI", b"DOOR", b"CONT", b"FURN", b"MSTT", b"TREE", b"FLOR"}  # items (MISC, BOOK) move: left out
 MESHLESS = {b"SOUN"}  # bases with no mesh at all (a sound marker): found, they collide with nothing
 NO_MESH = "<no mesh>"  # the model of a base found as a MESHLESS record
