@@ -371,6 +371,8 @@ STAGES: tuple[Stage, ...] = (
                  "db:region_flora", "db:habitat", "db:road", "db:road_class", "db:road_node", "db:road_vertex", PLACE_MAP,
                  "db:water_kind", "db:region", "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/__main__.py",
                  "src:tools/newworld/place/place.py", "src:tools/newworld/place/audit.py",
+                 "src:tools/newworld/place/patch.py", "src:tools/newworld/place/seat.py",
+                 "src:tools/newworld/place/hollow.py",
                  "src:tools/newworld/place/texsets.py", IDSPACE_PLACE),
           writes=("out:newworld/plugin/patch/flora/manifest.json", "out:newworld/plugin/patch/flora/bases.json"),
           patch=True, gb=1.0, minutes=0.2),
