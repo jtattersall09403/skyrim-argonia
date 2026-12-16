@@ -1,0 +1,92 @@
+{
+ "save_id": "agent-20261216T022917",
+ "place_id": "helstrom",
+ "name": "Weighs-Every-Coin's House: the rug heap clear of the shelf and the couple's bed",
+ "at": "2026-12-16T02:29:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F2665",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7941.071,
+     -5301.669,
+     5840.339
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7951.071,
+     -5321.669,
+     5840.339
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T02:29:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F2665",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7951.071,
+     -5321.669,
+     5840.339
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7909.071,
+     -5321.669,
+     5840.339
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T02:29:17Z"
+  }
+ ]
+}
