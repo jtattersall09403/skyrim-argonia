@@ -639,14 +639,26 @@ def quadrant_sets(w: np.ndarray, ground: np.ndarray, hq: int = 1):
     return keep, sums
 
 
-def encode_row(p: Painter, g: dict, cy: int):
-    """One cell row: shard bytes and per-row stats."""
+COL_MARGIN = 40  # samples beyond a window's lattice: the ground blur (6) and the corner blur (18) end inside it
+
+
+def encode_row(p: Painter, g: dict, cy: int, cols: tuple[int, int] | None = None):
+    """One cell row: shard bytes and per-row stats. `cols` (first, last cell index of the row, inclusive): only those
+    cells, painted on a window of the row wide enough that their bytes are the whole row's (where the window meets the
+    grid's end it ends there and the lattice is padded as the whole row pads it)."""
     H, W = p.arr["habitat"].shape
+    if cols:
+        want0, want1 = cols[0] * 32 - 40 - COL_MARGIN, (cols[1] + 1) * 32 + 1 + 40 + COL_MARGIN
+        cs, ce = max(want0, 0), min(want1, W)
+        ML, MR = (0 if want0 < 0 else COL_MARGIN), (0 if want1 > W else COL_MARGIN)
+        PL, PR = (32 + HQ if want0 < 0 else 0), (32 + HQ if want1 > W else 0)
+    else:
+        cs, ce, ML, MR, PL, PR = 0, W, 0, 0, 32 + HQ, 32 + HQ
     north = (g["cy_top"] - cy) * 32
     halo = 40  # two quadrants + the quadrant halo (HQ); the blurs' reach (24 at most) lies inside it for the rows that count
     r0, r1 = north - halo, north + 33 + halo
     rr0, rr1 = max(r0, 0), min(r1, H)
-    w, pull, road_w = p.weights(rr0, rr1, 0, W)
+    w, pull, road_w = p.weights(rr0, rr1, cs, ce)
     pad = ((rr0 - r0, r1 - rr1), (0, 0))
     w = np.pad(w, pad + ((0, 0),), mode="edge")
     pull = np.pad(pull, pad, mode="edge")[..., None]
@@ -662,10 +674,12 @@ def encode_row(p: Painter, g: dict, cy: int):
     w = prune(w)
     # quadrant lattice: 6 quadrant rows from north-32 (the cell's two are rows 2, 3), 2 quadrant columns of pad
     a0 = halo - 32 - HQ
-    lat = ((0, 0), (32 + HQ, 32 + HQ), (0, 0))
     # the corners' ground is read from a broader blur (CORNER_BLUR), so a quadrant's four corners seldom name four
     ground = ndi.gaussian_filter(ground, (CORNER_BLUR, CORNER_BLUR, 0), mode="nearest", truncate=3.0)
-    keep, _ = quadrant_sets(np.pad(w[a0:a0 + 97 + 2 * HQ], lat, mode="edge"), np.pad(ground[a0:a0 + 97 + 2 * HQ], lat, mode="edge"), HQ)
+    lat = ((0, 0), (PL, PR), (0, 0))  # the grid's ends padded; inside the grid a window's own samples stand there
+    cw_ = slice(ML, w.shape[1] - MR)
+    keep, _ = quadrant_sets(np.pad(w[a0:a0 + 97 + 2 * HQ, cw_], lat, mode="edge"),
+                            np.pad(ground[a0:a0 + 97 + 2 * HQ, cw_], lat, mode="edge"), HQ)
     del ground  # [6, nqc, NM]; quadrant row 2, 3 = the cell's; column j = global quadrant j - 2
     # seam fade: each material fades to 0 over FADE vertices toward any quadrant that does not keep it (closed
     # squares, so a shared vertex reads the same from every quadrant), a pure function of position and the sets
@@ -691,9 +705,10 @@ def encode_row(p: Painter, g: dict, cy: int):
     # vertex is renormalised from a small remainder (which would jump): the road's loss to the road materials kept
     # there, the ground's to the ground, so the cut never thins a road
     broad = ndi.gaussian_filter(w[halo - 24:halo + 57], (6, 6, 0), mode="nearest")[24:57]
-    for i in range(g["cells_x"]):
-        sl = slice(i * 32, i * 32 + 33)
-        allowed = fade[32:65, i * 32 + 32:i * 32 + 65]
+    co, fo = -cs, -(cs + ML - PL + HQ) - 32  # a cell's sample column in w; in fade (whose column 0 is lattice column HQ)
+    for i in (range(cols[0], cols[1] + 1) if cols else range(g["cells_x"])):
+        sl = slice(i * 32 + co, i * 32 + co + 33)
+        allowed = fade[32:65, i * 32 + fo + 32:i * 32 + fo + 65]
         cw = cell_rows[:, sl] * allowed
         fill = broad[:, sl] * allowed
         for grp in (IS_ROAD, ~IS_ROAD):

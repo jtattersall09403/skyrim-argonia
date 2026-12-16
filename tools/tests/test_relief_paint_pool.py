@@ -25,9 +25,14 @@ def test_pool_equals_one_worker(tmp_path, monkeypatch):
     monkeypatch.setattr(tx, "LC", tmp_path)
     (tmp_path / "legend.json").write_text("{}")
     monkeypatch.setattr(tx, "Painter", lambda legend: object())
-    monkeypatch.setattr(tx, "encode_row", lambda p, g, cy: (bytes([cy]) * (len(cxs) * 4 * QB), {}))
+    monkeypatch.setattr(tx, "encode_row", lambda p, g, cy, cols=None: (bytes([cy % 256]) * ((cols[1] - cols[0] + 1) if cols else len(cxs)) * 4 * QB, {}))
     one = RP.plan(plugin, workers=1)
     many = RP.plan(plugin, workers=2)
     assert one == many and sorted(one) == names
     row = one["cy+005.bin"]
     assert row[:4 * QB] == bytes([5]) * 4 * QB and row[4 * QB:8 * QB] == b"\x00" * 4 * QB
+
+
+def test_runs_join_short_gaps():
+    assert RP.runs([1, 2, 3, 8, 20, 21]) == [(1, 8), (20, 21)]
+    assert RP.runs([]) == []

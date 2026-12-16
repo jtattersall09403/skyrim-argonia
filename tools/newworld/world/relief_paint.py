@@ -55,21 +55,44 @@ def _paint(cy: int) -> tuple[int, bytes]:
     """One row of cells painted again, spliced into the base's row: the cells' quadrants only."""
     from tools.newworld.world import texture as tx
     g, qb = _W["g"], _W["qb"]
-    data, _ = tx.encode_row(_W["p"], g, cy)
     row = bytearray((_W["tex"] / f"cy{cy:+04d}.bin").read_bytes())
-    for cx in _W["wants"][cy]:
-        o = (cx - g["cx0"]) * 4 * qb
-        row[o:o + 4 * qb] = data[o:o + 4 * qb]
+    ix = sorted(cx - g["cx0"] for cx in _W["wants"][cy])
+    for i0, i1 in runs(ix):
+        data, _ = tx.encode_row(_W["p"], g, cy, (i0, i1))  # a window round the run: its bytes are the whole row's
+        for i in ix:  # the wanted cells only: a gap cell inside the run keeps the base's bytes
+            if i0 <= i <= i1:
+                row[i * 4 * qb:(i + 1) * 4 * qb] = data[(i - i0) * 4 * qb:(i - i0 + 1) * 4 * qb]
     return cy, bytes(row)
 
 
-# the stage's memory: one painting process held 2.4 GB at its peak on the province (measured 2026-12-16, one process
-# painting the relief's rows); the pool is sized so the stage stays within BUDGET_GB, the admission's charge for it
-PER_WORKER_GB, BUDGET_GB = 2.4, 6.0
+def runs(ix: list[int], gap: int = 4, most: int = 16) -> list[tuple[int, int]]:
+    """Sorted cell indices as (first, last) runs, joined across gaps of up to `gap` cells (a window's margin is about
+    three cells wide, so painting a short gap costs less than a second window), none longer than `most` cells (a
+    window's memory grows with its width: 4.6 GB for a 60-cell run, measured 2026-12-16)."""
+    out: list[list[int]] = []
+    for i in ix:
+        if out and i - out[-1][1] <= gap + 1 and i - out[-1][0] < most:
+            out[-1][1] = i
+        else:
+            out.append([i, i])
+    return [(a, b) for a, b in out]
+
+
+# the stage's memory (measured 2026-12-16 on the province): a painter holds 0.68 GB at its peak painting windows of at
+# most 16 cells (runs), the parent 0.3 GB; the pool is sized so the parent and its painters stay within BUDGET_GB
+PER_WORKER_GB, PARENT_GB, BUDGET_GB = 0.75, 0.3, 6.0
+
+
+def peak_gb() -> float:
+    """The stage's charge at its peak, held as the bound: the parent's peak plus each painter at the largest one's."""
+    import resource
+    me = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    kid = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    return round((me + (pool_size() if kid else 0) * kid) / 2**20, 2)
 
 
 def pool_size() -> int:
-    return max(1, min(tx_workers(), int(BUDGET_GB // PER_WORKER_GB)))
+    return max(1, min(tx_workers(), int((BUDGET_GB - PARENT_GB) // PER_WORKER_GB)))
 
 
 def tx_workers() -> int:
@@ -98,7 +121,11 @@ def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
     else:
         from concurrent.futures import ProcessPoolExecutor
         with ProcessPoolExecutor(n, initializer=_init_pool, initargs=(legend, g, str(plugin / "tex"), wants, qb)) as ex:
-            results = list(ex.map(_paint, rows))
+            results = []
+            for k, r in enumerate(ex.map(_paint, rows), 1):
+                results.append(r)
+                if k % 10 == 0 or k == len(rows):
+                    print(f"relief paint: {k} of {len(rows)} rows", flush=True)
     return {f"cy{cy:+04d}.bin": data for cy, data in results}
 
 
@@ -120,9 +147,9 @@ def apply(plugin: Path) -> dict:
             q.unlink()
     m = RR.manifest(plugin.parent)
     doc = {"relief_key": m["key"] if m else None, "cells": sorted(map(list, cells(plugin))), "shards": sorted(rows),
-           "rule": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]}
+           "rule": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16], "peak_gb": peak_gb()}
     _atomic(d / "manifest.json", json.dumps(doc).encode())
-    print(f"relief paint: {len(doc['cells'])} cells painted again in {len(rows)} rows of cells")
+    print(f"relief paint: {len(doc['cells'])} cells painted again in {len(rows)} rows of cells, peak {doc['peak_gb']} GB")
     return doc
 
 
