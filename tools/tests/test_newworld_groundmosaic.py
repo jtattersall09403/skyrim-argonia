@@ -96,3 +96,16 @@ def test_a_base_that_weighs_nothing_is_left_nothing_by_the_rounding():
     W = np.stack([np.zeros(Q * Q), np.full(Q * Q, 1 / 3), np.full(Q * Q, 1 / 3), np.full(Q * Q, 1 / 3)])
     _, got = gm.decode(quad([3, 2, 5, 4], W), MAXL)
     assert got[0].max() == 0
+
+
+def test_the_edge_never_makes_a_road_vertex_over_grass():
+    """#128 item 24: the ragged edge raised the road to 0.9 or more where grassy ground stayed beside it (8-15
+    quadrants of the world file broke the road grass rule); where grass remains the road stops short of a road vertex."""
+    xm = np.linspace(0, 400, Q * Q)
+    e = np.full(Q * Q, 0.6)                         # just past the surface: the ramp wants nearly all road
+    W = np.stack([np.full(Q * Q, 0.3), np.full(Q * Q, 0.7)])
+    got = gm.edge(W, [3, 1], ROAD, e, np.ones(Q * Q), xm, np.zeros(Q * Q), np.zeros(Q * Q, bool), GRASSY)
+    road_b = np.rint(got[1] * 255)
+    assert road_b.max() <= gm.ROAD_VERTEX_CAP * 255 + 1e-6 and (np.rint(got[0] * 255) > 0).all()
+    rock = gm.edge(W, [5, 1], ROAD, e, np.ones(Q * Q), xm, np.zeros(Q * Q), np.zeros(Q * Q, bool), GRASSY)
+    assert rock[1].max() > gm.ROAD_VERTEX_CAP       # grassless ground: the road may take the vertex whole

@@ -23,8 +23,11 @@ the same weights in each (the seam rule); a grassy material never gains weight o
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
+from tools.newworld.world import groundtex
 from tools.newworld.world import roadpaint as rp
 
 Q = 17
@@ -35,6 +38,7 @@ VERGE_IN, VERGE_OUT = 0.5, 8.0
 SPOT_SCALE_M, VERGE_SHARE, SPOT_CUT = 4.0, 0.9, 0.0
 SWATHE_M2, SWATHE_SHARE, SWATHE_CUT = 2000.0, 0.7, 0.1
 SWATHE_MIN_W = 0.5
+ROAD_VERTEX_CAP = (math.ceil(groundtex.rule()["road_vertex_opacity"] * 255) - 2) / 255  # below a road vertex, rounding kept
 PRESENT = 0.02             # a material counts at a vertex from this weight: well over the 1-2/255 by which one
 # vertex's bytes may differ between the quadrants that share it, so every quadrant makes the same choice         # a vertex belongs to a one-texture area where its dominant material weighs this or more
 
@@ -104,6 +108,10 @@ def edge(W, mats, road_m, e_m, scale, xm, ym, Z, grassy) -> np.ndarray:
     g_grassy = np.array([grassy[m] for m in mats])
     v &= ~(Z & (W[~isroad & g_grassy].sum(0) > 1e-6)) if (~isroad & g_grassy).any() else True
     want = np.clip(want, 0.0, 1.0)
+    # a road vertex (road weight at the road_vertex_opacity or more) carries no grass (groundtex rule): where the
+    # ground the edge leaves keeps a grassy material, the road stops a byte short of a road vertex
+    gw = W[~isroad & g_grassy].sum(0) if (~isroad & g_grassy).any() else np.zeros(W.shape[1])
+    want = np.where(gw > 1e-6, np.minimum(want, ROAD_VERTEX_CAP), want)
     out = W.copy()
     out[:, v] = np.where(isroad[:, None], W[:, v] * (want[v] / rt[v]), W[:, v] * ((1 - want[v]) / gt[v]))
     return out

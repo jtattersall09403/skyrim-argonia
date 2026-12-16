@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -41,6 +42,7 @@ from pathlib import Path
 import numpy as np
 
 from tools.newworld.world import groundmosaic as gm
+from tools.newworld.world import groundtex
 from tools.newworld.world import roadpaint as rp
 from tools.newworld.world import texture as tx
 
@@ -552,10 +554,41 @@ def check(plugin: Path, lc: Path = tx.LC) -> list[str]:
             if (g["cx0"] + i, cy, q) not in ok and data[j * qb:(j + 1) * qb] != base[j * qb:(j + 1) * qb]:
                 faults.append(f"{name}: quadrant {g['cx0'] + i},{cy},{q} differs from the base outside the patch")
     faults += roadclear.paint_faults(plugin, lc)
+    faults += road_vertex_faults(want, json.loads((plugin / "tex/materials.json").read_text()), tw,
+                                 int(man["max_layers"]), qb)
     print(f"road paint patch check: {len(done)} quadrants, {len(on_disk)} rows: " + ("PASS" if not faults else "FAIL"))
     for f in faults[:20]:
         print(f"  FAIL {f}")
     return faults
+
+
+def road_vertex_faults(rows: dict, mats: list, tw: list, maxl: int, qb: int) -> list[str]:
+    """The world file's road grass rule over the patch's rows, as its writer's check counts it (groundtex,
+    ground_textures.json road_grass): in a quadrant a road reaches, no vertex the road holds at road_vertex_opacity
+    or more keeps any grassy weight."""
+    r = groundtex.rule()
+    vat, qat = math.ceil(r["road_vertex_opacity"] * 255), math.ceil(r["road_quadrant_opacity"] * 255)
+    road, grassy = np.zeros(256, bool), np.zeros(256, bool)
+    for i, m in enumerate(mats):
+        road[i], grassy[i] = bool(m.get("road")), bool(m["grass"])
+    for t in tw:
+        road[t["index"]], grassy[t["index"]] = bool(mats[t["of"]].get("road")), False
+    out = []
+    for name, data in sorted(rows.items()):
+        b = np.frombuffer(data, np.uint8)
+        for j in range(len(b) // qb):
+            row = b[j * qb:(j + 1) * qb]
+            if row[0] == 0:
+                continue
+            ms, W = gm.decode(row, maxl)
+            ms = np.array(ms)
+            Wb = np.rint(W * 255)
+            if not (road[ms] & (Wb.max(1) >= qat)).any():
+                continue
+            n = int(((Wb[road[ms]].sum(0) >= vat) & (Wb[grassy[ms]].sum(0) > 0)).sum())
+            if n:
+                out.append(f"{name}: quadrant {j}: {n} road vertices keep grassy weight")
+    return out
 
 
 def tex_row(plugin: Path, name: str) -> bytes:

@@ -33,8 +33,10 @@ bounded area:
   of quadrants of its own beside the base's; its check holds every other quadrant to the base and reads every such
   vertex to the byte (`roadclear paint`). Before that, the same stage breaks the ground as Skyrim's is broken
   (`tools/newworld/world/groundmosaic.py`, measured in docs/research/skyrim/roads.md and place-ground.md): the road's
-  edge wanders, the verge gives way in spots to the ground at each vertex, and a one-texture area over 2,000 m2
-  takes spots of a companion ground. Each choice is made from the vertex's owner quadrant's weights, ties by
+  edge wanders (never past a road vertex, road_vertex_opacity, where grassy ground stays beside it: a road vertex
+  carries no grass), the verge gives way in spots to the ground at each vertex, and a one-texture area over 2,000 m2
+  takes spots of a companion ground. The stage's check counts the world file's own road grass rule over the
+  patched rows (`roadpatch.road_vertex_faults`) before the world file is written. Each choice is made from the vertex's owner quadrant's weights, ties by
   material index, so a vertex shared by quadrants comes out the same in each; a change to these steps is judged by
   the seams of the patched rows against the base patch's, never by look alone.
 
@@ -51,7 +53,9 @@ bounded area:
   moves no plant. A change to how road dressing is laid is made twice in one commit: in the placer, and as a row
   with an `op` that carries it onto the base's dressing in the cells it names (`road-fence-turn`: every road fence
   laid along its road; `road-verge`: the verge's shrubs and flowers, from the bases each cell grows, clear of fences
-  and signposts); the check fails while under 90% of road fences lie end to end with their nearest piece.
+  and signposts, each then seated by step 7 from its own mesh as its base's natural class, an understorey shrub by
+  its trunk's foot ring, as the read-back judges it); the check fails while under 90% of road fences lie end to end
+  with their nearest piece, and on any verge plant the seat audit faults (`patch.verge_seat_faults`).
   Before a turn rule is written, the piece's long axis is read from its bounds and the turn from the convention
   (Skyrim turns z clockwise from above: +x goes to (cos rz, -sin rz); `place.fence_rz`).
 
