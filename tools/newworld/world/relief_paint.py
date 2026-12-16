@@ -63,6 +63,20 @@ def _paint(cy: int) -> tuple[int, bytes]:
     return cy, bytes(row)
 
 
+# the stage's memory: one painting process held 2.4 GB at its peak on the province (measured 2026-12-16, one process
+# painting the relief's rows); the pool is sized so the stage stays within BUDGET_GB, the admission's charge for it
+PER_WORKER_GB, BUDGET_GB = 2.4, 6.0
+
+
+def pool_size() -> int:
+    return max(1, min(tx_workers(), int(BUDGET_GB // PER_WORKER_GB)))
+
+
+def tx_workers() -> int:
+    from tools.newworld.world import texture as tx
+    return tx.WORKERS
+
+
 def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
     from tools.newworld.world import texture as tx
     want = cells(plugin)
@@ -77,7 +91,7 @@ def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
         if f"cy{cy:+04d}.bin" in man["shards"]:
             wants.setdefault(cy, []).append(cx)
     rows = sorted(wants)
-    n = tx.WORKERS if workers is None else workers
+    n = pool_size() if workers is None else workers
     if n <= 1:
         _init_pool(legend, g, str(plugin / "tex"), wants, qb)
         results = map(_paint, rows)
