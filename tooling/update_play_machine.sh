@@ -61,7 +61,7 @@ for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --build-only) bonly=1; dry=1 
 carry=""; [ -z "$places" ] || carry="the places $places"; [ $quests = 0 ] || carry="${carry:+$carry and }the quests"
 qarg=(); [ $quests = 0 ] || qarg=(--quests)
 case "${1:-}" in -h|--help) sed -n '2,/^set -uo/p' "$self" | sed '$d'; exit 0 ;; esac
-log=$(mktemp); summary=(); owed=()
+log=$(mktemp); trap 'rm -f "$log"' EXIT; summary=(); owed=()
 # the blackout trial (tooling/blackout.py; owner, chat, 2026-12-15): a full update builds main's newest commit's game
 # files and reads them back, and skips every other check (the shared test's pass, the table, the save check, the world
 # file's check before sending, the start proof, the plugins' load check, the new-game proof), each logged; the stream

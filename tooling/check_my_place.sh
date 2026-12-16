@@ -42,7 +42,7 @@ done
 # the same refresh the shared test runs for this change (only what the change made stale is made and checked again),
 # so the two can never disagree
 # a refresh whose build or plugin write failed checked nothing: its results would be of older files, never these
-rout=$(mktemp); "$py" -m tools.places refresh "$@" 2>&1 | tee "$rout" || true
+rout=$(mktemp); trap 'rm -f "$rout"' EXIT; "$py" -m tools.places refresh "$@" 2>&1 | tee "$rout" || true
 if grep -qE "refresh: the build failed|ArgoniaPlacesBuild [a-z]+ failed" "$rout"; then
   echo "check_my_place: the places could not be built from these files (above): nothing checked, no stamp; fix the build, run again"
   rm -f "$rout"; exit 1
@@ -65,7 +65,7 @@ echo "What your change was checked on:"
 # place change that moves or removes a ref a quest uses is red here, as the shared test would find it
 placed=""; for p in "$@"; do [ -s "newworld/places/$p/quests.jsonl" ] && placed=1; done
 if [ -n "$placed" ]; then
-  forms=$(mktemp -d); trap 'rm -rf "$forms"' EXIT
+  forms=$(mktemp -d); trap 'rm -rf "$forms"; rm -f "$rout"' EXIT
   "$py" -m tools.questform compile --world --out "$forms" >/dev/null 2>&1
   if wc=$("$py" -m tools.questform.worldcheck --forms "$forms" --out out/places --places "$@" 2>&1); then
     echo "  ok  quest world checks (reach, hostiles at switch-on) for the quests placed here"

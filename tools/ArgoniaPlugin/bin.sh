@@ -30,7 +30,7 @@ mkdir -p "$HOME/.argonia" "$bin"
   rm -f "$bin/.built"
   out=$(mktemp)
   if ! (cd "$repo" && dotnet build -c Release -o "$bin" tools/ArgoniaPlugin) > "$out" 2>&1; then
-    grep -E " error " "$out" | sort -u >&2; echo "bin.sh: the C# tool did not build (above; $out)" >&2; exit 1
+    grep -E " error " "$out" | sort -u >&2; echo "bin.sh: the C# tool did not build (above)" >&2; rm -f "$out"; exit 1
   fi
   rm -f "$out"; echo "$digest" > "$bin/.built"
   find "$root" -mindepth 1 -maxdepth 1 -type d -mtime +3 ! -path "$bin" -exec rm -rf {} + 2>/dev/null || true

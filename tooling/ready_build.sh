@@ -120,9 +120,9 @@ if [ -z "${READY_IN_TREE:-}" ]; then
 fi
 cd "$tree" || exit 1
 mkdir -p "$state"; echo $$ > "$state/ready-build.running"
-trap 'rm -f "$state/ready-build.running"' EXIT
+trap 'rm -f "$state/ready-build.running" "${ut:-}" "${ut:-}.rc"' EXIT
 # the update's own pass says so: a start never stops it
-if [ -n "${READY_FINAL:-}" ]; then echo $$ > "$state/ready-build.final"; trap 'rm -f "$state/ready-build.running" "$state/ready-build.final"' EXIT; fi
+if [ -n "${READY_FINAL:-}" ]; then echo $$ > "$state/ready-build.final"; trap 'rm -f "$state/ready-build.running" "$state/ready-build.final" "${ut:-}" "${ut:-}.rc"' EXIT; fi
 # a mark stands only while its checked game files still hold what they checked (tooling/seal_whole.py)
 jget() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2]) or "")' "$1" "$2" 2>/dev/null || true; }
 seal_ok() {   # $1 the checked game files' key

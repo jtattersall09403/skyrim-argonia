@@ -62,7 +62,7 @@ many_rc() { cat "$1.rc" 2>/dev/null || echo 1; }   # a command's return code; on
 tool() { [ -n "$bin" ] || bin=$(bash "$(dirname "${BASH_SOURCE[0]}")/bin.sh") || { bin=""; echo "plugin.sh: the build failed (above)" >&2; return 1; }
   case "$1" in seed-forms|questform-read|questcheck|placecheck|queststarts|coreholds|many) ;; *) dotnet "$bin/ArgoniaPlugin.dll" "$@"; return ;; esac
   mkdir -p "$HOME/.argonia/state/seed-phases"
-  local err; err=$(mktemp)
+  local err; err=$(mktemp); trap 'rm -f "$err"' RETURN
   run() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} \
       ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename -- "$3" .esp).jsonl}" \
       python3 -m tools.places.heavy_lock run --kind "$2 $(basename -- "$3" .esp)${UNBOUND:+ unbounded}" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }

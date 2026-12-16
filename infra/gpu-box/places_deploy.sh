@@ -50,7 +50,9 @@ for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) echo "places d
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 # each part of a mark, timed: its own work apart from its waits for memory, and each heavy job's peak and charge
 # (heavy_lock writes ARGONIA_HEAVY_STEPLOG as each job ends)
-export ARGONIA_HEAVY_STEPLOG=${ARGONIA_HEAVY_STEPLOG:-$(mktemp)}
+own_steplog=""; [ -n "${ARGONIA_HEAVY_STEPLOG:-}" ] || { ARGONIA_HEAVY_STEPLOG=$(mktemp); own_steplog=1; }   # one a caller gave is the caller's to delete
+export ARGONIA_HEAVY_STEPLOG
+trap '[ -z "$own_steplog" ] || rm -f "$ARGONIA_HEAVY_STEPLOG" "$ARGONIA_HEAVY_STEPLOG.times"' EXIT
 step_t=$SECONDS; step() {
   local w jobs; w=$(python3 -c 'import json,sys; print(sum(json.loads(l)["wait_s"] for l in open(sys.argv[1]) if l.strip()))' "$ARGONIA_HEAVY_STEPLOG" 2>/dev/null || echo 0)
   jobs=$(python3 -c 'import json,sys; print("; ".join(f"{r["kind"]} {r["run_s"]} s, peak {r["peak_gb"]} GB, charged {r["charge_gb"]} GB" for r in map(json.loads, filter(str.strip, open(sys.argv[1])))))' "$ARGONIA_HEAVY_STEPLOG" 2>/dev/null)
@@ -358,7 +360,7 @@ if [ ${#reds[@]} = 0 ] || ! printf '%s\n' "${reds[@]}" | grep -q '^papyrus:'; th
 for f in out/gpu/papyrus/*.pex; do [ -f "papyrus/$(basename "$f" .pex).psc" ] && pex+=("$f"); done
 # the update copies a copy taken now, with its build.json: a landing that rebuilds out/places meanwhile changes neither
 # what is copied nor what the record names (the record is this copy, whose readback must match)
-stg=$(mktemp -d); trap 'rm -rf "$stg"' EXIT; checks=$stg/checks.txt
+stg=$(mktemp -d); trap 'rm -rf "$stg"; [ -z "$own_steplog" ] || rm -f "$ARGONIA_HEAVY_STEPLOG" "$ARGONIA_HEAVY_STEPLOG.times"' EXIT; checks=$stg/checks.txt
 mkdir -p "$stg/places/plugin"; cp "$plugdir/ArgoniaNWPlaces.esp" "$plugdir/build.json" "$stg/places/plugin/"
 ln -s "$(pwd)/out/places/shards" "$stg/places/shards"
 esp="$stg/places/plugin/ArgoniaNWPlaces.esp"
