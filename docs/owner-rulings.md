@@ -2207,3 +2207,9 @@ The relief plan is approved and is built for the whole province at once, never r
 "Excuse me I never sanctioned this way of working: "Walker told to hand over at its context limit". Do not do this. Just have every agent type autocompact at 400k but keep the same agent. No "context limit" caps."
 
 Every agent type compacts by itself at 400k (`autoCompactWindow: 400000` in its `.claude/agents/` frontmatter) and stays the same agent. No brief, skill or rule tells an agent to return, hand over or be succeeded at a context size, and no lead ends an agent for its context size. Unchanged: an agent idle past the hour its stored context lasts is not woken but succeeded (`agent_idle.py` exit 3); agents write state into ledgers and files as they go.
+
+## 2026-12-16: A-projection-counts-current-session-only (owner, chat)
+
+"update this tick, it should only be counting the current session (see the thing in the board about the tabs), previous sessions should be left untouched, we're doing a workflow where I say when we're moving to a new session and we start counting fresh"
+
+Every count the projection tick prints and reads is of the current session's cards only, counted fresh from the moment the owner says a session begins; earlier sessions' tabs and history rows stay frozen. A new session starts only on his word: `python3 tooling/projection.py new-session "<name>"`. See tooling/projection-tick.md.

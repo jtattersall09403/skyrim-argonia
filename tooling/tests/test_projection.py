@@ -388,16 +388,29 @@ def test_an_owner_item_whose_fault_rows_are_all_seen_waits_for_no_look():
     assert c["state"] == "done" and "confirmed on its issue at the close" in c["line"]
 
 
-def test_line_report_reads_both_lines_now_and_two_and_four_hours_back():
-    t0 = P.ts("2026-12-08T00:00:00Z")
-    curve = [{"t": P.iso(t0 + h * 1800), "scope": 10, "done": h // 4, "fixed": h} for h in range(0, 13)]
-    out = P.line_report(curve)
-    assert out[0] == "lines now: done 3, fixed and waiting for its walk 12, still to fix not known, known 10"
-    assert out[1].startswith("lines 2 hours back: done 2, fixed and waiting for its walk 8, still to fix not known")
-    assert out[2].startswith("lines 4 hours back: done 1, fixed and waiting for its walk 4")
-    assert P.line_report(curve[-2:])[2].endswith("not yet recorded")
-    now = {"not_started": 4, "doing": 2, "waiting": 1, "done": 3, "fixed": 4, "chain": {"open": 6, "done": 0}}
-    assert "still to fix 6," in P.line_report(curve, None, now)[0]    # the chain's six cards are not in the sum
+def test_session_lines_read_only_the_sessions_own_rows():
+    now = P.ts("2026-12-16T12:00:00Z")
+    c = {"done": 3, "waiting": 12, "doing": 1, "not_started": 2}
+    row = lambda h, sid, done: {"at": P.iso(now - h * 3600), "session_id": sid,
+                                "session": {"done": done, "waiting": 8, "doing": 2, "not_started": 4}}
+    hist = [row(2, "128", 1), row(4, "128", 0), row(2, "129", 5), {"at": P.iso(now - 4 * 3600), "session": c}]
+    out = P.session_line_report(c, hist, "129", now)
+    assert out[0] == "lines now: done 3, fixed and waiting for its walk 12, still to fix 3, known 18"
+    assert out[1].startswith("lines 2 hours back: done 5, fixed and waiting for its walk 8, still to fix 6")
+    assert out[2] == "lines 4 hours back: not known"       # before the session's first row
+    old = P.session_line_report(c, hist, "128", now)         # a row with no id is the first session's
+    assert old[1].startswith("lines 2 hours back: done 1") and old[2].startswith("lines 4 hours back: done 3")
+
+
+def test_new_session_freezes_the_old_and_starts_fresh(tmp_path, monkeypatch):
+    f = tmp_path / "projection-sessions.json"
+    monkeypatch.setattr(P, "compute", lambda now: {"tabs": [{"key": "now", "label": "x"}]})
+    n = P.new_session("129", P.ts("2026-12-17T00:00:00Z"), path=f)
+    d = json.loads(f.read_text())
+    assert d["current"] == n and n["cards"] == ["ask:i129-"] and n["issue"] == 129
+    assert d["past"][0]["id"] == "128" and d["past"][0]["end"] == "2026-12-17T00:00:00Z"
+    assert json.loads((tmp_path / "projection-session-128.json").read_text())["frozen"] == "2026-12-17T00:00:00Z"
+    assert P.load_sessions(f)["current"]["id"] == "129"
 
 
 def test_board_counts_split_by_state_with_the_chain_apart_and_fixed_the_sum():

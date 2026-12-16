@@ -72,6 +72,8 @@ section."). The history row holds counts only.
 
 ## The two tabs
 
+The current session, its start, issue and card prefixes live in `docs/projection-sessions.json` (default: #128). Every count the tick prints and reads is of that session's cards; the history rows carry `session_id` and the session's counts, and two and four hours back read only rows of the same session. `projection.py new-session "<name>"`, run only on the owner's word, freezes the current tab (`docs/projection-session-<id>.json`, shown as a frozen tab) and starts the next at zero.
+
 This session's tab (from `SESSION_START`, issue `SESSION_ISSUE`, its cards those whose id starts with
 `SESSION_CARDS`): four tiles (done; fixed and waiting, for the play machine or its check there; being fixed; not
 started), the done and fixed-and-waiting lines from the history rows' `session` counts since the session started,

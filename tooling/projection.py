@@ -6,6 +6,8 @@ No time left is calculated (owner, #128, 2026-12-15: "Stop calculating time left
                                                     write DIR/index.html (the dashboard, data inline) and print the
                                                     publish call
     python3 tooling/projection.py --dry-run          recompute and print the counts; write nothing
+    python3 tooling/projection.py --new-session NAME the owner's word only: freeze this session's tab and count the
+                                                    next from zero (docs/projection-sessions.json)
     python3 tooling/projection.py --gap              the board's cards nobody has started (reopened first), then those
                                                     being worked on with who has them; write nothing
 
@@ -33,9 +35,21 @@ PAGE = ROOT / "tooling" / "projection_page.html"
 JOBS = Path(os.environ.get("ARGONIA_JOBS", Path.home() / ".argonia" / "jobs"))
 STILLS = Path(os.environ.get("ARGONIA_STILLS", Path.home() / ".argonia" / "state" / "ingame-check"))
 ISSUE = 118
-SESSION_ISSUE = 128     # this session's tab (owner, #128, 2026-12-15: "start a new tab for this next session")
-SESSION_START = dt.datetime(2026, 12, 15, 0, 0, tzinfo=dt.timezone.utc).timestamp()
-SESSION_CARDS = ("ask:i128-",)
+SESSIONS = ROOT / "docs" / "projection-sessions.json"   # the current session and the frozen ones (see new_session)
+FIRST_SESSION = {"id": "128", "name": "#128", "issue": 128, "start": "2026-12-15T00:00:00Z", "cards": ["ask:i128-"]}
+
+
+def load_sessions(path: Path | None = None) -> dict:
+    """{"current": session, "past": [session...]}: a session is {id, name, issue, start, cards (id prefixes)}."""
+    path = path or SESSIONS
+    return json.loads(path.read_text()) if path.exists() else {"current": FIRST_SESSION, "past": []}
+
+
+_CUR = load_sessions()["current"]
+SESSION_ID = str(_CUR["id"])
+SESSION_ISSUE = _CUR["issue"]   # this session's tab (owner, #128, 2026-12-15: "start a new tab for this next session")
+SESSION_START = dt.datetime.fromisoformat(_CUR["start"].replace("Z", "+00:00")).timestamp()
+SESSION_CARDS = tuple(_CUR["cards"])
 LAST_WEEK = ROOT / "docs" / "projection-last-week.json"   # last week's page, frozen as it stood on 2026-12-15
 START = dt.datetime(2026, 12, 2, 19, 49, tzinfo=dt.timezone.utc).timestamp()   # the owner's #118 walk ended
 SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"   # the dashboard artifact: claude.ai/artifact/Ec3YujQ2pMJWzx9W79mAf9
@@ -1323,24 +1337,40 @@ def still_to_fix(b: dict | None) -> int | None:
     return None if b is None else b["not_started"] + b["doing"]
 
 
-def line_report(curve: list[dict], inp: dict | None = None, now_counts: dict | None = None) -> list[str]:
-    """The chart's two lines read off its own series (done; fixed, waiting for its walk) and the work still to fix
-    (cards being worked on plus not started, the end-of-chain cards left out), now and two and four hours back, one
-    line each. The curve's values are exact at every time; still to fix is computed from the ledgers at that time
-    (counts_at) and is `not known` where it cannot be."""
-    tt = lambda c: ts(c["t"]) if isinstance(c["t"], str) else c["t"]   # noqa: E731
-    now = tt(curve[-1])
-    out = []
-    for back in (0, 2, 4):
-        at = now - back * 3600
-        pts = [c for c in curve if tt(c) <= at + 1]
-        c = pts[-1] if pts else None
-        fix = still_to_fix(now_counts if not back and now_counts else counts_at(inp, at))
-        label = "now" if not back else f"{back} hours back"
-        out.append(f"lines {label}: " + (f"done {c['done']}, fixed and waiting for its walk {c['fixed']}, "
-                                          f"still to fix {'not known' if fix is None else fix}, known {c['scope']}"
-                                          if c else "not yet recorded"))
+def session_line_report(counts: dict, hist: list[dict], sid: str, now: float) -> list[str]:
+    """The session's lines now and two and four hours back, from the session's own counts and its own history rows
+    (rows of other sessions are never read; before the session's first row a line is `not known`). Still to fix is
+    being fixed plus not started."""
+    def fmt(label, c):
+        if c is None:
+            return f"lines {label}: not known"
+        return (f"lines {label}: done {c['done']}, fixed and waiting for its walk {c['waiting']}, still to fix "
+                f"{c['doing'] + c['not_started']}, known {sum(c[k] for k in ('done', 'waiting', 'doing', 'not_started'))}")
+    rows = sorted((h for h in hist if h.get("session") and str(h.get("session_id", FIRST_SESSION["id"])) == sid),
+                  key=lambda h: ts(h["at"]))
+    out = [fmt("now", counts)]
+    for back in (2, 4):
+        before = [h for h in rows if ts(h["at"]) <= now - back * 3600 + 1]
+        out.append(fmt(f"{back} hours back", before[-1]["session"] if before else None))
     return out
+
+
+def new_session(name: str, now: float, issue: int | None = None, cards: str | None = None,
+                path: Path | None = None) -> dict:
+    """Begin the next session (the owner's word only): freeze the current one (its final tab written beside the file,
+    its history rows left as they are) and start the next at zero. Returns the new session."""
+    path = path or SESSIONS
+    cur = load_sessions(path)
+    d = compute(now)
+    frozen = {**d["tabs"][0], "key": "s" + str(cur["current"]["id"]), "label": cur["current"]["name"],
+              "frozen": iso(now)}
+    (path.parent / f"projection-session-{cur['current']['id']}.json").write_text(json.dumps(frozen, separators=(",", ":")))
+    iss = issue if issue is not None else (int(name) if name.isdigit() else cur["current"]["issue"])
+    new = {"id": name, "name": name if not name.isdigit() else f"#{name}", "issue": iss, "start": iso(now),
+           "cards": [cards or f"ask:i{iss}-"]}
+    past = cur["past"] + [{**cur["current"], "end": iso(now)}]
+    path.write_text(json.dumps({"current": new, "past": past}, indent=1) + "\n")
+    return new
 
 
 def backfill_board(repo: Path, hist: Path) -> int:
@@ -1455,6 +1485,10 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
     events = sorted(events, key=lambda e: e["at"])
     week = json.loads(LAST_WEEK.read_text()) if LAST_WEEK.exists() else None
     tabs = [session_tab(now, st, faults + closed_rows(repo), items, pits, marks, events)]
+    for ps in reversed(load_sessions()["past"]):
+        f = SESSIONS.parent / f"projection-session-{ps['id']}.json"
+        if f.exists():
+            tabs.append(json.loads(f.read_text()))
     if week:
         tabs.append(tab("week", "Last week's work", ISSUE, ts(week["start"]), ts(week["now"]), week["curve"],
                         week["events"], week["churn"], week["state"], frozen=week.get("frozen", "")))
@@ -1537,7 +1571,7 @@ def history_row(d: dict) -> dict:
     last = d["curve"][-1]
     return {"at": d["now"], "kind": "made", "scope": last["scope"], "done": last["done"], "fixed": last["fixed"],
             "board": board_counts(d["state"]["cards"] + d["state"]["last_steps"]),
-            "session": d["session"]["counts"], "spent_h": d["spent_h"], "units": d.get("units"),
+            "session_id": SESSION_ID, "session": d["session"]["counts"], "spent_h": d["spent_h"], "units": d.get("units"),
             "by_cat": dict(last.get("by", {}))}
 
 
@@ -1552,7 +1586,8 @@ def session_view(now: float, st: dict, hist: list[dict]) -> dict:
     cards = [c for c in st["cards"] if in_session(c)]
     col = lambda c: {"done": "done", "not_started": "not_started", "fixing": "doing"}.get(c["column"], "waiting")  # noqa: E731
     n = {k: sum(col(c) == k for c in cards) for k in ("done", "waiting", "doing", "not_started")}
-    pts = [{"t": h["at"], **h["session"]} for h in hist if h.get("session") and ts(h["at"]) >= SESSION_START]
+    pts = [{"t": h["at"], **h["session"]} for h in hist if h.get("session") and ts(h["at"]) >= SESSION_START
+           and str(h.get("session_id", FIRST_SESSION["id"])) == SESSION_ID]
     pts.append({"t": iso(now), **n})
     return {"start": iso(SESSION_START), "issue": SESSION_ISSUE, "counts": n, "line": pts,
             "cards": [{k: c.get(k) for k in ("id", "title", "where", "column", "line", "proven")} | {"col": col(c)}
@@ -1659,11 +1694,22 @@ def main(argv=None) -> int:
                     help="with --out: write only the board's data (board.json) and its publish list; no history row")
     ap.add_argument("--backfill-board", action="store_true",
                     help="fill the board counts of earlier history rows that lack them, where computable exactly")
+    ap.add_argument("--new-session", metavar="NAME",
+                    help="the owner's word only: freeze this session's tab and count the next from zero")
+    ap.add_argument("--issue", type=int, help="with --new-session: the new session's issue (default NAME if a number)")
+    ap.add_argument("--cards", help="with --new-session: the card id prefix of the new session (default ask:i<issue>-)")
     ap.add_argument("--now", help="ISO time to compute at (tests)")
     ap.add_argument("--no-history", action="store_true",
                     help="with --out: make the page now without a history row (the rows stay two-hourly)")
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv and argv[0] == "new-session":      # `projection.py new-session "<name>"`
+        argv[0] = "--new-session"
     a = ap.parse_args(argv)
     now = ts(a.now) if a.now else dt.datetime.now(dt.timezone.utc).timestamp()
+    if a.new_session:
+        n = new_session(a.new_session, now, a.issue, a.cards)
+        print(f"new session {n['id']} from {n['start']}, cards {n['cards']}; the last one is frozen")
+        return 0
     if a.backfill_board:
         print(f"filled {backfill_board(ROOT, HISTORY)} history rows")
         return 0
@@ -1691,7 +1737,7 @@ def main(argv=None) -> int:
     sc = d["session"]["counts"]
     print(f"this session (#{SESSION_ISSUE}): {sc['done']} done, {sc['waiting']} fixed and waiting, {sc['doing']} "
           f"being fixed, {sc['not_started']} not started")
-    print("\n".join(line_report(d["curve"], board_inputs(ROOT), board_counts(d["state"]["cards"] + d["state"]["last_steps"]))))
+    print("\n".join(session_line_report(sc, read_history(HISTORY), SESSION_ID, now)))
     if a.dry_run:
         print(d["state"]["headline"] + " (--gap lists them)")
         return 0
