@@ -170,7 +170,7 @@ def test_the_full_update_builds_every_game_file_and_skips_only_checks():
                   "hist_states build", "banners build", "signs build", "still build", "menus build", "seal_make"):
         assert built in pd
     for checked in ("map markers check", "quests against the built places", "quests held to the proven set", "deploy faults", "borders",
-                    "script properties", "faces check", "banners check", "signs check", "menus check", "doors cache"):
+                    "script properties", "clearance owed", "faces check", "banners check", "signs check", "menus check", "doors cache"):
         assert f'skip "{checked}' in pd, checked
     pap = pd[pd.index("for s in papyrus/*.psc"):pd.index('records_jobs.sh" papyrus ||')]
     assert '[ -z "$bonly" ] ||' in pap and "continue" in pap   # never the play machine from a build-only pass
