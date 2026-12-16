@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # The play machine from stopped (or idle) to a loaded game ready for an agent's walk by hand (docs/design/agent-walks.md).
 #   walk_ready.sh [--coc ANWHelstrom]     into the world by the console from the main menu, as the deploy's start proof
-#   walk_ready.sh --new-game [--name Walker]   a real new game instead: New, yes, the race menu (Argonian), a name
+#   walk_ready.sh --new-game              stop at the main menu, no coc; the walker navigates every menu by hand
 #   walk_ready.sh --new-game --proof      the proving ground's block proof: the stations plugin and the recorder copied
-#                                         too (proof_plugin.sh; the recorder records only on a new game), then the
-#                                         new game taken to the proving ground (coc anwprovingground)
+#                                         too (proof_plugin.sh), then stops at the main menu as --new-game does
 #   walk_ready.sh --keep ...              opt in: when the game is already running on the very build this tree asks for
 #                                         (tools/ingame/keep_check.py: the game's stamped plugin sha against out/places/plugin),
 #                                         skip the kill and the new game and only refresh the state read, printing "kept: ...".
@@ -50,49 +49,17 @@ hand() { "$here/tools/ingame/hand.sh" "$@" >/dev/null; }
 if [ $new = 0 ]; then
   ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand $proof --coc "$coc" | grep -E "OK|FAILED|STANDING|IN-WORLD|POPUP|CRASH" || true
 else
-  # one state field of a fresh still ('' when the plugin has not yet reported)
-  field() { "$HOME/.argonia/venv/bin/python" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; v=s.get(sys.argv[2]); print("" if v is None else v)' "$("$here/tools/ingame/hand.sh" "$1" -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')" "$2"; }
-  for try in 1 2; do
+  # a new game: the tool brings the game up to its main menu and stops there; every menu is the walker's, by hand
+  # (hand.sh, a still after each press), never a key press of this tool (owner, 2026-12-16)
   ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand $proof | grep -E "OK|FAILED|POPUP|CRASH" || true
-  # the menu's keys are pressed only once the plugin reports the main menu: a key sent before it is dropped, and the
-  # Enter after it then lands on Continue and loads the last save (walkready2, 2026-12-10: no state at ng-new, the
-  # game came up at day 4 in the Xanmeer)
-  for i in $(seq 1 30); do [ "$(field ng-wait menu)" = True ] && break; done
-  # the main menu takes letter keys, never the arrows or the mouse: S moves from Continue to New (Enter on Continue
-  # loads the last save, and a loaded save refuses every engine save after it); Enter, then Enter for "Start a new
-  # game?"; the race menu opens at once (no cart ride) on Argonian, the player's race in Argonia.esp; R is Done, Enter
-  # is Ok on "Finish and name your character?"; the name box takes key codes; Enter accepts and the game starts
-  # our start menu lists NEW first, with no Continue (walk 128, 17718-menu-look: S landed on LOAD and loaded a save):
-  # the first try presses Enter on the top entry; a menu with Continue on top fails the days check below, and the
-  # second try moves down to New with S
-  [ "$try" = 2 ] && hand ng-new -Keys S -Settle 2
-  hand ng-enter -Keys ENTER -Settle 2
-  hand ng-yes -Keys ENTER -Settle 25
-  # a new game starts at a third of a day; more is a loaded save: the game is started again and the menu walked again
-  days=$(field ng-days days)
-  if "$HOME/.argonia/venv/bin/python" -c 'import sys; sys.exit(0 if sys.argv[1] and float(sys.argv[1]) < 1 else 1)' "$days"; then break; fi
-  echo "walk_ready: NEW GAME NOT STARTED: the game reads ${days:-no} days passed, a loaded save (try $try)" >&2
-  [ "$try" = 2 ] && { echo "walk_ready: NEW GAME FAILED twice; the walk is not in a new game" >&2; exit 1; }
-  "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null
+  for i in $(seq 1 30); do
+    st=$("$here/tools/ingame/hand.sh" ng-wait -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')
+    [ -n "$st" ] && "$HOME/.argonia/venv/bin/python" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; sys.exit(0 if s.get("menu") is True else 1)' "$st" && break
+    [ "$i" = 30 ] && { echo "walk_ready: the hand plugin never reported the main menu" >&2; exit 1; }
   done
-  # a new game opens the race, face and body screen itself (ANW_TravelGive) on Argonian, R is Done; with
-  # the opening, Done closes it and the name is asked later by the opening's first speaker (ArgoniaNaming). A build
-  # before that opened no menu: the console's showracemenu stands in for the opening's line, and the menu ends in
-  # "Finish and name your character?" (Enter), the name box (key codes) and Enter
-  menu_open() { "$HOME/.argonia/venv/bin/python" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; print("yes" if s.get("menu") else "")' "$("$here/tools/ingame/hand.sh" "$1" -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')"; }
-  opened=$(menu_open ng-look)
-  [ -n "$opened" ] || hand ng-menu -Console showracemenu -Settle 4
-  hand ng-done -Keys R -Settle 3
-  if [ -n "$(menu_open ng-asked)" ]; then
-    hand ng-ok -Keys ENTER -Settle 2
-    hand ng-name -Type "$name" -Settle 1
-    hand ng-accept -Keys ENTER -Settle 10
-  fi
-  # the block proof walks at the proving ground: the recorder is armed by the new game, so the console takes the player
-  # there (lower case: a capital letter in the console's text can open a mod's panel)
-  if [ -n "$proof" ]; then
-    hand ng-coc -Console 'coc anwprovingground' -Settle 15
-  fi
+  echo "walk_ready: AT THE MAIN MENU (name '$name' is yours to type). The walker now takes a still (hand.sh menu-look), reads the entries and presses each key by hand with a still after each: New, the confirm, the race menu, the name; never Continue or Load. A new game reads days passed under 1; a loaded save means quit to the menu and start again."
+  [ -z "$proof" ] || echo "walk_ready: proof: after the name, take the player to the proving ground by hand (console: coc anwprovingground)."
+  exit 0
 fi
 # the start leaves the console or a menu open (the start proof's typing): the console closed by its own key, a menu by
 # Tab (Escape would open the pause menu), until the plugin reports neither

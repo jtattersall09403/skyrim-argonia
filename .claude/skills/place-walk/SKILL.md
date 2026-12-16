@@ -19,6 +19,20 @@ waits on a reader: readers work while it walks the next place. The closing steps
 tickets) come once, when every card is confirmed done, never in front of an update. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
 
+## Starting the session's game
+
+`tools/ingame/walk_ready.sh --new-game` brings the game up to its main menu and stops there, printing that it is at the
+main menu; it presses no menu key. Every menu is the walker's, by hand through `hand.sh`, a still after each press:
+
+1. Take a still of the menu (`hand.sh menu-look`) and read its entries; the game's start menu takes letter keys, never
+   the arrows or the mouse.
+2. Press the key for New, a still, then the confirm ("Start a new game?"), a still; then the race menu (Argonian),
+   Done, a still; then the "Finish and name your character?" confirm and the name box, typed and accepted, a still after
+   each.
+3. Never Continue or Load, unless the card needs a save.
+4. A new game reads under 1 day passed in the state note. A loaded save reads more: quit to the menu and start
+   again.
+
 ## Plan the route
 
 Write the route down before the machine starts, from the place's files: `approaches.json` (every way in and its
@@ -162,8 +176,8 @@ viewer who knows nothing of the project:
   their metres beside them.
 - The free camera is never used. A wide or high view is reached on foot, or by a console move to a spot a player
   can stand on, and taken in first person.
-- `walk_ready.sh --new-game` already turns god mode on, so the walker never types `tgm` after it: a second `tgm`
-  turns it off.
+- God mode is turned on by `hand.sh god` once the new game is in the world; the walker types `tgm` only for that, as
+  a second `tgm` turns it off.
 - A showcase for the owner (`walkfilm start <id> --showcase`, 1080p at 30 fps) follows the same rules. Its shot list
   gives each shot's place, hour and weather (set by console inside a cut-out), what is played in it (a conversation
   whole, a trade with its wares on screen, walking, sneaking, a fight), and each caption sits beside the line of the
@@ -184,7 +198,7 @@ default who turns friendly on joining a faction is talked to in the friendly sta
 
 ## The camera
 
-A walk is taken in true first person, whatever view the game starts in: `walk_ready.sh` ends with `hand.sh first`,
+A walk is taken in true first person, whatever view the game starts in: the walker runs `hand.sh first` once in the world,
 which sends view=first and reads the camera back until the game shows true first person (the camera at the eye, the
 player's own head out of view). A view set while a menu is open is lost or leaves the camera inside the head, so after
 a new game the walker runs `tools/ingame/hand.sh first` once the race menu and the name box have closed. While a walk
