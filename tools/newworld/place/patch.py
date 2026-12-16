@@ -70,34 +70,36 @@ def verge_cells(path: Path | None = None) -> set[tuple[int, int]]:
     return {(int(c[0]), int(c[1])) for r in rows(path) if r.get("op") == "road-verge" for c in r["cells"]}
 
 
-def seat_verge(refs: list[dict]) -> list[dict]:
-    """Step 7 for the verge's plants: each seated from its own mesh by its base's natural class (an understorey shrub
-    by its trunk's foot ring, as the world's own shrubs and the read-back judge it), never by the road dressing's
-    sink alone; a plant no pose seats is dropped."""
+def seat_one(r: dict) -> dict | None:
+    """Step 7 for one road dressing or verge plant: seated from its own mesh by its base's natural class (an
+    understorey shrub by its trunk's foot ring, a boulder by its underside, as the world's own things and the read-back
+    judge them), the road's walking width kept clear; None when no pose seats it on this ground. A base without a
+    measured mesh is returned as it is."""
     from tools.newworld.place import audit
     if P._PROF is None:
         P._PROF = audit.Profiles()
-    ground = audit.world_ground(P._W)
-    kept = []
-    for r in refs:
-        prof = P._PROF(P._P.rec[r["base"]]["model"])
-        if prof is None:
-            kept.append(r)
-            continue
-        kind = P._P.class_of[r["db"]]
+    rec = P._P.rec.get(r["base"])
+    prof = P._PROF(r.get("model") or rec["model"])
+    kind = P._P.class_of.get(r["db"])
+    if prof is None or kind is None:
+        return r
 
-        def clear(z, rot, r=r):
-            return P.road_shortfall(P._W, P._P, P._R, {"base": r["base"], "pos": [r["pos"][0], r["pos"][1], z],
-                                                     "rot": rot, "scale": r["scale"]}) <= 0
-        got = audit.seat(prof, kind, r["pos"], r["rot"], r["scale"], ground, ok=clear)
-        if got is None:
-            continue
-        r["pos"] = [r["pos"][0], r["pos"][1], round(got[0], 1)]
-        r["rot"] = [round(float(a), 5) for a in got[1]]
-        if audit.measure_of(kind, prof) == "low":
-            r["seated"] = True
-        kept.append(r)
-    return kept
+    def clear(z, rot):   # a base outside the palette (the road's own dressing) keeps the spot the road gave it
+        return rec is None or P.road_shortfall(P._W, P._P, P._R, {"base": r["base"], "pos": [r["pos"][0], r["pos"][1], z],
+                                                                  "rot": rot, "scale": r["scale"]}) <= 0
+    got = audit.seat(prof, kind, r["pos"], r["rot"], r["scale"], audit.world_ground(P._W), ok=clear)
+    if got is None:
+        return None
+    r["pos"] = [r["pos"][0], r["pos"][1], round(got[0], 1)]
+    r["rot"] = [round(float(a), 5) for a in got[1]]
+    if audit.measure_of(kind, prof) == "low":
+        r["seated"] = True
+    return r
+
+
+def seat_verge(refs: list[dict]) -> list[dict]:
+    """The verge's plants seated by step 7 (seat_one); a plant no pose seats is dropped."""
+    return [r for r in map(seat_one, refs) if r is not None]
 
 
 def verge_seat_faults(out: Path, limit: int = 5) -> list[str]:
@@ -165,13 +167,20 @@ def verge_rows(base: Path, out: Path, cells: set, taken: set, log=print) -> dict
     return new
 
 
-def ride(ln: str, lift, risen: set) -> str:
-    """A base road dressing's shard line in a cell the relief raises, lifted by the ground's rise at its spot (the
-    verge's plants are laid by this stage on the ground as it is, so they stand)."""
+def ride(ln: str, lift, risen: set) -> str | None:
+    """A base road dressing's shard line in a cell the relief raises, carried onto the new ground: lifted by the
+    ground's rise at its spot, then seated again from its own mesh on the new slope (seat_one), or None when no pose
+    seats it there (a lift alone leaves a boulder's rim hollow on a slope the base ground did not have). The verge's
+    plants are laid by this stage on the ground as it is, so they stand as laid."""
     o = json.loads(ln)
     if tuple(o["cell"]) not in risen or not o["cls"].startswith("road_") or o["id"].endswith("/verge"):
         return ln
-    o["pos"][2] = o["z"] = round(o["pos"][2] + lift(o["pos"][0], o["pos"][1]), 3)
+    o["pos"][2] = round(o["pos"][2] + lift(o["pos"][0], o["pos"][1]), 3)
+    if o["cls"] != "road_fence":   # a fence is set along its road, its posts sunk by the road's rule
+        P._init()
+        if seat_one(o) is None:
+            return None
+    o["z"], o["rx"], o["ry"], o["rz"] = o["pos"][2], *o["rot"]
     return json.dumps(o, separators=(",", ":"))
 
 
@@ -341,7 +350,8 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
             o = json.loads(ln)
             if o["cell"][0] in by_row[cy] and not o["cls"].startswith("road_"):
                 continue    # the patched cell's natural things come from today's rules, below
-            lines.append(ride(ln, lift, risen))
+            if (rd := ride(ln, lift, risen)) is not None:
+                lines.append(rd)
         verge_at = defaultdict(list)      # the verge's plants just laid: the natural things placed again keep clear
         for ln in lines:
             o = json.loads(ln)
@@ -404,8 +414,9 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                     faults.append(f"{f.name}: not the base's")
             continue
         keep = lambda ln: not (tuple(json.loads(ln)["cell"]) in want and not json.loads(ln)["cls"].startswith("road_"))  # noqa: E731
-        a = [ride(turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln, lift, risen)
-             for ln in f.read_text().splitlines() if ln and keep(ln)]
+        a = [rd for ln in f.read_text().splitlines() if ln and keep(ln)
+             if (rd := ride(turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln,
+                            lift, risen)) is not None]
         b = []
         for ln in g.read_text().splitlines():
             if not ln:

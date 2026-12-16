@@ -114,7 +114,7 @@ def run(folder=None, refs=None) -> int:
                 hover += 1
                 hover_at.append(i)
             continue
-        if r.get("seated"):      # lowered off a float by its mesh (step 7 or a seat row): the audit judges it
+        if r.get("seated"):      # seated by its mesh (step 7: patch.seat_one, or a seat row): the audit judges it
             continue
         lo, hi = b.get("sink_lo_m"), b.get("sink_hi_m")
         if lo is None or hi is None or hi <= lo:

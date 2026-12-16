@@ -833,6 +833,10 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
     by_edid = {em(b["edid"], b["model"]): b for b in bases}
     Pa = P.Palette(P.World())
     rows, unmapped, unmapped_at = [], 0, []
+    # the things the placement seated by their own mesh (step 7: every verge plant, road dressing carried onto the
+    # relief): the seating audit judges them, as the place check does, never the catalogued sink window
+    mesh_seated = {int(json.loads(ln)["fid"], 16) & 0xFFFFFF for g in (plugin / "refs/flora").glob("cy*.jsonl")
+                   for ln in g.read_text().splitlines() if '"seated":true' in ln}
     signs = {k.lower() for k in sign_bases(plugin)}    # the signposts' own records: their stage's check judges them
     for r in natural:
         e = (r["edid"] or "").lower()
@@ -848,7 +852,8 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
         cls = Pa.class_of.get(db, "road_dressing")
         pos = [float(r["x"]), float(r["y"]), float(r["z"])]
         rows.append({"base": b["ref"], "key": b["key"], "db": db, "cls": cls, "cell": [int(r["cx"]), int(r["cy"])],
-                     "pos": pos, "rot": [float(r["rx"]), float(r["ry"]), float(r["rz"])], "scale": float(r["scale"]), "model": b["model"]})
+                     "pos": pos, "rot": [float(r["rx"]), float(r["ry"]), float(r["rz"])], "scale": float(r["scale"]), "model": b["model"],
+                     **({"seated": True} if r.get("fid") and int(r["fid"], 16) & 0xFFFFFF in mesh_seated else {})})
     rep.row("refs", "every placed ref maps to a catalogued base", unmapped, unmapped == 0,
             f"not catalogued: {listed(unmapped_at)}" if unmapped_at else "")
     rows = edit_rows(rep, natural, rows, jload(plugin / "land/manifest.json")["grid"])
