@@ -1,0 +1,795 @@
+{
+ "save_id": "agent-20261216T022524",
+ "place_id": "helstrom",
+ "name": "Weighs-Every-Coin's House: the couple's double has its head to the east bay's north wall on its rug, the rug heap beside the shelf; the courier's bed to the shop bay's north wall; the lodger's bed to the south wall wholly on the back room's rug; Nuexa-Lei's fellrunner feathers sorted on the household table",
+ "at": "2026-12-16T02:25:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK656PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7140.0,
+     -5465.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7140.0,
+     -5475.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK659PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7670.0,
+     -5300.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7658.0,
+     -5250.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F2665",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8051.071,
+     -5244.6694,
+     5840.339
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7941.071,
+     -5301.669,
+     5840.339
+    ],
+    "rot": [
+     0,
+     0,
+     4.7831883
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK695SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8000.0,
+     -5370.0,
+     5837.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8050.0,
+     -5293.0,
+     5837.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F2661",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8014.7046,
+     -5361.5996,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.1831908
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8029.705,
+     -5341.6,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.1831908
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F26BD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8000.389,
+     -5376.6924,
+     5840.2847
+    ],
+    "rot": [
+     0,
+     0,
+     4.5831876
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8015.389,
+     -5356.692,
+     5840.285
+    ],
+    "rot": [
+     0,
+     0,
+     4.5831876
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK004NCPLACE",
+    "base": "Skyrim.esm:0E7ED0",
+    "kind": "clutter",
+    "pos": [
+     6968.0,
+     -5468.0,
+     5903.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    },
+    "why": "Nuexa-Lei sorts and bundles the hunters' fellrunner feathers for the stall: a sorting on the household table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 6,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK005NCPLACE",
+    "base": "Skyrim.esm:0E7ED0",
+    "kind": "clutter",
+    "pos": [
+     6978.0,
+     -5486.0,
+     5903.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    },
+    "why": "Nuexa-Lei sorts and bundles the hunters' fellrunner feathers for the stall: a sorting on the household table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.2",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK006NCPLACE",
+    "base": "Skyrim.esm:0E7ED0",
+    "kind": "clutter",
+    "pos": [
+     6958.0,
+     -5482.0,
+     5903.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    },
+    "why": "Nuexa-Lei sorts and bundles the hunters' fellrunner feathers for the stall: a sorting on the household table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 8,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK005NCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6978.0,
+     -5486.0,
+     5903.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "after": {
+    "pos": [
+     6978.0,
+     -5486.0,
+     5910.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "n": 10,
+   "stroke": 9,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK659PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7658.0,
+     -5250.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7662.0,
+     -5250.0,
+     5839.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 9,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK695SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8050.0,
+     -5293.0,
+     5837.457
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8050.0,
+     -5293.0,
+     5839.797
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 9,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK004NCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6968.0,
+     -5468.0,
+     5903.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "after": {
+    "pos": [
+     6968.0,
+     -5468.0,
+     5908.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "n": 13,
+   "stroke": 10,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK006NCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6958.0,
+     -5482.0,
+     5903.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "after": {
+    "pos": [
+     6958.0,
+     -5482.0,
+     5908.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "n": 14,
+   "stroke": 11,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F2662",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7728.3823,
+     -5386.6167,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.26,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7728.382,
+     -5426.617,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.26,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 12,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F2660",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7124.832,
+     -5392.9497,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     0.20000076
+    ],
+    "scale": 1.32,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7167.832,
+     -5392.95,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     0.20000076
+    ],
+    "scale": 1.32,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 13,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK004NCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6968.0,
+     -5468.0,
+     5908.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "after": {
+    "pos": [
+     6968.0,
+     -5468.0,
+     5910.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "n": 17,
+   "stroke": 14,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK006NCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6958.0,
+     -5482.0,
+     5908.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "after": {
+    "pos": [
+     6958.0,
+     -5482.0,
+     5910.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "n": 18,
+   "stroke": 15,
+   "at": "2026-12-16T02:25:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "King of the Murkmire.esp:0F2660",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7167.832,
+     -5392.95,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     0.20000076
+    ],
+    "scale": 1.32,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7167.832,
+     -5401.95,
+     5839.998
+    ],
+    "rot": [
+     0,
+     0,
+     0.20000076
+    ],
+    "scale": 1.32,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 16,
+   "at": "2026-12-16T02:25:24Z"
+  }
+ ]
+}
