@@ -394,11 +394,31 @@ function Get-Masters($file) {  # the MAST names of a plugin's TES4 header
   $i = 0; while ($i + 6 -le $n) { $sig = [Text.Encoding]::ASCII.GetString($b, $i, 4); $len = [BitConverter]::ToUInt16($b, $i + 4)
     if ($sig -eq 'MAST') { [Text.Encoding]::ASCII.GetString($b, $i + 6, $len).TrimEnd([char]0) }; $i += 6 + $len }
 }
+# The province's cache is 19 GB (16:00): it goes on the machine's own NVMe disk (116 GB, raw at each start: an
+# instance store, measured 16:05), made a volume G: here, and reaches Data\Grass through a junction (a hard link
+# cannot cross volumes). With no such disk, or on the small world, it stays under $Work.
+function Grass-Root {
+  if ($Small) { return $GrassOut }
+  if (-not (Test-Path G:\)) {
+    $raw = Get-Disk | ? { $_.PartitionStyle -eq 'RAW' -and $_.Number -ne 0 } | Select -First 1
+    if (-not $raw) { Say 'grass: no instance disk; the cache stays on C:'; return $GrassOut }
+    Initialize-Disk -Number $raw.Number -PartitionStyle GPT -PassThru | New-Partition -UseMaximumSize -DriveLetter G | Format-Volume -FileSystem NTFS -Confirm:$false -Force | Out-Null
+    Say "grass: the instance disk $($raw.Number) made G: ($([math]::Round((Get-PSDrive G).Free / 1GB)) GB free)"
+  }
+  return 'G:\argonia-grass'
+}
+function Unlink-Grass {   # Data\Grass's links or junction to the cache, then the cache; never another file of Data\Grass
+  $j = Get-Item "$Data\Grass" -Force -EA SilentlyContinue
+  if ($j -and ($j.Attributes -band [IO.FileAttributes]::ReparsePoint)) { [IO.Directory]::Delete($j.FullName); Say 'grass: the junction removed' }
+  elseif ((Test-Path "$GrassOut\Grass") -and (Test-Path "$Data\Grass")) { foreach ($f in [IO.Directory]::EnumerateFiles("$GrassOut\Grass")) { [IO.File]::Delete("\\?\$Data\Grass\" + [IO.Path]::GetFileName($f)) } }
+  Remove-Item $GrassOut -Recurse -Force -EA SilentlyContinue
+}
 function Make-Grass {
+  $script:GrassOut = Grass-Root
   $mark = "$GrassOut\grass.key"
   if ($GrassKey -and (Test-Path $mark) -and (Get-Content $mark -Raw).Trim() -eq $GrassKey) { Say "grass: the cache stands for $GrassKey" }
   else {
-    Remove-Item $GrassOut -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force "$GrassOut\Grass" | Out-Null
+    Unlink-Grass; New-Item -ItemType Directory -Force "$GrassOut\Grass" | Out-Null
     $cfg = "$Work\grass-ngio.ini"   # unquoted: quoted names matched no world ("every worldspace ... is skipped", 11:20)
     Set-Content $cfg @('[GrassConfig]', "Only-pregenerate-world-spaces = $($Worlds -join ';')", 'Use-grass-cache = true', 'Only-load-from-cache = true') -Encoding ASCII
     # the masters the game loads unlisted (its own five, then Skyrim.ccc's present in Data), ahead of Plugins.txt:
@@ -430,7 +450,15 @@ function Make-Grass {
     if ($other.Count) { throw "grass: caches of other worlds written ($($other[0].Name)): the world rule" }
     if ($GrassKey) { Set-Content $mark $GrassKey -Encoding ASCII }
   }
-  Link-Into-Data $GrassOut
+  if ($GrassOut.Substring(0, 2) -eq $Data.Substring(0, 2)) { Link-Into-Data $GrassOut }
+  else {
+    $g = Get-Item "$Data\Grass" -Force -EA SilentlyContinue
+    if ($g -and -not ($g.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+      if (Get-ChildItem $g.FullName -Force) { throw "grass: Data\Grass holds files of its own; the cache cannot be joined to it" }
+      [IO.Directory]::Delete($g.FullName) }
+    if (-not (Test-Path "$Data\Grass")) { New-Item -ItemType Junction -Path "$Data\Grass" -Target "$GrassOut\Grass" | Out-Null }
+    Say "grass: Data\Grass joined to $GrassOut\Grass"
+  }
 }
 
 function Lay-LodSettings {
@@ -708,8 +736,7 @@ switch ($Step) {
     }
     # the grass cache is read only while DynDOLOD runs (19 GB for the province, 16:00): deleted once its LOD is whole
     if ($GrassOn -and -not $Small) {   # its links in Data too (a hard link keeps the bytes); only the files it linked
-      foreach ($f in [IO.Directory]::EnumerateFiles("$GrassOut\Grass")) { [IO.File]::Delete("\\?\$Data\Grass\" + [IO.Path]::GetFileName($f)) }
-      Remove-Item $GrassOut -Recurse -Force -EA SilentlyContinue; Say "grass: the cache and its links deleted; its LOD is made ($([math]::Round((Get-PSDrive C).Free / 1GB, 1)) GB free)" }
+      $GrassOut = Grass-Root; Unlink-Grass; Say "grass: the cache and its links deleted; its LOD is made ($([math]::Round((Get-PSDrive C).Free / 1GB, 1)) GB free)" }
     Set-OutputKey dyndolod   # the output is whole at the finish line: marked before the leaving of the tool, which is ours
     # the finish dialog (a few seconds after the finish line) offers 'Save and Exit' when plugins were made and
     # 'Exit DynDOLOD' when none were; waited for, so the tool is never stopped while it still writes
