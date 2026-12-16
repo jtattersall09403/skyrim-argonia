@@ -127,6 +127,8 @@ struct Sample {
   // the reference asked for by ref= (empty when none): its lock (level -1 unlocked or no lock; 0 novice .. 4 needs a
   // key) and owner, and its cell's owner; the player's cell's owner, music type and acoustic space; the music playing
   std::string ref, ref_owner, ref_cell_owner, cell_owner, cell_music, acoustic, music;
+  // the playing type's current track and every track of it whose conditions hold now (";"-joined)
+  std::string music_track, music_can;
   bool ref_found = false, ref_locked = false;
   int ref_lock = -1;
   long done = 0;                     // the last command id applied
@@ -267,7 +269,8 @@ inline std::string json(const Sample& s, bool settled) {
     v.pressed ? "true" : "false", s.done, s.days);
   return std::string(b) + "\"cell\":\"" + esc(s.cell) + "\",\"worldspace\":\"" + esc(s.worldspace) + "\",\"weather\":\"" +
          esc(s.weather) + "\",\"why\":\"" + esc(v.why) + "\",\"cell_owner\":\"" + esc(s.cell_owner) +
-         "\",\"cell_music\":\"" + esc(s.cell_music) + "\",\"acoustic\":\"" + esc(s.acoustic) + "\",\"music\":\"" + esc(s.music) +
+         "\",\"cell_music\":\"" + esc(s.cell_music) + "\",\"acoustic\":\"" + esc(s.acoustic) + "\",\"music\":\"" + esc(s.music) + "\",\"music_track\":\"" + esc(s.music_track) +
+         "\",\"music_can\":\"" + esc(s.music_can) +
          "\",\"ref\":" + (s.ref.empty() ? std::string("null") :
            "{\"id\":\"" + esc(s.ref) + "\",\"found\":" + (s.ref_found ? "true" : "false") + ",\"locked\":" +
            (s.ref_locked ? "true" : "false") + ",\"lock_level\":" + std::to_string(s.ref_lock) + ",\"owner\":\"" +

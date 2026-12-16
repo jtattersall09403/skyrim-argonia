@@ -443,7 +443,10 @@ walk looks at each:
 - physics settling at cell load: a loose thing on a slope rolls, a sign whose model is not a fixed body falls;
 - light: the cell's template, sun and leaf shadows, a glow with no fixture, a dark room, and windows: each room's
   windows against the building's outside, wall by wall, and daylight with no window to cause it;
-- the music that plays and whether it changes at a threshold;
+- the music that plays and whether it changes at a threshold, read from the state's `music_track` (the track the
+  engine picked) and `music_can` (every track of the type whose conditions hold), never from `music`: that is the
+  music type, and Skyrim's types (MUSCombat, MUSSpecialDeath, the level-up type) hold Skyrim's tracks and ours
+  together, so a type's id never says whose music played;
 - the text a door, a sign or a person shows under the crosshair, and a door's lock and owner;
 - each door: the maker's leaf where the maker set it, and its pair taking the player into the right room and back
   out to the right place ([place-doors](../place-doors/SKILL.md));

@@ -40,6 +40,7 @@ int Dispatch(string[] a)
         case "sound": return SoundStudy.Run(a[1..]);
         case "scenestudy": return SceneStudy.Run(a[1..]);
         case "musicstudy": return MusicStudy.Run(a[1..]);
+        case "musicwin": return MusicWin.Run(a[1..]);
         case "auditstudy": return AuditStudy.Run(a[1..]);
         case "alarmstudy":return AlarmStudy.Run(a[1..]);
         case "soundfiles": return SoundFiles.Run(a[1..]);

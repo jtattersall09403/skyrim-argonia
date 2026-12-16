@@ -29,6 +29,16 @@ int main() {
     assert(j.find("\"menu\":false,\"dialogue\":true,\"map\":false,\"race_menu\":false,") != std::string::npos);
   }
   {
+    // the playing track is read beside its type: MUSCombat holds Skyrim's tracks and ours, so the type alone cannot
+    // tell which played (owner #128 item 56, walk 128)
+    Sample st;
+    st.music = "MUSCombat 0003418E";
+    st.music_track = "ANW_MUS_battle_hunt 0A09010A";
+    st.music_can = "ANW_MUS_battle_hunt 0A09010A;ANW_MUS_battle_war 0A09010D";
+    auto j = json(st, true);
+    assert(j.find("\"music\":\"MUSCombat 0003418E\",\"music_track\":\"ANW_MUS_battle_hunt 0A09010A\",\"music_can\":\"ANW_MUS_battle_hunt 0A09010A;ANW_MUS_battle_war 0A09010D\"") != std::string::npos);
+  }
+  {
     Sample st;
     st.stages = {{"ARG_MN02", 90}};
     st.items = {{"0000000F", 120}};

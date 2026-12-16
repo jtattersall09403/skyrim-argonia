@@ -88,7 +88,8 @@ def reads(answer: dict) -> str:
     s = answer.get("state") or {}
     if not s:
         return ""
-    parts = [f"music {s.get('music') or '?'}", f"cell music {s.get('cell_music') or 'none'}",
+    parts = [f"music {s.get('music') or '?'}", f"track {s.get('music_track') or '?'}",
+             f"tracks that can play {s.get('music_can') or '?'}", f"cell music {s.get('cell_music') or 'none'}",
              f"acoustic {s.get('acoustic') or 'none'}", f"cell owner {s.get('cell_owner') or 'none'}"]
     r = s.get("ref")
     if r:

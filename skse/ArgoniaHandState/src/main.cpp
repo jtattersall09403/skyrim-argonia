@@ -68,6 +68,24 @@ std::string Music() {
   return t ? Key(t) : "playing (not a music type)";
 }
 
+// The track of the playing type: the type's tracks[currentTrackIndex] (a music type shared by Skyrim's tracks and ours,
+// as MUSCombat is, is told apart only by this), and every track of the type whose conditions hold now (TestCanPlay,
+// which runs the track's conditions on the player), so the engine's own pick is read, never inferred from the type.
+std::pair<std::string, std::string> MusicTrack() {
+  auto* mm = RE::BSMusicManager::GetSingleton();
+  auto* t = mm && mm->current ? skyrim_cast<RE::BGSMusicType*>(mm->current) : nullptr;
+  if (!t) return {"", ""};
+  auto name = [](RE::BSIMusicTrack* k) {
+    auto* w = k ? skyrim_cast<RE::BGSMusicTrackFormWrapper*>(k) : nullptr;
+    return w ? Key(w) : std::string("?");
+  };
+  std::string now = t->currentTrackIndex < t->tracks.size() ? name(t->tracks[t->currentTrackIndex]) : "";
+  std::string can;
+  for (auto* k : t->tracks)
+    if (k && k->TestCanPlay()) can += (can.empty() ? "" : ";") + name(k);
+  return {now, can};
+}
+
 // The people of the high process (the loaded cells round the player): who, where and what each is doing.
 std::vector<Sample::Person> People(RE::PlayerCharacter* p) {
   std::vector<Sample::Person> out;
@@ -269,6 +287,7 @@ void Tick() {
     if (auto* a = cell->extraList.GetByType<RE::ExtraCellAcousticSpace>()) s.acoustic = Key(a->space);
   }
   s.music = Music();
+  std::tie(s.music_track, s.music_can) = MusicTrack();
   if (!query.empty()) {
     s.ref = query + (queryId ? " " + Key(RE::TESForm::LookupByID(queryId)) : "");
     if (auto* r = queryId ? RE::TESForm::LookupByID<RE::TESObjectREFR>(queryId) : nullptr) {
