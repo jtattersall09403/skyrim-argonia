@@ -407,6 +407,8 @@ else
   while IFS= read -r l; do say "$l"; done < <(cd "$repo" && python3 tooling/work_status.py deployed "$ready" 2>&1 | grep -E "^(deployed|landed with no commit)")
 fi
 
+# the play machine's C: tidied: installers, temp, old logs; the SKSE build tree under the 30 GB floor (infra/gpu-box/tidy.ps1)
+while IFS= read -r l; do say "$l"; done < <(bash "$gpu/run.sh" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\tidy.ps1' 2>&1 | tr -d '\r' | grep -E '^tidy: (C:|STILL)')
 # 6. the far landscape
 say "Far landscape (LOD): not copied; it is made once at the very end."
 [ -z "$bo" ] || say "BLACKOUT: skipped $bon checks, kept: assets guard, build (python3 tooling/blackout.py off restores them)"

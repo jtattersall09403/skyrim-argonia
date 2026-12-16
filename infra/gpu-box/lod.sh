@@ -118,7 +118,7 @@ fetch_back() {
 }
 put_ps1() {
   "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra, C:\argonia\tools, C:\argonia\lod, C:\argonia\lod-small, C:\argonia\ours\newworld | Out-Null' >/dev/null
-  "$run" put "$here/lod.ps1" "$here/stack.ps1" "$here/pscheck.ps1" "$here/lod-settings.json" C:/argonia/infra/ >/dev/null
+  "$run" put "$here/lod.ps1" "$here/stack.ps1" "$here/pscheck.ps1" "$here/tidy.ps1" "$here/lod-settings.json" C:/argonia/infra/ >/dev/null
 }
 
 do_models() {  # the far-off models, then the plan that names them

@@ -499,6 +499,7 @@ switch ($Step) {
   }
   'prepare' {
     if (-not $Small) { Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue }
+    & "$Root\infra\tidy.ps1" | % { Say $_ }   # the machine's C: tidied before the tools write (owner, #128)
     # a tool a failed step left open holds Data's archives, and the fresh lay below cannot delete them (game-12)
     Get-Process xLODGenx64, TexGenx64, DynDOLODx64, LODGen*, Texconv* -EA SilentlyContinue | Stop-Process -Force -EA SilentlyContinue
     Start-Sleep 2
