@@ -262,6 +262,9 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print) -> di
         return {"cells": {}, "new": {}}
     man = json.loads((base / "manifest.json").read_text())
     factor = {i: d["factor"] for i, d in enumerate_habitats(man)}
+    steep = [(float(r["steep_cover_deg"]), {(int(c[0]), int(c[1])) for c in r["cells"]})
+             for r in rows(patches) if r.get("steep_cover_deg") and not r.get("op")]
+    P.STEEP_COVER = steep[0] if steep else None
     per, new = {}, {}
     for cx, cy in want:
         here = [json.loads(ln) for ln in base_rows(base, cy)]

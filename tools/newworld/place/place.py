@@ -525,7 +525,7 @@ class Palette:
             if c == "cliff" and b["open_az"] == "unknown":
                 self.skipped["cliff shell with unmeasured open side"].append(bid); continue
             self.usable.add(bid)
-        regions = world.legend["regions"]; habs = world.legend["habitats"]
+        regions = world.legend["regions"]; habs = world.legend["habitats"]; self.habs = habs
         self.rows = defaultdict(list)  # (region idx, habitat idx) -> [(base id, density/ha)]
         for r in jsonl("region_flora"):
             if r["flora_base_id"] in self.usable:
@@ -648,6 +648,12 @@ _R: Roads | None = None
 _DRESS: dict | None = None
 _MARGIN: set | None = None
 _PROF = None  # audit.Profiles of a worker: each base's mesh read once
+# Steep cover (a ground patch's row "steep_cover_deg"): in these cells every sample steeper than the given degrees is
+# offered a cliff piece and, every third sample, a boulder, from the region's own cliff-face mix (the province's when
+# the region grows none), before the usual refusals, spacing and seating judge them. Skyrim covers 79 to 91 per cent
+# of its ground over 45 degrees with cliff pieces (~/.argonia/state/relief-plan/gorges-measured.md section 3); the
+# per-hectare draw of the cliff-face habitat alone leaves a small steep face bare. (degrees, set of cells) or None.
+STEEP_COVER = None
 _FACTOR: dict = {}  # habitat idx -> density factor (calibrate(): the habitat's mean refs/ha hits its target)
 
 
@@ -668,6 +674,37 @@ def stream(*parts) -> np.random.Generator:
     cell moves no other stratum's things, and no other cell's."""
     h = hashlib.sha256("|".join(str(p) for p in (SEED, *parts)).encode()).digest()
     return np.random.default_rng(int.from_bytes(h[:16], "big"))
+
+
+def steep_mix(P, ri: int, cls: str) -> list:
+    """(base id, weight) of one class from the region's cliff-face rows, else from every region's."""
+    hi = P.habs.index("cliff_face")
+    own = [(b, d) for b, d in P.rows.get((ri, hi), ()) if P.class_of[b] == cls]
+    if own:
+        return own
+    allr = defaultdict(float)
+    for (r_, h_), rows in P.rows.items():
+        if h_ == hi:
+            for b, d in rows:
+                if P.class_of[b] == cls:
+                    allr[b] += d
+    return sorted(allr.items())
+
+
+def steep_candidates(W, P, rng, r0, c0, hab, reg, x0, y1, deg) -> list:
+    """A cliff candidate on every sample of the cell steeper than `deg`, a boulder on every third (see STEEP_COVER)."""
+    sl = np.asarray(W.slope[r0:r0 + 32, c0:c0 + 32]).astype(float)
+    out = []
+    for n, s in enumerate(np.flatnonzero((sl > deg) & (hab != 0))):
+        r, c = divmod(int(s), 32)
+        for cls in ("cliff",) + (("boulder",) if n % 3 == 0 else ()):
+            mix = steep_mix(P, int(reg[r, c]), cls)
+            if not mix:
+                continue
+            w = np.array([d for _, d in mix], float); w /= w.sum()
+            b = mix[rng.choice(len(mix), p=w)][0]
+            out.append((x0 + (c + rng.random()) * SAMPLE, y1 - (r + rng.random()) * SAMPLE, b, int(hab[r, c])))
+    return out
 
 
 def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
@@ -755,6 +792,8 @@ def place_cell(cx: int, cy: int, pre: list[dict]) -> tuple[list[dict], dict]:
                             for _ in range(1 + rng.poisson(1)):
                                 b2 = pr[rng.integers(len(pr))][0]
                                 cand.append((*near(cxp, cyp, spread * 1.5, mm2), b2, hi))
+    if STEEP_COVER and (cx, cy) in STEEP_COVER[1]:
+        cand += steep_candidates(W, P, stream(*sc_, "steep"), r0, c0, hab, reg, x0, y1, STEEP_COVER[0])
     if not cand:
         return [], tally
     xs = np.array([c[0] for c in cand]); ys = np.array([c[1] for c in cand])
