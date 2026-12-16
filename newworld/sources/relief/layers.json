@@ -1,1 +1,1 @@
-{"about": "The relief layer switch (tools/newworld/world/relief_layer.py): enabled false leaves the layer empty and the world the base to the byte; the lead sets it true for the world run. regions null = every region of landforms.json.", "enabled": false, "regions": null}
+{"about": "The relief layer switch (tools/newworld/world/relief_layer.py): enabled false leaves the layer empty and the world the base to the byte; the lead sets it true for the world run. regions null = every region of landforms.json.", "enabled": true, "regions": null}
