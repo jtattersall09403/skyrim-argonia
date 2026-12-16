@@ -789,3 +789,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "in", "kind": "looking", "start": 1797399286.47, "end": 1797399350.12, "secs": 63.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797398025", "args": "helstrom in 01ArgonianHouseinside.3 overview --walls", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "in", "kind": "looking", "start": 1797399506.95, "end": 1797399533.1, "secs": 26.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797398025", "args": "helstrom in 01ArgonianHouseinside.3 at King of the Murkmire.esp:1A8446 --eye", "counts": {}}
 {"t": "phase", "at": 1797399545.69, "name": "land", "note": "", "pass": "p1797398025"}
+{"t": "pass", "at": 1797399565.74, "edge": "end", "what": "close R29 Saxeena bed, overlap 7, full check, mark cards", "pass": "p1797398025"}
