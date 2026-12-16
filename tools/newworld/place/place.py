@@ -90,6 +90,7 @@ from tools.newworld import frame as _frame
 from scipy.spatial import cKDTree
 
 from tools.newworld import idspace
+from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[3]
 DB = REPO / "newworld/story/data/db"
@@ -374,9 +375,9 @@ class World:
         if man["build_id"] != self.build_id:
             raise SystemExit(f"land manifest {man['build_id']} and landcover {self.build_id} differ: rebuild one")
         self.ox, self.oy = self.legend["origin_world"]
-        self.h = np.load(OUT / "terrain/heightmap.npy", mmap_mode="r")
+        self.h = np.load(RR.path(OUT, "heightmap"), mmap_mode="r")
         for n in ("habitat", "region", "kind", "shore", "run", "road", "roadcls", "canopy", "slope", "flags"):
-            setattr(self, n, np.load(LC / f"{n}.npy", mmap_mode="r"))
+            setattr(self, n, np.load(RR.lc(LC, n), mmap_mode="r"))
         self.H, self.W = self.h.shape
 
     def rc(self, x, y):

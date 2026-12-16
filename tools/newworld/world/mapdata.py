@@ -39,6 +39,7 @@ import numpy as np
 
 from tools.newworld import teleports
 from tools.newworld.world import units as su
+from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[3]
 DB = REPO / "newworld/story/data/db"
@@ -293,7 +294,7 @@ def marker_xy(p: dict, places: Path | None = None) -> tuple[float, float]:
 def build(plugin: Path, limit: list[int] | None = None) -> dict:
     limit = limit or mainland_limit()
     g, man = grid(plugin)
-    h = np.load(plugin / "land" / "limited.npy", mmap_mode="r")
+    h = np.load(RR.path(plugin.parent, "limited"), mmap_mode="r")
     markers = []
     for ln in (DB / "place.jsonl").read_text().splitlines():
         if not ln.strip():

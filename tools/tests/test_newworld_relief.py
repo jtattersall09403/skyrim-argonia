@@ -8,7 +8,22 @@ import numpy as np
 
 from tools.newworld.world import patches as P
 from tools.newworld.world import relief_layer as RL
+from tools.newworld.world import relief_read as RR
 from tools.tests.test_newworld_ground_base import _plugin
+
+
+def _cover(plugin):
+    """The terrain heights and landcover arrays a reader of heights opens, flat land, beside the plugin."""
+    out = plugin.parent
+    lim = np.load(plugin / "land/limited.npy")
+    (out / "terrain").mkdir(exist_ok=True)
+    np.save(out / "terrain/heightmap.npy", lim.astype(np.float32) * 8)
+    lc = out / "landcover"
+    lc.mkdir(exist_ok=True)
+    for n, dt in (("slope", np.uint8), ("relief", np.int8), ("habitat", np.uint8), ("flags", np.uint8)):
+        np.save(lc / f"{n}.npy", np.zeros(lim.shape, dt) + (1 if n == "habitat" else 0))
+    (lc / "legend.json").write_text(json.dumps({"habitats": ["none", "meadow", "cliff_face"], "origin_world": [0.0, 0.0],
+                                                "sample_units": 128.0, "shape": list(lim.shape)}))
 
 
 def _relief(plugin, delta, enabled=True):
@@ -22,6 +37,7 @@ def _relief(plugin, delta, enabled=True):
 
 def test_the_layer_changes_only_its_cells_and_its_switch_gives_the_base_back(tmp_path):
     plugin = _plugin(tmp_path)
+    _cover(plugin)
     lim = np.load(plugin / "land/limited.npy")
     delta = np.zeros(lim.shape, np.int16)
     delta[40:52, 70:84] = 30                     # inside cell column 2, cell row 1 from the north
@@ -49,3 +65,27 @@ def test_noise_is_the_same_whatever_block_it_is_made_in():
     R2, C2 = np.ogrid[132:164, 232:264]
     part = RL.fbm(R2.astype(float), C2.astype(float), 300, 5)
     assert np.array_equal(whole[32:, 32:], part)
+
+
+def test_every_reader_reads_the_new_heights_while_on_and_the_base_while_off(tmp_path):
+    plugin = _plugin(tmp_path)
+    _cover(plugin)
+    out = plugin.parent
+    lim = np.load(plugin / "land/limited.npy")
+    delta = np.zeros(lim.shape, np.int16)
+    delta[:, 66:90] = np.arange(24) * 60         # a ramp of 75 degrees inside one cell column, past landcover's cliff slope
+    delta[:, 90:] = 23 * 60
+    _relief(plugin, delta)
+    patches = tmp_path / "p.jsonl"
+    patches.write_text("")
+    P.apply(plugin, patches)
+    hm = np.load(RR.path(out, "heightmap"))
+    assert np.array_equal(hm, np.load(out / "terrain/heightmap.npy") + delta.astype(np.float32) * 8)
+    assert np.array_equal(np.load(RR.path(out, "limited")), lim + delta)
+    slope, hab = np.load(RR.path(out, "slope")), np.load(RR.path(out, "habitat"))
+    assert slope[44:48, 70:86].min() > 45 and slope[:10, :10].max() == 0
+    assert (hab[44:48, 70:86] == 2).all() and (hab[:10, :10] == 1).all()
+    assert abs(RR.Lift(out)(76 * 128.0, -45 * 128.0) - 10 * 60 * 8) < 1e-6
+    _relief(plugin, delta, enabled=False)
+    P.apply(plugin, patches)
+    assert RR.path(out, "heightmap") == out / "terrain/heightmap.npy" and RR.Lift(out)(76 * 128.0, -45 * 128.0) == 0

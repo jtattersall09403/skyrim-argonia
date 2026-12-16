@@ -43,6 +43,7 @@ import numpy as np
 
 from tools.newworld.world import groundmosaic as gm
 from tools.newworld.world import groundtex
+from tools.newworld.world import relief_paint as rpaint
 from tools.newworld.world import roadpaint as rp
 from tools.newworld.world import texture as tx
 
@@ -142,7 +143,7 @@ def base_used(plugin: Path) -> np.ndarray:
     qb, maxl = int(man["quad_bytes"]), int(man["max_layers"])
     used = np.zeros(256, bool)
     for name in man["shards"]:
-        a = np.frombuffer((plugin / "tex" / name).read_bytes(), np.uint8).reshape(-1, qb)
+        a = np.frombuffer(rpaint.row(plugin, name), np.uint8).reshape(-1, qb)
         for k in range(maxl):
             used[a[a[:, 0] > k, 1 + k]] = True
     return used
@@ -337,7 +338,7 @@ def swathe_lattice(plugin: Path, F: "Fields", g: dict, maxl: int, qb: int) -> np
     land = np.zeros((H, Wd), bool)
     for name in man["shards"]:
         cy = int(name[2:-4])
-        a = np.frombuffer((plugin / "tex" / name).read_bytes(), np.uint8).reshape(-1, qb)
+        a = np.frombuffer(rpaint.row(plugin, name), np.uint8).reshape(-1, qb)
         _, _, sh, ld = F.row(cy)
         y0 = (cy - g["cy_bottom"]) * 32
         for j in range(a.shape[0]):
@@ -428,7 +429,7 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
         if key not in dense_cache:
             if len(dense_cache) > 20000:
                 dense_cache.clear()
-            a_ = np.frombuffer((plugin / "tex" / f"cy{cy_:+04d}.bin").read_bytes()[j * qb:(j + 1) * qb], np.uint8)
+            a_ = np.frombuffer(rpaint.row(plugin, f"cy{cy_:+04d}.bin")[j * qb:(j + 1) * qb], np.uint8)
             ms, Wd = gm.decode(a_, maxl)
             d = {}
             for k, m in enumerate(ms):
@@ -478,8 +479,10 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
                 Sq[i, q] = SW[y0 + qy * 16:y0 + qy * 16 + Q, i * 32 + qx * 16:i * 32 + qx * 16 + Q]
         band = (rc > 0) & (rd < np.where(rc == 1, rp.HALF_M["major"], rp.HALF_M["minor"]) + gm.VERGE_OUT + 4)
         if not (Sf.any() or band.any() or Sq.any()):
+            if (plugin / rpaint.OUT / name).exists():
+                shards[name] = rpaint.row(plugin, name)     # the relief's paint, no road quadrant to change in it
             continue
-        base = (plugin / "tex" / name).read_bytes()
+        base = rpaint.row(plugin, name)
         a = np.frombuffer(base, np.uint8).reshape(-1, qb).copy()
         changed = False
         for i in range(nx):
@@ -500,7 +503,7 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
                     a[i * 4 + q] = new
                     done.append((g["cx0"] + i, cy, q))
                     changed = True
-        if changed:
+        if changed or (plugin / rpaint.OUT / name).exists():
             shards[name] = a.tobytes()
     return shards, done, cannot, tw
 
@@ -547,7 +550,7 @@ def check(plugin: Path, lc: Path = tx.LC) -> list[str]:
         data = (out / name).read_bytes()
         if data != want[name]:
             faults.append(f"{name}: applying the patch again writes other bytes")
-        base = (plugin / "tex" / name).read_bytes()
+        base = rpaint.row(plugin, name)
         cy = int(name[2:-4])
         for j in range(len(data) // qb):
             i, q = divmod(j, 4)

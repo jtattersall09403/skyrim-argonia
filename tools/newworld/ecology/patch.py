@@ -75,6 +75,11 @@ def rows(path: Path | None = None) -> list[dict]:
         if not ln.strip():
             continue
         r = json.loads(ln)
+        if r.get("cells") == "relief":     # the relief layer's changed cells while it is on (relief_read.cells)
+            from tools.newworld.world import relief_read
+            r["cells"] = [list(c) for c in relief_read.cells(PLUGIN.parent)]
+            if not r["cells"]:
+                continue
         if r.get("op") not in OPS or not r.get("why") or not r.get("by"):
             raise SystemExit(f"{p.name} row {n}: a patch names its op ({', '.join(OPS)}), why and by whom")
         if r["op"] == "swap" and not (r.get("from") and r.get("to")):

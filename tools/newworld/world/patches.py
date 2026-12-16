@@ -175,6 +175,8 @@ def apply(plugin: Path, patches: Path) -> dict:
            "patches_sha256": hashlib.sha256(patches.read_bytes()).hexdigest() if patches.exists() else None,
            "cells": [list(c) for c in sorted(cells)], "shards": sorted(shards)}
     _atomic(out / "manifest.json", json.dumps(doc, indent=1).encode())
+    from tools.newworld.world import relief_derive
+    relief_derive.derive(plugin.parent)   # the heights, slope, relief and habitat every reader reads over the new hills
     print(f"ground patches: {len(rows)} rows, {len(cells)} cells changed in {len(shards)} rows of cells "
           f"({', '.join(f'{c[0]},{c[1]}' for c in sorted(cells)[:8])}{' ...' if len(cells) > 8 else ''})")
     return doc

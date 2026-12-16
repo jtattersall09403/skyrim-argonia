@@ -36,6 +36,7 @@ import numpy as np
 from scipy import ndimage as ndi
 
 from tools.newworld import atmosphere
+from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[3]
 LC = REPO / "out/newworld/landcover"
@@ -77,11 +78,11 @@ def build(out: Path) -> dict:
     if cj["build_id"] != man["build_id"]:
         raise RuntimeError("cells.json is another terrain build: rerun world/cells.py")
     g = man["grid"]
-    hab = np.load(LC / "habitat.npy", mmap_mode="r")
+    hab = np.load(RR.lc(LC, "habitat"), mmap_mode="r")
     kind = np.load(LC / "kind.npy", mmap_mode="r")
     flags = np.load(LC / "flags.npy", mmap_mode="r")
     shore = np.load(LC / "shore.npy", mmap_mode="r")
-    hm = np.load(man["heightmap"], mmap_mode="r")
+    hm = np.load(RR.heightmap_of(man), mmap_mode="r")
     habs, kinds = legend["habitats"], legend["kinds"]
     ox, oy = legend["origin_world"]
     cls, _ = atmosphere.load_sources()

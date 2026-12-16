@@ -44,6 +44,7 @@ import numpy as np
 from tools.newworld import frame
 from tools.newworld.world import units as su
 from tools.places import variant
+from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[2]
 DB = REPO / "newworld/story/data/db"
@@ -183,7 +184,7 @@ def ground(plugin: Path, g: su.Grid, places: Path | None = PLACES) -> np.ndarray
     (newworld/places/<id>/land.jsonl rows {cell, verts: [[row, col, dz]...]}, row and col from the cell's south-west
     corner as tools/places/seat.py applies them); a vertex shared by two cells is patched once."""
     # the limited heights are VHGT steps (world/land.py): x 8 for the game units every measure here is in
-    h = np.asarray(np.load(plugin / "land" / "limited.npy", mmap_mode="r"), np.float32) * su.VHGT_STEP_UNITS
+    h = np.asarray(np.load(RR.path(Path(plugin).parent, "limited"), mmap_mode="r"), np.float32) * su.VHGT_STEP_UNITS
     pat: dict[tuple[int, int], float] = {}
     for f in sorted(str(Path(places) / p / "land.jsonl") for p in variant.game_places(places)
                     if (Path(places) / p / "land.jsonl").exists()) if places else []:

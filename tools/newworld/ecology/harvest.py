@@ -40,6 +40,7 @@ import numpy as np
 from tools.newworld import frame as _frame
 
 from tools.newworld.ecology import place as P
+from tools.newworld.world import relief_read as RR
 
 REPO = P.REPO
 SRC = P.SRC
@@ -126,8 +127,8 @@ def cells_of(out: Path, want: set | None = None):
     cells = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
     held = P.held_cells(out)
     flora = P.flora_near(out)
-    arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
-    hm = np.load(man["heightmap"], mmap_mode="r")
+    arr = {k: np.load(RR.lc(LC, k), mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
+    hm = np.load(RR.heightmap_of(man), mmap_mode="r")
     origin = tuple(legend["origin_world"])
     for cy in range(g["cy_top"], g["cy_bottom"] - 1, -1):
         north = (g["cy_top"] - cy) * 32
@@ -317,8 +318,8 @@ def check(out: Path) -> int:
     held = P.held_cells(out)
     cat = {b["ref"] for b in data["catalogue"]["bases"]}
     kinds = data["kinds"]
-    arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("flags", "kind", "slope", "habitat", "canopy", "shore")}
-    hm = np.load(man["heightmap"], mmap_mode="r")
+    arr = {k: np.load(RR.lc(LC, k), mmap_mode="r") for k in ("flags", "kind", "slope", "habitat", "canopy", "shore")}
+    hm = np.load(RR.heightmap_of(man), mmap_mode="r")
     kn = legend["kinds"]
     habs = legend["habitats"]
     faults = []

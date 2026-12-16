@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from tools.newworld.world import units as nwu
+from tools.newworld.world import relief_read as RR
 
 ROOT = Path(__file__).resolve().parents[2]
 PLUGIN = ROOT / "out" / "newworld" / "plugin"
@@ -53,7 +54,7 @@ class Land:
 
     def heights(self) -> np.ndarray:
         """(rows, cols) float32 game units, row 0 north: the limited VHGT steps x 8, exactly what the LAND holds."""
-        lim = np.load(self.dir / "land" / "limited.npy", mmap_mode="r")
+        lim = np.load(RR.path(self.dir.parent, "limited"), mmap_mode="r")
         return (np.asarray(lim, np.float32) * nwu.VHGT_STEP_UNITS).astype(np.float32)
 
     @property

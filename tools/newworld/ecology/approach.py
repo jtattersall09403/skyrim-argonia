@@ -46,6 +46,7 @@ import numpy as np
 
 from tools.newworld import frame as _frame
 from tools.newworld.ecology import place as P
+from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[3]
 PLACES = REPO / "newworld/places"
@@ -156,8 +157,8 @@ class World:
         man = json.loads((out / "land/manifest.json").read_text())
         self.g = man["grid"]
         self.legend = json.loads((P.LC / "legend.json").read_text())
-        self.arr = {k: np.load(P.LC / f"{k}.npy", mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
-        self.hm = np.load(man["heightmap"], mmap_mode="r")
+        self.arr = {k: np.load(RR.lc(P.LC, k), mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
+        self.hm = np.load(RR.heightmap_of(man), mmap_mode="r")
         self.lift_by_cell: dict = defaultdict(list)   # a vertex on a cell's edge belongs to both cells' 33 samples
         for (r, c), dz in lifts().items():
             for cy in {self.g["cy_top"] - r // 32, self.g["cy_top"] - (r - 1) // 32}:

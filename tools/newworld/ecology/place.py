@@ -55,6 +55,7 @@ import numpy as np
 from tools.newworld import frame as _frame
 
 from tools.newworld.ecology import toughness
+from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[3]
 LC = REPO / "out/newworld/landcover"
@@ -568,8 +569,8 @@ def build(out: Path) -> dict:
     for reg, e in enc["regions"].items():
         groups[reg] = [dict(b, key=f"{reg}|{gr['group']}") for gr in e.get("groups", []) if gr.get("support") != "none"
                        for b in [bind.get("npc_groups", {}).get(f"{reg}|{gr['group']}")] if b and b.get("records")]
-    arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
-    hm = np.load(man["heightmap"], mmap_mode="r")
+    arr = {k: np.load(RR.lc(LC, k), mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
+    hm = np.load(RR.heightmap_of(man), mmap_mode="r")
     origin = tuple(legend["origin_world"])
     d = out / "ecology"
     d.mkdir(parents=True, exist_ok=True)
@@ -952,7 +953,7 @@ class RowJudge:
     def __init__(self, out: Path):
         self.g = json.loads((out / "land/manifest.json").read_text())["grid"]
         self.kinds = json.loads((LC / "legend.json").read_text())["kinds"]
-        self.arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("flags", "kind", "slope")}
+        self.arr = {k: np.load(RR.lc(LC, k), mmap_mode="r") for k in ("flags", "kind", "slope")}
         self.cells = {(c["x"], c["y"]): c for c in jsonl("cell")}
         self.foe = {r["id"]: r["foe_level"] for r in jsonl("danger_band")}
 
@@ -979,7 +980,7 @@ def check(out: Path) -> int:
     benign_at, benign_region = Counter(), Counter()
     prey, foes = [], []
     acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
-    arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("flags", "kind", "slope")}
+    arr = {k: np.load(RR.lc(LC, k), mmap_mode="r") for k in ("flags", "kind", "slope")}
     kinds = legend["kinds"]
     faults, seen, per_cell = [], set(), Counter()
     faults += same_record(acts.values())

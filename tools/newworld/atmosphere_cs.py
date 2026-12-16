@@ -41,6 +41,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[2]
 MANIFEST = REPO / "mods/dependencies.json"
@@ -132,7 +133,7 @@ def floors(plugin: Path, landcover: Path | None = None) -> dict:
         raise RuntimeError("landcover is another terrain build: rerun landcover")
     g = man["grid"]
     water = g.get("water", 0.0)
-    hm = np.load(man["heightmap"], mmap_mode="r")
+    hm = np.load(RR.heightmap_of(man), mmap_mode="r")
     reg, hab = np.load(lc / "region.npy", mmap_mode="r"), np.load(lc / "habitat.npy", mmap_mode="r")
     kind, flags = np.load(lc / "kind.npy", mmap_mode="r"), np.load(lc / "flags.npy", mmap_mode="r")
     habs, kinds, regs = leg["habitats"], leg["kinds"], leg["regions"]

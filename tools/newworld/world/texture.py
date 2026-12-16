@@ -63,6 +63,7 @@ from scipy import ndimage as ndi
 
 from tools.newworld import landcover as lc
 from tools.newworld.world import roadpaint as rp
+from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[3]
 LC = REPO / "out/newworld/landcover"
@@ -468,7 +469,7 @@ class Painter:
             self.kind_edge[i] = names.index(KIND_EDGE[k])
         self.edge_names = names
         self.rock = vec(ROCK)
-        self.arr = {n: np.load(LC / f"{n}.npy", mmap_mode="r") for n in
+        self.arr = {n: np.load(RR.lc(LC, n), mmap_mode="r") for n in
                     ("habitat", "kind", "shore", "road", "roadcls", "slope", "region", "canopy", "relief")}
         self.mangrove = self.habs.index("mangrove_fringe")
         ox, oy = legend["origin_world"]

@@ -40,6 +40,11 @@ def rows(path: Path | None = None) -> list[dict]:
         if not ln.strip():
             continue
         r = json.loads(ln)
+        if r.get("cells") == "relief":     # the relief layer's changed cells while it is on (relief_read.cells)
+            from tools.newworld.world import relief_read
+            r["cells"] = [list(c) for c in relief_read.cells(P.OUT)]
+            if not r["cells"]:
+                continue
         if not r.get("cells") or not r.get("why") or not r.get("by"):
             raise SystemExit(f"{p.name} row {n}: a patch names its cells, why and by whom")
         out.append(r)
@@ -315,6 +320,8 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
         for ln in base_rows(base, cy):
             o = json.loads(ln)
             old_fid[o["id"]] = o["fid"]
+    from tools.newworld.world import relief_read
+    lift, risen = relief_read.Lift(P.OUT), set(map(tuple, relief_read.cells(P.OUT)))
     for f in sorted(base.glob("cy*.jsonl"), key=lambda p: -int(p.stem[2:])):
         cy = int(f.stem[2:])
         if cy not in by_row:
@@ -324,6 +331,9 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
             o = json.loads(ln)
             if o["cell"][0] in by_row[cy] and not o["cls"].startswith("road_"):
                 continue    # the patched cell's natural things come from today's rules, below
+            if tuple(o["cell"]) in risen and o["cls"].startswith("road_"):
+                o["pos"][2] = o["z"] = round(o["pos"][2] + lift(o["pos"][0], o["pos"][1]), 3)   # rides up with its ground
+                ln = json.dumps(o, separators=(",", ":"))
             lines.append(ln)
         for cx, (pre, got) in sorted(by_row[cy].items()):
             for r in got:

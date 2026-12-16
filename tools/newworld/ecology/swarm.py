@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 
 from tools.newworld.ecology import place as P
+from tools.newworld.world import relief_read as RR
 
 U = 70.0
 TRIES = 160        # spots tried round a spot's first before it keeps what it has
@@ -59,7 +60,7 @@ class Ground:
         self.g = man["grid"]
         legend = json.loads((P.LC / "legend.json").read_text())
         self.kinds = legend["kinds"]
-        self.arr = {k: np.load(P.LC / f"{k}.npy", mmap_mode="r") for k in ("flags", "kind", "slope")}
+        self.arr = {k: np.load(RR.lc(P.LC, k), mmap_mode="r") for k in ("flags", "kind", "slope")}
         self.height = ground
         self.clear_pts, self.carried, _ = P.place_clear(plugin)
 

@@ -40,6 +40,7 @@ from pathlib import Path
 import numpy as np
 
 from tools.newworld import frame as _frame
+from tools.newworld.world import relief_read as RR
 
 
 REPO = Path(__file__).resolve().parents[3]
@@ -150,8 +151,8 @@ class Raster:
 
     def __init__(self, man: dict, legend: dict):
         self.ox, self.oy = legend["origin_world"]
-        self.a = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("habitat", "flags", "road")}
-        self.hm = np.load(man["heightmap"], mmap_mode="r")
+        self.a = {k: np.load(RR.lc(LC, k), mmap_mode="r") for k in ("habitat", "flags", "road")}
+        self.hm = np.load(RR.heightmap_of(man), mmap_mode="r")
         self.grove = legend["habitats"].index("hist_grove")
 
     def at(self, x: float, y: float) -> dict:
@@ -277,8 +278,8 @@ def build(out: Path) -> dict:
     held = held_cells(out)
     flora = flora_near(out)
     reeds = reed_near(out)
-    arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
-    hm = np.load(man["heightmap"], mmap_mode="r")
+    arr = {k: np.load(RR.lc(LC, k), mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
+    hm = np.load(RR.heightmap_of(man), mmap_mode="r")
     origin = tuple(legend["origin_world"])
     d = out / "dressing"
     d.mkdir(parents=True, exist_ok=True)

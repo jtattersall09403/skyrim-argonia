@@ -130,12 +130,15 @@ PY = "{py}"
 BUILD = "out:newworld/terrain/build.json#id,sha256"       # the terrain build: its id and its heightmap's digest
 LAND = "out:newworld/plugin/land/manifest.json#key"
 LANDCOVER = "out:newworld/landcover/key.txt"
+# what every reader of heights reads over the new hills (tools/newworld/world/relief_read.py); absent while the relief is off
+RELIEF_READ = "out:newworld/relief/read/done.json"
 PLACED = "out:newworld/plugin/placed/flora/manifest.json#key,shard_sha256"   # the placement as the rules made it
 PATCHED = "out:newworld/plugin/patch/flora/manifest.json#key,shard_sha256"  # the base placement with its local patches
 FLORA = "out:newworld/plugin/refs/flora/manifest.json#key,shard_sha256"      # the same with the edits of single things applied
 EDITS_FILE = "newworld/sources/placed_edits.jsonl"                           # those edits, one row each
 GROUND_PATCHES = "newworld/sources/ground_patches.jsonl"   # the world's own local patches of ground, one row each
 PATCH_TEX = "out:newworld/plugin/patch/tex/manifest.json"  # the road paint patch's record: the quadrants repainted, the base's key
+PATCH_RELIEF_TEX = "out:newworld/plugin/patch/relief-tex/manifest.json"  # the relief paint patch's record (relief_paint.py)
 PATCH_LAND = "out:newworld/plugin/patch/land/manifest.json"  # the patched rows' record: the cells patched, the base's key
 # The province's ground is a fixed base (owner, 2026-11-22): the stages marked `base` are never run, and their outputs
 # are held to the identity recorded in BASE_PIN. Only the owner can ask for the base to be made again, with the
@@ -341,6 +344,33 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, *BUILT_PLACES, "src:tools/newworld/teleports.py",
                  "src:tools/newworld/world/units.py"),
           gb=1.0, minutes=0.3),
+    Stage("relief-layer", "the relief layer: new hills over the fixed ground, one added layer of height shaped round "
+                          "every place and road where they stand, switched by newworld/sources/relief/layers.json "
+                          "(tools/newworld/world/relief_layer.py); its proofs: built places and water edges unchanged, "
+                          "roads within their grade, the engine's step, forms clear of places and roads",
+          cmds=((PY, "-m", "tools.newworld.world.relief_layer", "build"),),
+          checks=((PY, "-m", "tools.newworld.world.relief_layer", "check"),),
+          proof=(PY, "-m", "tools.newworld.world.relief_layer", "current"),
+          reads=(LAND, "out:newworld/plugin/land/limited.npy", LANDCOVER, "out:newworld/landcover/legend.json#regions",
+                 "src:newworld/sources/relief/landforms.json", "src:newworld/sources/relief/forms.jsonl",
+                 "src:newworld/sources/relief/layers.json", "db:place", "db:road", "db:road_vertex", "db:road_node", "db:road_class",
+                 "src:newworld/places/*/land.jsonl#cell", "src:newworld/places/*/spaces/exterior/refs.jsonl",
+                 "src:tools/newworld/world/relief_layer.py", "src:tools/newworld/world/relief_forms.py",
+                 "src:tools/newworld/world/relief_check.py"),
+          writes=("out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy", "out:newworld/relief/roads.npz"),
+          gb=0.7, minutes=2.5),
+    Stage("ground-patch", "the local patches of ground laid over the fixed base: only the cells a patch reaches, rewritten "
+                          "in rows of their own beside the base's (tools/newworld/world/patches.py)",
+          cmds=((PY, "-m", "tools.newworld.world.patches", "apply", "--plugin", PLUGIN, "--patches", GROUND_PATCHES),),
+          checks=((PY, "-m", "tools.newworld.world.patches", "check", "--plugin", PLUGIN, "--patches", GROUND_PATCHES),),
+          reads=(LAND, f"src:{GROUND_PATCHES}", "out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy",
+                 "src:tools/newworld/world/patches.py", "src:tools/newworld/world/land.py",
+                 "src:tools/newworld/world/quantize.py", "src:tools/newworld/world/units.py",
+                 "src:tools/newworld/world/relief_read.py", "src:tools/newworld/world/relief_derive.py",
+                 "src:tools/newworld/landcover.py", LANDCOVER),
+          writes=(PATCH_LAND, RELIEF_READ),
+          agree=((PATCH_LAND + "#base_key", "out:newworld/plugin/land/manifest.json#key", "eq"),),
+          gb=0.5, minutes=0.1),
     Stage("place", "trees, plants, rocks, cliffs and road dressing placed and seated, and the placement check: the world's plants' fixed base",
           cmds=((PY, "-m", "tools.newworld.keyed", "place", "run"),), proof=(PY, "-m", "tools.newworld.place", "current"),
           checks=((PY, "-m", "tools.newworld.place", "check"),),
@@ -422,31 +452,17 @@ STAGES: tuple[Stage, ...] = (
           writes=("out:newworld/plugin/tex/manifest.json", "out:newworld/plugin/tex/materials.json"),
           agree=(("out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/land/manifest.json#key", "starts"),),
           after=EARLY_CHECKS, gb=5.6, minutes=21.0, base=True),
-    Stage("relief-layer", "the relief layer: new hills over the fixed ground, one added layer of height shaped round "
-                          "every place and road where they stand, switched by newworld/sources/relief/layers.json "
-                          "(tools/newworld/world/relief_layer.py); its proofs: built places and water edges unchanged, "
-                          "roads within their grade, the engine's step, forms clear of places and roads",
-          cmds=((PY, "-m", "tools.newworld.world.relief_layer", "build"),),
-          checks=((PY, "-m", "tools.newworld.world.relief_layer", "check"),),
-          proof=(PY, "-m", "tools.newworld.world.relief_layer", "current"),
-          reads=(LAND, "out:newworld/plugin/land/limited.npy", LANDCOVER, "out:newworld/landcover/legend.json#regions",
-                 "src:newworld/sources/relief/landforms.json", "src:newworld/sources/relief/forms.jsonl",
-                 "src:newworld/sources/relief/layers.json", "db:place", "db:road", "db:road_vertex", "db:road_node", "db:road_class",
-                 "src:newworld/places/*/land.jsonl#cell", "src:newworld/places/*/spaces/exterior/refs.jsonl",
-                 "src:tools/newworld/world/relief_layer.py", "src:tools/newworld/world/relief_forms.py",
-                 "src:tools/newworld/world/relief_check.py"),
-          writes=("out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy", "out:newworld/relief/roads.npz"),
-          gb=0.7, minutes=2.5),
-    Stage("ground-patch", "the local patches of ground laid over the fixed base: only the cells a patch reaches, rewritten "
-                          "in rows of their own beside the base's (tools/newworld/world/patches.py)",
-          cmds=((PY, "-m", "tools.newworld.world.patches", "apply", "--plugin", PLUGIN, "--patches", GROUND_PATCHES),),
-          checks=((PY, "-m", "tools.newworld.world.patches", "check", "--plugin", PLUGIN, "--patches", GROUND_PATCHES),),
-          reads=(LAND, f"src:{GROUND_PATCHES}", "out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy",
-                 "src:tools/newworld/world/patches.py", "src:tools/newworld/world/land.py",
-                 "src:tools/newworld/world/quantize.py", "src:tools/newworld/world/units.py"),
-          writes=(PATCH_LAND,),
-          agree=((PATCH_LAND + "#base_key", "out:newworld/plugin/land/manifest.json#key", "eq"),),
-          gb=0.5, minutes=0.1),
+    Stage("relief-paint", "the ground paint over the new hills: each cell the relief layer changes painted again by the "
+                          "base's own painter on the relief's slope and habitat, in rows of their own beside the base's "
+                          "(tools/newworld/world/relief_paint.py); empty while the relief is off",
+          cmds=((PY, "-m", "tools.newworld.world.relief_paint", "apply", "--plugin", PLUGIN),),
+          checks=((PY, "-m", "tools.newworld.world.relief_paint", "check", "--plugin", PLUGIN),),
+          reads=(LAND, LANDCOVER, PATCH_LAND, RELIEF_READ, "out:newworld/plugin/tex/manifest.json#key",
+                 "out:newworld/plugin/tex/materials.json", "src:tools/newworld/world/relief_paint.py",
+                 "src:tools/newworld/world/relief_read.py", "src:tools/newworld/world/texture.py",
+                 "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/landcover.py", "src:tools/newworld/frame.py"),
+          writes=(PATCH_RELIEF_TEX,),
+          gb=5.6, minutes=17.0),
     Stage("road-paint", "the road paint patch over the fixed base: a road keeps its grassless paint to the water's edge and no grass on the triangles its walked corridor touches, "
                         "only the quadrants it reaches, rewritten in rows of their own beside the base's (tools/newworld/world/roadpatch.py)",
           cmds=((PY, "-m", "tools.newworld.world.roadpatch", "apply", "--plugin", PLUGIN),),
@@ -454,7 +470,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(LAND, LANDCOVER, "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json",
                  "src:tools/newworld/world/roadpatch.py", "src:tools/newworld/world/groundmosaic.py", "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/texcheck.py", "src:tools/newworld/world/roadclear.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
-                 "src:tools/newworld/frame.py"),
+                 "src:tools/newworld/frame.py", "src:tools/newworld/world/relief_paint.py", PATCH_RELIEF_TEX),
           writes=(PATCH_TEX,),
           agree=((PATCH_TEX + "#base_key", "out:newworld/plugin/tex/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.2),
@@ -656,6 +672,20 @@ def check_modules(argv: tuple) -> list[str]:
 STAGES = tuple(s if s.check_code else
                __import__("dataclasses").replace(s, check_code=tuple(dict.fromkeys(m for c in s.checks for m in check_modules(c))))
                for s in STAGES)
+
+# every stage that reads the ground or the landcover after ground-patch reads the relief's heights too (relief_read.py),
+# so switching the relief makes it stale; the fixed base's stages never read it (their plants and creatures move only
+# through their patch stages' rows)
+_after_gp = [s.name for s in STAGES][[s.name for s in STAGES].index("ground-patch") + 1:]
+STAGES = tuple(__import__("dataclasses").replace(s, reads=(*s.reads, RELIEF_READ))
+               if (s.name in _after_gp and not s.base or s.name == "edits") and RELIEF_READ not in s.reads
+               and any(r in (LAND, LANDCOVER) or r.startswith("out:newworld/plugin/land/") for r in s.reads) else s
+               for s in STAGES)
+# and the code that chooses the file they open
+STAGES = tuple(__import__("dataclasses").replace(s, reads=(*s.reads, "src:tools/newworld/world/relief_read.py"))
+               if s.name in ("place", "paint", "road-paint", "mist", "height-fog", "map", "ecology", "dressing",
+                             "flora-patch", "edits", "signposts", "navmesh", "ecology-patch", "atmosphere")
+               and "src:tools/newworld/world/relief_read.py" not in s.reads else s for s in STAGES)
 
 # What a world rebuild leaves stale beyond this machine's out/newworld: (what, the stages that feed it, where its recipe is)
 DOWNSTREAM = (
