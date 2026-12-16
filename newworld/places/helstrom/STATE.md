@@ -21,15 +21,23 @@
   reach bench 4161B7 to loft bed: yes 20.6 m. .3: Meshu-Ka and Neeshal on double LOOK510, Ekaneesh on LOOK511.
   .10 doll 19DFDC on the floor at its shelf's foot (floaters 0). Neeshal tans at the smithy rack WY5Z0 12-13 (every
   hide trade has a rack within 4 m of its stop: no new rack). The build now names pieces off a room's source mesh.
-- Next, in order: (a) free beds: `interiors check` flags no-wall beds in .0 (4), .2 (3), .3 (4), .5 (2), .8 (2),
-  .15 (3), with rug straddles; judge each by a sheet, move to walls; note .5's LOOK673 is off the maker's mesh;
-  (b) dress by hand .0 .2 .3 .5 .6 .15, Root Talk House, Causeway Watch, Strongroom, minutes per room logged (none
-  done yet); (c) wall-facing bleeders (.4 52, .17 ~250) judged by looking; (d) item 25 bare ground: `draft bare
+- 2026-12-16 02:01-02:55 (4 houses in ~54 min, ~4.4 rooms/hour): DONE .0 (couple's double, lodger+porter share a
+  bed by sleep hours, 2 beds out, net basket, trodh, cane bundle), .2 (3 beds to walls, feathers), .3 (beds to walls,
+  Saxeena on a cloth mat in the forge corner: accepted free, no wall left), .5 (Taleeka-Ma+Jeenaxi share a double
+  upstairs; off-mesh LOOK673 deleted; Heetaxi's bed under the upper floor on the maker's mesh: accepted free, that
+  side has no wall). Sources' own pieces outside a room or crossing (.2's hidden chest 0F26DF) left as the maker set.
+- Next, in order: (a) .8 (2 free beds), .6, .15 (3 free beds), Root Talk House (RP29045/46 off the maker's mesh: put
+  them back on), Causeway Watch, Strongroom, each by place-dressing; (b) wall-facing bleeders (.4 52, .17 ~250) judged by looking; (d) item 25 bare ground: `draft bare
   --only <36 row ids>` gives the marsh twins but puts a 7th land texture in 6 quadrants (build fails; quadrants
   (-17, 18)q1;(-18, 11)q3;(-18, 18)q1;(-19, 13)q1;(-19, 16)q0;(-21, 14)q0): tool fix owed
   (choose a twin the quadrant already keeps, else the street texture), then rerun.
 - Traps: warm the index with `git status` before the first look. Source rows unchanged by us live in the source
   bundle, not refs.jsonl: list a room with tools.places.look.scene.Scene.
+- Speed: work by numbers, not stills: `look in <room> probe <id>` gives each box; `interiors check --session` after
+  each batch. A rug moved without `--piece` carries the beds on it; a clothes chest moved carries a chair touching
+  it. Off-mesh test without a build: build.source_interior_navmesh(I) with I from out/places/shards/helstrom/
+  plan.json, then build.uncovered on the bed's centre. Couples share a double (swap keeps the id and owner);
+  people.jsonl bed refs re-pointed by hand for any bed deleted. Run look tools from the worktree root.
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
