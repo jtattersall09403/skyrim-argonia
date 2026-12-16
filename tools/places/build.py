@@ -880,13 +880,14 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             # there, so they always keep one texture in common), then the path's, then the heaviest
             names = sorted(tot)
             corners = [max(names, key=lambda k: round(float(w[k][i]), 4)) for i in (0, 16, 272, 288)]
-            # a path's textures, by its own spec: a painted texture is kept first only where it was brushed in this
-            # quadrant (mine_paint), never because it was brushed somewhere else in the place (a grassless twin
-            # painted under one deck would otherwise outrank every world texture of that name in every quadrant)
-            mine = sorted((k for k in tot if k in spec_keys and tot[k] > 0.5), key=lambda k: -tot[k])
+            brushed = (painted.get(c) or (None, {}))[1]
+            # a path's textures and what was brushed in this quadrant, by weight: a painted texture ranks so only where
+            # it was brushed here, never because it was brushed somewhere else in the place (a grassless twin painted
+            # under one deck would otherwise outrank every world texture of that name in every quadrant)
+            here = {k for k in brushed if float(brushed[k][y0:y0 + 17, x0:x0 + 17].max()) > 0.25}
+            mine = sorted((k for k in tot if (k in spec_keys or k in here) and tot[k] > 0.5), key=lambda k: -tot[k])
             rest = sorted(tot, key=lambda k: -tot[k])
             # then what was brushed here (the owner's and the agents' paint) before the world's own ground
-            brushed = (painted.get(c) or (None, {}))[1]
             mine_paint = sorted((k for k in tot if k in brushed and float(brushed[k][y0:y0 + 17, x0:x0 + 17].max()) > 0.25),
                                 key=lambda k: -tot[k])
             # then the grassless twins the zero set took (the grass's look kept beside the walk), by weight
