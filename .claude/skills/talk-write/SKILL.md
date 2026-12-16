@@ -105,6 +105,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    healing and travel out of the shared Directions answer, which keeps the ways out, the head and the landmarks.
    A city's services are many, so the shared answer gives each in a short clause (who, what, the building, the hours)
    and stays inside the length every answer keeps (below).
+   A trader's own lines (self, work, services, and a quest person's "Who are you?") name only wares in her stock
+   rows (`newworld/sources/stock/places/<place>.json`, traders) and only a pot, fire or stall the place really has;
+   the wares are read from those rows, never from the place note or a tie's prose.
 12. **An answer is at most eight responses.** The build makes each sentence a response, packing short ones together
    up to 120 characters; no answer of Skyrim's own carries more than eight, and a longer one is offered in the game
    and never said. A longer answer is split into a second topic, or its facts go to the person they belong to (fares

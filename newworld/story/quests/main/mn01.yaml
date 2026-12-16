@@ -2141,7 +2141,7 @@ topics:
   - 90
   essential: false
   intent: 'Okeeh. Tells: the gang''s cook; she owes no days, she is paid, and she has cooked for Dralin''s gangs four
-    seasons. She sells dried fish and lamp oil in the barge''s hold, where she cooks and sleeps. Checks: nothing. Does: nothing.'
+    seasons. She sells dried fish and salted meat in the barge''s hold, where she cooks and sleeps. Checks: nothing. Does: nothing.'
   new: true
 - id: topic.mn01-hara-who
   label: Who are you?

@@ -26,7 +26,7 @@ unit (g16).
 ## In-game list (next lay): 12-07 on 0354a4cf0, film outpost-m13-m65-3: talk PASS (Okeeh 9075, Dralin 9113, Hara-Jeel 9142,
   Naa-wulm shown Reed-Cutter 9148); settings page PASS (9043-9047, cities 9099, markers 9111; fast travel effect unseen)
 - New game wakes in the hold facing 345, out of the bunk (F014); Okeeh at her table 8-20 (trade: dried fish,
-  lamp oil); the reed mat banner on the bulkhead whole.
+  salted meat); the reed mat banner on the bulkhead whole.
 - 17-19 by the hut's path: the arrival-road scene; Dralin, Okeeh, Hara-Jeel, Naa-wulm each answer; no hostile.
 - Doors (the homes rule): the hut is Dralin's, owned, Apprentice (W3), his lock list, open while he is in (6-9,
   19-21), trespass else; the barge hold is Okeeh's shop, Adept, open 8-20; the barge door reads Barge Hold.

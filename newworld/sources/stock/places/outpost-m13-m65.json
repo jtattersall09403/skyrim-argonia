@@ -20,7 +20,7 @@
   {
    "good": "river-fish",
    "relation": "trades",
-   "why": "The cook sells dried fish and lamp oil in the barge's hold, where she cooks and sleeps (place note: economy)",
+   "why": "The cook sells dried fish and salted meat in the barge's hold, where she cooks and sleeps (place note: economy)",
    "cites": [
     "place_note:outpost-m13-m65/economy"
    ]
@@ -127,13 +127,13 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
      "count": 1,
      "worn": true,
-     "why": "the gang's cook; keeps the cook's stall of dried fish and lamp oil: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here)"
+     "why": "the gang's cook; keeps the cook's stall of dried fish and salted meat: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here)"
     },
     {
      "item": "Skyrim.esm:01397E",
      "count": 1,
      "worn": true,
-     "why": "the gang's cook; keeps the cook's stall of dried fish and lamp oil: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
+     "why": "the gang's cook; keeps the cook's stall of dried fish and salted meat: a dagger of T1 (from a neighbour (an import gate or maker, 8 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -142,7 +142,7 @@
      "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
-   "why": "Okeeh: merchant, the gang's cook; keeps the cook's stall of dried fish and lamp oil, W2; best tier T1"
+   "why": "Okeeh: merchant, the gang's cook; keeps the cook's stall of dried fish and salted meat, W2; best tier T1"
   },
   {
    "person": "outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18",
