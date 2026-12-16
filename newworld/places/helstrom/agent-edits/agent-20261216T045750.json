@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261216T045750",
+ "place_id": "helstrom",
+ "name": "Causeway Watch: the oven's fire back on the oven's floor inside it (its hearth), clear of the pot stand",
+ "at": "2026-12-16T04:57:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "CausewayWatch",
+   "id": "helstrom.RP42177",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7710.0,
+     -4660.0,
+     5917.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7650.0,
+     -4625.0,
+     5917.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T04:57:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CausewayWatch",
+   "id": "helstrom.RP42177L",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7708.0,
+     -4662.0,
+     5937.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7648.0,
+     -4627.0,
+     5937.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T04:57:50Z"
+  }
+ ]
+}
