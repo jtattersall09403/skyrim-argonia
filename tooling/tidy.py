@@ -28,6 +28,9 @@ LOUD_H = float(os.environ.get("TIDY_LOUD_H", "24"))    # a kept worktree older t
 JOB_DAYS = float(os.environ.get("TIDY_JOB_DAYS", "2"))  # job logs and scratch older than this go
 LOCK_IDLE_H = float(os.environ.get("TIDY_LOCK_IDLE_H", "6"))  # a locked worktree untouched this long, with no process or
 # job in it and everything on main, is done whatever its session: a lead's session lives for days after its lanes end
+TEMP_MIN = float(os.environ.get("TIDY_TEMP_MIN", "90"))  # a tool's own temp folder in /tmp untouched this many minutes, with
+# no process standing in it or holding a file of it, is a leftover (set by the lead's order 2026-12-16 while jobs of
+# hours run: a folder a live run holds is spared by the handle check, the age only spares one just made)
 SESSION_DAYS = float(os.environ.get("TIDY_SESSION_DAYS", "3"))  # a session whose transcript is this old has ended
 SUB_DAYS = float(os.environ.get("TIDY_SUBAGENT_DAYS", "7"))  # a subagent transcript this old is no longer read
 PIP_MB = float(os.environ.get("TIDY_PIP_MB", "200"))  # the pip cache goes once it holds this much
@@ -612,6 +615,60 @@ def stale_scratch(now: float, days: float = JOB_DAYS, tmp: Path = None, projects
     return out
 
 
+# Prefixes of the temp folders and files our tools make in /tmp (each cured at its maker so it deletes its own; these
+# are what a killed run left). TEMP_LIMIT is how many of one prefix a tidy may find before it says so (check_temp).
+TEMP_PREFIXES = ("argonia-strings*", "argonia-nostrings*", "argonia-nobsa*", "argonia-test-state-*", "argonia-no-blackout-*",
+                 "argonia-due*", "bare.*", "land-main-*", "tmp.*", "places-strings*", "papyrus-check-*", "look-truth-*",
+                 "pt-*", "ptb-*", "kitclean-*", "faults-stage-*", "pc-fixture-*", "devserver-saves-*", "addon-selftest*",
+                 "copyname-selftest*", "talk-selftest*", "talkreach*", "formids-selftest-*", "blackout-audit-*")
+TEMP_LIMIT = 5
+
+
+def _held(tmp: Path) -> list[Path]:
+    """Every folder a process stands in or has a file open in, under the temp dir."""
+    held = []
+    for p in Path("/proc").glob("[0-9]*"):
+        for name in ["cwd", *(f"fd/{f.name}" for f in (p / "fd").glob("*") if (p / "fd").is_dir())]:
+            try:
+                q = Path(os.readlink(p / name))
+            except OSError:
+                continue
+            if _inside(q, tmp):
+                held.append(q)
+    return held
+
+
+def temp_leftovers(now: float, tmp: Path = None, minutes: float = None) -> list[tuple[Path, str]]:
+    """Our tools' temp folders and files in /tmp that nothing holds and nothing touched for TEMP_MIN minutes."""
+    tmp, uid = tmp or Path(tempfile.gettempdir()), os.getuid()
+    minutes = TEMP_MIN if minutes is None else minutes
+    held, out = _held(tmp), []
+    for pat in TEMP_PREFIXES:
+        for p in tmp.glob(pat):
+            try:
+                if p.lstat().st_uid != uid or now - _newest(p) < minutes * 60:
+                    continue
+            except OSError:
+                continue
+            if any(_inside(h, p) for h in held):
+                continue
+            out.append((p, f"a tool's temp {'folder' if p.is_dir() else 'file'} ({pat})"))
+    for p in tmp.glob("[A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9]"):   # 550 empty ones, 2026-12-16
+        try:
+            if p.is_dir() and not p.is_symlink() and p.lstat().st_uid == uid and now - p.lstat().st_mtime >= minutes * 60 \
+                    and not any(p.iterdir()) and not any(_inside(h, p) for h in held):
+                out.append((p, "an empty six-character temp folder (a library's temp dir, never removed)"))
+        except OSError:
+            pass
+    return out
+
+
+def temp_counts(tmp: Path = None) -> dict[str, int]:
+    """How many entries of each known prefix stand in /tmp now."""
+    tmp = tmp or Path(tempfile.gettempdir())
+    return {pat: n for pat in TEMP_PREFIXES if (n := len(list(tmp.glob(pat)))) > TEMP_LIMIT}
+
+
 def old_subagent_transcripts(now: float, days: float = SUB_DAYS, projects: Path = None, procs: set[str] = None,
                              live_days: float = SESSION_DAYS) -> list[tuple[Path, str]]:
     """Subagent transcripts (<projects>/<project>/<session>/subagents/*) not written for `days`, of a session that is
@@ -936,6 +993,14 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
         log(f"{verb} {p} ({what}, untouched over {JOB_DAYS:g} days, {n / 2**20:.0f} MB)")
         if not dry:
             _rm(p)
+    for p, what in temp_leftovers(now):
+        n = _size(p)
+        freed += n
+        log(f"{verb} {p} ({what}, untouched over {TEMP_MIN:g} minutes and held by no process, {n / 2**20:.0f} MB)")
+        if not dry:
+            _rm(p)
+    for pat, n in temp_counts().items():
+        log(f"temp leftovers remain: {n} entries of {pat} in {tempfile.gettempdir()} (a maker leaks, or runs hold them)")
     for what, items in (("subagent transcripts", old_subagent_transcripts(now)), ("Claude transcripts", old_transcripts(now)), ("VS Code servers", old_vscode_servers()),
                         ("Claude CLI versions", old_claude_versions()), ("pip cache", big_pip_cache()),
                         ("navmesh input rasters", navmesh_rasters([main, *(w["path"] for w in _lanes(main))], now)),

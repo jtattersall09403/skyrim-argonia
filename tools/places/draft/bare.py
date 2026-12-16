@@ -167,11 +167,15 @@ def build_judge(st):
     for p in st.files["paths"]:
         cells |= {build.cell_of(q[0], q[1]) for q in p.get("points") or []}
     ask = {(c[0] + dx, c[1] + dy) for c in cells for dx in range(-2, 3) for dy in range(-2, 3)}
+    import shutil
+    tmp = Path(tempfile.mkdtemp(prefix="bare."))
     try:
-        facts = build.world_facts(ask, Path(tempfile.mkdtemp(prefix="bare.")))
+        facts = build.world_facts(ask, tmp)
     except (OSError, SystemExit, ValueError) as e:
         print(f"draft bare: the world's land is not read here ({e}); quadrants left to the build to judge")
         return None
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     grassless_keys = {t["fk"] for t in facts["ltex"] if "grass" in t and not t["grass"]}
     walk_rows = wcl.walks(st.place_id, Path(st.pdir).parent)
 

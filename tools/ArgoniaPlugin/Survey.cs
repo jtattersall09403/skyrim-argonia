@@ -52,7 +52,15 @@ static class Survey
     // NoStrings reads a localized plugin's names as empty: for surveys and reads only, never for a plugin a record is
     // copied out of (Localized below), or the copy reaches the game with no name (a chest with no prompt, an
     // ingredient shown as <missing name>; owner, #128 item 33).
-    static readonly string Empty = Directory.CreateTempSubdirectory("argonia-nostrings").FullName;
+    /// A scratch folder that goes when the process ends, however it ends short of a kill: a tool that makes one and
+    /// leaves it fills /tmp (590 folders of 38 MB, 2026-12-16).
+    public static string Scratch(string prefix)
+    {
+        var d = Directory.CreateTempSubdirectory(prefix).FullName;
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => { try { Directory.Delete(d, true); } catch (Exception) { } };
+        return d;
+    }
+    static readonly string Empty = Scratch("argonia-nostrings");
     public static readonly Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters NoStrings = new()
     {
         StringsParam = new Mutagen.Bethesda.Strings.StringsReadParameters { StringsFolderOverride = Empty, BsaFolderOverride = Empty },
@@ -89,7 +97,7 @@ static class Survey
     {
         var dir = Path.GetDirectoryName(Path.GetFullPath(pluginPath))!;
         var stem = Path.GetFileNameWithoutExtension(pluginPath);
-        stringsDir ??= Directory.CreateTempSubdirectory("argonia-strings").FullName;
+        stringsDir ??= Scratch("argonia-strings");
         if (stringsFrom.Add(Path.GetFullPath(pluginPath)))
         {
             void Put(string name, byte[] bytes)

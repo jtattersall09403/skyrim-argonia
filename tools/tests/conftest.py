@@ -15,7 +15,10 @@ for _k in ("ARGONIA_HEAVY_HELD", "ARGONIA_WORLD_GRANT"):
 # the blackout trial's switch (tooling/blackout.py) is the machine's, never a test's: the code under test reads a
 # switch that never exists, so a unit test is the same with the trial on or off
 import tempfile as _tempfile
-os.environ["ARGONIA_BLACKOUT_SWITCH"] = os.path.join(_tempfile.mkdtemp(prefix="argonia-no-blackout-"), "blackout")
+import atexit as _atexit, shutil as _shutil
+_nb = _tempfile.mkdtemp(prefix="argonia-no-blackout-")
+_atexit.register(_shutil.rmtree, _nb, True)   # the run leaves no folder behind
+os.environ["ARGONIA_BLACKOUT_SWITCH"] = os.path.join(_nb, "blackout")
 
 import sys
 from pathlib import Path

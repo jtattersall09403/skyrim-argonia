@@ -14,7 +14,7 @@ static class DoorNameStudy
     {
         var p = new Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters
         {
-            StringsParam = new Mutagen.Bethesda.Strings.StringsReadParameters { StringsFolderOverride = a[1], BsaFolderOverride = Directory.CreateTempSubdirectory("argonia-nobsa").FullName },
+            StringsParam = new Mutagen.Bethesda.Strings.StringsReadParameters { StringsFolderOverride = a[1], BsaFolderOverride = Survey.Scratch("argonia-nobsa") },
         };
         var mod = SkyrimMod.CreateFromBinaryOverlay(a[0], SkyrimRelease.SkyrimSE, p);
         var locName = mod.Locations.ToDictionary(l => l.FormKey, l => $"{l.EditorID} \"{l.Name?.String}\"");

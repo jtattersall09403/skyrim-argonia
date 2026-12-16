@@ -28,7 +28,8 @@ var cache = mods.ToImmutableLinkCache();
 // a localized plugin's names: the string files catalogue.py unpacked from the game's archives (ARGONIA_STRINGS)
 static Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters StringsFor()
 {
-    var dir = Environment.GetEnvironmentVariable("ARGONIA_STRINGS") ?? Directory.CreateTempSubdirectory("places-strings").FullName;
+    var dir = Environment.GetEnvironmentVariable("ARGONIA_STRINGS") ?? MakeScratch();
+    static string MakeScratch() { var d = Directory.CreateTempSubdirectory("places-strings").FullName; AppDomain.CurrentDomain.ProcessExit += (_, _) => { try { Directory.Delete(d, true); } catch (Exception) { } }; return d; }
     return new() { StringsParam = new Mutagen.Bethesda.Strings.StringsReadParameters { StringsFolderOverride = dir, BsaFolderOverride = dir } };
 }
 string Key(FormKey k) => $"{k.ModKey.FileName}:{k.ID:X6}";

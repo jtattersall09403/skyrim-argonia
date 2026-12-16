@@ -412,7 +412,9 @@ def broken(name):
         import json
         import tempfile
         from pathlib import Path
-        root = Path(tempfile.mkdtemp())
+        import atexit, shutil
+        root = Path(tempfile.mkdtemp(prefix="pc-fixture-"))
+        atexit.register(shutil.rmtree, root, True)
         (root / "places/camp").mkdir(parents=True)
         (root / "places/camp/arrival.json").write_text(json.dumps({"x": 0.0, "y": 0.0}))
         (root / "places/camp/approaches.json").write_text(json.dumps({"ways": []}))
@@ -427,7 +429,10 @@ def broken(name):
         import json
         import tempfile
         from pathlib import Path
-        pd = Path(tempfile.mkdtemp()) / "places/banner-camp"
+        import atexit, shutil
+        top = Path(tempfile.mkdtemp(prefix="pc-fixture-"))
+        atexit.register(shutil.rmtree, top, True)
+        pd = top / "places/banner-camp"
         for sid, nm in (("exterior", "Camp"), ("Hut", "A Hut")):
             (pd / "spaces" / sid).mkdir(parents=True)
             (pd / "spaces" / sid / "space.json").write_text(json.dumps({"name": nm}))

@@ -1595,8 +1595,13 @@ def main(argv: list[str]) -> int:
     elif o.verb == "deployed":
         if o.from_machine:
             import tempfile
-            o.out = str(stage_from_machine(Path(tempfile.mkdtemp())))
-        r = record_deploy(Path(o.out) if o.out else None, commit=o.commit)
+            o.out = str(stage_from_machine(Path(tempfile.mkdtemp(prefix="faults-stage-"))))
+        try:
+            r = record_deploy(Path(o.out) if o.out else None, commit=o.commit)
+        finally:
+            if o.from_machine:
+                import shutil
+                shutil.rmtree(o.out, ignore_errors=True)
         print(f"places deploy recorded: plugin {r['esp_sha256'][:12]}, world {(r['world_sha256'] or '')[:12]}, {len(r['places'])} places, {r['commit'][:9]}")
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))

@@ -740,3 +740,33 @@ def test_a_git_call_past_the_budget_is_cut(monkeypatch, tmp_path):
     with pytest.raises(tidy.OverBudget):
         tidy.git(tmp_path, "-c", "alias.wait=!sleep 5", "wait")
     assert time.monotonic() - t < 2
+
+
+def test_temp_leftovers_spare_young_and_held(tmp_path):
+    """Our tools' temp folders go once untouched and held by no process; a young one and one a process stands in stay."""
+    now = time.time()
+    for n in ("argonia-strings1", "argonia-nostrings1", "bare.x1", "tmp.f1", "argonia-young", "bare.held", "other-tool"):
+        write(tmp_path / n / "f", "x")
+    write(tmp_path / "tmp.file", "x")
+    (tmp_path / "Ab1Cd2").mkdir()
+    (tmp_path / "Ab1Cd3").mkdir()
+    write(tmp_path / "Ab1Cd3" / "f", "x")
+    for n in ("argonia-strings1", "argonia-nostrings1", "bare.x1", "tmp.f1", "bare.held", "other-tool", "Ab1Cd2", "Ab1Cd3"):
+        _age(tmp_path / n, 0.1)
+    for f in ("tmp.file",):
+        os.utime(tmp_path / f, (now - 7200, now - 7200))
+    p = subprocess.Popen(["sleep", "30"], cwd=tmp_path / "bare.held")
+    try:
+        got = {q.name for q, _ in tidy.temp_leftovers(now, tmp_path, 90)}
+    finally:
+        p.kill()
+        p.wait()
+    assert got == {"argonia-strings1", "argonia-nostrings1", "bare.x1", "tmp.f1", "tmp.file", "Ab1Cd2"}
+
+
+def test_temp_counts_flag_a_growing_prefix(tmp_path):
+    for i in range(tidy.TEMP_LIMIT + 1):
+        write(tmp_path / f"argonia-strings{i}" / "f", "x")
+    write(tmp_path / "bare.1" / "f", "x")
+    assert tidy.temp_counts(tmp_path) == {"argonia-strings*": tidy.TEMP_LIMIT + 1}
+

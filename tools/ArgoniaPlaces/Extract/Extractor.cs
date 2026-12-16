@@ -91,7 +91,7 @@ static class Extractor
     static string MakeNoStr()
     {
         var d = Directory.CreateTempSubdirectory("argonia-nostrings").FullName;
-        AppDomain.CurrentDomain.ProcessExit += (_, _) => { try { Directory.Delete(d, true); } catch (IOException) { } };
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => { try { Directory.Delete(d, true); } catch (Exception) { } };
         return d;
     }
     internal static readonly Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters NoStrings = new()
