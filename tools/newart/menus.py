@@ -185,12 +185,13 @@ def to_texture(im, size):
 # --- the planes ------------------------------------------------------------------------------------------------------
 
 def plane_shapes(width: float, height: float, centre, tex: str) -> bytes:
-    """niflod's input for one plane in the X-Z plane facing +Y; u runs from +X (screen left) to -X."""
+    """niflod's input for one plane in the X-Z plane facing +Y; u runs from -X to +X, which both the menu and the
+    loading view show at screen right (measured in game, walk 128: u from +X showed both plates mirrored)."""
     import numpy as np
     from tools.newworld.world.lodmodels import shapes_file
     cx, cy, cz = centre; hw, hh = width / 2, height / 2
     P = np.array([[cx + hw, cy, cz + hh], [cx - hw, cy, cz + hh], [cx - hw, cy, cz - hh], [cx + hw, cy, cz - hh]], "f4")
-    UV = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], "f4")
+    UV = np.array([[1, 0], [0, 0], [0, 1], [1, 1]], "f4")   # P[0] is +X, the plate's right edge
     N = np.array([[0, 1, 0]] * 4, "f4")
     I = np.array([[0, 2, 1], [0, 3, 2]], "u2")
     return shapes_file([{"P": P, "UV": UV, "N": N, "C": None, "I": I, "tex": [tex.replace("/", "\\"), NORMAL.replace("/", "\\")],
@@ -291,6 +292,42 @@ def loading_recipe(xml: str, lm: dict) -> tuple[str, list[str]]:
     return xml, missing
 
 
+# SkyUI's startmenu.swf instances that show Bethesda's own things over our plate (measured in its XML and its
+# StartMenu class, walk 128): Logo_mc the Bethesda Game Studios logo (StartMenu.as locks it bottom left),
+# MessageOfTheDay_mc the "Skyrim Updates" panel, and the Anniversary banner (bg_Sky10, Sky10Text,
+# Sky10SelectionHint_mc in MainListHolder). Each placement is renamed, so the class's references to it are undefined
+# and it never shows or moves it, and set far off the stage.
+START_HIDE = ("Logo_mc", "MessageOfTheDay_mc", "bg_Sky10", "Sky10Text", "Sky10SelectionHint_mc")
+OFF_STAGE = -400000   # twips: 20,000 px left of the stage
+
+
+def start_recipe(xml: str) -> tuple[str, list[str]]:
+    """The start menu's XML (JPEXS swf2xml) with Bethesda's logo, the updates panel and the Anniversary banner taken
+    off the stage. Returns the XML and the instances it did not find (a changed file stops the build)."""
+    missing = []
+    for name in START_HIDE:
+        m = re.search(r'(<item type="PlaceObject[23]Tag"[^>]*?name=")' + name + r'("[^>]*>\s*<matrix [^>]*?)'
+                      r'nTranslateBits="\d+"([^>]*?)translateX="-?\d+"', xml)
+        if not m:
+            missing.append(name)
+            continue
+        xml = (xml[:m.start()] + m.group(1) + "ArgHidden_" + name + m.group(2) + 'nTranslateBits="21"' + m.group(3)
+               + f'translateX="{OFF_STAGE}"' + xml[m.end():])
+    return xml, missing
+
+
+def start_menu() -> bytes:
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d); (d / "in.swf").write_bytes(skyui_interface("startmenu.swf"))
+        jpexs("-swf2xml", str(d / "in.swf"), str(d / "in.xml"))
+        xml, missing = start_recipe((d / "in.xml").read_text(encoding="utf-8"))
+        if missing:
+            raise SystemExit("menus: the start menu is not the file measured: no " + ", ".join(missing))
+        (d / "out.xml").write_text(xml, encoding="utf-8")
+        jpexs("-xml2swf", str(d / "out.xml"), str(d / "out.swf"))
+        return (d / "out.swf").read_bytes()
+
+
 def jpexs(*args) -> None:
     r = subprocess.run(["java", "-jar", str(FFDEC), *args], capture_output=True, text=True, timeout=600)
     if r.returncode:
@@ -347,6 +384,7 @@ def build(root: Path | None = None, force: bool = False) -> str:
     fc = fontconfig(vanilla_interface("fontconfig.txt").decode("utf-8-sig"), s["fonts"]["library"], s["fonts"]["maps"])
     _write(tmpd / "interface" / "fontconfig.txt", fc.encode("utf-8"))
     _write(tmpd / "interface" / "loadingmenu.swf", loading_menu(s["loading_menu"]))
+    _write(tmpd / "interface" / "startmenu.swf", start_menu())
     meas = {"stamp": st, "glyphs": counts, "r_gaps": r_gaps(mp, s["lettering"]["r_gap"])}
     _write(tmpd / ".stamp", json.dumps(meas, indent=1).encode())
     shutil.rmtree(base, ignore_errors=True); tmpd.rename(base)
@@ -380,7 +418,7 @@ def check(root: Path | None = None) -> list[str]:
     base = folder(root); faults = []
     s = spec()
     for p in (TEX_LOAD, TEX_MENU, NORMAL, LOADPLATE_NIF, *LOGOS, "interface/" + s["fonts"]["library"],
-              "interface/fontconfig.txt", "interface/loadingmenu.swf"):
+              "interface/fontconfig.txt", "interface/loadingmenu.swf", "interface/startmenu.swf"):
         if not (base / p).exists():
             faults.append(f"missing {p}")
     if faults:
@@ -399,9 +437,9 @@ def check(root: Path | None = None) -> list[str]:
     stp = json.loads((base / ".stamp").read_text())
     if stp.get("r_gaps"):
         faults.append(f"the R's junction still has {stp['r_gaps']} dark pixels")
-    lm = (base / "interface/loadingmenu.swf").read_bytes()
-    if lm[:3] not in (b"FWS", b"CWS", b"GFX", b"CFX"):
-        faults.append("loadingmenu.swf is not a movie")
+    for f in ("loadingmenu.swf", "startmenu.swf"):
+        if (base / "interface" / f).read_bytes()[:3] not in (b"FWS", b"CWS", b"GFX", b"CFX"):
+            faults.append(f"{f} is not a movie")
     for k in (TEX_LOAD.replace("/", "\\"),):
         if k.encode() not in (base / LOADPLATE_NIF).read_bytes():
             faults.append(f"{LOADPLATE_NIF} does not name {k}")

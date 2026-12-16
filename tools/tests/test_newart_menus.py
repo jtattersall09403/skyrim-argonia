@@ -52,3 +52,41 @@ def test_r_gap_filled():
     assert menus.r_gaps(im, (0, 0, 10, 10)) == 20
     assert menus.fill_r_gap(im, (0, 0, 10, 10)) == 20
     assert menus.r_gaps(im, (0, 0, 10, 10)) == 0
+
+
+# the measured shape of a placement in SkyUI's startmenu.swf as JPEXS writes it (walk 128), cut to what the recipe reads
+def _place(name):
+    return (f'<item type="PlaceObject2Tag" characterId="336" depth="1" name="{name}" placeFlagHasMatrix="true">\n'
+            '          <matrix type="MATRIX" hasRotate="false" hasScale="true" nRotateBits="0" nScaleBits="21" '
+            'nTranslateBits="16" rotateSkew0="0.0" rotateSkew1="0.0" scaleX="0.25" scaleY="0.25" '
+            'translateX="-24400" translateY="-1800"/></item>')
+
+
+def test_start_recipe_takes_bethesda_things_off_the_stage():
+    xml, missing = menus.start_recipe("".join(_place(n) for n in menus.START_HIDE) + _place("MainListHolder"))
+    assert not missing
+    for n in menus.START_HIDE:
+        assert f'name="{n}"' not in xml and f'name="ArgHidden_{n}"' in xml
+    assert xml.count(f'translateX="{menus.OFF_STAGE}"') == len(menus.START_HIDE)
+    assert 'name="MainListHolder"' in xml and 'translateX="-24400"' in xml
+
+
+def test_start_recipe_refuses_a_changed_file():
+    _, missing = menus.start_recipe(_place("Logo_mc"))
+    assert "MessageOfTheDay_mc" in missing
+
+
+def test_plane_u_runs_from_minus_x_to_plus_x():
+    """Both menu views show +X at screen right (walk 128, 17718 and 17817): u=0, the picture's left, sits at -X."""
+    import numpy as np
+    from tools.newworld.world import lodmodels
+    seen = {}
+    real = lodmodels.shapes_file
+    lodmodels.shapes_file = lambda shapes: seen.setdefault("s", shapes) and b""
+    try:
+        menus.plane_shapes(10, 5, (0, 0, 0), "t.dds")
+    finally:
+        lodmodels.shapes_file = real
+    s = seen["s"][0]
+    left = s["UV"][:, 0] == 0
+    assert np.all(s["P"][left, 0] < 0) and np.all(s["P"][~left, 0] > 0)

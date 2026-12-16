@@ -38,9 +38,9 @@
   "face": "$ArgoniaLoadingFont"
  },
  "planes": {
-  "_about": "Flat planes in the X-Z plane facing +Y (x+ is screen left in the loading view, measured in game 2026-11-01). The loading plane is 150 units across (140 filled the screen, measured 2026-11-01); the main menu plane stands where Skyrim's logo stands (its bounds y 14 to 19.6, z -37 to 37) and is sized to fill; its scale is the walker's check.",
-  "load": {"width": 150, "height": 84.4, "centre": [0, 0, 0]},
-  "menu": {"width": 400, "height": 225, "centre": [0, 15, -40]}
+  "_about": "Flat planes in the X-Z plane facing +Y. Measured in game on walk 128 (2026-12-16, stills 17718-menu-look and 17817-k1, the mock-ups fitted to them): both views show +X at screen RIGHT (the earlier planes, u from +X, showed both plates mirrored), so u runs from -X to +X. The loading plane of 150 at (0,0,0) under the records' translation (-53,0,-5) showed 1058 px of 1280 across, its centre 21 px right of and 34.5 px below the screen's centre: 187 across (3% over the screen) at (-3.0,0,4.9). The menu plane of 400 at (0,15,-40) showed 2765 px across, the screen's centre at x 50.0, z -2.2 of the plane: 192 across (3.7% over) centred there.",
+  "load": {"width": 187, "height": 105.2, "centre": [-3.0, 0, 4.9]},
+  "menu": {"width": 192, "height": 108, "centre": [50.0, 15, -2.2]}
  },
  "texture": [2048, 1024]
 }
