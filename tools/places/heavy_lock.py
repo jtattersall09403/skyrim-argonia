@@ -779,13 +779,13 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     if (why := brake()):
         return False, f"{why}; running: {names}"
 
-    # a running job is owed its growth; pages it left in swap cost nothing while they stay there (2026-12-07: 3.5 GB of
-    # an idle daemon's stale swap held three waiters for half an hour); pages coming back in gate by the swap-in rate
-    # truly free: available, less the swap in use (pages that come back in take memory), what running jobs are owed
-    # to their measured peaks and the reserve; never a small job admitted past it (21:52: 1.2 GB in swap, eight jobs)
+    # free: available, less what running jobs are still owed to their measured peaks and the reserve. Swap in use is the
+    # running jobs' own pages, never a debt of the newcomer (2026-12-16 03:30: a 0.4 GB check waited 18 minutes with
+    # 4.9 GB available because 4.9 GB of others' swap was taken off it); pages coming back in, and thrash, are held by
+    # the full-pressure brake above (21:52 replay: 1.2 GB in swap, eight jobs, pressure full 62%)
     owe = sum(owed(e, d) for _, e in running)
     avail, swapped = mem_available(), swap_used()
-    free = avail - swapped - owe - RESERVE
+    free = avail - owe - RESERVE
     return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, swap in "
                          f"use {swapped / GB:.1f}, still owe to running jobs {owe / GB:.1f}, reserve {RESERVE / GB:.1f}); "
                          f"running: {names}")

@@ -750,11 +750,11 @@ def test_a_small_job_is_admitted_only_against_what_is_truly_free(tmp_path, monke
     assert not HL._fits(d, "small step")[0]                           # 4.0 - 4.4 owed - 1.0 reserve
     (d / "running" / "1-0001-1").unlink()
     assert HL._fits(d, "small step")[0]
-    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "2.5")            # swap in use counts against free
+    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "2.5")            # others' swap is theirs, never the newcomer's debt
     _running(d, "1-0002-1", "other", "read", 0.5)
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.5 * HL.GB)
     ok, why = HL._fits(d, "small step")
-    assert not ok and "swap in use 2.5" in why                         # 4.0 - 2.5 - 1.0 < 1.0
+    assert ok and "swap in use 2.5" in why                             # 4.0 - 0 owed - 1.0 >= 1.0
 
 
 def test_a_waiter_declaring_its_peak_sorts_and_shows_by_it(tmp_path, monkeypatch):
@@ -1124,3 +1124,23 @@ def test_the_state_of_21_50_thrashing_nothing_new_starts(tmp_path, monkeypatch):
     monkeypatch.setattr(HL, "mem_available", lambda: 5.0 * HL.GB)
     monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "0")
     assert HL._fits(tmp_path, "place check jal-veesa")[0]                 # 5.0 - 0.7 owed - 1.0 >= 1.84
+
+
+def test_the_state_of_03_30_a_small_job_that_fits_starts_beside_others_swap(tmp_path, monkeypatch):
+    """2026-12-16 03:30Z: available 4.9 GB, 4.9 GB in swap (the running jobs' own pages), 3.1 GB still owed to running
+    jobs, pressure full under 10%: a 0.4 GB interiors check waited 18 minutes on free = -4.1 GB. Replayed: it starts."""
+    from tools.places import heavy_lock as HL
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    (tmp_path / "running" / "1-0-1").write_text(json.dumps({"kind": "script mem6 trial.sh", "pid": 1, "cwd": "/x",
+                                                            "est": 5.2 * HL.GB, "t0": time.time() - 400}))
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.1 * HL.GB if pid == 1 else 0.0)
+    monkeypatch.setattr(HL, "mem_available", lambda: 4.9 * HL.GB)
+    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "4.9")
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "3")
+    HL.record(tmp_path, "places interiors helstrom check --space", 0.4 * HL.GB)
+    ok, why = HL._fits(tmp_path, "places interiors helstrom check --space")
+    assert ok, why
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "15")      # thrash still stops it
+    assert not HL._fits(tmp_path, "places interiors helstrom check --space")[0]

@@ -1,0 +1,7 @@
+<Project>
+  <!-- No compiler server outlives a build: one lived 0.4 to 0.6 GB for minutes outside the build machine's
+       admission after each tool build (#128 item 58, 2026-12-16). -->
+  <PropertyGroup>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+</Project>
