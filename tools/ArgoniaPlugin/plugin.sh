@@ -108,6 +108,7 @@ markers() {  # plugin.sh markers [--check]
   mkdir -p "$t/nw" "$t/rt" out
   for f in "$plug"/*; do [ "$(basename "$f")" = map ] || ln -s "$f" "$t/nw/"; done
   cp -r "$plug/map" "$t/nw/map"   # copied, never linked: the map data's build writes there
+  ln -s "$t/nw" "$t/plugin"; [ ! -d "$plug/../relief" ] || ln -s "$(cd "$plug/.." && pwd)/relief" "$t/relief"   # the height reader looks beside the plugin folder (plugin/land, relief/read)
   (cd "$root" && "$py" -m tools.newworld.world.mapdata build --plugin "$t/nw" >/dev/null) || { echo "markers: the map data could not be made (above)"; return 1; }
   # the worldspace plan beside the world file says which isle a marker stands in (NewWorldWorldspaces.cs)
   if [ "${2:-}" != --check ]; then
