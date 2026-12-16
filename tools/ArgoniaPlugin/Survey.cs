@@ -63,6 +63,26 @@ static class Survey
     // the BSAs beside each plugin, copied once per plugin into one throwaway folder (Mutagen's own BSA lookup needs the
     // game's ini, which Linux has not got). The plugin we write is a derived file made on the player's machine from
     // his own game, never committed (decisions 0003, 0014).
+    /// A plugin's loose English string tables wherever its mod holds them: a strings folder (any case) beside the
+    /// plugin, and in every staged mod (~/.argonia/stack/MO2/mods/*/strings) the tables named after the plugin, since
+    /// a plugin the catalogue unpacked (out/places/catalogue/plugins/<mod>/) lies apart from its mod's strings folder.
+    public static IEnumerable<string> LooseTables(string dir, string stem, string? modsRoot = null)
+    {
+        modsRoot ??= Path.Combine(Environment.GetEnvironmentVariable("HOME") ?? "", ".argonia/stack/MO2/mods");
+        static IEnumerable<string> StringsDirs(string d) => Directory.Exists(d)
+            ? Directory.EnumerateDirectories(d).Where(x => string.Equals(Path.GetFileName(x), "strings", StringComparison.OrdinalIgnoreCase))
+            : [];
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var f in StringsDirs(dir).SelectMany(Directory.EnumerateFiles).Order(StringComparer.Ordinal))
+            if (f.Contains("_english.", StringComparison.OrdinalIgnoreCase) && seen.Add(Path.GetFileName(f))) yield return f;
+        if (!Directory.Exists(modsRoot)) yield break;
+        foreach (var f in Directory.EnumerateDirectories(modsRoot).Order(StringComparer.Ordinal).SelectMany(StringsDirs).SelectMany(Directory.EnumerateFiles))
+        {
+            var n = Path.GetFileName(f);
+            if (n.StartsWith(stem + "_english.", StringComparison.OrdinalIgnoreCase) && seen.Add(n)) yield return f;
+        }
+    }
+
     static string? stringsDir;
     static readonly HashSet<string> stringsFrom = new(StringComparer.Ordinal);
     public static Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryReadParameters Localized(string pluginPath)
@@ -84,9 +104,7 @@ static class Survey
                 foreach (var n in new[] { name, $"{plugin}_{lang}{ext}", $"{plugin}_{Lang}{ext}", $"{plugin}_{Lang}{ext.ToUpperInvariant()}", $"{plugin}_{lang}{ext.ToUpperInvariant()}" })
                     File.WriteAllBytes(Path.Combine(stringsDir, n), bytes);
             }
-            var loose = Path.Combine(dir, "Strings");
-            if (Directory.Exists(loose))
-                foreach (var f in Directory.GetFiles(loose)) if (f.Contains("_english.", StringComparison.OrdinalIgnoreCase)) Put(Path.GetFileName(f), File.ReadAllBytes(f));
+            foreach (var f in LooseTables(dir, stem)) Put(Path.GetFileName(f), File.ReadAllBytes(f));
             // the archives the game opens for this plugin: those named after it, and Skyrim - Interface.bsa, which
             // holds the string tables of the base game and its three DLCs (measured: Dragonborn.esm's are not in
             // Dragonborn.bsa), each archive read once
