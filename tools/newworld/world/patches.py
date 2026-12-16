@@ -72,10 +72,20 @@ def reach(rows: list[dict]) -> set[tuple[int, int]]:
     return {(cx + dx, cy + dy) for r in rows for cx, cy in [r["cell"]] for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
 
 
-def patched_cells(plugin: Path, rows: list[dict]) -> dict[tuple[int, int], bytes]:
+def relief_delta(plugin: Path):
+    """The relief layer (tools/newworld/world/relief_layer.py) beside this plugin's world, or None: int16 VHGT steps
+    on the LAND grid, laid under the patch rows. Absent or switched off, the base stands alone."""
+    p = plugin.parent / "relief"
+    if not (p / "manifest.json").exists() or not json.loads((p / "manifest.json").read_text()).get("enabled"):
+        return None, []
+    m = json.loads((p / "manifest.json").read_text())
+    return np.load(p / "delta.npy", mmap_mode="r"), [tuple(c) for c in m.get("cells", [])]
+
+
+def patched_cells(plugin: Path, rows: list[dict], delta=None, delta_cells=()) -> dict[tuple[int, int], bytes]:
     """{cell: its new bytes in a shard (offset, VHGT deltas, VNML)} for every cell whose heights or normals the rows
-    change, computed from the base alone."""
-    if not rows:
+    (and the relief layer, when given) change, computed from the base alone, a row of cells at a time."""
+    if not rows and delta is None:
         return {}
     g, _ = _grid(plugin)
     lim = np.load(plugin / "land/limited.npy", mmap_mode="r")         # [row from the north, col from the west], steps
@@ -92,31 +102,35 @@ def patched_cells(plugin: Path, rows: list[dict]) -> dict[tuple[int, int], bytes
         west, _ = g.cell_cols(cx)
         for (row, col), dz in d.items():
             gi, gj = south - row, west + col
-            v = int(round(float(lim[gi, gj]) + dz / su.VHGT_STEP_UNITS))
+            base = float(lim[gi, gj]) + (float(delta[gi, gj]) if delta is not None else 0.0)
+            v = int(round(base + dz / su.VHGT_STEP_UNITS))
             if target.get((gi, gj), v) != v:
                 raise PatchError(f"vertex {gi},{gj} (cell {cx},{cy}) patched to two heights")
             target[(gi, gj)] = v
-    ii = [k[0] for k in target]
-    jj = [k[1] for k in target]
-    # a window two vertices wider than the cells' ring: its normals inside are the whole grid's
-    r0, r1 = max(min(ii) - 2 * (V - 1), 0), min(max(ii) + 2 * (V - 1), lim.shape[0] - 1)
-    c0, c1 = max(min(jj) - 2 * (V - 1), 0), min(max(jj) + 2 * (V - 1), lim.shape[1] - 1)
-    before = np.array(lim[r0:r1 + 1, c0:c1 + 1], np.int64)
-    after = before.copy()
-    for (gi, gj), v in target.items():
-        after[gi - r0, gj - c0] = v
-    nb, na = nwland.normals(before), nwland.normals(after)
+    touched = reach(rows) | {(cx + dx, cy + dy) for cx, cy in delta_cells for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     out: dict[tuple[int, int], bytes] = {}
-    for cx, cy in sorted(reach(rows)):
-        if not (g.cx0 <= cx < g.cx0 + g.cells_x and g.cy_bottom <= cy <= g.cy_top):
+    for cy in sorted({c[1] for c in touched}):
+        if not (g.cy_bottom <= cy <= g.cy_top):
             continue
         north, south = g.cell_rows(cy)
-        a, b = g.cell_cols(cx)
-        sl = (slice(north - r0, south - r0 + 1), slice(a - c0, b - c0 + 1))
-        if np.array_equal(before[sl], after[sl]) and np.array_equal(nb[sl], na[sl]):
-            continue
-        offset, d = quantize.encode(after[sl][::-1])
-        out[(cx, cy)] = np.float32(offset).tobytes() + d.tobytes() + np.ascontiguousarray(na[sl][::-1]).tobytes()
+        r0, r1 = max(north - 2, 0), min(south + 2, lim.shape[0] - 1)
+        before = np.array(lim[r0:r1 + 1], np.int64)
+        after = before.copy()
+        if delta is not None:
+            after += np.asarray(delta[r0:r1 + 1], np.int64)
+        for (gi, gj), v in target.items():
+            if r0 <= gi <= r1:
+                after[gi - r0, gj] = v
+        nb, na = nwland.normals(before), nwland.normals(after)
+        for cx in sorted(c[0] for c in touched if c[1] == cy):
+            if not (g.cx0 <= cx < g.cx0 + g.cells_x):
+                continue
+            a, b = g.cell_cols(cx)
+            sl = (slice(north - r0, south - r0 + 1), slice(a, b + 1))
+            if np.array_equal(before[sl], after[sl]) and np.array_equal(nb[sl], na[sl]):
+                continue
+            offset, d = quantize.encode(after[sl][::-1])
+            out[(cx, cy)] = np.float32(offset).tobytes() + d.tobytes() + np.ascontiguousarray(na[sl][::-1]).tobytes()
     return out
 
 
@@ -144,7 +158,8 @@ def _atomic(p: Path, data: bytes) -> None:
 def apply(plugin: Path, patches: Path) -> dict:
     rows = read_rows(patches)
     _, man = _grid(plugin)
-    cells = patched_cells(plugin, rows)
+    delta, dcells = relief_delta(plugin)
+    cells = patched_cells(plugin, rows, delta, dcells)
     shards = rows_of(plugin, cells)
     out = plugin / "patch/land"
     out.mkdir(parents=True, exist_ok=True)
@@ -155,7 +170,8 @@ def apply(plugin: Path, patches: Path) -> dict:
     for p in out.glob("cy*.bin"):
         if p.name not in shards:
             p.unlink()
-    doc = {"base_key": man["key"], "patches": [r["id"] for r in rows],
+    rk = json.loads((plugin.parent / "relief/manifest.json").read_text())["key"] if delta is not None else None
+    doc = {"base_key": man["key"], "relief_key": rk, "patches": [r["id"] for r in rows],
            "patches_sha256": hashlib.sha256(patches.read_bytes()).hexdigest() if patches.exists() else None,
            "cells": [list(c) for c in sorted(cells)], "shards": sorted(shards)}
     _atomic(out / "manifest.json", json.dumps(doc, indent=1).encode())
@@ -174,11 +190,12 @@ def check(plugin: Path, patches: Path) -> list[str]:
     doc = json.loads((out / "manifest.json").read_text())
     if doc["base_key"] != man["key"]:
         faults.append(f"the patches were laid on base {doc['base_key']}, the base is {man['key']}")
-    near = reach(rows)
+    delta, dcells = relief_delta(plugin)
+    near = reach(rows) | {(cx + dx, cy + dy) for cx, cy in dcells for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     for c in doc["cells"]:
         if tuple(c) not in near:
             faults.append(f"cell {c[0]},{c[1]} changed, outside every patch's reach")
-    want = rows_of(plugin, patched_cells(plugin, rows))
+    want = rows_of(plugin, patched_cells(plugin, rows, delta, dcells))
     on_disk = {p.name for p in out.glob("cy*.bin")}
     if on_disk != set(want):
         faults.append(f"rows on disk {sorted(on_disk ^ set(want))[:4]} are not the patches' rows")

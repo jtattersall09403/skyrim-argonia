@@ -20,6 +20,12 @@ bounded area:
   (the skills `place-site` and `place-change`), in the place layer, over the cells the place covers;
 - ground outside any place (a road's bed, a landing) is a row of `newworld/sources/ground_patches.jsonl`, laid by
   the `ground-patch` stage over the base's land, only in the cells the row reaches (section 3);
+- new hills over the whole province (the owner's ask of 2026-12-15) are one added layer of height, never negative, laid by the
+  `relief-layer` stage (`tools/newworld/world/relief_layer.py`) from `newworld/sources/relief/` and added to the base by
+  `ground-patch` under its rows, only in the cells it lifts. It keeps every built place's ground and every water edge to
+  the byte, solves each road's height before the land beside it, and is switched by `newworld/sources/relief/layers.json`
+  (`enabled` false: the base alone). Its forms are rows of `forms.jsonl`, edited by hand, never rewritten by a build;
+  its proofs are `python -m tools.newworld.world.relief_layer check`;
 - the road's paint over the base's paint follows one rule, laid by the `road-paint` stage
   (`tools/newworld/world/roadpatch.py`): every grass-bearing texture is exactly 0 on every land vertex of every
   triangle a road's walked corridor touches (its half width plus a grass blade's reach, `GRASS_REACH_M`, then

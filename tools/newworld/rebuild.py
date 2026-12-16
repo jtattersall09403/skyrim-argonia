@@ -420,11 +420,27 @@ STAGES: tuple[Stage, ...] = (
           writes=("out:newworld/plugin/tex/manifest.json", "out:newworld/plugin/tex/materials.json"),
           agree=(("out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/land/manifest.json#key", "starts"),),
           after=EARLY_CHECKS, gb=5.6, minutes=21.0, base=True),
+    Stage("relief-layer", "the relief layer: new hills over the fixed ground, one added layer of height shaped round "
+                          "every place and road where they stand, switched by newworld/sources/relief/layers.json "
+                          "(tools/newworld/world/relief_layer.py); its proofs: built places and water edges unchanged, "
+                          "roads within their grade, the engine's step, forms clear of places and roads",
+          cmds=((PY, "-m", "tools.newworld.world.relief_layer", "build"),),
+          checks=((PY, "-m", "tools.newworld.world.relief_layer", "check"),),
+          proof=(PY, "-m", "tools.newworld.world.relief_layer", "current"),
+          reads=(LAND, "out:newworld/plugin/land/limited.npy", LANDCOVER, "out:newworld/landcover/legend.json#regions",
+                 "src:newworld/sources/relief/landforms.json", "src:newworld/sources/relief/forms.jsonl",
+                 "src:newworld/sources/relief/layers.json", "db:place", "db:road", "db:road_vertex", "db:road_node", "db:road_class",
+                 "src:newworld/places/*/land.jsonl#cell", "src:newworld/places/*/spaces/exterior/refs.jsonl",
+                 "src:tools/newworld/world/relief_layer.py", "src:tools/newworld/world/relief_forms.py",
+                 "src:tools/newworld/world/relief_check.py"),
+          writes=("out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy", "out:newworld/relief/roads.npz"),
+          gb=0.7, minutes=2.5),
     Stage("ground-patch", "the local patches of ground laid over the fixed base: only the cells a patch reaches, rewritten "
                           "in rows of their own beside the base's (tools/newworld/world/patches.py)",
           cmds=((PY, "-m", "tools.newworld.world.patches", "apply", "--plugin", PLUGIN, "--patches", GROUND_PATCHES),),
           checks=((PY, "-m", "tools.newworld.world.patches", "check", "--plugin", PLUGIN, "--patches", GROUND_PATCHES),),
-          reads=(LAND, f"src:{GROUND_PATCHES}", "src:tools/newworld/world/patches.py", "src:tools/newworld/world/land.py",
+          reads=(LAND, f"src:{GROUND_PATCHES}", "out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy",
+                 "src:tools/newworld/world/patches.py", "src:tools/newworld/world/land.py",
                  "src:tools/newworld/world/quantize.py", "src:tools/newworld/world/units.py"),
           writes=(PATCH_LAND,),
           agree=((PATCH_LAND + "#base_key", "out:newworld/plugin/land/manifest.json#key", "eq"),),

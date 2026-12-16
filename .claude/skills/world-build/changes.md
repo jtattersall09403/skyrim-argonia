@@ -1,7 +1,7 @@
 # What a change makes stale
 
 The stages, in order: `tools`, `scope`, `regions`, `db`, `terrain`, `needs`, `water`, `db-water`, `land`, `relief`,
-`landcover`, `cells`, `landings`, `place`, `edits`, `signposts`, `paint`, `ground-patch`, `road-paint`, `mist`, `atmosphere`, `height-fog`,
+`landcover`, `cells`, `landings`, `place`, `edits`, `signposts`, `paint`, `relief-layer`, `ground-patch`, `road-paint`, `mist`, `atmosphere`, `height-fog`,
 `navmesh`, `map`, `ecology`, `dressing`, `smithing`, `esm`, `readback`, `upload`. `tools/newworld/rebuild.sh plan`
 prints the order with what each stage waits for, and is the authority on what is stale; this table says what to
 expect and what follows on the other machines.
@@ -53,6 +53,7 @@ with the ArtifactData tool into a folder, then `python3 -m tools.newworld.water_
 | A change to | Edit | Runs | Follows | Left alone | Beyond this build |
 |---|---|---|---|---|---|
 | Ground materials or painting rules | `tools/newworld/world/texture.py`; `roadpaint.py` (shared with a place's paths) | nothing: the base's paint stands; a place's paths take the rule at their next place build | nothing | every stage | each place built again after it |
+| The relief layer (new hills over the whole province; owner, 2026-12-15) | `newworld/sources/relief/` (`landforms.json` region rows, `forms.jsonl` explicit forms, `layers.json` the switch), `tools/newworld/world/relief_layer.py` | `relief-layer`, `ground-patch` | `esm`, `readback`, `upload`; until every height reader reads the layer (relief-build-128 state, integration plan) the switch stays off | every base stage | the terrain LOD of the changed cells; the deploy; the flora, ecology, paint and navmesh of the changed cells |
 | The patches' rule | `tools/newworld/world/patches.py` | `ground-patch` | `esm`, `readback`, `upload` | every other stage | as a patch row |
 | The road paint patch's rule (a road grassless to the water's edge) | `tools/newworld/world/roadpatch.py` | `road-paint` | `esm`, `readback`, `upload` | every other stage | the terrain LOD of the repainted cells; the deploy |
 | Flora sets | `newworld/sources/flora/` | `db` | `place`, then `navmesh`, `mist`, `map`, `esm`, `upload` | the base, `atmosphere` | tree and object LOD (not terrain LOD); the deploy; each built place's `clearance` |

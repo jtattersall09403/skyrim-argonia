@@ -1,0 +1,32 @@
+{
+ "about": "The relief layer's region rows (tools/newworld/world/relief_layer.py; plan ~/.argonia/state/relief-plan.md section 5). Metres above today's ground. Regions not listed, and the deep marsh, get nothing. Discrete forms (towers, buttes, pits, forms fitted to places) are rows of forms.jsonl, written once from `discrete` below and then edited by hand.",
+ "regions": {
+  "valley-of-storms": {"form": "banks", "seed": 61, "cell_m": 500, "h_lo_m": 16, "h_hi_m": 34, "ravine_cell_m": 900, "ravine_half": 0.03, "ravine_edge": 0.03, "lore": "ravine-cut mounds (region_relief.json); Stormhold among ravines (story/lore/stormhold.md 33-38)"},
+  "arnesian-jungle": {"form": "terraces", "seed": 11, "cell_m": 700, "steps": 3, "step_m": 6, "lore": "rises of 30 to 60 m between the rivers (region_relief.json); owner's Mayan picture of Tsonac (G-tsonac-xanmeer-hist-square-mesoamerican)"},
+  "barsaebica": {"form": "hummocks", "seed": 31, "cell_m": 160, "h_m": 4, "lore": "ruins standing on mounds and hills (region_relief.json)"},
+  "blackwood": {"form": "hummocks", "seed": 31, "cell_m": 160, "h_m": 4, "lore": "flooded hillscape with steep, lightly forested hills (region_relief.json)"},
+  "chixathe-mesa": {"form": "scarp", "seed": 91, "back_m": 80, "rise_m": 40, "h_lo_m": 10, "h_hi_m": 20, "lore": "flat mesa tops, cliffs on the edges (region_relief.json)"},
+  "cape-percar": {"form": "scarp", "seed": 91, "back_m": 80, "rise_m": 40, "h_lo_m": 10, "h_hi_m": 20, "lore": "low hills up to about 45 m behind the coast (region_relief.json)"},
+  "okuwun-rahei": {"form": "mounds", "seed": 101, "cell_m": 220, "h_lo_m": 3, "h_hi_m": 9, "lore": "the mounds rise above the plain (Aroxhu's record)"},
+  "hatandros-bight": {"form": "mounds", "seed": 101, "cell_m": 220, "h_lo_m": 3, "h_hi_m": 9, "lore": "clay mounds"},
+  "nushara-bayou": {"form": "mounds", "seed": 101, "cell_m": 220, "h_lo_m": 3, "h_hi_m": 9, "lore": "village on clay mounds (Badal's record)"},
+  "althii-archipelago": {"form": "mounds", "seed": 101, "cell_m": 220, "h_lo_m": 3, "h_hi_m": 9, "lore": "rises above the water (Southwatch Keep's record)"},
+  "nha-enasa": {"form": "levees", "seed": 121, "back_m": 95, "h_lo_m": 2, "h_hi_m": 4, "lore": "old river banks (natural levees, plan Part B4)"}
+ },
+ "discrete": {
+  "arnesian-jungle": [{"kind": "tower", "n_try": 300, "spacing_m": 420, "h": [22, 34], "r": [35, 55], "seed": 21},
+                      {"kind": "pit", "n": 9, "spacing_m": 260, "r": [14, 28], "seed": 7}],
+  "barsaebica": [{"kind": "tower", "n_try": 400, "spacing_m": 420, "h": [22, 40], "r": [40, 70], "seed": 41, "margin": false},
+                 {"kind": "tower", "n_try": 400, "spacing_m": 650, "h": [40, 70], "r": [80, 130], "seed": 51, "margin": true}],
+  "blackwood": [{"kind": "tower", "n_try": 400, "spacing_m": 420, "h": [22, 40], "r": [40, 70], "seed": 42, "margin": false},
+                {"kind": "tower", "n_try": 400, "spacing_m": 650, "h": [40, 70], "r": [80, 130], "seed": 52, "margin": true}],
+  "chixathe-mesa": [{"kind": "butte", "n_try": 200, "spacing_m": 450, "h": [18, 30], "r": [45, 70], "seed": 95}],
+  "cape-percar": [{"kind": "butte", "n_try": 200, "spacing_m": 450, "h": [18, 30], "r": [45, 70], "seed": 96}]
+ },
+ "fits": {
+  "tower": {"kinds": ["ayleid-ruin", "velothi-ruin", "kothringi-ruin", "imperial-ruin", "fort", "keep"], "h": 30, "r": 45, "dist_m": [170, 220]},
+  "bank": {"kinds": ["outpost", "tribal-camp", "outlaw-camp", "logging-camp"], "h": 14, "r": 40, "len": 3, "dist_m": [200, 250]},
+  "knoll": {"kinds": ["mine", "quarry", "cave", "lilmothiit-ruin"], "h": 12, "r": 35, "dist_m": [70, 90]},
+  "road_clear_m": 70, "place_clear_m": 120, "water_clear_m": 60
+ }
+}
