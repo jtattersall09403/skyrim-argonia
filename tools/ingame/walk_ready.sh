@@ -62,7 +62,10 @@ else
   # loads the last save, and a loaded save refuses every engine save after it); Enter, then Enter for "Start a new
   # game?"; the race menu opens at once (no cart ride) on Argonian, the player's race in Argonia.esp; R is Done, Enter
   # is Ok on "Finish and name your character?"; the name box takes key codes; Enter accepts and the game starts
-  hand ng-new -Keys S -Settle 2
+  # our start menu lists NEW first, with no Continue (walk 128, 17718-menu-look: S landed on LOAD and loaded a save):
+  # the first try presses Enter on the top entry; a menu with Continue on top fails the days check below, and the
+  # second try moves down to New with S
+  [ "$try" = 2 ] && hand ng-new -Keys S -Settle 2
   hand ng-enter -Keys ENTER -Settle 2
   hand ng-yes -Keys ENTER -Settle 25
   # a new game starts at a third of a day; more is a loaded save: the game is started again and the menu walked again

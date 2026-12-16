@@ -24,6 +24,12 @@ int main() {
   assert(!parse("id=5\nstages=ARG MN02\n") && !parse("id=5\nitems=xyz\n") && !parse("id=5\nstages=\n"));
   {
     Sample st;
+    st.dialogue = true;
+    auto j = json(st, true);
+    assert(j.find("\"menu\":false,\"dialogue\":true,\"map\":false,\"race_menu\":false,") != std::string::npos);
+  }
+  {
+    Sample st;
     st.stages = {{"ARG_MN02", 90}};
     st.items = {{"0000000F", 120}};
     auto j = json(st, true);

@@ -168,6 +168,9 @@ def refusal(answer: dict, walk: bool = False, third_asked: bool = False) -> str 
     s = answer.get("state")
     if not s:
         return "the game's state could not be read (ArgoniaHandState not loaded), so the still's camera is unproven"
+    if s.get("race_menu"):
+        # the race menu shows the player in the game's own third-person preview, paused: that is the look itself
+        return None if not s.get("console") else "the console was open"
     why = []
     v = view(s)
     if v == "head":

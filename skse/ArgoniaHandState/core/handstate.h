@@ -116,6 +116,9 @@ struct Sample {
   double pos[3]{}, angle_x = 0, angle_z = 0;
   double cam[3]{}, eye[3]{};         // the camera, the player's head
   bool first_person = false, loading = false, console = false, menu = false, cells_attached = false, has3d = false;
+  // which menu: the dialogue and the map do not pause the game (menu stays false under them); the race menu shows the
+  // player in the game's own third-person preview
+  bool dialogue = false, map = false, race_menu = false;
   bool eye_to_cam_blocked = false;   // a ray from the head to the camera hits something (third person)
   int close_hits = 0;                // of six short rays out from the camera, how many hit within CLOSE
   std::string cell, worldspace, weather;
@@ -255,11 +258,12 @@ inline std::string json(const Sample& s, bool settled) {
   char b[1024];
   std::snprintf(b, sizeof b,
     "{\"pos\":[%.1f,%.1f,%.1f],\"facing\":{\"x\":%.1f,\"z\":%.1f},\"camera\":[%.1f,%.1f,%.1f],\"camera_to_head\":%.1f,"
-    "\"hour\":%.2f,\"first_person\":%s,\"loading\":%s,\"console\":%s,\"menu\":%s,\"cells_attached\":%s,\"settled\":%s,"
+    "\"hour\":%.2f,\"first_person\":%s,\"loading\":%s,\"console\":%s,\"menu\":%s,\"dialogue\":%s,\"map\":%s,\"race_menu\":%s,"
+    "\"cells_attached\":%s,\"settled\":%s,"
     "\"close_hits\":%d,\"inside\":%s,\"pressed\":%s,\"done\":%ld,\"days\":%.3f,",
     s.pos[0], s.pos[1], s.pos[2], s.angle_x, s.angle_z, s.cam[0], s.cam[1], s.cam[2], dist(s.cam, s.eye), s.hour,
     s.first_person ? "true" : "false", s.loading ? "true" : "false", s.console ? "true" : "false", s.menu ? "true" : "false",
-    s.cells_attached ? "true" : "false", settled ? "true" : "false", s.close_hits, v.inside ? "true" : "false",
+    s.dialogue ? "true" : "false", s.map ? "true" : "false", s.race_menu ? "true" : "false", s.cells_attached ? "true" : "false", settled ? "true" : "false", s.close_hits, v.inside ? "true" : "false",
     v.pressed ? "true" : "false", s.done, s.days);
   return std::string(b) + "\"cell\":\"" + esc(s.cell) + "\",\"worldspace\":\"" + esc(s.worldspace) + "\",\"weather\":\"" +
          esc(s.weather) + "\",\"why\":\"" + esc(v.why) + "\",\"cell_owner\":\"" + esc(s.cell_owner) +

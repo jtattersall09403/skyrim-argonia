@@ -88,7 +88,11 @@ if ! grep -q '^JPG ' <<<"$out"; then
 fi
 # one past the highest number held, so a still deleted for a retake never has its number reused
 last=$(ls "$dir" 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)-.*\.[pj][np]g$/\1/p' | sort -n | tail -1)
-n=$(printf '%03d' $(( 10#${last:-0} + 1 )))
+# a number no other still holds, claimed with noclobber (walk 128: 17718 was held by two stills of two writers)
+for k in $(seq $(( 10#${last:-0} + 1 )) $(( 10#${last:-0} + 200 ))); do
+  n=$(printf '%03d' "$k"); compgen -G "$dir/$n-*" >/dev/null && continue
+  (set -C; : > "$dir/$n-$label.jpg") 2>/dev/null && break
+done
 sed -n 's/^JPG //p' <<<"$out" | base64 -d > "$dir/$n-$label.jpg"
 sed -n 's/^JSON //p' <<<"$out" | base64 -d > "$dir/$n-$label.answer"
 hs=$(sed -n 's/^STAMP //p' <<<"$out" | tr 'A-Z' 'a-z')

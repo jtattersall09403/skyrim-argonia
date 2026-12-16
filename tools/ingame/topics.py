@@ -34,20 +34,34 @@ def _hand(label: str, *args: str) -> tuple[str, dict]:
     return still, st
 
 
+def dialogue_open(st: dict) -> bool:
+    """The dialogue is open. It does not pause the game, so the plugin's `menu` stays false under it: the plugin's
+    `dialogue` says so; a plugin too old to have that field shows it by the crosshair's prompt losing its verb (walk 128,
+    17793 "Talk\\nOkeeh" before E, 17794 "Okeeh" with the dialogue open)."""
+    if st.get("dialogue") or st.get("menu"):
+        return True
+    if "dialogue" in st:
+        return False
+    c = st.get("crosshair") or ""
+    return bool(c) and "\n" not in c
+
+
 def read_list(label: str, steps: int = 14, opened: bool = False, hand=_hand, out: Path | None = None) -> dict:
     if not opened:
         _, st = hand(f"{label}-open", "-Keys", "E", "-Wait", "-Settle", "4")
-        if not st.get("menu"):
+        if not dialogue_open(st):
             raise SystemExit(f"topics: no dialogue opened (nobody to talk to under the crosshair?): {label}-open")
     top, st = hand(f"{label}-top", "-Keys", ",".join(["W"] * PUSH), "-Settle", "1")
-    person = st.get("prompt") or ""
+    person = st.get("prompt") or st.get("crosshair") or ""
     walked = []
     for i in range(1, steps + 1):
         walked.append(hand(f"{label}-s{i:02d}", "-Keys", "S", "-Settle", "1")[0])
     bottom, _ = hand(f"{label}-bottom", "-Keys", ",".join(["S"] * PUSH), "-Settle", "1")
     _, st = hand(f"{label}-close", "-Keys", "TAB", "-Settle", "1")
-    if st.get("menu"):   # a subtitle still showing takes a second Tab
+    if dialogue_open(st) and "dialogue" in st:   # a subtitle still showing takes a second Tab
         hand(f"{label}-close2", "-Keys", "TAB", "-Settle", "1")
+    # every talk of walk 128 left the camera at pitch 90, on the player's own body (17747, 17794): levelled again
+    hand(f"{label}-level", "-Console", "player.setangle x 0", "-Settle", "1")
     rec = {"person": person, "top": top, "steps": walked, "bottom": bottom, "topics": [],
            "how": f"opened, W x{PUSH} to the top, S one at a time x{steps}, S x{PUSH} to the bottom"}
     out = out or STILLS / "topics" / f"{label}.json"

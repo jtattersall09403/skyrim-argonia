@@ -237,6 +237,9 @@ void Tick() {
   s.loading = ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME);
   s.console = ui->IsMenuOpen(RE::Console::MENU_NAME);
   s.menu = ui->GameIsPaused();
+  s.dialogue = ui->IsMenuOpen(RE::DialogueMenu::MENU_NAME);
+  s.map = ui->IsMenuOpen(RE::MapMenu::MENU_NAME);
+  s.race_menu = ui->IsMenuOpen(RE::RaceSexMenu::MENU_NAME);
   s.has3d = p->Get3D() != nullptr;
   s.cells_attached = true;
   // the exterior grid only counts outdoors: indoors it keeps the last exterior's cells, detached, for good (an

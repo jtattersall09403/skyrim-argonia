@@ -492,7 +492,10 @@ still with the list's top or bottom cut off says nothing of what is there. With 
 AI on where his routine has him, `tools/ingame/hand.sh topics <label>` is the one act: it opens the dialogue (E),
 pushes the selection to the top (the list never wraps, so W held past the top leaves it there), takes a still, steps
 down one topic at a time with a still at each, pushes to the bottom for a last still, and closes the dialogue (Tab,
-twice where a subtitle shows). The walker reads the stills in order and writes every topic, top to bottom, with
+twice where a subtitle shows) and levels the camera (pitch 0), which a talk leaves looking down at the player's body;
+it knows the dialogue is open by the state's `dialogue` field, since a talk does not pause the game. A race-menu still
+(the state's `race_menu`) is the game's own third-person preview and is taken as a look. A still is named to `faults`
+by its full stem (`17718-menu-look`), never by its number alone, which `faults` refuses where two stills share it. The walker reads the stills in order and writes every topic, top to bottom, with
 `python -m tools.ingame.topics fill <record> "<topic>" ...`; a list longer than the steps taken is read again with
 `--steps` raised until the last step's still matches the bottom one. A topic, a sale or a barter is called absent only
 from that record: `faults add` refuses such a row without `--topics <record>`, whose top and bottom stills and

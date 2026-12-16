@@ -160,6 +160,9 @@ def still(n, stills: Path = STILLS) -> tuple[str, dict]:
     if not hits:
         raise SystemExit(f"faults: no still {n} in {stills}")
     hits.sort(key=lambda p: ("unsettled" in p.name, p.name))
+    stems = sorted({h.stem.removesuffix("-unsettled") for h in hits})
+    if k.isdigit() and len(stems) > 1:   # two writers took one number (walk 128: 17718)
+        raise SystemExit(f"faults: still {n} is ambiguous ({', '.join(stems)}): give the full stem")
     d = json.loads(hits[0].read_text())
     if d.get("view_refused"):   # a walk's still not in true first person (tools/ingame/state.py)
         raise SystemExit(f"faults: still {hits[0].stem} is refused: {d['view_refused']}; then take the still again")
