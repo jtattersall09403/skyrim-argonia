@@ -14,7 +14,10 @@
   texgen-tool  (TexGen, the long run) reads the bases a billboard is made for: the billboard files, the ESM's tree
             and static base records (model, bounds, flags); lod-settings.json's texgen.tool; the DynDOLOD and
             Resources archives.
-  texgen    (our pass: every planned billboard is there, the link into Data) stands on texgen-tool and reads
+  grass     (FasterNGIO, the grass cache DynDOLOD's grass LOD reads) the whole ESM, the places plugin, lod-settings.json's
+grass section and the tool; "off" when grass.on is false. It enters dyndolod (grass LOD); texgen-tool reads the grass
+section alone (billboards of the grass models); terrain neither.
+texgen    (our pass: every planned billboard is there, the link into Data) stands on texgen-tool and reads
             lod-settings.json's texgen.post.
   dyndolod  (DynDOLOD) reads the whole ESM (references and bases), the rule file and billboard files, the derived
             LOD models, and stands on the other two steps' outputs (it culls object LOD under the terrain LOD and
@@ -160,8 +163,9 @@ PROOF = {"terrain": (*DRIVERS, "tools/newworld/world/mapdata.py"),
 def proof_keys(settings: dict | None = None, tools: dict | None = None, repo: Path = REPO) -> dict:
     settings = settings or json.loads(SETTINGS.read_text())
     tools = tools or {m["id"]: m["sha256"] for m in json.loads(TOOLS.read_text())["mods"]}
-    own = {"terrain": [tools["xlodgen"]], "texgen": [tools["dyndolod"], tools["dyndolod-resources"]],
-           "dyndolod": [tools["dyndolod"], tools["dyndolod-resources"]]}
+    grass = [settings["grass"], tools["fasterngio"]] if settings.get("grass", {}).get("on") else []
+    own = {"terrain": [tools["xlodgen"]], "texgen": [tools["dyndolod"], tools["dyndolod-resources"], *grass],
+           "dyndolod": [tools["dyndolod"], tools["dyndolod-resources"], *grass]}
     return {step: _sha("proof", step, [hashlib.sha256((repo / f).read_bytes()).hexdigest() for f in files],
                        settings[step], own[step]) for step, files in PROOF.items()}
 
@@ -180,17 +184,26 @@ def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: di
     bills = [(f.name, hashlib.sha256(f.read_bytes()).hexdigest()) for f in sorted(m.glob("DynDOLOD_SSE_TexGen_Billboards_*.txt"))]
     rules = [(f.name, hashlib.sha256(f.read_bytes()).hexdigest()) for f in sorted(m.glob("DynDOLOD_SSE_*.ini"))]
     dyn = [tools["dyndolod"], tools["dyndolod-resources"]]
+    places_h = hashlib.sha256(Path(places).read_bytes()).hexdigest() if places else ""
+    # grass: the cache (FasterNGIO) reads the land, its textures' grass lists, the grass records and every placed
+    # thing that rejects grass, so the whole ESM and the places plugin; off by lod-settings.json's grass.on, then
+    # "off" and texgen and dyndolod are made without grass
+    grass_on = bool(settings.get("grass", {}).get("on"))
+    grass = _sha("grass", parts["world"], places_h, settings["grass"], tools["fasterngio"]) if grass_on else "off"
     # a save point inside a step: the long tool run alone, then our own pass over its output
     terrain_tool = _sha("terrain-tool", parts["terrain"], lod, settings["terrain"]["tool"], tools["xlodgen"])
     terrain = _sha("terrain", terrain_tool, settings["terrain"]["post"])
-    texgen_tool = _sha("texgen-tool", parts["bases"], bills, settings["texgen"]["tool"], dyn)
+    texgen_tool = _sha("texgen-tool", parts["bases"], bills, settings["texgen"]["tool"], dyn,
+                       *([settings["grass"]] if grass_on else []))  # grass billboards: the grass models, never the cache
     texgen = _sha("texgen", texgen_tool, settings["texgen"]["post"])
     # the places plugin (the real run loads it after the world file): its whole bytes, so a places build reruns DynDOLOD
     dyn_parts = [parts["world"], bills, rules, lodmodels, terrain, texgen, settings["dyndolod"], preset, dyn]
     if places:
-        dyn_parts.append(hashlib.sha256(Path(places).read_bytes()).hexdigest())
+        dyn_parts.append(places_h)
+    if grass_on:
+        dyn_parts.append(grass)
     dyndolod = _sha("dyndolod", *dyn_parts)
-    return {"terrain": terrain, "texgen": texgen, "dyndolod": dyndolod, "terrain-tool": terrain_tool, "texgen-tool": texgen_tool,
+    return {"terrain": terrain, "texgen": texgen, "dyndolod": dyndolod, "grass": grass, "terrain-tool": terrain_tool, "texgen-tool": texgen_tool,
             "proof": proof_keys(settings, tools),
             "parts": {**parts, "lod": lod, "billboards": bills, "rules": rules, "lodmodels": lodmodels, "preset": preset}}
 

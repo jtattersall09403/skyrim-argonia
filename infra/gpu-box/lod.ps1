@@ -10,7 +10,8 @@
 #   lod.ps1 -Step texgen       TexGen: the LOD textures and billboards of the laid trees and objects (our billboard
 #                              overrides laid in Data\DynDOLOD\ first)
 #   lod.ps1 -Step dyndolod     DynDOLOD: object and tree LOD for the world from -Preset (Low or Medium), with our
-#                              plugin's rule file in Data\DynDOLOD\
+#                              plugin's rule file in Data\DynDOLOD\; with lod-settings.json's grass.on, first the grass
+#                              cache (Make-Grass, FasterNGIO, headless) unless it stands for -GrassKey, and grass LOD
 #   lod.ps1 -Step collect      the outputs into the derived folder, then the profile laid again with it
 #   lod.ps1 -Step list         the derived folder's files, one relative path a line, to C:\argonia\lod\logs\files.txt
 #   lod.ps1 -Step keys         "<step>=<key>" for each step whose output stands (the key its run was given with -Key)
@@ -38,7 +39,7 @@ param([Parameter(Mandatory)][ValidateSet('prepare', 'resources', 'terrain', 'tex
       [int]$StopAfterSec = 0,
       [ValidateSet('xlodgen', 'texgen', 'dyndolod')][string]$Tool = 'xlodgen',
       [ValidateSet('Low', 'Medium')][string]$Preset = 'Medium',
-      [string]$World = 'ArgoniaBlackMarsh', [int]$TimeoutMin = 180)
+      [string]$World = 'ArgoniaBlackMarsh', [int]$TimeoutMin = 180, [string]$GrassKey = '')
 $ErrorActionPreference = 'Stop'
 # -World names one worldspace or several, comma-separated (docs/design/worldspaces.md: the mainland and each isle);
 # every tool makes them in one run. $World, the first, names the world file of the small test world.
@@ -69,6 +70,8 @@ $Exe = @{ xlodgen = "$Tools\xlodgen\xLODGen\xLODGenx64.exe"; texgen = "$Tools\dy
 # LOD, which this job does not make)
 $Res = "$Tools\dyndolod-resources\00 DynDOLOD Core Files - Required"
 $Settings = Get-Content "$Root\infra\lod-settings.json" -Raw | ConvertFrom-Json
+$GrassOn = [bool]$Settings.grass.on
+$GrassOut = "$Work\out\grass"   # Data-shaped: Grass\*.cgid; kept apart from $Out, so prepare never clears a standing cache
 $LodModels = "$Work\lodmodels"   # the derived LOD models (tools/newworld/world/lodmodels.py), a Data-shaped folder
 New-Item -ItemType Directory -Force "$Work\logs", "$Work\metrics", "$Work\out", $Mod | Out-Null
 function Clear-Output($s) {  # a step's tool starting again: its output and the keys that vouched for it
@@ -367,6 +370,34 @@ function Link-Resources {  # into Data while the tools run
 # The world's LODSettings file (tools/newworld/world/mapdata.py on the build VM, sent by lod.sh): xLODGen lists a
 # worldspace only when Data\LODSettings\<WRLD>.lod exists, and the game reads it to place the LOD. It lives in the
 # derived folder, so the profile lays it with the rest; prepare also copies it into Data for the tools.
+# The grass cache DynDOLOD's grass LOD reads from Data\Grass\*.cgid (dyndolod.info Help/Grass-LOD: "requires a warmed
+# (current) grass precache for the current load order"), made by FasterNGIO from the laid Data and Plugins.txt without
+# the game (its README), for our worlds alone by NGIO's Only-pregenerate-world-spaces with --world all. Its save point
+# is grass.key in its folder: a cache that stands for -GrassKey is linked again, never made again.
+function Make-Grass {
+  $mark = "$GrassOut\grass.key"
+  if ($GrassKey -and (Test-Path $mark) -and (Get-Content $mark -Raw).Trim() -eq $GrassKey) { Say "grass: the cache stands for $GrassKey" }
+  else {
+    Remove-Item $GrassOut -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force "$GrassOut\Grass" | Out-Null
+    $cfg = "$Work\grass-ngio.ini"
+    Set-Content $cfg @('[GrassConfig]', "Only-pregenerate-world-spaces = `"$($Worlds -join ';')`"", 'Use-grass-cache = true', 'Only-load-from-cache = true') -Encoding ASCII
+    $fa = @('--data', $Data, '--plugins', $PluginsFile, '--game-ini-dir', $Ini.TrimEnd('\'), '--out', "$GrassOut\Grass", '--world', 'all', '--ngio-config', $cfg) + @($Settings.grass.args)
+    Say "grass: FasterNGIO $($fa -join ' ')"
+    $t0 = Get-Date
+    & "$Tools\fasterngio\FasterNGIO.exe" @fa *>> "$Work\logs\grass-tool.log"
+    $code = $LASTEXITCODE
+    Say "grass: FasterNGIO exit $code in $([int]((Get-Date) - $t0).TotalSeconds) s"
+    if ($code -ne 0) { throw "grass: FasterNGIO exit $code (see $Work\logs\grass-tool.log)" }
+    $cg = @(Get-ChildItem "$GrassOut\Grass" -File -Filter *.cgid -EA SilentlyContinue)
+    $other = @($cg | ? { $n = $_.Name; -not ($Worlds | ? { $n -like "$_*" }) })
+    Say "grass: $($cg.Count) cell caches, $([math]::Round(($cg | Measure-Object Length -Sum).Sum / 1MB, 1)) MB; of other worlds $($other.Count)"
+    if (-not $cg.Count) { throw 'grass: no .cgid written' }
+    if ($other.Count) { throw "grass: caches of other worlds written ($($other[0].Name)): the world rule" }
+    if ($GrassKey) { Set-Content $mark $GrassKey -Encoding ASCII }
+  }
+  Link-Into-Data $GrassOut
+}
+
 function Lay-LodSettings {
   New-Item -ItemType Directory -Force "$Mod\LODSettings" | Out-Null
   foreach ($w in $Worlds) {
@@ -429,7 +460,7 @@ function Preflight {
   foreach ($l in @($ps | ? { $_ -notmatch '^pscheck: ' })) { $f.Add("script: $l") }
   foreach ($e in $Exe.GetEnumerator()) { if (-not (Test-Path $e.Value)) { $f.Add("tool: no $($e.Value) (lod.sh tools)") } }
   if (-not (Test-Path "$Res\Meshes")) { $f.Add("tool: no DynDOLOD Resources core under $Res (lod.sh tools)") }
-  foreach ($t in 'xlodgen', 'dyndolod', 'dyndolod-resources') { Say "tool $t $(Get-Content "$Tools\$t\.sha256" -EA SilentlyContinue)" }
+  foreach ($t in 'xlodgen', 'dyndolod', 'dyndolod-resources', 'fasterngio') { Say "tool $t $(Get-Content "$Tools\$t\.sha256" -EA SilentlyContinue)" }
   $busy = @(Get-Process xLODGenx64, TexGenx64, DynDOLODx64, LODGen*, Texconv*, SkyrimSE -EA SilentlyContinue | % ProcessName)
   if ($busy) { $f.Add("machine: still running $($busy -join ', ')") }
   $free = [math]::Round((Get-PSDrive C).Free / 1GB, 1); Say "disk free $free GB"
@@ -570,6 +601,7 @@ switch ($Step) {
     $p = Start-Tool texgen ($Paths + " -o:`"$($Out.texgen)\`"")
     $main = Main-Window $p
     Find-Control $p 'Start' '*Button*' 600 | Out-Null
+    if ($GrassOn) { foreach ($c in @($Settings.texgen.tool.tick_grass)) { Set-Check $p $c $true } }
     Dump $p 'options'
     Click $p 'Start'
     Measure-Run $p { $null = Watch-Popups $p $main; (Tool-Text $p) -match 'TexGen completed successfully' }
@@ -601,6 +633,7 @@ switch ($Step) {
     Set-DynDOLOD-Worlds
     Lay-DynDOLOD-Data
     Lay-LodModels
+    if ($GrassOn) { Make-Grass }
     $p = Start-Tool dyndolod ($Paths + " -o:`"$($Out.dyndolod)\`"")
     $main = Main-Window $p
     # The load's pop-ups (DLL/Scripts not found: Ignore; Resources) come before the wizard: watch them while waiting,
@@ -619,6 +652,7 @@ switch ($Step) {
     # static LOD only: the boxes of lod-settings.json's dyndolod.untick make what only DynDOLOD's own plugins use
     # (dynamic LOD, occlusion data, the terrain underside), and this job never enables those plugins
     foreach ($c in @($Settings.dyndolod.untick)) { Set-Check $p $c $false }
+    if ($GrassOn) { foreach ($c in @($Settings.dyndolod.tick_grass)) { Set-Check $p $c $true } }
     Dump $p 'before OK'
     Click $p 'OK'
     }

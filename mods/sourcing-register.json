@@ -882,6 +882,15 @@
   "notes": "author sheson. Non-commercial share-alike: the player downloads and runs it on their own machine; nothing of it is copied into our files or shipped, and its output is derived there (0014 §4), so no permission is asked. A shipped LOD made with it would carry BY-NC-SA."
  },
  {
+  "name": "FasterNGIO",
+  "source_url": "https://github.com/panthuncia/FasterNGIO/releases/tag/1.6",
+  "version": "1.6 (mods/dependencies.json row fasterngio)",
+  "licence": "GPL-3.0",
+  "used_by": "the grass cache step of the LOD run on the game machine (infra/gpu-box/lod.ps1 -Step grass); never laid into Data or shipped",
+  "linked_or_forked_by": "none: a tool the player downloads and runs",
+  "notes": "author panthuncia (hanotak). Makes NGIO-compatible grass caches offline for DynDOLOD's grass LOD; nothing of it is copied into our files or shipped, its output derived on the player's machine (0014 §4)."
+ },
+ {
   "name": "Dunmer Settlements of Solstheim (Nexus 33751)",
   "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/33751?tab=files&file_id=291202",
   "version": "2.5 (mods/dependencies.json row dunmer-settlements-solstheim)",

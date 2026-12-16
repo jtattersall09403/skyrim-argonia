@@ -188,3 +188,38 @@ def test_the_small_world_is_keyed_under_its_own_names(tmp_path):
     (tmp_path / "ArgoniaSmallWorld.esm").write_bytes(esm())
     k = lodkeys.keys(tmp_path, settings=SETTINGS, tools=TOOLS, esm="ArgoniaSmallWorld.esm", world="ArgoniaSmallWorld")
     assert k["terrain"] and k["dyndolod"] and set(k["proof"]) == {"terrain", "texgen", "dyndolod"}
+
+
+GRASS = {**SETTINGS, "grass": {"on": True, "rev": 1, "args": ["--placement", "vanilla"]}}
+GTOOLS = {**TOOLS, "fasterngio": "g1"}
+
+
+def test_grass_off_is_one_setting_and_leaves_every_key_as_without_grass(tmp_path):
+    off = {**GRASS, "grass": {**GRASS["grass"], "on": False}}
+    assert keys(tmp_path, esm(), settings=off, tools=GTOOLS) == keys(tmp_path, esm())
+    plugin = tmp_path / "plugin"
+    assert lodkeys.keys(plugin, "Medium", "", off, GTOOLS)["grass"] == "off"
+
+
+def test_grass_on_reruns_texgen_and_dyndolod_never_terrain(tmp_path):
+    t0, x0, d0 = keys(tmp_path, esm())
+    t1, x1, d1 = keys(tmp_path, esm(), settings=GRASS, tools=GTOOLS)
+    assert t1 == t0 and x1 != x0 and d1 != d0
+    t2, x2, d2 = keys(tmp_path, esm(), settings=GRASS, tools={**GTOOLS, "fasterngio": "g2"})  # a new cache maker
+    assert (t2, x2) == (t1, x1) and d2 != d1
+
+
+def test_a_placed_change_remakes_the_cache_and_dyndolod_never_the_billboards(tmp_path):
+    keys(tmp_path, esm(), settings=GRASS, tools=GTOOLS)
+    plugin = tmp_path / "plugin"
+    a = lodkeys.keys(plugin, "Medium", "", GRASS, GTOOLS)
+    (plugin / "ArgoniaNewWorld.esm").write_bytes(esm(ref_x=20.0))
+    b = lodkeys.keys(plugin, "Medium", "", GRASS, GTOOLS)
+    assert a["grass"] != b["grass"] and a["texgen"] == b["texgen"] and a["terrain"] == b["terrain"] and a["dyndolod"] != b["dyndolod"]
+
+
+def test_the_committed_grass_setting_and_tool_pin():
+    import json
+    s = json.loads(lodkeys.SETTINGS.read_text())
+    assert isinstance(s["grass"]["on"], bool) and s["dyndolod"]["tick_grass"] == ["Grass LOD"]
+    assert "fasterngio" in {m["id"] for m in json.loads(lodkeys.TOOLS.read_text())["mods"]}

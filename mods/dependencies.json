@@ -7738,6 +7738,35 @@
    }
   },
   {
+   "id": "fasterngio",
+   "source": {
+    "github": "panthuncia/FasterNGIO",
+    "tag": "1.6",
+    "asset": "FasterNGIO-Windows.zip"
+   },
+   "name": "FasterNGIO",
+   "author": "panthuncia (hanotak)",
+   "version": "1.6",
+   "archive": "FasterNGIO-Windows.zip",
+   "size_kb": 18961,
+   "why": "the grass cache (Data\\Grass\\*.cgid) DynDOLOD's grass LOD reads, made offline without launching the game (owner #128: distant grass)",
+   "sha256": "e00f93c8ed978ae183630f8618082db06b8e59c9d15f2e719a2e58943643b5a2",
+   "note": "laid under C:\\argonia\\tools\\fasterngio by infra/gpu-box/lod.sh tools; run headless by lod.ps1 -Step grass; dyndolod.info Help/Grass-LOD names it beside NGIO as a cache maker. The Linux build needs glibc 2.43 (build VM has 2.39, measured 2026-12-16), so it runs on the play machine",
+   "licence": "GPL-3.0 (github licence file)",
+   "permission_summary": "A free GPL tool the player downloads and runs; nothing of it is copied into our files or shipped. Its output is made on the player's machine.",
+   "permission_evidence": "github panthuncia/FasterNGIO README and LICENSE read 2026-12-16",
+   "group": "lod",
+   "chunk": "nw-128",
+   "required": false,
+   "profile": "pipeline",
+   "install": "tool",
+   "runtime": "a Windows command-line tool run by infra/gpu-box/lod.ps1 on the game machine, never in Data; reads the game's Data and Plugins.txt, needs no game run and no SKSE plugin",
+   "ai_clause": "none found (README and LICENSE read 2026-12-16)",
+   "permission_ask": false,
+   "conflicts": "none: not laid into Data",
+   "linked_or_forked_by": "none: a tool run on the player's own machine; its output is derived there and never shipped (decision 0014 §4)"
+  },
+  {
    "id": "caves-of-morrowind",
    "group": "newworld",
    "source": {

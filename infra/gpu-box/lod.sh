@@ -308,7 +308,7 @@ do_run() {
       prepare) if [ -z "$todo" ]; then echo "== prepare: nothing to run; skipped"; continue; fi; ps1 prepare -Keep "none$keep"; continue ;;   # never an empty argument
       terrain|texgen|dyndolod)
         if ! grep -qw "$s" <<<"$todo"; then echo "== $s: its output stands for $(want $s); skipped"; continue; fi
-        if [ "$s" = dyndolod ]; then ps1 "$s" -Key "$(want $s)"
+        if [ "$s" = dyndolod ]; then ps1 "$s" -Key "$(want $s)" -GrassKey "$(want grass)"
         elif [ "$s" = terrain ] && [ -n "$SMALL" ] && [ -n "${SELFTEST_STOP:-}" ]; then ps1 "$s" -Key "$(want $s)" -ToolKey "$(want $s-tool)" -Fresh -StopAfterSec "$SELFTEST_STOP"
         elif [ "${LOD_FORCE:-}" = 1 ] || grep -qw "$s" <<<"${LOD_FORCE:-}"; then ps1 "$s" -Key "$(want $s)" -ToolKey "$(want $s-tool)" -Fresh   # the tool too
         else ps1 "$s" -Key "$(want $s)" -ToolKey "$(want $s-tool)"; fi
