@@ -24,10 +24,13 @@ import shutil
 from collections import defaultdict
 from pathlib import Path
 
+import numpy as np
+
 from tools.newworld.place import place as P
 
 PATCHES = P.REPO / "newworld/sources/flora_patches.jsonl"
 PATCHED = P.OUT / "plugin/patch/flora"
+CELL_CACHE = P.OUT / "cache/flora-patch-cells"  # one file a patched cell, named by the digest of all it reads (cell_key)
 FENCE_ALONG_MIN = 0.9   # measured: 94.8% once turned; the rest are run ends whose nearest piece is across the road
 
 
@@ -249,7 +252,46 @@ def free_fid(ident: str, taken: set[int]) -> int:
     return P.FID_FIRST + s
 
 
-def plan(base: Path | None = None, patches: Path | None = None, log=print) -> dict:
+CELL_READS_SKIP = ("src:newworld/sources/flora_patches.jsonl",                   # the cell's own rows, below
+                   "out:newworld/plugin/land/manifest.json#key", "out:newworld/landcover/key.txt",  # the ground: windowed, below
+                   "out:newworld/terrain/build.json#id,sha256",
+                   "out:newworld/plugin/placed/flora/manifest.json#key,shard_sha256")  # the base: the cell's own rows, below
+WINDOW = 2 * P.CELL   # the ground a cell's placing reads past its edge (a thing's seat, its spacing, a stream's bank)
+GROUND = ("habitat", "region", "kind", "shore", "run", "road", "roadcls", "canopy", "slope", "flags")
+
+
+def common_key() -> str:
+    """What every patched cell's placing reads but the ground and its own rows: each read of the flora-patch stage
+    (tools/newworld/rebuild.py) digested as the rebuild digests it, but those CELL_READS_SKIP names, which cell_key
+    reads per cell."""
+    from tools.newworld import rebuild
+    tree = rebuild.Tree(repo=P.REPO)
+    st = tree.by_name["flora-patch"]
+    h = hashlib.sha256()
+    for spec in st.reads:
+        if spec not in CELL_READS_SKIP:
+            h.update(f"{spec}={tree.digest(spec)}\n".encode())
+    W = P._W
+    h.update(json.dumps([W.grid, W.build_id, W.ox, W.oy, list(W.h.shape)]).encode())
+    return h.hexdigest()
+
+
+def cell_key(common: str, cx: int, cy: int, here: list[dict], factor: dict) -> str:
+    """One patched cell's inputs: the common key, its rows of the base, the habitat factors, the steep-cover row
+    that names it, and the ground (height and every landcover layer) under it and WINDOW round it."""
+    W = P._W
+    h = hashlib.sha256(common.encode())
+    h.update(json.dumps([cx, cy, sorted(json.dumps(o, sort_keys=True) for o in here), sorted(factor.items()),
+                         P.STEEP_COVER[0] if P.STEEP_COVER and (cx, cy) in P.STEEP_COVER[1] else None]).encode())
+    x0, y1 = cx * P.CELL - WINDOW, (cy + 1) * P.CELL + WINDOW
+    r0, c0 = max(int((W.oy - y1) // P.SAMPLE), 0), max(int((x0 - W.ox) // P.SAMPLE), 0)
+    n = int((P.CELL + 2 * WINDOW) // P.SAMPLE) + 2
+    for a in (W.h, *(getattr(W, g) for g in GROUND)):
+        h.update(np.ascontiguousarray(a[r0:r0 + n, c0:c0 + n]).tobytes())
+    return h.hexdigest()[:32]
+
+
+def plan(base: Path | None = None, patches: Path | None = None, log=print, cache: Path | None = None) -> dict:
     """Per patched cell, the base's natural things against today's rules: kept (same identity), added, removed."""
     base = Path(base or P.PLACED)
     want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
@@ -266,12 +308,28 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print) -> di
              for r in rows(patches) if r.get("steep_cover_deg") and not r.get("op")]
     P.STEEP_COVER = steep[0] if steep else None
     per, new = {}, {}
+    P._FACTOR = factor
+    P._init()
+    cache = Path(cache or CELL_CACHE)
+    cache.mkdir(parents=True, exist_ok=True)
+    common, used, hits = common_key(), set(), 0
+    rows_of: dict[int, list[dict]] = {}
     for cx, cy in want:
-        here = [json.loads(ln) for ln in base_rows(base, cy)]
-        here = [o for o in here if tuple(o["cell"]) == (cx, cy)]
+        if cy not in rows_of:
+            rows_of = {cy: [json.loads(ln) for ln in base_rows(base, cy)]}
+        here = [o for o in rows_of[cy] if tuple(o["cell"]) == (cx, cy)]
         pre = [internal(o) for o in here if o["cls"].startswith("road_")]
         old = {o["id"] for o in here if not o["cls"].startswith("road_")}
-        got = replace(cx, cy, pre, factor)
+        k = cell_key(common, cx, cy, here, factor)
+        f = cache / f"{k}.json"
+        used.add(f.name)
+        if f.exists():
+            got, hits = json.loads(f.read_text()), hits + 1
+        else:
+            got = replace(cx, cy, pre, factor)
+            tmp = f.with_suffix(".tmp")
+            tmp.write_text(json.dumps(got))
+            tmp.replace(f)
         ids = {r["id"] for r in got}
         per[(cx, cy)] = {"base": len(old), "patched": len(got), "kept": len(old & ids), "added": len(ids - old),
                          "removed": len(old - ids)}
@@ -279,7 +337,11 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print) -> di
         d = per[(cx, cy)]
         log(f"flora patch: cell {cx},{cy}: {d['base']} things -> {d['patched']}: {d['kept']} kept, "
             f"{d['added']} added, {d['removed']} removed")
-    log(f"flora patch: {len(per)} cells re-placed; every other cell is the base's")
+    for old_f in cache.glob("*.json"):
+        if old_f.name not in used:
+            old_f.unlink()      # a cell whose inputs moved on: its old result is never read again
+    log(f"flora patch: {len(per)} cells re-placed ({len(per) - hits} placed by the rules, {hits} unchanged in "
+        f"every input and taken from the cell cache); every other cell is the base's")
     return {"cells": per, "new": new}
 
 
@@ -291,9 +353,10 @@ def enumerate_habitats(man: dict):
             yield names.index(name), d
 
 
-def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print) -> dict:
+def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print,
+          cache: Path | None = None) -> dict:
     base, out = Path(base or P.PLACED), Path(out or PATCHED)
-    pl = plan(base, patches, log)
+    pl = plan(base, patches, log, cache)
     out.mkdir(parents=True, exist_ok=True)
     for old in out.iterdir():
         if old.is_file():

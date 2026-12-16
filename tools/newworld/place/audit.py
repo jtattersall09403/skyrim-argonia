@@ -39,7 +39,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.navmesh.placed import rotation
+from tools.navmesh.pose import rotation
 from tools.newworld.place import place as P
 
 UPM = P.UPM

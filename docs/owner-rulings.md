@@ -623,9 +623,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   is built once, at the very end, 2026-12-05). (4) Long jobs run once: every check that can be made before a long job
   is made before it, and what it finds is fixed and checked again first; checks are not a formality. (5) Break bad
   patterns and going round in circles when found.
-- 2026-11-11 (in session, morning): the skills for rebuilding the world and its LOD say plainly to run only what
-  needs to be run: nothing that has not changed, or is already right, is regenerated. Each recipe names, for each
-  kind of change, the stages it makes stale and the stages it leaves alone.
+- 2026-11-11 (in session, morning): run only what a change needs; restated 2026-12-16 (B-run-only-what-changed, below).
 - 2026-11-11 (in session): tidying is automatic. The build machine's disk and the bucket are cleared of what is
   no longer needed periodically and whenever appropriate, in every session, without the owner asking; no worktree
   is left abandoned or orphaned when its lane has ended.
@@ -2213,3 +2211,9 @@ Every agent type compacts by itself at 400k (`autoCompactWindow: 400000` in its 
 "update this tick, it should only be counting the current session (see the thing in the board about the tabs), previous sessions should be left untouched, we're doing a workflow where I say when we're moving to a new session and we start counting fresh"
 
 Every count the projection tick prints and reads is of the current session's cards only, counted fresh from the moment the owner says a session begins; earlier sessions' tabs and history rows stay frozen. A new session starts only on his word: `python3 tooling/projection.py new-session "<name>"`. See tooling/projection-tick.md.
+
+## 2026-12-16: B-run-only-what-changed (owner, chat), restated
+
+"Did and does it really need to reseed all the plants everywhere just for changing one little bit? That sounds mad. ... Does the world file *really* need full "reruns"? I am sick of agents claiming things need to be fully rerun or reseated or rebuilt when actually only a small bit does."
+
+No agent says or accepts that something must be fully rerun, reseated or rebuilt until it has measured what the change touches and run only that. A stage made stale by a change that does not reach its output is cured in the stage table (its reads narrowed to what its output depends on, or per-cell keys), never waited out. This replaces the 2026-11-11 wording of the same rule. Recipe: world-build skill, section 4.

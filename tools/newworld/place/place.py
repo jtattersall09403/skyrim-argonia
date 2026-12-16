@@ -583,7 +583,7 @@ EXTRA_SINK_MAX = 0.35  # extra burial allowed beyond the rule, x the mesh height
 def underside_gap(W, x, y, z, ob, sc, rot) -> float:
     """Units by which the mesh's bottom (the OBND floor, 0.7 of its x/y extent, on a 5 x 5 grid, turned by the ref's
     rotation) stands above the ground anywhere: > 0 means part of an open underside shows."""
-    from tools.navmesh.placed import rotation
+    from tools.navmesh.pose import rotation
     m = rotation(*rot) * sc
     u = np.linspace(-1, 1, 5)
     gx_, gy_ = np.meshgrid(u, u)
@@ -619,7 +619,7 @@ def tilt_rot(theta_deg, gx, gy):
 def road_shortfall(W: World, P: Palette, R: Roads, r: dict) -> float:
     """Units by which a reference's collision at walking height (pos, rot, scale, base key) is inside the clear line
     of the road's walking width; 0 when it keeps clear (step 6 of the recipe)."""
-    from tools.navmesh import placed
+    from tools.navmesh import params, pose
     from tools.navmesh.inputs import ROAD_HALF_UNITS
     local = P.collision(r["base"])
     if local is None or not len(local):
@@ -627,15 +627,15 @@ def road_shortfall(W: World, P: Palette, R: Roads, r: dict) -> float:
     d, i = R.tree.query(np.array(r["pos"][:2], float))
     if d - P.reach[r["base"]] * float(r["scale"]) > max(R.edge[i] * UPM, ROAD_HALF_UNITS) + ROAD_BODY_CLEAR + 2 * UPM:
         return 0.0
-    w = placed.world_tris(local, r)
+    w = pose.world_tris(local, r)
     ra = max(int((W.oy - w[:, :, 1].max()) // SAMPLE) - 1, 0)
     ca = max(int((w[:, :, 0].min() - W.ox) // SAMPLE) - 1, 0)
     rb = min(int((W.oy - w[:, :, 1].min()) // SAMPLE) + 3, W.H)
     cb = min(int((w[:, :, 0].max() - W.ox) // SAMPLE) + 3, W.W)
-    runs, _ = placed.blocked_columns(w, np.ascontiguousarray(W.h[ra:rb, ca:cb], np.float32), (W.ox + ca * SAMPLE, W.oy - ra * SAMPLE, SAMPLE))
+    runs, _ = pose.blocked_columns(w, np.ascontiguousarray(W.h[ra:rb, ca:cb], np.float32), (W.ox + ca * SAMPLE, W.oy - ra * SAMPLE, SAMPLE))
     if not len(runs):
         return 0.0
-    cs = placed.params.CELL_SIZE
+    cs = params.CELL_SIZE
     jj = np.repeat(runs[:, 0], runs[:, 2] - runs[:, 1] + 1)  # the centres of each run's columns, a point a column
     ii = np.concatenate([np.arange(a, b + 1) for a, b in runs[:, 1:]])
     dd, k = R.tree.query(np.column_stack([(ii + 0.5) * cs, (jj + 0.5) * cs]))

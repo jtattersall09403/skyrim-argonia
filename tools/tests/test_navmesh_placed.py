@@ -95,7 +95,7 @@ def test_a_row_kept_under_other_code_is_built_again(tmp_path, monkeypatch, capsy
     for f in placed.ROW_CODE:
         code.append(tmp_path / f.name)
         code[-1].write_bytes(f.read_bytes())
-    assert [f.name for f in code] == ["solid.py", "placed.py"]
+    assert [f.name for f in code] == ["solid.py", "pose.py", "placed.py"]
     monkeypatch.setattr(placed, "ROW_CODE", tuple(code))
 
     def run():

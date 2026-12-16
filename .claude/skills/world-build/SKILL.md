@@ -318,8 +318,23 @@ stage's state:
   inputs. Its checks alone run, and the run marks it; from then on it goes stale by everything it reads.
 
 Last come the owed patches: ground the database names that the base does not hold (a road added since), each with
-where its patch belongs. If the plan shows more stale than the table led you to expect, find out why before
-running: a file changed that you did not mean to change.
+where its patch belongs.
+
+A small change costs a small run. Before saying, or accepting, that a stage must run whole, read the plan's reason
+for each stale stage and ask whether the changed input reaches that stage's output:
+
+- The changed thing does not reach the output (a constant of the navmesh's shard reading in a file the plants'
+  placing also imports): the stage's reads are too wide. Cure it in the stage table before running: move what the
+  stage uses into a file of its own (`tools/navmesh/pose.py` holds the pose geometry the placement uses, apart
+  from `placed.py`'s shard reading), point the stage's reads at it, and add the stage to the test that holds the
+  reads narrow (`tools/tests/test_flora_patch_keys.py`). Never wait a whole run out.
+- The change reaches only some cells: the stage keys each cell on what that cell reads and redoes only the cells
+  whose key moved (the flora patch: `patch.cell_key`, its common reads, the cell's own base rows and the ground in
+  a window round it, results in `out/newworld/cache/flora-patch-cells`; the navmesh: `placed.row_key`; the relief's
+  paint: windows round the wanted cells). A stage that redoes the province for a one-cell change is given such a
+  key, proved bytes equal to a whole run's on a copy, with a test.
+- Only then is a whole run said to be needed, with the measured reason (the world file is written whole: section
+  10 gives its seconds).
 
 The rebuild keeps one record for each stage (`out/newworld/rebuild/<stage>.json`), written only by a run: that the
 stage's commands have started, that they are done, and, when its checks are green, the key of everything the stage
@@ -594,6 +609,10 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
   (the navmesh about 17 minutes of it); a change late in the order a few minutes; a patch alone (`ground-patch`,
   then `esm` and `readback`) under ten; the small world about two minutes. The plan prints the stale stages' time
   and largest memory peak. Stop the VM when the work is done (`tooling/agent_stop.sh`).
+- The world file is written whole by every `esm` run (236 to 366 s measured, of it 72 to 124 s the writer itself):
+  each group of records begins with its size (the plugin format's GRUP header, UESP "Mod File Format"), so a
+  changed cell changes the sizes of every group round it and the offsets of all after; this is the one stage whose
+  whole run a small change needs.
 - The play machine's cost and care are in the skill `world-lod`, section 9. It is started only once the world
   file is settled here (section 7).
 
