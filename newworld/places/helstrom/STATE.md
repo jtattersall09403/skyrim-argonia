@@ -17,12 +17,15 @@
 ## 2026-12-16 #128 items 9, 38, 39 (successor pass; report ~/.argonia/state/helstrom-128.md)
 - Proofs (stills under out/places/look/b5e6a883/helstrom/ of worktree agent-aa1ebea73ba1a5fb2):
   (1) takeable: build+check hels1check (2026-12-15 23:4x): takeable, overlap, parity green; only people red
-  (Wujeel, Heeshu: loft unreachable). (2) Beds: reach measured the .4 loft an island (ladder); the couple's double
-  bed now on the ground floor west wall (reach yes, 4.7 m from the door; sheet 234528210-0001-overview-4), the
-  dining table moved to the room's middle. .17: four beds out of crates, posts and rails (probe crosses []);
+  (Wujeel, Heeshu: loft unreachable). (2) Beds: OPEN in .4: reach measured the loft an island (a ladder), so
+  the couple's double bed (LOOK512SWAP, Heeshu's bed ref too) must come down; the west wall tried and undone: it
+  stood in Wujeel's alchemy bench 4161BF beside the table 4161BC (they are one alchemy corner, keep them), and the
+  table in the room's middle cut the walk from the door (hels3check: 16 stops off the main mesh). Ground floor
+  free walls: none found; consider the NE shelf/small table (4161C5/C4) or a lodger moved. .17: four beds out of
+  crates, posts and rails (probe crosses []);
   .10 looked (sheet 232627126-0004), its free bed 19DF9A is the maker's. (3) Near copies: `interiors alike` 0
   copies (Smokehouse/.0 0.48, .12/Wardens 0.41, Feather/Weavers 0.31 of things). (4) interiors-audit.md corrected.
-- Next, in order: (a) one build+check to confirm people green after the .4 move; (b) .3 one sleeper short; free
+- Next, in order: (a) .4's couple bed on the ground floor, then one build+check (people green); (b) .3 one sleeper short; free
   beds in .0 .2 .3 .5 .8 .15 judged; (c) dress by hand .0 .2 .3 .5 .6 .15, Root Talk House, Causeway Watch,
   Strongroom, recording looks and minutes per room; (d) a tanning rack if a tanner needs one.
 - Seen, owed: the wall facing's posts and boards cut into furniture across rooms (`interiors check` bleeders: .4
