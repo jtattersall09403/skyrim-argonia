@@ -1,0 +1,231 @@
+{
+ "save_id": "agent-20261216T044728",
+ "place_id": "helstrom",
+ "name": "Causeway Watch: the oven's fire and its light moved with the oven (+30,+40)",
+ "at": "2026-12-16T04:47:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK004NCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6968.0,
+     -5468.0,
+     5910.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "after": {
+    "pos": [
+     6968.0,
+     -5468.0,
+     5910.0
+    ],
+    "rot": [
+     1.09479,
+     1.18213,
+     1.12565
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T04:47:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK005NCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6978.0,
+     -5486.0,
+     5910.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "after": {
+    "pos": [
+     6978.0,
+     -5486.0,
+     5910.42
+    ],
+    "rot": [
+     1.39024,
+     0.25773,
+     1.5243
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T04:47:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK006NCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6958.0,
+     -5482.0,
+     5910.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "after": {
+    "pos": [
+     6958.0,
+     -5482.0,
+     5910.0
+    ],
+    "rot": [
+     1.30307,
+     5.42844,
+     1.77486
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "King of the Murkmire.esp:0F2659"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-16T04:47:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CausewayWatch",
+   "id": "helstrom.RP42177",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7681.0,
+     -4624.0,
+     5917.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7711.0,
+     -4584.0,
+     5917.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-16T04:47:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CausewayWatch",
+   "id": "helstrom.RP42177L",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7679.0,
+     -4626.0,
+     5937.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7709.0,
+     -4586.0,
+     5937.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-16T04:47:28Z"
+  }
+ ]
+}

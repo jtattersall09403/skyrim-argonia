@@ -1,0 +1,127 @@
+{
+ "save_id": "agent-20261216T044414",
+ "place_id": "helstrom",
+ "name": ".0: Shuxeeta and the lodger Hulun-Kesh share one bed by turns: it is now a double so the bed count holds both; settled 16 out of the wall; a wall basket raised 18 off it",
+ "at": "2026-12-16T04:44:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK508SWAP",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:000A52",
+    "pos": [
+     8185.688,
+     -3192.796,
+     6787.949
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Poles-Upriver (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4E",
+    "pos": [
+     8185.688,
+     -3192.796,
+     6787.596
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the porter Shuxeeta and the night-watch lodger Hulun-Kesh share this bed by turns, she by night, he by day: a double so the house's bed count holds both",
+    "swapped_from": "King of the Murkmire.esp:08EAD9"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T04:44:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside",
+   "id": "helstrom.LOOK508SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8185.688,
+     -3192.796,
+     6787.596
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8174.378,
+     -3204.106,
+     6789.126
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T04:44:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside",
+   "id": "King of the Murkmire.esp:1C1C9D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8235.696,
+     -3121.766,
+     6867.47
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8235.696,
+     -3121.766,
+     6885.47
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-16T04:44:14Z"
+  }
+ ]
+}
