@@ -342,7 +342,15 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
             if o["cell"][0] in by_row[cy] and not o["cls"].startswith("road_"):
                 continue    # the patched cell's natural things come from today's rules, below
             lines.append(ride(ln, lift, risen))
+        verge_at = defaultdict(list)      # the verge's plants just laid: the natural things placed again keep clear
+        for ln in lines:
+            o = json.loads(ln)
+            if o["id"].endswith("/verge"):
+                verge_at[o["cell"][0]].append(o["pos"][:2])
         for cx, (pre, got) in sorted(by_row[cy].items()):
+            if verge_at[cx]:
+                near = P.MIN_SPACING_M * P.UPM
+                got = [r for r in got if all(math.dist(r["pos"][:2], v) >= near for v in verge_at[cx])]
             for r in got:
                 r.pop("_r", None); r.pop("_h", None)
                 r["fid"] = old_fid.get(r["id"]) or f"{free_fid(r['id'], taken):06X}"

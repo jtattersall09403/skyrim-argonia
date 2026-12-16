@@ -64,7 +64,10 @@ def derive(out: Path) -> dict:
             for n, a in (("slope", sl0), ("relief", rf0), ("habitat", hb0)):
                 outs[n][r0:r1] = a[r0:r1]
             continue
-        h = np.asarray(hm0[a0:a1], np.float32) + d.astype(np.float32) * STEP_UNITS
+        # where the relief lifts the ground, the heights are the LAND's own (the limited steps + the layer, x 8), so a
+        # thing seated on them sits on the ground the game draws; elsewhere the base's heights as they are
+        lim_d = (np.asarray(lim0[a0:a1], np.float32) + d) * STEP_UNITS
+        h = np.where(d != 0, lim_d, np.asarray(hm0[a0:a1], np.float32)).astype(np.float32)
         outs["heightmap"][r0:r1] = h[k]
         near = ndi.maximum_filter(d != 0, size=2 * HALO // 4 + 1)[k]   # samples a change can reach through the filters
         hs = ndi.gaussian_filter(h, 1.5)

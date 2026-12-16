@@ -80,7 +80,8 @@ def test_every_reader_reads_the_new_heights_while_on_and_the_base_while_off(tmp_
     patches.write_text("")
     P.apply(plugin, patches)
     hm = np.load(RR.path(out, "heightmap"))
-    assert np.array_equal(hm, np.load(out / "terrain/heightmap.npy") + delta.astype(np.float32) * 8)
+    want = np.where(delta != 0, (lim + delta) * 8.0, np.load(out / "terrain/heightmap.npy"))
+    assert np.array_equal(hm, want.astype(np.float32))
     assert np.array_equal(np.load(RR.path(out, "limited")), lim + delta)
     slope, hab = np.load(RR.path(out, "slope")), np.load(RR.path(out, "habitat"))
     assert slope[44:48, 70:86].min() > 45 and slope[:10, :10].max() == 0
