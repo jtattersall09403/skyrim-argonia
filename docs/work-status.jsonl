@@ -734,3 +734,4 @@
 {"item": "ask:i128-33:landed", "state": "done", "evidence": "a44080545: copies find their mod's string tables wherever the mod keeps them (#128 item 33: nine Bonemold weapons nameless)", "at": "2026-12-16T00:29:07Z"}
 {"item": "ask:i128-24:landed", "state": "done", "evidence": "d5a7e5898: the ragged road edge stops short of a road vertex where grass stays (#128 item 24: 8-15 quadrants)", "at": "2026-12-16T00:29:07Z"}
 {"item": "ask:i128-58:landed", "state": "done", "evidence": "55ac6415f cc0668e9b; admission-128.md Round 5 table; every admission kind has a row", "at": "2026-12-16T00:55:17Z"}
+{"item": "ask:i128-58", "state": "proven", "by": "tool-only change, nothing in the game", "evidence": "tool-only change, nothing in the game", "at": "2026-12-16T00:55:39Z"}
