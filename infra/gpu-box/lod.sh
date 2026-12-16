@@ -65,7 +65,9 @@ else
   root=out/newworld; src=$root/plugin; plug=$src; WORLD=ArgoniaBlackMarsh; ESM=ArgoniaNewWorld.esm
   MWORK='C:\argonia\lod'; MESM='C:\argonia\ours\newworld\ArgoniaNewWorld.esm'; PSX=
   # the places plugin, loaded after the world file in the real run: its statics are planned and its bytes keyed
-  PLACES=out/places/plugin/ArgoniaNWPlaces.esp; [ -f "$PLACES" ] || PLACES=
+  # LOD_PLACES: the copy the play machine holds (a checked game files' seal, ~/.argonia/state/seals/<key>/places/plugin/),
+  # when the build's own has moved on and is not yet checked: the LOD is made over the places the player has
+  PLACES=${LOD_PLACES:-out/places/plugin/ArgoniaNWPlaces.esp}; [ -f "$PLACES" ] || PLACES=
 fi
 # the worldspaces the file holds (docs/design/worldspaces.md: the mainland, then each isle, from the plan beside it),
 # made in one run of each tool; WORLD stays the first, which names the small world's file (its mainland renamed, its
