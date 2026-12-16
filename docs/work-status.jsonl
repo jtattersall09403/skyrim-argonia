@@ -731,3 +731,5 @@
 {"item": "ask:place-tools-cluster-and-shelves:landed", "state": "done", "evidence": "f46cd00ab: look move/sink by a piece's id carries only what rests on it; falls sees every shelf board", "at": "2026-12-15T22:35:27Z"}
 {"item": "ask:i128-39:landed", "state": "done", "evidence": "934d44514: rehouse takes an agent's draft-row furnishing out with --refit and copies a cut of the new plan (--cut); Skyrim's measur", "at": "2026-12-15T23:06:09Z"}
 {"item": "ask:i128-9:landed", "state": "done", "evidence": "a4c87c9e2: Helstrom: loose things a player can take or that stay put (rags, chisels, hoe and pots as their items, hooks and a deer ", "at": "2026-12-15T23:06:09Z"}
+{"item": "ask:i128-33:landed", "state": "done", "evidence": "a44080545: copies find their mod's string tables wherever the mod keeps them (#128 item 33: nine Bonemold weapons nameless)", "at": "2026-12-16T00:29:07Z"}
+{"item": "ask:i128-24:landed", "state": "done", "evidence": "d5a7e5898: the ragged road edge stops short of a road vertex where grass stays (#128 item 24: 8-15 quadrants)", "at": "2026-12-16T00:29:07Z"}
