@@ -913,7 +913,9 @@ def ready_tree(a):
     import json as _j
     st = pathlib.Path(os.environ.get("ARGONIA_STATE", pathlib.Path.home() / ".argonia/state"))
     # the one mark the update copies from (update_play_machine.sh mark_read): copyable.json, else ready.json
-    want = _j.load(open(st / "copyable.json" if (st / "copyable.json").exists() else st / "ready.json"))["commit"]
+    # the update names the commit it copies where no mark holds it (the blackout trial builds main's newest unmarked)
+    want = os.environ.get("ARGONIA_COPY_COMMIT") or _j.load(
+        open(st / "copyable.json" if (st / "copyable.json").exists() else st / "ready.json"))["commit"]
     head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     if head != want:
         raise SystemExit(f"stage --ready: this tree is at {head[:9]}, not the ready commit {want[:9]}")

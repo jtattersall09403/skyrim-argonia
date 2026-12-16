@@ -341,7 +341,7 @@ if mods_moved || [ -n "$skse_why" ]; then
     fi
     cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"
     (cd "$rt" && python3 infra/gpu-box/stack.py fetch && cmp -s mods/dependencies.json "$state/play-machine-deps.json" \
-        && python3 infra/gpu-box/stack.py stage --ready && python3 infra/gpu-box/stack.py push) \
+        && ARGONIA_COPY_COMMIT=${bo:+$ready} python3 infra/gpu-box/stack.py stage --ready && python3 infra/gpu-box/stack.py push) \
       || fail "The mods could not be copied (above); nothing else was copied, so the machine is as it was."
     git worktree remove --force "$rt" 2>/dev/null
     sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
