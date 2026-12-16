@@ -337,8 +337,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   agent with work in hand is continued while its stored context is warm; one idle past the hour the store lasts is
   never woken for new work: the lead lets it end and starts a new agent of the same type for that set of tasks,
   briefed from the ledgers, the handover file and `tooling/agent_idle.py handover <id>` (a Haiku `find` agent may
-  pull more from the old transcript); at each clean point (a landing, a walk's end) a long-running agent over its
-  compaction window is ended and succeeded the same way; every agent writes its state into ledgers and files as it
+  pull more from the old transcript); every agent type compacts by itself at 400k and stays the same agent (2026-12-16, below); every agent writes its state into ledgers and files as it
   goes, so a successor loses nothing.
 - The owner can see both drafts of a place in the studio, edit either and choose either: a place may hold named
   variant drafts. He can also see the walking mesh in the studio and change it himself (2026-11-21, #80).
@@ -2202,3 +2201,9 @@ The blackout trial: while ~/.argonia/state/blackout exists (python3 tooling/blac
 "Relief plan: don't do per region or in stages. Do the whole province at once."
 
 The relief plan is approved and is built for the whole province at once, never region by region or in stages. The heights are as pictured (about 40 m on the land you walk, 70 m in the backdrop) and the sinkhole pits are dry, unless he says otherwise. This is his ask to change the province's ground, for the relief layer only. Grass, the far landscape and the map are made once, after the relief, because it changes all three. The lead sequences everything else.
+
+## 2026-12-16: A-agents-compact-at-400k (owner, chat)
+
+"Excuse me I never sanctioned this way of working: "Walker told to hand over at its context limit". Do not do this. Just have every agent type autocompact at 400k but keep the same agent. No "context limit" caps."
+
+Every agent type compacts by itself at 400k (`autoCompactWindow: 400000` in its `.claude/agents/` frontmatter) and stays the same agent. No brief, skill or rule tells an agent to return, hand over or be succeeded at a context size, and no lead ends an agent for its context size. Unchanged: an agent idle past the hour its stored context lasts is not woken but succeeded (`agent_idle.py` exit 3); agents write state into ledgers and files as they go.

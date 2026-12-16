@@ -213,8 +213,7 @@ with builds and checks run beside his editing:
 - **Continue the drafter while it is warm, succeed it when cold.** Before more work on its place goes to it (the
   owner's notes, a walk's faults), `python3 tooling/agent_idle.py <id>`: exit 0, SendMessage to it; exit 3 (idle past
   the hour its stored context lasts), never wake it: start a new `place-drafter` briefed as above plus
-  `agent_idle.py handover <id> --out <file>`. At a clean point (it landed) a drafter over its compaction window is
-  succeeded the same way. Never two agents on one place at once.
+  `agent_idle.py handover <id> --out <file>`. A drafter is never succeeded for its context size: it compacts itself at 400k and stays the same agent. Never two agents on one place at once.
 - **Split only tool work** into separate lanes (`deliver`): a tool fault the drafter names becomes a tool lane while
   the drafter carries on.
 - **A brief never asks for a full gate**: a lane runs the scoped gate its change reaches.
