@@ -14,30 +14,22 @@
 ## Open, reported to the lead: hearings never start (chance-based starts); arrest uses the Orc line (guards-no-jarl).
 ## 2026-12-11: Market Cave wares and light (F135, F096); cook pots the Skyrim way; F137 beds and sabre.
 ## 2026-12-12 F122 arrivals: set from the rooms' triangles (lane helstrom-f122); door check 0 failing.
-## 2026-12-15 #128 items 38, 39 (lane helstrom-128; report ~/.argonia/state/helstrom-128.md)
-- Done, 7 of 13 rows, each with its proof (stills under out/places/look/5fcbcdf1/helstrom/ of that lane):
-  Singing House (lumberworks hall, dressed); Tree-Minders' Hall (root halls cut, capped: `kit leaks` sealed;
-  walks its source mesh cut to its box: one island over arrival and seats); .4 and .17 beds off the stair heads;
-  re-housed to fit their huts and bedded: .10, .11 (overview 193554023-0002), .14, .13 (stablemaster's house);
-  .4 Sakka-Zuul's bed (at 193056689-0001). Last place check (hel128check8): only takeable and bed reds, cured after.
-- Barge lane's owed: cooks_owed emptied (the hold's pot out, Sleeps-Last at a browse marker behind her serving
-  table, at 202115645-0003; give 16 now the Stew Pot's pot). takeable_owed emptied, but the swaps' rows were
-  re-keyed after the last check: unproven; the next build's `takeable` check is their proof.
-- Successor's list, in order: (1) build and check; if the Market Smithy's rags, chisels and hoe (or any other
-  takeable) still fail, swap them for their item twins as ~/.argonia/state/barge-128.md words it; a spit pot hung
-  over a fire stays. (2) Bed moves made by numbers, unlooked: .4 LOOK665/668 (668 now on the ground floor),
-  .10 LOOK037, .17 LOOK690: look at each. (3) Near copies (`interiors helstrom alike`): Smokehouse/.0 (strip the
-  Smokehouse's household things, ~/.argonia/scratch/helstrom-128/smoke_strip.py, add fish racks; .0 cannot be
-  re-housed: Jeelixus's chest 1C1C95 is named by stock and scenes), .12/Wardens' Quarters, Feather Exchange/
-  Weavers' Hall. (4) interiors-audit.md: shells re-measured (Offering House kept for Meeja-Tsoi's quest; Pottery,
-  .16, Market Smithy fit). (5) .3 one sleeper short; free beds in .0 .2 .3 .5 .8 .15. (6) Dress by hand .0 .2 .3
-  .5 .6 .15, Root Talk House, Causeway Watch, Strongroom. (7) A tanning rack if a tanner needs one.
-- Room-alone tools: a room daemon starts in 4 min, then a swap 34 s, an `at` look 1 to 2 min; .11's overview 10 min
-  with the start; the exterior daemon 10 min. No whole room dressed this way yet, so no rooms-per-hour figure.
-- Traps: a row written for a source ref carries `src` = the ref's own id (the bundle's `src` is the plugin name);
-  a re-house leaves stock rows on the old plan's containers (re-key in sources/stock/places/helstrom.json, then
-  `stockdb load`) and needs the hut's second frame's leaf hung shut; a give promise keeps its key (`key(where, "")`);
-  a load door carries no `name`; a look commit in .4 moved 11 facings off the door surround (diff moved rows).
+## 2026-12-16 #128 items 9, 38, 39 (successor pass; report ~/.argonia/state/helstrom-128.md)
+- Proofs (stills under out/places/look/b5e6a883/helstrom/ of worktree agent-aa1ebea73ba1a5fb2):
+  (1) takeable: build+check hels1check (2026-12-15 23:4x): takeable, overlap, parity green; only people red
+  (Wujeel, Heeshu: loft unreachable). (2) Beds: reach measured the .4 loft an island (ladder); the couple's double
+  bed now on the ground floor west wall (reach yes, 4.7 m from the door; sheet 234528210-0001-overview-4), the
+  dining table moved to the room's middle. .17: four beds out of crates, posts and rails (probe crosses []);
+  .10 looked (sheet 232627126-0004), its free bed 19DF9A is the maker's. (3) Near copies: `interiors alike` 0
+  copies (Smokehouse/.0 0.48, .12/Wardens 0.41, Feather/Weavers 0.31 of things). (4) interiors-audit.md corrected.
+- Next, in order: (a) one build+check to confirm people green after the .4 move; (b) .3 one sleeper short; free
+  beds in .0 .2 .3 .5 .8 .15 judged; (c) dress by hand .0 .2 .3 .5 .6 .15, Root Talk House, Causeway Watch,
+  Strongroom, recording looks and minutes per room; (d) a tanning rack if a tanner needs one.
+- Seen, owed: the wall facing's posts and boards cut into furniture across rooms (`interiors check` bleeders: .4
+  55, .17 250; boards behind cupboards, crates); .4's source bed 4161C3 75% on its rug; .10's doll 19DFDC falls.
+- Traps: the look daemon's `git status` (30 s timeout) left a stale index.lock in the worktree when killed: warm
+  the index with `git status` first in a new worktree. Rows of source pieces unchanged by us live in the source
+  bundle, not refs.jsonl: list a room by Scene (~/.argonia/scratch is gone; tools.places.look.scene.Scene).
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.

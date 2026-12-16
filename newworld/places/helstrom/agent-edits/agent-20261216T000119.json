@@ -1,0 +1,650 @@
+{
+ "save_id": "agent-20261216T000119",
+ "place_id": "helstrom",
+ "name": "The Weavers' Hall is a workshop: a household's meal (eggs, snail meat, drinks, bowls and plates past one each) out, its rugs, tubs and rolled mats left as the weavers' work (#128 item 39: it was a near copy of the Feather Exchange)",
+ "at": "2026-12-16T00:01:19Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D56",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D56",
+    "edid": null,
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     7361.6943,
+     -5460.091,
+     5716.0845
+    ],
+    "rot": [
+     -0.0006207206,
+     -0.0030847096,
+     1.4004812
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D56",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D57",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D57",
+    "edid": null,
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     7361.238,
+     -5459.431,
+     5720.0728
+    ],
+    "rot": [
+     -0.0021365655,
+     -0.001539836,
+     4.683199
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D57",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D59",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D59",
+    "edid": null,
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     7365.113,
+     -5421.378,
+     5754.5713
+    ],
+    "rot": [
+     7.1106195e-05,
+     -3.0862688e-05,
+     1.1999993
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D59",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D5A",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D5A",
+    "edid": null,
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     7364.5503,
+     -5391.597,
+     5759.897
+    ],
+    "rot": [
+     -0.0077589285,
+     0.06205307,
+     5.5932302
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D5A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D5B",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D5B",
+    "edid": null,
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     7364.9556,
+     -5420.8237,
+     5759.6646
+    ],
+    "rot": [
+     -0.06972133,
+     -0.015698131,
+     1.166898
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D5B",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D5D",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D5D",
+    "edid": null,
+    "base": "Skyrim.esm:0318FA",
+    "kind": "clutter",
+    "pos": [
+     7362.5815,
+     -5388.005,
+     5712.1406
+    ],
+    "rot": [
+     0.0011784651,
+     0.00097221945,
+     4.0443163
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D5D",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D5F",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D5F",
+    "edid": null,
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     7358.8403,
+     -5410.335,
+     5712.139
+    ],
+    "rot": [
+     -0.008460629,
+     -0.0006252963,
+     5.682947
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D5F",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D60",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D60",
+    "edid": null,
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     7350.2153,
+     -5422.9893,
+     5712.1606
+    ],
+    "rot": [
+     0.0030107962,
+     -0.007388061,
+     3.7829309
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D60",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D61",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D61",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0FD88A",
+    "kind": "clutter",
+    "pos": [
+     7233.29,
+     -5647.562,
+     5665.773
+    ],
+    "rot": [
+     0.00020903327,
+     2.334854e-05,
+     0.97085893
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D61",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D62",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D62",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0009B3",
+    "kind": "clutter",
+    "pos": [
+     7161.902,
+     -5647.9053,
+     5715.936
+    ],
+    "rot": [
+     -0.009602603,
+     -0.091898896,
+     0.2773273
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D62",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D63",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D63",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0009B3",
+    "kind": "clutter",
+    "pos": [
+     7183.5244,
+     -5648.701,
+     5715.926
+    ],
+    "rot": [
+     0.05629787,
+     0.076113686,
+     4.0129433
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D63",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D67",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D67",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     7243.996,
+     -5647.972,
+     5761.3154
+    ],
+    "rot": [
+     -0.001115302,
+     -0.0019195254,
+     0.500001
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D67",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D68",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D68",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     7210.857,
+     -5655.7583,
+     5761.292
+    ],
+    "rot": [
+     0.001761804,
+     -0.0004731442,
+     5.2831783
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D68",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D69",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D69",
+    "edid": null,
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     7224.4927,
+     -5639.4385,
+     5761.334
+    ],
+    "rot": [
+     0.0018155401,
+     -0.0025228222,
+     0.2999968
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D69",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D6A",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D6A",
+    "edid": null,
+    "base": "ccBGSSSE037-Curios.esl:000814",
+    "kind": "clutter",
+    "pos": [
+     7239.582,
+     -5648.755,
+     5711.752
+    ],
+    "rot": [
+     -0.0012224504,
+     2.624336e-06,
+     0.2999939
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D6A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D6B",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D6B",
+    "edid": null,
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     7161.1387,
+     -5650.3276,
+     5661.9062
+    ],
+    "rot": [
+     0.0016584124,
+     -0.0019515399,
+     2.5665448
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D6B",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D6C",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D6C",
+    "edid": null,
+    "base": "Skyrim.esm:07E8C5",
+    "kind": "clutter",
+    "pos": [
+     7162.9062,
+     -5652.8877,
+     5666.4365
+    ],
+    "rot": [
+     0.46683937,
+     1.0772274,
+     6.0211043
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D6C",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D6D",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D6D",
+    "edid": null,
+    "base": "Skyrim.esm:07E8C5",
+    "kind": "clutter",
+    "pos": [
+     7159.6895,
+     -5647.8447,
+     5666.1597
+    ],
+    "rot": [
+     -0.5120317,
+     -0.24448839,
+     1.0532763
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D6D",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D6E",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D6E",
+    "edid": null,
+    "base": "Skyrim.esm:07E8C5",
+    "kind": "clutter",
+    "pos": [
+     7163.977,
+     -5644.999,
+     5668.9346
+    ],
+    "rot": [
+     -0.109362535,
+     -0.32699394,
+     5.2618527
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D6E",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-16T00:01:19Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "King of the Murkmire.esp:864D6F",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:864D6F",
+    "edid": null,
+    "base": "King of the Murkmire.esp:005C43",
+    "kind": "clutter",
+    "pos": [
+     7191.1465,
+     -5644.7676,
+     5661.941
+    ],
+    "rot": [
+     0.001695098,
+     -0.000958918,
+     5.5510693
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:864D6F",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-16T00:01:19Z"
+  }
+ ]
+}

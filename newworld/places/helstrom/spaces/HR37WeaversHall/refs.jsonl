@@ -9,6 +9,26 @@
 {"id":"King of the Murkmire.esp:864D40","edid":null,"base":"King of the Murkmire.esp:036071","kind":"building","pos":[7360,-5424,6240],"rot":[0,0,4.712389],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:864D40","why":"MurkmireHousePartionIntWall03Door: the wood in its own colour or a mud-beige wash, not a bright paint"}
 {"id":"King of the Murkmire.esp:864D41","edid":null,"base":"King of the Murkmire.esp:036070","kind":"building","pos":[7360,-5168,6240],"rot":[0,0,1.5707964],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:864D41","why":"MurkmireHousePartionIntWall03: the wood in its own colour or a mud-beige wash, not a bright paint"}
 {"id":"King of the Murkmire.esp:864D42","edid":null,"base":"King of the Murkmire.esp:036070","kind":"building","pos":[7344,-5680,6240],"rot":[0,0,1.5707964],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:864D42","why":"MurkmireHousePartionIntWall03: the wood in its own colour or a mud-beige wash, not a bright paint"}
+{"id":"King of the Murkmire.esp:864D56","src":"King of the Murkmire.esp:864D56","removed":true}
+{"id":"King of the Murkmire.esp:864D57","src":"King of the Murkmire.esp:864D57","removed":true}
+{"id":"King of the Murkmire.esp:864D59","src":"King of the Murkmire.esp:864D59","removed":true}
+{"id":"King of the Murkmire.esp:864D5A","src":"King of the Murkmire.esp:864D5A","removed":true}
+{"id":"King of the Murkmire.esp:864D5B","src":"King of the Murkmire.esp:864D5B","removed":true}
+{"id":"King of the Murkmire.esp:864D5D","src":"King of the Murkmire.esp:864D5D","removed":true}
+{"id":"King of the Murkmire.esp:864D5F","src":"King of the Murkmire.esp:864D5F","removed":true}
+{"id":"King of the Murkmire.esp:864D60","src":"King of the Murkmire.esp:864D60","removed":true}
+{"id":"King of the Murkmire.esp:864D61","src":"King of the Murkmire.esp:864D61","removed":true}
+{"id":"King of the Murkmire.esp:864D62","src":"King of the Murkmire.esp:864D62","removed":true}
+{"id":"King of the Murkmire.esp:864D63","src":"King of the Murkmire.esp:864D63","removed":true}
+{"id":"King of the Murkmire.esp:864D67","src":"King of the Murkmire.esp:864D67","removed":true}
+{"id":"King of the Murkmire.esp:864D68","src":"King of the Murkmire.esp:864D68","removed":true}
+{"id":"King of the Murkmire.esp:864D69","src":"King of the Murkmire.esp:864D69","removed":true}
+{"id":"King of the Murkmire.esp:864D6A","src":"King of the Murkmire.esp:864D6A","removed":true}
+{"id":"King of the Murkmire.esp:864D6B","src":"King of the Murkmire.esp:864D6B","removed":true}
+{"id":"King of the Murkmire.esp:864D6C","src":"King of the Murkmire.esp:864D6C","removed":true}
+{"id":"King of the Murkmire.esp:864D6D","src":"King of the Murkmire.esp:864D6D","removed":true}
+{"id":"King of the Murkmire.esp:864D6E","src":"King of the Murkmire.esp:864D6E","removed":true}
+{"id":"King of the Murkmire.esp:864D6F","src":"King of the Murkmire.esp:864D6F","removed":true}
 {"id":"helstrom.FACEU08T001","base":"King of the Murkmire.esp:0C41DA","kind":"static","pos":[7049.9,-5230.9,6412.0],"rot":[0.0,0.0,3.14159],"scale":0.214,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","why":"board facing a field of plaster (-y at -5227)"}
 {"id":"helstrom.FACEU08T002","base":"King of the Murkmire.esp:0C41DA","kind":"static","pos":[7142.8,-5230.9,6412.0],"rot":[0.0,0.0,3.14159],"scale":0.214,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","why":"board facing a field of plaster (-y at -5227)"}
 {"id":"helstrom.FACEU08T003","base":"King of the Murkmire.esp:0C41DA","kind":"static","pos":[7235.6,-5230.9,6412.0],"rot":[0.0,0.0,3.14159],"scale":0.214,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"tier":"AGENT_INVENTED","why":"board facing a field of plaster (-y at -5227)"}
