@@ -15,26 +15,17 @@
 ## 2026-12-11: Market Cave wares and light (F135, F096); cook pots the Skyrim way; F137 beds and sabre.
 ## 2026-12-12 F122 arrivals: set from the rooms' triangles (lane helstrom-f122); door check 0 failing.
 ## 2026-12-16 #128 items 9, 25, 38, 39 (report ~/.argonia/state/helstrom-128.md)
-- Done, proved by build+check hsucc6 (25/25 green) and reach: .4's loft walks again: Lieshu's bed LOOK669 stood off
-  the maker's mesh, so the build meshed the room afresh and lost the stair; the bed is now at (4765,-7440) on it, the
-  lodger's bed 4161C3 45 north, table 4161C4 (with its rags) into the NE corner, rug 4161DA off the bed (straddles 0).
-  reach bench 4161B7 to loft bed: yes 20.6 m. .3: Meshu-Ka and Neeshal on double LOOK510, Ekaneesh on LOOK511.
-  .10 doll 19DFDC on the floor at its shelf's foot (floaters 0). Neeshal tans at the smithy rack WY5Z0 12-13 (every
-  hide trade has a rack within 4 m of its stop: no new rack). The build now names pieces off a room's source mesh.
-- 2026-12-16 02:01-02:55 (4 houses in ~54 min, ~4.4 rooms/hour): DONE .0 (couple's double, lodger+porter share a
-  bed by sleep hours, 2 beds out, net basket, trodh, cane bundle), .2 (3 beds to walls, feathers), .3 (beds to walls,
-  Saxeena on a cloth mat in the forge corner: accepted free, no wall left), .5 (Taleeka-Ma+Jeenaxi share a double
-  upstairs; off-mesh LOOK673 deleted; Heetaxi's bed under the upper floor on the maker's mesh: accepted free, that
-  side has no wall). Sources' own pieces outside a room or crossing (.2's hidden chest 0F26DF) left as the maker set.
-- 2026-12-16 02:57-03:39 (3 rooms in ~42 min, ~4.3 rooms/hour): .5 read by an inspector: only the maker's shell (tree,
-  roots, floor joins, lights): accepted. .6 (couple's double upstairs, 629 out; Kassa-Weel's bed off the wing wall),
-.15 (couple's double SE corner, 575 out; Imeel-Vah to the east wall by the chest, touching the maker's drying
-  stand's foot: accepted; Bakheel-Ne to the south wall; rugs clear; sweep marker out from under a bed), Root Talk
-  House (RP29045 onto the maker's mesh by the west partition; RP29046 out: no free wall on the mesh).
-- Next, in order: (a) Causeway Watch, Strongroom, .8 (2 free beds), each by place-dressing; (b) wall-facing bleeders (.4 52, .17 ~250) judged by looking; (d) item 25 bare ground: `draft bare
-  --only <36 row ids>` gives the marsh twins but puts a 7th land texture in 6 quadrants (build fails; quadrants
-  (-17, 18)q1;(-18, 11)q3;(-18, 18)q1;(-19, 13)q1;(-19, 16)q0;(-21, 14)q0): tool fix owed
-  (choose a twin the quadrant already keeps, else the street texture), then rerun.
+- Done: .4's loft walks again (bed back on the maker's mesh); couples share doubles; .10 doll on the floor.
+- Homes dressed by hand, 02:01-04:00, 12 rooms (~5 rooms/hour): .0, .2, .3, .5 (inspector: only the maker's
+  shell), .6 (couple's double upstairs; Kassa-Weel's bed off the wing wall), .15 (couple's double SE; Imeel-Vah to
+  the east wall, touching the maker's drying stand's foot: accepted; Bakheel-Ne to the south wall; rugs clear),
+  Root Talk House (RP29045 onto the maker's mesh; RP29046 out), Causeway Watch (oven out of the walls, loose
+  firewood out, weapon rack to the west wall), Strongroom (coffer settled), .8 (the two beds stand under the mud
+  dome's slope: moved 30 outward they cut it, so they are at the wall: accepted).
+- Accepted: facing boards cutting furniture in .4 and .17 run behind the backs of beds, cupboards, crates and
+  shelves set against the wall (moves either way cut the boards on the other side of narrow bays); seen from the
+  room a board meets the piece's back as a wall does.
+- Next: the full place check, then the nine-homes card and items 38, 39 proven by place-dressing.
 - Traps: warm the index with `git status` before the first look. Source rows unchanged by us live in the source
   bundle, not refs.jsonl: list a room with tools.places.look.scene.Scene.
 - Speed: work by numbers, not stills: `look in <room> probe <id>` gives each box; `interiors check --session` after

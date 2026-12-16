@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261216T034622",
+ "place_id": "helstrom",
+ "name": "Council Strongroom: the council's coffer raised 19 onto the cellar platform it was sunk in and 8 out of the rubble it cut (settle)",
+ "at": "2026-12-16T03:46:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelStrongroom",
+   "id": "helstrom.COUNCILCOFFER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     130.0,
+     -650.0,
+     187.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     124.34,
+     -644.34,
+     206.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T03:46:22Z"
+  }
+ ]
+}
