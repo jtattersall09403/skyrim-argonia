@@ -399,26 +399,27 @@ function Get-Masters($file) {  # the MAST names of a plugin's TES4 header
 # cannot cross volumes). With no such disk, or on the small world, it stays under $Work.
 function Grass-Root {
   if ($Small) { return $GrassOut }
-  if (-not (Test-Path G:\)) {
+  # .NET calls on G: throughout: a volume made in this session is no PowerShell drive until the next session (15:54)
+  if (-not [IO.Directory]::Exists('G:\')) {
     $raw = Get-Disk | ? { $_.PartitionStyle -eq 'RAW' -and $_.Number -ne 0 } | Select -First 1
     if (-not $raw) { Say 'grass: no instance disk; the cache stays on C:'; return $GrassOut }
     Initialize-Disk -Number $raw.Number -PartitionStyle GPT -PassThru | New-Partition -UseMaximumSize -DriveLetter G | Format-Volume -FileSystem NTFS -Confirm:$false -Force | Out-Null
-    Say "grass: the instance disk $($raw.Number) made G: ($([math]::Round((Get-PSDrive G).Free / 1GB)) GB free)"
+    Say "grass: the instance disk $($raw.Number) made G: ($([math]::Round((New-Object IO.DriveInfo 'G').AvailableFreeSpace / 1GB)) GB free)"
   }
   return 'G:\argonia-grass'
 }
 function Unlink-Grass {   # Data\Grass's links or junction to the cache, then the cache; never another file of Data\Grass
   $j = Get-Item "$Data\Grass" -Force -EA SilentlyContinue
   if ($j -and ($j.Attributes -band [IO.FileAttributes]::ReparsePoint)) { [IO.Directory]::Delete($j.FullName); Say 'grass: the junction removed' }
-  elseif ((Test-Path "$GrassOut\Grass") -and (Test-Path "$Data\Grass")) { foreach ($f in [IO.Directory]::EnumerateFiles("$GrassOut\Grass")) { [IO.File]::Delete("\\?\$Data\Grass\" + [IO.Path]::GetFileName($f)) } }
-  Remove-Item $GrassOut -Recurse -Force -EA SilentlyContinue
+  elseif ([IO.Directory]::Exists("$GrassOut\Grass") -and (Test-Path "$Data\Grass")) { foreach ($f in [IO.Directory]::EnumerateFiles("$GrassOut\Grass")) { [IO.File]::Delete("\\?\$Data\Grass\" + [IO.Path]::GetFileName($f)) } }
+  if ([IO.Directory]::Exists($GrassOut)) { [IO.Directory]::Delete($GrassOut, $true) }
 }
 function Make-Grass {
   $script:GrassOut = Grass-Root
   $mark = "$GrassOut\grass.key"
-  if ($GrassKey -and (Test-Path $mark) -and (Get-Content $mark -Raw).Trim() -eq $GrassKey) { Say "grass: the cache stands for $GrassKey" }
+  if ($GrassKey -and [IO.File]::Exists($mark) -and [IO.File]::ReadAllText($mark).Trim() -eq $GrassKey) { Say "grass: the cache stands for $GrassKey" }
   else {
-    Unlink-Grass; New-Item -ItemType Directory -Force "$GrassOut\Grass" | Out-Null
+    Unlink-Grass; [void][IO.Directory]::CreateDirectory("$GrassOut\Grass")
     $cfg = "$Work\grass-ngio.ini"   # unquoted: quoted names matched no world ("every worldspace ... is skipped", 11:20)
     Set-Content $cfg @('[GrassConfig]', "Only-pregenerate-world-spaces = $($Worlds -join ';')", 'Use-grass-cache = true', 'Only-load-from-cache = true') -Encoding ASCII
     # the masters the game loads unlisted (its own five, then Skyrim.ccc's present in Data), ahead of Plugins.txt:
@@ -443,12 +444,12 @@ function Make-Grass {
     $code = $LASTEXITCODE
     Say "grass: FasterNGIO exit $code in $([int]((Get-Date) - $t0).TotalSeconds) s"
     if ($code -ne 0) { throw "grass: FasterNGIO exit $code (see $Work\logs\grass-tool.log)" }
-    $cg = @(Get-ChildItem "$GrassOut\Grass" -File -Filter *.cgid -EA SilentlyContinue)
+    $cg = @(([IO.DirectoryInfo]"$GrassOut\Grass").GetFiles('*.cgid'))
     $other = @($cg | ? { $n = $_.Name; -not ($Worlds | ? { $n -like "$_*" }) })
     Say "grass: $($cg.Count) cell caches, $([math]::Round(($cg | Measure-Object Length -Sum).Sum / 1MB, 1)) MB; of other worlds $($other.Count)"
     if (-not $cg.Count) { throw 'grass: no .cgid written' }
     if ($other.Count) { throw "grass: caches of other worlds written ($($other[0].Name)): the world rule" }
-    if ($GrassKey) { Set-Content $mark $GrassKey -Encoding ASCII }
+    if ($GrassKey) { [IO.File]::WriteAllText($mark, $GrassKey) }
   }
   if ($GrassOut.Substring(0, 2) -eq $Data.Substring(0, 2)) { Link-Into-Data $GrassOut }
   else {
@@ -456,7 +457,8 @@ function Make-Grass {
     if ($g -and -not ($g.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
       if (Get-ChildItem $g.FullName -Force) { throw "grass: Data\Grass holds files of its own; the cache cannot be joined to it" }
       [IO.Directory]::Delete($g.FullName) }
-    if (-not (Test-Path "$Data\Grass")) { New-Item -ItemType Junction -Path "$Data\Grass" -Target "$GrassOut\Grass" | Out-Null }
+    if (-not (Test-Path "$Data\Grass")) { cmd /c mklink /J "$Data\Grass" "$GrassOut\Grass" | Out-Null }
+    if (-not @([IO.Directory]::EnumerateFiles("$Data\Grass", '*.cgid')).Count) { throw "grass: Data\Grass shows no cache through the junction" }
     Say "grass: Data\Grass joined to $GrassOut\Grass"
   }
 }
