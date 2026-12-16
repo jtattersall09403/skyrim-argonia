@@ -1,4 +1,5 @@
 """The world's plants as a fixed base with local patches (tools/newworld/place/patch.py)."""
+import hashlib
 import json
 
 from tools.newworld.place import patch
@@ -84,6 +85,10 @@ def test_road_fences_are_turned_to_lie_along_their_road(tmp_path):
     assert all(abs(o["rz"] - P.fence_rz(0.3)) < 1e-4 and o["rot"][2] == o["rz"] for o in got if o["cls"] == "road_fence")
     assert patch.check(b, out, pf, log=lambda *a: None) == 0
     assert patch.check(b, b, pf, log=lambda *a: None) == 1   # the unturned base fails its check
+    # the later stages key on the manifest's shard hash: changed rows must change it (ask:i128-24)
+    assert json.loads((out / "manifest.json").read_text())["shard_sha256"] != json.loads((b / "manifest.json").read_text()).get("shard_sha256")
+    h = hashlib.sha256((out / "cy+001.jsonl").read_bytes()).hexdigest()[:16]
+    assert json.loads((out / "manifest.json").read_text())["shard_sha256"] == h
 
 
 def test_road_verge_adds_plants_only_in_its_cells_from_the_cells_own_bases(tmp_path, monkeypatch):

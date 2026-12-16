@@ -44,7 +44,11 @@ bounded area:
   names the cells (`{"cells": [[cx, cy], ...], "why": ..., "by": ...}`): the `flora-patch` stage
   (`tools/newworld/place/patch.py`) places those cells' natural things again by today's rules, keeps their road
   dressing, keeps the identity and form id of every thing that lands where the base had it, and copies every other
-  row of the base to the byte into `out/newworld/plugin/patch/flora`, which the `edits` stage reads. Before it
+  row of the base to the byte into `out/newworld/plugin/patch/flora`, which the `edits` stage reads. The later
+  stages know the rows changed only by the manifest's `shard_sha256` (`PATCHED` in `rebuild.py`), so every path
+  of `patch.apply` that writes a row, a fence turn or a verge plant alone among them, ends in `patch.seal`, which
+  hashes the shards as written; a new op that writes rows does the same, and its stage's `reads` list every module
+  its code runs (`patch.py`, `seat.py`, `hollow.py`). Before it
   writes, it prints each patched cell's count of things kept, added and removed;
   `python -m tools.newworld.place patch plan` prints the same without writing. Each stratum of a cell (region,
   habitat, shore, verge or open ground) and each candidate thing draws from a random stream of its own

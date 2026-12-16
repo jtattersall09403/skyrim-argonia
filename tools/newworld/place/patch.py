@@ -299,6 +299,8 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
                     have.add(k)
         (out / "bases.json").write_text(json.dumps(bases, indent=1))
     if not pl["cells"]:
+        if turn or verge:  # the rows changed: the manifest the later stages key on must say so
+            seal(base, out, [], patches)
         return {"cells": 0, "fence_cells": len(turn), "verge_cells": len(verge)}
     taken = set()
     for f in base.glob("cy*.jsonl"):
@@ -313,11 +315,9 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
         for ln in base_rows(base, cy):
             o = json.loads(ln)
             old_fid[o["id"]] = o["fid"]
-    h = hashlib.sha256()
     for f in sorted(base.glob("cy*.jsonl"), key=lambda p: -int(p.stem[2:])):
         cy = int(f.stem[2:])
         if cy not in by_row:
-            h.update((out / f.name).read_bytes())
             continue
         lines = []
         for ln in base_rows(out, cy):
@@ -337,14 +337,23 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
                     have.add(r["base"])
                 lines.append(P.shard_line(r, P._P.rec[r["base"]]))
         txt = "\n".join(lines) + ("\n" if lines else "")
-        h.update(txt.encode())
         (out / f.name).write_text(txt, encoding="utf-8")
     (out / "bases.json").write_text(json.dumps(bases, indent=1))
+    seal(base, out, sorted([list(c) for c in pl["cells"]]), patches)
+    return {"cells": len(pl["cells"])}
+
+
+def seal(base: Path, out: Path, patched: list, patches: Path | None = None) -> None:
+    """The patched placement's manifest: the base's, with shard_sha256 the hash of the shards as written (the key the
+    edits stage and every later stage read), so any row the patch changed, a verge plant's seat among them, makes them
+    stale."""
+    h = hashlib.sha256()
+    for f in sorted(out.glob("cy*.jsonl"), key=lambda p: -int(p.stem[2:])):
+        h.update(f.read_bytes())
     man = json.loads((base / "manifest.json").read_text())
-    man.update(shard_sha256=h.hexdigest()[:16], patched_cells=sorted([list(c) for c in pl["cells"]]),
+    man.update(shard_sha256=h.hexdigest()[:16], patched_cells=patched,
                patches_sha256=hashlib.sha256(Path(patches or PATCHES).read_bytes()).hexdigest()[:16])
     (out / "manifest.json").write_text(json.dumps(man, indent=1))
-    return {"cells": len(pl["cells"])}
 
 
 def check(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print) -> int:
@@ -363,7 +372,7 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
             faults.append(f"{f.name}: missing from the patched placement")
             continue
         if not f.name.startswith("cy"):
-            if f.name not in ("manifest.json", "bases.json") or not (want or verge):
+            if f.name not in ("manifest.json", "bases.json") or not (want or verge or turn):
                 if f.read_bytes() != g.read_bytes():
                     faults.append(f"{f.name}: not the base's")
             continue
