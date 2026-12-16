@@ -30,7 +30,12 @@ set -euo pipefail
 export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}
 # the shared test's whole run makes every kept result afresh and compares (tools/places/draft/rowcache.py): a kept
 # result a lane reused that differs is a red of the cache, listed and dropped
-for a in "$@"; do [ "$a" = --preflight ] && { export ARGONIA_ROWCACHE_VERIFY=1 ARGONIA_ROWCACHE_REDS="${TMPDIR:-/tmp}/rowcache-reds-$$.txt"; rm -f "$ARGONIA_ROWCACHE_REDS"; }; done
+# PLACES_BUILD_ONLY=1 with --preflight (the blackout trial's full update, tooling/ready_build.sh READY_BUILD_ONLY): every
+# game file of the set built by the same steps and step keys, every check step skipped and logged (tooling/blackout.py);
+# kept: each build's own success and its read-back; the set's checks line says it was built, never checked
+bonly=""; [ -n "${PLACES_BUILD_ONLY:-}" ] && bonly=1
+skip() { echo "blackout: skipped $1"; python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import blackout; blackout.log("places_deploy", sys.argv[2], sys.argv[3])' "$repo/tooling" "$1" "$2" 2>/dev/null || true; }
+for a in "$@"; do [ "$a" = --preflight ] && [ -z "$bonly" ] && { export ARGONIA_ROWCACHE_VERIFY=1 ARGONIA_ROWCACHE_REDS="${TMPDIR:-/tmp}/rowcache-reds-$$.txt"; rm -f "$ARGONIA_ROWCACHE_REDS"; }; done
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 # every command's start time and script line, when asked (ARGONIA_STEP_TRACE=<file>; the shared test asks for every
 # pass): tooling/step_trace.py sums the wall seconds by line, so a pass that does little work says where its time went
@@ -93,9 +98,11 @@ if [ -d plugin/ArgoniaMapMarkers ]; then
   # map data's build read last time, or which places exist has moved (2026-12-15: 31 s of processor every pass)
   keyed markers-esp --version markers --tree plugin/ArgoniaMapMarkers --in "$markers" -- bash tools/ArgoniaPlugin/plugin.sh markers-esp \
     || red "ArgoniaMapMarkers.esp: plugin.sh markers-esp failed (above)"
+  if [ -n "$bonly" ]; then skip "map markers check" "bash tools/ArgoniaPlugin/plugin.sh markers --check"; else
   keyed markers-check --version markers --tree plugin/ArgoniaMapMarkers --in "$esm" --dir "$(dirname "$esm")/map" \
     --names newworld/places --reads -- bash tools/ArgoniaPlugin/plugin.sh markers --check \
     || red "ArgoniaMapMarkers.esp: plugin.sh markers --check failed (above): its key is not the world file's sha256, or a marker is owed"
+  fi
 fi
 # the scenes and the quests read of the places plugin only what tools/questform/places_view.py digests (every form, every
 # actor, each placed thing's base, and everything placed round their own placements): a place change that moves none
@@ -166,10 +173,11 @@ else
   # run whatever the places found: on the last good plan of a place whose plan failed (held above), and said so
   [ -z "${held// }" ] || echo "quests: built over the places plugin with the last good plans of:$held"
   if [ ! -f "$scenes" ]; then red "quests: not built: no scenes plugin to build them over"
-  elif ! FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" with_reads quests env "${quests_ready[@]}" QUESTS_WORLD_APART=1 bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-}; then
+  elif ! FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" with_reads quests env "${quests_ready[@]}" ${bonly:+QUESTS_FAST=1} QUESTS_WORLD_APART=1 bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-}; then
     red "quests: plugin.sh quests failed (above; each quest's row in the table)"
   else
-  key_mark quests "$(quests_in)"; rm -f out/questform-nw-verdicts.prev
+  # built only (QUESTS_FAST): never marked, so the next pass with its checks seeds and checks them in full
+  [ -n "$bonly" ] || key_mark quests "$(quests_in)"; rm -f out/questform-nw-verdicts.prev
   fi
 fi
 # The quests against the built places (hostiles at switch-on, reach, start states): they read the forms, the place
@@ -177,7 +185,8 @@ fi
 # they read: a story row that moves no form runs these checks alone, never the seed (2026-12-15)
 qw=out/questform-nw-verdicts-world.jsonl
 [ -s "$qw" ] || rm -f "$KEY_DIR/quests-world.step.json" "$KEY_DIR/quests-world.red.json"
-if ls out/questform-nw/*.json >/dev/null 2>&1; then
+if [ -n "$bonly" ]; then skip "quests against the built places (hostiles, reach, start states)" "bash tools/ArgoniaPlugin/plugin.sh quests-world"
+elif ls out/questform-nw/*.json >/dev/null 2>&1; then
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" keyed quests-world --version quests --in "$(forms_of out/questform-nw quests)" --in "$esp" \
     --names newworld/places --reads -- bash tools/ArgoniaPlugin/plugin.sh quests-world \
     || red "quests: hostiles at switch-on, reach or start states failed (above; each row in the table)"
@@ -254,6 +263,7 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   # the scenes and quests start as soon as the refresh has written the plugin, beside its place checks, and the refresh
   # waits for them before it returns (refresh.after_write; each heavy step still admitted by the heavy lock); a later
   # rewrite of the plugin moves their keys and they run again in turn below
+  [ -z "$bonly" ] || { export ARGONIA_REFRESH_NO_CHECKS=1; skip "place checks of the refreshed places" "python -m tools.places refresh $stale"; }
   export ARGONIA_REFRESH_AFTER_WRITE="bash $here/places_deploy.sh --early-quests" ARGONIA_EARLY_LOG="$KEY_DIR/early-quests.log"
   first=1; failed=0; redp=""; : > "$KEY_DIR/refresh-failed.new"
   while [ -n "${todo// }" ] || { [ $first = 1 ] && [ -z "$stale" ]; }; do
@@ -293,13 +303,14 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   # places checked against the plugin before this refresh changed it are checked again once, against the new one
   # (those this refresh made, and those it found red or held, are not: they were judged against it just now)
   left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | while read -r p; do [[ " $held $redp $(echo $stale) " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
+  [ -z "$bonly" ] || left=""   # built only: no place is checked again
   if [ -n "${left// }" ]; then
     echo "places deploy: checking again against the new game files: $left"
     # shellcheck disable=SC2086
     "$hs_py" -m tools.places refresh $left || red "refresh: checking $left again failed (above)"
     left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | while read -r p; do [[ " $held $redp $(echo $stale) " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
   fi
-  [ -z "${left// }" ] || red "refresh: still out of date after checking again: $left"
+  [ -n "$bonly" ] || [ -z "${left// }" ] || red "refresh: still out of date after checking again: $left"
   unset ARGONIA_REFRESH_AFTER_WRITE
   [ -z "${held// }" ] || echo "places deploy: the steps below run on the last good plans of:$held (the plugin holds them as they were before their change)"
 fi
@@ -335,6 +346,9 @@ for s in papyrus/*.psc; do   # the quests plugin names the generic quest scripts
   # the compiler is on the play machine: records_jobs.sh starts it when off (and stops it after), never while the owner streams
   # a replay on a scratch tree never compiles: the compiler is on the play machine, which a replay never starts
   [ -z "${PREFLIGHT_REPLAY:-}" ] || { echo "replay: $s is newer than its compiled copy: not compiled here"; break; }
+  # built only (blackout): the play machine is never started from here; a script changed since the last compile stops
+  # the build, and the lead runs the compile session first (infra/gpu-box/records_jobs.sh papyrus)
+  [ -z "$bonly" ] || { red "papyrus: $s changed since its compiled copy: the compile session is owed first (infra/gpu-box/records_jobs.sh papyrus, the lead's to start)"; continue; }
   echo "papyrus: $s not compiled: records_jobs.sh papyrus"
   "$(dirname "$0")/records_jobs.sh" papyrus || red "papyrus: not compiled (above; out/gpu/compile.log): the steps below read the last compiled scripts"
   break
@@ -359,12 +373,15 @@ for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records
 quests_part
 # the quests held to the proven set: a check alone, rerun when the ledger, the stations or the quest forms move
 proven_key=$(input_key @proven out/questform-nw/*.json -- tools/questform/provingground)
-if ! key_fresh proven "$proven_key"; then
+if [ -n "$bonly" ]; then skip "quests held to the proven set" "python -m tools.questform proven out/questform-nw"
+elif ! key_fresh proven "$proven_key"; then
   "$hs_py" -m tools.questform proven out/questform-nw | grep -E "^(FAIL|proven)" || true
   key_mark proven "$proven_key"
 fi
 step "quests held to the proven set"
-VERDICTS_OUT="$stg/verdicts.json" VERDICTS_COMMIT="${built_from:-}" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || red "places: the plugin's places are not all green (the lines above)"
+if [ -n "$bonly" ]; then skip "deploy faults of the plugin (every place's checks green against it)" "places_deploy.sh --preflight"
+  echo "BUILT ONLY (blackout trial, tooling/blackout.py): every file built from main ${built_from:-?}; no check ran" > "$checks"; fi
+[ -n "$bonly" ] || VERDICTS_OUT="$stg/verdicts.json" VERDICTS_COMMIT="${built_from:-}" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || red "places: the plugin's places are not all green (the lines above)"
 import json, os, sys
 sys.path.insert(0, "")
 from pathlib import Path
@@ -419,7 +436,8 @@ step "deploy faults of the plugin"
 borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/ArgoniaProvingGround.esp)
 # checked once per set of plugins: the same files passed before need no second read
 border_key=$(input_key @borders "${borders[@]}" -- tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
-if ! key_fresh borders "$border_key"; then
+if [ -n "$bonly" ]; then skip "borders" "dotnet ArgoniaPlugin.dll nwborders check"
+elif ! key_fresh borders "$border_key"; then
   DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet "$(bash tools/ArgoniaPlugin/bin.sh)/ArgoniaPlugin.dll" nwborders check "${borders[@]}" \
     && key_mark borders "$border_key" \
     || [ -n "${PLACES_FORCE:-}" ] || red "borders: a plugin's cells or markers miss their border (above)"
@@ -429,7 +447,8 @@ step "borders"
 # its form held, of the type it takes (tools/newworld/world/vmad.py); read here, never first at the start proof
 vm_files=("${borders[@]}"); [ -f out/Argonia.esp ] && vm_files+=(out/Argonia.esp)
 vmad_key=$(input_key @vmad "${vm_files[@]}")
-if ! key_fresh vmad "$vmad_key"; then
+if [ -n "$bonly" ]; then skip "script properties" "python -m tools.newworld.world.vmad"
+elif ! key_fresh vmad "$vmad_key"; then
   "$HOME/.argonia/venv/bin/python" -m tools.newworld.world.vmad "${vm_files[@]}" \
     && key_mark vmad "$vmad_key" \
     || [ -n "${PLACES_FORCE:-}" ] || red "script properties: a script property binds to no form of its kind (above)"
@@ -475,6 +494,7 @@ if key_fresh faces "$faces_key" && [ -s "$KEY_DIR/faces.json" ]; then
 else
   faces_ok=1
   trace_imports faces "$hs_py" -m tools.places.faces build || { faces_ok=0; red "faces: python -m tools.places.faces build failed (above)"; }
+  if [ -n "$bonly" ]; then skip "faces check and the bake's dry check" "python -m tools.places.faces check --before-bake"; else
   frc=0; trace_imports faces-check "$hs_py" -m tools.places.faces check --before-bake > "$stg/faces-check.txt" || frc=$?
   tail -40 "$stg/faces-check.txt"; [ $frc = 0 ] || { faces_ok=0; red "faces: the findings above"; }
   # the checked game files is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
@@ -483,8 +503,10 @@ else
   # so a fault of the bake's copy shows here and never first in the update's bake step
   "$hs_py" -c 'import sys; from tools.places import build; build._build_tool(); build.tool("faces", sys.argv[1], "-", str(build.WORLD_ESM))' "$esp" \
     || { faces_ok=0; red "faces: the bake's copy of the plugin failed its dry check (above)"; }
+  fi
   trace_imports faces-whole "$hs_py" -m tools.places.faces whole > "$stg/faces.json" || { faces_ok=0; red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"; }
-  [ $faces_ok = 0 ] || { cp "$stg/faces.json" "$KEY_DIR/faces.json"; key_mark faces "$(faces_in)"; }
+  # built only: never marked, so the next pass with its checks runs the faces' checks
+  [ $faces_ok = 0 ] || [ -n "$bonly" ] || { cp "$stg/faces.json" "$KEY_DIR/faces.json"; key_mark faces "$(faces_in)"; }
 fi
 cat "$stg/faces.json"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
@@ -503,21 +525,24 @@ mc_dir="$repo/mcm"   # the player's settings page (MCM Helper's MCM/Config/Argon
 "$hs_py" -m tools.places.hist_states build || red "Hist states: python -m tools.places.hist_states build failed (above)"
 "$hs_py" -m tools.newart.banners build || red "banners: python -m tools.newart.banners build failed (above)"
 bn_key=$(made_key banners "$bn_dir" newworld/sources/art/faction-banners.json)
-if key_fresh banners "$bn_key"; then echo "banners: the made banners and their check unchanged: kept"
+if [ -n "$bonly" ]; then skip "banners check" "python -m tools.newart.banners check"
+elif key_fresh banners "$bn_key"; then echo "banners: the made banners and their check unchanged: kept"
 elif trace_imports banners "$hs_py" -m tools.newart.banners check >/dev/null; then key_mark banners "$(made_key banners "$bn_dir" newworld/sources/art/faction-banners.json)"
 else red "banners: python -m tools.newart.banners check"; fi
 "$hs_py" -m tools.newart.signs build || red "signs: python -m tools.newart.signs build failed (above)"
 sg_key=$(made_key signs "$sg_dir" newworld/sources/art/trade-marks.json)
-if key_fresh signs "$sg_key"; then echo "signs: the made signs and their check unchanged: kept"
+if [ -n "$bonly" ]; then skip "signs check" "python -m tools.newart.signs check"
+elif key_fresh signs "$sg_key"; then echo "signs: the made signs and their check unchanged: kept"
 elif trace_imports signs "$hs_py" -m tools.newart.signs check >/dev/null; then key_mark signs "$(made_key signs "$sg_dir" newworld/sources/art/trade-marks.json)"
 else red "signs: python -m tools.newart.signs check"; fi
-"$hs_py" -m tools.newart.still build >/dev/null && "$hs_py" -m tools.newart.still check >/dev/null \
+"$hs_py" -m tools.newart.still build >/dev/null && { [ -n "$bonly" ] || "$hs_py" -m tools.newart.still check >/dev/null; } \
   || red "still copies: python -m tools.newart.still build, then check"
 # the main menu and the loading screens (tools/newart/menus.py): the plates, the planes, the fonts and the loading menu
 keyed menus-build --version menus --tree newworld/sources/art --dir "$mn_dir" --reads -- "$hs_py" -m tools.newart.menus build \
   || red "menus: python -m tools.newart.menus build failed (above)"
 mn_key=$(made_key menus "$mn_dir" newworld/sources/art/menus.json)
-if key_fresh menus "$mn_key"; then echo "menus: the made menus and their check unchanged: kept"
+if [ -n "$bonly" ]; then skip "menus check" "python -m tools.newart.menus check"
+elif key_fresh menus "$mn_key"; then echo "menus: the made menus and their check unchanged: kept"
 elif trace_imports menus "$hs_py" -m tools.newart.menus check >/dev/null; then key_mark menus "$(made_key menus "$mn_dir" newworld/sources/art/menus.json)"
 else red "menus: python -m tools.newart.menus check"; fi
 mark "faces, banners, signs, still copies (build VM)"
@@ -525,7 +550,8 @@ if [ -n "${ARGONIA_ROWCACHE_REDS:-}" ] && [ -s "$ARGONIA_ROWCACHE_REDS" ]; then
   while IFS= read -r l; do red "kept result: $l"; done < "$ARGONIA_ROWCACHE_REDS"
 fi
 # a cache a lane's check reuses is read afresh by this whole run: a difference is a red of the cache (and drops it)
-keyed doors-cache --version doors-cache --reads -- "$hs_py" -m tools.places.draft.doors --cache-verify >/dev/null \
+[ -z "$bonly" ] || skip "doors cache read afresh" "python -m tools.places.draft.doors --cache-verify"
+[ -n "$bonly" ] || keyed doors-cache --version doors-cache --reads -- "$hs_py" -m tools.places.draft.doors --cache-verify >/dev/null \
   || red "doors cache: a kept source reading differs from a fresh one (python -m tools.places.draft.doors --cache-verify)"
 # the one table of every red this run found: any red, and nothing is saved, copied or marked ready
 reds_out || exit 1
@@ -557,6 +583,7 @@ if [ $preflight = 1 ]; then
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
     Argonia.esp="$argonia" ArgoniaMapMarkers.esp="$markers" faces.json="$stg/faces.json" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
     "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places game-files check: the checked game files could not be written" >&2; exit 1; }
+  [ -z "$bonly" ] || { echo "PLACES GAME FILES BUILT (blackout, not checked): build $lay_key at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after})"; exit 0; }
   echo "PLACES GAME FILES CHECK OK: build $lay_key checked at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0
 fi
 fi   # the build-VM part: a lay ships a seal and builds nothing

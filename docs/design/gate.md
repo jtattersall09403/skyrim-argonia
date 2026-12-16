@@ -7,7 +7,7 @@ on nobody (owner, #117, 2026-12-05: "do absolutely whatever is necessary ... to 
 
 The blackout trial is on by the owner's word (chat, 2026-12-15: skip "all of the automated, regular test runs") while
 `~/.argonia/state/blackout` exists: the lane check keeps only the no-assets guard, data parsing and the records plugin
-built and read back, the shared test does not start, and every skipped step is logged for `python3 tooling/blackout.py
+built and read back, the shared test does not start, a full update builds every game file from main's newest commit with the checks skipped (`tooling/update_play_machine.sh --build-only` for the build alone), and every skipped step is logged for `python3 tooling/blackout.py
 audit`; `python3 tooling/blackout.py off` turns it off and every check here runs again (ruling F-blackout-trial).
 
 ## The lane check: `make land GATE_BASE=origin/main` (and `make check`)

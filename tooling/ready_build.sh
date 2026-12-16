@@ -136,6 +136,20 @@ seal_ok() {   # $1 the checked game files' key
 export DEPLOY_KEY_DIR=$tree/out/deploy-keys
 world=$repo/out/newworld/plugin/ArgoniaNewWorld.esm
 upy=$HOME/.argonia/venv/bin/python; [ -x "$upy" ] || upy=python3
+# READY_BUILD_ONLY=1 (the blackout trial's full update, tooling/update_play_machine.sh): every game file of the set built
+# from the pinned commit in this tree by the pass's own steps and step keys, no check (places_deploy.sh
+# PLACES_BUILD_ONLY), no unit tests, no map check, no mark: copyable.json and ready.json are never written by it.
+# Prints "build-only set: <key>" last when made.
+if [ -n "${READY_BUILD_ONLY:-}" ]; then
+  head=$(git rev-parse HEAD); export ARGONIA_HEAVY_PRIORITY=1
+  logs=$HOME/.argonia/jobs/ready-build-runs; mkdir -p "$logs"; log=$logs/build-only-${head:0:9}.log
+  echo "ready-build: built only (blackout): every game file of main at ${head:0:9}, no check"
+  python3 -m tools.places.heavy_lock run --kind "shared test" --world read --gb 0 --children -- \
+    env PLACES_BUILD_ONLY=1 bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=${PIPESTATUS[0]}
+  key=$(grep -oE "^PLACES GAME FILES BUILT .*build [0-9a-f]{16}" "$log" | tail -1 | awk '{print $NF}')
+  [ "$rc" = 0 ] && [ -n "$key" ] || { echo "ready-build: built only: the build failed (log $log)"; exit 1; }
+  echo "build-only set: $key"; exit 0
+fi
 while :; do
   [ -n "${READY_PIN:-}" ] || rm -f "$again"
   head=$(git rev-parse HEAD); t0=$SECONDS

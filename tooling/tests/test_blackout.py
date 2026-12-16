@@ -127,3 +127,53 @@ def test_the_world_copy_is_one_copy_and_restores(tmp_path, monkeypatch):
     assert R.copy_world(T) is None                 # the previous copy replaced
     w.write_bytes(b"broken")
     assert R.restore_copy(T) == 0 and w.read_bytes() == b"two"
+
+
+def _set(d: Path, commit: str, esp: bytes):
+    import hashlib
+    d.mkdir(parents=True)
+    (d / "Argonia.esp").write_bytes(esp)
+    (d / "scripts").mkdir()
+    (d / "scripts/A.pex").write_bytes(b"pex")
+    files = {n: hashlib.sha256((d / n).read_bytes()).hexdigest() for n in ("Argonia.esp", "scripts/A.pex")}
+    (d / "manifest.json").write_text(json.dumps({"key": "k", "commit": commit, "files": files, "outside": {}}))
+
+
+def test_the_kept_read_back_of_a_built_set(tmp_path):
+    """A set built under the switch reads back only when it is of the commit asked, whole, and every plugin parses."""
+    esp = b"TES4" + struct.pack("<I", 0) + b"\0" * 16 + b"GRUP" + struct.pack("<I", 24) + b"\0" * 16
+    _set(tmp_path / "s", "a" * 40, esp)
+    bad, lines = B.readback(tmp_path / "s", "a" * 40)
+    assert bad == [] and len(lines) == 2 and all("main aaaaaaaaa" in ln for ln in lines)
+    assert B.readback(tmp_path / "s", "b" * 40)[0]                    # another commit's set
+    assert B.readback(tmp_path / "s", "b" * 40, same=True)[0] == []   # the same files kept under their key
+    (tmp_path / "s/scripts/A.pex").write_bytes(b"moved")
+    assert any("moved or missing" in b for b in B.readback(tmp_path / "s", "a" * 40)[0])
+    _set(tmp_path / "t", "a" * 40, b"TES4junk")
+    assert any("does not read back" in b for b in B.readback(tmp_path / "t", "a" * 40)[0])
+
+
+def test_the_full_update_builds_every_game_file_and_skips_only_checks():
+    """Main, 2026-12-16: the full update under the switch took every file but the places and quests plugins from the
+    last checked set (fast_places.sh all --quests). Now it builds every file of the set from main's newest commit by the
+    shared test's own steps and keys (ready_build.sh READY_BUILD_ONLY -> places_deploy.sh PLACES_BUILD_ONLY), every
+    check skipped and logged, and reads the set back; it never starts the play machine to compile scripts."""
+    up = (ROOT / "tooling/update_play_machine.sh").read_text()
+    blk = up[up.index('if [ -n "$bo" ] && { [ $dry = 0 ] || [ $bonly = 1 ]; }'):up.index("elif [ $dry = 0 ] && [ -n \"$tip\" ]")]
+    assert "fast_places" not in blk and "READY_BUILD_ONLY=1" in blk and "blackout.py\" readback" in blk
+    rb = (ROOT / "tooling/ready_build.sh").read_text()
+    assert "PLACES_BUILD_ONLY=1 bash infra/gpu-box/places_deploy.sh --preflight" in rb
+    i = rb.index('if [ -n "${READY_BUILD_ONLY:-}" ]'); part = rb[i:rb.index("while :; do", i)]
+    assert "copyable.json" not in part.replace("copyable.json and ready.json are never", "") and "mark " not in part
+    pd = (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
+    for built in ("plugin.sh build", "markers-esp", "plugin.sh scenes", "plugin.sh quests", "faces build", "faces whole",
+                  "hist_states build", "banners build", "signs build", "still build", "menus build", "seal_make"):
+        assert built in pd
+    for checked in ("map markers check", "quests against the built places", "quests held to the proven set", "deploy faults", "borders",
+                    "script properties", "faces check", "banners check", "signs check", "menus check", "doors cache"):
+        assert f'skip "{checked}' in pd, checked
+    pap = pd[pd.index("for s in papyrus/*.psc"):pd.index('records_jobs.sh" papyrus ||')]
+    assert '[ -z "$bonly" ] ||' in pap and "continue" in pap   # never the play machine from a build-only pass
+    for args in (["bash", "-n", str(ROOT / "tooling/update_play_machine.sh")], ["bash", "-n", str(ROOT / "tooling/ready_build.sh")],
+                 ["bash", "-n", str(ROOT / "infra/gpu-box/places_deploy.sh")]):
+        assert subprocess.run(args).returncode == 0

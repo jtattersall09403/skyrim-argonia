@@ -3,6 +3,8 @@
 #
 #   tooling/update_play_machine.sh            update the play machine now
 #   tooling/update_play_machine.sh --dry-run  say what an update would do now; copy nothing, start nothing
+#   tooling/update_play_machine.sh --build-only   with the blackout switch on: build every game file of main's newest
+#                                             commit and read it back, list each file; the play machine untouched
 #   tooling/update_play_machine.sh --fast [--dry-run]  a fast update, only when the owner asks for one (below)
 #   tooling/update_play_machine.sh --fast --places=helstrom[,other] [--dry-run]  a fast update that also carries those
 #                                             places, built from main's newest commit with only the checks chosen (below)
@@ -53,8 +55,8 @@ self=$(readlink -f "$0")   # this file, read for --help before the cd below move
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}; cd "$repo" || exit 1
 gpu=$repo/infra/gpu-box
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
-dry=0; fast=0; places=""; quests=0
-for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --fast) fast=1 ;; --places=*) places=${a#--places=} ;; --quests) quests=1 ;; esac; done
+dry=0; fast=0; places=""; quests=0; bonly=0
+for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --build-only) bonly=1; dry=1 ;; --fast) fast=1 ;; --places=*) places=${a#--places=} ;; --quests) quests=1 ;; esac; done
 { [ -z "$places" ] && [ $quests = 0 ]; } || [ $fast = 1 ] || { echo "--places and --quests go only with --fast" >&2; exit 2; }
 carry=""; [ -z "$places" ] || carry="the places $places"; [ $quests = 0 ] || carry="${carry:+$carry and }the quests"
 qarg=(); [ $quests = 0 ] || qarg=(--quests)
@@ -65,6 +67,7 @@ log=$(mktemp); summary=(); owed=()
 # file's check before sending, the start proof, the plugins' load check, the new-game proof), each logged; the stream
 # guard, the machine's own stop and his saves untouched as always
 bo=""; [ -f "$state/blackout" ] && [ -z "${ARGONIA_BLACKOUT_AUDIT:-}" ] && [ $fast = 0 ] && bo=1
+[ $bonly = 0 ] || [ -n "$bo" ] || { echo "--build-only goes only with the blackout switch on (tooling/blackout.py status)" >&2; exit 2; }
 bon=0; bolog() { bon=$((bon + 1)); python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import blackout; blackout.log("update_play_machine", sys.argv[2], sys.argv[3], ref=sys.argv[4])' "$repo/tooling" "$1" "$2" "${tip:-}" 2>/dev/null || true; }
 say() { summary+=("$1"); }
 # what the checks owe that is no fault of the files copied: said first, loudly, and never a reason to stop
@@ -244,13 +247,23 @@ fi
 mark_read() { [ -f "$state/copyable.json" ] && mark=$state/copyable.json; ready=$(ready_field commit); build=$(ready_field build); }
 mark_read
 git fetch -q origin 2>/dev/null; tip=$(git rev-parse origin/main 2>/dev/null)
-if [ -n "$bo" ] && [ $dry = 0 ] && [ -n "$tip" ]; then
-  echo "== BLACKOUT: building main at ${tip:0:9}'s game files, read back only (tooling/fast_places.sh all --quests)"
+if [ -n "$bo" ] && { [ $dry = 0 ] || [ $bonly = 1 ]; } && [ -n "$tip" ]; then
+  # every game file of the set (the places, Argonia.esp with its loading screens and menus' records, the map markers,
+  # the scenes, the quests, the scripts compiled, the faces, the made textures and meshes, the settings page) built
+  # from main's newest commit by the shared test's own build steps and step keys in its tree, every check skipped and
+  # logged (ready_build.sh READY_BUILD_ONLY); kept: each build's own success and the read-back below
+  echo "== BLACKOUT: building every game file of main at ${tip:0:9}, no check (ready_build.sh READY_BUILD_ONLY)"
   bolog "shared test pass of the copied commit" "READY_FINAL=1 READY_PIN=$tip tooling/ready_build.sh"
-  bash "$repo/tooling/fast_places.sh" "$tip" all --quests 2>&1 | tee "$log"
-  [ "${PIPESTATUS[0]}" = 0 ] || { say "Nothing changed on the play machine: main at ${tip:0:9}'s game files did not build or read back (above)."; finish 1; }
-  build=$(sed -n 's/^fast set: //p' "$log" | tail -1); ready=$(git rev-parse HEAD)
-  say "BLACKOUT: game files of main at ${ready:0:9} built and read back (set $build); scenes and faces are the last checked set's."
+  READY_BUILD_ONLY=1 READY_FINAL=1 READY_PIN=$tip "$repo/tooling/ready_build.sh" 2>&1 | tee "$log"; brc=${PIPESTATUS[0]}
+  build=$(sed -n 's/^build-only set: //p' "$log" | tail -1)
+  [ "$brc" = 0 ] && [ -n "$build" ] || { say "Nothing changed on the play machine: main at ${tip:0:9}'s game files did not build (above; a script changed since its compile needs the compile session first)."; finish 1; }
+  same=(); grep -q "^checked game files $build: already whole, kept as it is" "$log" && same=(--same)
+  grep -q "built from main ${tip:0:9}" "$log" || { say "Nothing changed on the play machine: the build's log does not say it built main at ${tip:0:9}."; finish 1; }
+  python3 "$repo/tooling/blackout.py" readback "$state/seals/$build" "$tip" "${same[@]}" --list 2>&1 | tee -a "$log"; rrc=${PIPESTATUS[0]}
+  [ "$rrc" = 0 ] || { say "Nothing changed on the play machine: the set $build built from main at ${tip:0:9} does not read back (above)."; finish 1; }
+  ready=$tip
+  say "BLACKOUT: every game file of main at ${ready:0:9} built and read back (set $build); no check ran on them."
+  [ $bonly = 0 ] || { say "Built only (--build-only): the play machine untouched; the update copies set $build."; finish 0; }
 elif [ $dry = 0 ] && [ -n "$tip" ] && { [ "$ready" != "$tip" ] || ! whole 2>/dev/null; }; then
   while [ "$(cat "$HOME/.argonia/jobs/ready-build.state" 2>/dev/null)" = running ]; do
     "$repo/tooling/job_guard.sh" wait ready-build >/dev/null 2>&1 || true

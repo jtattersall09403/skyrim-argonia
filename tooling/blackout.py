@@ -12,6 +12,7 @@ what actually matters." Kept in case it goes badly wrong.
                                                 in a detached worktree of its commit), never blocking anything; one row a
                                                 step in ~/.argonia/state/blackout-audit.jsonl: red or green, on what, seconds
     python3 tooling/blackout.py build           the kept build step alone (the lane check's)
+    python3 tooling/blackout.py readback <set> <commit> [--list]   the kept read-back of a set built under the switch
 
 While the switch is on, only these are kept: the no-assets and secrets guard wherever it runs, the game files build
 (the records plugin built from its Spriggit YAML and read back, `build`), and a copy of the world file and its stamps
@@ -117,6 +118,31 @@ def build(repo: Path = REPO, plugins=("Argonia", "ArgoniaMapMarkers")) -> tuple[
     return True, f"{', '.join(plugins)} built and read back ({time.time() - t:.1f} s)"
 
 
+def readback(seal: Path, commit: str, same: bool = False) -> tuple[list[str], list[str]]:
+    """The kept read-back of a set built under the switch: the set is of `commit`, every file it lists is there with
+    its sum (the faces an update bakes in apart), and every plugin parses. (faults, one line per file: path, bytes,
+    commit). same: the build of `commit` made byte for byte the files of a set already kept under the same key
+    (places_deploy.sh seal_make keeps it as it is), so its manifest names the earlier commit."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import seal_whole
+    m = json.loads((seal / "manifest.json").read_text())
+    bad = []
+    if m.get("commit") != commit and not same:
+        bad.append(f"the set is of {str(m.get('commit'))[:9]}, not {commit[:9]}")
+    bad += [f"moved or missing: {x}" for x in seal_whole.moved(seal, "derived/argonia-faces/")]
+    lines = []
+    for name in sorted(m["files"]):
+        f = seal / name
+        if name.endswith((".esp", ".esm")) and f.is_file():
+            why = parse_esp(f.read_bytes())
+            if why:
+                bad.append(f"{name} does not read back: {why}")
+        lines.append(f"{name}  {f.stat().st_size if f.is_file() else 'MISSING'} bytes  main {str(m.get('commit'))[:9]}  set {m.get('key')}")
+    for k, o in (m.get("outside") or {}).items():
+        lines.append(f"{k} (outside): {o['path']}  sha256 {o['sha256'][:16]}")
+    return bad, lines
+
+
 # ---- the audit ----------------------------------------------------------------------------------------------------
 
 def rows(since: str | None = None) -> list[dict]:
@@ -178,6 +204,11 @@ def main(argv=None) -> int:
     sub.add_parser("off")
     sub.add_parser("status")
     sub.add_parser("build")
+    rb = sub.add_parser("readback")
+    rb.add_argument("seal")
+    rb.add_argument("commit")
+    rb.add_argument("--list", action="store_true")
+    rb.add_argument("--same", action="store_true", help="the build of COMMIT found the set already kept under its key")
     au = sub.add_parser("audit")
     au.add_argument("--since")
     a = ap.parse_args(argv)
@@ -187,6 +218,12 @@ def main(argv=None) -> int:
                                         "owner_words": WORDS, "said": "owner, chat, 2026-12-15", "by": a.by}) + "\n")
         print(f"blackout on: {switch()}")
         return 0
+    if a.cmd == "readback":
+        bad, lines = readback(Path(a.seal), a.commit, a.same)
+        if a.list:
+            print("\n".join(lines))
+        print("\n".join(f"READBACK FAULT: {b}" for b in bad) or f"read back: {len(lines)} files of main {a.commit[:9]}, whole, every plugin parses")
+        return 1 if bad else 0
     if a.cmd == "off":
         switch().unlink(missing_ok=True)
         print("blackout off: every check runs again")
