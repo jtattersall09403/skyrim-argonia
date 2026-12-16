@@ -113,3 +113,35 @@ def test_road_verge_adds_plants_only_in_its_cells_from_the_cells_own_bases(tmp_p
     assert [o["cls"] for o in got if o["cls"] in patch.VERGE_CLS] == ["road_shrub"]
     assert (out / "cy+000.jsonl").read_bytes() == (b / "cy+000.jsonl").read_bytes()
     assert patch.check(b, out, pf, log=lambda *a: None) == 0
+
+
+def test_verge_plants_are_seated_by_their_mesh_as_their_natural_class(monkeypatch):
+    """#128 item 24: verge plants seated by the dressing's sink alone hovered on their trunk's foot ring (58 in the
+    world); they are seated by step 7 as the base's natural class, as the read-back judges them."""
+    from tools.newworld.place import audit
+    asked = {}
+
+    def seat(prof, kind, pos, rot, scale, ground, ok=None):
+        asked["kind"] = kind
+        return pos[2] - 12.0, (0.0, 0.0, rot[2])
+    monkeypatch.setattr(audit, "seat", seat)
+    monkeypatch.setattr(audit, "world_ground", lambda W: None)
+    monkeypatch.setattr(P, "_PROF", lambda model: {"trunk": None})
+    monkeypatch.setattr(audit, "measure_of", lambda kind, prof: "trunk")
+    pal = type("Pal", (), {"rec": {"k": {"model": "m.nif"}}, "class_of": {"bush": "understorey"}})()
+    monkeypatch.setattr(P, "_P", pal)
+    r = {"base": "k", "db": "bush", "pos": [1.0, 2.0, 100.0], "rot": [0.0, 0.0, 1.0], "scale": 1.0, "cls": "road_shrub"}
+    got = patch.seat_verge([r])
+    assert asked["kind"] == "understorey" and got[0]["pos"][2] == 88.0 and "seated" not in got[0]
+
+
+def test_the_patch_check_fails_a_hovering_verge_plant(tmp_path, monkeypatch):
+    from tools.newworld.place import audit
+    (tmp_path / "cy+000.jsonl").write_text(json.dumps({"cls": "road_shrub", "db": "bush", "id": "v", "model": "m.nif",
+                                                       "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1}) + "\n")
+    monkeypatch.setattr(P, "_init", lambda: None)
+    monkeypatch.setattr(P, "_W", None)
+    monkeypatch.setattr(P, "_P", type("Pal", (), {"class_of": {"bush": "understorey"}})())
+    monkeypatch.setattr(audit, "Profiles", lambda: (lambda m: {}))
+    monkeypatch.setattr(audit, "judge", lambda *a: {"measure": "trunk", "trunk": 0.9, "low": 0.0})
+    assert patch.verge_seat_faults(tmp_path) == ["cy+000.jsonl: verge plant v trunk_hovers"]

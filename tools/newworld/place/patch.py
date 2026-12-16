@@ -65,6 +65,58 @@ def verge_cells(path: Path | None = None) -> set[tuple[int, int]]:
     return {(int(c[0]), int(c[1])) for r in rows(path) if r.get("op") == "road-verge" for c in r["cells"]}
 
 
+def seat_verge(refs: list[dict]) -> list[dict]:
+    """Step 7 for the verge's plants: each seated from its own mesh by its base's natural class (an understorey shrub
+    by its trunk's foot ring, as the world's own shrubs and the read-back judge it), never by the road dressing's
+    sink alone; a plant no pose seats is dropped."""
+    from tools.newworld.place import audit
+    if P._PROF is None:
+        P._PROF = audit.Profiles()
+    ground = audit.world_ground(P._W)
+    kept = []
+    for r in refs:
+        prof = P._PROF(P._P.rec[r["base"]]["model"])
+        if prof is None:
+            kept.append(r)
+            continue
+        kind = P._P.class_of[r["db"]]
+
+        def clear(z, rot, r=r):
+            return P.road_shortfall(P._W, P._P, P._R, {"base": r["base"], "pos": [r["pos"][0], r["pos"][1], z],
+                                                     "rot": rot, "scale": r["scale"]}) <= 0
+        got = audit.seat(prof, kind, r["pos"], r["rot"], r["scale"], ground, ok=clear)
+        if got is None:
+            continue
+        r["pos"] = [r["pos"][0], r["pos"][1], round(got[0], 1)]
+        r["rot"] = [round(float(a), 5) for a in got[1]]
+        if audit.measure_of(kind, prof) == "low":
+            r["seated"] = True
+        kept.append(r)
+    return kept
+
+
+def verge_seat_faults(out: Path, limit: int = 5) -> list[str]:
+    """The verge's plants judged as the read-back judges them: each by its base's natural class from its own mesh on
+    the lower triangulation (audit.judge); every fault class is a fault here."""
+    from tools.newworld.place import audit
+    prof = ground = None
+    bad = []
+    for g in sorted(out.glob("cy*.jsonl")):
+        for ln in g.read_text().splitlines():
+            if not ln or '"road_shrub"' not in ln and '"road_flower"' not in ln:
+                continue
+            if prof is None:  # the world is read only where the patch holds verge plants
+                P._init()
+                prof, ground = audit.Profiles(), audit.world_ground(P._W)
+            o = json.loads(ln)
+            pr = prof(o["model"]) if o.get("model") else None
+            if pr is None:
+                continue
+            for f in audit.faults(audit.judge(pr, P._P.class_of[o["db"]], o["pos"], o["rot"], o["scale"], ground)):
+                bad.append(f"{g.name}: verge plant {o['id']} {f}")
+    return bad[:limit] + ([f"... {len(bad)} verge plants unseated in all"] if len(bad) > limit else [])
+
+
 def verge_rows(base: Path, out: Path, cells: set, taken: set, log=print) -> dict[int, list[str]]:
     """{cy: new shard lines}: the verge's plants of the cells, from the bases the cell's own natural things use, 1 m
     from anything the cell already holds, clear of its fences and the world's signposts."""
@@ -91,7 +143,7 @@ def verge_rows(base: Path, out: Path, cells: set, taken: set, log=print) -> dict
             if ln:
                 o = json.loads(ln)
                 keep.append((o["cls"], o["x"], o["y"]))
-    refs = P.verge_dressing(P._W, P._P, P._R, cells, local, keep)
+    refs = seat_verge(P.verge_dressing(P._W, P._P, P._R, cells, local, keep))
     trees = {c: cKDTree(np.array(v)) for c, v in have.items() if v}
     new = defaultdict(list)
     n = 0
@@ -339,6 +391,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                 if fid in seen:
                     faults.append(f"form id {fid} given twice")
                 seen.add(fid)
+    for f in verge_seat_faults(out):
+        faults.append(f)
     n, share = fence_alignment(out)
     if n and share < FENCE_ALONG_MIN:
         faults.append(f"road fences: {share:.1%} of {n} lie end to end with their neighbour (< {FENCE_ALONG_MIN:.0%})")
