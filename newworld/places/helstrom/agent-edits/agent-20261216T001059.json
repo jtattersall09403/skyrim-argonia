@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261216T001059",
+ "place_id": "helstrom",
+ "name": "the wall spear out: its model carries a moving body the game drops at cell load",
+ "at": "2026-12-16T00:10:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.LOOK004ZJPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK004ZJPLACE",
+    "base": "King of the Murkmire.esp:1C1C75",
+    "kind": "static",
+    "pos": [
+     7410.0,
+     -5149.0,
+     5800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council wardens' spears: a watch barracks, not a family home (#128 item 39, near copy of Jaxuul-Em's house)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T00:10:59Z"
+  }
+ ]
+}
