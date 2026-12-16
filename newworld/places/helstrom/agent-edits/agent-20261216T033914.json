@@ -1,0 +1,130 @@
+{
+ "save_id": "agent-20261216T033914",
+ "place_id": "helstrom",
+ "name": "Root Talk House: the visiting elder's bed RP29045 off the unmeshed east floor onto the maker's walking mesh, along the west woven partition; the second visitor's bed RP29046 (also off the mesh, no free wall on it) out: the maker's bed and Hixee-Ra's free bed still sleep visitors",
+ "at": "2026-12-16T03:39:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "RootTalkHouse",
+   "id": "helstrom.RP29045",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8170.0,
+     -3560.0,
+     6052.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7333.0,
+     -3870.0,
+     6052.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T03:39:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "RootTalkHouse",
+   "id": "helstrom.RP29045",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7333.0,
+     -3870.0,
+     6052.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7333.0,
+     -3870.0,
+     6052.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.06981
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T03:39:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "RootTalkHouse",
+   "id": "helstrom.RP29046",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.RP29046",
+    "base": "ArgoniaOwn.esp:000A53",
+    "kind": "furniture",
+    "pos": [
+     8170.0,
+     -3760.0,
+     6052.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second visiting elder's bed",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:0000CC"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-16T03:39:14Z"
+  }
+ ]
+}

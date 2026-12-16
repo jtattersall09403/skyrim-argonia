@@ -1,0 +1,169 @@
+{
+ "save_id": "agent-20261216T030338",
+ "place_id": "helstrom",
+ "name": ".6: Cheeval-Xu and Tsiraxi share a double in the upper west loft (single 629 out); Kassa-Weel's bed off the wing wall it cut by 21",
+ "at": "2026-12-16T03:03:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.6",
+   "id": "helstrom.LOOK628SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7369.218,
+     -3569.8252,
+     6073.072
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7354.218,
+     -3659.825,
+     6073.072
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T03:03:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.6",
+   "id": "helstrom.LOOK628SWAP",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:000A51",
+    "pos": [
+     7354.218,
+     -3659.825,
+     6073.072
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Cheeval-Xu (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:000A4E",
+    "pos": [
+     7354.218,
+     -3659.825,
+     6072.719
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "Cheeval-Xu and his partner Tsiraxi share one double in the upper west loft",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T03:03:38Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.6",
+   "id": "helstrom.LOOK629SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK629SWAP",
+    "base": "ArgoniaOwn.esp:000A51",
+    "kind": "furniture",
+    "pos": [
+     7369.38,
+     -3754.843,
+     6073.005
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "owner": {
+     "owner": "King of the Murkmire.esp:0FCD24",
+     "rank": null
+    },
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the bed of Tsiraxi (W3), the graded bed of the household's wealth, no fur (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:0259DC",
+    "swapped_src": "King of the Murkmire.esp:0F2776"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-16T03:03:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.6",
+   "id": "helstrom.LOOK675PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7417.0,
+     -4404.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7392.0,
+     -4404.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-16T03:03:38Z"
+  }
+ ]
+}

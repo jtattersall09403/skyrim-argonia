@@ -26,8 +26,12 @@
   Saxeena on a cloth mat in the forge corner: accepted free, no wall left), .5 (Taleeka-Ma+Jeenaxi share a double
   upstairs; off-mesh LOOK673 deleted; Heetaxi's bed under the upper floor on the maker's mesh: accepted free, that
   side has no wall). Sources' own pieces outside a room or crossing (.2's hidden chest 0F26DF) left as the maker set.
-- Next, in order: (a) .8 (2 free beds), .6, .15 (3 free beds), Root Talk House (RP29045/46 off the maker's mesh: put
-  them back on), Causeway Watch, Strongroom, each by place-dressing; (b) wall-facing bleeders (.4 52, .17 ~250) judged by looking; (d) item 25 bare ground: `draft bare
+- 2026-12-16 02:57-03:39 (3 rooms in ~42 min, ~4.3 rooms/hour): .5 read by an inspector: only the maker's shell (tree,
+  roots, floor joins, lights): accepted. .6 (couple's double upstairs, 629 out; Kassa-Weel's bed off the wing wall),
+.15 (couple's double SE corner, 575 out; Imeel-Vah to the east wall by the chest, touching the maker's drying
+  stand's foot: accepted; Bakheel-Ne to the south wall; rugs clear; sweep marker out from under a bed), Root Talk
+  House (RP29045 onto the maker's mesh by the west partition; RP29046 out: no free wall on the mesh).
+- Next, in order: (a) Causeway Watch, Strongroom, .8 (2 free beds), each by place-dressing; (b) wall-facing bleeders (.4 52, .17 ~250) judged by looking; (d) item 25 bare ground: `draft bare
   --only <36 row ids>` gives the marsh twins but puts a 7th land texture in 6 quadrants (build fails; quadrants
   (-17, 18)q1;(-18, 11)q3;(-18, 18)q1;(-19, 13)q1;(-19, 16)q0;(-21, 14)q0): tool fix owed
   (choose a twin the quadrant already keeps, else the street texture), then rerun.
