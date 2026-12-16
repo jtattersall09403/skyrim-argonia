@@ -1,8 +1,8 @@
 {
  "_": "A step's output version: bump a step's number, with the reason, in the commit that changes what its tool writes or judges. A tool's source is never a key: an edit that changes no output bumps nothing (docs/design/gate.md, Keys). The deploy check (make check-all) remakes and rechecks every step whatever these say. `code` lists the tool files whose change the lane check asks about: bump the step, or say `Output: none - <why>` in the commit.",
  "places-plan": {
-  "version": 3,
-  "why": "2026-12-15: plan_travel gives a rootworm destination its journey (build.py); a person whose give newworld/story/data/service_gates.json lists is no longer in our barter or trainer faction (owner #128 item 23); the stock split takes out every carried item whose maker attached a story script (owner #128); 1: the plan keys by version from 2026-12-14",
+  "version": 4,
+  "why": "2026-12-16: a painted land texture is kept first in a quadrant only where it was brushed there, not wherever the place paints it (owner #128 item 25); 2026-12-15: plan_travel gives a rootworm destination its journey (build.py); a person whose give newworld/story/data/service_gates.json lists is no longer in our barter or trainer faction (owner #128 item 23); the stock split takes out every carried item whose maker attached a story script (owner #128); 1: the plan keys by version from 2026-12-14",
   "code": [
    "tools/places/build.py",
    "tools/places/stock/*.py",
@@ -20,7 +20,7 @@
  },
  "places-write": {
   "version": 3,
-   "why": "2026-12-15: a rootworm travel INFO carries a Journey message and the fade imods and shake as properties (Boat.cs); before 3 (#128 item 9): the dump carries each base's name (base_name) for the takeable check",
+  "why": "2026-12-15: a rootworm travel INFO carries a Journey message and the fade imods and shake as properties (Boat.cs); before 3 (#128 item 9): the dump carries each base's name (base_name) for the takeable check",
   "code": [
    "tools/ArgoniaPlaces/Build/*.cs",
    "tools/ArgoniaPlugin/ForeignCopy.cs"

@@ -826,7 +826,8 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         for k, v in Wp.items():
             cur["w"][k] = cur["w"].get(k, np.zeros((VERTS, VERTS))) + v
         cur["pull"] = cur["pull"] * (1 - Pp) + Pp
-    path_keys = {k for _, _, keys, _ in specs for k in keys} | paint_keys
+    spec_keys = {k for _, _, keys, _ in specs for k in keys}
+    path_keys = spec_keys | paint_keys
     by_cell = facts.get("by_cell", {})
 
     def world_quadrant(gq):
@@ -879,7 +880,10 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             # there, so they always keep one texture in common), then the path's, then the heaviest
             names = sorted(tot)
             corners = [max(names, key=lambda k: round(float(w[k][i]), 4)) for i in (0, 16, 272, 288)]
-            mine = sorted((k for k in tot if k in path_keys and tot[k] > 0.5), key=lambda k: -tot[k])
+            # a path's textures, by its own spec: a painted texture is kept first only where it was brushed in this
+            # quadrant (mine_paint), never because it was brushed somewhere else in the place (a grassless twin
+            # painted under one deck would otherwise outrank every world texture of that name in every quadrant)
+            mine = sorted((k for k in tot if k in spec_keys and tot[k] > 0.5), key=lambda k: -tot[k])
             rest = sorted(tot, key=lambda k: -tot[k])
             # then what was brushed here (the owner's and the agents' paint) before the world's own ground
             brushed = (painted.get(c) or (None, {}))[1]

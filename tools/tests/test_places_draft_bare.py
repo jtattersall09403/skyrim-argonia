@@ -135,3 +135,45 @@ def test_bare_ground_is_the_grassless_twin_of_the_ground_round_it_and_a_kept_row
         r["texture"] = BARE_KEY                    # rows laid before: the street's texture
     bare.apply(st, log=lambda *_: None)
     assert {r["under"]: r["texture"] for r in st.files["paint"]}["p.DECK"] == TWIN_KEY
+
+
+def test_a_twin_never_makes_a_seventh_texture_in_a_quadrant(tmp_path, monkeypatch):
+    # cell 0,0's bottom-left quadrant already carries six textures; the fire's twin would be a seventh, so the fire
+    # takes a grassless texture the quadrant already carries
+    st = standing(tmp_path, monkeypatch)
+    st.ext = [r for r in st.ext if r["id"] == "p.FIRE"]
+    t = tmp_path / "ground" / "spaces" / "exterior" / "terrain.json"
+    d = json.loads(t.read_text())
+    d["ltex"][GRASS_KEY]["edid"] = "ANW_Ground_meadow~valley"
+    d["ltex"]["T.esm:000003"] = {"edid": "ANW_Ground_meadow~nograss", "grasses": []}
+    others = [f"T.esm:00001{i}" for i in range(5)]
+    for i, k in enumerate(others):
+        d["ltex"][k] = {"edid": f"ANW_Ground_other{i}", "grasses": d["ltex"][GRASS_KEY]["grasses"]}
+    import base64
+    a = base64.b64encode(np.full(289, 20, np.uint8).tobytes()).decode()
+    d["cells"] = [{"cell": [0, 0], "layers": [{"quad": "BottomLeft", "layer": -1, "tex": GRASS_KEY}]
+                   + [{"quad": "BottomLeft", "layer": i, "tex": k, "alpha": a} for i, k in enumerate(others)]}]
+    t.write_text(json.dumps(d))
+    # five textures painted by hand across the quadrant, the street's among them
+    hand = [{"id": f"paint.000{i + 1}", "texture": k, "brush": "hard", "size": 64, "softness": 0, "by": "owner",
+             "polygon": [[x, 200], [x + 200, 200], [x + 200, 500], [x, 500]]}
+            for i, (k, x) in enumerate(zip([BARE_KEY] + others[:4], (100, 500, 900, 1300, 1700)))]
+    st.files["paint"] = [dict(r) for r in hand]
+    st.ext[0]["pos"] = [1000.0, 1000.0, 0.0]
+
+    def painted(rows):
+        got = set()
+        for r in rows:
+            if ((0, 0), 0) in bare._touches(r):
+                got.add(r["texture"])
+        return got
+
+    def build_rule(rows):   # the build's six: the corners' meadow, then the painted textures, the lightest lost
+        heavy = sorted(painted([r for r in rows if r.get("stage") != "bare"]))   # the hand's, broad strokes
+        keep = list(dict.fromkeys([GRASS_KEY] + heavy + sorted(painted(rows))))
+        return {((0, 0), 0): (keep[:6], keep[6:])} if len(keep) > 6 else {}
+    monkeypatch.setattr(bare, "build_judge", lambda st: build_rule)
+    bare.apply(st, log=lambda *_: None)
+    fire = next(r for r in st.files["paint"] if r.get("under") == "p.FIRE")
+    assert fire["texture"] == BARE_KEY                 # the street's grassless texture the quadrant already carries
+    assert build_rule(st.files["paint"]) == {}
