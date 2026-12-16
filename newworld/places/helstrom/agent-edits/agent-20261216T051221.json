@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261216T051221",
+ "place_id": "helstrom",
+ "name": "Root Talk House: the visitor's bed 10 east, off the woven partition's box",
+ "at": "2026-12-16T05:12:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "RootTalkHouse",
+   "id": "helstrom.RP29045",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7333.0,
+     -3870.0,
+     6052.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.06981
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7343.0,
+     -3870.0,
+     6052.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.06981
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T05:12:21Z"
+  }
+ ]
+}

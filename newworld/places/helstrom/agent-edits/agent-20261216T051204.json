@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261216T051204",
+ "place_id": "helstrom",
+ "name": ".6: the couple's double 12 west, off the loft wall's box",
+ "at": "2026-12-16T05:12:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.6",
+   "id": "helstrom.LOOK628SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7354.218,
+     -3659.825,
+     6072.719
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7342.218,
+     -3659.825,
+     6072.719
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T05:12:04Z"
+  }
+ ]
+}

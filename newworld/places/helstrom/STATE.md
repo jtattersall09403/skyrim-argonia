@@ -25,7 +25,12 @@
 - Accepted: facing boards cutting furniture in .4 and .17 run behind the backs of beds, cupboards, crates and
   shelves set against the wall (moves either way cut the boards on the other side of narrow bays); seen from the
   room a board meets the piece's back as a wall does.
-- Next: the full place check, then the nine-homes card and items 38, 39 proven by place-dressing.
+- Full check 2026-12-16 05:10 (hel-dress-chk5): 24/25; FIRST for the successor: (1) R29: .3's fifth sleeper
+  Saxeena on a cloth mat (LOOK664PLACE) breaks the place rule: give her a real bed found by looking, or house her
+  where a bed is free, people rows agreeing (north wall and forge corner tried: both cut); (2) overlap 7: .3's mat
+  and LOOK663 over maker pieces, .2 LOOK695SWAP over 0F2653; .6 LOOK628 and Root Talk RP29045 nudged 12 and 10 off
+  their walls after the check: rerun `tooling/check_my_place.sh helstrom` (job_guard, heavy). Then mark the
+  nine-homes card and ask:i128-38, -39 proven by place-dressing.
 - Traps: warm the index with `git status` before the first look. Source rows unchanged by us live in the source
   bundle, not refs.jsonl: list a room with tools.places.look.scene.Scene.
 - Speed: work by numbers, not stills: `look in <room> probe <id>` gives each box; `interiors check --session` after
