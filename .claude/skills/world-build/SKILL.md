@@ -25,7 +25,21 @@ bounded area:
   `ground-patch` under its rows, only in the cells it lifts. It keeps every built place's ground and every water edge to
   the byte, solves each road's height before the land beside it, and is switched by `newworld/sources/relief/layers.json`
   (`enabled` false: the base alone). Its forms are rows of `forms.jsonl`, edited by hand, never rewritten by a build;
-  its proofs are `python -m tools.newworld.world.relief_layer check`;
+  its proofs are `python -m tools.newworld.world.relief_layer check`. The new ground carries its cover by the base's
+  own rules, each a local patch over the changed cells: `ground-patch` derives `relief/read/` (heights, slope, micro
+  relief, habitat with cliff_face where the slope now calls for it), which every height reader opens through
+  `relief_read.path`/`lc`/`heightmap_of`; `flora-patch` places the cells again from the relief row of
+  `flora_patches.jsonl`, whose `steep_cover_deg` offers a cliff piece on every sample over that slope and a boulder
+  on every third (every sample of a face of `SMALL_FACE` samples or fewer); `relief-paint`
+  (`tools/newworld/world/relief_paint.py`) paints the cells again with the base's painter in windows of at most 16
+  cells, rows of its own under `patch/relief-tex/`, which `road-paint` starts from; `ecology-patch` places the
+  creatures again on the new heights. A copy of `out/newworld` used to try it rewrites `plugin/land/manifest.json`
+  `heightmap` to the copy, or the readers read the real world. Measure the paint from the final rows
+  (`plugin/patch/tex/`, the base's `plugin/tex/` only where no patch row exists), decoded with the quadrant rows
+  flipped to north-up; the base's rows show the base's ground. Its cover proofs: rock share on relief vertices over
+  45 degrees at least the unchanged ground's own; grass-bearing paint there within the paint rule's bound
+  (1 - the rock rule's share) but at the water's edge; every relief-made face over 45 degrees with a rock piece on it
+  or a neighbour cell's within 4.5 m;
 - the road's paint over the base's paint follows one rule, laid by the `road-paint` stage
   (`tools/newworld/world/roadpatch.py`): every grass-bearing texture is exactly 0 on every land vertex of every
   triangle a road's walked corridor touches (its half width plus a grass blade's reach, `GRASS_REACH_M`, then
