@@ -14,25 +14,22 @@
 ## Open, reported to the lead: hearings never start (chance-based starts); arrest uses the Orc line (guards-no-jarl).
 ## 2026-12-11: Market Cave wares and light (F135, F096); cook pots the Skyrim way; F137 beds and sabre.
 ## 2026-12-12 F122 arrivals: set from the rooms' triangles (lane helstrom-f122); door check 0 failing.
-## 2026-12-16 #128 items 9, 38, 39 (successor pass; report ~/.argonia/state/helstrom-128.md)
-- Proofs (stills under out/places/look/b5e6a883/helstrom/ of worktree agent-aa1ebea73ba1a5fb2):
-  (1) takeable: build+check hels1check (2026-12-15 23:4x): takeable, overlap, parity green; only people red
-  (Wujeel, Heeshu: loft unreachable). (2) Beds: OPEN in .4: reach measured the loft an island (a ladder), so
-  the couple's double bed (LOOK512SWAP, Heeshu's bed ref too) must come down; the west wall tried and undone: it
-  stood in Wujeel's alchemy bench 4161BF beside the table 4161BC (they are one alchemy corner, keep them), and the
-  table in the room's middle cut the walk from the door (hels3check: 16 stops off the main mesh). Ground floor
-  free walls: none found; consider the NE shelf/small table (4161C5/C4) or a lodger moved. .17: four beds out of
-  crates, posts and rails (probe crosses []);
-  .10 looked (sheet 232627126-0004), its free bed 19DF9A is the maker's. (3) Near copies: `interiors alike` 0
-  copies (Smokehouse/.0 0.48, .12/Wardens 0.41, Feather/Weavers 0.31 of things). (4) interiors-audit.md corrected.
-- Next, in order: (a) .4's couple bed on the ground floor, then one build+check (people green); (b) .3 one sleeper short; free
-  beds in .0 .2 .3 .5 .8 .15 judged; (c) dress by hand .0 .2 .3 .5 .6 .15, Root Talk House, Causeway Watch,
-  Strongroom, recording looks and minutes per room; (d) a tanning rack if a tanner needs one.
-- Seen, owed: the wall facing's posts and boards cut into furniture across rooms (`interiors check` bleeders: .4
-  55, .17 250; boards behind cupboards, crates); .4's source bed 4161C3 75% on its rug; .10's doll 19DFDC falls.
-- Traps: the look daemon's `git status` (30 s timeout) left a stale index.lock in the worktree when killed: warm
-  the index with `git status` first in a new worktree. Rows of source pieces unchanged by us live in the source
-  bundle, not refs.jsonl: list a room by Scene (~/.argonia/scratch is gone; tools.places.look.scene.Scene).
+## 2026-12-16 #128 items 9, 25, 38, 39 (report ~/.argonia/state/helstrom-128.md)
+- Done, proved by build+check hsucc6 (25/25 green) and reach: .4's loft walks again: Lieshu's bed LOOK669 stood off
+  the maker's mesh, so the build meshed the room afresh and lost the stair; the bed is now at (4765,-7440) on it, the
+  lodger's bed 4161C3 45 north, table 4161C4 (with its rags) into the NE corner, rug 4161DA off the bed (straddles 0).
+  reach bench 4161B7 to loft bed: yes 20.6 m. .3: Meshu-Ka and Neeshal on double LOOK510, Ekaneesh on LOOK511.
+  .10 doll 19DFDC on the floor at its shelf's foot (floaters 0). Neeshal tans at the smithy rack WY5Z0 12-13 (every
+  hide trade has a rack within 4 m of its stop: no new rack). The build now names pieces off a room's source mesh.
+- Next, in order: (a) free beds: `interiors check` flags no-wall beds in .0 (4), .2 (3), .3 (4), .5 (2), .8 (2),
+  .15 (3), with rug straddles; judge each by a sheet, move to walls; note .5's LOOK673 is off the maker's mesh;
+  (b) dress by hand .0 .2 .3 .5 .6 .15, Root Talk House, Causeway Watch, Strongroom, minutes per room logged (none
+  done yet); (c) wall-facing bleeders (.4 52, .17 ~250) judged by looking; (d) item 25 bare ground: `draft bare
+  --only <36 row ids>` gives the marsh twins but puts a 7th land texture in 6 quadrants (build fails; quadrants
+  (-17, 18)q1;(-18, 11)q3;(-18, 18)q1;(-19, 13)q1;(-19, 16)q0;(-21, 14)q0): tool fix owed
+  (choose a twin the quadrant already keeps, else the street texture), then rerun.
+- Traps: warm the index with `git status` before the first look. Source rows unchanged by us live in the source
+  bundle, not refs.jsonl: list a room with tools.places.look.scene.Scene.
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
