@@ -52,9 +52,6 @@ def test_walk_ready_stages_and_lays_the_proof_only_when_asked():
     w = (REPO / "tools/ingame/walk_ready.sh").read_text()
     assert '[ -z "$proof" ] || "$gpu/proof_plugin.sh"' in w
     assert w.count("--hand $proof") == 2
-    # the new game wakes at the opening's start for every lay; the proof's walk is then taken to the proving ground
-    assert "if [ -z \"$proof\" ]; then\n    hand ng-menu" not in w and "hand ng-menu -Console showracemenu" in w
-    assert "-Console 'coc anwprovingground'" in w
     p = (GPU / "proof_plugin.sh").read_text()
     assert "ours\\derived-proof" in p and "ours/proof/ArgoniaProvingGround.esp" in p
     assert "SKSE_TARGET=ArgoniaRecorder" in p
@@ -118,10 +115,10 @@ def test_the_proof_lay_carries_the_tree_s_generic_scripts():
     assert '$pex = @($pex | ? { $_.Name -notin $proofPex })' in stack
 
 
-def test_a_new_game_waits_for_the_main_menu_and_proves_it_is_new():
-    """walkready2, 2026-12-10: the menu's keys went before the plugin reported the main menu, Enter landed on Continue
-    and the walk began in the last save (day 4) while the start said it was a new game."""
+def test_a_new_game_stops_at_the_main_menu_and_presses_no_menu_key():
+    """Owner, 2026-12-16: menus are the walker's hand; walk_ready presses no menu key (it once pressed Enter on Continue
+    and loaded a save)."""
     w = (REPO / "tools/ingame/walk_ready.sh").read_text()
-    new = w[w.index("for try in 1 2; do"):w.index("menu_open()")]
-    assert new.index('field ng-wait menu') < new.index("hand ng-new -Keys S")
-    assert "float(sys.argv[1]) < 1" in new and "NEW GAME FAILED" in new
+    assert "AT THE MAIN MENU" in w and "s.get(\"menu\") is True" in w
+    for key in ("ng-new", "ng-enter", "ng-yes", "ng-done", "ng-accept", "showracemenu"):
+        assert key not in w.replace("ng-wait", "")
