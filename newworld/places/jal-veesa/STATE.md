@@ -43,7 +43,7 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
 ## #128 item 9 follow-on (2026-12-15): takeable rows
 - Rag (Levy Bunkhouse bar shelf) and two chisels (carpenter's bench) swapped for their item twins (Journey to Baan Malur
   Rag 07DC85, Chisel 04EF1F). Treeminder hut spit pot hangs on its chain as KotM set it: kept (check fixed). Two chitin
-  plates (general store) owed to the world file's next write (Survey.Localized names Dragonborn's copy).
+  plates (general store): the world file now names their copy Chitin Plate; owed rows gone.
 ## Walk rows (2026-12-07): F022 F025 F029 F032 F033 F036 cured, F034 not a fault (owner: the sand heap and bench fine); walk 1's 21 rows closed earlier
 
 ## In-game list
