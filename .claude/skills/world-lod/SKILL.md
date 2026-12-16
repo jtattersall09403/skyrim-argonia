@@ -182,6 +182,11 @@ step:
 - no tool or game is running; disk and memory are enough; DynDOLOD's preset holds our world alone;
 - every step that will run was proven on the small world.
 
+A far landscape made over the copy the machine holds while main has moved on (the places or the world file rebuilt
+since the last update, not yet checked) runs pinned: `LOD_PINNED_WORLD=<the machine's world file sha256>` in place of
+the settled check (both copies must be that file), and `LOD_PLACES=<the seal's ArgoniaNWPlaces.esp>` of the checked game
+files the machine holds (`~/.argonia/state/seals/<key>/places/plugin/`).
+
 A fault about the machine quotes what the machine printed, in place of the line the preflight wanted. A machine
 that answered with no report at all gives one fault that says so. Mend every fault and run the preflight again: no
 long step starts on a red preflight.

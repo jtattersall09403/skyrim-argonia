@@ -258,7 +258,12 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
   [ -f "$esm" ] || { fault "no $esm (world.sh)"; return 1; }
   # the world file is settled before a long step reads it: the main tree level with origin/main, no rebuild owed or
   # running, no lane holding a change to its sources (tools/newworld/rebuild.sh settled)
-  if [ -z "$SMALL" ]; then
+  # LOD_PINNED_WORLD=<sha256, 16 hex or more>: a far landscape made over the world file the machine holds while main
+  # has moved on; settled is then proven directly: the local world file and the machine's both are that file
+  if [ -z "$SMALL" ] && [ -n "${LOD_PINNED_WORLD:-}" ]; then
+    local msha; msha=$("$run" ps "(Get-FileHash '$MESM' -Algorithm SHA256 -EA SilentlyContinue).Hash" | tr -d '\r' | tail -1)
+    "$PY" -m tools.newworld.world.lodpin --want "$LOD_PINNED_WORLD" --local "$esm" --machine "$msha" | tee -a "$f" | grep -q '^settled:' || fault "the world file is not the pinned one: $(tail -1 "$f")"
+  elif [ -z "$SMALL" ]; then
     local why
     while IFS= read -r why; do [ -z "$why" ] || fault "the world file is not settled: $why"; done < <(tools/newworld/rebuild.sh settled | grep -v '^settled:' || true)
   fi
