@@ -1,0 +1,169 @@
+{
+ "save_id": "agent-20261216T052013",
+ "place_id": "helstrom",
+ "name": "Saxeena's mat out of .3 (she lodges in Ruzeel-Ai's freed bed at Xaleet-Ur's); Bexeeh-Tul's bed and the maker's ingots apart",
+ "at": "2026-12-16T05:20:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK664PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK664PLACE",
+    "base": "CampNewZainab.esp:000036",
+    "kind": "furniture",
+    "pos": [
+     8537.0,
+     -3248.0,
+     6801.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Saxeena sleeps on a cloth mat: the smith's house has no wall left for a fifth bed",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CampNewZainab.esp:000036"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T05:20:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK663PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8396.0,
+     -3460.0,
+     6798.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8396.0,
+     -3444.0,
+     6798.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T05:20:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "King of the Murkmire.esp:1A8446",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8450.038,
+     -3483.773,
+     6799.001
+    ],
+    "rot": [
+     0,
+     0,
+     3.1831918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8468.038,
+     -3486.773,
+     6799.001
+    ],
+    "rot": [
+     0,
+     0,
+     3.1831918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-16T05:20:13Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "King of the Murkmire.esp:1A8446",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8468.038,
+     -3486.773,
+     6799.001
+    ],
+    "rot": [
+     0,
+     0,
+     3.1831918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8508.038,
+     -3486.773,
+     6799.001
+    ],
+    "rot": [
+     0,
+     0,
+     3.1831918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-16T05:20:13Z"
+  }
+ ]
+}

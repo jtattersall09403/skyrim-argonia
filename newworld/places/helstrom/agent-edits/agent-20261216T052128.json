@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261216T052128",
+ "place_id": "helstrom",
+ "name": ".2 couple's double 25 west off the maker's shelf",
+ "at": "2026-12-16T05:21:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.2",
+   "id": "helstrom.LOOK695SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8050.0,
+     -5293.0,
+     5839.797
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8025.0,
+     -5293.0,
+     5839.797
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T05:21:28Z"
+  }
+ ]
+}

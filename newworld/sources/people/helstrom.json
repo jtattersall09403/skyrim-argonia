@@ -1209,8 +1209,8 @@
    "race": "ArgonianRace",
    "culture_id": "forest-green",
    "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.3",
-    "role": "grown child"
+    "id": "helstrom.household.01ArgonianHouseinside.16",
+    "role": "lodger"
    },
    "role": "resident",
    "trade": "plank-walk mender",
@@ -1226,10 +1226,18 @@
      "cites": [
       "place_note:helstrom/look"
      ]
+    },
+    {
+     "aspect": "backstory",
+     "text": "Meshu-Ka's grown daughter, she lodges with Xaleet-Ur's household now that her father's forge house is full.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:helstrom/look"
+     ]
     }
    ],
    "relations": [],
-   "age_band_why": "a grown child of the household",
+   "age_band_why": "a grown daughter of Meshu-Ka's, lodging away from the full forge house",
    "age_band": "young",
    "personality": {
     "situation": "she mends the city's plank walks",
