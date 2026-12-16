@@ -742,3 +742,5 @@
 {"item": "ask:relief-build-region1", "state": "start", "by": "deliver afde3de75d6d3c9e1 (relief, whole province, agent 3)", "evidence": "deliver afde3de75d6d3c9e1 (relief, whole province, agent 3)", "at": "2026-12-16T02:38:43Z"}
 {"item": "ask:i128-35:landed", "state": "done", "evidence": "relief page https://claude.ai/artifact/JDCsZQ5NMsBzm7ddD768qm v 1797358134-868d, linked on #127; owner approved the plan in chat 2026-12-15", "at": "2026-12-16T02:39:02Z"}
 {"item": "ask:i128-58:landed", "state": "done", "evidence": "fad97d3a1: Admission: others' swap is never a newcomer's debt; no compiler server outlives a tool build (#128 item 58)", "at": "2026-12-16T03:33:14Z"}
+{"item": "ask:i128-38", "state": "proven", "by": "place-dressing", "evidence": "place-dressing", "at": "2026-12-16T05:36:08Z"}
+{"item": "ask:i128-39", "state": "proven", "by": "place-dressing", "evidence": "place-dressing", "at": "2026-12-16T05:36:08Z"}
