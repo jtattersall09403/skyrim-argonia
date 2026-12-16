@@ -46,7 +46,7 @@ step "send" send
 # The pad layout follows controlmap.py (owner ruling #51): the machine's made controlmap.txt fetched, GAMEPLAY
 # re-applied, sent back; stack.ps1 on lays it in Data. No file there: make it once with controlmap.py from the BSA.
 controls() {
-  local t; t=$(mktemp -d)
+  local t; t=$(mktemp -d); trap 'rm -rf "${t:-}"' RETURN
   if "$run" get 'C:/argonia/controls/controlmap.txt' "$t/was.txt" 2>/dev/null; then
     python3 "$here/controlmap.py" --remap "$t/was.txt" "$t/controlmap.txt" && "$run" put "$t/controlmap.txt" 'C:/argonia/controls/controlmap.txt'
   else echo "controls: no C:\argonia\controls\controlmap.txt on the machine; make it with controlmap.py"; fi

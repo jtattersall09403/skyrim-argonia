@@ -154,7 +154,7 @@ PY
 sync_dir() {
   local src=$1 dst=$2 name=$3; shift 3; local r="${run:-$(dirname "${BASH_SOURCE[0]}")/run.sh}" man tmp held last plan win
   win=${dst//\//\\}
-  mkdir -p "$KEY_DIR/sent"; man="$KEY_DIR/sent/$name.manifest"; tmp=$(mktemp -d)
+  mkdir -p "$KEY_DIR/sent"; man="$KEY_DIR/sent/$name.manifest"; tmp=$(mktemp -d); trap 'rm -rf "${tmp:-}"' RETURN
   [ -d "$src" ] && tree_manifest "$src" "$@" > "$tmp/new" || : > "$tmp/new"
   local newkey; newkey=$(sha256sum < "$tmp/new" | cut -c1-16)
   held=$("$r" ps "Get-Content '$win\\.sent' -EA SilentlyContinue" 2>/dev/null | tr -d '\r[:space:]')

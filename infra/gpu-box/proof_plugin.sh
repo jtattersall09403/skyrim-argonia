@@ -39,7 +39,7 @@ p="$to\\argonia-proof\\SKSE\\Plugins"
   || { echo "proof plugin: $dll not built or not copied (a running game holds the staged copy?)" >&2; exit 1; }
 "$run" put "$exp"/*.txt "C:/argonia/ours/derived-proof/argonia-proof/SKSE/Plugins/ArgoniaRecorder/" >/dev/null \
   || { echo "proof plugin: the station files not sent" >&2; exit 1; }
-seqf=$(mktemp -d)/ArgoniaProvingGround.seq
+seqd=$(mktemp -d); trap 'rm -rf "$seqd"' EXIT; seqf=$seqd/ArgoniaProvingGround.seq
 (cd "$repo" && bash tools/ArgoniaPlugin/plugin.sh seq "$esp" "$seqf") >/dev/null \
   || { echo "proof plugin: the stations plugin's SEQ file not made (plugin.sh seq)" >&2; exit 1; }
 "$run" ps "New-Item -ItemType Directory -Force -Path $to\\argonia-proof\\SEQ | Out-Null" >/dev/null

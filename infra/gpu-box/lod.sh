@@ -208,7 +208,7 @@ do_send() {  # each file only when the machine's copy differs
   if [ -z "$k" ]; then "$run" ps "Remove-Item $MWORK\\lodmodels -Recurse -Force -EA SilentlyContinue" >/dev/null; echo "send: no LOD models"
   elif [ "$k" = "$have" ]; then echo "send: LOD models current ($k)"
   else
-    local tmp; tmp=$(mktemp -d); tar -cf "$tmp/lodmodels.tar" -C "$lm" meshes; echo "$k" > "$tmp/.key"
+    local tmp; tmp=$(mktemp -d); trap 'rm -rf "${tmp:-}"' RETURN; tar -cf "$tmp/lodmodels.tar" -C "$lm" meshes; echo "$k" > "$tmp/.key"
     "$run" ps "Remove-Item $MWORK\\lodmodels -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force $MWORK\\lodmodels | Out-Null" >/dev/null
     "$run" put "$tmp/lodmodels.tar" "$MW/lodmodels/lodmodels.tar" >/dev/null
     "$run" ps "tar -xf $MWORK\\lodmodels\\lodmodels.tar -C $MWORK\\lodmodels; Remove-Item $MWORK\\lodmodels\\lodmodels.tar" >/dev/null
@@ -368,14 +368,14 @@ do_archive() {
   local bucket=${ARGONIA_PRIVATE_BUCKET:-argonia-private-050977237313} k obj tmp
   keys; k=$(key); obj="nw/lod/$k.tar"
   if [ -z "${LOD_FORCE:-}" ] && aws s3 ls "s3://$bucket/$obj" >/dev/null 2>&1; then echo "archive: s3://$bucket/$obj there; skipped"; return; fi
-  tmp=$(mktemp -d)
+  tmp=$(mktemp -d); trap 'rm -rf "${tmp:-}"' RETURN
   "$run" ps "Set-Location '$MOD'; tar -cf C:\\argonia\\lod\\lod.tar *" >/dev/null
   "$run" get 'C:/argonia/lod/lod.tar' "$tmp/lod.tar"
   aws s3 cp --only-show-errors "$tmp/lod.tar" "s3://$bucket/$obj"
   "$run" ps 'Remove-Item C:\argonia\lod\lod.tar' >/dev/null
   echo "archive: $(du -m "$tmp/lod.tar" | cut -f1) MB -> s3://$bucket/$obj"; rm -r "$tmp"
   if [ -f "$lm/manifest.json" ]; then  # the derived LOD models beside it
-    tmp=$(mktemp -d); tar -cf "$tmp/lodmodels.tar" -C "$lm" .
+    rm -rf "$tmp"; tmp=$(mktemp -d); tar -cf "$tmp/lodmodels.tar" -C "$lm" .
     aws s3 cp --only-show-errors "$tmp/lodmodels.tar" "s3://$bucket/nw/lodmodels/$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["key"])' "$lm/manifest.json").tar"
     rm -r "$tmp"
   fi
