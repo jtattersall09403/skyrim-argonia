@@ -1030,6 +1030,8 @@ class Tree:
         for w in s.writes:
             p = self.path_of(w)
             if p is not None and not p.exists():
+                if p.name.startswith("check") and s.checks and blackout_on():
+                    continue  # its check's own report: the blackout skipped the check that writes it
                 return f"its output {w.split(':', 1)[1]} is missing"
         if s.owns:
             held = self.stamp(s).get("outputs") or {}

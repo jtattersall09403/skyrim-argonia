@@ -374,14 +374,35 @@ function Link-Resources {  # into Data while the tools run
 # (current) grass precache for the current load order"), made by FasterNGIO from the laid Data and Plugins.txt without
 # the game (its README), for our worlds alone by NGIO's Only-pregenerate-world-spaces with --world all. Its save point
 # is grass.key in its folder: a cache that stands for -GrassKey is linked again, never made again.
+function Get-Masters($file) {  # the MAST names of a plugin's TES4 header
+  $fs = [IO.File]::OpenRead($file); try { $h = New-Object byte[] 24; [void]$fs.Read($h, 0, 24)
+    $n = [BitConverter]::ToUInt32($h, 4); $b = New-Object byte[] $n; [void]$fs.Read($b, 0, $n) } finally { $fs.Close() }
+  $i = 0; while ($i + 6 -le $n) { $sig = [Text.Encoding]::ASCII.GetString($b, $i, 4); $len = [BitConverter]::ToUInt16($b, $i + 4)
+    if ($sig -eq 'MAST') { [Text.Encoding]::ASCII.GetString($b, $i + 6, $len).TrimEnd([char]0) }; $i += 6 + $len }
+}
 function Make-Grass {
   $mark = "$GrassOut\grass.key"
   if ($GrassKey -and (Test-Path $mark) -and (Get-Content $mark -Raw).Trim() -eq $GrassKey) { Say "grass: the cache stands for $GrassKey" }
   else {
     Remove-Item $GrassOut -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force "$GrassOut\Grass" | Out-Null
-    $cfg = "$Work\grass-ngio.ini"
-    Set-Content $cfg @('[GrassConfig]', "Only-pregenerate-world-spaces = `"$($Worlds -join ';')`"", 'Use-grass-cache = true', 'Only-load-from-cache = true') -Encoding ASCII
-    $fa = @('--data', $Data, '--plugins', $PluginsFile, '--game-ini-dir', $Ini.TrimEnd('\'), '--out', "$GrassOut\Grass", '--world', 'all', '--ngio-config', $cfg) + @($Settings.grass.args)
+    $cfg = "$Work\grass-ngio.ini"   # unquoted: quoted names matched no world ("every worldspace ... is skipped", 11:20)
+    Set-Content $cfg @('[GrassConfig]', "Only-pregenerate-world-spaces = $($Worlds -join ';')", 'Use-grass-cache = true', 'Only-load-from-cache = true') -Encoding ASCII
+    # the masters the game loads unlisted (its own five, then Skyrim.ccc's present in Data), ahead of Plugins.txt:
+    # FasterNGIO reads Plugins.txt alone and stopped on "missing master in load order: ccbgssse001-fish.esm" (11:02)
+    $listed = @(Get-Content $PluginsFile | % { $_.TrimStart('*').Trim() } | ? { $_ -and -not $_.StartsWith('#') })
+    $implicit = @('Skyrim.esm', 'Update.esm', 'Dawnguard.esm', 'HearthFires.esm', 'Dragonborn.esm') + @(Get-Content "$Game\Skyrim.ccc" -EA SilentlyContinue)
+    $pre = @($implicit | ? { $_ -and $_ -notin $listed -and (Test-Path "$Data\$_") } | % { "*$_" })
+    # an enabled plugin whose master is not loaded is left out, as the game leaves it (the small world's Data holds our
+    # plugins but not the real world file they name: "missing master in load order: argonianewworld.esm", 11:11)
+    $rows = @($pre + @(Get-Content $PluginsFile | ? { $_ -match '^\*' }))
+    do {
+      $on = @($rows | % { $_.TrimStart('*').ToLower() }); $drop = @()
+      foreach ($r in $rows) { $n = $r.TrimStart('*'); if (-not (Test-Path "$Data\$n")) { $drop += $r; continue }
+        foreach ($m in Get-Masters "$Data\$n") { if ($m.ToLower() -notin $on) { $drop += $r; Say "grass: $n left out (master $m not loaded)"; break } } }
+      $rows = @($rows | ? { $_ -notin $drop })
+    } while ($drop.Count)
+    $gp = "$Work\grass-plugins.txt"; Set-Content $gp $rows -Encoding ASCII
+    $fa = @('--data', $Data, '--plugins', $gp, '--game-ini-dir', $Ini.TrimEnd('\'), '--out', "$GrassOut\Grass", '--world', 'all', '--ngio-config', $cfg) + @($Settings.grass.args)
     Say "grass: FasterNGIO $($fa -join ' ')"
     $t0 = Get-Date
     & "$Tools\fasterngio\FasterNGIO.exe" @fa *>> "$Work\logs\grass-tool.log"

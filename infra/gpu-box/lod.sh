@@ -261,6 +261,8 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
     while IFS= read -r why; do [ -z "$why" ] || fault "the world file is not settled: $why"; done < <(tools/newworld/rebuild.sh settled | grep -v '^settled:' || true)
   fi
   [ -f "$bin/ArgoniaPlugin.dll" ] || flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
+  # a file the worldspaces step has split was mapped and checked before it: its map box is the split's (small/__init__.py, map)
+  { [ -f "$src/worldspaces.json" ] && dotnet "$bin/ArgoniaPlugin.dll" newworld worldspaces applied "$src/ArgoniaNewWorld.esm" "$src/worldspaces.json" >/dev/null 2>&1 && echo "map: applied before the worldspaces step" > "$out/map-check.txt"; } ||
   dotnet "$bin/ArgoniaPlugin.dll" nwmap check "$src/ArgoniaNewWorld.esm" "$src/map" > "$out/map-check.txt" 2>&1 || fault "the map and plan against the world file: $(tail -3 "$out/map-check.txt" | tr '\n' ' ') (lod.sh map)"
   "$PY" -m tools.newworld.world.lodplan preflight --plugin "$src" --lodmodels "$lm/manifest.json" --places "$PLACES" | tee -a "$f" || bad=1
   keys || fault "the step keys cannot be computed"
