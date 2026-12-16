@@ -1015,3 +1015,26 @@ def test_a_door_with_its_own_surround_stands_in_a_wall_never_free(monkeypatch):
     w = {"id": "p.W", "kind": "building", "base": "wall", "pos": [0, 0, 0], "rot": [0, 0, 0]}
     assert doors.wall_behind(d, [d, p, w], {})["id"] == "p.W"
     assert doors.wall_behind(d, [d, p, dict(w, pos=[0, 400, 0])], {}) is None     # 4 m in front of the wall
+
+
+def test_release_lets_go_of_the_door_checks_held_readings():
+    """The draft check calls doors.release() after the door check: every per-run reading it held is let go."""
+    from tools.places import shape
+    doors._POSED["x"] = 1
+    doors._DOOR_PLACEMENTS["b"] = {}
+    doors._SRC_SPACE[("s", "exterior", "r")] = ([], {}, None)
+    shape._POSED["p"] = 1
+    doors.release()
+    assert not doors._POSED and not doors._DOOR_PLACEMENTS and not doors._SRC_SPACE and not shape._POSED
+
+
+def test_source_spaces_held_are_bounded(monkeypatch, tmp_path):
+    from tools.places.draft import io as dio
+
+    class B:
+        spaces, bases = {}, {}
+    monkeypatch.setattr(dio, "peek", lambda bid, root=None: B())
+    doors._SRC_SPACE.clear()
+    for i in range(doors.SRC_KEPT + 5):
+        doors._source_space(f"src.{i}", "room", tmp_path)
+    assert len(doors._SRC_SPACE) == doors.SRC_KEPT

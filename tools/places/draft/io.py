@@ -69,6 +69,18 @@ def load(bundle_id: str, root: Path = BUNDLES) -> Bundle:
     return _load(bdir)
 
 
+def peek(bundle_id: str, root: Path = BUNDLES) -> Bundle:
+    """A bundle read for a look and let go: the run's kept copy when it has one, else a fresh read that is not kept."""
+    bdir = root / bundle_id
+    if not (bdir / "bundle.json").exists():
+        raise FileNotFoundError(f"bundle {bundle_id} not found under {root}")
+    if READ_ONLY:
+        got = _LOADED.get((str(bdir), (bdir / "bundle.json").stat().st_mtime_ns))
+        if got is not None:
+            return got
+    return _load(bdir)
+
+
 def _load(bdir: Path) -> Bundle:
     parsed = _parsed(bdir)
     meta, bases, npcs, spaces = parsed

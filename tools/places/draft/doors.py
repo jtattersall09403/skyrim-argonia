@@ -935,28 +935,30 @@ def _built_index_build(bundles: Path | None = None) -> dict:
     return ix
 
 
-_SRC_BUNDLE: dict = {}
+_SRC_SPACE: dict = {}
+SRC_KEPT = 8   # source spaces held at once: each holds its bundle's bases and ground, and a check reads ~90 sources
 
 
 def _source_space(bid: str, space: str, bundles: Path | None):
+    """A source space's refs, bases and ground (exterior), the last SRC_KEPT read held: holding every source a place's
+    doors were carried from (Helstrom: ~90 bundles, ~70 grounds) held them all to the end of the draft check."""
     from tools.places.draft import io
-    key = (bid, space)
-    if key not in _SRC:
-        # one parse of a bundle for all its spaces (a Helstrom check asked 4,794 times, each space's parse the whole
-        # bundle again)
-        bk = (bid, str(bundles or io.BUNDLES))
-        if bk not in _SRC_BUNDLE:
-            _SRC_BUNDLE[bk] = io.load(bid, bundles or io.BUNDLES)
-        b = _SRC_BUNDLE[bk]
-        refs = b.spaces[space].refs if space in b.spaces else []
-        g = None
-        if space == "exterior":
-            try:
-                g = b.ground
-            except Exception:  # noqa: BLE001 - a bundle with no ground is measured on its pieces alone
-                g = None
-        _SRC[key] = (refs, with_catalogue(refs, b.bases), g)
-    return _SRC[key]
+    key = (bid, space, str(bundles or io.BUNDLES))
+    if key in _SRC_SPACE:
+        _SRC_SPACE[key] = _SRC_SPACE.pop(key)
+        return _SRC_SPACE[key]
+    b = io.peek(bid, bundles or io.BUNDLES)
+    refs = b.spaces[space].refs if space in b.spaces else []
+    g = None
+    if space == "exterior":
+        try:
+            g = b.ground
+        except Exception:  # noqa: BLE001 - a bundle with no ground is measured on its pieces alone
+            g = None
+    _SRC_SPACE[key] = (refs, with_catalogue(refs, b.bases), g)
+    while len(_SRC_SPACE) > SRC_KEPT:
+        _SRC_SPACE.pop(next(iter(_SRC_SPACE)))
+    return _SRC_SPACE[key]
 
 
 def source_reading(door: dict, bundles: Path | None = None, out: float | None = None) -> tuple[dict | None, dict | None]:
@@ -2158,6 +2160,14 @@ def with_land(ground, pdir: Path):
     return ground
 
 
+def release() -> None:
+    """Let go of what the door check held for its run (posed leaves and pieces, makers' placements, the place's inputs,
+    source spaces): a Helstrom draft check held ~1 GB of them through every check after the doors."""
+    from tools.places import shape
+    for kept in (_POSED, _PLACEMENTS, _DOOR_PLACEMENTS, _INPUTS, _SRC_SPACE, shape._POSED):
+        kept.clear()
+
+
 def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
     """Every door of every space of the place: the exterior with its ground, each room on its own pieces."""
     from tools.places.heavy_lock import heavy_lock
@@ -2764,7 +2774,7 @@ def cache_verify(bundles: Path | None = None) -> list[str]:
                               ("doors-built-index", _built_index_build, _built_index)):
         _PAIRS.clear()
         _SRC.clear()
-        _SRC_BUNDLE.clear()
+        _SRC_SPACE.clear()
         if build(bundles) != kept(bundles):
             bad.append(f"doors cache: {name} differs from a fresh reading of the bundles: its kept results dropped")
             shutil.rmtree(rowcache.root() / name, ignore_errors=True)

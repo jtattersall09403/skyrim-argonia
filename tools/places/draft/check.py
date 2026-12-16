@@ -489,6 +489,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     from tools.places.look import piecekeep
     with piecekeep.kept():   # each door's reading kept by exactly what it read (look/piecekeep.py)
         door_found, door_problems = doors_mod.accepted_split(doors_mod.place_faults(place_id, places, bundles), pdir)
+    doors_mod.release()      # the door check's held meshes and placements, ~1 GB at Helstrom, not read again
     # the stale owed rows judged once, over every door finding: the door check's and the arrivals' (13b)
     door_bad, door_owed = doors_mod.owed_split(door_found, pdir, stale=True, also=arr_found)
     bad += door_bad + door_problems
