@@ -815,3 +815,5 @@
 {"item": "ask:i128-50", "state": "start", "by": "walk-fixes-128", "evidence": "walk-fixes-128", "at": "2026-12-16T07:41:40Z", "lane": "worktree-agent-a38f55fdb8f4df161"}
 {"item": "ask:i128-55", "state": "start", "by": "walk-fixes-128", "evidence": "walk-fixes-128", "at": "2026-12-16T07:41:40Z", "lane": "worktree-agent-a38f55fdb8f4df161"}
 {"item": "ask:i128-12:landed", "state": "done", "evidence": "b8910eb61: Okeeh's lines say what she sells: dried fish and salted meat, no lamp oil, no pot (ask:i128-12)", "at": "2026-12-16T07:33:04Z"}
+{"item": "ask:i128-51:landed", "state": "done", "evidence": "49b05c791: Main menu and loading screen: plates unmirrored and sized to fill from the walk's stills; Bethesda logo, updates panel a", "at": "2026-12-16T07:42:07Z"}
+{"item": "ask:i128-50:landed", "state": "done", "evidence": "49b05c791: Main menu and loading screen: plates unmirrored and sized to fill from the walk's stills; Bethesda logo, updates panel a", "at": "2026-12-16T07:42:07Z"}
