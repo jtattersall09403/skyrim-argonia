@@ -372,6 +372,27 @@ def _row_job(s: int):
     return s, runs, rec
 
 
+def row_key(code: str, window, frame, h: np.ndarray, sample: int, s: int, xs: list[dict], digest: dict) -> str:
+    """The digest one row of references (cell row `s`) is kept under: the code key, the rule's numbers, the box's frame,
+    the height samples the row's things can reach (the relief's too, as `h` is base + relief) and each thing with its
+    base's collision digest. Nothing outside the row's own content enters it."""
+    import hashlib
+    x0u, ytop, step = frame
+    cs = params.CELL_SIZE
+    hk = hashlib.blake2b(digest_size=16)
+    hk.update(json.dumps([code, cs, params.AGENT_CLIMB, params.AGENT_HEIGHT, list(window), [x0u, ytop, step], list(h.shape), sample]).encode())
+    far_s = max(x["reach"] for x in xs)
+    ra = max(int((ytop - ((s + 1) * CELL + far_s)) // step) - 1, 0)
+    rb = min(int((ytop - (s * CELL - far_s)) // step) + 3, h.shape[0])
+    ca = max(int((window[0] * cs - x0u) // step) - 2, 0)
+    cb = min(int((window[1] * cs - x0u) // step) + 3, h.shape[1])
+    hk.update(np.ascontiguousarray(h[ra:rb, ca:cb]).tobytes())
+    for x in xs:
+        hk.update(json.dumps([x["k"], x["pos"], x["rot"], x["scale"], x["box"], x["inside"], x["who"]]).encode())
+        hk.update(digest.get(x["k"], b""))
+    return hk.hexdigest()
+
+
 def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, frame, cache: Path | None = None, resolver=None,
                sample: int = 8, workers: int | None = None, exclude: Cleared | None = None) -> dict:
     """The new world's placed collision for the cells of `box`, reduced to the voxel columns it blocks (solid.py):
@@ -458,18 +479,7 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
     code = row_code_key()
     keys = {}
     for s, xs in rows.items():
-        hk = hashlib.blake2b(digest_size=16)
-        hk.update(json.dumps([code, cs, params.AGENT_CLIMB, params.AGENT_HEIGHT, list(window), [x0u, ytop, step], list(h.shape), sample]).encode())
-        far_s = max(x["reach"] for x in xs)
-        ra = max(int((ytop - ((s + 1) * CELL + far_s)) // step) - 1, 0)
-        rb = min(int((ytop - (s * CELL - far_s)) // step) + 3, h.shape[0])
-        ca = max(int((window[0] * cs - x0u) // step) - 2, 0)
-        cb = min(int((window[1] * cs - x0u) // step) + 3, h.shape[1])
-        hk.update(np.ascontiguousarray(h[ra:rb, ca:cb]).tobytes())
-        for x in xs:
-            hk.update(json.dumps([x["k"], x["pos"], x["rot"], x["scale"], x["box"], x["inside"], x["who"]]).encode())
-            hk.update(digest.get(x["k"], b""))
-        keys[s] = hk.hexdigest()
+        keys[s] = row_key(code, window, (x0u, ytop, step), h, sample, s, xs, digest)
     built: dict[int, tuple] = {}
     stale = []
     if cache is not None:

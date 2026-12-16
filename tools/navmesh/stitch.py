@@ -421,6 +421,14 @@ def _salt(grid: Grid, world_local: int) -> bytes:
     return h.digest()
 
 
+def cell_key(salt: bytes, digests: dict, c: tuple) -> str:
+    """A cell's stitch key: the salt, its raw mesh's digest and those of the cells two out, nothing else."""
+    h = hashlib.sha256(salt + digests[c])
+    for dx, dy in KEY_RING:
+        h.update(digests.get((c[0] + dx, c[1] + dy)) or b"-")
+    return h.digest().hex()
+
+
 def _read_meta(p: Path):
     try:
         with open(p, "rb") as f:
@@ -452,12 +460,7 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
                 pass
     cells = {k for k, d in digests.items() if d is not None}
     salt = _salt(grid, world_local)
-    keys = {}
-    for (x, y) in cells:
-        h = hashlib.sha256(salt + digests[(x, y)])
-        for dx, dy in KEY_RING:
-            h.update(digests.get((x + dx, y + dy)) or b"-")
-        keys[(x, y)] = h.digest().hex()
+    keys = {c: cell_key(salt, digests, c) for c in cells}
     meta = {}
     built = set()
     for c in cells:
