@@ -745,3 +745,62 @@
 {"item": "ask:i128-38", "state": "proven", "by": "place-dressing", "evidence": "place-dressing", "at": "2026-12-16T05:36:08Z"}
 {"item": "ask:i128-39", "state": "proven", "by": "place-dressing", "evidence": "place-dressing", "at": "2026-12-16T05:36:08Z"}
 {"item": "ask:relief-build-region1", "state": "start", "by": "deliver a4eb9b92347350a06 (relief, agent 5)", "evidence": "deliver a4eb9b92347350a06 (relief, agent 5)", "at": "2026-12-16T06:31:56Z"}
+{"item": "ask:i124-4:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i124-5:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i126-1:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i126-2:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i126-3:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i126-4:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i128-2:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i128-3:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i128-4:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i128-6:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i128-6:seen", "state": "done", "evidence": "proven shape (flag-gated topics (MN01 own-five pick)): on the play machine at 05ef93e76", "at": "2026-12-16T07:06:08Z"}
+{"item": "ask:i128-8:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-9:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-10:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-10:seen", "state": "done", "evidence": "proven shape (topic and journal text, quest-build): on the play machine at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-11:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-12:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-13:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-13:seen", "state": "done", "evidence": "proven shape (topic and journal text, quest-build): on the play machine at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-14:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-15:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-16:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-17:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-18:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-19:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-20:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-21:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-22:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-22:seen", "state": "done", "evidence": "proven shape (topic and journal text, quest-build): on the play machine at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-23:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-24:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-25:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-26:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-27:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-28:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-29:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-30:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-31:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-32:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-32:seen", "state": "done", "evidence": "proven shape (world-build ecology patch: placed creatures and the stage's people groups): on the play machine at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-33:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-35:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-36:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-38:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-38:seen", "state": "done", "evidence": "proven shape (place-dressing): on the play machine at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-39:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-39:seen", "state": "done", "evidence": "proven shape (place-dressing): on the play machine at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-40:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-41:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-42:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-43:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-49:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-52:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-53:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-55:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-56:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-57:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-58:deployed", "state": "done", "evidence": "the play machine updated with main at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
+{"item": "ask:i128-58:seen", "state": "done", "evidence": "proven shape (tool-only change, nothing in the game): on the play machine at 05ef93e76", "at": "2026-12-16T07:06:09Z"}
