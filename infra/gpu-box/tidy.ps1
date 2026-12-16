@@ -4,7 +4,8 @@
 # game, the laid LOD, the tools, or the owner's saves (logs\saves.zip, My Games).
 #   always: installers in downloads (setup.ps1 fetches again), the bench's world-file copy (bench_deploy.sh sends it
 #   again), push leftovers, temp files and our logs older than 14 days
-#   under the floor (-FloorGB, 30: lod.sh preflight's): the SKSE plugin's build tree (skse_build remakes it)
+#   under the floor (-FloorGB, 30: lod.sh preflight's): the SKSE plugin's build tree (skse_build remakes it), then the
+#   small world's LOD outputs (its proof is kept in proved.txt; a selftest makes them again)
 param([int]$FloorGB = 30)
 $ErrorActionPreference = 'Continue'
 $free0 = (Get-PSDrive C).Free
@@ -16,7 +17,10 @@ Drop @(Get-ChildItem C:\argonia\MO2\push -File -Filter *.tar -EA SilentlyContinu
 $old = (Get-Date).AddDays(-1)
 Drop @(Get-ChildItem C:\Windows\Temp, $env:TEMP -Force -EA SilentlyContinue | ? LastWriteTime -lt $old | % FullName)
 Drop @(Get-ChildItem C:\argonia\logs -File -Filter *.log -Recurse -EA SilentlyContinue | ? LastWriteTime -lt (Get-Date).AddDays(-14) | % FullName)
-if ((Get-PSDrive C).Free -lt $FloorGB * 1GB) { Drop @('C:\argonia\skse\build') }
+# the small world's outputs only between selftests: its game folder stands while one runs (unlaid at its end)
+$late = @('C:\argonia\skse\build') + $(if (Test-Path C:\argonia\lod-small\game) { @() } else { @('C:\argonia\lod-small\out', 'C:\argonia\lod-small\mod') })
+foreach ($p in $late) {
+  if ((Get-PSDrive C).Free -lt $FloorGB * 1GB) { Drop @($p) } }
 $free1 = (Get-PSDrive C).Free
 "tidy: C: free {0:N1} GB -> {1:N1} GB (floor $FloorGB GB)" -f ($free0 / 1GB), ($free1 / 1GB)
 if ($free1 -lt $FloorGB * 1GB) { "tidy: STILL UNDER THE FLOOR" }
