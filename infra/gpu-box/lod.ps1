@@ -374,6 +374,16 @@ function Link-Resources {  # into Data while the tools run
 # (current) grass precache for the current load order"), made by FasterNGIO from the laid Data and Plugins.txt without
 # the game (its README), for our worlds alone by NGIO's Only-pregenerate-world-spaces with --world all. Its save point
 # is grass.key in its folder: a cache that stands for -GrassKey is linked again, never made again.
+# A combo box with no label, found by the items it lists (DynDOLOD's grass density lists 0%..100%), set to one item:
+# CB_SELECTSTRING, then CBN_SELCHANGE to its parent as a user's pick sends it; read back
+function Set-Combo($proc, $marker, $value) {
+  $cb = Controls $proc | ? { [W]::Cls($_) -like '*ComboBox*' -and ([W]::Items($_) -contains $marker) } | Select -First 1
+  if (-not $cb) { Dump $proc "no combo listing '$marker'"; throw "${Step}: no combo box listing '$marker'" }
+  [void][W]::SendMessage($cb, 0x014D, [IntPtr](-1), [string]$value)
+  [void][W]::SendMessage([W]::GetParent($cb), 0x0111, [IntPtr](1 -shl 16), $cb)
+  $now = [W]::Text($cb); Say "combo '$marker': set to '$now'"
+  if ($now -ne $value) { throw "${Step}: the combo listing '$marker' reads '$now', not '$value'" }
+}
 function Get-Masters($file) {  # the MAST names of a plugin's TES4 header
   $fs = [IO.File]::OpenRead($file); try { $h = New-Object byte[] 24; [void]$fs.Read($h, 0, 24)
     $n = [BitConverter]::ToUInt32($h, 4); $b = New-Object byte[] $n; [void]$fs.Read($b, 0, $n) } finally { $fs.Close() }
@@ -674,7 +684,7 @@ switch ($Step) {
     # static LOD only: the boxes of lod-settings.json's dyndolod.untick make what only DynDOLOD's own plugins use
     # (dynamic LOD, occlusion data, the terrain underside), and this job never enables those plugins
     foreach ($c in @($Settings.dyndolod.untick)) { Set-Check $p $c $false }
-    if ($GrassOn) { foreach ($c in @($Settings.dyndolod.tick_grass)) { Set-Check $p $c $true } }
+    if ($GrassOn) { foreach ($c in @($Settings.dyndolod.tick_grass)) { Set-Check $p $c $true }; Set-Combo $p '100%' $Settings.grass.density }
     Dump $p 'before OK'
     Click $p 'OK'
     }
@@ -692,6 +702,10 @@ switch ($Step) {
       Say "dyndolod: $bto object LOD files of $w under $($Out.dyndolod)"
       if (-not $bto) { $p | Stop-Process -Force; throw "dyndolod: no object LOD of $w under $($Out.dyndolod) (its preset's OutputPath)" }
     }
+    # the grass cache is read only while DynDOLOD runs (19 GB for the province, 16:00): deleted once its LOD is whole
+    if ($GrassOn -and -not $Small) {   # its links in Data too (a hard link keeps the bytes); only the files it linked
+      foreach ($f in [IO.Directory]::EnumerateFiles("$GrassOut\Grass")) { [IO.File]::Delete("\\?\$Data\Grass\" + [IO.Path]::GetFileName($f)) }
+      Remove-Item $GrassOut -Recurse -Force -EA SilentlyContinue; Say "grass: the cache and its links deleted; its LOD is made ($([math]::Round((Get-PSDrive C).Free / 1GB, 1)) GB free)" }
     Set-OutputKey dyndolod   # the output is whole at the finish line: marked before the leaving of the tool, which is ours
     # the finish dialog (a few seconds after the finish line) offers 'Save and Exit' when plugins were made and
     # 'Exit DynDOLOD' when none were; waited for, so the tool is never stopped while it still writes

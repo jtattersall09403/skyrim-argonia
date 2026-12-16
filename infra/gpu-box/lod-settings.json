@@ -42,14 +42,15 @@
   ]
  },
  "grass": {
-  "about": "Distant grass (owner, #128). on=false makes the far landscape without grass: no cache, TexGen and DynDOLOD's grass boxes left as they are. The cache is made by FasterNGIO on the machine, headless, from the laid Data and Plugins.txt, for our worlds alone (Only-pregenerate-world-spaces); placement 'vanilla' because the game itself, with no NGIO loaded, grows the loaded cells' grass by the engine's own placement, and the LOD must meet it; DynDOLOD's grass mode 1 (dyndolod.info Help/Grass-LOD: 'In case No Grass In Objects is not used in the game, set Mode to 1'). tick_grass boxes are ticked only while on.",
+  "about": "Distant grass (owner, #128). on=false makes the far landscape without grass: no cache, TexGen and DynDOLOD's grass boxes left as they are. The cache is made by FasterNGIO on the machine, headless, from the laid Data and Plugins.txt, for our worlds alone (Only-pregenerate-world-spaces); placement 'vanilla' because the game itself, with no NGIO loaded, grows the loaded cells' grass by the engine's own placement, and the LOD must meet it; DynDOLOD's grass mode 1 (dyndolod.info Help/Grass-LOD: 'In case No Grass In Objects is not used in the game, set Mode to 1'). tick_grass boxes are ticked only while on. density: DynDOLOD's grass density (dyndolod.info Help/Grass-LOD: 'use 50% or less' for HD grass); at 100% the province's grass LOD filled 14.5 GB and the disk (16:00).",
   "on": true,
-  "rev": 1,
+  "rev": 2,
   "args": [
    "--placement",
    "vanilla",
    "--reject",
    "auto"
-  ]
+  ],
+  "density": "50%"
  }
 }
