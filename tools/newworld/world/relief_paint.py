@@ -43,7 +43,27 @@ def _relief_ring(plugin: Path):
     return [(cx + dx, cy + dy) for cx, cy in RR.cells(plugin.parent) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
 
 
-def plan(plugin: Path) -> dict[str, bytes]:
+_W: dict = {}
+
+
+def _init(legend, g, plugin_tex, wants):
+    from tools.newworld.world import texture as tx
+    _W.update(p=tx.Painter(legend), g=g, tex=Path(plugin_tex), wants=wants)
+
+
+def _paint(cy: int) -> tuple[int, bytes]:
+    """One row of cells painted again, spliced into the base's row: the cells' quadrants only."""
+    from tools.newworld.world import texture as tx
+    g, qb = _W["g"], _W["qb"]
+    data, _ = tx.encode_row(_W["p"], g, cy)
+    row = bytearray((_W["tex"] / f"cy{cy:+04d}.bin").read_bytes())
+    for cx in _W["wants"][cy]:
+        o = (cx - g["cx0"]) * 4 * qb
+        row[o:o + 4 * qb] = data[o:o + 4 * qb]
+    return cy, bytes(row)
+
+
+def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
     from tools.newworld.world import texture as tx
     want = cells(plugin)
     if not want:
@@ -52,19 +72,25 @@ def plan(plugin: Path) -> dict[str, bytes]:
     g = json.loads((plugin / "land/manifest.json").read_text())["grid"]
     qb = int(man["quad_bytes"])
     legend = json.loads((tx.LC / "legend.json").read_text())
-    p = tx.Painter(legend)
-    out = {}
-    for cy in sorted({c[1] for c in want}):
-        name = f"cy{cy:+04d}.bin"
-        if name not in man["shards"]:
-            continue
-        data, _ = tx.encode_row(p, g, cy)
-        row = bytearray((plugin / "tex" / name).read_bytes())
-        for cx in sorted(c[0] for c in want if c[1] == cy):
-            o = (cx - g["cx0"]) * 4 * qb
-            row[o:o + 4 * qb] = data[o:o + 4 * qb]
-        out[name] = bytes(row)
-    return out
+    wants: dict[int, list[int]] = {}
+    for cx, cy in sorted(want):
+        if f"cy{cy:+04d}.bin" in man["shards"]:
+            wants.setdefault(cy, []).append(cx)
+    rows = sorted(wants)
+    n = tx.WORKERS if workers is None else workers
+    if n <= 1:
+        _init_pool(legend, g, str(plugin / "tex"), wants, qb)
+        results = map(_paint, rows)
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(n, initializer=_init_pool, initargs=(legend, g, str(plugin / "tex"), wants, qb)) as ex:
+            results = list(ex.map(_paint, rows))
+    return {f"cy{cy:+04d}.bin": data for cy, data in results}
+
+
+def _init_pool(legend, g, tex, wants, qb):
+    _init(legend, g, tex, wants)
+    _W["qb"] = qb
 
 
 def apply(plugin: Path) -> dict:

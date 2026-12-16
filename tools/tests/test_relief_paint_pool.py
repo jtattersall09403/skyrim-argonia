@@ -1,0 +1,33 @@
+"""relief_paint.plan paints its rows in a pool: the bytes equal one worker's, on a tiny synthetic plugin."""
+from __future__ import annotations
+
+import json
+
+from tools.newworld.world import relief_paint as RP
+from tools.newworld.world import texture as tx
+
+QB = 3
+
+
+def test_pool_equals_one_worker(tmp_path, monkeypatch):
+    plugin = tmp_path / "plugin"
+    (plugin / "tex").mkdir(parents=True)
+    (plugin / "land").mkdir()
+    cxs, cys = [0, 1, 2, 3], [5, 6, 7]
+    grid = {"cx0": 0, "cy_top": 7}
+    (plugin / "land/manifest.json").write_text(json.dumps({"grid": grid}))
+    names = [f"cy{cy:+04d}.bin" for cy in cys]
+    (plugin / "tex/manifest.json").write_text(json.dumps({"quad_bytes": QB, "shards": names}))
+    for n in names:
+        (plugin / "tex" / n).write_bytes(b"\x00" * (len(cxs) * 4 * QB))
+    want = {(0, 5), (2, 5), (1, 6), (3, 6), (2, 7)}
+    monkeypatch.setattr(RP, "cells", lambda p: want)
+    monkeypatch.setattr(tx, "LC", tmp_path)
+    (tmp_path / "legend.json").write_text("{}")
+    monkeypatch.setattr(tx, "Painter", lambda legend: object())
+    monkeypatch.setattr(tx, "encode_row", lambda p, g, cy: (bytes([cy]) * (len(cxs) * 4 * QB), {}))
+    one = RP.plan(plugin, workers=1)
+    many = RP.plan(plugin, workers=2)
+    assert one == many and sorted(one) == names
+    row = one["cy+005.bin"]
+    assert row[:4 * QB] == bytes([5]) * 4 * QB and row[4 * QB:8 * QB] == b"\x00" * 4 * QB
