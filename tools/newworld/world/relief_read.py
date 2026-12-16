@@ -38,7 +38,8 @@ def manifest(out: Path) -> dict | None:
 
 
 def on(out: Path) -> bool:
-    return manifest(out) is not None and (Path(out) / "relief/read/done.json").exists()
+    d = Path(out) / "relief/read/done.json"
+    return manifest(out) is not None and d.exists() and json.loads(d.read_text()).get("key") is not None
 
 
 def path(out: Path, name: str) -> Path:
@@ -52,9 +53,13 @@ def path(out: Path, name: str) -> Path:
 
 
 def heightmap_of(man: dict) -> Path:
-    """For a reader holding the land manifest: its heightmap, base or relief (out = the heightmap's terrain/'s parent)."""
+    """For a reader holding the land manifest: the relief's heights when on, else the manifest's own heightmap (the
+    world's out folder is the nearest folder above it that holds the landcover)."""
     hm = Path(man["heightmap"])
-    return path(hm.parent.parent, "heightmap")
+    out = next((p for p in hm.parents if (p / "landcover").is_dir()), None)
+    if out is not None and on(out):
+        return path(out, "heightmap")
+    return hm
 
 
 def lc(lc_dir: Path, name: str) -> Path:

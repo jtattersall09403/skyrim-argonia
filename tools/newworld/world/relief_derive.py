@@ -25,10 +25,13 @@ def derive(out: Path) -> dict:
     m = manifest(out)
     rd = out / "relief/read"
     done = rd / "done.json"
-    if m is None:
-        if done.exists():
-            done.unlink()
-        return {}
+    if m is None:      # off: the readers read the base; the record says so, for the stages that read it
+        rd.mkdir(parents=True, exist_ok=True)
+        for f in rd.glob("*.npy"):
+            f.unlink()
+        doc = {"key": None, "off": True}
+        done.write_text(json.dumps(doc))
+        return doc
     if done.exists() and json.loads(done.read_text()).get("key") == m["key"]:
         return json.loads(done.read_text())
     rd.mkdir(parents=True, exist_ok=True)

@@ -33,6 +33,8 @@ def main(argv=None) -> int:
         refs, tally = place.place_cell(a.at[0], a.at[1], [])
         print(len(refs), f"{time.time() - t:.2f} s", dict(tally))
     elif a.cmd == "check":
+        import os
+        os.environ["NW_PLACE_BASE"] = "1"   # the fixed base is judged on the ground it was laid on
         from tools.newworld.place import checks
         return checks.run()
     elif a.cmd == "render":

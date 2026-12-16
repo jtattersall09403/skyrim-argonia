@@ -375,9 +375,12 @@ class World:
         if man["build_id"] != self.build_id:
             raise SystemExit(f"land manifest {man['build_id']} and landcover {self.build_id} differ: rebuild one")
         self.ox, self.oy = self.legend["origin_world"]
-        self.h = np.load(RR.path(OUT, "heightmap"), mmap_mode="r")
+        # the place stage lays the fixed base on the base's ground; every later reader (the flora patch, edits,
+        # signposts) reads the ground with the relief on it while the relief is on (relief_read)
+        base = os.environ.get("NW_PLACE_BASE") == "1"
+        self.h = np.load(OUT / "terrain/heightmap.npy" if base else RR.path(OUT, "heightmap"), mmap_mode="r")
         for n in ("habitat", "region", "kind", "shore", "run", "road", "roadcls", "canopy", "slope", "flags"):
-            setattr(self, n, np.load(RR.lc(LC, n), mmap_mode="r"))
+            setattr(self, n, np.load(LC / f"{n}.npy" if base else RR.lc(LC, n), mmap_mode="r"))
         self.H, self.W = self.h.shape
 
     def rc(self, x, y):
@@ -1252,6 +1255,7 @@ def key() -> str:
 
 def run(force: bool = False, workers: int = 3) -> dict:
     t0 = time.time()
+    os.environ["NW_PLACE_BASE"] = "1"     # the fixed base is placed on the base's ground, its workers too
     PLACED.mkdir(parents=True, exist_ok=True)
     k = key()
     mpath = PLACED / "manifest.json"

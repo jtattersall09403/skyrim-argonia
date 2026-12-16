@@ -165,6 +165,16 @@ def verge_rows(base: Path, out: Path, cells: set, taken: set, log=print) -> dict
     return new
 
 
+def ride(ln: str, lift, risen: set) -> str:
+    """A base road dressing's shard line in a cell the relief raises, lifted by the ground's rise at its spot (the
+    verge's plants are laid by this stage on the ground as it is, so they stand)."""
+    o = json.loads(ln)
+    if tuple(o["cell"]) not in risen or not o["cls"].startswith("road_") or o["id"].endswith("/verge"):
+        return ln
+    o["pos"][2] = o["z"] = round(o["pos"][2] + lift(o["pos"][0], o["pos"][1]), 3)
+    return json.dumps(o, separators=(",", ":"))
+
+
 def turn_fence(ln: str) -> str:
     """A base road fence's shard line with its z turn moved a quarter turn back: pi/2 - yaw becomes -yaw."""
     o = json.loads(ln)
@@ -308,7 +318,7 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
             seal(base, out, [], patches)
         return {"cells": 0, "fence_cells": len(turn), "verge_cells": len(verge)}
     taken = set()
-    for f in base.glob("cy*.jsonl"):
+    for f in (*base.glob("cy*.jsonl"), *out.glob("cy*.jsonl")):     # the base's and the verge's just added
         taken |= {int(json.loads(ln)["fid"], 16) for ln in f.read_text().splitlines() if ln}
     by_row = defaultdict(dict)
     for (cx, cy), v in pl["new"].items():
@@ -331,10 +341,7 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
             o = json.loads(ln)
             if o["cell"][0] in by_row[cy] and not o["cls"].startswith("road_"):
                 continue    # the patched cell's natural things come from today's rules, below
-            if tuple(o["cell"]) in risen and o["cls"].startswith("road_"):
-                o["pos"][2] = o["z"] = round(o["pos"][2] + lift(o["pos"][0], o["pos"][1]), 3)   # rides up with its ground
-                ln = json.dumps(o, separators=(",", ":"))
-            lines.append(ln)
+            lines.append(ride(ln, lift, risen))
         for cx, (pre, got) in sorted(by_row[cy].items()):
             for r in got:
                 r.pop("_r", None); r.pop("_h", None)
@@ -373,6 +380,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
     want = cells(patches)
     turn = fence_cells(patches)
     verge = verge_cells(patches)
+    from tools.newworld.world import relief_read
+    lift, risen = relief_read.Lift(P.OUT), set(map(tuple, relief_read.cells(P.OUT)))
     faults = []
     for f in sorted(base.iterdir()):
         if not f.is_file() or f.name.startswith("."):
@@ -387,7 +396,7 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                     faults.append(f"{f.name}: not the base's")
             continue
         keep = lambda ln: not (tuple(json.loads(ln)["cell"]) in want and not json.loads(ln)["cls"].startswith("road_"))  # noqa: E731
-        a = [turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln
+        a = [ride(turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln, lift, risen)
              for ln in f.read_text().splitlines() if ln and keep(ln)]
         b = []
         for ln in g.read_text().splitlines():
