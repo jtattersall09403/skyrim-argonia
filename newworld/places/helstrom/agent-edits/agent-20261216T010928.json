@@ -1,0 +1,92 @@
+{
+ "save_id": "agent-20261216T010928",
+ "place_id": "helstrom",
+ "name": "the turtle doll off the shelf's middle board, which has no collision under it (its moving body fell at cell load), to the floor at the shelf's foot as a child leaves a toy (#128)",
+ "at": "2026-12-16T01:09:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.10",
+   "id": "King of the Murkmire.esp:19DFDC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8226.102,
+     -4375.1333,
+     6847.5967
+    ],
+    "rot": [
+     0,
+     0,
+     5.883189
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8226.102,
+     -4335.133,
+     6747.597
+    ],
+    "rot": [
+     0,
+     0,
+     5.883189
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T01:09:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.10",
+   "id": "King of the Murkmire.esp:19DFDC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8226.102,
+     -4335.133,
+     6747.597
+    ],
+    "rot": [
+     0,
+     0,
+     5.883189
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8226.102,
+     -4335.133,
+     6745.777
+    ],
+    "rot": [
+     0,
+     0,
+     5.883189
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-16T01:09:28Z"
+  }
+ ]
+}

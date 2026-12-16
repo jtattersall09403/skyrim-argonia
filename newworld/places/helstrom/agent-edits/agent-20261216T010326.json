@@ -1,0 +1,299 @@
+{
+ "save_id": "agent-20261216T010326",
+ "place_id": "helstrom",
+ "name": "Wujeel's house: Lieshu's bed onto the maker's walking mesh at the east wall (off it, the build meshed the room afresh from collision and lost the maker's stair to the loft, so the couple's loft bed was an island); the lodger's bed 45 north to make room, the small table with its rags into the corner by the shelf, the rug off the lodger's bed beside it (#128 item 38)",
+ "at": "2026-12-16T01:03:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:4161C4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4759.168,
+     -7182.5776,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.026994
+    ],
+    "scale": 1.52,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4718.168,
+     -7139.578,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.026994
+    ],
+    "scale": 1.52,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-16T01:03:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:41624B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4763.5366,
+     -7174.277,
+     5898.1465
+    ],
+    "rot": [
+     0,
+     0,
+     4.6402164
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4722.537,
+     -7131.277,
+     5898.146
+    ],
+    "rot": [
+     0,
+     0,
+     4.6402164
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-16T01:03:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:41624C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4745.2515,
+     -7196.0986,
+     5893.9604
+    ],
+    "rot": [
+     -0.012453556,
+     0.008307653,
+     1.1013079
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4704.252,
+     -7153.099,
+     5893.96
+    ],
+    "rot": [
+     -0.012453556,
+     0.008307653,
+     1.1013079
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-16T01:03:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:4161C3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4776.192,
+     -7294.645,
+     5840.151
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4776.192,
+     -7249.645,
+     5840.151
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-16T01:03:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:4161DA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4733.8867,
+     -7286.484,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4672.887,
+     -7286.484,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-16T01:03:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.LOOK669PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4760.0,
+     -7480.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4765.0,
+     -7440.0,
+     5840.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-16T01:03:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:4161DA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4672.887,
+     -7286.484,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4611.887,
+     -7286.484,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-16T01:03:26Z"
+  }
+ ]
+}

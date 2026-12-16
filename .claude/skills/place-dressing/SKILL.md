@@ -121,7 +121,11 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    lit fire, the pot on a hook or an arm over it, never a pot over a glow disc or kindling stacked above the flame.
 8. **Keep it walkable.** The way from the door to every bed, seat and work spot stays open (`in <room> walk door
    <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again (`place-streets`,
-   A room's walking mesh). The interiors check's `blocking` names furniture at a stair's head or foot, a doorway or
+   A room's walking mesh). In a carried room, set every bed, seat and work piece where the maker's own walking mesh
+   reaches (beside the floor it meshed, never under a gallery or in a corner it left out): one piece off it and the
+   build meshes the room afresh from its collision, which can drop the maker's stair to a loft and leave the loft's
+   sleepers on an island. The build's note names each piece off it (`the source's navmesh misses ...`); move it back
+   on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. The interiors check's `blocking` names furniture at a stair's head or foot, a doorway or
    an arrival (each with its distance in units and metres), and a bed standing free of every wall; each is moved
    until the check is quiet.
 9. **Settle the seats.** Place each piece by hand where it belongs, near enough; then `python -m tools.places

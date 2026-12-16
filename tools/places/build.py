@@ -1738,18 +1738,21 @@ def nav_islands(meshes: dict[str, dict]) -> int:
 COVER_PLAN, COVER_Z = 96.0, 128.0  # a standing point is on a mesh within these (check.STOP_PLAN_TOL, STOP_Z_TOL)
 
 
-def room_stands(I: dict, S: dict) -> list[list[float]]:
+def room_stands(I: dict, S: dict, names: list | None = None) -> list[list[float]]:
     """Where one must stand in an interior: each arrival of a load door into it and each piece of furniture in it (a
-    bed, a seat, a work station: the stops of the people's routines)."""
+    bed, a seat, a work station: the stops of the people's routines). `names`, when given, gets each stand's ref id (a
+    door's arrival: the door's) in the same order."""
     refs = S.get("refs") or []
     space_of = {r["fk"]: r["space"] for r in refs}
-    out = [x["teleport"]["pos"] for x in refs if space_of.get((x.get("teleport") or {}).get("to")) == I["space"]]
-    out += [r["pos"] for r in refs if r["space"] == I["space"] and r.get("kind") == "furniture"
-            and not r.get("disabled")]
+    doors = [x for x in refs if space_of.get((x.get("teleport") or {}).get("to")) == I["space"]]
+    furn = [r for r in refs if r["space"] == I["space"] and r.get("kind") == "furniture" and not r.get("disabled")]
+    if names is not None:
+        names += [r.get("id") or r["fk"] for r in doors + furn]
+    out = [x["teleport"]["pos"] for x in doors] + [r["pos"] for r in furn]
     return [[float(v) for v in p] for p in out]
 
 
-def uncovered(meshes: dict[str, dict], points: list) -> int:
+def uncovered(meshes: dict[str, dict], points: list, missed: list | None = None) -> int:
     """How many of `points` stand on none of `meshes` (within COVER_PLAN of a triangle in plan, COVER_Z of its mean
     height). A source room meshed only in part (a counter's corner, the ground floor of a house whose beds are up
     the stair) is meshed again from its collision, as a cell with no navmesh is."""
@@ -1770,6 +1773,8 @@ def uncovered(meshes: dict[str, dict], points: list) -> int:
         dp = np.where(inside, 0.0, np.minimum(np.minimum(_seg_d(px, py, a, b), _seg_d(px, py, b, c)), _seg_d(px, py, c, a)))
         if not ((dp <= COVER_PLAN) & (np.abs(zc - p[2]) <= COVER_Z)).any():
             miss += 1
+            if missed is not None:
+                missed.append(p)
     return miss
 
 
@@ -1790,7 +1795,10 @@ def interior_navmesh(I: dict, S: dict, ids: Ids) -> list[dict]:
     I["src_islands"] = nav_islands(meshes)
     if I["src_islands"] != 1:
         return []
-    I["src_uncovered"] = uncovered(meshes, room_stands(I, S))
+    names, missed = [], []
+    stands = room_stands(I, S, names)
+    I["src_uncovered"] = uncovered(meshes, stands, missed)
+    I["src_uncovered_at"] = [names[stands.index(p)] for p in missed]
     if I["src_uncovered"]:
         return []
     ours = {key: ids.local(f"navm:{I['space']}:{split_key(key)[1]:06X}") for key in meshes}
@@ -3012,7 +3020,8 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                 got = generate_interior_navmesh(I, S, ids, tmp)
                 if got:
                     why = (f"the source's navmesh is in {I['src_islands']} pieces that do not join" if I.get("src_islands", 0) > 1
-                           else f"the source's navmesh misses {I['src_uncovered']} of the room's arrivals and furniture"
+                           else f"the source's navmesh misses {I['src_uncovered']} of the room's arrivals and furniture "
+                           f"({', '.join(I.get('src_uncovered_at') or [])}): the room is meshed from its collision instead"
                            if I.get("src_uncovered") else "the source has no navmesh over the kept room")
                     notes.append(f"interior {I['space']}: {why}; generated ({sum(len(n['nv'].tris) for n in got)} triangles)")
                 else:
