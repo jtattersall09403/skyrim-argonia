@@ -333,6 +333,10 @@ function Lay-Small-Data {
   if (-not [HL3]::CreateHardLink("$Work\game\SkyrimSE.exe", "$Game\SkyrimSE.exe", [IntPtr]::Zero)) { throw 'link failed: SkyrimSE.exe' }
   $skip = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
   if (Test-Path $RealMod) { foreach ($f in [IO.Directory]::EnumerateFiles($RealMod, '*', 'AllDirectories')) { [void]$skip.Add($f.Substring($RealMod.Length)) } }
+  # and what a real run linked into Data from its outputs (a stopped real run leaves them: TexGen refused the small world
+  # with "Found stitched object LOD textures from earlier TexGen generation", 14:40)
+  foreach ($o in Get-ChildItem "$Root\lod\out" -Directory -EA SilentlyContinue) { $b = $o.FullName
+    foreach ($f in [IO.Directory]::EnumerateFiles($b, '*', 'AllDirectories')) { [void]$skip.Add($f.Substring($b.Length)) } }
   foreach ($f in '\ArgoniaNewWorld.esm', '\ArgoniaNWPlaces.esp', '\ArgoniaScenes.esp', '\SEQ\ArgoniaNWPlaces.seq', '\SEQ\ArgoniaScenes.seq') { [void]$skip.Add($f) }
   $n = 0
   foreach ($f in [IO.Directory]::EnumerateFiles($GameData, '*', 'AllDirectories')) {
