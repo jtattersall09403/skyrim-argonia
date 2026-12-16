@@ -1221,15 +1221,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She mends the plank walks between the districts and replaces the boards that have rotted in the wet.",
-     "tier": "AGENT_INVENTED",
-     "cites": [
-      "place_note:helstrom/look"
-     ]
-    },
-    {
-     "aspect": "backstory",
-     "text": "Meshu-Ka's grown daughter, she lodges with Xaleet-Ur's household now that her father's forge house is full.",
+     "text": "Meshu-Ka's grown daughter, she lodges with Xaleet-Ur's household now that her father's forge house is full. She mends the plank walks between the districts and replaces the boards that have rotted in the wet.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/look"
