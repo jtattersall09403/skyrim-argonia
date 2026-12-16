@@ -179,6 +179,10 @@ def test_the_manifest_row_is_newworld_only_and_whole():
     cls = json.loads((A.SRC / "classes.json").read_text())
     ident = json.loads((A.REPO / "newworld/sources/identity/regions.json").read_text())["regions"]
     weathers = [f for f in row["files"] if "/Weathers/" in f["path"]]
+    # the world map's own weather (2b8dce984) is one file beside the regions' sets, marked "map"
+    maps = [f for f in weathers if json.loads(f["text"])["_argonia"].get("map")]
+    assert len(maps) == 1
+    weathers = [f for f in weathers if f not in maps]
     assert len(weathers) == len(ident) * len(cls["kinds"]) * len(looks.LOOKS)   # each region its own weather set in each look
     for f in weathers:
         meta = json.loads(f["text"])["_argonia"]

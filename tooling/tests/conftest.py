@@ -17,3 +17,4 @@ for _k in LANDING_ENV:   # before the test modules load: some copy the environme
 def _no_landing_env(monkeypatch):
     for k in LANDING_ENV:
         monkeypatch.delenv(k, raising=False)
+    monkeypatch.delenv("ARGONIA_BLACKOUT_SWITCH", raising=False)   # the switch lives in ARGONIA_STATE's folder

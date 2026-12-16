@@ -43,10 +43,13 @@ def _judge(tmp_path, checks):
     (t / "tools/places/refresh.py").write_text(
         "import json\n"
         "def deploy_faults(out): return []\n"
+        "def current(*a, **k): return {}\n"
         "def stands(out, pid):\n"
         "    b = json.loads((out / 'plugin/build.json').read_text())\n"
         "    c = out / 'shards' / pid / 'check.json'\n"
         "    return c.exists() and json.loads(c.read_text()).get('esp_sha256') == b.get('esp_sha256')\n")
+    # the deploy's check memoises these three readers (5c9b6ad6e); the fake tree gives them
+    (t / "tools/places/build.py").write_text("def built_files(*a, **k): return {}\ndef checked_files(*a, **k): return {}\n")
     (t / "tools/places/worldparts.py").write_text("def stale(pid, esm): return []\n")
     (t / "tools/places/variant.py").write_text("def game_places(p): return ['camp', 'helstrom']\n")
     plug = t / "out/places/plugin"; plug.mkdir(parents=True)

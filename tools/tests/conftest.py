@@ -8,6 +8,14 @@ os.environ.setdefault("ARGONIA_HEAVY_TEST", "1")   # tests judge this tree's adm
 # a test works on tmp data and never queues in the machine's heavy lock behind real builds (it waited there for
 # minutes behind place builds and the shared test); the heavy lock's own tests point it at a lock of their own
 os.environ.setdefault("ARGONIA_PLACES_NO_LOCK", "1")
+# nor is the admission the suite itself runs under: `heavy pytest ...` hands its children ARGONIA_HEAVY_HELD and the
+# world grant, which turn the heavy lock's own tests into no-ops; the tests that want them set them themselves
+for _k in ("ARGONIA_HEAVY_HELD", "ARGONIA_WORLD_GRANT"):
+    os.environ.pop(_k, None)
+# the blackout trial's switch (tooling/blackout.py) is the machine's, never a test's: the code under test reads a
+# switch that never exists, so a unit test is the same with the trial on or off
+import tempfile as _tempfile
+os.environ["ARGONIA_BLACKOUT_SWITCH"] = os.path.join(_tempfile.mkdtemp(prefix="argonia-no-blackout-"), "blackout")
 
 import sys
 from pathlib import Path

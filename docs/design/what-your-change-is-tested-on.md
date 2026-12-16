@@ -121,6 +121,8 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 - Each carried room is built whole (**rooms**), with its collision boxes (**primitives**); nothing Nordic is added
   (**nordic**); no piece breaks the place's standing rulings (**rulings**).
 - What the studio shows is what the game shows (**parity**); every link in the place's records resolves (**plugin**).
+- Every loose thing to take or open shows its name and prompt, and nothing laid as clutter rolls when nudged yet can
+  never be taken (**takeable**), less the place's owed list.
 - The place's law and jail follow its kind (**jail**); nothing is levelled against the player (**levelled**).
 - Every banner and sign hangs only for what it was made for, on what its owner runs (the faction that runs the place
   at its ways in, seat and civic buildings, another faction on its own hall, a trade's sign at that trade), and shows

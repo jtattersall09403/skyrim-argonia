@@ -42,7 +42,9 @@ def state() -> Path:
 
 
 def switch() -> Path:
-    return state() / "blackout"
+    """ARGONIA_BLACKOUT_SWITCH names another switch file: the unit tests point it at one that never exists, so they
+    run the same with the trial on or off."""
+    return Path(os.environ.get("ARGONIA_BLACKOUT_SWITCH") or state() / "blackout")
 
 
 def skipped_log() -> Path:
