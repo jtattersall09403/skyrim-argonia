@@ -26,6 +26,9 @@ def test_candidates_on_every_steep_sample():
     W = SimpleNamespace(slope=slope)
     out = P.steep_candidates(W, pal, np.random.default_rng(1), 0, 0, hab, reg, 0.0, 4096.0, 45)
     cl = [o for o in out if o[2] == "c1"]; bo = [o for o in out if o[2] == "b1"]
-    assert len(cl) == 6 and len(bo) == 2
+    assert len(cl) == 6 and len(bo) == 6  # a small face: a boulder offered on every sample
+    slope[20:24, 0:10] = 60  # 46 samples: a boulder on every third
+    out = P.steep_candidates(W, pal, np.random.default_rng(1), 0, 0, hab, reg, 0.0, 4096.0, 45)
+    assert sum(o[2] == "b1" for o in out) == 16
     assert all(5 * P.SAMPLE <= o[0] < 11 * P.SAMPLE and 4096 - 6 * P.SAMPLE <= o[1] <= 4096 - 5 * P.SAMPLE for o in cl)
     assert all(o[3] == 2 for o in out)

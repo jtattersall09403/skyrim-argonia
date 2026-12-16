@@ -654,6 +654,7 @@ _PROF = None  # audit.Profiles of a worker: each base's mesh read once
 # of its ground over 45 degrees with cliff pieces (~/.argonia/state/relief-plan/gorges-measured.md section 3); the
 # per-hectare draw of the cliff-face habitat alone leaves a small steep face bare. (degrees, set of cells) or None.
 STEEP_COVER = None
+SMALL_FACE = 8
 _FACTOR: dict = {}  # habitat idx -> density factor (calibrate(): the habitat's mean refs/ha hits its target)
 
 
@@ -692,12 +693,14 @@ def steep_mix(P, ri: int, cls: str) -> list:
 
 
 def steep_candidates(W, P, rng, r0, c0, hab, reg, x0, y1, deg) -> list:
-    """A cliff candidate on every sample of the cell steeper than `deg`, a boulder on every third (see STEEP_COVER)."""
+    """A cliff candidate on every sample of the cell steeper than `deg`, a boulder on every third, on every one of a
+    small face (SMALL_FACE samples or fewer, where one refused cliff would leave the face bare) (see STEEP_COVER)."""
     sl = np.asarray(W.slope[r0:r0 + 32, c0:c0 + 32]).astype(float)
     out = []
-    for n, s in enumerate(np.flatnonzero((sl > deg) & (hab != 0))):
+    steep = np.flatnonzero((sl > deg) & (hab != 0))
+    for n, s in enumerate(steep):
         r, c = divmod(int(s), 32)
-        for cls in ("cliff",) + (("boulder",) if n % 3 == 0 else ()):
+        for cls in ("cliff",) + (("boulder",) if n % 3 == 0 or len(steep) <= SMALL_FACE else ()):
             mix = steep_mix(P, int(reg[r, c]), cls)
             if not mix:
                 continue
