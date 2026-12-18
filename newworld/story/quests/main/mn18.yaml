@@ -116,8 +116,8 @@ things:
   where: carried
 - id: thing.mn.seal-stone-vault
   kind: item
-  name: Seal-Stone of Gemin
-  source: 'stated alike in MN14 to MN16: from Gemin (MN15)'
+  name: Seal-Stone of Orestheia
+  source: 'stated alike in MN14 to MN16: from Orestheia (MN15)'
   where: carried
 - id: thing.mn.seal-stone-deep
   kind: item

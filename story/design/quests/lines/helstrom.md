@@ -185,7 +185,7 @@ about behind the hall where the city is governed. Both elders' stands follow fro
 because strangers have read the books. Hixee-Ra wants the silence filled without knowing what is in it.
 
 **How it bears on the main quest.** Lightly. The tablet by the stump gives the kings' reason for walling the tree:
-they did not trust their own people with it. The main quest's tablet in the flooded ruin of Gemin gives the same kings' reason
+they did not trust their own people with it. The main quest's tablet in Orestheia, the Kothringi capital, gives the same kings' reason
 for sealing the Root. A player who reads both has learnt something about the people who made the Eye. No stage of the
 main quest reads anything from this story.
 
@@ -408,7 +408,7 @@ Quest 4.
   she likes the power that her post gives her. The line moves nothing.
 - **The pilgrims** arrive early because trees at home have fallen sick (quest 4).
 - **Quest 13 of the main quest** reaches the drowned hall of Teku-Sul, which is Helstrom's hall in ruin, and quest
-  15 reads the kings' tablet at Gemin, which answers the tablet in the Root Chamber.
+  15 reads the kings' tablet at Orestheia, which answers the tablet in the Root Chamber.
 
 Helstrom's story can be played before, during or after the main quest and uses nothing that the main quest needs.
 

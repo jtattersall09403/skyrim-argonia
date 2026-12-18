@@ -68,7 +68,7 @@ truth:
   where: the gate
   what: 'The stones came to rest where the plot names them: one in a thief''s cell in Blackrose Prison (a masked thief
     who sought the Eye died in the Rose''s cells and his stone lies in the warden''s vault), one in the flooded vaults
-    of Gemin, one in the deepest hall of Vorannuhl. The priest''s ghost stands before the gate and knows where each lies.'
+    of Orestheia, the Kothringi capital, one in the deepest hall of Vorannuhl. The priest''s ghost stands before the gate and knows where each lies.'
 - id: t3
   when: for years
   who: [npc.mn.meer-tasi, npc.mn.bell-diver]
@@ -92,7 +92,7 @@ facts:
 - {id: fact.mn13.seal-stones, claim: 'Three seal-stones, cut by the last king''s priests, each fit one socket of the
     great gate; set all three and the gate opens to the Root.', from: t1}
 - {id: fact.mn13.where-stones, claim: 'One seal-stone lies in Blackrose Prison, where a masked thief who sought the Eye
-    died in the cells and his stone went to the warden''s vault; one in the flooded vaults of Gemin; one in the deepest
+    died in the cells and his stone went to the warden''s vault; one in Orestheia, the Kothringi capital in the heart of Murkwood, behind the singing door of its knights; one in the deepest
     hall of Vorannuhl.', from: t2}
 - {id: fact.mn13.orders, claim: Never-Writes-Twice's orders are to take all three stones before the Unbound do and bring them to her., from: t4}
 cast:
@@ -155,7 +155,7 @@ placements:
       (ghost shader) under our name'}, enabled: true, anchor: {place: sunken-ruin-23-m112, rule: navmesh, need: 'before
       the gate, a step from the door out of the east halls'}}
 - {ref: marker.mn13.blackrose-prison, kind: marker, placeName: Blackrose Prison, anchor: {place: blackrose-prison, rule: surface, need: the prison gate}}
-- {ref: marker.mn13.gemin, kind: marker, placeName: Gemin, anchor: {place: gemin, rule: surface, need: the ruin's entrance}}
+- {ref: marker.mn13.orestheia, kind: marker, placeName: Orestheia, anchor: {place: orestheia, rule: surface, need: the ruined city's gate}}
 - {ref: marker.mn13.vorannuhl, kind: marker, placeName: Vorannuhl, anchor: {place: velothi-ruin-23-m73, rule: surface, need: the ruin's outer
       yard}}
 hooks: []
@@ -348,7 +348,7 @@ stages:
 - id: 30
   place: helstrom
   journal: text.journal.mn13.30
-  journalText: "Before the great gate in Teku-Sul stands the ghost of a priest of the old kings, Sul-Xeeth. The gate has three empty sockets, one for each seal-stone cut by the last king's priests. Only all three together open it. One lies in the warden's vault at Blackrose Prison, one in the flooded vaults of Gemin, one in the deepest hall of Vorannuhl. I should go back to Helstrom's Xanmeer and tell all this to Never-Writes-Twice in the Runners' Room."
+  journalText: "Before the great gate in Teku-Sul stands the ghost of a priest of the old kings, Sul-Xeeth. The gate has three empty sockets, one for each seal-stone cut by the last king's priests. Only all three together open it. One lies in the warden's vault at Blackrose Prison, one in Orestheia, the Kothringi capital in the heart of Murkwood, behind the singing door of its knights, one in the deepest hall of Vorannuhl. I should go back to Helstrom's Xanmeer and tell all this to Never-Writes-Twice in the Runners' Room."
   objectives:
   - id: report
     text: text.objective.mn13.report
@@ -378,7 +378,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn13.90
-  journalText: "Never-Writes-Twice made me a Reel-Ka, a Warrior of the order. She gave me its heavier armour and three hundred gold. As one of the Toh-Reel-Ka, I have a free bed in any fort of the Archwardens, the soldiers who man the old forts. Her orders are to take all three seal-stones before the Unbound do, from Blackrose Prison, Gemin and Vorannuhl in any order. She wants them brought to her before anyone goes near the gate. She has marked all three places on my map. Blackrose is the least dangerous of them. Vorannuhl is the most dangerous."
+  journalText: "Never-Writes-Twice made me a Reel-Ka, a Warrior of the order. She gave me its heavier armour and three hundred gold. As one of the Toh-Reel-Ka, I have a free bed in any fort of the Archwardens, the soldiers who man the old forts. Her orders are to take all three seal-stones before the Unbound do, from Blackrose Prison, Orestheia and Vorannuhl in any order. She wants them brought to her before anyone goes near the gate. She has marked all three places on my map. Blackrose is the least dangerous of them. Vorannuhl is the most dangerous."
   onEnter:
   - setFactionRank: [faction.toh-reel-ka, 2]
   - giveItem: [thing.mn13.reelka-cuirass, 1]
@@ -386,18 +386,18 @@ stages:
   - {giveGold: 300}
   - setFlag: [flag.mn13.archwarden-beds, true]
   - grantMapMarker: marker.mn13.blackrose-prison
-  - grantMapMarker: marker.mn13.gemin
+  - grantMapMarker: marker.mn13.orestheia
   - grantMapMarker: marker.mn13.vorannuhl
   learns: [fact.mn13.orders]
   ending: complete
   endingId: e-reel-ka
   information:
     going: I am a Reel-Ka; the order wants all three seal-stones before the Unbound.
-    next: Take the three stones from Blackrose Prison, Gemin and Vorannuhl, in any order (MN14 to MN16).
+    next: Take the three stones from Blackrose Prison, Orestheia and Vorannuhl, in any order (MN14 to MN16).
     ways: Any order; the journal ranks them by danger.
     carriers:
     - {know: the rank and its rewards, by: [journal, 'line:topic.mn13-report']}
-    - {know: the three places, by: [journal, 'marker:marker.mn13.blackrose-prison', 'marker:marker.mn13.gemin', 'marker:marker.mn13.vorannuhl']}
+    - {know: the three places, by: [journal, 'marker:marker.mn13.blackrose-prison', 'marker:marker.mn13.orestheia', 'marker:marker.mn13.vorannuhl']}
 - id: 95
   place: helstrom
   journal: text.journal.mn13.95
@@ -433,7 +433,7 @@ terms:
     priests, one per socket, all three open the gate', ask: topic.mn-seal-stones}
 - {term: Blackrose Prison, meets: '20, line:topic.mn-seal-stones', told: 'the ghost: the prison of the Rose, where a masked
     thief died', ask: topic.mn13-stone-places}
-- {term: Gemin, meets: '20, line:topic.mn-seal-stones', told: "the ghost: a ruin whose vaults are flooded", ask: topic.mn13-stone-places}
+- {term: Orestheia, meets: '20, line:topic.mn-seal-stones', told: "the ghost: the Kothringi capital in the heart of Murkwood", ask: topic.mn13-stone-places}
 - {term: Vorannuhl, meets: '20, line:topic.mn-seal-stones', told: "the ghost: a Velothi ruin with a stone in its deepest hall", ask: topic.mn13-stone-places}
 - {term: Reel-Ka, meets: '90, line:topic.mn13-report', told: '"Warrior", the order''s third rank', ask: topic.mn-ranks}
 topics:
@@ -507,7 +507,7 @@ topics:
     last king; when the king fell, his priests shut the tower''s lowest halls, the way to the Root (where the roots of every Hist meet under the sea and the Eye sits), behind this gate;
     they cut three seal-stones, one for each socket, and sent them far apart so that no one hand could open it; set all
     three and the gate opens, no fewer; one went with a masked thief who sought the Eye and died in the cells of Blackrose
-    Prison, and the warden took it into his vault; one lies in the flooded vaults of Gemin; one in the deepest hall of
+    Prison, and the warden took it into his vault; one lies in Orestheia, the Kothringi capital in the heart of Murkwood,; one in the deepest hall of
     Vorannuhl. Checks: nothing. Does: sets stage 30.'
   uses: [fact.mn13.seal-stones, fact.mn13.where-stones]
   new: true
@@ -527,7 +527,7 @@ topics:
   person: npc.mn.priest-ghost
   stages: [30, 90]
   essential: false
-  intent: 'The Ghost of Sul-Xeeth. Tells: Blackrose Prison, in the warden''s vault; Gemin, in its drowned lowest hall;
+  intent: 'The Ghost of Sul-Xeeth. Tells: Blackrose Prison, in the warden''s vault; Orestheia, the Kothringi capital in the heart of Murkwood, where the knights carried it home behind a door only their music opens;
     Vorannuhl, behind a bronze-locked door in its deepest hall. Checks: nothing. Does: nothing.'
   uses: [fact.mn13.where-stones]
   new: true
@@ -549,7 +549,7 @@ topics:
     order''s heavier cuirass and helm, three hundred gold and a free bed in any fort of the Archwardens, the soldiers who man the old forts, who take in the
     Toh-Reel-Ka as the Xeech-Leel''s own; with the three stones the order
     can open the gate to the Root and use the Eye of Argonia where it sits; her orders are to take all three stones before
-    the Unbound do and bring them to her before anyone goes near the gate; she marks Blackrose Prison, Gemin and Vorannuhl and says to take them in any
+    the Unbound do and bring them to her before anyone goes near the gate; she marks Blackrose Prison, Orestheia and Vorannuhl and says to take them in any
     order, Blackrose the least dangerous and Vorannuhl the worst. Checks: nothing. Does: sets stage 90.'
   uses: [fact.mn13.orders]
   new: true
@@ -567,7 +567,7 @@ topics:
   person: npc.mn.never-writes-twice
   stages: [10, 20, 30, 90]
   essential: false
-  intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far: the marker stone is set at a drowned tower off Lilmoth; at Teku-Sul the gate to the Root needs three seal-stones, at Blackrose Prison, Gemin and Vorannuhl. Checks: nothing. Does: nothing.'
+  intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far: the marker stone is set at a drowned tower off Lilmoth; at Teku-Sul the gate to the Root needs three seal-stones, at Blackrose Prison, Orestheia and Vorannuhl. Checks: nothing. Does: nothing.'
   uses: []
   new: false
 review:

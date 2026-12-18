@@ -164,6 +164,18 @@ before its first use. The middle column is where each was first asked for:
 | a hearing after a fade | the Lampbearers' cases and the Chainbreakers' last quest | a fade, the player moved to the hearing room, the magistrate speaking first |
 | a place that changes after a line ends | Gideon held by the pirates; the merchants' post on Skeith Isle growing in three steps | sets of people and things on one enable parent each, switched away from the player |
 
+The owner chose one more on 2026-12-18 (#128, "option B"), built and proven once before its first use:
+
+| Block | First asked for | Likely engine shape |
+|---|---|---|
+| a door opened by things struck in a set order (the chime-sequence door) | the main quest's quest 15, the knights' door at Orestheia | N named things (the chimes), each a `use` trigger on its alias; one number of ours (`ARG_N_<quest>_chimes`) counts the right strikes; the k-th thing used while the number is k-1 sets it to k, any other strike sets it to 0 with a message (the chimes jar) and, the first time, switches on a band of the dead in a hall out of the player's sight (quest-write rule 7, a switch made away from the player), who then come for the player; the number reaching N sets the stage that unlocks the door. Only the form's own pieces: `use`, `number_compare`, the number result, a message, unlock a door |
+
+How it is written in a record: `sequence: {things: [the chimes in the right order], door: <the door>, wrong:
+<message>, wrong_wakes: <a set of people switched on at the first wrong strike>, done_stage: <stage>}`, gated on the stage at which the player has been told the order, so a player who
+strikes before it hears only the jar. The order is told by a person and written into the journal; the things carry
+their names on sight and stand out of the order's sequence. The walk proves it: the walker strikes one wrong chime
+(the number back to 0, the message seen), then the right order, and the door opens.
+
 ### Travel with a fade, a shake and a journey text
 
 A travel line's INFO runs `TIF_ARG_BoatTravel` with `Journey` (a message box of ours), `FadeOut`, `FadeHold`,

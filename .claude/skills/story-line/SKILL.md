@@ -96,7 +96,8 @@ the document's own extrapolation, derived from cited lore and never from nothing
   and what each answer does next. An optional act gives or costs something stated.
 - *Every branch is walked to its end.* For each way in, write the state it leaves (who is alive, who is friendly,
   what the player has) and what the next step is in that state. The thing the line needs next can be got in
-  every state.
+  every state. Every order a person gives the player is carried out by a quest of the line: an order with no
+  quest behind it (go and hunt someone down, rid a province of a band) is reworded to what a quest does deliver.
 - *Everyone stands somewhere for a reason.* Enemies do not stand among the people they wrong. Say where each
   person is, and why there. The journal and the marker point to an area or a room to search.
 - *The player gets there.* The line says how they reach each far place (boat, rootworm or a short walk) and pays

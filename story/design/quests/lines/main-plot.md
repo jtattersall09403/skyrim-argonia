@@ -427,14 +427,16 @@ past them; they attack whoever they see, and the tower's doors are not locked. P
 great gate with three empty sockets (King of the Murkmire's crystal pedestals set in a gate of its Xanmeer pieces).
 The ghost of a priest of the old kings, Sul-Xeeth, stands before it and speaks first, and the player can ask him
 what the Eye is. He says that a seal-stone belongs in each socket. He names where each was taken when the last king
-fell: the warden's vault in Blackrose Prison, where a thief who died in its cells had carried one, the flooded vaults of Gemin and the deepest hall of Vorannuhl. The tower is
+fell: the warden's vault in Blackrose Prison, where a thief who died in its cells had carried one; Orestheia, the
+Kothringi capital in the heart of Murkwood, where the kings' Kothringi knights carried the second stone home and sealed
+it behind a door that only their music opens; and the deepest hall of Vorannuhl. The tower is
 built from Teeth of Sithis, an Argonian ruin in King of the Murkmire with three interiors named Teeth of Sithis East
 Xanmeer, Teeth of Sithis Halls and Teeth of Sithis West Xanmeer: the East Xanmeer serves as the east halls, the Halls
 as the gallery and the gate, and the West Xanmeer as the guardian's hall and the Root's chamber beyond the gate. *Leads
 on:* the player goes back to Helstrom, where Never-Writes-Twice makes them a Reel-Ka, the order's third rank. Her
 orders are to take all three stones before the Unbound do and bring them to her before anyone goes near the gate.
 The journal marks all three places. They can be done in
-any order, and are numbered here from the least dangerous to the most.
+any order. Orestheia is the biggest and deepest place of the hunt.
 
 **14. The Thief's Stone** (Blackrose Prison, in the Tulmek Washes). A masked thief who sought the Eye died in the
 Rose's cells, and his stone lies in the warden's vault. The Blackguards' heirs live in the prison under a Naga chief,
@@ -462,15 +464,34 @@ him, lift the ring from his finger (Pickpocket, hard), kill him for it or leave 
 (section 6) whose reward is made for the guardian. Dead, he gives the ring and his purse of 400 gold, and his side
 quest is lost. *Leads on:* the journal still marks the stones that are left.
 
-**15. The Vault's Stone** (Gemin, a flooded Ayleid ruin of Barsaebica). The second stone lies in the lowest hall,
-under water. The restless dead walk the vaults, and a wraith guards the last hall. An Unbound rearguard is searching
-the upper halls and has not got past the dead. The player fights, sneaks or turns the dead; the dead, the wraith and the
-Unbound attack whoever they see, and no door in the vaults is locked. Gemin is built from Feren Tarn, a sunken Ayleid
-ruin in King of the Murkmire with one interior, its lower levels set under water so that the lowest hall is drowned.
-Beside the stone is a tablet that the kings cut (a carved tablet of King of the Murkmire's, under our name). It tells
-the player, in plain words, why the kings sealed the Root. Whoever uses the Eye where it sits sends strength down
-every root, and whoever lifts it parts the trees. The kings trusted neither act to one hand. *Leads on:* the
-journal marks the last stone.
+**15. The Singing Door** (Kyrenos, a Kothringi music-hall of the Banujha Basin; Orestheia, the Kothringi capital in
+the heart of Murkwood). Sul-Xeeth said that the knights sealed the second stone behind a door that only their music
+opens. Never-Writes-Twice knows where the capital stands, a walk into the deep marsh from Helstrom, and she knows of
+one place where Kothringi music is still remembered: Kyrenos, whose dead still play at night. Both are marked.
+*At Kyrenos.* In the crypt below the music-hall's stage stands the ghost of its chime-master, Thalia Anthemis, beside
+her empty chime-frame. She speaks first. Her four dead players walk the crypt and will not lie down, and she cannot
+rest while they play out of tune. She knows the knights' door: it was tuned in this hall. She will sing its order to a
+player who lays her players to rest, or who brings her the chime-hammer they took from her, which lies at the crypt's
+far end. The player destroys the four players (any fighting skill, or Restoration's power over the dead), or slips past
+them and takes the hammer (Sneak); the players attack whoever they see. Then she sings the order: Kynareth, Dibella,
+Z'en, Mara. The journal writes it down. *At Orestheia.* The player walks out of Helstrom into the heart of the marsh,
+the deadliest country in the game. The knights' restless dead walk the ruined streets and the barracks. Inside, an
+Unbound rearguard has camped before the great door. They have no tune and cannot open it; a note in their packs says
+they are waiting for a singer. The player fights them or slips past them; they attack whoever they see. Before the
+door hang four chimes, each carved with its god's sign and each called by its god's name: the Chime of Kynareth, the
+Chime of Dibella, the Chime of Z'en and the Chime of Mara. Struck in the order the chime-master sang, they open the
+door. A wrong chime jars, the door's ring falls silent and the player begins again; the first jar also wakes the knights'
+dead laid in the hall behind the Unbound's camp, who come out at the noise. Beyond lie the deep halls with
+more of the dead, the richest hoard of the hunt, and in the lowest hall the second stone, guarded by the wraith of the
+knights' captain, who attacks whoever it sees. Beside the stone is a tablet that the kings cut (a carved tablet of
+King of the Murkmire's, under our name). It tells the player, in plain words, why the kings sealed the Root. Whoever
+uses the Eye where it sits sends strength down every root, and whoever lifts it parts the trees. The kings trusted
+neither act to one hand. A player who reaches the door before Kyrenos finds it shut and the chimes silent; the journal
+sends them to Kyrenos. Orestheia is a new place, one of "the vast complicated ruins of the Kothringi capitals" that canon puts in the deep interior
+(`topics/lost-peoples.md:17`, `regions/middle-argonia.md:87`); its source is for the place's build to choose, with
+halls grown by the kit-rooms skill where the source has too few. Kyrenos is built from Teeth of Sithis, a long hall
+of columns in King of the Murkmire, with Skyrim's Nightcaller Temple interior as the crypt below the stage.
+*Leads on:* the journal marks the last stone.
 
 **16. The Deepest Hall** (Vorannuhl, a Velothi ruin on the Chixathe Mesa). The third stone lies in a vault that a
 bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, tied in our ecology to the Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
@@ -478,7 +499,7 @@ kills him for it; raiders who catch the player at his belt all attack. The vault
 plague-dead of the old household walk the deep halls, and its lord, a wraith, guards the vault; they attack whoever
 they see. Vorannuhl's deep halls are the Desecrated Ancestral Tomb from Caves of Morrowind, a large Dunmer tomb
 of Redoran halls and rough cave passages, with the vault behind one of its doors, which is locked so that only the
-bronze key opens it. It is the hardest place of the hunt, with its hardest fight or its hardest sneak. *Leads on:* whichever stone the player takes
+bronze key opens it. It is the hunt's hardest single fight or sneak. *Leads on:* whichever stone the player takes
 last, the journal sends the player with all three to Never-Writes-Twice in Helstrom, who ordered them brought to her
 first.
 
@@ -489,7 +510,7 @@ stone and hands it back. She makes the player a Ka-Deelith, the order's fourth r
 dreamers have not seen the Unbound near Teku-Sul, she says, so the player is ahead of them and the Unbound have not
 found the gate. The player is to go now and open the gate with the three stones, use the Eye where it sits to heal the
 trees and never lift it, take the stones back and bring them to her, so that the chamber is sealed for good. Then
-the player is to find and kill Cuts-the-Old-Knot and rid the province of the Unbound. The player dives down again,
+if Cuts-the-Old-Knot stands in their way, they are not to listen to her but to kill her. The player dives down again,
 expecting an empty tower. An Unbound
 rearguard waits in the east halls. Nobody warned the player of them. No tree grows under the sea, so the dreamers
 saw nothing. The player fights them, slips past them or holds them off with magic. Before the gate stands
@@ -639,7 +660,7 @@ places, which a later piece of work names and marks (section 9).
   The side quests' rewards answer the venom and the roaming heads. It gets a boss track of its own, which we make
   with Fal in the style of our existing music (owner, 2026-11-17).
 - **Creatures and people from what we hold:** crocodiles, mudcrabs and slaughterfish from our ecology's bindings;
-  the drowned crew of the Pale Harvest and the restless dead of Eurydike, Gemin and Vorannuhl from Skyrim's draugr,
+  the drowned crew of the Pale Harvest and the restless dead of Eurydike, Kyrenos, Orestheia and Vorannuhl from Skyrim's draugr,
   skeletons and wraiths; the Sarpa raiders of Fort Chalkmoth and Vorannuhl from King of the Murkmire's Argonian
   raiders (`newworld/sources/ecology/bindings.json`, "Sarpa raiders"), which have no wings; the Naga of Karsh-Naal
   and Blackrose as Argonians of the Naga breed's look in our ecology.
@@ -679,7 +700,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 12 | boats to Archon, Inoja and Noota Nara; Fort Chalkmoth is about 170 m on foot from Noota Nara |
 | 13 | boats to Lilmoth and Bell Station; the long dive to Teku-Sul, about 890 m from the station (the database's approach is the shorter 770 m dive from Lilmoth's quay), is the plot's own hard journey; boats back to Helstrom for the rank |
 | 14 | boats to Blackrose; the prison is about 280 m on foot |
-| 15 | the rootworm to Jal-Veesa; Gemin is about 610 m on foot across the marsh |
+| 15 | boats to Kharaxos; Kyrenos is about 950 m on foot by way of Oeneas (510 m over the water to Oeneas, then the track 440 m west); then back to Helstrom and out of its gate on foot into the heart of Murkwood to Orestheia, the one long walk through lethal country that the plot means (its distance is measured when the place is sited) |
 | 16 | boats to Noota Nara; Vorannuhl is about 450 m on foot |
 | 17 to 19 | to Helstrom with the three stones, then boats to Bell Station and the long dive again |
 
@@ -726,7 +747,8 @@ place its rows, and the place is built to them.
 | Bell Station | the station's steward, who sells potions of waterbreathing, and a head diver who knows the towers | 13. The Kings' Gate | The steward names Teku-Sul and marks it. | she speaks of the towers; a marker |
 | Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priest before it, a great hall beyond the gate and a last chamber with a plinth (the source's East Xanmeer, Halls and West Xanmeer) | 13, 17, 18 and 19 | The ghost names where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
 | Blackrose Prison | a gate-captain outside the gate, a hostile garrison in the yard, the chief's hall, the warden's vault behind an Expert lock off the hall, and the Collector in the hall (the second source's two keep interiors; the vault added) | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
-| Gemin | the second seal-stone in the drowned lowest hall, with the kings' tablet beside it (the source's one interior, its lower levels under water) | 15. The Vault's Stone | The player goes past the dead, the wraith and the Unbound. | markers; the stone and the tablet are named things |
+| Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end (Teeth of Sithis's hall of columns; Nightcaller Temple's interior as the crypt) | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she sings the door's order. | she speaks first; the hammer is a named thing; markers |
+| Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone and the kings' tablet in the lowest hall, guarded by the knights' captain's wraith (a new place; source chosen by its build) | 15. The Singing Door | The player strikes the chimes in the sung order, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
 | Vorannuhl | the third seal-stone in the vault that a bronze key opens, the key on a Sarpa raider in the outer yard (the second source's tomb interior and its locked door) | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the stone is a named thing |
 
 Two source places do not yet fit and are for the place's build to settle. Gideon South Watch's first source is a
@@ -743,6 +765,10 @@ riddle place with no marker and the sick Hist's bark. This plot uses more of the
 - the duel at Blackrose's gate: a fight that ends in a yield, which sets a stage;
 - the vision of quest 3: a fade to black, with the vision's words on a message box while the screen is black;
 - the gaoler's test in quest 12: a spell cast in front of a person as a test.
+
+One new block, which the owner chose with option B on 2026-12-18 (#128): **the chime-sequence door** of quest 15,
+four named chimes struck in a set order to open a door ([blocks](../../../../docs/design/blocks.md)), proven once
+in the game.
 
 The professions need nothing new. Each is a line that sets a stage, and the stage raises five skills by five. The
 go-between's band in quest 5 is a faction of ours with Skyrim's flag that reports no crimes against its members.
