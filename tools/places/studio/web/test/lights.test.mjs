@@ -63,3 +63,7 @@ assert.deepEqual(noonOf(marsh, true).sky, CLEAR_NOON.sky);
 assert.ok(noonOf(marsh, true).plain);
 assert.ok(noonOf(null, false).plain);
 assert.ok(CLEAR_NOON.sky[2] > CLEAR_NOON.sky[0], 'a clear sky is blue');
+
+// the clear midday keeps a level face under full white, so pale ground is never clipped flat (2026-12-18, Helstrom:
+// sun 255 and sky 150 drew the carried sand and mud as one flat yellow)
+for (let i = 0; i < 3; i++) assert.ok(CLEAR_NOON.sun.colour[i] + CLEAR_NOON.ambient.up[i] <= 255, `channel ${i}`);
