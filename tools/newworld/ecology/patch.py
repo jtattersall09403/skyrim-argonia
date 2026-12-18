@@ -185,8 +185,23 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
     actors = {a["name"]: a for a in json.loads((base / "actors.json").read_text())["actors"]}
     taken = {json.loads(ln)["fid"] for lines in shards.values() for ln in lines if ln}
     tally = []
-    for r in pats:
-        where, n = _cells(r), Counter()
+    state = {"actors": actors}
+
+    def again(r: dict, cells: set) -> None:
+        """Row r applied again inside `cells` only, after a replace placed them anew: what it does elsewhere is
+        dropped, so the rest of the world stays as it was."""
+        before = {rel: [ln for ln in lines if ln] for rel, lines in shards.items()}
+        one(dict(r, cells=None) if r["op"] not in ("swap", "remove") else dict(r, cells=[list(c) for c in cells]),
+            Counter(), quiet=True)
+        for rel in set(before) | set(shards):
+            old = [ln for ln in before.get(rel, []) if tuple(json.loads(ln)["cell"]) not in cells]
+            new = [ln for ln in shards.get(rel, []) if ln and tuple(json.loads(ln)["cell"]) in cells]
+            shards[rel] = old + new
+
+    def one(r: dict, n: Counter, quiet: bool = False) -> None:
+        actors = state["actors"]
+        where = _cells(r)
+        say = (lambda *a, **k: None) if quiet else log
         if r["op"] == "relabel":
             def hit(kind, actor):
                 return kind == r["kind"] and (not r.get("base") or src_of(actor) == r["base"])
@@ -203,32 +218,32 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
                         n["relabelled"] += 1
                     out.append(ln)
                 shards[rel] = out
-            log(f"ecology patch: relabel {r['kind']}{' ' + r['base'] if r.get('base') else ''} "
+            say(f"ecology patch: relabel {r['kind']}{' ' + r['base'] if r.get('base') else ''} "
                 f"{'hostile' if r['hostile'] else 'calm'}: {n['relabelled']} creatures")
         elif r["op"] == "swarm":
             from tools.newworld.ecology import swarm
-            n.update(swarm.grow(shards, r, taken, Path(base).parents[1], ground, log))
+            n.update(swarm.grow(shards, r, taken, Path(base).parents[1], ground, say))
         elif r["op"] == "approach":
             from tools.newworld.ecology import approach
-            for name, t in approach.lay(shards, actors, taken, Path(base).parents[1], log).items():
+            for name, t in approach.lay(shards, actors, taken, Path(base).parents[1], say).items():
                 n.update({f"{name}:{k}": v for k, v in t.items()})
         elif r["op"] == "unhide":
             from tools.newworld.ecology import seen
-            n.update(seen.unhide(shards, actors, Path(base).parents[1], log))
+            n.update(seen.unhide(shards, actors, Path(base).parents[1], say))
         elif r["op"] == "thicken":
             from tools.newworld.ecology import thicken
-            n.update({f"{k}:added": v for k, v in thicken.lay(shards, actors, taken, Path(base).parents[1], log,
+            n.update({f"{k}:added": v for k, v in thicken.lay(shards, actors, taken, Path(base).parents[1], say,
                                                                      [(x["base"], _cells(x)) for x in pats if x["op"] == "remove"]).items()})
         elif r["op"] == "relook":
             from tools.newworld.ecology import looks, place as _PL
             n["relooked"] = looks.relook(shards, actors, json.loads((_PL.SRC / "bindings.json").read_text()), src_of,
-                                         edid_suffix, log)
+                                         edid_suffix, say)
         elif r["op"] == "foes":
             from tools.newworld.ecology import foes
-            n.update({f"{k}:added": v for k, v in foes.lay(shards, actors, taken, Path(base).parents[1], log).items()})
+            n.update({f"{k}:added": v for k, v in foes.lay(shards, actors, taken, Path(base).parents[1], say).items()})
         elif r["op"] == "landing":
             n["added"] = _landing(shards, r, taken, ground)
-            log(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")
+            say(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")
         elif r["op"] == "replace":
             fresh = _fresh(base, where)
             for rel, lines in shards.items():
@@ -255,7 +270,7 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
                 n["added"] += len(ids_new - ids_old)
                 n["removed"] += len(ids_old - ids_new)
                 shards[rel] = keep
-            log(f"ecology patch: replace {len(where)} cells: {n['kept']} kept, {n['added']} added, {n['removed']} removed")
+            say(f"ecology patch: replace {len(where)} cells: {n['kept']} kept, {n['added']} added, {n['removed']} removed")
         else:
             src = r["from"] if r["op"] == "swap" else r["base"]
             for rel, lines in shards.items():
@@ -284,9 +299,22 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
                     n["swapped"] += 1
                     out.append(json.dumps(o, sort_keys=True))
                 shards[rel] = out
-            log(f"ecology patch: {r['op']} {src}{' -> ' + r['to'] if r['op'] == 'swap' else ''}: "
+            say(f"ecology patch: {r['op']} {src}{' -> ' + r['to'] if r['op'] == 'swap' else ''}: "
                 f"{n['swapped'] or n['removed']} creatures{' in ' + str(len(where)) + ' cells' if where else ''}")
+        if r["op"] == "replace":
+            # the rows before it are applied again inside its cells: today's rules' rows carry none of their work
+            for q in done:
+                if q["op"] != "replace":
+                    again(q, where)
+        state["actors"] = actors
+
+    done: list[dict] = []
+    for r in pats:
+        n = Counter()
+        one(r, n)
+        done.append(r)
         tally.append(dict(n))
+    actors = state["actors"]
     used = {json.loads(ln)["actor"] for lines in shards.values() for ln in lines if ln and '"actor"' in ln}
     actors = {k: v for k, v in actors.items() if k in used}
     behave(actors)
