@@ -150,10 +150,12 @@ figure{{margin:16px 0}}img{{max-width:100%;display:block}}figcaption{{color:#b9a
 # drawn by Ruffle at the five screen shapes (menu_cover.render_shapes), the stills kept under SELECTOR_STILLS/<mark>/
 SELECTOR_STILLS = Path.home() / ".argonia/state/ui-design/stills/selector-128b"
 SELECTORS = [
-    ("leaf", "The Hist leaf", "A leaf of the Hist, its tip at the entry, its veins cut out and its stem behind it."),
-    ("claw", "The claw", "One clean curved talon of an Argonian hand, its point turned to the entry."),
-    ("drop", "The sap drop", "The drop of Hist sap from the O of ARGONIA, flung sideways so its tail points at the "
-     "entry: the menu's two marks speak to each other."),
+    ("claw", "The claw", "An Argonian talon laid flat as an arrowhead, its point at the entry and its root cut square, drawn "
+     "in the same hand as the map markers."),
+    ("spear", "The bone spearhead", "A broad bone spearhead bound to its socket with cord, its point at the entry, "
+     "taken from the reeds and blades of the map markers and drawn in their hand."),
+    ("xanmeer", "The xanmeer step", "A stepped xanmeer laid on its side into an arrowhead, its narrow top at the entry "
+     "and its doorway at the back, taken from the stepped tiers of the map markers and drawn in their hand."),
 ]
 ENTRY = (1560, 720, 1920, 820)   # the selected entry and its selector in the 16:9 still (1920 x 1080)
 
@@ -162,8 +164,8 @@ def selector_section() -> str:
     from PIL import Image
     shots = ("4x3", "near-square", "16x9", "21x9", "tall-9x16")
     sky = Image.open(SELECTOR_STILLS / "skyrim-16x9.png").convert("RGB").crop((1840, 730, 1910, 795))
-    body = ("<p>Three marks of our own to stand beside the chosen entry in place of Skyrim's knot. Each was made with "
-            "Fal and drawn into the menu as the game builds it. Each is shown at its true size beside the entry, "
+    body = ("<p>Three marks of our own to stand beside the chosen entry in place of Skyrim's knot, drawn in the same "
+            "hand as the map markers, so the menu and the map read as one set. Each was made with Fal and drawn into the menu as the game builds it. Each is shown at its true size beside the entry, "
             "enlarged, and on five screen shapes. Skyrim's knot comes first, for comparison. None is in the game yet: "
             "tell me which you want and it goes in with the next update.</p>"
             + figure(png(sky.resize((sky.width * 4, sky.height * 4), Image.LANCZOS)), "Skyrim's knot, enlarged", "selector-skyrim"))
