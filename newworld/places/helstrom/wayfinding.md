@@ -1,0 +1,65 @@
+# Helstrom: finding the way (owner #128 item 72, 2026-12-18)
+
+His words: "Really hard to find your way around Helstrom. Add signposts within the city, and lights that guide you
+along the paths (e.g. torches along the edges or whatever you think most appropriate, design intentionally)." They
+overrule, for direction posts, his earlier "no street signs in Helstrom": no street is named on any post; each arm
+names a place the walker seeks. Plan drawing: `~/.argonia/state/helstrom-128b-plan.png` (teal crosses the posts, red
+rings the lane lanterns, orange the lamps already there).
+
+## What was wrong, measured
+
+- Two long streets, the West Road and Market Street, run side by side from the Xanmeer to the Hist Road 35 to 55 m
+  apart, with no drawn street between them; each lane leaves one of them at a fork with nothing to say where it goes.
+- Lights: the city's walks are lit about as Skyrim's walled cities are (walk to the nearest light: Helstrom 9.1 m at the
+  median, 19.0 m at nine walks in ten; Riften 7.0 and 19.5; Solitude 9.3 and 19.3. Never more than 3 lights reach a
+  walked spot in any of the three). But the light sits on the West Road, the Hist Road and the East Causeway; the
+  lanes are dark for long runs: Heights Lane 281 m, Root Lane 179 m, Dome Lane 67 m, Market Street 54 m and 33 m, Mud
+  Lane 33 m.
+- Skyrim, measured from the walled cities' records (`approach-study extract riften solitude`): no signpost inside
+  either city (0 and 0); street light to the next light 9.6 m (Riften) and 12.8 m (Solitude) at the median, 26 m and
+  29 m at most; at most 1 (Riften) and 3 (Solitude) lights reach any walked spot.
+
+## The design, from the walker's side
+
+- **A fire marks a fork.** At each fork where a stranger must choose, a direction post stands on the corner off every
+  way, and beside it a Xanmeer standing brazier (King of the Murkmire's, the city's own stone), whose light falls on
+  the boards. By day the post is seen; by night the fire is seen from the last lantern, and the boards read by it.
+- **Lanterns line the lanes.** Where a lane runs dark, timber lantern posts (Raven Rock's, as Journey to Baan Malur
+  places them: a post with a lantern on an arm, the same shape as the city's own lamp posts) stand at its edge so the
+  next is seen from the last: never more than 24 m apart, under Skyrim's own most (26 to 29 m). The main streets keep
+  the lamps they have.
+- **The posts** are the world's road signposts, so the city speaks as the roads do: Black Marsh & Valenwood's timber
+  post, Journey to Baan Malur's pointed boards in the post's plain wood, each board pointing down its way and naming,
+  under the crosshair, the place it leads to ("To the Hist Square"); the post names itself "Signpost". The higher arm
+  names the main place, then the nearer.
+- **What the arms name** (the places a newcomer seeks): the Hist Square, the Xanmeer, the Market Cave, the Landing,
+  the halls (the Council House, the Tree-Minders' Hall, the Levy's Post, the Market Smithy), the ways out (the South
+  Gate's road to Hutan-Ketu, the north road to Gaxu-Reet, the East Causeway), and on a lane's arm the lane's chief
+  door (the Weavers' Hall, the Smokehouse, the Feather Exchange, the Carvers' Hall). Each arm points the shortest way
+  along the drawn streets.
+
+| Post | Where | Arms |
+|---|---|---|
+| F1 | Market Street leaves the West Road, inside the Xanmeer Way | the Xanmeer; Gaxu-Reet; the Market Cave; the Hist Square; the Weavers' Hall |
+| F2 | Heights Lane leaves the West Road | the Weavers' Hall; the Xanmeer; the Hist Square; the South Gate |
+| F3 | the East Causeway meets Market Street, by the Market Cave Square | the Xanmeer; the Market Cave; the Hist Square; the East Causeway |
+| F4 | Mud Lane leaves the West Road | the Smokehouse; the Xanmeer; the Hist Square; the South Gate |
+| F5 | Mound Lane leaves the West Road | the Feather Exchange; the Xanmeer; the Hist Square; the South Gate |
+| F6 | the West Road and the Hist Road part, inside the South Gate | the Hist Square; the Market Cave; the Feather Exchange; Hutan-Ketu |
+| F7 | Market Street's foot on the Hist Road | the Market Cave; the Xanmeer; the Hist Square; the South Gate |
+| F8 | Root Lane's foot on the Hist Road | the Carvers' Hall; the Hist Square; the Market Cave |
+| F13 | the Levy's Post's walk leaves the Hist Road | the Levy's Post; the Hist Square; the South Gate |
+| F9 | the Hist Square, where the Landing Walk comes in | the Landing; the Council House; the Market Smithy; the Tree-Minders' Hall; the South Gate |
+| F11 | inside the East Causeway's head | the Market Cave; the Xanmeer |
+| F12 | the Landing, at the raft's stop | the Hist Square; the Boatmen's Lodge |
+
+Dome Lane's head has one way on, so it takes lanterns and no post.
+
+## Built by
+
+- A palette kind `direction-post` (`newworld/sources/art/sign-palette.json`): each placing names its own way by the
+  ref's `shown` (`own_bases.own_name`; one named activator a name, as the world's arms are), the arm drawn in plain
+  wood (`textures`); `look place ... --shown "To the Hist Square"`. The crosshair shows the name alone once
+  ArgoniaSignNames lists the two models (`skse/ArgoniaSignNames/core/signnames.h`), built at the next play machine
+  update.
+- Every piece is placed by hand in the studio scene and committed as agent edits; nothing a hand placed is moved.
