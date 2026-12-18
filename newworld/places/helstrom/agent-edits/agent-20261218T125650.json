@@ -1,0 +1,7062 @@
+{
+ "save_id": "agent-20261218T125650",
+ "place_id": "helstrom",
+ "name": "#128 item 72: direction posts with fires at 12 forks, Root-Folk standing lanterns along the dark lanes",
+ "at": "2026-12-18T12:56:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK004FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -86258.1,
+     87056.8,
+     414.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK005FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     399.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.07879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK006FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     388.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.4932
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 164.5
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK007FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     378.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 154.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK008FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     367.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 143.5
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK009FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     357.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.37265
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK010FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -85690.7,
+     73619.0,
+     382.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK011FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     367.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.28561
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK012FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     353.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.82893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK013FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     339.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.10683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK014FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     325.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.10683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK015FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -82304.4,
+     74038.1,
+     603.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66519
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F3",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK016FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82262.5,
+     74014.0,
+     594.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35088
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F3",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK017FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82262.5,
+     74014.0,
+     580.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56177
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F3",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK018FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82262.5,
+     74014.0,
+     566.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56177
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F3",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK019FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82262.5,
+     74014.0,
+     552.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.12878
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F3",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the East Causeway"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK020FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -83184.9,
+     62793.3,
+     328.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F4",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK021FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83147.9,
+     62762.3,
+     320.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13745
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F4",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Smokehouse"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK022FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83147.9,
+     62762.3,
+     306.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F4",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK023FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83147.9,
+     62762.3,
+     292.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.69703
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F4",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK024FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83147.9,
+     62762.3,
+     278.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.69703
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F4",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK025FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -81391.5,
+     59845.5,
+     652.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F5",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK026FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81422.6,
+     59808.5,
+     636.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.81449
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F5",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Feather Exchange"
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK027FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81422.6,
+     59808.5,
+     622.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.88872
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F5",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK028FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81422.6,
+     59808.5,
+     608.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.41247
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F5",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK029FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81422.6,
+     59808.5,
+     594.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.41247
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F5",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK030FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -76575.3,
+     57050.0,
+     517.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F6",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK031FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -76527.0,
+     57050.0,
+     494.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.23315
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F6",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK032FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -76527.0,
+     57050.0,
+     480.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.23315
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F6",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK033FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -76527.0,
+     57050.0,
+     466.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.02695
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F6",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Feather Exchange"
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK034FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -76527.0,
+     57050.0,
+     452.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.52983
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F6",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Hutan-Ketu"
+   },
+   "n": 31,
+   "stroke": 31,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK035FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -74769.5,
+     58881.5,
+     198.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F7",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 32,
+   "stroke": 32,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK036FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74800.6,
+     58844.5,
+     190.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.75887
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F7",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 33,
+   "stroke": 33,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK037FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74800.6,
+     58844.5,
+     176.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.75887
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F7",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 34,
+   "stroke": 34,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK038FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74800.6,
+     58844.5,
+     162.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.87289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F7",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 35,
+   "stroke": 35,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK039FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74800.6,
+     58844.5,
+     148.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.65696
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F7",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 36,
+   "stroke": 36,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK040FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -73511.8,
+     56955.4,
+     364.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F8",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 37,
+   "stroke": 37,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK041FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73559.3,
+     56963.8,
+     345.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72735
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F8",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 38,
+   "stroke": 38,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK042FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73559.3,
+     56963.8,
+     324.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55653
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 154.0
+    },
+    "why": "#128 item 72: arm of the post at fork F8",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 39,
+   "stroke": 39,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK043FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73559.3,
+     56963.8,
+     303.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.98978
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F8",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 40,
+   "stroke": 40,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK044FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -70276.2,
+     54173.4,
+     365.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96706
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F13",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 41,
+   "stroke": 41,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK045FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -70228.7,
+     54181.8,
+     345.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.34345
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F13",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Levy's Post"
+   },
+   "n": 42,
+   "stroke": 42,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK046FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -70228.7,
+     54181.8,
+     324.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7549
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 154.0
+    },
+    "why": "#128 item 72: arm of the post at fork F13",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 43,
+   "stroke": 43,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK047FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -70228.7,
+     54181.8,
+     303.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.77493
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F13",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 44,
+   "stroke": 44,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK048FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -68468.0,
+     51767.7,
+     358.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 45,
+   "stroke": 45,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK049FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     343.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Landing"
+   },
+   "n": 46,
+   "stroke": 46,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK050FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     332.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.67035
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 164.5
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Council House"
+   },
+   "n": 47,
+   "stroke": 47,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK051FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     322.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.67035
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 154.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Smithy"
+   },
+   "n": 48,
+   "stroke": 48,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK052FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     311.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 143.5
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Tree-Minders' Hall"
+   },
+   "n": 49,
+   "stroke": 49,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK053FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     301.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.23918
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 50,
+   "stroke": 50,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK054FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -66127.5,
+     74305.5,
+     361.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 51,
+   "stroke": 51,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK055FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66158.6,
+     74268.5,
+     341.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04992
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 52,
+   "stroke": 52,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK056FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66158.6,
+     74268.5,
+     316.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04992
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 150.0
+    },
+    "why": "#128 item 72: arm of the post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 53,
+   "stroke": 53,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK057FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -63062.5,
+     47829.5,
+     228.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F12",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 54,
+   "stroke": 54,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK058FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -63099.5,
+     47798.4,
+     213.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.79395
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F12",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 55,
+   "stroke": 55,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK059FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -63099.5,
+     47798.4,
+     188.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.85875
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 150.0
+    },
+    "why": "#128 item 72: arm of the post at fork F12",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Boatmen's Lodge"
+   },
+   "n": 56,
+   "stroke": 56,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK060FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -86319.5,
+     87012.5,
+     225.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F1 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 57,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK060FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -86319.5,
+     87014.8,
+     357.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK060FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 58,
+   "stroke": 57,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK061FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -85648.2,
+     73681.1,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F2 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 58,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK061FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -85648.2,
+     73683.4,
+     324.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK061FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 60,
+   "stroke": 58,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK062FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -82372.7,
+     74005.5,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F3 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 59,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK062FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -82372.7,
+     74007.8,
+     500.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK062FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 62,
+   "stroke": 59,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK063FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -83257.5,
+     62772.6,
+     122.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F4 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 60,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK063FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -83257.5,
+     62774.9,
+     254.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK063FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 64,
+   "stroke": 60,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK064FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -81412.5,
+     59918.5,
+     460.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F5 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 61,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK064FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -81412.5,
+     59920.8,
+     592.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK064FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 66,
+   "stroke": 61,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK065FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -76617.8,
+     56987.9,
+     340.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F6 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 62,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK065FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -76617.8,
+     56990.2,
+     472.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK065FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 68,
+   "stroke": 62,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK066FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -74790.5,
+     58954.5,
+     8.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F7 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 63,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK066FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -74790.5,
+     58956.8,
+     140.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK066FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 70,
+   "stroke": 63,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK067FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -73458.9,
+     57009.5,
+     172.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F8 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 64,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK067FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -73458.9,
+     57011.8,
+     304.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK067FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 72,
+   "stroke": 64,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK068FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -70307.7,
+     54105.2,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F13 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 65,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK068FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -70307.7,
+     54107.5,
+     308.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK068FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 74,
+   "stroke": 65,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK069FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -68405.9,
+     51725.2,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F9 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 66,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK069FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -68405.9,
+     51727.5,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK069FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 76,
+   "stroke": 66,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK070FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -66148.5,
+     74378.5,
+     179.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F11 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 67,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK070FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -66148.5,
+     74380.8,
+     311.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK070FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 78,
+   "stroke": 67,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK071FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -63069.1,
+     47903.9,
+     47.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F12 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 68,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK071FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -63069.1,
+     47906.2,
+     179.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK071FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 80,
+   "stroke": 68,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK005FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK005FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     399.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.07879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 81,
+   "stroke": 69,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK006FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK006FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     388.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.4932
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 164.5
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 82,
+   "stroke": 70,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK007FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK007FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     378.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 154.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 83,
+   "stroke": 71,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK008FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK008FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     367.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 143.5
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 84,
+   "stroke": 72,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK009FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK009FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     357.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.37265
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 85,
+   "stroke": 73,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK011FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK011FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     367.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.28561
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 86,
+   "stroke": 74,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK012FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK012FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     353.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.82893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 87,
+   "stroke": 75,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK013FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK013FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     339.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.10683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 88,
+   "stroke": 76,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK014FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK014FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     325.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.10683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 89,
+   "stroke": 77,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK049FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK049FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     343.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Landing"
+   },
+   "n": 90,
+   "stroke": 78,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK050FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK050FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     332.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.67035
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 164.5
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Council House"
+   },
+   "n": 91,
+   "stroke": 79,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK051FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK051FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     322.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.67035
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 154.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Smithy"
+   },
+   "n": 92,
+   "stroke": 80,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK052FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK052FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     311.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 143.5
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Tree-Minders' Hall"
+   },
+   "n": 93,
+   "stroke": 81,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK053FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK053FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     301.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.23918
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 94,
+   "stroke": 82,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK072FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     399.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.07879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 95,
+   "stroke": 83,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK073FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     385.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.4932
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 96,
+   "stroke": 84,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK074FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     371.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 97,
+   "stroke": 85,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK075FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86212.7,
+     87040.2,
+     357.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F1",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 98,
+   "stroke": 86,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK076FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     367.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.82893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 99,
+   "stroke": 87,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK077FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     353.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13207
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 100,
+   "stroke": 88,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK078FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     339.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.10683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 101,
+   "stroke": 89,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK079FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85739.0,
+     73619.0,
+     325.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.28561
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F2",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 102,
+   "stroke": 90,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK080FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     343.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Landing"
+   },
+   "n": 103,
+   "stroke": 91,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK081FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     329.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.67035
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 161.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Council House"
+   },
+   "n": 104,
+   "stroke": 92,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK082FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     315.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Tree-Minders' Hall"
+   },
+   "n": 105,
+   "stroke": 93,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK083FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -68468.0,
+     51816.0,
+     301.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.23918
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    },
+    "why": "#128 item 72: arm of the post at fork F9",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 106,
+   "stroke": 94,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK084FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -93700.0,
+     81900.0,
+     507.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: trial of the Mud Mother Grove standing lantern as Heights Lane's lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 95,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK085FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000D",
+    "kind": "static",
+    "pos": [
+     -93420.0,
+     81480.0,
+     474.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 151.0
+    },
+    "why": "#128 item 72: trial of the shorter Mud Mother Grove standing lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 96,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK078FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85739.0,
+     73619.0,
+     339.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.10683
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85739.0,
+     73619.0,
+     339.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13119
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    }
+   },
+   "n": 109,
+   "stroke": 97,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK038FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74800.6,
+     58844.5,
+     162.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.87289
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74800.6,
+     58844.5,
+     162.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.4471
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 147.0
+    }
+   },
+   "n": 110,
+   "stroke": 98,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK041FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     345.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72735
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     345.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.30323
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    }
+   },
+   "n": 111,
+   "stroke": 99,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK043FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     303.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.98978
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     303.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.60406
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    }
+   },
+   "n": 112,
+   "stroke": 100,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK047FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70228.7,
+     54181.8,
+     303.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.77493
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70228.7,
+     54181.8,
+     303.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.44681
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 133.0
+    }
+   },
+   "n": 113,
+   "stroke": 101,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK084FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK084FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -93700.0,
+     81900.0,
+     507.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: trial of the Mud Mother Grove standing lantern as Heights Lane's lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 102,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK085FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK085FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000D",
+    "kind": "static",
+    "pos": [
+     -93420.0,
+     81480.0,
+     474.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 151.0
+    },
+    "why": "#128 item 72: trial of the shorter Mud Mother Grove standing lantern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 103,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK086FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -74708.0,
+     68222.0,
+     344.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 104,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK086FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -74707.4,
+     68221.1,
+     200.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK086FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 117,
+   "stroke": 104,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK087FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -73448.0,
+     68965.0,
+     339.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8203
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 105,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK087FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -73448.25,
+     68963.95,
+     195.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK087FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 119,
+   "stroke": 105,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK088FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -71940.0,
+     68726.0,
+     392.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.64061
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 106,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK088FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -71940.94,
+     68725.46,
+     249.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK088FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 121,
+   "stroke": 106,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK089FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -69777.0,
+     68585.0,
+     319.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.46091
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 107,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK089FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -69778.03,
+     68585.32,
+     176.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK089FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 123,
+   "stroke": 107,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK090FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -84842.0,
+     62822.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.28122
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Mud Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 108,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK090FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -84842.47,
+     62822.97,
+     48.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK090FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 125,
+   "stroke": 108,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK091FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -87433.0,
+     89274.0,
+     448.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 109,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK091FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -87432.61,
+     89275.01,
+     305.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK091FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 127,
+   "stroke": 109,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK092FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -85673.0,
+     84080.0,
+     291.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.92183
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 110,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK092FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -85671.99,
+     84080.4,
+     147.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK092FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 129,
+   "stroke": 110,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK093FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -83475.0,
+     77587.0,
+     262.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.74213
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 111,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK093FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -83474.02,
+     77586.54,
+     119.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK093FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 131,
+   "stroke": 111,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK094FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -82334.0,
+     71394.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27925
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 112,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK094FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -82333.67,
+     71392.97,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK094FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 133,
+   "stroke": 112,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK095FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -80036.0,
+     64702.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.09956
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 113,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK095FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -80036.53,
+     64701.06,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK095FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 135,
+   "stroke": 113,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK096FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -78550.0,
+     62669.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 114,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK096FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -78551.05,
+     62668.74,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK096FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 137,
+   "stroke": 114,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK097FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -77591.0,
+     61336.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74017
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 115,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK097FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -77591.9,
+     61336.59,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK097FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 139,
+   "stroke": 115,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK098FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -75315.0,
+     67285.0,
+     344.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.56047
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 116,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK098FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -75315.18,
+     67286.07,
+     200.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK098FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 141,
+   "stroke": 116,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK099FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -74558.0,
+     65837.0,
+     347.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.38078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 117,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK099FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -74557.34,
+     65837.86,
+     203.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK099FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 143,
+   "stroke": 117,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK100FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -75045.0,
+     64553.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.20108
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 118,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK100FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -75043.92,
+     64553.11,
+     208.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK100FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 145,
+   "stroke": 118,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK101FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -75238.0,
+     63074.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.02139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 119,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK101FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -75237.19,
+     63073.29,
+     208.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK101FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 147,
+   "stroke": 119,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK102FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -75229.0,
+     61316.0,
+     383.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55851
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 120,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK102FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -75228.97,
+     61314.92,
+     240.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK102FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 149,
+   "stroke": 120,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK103FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -74981.0,
+     59843.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37881
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 150,
+   "stroke": 121,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK103FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -74981.77,
+     59842.24,
+     48.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK103FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 151,
+   "stroke": 121,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK104FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -83109.0,
+     57922.0,
+     420.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.19911
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Mound Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 152,
+   "stroke": 122,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK104FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -83110.08,
+     57922.04,
+     277.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK104FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 153,
+   "stroke": 122,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK105FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -95180.0,
+     85838.0,
+     525.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.01942
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 154,
+   "stroke": 123,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK105FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -95180.71,
+     85838.82,
+     382.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK105FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 155,
+   "stroke": 123,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK106FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -95383.0,
+     84319.0,
+     552.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 156,
+   "stroke": 124,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK106FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -95382.88,
+     84320.08,
+     408.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK106FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 157,
+   "stroke": 124,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK107FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -94929.0,
+     82837.0,
+     530.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 158,
+   "stroke": 125,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK107FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -94928.13,
+     82837.65,
+     387.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK107FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 159,
+   "stroke": 125,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK108FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -93492.0,
+     81977.0,
+     507.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.48033
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 160,
+   "stroke": 126,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK108FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -93490.94,
+     81976.81,
+     364.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK108FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 161,
+   "stroke": 126,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK109FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -93252.0,
+     80621.0,
+     507.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01745
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 162,
+   "stroke": 127,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK109FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -93251.42,
+     80620.09,
+     364.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK109FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 163,
+   "stroke": 127,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK110FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -92035.0,
+     79543.0,
+     507.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.83776
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 164,
+   "stroke": 128,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK110FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -92035.27,
+     79541.95,
+     363.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK110FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 165,
+   "stroke": 128,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK111FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -90962.0,
+     78264.0,
+     388.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65806
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 166,
+   "stroke": 129,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK111FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -90962.95,
+     78263.48,
+     245.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK111FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 167,
+   "stroke": 129,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK112FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -89832.0,
+     77466.0,
+     377.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.47837
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 168,
+   "stroke": 130,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK112FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -89833.03,
+     77466.34,
+     233.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK112FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 169,
+   "stroke": 130,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK113FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -89149.0,
+     76293.0,
+     376.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.29867
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 170,
+   "stroke": 131,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK113FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -89149.45,
+     76293.98,
+     233.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK113FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 171,
+   "stroke": 131,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK114FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -87920.0,
+     75425.0,
+     376.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.11898
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 172,
+   "stroke": 132,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK114FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -87919.59,
+     75426.0,
+     232.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK114FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 173,
+   "stroke": 132,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK115FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -86560.0,
+     74637.0,
+     376.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93928
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 174,
+   "stroke": 133,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK115FHPLACEL",
+    "base": "Skyrim.esm:03C5A7",
+    "kind": "light",
+    "pos": [
+     -86558.99,
+     74637.38,
+     232.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK115FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 175,
+   "stroke": 133,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK060FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86319.5,
+     87012.5,
+     225.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86408.8,
+     86919.3,
+     225.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 176,
+   "stroke": 134,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK060FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86319.5,
+     87014.8,
+     357.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK060FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86408.8,
+     86921.6,
+     357.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK060FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 177,
+   "stroke": 134,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK061FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85648.2,
+     73681.1,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85596.0,
+     73799.2,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 178,
+   "stroke": 135,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK061FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85648.2,
+     73683.4,
+     324.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK061FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85596.0,
+     73801.5,
+     324.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK061FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 179,
+   "stroke": 135,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK062FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82372.7,
+     74005.5,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82476.8,
+     73929.2,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 180,
+   "stroke": 136,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK062FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82372.7,
+     74007.8,
+     500.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK062FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82476.8,
+     73931.5,
+     500.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK062FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 181,
+   "stroke": 136,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK063FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83257.5,
+     62772.6,
+     122.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83373.3,
+     62715.6,
+     122.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 182,
+   "stroke": 137,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK063FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83257.5,
+     62774.9,
+     254.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK063FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83373.3,
+     62717.9,
+     254.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK063FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 183,
+   "stroke": 137,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK064FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81412.5,
+     59918.5,
+     460.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -81469.7,
+     60034.2,
+     460.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 184,
+   "stroke": 138,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK064FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81412.5,
+     59920.8,
+     592.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK064FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -81469.7,
+     60036.5,
+     592.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK064FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 185,
+   "stroke": 138,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK065FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76617.8,
+     56987.9,
+     340.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76670.0,
+     56869.8,
+     340.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 186,
+   "stroke": 139,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK065FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76617.8,
+     56990.2,
+     472.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK065FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76670.0,
+     56872.1,
+     472.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK065FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 187,
+   "stroke": 139,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK066FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74790.5,
+     58954.5,
+     8.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74847.7,
+     59070.2,
+     8.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 188,
+   "stroke": 140,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK066FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74790.5,
+     58956.8,
+     140.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK066FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74847.7,
+     59072.5,
+     140.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK066FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 189,
+   "stroke": 140,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK067FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73458.9,
+     57009.5,
+     172.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73387.1,
+     57116.8,
+     172.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 190,
+   "stroke": 141,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK067FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73458.9,
+     57011.8,
+     304.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK067FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73387.1,
+     57119.1,
+     304.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK067FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 191,
+   "stroke": 141,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK068FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70307.7,
+     54105.2,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70338.8,
+     53979.9,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 192,
+   "stroke": 142,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK068FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70307.7,
+     54107.5,
+     308.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK068FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70338.8,
+     53982.2,
+     308.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK068FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 193,
+   "stroke": 142,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK069FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68405.9,
+     51725.2,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68287.8,
+     51673.0,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 194,
+   "stroke": 143,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK069FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68405.9,
+     51727.5,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK069FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68287.8,
+     51675.3,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK069FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 195,
+   "stroke": 143,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK071FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63069.1,
+     47903.9,
+     47.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63104.6,
+     48027.9,
+     47.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 196,
+   "stroke": 144,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK071FHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63069.1,
+     47906.2,
+     179.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK071FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "after": {
+    "pos": [
+     -63104.6,
+     48030.2,
+     179.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK071FHPLACE",
+     "dz": 132.0
+    }
+   },
+   "n": 197,
+   "stroke": 144,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK054FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK054FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -66127.5,
+     74305.5,
+     361.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 198,
+   "stroke": 145,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK055FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK055FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66158.6,
+     74268.5,
+     341.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04992
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 199,
+   "stroke": 146,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK056FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK056FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66158.6,
+     74268.5,
+     316.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04992
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 150.0
+    },
+    "why": "#128 item 72: arm of the post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 200,
+   "stroke": 147,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK070FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK070FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -66148.5,
+     74378.5,
+     179.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F11 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 201,
+   "stroke": 148,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK116FHPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -66174.5,
+     73753.6,
+     334.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#128 item 72: direction post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 202,
+   "stroke": 149,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK117FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66191.0,
+     73799.0,
+     319.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04992
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 175.0
+    },
+    "why": "#128 item 72: arm of the post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 203,
+   "stroke": 150,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK118FHPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66191.0,
+     73799.0,
+     294.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04992
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 150.0
+    },
+    "why": "#128 item 72: arm of the post at fork F11",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 204,
+   "stroke": 151,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK119FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -65963.3,
+     73723.1,
+     130.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: the fire that marks the fork F11 and lights its signpost by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 205,
+   "stroke": 152,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK119FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -65963.3,
+     73725.4,
+     262.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK119FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 206,
+   "stroke": 152,
+   "at": "2026-12-18T12:56:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK070FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK070FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -66148.5,
+     74380.8,
+     311.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK070FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 207,
+   "stroke": 153,
+   "at": "2026-12-18T12:56:50Z"
+  }
+ ]
+}
