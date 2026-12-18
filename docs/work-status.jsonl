@@ -879,3 +879,4 @@
 {"item": "ask:i128-76:landed", "state": "done", "evidence": "78d36061e: Helstrom: MN05's Ah-Meesei off Sleeps-Last's work spot; the removed auto-load door's owed apron row dropped (#128 items ", "at": "2026-12-18T12:40:39Z"}
 {"item": "ask:loading-fact-italic:landed", "state": "done", "evidence": "f9faec6d2: menus: the off-game stills read as the game does (the italic fact face, CONTINUE not $CONTINUE); menus check fails if th", "at": "2026-12-18T12:44:01Z"}
 {"item": "ask:menu-dollar-signs:landed", "state": "done", "evidence": "f9faec6d2: menus: the off-game stills read as the game does (the italic fact face, CONTINUE not $CONTINUE); menus check fails if th", "at": "2026-12-18T12:44:01Z"}
+{"item": "ask:border-stage-memory:landed", "state": "done", "evidence": "5426b356e: World file's writer lists the borders; border stage loads nothing whole when nothing is due", "at": "2026-12-18T12:48:42Z"}
