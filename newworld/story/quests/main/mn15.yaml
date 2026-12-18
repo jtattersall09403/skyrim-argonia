@@ -216,7 +216,7 @@ things:
   kind: container
   name: The Kings' Hoard
   source: 'new: a great chest in the kings'' vault, not locked: a Kothringi knight''s enchanted sword and shield of held meshes
-    under our name, 1,500 gold and gems; the hunt''s richest hoard, fixed, never levelled'
+    under our name, 1,500 gold; the hunt''s richest hoard, fixed, never levelled'
   where: the kings' vault
 placements:
 - ref: npc.mn.never-writes-twice
@@ -247,6 +247,7 @@ placements:
   level: 30
   hostile: false
   killChoice: true
+  enabled: true
 - ref: npc.mn15.player-1
   kind: person
   base:
@@ -261,6 +262,7 @@ placements:
   name: Dead Player
   level: 30
   hostile: true
+  enabled: true
 - ref: npc.mn15.player-2
   kind: person
   base:
@@ -275,6 +277,7 @@ placements:
   name: Dead Player
   level: 30
   hostile: true
+  enabled: true
 - ref: npc.mn15.player-3
   kind: person
   base:
@@ -289,6 +292,7 @@ placements:
   name: Dead Player
   level: 30
   hostile: true
+  enabled: true
 - ref: npc.mn15.player-4
   kind: person
   base:
@@ -303,6 +307,7 @@ placements:
   name: Dead Player
   level: 30
   hostile: true
+  enabled: true
 - ref: thing.mn15.hammer
   kind: thing
   base:
@@ -313,6 +318,7 @@ placements:
     rule: surface
     need: on the floor at the crypt's far end, beyond the dead players
   name: Thalia's Chime-Hammer
+  enabled: true
 - ref: thing.mn15.beam
   kind: thing
   base:
@@ -324,21 +330,25 @@ placements:
     need: the empty chime-frame at the near end of the crypt
   name: Thalia's Chime-Frame
   text: 'Cut into the beam in a careful hand: Kynareth. Dibella. Z''en. Mara. The knights'' hymn, for the door.'
+  enabled: true
 - ref: marker.mn13.kyrenos
   kind: marker
   formKey: placed by MN13 (stated alike)
   placeName: Kyrenos
   name: Kyrenos
+  enabled: true
 - ref: marker.mn13.orestheia
   kind: marker
   formKey: placed by MN13 (stated alike)
   placeName: Orestheia
   name: Orestheia
+  enabled: true
 - ref: npc.mn15.street-dead-1
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr templates in Kothringi knights' arms
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -346,11 +356,13 @@ placements:
   name: Dead Knight
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.street-dead-2
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr templates in Kothringi knights' arms
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -358,11 +370,13 @@ placements:
   name: Dead Knight
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.street-dead-3
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr templates in Kothringi knights' arms
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -370,11 +384,13 @@ placements:
   name: Dead Knight
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.street-dead-4
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr templates in Kothringi knights' arms
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -382,11 +398,13 @@ placements:
   name: Dead Knight
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.street-dead-5
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr templates in Kothringi knights' arms
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -394,11 +412,13 @@ placements:
   name: Dead Knight
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.street-dead-6
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr templates in Kothringi knights' arms
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -406,11 +426,13 @@ placements:
   name: Dead Knight
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.unbound-rearguard-1
   kind: person
   base:
     kind: template_person
-    id: 'to choose: our Unbound templates (MN03''s hide crew)'
+    id: Skyrim.esm:0C3C9F
+    about: 'MN03''s hide crew: EncBandit01MagicArgonianM or WEThiefArgonianM, at the fixed level'
   anchor:
     place: orestheia
     rule: navmesh
@@ -418,11 +440,13 @@ placements:
   name: Unbound Rearguard
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.unbound-rearguard-2
   kind: person
   base:
     kind: template_person
-    id: 'to choose: our Unbound templates (MN03''s hide crew)'
+    id: Skyrim.esm:103512
+    about: 'MN03''s hide crew: EncBandit01MagicArgonianM or WEThiefArgonianM, at the fixed level'
   anchor:
     place: orestheia
     rule: navmesh
@@ -430,11 +454,13 @@ placements:
   name: Unbound Rearguard
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.unbound-rearguard-3
   kind: person
   base:
     kind: template_person
-    id: 'to choose: our Unbound templates (MN03''s hide crew)'
+    id: Skyrim.esm:0C3C9F
+    about: 'MN03''s hide crew: EncBandit01MagicArgonianM or WEThiefArgonianM, at the fixed level'
   anchor:
     place: orestheia
     rule: navmesh
@@ -442,11 +468,13 @@ placements:
   name: Unbound Rearguard
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.unbound-rearguard-4
   kind: person
   base:
     kind: template_person
-    id: 'to choose: our Unbound templates (MN03''s hide crew)'
+    id: Skyrim.esm:103512
+    about: 'MN03''s hide crew: EncBandit01MagicArgonianM or WEThiefArgonianM, at the fixed level'
   anchor:
     place: orestheia
     rule: navmesh
@@ -454,11 +482,13 @@ placements:
   name: Unbound Rearguard
   level: 34
   hostile: true
+  enabled: true
 - ref: npc.mn15.unbound-rearguard-5
   kind: person
   base:
     kind: template_person
-    id: 'to choose: our Unbound templates (MN03''s hide crew)'
+    id: Skyrim.esm:0C3C9F
+    about: 'MN03''s hide crew: EncBandit01MagicArgonianM or WEThiefArgonianM, at the fixed level'
   anchor:
     place: orestheia
     rule: navmesh
@@ -466,64 +496,70 @@ placements:
   name: Unbound Rearguard
   level: 34
   hostile: true
+  enabled: true
 - ref: thing.mn15.unbound-note
   kind: thing
   base:
-    kind: template_item
-    id: Skyrim note
+    kind: item
+    id: thing.mn15.unbound-note
   anchor:
     place: orestheia
     rule: surface
     need: in a pack by the Unbound's fire at the near end of the royal hall
   name: Unbound Note
+  enabled: true
 - ref: thing.mn15.chime-kynareth
   kind: thing
   base:
-    kind: template_item
-    id: ArgoniaNWPlaces.esp:0013D0
-    about: ALPAClutterWindchime01Yellow, King of the Murkmire's wind-chime (story/lore/topics/kothringi.md §3), made a struck
-      activator by the chime-door block
+    kind: existing_base
+    id: Dawnguard.esm:008483
+    about: DLC01dunDBChime, an activator of Bethesda's (ACTI, by the base index); its model and script are read before the
+      block is built (decision 0034)
   anchor:
     place: orestheia
     rule: surface
     need: the frame before the great door, second from the left
   name: Chime of Kynareth
+  enabled: true
 - ref: thing.mn15.chime-dibella
   kind: thing
   base:
-    kind: template_item
-    id: ArgoniaNWPlaces.esp:0013D0
-    about: ALPAClutterWindchime01Yellow, King of the Murkmire's wind-chime (story/lore/topics/kothringi.md §3), made a struck
-      activator by the chime-door block
+    kind: existing_base
+    id: Dawnguard.esm:008483
+    about: DLC01dunDBChime, an activator of Bethesda's (ACTI, by the base index); its model and script are read before the
+      block is built (decision 0034)
   anchor:
     place: orestheia
     rule: surface
     need: the frame before the great door, far right
   name: Chime of Dibella
+  enabled: true
 - ref: thing.mn15.chime-zen
   kind: thing
   base:
-    kind: template_item
-    id: ArgoniaNWPlaces.esp:0013D0
-    about: ALPAClutterWindchime01Yellow, King of the Murkmire's wind-chime (story/lore/topics/kothringi.md §3), made a struck
-      activator by the chime-door block
+    kind: existing_base
+    id: Dawnguard.esm:008483
+    about: DLC01dunDBChime, an activator of Bethesda's (ACTI, by the base index); its model and script are read before the
+      block is built (decision 0034)
   anchor:
     place: orestheia
     rule: surface
     need: the frame before the great door, far left
   name: Chime of Z'en
+  enabled: true
 - ref: thing.mn15.chime-mara
   kind: thing
   base:
-    kind: template_item
-    id: ArgoniaNWPlaces.esp:0013D0
-    about: ALPAClutterWindchime01Yellow, King of the Murkmire's wind-chime (story/lore/topics/kothringi.md §3), made a struck
-      activator by the chime-door block
+    kind: existing_base
+    id: Dawnguard.esm:008483
+    about: DLC01dunDBChime, an activator of Bethesda's (ACTI, by the base index); its model and script are read before the
+      block is built (decision 0034)
   anchor:
     place: orestheia
     rule: surface
     need: the frame before the great door, second from the right
   name: Chime of Mara
+  enabled: true
 - ref: thing.mn15.door
   kind: door
   formKey: orestheia:door:knights-door
@@ -535,11 +571,13 @@ placements:
     place: orestheia
     rule: surface
     need: the great door at the far end of the royal hall, behind the chimes
+  enabled: true
 - ref: npc.mn15.deep-dead-1
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr and skeleton templates
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -547,11 +585,13 @@ placements:
   name: Dead Knight
   level: 36
   hostile: true
+  enabled: true
 - ref: npc.mn15.deep-dead-2
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr and skeleton templates
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -559,11 +599,13 @@ placements:
   name: Dead Knight
   level: 36
   hostile: true
+  enabled: true
 - ref: npc.mn15.deep-dead-3
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr and skeleton templates
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -571,11 +613,13 @@ placements:
   name: Dead Knight
   level: 36
   hostile: true
+  enabled: true
 - ref: npc.mn15.deep-dead-4
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr and skeleton templates
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -583,11 +627,13 @@ placements:
   name: Dead Knight
   level: 36
   hostile: true
+  enabled: true
 - ref: npc.mn15.deep-dead-5
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr and skeleton templates
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -595,11 +641,13 @@ placements:
   name: Dead Knight
   level: 36
   hostile: true
+  enabled: true
 - ref: npc.mn15.deep-dead-6
   kind: person
   base:
     kind: template_person
-    id: Skyrim draugr and skeleton templates
+    id: Skyrim.esm:02D1FD
+    about: EncSkeleton01Melee1Hshield, the knights' flu-dead as bare bones with shields
   anchor:
     place: orestheia
     rule: navmesh
@@ -607,6 +655,7 @@ placements:
   name: Dead Knight
   level: 36
   hostile: true
+  enabled: true
 - ref: npc.mn15.wraith
   kind: person
   base:
@@ -620,6 +669,7 @@ placements:
   name: Wraith of the Knight-Captain
   level: 40
   hostile: true
+  enabled: true
 - ref: thing.mn.seal-stone-vault
   kind: thing
   base:
@@ -630,6 +680,7 @@ placements:
     rule: surface
     need: the plinth in the middle of the kings' vault
   name: Seal-Stone of Orestheia
+  enabled: true
 - ref: thing.mn15.kings-tablet
   kind: thing
   base:
@@ -640,6 +691,7 @@ placements:
     rule: surface
     need: the carved tablet standing beside the stone's plinth
   name: Tablet of the Kings
+  enabled: true
 - ref: thing.mn15.hoard
   kind: thing
   base:
@@ -658,6 +710,7 @@ placements:
     rule: surface
     need: against the vault's far wall, past the plinth
   name: The Kings' Hoard
+  enabled: true
 hooks:
 - thing: thing.mn15.beam
   hook: activate
@@ -744,7 +797,7 @@ stages:
       questStage:
       - quest.main.mn15
       - ≥
-      - 30
+      - 20
   successors:
   - to: 20
     when:
@@ -781,6 +834,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn15.thalia
+    until: 30
   - to: 95
     when:
       not:
@@ -805,40 +859,6 @@ stages:
       - journal
       - objective
       - marker:marker.mn13.kyrenos
-  onEnter:
-  - enableRef: npc.mn15.thalia
-  - enableRef: npc.mn15.player-1
-  - enableRef: npc.mn15.player-2
-  - enableRef: npc.mn15.player-3
-  - enableRef: npc.mn15.player-4
-  - enableRef: thing.mn15.hammer
-  - enableRef: thing.mn15.beam
-  - enableRef: npc.mn15.street-dead-1
-  - enableRef: npc.mn15.street-dead-2
-  - enableRef: npc.mn15.street-dead-3
-  - enableRef: npc.mn15.street-dead-4
-  - enableRef: npc.mn15.street-dead-5
-  - enableRef: npc.mn15.street-dead-6
-  - enableRef: npc.mn15.unbound-rearguard-1
-  - enableRef: npc.mn15.unbound-rearguard-2
-  - enableRef: npc.mn15.unbound-rearguard-3
-  - enableRef: npc.mn15.unbound-rearguard-4
-  - enableRef: npc.mn15.unbound-rearguard-5
-  - enableRef: thing.mn15.unbound-note
-  - enableRef: thing.mn15.chime-kynareth
-  - enableRef: thing.mn15.chime-dibella
-  - enableRef: thing.mn15.chime-zen
-  - enableRef: thing.mn15.chime-mara
-  - enableRef: npc.mn15.deep-dead-1
-  - enableRef: npc.mn15.deep-dead-2
-  - enableRef: npc.mn15.deep-dead-3
-  - enableRef: npc.mn15.deep-dead-4
-  - enableRef: npc.mn15.deep-dead-5
-  - enableRef: npc.mn15.deep-dead-6
-  - enableRef: npc.mn15.wraith
-  - enableRef: thing.mn.seal-stone-vault
-  - enableRef: thing.mn15.kings-tablet
-  - enableRef: thing.mn15.hoard
 - id: 20
   place: kothringi-ruin-m12-m93
   journal: text.journal.mn15.20
@@ -1091,6 +1111,10 @@ stages:
   - setDoorAccess:
     - thing.mn15.door
     - unlocked
+  - disableRef: npc.mn15.player-1
+  - disableRef: npc.mn15.player-2
+  - disableRef: npc.mn15.player-3
+  - disableRef: npc.mn15.player-4
   objectives:
   - id: stone
     text: text.objective.mn15.stone
@@ -1272,9 +1296,9 @@ topics:
   - 10
   - 20
   essential: true
-  intent: 'Thalia Anthemis. Checks: holds thing.mn15.hammer. Tells: she plays her players down with it, then sings the hymn,
-    naming each chime: Kynareth, Dibella, Z''en, Mara; the chimes before the door hang out of that order. Does: takes the
-    hammer; sets stage 30.'
+  intent: 'Thalia Anthemis. Checks: holds thing.mn15.hammer. Tells: with it she will play her players down once the living
+    have gone; then she sings the hymn, naming each chime: Kynareth, Dibella, Z''en, Mara; the chimes before the door hang
+    out of that order. Does: takes the hammer; sets stage 30.'
   fallback: You have not brought it.
   grants:
   - takeItem:
@@ -1378,3 +1402,13 @@ review:
       end at 40 with after-ending rows; killChoice; skeletons not draugr; a thousand years; the priests cut the tablet; the
       hoard''s contents; Never-Writes-Twice in the Runners'' Room in MN14 to MN17; notes N1 to N8 and N10 applied; N9 not
       needed; N11 read, no fault.'
+  - id: R2
+    severity: blocking
+    ids:
+    - quest-review round 2
+    finding: ten blocking (out/story128b/review-mn15-r2.md)
+    answer: 'answered: the death trigger until 30; every placement enabled and no switch at the start; the chimes on Bethesda''s
+      chime activator; skeletons for every dead; the Unbound on MN03''s keys and the note as its own item; the Kyrenos objective
+      closes at 20; the players switched off at 40 so the hammer''s promise holds; MN13''s markers enabled. Owed to tools,
+      not the record: compile.py does not carry a placement''s contents into the form (the hoard would build empty), and a
+      killChoice person killed before the quest starts runs no death trigger (Thalia); both listed for a tool lane.'

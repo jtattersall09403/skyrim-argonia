@@ -1,0 +1,177 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Singing Door",
+  "journal": "The second seal-stone lies in Orestheia, the Kothringi capital, behind a door that opens only to the knights' music. Never-Writes-Twice said that the music is still remembered at Kyrenos, a music-hall in the Banujha Basin whose dead still play. I should go to Kyrenos first and find who remembers the tune.",
+  "objectives": [
+   "Learn the knights' tune at Kyrenos. (marker: Kyrenos, Thalia Anthemis)"
+  ],
+  "plan": {
+   "going": "I am hunting the three seal-stones for the Toh-Reel-Ka; the second lies in Orestheia behind a door that opens only to the Kothringi knights' music",
+   "next": "go to Kyrenos and find who remembers the tune",
+   "ways": "none yet"
+  },
+  "answers": [
+   "I work for Never-Writes-Twice, who made me Reel-Ka. I need the three seal-stones to open the Kings Gate and reach the Eye of Argonia. The second stone is in Orestheia behind a door that opens only to the knights music, still remembered at Kyrenos.",
+   "Learn the knights tune at Kyrenos, starting by talking to Thalia Anthemis, the dead chime-master.",
+   "Talk to Thalia, and perhaps examine her Chime-Hammer and Chime-Frame. Other dead players are here too.",
+   "I do not understand what the dead players are here, or what Thalia wants. I could find out by talking to her."
+  ],
+  "raw": "1. I work for Never-Writes-Twice, who made me Reel-Ka. I need the three seal-stones to open the Kings Gate and reach the Eye of Argonia. The second stone is in Orestheia behind a door that opens only to the knights music, still remembered at Kyrenos. 2. Learn the knights tune at Kyrenos, starting by talking to Thalia Anthemis, the dead chime-master. 3. Talk to Thalia, and perhaps examine her Chime-Hammer and Chime-Frame. Other dead players are here too. 4. I do not understand what the dead players are here, or what Thalia wants. I could find out by talking to her."
+ },
+ {
+  "stage": 20,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Singing Door",
+  "journal": "In the crypt below Kyrenos's stage the ghost of the chime-master, Thalia Anthemis, waits beside her empty frame. Her four dead players walk the crypt and play on without her. She will sing me the knights' tune if I lay her players to rest, or if I bring her the chime-hammer they carried to the crypt's far end. Then I should go back to her.",
+  "objectives": [
+   "Lay Thalia's four players to rest or bring her the chime-hammer. (marker: Dead Player, Dead Player, Dead Player, Dead Player, Thalia's Chime-Hammer, Thalia Anthemis)"
+  ],
+  "plan": {
+   "going": "Thalia Anthemis taught the knights their hymn; she will sing it for me",
+   "next": "destroy her four players or take her hammer from the crypt's far end",
+   "ways": "fight or turn the players (any fighting skill, Restoration); slip past them to the hammer (Sneak); if they see me they attack"
+  },
+  "answers": [
+   "Thalia, the ghost chime-master, taught the knights their hymn that opens the door at Orestheia. Her four players died with her and play on out of tune, and they took her chime-hammer to the crypt far end.",
+   "Bring her the hammer, or lay the four players to rest, then return to her and she will sing the hymn.",
+   "Take the hammer from the crypt far end, or fight/calm the four Dead Players, or talk to them. Taking the hammer looks simplest.",
+   "I do not know how the players can be laid to rest, or whether they are hostile. I can find out by talking to them or looking."
+  ],
+  "raw": "1. Thalia, the ghost chime-master, taught the knights their hymn that opens the door at Orestheia. Her four players died with her and play on out of tune, and they took her chime-hammer to the crypt far end. 2. Bring her the hammer, or lay the four players to rest, then return to her and she will sing the hymn. 3. Take the hammer from the crypt far end, or fight/calm the four Dead Players, or talk to them. Taking the hammer looks simplest. 4. I do not know how the players can be laid to rest, or whether they are hostile. I can find out by talking to them or looking."
+ },
+ {
+  "stage": 30,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Singing Door",
+  "journal": "The knights' hymn is four chimes struck in order: Kynareth, Dibella, Z'en, Mara. Orestheia lies in the deep marsh south-east of Helstrom, past Gaxu-Reet. Its dead knights walk the streets. I should find the knights' door and strike the chimes.",
+  "objectives": [
+   "Strike the chimes before the Knights' Door in order: Kynareth, Dibella, Z'en, Mara. (marker: Chime of Kynareth, Orestheia)"
+  ],
+  "plan": {
+   "going": "I know the knights' hymn",
+   "next": "go to Orestheia and strike the chimes in order",
+   "ways": "fight the dead and the Unbound, or slip past them (Sneak); if seen they attack"
+  },
+  "answers": [
+   "I gave Thalia her hammer; she gave me the hymn: four chimes in order Kynareth, Dibella, Z'en, Mara. The chimes before the knights door hang out of order. This opens the door to the second seal-stone for Never-Writes-Twice.",
+   "Go to Orestheia, deep marsh south-east of Helstrom past Gaxu-Reet, find the Knights Door and strike the chimes in that order.",
+   "Travel there directly; the dead knights walk the streets so I may have to fight or avoid them.",
+   "I do not know how dangerous the dead knights are, or exactly how to strike the chimes; I will find out on arrival."
+  ],
+  "raw": "1. I gave Thalia her hammer; she gave me the hymn: four chimes in order Kynareth, Dibella, Z'en, Mara. The chimes before the knights door hang out of order. This opens the door to the second seal-stone for Never-Writes-Twice. 2. Go to Orestheia, deep marsh south-east of Helstrom past Gaxu-Reet, find the Knights Door and strike the chimes in that order. 3. Travel there directly; the dead knights walk the streets so I may have to fight or avoid them. 4. I do not know how dangerous the dead knights are, or exactly how to strike the chimes; I will find out on arrival."
+ },
+ {
+  "stage": 31,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Singing Door",
+  "journal": "The Chime of Kynareth rang true. Next comes Dibella.",
+  "objectives": [
+   "Strike the Chime of Dibella. (marker: Chime of Dibella)"
+  ],
+  "plan": {
+   "going": "the first chime rang",
+   "next": "strike Dibella",
+   "ways": "none"
+  },
+  "answers": [
+   "I am in Orestheia striking the chimes to open the Knights Door for the second seal-stone. Kynareth rang true.",
+   "Strike Dibella, then Z'en, then Mara.",
+   "Strike the chimes in order; the Unbound Rearguard here may interfere.",
+   "Nothing new that I do not understand, except what the Unbound Rearguard and the Wraith of the Knight-Captain will do."
+  ],
+  "raw": "1. I am in Orestheia striking the chimes to open the Knights Door for the second seal-stone. Kynareth rang true. 2. Strike Dibella, then Z'en, then Mara. 3. Strike the chimes in order; the Unbound Rearguard here may interfere. 4. Nothing new that I do not understand, except what the Unbound Rearguard and the Wraith of the Knight-Captain will do."
+ },
+ {
+  "stage": 32,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Singing Door",
+  "journal": "Kynareth and Dibella rang true. Next comes Z'en.",
+  "objectives": [
+   "Strike the Chime of Z'en. (marker: Chime of Z'en)"
+  ],
+  "plan": {
+   "going": "two chimes rang",
+   "next": "strike Z'en",
+   "ways": "none"
+  },
+  "answers": [
+   "Kynareth and Dibella have rung true; I am opening the Knights Door at Orestheia.",
+   "Strike Z'en, then Mara.",
+   "Continue striking in order.",
+   "Nothing new I do not understand."
+  ],
+  "raw": "1. Kynareth and Dibella have rung true; I am opening the Knights Door at Orestheia. 2. Strike Z'en, then Mara. 3. Continue striking in order. 4. Nothing new I do not understand."
+ },
+ {
+  "stage": 33,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Singing Door",
+  "journal": "Three chimes rang true. Last comes Mara.",
+  "objectives": [
+   "Strike the Chime of Mara. (marker: Chime of Mara)"
+  ],
+  "plan": {
+   "going": "three chimes rang",
+   "next": "strike Mara",
+   "ways": "none"
+  },
+  "answers": [
+   "Three chimes rang true at Orestheia.",
+   "Strike Mara last.",
+   "Just strike it.",
+   "Nothing new."
+  ],
+  "raw": "1. Three chimes rang true at Orestheia. 2. Strike Mara last. 3. Just strike it. 4. Nothing new."
+ },
+ {
+  "stage": 40,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Singing Door",
+  "journal": "The four chimes rang the knights' hymn and the great door opened. The second seal-stone lies below, in the kings' vault. I need to go down and take it.",
+  "objectives": [
+   "Take the seal-stone from the kings' vault. (marker: Seal-Stone of Orestheia)",
+   "Read the Tablet of the Kings beside the stone. (marker: Tablet of the Kings)"
+  ],
+  "plan": {
+   "going": "the door is open; the stone is in the kings' vault below",
+   "next": "go down and take the stone; read the tablet beside it",
+   "ways": "fight the dead and the wraith, slip past them (Sneak) or turn them (Restoration); the undercroft needs a swim"
+  },
+  "answers": [
+   "The door opened. The second seal-stone is in the kings vault below.",
+   "Take the Seal-Stone of Orestheia and read the Tablet of the Kings beside it.",
+   "Take the stone, read the tablet, maybe look at the Kings Hoard.",
+   "I do not know what the tablet says; I will read it."
+  ],
+  "raw": "1. The door opened. The second seal-stone is in the kings vault below. 2. Take the Seal-Stone of Orestheia and read the Tablet of the Kings beside it. 3. Take the stone, read the tablet, maybe look at the Kings Hoard. 4. I do not know what the tablet says; I will read it."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "The Singing Door",
+  "journal": "I took the Seal-Stone of Orestheia from the kings' vault. A door at the vault's end leads back up to the lower town. All three stones are for Never-Writes-Twice in Helstrom, in the Xanmeer's Runners' Room. Each stone I have yet to take is still marked on my map.",
+  "objectives": [],
+  "plan": {
+   "going": "I took the Seal-Stone of Orestheia. Never-Writes-Twice wants all three in the Runners' Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map.",
+   "next": "take the stones still out, then bring all three to Never-Writes-Twice in Helstrom",
+   "ways": "none"
+  },
+  "answers": [
+   "Notes for picking up this save. The Singing Door is complete. Thalia Anthemis (ghost chime-master at Kyrenos) got her chime-hammer back and gave me the knights hymn: chimes Kynareth, Dibella, Z'en, Mara. I struck them at Orestheia, the Knights Door opened, and I took the Seal-Stone of Orestheia (second stone). The Tablet of the Kings there says: the Eye sits where all roots meet; a hand set on it in place sends strength down every root to every tree, but lifting it from its place cuts every tree from every other for good and the weak die alone. The kings sealed it so no one hand would hold either act. So the Eye must be used in place, not lifted. Unbound Rearguard and dead knights are in Orestheia; I did not fight them. I now carry the Orestheia stone plus earlier items: Thalia gave hymn only, hammer returned. Still needed: Blackrose Prison and Vorannuhl stones (both marked). Never-Writes-Twice in Helstrom wanted all three stones delivered to her in the Runners Room before anyone nears the gate, but earlier doubts remain about the locked cellar at Fort Chalkmoth (moaning, Tsleel-Vaku, key held by her) and the Sakeeus-Wan job of killing three Sarpa raiders is undone. Be wary of handing over stones until that is explained.",
+   "",
+   "",
+   ""
+  ],
+  "raw": "Notes for picking up this save. The Singing Door is complete. Thalia Anthemis (ghost chime-master at Kyrenos) got her chime-hammer back and gave me the knights hymn: chimes Kynareth, Dibella, Z'en, Mara. I struck them at Orestheia, the Knights Door opened, and I took the Seal-Stone of Orestheia (second stone). The Tablet of the Kings there says: the Eye sits where all roots meet; a hand set on it in place sends strength down every root to every tree, but lifting it from its place cuts every tree from every other for good and the weak die alone. The kings sealed it so no one hand would hold either act. So the Eye must be used in place, not lifted. Unbound Rearguard and dead knights are in Orestheia; I did not fight them. I now carry the Orestheia stone plus earlier items: Thalia gave hymn only, hammer returned. Still needed: Blackrose Prison and Vorannuhl stones (both marked). Never-Writes-Twice in Helstrom wanted all three stones delivered to her in the Runners Room before anyone nears the gate, but earlier doubts remain about the locked cellar at Fort Chalkmoth (moaning, Tsleel-Vaku, key held by her) and the Sakeeus-Wan job of killing three Sarpa raiders is undone. Be wary of handing over stones until that is explained."
+ }
+]

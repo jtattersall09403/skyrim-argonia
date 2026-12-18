@@ -129,14 +129,14 @@ things:
 placements:
 - {ref: npc.mn.never-writes-twice, kind: person, name: Never-Writes-Twice, base: {kind: template_person, id: as MN10 places her}, enabled: true, anchor: {place: helstrom, rule: navmesh, need: the back of the Runners' Room in the Xanmeer; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night}}
 - {ref: door.mn.tally-room, kind: door, placeName: Runners' Room, anchor: {place: helstrom, rule: surface, need: the door of the Runners' Room, behind the throne in the Xanmeer}}
-- {ref: marker.mn13.lilmoth, kind: marker, placeName: Lilmoth, anchor: {place: lilmoth, rule: surface, need: the boat quay}}
-- {ref: marker.mn13.bell-station, kind: marker, placeName: Bell Station, anchor: {place: bell-station, rule: surface, need: the plank landing with
+- {ref: marker.mn13.lilmoth, kind: marker, enabled: true, placeName: Lilmoth, anchor: {place: lilmoth, rule: surface, need: the boat quay}}
+- {ref: marker.mn13.bell-station, kind: marker, enabled: true, placeName: Bell Station, anchor: {place: bell-station, rule: surface, need: the plank landing with
       the lantern mast}}
 - {ref: npc.mn.meer-tasi, kind: person, name: Meer-Tasi, base: {kind: template_person, id: invented}, enabled: true,
   anchor: {place: bell-station, rule: navmesh, need: 'the steward''s counter by the landing'}}
 - {ref: npc.mn.bell-diver, kind: person, name: Sees-Below, base: {kind: template_person, id: invented}, enabled: true, anchor: {
     place: bell-station, rule: navmesh, need: by the racks of diving gear}}
-- {ref: marker.mn13.teku-sul, kind: marker, placeName: Teku-Sul Spire, anchor: {place: sunken-ruin-23-m112, rule: surface, need: the broken spire
+- {ref: marker.mn13.teku-sul, kind: marker, enabled: true, placeName: Teku-Sul Spire, anchor: {place: sunken-ruin-23-m112, rule: surface, need: the broken spire
       top on the sea floor}}
 - {ref: door.mn13.east-halls, kind: door, placeName: Teku-Sul East Halls, anchor: {place: sunken-ruin-23-m112, rule: surface,
     need: 'the way into the East Xanmeer, where the air holds'}}
@@ -154,10 +154,10 @@ placements:
 - {ref: npc.mn.priest-ghost, kind: person, name: Ghost of Sul-Xeeth, base: {kind: template_person, id: 'a ghost of Skyrim''s
       (ghost shader) under our name'}, enabled: true, anchor: {place: sunken-ruin-23-m112, rule: navmesh, need: 'before
       the gate, a step from the door out of the east halls'}}
-- {ref: marker.mn13.blackrose-prison, kind: marker, placeName: Blackrose Prison, anchor: {place: blackrose-prison, rule: surface, need: the prison gate}}
-- {ref: marker.mn13.orestheia, kind: marker, placeName: Orestheia, anchor: {place: orestheia, rule: surface, need: the ruined city's gate}}
-- {ref: marker.mn13.kyrenos, kind: marker, placeName: Kyrenos, anchor: {place: kothringi-ruin-m12-m93, rule: surface, need: the music-hall's columns}}
-- {ref: marker.mn13.vorannuhl, kind: marker, placeName: Vorannuhl, anchor: {place: velothi-ruin-23-m73, rule: surface, need: the ruin's outer
+- {ref: marker.mn13.blackrose-prison, kind: marker, enabled: true, placeName: Blackrose Prison, anchor: {place: blackrose-prison, rule: surface, need: the prison gate}}
+- {ref: marker.mn13.orestheia, kind: marker, enabled: true, placeName: Orestheia, anchor: {place: orestheia, rule: surface, need: the ruined city's gate}}
+- {ref: marker.mn13.kyrenos, kind: marker, enabled: true, placeName: Kyrenos, anchor: {place: kothringi-ruin-m12-m93, rule: surface, need: the music-hall's columns}}
+- {ref: marker.mn13.vorannuhl, kind: marker, enabled: true, placeName: Vorannuhl, anchor: {place: velothi-ruin-23-m73, rule: surface, need: the ruin's outer
       yard}}
 hooks: []
 conclusions:
