@@ -902,3 +902,4 @@
 {"item": "ask:eco-check-red", "state": "start", "by": "rewards-128b", "evidence": "rewards-128b", "at": "2026-12-18T13:49:42Z", "lane": "worktree-agent-a36ebdae3b945e54c"}
 {"item": "ask:narrow-staleness", "state": "start", "by": "rewards-128b", "evidence": "rewards-128b", "at": "2026-12-18T14:55:17Z", "lane": "worktree-agent-a36ebdae3b945e54c"}
 {"item": "ask:rewards-variety", "state": "start", "by": "rewards-variety a485ce893bc214885", "evidence": "rewards-variety a485ce893bc214885", "at": "2026-12-18T15:31:24Z"}
+{"item": "ask:i128-73:landed", "state": "done", "evidence": "4fb62ca85", "at": "2026-12-18T19:13:11Z"}
