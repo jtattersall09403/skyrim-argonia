@@ -90,6 +90,28 @@ function Tool-Stands($s) {
 }
 $Log = "$Work\logs\$Step$(if ($Step -eq 'survey') { "-$Tool" }).log"
 function Say($s) { $l = "[$((Get-Date).ToString('HH:mm:ss'))] $s"; $l; Add-Content $Log $l }
+# The machine's own NVMe disk (116 GB, raw after every stop: an instance store, measured 2026-12-16), made G: on first
+# use. The real run's grass cache and, while grass is on, DynDOLOD's output go there (the province's grass LOD is
+# about 1.1 GB a percent of density, measured on the small world 2026-12-18: C: holds only the collected mod). The disk
+# is empty after a stop, so a dyndolod key whose output is gone is dropped here and the step runs again.
+function Instance-Disk {
+  if ([IO.Directory]::Exists('G:\')) { return 'G:' }
+  $raw = Get-Disk | ? { $_.PartitionStyle -eq 'RAW' -and $_.Number -ne 0 } | Select -First 1
+  if (-not $raw) { return $null }
+  Initialize-Disk -Number $raw.Number -PartitionStyle GPT -PassThru | New-Partition -UseMaximumSize -DriveLetter G | Format-Volume -FileSystem NTFS -Confirm:$false -Force | Out-Null
+  Say "instance disk $($raw.Number) made G: ($([math]::Round((New-Object IO.DriveInfo 'G').AvailableFreeSpace / 1GB)) GB free)"
+  return 'G:'
+}
+if ($GrassOn -and -not $Small) {
+  $g = Instance-Disk
+  if ($g) {
+    $Out.dyndolod = "$g\argonia-lod\dyndolod"
+    if ([IO.Directory]::Exists("$Work\out\dyndolod")) { [IO.Directory]::Delete("$Work\out\dyndolod", $true); Say 'dyndolod: the old output on C: deleted (its output is on G: now)' }
+    if (-not [IO.Directory]::Exists($Out.dyndolod) -and (Test-Path "$Work\out\dyndolod.key")) {
+      Remove-Item "$Work\out\dyndolod.key", "$Work\out\dyndolod-tool.key", "$Work\out\dyndolod-running.key" -Force -EA SilentlyContinue
+      Say 'dyndolod: its output on the instance disk is gone (a stop empties it): the key dropped, the step runs again' }
+  }
+}
 Set-Content $Log ''
 
 Add-Type -TypeDefinition @'
@@ -399,14 +421,9 @@ function Get-Masters($file) {  # the MAST names of a plugin's TES4 header
 # cannot cross volumes). With no such disk, or on the small world, it stays under $Work.
 function Grass-Root {
   if ($Small) { return $GrassOut }
-  # .NET calls on G: throughout: a volume made in this session is no PowerShell drive until the next session (15:54)
-  if (-not [IO.Directory]::Exists('G:\')) {
-    $raw = Get-Disk | ? { $_.PartitionStyle -eq 'RAW' -and $_.Number -ne 0 } | Select -First 1
-    if (-not $raw) { Say 'grass: no instance disk; the cache stays on C:'; return $GrassOut }
-    Initialize-Disk -Number $raw.Number -PartitionStyle GPT -PassThru | New-Partition -UseMaximumSize -DriveLetter G | Format-Volume -FileSystem NTFS -Confirm:$false -Force | Out-Null
-    Say "grass: the instance disk $($raw.Number) made G: ($([math]::Round((New-Object IO.DriveInfo 'G').AvailableFreeSpace / 1GB)) GB free)"
-  }
-  return 'G:\argonia-grass'
+  $g = Instance-Disk
+  if (-not $g) { Say 'grass: no instance disk; the cache stays on C:'; return $GrassOut }
+  return "$g\argonia-grass"
 }
 function Unlink-Grass {   # Data\Grass's links or junction to the cache, then the cache; never another file of Data\Grass
   $j = Get-Item "$Data\Grass" -Force -EA SilentlyContinue

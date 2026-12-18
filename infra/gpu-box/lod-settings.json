@@ -42,8 +42,8 @@
   ]
  },
  "grass": {
-  "about": "Distant grass (owner, #128). on=false makes the far landscape without grass: no cache, TexGen and DynDOLOD's grass boxes left as they are. The cache is made by FasterNGIO on the machine, headless, from the laid Data and Plugins.txt, for our worlds alone (Only-pregenerate-world-spaces); placement 'vanilla' because the game itself, with no NGIO loaded, grows the loaded cells' grass by the engine's own placement, and the LOD must meet it; DynDOLOD's grass mode 1 (dyndolod.info Help/Grass-LOD: 'In case No Grass In Objects is not used in the game, set Mode to 1'). tick_grass boxes are ticked only while on. density: DynDOLOD's grass density (dyndolod.info Help/Grass-LOD: 'use 50% or less' for HD grass); at 100% the province's grass LOD filled 14.5 GB and the disk (16:00). Off (16:55): DynDOLOD's grass LOD of the province reached 14.5 GB at 100% and 25.9 GB at 50% (still writing) before C: ran out; the far landscape is made without grass until a density that fits is found on the small world's size per cell.",
-  "on": false,
+  "about": "Distant grass (owner, #128). on=false makes the far landscape without grass: no cache, TexGen and DynDOLOD's grass boxes left as they are. The cache is made by FasterNGIO on the machine, headless, from the laid Data and Plugins.txt, for our worlds alone (Only-pregenerate-world-spaces); placement 'vanilla' because the game itself, with no NGIO loaded, grows the loaded cells' grass by the engine's own placement, and the LOD must meet it; DynDOLOD's grass mode 1 (dyndolod.info Help/Grass-LOD: 'In case No Grass In Objects is not used in the game, set Mode to 1'). tick_grass boxes are ticked only while on. density: DynDOLOD's grass density ('the percentage of grass LOD billboards that are being generated', dyndolod.info Help/Advanced-Mode). Its output grows in a straight line with it: on the small world (512 cells, cache 306.5 MB) the LOD4 object files were 98.2 MB at 5% and 461.7 MB at 25% (2026-12-18), 18.2 MB a percent; the province's cache is 62.3 times the small world's (19.1 GB), so about 1.13 GB a percent. 4% (about 4.5 GB) is the most C: takes with the collected mod and its 30 GB floor; DynDOLOD's output itself goes on the instance disk G: (lod.ps1 Instance-Disk).",
+  "on": true,
   "rev": 2,
   "args": [
    "--placement",
@@ -51,6 +51,6 @@
    "--reject",
    "auto"
   ],
-  "density": "50%"
+  "density": "4%"
  }
 }
