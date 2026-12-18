@@ -3,6 +3,7 @@
     python3 -m tools.newworld.caches plan              each row's spot, cover and worth (no write)
     python3 -m tools.newworld.caches run [--out DIR]   the containers and their cover seated on the ground -> DIR/refs/caches/
     python3 -m tools.newworld.caches check [--out DIR] every rule of the design held to what was written
+    python3 -m tools.newworld.caches readback [--out DIR] the world file holds every reward as laid
 
 A row of `newworld/sources/caches.jsonl` names its landmark (a form of `newworld/sources/relief/forms.jsonl`), the
 container it copies the model of (a King of the Murkmire one), its name, lock, gold and fixed goods. The spot is
@@ -307,9 +308,52 @@ def check(out: Path = OUT) -> int:
     return 1 if faults else 0
 
 
+def readback(out: Path = OUT) -> int:
+    """The world file holds every reward as laid: each container a record of ours with the row's goods (and gold),
+    each placed where its shard line says, with its lock; every cover and dress piece at its form id."""
+    import struct
+    from tools.argonia_world import esm
+    rows = {r["id"]: r for r in jsonl(ROWS)}
+    d = out / "refs/caches"
+    refs = {int(r["fid"], 16): r for p in sorted(d.glob("cy*.jsonl")) for ln in p.read_text().splitlines() if ln.strip()
+            for r in [json.loads(ln)]}
+    edid_of = {b["ref"]: b["container"]["edid"] for b in json.loads((d / "bases.json").read_text())["bases"]}
+    pl = esm.Plugin.stream(out / "ArgoniaNewWorld.esm", {"CONT", "WRLD"})
+    conts, seen, faults = {}, {}, []
+    for rec in pl.records():
+        if rec.sig == "CONT" and (rec.edid or "").startswith("ANW_Cache_"):
+            conts[rec.formid & 0xFFFFFF] = (rec.edid, len(rec.all("CNTO")))
+        elif rec.sig == "REFR" and (rec.formid & 0xFFFFFF) in refs:
+            x, y, z = struct.unpack_from("<3f", rec.sub("DATA"))
+            name = struct.unpack_from("<I", rec.sub("NAME"))[0]
+            xloc = rec.sub("XLOC")
+            seen[rec.formid & 0xFFFFFF] = (x, y, z, name & 0xFFFFFF, xloc[0] if xloc else None)
+    by_edid = {e: (fid, n) for fid, (e, n) in conts.items()}
+    for fid, r in refs.items():
+        got = seen.get(fid)
+        if not got:
+            faults.append(f"{r['cache']}: {r['cls']} {fid:06X} not in the world file")
+            continue
+        if max(abs(got[0] - r["x"]), abs(got[1] - r["y"]), abs(got[2] - r["z"])) > 1.0:
+            faults.append(f"{r['cache']}: {r['cls']} {fid:06X} at {got[:3]}, laid at {(r['x'], r['y'], r['z'])}")
+        if r["cls"] == "cache":
+            row = rows[r["cache"]]
+            e = edid_of[r["base"]]
+            want = len(row["items"]) + (1 if row.get("gold") else 0)
+            if e not in by_edid or by_edid[e][1] != want or got[3] != by_edid[e][0]:
+                faults.append(f"{r['cache']}: its container {e} missing, holding {by_edid.get(e, (0, 0))[1]} of {want} goods, or not its base")
+            if (r.get("lock") or None) != got[4]:
+                faults.append(f"{r['cache']}: lock {got[4]}, want {r.get('lock')}")
+    for x in faults:
+        print("FAIL", x)
+    print(f"caches readback: {sum(r['cls'] == 'cache' for r in refs.values())} rewards, {len(seen)} of {len(refs)} "
+          f"references and {len(conts)} containers in the world file, {len(faults)} faults")
+    return 1 if faults else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("plan", "run", "check"))
+    ap.add_argument("cmd", choices=("plan", "run", "check", "readback"))
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)
     if a.cmd == "plan":
@@ -323,7 +367,7 @@ def main(argv=None) -> int:
     if a.cmd == "run":
         run(a.out)
         return 0
-    return check(a.out)
+    return readback(a.out) if a.cmd == "readback" else check(a.out)
 
 
 if __name__ == "__main__":

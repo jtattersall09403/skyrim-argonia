@@ -31,7 +31,9 @@ bounded area:
   `relief_read.path`/`lc`/`heightmap_of`; `flora-patch` places the cells again from the relief row of
   `flora_patches.jsonl`, whose `steep_cover_deg` offers a cliff piece on every sample over that slope and a boulder
   on every third (every sample of a face of `SMALL_FACE` samples or fewer); `relief-paint`
-  (`tools/newworld/world/relief_paint.py`) paints the cells again with the base's painter in windows of at most 16
+  (`tools/newworld/world/relief_paint.py`) paints the cells again with the base's painter, every face over 45 degrees
+  turned to dark rock alone (`rock`, `rock2`; the base's own rock mix carries `rock_grass`, a red-brown clay that reads
+  as dirt on a steep face, so a rock count names only the bare rocks), in windows of at most 16
   cells, rows of its own under `patch/relief-tex/`, which `road-paint` starts from; `ecology-patch` places the
   creatures again on the new heights. A copy of `out/newworld` used to try it rewrites `plugin/land/manifest.json`
   `heightmap` to the copy, or the readers read the real world. Measure the paint from the final rows
@@ -40,6 +42,12 @@ bounded area:
   45 degrees at least the unchanged ground's own; grass-bearing paint there within the paint rule's bound
   (1 - the rock rule's share) but at the water's edge; every relief-made face over 45 degrees with a rock piece on it
   or a neighbour cell's within 4.5 m;
+- a thing laid on the world by hand outside any place and outside the plants' rules (a landmark's reward, its
+  cover of the cell's own boulders and shrubs, a bare top dressed as its neighbours) is a row of
+  `newworld/sources/caches.jsonl`, laid by the `caches` patch stage (`tools/newworld/caches.py`,
+  docs/design/landmark-rewards.md; `run --patch caches`) into `refs/caches`, form ids in idspace's `caches` range; a
+  container is a record of ours made by the writer from a marsh container's model with the row's fixed goods, worth
+  within the cell band's tier, nothing Nordic; read back from the world file by `python -m tools.newworld.caches check`;
 - the road's paint over the base's paint follows one rule, laid by the `road-paint` stage
   (`tools/newworld/world/roadpatch.py`): every grass-bearing texture is exactly 0 on every land vertex of every
   triangle a road's walked corridor touches (its half width plus a grass blade's reach, `GRASS_REACH_M`, then
