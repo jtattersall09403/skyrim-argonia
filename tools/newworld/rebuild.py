@@ -445,7 +445,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:newworld/sources/relief/forms.jsonl", "src:newworld/sources/stock/scale.json",
                  "src:tools/newworld/caches.py", "src:tools/newworld/signposts.py", "src:tools/newworld/idspace.py",
                  "src:tools/newworld/place/place.py", "src:tools/places/stock/records.py", "src:tools/places/__init__.py",
-                 "src:tools/places/variant.py"),
+                 "src:tools/places/variant.py", "src:tools/argonia_world/esm.py"),
           writes=("out:newworld/plugin/refs/caches/manifest.json",),
           patch=True, gb=1.0, minutes=0.5),
     Stage("paint", "the ground paint, and its check on the engine's view: layers, seams, overbright, edges, roads, swathes, grass height",
