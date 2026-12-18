@@ -880,3 +880,4 @@
 {"item": "ask:loading-fact-italic:landed", "state": "done", "evidence": "f9faec6d2: menus: the off-game stills read as the game does (the italic fact face, CONTINUE not $CONTINUE); menus check fails if th", "at": "2026-12-18T12:44:01Z"}
 {"item": "ask:menu-dollar-signs:landed", "state": "done", "evidence": "f9faec6d2: menus: the off-game stills read as the game does (the italic fact face, CONTINUE not $CONTINUE); menus check fails if th", "at": "2026-12-18T12:44:01Z"}
 {"item": "ask:border-stage-memory:landed", "state": "done", "evidence": "5426b356e: World file's writer lists the borders; border stage loads nothing whole when nothing is due", "at": "2026-12-18T12:48:42Z"}
+{"item": "ask:i128-60:landed", "state": "done", "evidence": "3d5a46b21: MN15 The Singing Door: quest-review round 2 answered as one set; paper run passes; MN13 markers on", "at": "2026-12-18T12:55:54Z"}
