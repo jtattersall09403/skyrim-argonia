@@ -361,6 +361,8 @@ def start_menu(scene=None, title=None) -> bytes:
     if sel.get("mark"):
         from PIL import Image
         out = swap_selector(out, selector_mark(Image.open(source(sel["mark"])), tuple(sel.get("colour", (255, 255, 255)))))
+    if sel.get("colour"):
+        out = recolour_list(out, sel["colour"])
     if scene is None:
         return out
     cv = spec()["cover"]
@@ -391,6 +393,43 @@ def selector_mark(im, colour=(255, 255, 255)):
     out = Image.new("L", SELECTOR_PX, 0); out.paste(a, ((W - a.width) // 2, (H - a.height) // 2))
     rgba = np.zeros((H, W, 4), "u1"); rgba[..., :3] = colour; rgba[..., 3] = np.asarray(out)
     return rgba
+
+
+WHITE_PUSH = b"\x07\xff\xff\xff\x00"   # ActionPush int32 0xFFFFFF, the list text's white
+# SkyUI's lists set their entries' colour in code (measured, startmenu.swf decompiled): Shared.BSScrollingList's
+# SetEntryText pushes 16777215 twice (enabled and not-disabled entries) and Shared.CenteredScrollingList's SetEntry once;
+# the unchosen entries are dimmed by the entry clip's _alpha (60 on PC, 100 chosen), and a disabled entry is 6316128.
+LIST_PUSHES = {"Shared.BSScrollingList": 2, "Shared.CenteredScrollingList": 1}
+
+
+def _list_tags(m) -> dict:
+    """The DoInitAction of each list class, by name (Centered extends BS, so it holds both names)."""
+    out = {}
+    for t in m.tags:
+        if t.code == 59 and b"textColor" in t.data and b"BSScrollingList" in t.data:
+            out["Shared.CenteredScrollingList" if b"CenteredScrollingList" in t.data else "Shared.BSScrollingList"] = t
+    return out
+
+
+def recolour_list(blob: bytes, rgb) -> bytes:
+    """The start menu with its lists' entry text in `rgb` in place of white; their _alpha dimming and the disabled
+    grey stand."""
+    from tools.ui_theme import swf
+    m = swf.read(blob)
+    tags = _list_tags(m)
+    push = b"\x07" + (rgb[0] << 16 | rgb[1] << 8 | rgb[2]).to_bytes(4, "little")
+    for name, n in LIST_PUSHES.items():
+        if name not in tags or tags[name].data.count(WHITE_PUSH) != n:
+            raise SystemExit(f"menus: {name} does not push white {n} times, not the file measured")
+        tags[name].data = tags[name].data.replace(WHITE_PUSH, push)
+    return m.to_bytes()
+
+
+def list_pushes(blob: bytes, rgb) -> int:
+    """How many times the lists' code gives their entries' text the colour `rgb`."""
+    from tools.ui_theme import swf
+    push = b"\x07" + (rgb[0] << 16 | rgb[1] << 8 | rgb[2]).to_bytes(4, "little")
+    return sum(t.data.count(push) for t in _list_tags(swf.read(blob)).values())
 
 
 def swap_selector(blob: bytes, rgba) -> bytes:
@@ -607,6 +646,9 @@ def check(root: Path | None = None) -> list[str]:
         if not (base / LICENCES / lic).exists():
             faults.append(f"{face}: its licence text {lic} is not sent with the font")
     faults += glyph_faults(s)
+    colour = s.get("selector", {}).get("colour")
+    if colour and list_pushes((base / "interface" / "startmenu.swf").read_bytes(), colour) != sum(LIST_PUSHES.values()):
+        faults.append(f"the list's text is not {tuple(colour)}, the colour selector.colour asks for")
     want = bool(s.get("selector", {}).get("mark"))
     if selector_swapped((base / "interface/startmenu.swf").read_bytes()) != want:
         faults.append("startmenu.swf: the selector is " + ("SkyUI's, not our mark" if want else "swapped, but menus.json names no mark"))
@@ -630,13 +672,16 @@ def render(out: Path) -> dict:
     """Stills of both screens at 1600 x 900, made outside the game: the plates as built, the main menu's list set in
     the menu face where startmenu.swf puts it (right, 5% from the edge), a fact set in the loading face where the
     recipe puts the field. The game's own text layout is Scaleform's; the walker checks it against these."""
-    from PIL import ImageDraw, ImageFont
+    from PIL import Image, ImageDraw, ImageFont
     s = spec(); out.mkdir(parents=True, exist_ok=True); k = 1600 / 1280
     mp = menuplate(); d = ImageDraw.Draw(mp)
     mf = ImageFont.truetype(str(source("fonts/" + s["fonts"]["faces"][s["fonts"]["maps"]["$StartMenuFont"]])), 30)
     y = 500
+    c = tuple(s.get("selector", {}).get("colour") or (255, 255, 255))
     for i, item in enumerate(("Continue", "New", "Load", "Mod Configuration", "Credits", "Quit")):
-        d.text((1600 - 0.05 * 1600, y), item, font=mf, fill=(214, 160, 92) if i == 1 else (233, 223, 198), anchor="ra")
+        # the chosen entry at full strength, the others at SkyUI's _alpha 60 over the plate
+        mask = Image.new("L", mp.size); ImageDraw.Draw(mask).text((1600 - 0.05 * 1600, y), item, font=mf, fill=255, anchor="ra")
+        mp.paste(Image.new("RGB", mp.size, c), mask=mask if i == 1 else mask.point(lambda v: v * 60 // 100))
         y += 40
     mp.save(out / "main-menu.png")
     lp = loadplate(); d = ImageDraw.Draw(lp); lm = s["loading_menu"]

@@ -2239,5 +2239,5 @@ Gideon is a walled city. Gideon, Castle Giovesse with its hamlet, and Gideon Sou
 
 "On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading). Font use IM Fell Double Pica"
 
-The main menu's selector is the talon (`newworld/sources/art/menus.json` `selector.mark`), drawn in the colour of the menu's lettering. The menu's list, and every menu text we restyle that uses the start menu's face, is set in IM Fell Double Pica. The loading screens' fact keeps Alegreya Italic, as he ruled on #128.
+The main menu's selector is the talon (`newworld/sources/art/menus.json` `selector.mark`), drawn in the heading's cream, (233,227,208), and the list's lettering is set in the same cream, so the font, the heading and the pointer are one colour; the unchosen entries keep Skyrim's own dimming. The menu's list, and every menu text we restyle that uses the start menu's face, is set in IM Fell Double Pica. The loading screens' fact keeps Alegreya Italic, as he ruled on #128.
 

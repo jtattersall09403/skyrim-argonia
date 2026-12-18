@@ -50,9 +50,9 @@
   "title": {"scale": 0.8, "right": 112, "top": 120}
  },
  "selector": {
-  "_about": "The main menu list's selector (owner, chat, 2026-12-18: 'On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading)'). mark: the talon, a light-on-dark PNG in `sources`, drawn in `colour` on alpha in place of SkyUI's DefineShape 358 (29 x 30.75 stage px) by tools/newart/menus.py. colour: the list lettering's, measured from the built menu drawn by Ruffle (255,255,255: SkyUI's list text is white); the heading's cream, measured from the title layer, is (233,227,208).",
+  "_about": "The main menu list's selector and lettering (owner, chat, 2026-12-18: 'On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading)'). mark: the talon, a light-on-dark PNG in `sources`, drawn in `colour` on alpha in place of SkyUI's DefineShape 358 (29 x 30.75 stage px) by tools/newart/menus.py. colour: the heading's cream, measured from the title layer (median of its opaque pixels), set on the talon and on the list entries' text (DefineEditText 316 and 318, white as built); SkyUI's own dimming of the unchosen entries stands on top of it.",
   "mark": "selector/claw.png",
-  "colour": [255, 255, 255]
+  "colour": [233, 227, 208]
  },
  "texture": [2048, 1024]
 }

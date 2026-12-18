@@ -117,3 +117,13 @@ def test_selector_swap_keeps_id_and_bounds():
     assert swf.read_rect(swf.BitReader(shape.data, 2)) == (0, 580, 0, 615)
     assert [t.code for t in m.tags].index(36) < [t.code for t in m.tags].index(2)
     assert mc.free_ids(m, 1)[0] != 358 and np.asarray(rgba).dtype == "u1"
+
+
+def test_recolour_list_replaces_only_the_white_pushes():
+    from tools.ui_theme import swf
+    white = menus.WHITE_PUSH
+    bs = swf.Tag(59, b"\x01\x00BSScrollingList textColor" + white + b"x" + white)
+    cs = swf.Tag(59, b"\x02\x00BSScrollingList CenteredScrollingList textColor" + white + b"\x07\x60\x60\x60\x00")
+    m = swf.Movie(b"FWS", 8, b"\x00\x00\x18\x01\x00", [bs, cs, swf.Tag(0, b"")])
+    out = menus.recolour_list(m.to_bytes(), (233, 227, 208))
+    assert menus.list_pushes(out, (233, 227, 208)) == 3 and white not in out and b"\x07\x60\x60\x60\x00" in out

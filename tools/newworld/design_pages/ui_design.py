@@ -151,7 +151,7 @@ figure{{margin:16px 0}}img{{max-width:100%;display:block}}figcaption{{color:#b9a
 SELECTOR_STILLS = Path.home() / ".argonia/state/ui-design/stills/selector-128b"
 SELECTORS = [
     ("talon", "The talon, as chosen", "An Argonian talon laid flat as an arrowhead, its point at the entry, in the "
-     "colour of the menu's words, beside the list set in IM Fell Double Pica."),
+     "cream of the title, as the menu's words now are, beside the list set in IM Fell Double Pica."),
 ]
 ENTRY = (1560, 720, 1920, 820)   # the selected entry and its selector in the 16:9 still (1920 x 1080)
 
@@ -160,8 +160,8 @@ def selector_section() -> str:
     from PIL import Image
     shots = ("4x3", "near-square", "16x9", "21x9", "tall-9x16")
     sky = Image.open(SELECTOR_STILLS / "skyrim-16x9.png").convert("RGB").crop((1840, 730, 1910, 795))
-    body = ("<p>The talon you chose now stands beside the chosen entry in place of Skyrim's knot, in the colour of "
-            "the menu's words, and the list is set in IM Fell Double Pica. It is shown at its true size beside the entry, "
+    body = ("<p>The talon you chose now stands beside the chosen entry in place of Skyrim's knot, and it and the "
+            "menu's words are now the cream of the title, the words set in IM Fell Double Pica. It is shown at its true size beside the entry, "
             "enlarged, and on five screen shapes, with Skyrim's knot first for comparison. It goes in with the next "
             "update.</p>"
             + figure(png(sky.resize((sky.width * 4, sky.height * 4), Image.LANCZOS)), "Skyrim's knot, enlarged", "selector-skyrim"))
