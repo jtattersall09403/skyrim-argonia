@@ -114,3 +114,16 @@ def test_parity_both_ways(tmp_path):
     assert k(2) not in text                                   # a marker draws nothing
     assert "t.hut: built 30 units (0.43 m)" in text
     assert "t.portal: a PortalMarkerBox in the open world" in text
+
+
+def test_a_texture_the_bases_alternate_textures_replace_is_never_owed(tmp_path):
+    """A board whose model names a texture no mod lays, swapped by its base's alternate textures (MODS) as the assets
+    audit reads them, shows its swap: the game never loads the named one (Helstrom's direction arms)."""
+    dump = [dref(1, model="meshes/sign.nif", base="Ours.esp:000801"), dref(2, model="meshes/sign.nif")]
+    plan = [{"fk": k(1), "id": "t.arm"}, {"fk": k(2), "id": "t.bare"}]
+    c = ctx(tmp_path, dump, plan, [{"id": r["id"]} for r in plan], laid=lambda p: p != "textures/gone.dds",
+            nif=lambda p: ["textures/gone.dds"])
+    c["assets"] += (lambda key, base, esp: {"textures/gone.dds"} if base == "Ours.esp:000801" else set(),)
+    text = "\n".join(C.check_parity(c))
+    assert "t.arm:" not in text
+    assert "t.bare: its model meshes/sign.nif names textures not laid" in text

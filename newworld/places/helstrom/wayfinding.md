@@ -25,7 +25,7 @@ rings the lane lights, orange the lamps already there).
   way, and beside it a Xanmeer standing brazier (King of the Murkmire's, the city's own stone), whose light falls on
   the boards. By day the post is seen; by night the fire is seen from the last light, and the boards read by it.
 - **Small lights line the lanes.** Where a lane runs dark, a torchbug jar, the city's own most common light (103 of
-  them hang round the Hist and its trees), sits on the top of a Root-Folk walkway pole at the lane's edge, 1.4 m up,
+  them hang round the Hist and its trees), sits on the top of a Root-Folk walkway pole (at its maker's size) at the lane's edge, 2.6 m up,
   so the next is seen from the last: never more than 24 m apart, under Skyrim's own most (26 to 29 m). Its cool small
   glow says "the way goes on"; the fork's fire says "choose here". 30 of them: Heights Lane 11, Market Street 7, Root
   Lane 6, Dome Lane 4, Mud Lane and Mound Lane 1 each. The main streets keep the lamps they have. (Tried and taken

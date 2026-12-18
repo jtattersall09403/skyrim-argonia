@@ -2585,7 +2585,22 @@ def asset_resolver(shared: dict):
             if got is None:
                 got = seen[key] = key in audit.aliases or key in audit.allowed or audit.R.where(key) is not None
             return got
-        shared["assets"] = (laid, audit.nif, AA.norm_asset)
+        recs: dict = {}
+
+        def swapped(key: str, base: str | None, esp) -> set[str]:
+            """The textures the base's alternate textures (MODS) replace on its model, as the assets audit reads them:
+            the engine never loads them, so one not laid shows nothing."""
+            if not base or not esp:
+                return set()
+            if esp not in recs:
+                from tools.argonia_world.esm import Plugin
+                recs[esp] = {r.key: r for r in Plugin.read(esp, {"ACTI", "STAT", "MSTT", "FURN", "DOOR", "CONT",
+                                                                  "LIGH", "FLOR", "TREE", "MISC"}).records()
+                             if r.sub("MODS")}
+            plugin, _, fid = base.rpartition(":")       # the dump's "Plugin.esp:0169BD"; the reader's "0169BD:Plugin.esp"
+            r = recs[esp].get(base) or recs[esp].get(f"{fid}:{plugin}")
+            return audit.swapped(key, r.subs) if r is not None else set()
+        shared["assets"] = (laid, audit.nif, AA.norm_asset, swapped)
     return shared["assets"]
 
 
@@ -2664,12 +2679,14 @@ def check_parity(ctx) -> list[str]:
         elif game and not studio:
             bad.append(f"{rid}: the studio hides it at the start ({start.get('id')}); the game shows it")
         if assets:
-            laid, nif, norm = assets
+            laid, nif, norm = assets[:3]
             mk = norm(got["model"])
             if not laid(mk):
                 bad.append(f"{rid}: its model {mk} is not laid in the NewWorld profile")
             else:
                 gone = sorted({norm(t) for t in nif(mk) or () if not laid(norm(t))})
+                if gone and len(assets) > 3:   # a texture the base's alternate textures replace is never loaded
+                    gone = sorted(set(gone) - assets[3](mk, got.get("base"), ctx.get("esp")))
                 if gone:
                     bad.append(f"{rid}: its model {mk} names textures not laid in the NewWorld profile: {', '.join(gone)}")
         mark = "visible_when_distant" in (place.get(rid, {}).get("flags") or [])
