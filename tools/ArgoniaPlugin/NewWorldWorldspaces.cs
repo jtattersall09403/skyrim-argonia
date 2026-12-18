@@ -62,7 +62,7 @@ static class NewWorldWorldspaces
 
     public static int Run(string[] a) => a[0] switch
     {
-        "apply" => Apply(a[1], a[2], a[3], a[4], a[5]),
+        "apply" => Apply(a[1], a[2], a[3], a[4], a[5], a.Skip(6).Where(x => x.StartsWith("--boxes=")).Select(x => x["--boxes=".Length..]).FirstOrDefault()),
         "applied" => Applied(a[1], a[2]),
         "check" => Check(a[1], a[2], a.Length > 3 ? a[3] : null),
         "selftest" => SelfTest(),
@@ -227,7 +227,7 @@ static class NewWorldWorldspaces
         RegionAreas = new ExtendedList<RegionArea> { new RegionArea { EdgeFallOff = 0, RegionPointListData = new ExtendedList<P2Float>(poly) } },
     };
 
-    static int Apply(string esm, string planPath, string mapDir, string data, string idsPath)
+    static int Apply(string esm, string planPath, string mapDir, string data, string idsPath, string? boxes = null)
     {
         var plan = Load(planPath);
         var mod = SkyrimMod.CreateFromBinary(esm, Rel);
@@ -388,6 +388,11 @@ static class NewWorldWorldspaces
             mod.Worldspaces.Add(w);
         }
         Console.WriteLine($"  region areas: {RegionAreas.Lay(mod)} row runs of cells, the isles' copies drawn on their own cells");
+        if (boxes != null)   // the borders listed in their cells by this writer, which holds the world (no second load)
+        {
+            var (bAdd, bRem, bList, bCloud, bPan) = NewWorldBorders.ApplyTo(mod, NewWorldBorders.LoadBoxes(boxes));
+            Console.WriteLine($"  borders: {bAdd} cells given their border, {bRem} cleared; {bList} cells list a border; {bCloud} blank map clouds; {bPan} map pan boxes");
+        }
         ids.Save();
         var lo = mod.ModHeader.MasterReferences.Select(r => r.Master).Append(mk).ToList();
         var dir = Path.GetDirectoryName(Path.GetFullPath(esm))!;

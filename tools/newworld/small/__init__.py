@@ -316,7 +316,9 @@ def isles(root: Path = ROOT, data: str | None = None) -> int:
     before = plug / ".before-worldspaces" / REAL_ESM
     before.parent.mkdir(exist_ok=True)
     shutil.copy(file, before)
-    rc = _dotnet("newworld", "worldspaces", "apply", str(file), str(plan), str(plug / "map"), data, str(plug / "formids.json"))
+    from tools.newworld.border import write_boxes      # the writer lists the borders too, as world.sh isles
+    rc = _dotnet("newworld", "worldspaces", "apply", str(file), str(plan), str(plug / "map"), data, str(plug / "formids.json"),
+                 f"--boxes={write_boxes(plug)}")
     rc = rc or _dotnet("newworld", "worldspaces", "check", str(file), str(plan), str(before), tee=plug / "worldspaces-check.txt")
     rc = rc or tool(["tools.newworld.worldspaces", "others", str(before), str(file)])
     if rc:

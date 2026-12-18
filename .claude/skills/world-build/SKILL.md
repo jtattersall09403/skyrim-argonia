@@ -704,9 +704,12 @@ proves it.
   it, and is never given a second copy of the rule.
 - **A change to an isle's extent, margin or scenery reach** is a row of that file. The esm stage goes stale and
   writes the file again whole: a split file is never split again.
-- **The borders in the cells.** The `border` stage, after `esm`, lists each worldspace's border region in every cell
-  that meets the border's inside, as Bethesda's files do. Without that list the game holds the player outside the
-  border wherever he stands, and the map is clouded over. It is a patch stage (`run --patch border`), and a place
+- **The borders in the cells.** Each worldspace's border region is listed in every cell that meets the border's
+  inside, as Bethesda's files do. Without that list the game holds the player outside the border wherever he stands,
+  and the map is clouded over. The esm stage's worldspaces step writes the lists, the blank map cloud and the pan
+  boxes while it holds the world (`--boxes`), so the `border` stage after it reads the file through the overlay, finds
+  nothing to do and loads nothing whole; a new border rule goes into `NewWorldBorders.ApplyTo`, which both share. The
+  `border` stage is the patch for a file written before a rule (`run --patch border`), and a place
   build after it carries the lists on the cells the place layer overrides.
   `places_deploy.sh` runs `nwborders check` over the world file, the place layer and the proving ground's
   plugin before it sends anything, and refuses when a cell override or a marker misses its border.

@@ -82,7 +82,9 @@ case "$1" in
       mkdir -p "$out/.before-worldspaces"; cp "$esm" "$out/.before-worldspaces/ArgoniaNewWorld.esm"
       b="$out/.before-worldspaces/ArgoniaNewWorld.esm"
       # a step that fails or does not prove puts the file back as it was, so a rerun applies it again
-      if plugin newworld worldspaces apply "$esm" "$out/worldspaces.json" "$out/map" "$data" "$formids" &&
+      # the writer lists each border in its cells too, as it holds the world (the border stage then finds nothing to do)
+      boxes=$("$py" -c 'import sys; from pathlib import Path; from tools.newworld.border import write_boxes; print(write_boxes(Path(sys.argv[1])))' "$out")
+      if plugin newworld worldspaces apply "$esm" "$out/worldspaces.json" "$out/map" "$data" "$formids" "--boxes=$boxes" &&
          plugin newworld worldspaces check "$esm" "$out/worldspaces.json" "$b" > "$out/worldspaces-check.txt" &&
          "$py" -m tools.newworld.worldspaces others "$b" "$esm" >> "$out/worldspaces-check.txt"; then
         cat "$out/worldspaces-check.txt"; rm -rf "$out/.before-worldspaces"

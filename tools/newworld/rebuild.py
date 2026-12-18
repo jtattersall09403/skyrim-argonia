@@ -639,7 +639,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(ESM, "out:newworld/plugin/worldspaces.json", LAND, "src:tools/newworld/border.py", "src:tools/ArgoniaPlugin/NewWorldBorders.cs",
                  "src:tools/newworld/worldspaces.py", "src:tools/newworld/world/mapdata.py"),
           check_reads=(f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Dragonborn.esm", f"ext:{STACK}/MO2/profiles/NewWorld/modlist.txt"),
-          adds=(ESM,), writes=(ESM,), after=("tools",), gb=6.5, minutes=1.0, lock="dotnet", patch=True),
+          adds=(ESM,), writes=(ESM,), after=("tools",), gb=1.2, minutes=1.0, lock="dotnet", patch=True),   # 1.16 GB, 2.8 s: the overlay read over a file the esm stage gave its borders (2026-12-18)
     Stage("markers", "the marker plugin laid after the world file (ArgoniaMapMarkers.esp, Spriggit YAML in "
                      "plugin/ArgoniaMapMarkers, NewWorldMarkers.cs) written again over the new world file: the markers it "
                      "lacks or holds with another type, keyed on its sha256; after a rebuild that gave the file every "

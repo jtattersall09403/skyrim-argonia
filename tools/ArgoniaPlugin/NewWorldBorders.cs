@@ -47,7 +47,7 @@ static class NewWorldBorders
     }
 
     // worldspace editor id -> (NW x, NW y, SE x, SE y), from the boxes json
-    static Dictionary<string, int[]> LoadBoxes(string? path)
+    public static Dictionary<string, int[]> LoadBoxes(string? path)
     {
         var d = new Dictionary<string, int[]>();
         if (path is null) return d;
@@ -141,9 +141,56 @@ static class NewWorldBorders
         mod.Regions.Where(r => r.MajorFlags.HasFlag(Region.MajorFlag.BorderRegion) && r.Worldspace.FormKey == ws)
             .Select(r => (r, (IReadOnlyList<P2Float>)r.RegionAreas.SelectMany(x => x.RegionPointListData).ToList())).ToList();
 
+    // What Apply would change, read through the overlay (no mutable copy of the world): the border stage's run over a
+    // file its writer already gave the lists loads nothing whole (2026-12-18: the mutable read held 6.3 GB to write nothing).
+    static int Due(ISkyrimModGetter mod, Dictionary<string, int[]> boxes)
+    {
+        int due = 0;
+        foreach (var w in mod.Worldspaces)
+        {
+            if (!Blank(w)) due++;
+            if (w.EditorID is { } id && boxes.TryGetValue(id, out var bx) && !BoxIs(w, bx)) due++;
+            foreach (var (r, poly) in Borders(mod, w.FormKey))
+                foreach (var c in CellsOf<ICellGetter>(w))
+                    if (Listed(poly, c.Grid!.Point.X, c.Grid.Point.Y) != (c.Regions?.Any(l => l.FormKey == r.FormKey) ?? false)) due++;
+        }
+        return due;
+    }
+
     static int Apply(string esm, string data, Dictionary<string, int[]> boxes)
     {
+        int listedNow;
+        using (var ro = SkyrimMod.CreateFromBinaryOverlay(esm, Rel))
+        {
+            if (Due(ro, boxes) == 0)
+            {
+                listedNow = ro.Worldspaces.Sum(w => Borders(ro, w.FormKey).Sum(b => CellsOf<ICellGetter>(w).Count(c => Listed(b.Poly, c.Grid!.Point.X, c.Grid.Point.Y))));
+                Console.WriteLine($"nwborders apply: every border is listed in its {listedNow} cells already and every map cloud is blank and every map pan box is as planned; the file is left as it is");
+                return 0;
+            }
+        }
         var mod = SkyrimMod.CreateFromBinary(esm, Rel);
+        var (added, removed, listed, clouds, panned) = ApplyTo(mod, boxes);
+        if (added + removed + clouds + panned == 0)
+        {
+            Console.WriteLine($"nwborders apply: every border is listed in its {listed} cells already and every map cloud is blank and every map pan box is as planned; the file is left as it is");
+            return 0;
+        }
+        var lo = mod.ModHeader.MasterReferences.Select(m => m.Master).Append(mod.ModKey).ToList();
+        var dir = Path.GetDirectoryName(Path.GetFullPath(esm))!;
+        var tmpDir = Path.Combine(dir, ".writing-borders"); Directory.CreateDirectory(tmpDir);
+        var tmp = Path.Combine(tmpDir, Path.GetFileName(esm));
+        mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data).SingleThread().Write();
+        File.Move(tmp, esm, true);
+        Directory.Delete(tmpDir);
+        Console.WriteLine($"nwborders apply: {added} cells given their border, {removed} that lay outside it cleared; {listed} cells list a border; {clouds} worldspaces given the blank map cloud; {panned} map pan boxes written");
+        return 0;
+    }
+
+    // The border lists, the blank map cloud and the pan boxes set on a world held in memory: the border stage's patch,
+    // and the worldspaces step's writer, which holds the world already, so a rebuild never loads it a second time.
+    public static (int Added, int Removed, int Listed, int Clouds, int Panned) ApplyTo(SkyrimMod mod, Dictionary<string, int[]> boxes)
+    {
         int added = 0, removed = 0, listed = 0, clouds = 0, panned = 0;
         foreach (var w in mod.Worldspaces)
         {
@@ -166,20 +213,7 @@ static class NewWorldBorders
                     if (want && !has) { (c.Regions ??= new ExtendedList<IFormLinkGetter<IRegionGetter>>()).Add(new FormLink<IRegionGetter>(r.FormKey)); added++; }
                     else if (!want && has) { c.Regions!.RemoveWhere(l => l.FormKey == r.FormKey); if (c.Regions.Count == 0) c.Regions = null; removed++; }
                 }
-        if (added + removed + clouds + panned == 0)
-        {
-            Console.WriteLine($"nwborders apply: every border is listed in its {listed} cells already and every map cloud is blank and every map pan box is as planned; the file is left as it is");
-            return 0;
-        }
-        var lo = mod.ModHeader.MasterReferences.Select(m => m.Master).Append(mod.ModKey).ToList();
-        var dir = Path.GetDirectoryName(Path.GetFullPath(esm))!;
-        var tmpDir = Path.Combine(dir, ".writing-borders"); Directory.CreateDirectory(tmpDir);
-        var tmp = Path.Combine(tmpDir, Path.GetFileName(esm));
-        mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data).SingleThread().Write();
-        File.Move(tmp, esm, true);
-        Directory.Delete(tmpDir);
-        Console.WriteLine($"nwborders apply: {added} cells given their border, {removed} that lay outside it cleared; {listed} cells list a border; {clouds} worldspaces given the blank map cloud; {panned} map pan boxes written");
-        return 0;
+        return (added, removed, listed, clouds, panned);
     }
 
     // Each worldspace's border against the rule, cell by cell: (listed and meets, listed and outside, unlisted and meets).
