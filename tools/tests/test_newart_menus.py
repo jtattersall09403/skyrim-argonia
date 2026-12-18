@@ -90,3 +90,30 @@ def test_plane_u_runs_from_minus_x_to_plus_x():
     s = seen["s"][0]
     left = s["UV"][:, 0] == 0
     assert np.all(s["P"][left, 0] < 0) and np.all(s["P"][~left, 0] > 0)
+
+
+def test_selector_swap_keeps_id_and_bounds():
+    import struct
+
+    import numpy as np
+    from PIL import Image
+
+    from tools.newart import menus
+    from tools.ui_theme import swf
+    from tools.newart import menu_cover as mc
+    # a movie holding a vector DefineShape 358 of SkyUI's bounds (0..580, 0..615 twips)
+    vec = swf.Tag(2, struct.pack("<H", 358) + swf.rect(0, 580, 0, 615) + b"\x00\x00\x00", True)
+    frame = swf.rect(0, 25600, 0, 14400) + struct.pack("<HH", 30 << 8, 1)
+    blob = swf.Movie(b"FWS", 10, frame, [swf.Tag(69, b"\x10\0\0\0"), vec, swf.Tag(1, b""), swf.Tag(0, b"")]).to_bytes()
+    assert not menus.selector_swapped(blob)
+    im = Image.new("L", (200, 100), 0); im.paste(255, (40, 30, 160, 70))
+    rgba = menus.selector_mark(im)
+    assert rgba.shape == (123, 116, 4) and rgba[..., 3].max() == 255 and (rgba[..., :3] == 255).all()
+    out = menus.swap_selector(blob, rgba)
+    assert menus.selector_swapped(out)
+    m = swf.read(out)
+    shape = next(t for t in m.tags if t.code == 2)
+    assert struct.unpack_from("<H", shape.data)[0] == 358
+    assert swf.read_rect(swf.BitReader(shape.data, 2)) == (0, 580, 0, 615)
+    assert [t.code for t in m.tags].index(36) < [t.code for t in m.tags].index(2)
+    assert mc.free_ids(m, 1)[0] != 358 and np.asarray(rgba).dtype == "u1"

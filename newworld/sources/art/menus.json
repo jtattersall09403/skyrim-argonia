@@ -48,5 +48,9 @@
   "load_focus": [0.35, 0.5],
   "title": {"scale": 0.8, "right": 112, "top": 120}
  },
+ "selector": {
+  "_about": "The main menu list's selector (owner, #128, 2026-12-18: 'we should have our own version of the selector icon. Make one with Fal'). mark: a light-on-dark PNG in `sources` (selector/<name>.png), made white on alpha and drawn in place of SkyUI's DefineShape 358 (29 x 30.75 stage px) by tools/newart/menus.py. Empty until he chooses, so SkyUI's own knot stays. Candidates: selector/scales.png, selector/leaf.png, selector/claw.png (the design page's selector section).",
+  "mark": ""
+ },
  "texture": [2048, 1024]
 }

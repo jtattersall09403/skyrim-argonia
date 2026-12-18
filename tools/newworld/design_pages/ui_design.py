@@ -115,6 +115,7 @@ The loading screen keeps its own face, as you asked.</li>
         " Elder Scrolls' own book type; tell me which you prefer and it is a one-line change.</p>" + cards))
     parts.append(section("r4-menu", "The main menu, as built for the game",
         figure(jpg(Image.open(r["main-menu"])), "The plate and lettering as the game will show them, the list in Pelagiad where the game puts it", "main-menu-built")))
+    parts.append(selector_section())
     facts = json.loads((ROOT / "story/lore/loading-facts.json").read_text())["facts"]
     wide = sum(1 for f in facts if not f.get("regions"))
     parts.append(section("r4-loading", "The loading screen, as built for the game",
@@ -144,12 +145,51 @@ figure{{margin:16px 0}}img{{max-width:100%;display:block}}figcaption{{color:#b9a
     return out / "index.html"
 
 
+# the selector candidates (owner, #128, 2026-12-18: "we should have our own version of the selector icon. Make one
+# with Fal"): each mark (menus.json `selector`) drawn into the built start menu by menus.swap_selector and the menu
+# drawn by Ruffle at the five screen shapes (menu_cover.render_shapes), the stills kept under SELECTOR_STILLS/<mark>/
+SELECTOR_STILLS = Path.home() / ".argonia/state/ui-design/stills/selector-128b"
+SELECTORS = [
+    ("leaf", "The Hist leaf", "A leaf of the Hist, its tip at the entry, its veins cut out and its stem behind it."),
+    ("claw", "The claw", "One hooked claw of an Argonian hand, its point turned to the entry, the knuckle scales behind it."),
+    ("scales", "Scales", "Three scales of an Argonian's hide nested into an arrowhead, the front scale's point at the entry."),
+]
+ENTRY = (1560, 720, 1920, 820)   # the selected entry and its selector in the 16:9 still (1920 x 1080)
+
+
+def selector_section() -> str:
+    from PIL import Image
+    shots = ("4x3", "near-square", "16x9", "21x9", "tall-9x16")
+    sky = Image.open(SELECTOR_STILLS / "skyrim-16x9.png").convert("RGB").crop((1840, 730, 1910, 795))
+    body = ("<p>Three marks of our own to stand beside the chosen entry in place of Skyrim's knot. Each was made with "
+            "Fal and drawn into the menu as the game builds it. Each is shown at its true size beside the entry, "
+            "enlarged, and on five screen shapes. Skyrim's knot comes first, for comparison. None is in the game yet: "
+            "tell me which you want and it goes in with the next update.</p>"
+            + figure(png(sky.resize((sky.width * 4, sky.height * 4), Image.LANCZOS)), "Skyrim's knot, enlarged", "selector-skyrim"))
+    for key, name, note in SELECTORS:
+        d = SELECTOR_STILLS / key
+        entry = Image.open(d / "startmenu-16x9.png").convert("RGB").crop(ENTRY)
+        big = entry.crop((270, 15, 350, 95)).resize((320, 320), Image.LANCZOS)
+        row = Image.new("RGB", (entry.width + 40 + big.width, big.height), GROUND)
+        row.paste(entry, (0, (big.height - entry.height) // 2)); row.paste(big, (entry.width + 40, 0))
+        strip = [Image.open(d / f"startmenu-{k}.png").convert("RGB") for k in shots]
+        strip = [im.resize((round(im.width * 240 / im.height), 240), Image.LANCZOS) for im in strip]
+        sh = Image.new("RGB", (sum(im.width for im in strip) + 10 * (len(strip) - 1), 240), GROUND); x = 0
+        for im in strip:
+            sh.paste(im, (x, 0)); x += im.width + 10
+        body += (f"<h3>{html.escape(name)}</h3><p>{html.escape(note)}</p>"
+                 + figure(png(row), f"{name}: beside the chosen entry at true size, and enlarged", f"selector-{key}")
+                 + figure(jpg(sh), f"{name}: the menu at 4:3, near-square, 16:9, 21:9 and a tall phone screen",
+                          f"selector-{key}-shapes"))
+    return section("r4-selector", "The pointer beside the chosen entry", body)
+
+
 # Which round 3 section each round 4 section overwrites, found on the live page by its heading. Round 3's other
 # sections (the marks, the screens, the emblem, the models) stay as they are until he has reviewed them.
 OVERWRITES = [("r4-changes", "What changed since round 2"), ("r4-menu", "The main menu"),
               ("r4-lettering", "The title lettering")]
 # placed after the named round 3 section, overwriting nothing (new subjects)
-AFTER = [("r4-fonts", "r4-lettering"), ("r4-loading", "r4-fonts"), ("r4-kuxeesh", "r4-loading")]
+AFTER = [("r4-selector", "r4-menu"), ("r4-fonts", "r4-lettering"), ("r4-loading", "r4-fonts"), ("r4-kuxeesh", "r4-loading")]
 PATCH = r"""(async () => {
   const r = await fetch('r4.html'); if (!r.ok) return;
   const t = document.createElement('template'); t.innerHTML = await r.text();

@@ -58,13 +58,15 @@ def lossless_tag(char_id: int, rgba) -> swf.Tag:
     return swf.Tag(swf.DEFINE_BITS_LOSSLESS2, swf.encode_lossless2(swf.Bitmap(char_id, rgba)), True)
 
 
-def bitmap_shape(char_id: int, bitmap_id: int, w: int, h: int) -> swf.Tag:
+def bitmap_shape(char_id: int, bitmap_id: int, w: int, h: int, twips: tuple[int, int] | None = None) -> swf.Tag:
     """DefineShape: a w x h pixel rectangle at (0,0) filled by the bitmap, one bitmap pixel to one stage pixel
-    (clipped, smoothed fill 0x41; its matrix scales the bitmap's pixels to twips)."""
-    W, H = w * 20, h * 20
+    (clipped, smoothed fill 0x41; its matrix scales the bitmap's pixels to twips), or stretched over `twips`
+    (width, height) when given."""
+    W, H = twips or (w * 20, h * 20)
+    sx, sy = (W << 16) // w, (H << 16) // h
     out = struct.pack("<H", char_id) + swf.rect(0, W, 0, H)
     m = swf.BitWriter()
-    m.u(1, 1); nb = swf.sbits(20 << 16); m.u(nb, 5); m.s(20 << 16, nb); m.s(20 << 16, nb)   # HasScale, 20.0 both ways
+    m.u(1, 1); nb = swf.sbits(sx, sy); m.u(nb, 5); m.s(sx, nb); m.s(sy, nb)   # HasScale: twips per bitmap pixel
     m.u(0, 1); m.u(0, 5)                                                                     # no rotation, no translation
     out += b"\x01\x41" + struct.pack("<H", bitmap_id) + m.flush() + b"\x00"                  # one fill, no lines
     r = swf.BitWriter()

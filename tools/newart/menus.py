@@ -357,10 +357,66 @@ def start_menu(scene=None, title=None) -> bytes:
         (d / "out.xml").write_text(xml, encoding="utf-8")
         jpexs("-xml2swf", str(d / "out.xml"), str(d / "out.swf"))
         out = (d / "out.swf").read_bytes()
+    mark = spec().get("selector", {}).get("mark")
+    if mark:
+        from PIL import Image
+        out = swap_selector(out, selector_mark(Image.open(source(mark))))
     if scene is None:
         return out
     cv = spec()["cover"]
     return menu_cover.add_cover(out, scene, tuple(cv["menu_focus"]), title, cv["title"])
+
+
+# The list's selector (owner, #128, 2026-12-18: "we should have our own version of the selector icon"): SkyUI's
+# startmenu.swf draws it as DefineShape 358, a white vector 29 x 30.75 stage px at (0,0), the only shape of sprite 359,
+# placed as SelectionArrow (measured). The swap replaces that one shape with a bitmap-filled shape of the same id and
+# bounds, so the sprite, its placement and the class's tinting stand. menus.json `selector.mark` names the mark
+# (a white-on-alpha PNG in the sources); empty leaves SkyUI's shape (nothing is in the game until he chooses).
+SELECTOR_ID, SELECTOR_TWIPS = 358, (580, 615)
+SELECTOR_PX = (116, 123)   # the mark's bitmap: four pixels to the stage pixel, the shape's aspect
+
+
+def selector_mark(im):
+    """A generated mark (light on dark) as the selector's bitmap: white, alpha from its lightness, trimmed and fitted
+    evenly into SELECTOR_PX, centred."""
+    import numpy as np
+    from PIL import Image
+    lum = np.asarray(im.convert("L"), "f4")
+    a = np.clip((lum - 40) * 255 / 160, 0, 255).astype("u1")
+    ys, xs = np.nonzero(a > 24)
+    a = Image.fromarray(a[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+    W, H = SELECTOR_PX; k = min((W - 4) / a.width, (H - 4) / a.height)
+    a = a.resize((max(1, round(a.width * k)), max(1, round(a.height * k))), Image.LANCZOS)
+    out = Image.new("L", SELECTOR_PX, 0); out.paste(a, ((W - a.width) // 2, (H - a.height) // 2))
+    rgba = np.zeros((H, W, 4), "u1"); rgba[..., :3] = 255; rgba[..., 3] = np.asarray(out)
+    return rgba
+
+
+def swap_selector(blob: bytes, rgba) -> bytes:
+    """The start menu with DefineShape 358 drawn by the mark (rgba array), same id and bounds."""
+    import struct
+    from tools.ui_theme import swf
+    m = swf.read(blob)
+    at = [i for i, t in enumerate(m.tags) if t.code in (2, 22, 32, 83) and struct.unpack_from("<H", t.data)[0] == SELECTOR_ID]
+    if len(at) != 1 or swf.read_rect(swf.BitReader(m.tags[at[0]].data, 2)) != (0, SELECTOR_TWIPS[0], 0, SELECTOR_TWIPS[1]):
+        raise SystemExit("menus: the start menu is not the file measured: no DefineShape 358 of 29 x 30.75 px")
+    bid = menu_cover.free_ids(m, 1)[0]
+    h, w = rgba.shape[:2]
+    m.tags[at[0]:at[0] + 1] = [menu_cover.lossless_tag(bid, rgba),
+                               menu_cover.bitmap_shape(SELECTOR_ID, bid, w, h, SELECTOR_TWIPS)]
+    return m.to_bytes()
+
+
+def selector_swapped(blob: bytes) -> bool:
+    """Whether shape 358 is the bitmap-filled swap (its one fill style is a clipped smoothed bitmap, 0x41)."""
+    import struct
+    from tools.ui_theme import swf
+    m = swf.read(blob)
+    for t in m.tags:
+        if t.code in (2, 22, 32, 83) and struct.unpack_from("<H", t.data)[0] == SELECTOR_ID:
+            r = swf.BitReader(t.data, 2); swf.read_rect(r); o = r.align()
+            return t.data[o:o + 2] == b"\x01\x41"
+    return False
 
 
 def jpexs(*args) -> None:
@@ -395,7 +451,7 @@ def stamp() -> str:
         h.update(f.read_bytes())
     s = spec()
     for n in (s["mock_loading"], s["mock_menu"], *("fonts/" + v for v in s["fonts"]["faces"].values()),
-              "fonts/" + s["lettering"]["title_font"]):
+              "fonts/" + s["lettering"]["title_font"], *[m for m in [s.get("selector", {}).get("mark")] if m]):
         h.update(source(n).read_bytes())
     return h.hexdigest()[:16]
 
@@ -522,6 +578,9 @@ def check(root: Path | None = None) -> list[str]:
         faults.append("loadingmenu.swf: the fact's fader is still pinned to the bottom right (Lock BR): the fact is "
                       "drawn below the screen")
     faults += fact_face_faults(base, s)
+    want = bool(s.get("selector", {}).get("mark"))
+    if selector_swapped((base / "interface/startmenu.swf").read_bytes()) != want:
+        faults.append("startmenu.swf: the selector is " + ("SkyUI's, not our mark" if want else "swapped, but menus.json names no mark"))
     for f in ("loadingmenu.swf", "startmenu.swf"):
         if b"ArgoniaPicture\0" not in swf_body(base / "interface" / f):
             faults.append(f"{f}: the picture that covers the screen is not in the movie")

@@ -38,6 +38,7 @@ interface plan; nothing else from it is in the game.
 | The player's fontconfig with our library added, `$StartMenuFont` set to Pelagiad and `$ArgoniaLoadingFont` added for Alegreya Italic. Every other map is kept. | `menus.py` | `interface/fontconfig.txt` |
 | The player's SkyUI loading menu with the fact field centred under the plate (860 px wide, top at 548 of 720), in Alegreya Italic, cream `#E9DFC6`. It is changed by JPEXS's XML round trip. The class's `Lock("BR")` on the fact's fader is turned off (its one "BR" constant made "--", the same length), because the lock would carry the centred field below the screen; a file with no single such constant stops the build. | `menus.py` | `interface/loadingmenu.swf` |
 | The player's SkyUI start menu with Bethesda's logo (`Logo_mc`), the Skyrim Updates panel (`MessageOfTheDay_mc`) and the Anniversary banner (`bg_Sky10`, `Sky10Text`, `Sky10SelectionHint_mc`) renamed and set off the stage, so its class never shows them. Changed by JPEXS's XML round trip; a file without all five stops the build. | `menus.py` | `interface/startmenu.swf` |
+| The list's selector, when the owner has chosen one (`menus.json` `selector.mark`; empty keeps SkyUI's knot): SkyUI draws it as `DefineShape` 358, a white vector 29 x 30.75 stage px at (0,0), the only shape of sprite 359, placed as `SelectionArrow` (measured). The swap puts a bitmap-filled shape of the same id and bounds in its place (the mark made white on alpha, 116 x 123 px), so the sprite, its placement and its tint stand. Candidates are Fal marks in the sources' `selector/`, shown on the design page's selector section. | `menus.py` (`swap_selector`) | `interface/startmenu.swf` |
 | One LSCR per fact of `story/lore/loading-facts.json`, model `ARG_LoadPlate`, translation (-53, 0, -5), no turning. A fact with regions shows only while the player is in one of them (`IsPlayerInRegion` over `ANW_Region_<id>`). | `tools/ArgoniaPlugin/Loading.cs`, in the Argonia.esp seed | `ARG_Load_<slug>` |
 | Every other LSCR held off by a never-true condition (`ARG_LoadNever` = 1), as decision 0012 quarantines Skyrim's | `Loading.cs` | Argonia.esp overrides |
 
@@ -61,7 +62,7 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
   built fontconfig to our library's font, and each `$KEY` text shows through the load order's
   `interface/translate_english.txt` (with SkyUI's). The stills read as the game does: Alegreya Italic facts and
   CONTINUE, not $CONTINUE. `menus check` fails while
-  the fader is still pinned, a movie lacks the picture, or the fact's field does not reach Alegreya Italic through the
+  the fader is still pinned, a movie lacks the picture, the selector is not what `selector.mark` asks for, or the fact's field does not reach Alegreya Italic through the
   built fontconfig and library.
 - `tools/tests/test_newart_menu_cover.py`: the unlock, the tags of the cover, showAll's visible part.
 - `tools/tests/test_newart_menus.py`: the fontconfig merge, the loading menu recipe on the measured layout, the R fill.
