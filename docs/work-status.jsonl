@@ -916,3 +916,28 @@
 {"item": "ask:narrow-staleness:landed", "state": "done", "evidence": "ebaae87d5; plan stale 0 of 37 after rekey; one object 336 s, one reward row 231 s", "at": "2026-12-18T20:03:08Z"}
 {"item": "ask:relief-build-region1:landed", "state": "done", "evidence": "world run nw-rebuild128d green 2026-12-18, relief of the whole province in the world file; plan stale 0 of 37", "at": "2026-12-18T23:20:25Z"}
 {"item": "ask:rewards-useful", "state": "start", "by": "deliver a65643e3ff3e75bbe (rewards useful)", "evidence": "deliver a65643e3ff3e75bbe (rewards useful)", "at": "2026-12-18T23:31:20Z"}
+{"item": "ask:i128-36:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:19Z"}
+{"item": "ask:i128-44:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:relief-build-region1:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-60:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-61:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-62:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-63:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-64:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-66:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-67:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-68:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-69:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-72:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-73:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-74:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-75:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-76:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:loading-fact-italic:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:menu-dollar-signs:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:menu-selector-icon:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-77:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:i128-78:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:mn15-blocks:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:eco-check-red:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:menu-talon-and-font:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
