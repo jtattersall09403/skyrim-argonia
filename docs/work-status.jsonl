@@ -832,3 +832,4 @@
 {"item": "ask:i128-68:landed", "state": "done", "evidence": "81aca4cfd: owner's rulings of 2026-12-18 recorded: Helstrom signposts and lights, landmark rewards, lethal band places, option B, m", "at": "2026-12-18T11:42:44Z"}
 {"item": "ask:i128-64:landed", "state": "done", "evidence": "ceb05c494: Kothringi dossier (owner #128 item 64): building, shrines, music, ruins, telling a Kothringi ruin from a xanmeer and an ", "at": "2026-12-18T11:46:46Z"}
 {"item": "ask:i128-60", "state": "start", "by": "story-128b aa01b83db396cc179", "evidence": "story-128b aa01b83db396cc179", "at": "2026-12-18T11:51:34Z"}
+{"item": "ask:i128-61", "state": "start", "by": "story-128b aa01b83db396cc179", "evidence": "story-128b aa01b83db396cc179", "at": "2026-12-18T11:52:01Z"}
