@@ -626,7 +626,8 @@ def build(out: Path) -> dict:
         for i in range(g["cells_x"]):
             cx = g["cx0"] + i
             c = cells.get((cx // 2, cy // 2))   # the database cell is a map (Morrowind) cell, two Skyrim cells a side
-            if not c or c.get("margin") or not c.get("danger_band_id") or (cx, cy) in carried:
+            if not c or c.get("margin") or not c.get("danger_band_id") or (cx, cy) in carried \
+                    or (ONLY is not None and (cx, cy) not in ONLY):     # a window run (ecology/patch.py): its cells
                 continue
             # a held or landing cell (a built place's country, a travel landing) takes benign wildlife and critters
             # clear of what is built there, never a hostile one

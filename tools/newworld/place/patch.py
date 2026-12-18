@@ -330,7 +330,8 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print, cache
         k = cell_key(common, cx, cy, here, factor)
         f = cache / f"{k}.json"
         used.add(f.name)
-        if f.exists():
+        cached = f.exists()
+        if cached:
             got, hits = json.loads(f.read_text()), hits + 1
         else:
             got = replace(cx, cy, pre, factor)
@@ -342,13 +343,16 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print, cache
                          "removed": len(old - ids)}
         new[(cx, cy)] = (pre, got)
         d = per[(cx, cy)]
-        log(f"flora patch: cell {cx},{cy}: {d['base']} things -> {d['patched']}: {d['kept']} kept, "
-            f"{d['added']} added, {d['removed']} removed")
+        if cached:
+            log(f"flora patch: cell {cx},{cy}: from the cache ({d['patched']} things, as placed when its inputs were the same)")
+        else:
+            log(f"flora patch: cell {cx},{cy}: placed by the rules: {d['base']} things -> {d['patched']}: {d['kept']} kept, "
+                f"{d['added']} added, {d['removed']} removed")
     for old_f in cache.glob("*.json"):
         if old_f.name not in used:
             old_f.unlink()      # a cell whose inputs moved on: its old result is never read again
-    log(f"flora patch: {len(per)} cells re-placed ({len(per) - hits} placed by the rules, {hits} unchanged in "
-        f"every input and taken from the cell cache); every other cell is the base's")
+    log(f"flora patch: {len(per)} patched cells: {len(per) - hits} placed by the rules, {hits} taken from the cell cache "
+        f"(unchanged in every input); every other cell is the base's")
     return {"cells": per, "new": new}
 
 
