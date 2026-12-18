@@ -1747,7 +1747,14 @@ def _rests_on_movers(T, Q) -> bool:
     hits = T.query_ball_point(B, FIXED_TOUCH)
     P = T.data
     ok = [any(P[j, 2] <= b[2] + ON_BAND for j in h) for b, h in zip(B, hits)]
-    return bool(len(ok)) and float(np.mean(ok)) >= ON_SHARE
+    if bool(len(ok)) and float(np.mean(ok)) >= ON_SHARE:
+        return True
+    # or the middle of its bottom stands on the movers: a jar wider than the pole top it sits on overhangs it all
+    # round, so most of its foot has nothing under it, yet the pole holds it up (2026-12-18, Helstrom)
+    c = B.mean(axis=0)
+    under = P[(np.hypot(P[:, 0] - c[0], P[:, 1] - c[1]) <= FIXED_TOUCH) & (P[:, 2] <= c[2] + ON_BAND)
+              & (P[:, 2] >= c[2] - FIXED_TOUCH)]
+    return bool(len(under))
 
 
 def carried_or_all(sc, th, rows: list[dict], wide: bool) -> tuple[list[dict], dict]:
@@ -1873,6 +1880,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     if verb in ("move", "sink") and not o.get("piece"):   # what rides: carried_or_all says which and reports it
         extra, report = carried_or_all(sc, th, rows, bool(o.get("with-touching")))
         rows += extra
+    if verb in ("move", "sink", "turn"):   # a light seated on what moves goes with it, --piece or not, as delete takes it
+        rows += carried_lights(sc, rows)
     ids = {r["id"] for r in rows}   # a piece seated on one of these moves with it: its own dz stays
     if verb == "move":
         dx, dy, dz = (float(v) for v in pos[1:4])

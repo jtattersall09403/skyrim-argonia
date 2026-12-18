@@ -110,3 +110,30 @@ def test_a_rock_pile_sunk_by_its_id_leaves_the_scaffold_tower_one_leg_of_which_s
     assert {r["id"] for r in verbs.fixed_to(sc, [rock])} == {"tower"}       # the old reach took the tower
     extra, rep = verbs.carried_or_all(sc, {"kind": "piece"}, [rock], wide=False)
     assert extra == [] and rep["left"]["ids"] == ["tower"]
+
+
+def test_a_jar_wider_than_the_pole_top_it_sits_on_rides_with_the_pole(monkeypatch):
+    """2026-12-18 (Helstrom): a jar overhanging a pole's top rode with the pole only when most of its foot lay over it."""
+    clouds = {"pole": np.r_[_flat(-3, 3, -3, 3, 0), _flat(-3, 3, -3, 3, 200)],       # a post 6 units wide, top at 200
+              "jar": _flat(-20, 20, -20, 20, 200.5),                                  # a jar 40 wide on it
+              "pot": _flat(60, 80, 60, 80, 0.5)}                                     # on the ground nearby
+    refs = [{"id": k, "base": k, "kind": "clutter", "pos": [float(v[:, 0].mean()), float(v[:, 1].mean()), float(v[:, 2].min())]}
+            for k, v in clouds.items()]
+    monkeypatch.setattr(D, "with_catalogue", lambda refs, bases: bases)
+    monkeypatch.setattr(D, "_pose_pts", lambda r, b: (clouds[r["id"]], None))
+    sc = _Scene(refs)
+    extra, _ = verbs.carried_or_all(sc, {"kind": "piece"}, [refs[0]], wide=False)
+    assert {r["id"] for r in extra} == {"jar"}
+
+
+def test_a_piece_moved_alone_takes_the_light_seated_on_it(monkeypatch):
+    """2026-12-18 (Helstrom): `move --piece` of a lantern post left its light burning where the post had stood."""
+    post = {"id": "post", "base": "P", "kind": "static", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1}
+    lit = {"id": "postL", "base": "L", "kind": "light", "pos": [0.0, 0.0, 150.0], "rot": [0, 0, 0], "scale": 1,
+           "seat": {"mode": "on", "on": "post", "dz": 150}}
+    sc = _Scene([post, lit])
+    sc.space = "exterior"
+    monkeypatch.setattr(verbs.hands, "thing", lambda sc, name, piece=False: {"pieces": [{"id": "post"}], "kind": "piece"})
+    ops = verbs._hand(sc, "move", ["post", "10", "0", "0", "--piece"], None)
+    moved = {o.get("id") or (o.get("ref") or {}).get("id"): o for o in ops}
+    assert set(moved) == {"post", "postL"}
