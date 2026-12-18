@@ -250,6 +250,17 @@ long step starts on a red preflight.
   mod stack goes with `python3 infra/gpu-box/stack.py stage` and its push.
 - Then the whole read-back on the build VM: `python3 -m tools.newworld.verify` (the `lod` and `deploy` rows read
   this stage's files and the machine's copy of the world file). It passes in full before the owner is asked to walk.
+- A choice by look (a setting, a density, a billboard) is settled by A/B pairs of one LOD block in the game:
+  1. Swap the block in the derived folder, `C:\argonia\ours\derived-NewWorld\argonia-newworld-lod\Meshes\terrain\<world>\Objects\`.
+     Never swap it in the game's Data: each game start lays Data again from the derived folders by hard link
+     (`stack.ps1`), which undoes a hand edit there without a word.
+  2. Start the game fresh (`tools/ingame/walk_ready.sh`).
+  3. Before any still, read the MD5 of the block in Data and check that it matches the swapped file.
+  4. Set the pose by console (`tcl`, `player.setpos`, `player.setangle`), with the weather forced fair and time
+     stopped. Check the still's status `pos` before reading the still.
+  5. Stand inside the band where level-4 object LOD is in view: from `uLargeRefLODGridSize`/2 cells out to
+     `fBlockLevel0Distance`/4096 cells.
+  6. Put the pair side by side.
 - The owner judges the look in the walk; what a file proves is never asked of the owner.
 
 ## 9. Costs, and the machine's care
