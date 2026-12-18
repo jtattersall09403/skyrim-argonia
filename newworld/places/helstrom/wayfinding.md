@@ -4,7 +4,7 @@ His words: "Really hard to find your way around Helstrom. Add signposts within t
 along the paths (e.g. torches along the edges or whatever you think most appropriate, design intentionally)." They
 overrule, for direction posts, his earlier "no street signs in Helstrom": no street is named on any post; each arm
 names a place the walker seeks. Plan drawing: `~/.argonia/state/helstrom-128b-plan.png` (teal crosses the posts, red
-rings the lane lanterns, orange the lamps already there).
+rings the lane fires, orange the lamps already there).
 
 ## What was wrong, measured
 
@@ -23,11 +23,13 @@ rings the lane lanterns, orange the lamps already there).
 
 - **A fire marks a fork.** At each fork where a stranger must choose, a direction post stands on the corner off every
   way, and beside it a Xanmeer standing brazier (King of the Murkmire's, the city's own stone), whose light falls on
-  the boards. By day the post is seen; by night the fire is seen from the last lantern, and the boards read by it.
-- **Lanterns line the lanes.** Where a lane runs dark, the Root-Folk's own standing lantern (Mud Mother Grove's
-  rope-bound pole with a cage lantern hung from its crook) stands at its edge so the next is seen from the last:
-  never more than 24 m apart, under Skyrim's own most (26 to 29 m). 30 of them: Heights Lane 11, Market Street 7,
-  Root Lane 6, Dome Lane 4, Mud Lane and Mound Lane 1 each. The main streets keep the lamps they have.
+  the boards. By day the post is seen; by night the fire is seen from the last light, and the boards read by it.
+- **Fires line the lanes.** Where a lane runs dark, a Xanmeer standing fire, the same stone as the forks', stands at
+  its edge so the next is seen from the last: never more than 24 m apart, under Skyrim's own most (26 to 29 m). 30
+  of them: Heights Lane 11, Market Street 7, Root Lane 6, Dome Lane 4, Mud Lane and Mound Lane 1 each. The main streets
+  keep the lamps they have. (Mud Mother Grove's rope lantern was tried and taken out: it is a hanging lantern, hook,
+  rope and cage, and stood on the ground its hook hung in the air; Helstrom's lanes have no limbs or beams of the
+  place's own to hang one from.)
 - **The posts** are the world's road signposts, so the city speaks as the roads do: Black Marsh & Valenwood's timber
   post, Journey to Baan Malur's pointed boards in the post's plain wood, each board pointing down its way and naming,
   under the crosshair, the place it leads to ("To the Hist Square"); the post names itself "Signpost". At most four
@@ -53,7 +55,7 @@ rings the lane lanterns, orange the lamps already there).
 | F11 | inside the East Causeway's head | the Market Cave; the Xanmeer |
 | F12 | the Landing, at the raft's stop | the Hist Square; the Boatmen's Lodge |
 
-Dome Lane's head has one way on, so it takes lanterns and no post.
+Dome Lane's head has one way on, so it takes fires and no post.
 
 ## The one new walk
 
@@ -74,6 +76,5 @@ walked spot, as in Solitude.
   wood (`textures`); `look place ... --shown "To the Hist Square"`. The crosshair shows the name alone once
   ArgoniaSignNames lists the two models (`skse/ArgoniaSignNames/core/signnames.h`), built at the next play machine
   update.
-- The lantern carries the light Skyrim gives the measured lantern of its size (`light_pairs.json`, Mud Mother Grove
-  measured in: KorvanjundOrangeOmni, an orange flicker of 3.7 m); the fire its paired light.
+- Each fire carries its measured light (`light_pairs.json`: DwarvenOmniLight, radius 256, at the bowl).
 - Every piece is placed by hand in the studio scene and committed as agent edits; nothing a hand placed is moved.

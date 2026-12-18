@@ -1,0 +1,48 @@
+{
+ "save_id": "agent-20261218T131322",
+ "place_id": "helstrom",
+ "name": "doors re-seated in the surround they stand in: #128 item 72: the lanes lit by Xanmeer fires; the hanging lanterns that stood on the ground taken out",
+ "at": "2026-12-18T13:13:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.82D8KB7P3HT6XHBGSQN3CC1HGK",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -92902.4,
+     80459.076,
+     315.076
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.436
+    ],
+    "scale": 0.7662
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -92952.337,
+     80398.165,
+     369.243
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1861
+   },
+   "keep_arrival": true,
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-18T13:13:22Z"
+  }
+ ]
+}

@@ -20,10 +20,11 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
   median, 19 m at nine spots in ten; at most 1 to 3 lights reach a walked spot). Measure the place's ways the same
   way (the light-to-light gaps along each named way, a fixture within 8 m counting as lit) and light only the dark
   runs: a fork where a stranger must choose takes a fire beside its direction post (`place-signs`), whose light
-  falls on the boards; a lane's dark run takes the town's own kind of lantern at its edge, off the walk, no more
-  than 24 m from the next light, so each is seen from the last. In a Root-Folk town that is the standing rope-hung
-  lantern (`ArgonianLakeHouse.esl:00000F`, placed `--above 184 --on ground`) and the Xanmeer brazier at a fork
-  (`King of the Murkmire.esp:056D2E`); never another culture's street lamp.
+  falls on the boards; a lane's dark run takes a standing fixture of the town's own kind at its edge, off the walk,
+  no more than 24 m from the next light, so each is seen from the last. In a Root-Folk town that is the Xanmeer
+  standing fire (`King of the Murkmire.esp:056D2E`, `--above 0 --on ground`, its light paired); never another
+  culture's street lamp. A hanging lantern (a hook, a rope and a cage: its mesh's top is its hook) hangs from a limb,
+  a beam or an arm, never stood on the ground: read the mesh's height profile before choosing a fixture.
   A thing a player comes for at night (a held captive's cage, a quest thing out of doors) stands within the light of
   a fixture of the place, lit from dusk as the place's own fires are.
 - Every light source we add carries its light: a candle, chandelier, sconce, brazier, fire, forge, glowing crystal or

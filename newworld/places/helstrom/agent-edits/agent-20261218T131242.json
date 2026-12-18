@@ -1,0 +1,3910 @@
+{
+ "save_id": "agent-20261218T131242",
+ "place_id": "helstrom",
+ "name": "#128 item 72: the lanes lit by Xanmeer fires; the hanging lanterns that stood on the ground taken out",
+ "at": "2026-12-18T13:12:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK086FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK086FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -74708.0,
+     68222.0,
+     344.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK086FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK086FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -74707.4,
+     68221.1,
+     200.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK086FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK087FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK087FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -73448.0,
+     68965.0,
+     339.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8203
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK087FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK087FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -73448.25,
+     68963.95,
+     195.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK087FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK088FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK088FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -71940.0,
+     68726.0,
+     392.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.64061
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK088FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK088FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -71940.94,
+     68725.46,
+     249.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK088FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK089FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK089FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -69777.0,
+     68585.0,
+     319.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.46091
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK089FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK089FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -69778.03,
+     68585.32,
+     176.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK089FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 8,
+   "stroke": 4,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK090FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK090FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -84842.0,
+     62822.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.28122
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Mud Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK090FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK090FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -84842.47,
+     62822.97,
+     48.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK090FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 10,
+   "stroke": 5,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK091FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK091FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -87433.0,
+     89274.0,
+     448.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK091FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK091FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -87432.61,
+     89275.01,
+     305.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK091FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 12,
+   "stroke": 6,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK092FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK092FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -85673.0,
+     84080.0,
+     291.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.92183
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK092FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK092FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -85671.99,
+     84080.4,
+     147.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK092FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 14,
+   "stroke": 7,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK093FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK093FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -83475.0,
+     77587.0,
+     262.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.74213
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 8,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK093FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK093FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -83474.02,
+     77586.54,
+     119.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK093FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 16,
+   "stroke": 8,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK094FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK094FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -82334.0,
+     71394.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27925
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 9,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK094FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK094FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -82333.67,
+     71392.97,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK094FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 18,
+   "stroke": 9,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK095FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK095FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -80036.0,
+     64702.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.09956
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 10,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK095FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK095FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -80036.53,
+     64701.06,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK095FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 20,
+   "stroke": 10,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK096FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK096FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -78550.0,
+     62669.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 11,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK096FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK096FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -78551.05,
+     62668.74,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK096FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 22,
+   "stroke": 11,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK097FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK097FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -77591.0,
+     61336.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74017
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 12,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK097FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK097FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -77591.9,
+     61336.59,
+     224.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK097FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 24,
+   "stroke": 12,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK098FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK098FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -75315.0,
+     67285.0,
+     344.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.56047
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 13,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK098FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK098FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -75315.18,
+     67286.07,
+     200.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK098FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 26,
+   "stroke": 13,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK099FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK099FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -74558.0,
+     65837.0,
+     347.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.38078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 14,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK099FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK099FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -74557.34,
+     65837.86,
+     203.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK099FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 28,
+   "stroke": 14,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK100FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK100FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -75045.0,
+     64553.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.20108
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 15,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK100FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK100FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -75043.92,
+     64553.11,
+     208.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK100FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 30,
+   "stroke": 15,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK101FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK101FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -75238.0,
+     63074.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.02139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 16,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK101FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK101FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -75237.19,
+     63073.29,
+     208.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK101FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 32,
+   "stroke": 16,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK102FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK102FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -75229.0,
+     61316.0,
+     383.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55851
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 17,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK102FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK102FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -75228.97,
+     61314.92,
+     240.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK102FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 34,
+   "stroke": 17,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK103FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK103FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -74981.0,
+     59843.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37881
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 18,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK103FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK103FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -74981.77,
+     59842.24,
+     48.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK103FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 36,
+   "stroke": 18,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK104FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK104FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -83109.0,
+     57922.0,
+     420.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.19911
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Mound Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 19,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK104FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK104FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -83110.08,
+     57922.04,
+     277.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK104FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 38,
+   "stroke": 19,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK105FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK105FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -95180.0,
+     85838.0,
+     525.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.01942
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 20,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK105FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK105FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -95180.71,
+     85838.82,
+     382.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK105FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 40,
+   "stroke": 20,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK106FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK106FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -95383.0,
+     84319.0,
+     552.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 21,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK106FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK106FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -95382.88,
+     84320.08,
+     408.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK106FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 42,
+   "stroke": 21,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK107FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK107FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -94929.0,
+     82837.0,
+     530.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 22,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK107FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK107FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -94928.13,
+     82837.65,
+     387.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK107FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 44,
+   "stroke": 22,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK108FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK108FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -93492.0,
+     81977.0,
+     507.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.48033
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 23,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK108FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK108FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -93490.94,
+     81976.81,
+     364.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK108FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 46,
+   "stroke": 23,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK109FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK109FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -93252.0,
+     80621.0,
+     507.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01745
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 24,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK109FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK109FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -93251.42,
+     80620.09,
+     364.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK109FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 48,
+   "stroke": 24,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK110FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK110FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -92035.0,
+     79543.0,
+     507.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.83776
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 25,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK110FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK110FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -92035.27,
+     79541.95,
+     363.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK110FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 50,
+   "stroke": 25,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK111FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK111FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -90962.0,
+     78264.0,
+     388.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65806
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 26,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK111FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK111FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -90962.95,
+     78263.48,
+     245.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK111FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 52,
+   "stroke": 26,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK112FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK112FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -89832.0,
+     77466.0,
+     377.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.47837
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 27,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK112FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK112FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -89833.03,
+     77466.34,
+     233.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK112FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 54,
+   "stroke": 27,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK113FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK113FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -89149.0,
+     76293.0,
+     376.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.29867
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 28,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK113FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK113FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -89149.45,
+     76293.98,
+     233.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK113FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 56,
+   "stroke": 28,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK114FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK114FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -87920.0,
+     75425.0,
+     376.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.11898
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 29,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK114FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK114FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -87919.59,
+     75426.0,
+     232.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK114FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 58,
+   "stroke": 29,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK115FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK115FHPLACE",
+    "base": "ArgonianLakeHouse.esl:00000F",
+    "kind": "static",
+    "pos": [
+     -86560.0,
+     74637.0,
+     376.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93928
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 184.0
+    },
+    "why": "#128 item 72: a lantern of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 30,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK115FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK115FHPLACEL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -86558.99,
+     74637.38,
+     232.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK115FHPLACE",
+     "dz": -143.4
+    },
+    "why": "the light ArgonianLakeHouse.esl:00000F carries where the game places it"
+   },
+   "n": 60,
+   "stroke": 30,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK120FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -74708.0,
+     68222.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 31,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK120FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -74708.0,
+     68224.3,
+     292.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK120FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 62,
+   "stroke": 31,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK121FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -73448.0,
+     68965.0,
+     155.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 32,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK121FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -73448.0,
+     68967.3,
+     287.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK121FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 64,
+   "stroke": 32,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK122FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -71940.0,
+     68726.0,
+     208.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 33,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK122FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -71940.0,
+     68728.3,
+     340.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK122FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 66,
+   "stroke": 33,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK123FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -69777.0,
+     68585.0,
+     135.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 34,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK123FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -69777.0,
+     68587.3,
+     267.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK123FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 68,
+   "stroke": 34,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK124FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -84842.0,
+     62822.0,
+     8.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Mud Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 35,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK124FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -84842.0,
+     62824.3,
+     140.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK124FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 70,
+   "stroke": 35,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK125FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -87433.0,
+     89274.0,
+     264.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 36,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK125FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -87433.0,
+     89276.3,
+     396.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK125FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 72,
+   "stroke": 36,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK126FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -85673.0,
+     84080.0,
+     107.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 37,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK126FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -85673.0,
+     84082.3,
+     239.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK126FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 74,
+   "stroke": 37,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK127FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -83475.0,
+     77587.0,
+     78.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 38,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK127FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -83475.0,
+     77589.3,
+     210.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK127FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 76,
+   "stroke": 38,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK128FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -82334.0,
+     71394.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 39,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK128FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -82334.0,
+     71396.3,
+     316.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK128FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 78,
+   "stroke": 39,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK129FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -80036.0,
+     64702.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 40,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK129FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -80036.0,
+     64704.3,
+     316.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK129FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 80,
+   "stroke": 40,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK130FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -78550.0,
+     62669.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 41,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK130FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -78550.0,
+     62671.3,
+     316.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK130FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 82,
+   "stroke": 41,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK131FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -77591.0,
+     61336.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 42,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK131FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -77591.0,
+     61338.3,
+     316.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK131FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 84,
+   "stroke": 42,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK132FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -75315.0,
+     67285.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 43,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK132FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -75315.0,
+     67287.3,
+     292.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK132FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 86,
+   "stroke": 43,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK133FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -74558.0,
+     65837.0,
+     163.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 44,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK133FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -74558.0,
+     65839.3,
+     295.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK133FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 88,
+   "stroke": 44,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK134FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -75045.0,
+     64553.0,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 45,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK134FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -75045.0,
+     64555.3,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK134FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 90,
+   "stroke": 45,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK135FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -75238.0,
+     63074.0,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 46,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK135FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -75238.0,
+     63076.3,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK135FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 92,
+   "stroke": 46,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK136FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -75229.0,
+     61316.0,
+     199.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 47,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK136FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -75229.0,
+     61318.3,
+     331.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK136FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 94,
+   "stroke": 47,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK137FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -74981.0,
+     59843.0,
+     8.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 48,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK137FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -74981.0,
+     59845.3,
+     140.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK137FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 96,
+   "stroke": 48,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK138FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -83109.0,
+     57922.0,
+     236.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Mound Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 49,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK138FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -83109.0,
+     57924.3,
+     368.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK138FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 98,
+   "stroke": 49,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK139FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -95180.0,
+     85838.0,
+     341.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 50,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK139FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -95180.0,
+     85840.3,
+     473.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK139FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 100,
+   "stroke": 50,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK140FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -95383.0,
+     84319.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 51,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK140FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -95383.0,
+     84321.3,
+     500.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK140FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 102,
+   "stroke": 51,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK141FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -94929.0,
+     82837.0,
+     346.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 52,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK141FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -94929.0,
+     82839.3,
+     478.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK141FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 104,
+   "stroke": 52,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK142FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -93492.0,
+     81977.0,
+     323.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 53,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK142FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -93492.0,
+     81979.3,
+     455.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK142FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 106,
+   "stroke": 53,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK143FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -93252.0,
+     80621.0,
+     323.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 54,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK143FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -93252.0,
+     80623.3,
+     455.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK143FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 108,
+   "stroke": 54,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK144FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -92035.0,
+     79543.0,
+     323.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 55,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK144FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -92035.0,
+     79545.3,
+     455.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK144FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 110,
+   "stroke": 55,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK145FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -90962.0,
+     78264.0,
+     204.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 56,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK145FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -90962.0,
+     78266.3,
+     336.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK145FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 112,
+   "stroke": 56,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK146FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -89832.0,
+     77466.0,
+     193.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 57,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK146FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -89832.0,
+     77468.3,
+     325.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK146FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 114,
+   "stroke": 57,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK147FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -89149.0,
+     76293.0,
+     192.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 58,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK147FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -89149.0,
+     76295.3,
+     324.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK147FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 116,
+   "stroke": 58,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK148FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -87920.0,
+     75425.0,
+     192.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 59,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK148FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -87920.0,
+     75427.3,
+     324.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK148FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 118,
+   "stroke": 59,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK149FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -86560.0,
+     74637.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 60,
+   "at": "2026-12-18T13:12:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK149FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -86560.0,
+     74639.3,
+     324.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK149FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 120,
+   "stroke": 60,
+   "at": "2026-12-18T13:12:42Z"
+  }
+ ]
+}
