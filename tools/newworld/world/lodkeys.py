@@ -15,8 +15,8 @@
             and static base records (model, bounds, flags); lod-settings.json's texgen.tool; the DynDOLOD and
             Resources archives.
   grass     (FasterNGIO, the grass cache DynDOLOD's grass LOD reads) the whole ESM, the places plugin, lod-settings.json's
-grass section and the tool; "off" when grass.on is false. It enters dyndolod (grass LOD); texgen-tool reads the grass
-section alone (billboards of the grass models); terrain neither.
+grass section and the tool; "off" when grass.on is false. It enters dyndolod (grass LOD); texgen-tool reads grass.on
+alone (billboards of the grass models); terrain neither.
 texgen    (our pass: every planned billboard is there, the link into Data) stands on texgen-tool and reads
             lod-settings.json's texgen.post.
   dyndolod  (DynDOLOD) reads the whole ESM (references and bases), the rule file and billboard files, the derived
@@ -164,7 +164,9 @@ def proof_keys(settings: dict | None = None, tools: dict | None = None, repo: Pa
     settings = settings or json.loads(SETTINGS.read_text())
     tools = tools or {m["id"]: m["sha256"] for m in json.loads(TOOLS.read_text())["mods"]}
     grass = [settings["grass"], tools["fasterngio"]] if settings.get("grass", {}).get("on") else []
-    own = {"terrain": [tools["xlodgen"]], "texgen": [tools["dyndolod"], tools["dyndolod-resources"], *grass],
+    # TexGen's grass billboards are of the grass models, whatever the density or the cache's cells: it reads grass.on alone
+    tex_grass = [{"on": True}] if grass else []
+    own = {"terrain": [tools["xlodgen"]], "texgen": [tools["dyndolod"], tools["dyndolod-resources"], *tex_grass],
            "dyndolod": [tools["dyndolod"], tools["dyndolod-resources"], *grass]}
     return {step: _sha("proof", step, [hashlib.sha256((repo / f).read_bytes()).hexdigest() for f in files],
                        settings[step], own[step]) for step, files in PROOF.items()}
@@ -194,7 +196,7 @@ def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: di
     terrain_tool = _sha("terrain-tool", parts["terrain"], lod, settings["terrain"]["tool"], tools["xlodgen"])
     terrain = _sha("terrain", terrain_tool, settings["terrain"]["post"])
     texgen_tool = _sha("texgen-tool", parts["bases"], bills, settings["texgen"]["tool"], dyn,
-                       *([settings["grass"]] if grass_on else []))  # grass billboards: the grass models, never the cache
+                       *([{"on": True}] if grass_on else []))  # grass billboards: the grass models; density and cells never
     texgen = _sha("texgen", texgen_tool, settings["texgen"]["post"])
     # the places plugin (the real run loads it after the world file): its whole bytes, so a places build reruns DynDOLOD
     dyn_parts = [parts["world"], bills, rules, lodmodels, terrain, texgen, settings["dyndolod"], preset, dyn]
