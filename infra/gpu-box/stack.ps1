@@ -267,7 +267,7 @@ switch ($Cmd) {
       $n++
     }
     Get-ChildItem $Data -Recurse -Directory | Sort { $_.FullName.Length } -Descending |
-      ? { -not (Get-ChildItem -LiteralPath $_.FullName -Force) } | % { Remove-Item -LiteralPath ("\\?\" + $_.FullName) -Force }
+      ? { [IO.Directory]::Exists($_.FullName) -and -not (Get-ChildItem -LiteralPath $_.FullName -Force) } | % { Remove-Item -LiteralPath ("\\?\" + $_.FullName) -Force }
     # SKSE's loader and DLLs beside the game (inert unless launched through skse64_loader.exe)
     if (Test-Path "$Mo2\root") { Copy-Item "$Mo2\root\*" $Game -Force }
     # the gamepad layout (a pad layout made on the machine, if any): loose in Data, which
@@ -331,7 +331,7 @@ switch ($Cmd) {
       try { [IO.File]::SetAttributes($f, 'Normal'); [IO.File]::Delete($f); $removed++ } catch { "not removed: $rel ($($_.Exception.Message))" }
     }
     Get-ChildItem $Data -Recurse -Directory | Sort { $_.FullName.Length } -Descending |
-      ? { -not (Get-ChildItem -LiteralPath $_.FullName -Force) } | % { Remove-Item -LiteralPath ("\\?\" + $_.FullName) -Force }
+      ? { [IO.Directory]::Exists($_.FullName) -and -not (Get-ChildItem -LiteralPath $_.FullName -Force) } | % { Remove-Item -LiteralPath ("\\?\" + $_.FullName) -Force }
     Remove-Item "$Prefs\Plugins.txt", "$State\mode-on" -Force -EA SilentlyContinue
     "argonia profile off (vanilla): $removed files removed"
   }
