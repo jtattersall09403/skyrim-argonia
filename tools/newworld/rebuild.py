@@ -2323,6 +2323,11 @@ def rekey(tree: Tree) -> list[str]:
         cur = tree.inputs(s)
         if all((cur.get(k) if k in now else tree.digest(k)) == v for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
             ok[s.name] = (s, st, word)
+    fp = tree.state / "flora-patch.json"
+    if "flora-patch" in tree.by_name and (tree.stamp(tree.by_name["flora-patch"]).get("inputs")):
+        r = subprocess.run([tree.py, "-m", "tools.newworld.place", "patch", "migrate", "--recorded", str(fp)], cwd=tree.repo,
+                           capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(tree.repo)}, timeout=1800)
+        print(f"flora cell cache: {(r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1]}")
     from tools.newworld.world import relief_layer
     if (tree.out / "newworld/relief/delta.npy").exists():
         relief_layer.rekey(tree.out / "newworld", current_key="relief-layer" in ok)
