@@ -415,9 +415,14 @@ def readback(out: Path = OUT) -> int:
     refs = {int(r["fid"], 16): r for p in sorted(d.glob("cy*.jsonl")) for ln in p.read_text().splitlines() if ln.strip()
             for r in [json.loads(ln)]}
     edid_of = {b["ref"]: b["container"]["edid"] for b in json.loads((d / "bases.json").read_text())["bases"]}
-    pl = esm.Plugin.stream(out / "ArgoniaNewWorld.esm", {"CONT", "WRLD"})
+    pl = esm.Plugin.stream(out / "ArgoniaNewWorld.esm", {"CONT", "WRLD", "WEAP", "ARMO", "BOOK", "MISC"})
     conts, seen, faults = {}, {}, []
+    finds = {b["item"]["edid"]: b["item"] for b in json.loads((d / "bases.json").read_text())["bases"] if "item" in b}
+    found = {}
     for rec in pl.records():
+        if rec.sig in ("WEAP", "ARMO", "BOOK", "MISC") and rec.edid in finds:
+            found[rec.edid] = (rec.zstr("FULL"), rec.sub("EITM") is not None)
+            continue
         if rec.sig == "CONT" and (rec.edid or "").startswith("ANW_Cache_"):
             conts[rec.formid & 0xFFFFFF] = (rec.edid, len(rec.all("CNTO")))
         elif rec.sig == "REFR" and (rec.formid & 0xFFFFFF) in refs:
@@ -441,6 +446,11 @@ def readback(out: Path = OUT) -> int:
                 faults.append(f"{r['cache']}: its container {e} missing, holding {by_edid.get(e, (0, 0))[1]} of {want} goods, or not its base")
             if (r.get("lock") or None) != got[4]:
                 faults.append(f"{r['cache']}: lock {got[4]}, want {r.get('lock')}")
+    for e, it in finds.items():
+        got = found.get(e)
+        if not got or got[0] != it["name"]:
+            faults.append(f"named find {e}: {'missing' if not got else 'named ' + repr(got[0])}, want {it['name']!r}")
+    print(f"named finds: {len(found)} of {len(finds)} in the world file, {sum(1 for v in found.values() if v[1])} enchanted")
     for x in faults:
         print("FAIL", x)
     print(f"caches readback: {sum(r['cls'] == 'cache' for r in refs.values())} rewards, {len(seen)} of {len(refs)} "
