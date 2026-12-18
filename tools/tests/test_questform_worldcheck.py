@@ -64,3 +64,21 @@ def test_a_place_changes_check_runs_the_quest_world_checks_for_its_places(tmp_pa
     assert W.main(["--out", str(tmp_path), "--places", "outpost-m6-m66"]) == 0
     s = (Path(__file__).resolve().parents[2] / "tooling/check_my_place.sh").read_text()
     assert "tools.questform.worldcheck" in s and "--places" in s
+
+
+def test_the_reach_row_takes_the_admission_whoever_calls_it(tmp_path, monkeypatch):
+    """2026-12-18: two lanes' quest checks ran the reach row at 1.3-1.5 GB outside the admission."""
+    from contextlib import contextmanager
+    from tools.places import heavy_lock as H
+    from tools.questform import worldcheck as W
+    kinds = []
+
+    @contextmanager
+    def lock(kind, **k):
+        kinds.append(kind)
+        yield
+    monkeypatch.setattr(H, "heavy_lock", lock)
+    monkeypatch.setattr(W, "reach_findings", lambda forms, out, only=None: [])
+    (tmp_path / "plugin").mkdir()
+    assert W.main(["--out", str(tmp_path), "--only", "reach", "--places", "helstrom"]) == 0
+    assert kinds == ["questform worldcheck reach helstrom"]

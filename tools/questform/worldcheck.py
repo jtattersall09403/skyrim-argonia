@@ -208,7 +208,11 @@ def main(argv: list[str]) -> int:
         return 1 if bad else 0
     out = Path(o.out) if o.out else next(p for p in (Path("out/places"), Path("/home/ubuntu/skyrim-argonia/out/places"))
                                          if (p / "plugin").exists())
-    far = reach_findings(Path(o.forms), out, only=o.places)
+    from tools.places.heavy_lock import heavy_lock
+    # the reach row loads each place's built mesh, dump and scenes (1.3-1.5 GB measured 2026-12-18): it takes the
+    # machine's admission whoever calls it (a quest check, a place check, plugin.sh); inside an admitted job it is that job
+    with heavy_lock(" ".join(["questform worldcheck reach", *(o.places or [])[:2]])):
+        far = reach_findings(Path(o.forms), out, only=o.places)
     for b in far:
         print(b)
     print(f"reach: {len(far)} quest things or people a player cannot reach, stand by or see")
