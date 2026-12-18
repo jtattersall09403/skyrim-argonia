@@ -23,8 +23,8 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
   falls on the boards; a lane's dark run takes a smaller light of the town's own kind at its edge, off the walk, no
   more than 24 m from the next light, so each is seen from the last, and unlike the fork's fire, so a walker reads
   "the way goes on" against "choose here". In a Root-Folk town that is a torchbug jar (`King of the Murkmire.esp:0C1EC5`)
-  set on the top of King of the Murkmire's mud-hut walkway pole (`01FA38`, top 135 up: the pole `--above -8 --on
-  ground`, the jar `--above 127` at the same x,y), and the Xanmeer standing fire (`056D2E`) at a fork; never another
+  set on the top of King of the Murkmire's mud-hut walkway pole (`01FA38`, at its maker's scale 2: top 270 up), the
+  jar seated `on` the pole, its light on the jar, and the Xanmeer standing fire (`056D2E`) at a fork; never another
   culture's street lamp. Read each fixture's mesh profile before choosing it: a hanging lantern (a hook, a rope and a
   cage, its top the hook) hangs from a limb, beam or arm and is never stood on the ground.
   A thing a player comes for at night (a held captive's cage, a quest thing out of doors) stands within the light of
