@@ -127,3 +127,14 @@ def test_recolour_list_replaces_only_the_white_pushes():
     m = swf.Movie(b"FWS", 8, b"\x00\x00\x18\x01\x00", [bs, cs, swf.Tag(0, b"")])
     out = menus.recolour_list(m.to_bytes(), (233, 227, 208))
     assert menus.list_pushes(out, (233, 227, 208)) == 3 and white not in out and b"\x07\x60\x60\x60\x00" in out
+
+
+def test_rename_entries_rewrites_the_pool_only():
+    import struct
+    from tools.ui_theme import swf
+    pool = [b"$NEW", b"x", b"$QUIT"]
+    body = struct.pack("<H", len(pool)) + b"".join(p + b"\0" for p in pool)
+    code = b"\x05\x00\x88" + struct.pack("<H", len(body)) + body + b"setupMainMenu\x00"
+    m = swf.Movie(b"FWS", 8, b"\x00\x00\x18\x01\x00", [swf.Tag(59, code), swf.Tag(0, b"")])
+    out = menus.rename_entries(m.to_bytes(), {"$NEW": "New", "$QUIT": "Quit"})
+    assert menus.entry_names(out) == {"New", "x", "Quit"}

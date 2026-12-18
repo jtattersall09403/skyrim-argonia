@@ -36,6 +36,7 @@ interface plan; nothing else from it is in the game.
 | One flat plane per screen, laid out as Skyrim's logo is, u from -X to +X: both views show +X at screen right (measured on walk 128 by fitting the mock-ups to the stills; u from +X showed both plates mirrored). Size and centre in `menus.json` `planes`, measured from those stills to fill the screen with 3% over. | `menus.py` through `niflod` | `meshes/argonia/menus/loadplate.nif`; the three logo paths |
 | The font library: IM Fell Double Pica (the menu list) and Alegreya Italic (the facts) | `menus.py` through `tools/ui_theme/fontlib.py` | `interface/fonts_argonia.swf` |
 | The player's fontconfig with our library added, `$StartMenuFont` set to IM Fell Double Pica (owner, chat, 2026-12-18: "Font use IM Fell Double Pica") and `$ArgoniaLoadingFont` added for Alegreya Italic. Every other map is kept. | `menus.py` | `interface/fontconfig.txt` |
+| The list's entries in Proper case (owner, chat, 2026-12-18: "use Proper case for the menu items"; `menus.json` `list.names`): the capitals are the game's English text of each `$KEY`, so each `$KEY` in StartMenu's constant pool (read only as list entries) is replaced by its own text, every entry `setupMainMenu` can push covered (Continue, New, Load, Transfer Data, Add-Ons, Creations twice, Credits, Quit, Help). | `menus.py` (`rename_entries`) | `interface/startmenu.swf` |
 | Each face's OFL text, sent with the font as the licence asks (`menus.json` `fonts.licences`). | `menus.py` | `interface/licences/` |
 | The player's SkyUI loading menu with the fact field centred under the plate (860 px wide, top at 548 of 720), in Alegreya Italic, cream `#E9DFC6`. It is changed by JPEXS's XML round trip. The class's `Lock("BR")` on the fact's fader is turned off (its one "BR" constant made "--", the same length), because the lock would carry the centred field below the screen; a file with no single such constant stops the build. | `menus.py` | `interface/loadingmenu.swf` |
 | The player's SkyUI start menu with Bethesda's logo (`Logo_mc`), the Skyrim Updates panel (`MessageOfTheDay_mc`) and the Anniversary banner (`bg_Sky10`, `Sky10Text`, `Sky10SelectionHint_mc`) renamed and set off the stage, so its class never shows them. Changed by JPEXS's XML round trip; a file without all five stops the build. | `menus.py` | `interface/startmenu.swf` |
@@ -63,7 +64,7 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
   built fontconfig to our library's font, and each `$KEY` text shows through the load order's
   `interface/translate_english.txt` (with SkyUI's). The stills read as the game does: Alegreya Italic facts and
   CONTINUE, not $CONTINUE. `menus check` fails while
-  the fader is still pinned, a movie lacks the picture, the selector is not what `selector.mark` asks for, the lists' text is not `selector.colour`, the menu's face lacks a glyph for a character the start menu shows, a face's licence text is not sent with it, or the fact's field does not reach Alegreya Italic through the
+  the fader is still pinned, a movie lacks the picture, the selector is not what `selector.mark` asks for, the lists' text is not `selector.colour`, an entry is not shown as `list.names` gives it, the menu's face lacks a glyph for a character the start menu shows, a face's licence text is not sent with it, or the fact's field does not reach Alegreya Italic through the
   built fontconfig and library.
 - `tools/tests/test_newart_menu_cover.py`: the unlock, the tags of the cover, showAll's visible part.
 - `tools/tests/test_newart_menus.py`: the fontconfig merge, the loading menu recipe on the measured layout, the R fill.
@@ -74,7 +75,7 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
 1. **Main menu**, at the start of the game. The Hist plate fills the screen with no black border, no stretching and
    no strip of Skyrim's own menu at any edge.
    THE ELDER SCROLLS sits over ARGONIA at the upper right, and the R's leg joins its bowl. The list is set in
-   IM Fell Double Pica, not Futura, at the right, with the talon pointing at the chosen entry. No Skyrim dragon, no Bethesda logo behind the plate. Take one still. Fill and
+   IM Fell Double Pica in Proper case (Continue, New, Load), not Futura, at the right, with the talon pointing at the chosen entry. No Skyrim dragon, no Bethesda logo behind the plate. Take one still. Fill and
    placement are set in `newworld/sources/art/menus.json` `planes.menu` (width, height, centre). A plate shown too
    small or off-centre is fixed there and checked on the next update.
 2. **Loading screen**: start a new game from the menu (the first load), then go through any door in the new world. The Hist plate fills the screen. One fact shows,

@@ -54,5 +54,9 @@
   "mark": "selector/claw.png",
   "colour": [233, 227, 208]
  },
+ "list": {
+  "_about": "The main menu list's entries in Proper case (owner, chat, 2026-12-18: 'use Proper case for the menu items (Continue, New etc)'). The capitals are the game's English text for each $KEY (interface/translate_english.txt, measured); StartMenu pushes each $KEY as an entry. tools/newart/menus.py writes each entry's own text into StartMenu's constant pool in place of its $KEY, every entry setupMainMenu can push covered. $MOD MANAGER reads Creations, as the game's own text gives it.",
+  "names": {"$CONTINUE": "Continue", "$NEW": "New", "$LOAD": "Load", "$TRANSFER DATA": "Transfer Data", "$DOWNLOADABLE CONTENT": "Add-Ons", "$CREATIONS": "Creations", "$MOD MANAGER": "Creations", "$CREDITS": "Credits", "$QUIT": "Quit", "$HELP": "Help"}
+ },
  "texture": [2048, 1024]
 }

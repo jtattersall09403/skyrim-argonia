@@ -359,6 +359,11 @@ def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, ta
         Path(out).parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(Path(tmp) / "shot.png", out)
 
 
+# setupMainMenu's flags the engine would pass, all on but the entries the game was seen not to show (walk record,
+# main menu at game start: New, Load, Creations, Credits, Quit): 5 add-ons, 6 help, 7 the mod manager (a second Creations)
+STAND_IN_OFF = (5, 6, 7)
+
+
 def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT) -> list[dict]:
     """Both menus as built (menus_dir/interface) drawn by Ruffle at each screen shape, Stage.visibleRect set as
     showAll gives it: the start menu on its main list, the loading menu with a fact. Returns, per still, how much
@@ -385,7 +390,7 @@ def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT) -> list[dict]
                 if menu == "startmenu":
                     a.call("_root", "InitExtensions")
                     a.call("_root.MenuHolder.Menu_mc", "StartState", "Main")
-                    a.call("_root.MenuHolder.Menu_mc", "setupMainMenu", *([True] * 14))
+                    a.call("_root.MenuHolder.Menu_mc", "setupMainMenu", *[i not in STAND_IN_OFF for i in range(14)])
                 else:
                     a.call("_root", "InitExtensions")
                     a.call("_root.Menu_mc", "SetLevelProgress", 7, 45, True)

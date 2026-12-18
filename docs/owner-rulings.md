@@ -2241,3 +2241,9 @@ Gideon is a walled city. Gideon, Castle Giovesse with its hamlet, and Gideon Sou
 
 The main menu's selector is the talon (`newworld/sources/art/menus.json` `selector.mark`), drawn in the heading's cream, (233,227,208), and the list's lettering is set in the same cream, so the font, the heading and the pointer are one colour; the unchosen entries keep Skyrim's own dimming. The menu's list, and every menu text we restyle that uses the start menu's face, is set in IM Fell Double Pica. The loading screens' fact keeps Alegreya Italic, as he ruled on #128.
 
+## 2026-12-18: the menu lettering is cream, and the entries are in Proper case (chat, ask:menu-talon-and-font)
+
+"yes cream please. And use Proper case for the menu items (Continue, New etc)"
+
+The main menu's lettering and the talon are the heading's cream (233,227,208), with the unchosen entries dimmed as Skyrim dims them. The list's entries are written in Proper case: Continue, New, Load, Add-Ons, Creations, Credits, Quit, Help, Transfer Data.
+

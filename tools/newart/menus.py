@@ -363,6 +363,8 @@ def start_menu(scene=None, title=None) -> bytes:
         out = swap_selector(out, selector_mark(Image.open(source(sel["mark"])), tuple(sel.get("colour", (255, 255, 255)))))
     if sel.get("colour"):
         out = recolour_list(out, sel["colour"])
+    if spec().get("list", {}).get("names"):
+        out = rename_entries(out, spec()["list"]["names"])
     if scene is None:
         return out
     cv = spec()["cover"]
@@ -430,6 +432,36 @@ def list_pushes(blob: bytes, rgb) -> int:
     from tools.ui_theme import swf
     push = b"\x07" + (rgb[0] << 16 | rgb[1] << 8 | rgb[2]).to_bytes(4, "little")
     return sum(t.data.count(push) for t in _list_tags(swf.read(blob)).values())
+
+
+def rename_entries(blob: bytes, names: dict) -> bytes:
+    """The start menu with its list's entry texts replaced: each "$KEY" in StartMenu's one constant pool (measured:
+    the pool opens StartMenu's DoInitAction and its $KEYs are read only as list entries) becomes the plain text given,
+    which the game shows as written, untranslated."""
+    import struct
+    from tools.ui_theme import swf
+    m = swf.read(blob)
+    tag = next((t for t in m.tags if t.code == 59 and b"setupMainMenu" in t.data), None)
+    if tag is None or tag.data[2] != 0x88:
+        raise SystemExit("menus: StartMenu's code does not open with its constant pool, not the file measured")
+    n, count = struct.unpack_from("<HH", tag.data, 3)
+    pool = tag.data[7:5 + n].split(b"\0")[:count]
+    for key in names:
+        if pool.count(key.encode()) != 1:
+            raise SystemExit(f"menus: {key} is not once in StartMenu's constant pool, not the file measured")
+    pool = [names.get(p.decode("latin-1"), p.decode("latin-1")).encode("utf-8") for p in pool]
+    body = struct.pack("<H", count) + b"".join(p + b"\0" for p in pool)
+    tag.data = tag.data[:2] + b"\x88" + struct.pack("<H", len(body)) + body + tag.data[5 + n:]
+    return m.to_bytes()
+
+
+def entry_names(blob: bytes) -> set:
+    """The strings of StartMenu's constant pool."""
+    import struct
+    from tools.ui_theme import swf
+    tag = next(t for t in swf.read(blob).tags if t.code == 59 and b"setupMainMenu" in t.data)
+    n, count = struct.unpack_from("<HH", tag.data, 3)
+    return {p.decode("utf-8", "replace") for p in tag.data[7:5 + n].split(b"\0")[:count]}
 
 
 def swap_selector(blob: bytes, rgba) -> bytes:
@@ -649,6 +681,10 @@ def check(root: Path | None = None) -> list[str]:
     colour = s.get("selector", {}).get("colour")
     if colour and list_pushes((base / "interface" / "startmenu.swf").read_bytes(), colour) != sum(LIST_PUSHES.values()):
         faults.append(f"the list's text is not {tuple(colour)}, the colour selector.colour asks for")
+    names = s.get("list", {}).get("names", {})
+    if names:
+        held = entry_names((base / "interface" / "startmenu.swf").read_bytes())
+        faults += [f"the list entry {k} is not shown as {v!r}" for k, v in names.items() if k in held or v not in held]
     want = bool(s.get("selector", {}).get("mark"))
     if selector_swapped((base / "interface/startmenu.swf").read_bytes()) != want:
         faults.append("startmenu.swf: the selector is " + ("SkyUI's, not our mark" if want else "swapped, but menus.json names no mark"))
@@ -678,7 +714,7 @@ def render(out: Path) -> dict:
     mf = ImageFont.truetype(str(source("fonts/" + s["fonts"]["faces"][s["fonts"]["maps"]["$StartMenuFont"]])), 30)
     y = 500
     c = tuple(s.get("selector", {}).get("colour") or (255, 255, 255))
-    for i, item in enumerate(("Continue", "New", "Load", "Mod Configuration", "Credits", "Quit")):
+    for i, item in enumerate(("Continue", "New", "Load", "Creations", "Credits", "Quit")):
         # the chosen entry at full strength, the others at SkyUI's _alpha 60 over the plate
         mask = Image.new("L", mp.size); ImageDraw.Draw(mask).text((1600 - 0.05 * 1600, y), item, font=mf, fill=255, anchor="ra")
         mp.paste(Image.new("RGB", mp.size, c), mask=mask if i == 1 else mask.point(lambda v: v * 60 // 100))
