@@ -58,6 +58,15 @@ rings the lane lights, orange the lamps already there).
 
 Dome Lane's head has one way on, so it takes lane lights and no post.
 
+## How a walker reads a post, as built
+
+Coming up a way to a fork, the walker sees the fire first by night and the post by day. Each board points down the
+way it names; looking at it, the crosshair shows its name alone, with no key and no verb ("To the Hist Square"), and
+the upright shows "Signpost" (each board is a named activator of its own, written by the places build from the ref's
+`shown`; our SKSE plugin ArgoniaSignNames hides the verb for the post's and the board's models, which it lists from the
+next play machine update). Boards carry no painted letters. No board, post, fire or lane light stands in a walk: each
+stands on the verge, measured against every walk's width.
+
 ## The one new walk
 
 The West Road and Market Street had no drawn walk between them for 500 m; the walking mesh already crosses the bank by
