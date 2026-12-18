@@ -8,12 +8,15 @@ Lore:Gideon, Lore:Stormhold (fetched 2026-08-24).
 
 ## Kothringi — the Lustrous Folk
 
+How they built, their shrines, music and ruins, and how their ruins differ from
+xanmeers and Ayleid ruins: [kothringi](kothringi.md).
+
 **CANON_EXPLICIT.** Silver-skinned humans, believed descended from the **Nedes**;
 once thought the only humans native to Tamriel. Present before the most ancient
 records. Extinguished by the **Knahaten Flu** (2E 560).
 
 - **Where**: the **Gideon region in large numbers**; **Stillrise Village** and
-  **Zuuk** in Shadowfen; the Blackrose region; and **"the vast complicated ruins
+  **Zuuk** (built on an Ayleid ruin) in Shadowfen; the Blackrose region; and **"the vast complicated ruins
   of the Kothringi capitals"** in the deep interior (The Argonian Account Bk 4) —
   a major, largely untouched ruin family that is *not* on the coast.
 - **Culture**: they preferred to go naked. Worshipped **Z'en** (God of Toil; the

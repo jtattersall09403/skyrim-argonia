@@ -67,6 +67,7 @@ everything below the eight majors, plus the canon adjacency graph)
 | [topics/fauna-hazards.md](topics/fauna-hazards.md) | Creatures, diseases, flora, minerals, environmental hazards (Phase 13 feed) |
 | [topics/foreign-powers.md](topics/foreign-powers.md) | Empire, Dres/Morrowind, Pact, Dominion, EEC, Cyrodilic Collections, pirates and criminals |
 | [topics/lost-peoples.md](topics/lost-peoples.md) | Kothringi, Lilmothiit, Orma, Yespest, Horwalli, Barsaebic Ayleids (and Fenlords), Cantemiric Velothi |
+| [topics/kothringi.md](topics/kothringi.md) | Kothringi dossier: building, shrines, music and chimes, ruins, how a Kothringi ruin differs from a xanmeer and an Ayleid ruin |
 | [topics/prisons.md](topics/prisons.md) | Blackrose Prison, White Rose, Stormhold's prison — the province as prison state |
 | [topics/umbriel.md](topics/umbriel.md) | The 4E 48 Umbriel catastrophe: what it was, the summoning, its path (canon names no interior waypoint), the wormie/tasker undead, the departure |
 | [topics/labour-and-bondage.md](topics/labour-and-bondage.md) | **The Owing** — how a cash-poor province with no courts punishes and coerces in 4E 201; the ex-Archein brokerage; the washed-out tell; the honest argument on both sides. Read before writing debt, tolls, docks, estates or the Chainbreakers |
