@@ -898,3 +898,4 @@
 {"item": "ask:narrow-staleness", "state": "start", "by": "rewards a36ebdae3b945e54c (world stages); staleness-audit lane (the rest)", "evidence": "rewards a36ebdae3b945e54c (world stages); staleness-audit lane (the rest)", "at": "2026-12-18T14:54:45Z"}
 {"item": "ask:narrow-staleness:landed", "state": "done", "evidence": "1ea8adf64: faces: keyed on the people they read, not every place file; staleness table", "at": "2026-12-18T15:01:45Z"}
 {"item": "ask:narrow-staleness:landed", "state": "done", "evidence": "e5f8a800a: LOD: the places plugin's part the LOD reads, as one key (placeskey.world_part)", "at": "2026-12-18T15:07:51Z"}
+{"item": "ask:rewards-variety", "state": "start", "by": "rewards-variety a485ce893bc214885", "evidence": "rewards-variety a485ce893bc214885", "at": "2026-12-18T15:31:24Z"}
