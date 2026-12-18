@@ -894,3 +894,4 @@
 {"item": "ask:i128-78:landed", "state": "done", "evidence": "5cc677fce: Kits audit: 260 places by style, six kits, steering and tracking design, kit ledger (owner #128 item 78)", "at": "2026-12-18T13:13:16Z"}
 {"item": "ask:menu-talon-and-font", "state": "start", "by": "selector a9581343f3acbb6ec", "evidence": "selector a9581343f3acbb6ec", "at": "2026-12-18T14:02:10Z"}
 {"item": "ask:i128-72:landed", "state": "done", "evidence": "74df04044: places-check: parity's version 3, so a red under the old reading is judged again", "at": "2026-12-18T14:45:34Z"}
+{"item": "ask:i128-72:landed", "state": "done", "evidence": "172b77118: place-light: A fork by night, the section place-signs routes to (a fire at the fork, a smaller native light along the la", "at": "2026-12-18T14:51:55Z"}
