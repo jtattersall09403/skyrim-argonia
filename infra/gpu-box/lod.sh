@@ -62,7 +62,9 @@ if [ -n "$SMALL" ]; then
   root=out/newworld-small; src=$root/plugin; plug=$root/play/plugin; WORLD=ArgoniaSmallWorld; ESM=$WORLD.esm
   MWORK='C:\argonia\lod-small'; MESM="$MWORK\\$ESM"; PSX="-World $WORLD -Small"; PLACES=
 else
-  root=out/newworld; src=$root/plugin; plug=$src; WORLD=ArgoniaBlackMarsh; ESM=ArgoniaNewWorld.esm
+  # LOD_PLUGIN=<plugin folder>: the keys and plan from a held copy of the world file's folder (e.g. the one the machine
+  # holds while main has moved on); every step's keys must be of the file the machine's tools read (do_run checks it)
+  root=out/newworld; src=${LOD_PLUGIN:-$root/plugin}; plug=$src; WORLD=ArgoniaBlackMarsh; ESM=ArgoniaNewWorld.esm
   MWORK='C:\argonia\lod'; MESM='C:\argonia\ours\newworld\ArgoniaNewWorld.esm'; PSX=
   # the places plugin, loaded after the world file in the real run: its statics are planned and its bytes keyed
   # LOD_PLACES: the copy the play machine holds (a checked game files' seal, ~/.argonia/state/seals/<key>/places/plugin/),
@@ -297,7 +299,11 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
 }
 
 do_run() {
-  local steps=("$@") s have keep="" todo=""
+  local steps=("$@") s have keep="" todo="" msha
+  if [ -z "$SMALL" ]; then  # a key stands for the file the tools read, never for a newer local one
+    msha=$("$run" ps "(Get-FileHash '$MESM' -Algorithm SHA256 -EA SilentlyContinue).Hash" | tr -d '\r' | tail -1)
+    "$PY" -m tools.newworld.world.lodpin --same --local "$esm" --machine "$msha" || { echo "lod.sh: refused, nothing run" >&2; exit 1; }
+  fi
   keys   # once, here: a $(want ...) is a subshell and would compute them again each time
   [ ${#steps[@]} -gt 0 ] || steps=(prepare terrain texgen dyndolod collect)
   have=$(machine_keys)

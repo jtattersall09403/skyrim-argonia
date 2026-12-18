@@ -23,3 +23,11 @@ def test_the_command_hashes_the_local_file(tmp_path):
     h = hashlib.sha256(b"x").hexdigest()
     assert lodpin.main(["--want", h[:16], "--local", str(f), "--machine", h]) == 0
     assert lodpin.main(["--want", h[:16], "--local", str(f), "--machine", "00" * 32]) == 1
+
+
+def test_same_refuses_keys_of_another_file():
+    from tools.newworld.world.lodpin import same
+    a, b = "a" * 64, "b" * 64
+    assert same(a, a.upper()) is None
+    assert "machine's tools read bbbb" in same(a, b)
+    assert "nothing" in same(a, "")

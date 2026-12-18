@@ -183,9 +183,13 @@ step:
 - every step that will run was proven on the small world.
 
 A far landscape made over the copy the machine holds while main has moved on (the places or the world file rebuilt
-since the last update, not yet checked) runs pinned: `LOD_PINNED_WORLD=<the machine's world file sha256>` in place of
-the settled check (both copies must be that file), and `LOD_PLACES=<the seal's ArgoniaNWPlaces.esp>` of the checked game
-files the machine holds (`~/.argonia/state/seals/<key>/places/plugin/`).
+since the last update, not yet checked) runs pinned. Set three variables:
+- `LOD_PINNED_WORLD=<the machine's world file sha256>`, in place of the settled check (both copies must be that file).
+- `LOD_PLUGIN=<the plugin folder holding that file and its map/>`, so the keys and the plan are computed from it.
+- `LOD_PLACES=<the seal's ArgoniaNWPlaces.esp>`, from the checked game files the machine holds
+  (`~/.argonia/state/seals/<key>/places/plugin/`).
+Every `run` refuses before any step when the local world file is not the machine's: a step's key always stands for
+the file its tool read.
 
 A fault about the machine quotes what the machine printed, in place of the line the preflight wanted. A machine
 that answered with no report at all gives one fault that says so. Mend every fault and run the preflight again: no
