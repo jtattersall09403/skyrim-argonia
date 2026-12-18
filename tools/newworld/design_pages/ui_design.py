@@ -151,8 +151,9 @@ figure{{margin:16px 0}}img{{max-width:100%;display:block}}figcaption{{color:#b9a
 SELECTOR_STILLS = Path.home() / ".argonia/state/ui-design/stills/selector-128b"
 SELECTORS = [
     ("leaf", "The Hist leaf", "A leaf of the Hist, its tip at the entry, its veins cut out and its stem behind it."),
-    ("claw", "The claw", "One hooked claw of an Argonian hand, its point turned to the entry, the knuckle scales behind it."),
-    ("scales", "Scales", "Three scales of an Argonian's hide nested into an arrowhead, the front scale's point at the entry."),
+    ("claw", "The claw", "One clean curved talon of an Argonian hand, its point turned to the entry."),
+    ("drop", "The sap drop", "The drop of Hist sap from the O of ARGONIA, flung sideways so its tail points at the "
+     "entry: the menu's two marks speak to each other."),
 ]
 ENTRY = (1560, 720, 1920, 820)   # the selected entry and its selector in the 16:9 still (1920 x 1080)
 
