@@ -151,6 +151,9 @@ class Form:
         self.refs = {r["id"]: r for r in f["refs"]}
         self.lines = f["lines"]
         self.triggers = [t for t in f["triggers"] if "sets" in t]   # a cast that sets a number moves no stage
+        # a sequence's wrong strike moves the quest too, from the same prerequisite (QuestForm's sequence)
+        self.triggers += [{"id": t["id"] + ".wrong", "kind": "sequence", "prerequisite": t["prerequisite"], "sets": t["wrong"]}
+                          for t in f["triggers"] if t.get("kind") == "sequence" and "wrong" in t]
         self.casts = [t for t in f["triggers"] if "sets" not in t]
         self.endings = [n for n, s in self.stages.items() if s["ending"] != "none"]
         self.first_end = min(self.endings) if self.endings else None
@@ -292,6 +295,8 @@ def _named_refs(fm: Form):
     for t in fm.triggers:
         if "ref" in t:
             yield f"trigger {t['id']}", t["ref"]
+        for r in t.get("refs") or []:
+            yield f"trigger {t['id']}", r
     for m in fm.f["must_live"]:
         yield "who-must-live", m["ref"]
     for r in fm.f["refs"]:

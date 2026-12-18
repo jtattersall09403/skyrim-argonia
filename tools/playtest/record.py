@@ -27,7 +27,7 @@ LOCKPICK = "item.lockpick"
 STATE_TERMS = {"all", "any", "not", "questStage", "stageEverReached", "hasItem", "flag", "counterAtLeast", "npcAlive"}
 COND_TERMS = {"all", "any", "not", "topicHeardFrom", "hasItem", "goldAtLeast", "skillAtLeast", "npcAlive",
               "questStage", "stageEverReached", "flag", "objectiveComplete", "counterAtLeast", "spellCastNear",
-              "placeEntered"}
+              "placeEntered", "sequenceStruck", "sequenceWrong"}
 ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "removeGold", "setFlag", "enableRef",
              "disableRef", "giveOwnership", "setStage", "killRef", "showMessage", "fadeToBlack", "showChoice",
              "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace",
@@ -527,6 +527,18 @@ class Game:
             return self._alive(args[0])
         if k == "placeEntered":
             return self.s["at"] == args[0]
+        if k in ("sequenceStruck", "sequenceWrong"):
+            # the game's count (QuestForm's sequence): a right piece counts on, a wrong one resets it
+            n, done, wrong = 0, False, False
+            for r in self.s.get("struck") or []:
+                if r not in args:
+                    continue
+                if n < len(args) and r == args[n]:
+                    n += 1
+                    done = done or n == len(args)
+                elif not (n > 0 and r == args[n - 1]):
+                    n, wrong = 0, True
+            return done if k == "sequenceStruck" else wrong
         if k == "questStage":
             qs = self._qstate(args[0])
             if qs is None:
@@ -999,6 +1011,8 @@ class Game:
         return f"Added: {self.R.must_name(r)}" + (f" x{n}" if n > 1 else "")
 
     def _hook(self, r, how) -> list[str]:
+        if how == "activate":
+            self.s.setdefault("struck", []).append(r)      # a thing struck, for a sequence (a chime door)
         for h in self.R.hooks:
             if h.get("thing") == r and h.get("hook") == how:
                 self.s["flags"][h["setsFlag"]] = True

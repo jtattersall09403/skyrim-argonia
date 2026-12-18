@@ -23,7 +23,7 @@ It is a closed list, and the form has no field for anything outside it:
 
 | Kind | A quest may use |
 |---|---|
-| What moves a stage | a line the player picks (a topic, or an answer to a question); taking a named thing; using or reading a named thing (a door, a container, a book, a body); a named person or creature dying; another quest reaching a stage; the player arriving at a place (`placeEntered`, an arrival zone) |
+| What moves a stage | a line the player picks (a topic, or an answer to a question); taking a named thing; using or reading a named thing (a door, a container, a book, a body); a named person or creature dying; another quest reaching a stage; the player arriving at a place (`placeEntered`, an arrival zone); things struck in an order (`sequenceStruck`, `sequenceWrong`: a chime door) |
 | What gates a line or a stage | a quest's stage; a stored number; faction and rank; a thing held, or gold; a skill; a person alive or dead; a person's regard for the player; the player's race or sex; who is speaking; whether they have spoken before |
 | What a line or a stage does | the next stage, its journal entry and its objectives with markers; give or take things and gold; change a stored number, a faction or rank, a regard; switch a named person or thing on or off away from the player (quest-write rule 7); lock or unlock a door; give the player a container's contents; show a message box; start a quest; (a line only) turn its speaker hostile |
 | A person speaking first | one person per quest, with a marker on them (quest-write rule 8) |

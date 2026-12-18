@@ -46,7 +46,7 @@ static class QuestForm
             LeaveFaction = 41, AddPerk = 42, RemovePerk = 43, MarkOnMap = 44, SetBounty = 45, OwnRoom = 46, RaiseSkill = 47, OpenRecipe = 48,
             LearnIngredient = 49, Kill = 50, Fade = 51, CharacterMenu = 52, ShowChoice = 53, IfChoice = 54,
             StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59,
-            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67, Into = 68, PutItem = 69, TakeFromIt = 70, IfHourIn = 71, MoveTo = 72;
+            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67, Into = 68, PutItem = 69, TakeFromIt = 70, IfHourIn = 71, MoveTo = 72, IfNumberIs = 73, IfNumberNot = 74;
         public static readonly Dictionary<string, int> OfResult = new()
         {
             ["set_stage"] = SetStage, ["give_item"] = GiveItem, ["take_item"] = TakeItem, ["give_gold"] = GiveGold, ["take_gold"] = TakeGold,
@@ -2463,6 +2463,33 @@ static class QuestForm
                 }
                 AddAliasScript(c, b, cr, ce, id);
                 b.Labels.Add($"trigger={id}|cast|{cr.Id}|{school}{(eff != null ? "~" + eff : "")}|" +(So(t, "number") is { } n2 ? $"number={n2}|-1|-1|" : $"{I(t, "prerequisite")}|{I(t, "sets")}|"));
+                continue;
+            }
+            if (kind == "sequence")
+            {
+                // pieces struck in an order open the way, as Dawnguard's Arkngthamz resonators (DLC01dunDBChimeMasterSCRIPT
+                // holds its chimes, DLC01dunDBChime, by linked refs and wakes its guardians on a wrong order): each piece's
+                // alias counts the order on in a number of ours on its activation (ARG_AliasEffects On 2), a wrong piece
+                // resets it and sets the `wrong` stage, the last right piece sets the stage
+                var parts = A(t, "refs").Select(x => RefOf(c, b, x.GetString()!, $"trigger {id}")).ToList();
+                if (parts.Count < 2 || parts.Select(x => x.Id).Distinct().Count() != parts.Count) throw c.No("trigger", $"{id}: a sequence is two or more different things");
+                if (parts.Any(x => x.Npc || x.Kind == "door")) throw c.No("trigger", $"{id}: a sequence is struck on things, not people or doors");
+                var sp = I(t, "prerequisite"); var ss = I(t, "sets");
+                int? wrong = t.TryGetProperty("wrong", out var wj) ? wj.GetInt32() : null;
+                var g = Number(c, $"sequence.{id}");
+                for (var k = 1; k <= parts.Count; k++)
+                {
+                    List<Row> open = [new(Op.IfStageDone, b.Q.FormKey, sp), new(Op.IfStageAtMost, b.Q.FormKey, ss - 1)];
+                    var rows = new List<Row>(open) { new(Op.IfNumberIs, g, k - 1), new(Op.AddNumber, g, 1) };
+                    if (wrong is { } w) rows.AddRange([.. open, new(Op.IfNumberNot, g, k), new(Op.SetStageIfRunning, b.Q.FormKey, w)]);
+                    rows.AddRange([.. open, new(Op.IfNumberNot, g, k), new(Op.SetNumber, g, 0)]);
+                    if (k == parts.Count) rows.AddRange([new(Op.IfStageDone, b.Q.FormKey, sp), new(Op.IfNumberIs, g, k), new(Op.SetStageIfRunning, b.Q.FormKey, ss)]);
+                    var se = new ScriptEntry { Name = AliasScript };
+                    se.Properties.AddRange(Arrays(rows));
+                    se.Properties.Add(QuestKit.Int("On", AliasOnActivate));
+                    AddAliasScript(c, b, parts[k - 1], se, id);
+                }
+                b.Labels.Add($"trigger={id}|sequence|{string.Join(",", parts.Select(x => x.Id))}|{wrong ?? -1}|{sp}|{ss}|");
                 continue;
             }
             var pre = I(t, "prerequisite"); var sets = I(t, "sets");

@@ -248,6 +248,34 @@ placements:
   hostile: false
   killChoice: true
   enabled: true
+- ref: npc.mn15.bier-dead-1
+  kind: person
+  base:
+    kind: template_person
+    id: Skyrim.esm:02D1DE
+    about: EncSkeleton01Melee1H, the flu-dead of the Kothringi as bare bones, as the crypt's dead players
+  anchor:
+    place: orestheia
+    rule: navmesh
+    need: on a bier in the royal hall's side hall, out of sight of the chimes; switched on by the first wrong strike
+  name: Risen Knight
+  level: 30
+  hostile: true
+  enabled: false
+- ref: npc.mn15.bier-dead-2
+  kind: person
+  base:
+    kind: template_person
+    id: Skyrim.esm:02D1DE
+    about: EncSkeleton01Melee1H, the flu-dead of the Kothringi as bare bones, as the crypt's dead players
+  anchor:
+    place: orestheia
+    rule: navmesh
+    need: on a bier in the royal hall's side hall, out of sight of the chimes; switched on by the first wrong strike
+  name: Risen Knight
+  level: 30
+  hostile: true
+  enabled: false
 - ref: npc.mn15.player-1
   kind: person
   base:
@@ -771,8 +799,7 @@ shapeData:
   return: the one-way door from the kings' vault up to the lower town
   prepHints: Thalia and the journal warn that the dead walk both places; the undercroft needs a swim
   pointOfNoReturn: 'none: every door opens back, and the vault door leads out'
-  nonLethalFailure: a wrong chime does nothing until the chime-door block is built; with it, the first wrong strike wakes
-    the side hall's dead
+  nonLethalFailure: a wrong chime resets the hymn, and the first wrong strike wakes the two dead on the side hall's biers
   rite: four chimes struck in the order of the knights' hymn, learnt from the chime-master
   beats:
   - 'separation: the hymn taken from the dead hall at Kyrenos'
@@ -981,9 +1008,20 @@ stages:
       - ≥
       - 40
   successors:
-  - to: 31
+  - to: 40
     when:
-      flag: flag.mn15.kynareth
+      sequenceStruck:
+      - thing.mn15.chime-kynareth
+      - thing.mn15.chime-dibella
+      - thing.mn15.chime-zen
+      - thing.mn15.chime-mara
+  - to: 35
+    when:
+      sequenceWrong:
+      - thing.mn15.chime-kynareth
+      - thing.mn15.chime-dibella
+      - thing.mn15.chime-zen
+      - thing.mn15.chime-mara
   failForward:
   - to: 95
     when:
@@ -1018,71 +1056,19 @@ stages:
     use: sneak-past
     target: the streets and the royal hall
     note: If seen, the dead or the Unbound attack and it becomes a fight; no door before the chimes is locked.
-- id: 31
+- id: 35
   place: orestheia
-  journal: text.journal.mn15.31
-  journalText: The Chime of Kynareth rang true. Next comes Dibella.
+  journal: text.journal.mn15.35
+  journalText: A wrong chime rang out of tune, and the dead on the biers in the side hall rose. The hymn starts again from
+    Kynareth. I must strike Kynareth, Dibella, Z'en and Mara in order.
+  onEnter:
+  - enableRef: npc.mn15.bier-dead-1
+  - enableRef: npc.mn15.bier-dead-2
   objectives:
-  - id: dibella
-    text: text.objective.mn15.dibella
-    objectiveText: Strike the Chime of Dibella.
-    target: thing.mn15.chime-dibella
-    completeWhen:
-      questStage:
-      - quest.main.mn15
-      - ≥
-      - 32
-  successors:
-  - to: 32
-    when:
-      flag: flag.mn15.dibella
-  information:
-    going: the first chime rang
-    next: strike Dibella
-    ways: none
-    carriers:
-    - know: next chime
-      by:
-      - journal
-      - objective
-      - name:thing.mn15.chime-dibella
-- id: 32
-  place: orestheia
-  journal: text.journal.mn15.32
-  journalText: Kynareth and Dibella rang true. Next comes Z'en.
-  objectives:
-  - id: zen
-    text: text.objective.mn15.zen
-    objectiveText: Strike the Chime of Z'en.
-    target: thing.mn15.chime-zen
-    completeWhen:
-      questStage:
-      - quest.main.mn15
-      - ≥
-      - 33
-  successors:
-  - to: 33
-    when:
-      flag: flag.mn15.zen
-  information:
-    going: two chimes rang
-    next: strike Z'en
-    ways: none
-    carriers:
-    - know: next chime
-      by:
-      - journal
-      - objective
-      - name:thing.mn15.chime-zen
-- id: 33
-  place: orestheia
-  journal: text.journal.mn15.33
-  journalText: Three chimes rang true. Last comes Mara.
-  objectives:
-  - id: mara
-    text: text.objective.mn15.mara
-    objectiveText: Strike the Chime of Mara.
-    target: thing.mn15.chime-mara
+  - id: again
+    text: text.objective.mn15.again
+    objectiveText: 'Strike the chimes again from the first, in order: Kynareth, Dibella, Z''en, Mara.'
+    target: thing.mn15.chime-kynareth
     completeWhen:
       questStage:
       - quest.main.mn15
@@ -1091,17 +1077,25 @@ stages:
   successors:
   - to: 40
     when:
-      flag: flag.mn15.mara
+      sequenceStruck:
+      - thing.mn15.chime-kynareth
+      - thing.mn15.chime-dibella
+      - thing.mn15.chime-zen
+      - thing.mn15.chime-mara
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.never-writes-twice
   information:
-    going: three chimes rang
-    next: strike Mara
-    ways: none
+    going: a wrong chime woke the dead in the side hall, and the hymn starts again
+    next: fight the risen dead, then strike the four chimes again from Kynareth
+    ways: fight the dead, or strike the chimes while they come
     carriers:
-    - know: next chime
+    - know: the order starts again
       by:
       - journal
       - objective
-      - name:thing.mn15.chime-mara
 - id: 40
   place: orestheia
   journal: text.journal.mn15.40
@@ -1389,9 +1383,8 @@ review:
     finding: 'The chime-sequence door is the owner''s new block (blocks.md). Until the compiler carries it (strike count,
       reset on a wrong chime, the dead woken at the first wrong strike), stages 30 to 33 chain one use trigger per right chime:
       a wrong chime does nothing, so the order can be found by trying.'
-    answer: stands until the block is built (a tool lane); then the stages 31 to 33 fold into one stage with the block. The
-      place note (orestheia, dangers) promises the biers' dead woken by a wrong chime; they are added with the block, settled
-      together.
+    answer: 'built: stages 31 to 33 folded into stage 30 with the sequence block (sequenceStruck to 40, sequenceWrong to 35:
+      the order resets and the two dead on the side hall''s biers rise, npc.mn15.bier-dead-1 and -2), 2026-12-18'
   - id: R1
     severity: blocking
     ids:

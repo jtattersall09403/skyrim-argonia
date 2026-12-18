@@ -76,6 +76,10 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ;                               only in one of those hours
 ; 72 MoveTo                     What: the person; Num: steps of 80 units to the side; moved to the reference the row before
 ;                               named (Into), and chooses her package again (a party brought to her mark)
+; 73 IfNumberIs                What: a number's global; Num: a value; guards the next row: it runs only if the number is that value
+; 74 IfNumberNot               What: a number's global; Num: a value; guards the next row: it runs only if the number is not it
+;                               (a sequence: each of its pieces, struck, counts on in order or resets the count, as the
+;                               Arkngthamz resonators of Dawnguard's DLC01dunDBChimeMasterSCRIPT are struck in an order)
 ; 69 PutItem                    What: the item; Num: how many; put into the container the row before named
 ; 70 TakeFromIt                 What: the item; Num: how many; taken from the container the row before named
 ;                       (Fade and ShowChoice wait for the screen or the player: the only rows that do)
@@ -147,7 +151,7 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			x = w as Quest
 			If (o == 10 && !x.GetStageDone(n)) || (o == 11 && (x.IsCompleted() || (x.IsStopped() && x.GetStage() > 0))) || (o == 13 && x.GetStage() > n) || (o == 14 && player.GetItemCount(w) < n)
 				i += 1
-				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71)
+				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71 || op[i] == 73 || op[i] == 74)
 					i += 1
 				EndWhile
 			EndIf
@@ -301,7 +305,7 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			Int h = ((t - Math.Floor(t)) * 24.0) as Int
 			If Math.LogicalAnd(n, Math.LeftShift(1, h)) == 0
 				i += 1
-				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71)
+				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71 || op[i] == 73 || op[i] == 74)
 					i += 1
 				EndWhile
 			EndIf
@@ -311,6 +315,10 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			If a && !a.IsDead()
 				a.MoveTo(into, 0.0, 80.0 * n, 0.0, True)
 				a.EvaluatePackage()
+			EndIf
+		ElseIf o == 73 || o == 74
+			If ((w as GlobalVariable).GetValue() == num[i]) != (o == 73)
+				i += 1
 			EndIf
 		ElseIf o == 34
 			a = speaker as Actor

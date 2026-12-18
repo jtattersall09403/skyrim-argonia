@@ -398,3 +398,14 @@ def test_milestones_tell_the_grader_to_judge_ways_from_the_world_not_the_journal
 def test_the_grader_allows_a_told_route_and_misses_a_journal_that_teaches_first():
     from tools.playtest import milestone as M
     assert "told or shown it first" in M.GRADE_NOTE and "first place the player learns" in M.GRADE_NOTE
+
+
+def test_a_sequence_is_counted_as_the_game_counts_it():
+    # MN15's chime door: right strikes count on, a strike again in place does nothing, a wrong one starts again
+    from tools.playtest.record import Game
+    g = Game.__new__(Game)
+    order = ["a", "b", "c"]
+    for struck, done, wrong in ((["a", "b", "c"], True, False), (["a", "a", "b", "c"], True, False),
+                                (["a", "c"], False, True), (["a", "c", "a", "b", "c"], True, True)):
+        g.s = {"struck": struck}
+        assert g.holds({"sequenceStruck": order}) is done and g.holds({"sequenceWrong": order}) is wrong, struck

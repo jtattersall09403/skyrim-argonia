@@ -186,6 +186,9 @@ Every quest is one form built by one generic builder into the same shape of reco
   quest uses that no station or quest walk has passed yet; it never refuses the quest, whose walk proves them.
 - **A new block** changes the form, the builder, the reader and the paper game together, and is proven by the first
   quest walk that uses it.
+- **A door that opens to things struck in an order** (a chime door) is a `sequence` trigger over the things, each an
+  activator of the place or of the record (Dawnguard's `DLC01dunDBChime`), the door a place's own door the stage
+  unlocks; a wrong strike's stage switches on what it wakes (people placed off, hostile, at their biers).
 - **An arrival is a box at the place:** a record's `placeEntered` compiles to the quest's own trigger box
   (defaultSetStageTRIG with vanilla's set-stage trigger script), a ref anchored at the place, so the place's quest
   spots give it its spot like any quest thing; the box is made by the form, never by the place.

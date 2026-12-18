@@ -289,6 +289,19 @@
           {
             "type": "object",
             "additionalProperties": false,
+            "required": ["id", "kind", "refs", "prerequisite", "sets"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "kind": {"const": "sequence"},
+              "refs": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 2},
+              "prerequisite": {"$ref": "#/$defs/stage"},
+              "sets": {"$ref": "#/$defs/stage"},
+              "wrong": {"$ref": "#/$defs/stage"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
             "required": ["id", "kind", "hours", "prerequisite", "sets"],
             "properties": {
               "id": {"$ref": "#/$defs/id"},

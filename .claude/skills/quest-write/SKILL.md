@@ -138,6 +138,9 @@ general.md's table of dramatic jobs, not scripted.
    - `setPlayerName`: the character menu.
    - `placeEntered`: the player arriving at a place moves the quest; the arrival's trigger box gets its spot at the
      place, across the way he comes in and clear of where he stands as it opens, so he walks into it.
+   - `sequenceStruck` [thing, thing, ...]: things struck (activated) in that order move the quest (a chime door); its
+     `sequenceWrong` [the same things], from the same stage, moves it to the stage a wrong strike starts (the dead
+     woken), and the order starts again; that stage's own `sequenceStruck` successor is the same sequence, still open.
    - `spellCastNear` [school, person] on a topic's `when`: the line waits for a spell of that school cast at the
      person; only spells that land on them count, not a self-cast.
 7b. **Scenes.** A place's arrival moment and its town scenes are the place's scene data

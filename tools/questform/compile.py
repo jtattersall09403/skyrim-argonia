@@ -190,6 +190,9 @@ class Compiler:
             self.rows = {r["ref"]: {c: r.get(c) for c in cols["quest_placement"]}
                          for r in view.get("quest_placement", [])}
             self.things = {r["id"]: {c: r.get(c) for c in cols["quest_thing"]} for r in view.get("quest_thing", [])}
+            for p in rec.get("placements") or []:     # a container's contents: no column of quest_placement holds them
+                if p.get("contents") and p.get("ref") in self.rows:
+                    self.rows[p["ref"]]["contents"] = p["contents"]
             for r in self.rows.values():          # a drafted place's own ref, `<place>:<its formids key>`
                 if r["form_key"] and (fk := place_key(r["form_key"])):
                     r["place"], r["form_key"] = r["form_key"].split(":", 1)[0], fk
@@ -201,6 +204,7 @@ class Compiler:
         self.used_refs: dict[str, str] = {}
         self.kill_choice: set[str] = set()
         self.casts: dict[str, dict] = {}      # a cast trigger that sets a number a line is gated on, by number
+        self.sequences: dict[tuple, dict] = {}   # things struck in an order: prerequisite, sets and wrong stages
         self.zones: dict[str, str] = {}       # an arrival's trigger box: its ref id, the place it stands at
         self.perk_names: dict[str, str] = {}      # a given perk's form key: the name the player sees
         self.spell_names: dict[str, str] = {}     # a taught spell's form key: the name the player sees
@@ -370,6 +374,21 @@ class Compiler:
                 self.mover(obj["completeWhen"], frm, to, where, fail, until)
         elif term == "flag":
             self.refuse("flag as a mover", where, "set the stage where the flag is set, by the same line or happening")
+        elif term in ("sequenceStruck", "sequenceWrong"):
+            # things struck in an order (a chime door): the whole order struck right moves to one stage, a wrong strike
+            # (which resets the order) to another; one sequence per list of things
+            things = tuple(self.use(x, where) for x in a)
+            if len(things) < 2:
+                self.refuse(term, where, "a sequence is two or more things struck in an order")
+                return
+            seq = self.sequences.setdefault(things, {})
+            key = "sets" if term == "sequenceStruck" else "wrong"
+            if key == "sets" and seq.get("sets") == to and seq.get("wrong") == frm:
+                return      # struck right from the wrong stage: the same sequence, still open there (until its stage)
+            if key in seq or seq.get("prerequisite", frm) != frm:
+                self.refuse(term, where, "one sequence of these things, from one stage, to one stage and one wrong stage")
+                return
+            seq["prerequisite"], seq[key] = frm, to
         elif term == "placeEntered":            # the player arriving at a place: a trigger box there moves it
             zone = f"zone.{self.qid.rsplit('.', 1)[-1]}.{a[0]}"
             self.zones[zone] = a[0]
@@ -636,6 +655,13 @@ class Compiler:
                            f"{'@' + str(t['quest_stage']) if 'quest_stage' in t else ''}.{t['prerequisite']}-{t['sets']}", **t}
                     for t in self._one_per_ref(start)]
         triggers += [self.casts[n] for n in sorted(self.casts)]
+        for things, seq in self.sequences.items():
+            if "sets" not in seq:
+                self.refuse("sequenceWrong", f"sequence {things[0]}", "a wrong strike's stage needs the sequence struck right")
+                continue
+            triggers.append({"id": f"sequence.{things[0]}.{seq['prerequisite']}-{seq['sets']}", "kind": "sequence",
+                             "refs": list(things), "prerequisite": seq["prerequisite"], "sets": seq["sets"]}
+                            | ({"wrong": seq["wrong"]} if "wrong" in seq else {}))
         kind = q["group"] if q["group"] in ("main", "faction") else "minor"
         must_live = self.windows(stages, start, kind)
         self._unable_to_start(lines, must_live, start, stages)
@@ -1087,6 +1113,11 @@ class Compiler:
                 o["count"] = r["count"]
             if r["level"]:
                 o["level"] = r["level"]
+            if r.get("contents"):
+                # a new container's contents, built as our own copy of its base holding exactly these (QuestForm.Contents)
+                if r["kind"] != "thing" or r["form_key"]:
+                    self.refuse("placement", where, f"{ref}: contents are a new container's, a thing of ours")
+                o["contents"] = [{"item": form_key_of(c["item"]), "count": int(c.get("count") or 1)} for c in r["contents"]]
             if r.get("outfit"):
                 o["outfit"] = place_key(r["outfit"]) or form_key_of(r["outfit"])
             if r.get("outfit") or r.get("weapons"):

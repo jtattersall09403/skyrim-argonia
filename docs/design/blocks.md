@@ -25,6 +25,7 @@ is a change to the form, the builder, the reader and the paper game together, wi
 | a death (`death`) | `defaultSetStageOnDeathRefAlias` on the person's alias; with `until`, `ARG_AliasEffects` with the window's guards | 20 quests |
 | another quest's stage (`quest_stage`) | two rows on that quest's stage: IfStageDone (prerequisite), SetStageIfRunning | 86 quests read another quest's stage; 1,596 INFOs do |
 | the player's first theft (`theft`) | `ARG_AliasEffects` On 7 on an alias of the player, `OnItemAdded` with the stat "Items Stolen" risen since the quest started | TGRNTPlayer's OnItemAdded on the Thieves Guild's player alias (TGRNT 060990) |
+| things struck in an order (`sequence`: a chime door) | `ARG_AliasEffects` On 2 on each thing's alias, its rows counting the order in a number of ours (IfNumberIs, AddNumber), a wrong thing setting the `wrong` stage and resetting it (IfNumberNot, SetNumber 0), the last setting the stage | Dawnguard's Arkngthamz resonators (DLC01dunDBChimeMasterSCRIPT over DLC01dunDBChime, its guardians woken by a wrong order) |
 | the player waking from sleep (`wake`) | `ARG_AliasEffects` On 6 on an alias of the player (RegisterForSleep, OnSleepStop) | the Dark Brotherhood's visit on the player's sleep |
 | two of a place's people meeting (`start: {by: actor_dialogue}`) | a quest of the Story Manager's Actor Dialogue event (ADIA): two aliases filled from the event's actors, each a speaker, awake, in no scene, loaded and within reach of the spot; a quest node of ours with the scene's hours and a 24-hour reset; the scene begins with the quest and stops it | the 66 `DialogueWhiterun...Scene` quests: Actor1 and Actor2 from ADIA, `WhiterunConvoScenes`' quest nodes, 24 hours each |
 | game hours passing (`timer`, with `hours`) | `ARG_AliasEffects` On 8 on an alias of the player, its clock started by the prerequisite stage (RegisterForSingleUpdateGameTime) | the sieges' and the civil war's game-time updates |
@@ -295,6 +296,15 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   the bed may be slept in. A chest given in a room is station 11's, a mat given outside station 38's; a chest given
   outside and a bed given in a room have no station, because no quest uses or plans them (MN05 gives a room's chest
   and a mat); the first quest that does is walked as their proof.
+- **A sequence** (`sequenceStruck`, `sequenceWrong`, `sequence` trigger; MN15's chime door; no station, unproven:
+  MN15's walk is its proof). Bethesda's own: Dawnguard's Arkngthamz resonators, one master activator
+  (`DLC01dunDBChimeMaster`, its script `DLC01dunDBChimeMasterSCRIPT`) holding its chimes (`DLC01dunDBChime`) by linked
+  refs, its properties the guardians a wrong order wakes (spiders, a ballista) and the stages success sets; Skyrim's
+  Karthspire plates and Skuldafn pillars keep each piece's script pointing at a controller the same way. Ours: each
+  thing's alias carries `ARG_AliasEffects` On 2; its rows, under the prerequisite and below the stage, count the order
+  on in a number of ours (`IfNumberIs` k-1, `AddNumber` 1), set the wrong stage and reset the count on a wrong thing
+  (`IfNumberNot` k: `SetStageIfRunning` wrong, `SetNumber` 0), and on the last thing set the stage (`IfNumberIs` n).
+  A thing struck again at its own place in the order does nothing.
 - **An arrival** (`placeEntered`, `arrive` trigger; station 23). A trigger box of the quest at the place: a ref of
   the form on `defaultSetStageTRIG` (033F50, the base of 288 of Skyrim.esm's 330 set-stage boxes), a box primitive
   1,200 by 1,200 by 900 units, and vanilla's `defaultSetStageTrigScript` on the box with `myQuest`, `stage` and

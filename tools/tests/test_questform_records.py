@@ -190,3 +190,13 @@ def test_a_promised_caught_fight_is_built_by_a_band_and_refused_without_one(worl
     c = qc.Compiler(world, rec["id"], rec)
     c.compile()
     assert [(t, w) for t, w, _ in c.refused if t == "caught"] == [("caught", "placement thing.mn.stolen-sap-jar")]
+
+
+def test_a_new_container_carries_its_contents(world):
+    # MN15's Kings' Hoard (ask:mn15-blocks): the record's contents reach the form, so the hoard is not built empty
+    from tools.argonia_world import quest_record
+    rec = quest_record.load_yaml(quest_record.view_path("quest.main.mn15"))
+    c = qc.Compiler(world, rec["id"], rec)
+    c.compile()
+    hoard = next(r for r in c.refs() if r["id"] == "thing.mn15.hoard")
+    assert {"item": "00000F:Skyrim.esm", "count": 1500} in hoard["contents"]

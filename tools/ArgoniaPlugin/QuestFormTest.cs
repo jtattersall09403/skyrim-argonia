@@ -88,6 +88,8 @@ static class QuestFormTest
         fx.Perks.Add(perk);
         var mark = new PlacedObject(fx) { Placement = new Placement { Position = new Noggog.P3Float(0, 0, 0) } };
         cell.Persistent.Add(mark);
+        var mark2 = new PlacedObject(fx) { Placement = new Placement { Position = new Noggog.P3Float(64, 0, 0) } };
+        cell.Persistent.Add(mark2);
         var ingr = new Ingredient(fx) { EditorID = "FxIngr" };
         fx.Ingredients.Add(ingr);
         var food = new Ingestible(fx) { EditorID = "FxFood" };
@@ -122,6 +124,17 @@ static class QuestFormTest
         void R(string name, string? rule, Action<JsonNode> tweak, Action<SkyrimMod>? prep = null) => T(name, rule, prep, Form(tweak));
 
         R("control: a clean form builds", null, f => { });
+        // a sequence (MN15's chime door): things struck in an order set a stage, a wrong strike another
+        void Seq(JsonNode f, string refs)
+        {
+            f["refs"]!.AsArray().Add(JsonNode.Parse("{\"id\":\"c1\",\"kind\":\"thing\",\"enabled\":true,\"placement\":{\"existing\":\"" + mark.FormKey + "\"}}"));
+            f["refs"]!.AsArray().Add(JsonNode.Parse("{\"id\":\"c2\",\"kind\":\"thing\",\"enabled\":true,\"placement\":{\"existing\":\"" + mark2.FormKey + "\"}}"));
+            f["stages"]!.AsArray().Add(JsonNode.Parse("""{"number":15,"shown":true,"journal":"Wrong.","ending":"none","results":[]}"""));
+            f["triggers"] = JsonNode.Parse("[{\"id\":\"s\",\"kind\":\"sequence\",\"refs\":" + refs + ",\"prerequisite\":10,\"sets\":20,\"wrong\":15}]");
+        }
+        R("a sequence of two things builds", null, f => Seq(f, """["c1","c2"]"""));
+        R("a sequence of one thing twice", "trigger", f => Seq(f, """["c1","c1"]"""));
+        R("a sequence struck on a person", "trigger", f => Seq(f, """["c1","p"]"""));
         R("no such result word", "vocabulary", f => f["stages"]![0]!["results"] = JsonNode.Parse("""[{"do":"conjure"}]"""));
         R("no such condition word", "vocabulary", f => f["lines"]![0]!["conditions"] = JsonNode.Parse("""[{"is":"wearing_green"}]"""));
         R("a start stage that is not a stage", "start", f => f["quest"]!["start"]!["stage"] = 15);

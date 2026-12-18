@@ -663,3 +663,19 @@ def test_two_exterior_refs_are_away_by_distance_not_by_their_shared_worldspace_c
     assert rules._away_one(far, "a", "b", "stage 10") == []
     assert [r for r, _ in rules._away_one(near, "a", "b", "stage 10")] == ["away"]
     assert "same cell" in rules._away_one(room, "a", "b", "stage 10")[0][1]
+
+
+def test_a_sequence_trigger_moves_to_its_stage_and_its_wrong_stage():
+    # MN15's chime door (blocks.md, a sequence): the order struck right sets one stage, a wrong strike another
+    f = example()
+    things = [r["id"] for r in f["refs"] if r["kind"] == "thing"][:2]
+    if len(things) < 2:
+        f["refs"] += [{"id": f"thing.example.chime-{i}", "kind": "thing", "enabled": True,
+                       "placement": {"base": {"kind": "existing_base", "id": "0A0030:Example.esp"},
+                                     "anchor": {"near": "0A0020:Example.esp", "rule": "surface"}},
+                       "at": {"cell": "0A0100:Example.esp", "interior": False, "x": 1200.0 + i, "y": 2000.0, "z": 50.0}}
+                      for i in (1, 2)]
+        things = ["thing.example.chime-1", "thing.example.chime-2"]
+    fm = rules.Form({**f, "triggers": f["triggers"] + [{"id": "sequence.t", "kind": "sequence", "refs": things,
+                                                          "prerequisite": 20, "sets": 30, "wrong": 40}]})
+    assert {30, 40} <= fm.edges(20)

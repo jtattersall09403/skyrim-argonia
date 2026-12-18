@@ -566,6 +566,7 @@ static class QuestFormRead
         }
         var triggers = new JsonArray();
         var minorDeaths = new Dictionary<string, (int fail, int? from, int? to)>();
+        var seqSeen = new HashSet<string>();
         foreach (var fa in vm.Aliases.Where(fa => !playerAliases.Any(p => p.ID == (uint)fa.Property.Alias)))   // the player's: read below
         {
             var an = aliasName.TryGetValue((uint)fa.Property.Alias, out var x) ? x : throw No($"alias scripts on alias {fa.Property.Alias}");
@@ -655,6 +656,29 @@ static class QuestFormRead
                             if (ountil is { } ou2) ot["until"] = ou2;
                             if (ol[^1] == "choice") ot["choice"] = true;
                             triggers.Add(ot);
+                            continue;
+                        }
+                        var sr = Arrays(s.Properties, e);
+                        if (on == QuestForm.AliasOnActivate && sr.Any(x => x.Op == QuestForm.Op.IfNumberIs))
+                        {
+                            // a piece of a sequence (QuestForm.Triggers): its place in the seqOrder is the count it moves on from
+                            var sl = trigLabels.FirstOrDefault(p => p[1] == "sequence" && p[2].Split(',').Contains(an)) ?? throw No($"a sequence piece {an} has no label");
+                            var seqOrder = sl[2].Split(',');
+                            int k = Array.IndexOf(seqOrder, an) + 1, spre = int.Parse(sl[^3]), ssets = int.Parse(sl[^2]), swrong = int.Parse(sl[3]);
+                            var g = sr[2].What;
+                            bool Open(int i) => sr[i].Op == QuestForm.Op.IfStageDone && (int)sr[i].Num == spre && sr[i + 1].Op == QuestForm.Op.IfStageAtMost && (int)sr[i + 1].Num == ssets - 1;
+                            var want = 4 + (swrong >= 0 ? 4 : 0) + 4 + (k == seqOrder.Length ? 3 : 0);
+                            if (sr.Count != want || !Open(0) || sr[2].Op != QuestForm.Op.IfNumberIs || (int)sr[2].Num != k - 1 || sr[3].Op != QuestForm.Op.AddNumber || sr[3].What != g
+                                || (swrong >= 0 && (!Open(4) || sr[6].Op != QuestForm.Op.IfNumberNot || (int)sr[6].Num != k || sr[7].Op != QuestForm.Op.SetStageIfRunning || (int)sr[7].Num != swrong))
+                                || sr.Count(x => x.Op == QuestForm.Op.SetNumber && x.What == g && x.Num == 0) != 1
+                                || (k == seqOrder.Length && (sr[^1].Op != QuestForm.Op.SetStageIfRunning || (int)sr[^1].Num != ssets || sr[^2].Op != QuestForm.Op.IfNumberIs || (int)sr[^2].Num != k)))
+                                throw No($"{an}: a sequence piece whose rows do not count it on at {k} of {seqOrder.Length}, reset a wrong strike and open the way");
+                            if (seqSeen.Add(sl[0]) )
+                            {
+                                var st = new JsonObject { ["id"] = sl[0], ["kind"] = "sequence", ["refs"] = new JsonArray([.. seqOrder.Select(o => (JsonNode)o)]), ["prerequisite"] = spre, ["sets"] = ssets };
+                                if (swrong >= 0) st["wrong"] = swrong;
+                                triggers.Add(st);
+                            }
                             continue;
                         }
                         var uk = on switch { 0 => "death", QuestForm.AliasOnTake => "take", QuestForm.AliasOnActivate when picked.Contains(an) => "take", QuestForm.AliasOnActivate or QuestForm.AliasOnRead => "use", _ => throw No($"{QuestForm.AliasScript} on {an}: On {on}") };

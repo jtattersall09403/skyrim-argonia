@@ -438,6 +438,7 @@ hint.
 | `killNpc` [ref]; `fadeToBlack`; `setPlayerName` | `kill`; `fade` to black, with the fade back in as the stage's last result; `character_menu` |
 | `endingScene` {before, messages} | `fade` to black, the `before` results, one `show_message` per message, `fade` back in |
 | `placeEntered` [place] | an `arrive` trigger on a trigger box of the quest at the place (a `marker` ref `zone.<code>.<place>` on defaultSetStageTRIG, anchored at the place) |
+| `sequenceStruck` [things], `sequenceWrong` [the same things] | a `sequence` trigger {`refs` in order, `prerequisite`, `sets`, `wrong`}: on each thing's alias `ARG_AliasEffects` On 2 (activation) counts the order on in a number `sequence.<trigger id>` (IfNumberIs, AddNumber), a wrong thing sets `wrong` and resets it (IfNumberNot, SetNumber 0), the last right thing sets `sets` |
 | `spellCastNear` [school, person] in a topic's `when` | a `cast` trigger on the person that sets the number `cast.<code>.<person>.<school>`, and the line gated on it; the cast counts as a check the player can fail, so the topic's fallback is said until it is done |
 | `setFlag`, `addCounter`, `changeStanding`, `changeSettlementStanding` | `set_number`, `add_number` |
 | `grantAbility`, `removeAbility` [form key, the name the player sees]; `expel`; `makeEnemy`, `makePeace` | `teach_spell`, `forget_spell` (the name into `names`; refused without one); `leave_faction`; `make_enemy`, `make_peace` |
