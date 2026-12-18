@@ -770,3 +770,21 @@ def test_temp_counts_flag_a_growing_prefix(tmp_path):
     write(tmp_path / "bare.1" / "f", "x")
     assert tidy.temp_counts(tmp_path) == {"argonia-strings*": tidy.TEMP_LIMIT + 1}
 
+
+
+def test_a_live_agents_worktree_is_never_removed_at_its_landing(tmp_path, monkeypatch):
+    """2026-12-18: the tidy at a landing removed two live agents' worktrees (no process stood in them between tool
+    calls); an agent's worktree is kept while its transcript is warm and freed once it expires."""
+    wt = tmp_path / "agent-a1234"
+    wt.mkdir()
+    t = tmp_path / "proj" / "repo" / "sess" / "subagents" / "agent-a1234.jsonl"
+    t.parent.mkdir(parents=True)
+    t.write_text("{}")
+    now = t.stat().st_mtime
+    assert "warm" in tidy.agent_warm(wt, tmp_path / "proj", now + 10 * 60)
+    assert tidy.agent_warm(wt, tmp_path / "proj", now + 61 * 60) is None
+    assert tidy.agent_warm(tmp_path / "lane-x", tmp_path / "proj", now) is None
+    monkeypatch.setattr(tidy, "AGENTS", tmp_path / "proj")
+    monkeypatch.setattr(tidy, "job_cwds", lambda *a, **k: [])
+    os.utime(t, (time.time(), time.time()))
+    assert "warm" in tidy.busy(wt)

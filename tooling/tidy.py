@@ -349,6 +349,31 @@ def busy(wt: Path, lock: str | None = None) -> str | None:
             return f"job {name} runs from it"
     if lock_live(lock):
         return "its lane's session is live"
+    warm = agent_warm(wt)
+    if warm:
+        return warm
+    return None
+
+
+AGENTS = Path(os.environ.get("ARGONIA_AGENT_TRANSCRIPTS") or Path.home() / ".claude" / "projects")
+
+
+def agent_warm(wt: Path, root: Path | None = None, now: float | None = None) -> str | None:
+    """An agent's worktree (agent-<id>) is its agent's while the agent's stored context is warm: its transcript
+    written within agent_idle.EXPIRY_MIN minutes, in any session. Between two tool calls no process stands in it and a
+    resumed lead's lock names a dead pid, so a landing's tidy had removed live agents' worktrees (2026-12-18, twice)."""
+    if not wt.name.startswith("agent-"):
+        return None
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from agent_idle import EXPIRY_MIN
+    now = time.time() if now is None else now
+    for t in (root or AGENTS).glob(f"*/*/subagents/{wt.name}.jsonl"):
+        try:
+            age = (now - t.stat().st_mtime) / 60
+        except OSError:
+            continue
+        if age <= EXPIRY_MIN:
+            return f"its agent is warm (written {age:.0f} min ago)"
     return None
 
 
