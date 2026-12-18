@@ -229,10 +229,29 @@ static class NewWorldWorldspaces
 
     static int Apply(string esm, string planPath, string mapDir, string data, string idsPath, string? boxes = null)
     {
-        var plan = Load(planPath);
         var mod = SkyrimMod.CreateFromBinary(esm, Rel);
+        if (!ApplyTo(mod, planPath, mapDir, data, idsPath, boxes)) return 0;
+        Save(mod, esm, data, mod.ModHeader.MasterReferences.Select(r => r.Master).Append(mod.ModKey).ToList());
+        return 0;
+    }
+
+    internal static void Save(SkyrimMod mod, string esm, string data, List<ModKey> lo)
+    {
+        var dir = Path.GetDirectoryName(Path.GetFullPath(esm))!;
+        var tmpDir = Path.Combine(dir, ".writing-worldspaces"); Directory.CreateDirectory(tmpDir);
+        var tmp = Path.Combine(tmpDir, Path.GetFileName(esm));
+        mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data).SingleThread().Write();
+        File.Move(tmp, esm, true);
+        Directory.Delete(tmpDir);
+    }
+
+    // the split on a mod in memory (the world writer folds it into its one write: NewWorld.Write --isles); false: the
+    // file holds the isles already
+    internal static bool ApplyTo(SkyrimMod mod, string planPath, string mapDir, string data, string idsPath, string? boxes = null)
+    {
+        var plan = Load(planPath);
         var mk = mod.ModKey;
-        if (plan.Isles.Any(s => mod.Worldspaces.Any(w => w.EditorID == s.Edid))) { Console.WriteLine("worldspaces: the file holds the isles already"); return 0; }
+        if (plan.Isles.Any(s => mod.Worldspaces.Any(w => w.EditorID == s.Edid))) { Console.WriteLine("worldspaces: the file holds the isles already"); return false; }
         var main = mod.Worldspaces.Single(w => w.EditorID == plan.Main);
         var clash = mod.EnumerateMajorRecords().FirstOrDefault(r => r.FormKey.ModKey == mk && r.FormKey.ID >= IdBase && r.FormKey.ID <= IdEnd);
         if (clash != null) throw new InvalidDataException($"form id {clash.FormKey} is in the worldspaces' range before the step");
@@ -394,15 +413,8 @@ static class NewWorldWorldspaces
             Console.WriteLine($"  borders: {bAdd} cells given their border, {bRem} cleared; {bList} cells list a border; {bCloud} blank map clouds; {bPan} map pan boxes");
         }
         ids.Save();
-        var lo = mod.ModHeader.MasterReferences.Select(r => r.Master).Append(mk).ToList();
-        var dir = Path.GetDirectoryName(Path.GetFullPath(esm))!;
-        var tmpDir = Path.Combine(dir, ".writing-worldspaces"); Directory.CreateDirectory(tmpDir);
-        var tmp = Path.Combine(tmpDir, Path.GetFileName(esm));
-        mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data).SingleThread().Write();
-        File.Move(tmp, esm, true);
-        Directory.Delete(tmpDir);
         Console.WriteLine($"worldspaces apply: {plan.Isles.Count} isles; {nMoved} cells moved with {nNav} navmeshes and {nPersist} persistent references; scenery: {nMainCopy} cells kept on the mainland, {nIsleCopy} copied to the isles, {nRefCopy} LOD references copied; {regionCopy.Count} regions copied; {nCut} navmesh links across an edge cut; 1 + {plan.Isles.Count} borders");
-        return 0;
+        return true;
     }
 
     // ---- the read-back and the proof --------------------------------------------------------------------------------

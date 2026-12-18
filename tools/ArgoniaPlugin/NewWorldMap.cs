@@ -112,9 +112,17 @@ static class NewWorldMap
 
     static int Apply(string esm, string mapDir, string data)
     {
+        var mod = SkyrimMod.CreateFromBinary(esm, Rel);
+        ApplyTo(mod, mapDir, data);
+        WriteBack(mod, esm, data);
+        return 0;
+    }
+
+    // the map step on a mod in memory (the world writer folds it into its one write: NewWorld.Write --map)
+    internal static void ApplyTo(SkyrimMod mod, string mapDir, string data)
+    {
         var mp = Json(Path.Combine(mapDir, "map.json"));
         var mk = Json(Path.Combine(mapDir, "markers.json")).GetProperty("markers");
-        var mod = SkyrimMod.CreateFromBinary(esm, Rel);
         var ws = mod.Worldspaces.Single(w => w.EditorID == World);
         // a file the worldspaces step has split (NewWorldWorldspaces.cs) holds its markers and teleport cells in their
         // own worldspaces already, moved there with their cells: only the LOD plan is applied again (lod.sh map, after
@@ -122,9 +130,8 @@ static class NewWorldMap
         if (mod.Worldspaces.Count > 1)
         {
             var (f1, b1, r1) = LodPlan(mod, mapDir, data);
-            WriteBack(mod, esm, data);
             Console.WriteLine($"nwmap apply: the file is split into {mod.Worldspaces.Count} worldspaces: the LOD plan alone: Has Tree LOD set on {f1} statics, {b1} billboards forced, {r1} object LOD rules");
-            return 0;
+            return;
         }
         ws.MapData ??= new WorldspaceMap();
         ws.MapData.UsableDimensions = new P2Int(mp.GetProperty("usable")[0].GetInt32(), mp.GetProperty("usable")[1].GetInt32());
@@ -166,10 +173,8 @@ static class NewWorldMap
         Console.WriteLine($"  {nLoc} place locations on their cells, each tied to its map marker");
         var nCoc = Teleports(mod, ws, mapDir);
         var (nFlag, nBill, nRule) = LodPlan(mod, mapDir, data);
-        WriteBack(mod, esm, data);
         Console.WriteLine($"nwmap apply: {k} map markers, MNAM NW{ws.MapData.NorthwestCellCoords} SE{ws.MapData.SoutheastCellCoords} usable {ws.MapData.UsableDimensions} cam {ws.MapData.CameraMinHeight}/{ws.MapData.CameraMaxHeight}/{ws.MapData.CameraInitialPitch}");
         Console.WriteLine($"  {nCoc} named teleport cells with a COCMarkerHeading; LOD plan: Has Tree LOD set on {nFlag} statics, {nBill} billboards forced, {nRule} object LOD rules");
-        return 0;
     }
 
     // A place's location (docs/design/blocks.md, "A place's location"), as Skyrim.esm gives its own (RiverwoodLocation,

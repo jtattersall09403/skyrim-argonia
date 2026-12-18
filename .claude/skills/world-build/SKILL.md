@@ -712,8 +712,10 @@ the offset.
 
 The province is three worldspaces: the mainland, and Aphon Isle and Skeith Isle, each its own
 ([the design](../../../docs/design/worldspaces.md)). Every source and every stage keeps one frame, the mainland's
-numbering. The esm stage's last step, `world.sh isles`, makes the isles from the mapped world file by a relabel and
-proves it.
+numbering. The esm stage's one write (`world.sh write`) applies the map step and the isles' relabel to the world in
+memory and writes the file once, leaving the mapped file before the split beside it; `world.sh map` and `world.sh isles`
+then prove the file against it. A new step on the world file joins that write (`NewWorld.Write`), never a pass of
+its own over the file.
 
 - **Which worldspace holds a thing** is data: `newworld/sources/worldspaces.json` names each isle by its regions.
   `tools/newworld/worldspaces.py` answers it for every tool (`of_cell`, `of_place`, `homes`), and turns a position

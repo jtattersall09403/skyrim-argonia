@@ -41,7 +41,7 @@ writer() {
 esm_key() {
   key=$("$py" -c 'import json,sys; print(json.load(open(sys.argv[1]))["key"])' "$man")
   key="$key:${NW_REF_PRODUCERS:-all}:$(cat "$out/tex/manifest.json" "$out/cells.json" "$out/atmosphere.json" $(find "$out/refs" "$out/ecology" "$out/dressing" -name '*.jsonl' 2>/dev/null | sort) $(ls "$out"/ecology/actors.json "$out"/smithing/records.json "$out"/patch/land/* "$out"/patch/tex/* 2>/dev/null) | sha256sum | cut -c1-16)"
-  codekey=$(cat tools/ArgoniaPlugin/NewWorld.cs tools/ArgoniaPlugin/WaterBlend.cs tools/ArgoniaPlugin/ForeignCopy.cs tools/ArgoniaPlugin/ItemLadder.cs tools/ArgoniaPlugin/FormIds.cs tools/ArgoniaPlugin/NewWorldNavmesh.cs tools/ArgoniaPlugin/NewWorldAtmosphere.cs tools/ArgoniaPlugin/NewWorldTravel.cs tools/ArgoniaPlugin/NewWorldMusic.cs tools/ArgoniaPlugin/NewWorldWorldspaces.cs tools/newworld/worldspaces.py newworld/sources/worldspaces.json newworld/sources/travel/menu.json newworld/sources/music/records.json newworld/sources/music/pieces.json newworld/sources/atmosphere/regions.json tools/newworld/idspace.py $(ls "$out"/navmesh/navi.json "$out"/navmesh/navm/cy*.jsonl.gz 2>/dev/null) | sha256sum | cut -c1-16)
+  codekey=$(cat tools/ArgoniaPlugin/NewWorld.cs tools/ArgoniaPlugin/WaterBlend.cs tools/ArgoniaPlugin/ForeignCopy.cs tools/ArgoniaPlugin/ItemLadder.cs tools/ArgoniaPlugin/FormIds.cs tools/ArgoniaPlugin/NewWorldNavmesh.cs tools/ArgoniaPlugin/NewWorldAtmosphere.cs tools/ArgoniaPlugin/NewWorldTravel.cs tools/ArgoniaPlugin/NewWorldMusic.cs tools/ArgoniaPlugin/NewWorldWorldspaces.cs tools/ArgoniaPlugin/NewWorldMap.cs tools/newworld/world/world.sh "$out"/map/*.json tools/newworld/worldspaces.py newworld/sources/worldspaces.json newworld/sources/travel/menu.json newworld/sources/music/records.json newworld/sources/music/pieces.json newworld/sources/atmosphere/regions.json tools/newworld/idspace.py $(ls "$out"/navmesh/navi.json "$out"/navmesh/navm/cy*.jsonl.gz 2>/dev/null) | sha256sum | cut -c1-16)
   [ -z "${NW_STAGE_KEY:-}" ] || codekey="$codekey:$NW_STAGE_KEY"
 }
 esm_current() { [ -f "$esm" ] && [ -f "$stamp" ] && grep -q "\"key\": \"$key:$codekey\"" "$stamp"; }
@@ -53,8 +53,17 @@ case "$1" in
     if esm_current; then
       echo "esm current ($key)"
     else
+      # one write: the map step and the worldspaces split are applied in memory before it (the map and isles steps
+      # below then find the file applied and only prove it); the mapped file before the split goes to .before-worldspaces
+      # for the split's proof
+      "$py" -m tools.newworld.worldspaces plan
+      fold=(--map="$out/map")
+      if "$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("split", True) else 1)' "$out/worldspaces.json"; then
+        boxes=$("$py" -c 'import sys; from pathlib import Path; from tools.newworld.border import write_boxes; print(write_boxes(Path(sys.argv[1])))' "$out")
+        fold+=(--isles="$out/worldspaces.json" --before="$out/.before-worldspaces/ArgoniaNewWorld.esm" --boxes="$boxes")
+      fi
       t0=$(date +%s.%N)
-      plugin newworld write "$man" "$data" "$esm" "$formids"
+      plugin newworld write "$man" "$data" "$esm" "$formids" "${fold[@]}"
       t1=$(date +%s.%N)
       "$py" -c 'import json,sys,os; k,e,t=sys.argv[1:4]; json.dump({"key":k,"esm":e,"bytes":os.path.getsize(e),"write_s":round(float(t),1)},open(sys.argv[4],"w"),indent=1)' \
         "$key:$codekey" "$esm" "$(echo "$t1 - $t0" | bc)" "$stamp.tmp"
@@ -66,6 +75,8 @@ case "$1" in
     # (a plan left from the build before, made while the origin was the map's own, is unsplit: nothing to test)
     if [ -f "$out/worldspaces.json" ] && "$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("split", True) else 1)' "$out/worldspaces.json" \
        && plugin newworld worldspaces applied "$esm" "$out/worldspaces.json"; then
+      b="$out/.before-worldspaces/ArgoniaNewWorld.esm"   # the write's mapped file before its split: the map's proof
+      if [ -f "$b" ]; then plugin nwmap check "$b" "$out/map" | tee "$out/map-check.txt"; exit "${PIPESTATUS[0]}"; fi
       echo "map: applied before the worldspaces step (map-check.txt is that read-back)"; exit 0; fi
     plugin nwmap check "$esm" "$out/map" >/dev/null || plugin nwmap apply "$esm" "$out/map" "$data"
     plugin nwmap check "$esm" "$out/map" | tee "$out/map-check.txt" ;;
@@ -77,7 +88,17 @@ case "$1" in
     if ! "$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("split", True) else 1)' "$out/worldspaces.json"; then
       echo "isles: one worldspace while the origin is the map's own; the file is left as it is" | tee "$out/worldspaces-check.txt"
     elif plugin newworld worldspaces applied "$esm" "$out/worldspaces.json"; then
-      echo "isles: applied"
+      b="$out/.before-worldspaces/ArgoniaNewWorld.esm"
+      if [ -f "$b" ]; then     # split in the write: proved here against the write's mapped file before the split
+        if plugin newworld worldspaces check "$esm" "$out/worldspaces.json" "$b" > "$out/worldspaces-check.txt" &&
+           "$py" -m tools.newworld.worldspaces others "$b" "$esm" >> "$out/worldspaces-check.txt"; then
+          cat "$out/worldspaces-check.txt"; rm -rf "$out/.before-worldspaces"
+        else
+          cat "$out/worldspaces-check.txt" 2>/dev/null || true; rm -f "$stamp"; echo "isles: FAIL (the write's split; its stamp dropped, so the write runs again)" >&2; exit 1
+        fi
+      else
+        echo "isles: applied"
+      fi
     else
       mkdir -p "$out/.before-worldspaces"; cp "$esm" "$out/.before-worldspaces/ArgoniaNewWorld.esm"
       b="$out/.before-worldspaces/ArgoniaNewWorld.esm"

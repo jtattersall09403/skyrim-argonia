@@ -132,7 +132,8 @@ static class NewWorld
 
     public static int Run(string[] a) => a[0] switch
     {
-        "write" => Write(a[1], a[2], a[3], a.Length > 4 ? a[4] : Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[3]))!, "formids.json")),
+        "write" => Write(a[1], a[2], a[3], a.Length > 4 && !a[4].StartsWith("--") ? a[4] : Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[3]))!, "formids.json"),
+                         Opt(a, "--map"), Opt(a, "--isles"), Opt(a, "--before"), Opt(a, "--boxes")),
         "check" => Check(a[1], a[2], a[3]),
         "navmesh" => NewWorldNavmesh.Run(a[1..]),
         "worldspaces" => NewWorldWorldspaces.Run(a[1..]),
@@ -144,8 +145,12 @@ static class NewWorld
     };
 
     static int PrintPath(string p) { Console.WriteLine(p); return 0; }
+    static string? Opt(string[] a, string k) => a.Where(x => x.StartsWith(k + "=")).Select(x => x[(k.Length + 1)..]).FirstOrDefault();
 
-    static int Write(string manPath, string data, string outPath, string idsPath)
+    // --map=DIR folds the map step (NewWorldMap) into this one write; --isles=PLAN --before=PATH the worldspaces step
+    // (NewWorldWorldspaces), the mapped file before the split written to PATH for its proof
+    static int Write(string manPath, string data, string outPath, string idsPath, string? map = null, string? isles = null,
+                     string? before = null, string? boxes = null)
     {
         var sw = Stopwatch.StartNew();
         var man = Load(manPath);
@@ -479,10 +484,27 @@ static class NewWorld
         var tmpDir = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outPath))!, ".writing"); Directory.CreateDirectory(tmpDir);
         var tmp = Path.Combine(tmpDir, Path.GetFileName(outPath));  // same file name: Mutagen matches it to the mod key
         NewScriptLayout(mod);
-        mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data)
-            .WithExtraIncludedMasters(ModKey.FromFileName("Skyrim.esm"), upd)
-            .SingleThread().Write();
-        File.Move(tmp, outPath, true);
+        void Put(string path)
+        {
+            var t = Path.Combine(tmpDir, Path.GetFileName(outPath));
+            mod.BeginWrite.ToPath(t).WithLoadOrder(lo).WithDataFolder(data)
+                .WithExtraIncludedMasters(ModKey.FromFileName("Skyrim.esm"), upd)
+                .SingleThread().Write();
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+            File.Move(t, path, true);
+        }
+        if (map != null || isles != null)   // the steps read a mod's masters as a file read back would list them
+        {
+            mod.ModHeader.MasterReferences.Clear();
+            mod.ModHeader.MasterReferences.AddRange(lo.Where(k => k != modKey).Select(k => new MasterReference { Master = k }));
+        }
+        if (map != null) NewWorldMap.ApplyTo(mod, map, data);
+        if (isles != null)
+        {
+            Put(before ?? throw new ArgumentException("--isles needs --before"));
+            NewWorldWorldspaces.ApplyTo(mod, isles, map ?? throw new ArgumentException("--isles needs --map"), data, idsPath, boxes);
+        }
+        Put(outPath);
         Console.WriteLine($"newworld write: {outPath}: {k} cells with LAND, build {man.BuildId}, {new FileInfo(outPath).Length} bytes, {sw.Elapsed.TotalSeconds:F1} s");
         return 0;
     }
