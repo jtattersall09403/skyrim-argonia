@@ -183,9 +183,15 @@ def run(out, cells: set, ras) -> dict:
                 missing.append([x, y])
     extra = sorted([list(c) for c in have - cells])
     edges_by = {}
-    for x, y, fk, n in stitch.read_navm(out):
+    from tools.navmesh.memo import Memo, code_key
+    memo = Memo(out, "seams", code_key("province.py", "stitch.py", "nvnm.py", "memo.py"))
+
+    def edges(x, y, n):
         m = stitch.Mesh(x, y, n.verts.astype(np.float64).tolist(), n.tris["v"].astype(int).tolist(), [0] * len(n.tris))
-        edges_by[(x, y)] = seam_open_edges(m, n.tris["flags"].astype(int))
+        return seam_open_edges(m, n.tris["flags"].astype(int))
+    for x, y, fk, n, rec in stitch.read_navm(out, raw=True):    # a cell's open seam edges: its own record's alone
+        edges_by[(x, y)] = memo.get(memo.key(rec, x, y), lambda: edges(x, y, n))
+    memo.save()
     seams = seam_audit(edges_by)
     # components and landmasses
     lab_r, at = landmasses(ras, cells)
@@ -198,22 +204,28 @@ def run(out, cells: set, ras) -> dict:
         cc = np.clip(np.rint((pv.cent[:, 0] - g["x0"]) / g["step"]).astype(np.int64), 0, lab_r.shape[1] - 1)
         rr = np.clip(np.rint((g["ytop"] - pv.cent[:, 1]) / g["step"]).astype(np.int64), 0, lab_r.shape[0] - 1)
         lm = lab_r[rr, cc].astype(np.int64)
-        for c in np.unique(pv.labels):
-            sel = lm[pv.labels == c]
-            sel = sel[sel > 0]
-            comp_land[int(c)] = int(np.bincount(sel).argmax()) if len(sel) else 0
+        comp_land = {int(c): 0 for c in np.unique(pv.labels)}
+        on = lm > 0          # per component its most common landmass, the lowest on a tie (as bincount's argmax)
+        if on.any():
+            pair, cnt = np.unique(np.stack([pv.labels[on].astype(np.int64), lm[on]], 1), axis=0, return_counts=True)
+            o = np.lexsort((pair[:, 1], -cnt, pair[:, 0]))
+            pair = pair[o]
+            first = np.ones(len(pair), bool)
+            first[1:] = pair[1:, 0] != pair[:-1, 0]
+            comp_land.update({int(c): int(m) for c, m in pair[first]})
     main_land = comp_land.get(main, 0)
     land_best = defaultdict(lambda: (-1.0, -1))
     for c, lmk in comp_land.items():
         if comp_area[c] > land_best[lmk][0]:
             land_best[lmk] = (float(comp_area[c]), c)
     islands, cut, cut_ids = [], [], set()
+    _, first_tri = np.unique(pv.labels, return_index=True) if pv.n else (None, [])
     for c in np.argsort(-comp_area):
         c = int(c)
         if c == main:
             continue
         lmk = comp_land.get(c, 0)
-        cen = pv.cent[pv.labels == c][0]
+        cen = pv.cent[first_tri[c]]       # the component's first triangle
         row = {"m2": round(float(comp_area[c]), 1), "at": [round(float(cen[0])), round(float(cen[1]))]}
         if lmk != main_land and land_best[lmk][1] == c:
             islands.append(row)

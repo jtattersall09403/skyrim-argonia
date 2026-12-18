@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import math
 import struct
@@ -30,6 +31,7 @@ import numpy as np
 from tools.navmesh import nvnm, params, stitch
 from tools.navmesh import world as su
 from tools.navmesh.esm import subrecords
+from tools.navmesh.memo import Memo, code_key
 
 
 class Rasters:
@@ -199,6 +201,74 @@ def ground_gap(v: np.ndarray, tv: np.ndarray, cx: int, cy: int, ras: "Rasters", 
     return gap[np.abs(gap) <= 256]          # a navmesh on a placed object is not on the ground
 
 
+
+def _cell(x: int, y: int, n, here: np.ndarray, ras: "Rasters", cos_max: float) -> dict:
+    """One cell's part of the check: a pure function of its navmesh record and the rasters round it (memo.py)."""
+    v = n.verts.astype(np.float64)
+    tv = n.tris["v"].astype(int)
+    stand = {"tall": [0, 0], "low": [0, 0]}
+    if len(here):
+        off = ~covered(here[:, :2], v, tv)
+        for name, m in (("tall", here[:, 3] >= params.AGENT_HEIGHT), ("low", here[:, 3] < params.AGENT_HEIGHT)):
+            stand[name][0] += int(m.sum())
+            stand[name][1] += int((off & m).sum())
+    bad = degenerate_mask(v, tv)
+    lo, hi = ras.ground_band(v[:, 0], v[:, 1])
+    dg = _dist_band(v[:, 2], lo, hi)
+    wl = ras.water_at(v[:, 0], v[:, 1])
+    dw = np.where(np.isfinite(wl), np.abs(v[:, 2] - wl), np.inf)
+    d = np.minimum(np.minimum(dg, dw), ras.top_dist(v[:, 0], v[:, 1], v[:, 2], params.TOLERANCE_Z))
+    cen = v[tv].mean(axis=1)
+    clo, chi = ras.ground_band(cen[:, 0], cen[:, 1])
+    slope_max, steep = 0.0, 0
+    g = ((n.tris["flags"] & (nvnm.WATER | nvnm.PREFERRED)) == 0) & ~bad
+    if g.any():
+        a, b, c = v[tv[g, 0]], v[tv[g, 1]], v[tv[g, 2]]
+        nrm = np.cross(b - a, c - a)
+        cosz = np.abs(nrm[:, 2]) / np.linalg.norm(nrm, axis=1)
+        slope_max = float(np.degrees(np.arccos(np.clip(cosz.min(), -1, 1))))
+        steep = int((cosz < cos_max).sum())
+    lks = []
+    for ti in range(len(tv)):
+        fl = int(n.tris["flags"][ti])
+        for k in range(3):
+            if fl & nvnm.EDGE_LINK[k]:
+                lk = n.links[int(n.tris["e"][ti][k])]
+                p, q = v[tv[ti, k], :2], v[tv[ti, (k + 1) % 3], :2]
+                lks.append((ti, int(lk["navm"]) & 0xFFFFFF, int(lk["tri"]), tuple(sorted([tuple(p), tuple(q)]))))
+    lab = local_components(n)
+    ar = plan_area_m2(v, tv)
+    comp: dict = defaultdict(float)
+    for ti, l in enumerate(lab):
+        comp[int(l)] += float(ar[ti])
+    gx0, gy0 = su.cell_origin(x, y)
+    c0 = int(round((gx0 - ras.g["x0"]) / ras.g["step"]))
+    r0 = int(round((ras.g["ytop"] - gy0 - su.CELL_UNITS) / ras.g["step"]))
+    Q = su.LAND_VERTS
+    hh = np.asarray(ras.h[r0:r0 + Q, c0:c0 + Q], np.float64)
+    ww = np.asarray(ras.w[r0:r0 + Q, c0:c0 + Q])
+    ff = np.asarray(ras.f[r0:r0 + Q, c0:c0 + Q])
+    gr, gc = np.gradient(hh, su.VERTEX_SPACING_UNITS)
+    cosg = 1 / np.sqrt(1 + gr * gr + gc * gc)
+    jj, ii = np.mgrid[0:Q, 0:Q]
+    px, py = gx0 + ii * su.VERTEX_SPACING_UNITS, gy0 + su.CELL_UNITS - jj * su.VERTEX_SPACING_UNITS
+    dry = ~np.isfinite(ww)
+    inner = (ii >= 1) & (ii <= Q - 2) & (jj >= 1) & (jj <= Q - 2)  # away from the seams' half-voxel slack
+    rm = (ff & 1).astype(bool) & dry & inner
+    pts = np.stack([px[rm], py[rm]], axis=1).astype(np.float64)
+    road = (len(pts), int(covered(pts, v, tv).sum()))
+    deg = np.degrees(np.arccos(np.clip(cosg, -1, 1)))
+    walk = {}
+    for name, lo_, hi_ in (("under_30", -1, 30), ("30_to_40", 30, 40), ("40_to_45", 40, params.MAX_SLOPE_DEG)):
+        wm = dry & inner & (deg > lo_) & (deg <= hi_)
+        pts = np.stack([px[wm], py[wm]], axis=1).astype(np.float64)
+        walk[name] = (len(pts), int(covered(pts, v, tv).sum()))
+    return {"tris": len(tv), "stand": stand, "degenerate": int(bad.sum()),
+            "degenerate_at": [[x, y, int(ti)] for ti in np.nonzero(bad)[0][:10]],
+            "vdev": d.astype(np.float32), "over": int((d > params.TOLERANCE_Z).sum()),
+            "gap": ground_gap(v, tv, x, y, ras).astype(np.float32), "cdev": _dist_band(cen[:, 2], clo, chi).astype(np.float32),
+            "slope_max": slope_max, "steep": steep, "links": lks, "comp": dict(comp), "lab": lab, "road": road, "walk": walk}
+
 def run(out: Path) -> dict:
     ras = Rasters(out / "in")
     box = ras.g["cells"]
@@ -218,79 +288,44 @@ def run(out: Path) -> dict:
     pr = ras.probe
     pr_cell = np.floor(pr[:, :2] / su.CELL_UNITS).astype(int)
     stand = {"tall": [0, 0], "low": [0, 0]}  # probes on a navmeshed cell, and those of them the navmesh leaves a hole for
-    for x, y, fk, n in stitch.read_navm(out):
+    memo = Memo(out, "cells", code_key("checks.py", "params.py", "nvnm.py", "world.py", "memo.py"))
+    objs = (out / "in" / "objects.f32")
+    objs_key = hashlib.sha256(objs.read_bytes()).digest() if objs.exists() else b"-"
+    for x, y, fk, n, rec in stitch.read_navm(out, raw=True):
         local = int(fk.split(":")[0], 16)
-        v = n.verts.astype(np.float64)
-        tv = n.tris["v"].astype(int)
-        tri_count[local] = len(tv)
         here = pr[(pr_cell[:, 0] == x) & (pr_cell[:, 1] == y)]
-        if len(here):
-            off = ~covered(here[:, :2], v, tv)
-            for name, m in (("tall", here[:, 3] >= params.AGENT_HEIGHT), ("low", here[:, 3] < params.AGENT_HEIGHT)):
-                stand[name][0] += int(m.sum())
-                stand[name][1] += int((off & m).sum())
-        bad = degenerate_mask(v, tv)
-        degenerate += int(bad.sum())
-        degenerate_at += [[x, y, int(ti)] for ti in np.nonzero(bad)[0][:10 - len(degenerate_at)]]
-        lo, hi = ras.ground_band(v[:, 0], v[:, 1])
-        dg = _dist_band(v[:, 2], lo, hi)
-        wl = ras.water_at(v[:, 0], v[:, 1])
-        dw = np.where(np.isfinite(wl), np.abs(v[:, 2] - wl), np.inf)
-        d = np.minimum(np.minimum(dg, dw), ras.top_dist(v[:, 0], v[:, 1], v[:, 2], params.TOLERANCE_Z))
-        vdev.append(d)
-        gaps.append(ground_gap(v, tv, x, y, ras))
-        over += int((d > params.TOLERANCE_Z).sum())
-        cen = v[tv].mean(axis=1)
-        clo, chi = ras.ground_band(cen[:, 0], cen[:, 1])
-        cdev.append(_dist_band(cen[:, 2], clo, chi))
-        # slope of the ground triangles (neither water nor road)
-        g = ((n.tris["flags"] & (nvnm.WATER | nvnm.PREFERRED)) == 0) & ~bad
-        if g.any():
-            a, b, c = v[tv[g, 0]], v[tv[g, 1]], v[tv[g, 2]]
-            nrm = np.cross(b - a, c - a)
-            cosz = np.abs(nrm[:, 2]) / np.linalg.norm(nrm, axis=1)
-            max_slope_ground = max(max_slope_ground, float(np.degrees(np.arccos(np.clip(cosz.min(), -1, 1)))))
-            steep_ground += int((cosz < cos_max).sum())
-        # links
-        for ti in range(len(tv)):
-            fl = int(n.tris["flags"][ti])
-            for k in range(3):
-                if fl & nvnm.EDGE_LINK[k]:
-                    lk = n.links[int(n.tris["e"][ti][k])]
-                    other = int(lk["navm"]) & 0xFFFFFF
-                    links.add((local, ti, other, int(lk["tri"])))
-                    p, q = v[tv[ti, k], :2], v[tv[ti, (k + 1) % 3], :2]
-                    seam_xy[(local, ti, other, int(lk["tri"]))] = tuple(sorted([tuple(p), tuple(q)]))
-        # components
-        lab = local_components(n)
-        ar = plan_area_m2(v, tv)
-        for ti, l in enumerate(lab):
-            comp_area[(local, int(l))] += float(ar[ti])
-        navm_meta[local] = (n, lab)
-        # road and walkable coverage over the cell's own samples (dry)
         gx0, gy0 = su.cell_origin(x, y)
         c0 = int(round((gx0 - ras.g["x0"]) / ras.g["step"]))
         r0 = int(round((ras.g["ytop"] - gy0 - su.CELL_UNITS) / ras.g["step"]))
         Q = su.LAND_VERTS
-        hh = np.asarray(ras.h[r0:r0 + Q, c0:c0 + Q], np.float64)
-        ww = np.asarray(ras.w[r0:r0 + Q, c0:c0 + Q])
-        ff = np.asarray(ras.f[r0:r0 + Q, c0:c0 + Q])
-        gr, gc = np.gradient(hh, su.VERTEX_SPACING_UNITS)
-        cosg = 1 / np.sqrt(1 + gr * gr + gc * gc)
-        jj, ii = np.mgrid[0:Q, 0:Q]
-        px, py = gx0 + ii * su.VERTEX_SPACING_UNITS, gy0 + su.CELL_UNITS - jj * su.VERTEX_SPACING_UNITS
-        dry = ~np.isfinite(ww)
-        inner = (ii >= 1) & (ii <= Q - 2) & (jj >= 1) & (jj <= Q - 2)  # away from the seams' half-voxel slack
-        rm = (ff & 1).astype(bool) & dry & inner
-        pts = np.stack([px[rm], py[rm]], axis=1).astype(np.float64)
-        road_n += len(pts)
-        road_in += int(covered(pts, v, tv).sum())
-        deg = np.degrees(np.arccos(np.clip(cosg, -1, 1)))
-        for name, lo_, hi_ in (("under_30", -1, 30), ("30_to_40", 30, 40), ("40_to_45", 40, params.MAX_SLOPE_DEG)):
-            wm = dry & inner & (deg > lo_) & (deg <= hi_)
-            pts = np.stack([px[wm], py[wm]], axis=1).astype(np.float64)
-            walk[name][0] += len(pts)
-            walk[name][1] += int(covered(pts, v, tv).sum())
+        win = (slice(max(r0 - 2, 0), r0 + Q + 2), slice(max(c0 - 2, 0), c0 + Q + 2))   # what the cell's part reads
+        k = memo.key(rec, x, y, np.ascontiguousarray(ras.h[win]).tobytes(), np.ascontiguousarray(ras.w[win]).tobytes(),
+                     np.ascontiguousarray(ras.f[win]).tobytes(), here.tobytes(), objs_key, ras.g["x0"], ras.g["ytop"], ras.g["step"])
+        c = memo.get(k, lambda: _cell(x, y, n, here, ras, cos_max))
+        tri_count[local] = c["tris"]
+        for name in ("tall", "low"):
+            stand[name][0] += c["stand"][name][0]
+            stand[name][1] += c["stand"][name][1]
+        degenerate += c["degenerate"]
+        degenerate_at += c["degenerate_at"][:10 - len(degenerate_at)]
+        vdev.append(c["vdev"])
+        gaps.append(c["gap"])
+        over += c["over"]
+        cdev.append(c["cdev"])
+        max_slope_ground = max(max_slope_ground, c["slope_max"])
+        steep_ground += c["steep"]
+        for ti, other, otri, xy in c["links"]:
+            links.add((local, ti, other, otri))
+            seam_xy[(local, ti, other, otri)] = xy
+        for l, ar in c["comp"].items():
+            comp_area[(local, l)] += ar
+        navm_meta[local] = (n, c["lab"])
+        road_n += c["road"][0]
+        road_in += c["road"][1]
+        for name in walk:
+            walk[name][0] += c["walk"][name][0]
+            walk[name][1] += c["walk"][name][1]
+    memo.save()
     # symmetry
     asym = [lk for lk in links if (lk[2], lk[3], lk[0], lk[1]) not in links]
     bad_target = [lk for lk in links if lk[2] not in tri_count or not 0 <= lk[3] < tri_count[lk[2]]]

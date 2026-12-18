@@ -570,11 +570,12 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
     return dict(tot)
 
 
-def read_navm(out: Path):
-    """Every (x, y, formKey, Nvnm) written under out/navm, north to south."""
+def read_navm(out: Path, raw: bool = False):
+    """Every (x, y, formKey, Nvnm) written under out/navm, north to south; with `raw`, the record's bytes after them."""
     for p in sorted((out / "navm").glob("cy*.jsonl.gz"), key=lambda p: -int(p.name[2:6])):
         with gzip.open(p, "rt", encoding="ascii") as f:
             for line in f:
                 d = json.loads(line)
                 rec = base64.b64decode(d["navm"])
-                yield d["x"], d["y"], d["formKey"], nvnm.decode(dict(subrecords(rec[24:]))[b"NVNM"])
+                n = nvnm.decode(dict(subrecords(rec[24:]))[b"NVNM"])
+                yield (d["x"], d["y"], d["formKey"], n, rec) if raw else (d["x"], d["y"], d["formKey"], n)

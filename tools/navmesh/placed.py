@@ -450,8 +450,27 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
         for name, n in rec["producers"].items():
             tally["producers"][name]["fed"] += n
         probe += rec["probe"]
+    made = cache / "out" if cache is not None else None     # each cell row's file kept under the keys of the rows that reach it
+    if made is not None:
+        made.mkdir(exist_ok=True)
+    kept_out = set()
     for r in range(y0, y1 + 1):  # each cell row's file: the blocked columns of its cells and their border, from every row that reaches it
         ja, jb = r * per - bcols, (r + 1) * per + bcols
+        if made is not None:
+            near = [(t, keys[t]) for t in sorted(built) if abs(t - r) <= REACH_ROWS + 1]
+            ok = hashlib.sha256(repr((code, window, per, bcols, near)).encode()).hexdigest()
+            kf, rf = made / f"cy{r:+04d}.json", made / f"cy{r:+04d}.runs.i32"
+            kept_out.add(kf.name)
+            kept_out.add(rf.name)
+            try:
+                rec = json.loads(kf.read_text())
+                if rec["key"] == ok:
+                    tally["columns"] += rec["columns"]
+                    if rec["columns"] or rf.stat().st_size:
+                        shutil.copyfile(rf, out / f"cy{r:+04d}.runs.i32")
+                    continue
+            except (OSError, ValueError, KeyError):
+                pass
         parts = [a[(a[:, 0] >= ja) & (a[:, 0] < jb)] for s in sorted(built) for a in [built[s][0]] if len(a)]
         parts = [a for a in parts if len(a)]
         if not parts:
@@ -460,8 +479,16 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
         for a in parts:
             solid.paint(mask, window[0], ja, a)
         rr = solid.runs(mask, window[0], ja)
-        tally["columns"] += int(mask[bcols:bcols + per].sum())
+        cols = int(mask[bcols:bcols + per].sum())
+        tally["columns"] += cols
         rr.tofile(out / f"cy{r:+04d}.runs.i32")
+        if made is not None:
+            rr.tofile(rf)
+            kf.write_text(json.dumps({"key": ok, "columns": cols}))
+    if made is not None:
+        for f in made.iterdir():
+            if f.name not in kept_out:
+                f.unlink()
     np.save(out / "probe.npy", np.array(probe, np.float64).reshape(-1, 4))
     (out / "tally.json").write_text(json.dumps(tally, indent=1, sort_keys=True) + "\n")
     print(json.dumps({"placed rows": {"built": len(stale), "reused": reused}}), flush=True)
