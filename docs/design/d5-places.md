@@ -1,0 +1,51 @@
+# The lethal places (D5): the cast
+
+The owner's order (#128, 2026-12-18, item 62): "reauthor the place records for the other places (outposts and camps
+etc) that are currently in the D5 band. At most one of them should be a friendly place ... a bit like ghostgate in
+Morrowind. The other places need to be reauthored as exciting, deep-marsh, dungeon-style locations ... Overhaul their
+place records completely." The rules they are authored by are in
+[late-game-dangerous-places](../research/world/late-game-dangerous-places.md), section 9.
+
+Sixteen places hold the lethal band in the place database (strength inside or the place's own band D5). The
+Kothringi capital (new) and Kyrenos belong to the story lane's main-quest work (the owner chose option B). Of the
+other fourteen, Ixu-Maan is the one friendly place. Four are settings of faction lines and the main quest, so each
+re-authored record keeps what those quests need there (listed under "Kept for the quests").
+
+| Place (region) | The idea | Above ground | Below ground | Foes | Reward | Unlike the others |
+|---|---|---|---|---|---|---|
+| **Ixu-Maan** (Murkwood, south of Helstrom) | **The Last Lamp**: the one friendly post, the marsh's Ghostgate. The Root-Folk's lamp on the rise is the last light before the heart of the marsh. | a staked rise with the lamp tower, the nest-pit, the Sisei-Xul grave-ground, a warden's hall | none | none inside; the heart of the marsh beyond | beds, a cook fire, a quartermaster (potions, arrows, poultices), a trainer, the wardens who will send the player into the marsh | the only place where the player is safe |
+| **Tseli-Oon** (Murkwood, north-east of Helstrom) | **The Dead Worm**: a Hist root died here, and the rootworm tunnel it fed went dead with it. Root zealots guard the bank and let nobody near the dead root. | the old sap station taken by the zealots: hide shelters, bled trees, a ring of stakes | the dead rootworm tunnel: a long tube of root and old sap running down to the root-knot | Hist-root zealots above; sap-made gaunts and voriplasms in the tunnel; a Xal-Krona at the root-knot | a lump of the dead root's amber, worn as a charm (a named unique); the zealots' sap-skins | a living, organic tunnel; the only place whose foes are made of sap |
+| **Gaxu-Reet** (Murkwood, the delta) | **The Dark Under the Delta**: the Ghost People, who are born unable to lay and steal eggs to raise as their own, have come up under the old egg station. | the egg station emptied: nest-pits dug out from below, platforms bare; by day nothing moves | the drowned hatchery: a sunken pre-Duskfall xanmeer under the junction, unlit, its egg-niches full of stolen clutches | Veeskhleel (Ghost People) who hunt in the dark; giant leeches in the flooded tiers | the Ghost People's night-hood (a named unique); the stolen clutches to carry back | the dark dungeon: no light below, an enemy that hunts by stealth |
+| **Hokal-Ush** (Murkwood, east of Helstrom) | **The Stone Hunters**: the medusas came out of the wood, and the feather-hunters stand on their hummock as statues. | the hunters' hummock with its stone hunters, feather racks, medusas in the reeds | the gorgon's grotto: a flooded cave under the hummock, pools and roots | medusas above; the gorgon below | the fellrunner armband, which canon says lets a hunter cross Murkwood unseen (a named unique) | a fight against gaze; the statues tell the story |
+| **Vesh-Aneel** (Murkwood, south-west of Helstrom) | **The Fire on the Hummock**: the only dry ground for miles is an old burial mound. Its fire lights itself, and wisps lead travellers into the deep water. | the hunters' lone hummock, the fire that burns with nobody to tend it, the lost guide's party in the reeds | the barrow inside the hummock: the old Argonian dead in root-wrapped niches | wisps over the water by night; the dead in the barrow; a wispmother in the burial chamber | the wispmother's veil (a named unique); grave-goods in the niches | the night place: harmless by day, deadly after dark |
+| **Hutan-Ketu** (Murkwood, west edge) | **The Thunder Pen**: the Hutan-Tzel kept a storm-wamasu penned under their post by the rule of their rune-totem. The totem was broken, and the beast killed the post. | the dead go-between post: a burnt palisade, a split totem, the canoe shed | the flooded pen-cave under the bank, its water charged with lightning | wamasu young in the shallows; the storm-wamasu in the pen | the broken totem's rune-stone, worn as an amulet against lightning (a named unique) | the beast lair: a swim, and one great beast |
+| **Dry-Fang Camp** (Murkwood, north of Helstrom) | **The Paymaster's Vault**: the Naga road-robbers camp on the mound over an Imperial plantation post, and have never opened its strongroom. | the Naga camp among fallen Imperial walls | the Imperial cellars, a flooded cistern and the paymaster's strongroom behind a Master lock | tribeless Naga raiders; slaughterfish in the cistern; the old leader | the paymaster's strongbox (a gold hoard) and an Imperial officer's sword (a named unique) | the lock and key gate; Imperial stone in the marsh |
+| **Salt-Tooth Camp** (Murkwood, south-west of Helstrom) | **The Brine Pits**: the Naga make their captives cut salt from a brine spring under the mound, and sell the salt and stolen feathers. | the salt-crusted camp, feather-poles, the pit-head | the salt caves: brine pools, captives' pens, the cutting faces | tribeless Naga raiders; the Naga's river beast in the deep brine pool; the one-eyed leader | the leader's fang-dagger, Salt-Tooth (a named unique); captives freed | the rescue: people to free, a working place |
+| **Mud-Croak Camp** (Murkwood, west) | **The Spawning Mere**: the toad-folk believe their dead live on as toads in the pools, and they guard the grotto under the mere where the dead are given to the water. | the Paatru mud huts on the mere's edge | the spawning grotto: a mud-shrine among pools of great frogs | Paatru warriors; death hoppers in the grotto; the croaking elder | the elder's mudstone (a named unique); or passage by parley, with a tuned chime as the gift | the tribe that can be talked to; a fight that need not happen |
+| **Meris-Keth** (Banujha Basin) | **The Village That Did Not Stake Its Dead**: a dead stilt village round a grey Hist, smugglers in the dry halls, the unstaked dead under the walkways. | tiers of stilt halls on walkways, the smugglers' store, the leafless Hist | the root-hollow under the dead Hist, where the unstaked dead lie in the water | Khajiit smugglers above; the unstaked dead below and on the walkways at night; the first of the dead in the hollow | the last grave-stake of the village, a staff against the dead (a named unique); the moon-sugar store | two foes who are each other's danger; a dying Hist |
+| **Ra'tal Den** (Banujha Basin) | **The Fox-Folk's Warren**: a Lilmothiit dome where the fox-folk once hid their young, now the Shadowscales' secret trial ground. | the grassed dome and its pools | the dark passages, the hearth chamber and the kit-warren behind it, set with the trial's traps | crocodiles in the pools; mudcrabs and a giant crab in the warren | the fox-folk's kit-charm (a named unique) in the hidden kit-cache | a short trap run, a counterweight to the great places |
+| **Kaochalit** (Chixathe Mesa) | **The House Under the Well**: the seat of the necromancers of House Cardruhn in a flu-dead Velothi town. | roofless Velothi houses round the well, the house's watch, the outer tomb | the lower halls, the flu-dead and the hall under the well | the house's living necromancers and their bound dead; a risen priestess of Mephala | as the Sisei-Xul line sets it; a necromancer's tomes and a fifth-tier chest | living enemies at home; the only necromancers' seat |
+| **Vorannuhl** (Chixathe Mesa) | **The Deepest Hall**: the deepest Velothi ruin of the east, holding a seal-stone of the main quest. | fallen towers and the outer yard of Sarpa raiders; the high tower with its armoury | the deep halls half sunk into the mesa, and the vault behind the bronze-locked door | Sarpa raiders; the household's flu-dead; the Velothi wraith lord | the seal-stone (main quest), the household's hoard | the main quest's own place; the tower climb and the long descent |
+| **Sahlpesh Cave** (Chixathe Mesa) | **The Nest Chimney**: the winged Sarpa nest up a chimney inside the mesa. The cave goes up, not down. | a bone-strewn mouth in the cliff | the chimney: ledges and rope bridges rising to the nest gallery at the top | Sarpa archers and spearmen on the ledges; the war-leader in the nest gallery | the war-leader's bow (a named unique); the stolen Stone-Sleeper eggs | a climb upward inside a cave |
+| **Hanaxi Roost** (Chixathe Mesa) | **The Shelf Camp**: the Sarpa warband's camp on a shelf above a gorge. A short, hard, open fight. | the shelf, the tents and the feather-poles above the drop | none | Sarpa archers and spear-bearers; the chief | a fifth-tier chest in the chief's tent | the counterweight: open air, short, no prize but gold and gear |
+
+## Kept for the quests
+
+- **Meris-Keth**: Drips-From-Eaves in the headman's hall with the smugglers' captain, and the Shadowscales on the
+  walkways (Lampbearers 13).
+- **Ra'tal Den**: the hearth chamber, the dark passages, the mudcrabs and the giant mudcrab (Lampbearers 14,
+  Shadowscales 13).
+- **Kaochalit**: the herbalist in the outer tomb, the flu-dead of the lower halls, the hall under the well with the
+  priestess and Morvayn, the back way at the well's foot (Sisei-Xul 13).
+- **Ixu-Maan**: the nest-pit, the grave-ground of the Sisei-Xul and the way the Salt-Tooth Naga come at it (Sisei-Xul
+  11).
+- **Salt-Tooth Camp**: its Naga, who raid Ixu-Maan in Sisei-Xul 11.
+- **Vorannuhl**: the Sarpa raiders of the outer yard with the bronze key, the plague-dead, the wraith lord in the vault
+  behind the bronze door, the seal-stone (MN13, MN16).
+
+## What changes beyond the records
+
+- Five friendly outposts become hostile or abandoned places. Their region pages, Helstrom's promises that name them,
+  the travel menu and the ties are brought into line in the same work.
+- Salt-Tooth's feather armband moves to Hokal-Ush, where the lost hunter wore it.
+- No quest is written for these places (owner's order). The places are ready for later hard minor quests.
