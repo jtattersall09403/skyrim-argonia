@@ -209,3 +209,4 @@
 {"slug": "i128-76", "title": "MN05: I stole from the pack right in front of the guards and nothing happened", "steps": ["landed", "deployed", "seen"], "evidence": "issue #128 item 76", "at": "2026-12-18T11:35:52Z"}
 {"slug": "loading-fact-italic", "title": "Loading screen facts stay in the same italic font as the artifact showed", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-18", "at": "2026-12-18T12:38:19Z"}
 {"slug": "menu-dollar-signs", "title": "Main menu options shown with dollar signs in the lead's stills: why", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-18", "at": "2026-12-18T12:38:52Z"}
+{"slug": "menu-selector-icon", "title": "Our own selector icon for the main menu, made with Fal, in our setting's visual language (not the Nordic knot)", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-18", "at": "2026-12-18T12:39:21Z"}
