@@ -476,6 +476,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     cleared = {c.get("ref") for c in io.read_jsonl(pdir / "clear.jsonl")}
     placed = [r for r in refs if r.get("kind") in geom.SOLID_KINDS]
     bad += clearmod.stray(world, cleared, placed, bases, paths)
+    bad += clearmod.unfounded(io.read_jsonl(pdir / "clear.jsonl"), refs, bases, paths)
     # 14b. each way in from a road painted grassless from the world road to its threshold, no plant on it
     from tools.places.draft import roadway
     bad += roadway.place_faults(place_id, places)

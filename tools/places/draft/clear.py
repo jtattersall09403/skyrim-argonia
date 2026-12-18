@@ -104,6 +104,30 @@ def stray(world: list[dict], cleared: set, placed: list[dict], bases: dict, path
     return bad
 
 
+UNFOUNDED = CAP + DOORWAY   # units: past this from every placed thing and street, no rule of the stage clears a plant
+
+
+def unfounded(rows: list[dict], placed: list[dict], bases: dict, paths: list[dict]) -> list[str]:
+    """A clear row that says its plant stands inside a placed footprint while the plant is farther than UNFOUNDED from
+    every placed thing's box and every street point: no rule of the clearance stage makes such a row from these place
+    files (a row taken from another run's output). The cure is the stage itself: `python -m tools.places draft
+    clearance <place> --whole`, its rows committed as it writes them."""
+    things = [b for b in placed if "pos" in b]
+    pts = [q for p in paths for q in p.get("points") or []]
+    bad = []
+    for r in rows:
+        if r.get("by") != "draft" or r.get("why") != "inside a placed footprint" or "pos" not in r:
+            continue
+        x, y = r["pos"][0], r["pos"][1]
+        near = min([rect_dist(b, bases, x, y) for b in things] + [math.hypot(q[0] - x, q[1] - y) for q in pts],
+                   default=1e9)
+        if near > UNFOUNDED:
+            bad.append(f"clear row {r.get('ref')} ({r['base']}) says inside a placed footprint but stands {near:.0f} "
+                       "units from every placed thing and street: not the clearance stage's row "
+                       "(python -m tools.places draft clearance <place> --whole)")
+    return bad
+
+
 # the reasons `apply`, `along` and `across` give: the clearance stage's own rows. A draft row with any other reason (a
 # plant cleared off the world's road by the ways check) is another step's and the stage keeps it
 STAGE_WHYS = ("inside a placed footprint", "doorway", "street", "square", "building", "its body lies across a street",
