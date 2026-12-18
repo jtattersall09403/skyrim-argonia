@@ -826,6 +826,7 @@
 {"item": "ask:i128-50:deployed", "state": "done", "evidence": "the play machine updated with main at 0985875d9", "at": "2026-12-16T10:05:30Z"}
 {"item": "ask:i128-51:deployed", "state": "done", "evidence": "the play machine updated with main at 0985875d9", "at": "2026-12-16T10:05:30Z"}
 {"item": "ask:i128-56:deployed", "state": "done", "evidence": "the play machine updated with main at 0985875d9", "at": "2026-12-16T10:05:30Z"}
+{"item": "ask:i128-65", "state": "start", "by": "rewards-128b", "evidence": "rewards-128b", "at": "2026-12-18T11:48:16Z", "lane": "worktree-agent-a36ebdae3b945e54c"}
 {"item": "ask:i128-66", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:43Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
 {"item": "ask:i128-67", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:43Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
 {"item": "ask:i128-68", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:44Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
