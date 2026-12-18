@@ -1175,3 +1175,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "stop", "kind": "looking", "start": 1797604938.62, "end": 1797604939.35, "secs": 0.7, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797594029", "args": "helstrom stop", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "at", "kind": "looking", "start": 1797604939.52, "end": 1797604974.78, "secs": 35.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797594029", "args": "helstrom at helstrom.LOOK192FHPLACE --stand --noon", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "at", "kind": "looking", "start": 1797605000.17, "end": 1797605078.02, "secs": 77.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797594029", "args": "helstrom at helstrom.LOOK192FHPLACE --stand -93330,81640 --eye --noon --plain", "counts": {}}
+{"t": "phase", "at": 1797605107.14, "name": "land", "note": "", "pass": "p1797594029"}
