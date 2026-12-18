@@ -413,7 +413,7 @@ note (`docs/design/d5-places.md`) follow them.
    rewards each fight on the way. Every fight names its reward.
 8. **A safe anchor at the edge of the worst country** (Ghostgate, section 2.1): one friendly post, with beds, a cook
    fire, a trader, training and the people who will later send the player into the marsh.
-9. **A counterweight** (Bthanchend, section 2.5): one or two places are short and plain, the same band with a smaller
-   prize, so that not every trip is an epic.
+9. **Short places still have a hook** (Bthanchend, section 2.5, is the warning: players call it mundane): one or two
+   places are short, the same band, but each has its own turn and its own prize that a player would cross the marsh for.
 10. **Deliverable in Skyrim** (FORMAT.md): no rising water, no collapsing floors, no moving machines. Danger comes
    from foes, traps, darkness, drops and deep water a player can drown in, and from nothing else.
