@@ -864,3 +864,4 @@
 {"item": "ask:i128-61:landed", "state": "done", "evidence": "db8a29271: Main quest option B (owner #128): quest 15 is The Singing Door, Kyrenos then Orestheia, the Kothringi capital; the order", "at": "2026-12-18T12:16:27Z"}
 {"item": "ask:i128-60:landed", "state": "done", "evidence": "db8a29271: Main quest option B (owner #128): quest 15 is The Singing Door, Kyrenos then Orestheia, the Kothringi capital; the order", "at": "2026-12-18T12:16:27Z"}
 {"item": "ask:i128-68:landed", "state": "done", "evidence": "33fb38a22: six places level with the relief: outpost-m13-m65 reseated (25 refs, seat green), Helstrom's promise row says Saxeena's ", "at": "2026-12-18T12:19:54Z"}
+{"item": "ask:i128-66:landed", "state": "done", "evidence": "e08220286: LOD grass on at 4%: DynDOLOD's output on the instance disk G:; grass LOD measured on the small world at 18.2 MB a percen", "at": "2026-12-18T12:24:53Z"}
