@@ -700,7 +700,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 12 | boats to Archon, Inoja and Noota Nara; Fort Chalkmoth is about 170 m on foot from Noota Nara |
 | 13 | boats to Lilmoth and Bell Station; the long dive to Teku-Sul, about 890 m from the station (the database's approach is the shorter 770 m dive from Lilmoth's quay), is the plot's own hard journey; boats back to Helstrom for the rank |
 | 14 | boats to Blackrose; the prison is about 280 m on foot |
-| 15 | boats to Kharaxos; Kyrenos is about 950 m on foot by way of Oeneas (510 m over the water to Oeneas, then the track 440 m west); then back to Helstrom and out of its gate on foot into the heart of Murkwood to Orestheia, the one long walk through lethal country that the plot means (its distance is measured when the place is sited) |
+| 15 | boats to Kharaxos; Kyrenos is about 950 m on foot by way of Oeneas (510 m over the water to Oeneas, then the track 440 m west); then back to Helstrom and out of its gate on foot into the heart of Murkwood to Orestheia, about 1.2 km south-east of Helstrom in a straight line, past Ixu-Maan to the river junction at Gaxu-Reet and along its broken causeway: the one long walk through lethal country that the plot means |
 | 16 | boats to Noota Nara; Vorannuhl is about 450 m on foot |
 | 17 to 19 | to Helstrom with the three stones, then boats to Bell Station and the long dive again |
 

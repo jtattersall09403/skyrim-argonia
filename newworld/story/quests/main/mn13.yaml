@@ -156,6 +156,7 @@ placements:
       the gate, a step from the door out of the east halls'}}
 - {ref: marker.mn13.blackrose-prison, kind: marker, placeName: Blackrose Prison, anchor: {place: blackrose-prison, rule: surface, need: the prison gate}}
 - {ref: marker.mn13.orestheia, kind: marker, placeName: Orestheia, anchor: {place: orestheia, rule: surface, need: the ruined city's gate}}
+- {ref: marker.mn13.kyrenos, kind: marker, placeName: Kyrenos, anchor: {place: kothringi-ruin-m12-m93, rule: surface, need: the music-hall's columns}}
 - {ref: marker.mn13.vorannuhl, kind: marker, placeName: Vorannuhl, anchor: {place: velothi-ruin-23-m73, rule: surface, need: the ruin's outer
       yard}}
 hooks: []
@@ -378,7 +379,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn13.90
-  journalText: "Never-Writes-Twice made me a Reel-Ka, a Warrior of the order. She gave me its heavier armour and three hundred gold. As one of the Toh-Reel-Ka, I have a free bed in any fort of the Archwardens, the soldiers who man the old forts. Her orders are to take all three seal-stones before the Unbound do, from Blackrose Prison, Orestheia and Vorannuhl in any order. She wants them brought to her before anyone goes near the gate. She has marked all three places on my map. Blackrose is the least dangerous of them. Vorannuhl is the most dangerous."
+  journalText: "Never-Writes-Twice made me a Reel-Ka, a Warrior of the order. She gave me its heavier armour and three hundred gold. As one of the Toh-Reel-Ka, I have a free bed in any fort of the Archwardens, the soldiers who man the old forts. Her orders are to take all three seal-stones before the Unbound do, from Blackrose Prison, Orestheia and Vorannuhl in any order. She wants them brought to her before anyone goes near the gate. She has marked all three places on my map. Orestheia is the Kothringi capital in the deep marsh south-east of Helstrom, and its knights' door opens only to their music. She has also marked Kyrenos, a Kothringi music-hall in the Banujha Basin, where that music is still remembered."
   onEnter:
   - setFactionRank: [faction.toh-reel-ka, 2]
   - giveItem: [thing.mn13.reelka-cuirass, 1]
@@ -388,16 +389,17 @@ stages:
   - grantMapMarker: marker.mn13.blackrose-prison
   - grantMapMarker: marker.mn13.orestheia
   - grantMapMarker: marker.mn13.vorannuhl
+  - grantMapMarker: marker.mn13.kyrenos
   learns: [fact.mn13.orders]
   ending: complete
   endingId: e-reel-ka
   information:
     going: I am a Reel-Ka; the order wants all three seal-stones before the Unbound.
     next: Take the three stones from Blackrose Prison, Orestheia and Vorannuhl, in any order (MN14 to MN16).
-    ways: Any order; the journal ranks them by danger.
+    ways: Any order; Orestheia needs the knights' tune from Kyrenos first.
     carriers:
     - {know: the rank and its rewards, by: [journal, 'line:topic.mn13-report']}
-    - {know: the three places, by: [journal, 'marker:marker.mn13.blackrose-prison', 'marker:marker.mn13.orestheia', 'marker:marker.mn13.vorannuhl']}
+    - {know: the three places, by: [journal, 'marker:marker.mn13.blackrose-prison', 'marker:marker.mn13.orestheia', 'marker:marker.mn13.vorannuhl', 'marker:marker.mn13.kyrenos']}
 - id: 95
   place: helstrom
   journal: text.journal.mn13.95
@@ -507,7 +509,7 @@ topics:
     last king; when the king fell, his priests shut the tower''s lowest halls, the way to the Root (where the roots of every Hist meet under the sea and the Eye sits), behind this gate;
     they cut three seal-stones, one for each socket, and sent them far apart so that no one hand could open it; set all
     three and the gate opens, no fewer; one went with a masked thief who sought the Eye and died in the cells of Blackrose
-    Prison, and the warden took it into his vault; one lies in Orestheia, the Kothringi capital in the heart of Murkwood,; one in the deepest hall of
+    Prison, and the warden took it into his vault; one the Kothringi knights, who guarded the kings'' road, carried home to their capital, Orestheia, in the heart of Murkwood, and sealed behind a door that only their music opens; one in the deepest hall of
     Vorannuhl. Checks: nothing. Does: sets stage 30.'
   uses: [fact.mn13.seal-stones, fact.mn13.where-stones]
   new: true
@@ -550,7 +552,9 @@ topics:
     Toh-Reel-Ka as the Xeech-Leel''s own; with the three stones the order
     can open the gate to the Root and use the Eye of Argonia where it sits; her orders are to take all three stones before
     the Unbound do and bring them to her before anyone goes near the gate; she marks Blackrose Prison, Orestheia and Vorannuhl and says to take them in any
-    order, Blackrose the least dangerous and Vorannuhl the worst. Checks: nothing. Does: sets stage 90.'
+    order; Orestheia is the Kothringi capital, a walk south-east of Helstrom into the deep marsh past Gaxu-Reet, the
+    biggest and deepest of the three; its knights'' door opens only to their music, and the one place where that music
+    is still remembered is Kyrenos, a Kothringi music-hall in the Banujha Basin, whose dead still play; she marks it too. Checks: nothing. Does: sets stage 90.'
   uses: [fact.mn13.orders]
   new: true
 - id: topic.mn-ranks
