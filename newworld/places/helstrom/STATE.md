@@ -18,8 +18,10 @@
   couples share doubles, Saxeena lodges in .16; full check 25/25 green at 24a132198. Accepted: facing boards behind
   furniture backs in .4 and .17; .8's beds at the dome wall; .3 and .2 overlaps by the maker's pieces.
 ## 2026-12-18 #128 item 72 (lane helstrom-128b, report ~/.argonia/state/helstrom-128b-128.md): signposts and lights
-  by wayfinding.md: 12 direction posts (palette kind direction-post, arms named by ref `shown`), a Xanmeer brazier
-  at each, Raven Rock lantern posts along the dark lanes (24 m apart at most). IN PROGRESS: see the report.
+  by wayfinding.md: 12 direction posts (palette kind direction-post, at most 4 arms, each named by ref `shown`), a
+  Xanmeer fire at each fork, 30 torchbug jars on Root-Folk walkway poles (scale 2, jar seated on the top) along the
+  lanes; no dark run over 30 m. Place check 25/25 green; landed. Owed: the night look and the arms' crosshair names
+  in the game (walker cards, NEW-SHAPE).
 - Traps: warm the index with `git status` before the first look. Source rows unchanged by us live in the source
   bundle, not refs.jsonl: list a room with tools.places.look.scene.Scene.
 - Speed: work by numbers, not stills: `look in <room> probe <id>` gives each box; `interiors check --session` after
