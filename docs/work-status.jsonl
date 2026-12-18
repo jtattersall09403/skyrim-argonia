@@ -942,3 +942,4 @@
 {"item": "ask:mn15-blocks:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
 {"item": "ask:eco-check-red:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
 {"item": "ask:menu-talon-and-font:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}
+{"item": "ask:rewards-useful:landed", "state": "done", "evidence": "17a5081a3; world run nw-rebuild128e green; read-back 975 of 975, 0 faults", "at": "2026-12-18T23:58:45Z"}
