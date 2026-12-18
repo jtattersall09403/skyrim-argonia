@@ -174,7 +174,7 @@ static class QuestForm
         public Dictionary<(FormKey world, int x, int y), FormKey> Grid = [];
         public Dictionary<FormKey, FormKey> CellWorld = [];
         public Dictionary<FormKey, P3Float> Arrivals = [];
-        public Dictionary<FormKey, INavigationMeshGetter> NavWin = [];
+        public NavWinners? NavWin;
         public Dictionary<FormKey, (string Quest, string Name)> CellNames = [];   // an interior's name, by the first form to name it
         public List<P3Float> Stood = [];   // where the people placed on navmesh stand, so no two share a spot
         public Dictionary<string, (string Quest, string Same, FormKey Placed, FormKey Base, bool Npc, bool Created)> Shared = [];   // a load door: where the player comes out of it
@@ -1498,10 +1498,54 @@ static class QuestForm
         }
         return best;
     }
-    static Dictionary<FormKey, INavigationMeshGetter> Navs(Ctx c)
+    static NavWinners Navs(Ctx c)
     {
-        if (c.NavWin.Count == 0) { Survey.Lap("navs: before"); foreach (var m in c.Mods) foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>()) if (n.Data != null) c.NavWin[n.FormKey] = n; Survey.Lap("navs: after"); }
+        if (c.NavWin == null) { Survey.Lap("navs: before"); c.NavWin = new NavWinners(c); Survey.Lap("navs: after"); }
         return c.NavWin;
+    }
+    /// The winning navmesh of each form key (the last plugin's copy with data), read on first touch from the cell that
+    /// holds it, so a walk into any cell still finds its mesh: the table keeps each mesh's cell, never every mesh's
+    /// record (every navmesh of the load order held whole was a quarter of a seed's live heap, 2026-12-18).
+    sealed class NavWinners
+    {
+        readonly Ctx c;
+        readonly Dictionary<FormKey, (FormKey a, FormKey b)> cellOf = [];   // a world mesh's cell by its coordinates read either way round (PlaceCheck reads them so)
+        readonly Dictionary<FormKey, INavigationMeshGetter> loose = [];   // a mesh whose cell the grid does not hold
+        readonly Dictionary<FormKey, INavigationMeshGetter?> got = [];
+        public NavWinners(Ctx c)
+        {
+            this.c = c;
+            foreach (var m in c.Mods)
+                foreach (var n in m.EnumerateMajorRecords<INavigationMeshGetter>())
+                {
+                    if (n.Data is not { } d) continue;
+                    var cell = d.Parent switch
+                    {
+                        IWorldspaceNavmeshParentGetter w => (c.Grid.GetValueOrDefault((w.Parent.FormKey, w.Coordinates.X, w.Coordinates.Y)),
+                                                             c.Grid.GetValueOrDefault((w.Parent.FormKey, w.Coordinates.Y, w.Coordinates.X))),
+                        ICellNavmeshParentGetter cp => (cp.Parent.FormKey, FormKey.Null),
+                        _ => (FormKey.Null, FormKey.Null),
+                    };
+                    if (cell.Item1.IsNull && cell.Item2.IsNull) { loose[n.FormKey] = n; cellOf.Remove(n.FormKey); }
+                    else { cellOf[n.FormKey] = cell; loose.Remove(n.FormKey); }
+                }
+        }
+        public bool TryGetValue(FormKey k, out INavigationMeshGetter n)
+        {
+            if (loose.TryGetValue(k, out n!)) return true;
+            if (!got.TryGetValue(k, out var hit))
+            {
+                hit = null;
+                if (cellOf.TryGetValue(k, out var cell))
+                    foreach (var cp in c.Placed.Copies(new[] { cell.a, cell.b }.Where(x => !x.IsNull)))
+                        foreach (var nv in cp.NavigationMeshes)
+                            if (nv.FormKey == k && nv.Data != null) hit = nv;
+                got[k] = hit;
+            }
+            n = hit!;
+            return hit != null;
+        }
+        public INavigationMeshGetter this[FormKey k] => TryGetValue(k, out var n) ? n : throw new KeyNotFoundException(k.ToString());
     }
     /// Whether a walk over the winning navmeshes joins two spots: from the triangle nearest one to the triangle nearest the
     /// other, across the triangles' shared edges and the edge links between navmeshes.

@@ -15,7 +15,7 @@
  },
  "seed-forms": {
   "date": "2026-11-29",
-  "what": "records read when a step asks",
+  "what": "records read when a step asks; 2026-12-18: navmesh winners read per cell on first touch (QuestForm NavWinners), 3.29 -> 3.07 GB peak, plugin and read-back byte-identical",
   "before": "7.7 GB, 70 s",
   "after": "3.5 GB, 60-79 s",
   "source": "docs/machine-moves.md"
@@ -67,7 +67,8 @@
   "what": "looked at: no holder over 6% of the tree (catalogue 125 MB needed by every asset resolve); single-room mode and a 5 min idle close",
   "before": "4.30 GB one record",
   "after": "1.9-2.1 GB measured for overview and views",
-  "source": "admission-128.md round 6"
+  "source": "admission-128.md round 6",
+  "cut": false
  },
  "time": {
   "date": "2026-12-18",
@@ -88,34 +89,39 @@
   "what": "measured: live heap 0.85-1.88 GB, the rest GC slack; a heap bound at 2.35 GB ran out of memory in queststarts and took 265 s against 208: rejected, unbounded kept",
   "before": "2.3-3.0 GB",
   "after": "unchanged (measured irreducible by a bound)",
-  "source": "~/.argonia/state/process-128b.md round 3"
+  "source": "~/.argonia/state/process-128b.md round 3",
+  "cut": false
  },
  "queststarts": {
   "date": "2026-12-18",
   "what": "runs inside the one `many` process since Many.cs (plugin.sh quests); its own kind's records are older standalone runs",
   "before": "2.3-2.4 GB",
   "after": "its peak is the many list's",
-  "source": "~/.argonia/state/process-128b.md round 3"
+  "source": "~/.argonia/state/process-128b.md round 3",
+  "cut": false
  },
  "questcheck": {
   "date": "2026-12-18",
   "what": "runs inside the one `many` process; the 4.31 GB record is a standalone run of an old build ('questcheck old')",
   "before": "4.31 GB",
   "after": "its peak is the many list's",
-  "source": "~/.argonia/state/process-128b.md round 3"
+  "source": "~/.argonia/state/process-128b.md round 3",
+  "cut": false
  },
  "studio": {
   "date": "2026-12-18",
   "what": "looked at: under 1 GB, the small-job line; nothing worth a cut",
   "before": "0.86-0.96 GB",
   "after": "unchanged",
-  "source": "~/.argonia/state/process-128b.md round 3"
+  "source": "~/.argonia/state/process-128b.md round 3",
+  "cut": false
  },
  "proto.py": {
   "date": "2026-12-18",
   "what": "a lane's prototype (relief-plan), not a pipeline tool; admitted by its measured peak",
   "before": "4.9-5.3 GB",
   "after": "not a pipeline tool",
-  "source": "admission-128.md, every admission kind has a row"
+  "source": "admission-128.md, every admission kind has a row",
+  "cut": false
  }
 }

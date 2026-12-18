@@ -123,7 +123,9 @@ def memory(est: dict | None = None, optimised: dict | None = None, last: dict | 
     lines = []
     for rank, (name, f) in enumerate(sorted(fams.items(), key=lambda kv: -kv[1]["score"]), 1):
         done = optimised.get(name)
-        state = f"optimised {done.get('date', '')}" if done else "NOT YET OPTIMISED"
+        # a row with "cut": false was measured and no cut found (its "what" says why): never called optimised
+        state = ("NOT YET OPTIMISED" if not done else f"measured, no cut found {done.get('date', '')}"
+                 if done.get("cut") is False else f"optimised {done.get('date', '')}")
         lines.append(f"{rank:2d}. {name}: {f['score']:.1f} GB-runs over {f['runs']} runs, {state}; largest {f['top'][1]}")
     grown = [f"grew since the last reading: {k} {last[k]:.2f} -> {v:.2f} GB" for k, v in sorted(newest.items())
              if last and k in last and v > last[k] * GROWTH]

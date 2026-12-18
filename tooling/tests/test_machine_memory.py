@@ -53,3 +53,12 @@ def test_keep_busy_reads_the_machines_use_between_two_reads():
     spec.loader.exec_module(kb)
     assert kb.machine_pct((1000, 900), (2000, 1850)) == 5.0
     assert kb.machine_pct((1000, 900), (1000, 900)) == 0.0
+
+
+def test_a_family_measured_with_no_cut_is_never_called_optimised(tmp_path, monkeypatch):
+    import json
+    import machine_memory as M
+    src = open(M.__file__).read()
+    assert '"cut") is False' in src and "measured, no cut found" in src
+    rows = json.loads((M.OPTIMISED).read_text())
+    assert rows["many"].get("cut") is False
