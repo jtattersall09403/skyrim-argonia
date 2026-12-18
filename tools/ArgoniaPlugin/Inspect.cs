@@ -115,7 +115,7 @@ static class Inspect
                 foreach (var m in mods) foreach (var n in m.Npcs.Where(n => n.FormKey == FormKey.Factory(key)))
                 {
                     var r = races.GetValueOrDefault(n.Race.FormKey).rec;
-                    Console.WriteLine($"NPC {key} {n.EditorID} in {m.ModKey}: height={n.Height} weight={n.Weight} race={r?.EditorID} raceHeight={r?.Height} tpl={n.Template.FormKey} tflags={n.Configuration.TemplateFlags}");
+                    Console.WriteLine($"NPC {key} {n.EditorID} in {m.ModKey}: height={n.Height} weight={n.Weight} race={r?.EditorID} raceHeight={r?.Height} tpl={n.Template.FormKey} tflags={n.Configuration.TemplateFlags} ai=({n.AIData?.Aggression},{n.AIData?.Confidence},{n.AIData?.Responsibility},{n.AIData?.Assistance}) factions={string.Join(",", (n.Factions ?? []).Select(f => f.Faction.FormKey.ToString()))} crime={n.CrimeFaction.FormKey} scripts={string.Join(",", (n.VirtualMachineAdapter?.Scripts ?? []).Select(x => x.Name))} packs={n.Packages.Count}");
                 }
             return;
         }

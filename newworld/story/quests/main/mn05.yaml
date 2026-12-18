@@ -891,8 +891,13 @@ placements:
     place: helstrom
     rule: navmesh
     need: inside the Boatmen's Lodge (Helstrom's inn, a ship's hold interior; Sleeps-Last keeps it), among the crates and
-      the shelf at the far end of the hold from the door; not hostile
+      the shelf at the far end of the hold from the door; not hostile; from the order's errand to the jar's hand-in he
+      waits by his pack at any hour, so the player finds him whenever they come
     room: The Boatmen's Lodge
+  waits:
+    from: 20
+    to: 30
+    at: thing.mn05.keel-raa-pack
   enabled: true
 - ref: thing.mn05.keel-raa-pack
   kind: thing

@@ -826,6 +826,15 @@
 {"item": "ask:i128-50:deployed", "state": "done", "evidence": "the play machine updated with main at 0985875d9", "at": "2026-12-16T10:05:30Z"}
 {"item": "ask:i128-51:deployed", "state": "done", "evidence": "the play machine updated with main at 0985875d9", "at": "2026-12-16T10:05:30Z"}
 {"item": "ask:i128-56:deployed", "state": "done", "evidence": "the play machine updated with main at 0985875d9", "at": "2026-12-16T10:05:30Z"}
+{"item": "ask:i128-74", "state": "start", "by": "mn05-128b", "evidence": "mn05-128b", "at": "2026-12-18T11:50:22Z", "lane": "worktree-agent-ad25dd80a65cd809a"}
+{"item": "ask:i128-75", "state": "start", "by": "mn05-128b", "evidence": "mn05-128b", "at": "2026-12-18T11:50:23Z", "lane": "worktree-agent-ad25dd80a65cd809a"}
+{"item": "ask:i128-76", "state": "start", "by": "mn05-128b", "evidence": "mn05-128b", "at": "2026-12-18T11:50:24Z", "lane": "worktree-agent-ad25dd80a65cd809a"}
+{"item": "ask:i128-65", "state": "start", "by": "rewards-128b", "evidence": "rewards-128b", "at": "2026-12-18T11:48:16Z", "lane": "worktree-agent-a36ebdae3b945e54c"}
+{"item": "ask:i128-66", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:43Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
+{"item": "ask:i128-67", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:43Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
+{"item": "ask:i128-68", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:44Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
+{"item": "ask:i128-60", "state": "start", "by": "story-128b", "evidence": "story-128b", "at": "2026-12-18T12:15:08Z", "lane": "worktree-agent-aa01b83db396cc179"}
+{"item": "ask:i128-61", "state": "start", "by": "story-128b", "evidence": "story-128b", "at": "2026-12-18T12:15:09Z", "lane": "worktree-agent-aa01b83db396cc179"}
 {"item": "ask:i128-70", "state": "start", "by": "ui-128b", "evidence": "ui-128b", "at": "2026-12-18T11:57:32Z", "lane": "worktree-agent-a2bdc7706c1d75705"}
 {"item": "ask:i128-71", "state": "start", "by": "ui-128b", "evidence": "ui-128b", "at": "2026-12-18T11:57:34Z", "lane": "worktree-agent-a2bdc7706c1d75705"}
 {"item": "ask:i128-62", "state": "start", "by": "places-128b", "evidence": "places-128b", "at": "2026-12-18T11:40:31Z", "lane": "worktree-agent-a92e76c068733551c"}
@@ -856,17 +865,11 @@
 {"item": "ask:i128-70:landed", "state": "done", "evidence": "ea75056df: menus: the picture covers the screen at any shape; the loading fact shows (owner #128 items 70, 71)", "at": "2026-12-18T11:59:21Z"}
 {"item": "ask:i128-71:landed", "state": "done", "evidence": "ea75056df: menus: the picture covers the screen at any shape; the loading fact shows (owner #128 items 70, 71)", "at": "2026-12-18T11:59:21Z"}
 {"item": "ask:i128-69", "state": "start", "by": "lead", "evidence": "lead", "at": "2026-12-18T11:58:11Z"}
-{"item": "ask:border-stage-memory", "state": "start", "by": "process-128b", "evidence": "process-128b", "at": "2026-12-18T12:31:45Z", "lane": "worktree-agent-a245fb596daa941a9"}
-{"item": "ask:i128-65", "state": "start", "by": "rewards-128b", "evidence": "rewards-128b", "at": "2026-12-18T11:48:16Z", "lane": "worktree-agent-a36ebdae3b945e54c"}
-{"item": "ask:i128-66", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:43Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
-{"item": "ask:i128-67", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:43Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
-{"item": "ask:i128-68", "state": "start", "by": "lod-128b", "evidence": "lod-128b", "at": "2026-12-18T11:41:44Z", "lane": "worktree-agent-a6d9feea0bd6fd9ba"}
-{"item": "ask:i128-60", "state": "start", "by": "story-128b", "evidence": "story-128b", "at": "2026-12-18T12:15:08Z", "lane": "worktree-agent-aa01b83db396cc179"}
-{"item": "ask:i128-61", "state": "start", "by": "story-128b", "evidence": "story-128b", "at": "2026-12-18T12:15:09Z", "lane": "worktree-agent-aa01b83db396cc179"}
 {"item": "ask:i128-61:landed", "state": "done", "evidence": "db8a29271: Main quest option B (owner #128): quest 15 is The Singing Door, Kyrenos then Orestheia, the Kothringi capital; the order", "at": "2026-12-18T12:16:27Z"}
 {"item": "ask:i128-60:landed", "state": "done", "evidence": "db8a29271: Main quest option B (owner #128): quest 15 is The Singing Door, Kyrenos then Orestheia, the Kothringi capital; the order", "at": "2026-12-18T12:16:27Z"}
 {"item": "ask:i128-68:landed", "state": "done", "evidence": "33fb38a22: six places level with the relief: outpost-m13-m65 reseated (25 refs, seat green), Helstrom's promise row says Saxeena's ", "at": "2026-12-18T12:19:54Z"}
 {"item": "ask:i128-66:landed", "state": "done", "evidence": "e08220286: LOD grass on at 4%: DynDOLOD's output on the instance disk G:; grass LOD measured on the small world at 18.2 MB a percen", "at": "2026-12-18T12:24:53Z"}
+{"item": "ask:border-stage-memory", "state": "start", "by": "process-128b", "evidence": "process-128b", "at": "2026-12-18T12:31:45Z", "lane": "worktree-agent-a245fb596daa941a9"}
 {"item": "ask:i128-62:landed", "state": "done", "evidence": "bc5eb7a46: Ixu-Maan's line designs say the wardens' post, not an egg-tending outpost (owner #128 item 62)", "at": "2026-12-18T12:37:53Z"}
 {"item": "ask:loading-fact-italic", "state": "start", "by": "ui-128b a2bdc7706c1d75705", "evidence": "ui-128b a2bdc7706c1d75705", "at": "2026-12-18T12:38:40Z"}
 {"item": "ask:menu-dollar-signs", "state": "start", "by": "ui-128b a2bdc7706c1d75705", "evidence": "ui-128b a2bdc7706c1d75705", "at": "2026-12-18T12:39:05Z"}

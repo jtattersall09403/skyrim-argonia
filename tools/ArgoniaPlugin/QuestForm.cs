@@ -1654,6 +1654,23 @@ static class QuestForm
             Mood = a.Mood, Assistance = Assistance.HelpsNobody, AggroRadiusBehavior = false, Warn = a.Warn, WarnOrAttack = a.WarnOrAttack, Attack = a.Attack,
         };
     }
+    /// A person of ours who is neither hostile nor held sees a crime as Bethesda's townsfolk do: the template's AI data
+    /// with Morality "No crime" and Unaggressive, attacking nobody unless provoked (Neetrenaza 01412F, who said "Hey! Hands off!" to a seen theft at proving-ground
+    /// station 31). The world-encounter templates' Morality "Any crime" (WEThief 103510, WEAssassin 1051FB,
+    /// WEAdventurer 10553F) is a criminal's, who answers nobody's theft: MN05's walks 7 and 2026-12-18 (F138, #128).
+    static AIData WitnessAI(Ctx c, INpcGetter t)
+    {
+        var seen = new HashSet<FormKey>();
+        while (!t.Template.IsNull && t.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && seen.Add(t.FormKey)
+               && c.Npcs.TryGetValue(t.Template.FormKey, out var up))
+            t = up.rec;
+        var a = t.AIData;
+        return new AIData
+        {
+            Aggression = Aggression.Unaggressive, Confidence = a.Confidence, EnergyLevel = a.EnergyLevel, Responsibility = Responsibility.NoCrime,
+            Mood = a.Mood, Assistance = a.Assistance, AggroRadiusBehavior = false, Warn = a.Warn, WarnOrAttack = a.WarnOrAttack, Attack = a.Attack,
+        };
+    }
     static AIData HostileAI(Ctx c, INpcGetter t)
     {
         var seen = new HashSet<FormKey>();
@@ -1746,6 +1763,11 @@ static class QuestForm
             // dunFellglow_LvlVampirePrisoner, dunPrisonerFaction's members), so her captors' fight with the player, whose
             // faction she may share, leaves her out of combat and free to talk at her open cage
             n.AIData = HeldAI(c, t);
+            n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.AIData;
+        }
+        else
+        {
+            n.AIData = WitnessAI(c, t);
             n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.AIData;
         }
         // a person of ours keeps the law of where it stands, never a Skyrim hold's: the template's factions are written

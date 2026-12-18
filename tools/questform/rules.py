@@ -41,7 +41,7 @@ RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "pl
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
          "result-limits", "speaks-first-leads", "leads", "arrival", "same-thing", "stage-order", "trigger", "speaks-first", "answer", "prompt",
          "speaker", "hostile", "created", "line-said", "regard-range", "objective-left", "late-trigger", "check-label",
-         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue", "prompt-self", "door-new")
+         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue", "prompt-self", "door-new", "sought-waits")
 
 # A check on a prompt, as Skyrim shows it: in brackets, "(Persuade)" for Speech, the skill's name for any other,
 # "(<n> gold)" for gold; never a threshold.
@@ -341,6 +341,7 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
     out += _windows(fm)
     out += _switch_cause(fm)
     out += _away(fm)
+    out += _sought(fm)
     out += _must_live(fm)
     out += _death_hostile(fm)
     out += _limits(fm)
@@ -1032,6 +1033,28 @@ def _away_one(fm: Form, cause, ref, where):
         return [("away", f"{where} switches {ref} {d:.0f} units from {cause} outdoors (away is {AWAY_UNITS:.0f} "
                  "or more)")]
     return []
+
+
+def _sought(fm: Form):
+    """A new person of ours whom a shown objective sends the player to talk with keeps her post at any hour while the
+    objective is shown (`waits` over its stages), as Bethesda's quest-givers do (TG01's Brynjolf, MG02's Tolfdir): a new
+    person at a place has no routine the player can be told, only a sandbox round her spot (MN05's Keel-Raa, #128 item
+    75); the proving ground's keepers stand on a test ground walked straight after they are placed."""
+    out = []
+    for o in fm.f["objectives"]:
+        live = [n for n in o["shown_at"] if n not in o["completed_at"]]
+        for t in o.get("targets") or []:
+            r = fm.refs.get(t)
+            if (not r or r["kind"] != "person" or "existing" in r["placement"] or r.get("held") or r.get("hostile")
+                    or (r["placement"].get("anchor") or {}).get("place") in (None, "proving-ground")
+                    or not any(ln["speaker"] == t and ln["first_stage"] <= n <= ln["last_stage"]
+                               for ln in fm.lines for n in live)):
+                continue
+            w = r.get("waits")
+            if not w or not all(w["from"] <= n <= w["to"] for n in live):
+                out.append(("sought-waits", f"objective {o.get('number')} sends the player to {t} at stages "
+                            f"{live}: a new person of ours waits at her post over them (`waits: {{from, to, at}}`)"))
+    return out
 
 
 def _limits(fm: Form):

@@ -102,11 +102,15 @@ as any change to the method; the quest skills carry it step by step, and their m
   a new person with `band: <one faction id of ours>`, the same for the whole band. The compiler gives them
   `allies` [the band] and no crime faction, as Skyrim.esm's world-encounter templates (WEThiefTemplate 103510,
   WEAssassinTemplate 1051FB, WEAdventurerTemplate) carry none, so no place's law hears of a theft from them or a
-  fight with them. A person left under the place's law (the default at a drafted place) is in its crime faction,
-  which tracks crime (a seen theft is a bounty: value times 0.5); nothing of ours makes them fight a thief. A record
-  whose `goesWrong` promises a fight on being caught gives the thing's owner a band, and the compiler refuses it
-  otherwise (`caught`). The block is unproven: what the engine does when one of a band sees a theft is not measured,
-  so a record's `caught` promise built on it is checked at its quest's first walk, and a red there changes the block.
+  fight with them. Every free new person of ours (not hostile, not held), a band's among them, is built with its
+  template's AI data made Unaggressive and Morality "No crime", as Skyrim's townsfolk (Neetrenaza 01412F, who said
+  "Hey! Hands off!" to a seen theft at proving-ground station 31): the world-encounter templates' Morality "Any
+  crime" is a criminal's, and with it a theft in front of the band went unanswered (MN05, F138 and the owner's walk
+  of 2026-12-18); the read-back refuses one that keeps "Any crime". A person left under the place's law (the default
+  at a drafted place) is in its crime faction, which tracks crime (a seen theft is a bounty: value times 0.5). A
+  record whose `goesWrong` promises a fight on being caught gives the thing's owner a band, and the compiler refuses
+  it otherwise (`caught`). What a band's witness does on a seen theft (a warning, a fight) is the walk's to see at the
+  quest's first walk; a red there changes the block.
 - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
   named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
   doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the
@@ -117,10 +121,14 @@ as any change to the method; the quest skills carry it step by step, and their m
   line sets fades to black, switches her off and, where the story has her next, switches that placement on, then
   fades back (`onEnter: fadeToBlack`, `disableRef`, `enableRef`), as Skyrim's people who leave at the end of a talk
   do; she never walks out of her cage, and the compiler refuses `freed`.
-- **A person the player comes back to** (a quest-giver waiting for a hand-in) carries `waits: {from, to, at}`: from
+- **A person the player is sent to or comes back to** (a go-between the player is sent to find, a quest-giver
+  waiting for a hand-in) carries `waits: {from, to, at}` over every stage an objective sends the player to talk with
+  her: from
   stage `from` to stage `to` she keeps within a few steps of `at` (her work spot, `<place>:ref:<id>`, or a ref of the
   record) at any hour, whatever her routine says; her routine is her place's, unchanged in its people source, and
-  comes back after.
+  comes back after. A new person of ours at a place has no routine the player can be told, only a sandbox round her
+  spot, so the check refuses one an objective sends the player to without `waits` over its stages (`sought-waits`;
+  MN05's Keel-Raa was not in his lodge when the owner came).
 - **A body to be found** is one the world already contains (an existing reference from the census's corpses) or a
   person the quest places hostile and the player kills; a dead stranger the story needs is told, and what the player
   examines is a thing at the spot (a satchel, a cut net, a note) to take or read.

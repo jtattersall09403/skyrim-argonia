@@ -49,3 +49,12 @@ def test_the_readback_reads_a_line_after_another_quest_s_holds():
     assert "conds = [.. conds.Skip(lead), .. conds.Take(lead)];" in rd
     hold = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/CoreHolds.cs").read_text()
     assert "info.Conditions.Insert(0," in hold
+
+
+def test_a_free_new_person_answers_a_crime_it_sees():
+    # MN05 (#128 item 76): the world-encounter templates' Morality "Any crime" let a theft before Keel-Raa's men pass
+    body = _person()
+    assert "n.AIData = WitnessAI(c, t);" in body
+    assert "Responsibility = Responsibility.NoCrime" in CS[CS.index("static AIData WitnessAI"):]
+    rd = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/QuestFormRead.cs").read_text()
+    assert "a theft it sees goes unanswered" in rd

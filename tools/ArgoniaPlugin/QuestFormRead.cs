@@ -240,6 +240,10 @@ static class QuestFormRead
                     }
                     if (pks.Count != 1 || pks[0] is not (QuestForm.StayPackage or QuestForm.HeldStayId))
                         throw No($"{a.Name} has packages {string.Join(", ", pks)}, not {QuestForm.StayPackage} or {QuestForm.HeldStayId}: it would leave the place it stands in");
+                    // a free person of ours answers a crime it sees, as Bethesda's townsfolk (QuestForm.WitnessAI)
+                    if (pks[0] == QuestForm.StayPackage && (b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData)
+                        || b.AIData.Responsibility != Responsibility.NoCrime))
+                        throw No($"{a.Name} keeps Morality {b.AIData.Responsibility}: a theft it sees goes unanswered (MN05, #128)");
                     if (pks[0] == QuestForm.HeldStayId)
                     {
                         // a held person ignores a fight nearby (Bethesda's caged prisoner's flag), else she walks out to watch it

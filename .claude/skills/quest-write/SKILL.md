@@ -216,7 +216,8 @@ general.md's table of dramatic jobs, not scripted.
     body to be found; a thing of ours and the item it is made on; a thing picked from a plant; a container's lock, key
     and owner, and the line that gives its contents; a thing carried to be pickpocketed; an enemy switched on at the
     stage that needs it; a captive held in a cage whose key a named person carries, and how she leaves when freed; a
-    person who waits for the player to come back. How each is put on the world, and the fields that say it, are
+    person the player is sent to or comes back to, who waits at her post over those stages (`waits`; the check
+    refuses a new person an objective sends the player to without it). How each is put on the world, and the fields that say it, are
     quests-on-a-world §4 ("Edit the world lightly"); what each builds as is its block's row in blocks.md.
 12. **True of the built world.** Every place, person and thing the record or a line mentions is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.
@@ -269,8 +270,8 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    level, where the key is), and the placements build that: an owner under a place's law (the default for a person at a
    drafted place) is in its crime faction, so a seen theft is a bounty and nothing of ours makes a fight; owners the
    record says fight a thief they catch, and anyone it says can be fought without a crime, are a `band`
-   (quests-on-a-world.md, "A band outside the place's law"; unproven in the game, so the promise is checked at the
-   quest's first walk). A `goesWrong` that promises a fight on being caught is refused (`caught`) until its owner
+   (quests-on-a-world.md, "A band outside the place's law"); every free new person is built to answer a theft it sees
+   (Morality "No crime"), and what the band does then is checked at the quest's first walk. A `goesWrong` that promises a fight on being caught is refused (`caught`) until its owner
    has the band.
 5. **Give every new term a gloss and a topic.** Each Jel word, name, faction, rank or piece of lore met here is a
    `terms` row: told plainly on the path at first use (a few words beside it), and a topic the player can pick to
