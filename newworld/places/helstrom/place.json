@@ -2638,7 +2638,7 @@
    {
     "check": "doors",
     "ids": [
-     "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+     "helstrom.LODGESHIPDOOR",
      "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM"
     ],
     "why": "the Boatmen's Lodge's way out lands on its dock beside the gangway: the dock runs under the ship's box at that end, but the landing is on the dock's planks, clear of the hull (dock top 158, no ship surface there)"

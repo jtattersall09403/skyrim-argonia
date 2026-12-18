@@ -2028,7 +2028,7 @@ def built_faults(ctx) -> list[str]:
                     {**o, "walk": row.get("walk"), "kind": row.get("kind"), "model": o.get("model")}, at):
                 bad.append(f"door {rid}: its arrival point is inside {row.get('id', o['fk'])}")
     for r in m["refs"].values():   # an auto-load door loads when a walker's feet are inside its box
-        why = autoload_unreached(r, ctx["navs"], refs)
+        why = autoload_unreached(r, ctx["navs"], refs) or autoload_beside_a_door(r, ctx["navs"], refs)
         if why:
             bad.append(f"door {m['rows'].get(r['fk'], {}).get('id', r['fk'])}: {why}")
     return bad
@@ -2048,6 +2048,23 @@ def autoload_unreached(r: dict, navs: dict, refs: dict) -> str | None:
         return None
     return (f"an auto-load door whose box ({zb:.0f} to {zt:.0f}) no walked surface under it reaches: a walker's feet "
             f"never enter it, so it never loads, and no other door serves its room")
+
+
+def autoload_beside_a_door(r: dict, navs: dict, refs: dict) -> str | None:
+    """Why an auto-load door must go: a walk reaches its box while another door, activated, leads into the same room
+    (a boat boarded by its door: walking to the pier's end loaded MN05's Boatmen's Lodge, owner #128 item 74); None
+    otherwise."""
+    box = autoload_box(r)
+    if not box or not r.get("door") or r.get("removed"):
+        return None
+    if not served_by_another(r, refs.get(r["door"]["to_ref"]), refs):
+        return None
+    (cx, cy), half, zb, zt = box
+    if not any(math.dist(c[:2], (cx, cy)) <= half and zb - FEET <= c[2] <= zt
+               for n in navs.values() if n.space == r["space"] for c in _tri_centres(n)):
+        return None
+    return (f"an auto-load door whose box ({zb:.0f} to {zt:.0f}) a walk reaches, beside an activated door into the same "
+            "room: walking into it loads the room unasked; mark it removed and let the activated door lead in and out")
 
 
 FEET = 8.0   # a walked surface this far under an auto-load door's box still puts a walker's feet in it

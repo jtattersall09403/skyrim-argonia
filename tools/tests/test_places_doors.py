@@ -1038,3 +1038,23 @@ def test_source_spaces_held_are_bounded(monkeypatch, tmp_path):
     for i in range(doors.SRC_KEPT + 5):
         doors._source_space(f"src.{i}", "room", tmp_path)
     assert len(doors._SRC_SPACE) == doors.SRC_KEPT
+
+
+def test_an_auto_load_door_a_walk_reaches_beside_an_activated_door_fails_until_removed():
+    """The Boatmen's Lodge (owner #128 item 74): walking to the pier's end loaded the lodge through the maker's
+    auto-load door, though the ship's own door beside it leads into the same room; a boat is boarded by its door."""
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from tools.places.draft import doors as D
+    dock = SimpleNamespace(space="exterior", verts=np.array([[-50, -50, 158], [50, -50, 158], [0, 50, 158]], float),
+                           tri=np.array([[0, 1, 2]]))
+    auto = {"fk": "A", "space": "exterior", "pos": [0.0, 0.0, 149.0], "scale": 0.2, "model": "meshes/autoloadmarker01.nif",
+            "bounds": [-600, -600, 0, 600, 600, 256], "door": {"to_ref": "R"}}
+    room = {"fk": "R", "space": "01Ship", "door": {"to_ref": "S"}}
+    ship = {"fk": "S", "space": "exterior", "door": {"to_ref": "R"}}
+    refs = {"A": auto, "R": room, "S": ship}
+    assert "a walk reaches" in D.autoload_beside_a_door(auto, {"n": dock}, refs)
+    assert D.autoload_beside_a_door({**auto, "removed": True}, {"n": dock}, refs) is None
+    assert D.autoload_beside_a_door(auto, {"n": dock}, {"A": auto, "R": {**room, "door": {"to_ref": "A"}}}) is None

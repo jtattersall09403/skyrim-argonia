@@ -2223,3 +2223,18 @@ No agent says or accepts that something must be fully rerun, reseated or rebuilt
 - **The main quest takes option B for the deep marsh** (owner, #128 comment, 2026-12-18): "Deep marsh and D5 in the late main quest: four options - option B. And just change the bit in the story where you're told to find and kill cuts the old knot; if we don't have a quest for doing that then change that bit." The rule: The main quest takes option B, the Kothringi Capital, for the deep marsh and the D5 band; the story step that sends the player to find and kill the old knot is changed to fit (where no quest does it, only that passage), a minor tweak, no plot rewrite; the Kothringi architecture (domed stone huts, triskelion carvings, ruins on Ayleid foundations, open-air stone circles and totems) gets a dossier.
 - **The main menu covers the whole screen** (owner, #128 comment, 2026-12-18): "The main menu new art screen is overlaid on top of the old one, which is fine, but it's one fixed shape and isn't big enough to cover all viewpoint shapes ... Don't want to resize the image as it'll stretch it. Do want our main menu screen to always cover full screen whatever the viewport shape." The rule: Our main menu screen always covers the whole screen whatever the viewport's shape (square-ish, tall, wide), never leaving the original Skyrim main menu showing, and never stretched.
 - **A boat is entered by its door only** (owner, #128 comment, 2026-12-18): "MN05: automatically entered the boat when I walked to the end of the pier. Shouldn't happen, should require me to get on the boat and activate the door." The rule: A boat is entered only by activating its door; walking onto a pier's end never enters it (no auto-load trigger there).
+
+
+## 2026-12-18: MN05's boat, quest person and theft (owner, #128 items 74 to 76)
+
+"MN05: automatically entered the boat when I walked to the end of the pier. Shouldn't happen, should require me to get on the boat and activate the door."
+
+A boat is boarded only by activating its door on board. The Boatmen's Lodge's hidden auto-load door is left out; the ship's own deck door is its one way in and out. This replaces the lead's decision of 2026-12-11 (Helstrom's rulings, lodge-ship-door).
+
+"The named quest person wasn't in the boatman's lodge when I went. His guards were, and sleeps-last. I wasn't told that I needed to go at a particular time."
+
+A new person of ours whom a quest sends the player to waits at her post at any hour while the quest needs her.
+
+"I stole from the pack right in front of the guards and nothing happened."
+
+A person of ours who is not hostile answers a crime they see (Morality "No crime").
