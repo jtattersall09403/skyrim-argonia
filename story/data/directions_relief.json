@@ -1,0 +1,44 @@
+[
+ {
+  "file": "story/data/quest_lines/mn03.json",
+  "key": "topic.mn03-heem-karsh#0#2",
+  "old": "About halfway, the Ayleid ruin of Nenria stands off to the north-east. Go on past it to a second stream, wider than the first. Their timber longhouse is on a knoll beyond it.",
+  "new": "About halfway, the Ayleid ruin of Nenria stands off to the north-east. Go on past it to a second stream, wider than the first. Their timber longhouse is on a knoll beyond it, and a tall bank of earth stands close beside the camp on its far side."
+ },
+ {
+  "file": "story/data/quest_lines/mn04.json",
+  "key": "topic.mn04-ask-karsh@npc.mn04.paa-shei#0#2",
+  "old": "When you are about halfway over, look north-east for the old Ayleid ruin of Nenria. After the ruin you reach a second, wider stream. The camp's longhouse sits on a knoll beyond that stream.",
+  "new": "When you are about halfway over, look north-east for the old Ayleid ruin of Nenria. After the ruin you reach a second, wider stream. The camp's longhouse sits on a knoll beyond that stream, and a steep bank of earth rises not far off on your left."
+ },
+ {
+  "file": "story/data/quest_lines/mn04.json",
+  "key": "topic.mn04-ask-karsh@npc.mn04.hulzeeth#0#1",
+  "old": "Start at the south-east edge of the platform and wade the stream just below it. Then walk on south-east over the marsh. Once the second stream is behind you, you stand under their knoll.",
+  "new": "Start at the south-east edge of the platform and wade the stream just below it. Then walk on south-east over the marsh. Once the second stream is behind you, you stand under their knoll, with a high bank off your left shoulder."
+ },
+ {
+  "file": "story/data/quest_lines/mn04.json",
+  "key": "topic.mn04-ask-karsh@npc.mn04.mizeera#0#2",
+  "old": "There is no road from the weir. Leave its platform on the south-east side and cross the open marsh, through one stream and then a wider one. The camp's longhouse stands on its knoll beyond.",
+  "new": "There is no road from the weir. Leave its platform on the south-east side and cross the open marsh, through one stream and then a wider one. The camp's longhouse stands on its knoll beyond, and a long bank of earth rises a little way north-east of it."
+ },
+ {
+  "file": "story/data/quest_lines/mn04.json",
+  "key": "topic.mn04-ask-karsh@npc.mn04.sells-dry-fish#0#2",
+  "old": "At the weir you leave the platform by its south-east side, and after that you are wading. Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga have a timber longhouse.",
+  "new": "At the weir you leave the platform by its south-east side, and after that you are wading. Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga have a timber longhouse. If you see a high bank ahead and to your left, you are nearly there."
+ },
+ {
+  "file": "newworld/story/quests/main/mn04.yaml",
+  "key": "stage:10:journalText",
+  "old": "The note I took from the reed hide orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen Weir. There is no road to it. I step down from the weir platform's south-east side and wade the stream just outside it. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. I should go there and find out who takes the jars.",
+  "new": "The note I took from the reed hide orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen Weir. There is no road to it. I step down from the weir platform's south-east side and wade the stream just outside it. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. A high bank of earth rises beside the camp, and it should be on my left as I come in. I should go there and find out who takes the jars."
+ },
+ {
+  "file": "newworld/story/quests/main/mn04.yaml",
+  "key": "directions:Karsh-Naal Camp lies",
+  "old": "across open marsh to a second, wider stream, and the longhouse on its knoll beyond.",
+  "new": "across open marsh to a second, wider stream, and the longhouse on its knoll beyond, a high bank a little way north-east of it."
+ }
+]

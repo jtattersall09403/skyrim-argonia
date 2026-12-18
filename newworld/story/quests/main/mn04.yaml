@@ -451,7 +451,7 @@ stages:
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.10
   sends: {"from": "outpost-m6-m66", "to": "tribal-camp-m2-m68", "lines": ["mn03:topic.mn03-heem-karsh"], "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "place:nenria", "water:wb-1571-767"]}]]}
-  journalText: "The note I took from the reed hide orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen Weir. There is no road to it. I step down from the weir platform's south-east side and wade the stream just outside it. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. I should go there and find out who takes the jars."
+  journalText: "The note I took from the reed hide orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen Weir. There is no road to it. I step down from the weir platform's south-east side and wade the stream just outside it. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. A high bank of earth rises beside the camp, and it should be on my left as I come in. I should go there and find out who takes the jars."
   onEnter:
   - grantMapMarker: marker.mn04.karsh-naal
   objectives:
@@ -473,7 +473,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.sesk
-  directions: Karsh-Naal Camp lies south-east of Teel-Fen Weir with no road to it; off the weir platform's south-east side, over the stream outside the weir, across open marsh to a second, wider stream, and the longhouse on its knoll beyond. The cage
+  directions: Karsh-Naal Camp lies south-east of Teel-Fen Weir with no road to it; off the weir platform's south-east side, over the stream outside the weir, across open marsh to a second, wider stream, and the longhouse on its knoll beyond, a high bank a little way north-east of it. The cage
     stands at the camp's west edge on the creek side, past the old stone ruin. The guards stand at the fire by the longhouse.
   information:
     going: The sap goes to Karsh-Naal Camp, a camp of Naga.
