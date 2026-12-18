@@ -461,6 +461,23 @@ def swf_body(f: Path) -> bytes:
     return swf.read(f.read_bytes()).body()
 
 
+def fact_face_faults(base: Path, s: dict) -> list[str]:
+    """The fact is set in the approved italic (owner, #128, 2026-12-18: "I wanted it to remain that same italic
+    font"): the built loading menu's fact field asks for the face the spec names, the built fontconfig maps that
+    face to Alegreya Italic, and our library holds a font of that name."""
+    from tools.newart import menu_cover
+    lm = s["loading_menu"]; want = s["fonts"]["maps"].get(lm["face"])
+    faults = []
+    if want != "Alegreya Italic":
+        return [f"menus.json: the fact's face {lm['face']} maps to {want}, not Alegreya Italic"]
+    if f'face="{lm["face"]}"'.encode() not in swf_body(base / "interface" / "loadingmenu.swf"):
+        faults.append(f"loadingmenu.swf: the fact field does not ask for {lm['face']}")
+    maps = menu_cover.fontconfig_maps(base / "interface" / "fontconfig.txt", base / "interface" / s["fonts"]["library"])
+    if maps.get(lm["face"]) != want:
+        faults.append(f"fontconfig/library: {lm['face']} does not reach {want} ({maps.get(lm['face'])})")
+    return faults
+
+
 def shapes(out: Path, root: Path | None = None) -> list[str]:
     """Both menus as built, drawn off the game at every screen shape (menu_cover.SHAPES): a fault for any pixel the
     picture leaves uncovered and for a loading screen whose fact puts no text on the screen."""
@@ -504,6 +521,7 @@ def check(root: Path | None = None) -> list[str]:
     if menu_cover.locked_text((base / "interface/loadingmenu.swf").read_bytes()):
         faults.append("loadingmenu.swf: the fact's fader is still pinned to the bottom right (Lock BR): the fact is "
                       "drawn below the screen")
+    faults += fact_face_faults(base, s)
     for f in ("loadingmenu.swf", "startmenu.swf"):
         if b"ArgoniaPicture\0" not in swf_body(base / "interface" / f):
             faults.append(f"{f}: the picture that covers the screen is not in the movie")

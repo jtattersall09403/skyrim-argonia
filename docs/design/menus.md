@@ -56,8 +56,13 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
 - `python -m tools.newart.menus shapes`: both menus drawn by Ruffle at 4:3, near-square, 16:9, 21:9 and 9:16 with
   `Stage.visibleRect` set as showAll gives it (Ruffle has no visibleRect, so this stands in for it; in the game the
   movies read the engine's own). The screen behind the movie is painted magenta, and any magenta pixel left fails.
-  A loading screen whose fact puts fewer than 500 text pixels on the screen also fails. `menus check` fails while
-  the fader is still pinned or a movie lacks the picture.
+  A loading screen whose fact puts fewer than 500 text pixels on the screen also fails. Ruffle reads neither a
+  fontconfig nor the game's translation file, so the render does what they do: each field's `$Face` is mapped by the
+  built fontconfig to our library's font, and each `$KEY` text shows through the load order's
+  `interface/translate_english.txt` (with SkyUI's). The stills read as the game does: Alegreya Italic facts and
+  CONTINUE, not $CONTINUE. `menus check` fails while
+  the fader is still pinned, a movie lacks the picture, or the fact's field does not reach Alegreya Italic through the
+  built fontconfig and library.
 - `tools/tests/test_newart_menu_cover.py`: the unlock, the tags of the cover, showAll's visible part.
 - `tools/tests/test_newart_menus.py`: the fontconfig merge, the loading menu recipe on the measured layout, the R fill.
 - The Argonia.esp seed fails on a fact that is not plain ASCII, or that names a region with no `ANW_Region_` record.

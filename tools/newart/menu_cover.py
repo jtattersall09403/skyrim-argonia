@@ -245,6 +245,53 @@ def render_fonts(menus_dir, into) -> Path:
 MAGENTA = (255, 0, 255)
 
 
+def fontconfig_maps(fontconfig: Path, lib: Path) -> dict[str, str]:
+    """The built fontconfig's maps whose face our library holds ({"$ArgoniaLoadingFont": "Alegreya Italic", ...})."""
+    import re
+    held = {t.data[5:5 + t.data[4]].rstrip(b"\0").decode("latin-1")
+            for t in swf.read(lib.read_bytes()).tags if t.code == 75}
+    out = {}
+    for ln in fontconfig.read_text(encoding="utf-8").splitlines():
+        m = re.match(r'map "([^"]+)" = "([^"]+)"', ln)
+        if m and m.group(2) in held:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def as_fontconfig(m: swf.Movie, maps: dict[str, str]) -> int:
+    """What Scaleform's fontconfig does, done to the render's copy (Ruffle reads no fontconfig): every text field's
+    face "$Name" mapped to its font, and those fonts imported from the library by name. Returns fields changed."""
+    n = 0
+    for t in m.tags:
+        if t.code == 37:
+            d = t.data
+            for k, v in maps.items():
+                d = d.replace(f'face="{k}"'.encode(), f'face="{v}"'.encode())
+            if d != t.data:
+                t.data, t.long, n = d, True, n + 1
+    names = sorted(set(maps.values()))
+    ids = free_ids(m, len(names))
+    body = b"gfxfontlib.swf\0\x01\x00" + struct.pack("<H", len(names))
+    body += b"".join(struct.pack("<H", i) + v.encode() + b"\0" for i, v in zip(ids, names))
+    at = max((k for k, t in enumerate(m.tags) if t.code == 71), default=1) + 1
+    m.tags.insert(at, swf.Tag(71, body, True))
+    return n
+
+
+def translation_table() -> dict[str, str]:
+    """The game's English interface strings ("$CONTINUE" -> "CONTINUE"): the load order's winning
+    interface/translate_english.txt (the game's), and SkyUI's (measured: no translations/skyrim_english.txt)."""
+    from tools.places.assets.resolve import default
+    raw = b"".join((default().read(p) or b"").decode("utf-16", "replace").encode("utf-8") + b"\n"
+                   for p in ("interface/translations/skyui_se_english.txt", "interface/translate_english.txt"))
+    out = {}
+    for line in raw.decode("utf-8").splitlines():
+        k, _, v = line.partition("\t")
+        if k.startswith("$") and v:
+            out[k.strip()] = v.strip()
+    return out
+
+
 def merge_imports(m: swf.Movie) -> None:
     """Ruffle's exporter never runs a movie past a second ImportAssets2 of the same library (the loading menu has
     two from gfxfontlib.swf, measured: its first frame never ran): for the render only, the second's names join
@@ -268,7 +315,7 @@ FACT = ("The Hist are one mind with many trees; a hatchling who licks the sap at
         "of it for a breath and spends a life remembering.")
 
 
-def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib) -> None:
+def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, table: dict | None = None) -> None:
     """One still by Ruffle's exporter. The menus' root timelines play their own fades and stop (the loading menu's
     root is its fade), so flash_still's appended capture frames are never reached: the driving script runs in frame
     1 instead, and the text is hidden (bare) by a clip's onEnterFrame, every frame, so it holds whatever the movie
@@ -281,6 +328,12 @@ def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib) ->
     from tools.ui_theme.avm1 import hide_text_function
     m = swf.read(Path(src).read_bytes())
     a = Asm(); a.out += script.out
+    if table:   # Scaleform shows a "$KEY" text through the game's translation file; Ruffle shows it raw
+        from tools.ui_theme.avm1 import translate_function
+        a.out += translate_function(table).out
+        a.call("_root", "createEmptyMovieClip", "__tr_mc", 1047000)
+        a.out += Asm().function("__trTick", [], Asm().callf("__translate", Ref("_root"))).out
+        a.set("_root.__tr_mc", "onEnterFrame", Ref("__trTick"))
     if bare:
         a.out += hide_text_function().out
         a.call("_root", "createEmptyMovieClip", "__bare", 1048000)
@@ -313,10 +366,13 @@ def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT) -> list[dict]
     menus_dir, out = Path(menus_dir), Path(out); out.mkdir(parents=True, exist_ok=True)
     lib = render_fonts(menus_dir, out / "_fonts")
     movies = out / "_movies" / "interface"; movies.mkdir(parents=True, exist_ok=True)
+    maps = fontconfig_maps(menus_dir / "interface" / "fontconfig.txt", menus_dir / "interface" / "fonts_argonia.swf")
+    table = translation_table()
     for menu in ("startmenu", "loadingmenu"):   # the screen behind the movie painted magenta: a pixel left so is bare
         m = swf.read((menus_dir / "interface" / f"{menu}.swf").read_bytes())
         m.tags = [t for t in m.tags if t.code != 9]
         m.tags.insert(1 if m.tags[0].code == 69 else 0, swf.Tag(9, bytes(MAGENTA)))   # after FileAttributes
+        as_fontconfig(m, maps)
         (movies / f"{menu}.swf").write_bytes(m.to_bytes())
     rows = []
     for name, w, h in shapes:
@@ -333,7 +389,9 @@ def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT) -> list[dict]
                     a.call("_root.Menu_mc", "SetLoadingText", fact)
                     a.call("_root.Menu_mc", "FadeInMenu")
                 f = out / f"{menu}-{name}{'-bare' if bare else ''}.png"
-                draw(movies / f"{menu}.swf", f, a, w, h, bare, lib)
+                blob = swf.read((movies / f"{menu}.swf").read_bytes()).body()   # the strings, uncompressed
+                draw(movies / f"{menu}.swf", f, a, w, h, bare, lib,
+                     {k: v for k, v in table.items() if k.encode() in blob})
             full = np.asarray(Image.open(out / f"{menu}-{name}.png").convert("RGB"), "f4")
             bare_ = np.asarray(Image.open(out / f"{menu}-{name}-bare.png").convert("RGB"), "f4")
             bare_px = int((np.abs(bare_ - np.array(MAGENTA, "f4")).sum(2) < 30).sum())
