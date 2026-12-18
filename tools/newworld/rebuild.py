@@ -221,7 +221,15 @@ WIDER = {"out:newworld/relief/read/done.json#content,off": "out:newworld/relief/
          "db:place[id,world_x,world_y,footprint_radius_m,siting,on_water]": "db:place",
          "src:newworld/places/*/spaces/exterior/refs.jsonl#exists": "src:newworld/places/*/spaces/exterior/refs.jsonl",
          "src:newworld/places/*/spaces/exterior/refs.jsonl#pos": "src:newworld/places/*/spaces/exterior/refs.jsonl",
-         "src:newworld/sources/travel/network.json": "src:newworld/sources/travel/**/*"}
+         "src:newworld/sources/travel/network.json": "src:newworld/sources/travel/**/*",
+         "src:newworld/places/*/spaces/exterior/refs.jsonl#cells:pos": ("src:newworld/places/*/spaces/exterior/refs.jsonl",
+                                                                         "src:newworld/places/*/spaces/exterior/refs.jsonl#pos")}
+
+
+def wider(k: str) -> tuple:
+    """The wider names a read of today was recorded under before (WIDER)."""
+    w = WIDER.get(k, ())
+    return (w,) if isinstance(w, str) else w
 DB_SOURCES = (*MAPS, "src:newworld/sources/road_corrections.json", PLACE_PEOPLE,
               PLACE_STATIONS, "src:tools/newworld/regions.py", *ORIGIN,
               "src:tools/newworld/tiles.py", "src:tools/newworld/stylesdb.py", "src:tools/newworld/wfcdb.py", "src:tools/places/stock/*.py",
@@ -548,7 +556,8 @@ STAGES: tuple[Stage, ...] = (
           checks=((PY, "-m", "tools.newworld.teleports", "check", "--plugin", PLUGIN),
                   (PY, "-m", "tools.newworld.travel_menu", "check", "--plugin", PLUGIN)),
           reads=(*ORIGIN, LAND, CELLS, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
-                 "out:newworld/scope_cells.json", "out:newworld/margin_cells.json", PLACE_MAP, "db:place_kind", *BUILT_PLACES,
+                 "out:newworld/scope_cells.json", "out:newworld/margin_cells.json", PLACE_MAP, "db:place_kind", "src:newworld/places/*/spaces/exterior/refs.jsonl#cells:pos",
+                 BUILT_PLACES[0], *BUILT_PLACES[2:],
                  "src:tools/newworld/world/lod_models.json", LAID,
                  "src:tools/newworld/world/mapdata.py", "src:tools/newworld/teleports.py",
                  "src:tools/newworld/world/lodplan.py", "src:tools/newworld/world/units.py",
@@ -2309,10 +2318,10 @@ def rekey(tree: Tree) -> list[str]:
         if not word or st.get("running") or st[word] != tree.key_of(was):
             continue
         now = set(s.reads + s.check_reads + tuple(f"code:{m}" for m in s.check_code)) | {"commands", "checks"}
-        if any(k not in was and WIDER.get(k) not in was for k in now):
+        if any(k not in was and not any(w in was for w in wider(k)) for k in now):
             continue
         cur = tree.inputs(s)
-        if all((cur.get(k) if k in now else tree.digest(k)) == v for k, v in was.items() if k in now or k in WIDER.values()):
+        if all((cur.get(k) if k in now else tree.digest(k)) == v for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
             ok[s.name] = (s, st, word)
     from tools.newworld.world import relief_layer
     if (tree.out / "newworld/relief/delta.npy").exists():

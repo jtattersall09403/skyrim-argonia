@@ -44,7 +44,7 @@ bounded area:
   or a neighbour cell's within 4.5 m;
 - a thing laid on the world by hand outside any place and outside the plants' rules (a landmark's reward, its
   cover of the cell's own boulders and shrubs, a bare top dressed as its neighbours) is a row of
-  `newworld/sources/caches.jsonl`, laid by the `caches` patch stage (`tools/newworld/caches.py`,
+  `newworld/sources/caches.jsonl`, laid by the `caches` patch stage (`tools/newworld/caches.py`, each reference carrying the mesh the navmesh reads of it: a loose find none, a container its source's, a piece whose mesh the stack lacks not laid;
   docs/design/landmark-rewards.md; `run --patch caches`) into `refs/caches`, form ids in idspace's `caches` range; a
   container is a record of ours made by the writer from a marsh container's model with the row's fixed goods, worth
   within the cell band's tier, nothing Nordic; read back from the world file by `python -m tools.newworld.caches check`;
@@ -329,8 +329,15 @@ stage's state:
 Last come the owed patches: ground the database names that the base does not hold (a road added since), each with
 where its patch belongs.
 
-A small change costs a small run. Before saying, or accepting, that a stage must run whole, read the plan's reason
-for each stale stage and ask whether the changed input reaches that stage's output:
+A small change costs a small run. The plan prints, under each stale stage, what it redoes (`redoes:` a counter's
+cells, or the whole province). Before saying, or accepting, that a stage must run whole, read that line and the
+plan's reason for each stale stage and ask whether the changed input reaches that stage's output:
+
+- The stage reads more of a file than it uses: name only what it uses. A field list (`refs.jsonl#pos`), the cells a
+  position falls in (`#cells:pos`, for a stage that works per cell), which files exist (`#exists`), the columns of a
+  table (`db:place[id,world_x]`), or another stage's output by its content digest (`relief/read/done.json#content,off`,
+  never a record of that stage's inputs). Add the old name to `WIDER` in `rebuild.py` and run `rebuild.sh rekey`
+  once in the main tree: it records again, under the narrower names, every stage that was current, and runs nothing.
 
 - The changed thing does not reach the output (a constant of the navmesh's shard reading in a file the plants'
   placing also imports): the stage's reads are too wide. Cure it in the stage table before running: move what the

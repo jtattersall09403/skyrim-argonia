@@ -748,6 +748,9 @@ def touch(t: Tree, spec: str, n: int) -> None:
         if path.endswith("idspace.py"):             # the form id table: the named rows' ranges
             p.write_text("RANGES = (" + "".join(f'("{f}", {n}, {n + 1}, "x", 0),' for f in fields.split(",")) + ")\n")
             return
+        if fields.startswith("cells:"):              # a read of the cells a position falls in: a cell further on
+            p.write_text(json.dumps({fields[6:]: [4096.0 * (n + 1), 0.0, 0.0]}))
+            return
         doc = {"other": f"v{n}"}
         for f in fields.split(",") if fields else ():
             at, *path = doc, *f.lstrip("-").split(".")         # a dotted name: the field inside the field
