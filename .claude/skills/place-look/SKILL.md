@@ -23,8 +23,8 @@ tool is `python -m tools.places look <place> <verb> [args]`; its contract is `do
 
 Every view answers, per image, what it shows: `subject_seen` (the share of the subject's own pixels visible and in
 the frame), `subject_fills` (its share of the frame), `occluders` (the three biggest things over the rest), and
-`capture: good` or `failed` with `why`. A capture fails when under 35% of its subject is seen, the subject is small
-while something else fills more, the camera stands on its subject, inside or under something, no ground is drawn,
+`capture: good` or `failed` with `why`. A capture fails when under 35% of its subject is seen, the subject is small both ways
+in view while something else fills more (a thin pole or chain tall in view is not small), the camera stands on its subject, inside or under something, no ground is drawn,
 one piece covers half the lens, or a near thing covers the lens; its image then carries the reason
 in a red banner and `at` tries again by itself (other sides, further, higher, the canopy cut) until one is good, or
 says no good capture is to be had and why. The banner is the tool's guess, never a

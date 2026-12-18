@@ -1108,3 +1108,19 @@ def test_a_door_set_down_into_the_ground_it_opens_onto_has_ground_to_stand_on():
     door = piece("door", [0, 0, -100], [-60, -10, 0], [60, 10, 290], kind="door",
                  door={"to_space": "Hut", "arrival": [0, -120, 0]})
     assert not any(x["fault"] == "no ground at door" for x in geom.faults([door], g))
+
+
+def test_a_thin_subject_drawn_in_view_is_not_failed_for_its_area():
+    """2026-12-18 (Helstrom): a pole filled 2% of the frame and a wall behind it more, so every still of it failed."""
+    from tools.places.look import capture
+    table = [["pole", "static", "", 0, 0], ["wall", "building", "", 0, 0]]
+    ids = np.full((100, 100), 17)
+    ids[:, :] = 1
+    ids[:40, :] = 17
+    ids[10:90, 50] = 16                       # a pole one pixel wide spanning 80% of the height: 0.8% of the frame
+    r = capture.score(ids, table, 16, {"pole"}, {"total": 80, "in_frame": 80}, {})
+    assert r["capture"] == "good" and r["subject_span"] == 0.8
+    small = np.full((100, 100), 17)
+    small[50:52, 50:52] = 16                  # a speck: small both ways, the wall fills the rest
+    s = capture.score(small, table, 16, {"pole"}, {"total": 4, "in_frame": 4}, {})
+    assert s["capture"] == "failed" and "fills 0.0% of the frame" in s["why"]

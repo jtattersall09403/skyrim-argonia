@@ -17,7 +17,10 @@ NOTHING, LAND, WATER, OTHER, HELPER = 0, 1, 2, 3, 4
 # Every judgement's threshold, in one place (docs/design/agent-view.md, What a capture guarantees; proved by
 # `look truth`). A capture with a subject fails when:
 MIN_SEEN = 0.35       # under this share of its subject is seen (visible and in the frame, of its whole projection)
-MIN_FILL = 0.03       # the subject fills under this share of the frame and some other piece fills more than it
+MIN_FILL = 0.03       # the subject fills under this share of the frame and some other piece fills more than it, and
+                      # its own drawn extent spans under MIN_SPAN of the frame both ways (a pole or a lantern's chain
+                      # is judged by its own shape: tall and thin in view is drawn and in view, never failed for its area)
+MIN_SPAN = MIN_FILL ** 0.5
 LENS = 0.5            # one piece other than the subject covers over this share of the frame
 NEAR = 200.0          # a piece other than the subject within this many units of the camera ...
 NEAR_SHARE = 0.04     # ... covers over this share of the frame's centre (its middle third each way: a leaf, a sail,
@@ -363,7 +366,13 @@ def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict 
                 why.append(f"{what} lies {say(near[rid])} from the lens and covers {mid[rid] / nm:.0%} of the frame's centre")
             else:
                 why.append(f"{what} lies {say(near[rid])} from the lens and covers {c / n:.0%} of it")
-    if subject and total and subj / n < MIN_FILL and occ and occ[0][1] > subj:
+    span = 0.0
+    if subject and subj:
+        sv = [v for v in vals.tolist() if v >= id0 and v - id0 < len(table) and table[v - id0][0] in subject]
+        ys, xs = np.nonzero(np.isin(ids, sv))
+        span = max((ys.max() - ys.min() + 1) / h, (xs.max() - xs.min() + 1) / w)
+    res["subject_span"] = round(float(span), 3)
+    if subject and total and subj / n < MIN_FILL and span < MIN_SPAN and occ and occ[0][1] > subj:
         o = res["occluders"][0]
         why.append(f"the subject fills {subj / n:.1%} of the frame and {o['edid'] or o['piece']} fills more ({o['share']:.0%})")
     if subject and on_subject:

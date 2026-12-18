@@ -57,7 +57,7 @@ Each view prints a PNG path and what it shows, from an id buffer drawn with the 
 the subject's own projected pixels visible and inside the frame), `subject_fills` (its share of the frame),
 `occluders` (the three biggest pieces over the rest, by piece and kind), the land, water and sky shares, and
 `capture`. A capture is `failed`, with `why` in the JSON and in a red banner across the image, when under 35% of its
-subject is seen, the subject fills under 3% of the frame while another piece fills more, the camera stands on or
+subject is seen, the subject fills under 3% of the frame while another piece fills more and its own drawn extent spans under 17% of the frame both ways (a pole tall in view passes), the camera stands on or
 inside its own subject, the camera is under the ground or inside a piece (a tree's crown or trunk), no ground is
 drawn, one piece covers half the lens, or a piece within 200 units of the lens covers over 4% of it (a leaf, a sail,
 a post). The thresholds are named in one place, `tools/places/look/capture.py`. `at` then tries again by itself: the other sides, further, higher, the canopy cut,
