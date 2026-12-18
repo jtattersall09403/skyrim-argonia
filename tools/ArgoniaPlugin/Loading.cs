@@ -51,6 +51,7 @@ static class Loading
         {
             var id = f.GetProperty("id").GetString()!;
             var text = f.GetProperty("text").GetString()!;
+            if (string.IsNullOrWhiteSpace(text)) throw new InvalidDataException($"loading: {id} has no text ({FactsPath})");
             if (text.Any(c => c > 126)) throw new InvalidDataException($"loading: {id} is not plain ASCII ({FactsPath})");
             var ls = new LoadScreen(new FormKey(mod.ModKey, ids.Take("loading", "lscr:" + id)), SkyrimRelease.SkyrimSE)
             {

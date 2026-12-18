@@ -39,6 +39,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from tools.newart import menu_cover  # noqa: E402
 SPEC = ROOT / "newworld" / "sources" / "art" / "menus.json"
 FOLDER = "argonia-menus"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
@@ -175,6 +176,36 @@ def menuplate():
     fill_r_gap(plate, L["r_gap"])
     title_line(plate, s)
     return plate
+
+
+def menu_split(mp=None):
+    """The menu plate as two layers, so the picture can be cropped to any screen while the title stays whole: the
+    bare scene (the lettering box filled from the Hist plate, the same scene, brought to the menu plate's level by a
+    per-colour gain fitted on everything outside the box, its edge feathered) and the lettering as RGBA (alpha from
+    how far each pixel stands above the scene, colour un-mixed from it), cut to the box."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    s = spec(); x0, y0, x1, y1 = s["lettering"]["box"]
+    mp = mp or menuplate()
+    m = np.asarray(mp, "f4"); lp = np.asarray(loadplate(), "f4")
+    out = np.ones(m.shape[:2], bool); out[y0 - 20:y1 + 20, x0 - 20:x1 + 20] = False
+    gain = np.array([(m[..., c][out] * lp[..., c][out]).sum() / (lp[..., c][out] ** 2).sum() for c in range(3)], "f4")
+    fill = np.clip(lp * gain, 0, 255)
+    w = np.zeros(m.shape[:2], "f4"); w[y0:y1, x0:x1] = 1
+    w = ndimage.gaussian_filter(w, 6)[..., None]
+    bg = m * (1 - w) + fill * w
+    sub_m, sub_b = m[y0:y1, x0:x1], bg[y0:y1, x0:x1]
+    light = np.array(LIGHT, "f4")
+    lum = lambda a: a @ np.array([0.3, 0.59, 0.11], "f4")   # noqa: E731
+    alpha = np.clip((lum(sub_m) - lum(sub_b)) / np.maximum(lum(light) - lum(sub_b), 1), 0, 1)
+    alpha[alpha < 0.04] = 0
+    col = np.where(alpha[..., None] > 0, (sub_m - (1 - alpha[..., None]) * sub_b) / np.maximum(alpha[..., None], 1e-3),
+                   light)
+    rgba = np.concatenate([np.clip(col, 0, 255), alpha[..., None] * 255], 2).astype("u1")
+    # wherever the title stood, the scene shows the fill alone (no ghost of the letters)
+    bg[y0:y1, x0:x1] = np.where(alpha[..., None] > 0, fill[y0:y1, x0:x1], bg[y0:y1, x0:x1])
+    return Image.fromarray(np.clip(bg, 0, 255).astype("u1")), rgba
 
 
 def to_texture(im, size):
@@ -316,7 +347,7 @@ def start_recipe(xml: str) -> tuple[str, list[str]]:
     return xml, missing
 
 
-def start_menu() -> bytes:
+def start_menu(scene=None, title=None) -> bytes:
     with tempfile.TemporaryDirectory() as d:
         d = Path(d); (d / "in.swf").write_bytes(skyui_interface("startmenu.swf"))
         jpexs("-swf2xml", str(d / "in.swf"), str(d / "in.xml"))
@@ -325,7 +356,11 @@ def start_menu() -> bytes:
             raise SystemExit("menus: the start menu is not the file measured: no " + ", ".join(missing))
         (d / "out.xml").write_text(xml, encoding="utf-8")
         jpexs("-xml2swf", str(d / "out.xml"), str(d / "out.swf"))
-        return (d / "out.swf").read_bytes()
+        out = (d / "out.swf").read_bytes()
+    if scene is None:
+        return out
+    cv = spec()["cover"]
+    return menu_cover.add_cover(out, scene, tuple(cv["menu_focus"]), title, cv["title"])
 
 
 def jpexs(*args) -> None:
@@ -334,7 +369,7 @@ def jpexs(*args) -> None:
         raise SystemExit(f"menus: JPEXS {args[0]} failed: {(r.stderr or r.stdout).strip()[-300:]}")
 
 
-def loading_menu(lm: dict) -> bytes:
+def loading_menu(lm: dict, scene=None) -> bytes:
     with tempfile.TemporaryDirectory() as d:
         d = Path(d); (d / "in.swf").write_bytes(skyui_interface("loadingmenu.swf"))
         jpexs("-swf2xml", str(d / "in.swf"), str(d / "in.xml"))
@@ -343,14 +378,20 @@ def loading_menu(lm: dict) -> bytes:
             raise SystemExit("menus: the loading menu is not the file measured: " + "; ".join(missing))
         (d / "out.xml").write_text(xml, encoding="utf-8")
         jpexs("-xml2swf", str(d / "out.xml"), str(d / "out.swf"))
-        return (d / "out.swf").read_bytes()
+        out = (d / "out.swf").read_bytes()
+    out, found = menu_cover.unlock_text(out)
+    if not found:
+        raise SystemExit("menus: the loading menu is not the file measured: no single Lock(\"BR\") on the fact's fader")
+    if scene is None:
+        return out
+    return menu_cover.add_cover(out, scene, tuple(spec()["cover"]["load_focus"]))
 
 
 # --- build, check, render --------------------------------------------------------------------------------------------
 
 def stamp() -> str:
     h = hashlib.sha256(SPEC.read_bytes())
-    for f in (Path(__file__), ROOT / "tools" / "ui_theme" / "fontlib.py", ROOT / "tools" / "ui_theme" / "swf.py"):
+    for f in (Path(__file__), Path(menu_cover.__file__), *(ROOT / "tools" / "ui_theme" / n for n in ("avm1.py", "fontlib.py", "swf.py"))):
         h.update(f.read_bytes())
     s = spec()
     for n in (s["mock_loading"], s["mock_menu"], *("fonts/" + v for v in s["fonts"]["faces"].values()),
@@ -373,7 +414,8 @@ def build(root: Path | None = None, force: bool = False) -> str:
     tmpd = base.with_name(FOLDER + ".new"); shutil.rmtree(tmpd, ignore_errors=True)
     s = spec(); size = s["texture"]
     lp, mp = loadplate(), menuplate()
-    _write(tmpd / TEX_LOAD, dds(to_texture(lp, size))); _write(tmpd / TEX_MENU, dds(to_texture(mp, size)))
+    scene, title = menu_split(mp)
+    _write(tmpd / TEX_LOAD, dds(to_texture(lp, size))); _write(tmpd / TEX_MENU, dds(to_texture(scene, size)))
     _write(tmpd / NORMAL, dds(Image.new("RGB", (4, 4), (128, 128, 255))))
     pl, pm = s["planes"]["load"], s["planes"]["menu"]
     write_plane(tmpd / LOADPLATE_NIF, pl["width"], pl["height"], pl["centre"], TEX_LOAD)
@@ -383,8 +425,8 @@ def build(root: Path | None = None, force: bool = False) -> str:
     _write(tmpd / "interface" / s["fonts"]["library"], lib)
     fc = fontconfig(vanilla_interface("fontconfig.txt").decode("utf-8-sig"), s["fonts"]["library"], s["fonts"]["maps"])
     _write(tmpd / "interface" / "fontconfig.txt", fc.encode("utf-8"))
-    _write(tmpd / "interface" / "loadingmenu.swf", loading_menu(s["loading_menu"]))
-    _write(tmpd / "interface" / "startmenu.swf", start_menu())
+    _write(tmpd / "interface" / "loadingmenu.swf", loading_menu(s["loading_menu"], lp))
+    _write(tmpd / "interface" / "startmenu.swf", start_menu(scene, title))
     meas = {"stamp": st, "glyphs": counts, "r_gaps": r_gaps(mp, s["lettering"]["r_gap"])}
     _write(tmpd / ".stamp", json.dumps(meas, indent=1).encode())
     shutil.rmtree(base, ignore_errors=True); tmpd.rename(base)
@@ -414,6 +456,25 @@ def plate_measures() -> dict:
     return out
 
 
+def swf_body(f: Path) -> bytes:
+    from tools.ui_theme import swf
+    return swf.read(f.read_bytes()).body()
+
+
+def shapes(out: Path, root: Path | None = None) -> list[str]:
+    """Both menus as built, drawn off the game at every screen shape (menu_cover.SHAPES): a fault for any pixel the
+    picture leaves uncovered and for a loading screen whose fact puts no text on the screen."""
+    faults = []
+    rows = menu_cover.render_shapes(folder(root), out)
+    for r in rows:
+        if r["uncovered_px"]:
+            faults.append(f"{r['menu']} at {r['shape']}: {r['uncovered_px']} pixels not covered by the picture")
+        if r["menu"] == "loadingmenu" and r["text_px"] < 500:
+            faults.append(f"loadingmenu at {r['shape']}: the fact shows no text on the screen ({r['text_px']} px)")
+    print(json.dumps([{k: v for k, v in r.items()} for r in rows]))
+    return faults
+
+
 def check(root: Path | None = None) -> list[str]:
     base = folder(root); faults = []
     s = spec()
@@ -440,6 +501,12 @@ def check(root: Path | None = None) -> list[str]:
     for f in ("loadingmenu.swf", "startmenu.swf"):
         if (base / "interface" / f).read_bytes()[:3] not in (b"FWS", b"CWS", b"GFX", b"CFX"):
             faults.append(f"{f} is not a movie")
+    if menu_cover.locked_text((base / "interface/loadingmenu.swf").read_bytes()):
+        faults.append("loadingmenu.swf: the fact's fader is still pinned to the bottom right (Lock BR): the fact is "
+                      "drawn below the screen")
+    for f in ("loadingmenu.swf", "startmenu.swf"):
+        if b"ArgoniaPicture\0" not in swf_body(base / "interface" / f):
+            faults.append(f"{f}: the picture that covers the screen is not in the movie")
     for k in (TEX_LOAD.replace("/", "\\"),):
         if k.encode() not in (base / LOADPLATE_NIF).read_bytes():
             faults.append(f"{LOADPLATE_NIF} does not name {k}")
@@ -487,14 +554,14 @@ def render(out: Path) -> dict:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("build", "check", "render"))
+    ap.add_argument("cmd", choices=("build", "check", "render", "shapes"))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", type=Path, default=ROOT / "out" / "menus")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         print(f"menus: {build(force=a.force)} ({folder()})"); return 0
-    if a.cmd == "check":
-        faults = check()
+    if a.cmd in ("check", "shapes"):
+        faults = check() if a.cmd == "check" else shapes(a.out / "shapes")
         for f in faults:
             print("FAIL", f)
         return 1 if faults else 0

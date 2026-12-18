@@ -15,6 +15,12 @@ interface plan; nothing else from it is in the game.
   `interface/loadingmenu.swf`, a scale, rotation and translation, and conditions. The engine picks one eligible record
   at random on each load. Dragonborn holds its screens to Solstheim with `GetInWorldspace`. The text field is
   right-aligned, 500 px wide on a 1280 x 720 stage, `$EverywhereMediumFont` at 22.
+- **Other screen shapes.** A menu is a 1280 x 720 stage. Bethesda pins each part to a corner of `Stage.visibleRect`
+  (the part of the stage the screen shows) less `Stage.safeRect` with `MovieClip.Lock` (Shared/GlobalFunc.as). The
+  start menu pins its list to the bottom right (`StartMenu.InitExtensions`: `this._parent.Lock("BR")`). The loading
+  menu sets `Stage.scaleMode = "showAll"`, pins the level meter top right and pins the fact's fader bottom right
+  (`LoadingMenu.InitExtensions`). A model drawn by the 3D scene behind a movie is one fixed shape: on the owner's
+  near-square phone screen (#128, 2026-12-18), our menu plane left Skyrim's own menu showing above and below.
 - **In our load order** SkyUI's copies of `startmenu.swf` and `loadingmenu.swf` win. No other mod ships either file,
   or a `fontconfig.txt`. Measured over the staged mods.
 - **Loading screens in the load order:** Skyrim.esm 298, USSEP 114, Dragonborn 30, Dawnguard 19, King of the Murkmire 18,
@@ -26,10 +32,11 @@ interface plan; nothing else from it is in the game.
 |---|---|---|
 | The Hist plate: the approved loading mock-up with its fact text and level bar lifted off | `tools/newart/menus.py` | `textures/argonia/menus/loadplate.dds` |
 | The menu plate: the approved menu mock-up with the list, version and old name lifted off, the R's gap filled, THE ELDER SCROLLS set over ARGONIA in Alegreya | `tools/newart/menus.py` | `textures/argonia/menus/menuplate.dds` |
+| The picture drawn by each menu movie itself, under everything else in the movie: a clip on the root that is scaled evenly every frame until it covers `Stage.visibleRect` both ways. It is cropped, never stretched and never letterboxed, and its focus point (`menus.json` `cover`, on the tree's side) stays in view. The main menu's lettering is its own layer (the menu plate split into a bare scene and the title by `menu_split`), pinned to the visible top right at the mock-up's 16:9 size, as Bethesda pins the list to the bottom right. This is bytecode and tags we write into the player's movies (`menu_cover.add_cover`); nothing is compiled. | `tools/newart/menu_cover.py` | `interface/startmenu.swf`, `interface/loadingmenu.swf` |
 | One flat plane per screen, laid out as Skyrim's logo is, u from -X to +X: both views show +X at screen right (measured on walk 128 by fitting the mock-ups to the stills; u from +X showed both plates mirrored). Size and centre in `menus.json` `planes`, measured from those stills to fill the screen with 3% over. | `menus.py` through `niflod` | `meshes/argonia/menus/loadplate.nif`; the three logo paths |
 | The font library: Pelagiad (the menu list) and Alegreya Italic (the facts) | `menus.py` through `tools/ui_theme/fontlib.py` | `interface/fonts_argonia.swf` |
 | The player's fontconfig with our library added, `$StartMenuFont` set to Pelagiad and `$ArgoniaLoadingFont` added for Alegreya Italic. Every other map is kept. | `menus.py` | `interface/fontconfig.txt` |
-| The player's SkyUI loading menu with the fact field centred under the plate (860 px wide, top at 548 of 720), in Alegreya Italic, cream `#E9DFC6`. It is changed by JPEXS's XML round trip. | `menus.py` | `interface/loadingmenu.swf` |
+| The player's SkyUI loading menu with the fact field centred under the plate (860 px wide, top at 548 of 720), in Alegreya Italic, cream `#E9DFC6`. It is changed by JPEXS's XML round trip. The class's `Lock("BR")` on the fact's fader is turned off (its one "BR" constant made "--", the same length), because the lock would carry the centred field below the screen; a file with no single such constant stops the build. | `menus.py` | `interface/loadingmenu.swf` |
 | The player's SkyUI start menu with Bethesda's logo (`Logo_mc`), the Skyrim Updates panel (`MessageOfTheDay_mc`) and the Anniversary banner (`bg_Sky10`, `Sky10Text`, `Sky10SelectionHint_mc`) renamed and set off the stage, so its class never shows them. Changed by JPEXS's XML round trip; a file without all five stops the build. | `menus.py` | `interface/startmenu.swf` |
 | One LSCR per fact of `story/lore/loading-facts.json`, model `ARG_LoadPlate`, translation (-53, 0, -5), no turning. A fact with regions shows only while the player is in one of them (`IsPlayerInRegion` over `ANW_Region_<id>`). | `tools/ArgoniaPlugin/Loading.cs`, in the Argonia.esp seed | `ARG_Load_<slug>` |
 | Every other LSCR held off by a never-true condition (`ARG_LoadNever` = 1), as decision 0012 quarantines Skyrim's | `Loading.cs` | Argonia.esp overrides |
@@ -46,17 +53,24 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
   list or the version stood. The marks before and after are counted against the mock-ups.
 - `python -m tools.newart.menus render`: stills of both screens made outside the game, the list and a fact set in
   their faces where the menus put them.
+- `python -m tools.newart.menus shapes`: both menus drawn by Ruffle at 4:3, near-square, 16:9, 21:9 and 9:16 with
+  `Stage.visibleRect` set as showAll gives it (Ruffle has no visibleRect, so this stands in for it; in the game the
+  movies read the engine's own). The screen behind the movie is painted magenta, and any magenta pixel left fails.
+  A loading screen whose fact puts fewer than 500 text pixels on the screen also fails. `menus check` fails while
+  the fader is still pinned or a movie lacks the picture.
+- `tools/tests/test_newart_menu_cover.py`: the unlock, the tags of the cover, showAll's visible part.
 - `tools/tests/test_newart_menus.py`: the fontconfig merge, the loading menu recipe on the measured layout, the R fill.
 - The Argonia.esp seed fails on a fact that is not plain ASCII, or that names a region with no `ANW_Region_` record.
 
 ## What the walker must see (a new shape)
 
-1. **Main menu**, at the start of the game. The Hist plate fills the screen with no black border and no stretching.
+1. **Main menu**, at the start of the game. The Hist plate fills the screen with no black border, no stretching and
+   no strip of Skyrim's own menu at any edge.
    THE ELDER SCROLLS sits over ARGONIA at the upper right, and the R's leg joins its bowl. The list is set in
    Pelagiad, not Futura, at the right. No Skyrim dragon, no Bethesda logo behind the plate. Take one still. Fill and
    placement are set in `newworld/sources/art/menus.json` `planes.menu` (width, height, centre). A plate shown too
    small or off-centre is fixed there and checked on the next update.
-2. **Loading screen**: go through any door in the new world. The Hist plate fills the screen. One fact shows,
+2. **Loading screen**: start a new game from the menu (the first load), then go through any door in the new world. The Hist plate fills the screen. One fact shows,
    centred under the tree in cream italic Alegreya, and the level bar is the game's own. No Skyrim loading model, no
    Skyrim tip. Take a still of three loads in two regions, for example in Helstrom (Murkwood) and at Ashgate Landing.
    Each fact read must be one of that region's facts or a province-wide one: look it up by its text in

@@ -42,5 +42,11 @@
   "load": {"width": 187, "height": 105.2, "centre": [-3.0, 0, 4.9]},
   "menu": {"width": 192, "height": 108, "centre": [50.0, 15, -2.2]}
  },
+ "cover": {
+  "_about": "The picture drawn by the menu movies themselves, scaled evenly to cover the screen's visible part at any shape, cropped, never stretched (owner, #128, 2026-12-18: 'Do want our main menu screen to always cover full screen whatever the viewport shape'; tools/newart/menu_cover.py). Focus: the point of the picture (fractions across and down) kept at the same place on the screen, on the Hist tree's side. Title: the lettering's own layer pinned to the visible top right at the 16:9 mock-up's size (0.8 stage px per picture px) and inset (right, top, in stage px of 1280 x 720), shrunk only where the screen is narrower.",
+  "menu_focus": [0.35, 0.5],
+  "load_focus": [0.35, 0.5],
+  "title": {"scale": 0.8, "right": 112, "top": 120}
+ },
  "texture": [2048, 1024]
 }

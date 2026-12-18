@@ -294,6 +294,16 @@ YAML and form ids with the change; then `bash tooling/map_check.sh <the lane's t
 `FAIL` line left is a marker the world file already holds that the change moved or dropped, or a fault of the plugin
 itself (another world file's key, a record that is not a marker, a marker in both files).
 
+## The main menu and the loading screens
+
+- A change to `tools/newart/menus.py`, `tools/newart/menu_cover.py` or `newworld/sources/art/menus.json` lands with
+  `pytest tools/tests/test_newart_menus.py tools/tests/test_newart_menu_cover.py`. Before it lands, run
+  `python -m tools.newart.menus build` into a scratch root, then `python -m tools.newart.menus shapes`: both menus
+  are drawn by Ruffle at 4:3, near-square, 16:9, 21:9 and 9:16, with `Stage.visibleRect` set as showAll gives it. It
+  fails on any screen pixel the picture leaves uncovered, and on a loading screen whose fact puts no text on the
+  screen. A movie change is judged as the menu's class runs it (its `InitExtensions` and every `Lock`), never from
+  the placements alone. `places_deploy.sh` runs both the check and the shapes in its `menus` step.
+
 ## Reds found only after a change reached main, 2026-12-06
 
 Each became a sentence above the same day.
@@ -331,3 +341,4 @@ Each became a sentence above the same day.
 
 A changed skill or agent definition (`.claude/skills/`, `.claude/agents/`) runs every test that reads its path or folder (`make land GATE_BASE=origin/main` picks them); grep the tests for its path before rewriting it.
 | 2026-12-14 | **outpost-m13-m65 draft check** (15g displays): farm clothes on Okeeh's stand off his list, red since the stand rule landed on 2026-12-11 without a sweep, found when the place was next touched | A place check's rule | yes, now: a change to tools/places/displays.py or a stock place source runs `python3 -m tools.places.displays` over every drafted place in `make land` |
+| 2026-12-16 | **the loading screens showed no fact** (walk 128; owner #128, 2026-12-18): the recipe placed the field from its fader's placement, and `LoadingMenu.InitExtensions` then pinned the fader to the bottom right (`Lock("BR")`), which put the fact below the screen | The main menu and the loading screens | yes, now: `python -m tools.newart.menus shapes` draws it as the class runs it, and `menus check` fails while the fader is still pinned |

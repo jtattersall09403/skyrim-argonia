@@ -1,0 +1,50 @@
+"""The menus' cover picture and the loading fact's placement (tools/newart/menu_cover.py; owner #128, 2026-12-18)."""
+import struct
+
+import numpy as np
+from PIL import Image
+
+from tools.newart import menu_cover as mc
+from tools.ui_theme import swf
+
+
+def _movie(init: bytes) -> bytes:
+    frame = swf.rect(0, 25600, 0, 14400) + struct.pack("<HH", 30 << 8, 1)
+    tags = [swf.Tag(69, b"\x10\0\0\0"), swf.Tag(59, struct.pack("<H", 5) + init), swf.Tag(1, b""), swf.Tag(0, b"")]
+    return swf.Movie(b"FWS", 10, frame, tags).to_bytes()
+
+
+POOL = b"\x88\x30\x00\x05\x00LoadingTextFader\0Lock\0TR\0BR\0LevelMeterRect\0"
+
+
+def test_unlock_text_leaves_the_fader_where_the_recipe_puts_it():
+    out, found = mc.unlock_text(_movie(POOL))
+    assert found and not mc.locked_text(out) and mc.locked_text(_movie(POOL))
+    body = swf.read(out).tags[1].data
+    assert b"\0--\0" in body and b"\0TR\0" in body and len(body) == len(POOL) + 2
+
+
+def test_unlock_text_refuses_a_changed_class():
+    assert mc.unlock_text(_movie(POOL.replace(b"BR\0", b"BR\0X\0BR\0")))[1] is False
+    assert mc.unlock_text(_movie(b"\0nothing\0"))[1] is False
+
+
+def test_add_cover_puts_the_picture_and_title_under_the_menu():
+    pic = Image.new("RGB", (64, 36), (10, 20, 30))
+    title = np.zeros((8, 16, 4), "u1")
+    m = swf.read(mc.add_cover(_movie(POOL), pic, (0.35, 0.5), title, {"scale": 0.8, "right": 112, "top": 120}))
+    codes = [t.code for t in m.tags]
+    assert codes.index(56) < codes.index(1) and codes.count(39) == 2 and 21 in codes and 36 in codes
+    exp = next(t for t in m.tags if t.code == 56).data
+    assert b"ArgoniaPicture\0" in exp and b"ArgoniaTitle\0" in exp
+    shape = next(t for t in m.tags if t.code == 2).data
+    assert swf.read_rect(swf.BitReader(shape, 2)) == (0, 64 * 20, 0, 36 * 20)
+    assert b"__argoniaFit" in m.tags[codes.index(1) - 1].data and b"visibleRect" in m.tags[codes.index(1) - 1].data
+
+
+def test_visible_rect_is_what_show_all_shows():
+    assert mc.visible_rect(1920, 1080) == {"x": 0, "y": 0, "width": 1280, "height": 720}
+    r = mc.visible_rect(1000, 1000)
+    assert r["width"] == 1280 and r["height"] == 1280 and r["y"] == -280
+    r = mc.visible_rect(2520, 1080)
+    assert r["height"] == 720 and r["x"] == -200

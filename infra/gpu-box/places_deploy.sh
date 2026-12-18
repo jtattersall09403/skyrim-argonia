@@ -546,8 +546,9 @@ keyed menus-build --version menus --tree newworld/sources/art --dir "$mn_dir" --
 mn_key=$(made_key menus "$mn_dir" newworld/sources/art/menus.json)
 if [ -n "$bonly" ]; then skip "menus check" "python -m tools.newart.menus check"
 elif key_fresh menus "$mn_key"; then echo "menus: the made menus and their check unchanged: kept"
-elif trace_imports menus "$hs_py" -m tools.newart.menus check >/dev/null; then key_mark menus "$(made_key menus "$mn_dir" newworld/sources/art/menus.json)"
-else red "menus: python -m tools.newart.menus check"; fi
+elif trace_imports menus "$hs_py" -m tools.newart.menus check >/dev/null \
+  && "$hs_py" -m tools.newart.menus shapes --out "$HOME/.argonia/cache/menus-shapes" >/dev/null; then key_mark menus "$(made_key menus "$mn_dir" newworld/sources/art/menus.json)"
+else red "menus: python -m tools.newart.menus check, then shapes (the picture covers every screen shape, the fact shows)"; fi
 mark "faces, banners, signs, still copies (build VM)"
 if [ -n "${ARGONIA_ROWCACHE_REDS:-}" ] && [ -s "$ARGONIA_ROWCACHE_REDS" ]; then
   while IFS= read -r l; do red "kept result: $l"; done < "$ARGONIA_ROWCACHE_REDS"
