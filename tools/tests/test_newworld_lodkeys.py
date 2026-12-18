@@ -2,6 +2,7 @@
 steps it reaches."""
 import struct
 import zlib
+from pathlib import Path
 
 from tools.newworld.world import lodkeys
 
@@ -83,7 +84,10 @@ def test_a_change_to_placed_references_alone_reruns_dyndolod_and_not_terrain(tmp
     assert (ti, xi) == (t0, x0) and di != d0
 
 
-def test_a_places_build_reruns_dyndolod_alone(tmp_path):
+def test_a_places_build_reruns_dyndolod_alone(tmp_path, monkeypatch):
+    from tools.newworld.world import placeskey
+    # the places plugin enters by its world part alone (placeskey's own tests read real records)
+    monkeypatch.setattr(placeskey, "world_part", lambda p: Path(p).read_bytes().split(b"|")[0].decode())
     keys(tmp_path, esm())
     plugin, esp = tmp_path / "plugin", tmp_path / "ArgoniaNWPlaces.esp"
     k = lambda p: lodkeys.keys(plugin, "Medium", "", SETTINGS, TOOLS, places=p)  # noqa: E731
@@ -93,6 +97,8 @@ def test_a_places_build_reruns_dyndolod_alone(tmp_path):
     b = k(str(esp))
     assert (a["terrain"], a["texgen"]) == (b["terrain"], b["texgen"]) and a["dyndolod"] != b["dyndolod"]
     assert k("")["dyndolod"] not in (a["dyndolod"], b["dyndolod"])  # the small world loads no places
+    esp.write_bytes(b"two|a room, a person or a talk line changed")
+    assert k(str(esp)) == b
 
 
 def test_what_the_map_stage_writes_reruns_nothing(tmp_path):

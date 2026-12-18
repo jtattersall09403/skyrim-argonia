@@ -186,7 +186,7 @@ def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: di
     bills = [(f.name, hashlib.sha256(f.read_bytes()).hexdigest()) for f in sorted(m.glob("DynDOLOD_SSE_TexGen_Billboards_*.txt"))]
     rules = [(f.name, hashlib.sha256(f.read_bytes()).hexdigest()) for f in sorted(m.glob("DynDOLOD_SSE_*.ini"))]
     dyn = [tools["dyndolod"], tools["dyndolod-resources"]]
-    places_h = hashlib.sha256(Path(places).read_bytes()).hexdigest() if places else ""
+    places_h = __import__("tools.newworld.world.placeskey", fromlist=["world_part"]).world_part(Path(places)) if places else ""   # its world part: rooms, people and talk never
     # grass: the cache (FasterNGIO) reads the land, its textures' grass lists, the grass records and every placed
     # thing that rejects grass, so the whole ESM and the places plugin; off by lod-settings.json's grass.on, then
     # "off" and texgen and dyndolod are made without grass
