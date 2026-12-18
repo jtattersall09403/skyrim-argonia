@@ -3110,14 +3110,14 @@
   {
    "id": "kaochalit",
    "name": "Kaochalit",
-   "status": "ruined",
-   "held_by": "Nothing living; the flu-dead and what they guard",
-   "population": 0,
+   "status": "occupied",
+   "held_by": "House Cardruhn, a Dunmer house of necromancers, and its bound dead",
+   "population": 5,
    "footprint_radius_m": 70,
    "siting": "inland",
    "danger_band_id": "D5",
-   "importance": 2,
-   "summary": "Kaochalit is a ruined Cantemiric Velothi settlement on the mesa top south of Tsonac. The Knahaten Flu killed its people and the Stone-Sleepers avoid its halls.",
+   "importance": 3,
+   "summary": "Kaochalit is a ruined Cantemiric Velothi town on the mesa south of Tsonac, emptied by the Knahaten Flu. House Cardruhn, a Dunmer house that trades in the dead, has made it its seat. Its master sits in the hall under the well. Flu-dead whom he has bound guard him, with a priestess of Mephala whom he has raised.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3125,254 +3125,357 @@
     {
      "id": "entrance-in-slope",
      "radius_m": 30,
-     "why": "the lower halls are cut into the mesa's foot",
-     "facing_deg": 0
+     "facing_deg": 0,
+     "why": "the lower halls are cut into the mesa's foot"
     }
    ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A ruin of the Cantemiric Velothi, the Dunmer settlers of the eastern coast, standing on the mesa top south of Tsonac as part of the Velothi settlement of the country.",
-     "tier": "CANON_DERIVED",
+     "text": "Kaochalit is a ruin of the Cantemiric Velothi, the Dunmer settlers of the eastern coast, on the mesa top south of Tsonac. House Cardruhn's necromancers live in it and work the dead of its lower halls.",
+     "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Arnesia",
-       "locator": "Lore:Arnesia",
-       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Settled by Dunmer dissidents in the First or Second Era and emptied by the Knahaten Flu of 2E 560-603; the Hist have not claimed the ground.",
-     "tier": "CANON_DERIVED",
+     "text": "Dunmer dissidents settled here in the First or Second Era, and the Knahaten Flu emptied the town in 2E 560. The Stone-Sleepers of the mesa avoided its halls. Morvayn Cardruhn bought the ruin's dead late in the Third Era, as he bought living Argonians, and made the hall under the well his seat.",
+     "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Arnesia",
-       "locator": "Lore:Arnesia",
-       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Roofless stone houses on the mesa edge, the dead in their halls; Tsonac's quarrymen take dressed stone from its outer wall.",
+     "text": "A Dunmer herbalist in the outer tomb is the house's watch. Necromancers of the house work in the lower halls, binding the flu-dead. Their master, Morvayn, sits in the hall under the well with a risen priestess of Mephala at his side.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Kaochalit: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Kaochalit is the ruin glyph south of Tsonac's inlet on the mesa top",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "The halls have no living inhabitants. A Dunmer herbalist from Thorn has lived for years in an outer tomb at the ruin's edge, gathering the fungus that grows in the dark.",
+     "text": "Five living people of House Cardruhn live here. They are the herbalist of the outer tomb, three necromancers and Morvayn Cardruhn, master of the house.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Cantemiric Velothi settled the east coast and died in the Knahaten Flu, 2E 560-603 (Lore:Cantemiric Velothi, Lore:Knahaten Flu, spine 10.1); Thorn's scavenger trade; the Hist hold Flu ground sick"
-      },
-      {
        "kind": "map",
-       "title": "Kaochalit is the ruin glyph south of Tsonac's inlet on the mesa top",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Once a mason town; now a quarry of dressed stone for Tsonac and a source of Velothi goods.",
+     "text": "Once a mason town; now the house's seat, where its necromancers bind the dead whom its traders sell as servants and guards. Tsonac's quarrymen take dressed stone from the outer wall and do not go further in.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Kaochalit: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Kaochalit is the ruin glyph south of Tsonac's inlet on the mesa top",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "By the Chimeri story the Cantemiric Velothi followed Mephala; some shrine marks may stand.",
+     "text": "The Cantemiric Velothi followed Mephala, and shrine marks of the web still stand in the lower halls. The house's priestess is one of the old priests, raised.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Kaochalit: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Kaochalit is the ruin glyph south of Tsonac's inlet on the mesa top",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Squared Dunmer stone, curved roof ribs under vine, a central well and a stair into the mesa.",
+     "text": "First sight from the mesa path: roofless stone houses on the mesa edge round a central well, with lamplight in one outer tomb and fresh-turned graves in the courtyard. The well's stair goes down into the mesa; the lower halls are Velothi tomb halls with ash pits, burial urns and low mist, and the hall under the well lies at their end.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Kaochalit: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Kaochalit is the ruin glyph south of Tsonac's inlet on the mesa top",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Flu-dead undead in the lower halls, loose stone and rockfall traps.",
+     "text": "The herbalist raises the alarm. The flu-dead, skeletons and ghosts bound by the house, fill the lower halls, and the necromancers fight with them. The risen priestess guards the hall under the well. Loose stone and rockfall traps lie on the stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Kaochalit: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Kaochalit is the ruin glyph south of Tsonac's inlet on the mesa top",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A Tsonac mason who left his grandfather's chisel in the cellars when the dead rose, and the herbalist, who asks for a sick Stone-Sleeper child to be carried to her from Oxayo.",
+     "text": "A back way into the hall, a door at the foot of the old well, opens to a key which the herbalist carries. A Tsonac mason's grandfather's chisel lies in the cellars where he dropped it when the dead rose. The house's bill of sale for the town's dead lies on Morvayn's table.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Cantemiric Velothi settled the east coast and died in the Knahaten Flu, 2E 560-603 (Lore:Cantemiric Velothi, Lore:Knahaten Flu, spine 10.1); Thorn's scavenger trade; the Hist hold Flu ground sick"
-      },
-      {
        "kind": "map",
-       "title": "Kaochalit is the ruin glyph south of Tsonac's inlet on the mesa top",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Dunnashammipuri (Journey to Baan Malur), gives the mesa ruin layout with its one interior as the stair and central well; its Daedric and Nordic pieces are replaced with squared Velothi stone. The lower halls come from the pool. Temple Ancestral Tomb at Raven Rock (Dragonborn), a Dunmer tomb of Redoran hall pieces with ash pits, burial urns, bones, candles and low mist, serves as the lower halls with the hall under the well at its end; ash spawn lie in ambush there. Still to add: the roofless houses round a central well, a small outer tomb interior for the herbalist's bench built from the same Redoran tomb pieces, the shrine marks and the cellars with their fungus.",
+     "text": "Its main source, Dunnashammipuri (Journey to Baan Malur), gives the mesa ruin layout with its one interior as the stair and central well; its Daedric and Nordic pieces are replaced with squared Velothi stone. The lower halls are the Temple Ancestral Tomb at Raven Rock (Dragonborn), a Dunmer tomb of Redoran hall pieces with ash pits, burial urns, bones, candles and low mist, with the hall under the well at its end. Still to add: the roofless houses round the well, a small outer tomb interior for the herbalist's bench from the same Redoran tomb pieces, the shrine marks, the cellars with their fungus and the back door at the well's foot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
    ],
    "gives": [
     {
-     "kind": "alchemy-lab",
-     "detail": "a dead herbalist's bench left in the outer tomb",
+     "kind": "combat-foes",
+     "detail": "the house's necromancers in the lower halls",
+     "count": 3,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the necromancers' tomes and reagents in their workroom",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "skeletons and ghosts of the flu-dead in the lower halls",
+     "detail": "the bound flu-dead, skeletons and ghosts, in the lower halls",
      "count": 6,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "a Velothi priestess of Mephala risen in the hall under the well",
+     "detail": "a Velothi priestess of Mephala, risen in the hall under the well",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the hall under the well",
+     "detail": "the house's chest in the hall under the well",
      "count": 1
     },
     {
      "kind": "harvest-rare",
      "detail": "glowing and white cap fungus in the cellars",
-     "count": 5
+     "count": 4
     }
    ]
   },
@@ -3650,13 +3753,13 @@
    "id": "velothi-ruin-23-m73",
    "name": "Vorannuhl",
    "status": "ruined",
-   "held_by": "Nothing living; the flu-dead and what they guard",
+   "held_by": "A Sarpa warband in the outer yard; the flu-dead and their wraith lord below",
    "population": 0,
    "footprint_radius_m": 90,
    "siting": "inland",
-   "danger_band_id": "D4",
+   "danger_band_id": "D5",
    "importance": 3,
-   "summary": "Vorannuhl is a remote Cantemiric Velothi ruin deep on the mesa near the Middle Argonian edge. Its dead lie undisturbed and its halls are the deepest of the east.",
+   "summary": "Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the mesa's south slope near Middle Argonia. Sarpa raiders shelter among its fallen towers. Below, its deep halls go down past the household's flu-dead to a vault behind a bronze-locked door, where the household's lord waits as a wraith beside one of the seal-stones of the old kings.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3664,99 +3767,136 @@
     {
      "id": "entrance-in-slope",
      "radius_m": 30,
-     "why": "the lower halls are cut into the mesa's foot",
-     "facing_deg": 90
+     "facing_deg": 90,
+     "why": "the deep halls are cut into the mesa's slope"
     }
    ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the mesa's south slope. The hunters of Noota Nara call it by this name, which follows the Velothi style of the other ruins.",
+     "text": "Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota Nara call it by this name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Cantemiric Velothi settled the east coast and died in the Knahaten Flu, 2E 560-603 (Lore:Cantemiric Velothi, Lore:Knahaten Flu, spine 10.1); Thorn's scavenger trade; the Hist hold Flu ground sick; an unnamed ruin glyph far from any road on the mesa's south edge, so never scavenged"
-      },
-      {
        "kind": "map",
-       "title": "Vorannuhl is the unnamed ruin glyph near the south edge of the mesa, west of Joxhi",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "A Velothi town of the east, emptied by the Knahaten Flu in 2E 560-603; too far from any road to have been scavenged.",
-     "tier": "CANON_DERIVED",
+     "text": "The Knahaten Flu emptied the town in 2E 560. It lies too far from any road to have been scavenged. The priests of the last Argonian king hid one of their three seal-stones in its deepest hall, where the household's lord had been laid to rest.",
+     "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "uesp",
-       "title": "Lore:Arnesia",
-       "locator": "Lore:Arnesia",
-       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Fallen towers and undisturbed halls; the nearest living people are the Sarpa camp to the north-west and Noota Nara's hunters.",
+     "text": "A Sarpa warband shelters in the outer yard and leaves bones there. One of them carries a key of Velothi bronze taken from the ruin. Below, the flu-dead of the household are unquiet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Velothi-Ruin-23-M73: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Vorannuhl is the unnamed ruin glyph near the south edge of the mesa, west of Joxhi",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "The ruin has no living inhabitants. A Sarpa warband sometimes shelters in its outer yard and leaves bones there.",
+     "text": "The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Cantemiric Velothi settled the east coast and died in the Knahaten Flu, 2E 560-603 (Lore:Cantemiric Velothi, Lore:Knahaten Flu, spine 10.1); Thorn's scavenger trade; the Hist hold Flu ground sick; an unnamed ruin glyph far from any road on the mesa's south edge, so never scavenged"
-      },
-      {
        "kind": "map",
-       "title": "Vorannuhl is the unnamed ruin glyph near the south edge of the mesa, west of Joxhi",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
@@ -3766,19 +3906,29 @@
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Velothi-Ruin-23-M73: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Vorannuhl is the unnamed ruin glyph near the south edge of the mesa, west of Joxhi",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
@@ -3788,96 +3938,149 @@
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Velothi-Ruin-23-M73: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Vorannuhl is the unnamed ruin glyph near the south edge of the mesa, west of Joxhi",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Deeper, darker Dunmer stonework than the northern ruins, half sunk into a mesa slope and thick with fungus.",
+     "text": "From the mesa, the first thing that a traveller sees is three fallen towers and one standing, the high tower, against the sky, with Sarpa feathers tied to its broken top. The outer yard is strewn with bones. The deep halls are darker Dunmer stonework than the northern ruins, half sunk into the slope, thick with fungus, opening at last into rough cave passages and the vault.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Velothi-Ruin-23-M73: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Vorannuhl is the unnamed ruin glyph near the south edge of the mesa, west of Joxhi",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The flu-dead of the old Velothi household are unquiet in the deep, dark halls. Sarpa hunters roost nearby and shoot at travellers whom they take for robbers.",
+     "text": "The Sarpa shoot at travellers they take for robbers. The flu-dead, skeletons and ghosts of the household, fill the deep halls. The household's lord, a Velothi wraith, guards the vault.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Velothi-Ruin-23-M73: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"
-      },
-      {
        "kind": "map",
-       "title": "Vorannuhl is the unnamed ruin glyph near the south edge of the mesa, west of Joxhi",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A Sarpa raider of the outer yard carries a key of Velothi bronze that opens the deep vault, and the hunters of Noota Nara will pay for the bronze arrowheads still racked in the high tower's armoury.",
+     "text": "The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota Nara pay; and the seal-stone in the deepest hall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Cantemiric Velothi settled the east coast and died in the Knahaten Flu, 2E 560-603 (Lore:Cantemiric Velothi, Lore:Knahaten Flu, spine 10.1); Thorn's scavenger trade; the Hist hold Flu ground sick; an unnamed ruin glyph far from any road on the mesa's south edge, so never scavenged"
-      },
-      {
        "kind": "map",
-       "title": "Vorannuhl is the unnamed ruin glyph near the south edge of the mesa, west of Joxhi",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "Lost peoples",
-       "locator": "story/lore/topics/lost-peoples.md",
-       "section": "Cantemiric Velothi"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Vorannuhl is built from the pool. Its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so only its spot is used and its pieces are dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns. One of its doors, into the household's vault, is given a new lock, which opens to the bronze key alone. Still to add: the fallen towers, the high tower with its armoury of racked arrows, the outer yard where the map marker stands and the fungus over the halls.",
+     "text": "Vorannuhl is built from the pool. Its main source, near Northen Cage (Depths of Skyrim), is a heap of wreck and mine pieces with no interior, so only its spot is used. The deep halls are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns. The vault's door takes a new lock that opens to the bronze key alone. Still to add: the fallen towers, the high tower with its armoury, the outer yard where the map marker stands and the fungus over the halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -3888,6 +4091,11 @@
      "detail": "a Sarpa warband sheltering in the outer yard",
      "count": 4,
      "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the Sarpa's spoils in the outer yard",
+     "count": 1
     },
     {
      "kind": "combat-creature",
@@ -3909,11 +4117,6 @@
     {
      "kind": "gold-hoard",
      "detail": "the household's hoard in the vault",
-     "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "the Sarpa's spoils in the outer yard",
      "count": 1
     }
    ]
@@ -4225,12 +4428,12 @@
    "name": "Sahlpesh Cave",
    "status": "occupied",
    "held_by": "A Sarpa warband",
-   "population": 6,
+   "population": 7,
    "footprint_radius_m": 30,
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Sahlpesh Cave is a cave in the mesa's foot beside the Sarpa camp, used by the Sarpa as a roost and larder. It lies on the edge of the Middle Argonian interior.",
+   "summary": "Sahlpesh Cave is a crack in the mesa's western wall where the winged Sarpa nest. The cave does not go down. It goes up, a chimney inside the mesa climbed by ledges and rope bridges to the nest gallery at the top, where the war-leader keeps the warband's own eggs and the eggs that the warband stole.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4238,253 +4441,275 @@
     {
      "id": "entrance-in-slope",
      "radius_m": 25,
-     "why": "the cave mouth is in the mesa's foot",
-     "facing_deg": 270
+     "facing_deg": 270,
+     "why": "the cave mouth in the mesa's foot"
     }
    ],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sahlpesh Cave is a wide cave in the mesa's western wall beside the Sarpa camp, the warband's larder and nest. The Stone-Sleepers of Oxayo call it Sahlpesh.",
+     "text": "Sahlpesh Cave is the Sarpa warband's nest, a tall chimney inside the mesa's western wall beside their camp at Hanaxi Roost. The Stone-Sleepers of Oxayo call it Sahlpesh.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "The Sarpa are a winged tribe found only in Middle Argonia (tribes.md, Lore:Argonian); the mesa's western edge faces Middle Argonia; the map's cave glyph beside the Sarpa camp"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "A natural cave hunters have known for generations; the Sarpa took it when their warband settled the mesa edge, and every visitor since has had to fight to go in.",
+     "text": "Hunters have known the crack for generations, but none climbed it. The Sarpa took it when their warband settled the mesa edge, because winged folk can nest where no walker can follow. Every visitor since has had to fight to go up.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "The Sarpa are a winged tribe found only in Middle Argonia (tribes.md, Lore:Argonian); the mesa's western edge faces Middle Argonia; the map's cave glyph beside the Sarpa camp"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The Sarpa warband from the nearby camp uses it as a cold store and a roost. Their kills and their eggs lie inside.",
+     "text": "The Sarpa use the chimney as their nest and larder. Their own eggs and those they have stolen from Oxayo lie in the nest gallery at the top, where the war-leader guards them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Sahlpesh Cave: no UESP page; Sarpa as an exclusive Middle Argonia tribe"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Sarpa Argonians, a winged breed hostile to outsiders and their young.",
+     "text": "Seven Sarpa: archers on the ledges, spearmen on the bridges and the war-leader in the nest gallery.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Sahlpesh Cave: no UESP page; Sarpa as an exclusive Middle Argonia tribe"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "It serves as a larder and nest, with a little hoarded loot from raided travellers.",
+     "text": "It serves as a larder and nest, with loot hoarded from raided travellers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Sahlpesh Cave: no UESP page; Sarpa as an exclusive Middle Argonia tribe"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The Sarpa are faithful to the Hist of High-Flower, their own tree. They carry their eggs there for the hatching.",
+     "text": "The Sarpa are faithful to the Hist of High-Flower, their own tree, and carry their eggs there for the hatching.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Sahlpesh Cave: no UESP page; Sarpa as an exclusive Middle Argonia tribe"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "A wide crack in the mesa wall with bone heaps and feathers at the mouth, nests on its ledges.",
+     "text": "From the gorge, the first thing that a traveller sees is a wide crack in the mesa wall, bone heaps and feathers at its mouth, and far above, light from the chimney's top falling down the rock. Inside, the chimney rises in ledges joined by rope bridges and hide ladders, past nests on every shelf, to the nest gallery under the open sky.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Sahlpesh Cave: no UESP page; Sarpa as an exclusive Middle Argonia tribe"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Sarpa archers shoot from the ledges inside the mouth. Behind them, spearmen guard the narrow passage. A rockfall trap lies across the way into the nest gallery.",
+     "text": "Sarpa archers shoot down from the ledges above while the player climbs. Spearmen hold the rope bridges. A fall from the upper ledges kills. A rockfall trap lies across the way into the nest gallery.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "The Sarpa are a winged tribe found only in Middle Argonia (tribes.md, Lore:Argonian); the mesa's western edge faces Middle Argonia; the map's cave glyph beside the Sarpa camp"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A clutch of Stone-Sleeper eggs carried off from Oxayo and kept in the nest gallery, and a Sarpa elder in the back chamber who will talk instead of fight if a visitor comes in with no weapon drawn.",
+     "text": "The Sarpa carried off a clutch of Stone-Sleeper eggs from Oxayo, and it lies in the nest gallery. A Sarpa elder in a side shelf will talk instead of fight if a visitor comes up with no weapon drawn. A Tsonac stone caravan's goods lie in the larder.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "The Sarpa are a winged tribe found only in Middle Argonia (tribes.md, Lore:Argonian); the mesa's western edge faces Middle Argonia; the map's cave glyph beside the Sarpa camp"
-      },
-      {
        "kind": "map",
-       "title": "The cave glyph sits in the mesa's west just south of the Sarpa camp",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 7,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, BlackMarsh 2,6 (Black Marsh.esm), is a cave with one interior, 56 cave pieces and eight people, the same count as the Sarpa here, and it serves as the passage and the nest gallery. Its few orc and Imperial pieces are replaced with bone heaps and feather-lined nests. Still to add: the ledges inside the mouth, the larder and the back chamber as rooms of the same interior, and the rockfall trap before the nest gallery.",
+     "text": "Its main source becomes Cragwater Cavern (Wyrmstooth), a cave with one interior that serves only this place; its interior serves as the chimney's lower passages. Black Marsh & Valenwood's cave, the old allocation, is dropped by the rule that the Black Marsh mod's places come last. The chimney's ledges, bridges and ladders would be best made from one of the owner's new building kits; held rope bridges and hide ladders come from King of the Murkmire. Still to add: the ledges and bridges, the nests, the nest gallery open to the sky and the rockfall trap.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -4492,19 +4717,35 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "Sarpa archers and spearmen on the ledges and in the passage",
+     "detail": "Sarpa archers and spearmen on the ledges and bridges",
      "count": 6,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the stone caravan's goods in the larder",
+     "count": 1
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "the war-leader's nest-guards at the gallery's edge",
+     "count": 2,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
      "detail": "the Sarpa war-leader in the nest gallery",
      "count": 1,
-     "reward": "boss-chest"
+     "reward": "unique-item"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the nest gallery",
+     "detail": "the war-leader's hoard in the nest gallery",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Wing-Bow of Sahlpesh, the war-leader's bow of horn and sinew",
      "count": 1
     }
    ]
@@ -4519,7 +4760,7 @@
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Hanaxi Roost is a camp of the winged Sarpa on the western mesa edge, facing Middle Argonia. The Sarpa kill strangers on sight.",
+   "summary": "Hanaxi Roost is the Sarpa warband's camp on a shelf of the western mesa edge, above a sheer gorge. Across the gorge, on a stack of rock reached only by the warband's rope bridge, stands its sky-shrine, where the chief makes his stand and the warband leaves its best spoils.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4533,105 +4774,109 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Hanaxi Roost is a Sarpa camp on the western mesa edge. The Sarpa are winged Argonians found in Middle Argonia alone. They are hostile to outsiders.",
+     "text": "Hanaxi Roost is a Sarpa camp on the western mesa edge, facing Middle Argonia. The Sarpa are winged Argonians found in Middle Argonia alone, hostile to outsiders. Their sky-shrine stands on a rock stack across the gorge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Hanaxi Roost: no UESP page; Sarpa tribes in Middle Argonia"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Sarpa have hunted the mesa's western edge as long as Oxayo's grave-singers remember; this warband's camp has stood on the shelf for three generations of Stone-Sleepers.",
+     "text": "The Sarpa have hunted the mesa's western edge as long as Oxayo's grave-singers remember. This warband's camp has stood on the shelf for three generations of Stone-Sleepers, and the bridge to the stack is older still.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "The Sarpa are a winged tribe found only in Middle Argonia (tribes.md, Lore:Argonian); the mesa's western edge faces Middle Argonia; the map's cave glyph beside the Sarpa camp"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "A permanent camp of a warband, watching the mesa and raiding the road to Tsonac.",
+     "text": "A permanent camp of a warband, watching the mesa and raiding the road to Tsonac. The warband carries its best spoils across the bridge to the sky-shrine as offerings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Hanaxi Roost: no UESP page; Sarpa tribes in Middle Argonia"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "A dozen Sarpa live on the shelf, among them a warband of hunters and a few elders.",
+     "text": "Seven Sarpa live on the shelf: hunters, archers and their chief.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Hanaxi Roost: no UESP page; Sarpa tribes in Middle Argonia"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
@@ -4641,138 +4886,156 @@
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Hanaxi Roost: no UESP page; Sarpa tribes in Middle Argonia"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "They mark their ground with feathers and tend the Hist of High-Flower, which is the Sarpa tree.",
+     "text": "They mark their ground with feathers and tend the Hist of High-Flower, the Sarpa tree. The sky-shrine on the stack is where they give the Hist their spoils.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Hanaxi Roost: no UESP page; Sarpa tribes in Middle Argonia"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Hide tents on a flat shelf, feather-hung poles and drying racks, with the cave beside it.",
+     "text": "From the road below, the first thing that a traveller sees is the bodies of a stone caravan's guards hung on feather-poles against the sky at the shelf's edge. On the shelf stand hide tents and drying racks; at its far end a rope bridge sways over the gorge to a rock stack crowned with a ring of feather-hung poles round the sky-shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "Hanaxi Roost: no UESP page; Sarpa tribes in Middle Argonia"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Sarpa archers on the shelf and spear-bearers at the tents attack outsiders on sight. The shelf ends in a sheer drop to the gorge.",
+     "text": "Sarpa archers on the shelf and spear-bearers at the tents attack outsiders on sight. Archers on the stack shoot across the gorge at every intruder on the bridge. The shelf ends in a sheer drop.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "The Sarpa are a winged tribe found only in Middle Argonia (tribes.md, Lore:Argonian); the mesa's western edge faces Middle Argonia; the map's cave glyph beside the Sarpa camp"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A Tsonac stone caravan lost three guards on the road below the shelf, and their bodies hang on the feather poles; a Sarpa elder who will parley for a gift of fresh fish.",
+     "text": "The caravan's guards on the poles carry Tsonac's mark; their kin pay for their bodies. A Sarpa elder will parley for a gift of fresh fish. The chief's feather-cloak hangs at the sky-shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "The Sarpa are a winged tribe found only in Middle Argonia (tribes.md, Lore:Argonian); the mesa's western edge faces Middle Argonia; the map's cave glyph beside the Sarpa camp"
-      },
-      {
        "kind": "map",
-       "title": "[Sarpa Camp] yellow tent glyph west of Sahlpesh Cave",
-       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 8,12"
       },
       {
-       "kind": "dossier",
-       "title": "Middle Argonia",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
-       "title": "Tribes",
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/regions/chixathe-mesa.md",
+       "locator": "story/design/world/regions/chixathe-mesa.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Mor Khazgur (Skyrim), gives the flat shelf and the cave beside it, with its Orc stone and palisade replaced by hide tents and its interiors left aside, so the camp is built from the pool. Near Loreisian (King of the Murkmire), a small Argonian camp needing no interior, gives shrine and camp pieces, and Ree-An-Wo (King of the Murkmire) supplies the hide tents with a larger one for the chief. Still to add: the feather-hung poles, the drying racks, the camp fire and the drop at the shelf's edge.",
+     "text": "Its main source, Mor Khazgur (Skyrim), gives the flat shelf with its Orc stone and palisade replaced by hide tents, so the camp is built from the pool. Near Loreisian (King of the Murkmire) gives the shrine and camp pieces for the sky-shrine, and Ree-An-Wo (King of the Murkmire) supplies the hide tents. Still to add: the rope bridge and the rock stack, which would be better made from one of the owner's new building kits, the feather-poles and the drying racks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -4780,29 +5043,35 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "the Sarpa warband: archers and spear-bearers",
-     "count": 8,
+     "detail": "Sarpa archers and spear-bearers on the shelf",
+     "count": 4,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "Sarpa archers on the stack, who shoot at the bridge",
+     "count": 2,
      "reward": "boss-chest"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the warband's loot in the tents",
+     "count": 1
     },
     {
      "kind": "combat-boss",
-     "detail": "the warband's chief at the largest tent",
+     "detail": "the warband's chief at the sky-shrine",
      "count": 1,
-     "reward": "boss-chest"
+     "reward": "unique-item"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest in the chief's tent",
+     "detail": "the offerings at the sky-shrine",
      "count": 1
     },
     {
-     "kind": "tanning-rack",
-     "detail": "by the drying racks",
-     "count": 1
-    },
-    {
-     "kind": "cooking-pot",
-     "detail": "the camp fire",
+     "kind": "unique-item",
+     "detail": "the chief's feather-cloak, which steadies a bow and quiets a step",
      "count": 1
     }
    ]

@@ -118,7 +118,7 @@ The Vaults of Gemin are a ruined structure in Stormhold's city-state that once b
 
 A collapsed stone vault entrance in a slope of reeds; half-sunk columns, flooded halls and rune-marked walls. <!-- place_note:gemin/look --> Once the Conclave's vault; now a source of tablet fragments and relics for scavengers and Stormhold scholars. <!-- place_note:gemin/economy --> The Conclave worshipped learning and bore Molag Bal's name in its title; the Veesa-Teeleel call the ground sick. <!-- place_note:gemin/faith -->
 
-Built from: Its main source, Feren Tarn (King of the Murkmire), is a sunken Ayleid ruin with one interior of ruin, cave and Argonian pieces, and fits the vaults. That interior serves as the vaults, with water set at its lower levels so the lowest hall is drowned. Still to add: the collapsed vault entrance on a slope of reeds, rockfall traps in the lower halls, the Conclave's vault store. <!-- place_note:gemin/source -->
+Built from: Its main source, Feren Tarn (King of the Murkmire), is a sunken Ayleid ruin with one interior of ruin, cave and Argonian pieces, and fits the vaults. That interior serves as the vaults, with water set at its lower levels so the lowest hall is drowned. Still to add: the collapsed vault entrance on a slope of reeds, rockfall traps in the lower halls, the seal-stone with its cut tablet and the Conclave's vault store. <!-- place_note:gemin/source -->
 
 It promises the player: Hostile occupants: undead of the sunken vaults (x6); Dangerous wildlife: crocodiles and giant snakes in the flooded halls (x3); Boss fight: the vault's warden, a dread wraith; Boss chest: the lowest hall; Gold hoard: the Conclave's vault store; Unique item: a fragment of the Murkwood tablet. <!-- place_give:gemin/0; place_give:gemin/1; place_give:gemin/2; place_give:gemin/3; place_give:gemin/4; place_give:gemin/5 -->
 
@@ -329,7 +329,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Gemin.**
 
-- The Murkwood tablet itself; a Stormhold scholar who needs a swimmer for the drowned lowest hall. <!-- place_note:gemin/hooks -->
+- A seal-stone of the old kings in the drowned lowest hall, with a tablet cut beside it; the Murkwood tablet itself; a Stormhold scholar who needs a swimmer for the drowned lowest hall. <!-- place_note:gemin/hooks -->
 - They kept the ancient tablet for deciphering the Elder Scrolls and divining Murkwood's place, and sank into the ground when a spell failed. <!-- place_note:gemin/overview -->
 - Once the Conclave's vault; now a source of tablet fragments and relics for scavengers and Stormhold scholars. <!-- place_note:gemin/economy -->
 - The Conclave worshipped learning and bore Molag Bal's name in its title; the Veesa-Teeleel call the ground sick. <!-- place_note:gemin/faith -->

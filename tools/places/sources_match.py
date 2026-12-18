@@ -177,6 +177,35 @@ JUDGED = {
                "Murkmire's Xanmeer pieces are its main components, the four-stair pyramid with its temple as the "
                "Xanmeer and Ixtaxh's door group (the Xanmeer door with its pillars) as the Xanmeer's door; "
                "the open pavilions and colonnades for the open trades; stone houses kit-built"),
+    # The lethal places re-authored for the owner's #128 item 62 (docs/design/d5-places-sources.md, 2026-12-18)
+    "outpost-m2-m79": ("kingofthemurkmire.marker.ree-an-wo",
+                       "Ree-An-Wo's Argonian platforms and hide tents for the wardens' huts round the nest-pit; the "
+                       "Dwemer and Nordic homestead of the old allocation read as another culture"),
+    "outpost-1-m75": ("kingofthemurkmire.spirelandshistlocation",
+                      "Hajsetha-Tzel's Hist grove interior with cave pieces becomes the dead rootworm tunnel"),
+    "outpost-1-m81": ("kingofthemurkmire.marker.xocei-tluthek",
+                      "Xocei-Tluthek's Argonian ruin interior by water becomes the drowned hatchery under the delta"),
+    "outpost-6-m77": ("kingofthemurkmire.wajeemkronalocation",
+                      "Wajeem-Krona's Argonian cave by water is the gorgon's grotto under the hummock"),
+    "outpost-m3-m83": ("kingofthemurkmire.marker.ixtaxh-thtithil-meht",
+                       "Ixtaxh-Thtithil-Meht's Argonian shrine interior is the burial passage inside the mound"),
+    "outpost-m7-m77": ("skyrim.broodcavernlocation",
+                       "Brood Cavern, a cave by water, is the flooded pen under the Hutan-Tzel post"),
+    "tribal-camp-m2-m71": ("kingofthemurkmire.cluster.oldimplaboratoryext.-23.-37",
+                           "the Old Laboratory's Imperial ruin by water gives the plantation post and its cellars"),
+    "tribal-camp-m7-m80": ("skyrim.sleepingtreecamplocation",
+                           "Sleeping Tree Camp's cave interior becomes the Naga's salt caves"),
+    "tribal-camp-m13-m77": ("kingofthemurkmire.marker.bonestrewn-grove",
+                            "Bonestrewn Grove's Argonian camp by water is the Paatru camp on the mere; Largashbur's "
+                            "Orc longhouse read as another culture"),
+    "cave-11-m71": ("wyrmstooth.wtcragwatercavernlocation",
+                    "Cragwater Cavern's one interior is the chimney's lower passages; the Black Marsh mod's cave "
+                    "comes last by rule"),
+    "orestheia": ("heretherebemonsterscurseofcipactli.cluster.toil-s-end.-15.0",
+                  "placed by hand: Curse of Cipactli's Kothringi huts and greathouse for the round houses and the "
+                  "barracks, Ayleid halls below from Feren Tarn, Ranmora and Loreisian (owner #128, option B)"),
+    "tribal-camp-12-m71": ("skyrim.morkhazgurlocation",
+                           "Mor Khazgur's shelf for the Sarpa camp above the gorge, its Orc pieces replaced"),
 }
 for _pid, (_sid, _why) in JUDGED.items():
     FIXED[_pid] = (_sid, re.compile("^" + re.escape(_sid) + "$"))

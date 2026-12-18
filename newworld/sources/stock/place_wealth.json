@@ -33,11 +33,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": null,
-   "band": null,
-   "open_tier": "T4",
+   "wealth_score": 23,
+   "band": "P1",
+   "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "abandoned: no residents' wealth; the reward band D5 sets it (T5 at the hardest spot, T4 along the way)",
+   "why": "score 23 = abandoned-village 2 + importance 2 10 + population 7 9 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {
@@ -319,11 +319,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 22,
+   "wealth_score": 23,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "score 22 = cave 4 + importance 2 10 + population 6 8 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
+   "why": "score 23 = cave 4 + importance 2 10 + population 7 9 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {
@@ -1044,14 +1044,14 @@
   {
    "id": "kaochalit",
    "name": "Kaochalit",
-   "disposition_id": "abandoned",
+   "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": null,
-   "band": null,
-   "open_tier": "T4",
+   "wealth_score": 29,
+   "band": "P1",
+   "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "ruined: no residents' wealth; the reward band D5 sets it (T5 at the hardest spot, T4 along the way)",
+   "why": "score 29 = velothi-ruin 4 + importance 3 15 + population 5 8 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {
@@ -1770,6 +1770,19 @@
    "owner": null
   },
   {
+   "id": "orestheia",
+   "name": "Orestheia",
+   "disposition_id": "abandoned",
+   "reward_band_id": "D5",
+   "danger_tier": "T5",
+   "wealth_score": null,
+   "band": null,
+   "open_tier": "T4",
+   "ceiling_tier": "T5",
+   "why": "ruined: no residents' wealth; the reward band D5 sets it (T5 at the hardest spot, T4 along the way)",
+   "owner": null
+  },
+  {
    "id": "outlaw-camp-36-m80",
    "name": "Hollow Tide Camp",
    "disposition_id": "hostile",
@@ -1811,27 +1824,27 @@
   {
    "id": "outpost-1-m75",
    "name": "Tseli-Oon",
-   "disposition_id": "friendly",
+   "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 26,
-   "band": "P1",
+   "wealth_score": 33,
+   "band": "P2",
    "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 26 = outpost 6 + importance 1 5 + population 4 7 + trade 2 (1 roads, 0 traders) + economy +6 (+market +bank) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D5 T5)",
+   "ceiling_tier": "T5",
+   "why": "score 33 = outpost 6 + importance 2 10 + population 7 9 + trade 2 (1 roads, 0 traders) + economy +6 (+trade +market) -> P2 Modest; ceiling T5 (hostile: the higher of wealth T2 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {
    "id": "outpost-1-m81",
    "name": "Gaxu-Reet",
-   "disposition_id": "friendly",
+   "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 20,
-   "band": "P1",
+   "wealth_score": 30,
+   "band": "P2",
    "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 20 = outpost 6 + importance 1 5 + population 4 7 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D5 T5)",
+   "ceiling_tier": "T5",
+   "why": "score 30 = outpost 6 + importance 2 10 + population 7 9 + trade 2 (1 roads, 0 traders) + economy +3 (+trade) -> P2 Modest; ceiling T5 (hostile: the higher of wealth T2 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {
@@ -1967,14 +1980,14 @@
   {
    "id": "outpost-6-m77",
    "name": "Hokal-Ush",
-   "disposition_id": "friendly",
+   "disposition_id": "abandoned",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 28,
-   "band": "P1",
-   "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 28 = outpost 6 + importance 1 5 + population 4 7 + trade 4 (1 roads, 1 traders) + economy +6 (+trade +market) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D5 T5)",
+   "wealth_score": null,
+   "band": null,
+   "open_tier": "T4",
+   "ceiling_tier": "T5",
+   "why": "abandoned: no residents' wealth; the reward band D5 sets it (T5 at the hardest spot, T4 along the way)",
    "owner": null
   },
   {
@@ -2191,11 +2204,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 23,
-   "band": "P1",
+   "wealth_score": 32,
+   "band": "P2",
    "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 23 = outpost 6 + importance 1 5 + population 4 7 + trade 2 (1 roads, 0 traders) + economy +3 (+toll) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D5 T5)",
+   "ceiling_tier": "T2",
+   "why": "score 32 = outpost 6 + importance 3 15 + population 4 7 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D5 T5)",
    "owner": null
   },
   {
@@ -2279,14 +2292,14 @@
   {
    "id": "outpost-m3-m83",
    "name": "Vesh-Aneel",
-   "disposition_id": "friendly",
+   "disposition_id": "abandoned",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 22,
-   "band": "P1",
-   "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 22 = outpost 6 + importance 1 5 + population 4 7 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D5 T5)",
+   "wealth_score": null,
+   "band": null,
+   "open_tier": "T4",
+   "ceiling_tier": "T5",
+   "why": "abandoned: no residents' wealth; the reward band D5 sets it (T5 at the hardest spot, T4 along the way)",
    "owner": null
   },
   {
@@ -2305,14 +2318,14 @@
   {
    "id": "outpost-m7-m77",
    "name": "Hutan-Ketu",
-   "disposition_id": "friendly",
+   "disposition_id": "abandoned",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 30,
-   "band": "P2",
-   "open_tier": "T1",
-   "ceiling_tier": "T2",
-   "why": "score 30 = outpost 6 + importance 2 10 + population 4 7 + trade 4 (1 roads, 1 traders) + economy +3 (+toll) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D5 T5)",
+   "wealth_score": null,
+   "band": null,
+   "open_tier": "T4",
+   "ceiling_tier": "T5",
+   "why": "abandoned: no residents' wealth; the reward band D5 sets it (T5 at the hardest spot, T4 along the way)",
    "owner": null
   },
   {
@@ -3010,11 +3023,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 21,
+   "wealth_score": 26,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "score 21 = tribal-camp 4 + importance 1 5 + population 7 9 + trade 0 (0 roads, 0 traders) + economy +3 (+trade) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
+   "why": "score 26 = tribal-camp 4 + importance 2 10 + population 7 9 + trade 0 (0 roads, 0 traders) + economy +3 (+trade) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {
@@ -3062,11 +3075,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 20,
+   "wealth_score": 25,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "score 20 = tribal-camp 4 + importance 1 5 + population 7 9 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
+   "why": "score 25 = tribal-camp 4 + importance 2 10 + population 7 9 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {
@@ -3088,11 +3101,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 18,
+   "wealth_score": 23,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "score 18 = tribal-camp 4 + importance 1 5 + population 7 9 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
+   "why": "score 23 = tribal-camp 4 + importance 2 10 + population 7 9 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {

@@ -35,7 +35,7 @@
 {"place_id":"blackrose-prison","terrain_need_id":"flat-pad","radius_m":120.0,"why":"the fortress footprint and its yard"}
 {"place_id":"blackrose-prison","terrain_need_id":"rise","radius_m":60.0,"why":"the fortress stands on a mound above the marsh"}
 {"place_id":"bucalos","terrain_need_id":"flat-pad","radius_m":60.0,"why":"the stilt village's footprint"}
-{"place_id":"cave-11-m71","terrain_need_id":"entrance-in-slope","radius_m":25.0,"facing_deg":270.0,"why":"the cave mouth is in the mesa's foot"}
+{"place_id":"cave-11-m71","terrain_need_id":"entrance-in-slope","radius_m":25.0,"facing_deg":270.0,"why":"the cave mouth in the mesa's foot"}
 {"place_id":"cave-m32-m92","terrain_need_id":"entrance-in-slope","radius_m":30.0,"facing_deg":90.0,"why":"cave cut into the shore bank"}
 {"place_id":"chasepoint","terrain_need_id":"flat-pad","radius_m":60.0,"why":"the village and its yard"}
 {"place_id":"delta-ferry","terrain_need_id":"shore-access","radius_m":25.0,"why":"the ferry landing"}
@@ -147,7 +147,7 @@
 {"place_id":"lilmothiit-ruin-20-m105","terrain_need_id":"entrance-in-slope","radius_m":40.0,"facing_deg":0.0,"why":"the den entrance is cut into a low mound"}
 {"place_id":"lilmothiit-ruin-23-m103","terrain_need_id":"entrance-in-slope","radius_m":40.0,"facing_deg":0.0,"why":"the den entrance is cut into a low mound"}
 {"place_id":"lilmothiit-ruin-m6-m104","terrain_need_id":"entrance-in-slope","radius_m":25.0,"facing_deg":180.0,"why":"a den door cut into a mound"}
-{"place_id":"lilmothiit-ruin-m6-m97","terrain_need_id":"entrance-in-slope","radius_m":40.0,"facing_deg":90.0,"why":"dome door cut into a bank"}
+{"place_id":"lilmothiit-ruin-m6-m97","terrain_need_id":"entrance-in-slope","radius_m":40.0,"facing_deg":90.0,"why":"the dome's door cut into a bank"}
 {"place_id":"logging-camp-25-m63","terrain_need_id":"flat-pad","radius_m":25.0,"why":"the sawing yard and bunkhouse"}
 {"place_id":"logging-camp-25-m63","terrain_need_id":"shore-access","radius_m":40.0,"why":"logs are floated down from the landing"}
 {"place_id":"logging-camp-m19-m101","terrain_need_id":"flat-pad","radius_m":25.0,"why":"huts and log-landing"}
@@ -191,15 +191,18 @@
 {"place_id":"oju","terrain_need_id":"shore-access","radius_m":60.0,"why":"the village stands over the water with landings"}
 {"place_id":"olvani","terrain_need_id":"flat-pad","radius_m":60.0,"why":"stilt houses on the mudflat"}
 {"place_id":"olvani","terrain_need_id":"shore-access","radius_m":60.0,"why":"boat landing and slipway"}
+{"place_id":"orestheia","terrain_need_id":"flat-pad","radius_m":120.0,"why":"the lower town and the square"}
+{"place_id":"orestheia","terrain_need_id":"rise","radius_m":150.0,"why":"the city stands on firm ground above the drowned marsh"}
 {"place_id":"outlaw-camp-36-m80","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the camp"}
 {"place_id":"outlaw-camp-36-m80","terrain_need_id":"shore-access","radius_m":50.0,"why":"the hidden coves"}
 {"place_id":"outlaw-camp-38-m77","terrain_need_id":"flat-pad","radius_m":45.0,"why":"stilt platforms and the landing"}
 {"place_id":"outlaw-camp-38-m77","terrain_need_id":"shore-access","radius_m":45.0,"why":"the jetty"}
 {"place_id":"outpost-1-m67","terrain_need_id":"shore-access","radius_m":40.0,"why":"boat landing and weir"}
-{"place_id":"outpost-1-m75","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the station's built ground"}
-{"place_id":"outpost-1-m75","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
-{"place_id":"outpost-1-m81","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the station's built ground"}
-{"place_id":"outpost-1-m81","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
+{"place_id":"outpost-1-m75","terrain_need_id":"entrance-in-slope","radius_m":20.0,"facing_deg":90.0,"why":"the tunnel's mouth in the bank"}
+{"place_id":"outpost-1-m75","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the old station's built ground"}
+{"place_id":"outpost-1-m75","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing on the river arm"}
+{"place_id":"outpost-1-m81","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the station's platforms"}
+{"place_id":"outpost-1-m81","terrain_need_id":"shore-access","radius_m":30.0,"why":"the junction landing"}
 {"place_id":"outpost-12-m63","terrain_need_id":"flat-pad","radius_m":40.0,"why":"stilt platforms and a drying yard"}
 {"place_id":"outpost-14-m85","terrain_need_id":"island","radius_m":40.0,"why":"the station is on its own islet"}
 {"place_id":"outpost-14-m85","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
@@ -213,8 +216,9 @@
 {"place_id":"outpost-28-m86","terrain_need_id":"rise","radius_m":35.0,"why":"stands on a clay mound"}
 {"place_id":"outpost-29-m66","terrain_need_id":"flat-pad","radius_m":40.0,"why":"blockhouse and toll bar"}
 {"place_id":"outpost-6-m65","terrain_need_id":"flat-pad","radius_m":40.0,"why":"stilt platforms and a yard"}
-{"place_id":"outpost-6-m77","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the station's built ground"}
-{"place_id":"outpost-6-m77","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
+{"place_id":"outpost-6-m77","terrain_need_id":"entrance-in-slope","radius_m":20.0,"facing_deg":270.0,"why":"the cleft into the grotto"}
+{"place_id":"outpost-6-m77","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the hummock"}
+{"place_id":"outpost-6-m77","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing at the bend"}
 {"place_id":"outpost-7-m69","terrain_need_id":"flat-pad","radius_m":40.0,"why":"stilt platforms and a yard"}
 {"place_id":"outpost-9-m85","terrain_need_id":"island","radius_m":40.0,"why":"the station is on its own islet"}
 {"place_id":"outpost-9-m85","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
@@ -233,8 +237,8 @@
 {"place_id":"outpost-m17-m97","terrain_need_id":"flat-pad","radius_m":40.0,"why":"platform and landing"}
 {"place_id":"outpost-m18-m84","terrain_need_id":"flat-pad","radius_m":40.0,"why":"platform and landing"}
 {"place_id":"outpost-m19-m103","terrain_need_id":"flat-pad","radius_m":40.0,"why":"platform and landing"}
-{"place_id":"outpost-m2-m79","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the station's built ground"}
-{"place_id":"outpost-m2-m79","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
+{"place_id":"outpost-m2-m79","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the rise's built ground"}
+{"place_id":"outpost-m2-m79","terrain_need_id":"rise","radius_m":40.0,"why":"the lamp must be seen from the marsh"}
 {"place_id":"outpost-m20-m77","terrain_need_id":"flat-pad","radius_m":40.0,"why":"platform and landing"}
 {"place_id":"outpost-m21-m74","terrain_need_id":"flat-pad","radius_m":40.0,"why":"palisade"}
 {"place_id":"outpost-m22-m98","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the station"}
@@ -242,10 +246,11 @@
 {"place_id":"outpost-m23-m80","terrain_need_id":"flat-pad","radius_m":40.0,"why":"platform and landing"}
 {"place_id":"outpost-m25-m90","terrain_need_id":"flat-pad","radius_m":40.0,"why":"platform and landing"}
 {"place_id":"outpost-m3-m60","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the camp's huts"}
-{"place_id":"outpost-m3-m83","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the station's built ground"}
-{"place_id":"outpost-m3-m83","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
+{"place_id":"outpost-m3-m83","terrain_need_id":"entrance-in-slope","radius_m":20.0,"facing_deg":180.0,"why":"the fallen side of the mound"}
+{"place_id":"outpost-m3-m83","terrain_need_id":"rise","radius_m":40.0,"why":"the burial mound"}
 {"place_id":"outpost-m6-m66","terrain_need_id":"shore-access","radius_m":40.0,"why":"weir and landing"}
-{"place_id":"outpost-m7-m77","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the station's built ground"}
+{"place_id":"outpost-m7-m77","terrain_need_id":"entrance-in-slope","radius_m":20.0,"facing_deg":90.0,"why":"the pen's mouth in the bank"}
+{"place_id":"outpost-m7-m77","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the post's ground"}
 {"place_id":"outpost-m7-m77","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
 {"place_id":"outpost-m9-m99","terrain_need_id":"flat-pad","radius_m":40.0,"why":"platform and landing"}
 {"place_id":"ovezza","terrain_need_id":"entrance-in-slope","radius_m":30.0,"facing_deg":0.0,"why":"the lower rooms are cut into a bank"}
@@ -320,13 +325,16 @@
 {"place_id":"tribal-camp-4-m91","terrain_need_id":"flat-pad","radius_m":30.0,"why":"the camp's cleared ground"}
 {"place_id":"tribal-camp-9-m83","terrain_need_id":"flat-pad","radius_m":30.0,"why":"the camp's cleared ground"}
 {"place_id":"tribal-camp-m12-m74","terrain_need_id":"flat-pad","radius_m":30.0,"why":"the camp's cleared ground"}
-{"place_id":"tribal-camp-m13-m77","terrain_need_id":"flat-pad","radius_m":30.0,"why":"the camp's cleared ground"}
+{"place_id":"tribal-camp-m13-m77","terrain_need_id":"flat-pad","radius_m":30.0,"why":"the camp's ground"}
+{"place_id":"tribal-camp-m13-m77","terrain_need_id":"shore-access","radius_m":30.0,"why":"the mere's edge"}
 {"place_id":"tribal-camp-m16-m82","terrain_need_id":"flat-pad","radius_m":40.0,"why":"lean-tos and a hearth"}
 {"place_id":"tribal-camp-m18-m91","terrain_need_id":"flat-pad","radius_m":40.0,"why":"lean-tos and a hearth"}
 {"place_id":"tribal-camp-m2-m68","terrain_need_id":"flat-pad","radius_m":45.0,"why":"the camp's huts"}
-{"place_id":"tribal-camp-m2-m71","terrain_need_id":"flat-pad","radius_m":30.0,"why":"the camp's cleared ground"}
+{"place_id":"tribal-camp-m2-m71","terrain_need_id":"flat-pad","radius_m":30.0,"why":"the camp's ground inside the walls"}
+{"place_id":"tribal-camp-m2-m71","terrain_need_id":"rise","radius_m":30.0,"why":"the dry mound"}
 {"place_id":"tribal-camp-m22-m83","terrain_need_id":"flat-pad","radius_m":40.0,"why":"lean-tos and a hearth"}
 {"place_id":"tribal-camp-m7-m80","terrain_need_id":"flat-pad","radius_m":30.0,"why":"the camp's cleared ground"}
+{"place_id":"tribal-camp-m7-m80","terrain_need_id":"rise","radius_m":30.0,"why":"the salt mound"}
 {"place_id":"tribal-camp-m9-m70","terrain_need_id":"flat-pad","radius_m":45.0,"why":"camp"}
 {"place_id":"truowa","terrain_need_id":"flat-pad","radius_m":160.0,"why":"the city's built area on the lakeshore"}
 {"place_id":"truowa","terrain_need_id":"shore-access","radius_m":120.0,"why":"quays and the lake harbour"}
@@ -340,7 +348,7 @@
 {"place_id":"uluo","terrain_need_id":"shore-access","radius_m":110.0,"why":"rafts moor to the shore at the landing"}
 {"place_id":"umpholo","terrain_need_id":"flat-pad","radius_m":60.0,"why":"village and chapel"}
 {"place_id":"umpholo","terrain_need_id":"shore-access","radius_m":60.0,"why":"river bank"}
-{"place_id":"velothi-ruin-23-m73","terrain_need_id":"entrance-in-slope","radius_m":30.0,"facing_deg":90.0,"why":"the lower halls are cut into the mesa's foot"}
+{"place_id":"velothi-ruin-23-m73","terrain_need_id":"entrance-in-slope","radius_m":30.0,"facing_deg":90.0,"why":"the deep halls are cut into the mesa's slope"}
 {"place_id":"velothi-ruin-23-m97","terrain_need_id":"entrance-in-slope","radius_m":40.0,"facing_deg":90.0,"why":"the dome's door opens into a mound"}
 {"place_id":"velothi-ruin-24-m84","terrain_need_id":"entrance-in-slope","radius_m":50.0,"facing_deg":180.0,"why":"the halls are cut into the ridge"}
 {"place_id":"velothi-ruin-24-m84","terrain_need_id":"rise","radius_m":70.0,"why":"the ruin stands on a ridge"}

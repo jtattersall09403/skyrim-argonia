@@ -6,12 +6,13 @@
 {"place_id":"abandoned-village-9-m97","seq":1,"give_kind_id":"combat-boss","detail":"a wamasu in the salt paddy","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"abandoned-village-9-m97","seq":2,"give_kind_id":"boss-chest","detail":"the half-buried granary's locked bin","count":1}
 {"place_id":"abandoned-village-9-m97","seq":3,"give_kind_id":"harvest-common","detail":"wild rice at the paddy edges","count":1}
-{"place_id":"abandoned-village-m10-m100","seq":0,"give_kind_id":"combat-foes","detail":"Khajiit moon-sugar smugglers in the dry halls","count":1,"reward_kind_id":"treasure"}
-{"place_id":"abandoned-village-m10-m100","seq":1,"give_kind_id":"combat-foes","detail":"the village's unstaked dead on the walkways","count":1,"reward_kind_id":"treasure"}
-{"place_id":"abandoned-village-m10-m100","seq":2,"give_kind_id":"combat-boss","detail":"the smugglers' captain in the headman's hall","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"abandoned-village-m10-m100","seq":3,"give_kind_id":"boss-chest","detail":"the smugglers' store in a dry hall","count":1}
-{"place_id":"abandoned-village-m10-m100","seq":4,"give_kind_id":"treasure","detail":"clan chests in the empty halls","count":3}
-{"place_id":"abandoned-village-m10-m100","seq":5,"give_kind_id":"harvest-common","detail":"swamp fungal pods on the stilts","count":1}
+{"place_id":"abandoned-village-m10-m100","seq":0,"give_kind_id":"combat-foes","detail":"Khajiit moon-sugar smugglers in the dry halls","count":6,"reward_kind_id":"treasure"}
+{"place_id":"abandoned-village-m10-m100","seq":1,"give_kind_id":"combat-boss","detail":"the smugglers' captain in the headman's hall","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"abandoned-village-m10-m100","seq":2,"give_kind_id":"boss-chest","detail":"the smugglers' store in a dry hall","count":1}
+{"place_id":"abandoned-village-m10-m100","seq":3,"give_kind_id":"combat-foes","detail":"the village's unstaked dead on the walkways and in the root-hollow","count":6,"reward_kind_id":"treasure"}
+{"place_id":"abandoned-village-m10-m100","seq":4,"give_kind_id":"treasure","detail":"clan chests in the empty halls","count":2}
+{"place_id":"abandoned-village-m10-m100","seq":5,"give_kind_id":"combat-boss","detail":"the old headman, first of the unstaked dead, in the root-hollow","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"abandoned-village-m10-m100","seq":6,"give_kind_id":"unique-item","detail":"the Last Stake of Meris-Keth, the headman's carved grave-stake, a staff that turns the dead","count":1}
 {"place_id":"abandoned-village-m11-m107","seq":0,"give_kind_id":"combat-foes","detail":"scavengers sleeping in the dry halls","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"abandoned-village-m11-m107","seq":1,"give_kind_id":"combat-boss","detail":"a wamasu denning under the largest hall","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"abandoned-village-m11-m107","seq":2,"give_kind_id":"boss-chest","detail":"the miners' gold buried under a hall floor","count":1}
@@ -162,9 +163,12 @@
 {"place_id":"bucalos","seq":2,"give_kind_id":"combat-boss","detail":"the scavenger gang's leader","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"bucalos","seq":3,"give_kind_id":"treasure","detail":"a Kothringi cache of chimes and silver among the footings","count":1}
 {"place_id":"bucalos","seq":4,"give_kind_id":"boss-chest","detail":"the scavenger leader's chest","count":1}
-{"place_id":"cave-11-m71","seq":0,"give_kind_id":"combat-foes","detail":"Sarpa archers and spearmen on the ledges and in the passage","count":6,"reward_kind_id":"boss-chest"}
-{"place_id":"cave-11-m71","seq":1,"give_kind_id":"combat-boss","detail":"the Sarpa war-leader in the nest gallery","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"cave-11-m71","seq":2,"give_kind_id":"boss-chest","detail":"boss chest in the nest gallery","count":1}
+{"place_id":"cave-11-m71","seq":0,"give_kind_id":"combat-foes","detail":"Sarpa archers and spearmen on the ledges and bridges","count":6,"reward_kind_id":"treasure"}
+{"place_id":"cave-11-m71","seq":1,"give_kind_id":"treasure","detail":"the stone caravan's goods in the larder","count":1}
+{"place_id":"cave-11-m71","seq":2,"give_kind_id":"combat-foes","detail":"the war-leader's nest-guards at the gallery's edge","count":2,"reward_kind_id":"boss-chest"}
+{"place_id":"cave-11-m71","seq":3,"give_kind_id":"combat-boss","detail":"the Sarpa war-leader in the nest gallery","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"cave-11-m71","seq":4,"give_kind_id":"boss-chest","detail":"the war-leader's hoard in the nest gallery","count":1}
+{"place_id":"cave-11-m71","seq":5,"give_kind_id":"unique-item","detail":"the Wing-Bow of Sahlpesh, the war-leader's bow of horn and sinew","count":1}
 {"place_id":"cave-m32-m92","seq":0,"give_kind_id":"combat-foes","detail":"Brethren store crew in the dry outer chamber","count":4,"reward_kind_id":"treasure"}
 {"place_id":"cave-m32-m92","seq":1,"give_kind_id":"combat-boss","detail":"the store's mate in the dry outer chamber","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"cave-m32-m92","seq":2,"give_kind_id":"boss-chest","detail":"the store chest in the flooded inner chamber, reached by swimming","count":1}
@@ -520,11 +524,12 @@
 {"place_id":"ka-asei","seq":0,"give_kind_id":"trader-general","detail":"boatwright's family selling rope, tools, fish and fishing spears","count":1}
 {"place_id":"ka-asei","seq":1,"give_kind_id":"cooking-pot","detail":"cooking pot on the longhouse platform","count":1}
 {"place_id":"ka-asei","seq":2,"give_kind_id":"fishing","detail":"fish traps in the channel mouth","count":1}
-{"place_id":"kaochalit","seq":0,"give_kind_id":"alchemy-lab","detail":"a dead herbalist's bench left in the outer tomb","count":1}
-{"place_id":"kaochalit","seq":1,"give_kind_id":"combat-creature","detail":"skeletons and ghosts of the flu-dead in the lower halls","count":6,"reward_kind_id":"boss-chest"}
-{"place_id":"kaochalit","seq":2,"give_kind_id":"combat-boss","detail":"a Velothi priestess of Mephala risen in the hall under the well","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"kaochalit","seq":3,"give_kind_id":"boss-chest","detail":"boss chest in the hall under the well","count":1}
-{"place_id":"kaochalit","seq":4,"give_kind_id":"harvest-rare","detail":"glowing and white cap fungus in the cellars","count":5}
+{"place_id":"kaochalit","seq":0,"give_kind_id":"combat-foes","detail":"the house's necromancers in the lower halls","count":3,"reward_kind_id":"treasure"}
+{"place_id":"kaochalit","seq":1,"give_kind_id":"treasure","detail":"the necromancers' tomes and reagents in their workroom","count":1}
+{"place_id":"kaochalit","seq":2,"give_kind_id":"combat-creature","detail":"the bound flu-dead, skeletons and ghosts, in the lower halls","count":6,"reward_kind_id":"boss-chest"}
+{"place_id":"kaochalit","seq":3,"give_kind_id":"combat-boss","detail":"a Velothi priestess of Mephala, risen in the hall under the well","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"kaochalit","seq":4,"give_kind_id":"boss-chest","detail":"the house's chest in the hall under the well","count":1}
+{"place_id":"kaochalit","seq":5,"give_kind_id":"harvest-rare","detail":"glowing and white cap fungus in the cellars","count":4}
 {"place_id":"karketa","seq":0,"give_kind_id":"trader-general","detail":"fish, sea salt, fishing spears and boat-mending tools","count":1}
 {"place_id":"karketa","seq":1,"give_kind_id":"trader-hunter","detail":"buys hides and raw meat from travellers on the Lilmoth road","count":1}
 {"place_id":"karketa","seq":2,"give_kind_id":"fishing","detail":"reef-edge fishing from the jetty","count":1}
@@ -579,10 +584,10 @@
 {"place_id":"korydon","seq":16,"give_kind_id":"trader-spells","detail":"the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness","count":1}
 {"place_id":"korydon","seq":17,"give_kind_id":"trainer","detail":"Illusion, Journeyman trainer, the chime-smiths' elder","count":1}
 {"place_id":"korydon","seq":18,"give_kind_id":"communion","detail":"the Hist's communion, Still the Beasts (beasts within 30 feet will not attack for 60 seconds), given once by the tender of the Hist-shrine for a deed. Taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; the deed is to put them down, then hang the chime at the Hist-shrine","count":1}
-{"place_id":"kothringi-ruin-m12-m93","seq":0,"give_kind_id":"combat-foes","detail":"Kothringi dead who walk the colonnade at night","count":1,"reward_kind_id":"treasure"}
-{"place_id":"kothringi-ruin-m12-m93","seq":1,"give_kind_id":"combat-boss","detail":"the hall's chime-master, a ghost under the great column","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"kothringi-ruin-m12-m93","seq":2,"give_kind_id":"boss-chest","detail":"the chime-master's chest in the crypt below the stage","count":1}
-{"place_id":"kothringi-ruin-m12-m93","seq":3,"give_kind_id":"treasure","detail":"bronze chime-fittings and coins among the leaves","count":2}
+{"place_id":"kothringi-ruin-m12-m93","seq":0,"give_kind_id":"combat-creature","detail":"Kothringi dead who walk the colonnade at night","count":4,"reward_kind_id":"treasure"}
+{"place_id":"kothringi-ruin-m12-m93","seq":1,"give_kind_id":"treasure","detail":"bronze chime-fittings and coins among the leaves","count":1}
+{"place_id":"kothringi-ruin-m12-m93","seq":2,"give_kind_id":"combat-creature","detail":"Thalia's four dead players in the crypt","count":4,"reward_kind_id":"boss-chest"}
+{"place_id":"kothringi-ruin-m12-m93","seq":3,"give_kind_id":"boss-chest","detail":"the players' chest at the crypt's far end","count":1}
 {"place_id":"kothringi-ruin-m14-m71","seq":0,"give_kind_id":"combat-foes","detail":"Sul-Xan diggers on the south side","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"kothringi-ruin-m14-m71","seq":1,"give_kind_id":"combat-creature","detail":"restless Kothringi dead at the cairns","count":3,"reward_kind_id":"treasure"}
 {"place_id":"kothringi-ruin-m14-m71","seq":2,"give_kind_id":"combat-boss","detail":"the Sul-Xan dig-leader","count":1,"reward_kind_id":"boss-chest"}
@@ -691,10 +696,11 @@
 {"place_id":"lilmothiit-ruin-m6-m104","seq":2,"give_kind_id":"combat-boss","detail":"a plague-dead elder in the drowned lower burrow, reached by swimming","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"lilmothiit-ruin-m6-m104","seq":3,"give_kind_id":"boss-chest","detail":"a sealed clay jar of fox-kite relics in the lower burrow","count":1}
 {"place_id":"lilmothiit-ruin-m6-m104","seq":4,"give_kind_id":"harvest-common","detail":"reed and dye plants at the edges","count":1}
-{"place_id":"lilmothiit-ruin-m6-m97","seq":0,"give_kind_id":"combat-creature","detail":"mudcrabs in the dome and crocodiles in the pools","count":1,"reward_kind_id":"treasure"}
-{"place_id":"lilmothiit-ruin-m6-m97","seq":1,"give_kind_id":"combat-boss","detail":"a giant mudcrab in the hearth chamber","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"lilmothiit-ruin-m6-m97","seq":2,"give_kind_id":"boss-chest","detail":"a hidden Lilmothiit kit-cache in the hearth chamber","count":1}
-{"place_id":"lilmothiit-ruin-m6-m97","seq":3,"give_kind_id":"treasure","detail":"bone-charms and fox-kite scraps in the passages","count":2}
+{"place_id":"lilmothiit-ruin-m6-m97","seq":0,"give_kind_id":"combat-creature","detail":"mudcrabs in the dome and crocodiles in the pools","count":4,"reward_kind_id":"treasure"}
+{"place_id":"lilmothiit-ruin-m6-m97","seq":1,"give_kind_id":"treasure","detail":"bone-charms and fox-kite scraps in the passages","count":1}
+{"place_id":"lilmothiit-ruin-m6-m97","seq":2,"give_kind_id":"combat-boss","detail":"a giant crab in the hearth chamber","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"lilmothiit-ruin-m6-m97","seq":3,"give_kind_id":"boss-chest","detail":"the Shadowscales' cache in the hearth chamber","count":1}
+{"place_id":"lilmothiit-ruin-m6-m97","seq":4,"give_kind_id":"unique-item","detail":"the Kit-Charm, a fox-folk charm of orange paper and bone that helps its wearer go unseen, in the hidden kit-cache past the traps","count":1}
 {"place_id":"logging-camp-25-m63","seq":0,"give_kind_id":"free-bed","detail":"a bunk in the sawyers' bunkhouse","count":1}
 {"place_id":"logging-camp-25-m63","seq":1,"give_kind_id":"cooking-pot","detail":"the camp cook's fire","count":1}
 {"place_id":"logging-camp-25-m63","seq":2,"give_kind_id":"trader-general","detail":"the cook sells food, rope, woodcutter's axes and the sawyers' firewood","count":1}
@@ -854,6 +860,15 @@
 {"place_id":"olvani","seq":2,"give_kind_id":"trader-innkeeper","detail":"a fish-seller selling salt-fish, dried eel and ale","count":1}
 {"place_id":"olvani","seq":3,"give_kind_id":"cooking-pot","detail":"the drying-rack fire","count":1}
 {"place_id":"olvani","seq":4,"give_kind_id":"shrine-blessing","detail":"the shrine of Dibella that Olvani's Nibenese-descended families tend at the boat-blessing post","count":1}
+{"place_id":"orestheia","seq":0,"give_kind_id":"combat-foes","detail":"the knights' restless dead in the lower town's streets","count":6,"reward_kind_id":"treasure"}
+{"place_id":"orestheia","seq":1,"give_kind_id":"combat-foes","detail":"the knights' dead in the barracks","count":4,"reward_kind_id":"treasure"}
+{"place_id":"orestheia","seq":2,"give_kind_id":"combat-foes","detail":"the Unbound rearguard in the royal hall","count":5,"reward_kind_id":"treasure"}
+{"place_id":"orestheia","seq":3,"give_kind_id":"treasure","detail":"the round houses' small caches, the barracks' racks of Kothringi arms and the Unbound's packs","count":3}
+{"place_id":"orestheia","seq":4,"give_kind_id":"combat-creature","detail":"the knights' dead in the chime galleries and the side hall","count":8,"reward_kind_id":"boss-chest"}
+{"place_id":"orestheia","seq":5,"give_kind_id":"boss-chest","detail":"the side vault off the chime galleries, behind a lock","count":1}
+{"place_id":"orestheia","seq":6,"give_kind_id":"combat-creature","detail":"slaughterfish in the undercroft's deep water","count":4,"reward_kind_id":"treasure"}
+{"place_id":"orestheia","seq":7,"give_kind_id":"combat-boss","detail":"the knight-captain's wraith in the kings' vault","count":1,"reward_kind_id":"gold-hoard"}
+{"place_id":"orestheia","seq":8,"give_kind_id":"gold-hoard","detail":"the kings' hoard in the vault, with a Kothringi knight's enchanted arms, gold, gems and chime-silver in a great chest and on the plinths","count":1}
 {"place_id":"outlaw-camp-36-m80","seq":0,"give_kind_id":"combat-foes","detail":"smuggler lookouts and boat crew","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-36-m80","seq":1,"give_kind_id":"combat-creature","detail":"mudcrabs in the bluff caves","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-36-m80","seq":2,"give_kind_id":"combat-boss","detail":"the camp leader","count":1,"reward_kind_id":"boss-chest"}
@@ -870,18 +885,19 @@
 {"place_id":"outpost-1-m67","seq":2,"give_kind_id":"tanning-rack","detail":"on the bank","count":1}
 {"place_id":"outpost-1-m67","seq":3,"give_kind_id":"combat-creature","detail":"crocodiles in the weir pool","count":3,"reward_kind_id":"treasure"}
 {"place_id":"outpost-1-m67","seq":4,"give_kind_id":"treasure","detail":"a drowned trader's strongbox under the weir","count":1}
-{"place_id":"outpost-1-m75","seq":0,"give_kind_id":"harvest-rare","detail":"Hist-sap from the bank trees","count":3}
-{"place_id":"outpost-1-m75","seq":1,"give_kind_id":"free-bed","detail":"a keeper's hut","count":1}
-{"place_id":"outpost-1-m75","seq":2,"give_kind_id":"cooking-pot","detail":"the station fire","count":1}
-{"place_id":"outpost-1-m75","seq":3,"give_kind_id":"combat-creature","detail":"giant spiders in the bank roots","count":3,"reward_kind_id":"boss-chest"}
-{"place_id":"outpost-1-m75","seq":4,"give_kind_id":"combat-creature","detail":"a giant spider","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"outpost-1-m75","seq":5,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
-{"place_id":"outpost-1-m81","seq":0,"give_kind_id":"fishing","detail":"the junction landing","count":1}
-{"place_id":"outpost-1-m81","seq":1,"give_kind_id":"free-bed","detail":"a platform on posts","count":1}
-{"place_id":"outpost-1-m81","seq":2,"give_kind_id":"cooking-pot","detail":"the station fire","count":1}
-{"place_id":"outpost-1-m81","seq":3,"give_kind_id":"combat-foes","detail":"an egg-thieves' boat crew","count":3,"reward_kind_id":"boss-chest","setting":"nearby","spot":"the river junction below the platforms where the boat ties up","bearing_deg":202.0,"distance_m":120.0}
-{"place_id":"outpost-1-m81","seq":4,"give_kind_id":"combat-boss","detail":"the egg-thieves' pilot","count":1,"reward_kind_id":"boss-chest","setting":"nearby","spot":"the river junction below the platforms where the boat ties up","bearing_deg":202.0,"distance_m":120.0}
-{"place_id":"outpost-1-m81","seq":5,"give_kind_id":"boss-chest","detail":"boss chest","count":1,"setting":"nearby"}
+{"place_id":"outpost-1-m75","seq":0,"give_kind_id":"combat-foes","detail":"the Hist-root zealots in the stake ring","count":6,"reward_kind_id":"treasure"}
+{"place_id":"outpost-1-m75","seq":1,"give_kind_id":"treasure","detail":"the zealots' offerings piled at the tunnel's mouth","count":1}
+{"place_id":"outpost-1-m75","seq":2,"give_kind_id":"combat-creature","detail":"sap-made gaunts and voriplasms in the dead tunnel","count":6,"reward_kind_id":"boss-chest"}
+{"place_id":"outpost-1-m75","seq":3,"give_kind_id":"combat-boss","detail":"the Xal-Krona at the root-knot","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"outpost-1-m75","seq":4,"give_kind_id":"boss-chest","detail":"the root-knot hollow where the zealots left their best offerings","count":1}
+{"place_id":"outpost-1-m75","seq":5,"give_kind_id":"unique-item","detail":"Heart of the Dead Root, a lump of the root's last amber worn as a charm, which slowly heals its wearer","count":1}
+{"place_id":"outpost-1-m75","seq":6,"give_kind_id":"harvest-rare","detail":"the last Hist sap in the knot-chamber's cracks","count":2}
+{"place_id":"outpost-1-m81","seq":0,"give_kind_id":"combat-foes","detail":"the Ghost People hunting in the drowned hatchery","count":6,"reward_kind_id":"treasure"}
+{"place_id":"outpost-1-m81","seq":1,"give_kind_id":"treasure","detail":"the egg-tenders' goods dropped in the upper tier","count":1}
+{"place_id":"outpost-1-m81","seq":2,"give_kind_id":"combat-creature","detail":"giant leeches in the flooded lower tiers","count":3,"reward_kind_id":"boss-chest"}
+{"place_id":"outpost-1-m81","seq":3,"give_kind_id":"combat-boss","detail":"the egg-mother of the Ghost People in the deepest niche-hall","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"outpost-1-m81","seq":4,"give_kind_id":"boss-chest","detail":"the egg-mother's offerings in the deepest niche-hall","count":1}
+{"place_id":"outpost-1-m81","seq":5,"give_kind_id":"unique-item","detail":"the Ghost People's night-hood, which lets its wearer see in the dark and move unheard","count":1}
 {"place_id":"outpost-12-m63","seq":0,"give_kind_id":"trader-hunter","detail":"the old trapper buys hides and sells smoked meat and arrows","count":1}
 {"place_id":"outpost-12-m63","seq":1,"give_kind_id":"tanning-rack","detail":"by the pelt frames","count":1}
 {"place_id":"outpost-12-m63","seq":2,"give_kind_id":"trainer","detail":"Archery, Journeyman, the old trapper","count":1}
@@ -933,12 +949,13 @@
 {"place_id":"outpost-6-m65","seq":1,"give_kind_id":"harvest-common","detail":"reeds and hawk feathers round the post","count":3}
 {"place_id":"outpost-6-m65","seq":2,"give_kind_id":"combat-creature","detail":"a pair of giant snakes denned in the gully","count":2,"reward_kind_id":"treasure"}
 {"place_id":"outpost-6-m65","seq":3,"give_kind_id":"treasure","detail":"the dead youth's bow in the den","count":1}
-{"place_id":"outpost-6-m77","seq":0,"give_kind_id":"trader-hunter","detail":"the feather-trader buys hides and feathers","count":1}
-{"place_id":"outpost-6-m77","seq":1,"give_kind_id":"tanning-rack","detail":"the hunters' racks","count":1}
-{"place_id":"outpost-6-m77","seq":2,"give_kind_id":"trainer","detail":"Journeyman Archery (a Root-Folk hunter)","count":1}
-{"place_id":"outpost-6-m77","seq":3,"give_kind_id":"combat-creature","detail":"spriggans beyond the third bend","count":2,"reward_kind_id":"boss-chest"}
-{"place_id":"outpost-6-m77","seq":4,"give_kind_id":"combat-creature","detail":"a spriggan matron","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"outpost-6-m77","seq":5,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
+{"place_id":"outpost-6-m77","seq":0,"give_kind_id":"combat-creature","detail":"medusas in the reeds round the hummock","count":3,"reward_kind_id":"treasure"}
+{"place_id":"outpost-6-m77","seq":1,"give_kind_id":"treasure","detail":"the hunters' chest in the largest tent","count":1}
+{"place_id":"outpost-6-m77","seq":2,"give_kind_id":"combat-creature","detail":"a medusa pair in the grotto's side-pools","count":2,"reward_kind_id":"boss-chest"}
+{"place_id":"outpost-6-m77","seq":3,"give_kind_id":"combat-boss","detail":"the gorgon in the grotto's deepest pool","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"outpost-6-m77","seq":4,"give_kind_id":"boss-chest","detail":"the goods of the gorgon's victims at the bottom of her pool","count":1}
+{"place_id":"outpost-6-m77","seq":5,"give_kind_id":"unique-item","detail":"the Fellrunner Armband, a band of pale down that hides its wearer's scent and step","count":1}
+{"place_id":"outpost-6-m77","seq":6,"give_kind_id":"harvest-rare","detail":"fellrunner feathers on the abandoned racks","count":2}
 {"place_id":"outpost-7-m69","seq":0,"give_kind_id":"harvest-common","detail":"sedge reed and hawk feathers","count":4}
 {"place_id":"outpost-7-m69","seq":1,"give_kind_id":"cooking-pot","detail":"the post's fire","count":1}
 {"place_id":"outpost-7-m69","seq":2,"give_kind_id":"trainer","detail":"Sneak, Apprentice, the elder, who has watched the Sarpa unseen for years","count":1}
@@ -1009,11 +1026,11 @@
 {"place_id":"outpost-m19-m103","seq":2,"give_kind_id":"combat-creature","detail":"giant snakes on the causeway","count":1,"reward_kind_id":"treasure"}
 {"place_id":"outpost-m19-m103","seq":3,"give_kind_id":"treasure","detail":"bandits' purses","count":1,"setting":"nearby"}
 {"place_id":"outpost-m19-m103","seq":4,"give_kind_id":"combat-foes","detail":"road bandits who test the post at night","count":1,"reward_kind_id":"treasure","setting":"nearby","spot":"the road beyond Deshaa Post","bearing_deg":309.0,"distance_m":120.0}
-{"place_id":"outpost-m2-m79","seq":0,"give_kind_id":"free-bed","detail":"a watch hut","count":1}
-{"place_id":"outpost-m2-m79","seq":1,"give_kind_id":"cooking-pot","detail":"the watch fire","count":1}
-{"place_id":"outpost-m2-m79","seq":2,"give_kind_id":"combat-foes","detail":"Salt-Tooth Naga scouting the nest-pit at night","count":3,"reward_kind_id":"boss-chest","setting":"nearby","spot":"the swamp edge south-west of the nest-pit, on the way from the Naga camp","bearing_deg":260.0,"distance_m":120.0}
-{"place_id":"outpost-m2-m79","seq":3,"give_kind_id":"combat-boss","detail":"the Naga scout-leader","count":1,"reward_kind_id":"boss-chest","setting":"nearby","spot":"the swamp edge south-west of the nest-pit, on the way from the Naga camp","bearing_deg":260.0,"distance_m":120.0}
-{"place_id":"outpost-m2-m79","seq":4,"give_kind_id":"boss-chest","detail":"boss chest","count":1,"setting":"nearby"}
+{"place_id":"outpost-m2-m79","seq":0,"give_kind_id":"free-bed","detail":"the travellers' hut beside the wardens' huts","count":1}
+{"place_id":"outpost-m2-m79","seq":1,"give_kind_id":"cooking-pot","detail":"the wardens' fire under the lamp pole","count":1}
+{"place_id":"outpost-m2-m79","seq":2,"give_kind_id":"trader-general","detail":"the quartermaster sells arrows, healing and cure-disease potions, poultices against poison and torches for the marsh","count":1}
+{"place_id":"outpost-m2-m79","seq":3,"give_kind_id":"trainer","detail":"Expert Archery (the warden-captain)","count":1}
+{"place_id":"outpost-m2-m79","seq":4,"give_kind_id":"alchemy-lab","detail":"the egg-tender's bench of salves","count":1}
 {"place_id":"outpost-m20-m77","seq":0,"give_kind_id":"trader-hunter","detail":"a Naka-Desh trader who buys Paatru hides","count":1}
 {"place_id":"outpost-m20-m77","seq":1,"give_kind_id":"fishing","detail":"gar at the landing","count":1}
 {"place_id":"outpost-m20-m77","seq":2,"give_kind_id":"tanning-rack","detail":"on the landing","count":1}
@@ -1044,12 +1061,12 @@
 {"place_id":"outpost-m3-m60","seq":2,"give_kind_id":"cooking-pot","detail":"the camp fire","count":1}
 {"place_id":"outpost-m3-m60","seq":3,"give_kind_id":"combat-creature","detail":"mudcrabs on the mud bank and one young crocodile in the cut channels","count":3,"reward_kind_id":"treasure"}
 {"place_id":"outpost-m3-m60","seq":4,"give_kind_id":"treasure","detail":"the gang-master's strongbox in his lean-to","count":1}
-{"place_id":"outpost-m3-m83","seq":0,"give_kind_id":"follower","detail":"the station's guide, hired to Nacydes","count":1}
-{"place_id":"outpost-m3-m83","seq":1,"give_kind_id":"trader-hunter","detail":"the hunters buy hides","count":1}
-{"place_id":"outpost-m3-m83","seq":2,"give_kind_id":"free-bed","detail":"a hunters' hut","count":1}
-{"place_id":"outpost-m3-m83","seq":3,"give_kind_id":"combat-creature","detail":"giant spiders at the last crossing","count":3,"reward_kind_id":"boss-chest"}
-{"place_id":"outpost-m3-m83","seq":4,"give_kind_id":"combat-creature","detail":"a giant spider","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"outpost-m3-m83","seq":5,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
+{"place_id":"outpost-m3-m83","seq":0,"give_kind_id":"combat-creature","detail":"wisps over the deep pools round the hummock at night","count":3,"reward_kind_id":"treasure"}
+{"place_id":"outpost-m3-m83","seq":1,"give_kind_id":"treasure","detail":"the lost party's packs in the reeds","count":1}
+{"place_id":"outpost-m3-m83","seq":2,"give_kind_id":"combat-creature","detail":"the old dead in the burial niches","count":6,"reward_kind_id":"boss-chest"}
+{"place_id":"outpost-m3-m83","seq":3,"give_kind_id":"combat-boss","detail":"the wispmother in the burial chamber","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"outpost-m3-m83","seq":4,"give_kind_id":"boss-chest","detail":"the grave-goods of the chief burial in the chamber","count":1}
+{"place_id":"outpost-m3-m83","seq":5,"give_kind_id":"unique-item","detail":"the Wispmother's Veil, a hood of pale gauze that wards off cold and quickens its wearer's magicka","count":1}
 {"place_id":"outpost-m6-m66","seq":0,"give_kind_id":"fishing","detail":"the traps: eels and carp","count":1}
 {"place_id":"outpost-m6-m66","seq":1,"give_kind_id":"cooking-pot","detail":"by the drying rack","count":1}
 {"place_id":"outpost-m6-m66","seq":2,"give_kind_id":"tanning-rack","detail":"on the platform","count":1}
@@ -1058,12 +1075,12 @@
 {"place_id":"outpost-m6-m66","seq":5,"give_kind_id":"combat-foes","detail":"three Unbound sap-takers at the reed hide","count":3,"reward_kind_id":"treasure","setting":"nearby","spot":"the reed hide beside a lone dead tree west of the weir","bearing_deg":270.0,"distance_m":130.0}
 {"place_id":"outpost-m6-m66","seq":6,"give_kind_id":"treasure","detail":"jars of sap and the sap-takers' packs at the reed hide","count":1,"setting":"nearby"}
 {"place_id":"outpost-m6-m66","seq":7,"give_kind_id":"communion","detail":"the Hist's communion, Wall of Trees (trees rise where the player points and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3)","count":1}
-{"place_id":"outpost-m7-m77","seq":0,"give_kind_id":"trader-hunter","detail":"the Hutan-Tzel buy hides","count":1}
-{"place_id":"outpost-m7-m77","seq":1,"give_kind_id":"tanning-rack","detail":"the canoe shed","count":1}
-{"place_id":"outpost-m7-m77","seq":2,"give_kind_id":"trainer","detail":"Journeyman Sneak (a Hutan-Tzel go-between)","count":1}
-{"place_id":"outpost-m7-m77","seq":3,"give_kind_id":"combat-foes","detail":"Naga on the Murkwood edge path","count":3,"reward_kind_id":"boss-chest","setting":"nearby","spot":"the Murkwood edge path south of the palisade","bearing_deg":180.0,"distance_m":120.0}
-{"place_id":"outpost-m7-m77","seq":4,"give_kind_id":"combat-boss","detail":"the Naga band's leader","count":1,"reward_kind_id":"boss-chest","setting":"nearby","spot":"the Murkwood edge path south of the palisade","bearing_deg":180.0,"distance_m":120.0}
-{"place_id":"outpost-m7-m77","seq":5,"give_kind_id":"boss-chest","detail":"boss chest","count":1,"setting":"nearby"}
+{"place_id":"outpost-m7-m77","seq":0,"give_kind_id":"combat-creature","detail":"wamasu young in the shallows of the bank","count":3,"reward_kind_id":"treasure"}
+{"place_id":"outpost-m7-m77","seq":1,"give_kind_id":"treasure","detail":"the go-betweens' toll chest in the canoe shed","count":1}
+{"place_id":"outpost-m7-m77","seq":2,"give_kind_id":"combat-creature","detail":"half-grown wamasu on the pen's lower ledges","count":2,"reward_kind_id":"boss-chest"}
+{"place_id":"outpost-m7-m77","seq":3,"give_kind_id":"combat-boss","detail":"the storm-wamasu in its flooded pen","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"outpost-m7-m77","seq":4,"give_kind_id":"boss-chest","detail":"the Hutan-Tzel's offerings on the pen's highest ledge","count":1}
+{"place_id":"outpost-m7-m77","seq":5,"give_kind_id":"unique-item","detail":"the Thunder-Totem, the rune-stone of the split totem worn as an amulet, which turns lightning aside","count":1}
 {"place_id":"outpost-m9-m99","seq":0,"give_kind_id":"trainer","detail":"Journeyman Sneak trainer, the station lookout","count":1}
 {"place_id":"outpost-m9-m99","seq":1,"give_kind_id":"cooking-pot","detail":"the post's fire","count":1}
 {"place_id":"outpost-m9-m99","seq":2,"give_kind_id":"harvest-common","detail":"marsh-bird eggs and reed roots","count":1}
@@ -1323,11 +1340,12 @@
 {"place_id":"toklea","seq":6,"give_kind_id":"cooking-pot","detail":"cooking pot at the inn","count":1}
 {"place_id":"toklea","seq":7,"give_kind_id":"trainer","detail":"Journeyman Smithing trainer, the chime-smith","count":1}
 {"place_id":"toklea","seq":8,"give_kind_id":"fishing","detail":"fishing at the river fork","count":1}
-{"place_id":"tribal-camp-12-m71","seq":0,"give_kind_id":"combat-foes","detail":"the Sarpa warband: archers and spear-bearers","count":8,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-12-m71","seq":1,"give_kind_id":"combat-boss","detail":"the warband's chief at the largest tent","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-12-m71","seq":2,"give_kind_id":"boss-chest","detail":"boss chest in the chief's tent","count":1}
-{"place_id":"tribal-camp-12-m71","seq":3,"give_kind_id":"tanning-rack","detail":"by the drying racks","count":1}
-{"place_id":"tribal-camp-12-m71","seq":4,"give_kind_id":"cooking-pot","detail":"the camp fire","count":1}
+{"place_id":"tribal-camp-12-m71","seq":0,"give_kind_id":"combat-foes","detail":"Sarpa archers and spear-bearers on the shelf","count":4,"reward_kind_id":"treasure"}
+{"place_id":"tribal-camp-12-m71","seq":1,"give_kind_id":"combat-foes","detail":"Sarpa archers on the stack, who shoot at the bridge","count":2,"reward_kind_id":"boss-chest"}
+{"place_id":"tribal-camp-12-m71","seq":2,"give_kind_id":"treasure","detail":"the warband's loot in the tents","count":1}
+{"place_id":"tribal-camp-12-m71","seq":3,"give_kind_id":"combat-boss","detail":"the warband's chief at the sky-shrine","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"tribal-camp-12-m71","seq":4,"give_kind_id":"boss-chest","detail":"the offerings at the sky-shrine","count":1}
+{"place_id":"tribal-camp-12-m71","seq":5,"give_kind_id":"unique-item","detail":"the chief's feather-cloak, which steadies a bow and quiets a step","count":1}
 {"place_id":"tribal-camp-19-m79","seq":0,"give_kind_id":"combat-foes","detail":"Sarpa archers and spearmen, 6","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-19-m79","seq":1,"give_kind_id":"combat-boss","detail":"the wing-chief with the scarred crest","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-19-m79","seq":2,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
@@ -1349,10 +1367,13 @@
 {"place_id":"tribal-camp-m12-m74","seq":0,"give_kind_id":"combat-foes","detail":"Naga raiders","count":7,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-m12-m74","seq":1,"give_kind_id":"combat-boss","detail":"the bone-reading seer","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-m12-m74","seq":2,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
-{"place_id":"tribal-camp-m13-m77","seq":0,"give_kind_id":"combat-foes","detail":"Paatru warriors","count":11,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-m13-m77","seq":1,"give_kind_id":"combat-boss","detail":"the croaking elder","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-m13-m77","seq":2,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
-{"place_id":"tribal-camp-m13-m77","seq":3,"give_kind_id":"harvest-common","detail":"mudpot herbs","count":4}
+{"place_id":"tribal-camp-m13-m77","seq":0,"give_kind_id":"combat-foes","detail":"Paatru warriors round the huts","count":6,"reward_kind_id":"treasure"}
+{"place_id":"tribal-camp-m13-m77","seq":1,"give_kind_id":"treasure","detail":"the caravan's goods half sunk in the mere","count":1}
+{"place_id":"tribal-camp-m13-m77","seq":2,"give_kind_id":"combat-creature","detail":"the sacred death hoppers in the grotto's pools","count":4,"reward_kind_id":"boss-chest"}
+{"place_id":"tribal-camp-m13-m77","seq":3,"give_kind_id":"combat-boss","detail":"the croaking elder at the mud-shrine","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"tribal-camp-m13-m77","seq":4,"give_kind_id":"boss-chest","detail":"the offerings under the mud-shrine","count":1}
+{"place_id":"tribal-camp-m13-m77","seq":5,"give_kind_id":"unique-item","detail":"the Elder's Mudstone, a smooth stone from the grotto worn on a cord, which lets its wearer breathe under water and shrug off poison","count":1}
+{"place_id":"tribal-camp-m13-m77","seq":6,"give_kind_id":"harvest-rare","detail":"frogspawn and mudpot herbs in the grotto","count":3}
 {"place_id":"tribal-camp-m16-m82","seq":0,"give_kind_id":"trader-hunter","detail":"a Paatru hunter who buys hides and raw meat","count":1}
 {"place_id":"tribal-camp-m16-m82","seq":1,"give_kind_id":"tanning-rack","detail":"by the smoke-rack","count":1}
 {"place_id":"tribal-camp-m16-m82","seq":2,"give_kind_id":"cooking-pot","detail":"the hearth pit","count":1}
@@ -1367,20 +1388,26 @@
 {"place_id":"tribal-camp-m18-m91","seq":5,"give_kind_id":"treasure","detail":"a hide bundle and purse at the boundary stone","count":1}
 {"place_id":"tribal-camp-m2-m68","seq":0,"give_kind_id":"combat-foes","detail":"two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest","count":5,"reward_kind_id":"treasure"}
 {"place_id":"tribal-camp-m2-m68","seq":1,"give_kind_id":"treasure","detail":"the guards' pay and stolen goods in the longhouse","count":2}
-{"place_id":"tribal-camp-m2-m71","seq":0,"give_kind_id":"combat-foes","detail":"Naga raiders","count":8,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-m2-m71","seq":1,"give_kind_id":"combat-boss","detail":"the scarred old female who leads them","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-m2-m71","seq":2,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
-{"place_id":"tribal-camp-m2-m71","seq":3,"give_kind_id":"harvest-rare","detail":"Hist-sap in the stolen sap-skins","count":2}
+{"place_id":"tribal-camp-m2-m71","seq":0,"give_kind_id":"combat-foes","detail":"Naga raiders among the fallen walls","count":6,"reward_kind_id":"treasure"}
+{"place_id":"tribal-camp-m2-m71","seq":1,"give_kind_id":"treasure","detail":"the band's loot in the upper cellar","count":1}
+{"place_id":"tribal-camp-m2-m71","seq":2,"give_kind_id":"combat-boss","detail":"the scarred old female who leads them, in the guardhouse","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"tribal-camp-m2-m71","seq":3,"give_kind_id":"boss-chest","detail":"the old female's chest in the guardhouse","count":1}
+{"place_id":"tribal-camp-m2-m71","seq":4,"give_kind_id":"combat-creature","detail":"slaughterfish in the flooded cistern","count":4,"reward_kind_id":"gold-hoard"}
+{"place_id":"tribal-camp-m2-m71","seq":5,"give_kind_id":"gold-hoard","detail":"the paymaster's strongbox behind the Master lock","count":1}
+{"place_id":"tribal-camp-m2-m71","seq":6,"give_kind_id":"unique-item","detail":"the Plantation Captain's Sword, an Imperial officer's blade left in the strongroom","count":1}
 {"place_id":"tribal-camp-m22-m83","seq":0,"give_kind_id":"trader-hunter","detail":"a Paatru hide-seller who buys pelts","count":1}
 {"place_id":"tribal-camp-m22-m83","seq":1,"give_kind_id":"tanning-rack","detail":"in the roofed ruin room","count":1}
 {"place_id":"tribal-camp-m22-m83","seq":2,"give_kind_id":"cooking-pot","detail":"the camp fire","count":1}
 {"place_id":"tribal-camp-m22-m83","seq":3,"give_kind_id":"free-bed","detail":"a hide bedroll in the roofed room","count":1}
 {"place_id":"tribal-camp-m22-m83","seq":4,"give_kind_id":"combat-foes","detail":"the Kothringi dead in the ruin's inner rooms","count":1,"reward_kind_id":"treasure"}
 {"place_id":"tribal-camp-m22-m83","seq":5,"give_kind_id":"treasure","detail":"burial urns in the inner rooms","count":2}
-{"place_id":"tribal-camp-m7-m80","seq":0,"give_kind_id":"combat-foes","detail":"Naga raiders","count":9,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-m7-m80","seq":1,"give_kind_id":"combat-boss","detail":"the one-eyed leader","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"tribal-camp-m7-m80","seq":2,"give_kind_id":"boss-chest","detail":"boss chest","count":1}
-{"place_id":"tribal-camp-m7-m80","seq":3,"give_kind_id":"harvest-rare","detail":"fellrunner feathers in the leader's tent","count":3}
+{"place_id":"tribal-camp-m7-m80","seq":0,"give_kind_id":"combat-foes","detail":"Naga raiders on the mound and at the pit-head","count":6,"reward_kind_id":"treasure"}
+{"place_id":"tribal-camp-m7-m80","seq":1,"give_kind_id":"treasure","detail":"the band's sacks of salt and feathers by the pit-head","count":1}
+{"place_id":"tribal-camp-m7-m80","seq":2,"give_kind_id":"combat-creature","detail":"the Naga's river beast in the deepest brine pool","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"tribal-camp-m7-m80","seq":3,"give_kind_id":"boss-chest","detail":"what the drowned captives carried, at the bottom of the brine pool","count":1}
+{"place_id":"tribal-camp-m7-m80","seq":4,"give_kind_id":"combat-boss","detail":"the one-eyed leader in his tent","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"tribal-camp-m7-m80","seq":5,"give_kind_id":"unique-item","detail":"Salt-Tooth, the leader's poisoned fang-dagger of salt-white bone","count":1}
+{"place_id":"tribal-camp-m7-m80","seq":6,"give_kind_id":"harvest-rare","detail":"fellrunner feathers in the leader's tent","count":2}
 {"place_id":"tribal-camp-m9-m70","seq":0,"give_kind_id":"combat-foes","detail":"Naga brigands","count":6,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-m9-m70","seq":1,"give_kind_id":"combat-boss","detail":"the band's leader","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-m9-m70","seq":2,"give_kind_id":"boss-chest","detail":"in the leader's hut","count":1}
@@ -1458,11 +1485,11 @@
 {"place_id":"umpholo","seq":2,"give_kind_id":"shrine-blessing","detail":"a blessing of waterbreathing from the river folk, at their Hist-shoot shrine beside the chapel","count":1}
 {"place_id":"umpholo","seq":3,"give_kind_id":"cooking-pot","detail":"by the chapel steps","count":1}
 {"place_id":"velothi-ruin-23-m73","seq":0,"give_kind_id":"combat-foes","detail":"a Sarpa warband sheltering in the outer yard","count":4,"reward_kind_id":"treasure"}
-{"place_id":"velothi-ruin-23-m73","seq":1,"give_kind_id":"combat-creature","detail":"the flu-dead of the household, skeletons and ghosts, in the deep halls","count":8,"reward_kind_id":"boss-chest"}
-{"place_id":"velothi-ruin-23-m73","seq":2,"give_kind_id":"combat-boss","detail":"the household's lord, a Velothi wraith in the vault opened by the bronze key","count":1,"reward_kind_id":"gold-hoard"}
-{"place_id":"velothi-ruin-23-m73","seq":3,"give_kind_id":"boss-chest","detail":"boss chest in the vault","count":1}
-{"place_id":"velothi-ruin-23-m73","seq":4,"give_kind_id":"gold-hoard","detail":"the household's hoard in the vault","count":1}
-{"place_id":"velothi-ruin-23-m73","seq":5,"give_kind_id":"treasure","detail":"the Sarpa's spoils in the outer yard","count":1}
+{"place_id":"velothi-ruin-23-m73","seq":1,"give_kind_id":"treasure","detail":"the Sarpa's spoils in the outer yard","count":1}
+{"place_id":"velothi-ruin-23-m73","seq":2,"give_kind_id":"combat-creature","detail":"the flu-dead of the household, skeletons and ghosts, in the deep halls","count":8,"reward_kind_id":"boss-chest"}
+{"place_id":"velothi-ruin-23-m73","seq":3,"give_kind_id":"combat-boss","detail":"the household's lord, a Velothi wraith in the vault opened by the bronze key","count":1,"reward_kind_id":"gold-hoard"}
+{"place_id":"velothi-ruin-23-m73","seq":4,"give_kind_id":"boss-chest","detail":"boss chest in the vault","count":1}
+{"place_id":"velothi-ruin-23-m73","seq":5,"give_kind_id":"gold-hoard","detail":"the household's hoard in the vault","count":1}
 {"place_id":"velothi-ruin-23-m97","seq":0,"give_kind_id":"combat-foes","detail":"Velothi ancestor ghosts and undead guards in the lower rooms","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"velothi-ruin-23-m97","seq":1,"give_kind_id":"combat-boss","detail":"the ghost of the shrine's custodian in the inner dome","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"velothi-ruin-23-m97","seq":2,"give_kind_id":"boss-chest","detail":"boss chest in the inner dome","count":1}

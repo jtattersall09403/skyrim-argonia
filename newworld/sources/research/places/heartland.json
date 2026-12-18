@@ -3500,209 +3500,327 @@
   {
    "id": "outpost-1-m75",
    "name": "Tseli-Oon",
-   "status": "inhabited",
-   "held_by": "Root-Folk tree-minder of the nearest village tree",
-   "population": 4,
+   "status": "occupied",
+   "held_by": "Hist-root zealots who kill every outsider who comes near the dead root",
+   "population": 7,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D5",
-   "importance": 1,
-   "summary": "Tseli-Oon is a small outpost on a bank of the river arm that runs north-east out of Helstrom. Its people gather sap there. Boatmen going up the arm toward the forest tie up here for a night, but few outsiders do.",
+   "importance": 2,
+   "summary": "Tseli-Oon was a sap station on the river arm north-east of Helstrom until the great root under it died. The rootworm tunnel that the root fed went dead with it, and zealots of the Hist now guard the bank and kill every outsider who comes near. Below the bank the dead tunnel runs down to the root-knot, where something made of sap still moves.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Five Saxhleel of the Root-Folk of Helstrom live and work here, tapping sap from the trees along the bank. They answer to a tree-minder in Helstrom.",
+     "text": "Tseli-Oon is a dead sap station on a firm bank of the river arm that runs north-east out of Helstrom. A great Hist root ran under the bank and fed a rootworm tunnel. The root died, and the tunnel went dead with it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Tseli-Oon (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Tseli-Oon",
-       "url": "https://en.uesp.net/w/index.php?search=Tseli-Oon"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -3,8"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "It began as a hunters' camp for Helstrom's market and grew into a station manned all year. The interior tribes never left in 4E 48. The Root-Folk have used this bank for as long as their songs go back.",
+     "text": "The Root-Folk tapped sap from the trees along this bank for generations, because the great root under it fed them. Three summers ago the trees stopped giving sap, and the sap-gatherers left. The zealots came soon after. They believe the root was killed by outsiders' tapping, and that only blood will wake it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
+       "locator": "cell -3,8"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Five Saxhleel live at the station all year and tap sap from the trees along the bank. They take the news to a tree-minder in Helstrom by boat and carry it in speech.",
+     "text": "Seven zealots live in the sap-gatherers' old shelters and guard the mouth of the dead tunnel. They kill outsiders without a word of warning. They go down into the tunnel to leave offerings at the root-knot, and fewer come back up each time.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
+       "locator": "cell -3,8"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About five Saxhleel sap-gatherers, a young egg-tender and a boy sent to learn the trees.",
+     "text": "Seven Saxhleel zealots of the Hist-root faith, led by a sap-speaker who claims the dead root still talks to her.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -3,8"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Sap tapped from the Hist-tended trees on the bank goes down to Helstrom's market; the station barters it for dried fish and cloth.",
+     "text": "It was a sap station that sent Hist sap down to Helstrom's market. Now the zealots trade nothing; they live on fish and on what they take from boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
+       "locator": "cell -3,8"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "There is no Hist at the station; the sap-tappers carry hatchlings and the dead to the nearest village tree. They touch a small totem-post at the landing, carved with a sap-drop, when they leave.",
+     "text": "The zealots believe the Hist root sleeps and will wake when fed. They pour blood and sap into the tunnel's mouth and hang the bodies of their kills on the dead bank trees as offerings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
+       "locator": "cell -3,8"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Four hide tents on cypress platforms raised on posts and a drying frame of sap-skins on a firm bank, an eel-trap line across the shallows and a canoe landing wreathed in hanging moss.",
+     "text": "From the river, the first thing that a traveller sees is the bank trees, standing grey and slashed, each hung with empty sap-skins, and a body hangs from the tallest. Behind them stand hide shelters in a ring of stakes, and in their middle a ragged hole drops into the bank, ribbed with dead root. Below, the tunnel is a long tube of root and dried sap, faintly lit where old sap still glows in the cracks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
+       "locator": "cell -3,8"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Naga from the camp to the north hunt here. Predators come to the sap-skins. A spear stands ready at each door.",
+     "text": "The zealots attack on sight with spears and bows. In the tunnel, gaunts that the dead sap made from the zealots' own dead, and voriplasms born of the rot, wait in the side-hollows. At the root-knot stands a Xal-Krona, a hulking Hist-made warrior that the dying root made last.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
+       "locator": "cell -3,8"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A sap-skin has been slashed and swapped for a skin of plain water; the young egg-tender wants a clutch carried to Helstrom without the Naga seeing.",
+     "text": "A zealot's diary lies in the sap-speaker's shelter. It tells how the root stopped answering and how she began to answer for it. The last sap-skin from the root before it died still hangs in the knot-chamber, and Helstrom's tree-minders would pay well for it. The bodies on the bank trees include a Root-Folk sap-gatherer who came back for her tools.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-75"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -3,8"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Riften Military Camp (Skyrim), is a camp of 16 buildings with no interior, built in camp, Imperial and Nordic pieces. Its tents, chairs, tables and campfires come here; its Nordic pieces are replaced. Ree-An-Wo (King of the Murkmire), an Argonian camp by water of cypress walkways, platforms on posts, six hide tents and hide fences, is the closer kind. Its pieces become the huts of the station's sap-tappers. Near Loreisian (King of the Murkmire), an Argonian camp of doomstone circles, cypress knees and bog beacons with no tents, is where the totem comes from. Still to add: the drying frame, the eel-trap line, the sap-skins on the bank trees, the station fire and spears at each door.",
+     "text": "Its main source, Hajsetha-Tzel (King of the Murkmire), is a Hist grove with cave and mine pieces and one interior; its interior becomes the dead rootworm tunnel and the root-knot chamber, with its living grove pieces swapped for dead ones. The old allocations (a Skyrim camp and Riften Military Camp) are dropped. The zealots' shelters come from Ree-An-Wo's hide tents (King of the Murkmire). Still to add: the slashed bank trees with their sap-skins, the stake ring and the tunnel's mouth. The tunnel's long run would be better made from one of the owner's new building kits, if a root-tunnel kit is among them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -3711,255 +3829,385 @@
     {
      "id": "flat-pad",
      "radius_m": 40,
-     "why": "the station's built ground"
+     "why": "the old station's built ground"
+    },
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 20,
+     "facing_deg": 90,
+     "why": "the tunnel's mouth in the bank"
     },
     {
      "id": "shore-access",
      "radius_m": 30,
-     "why": "the landing"
+     "why": "the landing on the river arm"
     }
    ],
    "gives": [
     {
-     "kind": "harvest-rare",
-     "detail": "Hist-sap from the bank trees",
-     "count": 3
+     "kind": "combat-foes",
+     "detail": "the Hist-root zealots in the stake ring",
+     "count": 6,
+     "reward": "treasure"
     },
     {
-     "kind": "free-bed",
-     "detail": "a keeper's hut",
-     "count": 1
-    },
-    {
-     "kind": "cooking-pot",
-     "detail": "the station fire",
+     "kind": "treasure",
+     "detail": "the zealots' offerings piled at the tunnel's mouth",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "giant spiders in the bank roots",
-     "count": 3,
+     "detail": "sap-made gaunts and voriplasms in the dead tunnel",
+     "count": 6,
      "reward": "boss-chest"
     },
     {
-     "kind": "combat-creature",
-     "detail": "a giant spider",
+     "kind": "combat-boss",
+     "detail": "the Xal-Krona at the root-knot",
      "count": 1,
-     "reward": "boss-chest"
+     "reward": "unique-item"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the root-knot hollow where the zealots left their best offerings",
      "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "Heart of the Dead Root, a lump of the root's last amber worn as a charm, which slowly heals its wearer",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "the last Hist sap in the knot-chamber's cracks",
+     "count": 2
     }
    ]
   },
   {
    "id": "outpost-1-m81",
    "name": "Gaxu-Reet",
-   "status": "inhabited",
-   "held_by": "Root-Folk tree-minder of the nearest village tree",
-   "population": 4,
+   "status": "occupied",
+   "held_by": "Veeskhleel, the Ghost People, who steal eggs to raise as their own",
+   "population": 7,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D5",
-   "importance": 1,
-   "summary": "Gaxu-Reet is a small outpost where the river arms south-east of Helstrom join and spread into the lake delta. Its people tend eggs and watch the river. Boats from Helstrom to the lake's south shore put in at its landing, but few outsiders see more than the totem-post.",
+   "importance": 2,
+   "summary": "Gaxu-Reet was the Root-Folk's egg station where the river arms south-east of Helstrom spread into the delta. The Ghost People dug up under its nest-pits from a drowned xanmeer below the junction, and the egg-tenders fled. By day the platforms stand empty; under the water the Ghost People raise stolen clutches in the dark.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Five Saxhleel of the Root-Folk of Helstrom live on its platforms, which stand on posts over the junction, and tend eggs in clay nest-pits.",
+     "text": "Gaxu-Reet is an empty egg station on tall platforms over the river junction south-east of Helstrom. Under the junction lies a drowned xanmeer, older than any Root-Folk song, where the ancient Argonians once hatched their eggs. The Ghost People live in it now.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Gaxu-Reet (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Gaxu-Reet",
-       "url": "https://en.uesp.net/w/index.php?search=Gaxu-Reet"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -3,2"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Root-Folk have most likely tended the old nest-pits at the junction since before the Empire. They built the station to watch over them.",
+     "text": "The Root-Folk tended eggs in clay nest-pits here because the old xanmeer under the junction had been a hatchery. Last spring the clutches began to vanish from the pits overnight, with no tracks on the mud. Then the pits were found broken open from below, and the egg-tenders left.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
+       "locator": "cell -3,2"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Five Saxhleel man the station where the river arms spread into the delta. They tend eggs, watch the water for strangers and send word to Helstrom's tree-minders at each new moon.",
+     "text": "The Veeskhleel, the Ghost People, who are all born unable to lay, steal eggs and hatch them under their own Hist, and every hatchling grows up one of them (story/lore/tribes.md). They have come up into the drowned hatchery from their own country and raise stolen clutches in its egg-niches. They come up only after dark.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
+       "locator": "cell -3,2"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About five egg-tenders and watchers; one is an old sap-speaker.",
+     "text": "About seven Veeskhleel live in the drowned hatchery: pale, silent hunters who see in the dark, with an egg-mother who tends the stolen clutches.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -3,2"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Hatchery eggs, fish and sap exchanged with boats going between Helstrom and the lake.",
+     "text": "It was a hatchery station that traded eggs, fish and sap with the boats between Helstrom and the lake. Now nothing leaves it but stolen eggs going south.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
+       "locator": "cell -3,2"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The station has no Hist of its own, so hatching and burial are done at the nearest village tree. A totem-post carved with a heron stands at the landing, and boatmen bow to it passing.",
+     "text": "The Ghost People believe each stolen egg is a child returned to them. They mark each niche with a hand-print in white clay, one for each hatchling raised.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
+       "locator": "cell -3,2"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Tall cypress platforms on posts over a wide river junction, nest-pits of clay lined with moss, a watch post with a lantern and a horn.",
+     "text": "From the water, the first thing that a traveller sees is the tall platforms over the junction, bare of people, with the nest-pits on them broken open from below. The watch post's horn hangs cut from its rope. A ladder of roots leads down through the largest pit into the drowned xanmeer, where the tiers of egg-niches climb out of black water and no light burns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
+       "locator": "cell -3,2"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Naga and Tumnatu parties pass here; slaughterfish crowd the deep water where the river arms meet.",
+     "text": "Below, the Ghost People hunt in the dark, unseen until they strike. Giant leeches lie in the flooded lower tiers. A player without light or night-sight fights blind.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
+       "locator": "cell -3,2"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A clutch is missing from the nest-pits; boats tie up here that did not come up the river; the old sap-speaker will name who took it for a price.",
+     "text": "Among the stolen eggs lies the egg-tenders' last clutch, which they marked with the Root-Folk's sap-drop; carried to Ixu-Maan or Helstrom, it would be a gift beyond price to its kin. A Root-Folk egg-tender's body lies at the foot of the root ladder, with a lamp in her hand that never lit.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 1,-81"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -3,2"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/kothringi.md",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Southroad Pass (Wyrmstooth), gives only the spot of a lookout at a junction, with its one interior left aside and its Nordic and Imperial tower fort replaced, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the cypress walkways and platforms on posts as the platform, and near Loreisian (King of the Murkmire), a small camp of doomstone circles, cypress knees and bog beacons, supplies the totem-post. Still to add: the watch post with its lantern and horn, the nest-pits, the junction landing and the platform's fishing edge.",
+     "text": "Its main source, Xocei-Tluthek (King of the Murkmire), is an Argonian ruin by water with one interior; its interior becomes the drowned hatchery under the junction, its camp pieces pruned. Southroad Pass (Wyrmstooth), the old allocation, is dropped. The platforms over the junction come from Ree-An-Wo's walkways on posts (King of the Murkmire). Still to add: the broken nest-pits, the root ladder and the rows of egg-niches. The niche tiers would be better made from one of the owner's new building kits.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -3968,264 +4216,374 @@
     {
      "id": "flat-pad",
      "radius_m": 40,
-     "why": "the station's built ground"
+     "why": "the station's platforms"
     },
     {
      "id": "shore-access",
      "radius_m": 30,
-     "why": "the landing"
+     "why": "the junction landing"
     }
    ],
    "gives": [
     {
-     "kind": "fishing",
-     "detail": "the junction landing",
-     "count": 1
-    },
-    {
-     "kind": "free-bed",
-     "detail": "a platform on posts",
-     "count": 1
-    },
-    {
-     "kind": "cooking-pot",
-     "detail": "the station fire",
-     "count": 1
-    },
-    {
      "kind": "combat-foes",
-     "detail": "an egg-thieves' boat crew",
+     "detail": "the Ghost People hunting in the drowned hatchery",
+     "count": 6,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the egg-tenders' goods dropped in the upper tier",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant leeches in the flooded lower tiers",
      "count": 3,
-     "reward": "boss-chest",
-     "setting": "nearby",
-     "spot": "the river junction below the platforms where the boat ties up",
-     "bearing_deg": 202,
-     "distance_m": 120
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the egg-thieves' pilot",
+     "detail": "the egg-mother of the Ghost People in the deepest niche-hall",
      "count": 1,
-     "reward": "boss-chest",
-     "setting": "nearby",
-     "spot": "the river junction below the platforms where the boat ties up",
-     "bearing_deg": 202,
-     "distance_m": 120
+     "reward": "unique-item"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
-     "count": 1,
-     "setting": "nearby"
+     "detail": "the egg-mother's offerings in the deepest niche-hall",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Ghost People's night-hood, which lets its wearer see in the dark and move unheard",
+     "count": 1
     }
    ]
   },
   {
    "id": "outpost-6-m77",
    "name": "Hokal-Ush",
-   "status": "inhabited",
-   "held_by": "Root-Folk tree-minder of the nearest village tree",
-   "population": 4,
+   "status": "abandoned",
+   "held_by": "Medusas and a gorgon; the hunters stand there turned to stone",
+   "population": 0,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D5",
-   "importance": 1,
-   "summary": "Hokal-Ush is a small outpost on a hummock beside a river bend east of Helstrom. The people there hunt and trade fellrunner feathers. They sell feathers to the crews of the river-boats that come east from Helstrom and have little other dealing with outsiders.",
+   "importance": 2,
+   "summary": "Hokal-Ush was the fellrunner hunters' hummock east of Helstrom. The medusas came out of the wood one night, and the hunters still stand on the hummock, turned to stone where they were caught. Under the hummock is the gorgon's flooded grotto, where the last hunter's feather armband lies.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Four Saxhleel of the Root-Folk of Helstrom live in three hide tents on platforms raised on posts. Drying skins and feather bundles hang all over the hummock.",
+     "text": "Hokal-Ush is an abandoned hunters' hummock beside a river bend east of Helstrom. The Root-Folk hunted fellrunners here for their down. The medusas of Murkwood took it, and the hunters stand on it in stone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Hokal-Ush (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Hokal-Ush",
-       "url": "https://en.uesp.net/w/index.php?search=Hokal-Ush"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell 2,6"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "A hunters' stand for Murkwood's fellrunner trade. It became a settlement once the hunters began to store their feathers here between runs.",
+     "text": "The hunters stored their feathers here between runs into Murkwood. Last winter a hunter went in wearing a band of fellrunner down, which canon says lets a hunter move through Murkwood unseen, and came back with medusas behind him. None of the hunters came back from the hummock after that night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
+       "locator": "cell 2,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Four Saxhleel live on the hummock, hunting along the bend and trading fellrunner feathers to the crews of passing boats. They answer to a tree-minder in Helstrom and send that tree-minder a share of every sale.",
+     "text": "The hummock is empty of the living. Medusas hunt its reeds at night, and a gorgon, larger and older, lairs in the grotto under it. Boats from Helstrom no longer stop at the bend.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
+       "locator": "cell 2,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About four Saxhleel hunters and a feather-trader live on the hummock east of Helstrom, sharing three hide tents on a raised platform.",
+     "text": "The hunters are dead. Four of the five stand on the hummock as statues. The fifth, who wore the armband, is not among them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell 2,6"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Fellrunner feathers and pelts traded to Helstrom's market; a single armband of the pale down lets a hunter cross Murkwood unseen.",
+     "text": "It was a hunters' stand that sold fellrunner feathers and pelts to Helstrom's market. The feather bundles still hang on the racks, rotting.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
+       "locator": "cell 2,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "No Hist grows here; the four hunters go to a village tree for hatching and burial. A feather-hung totem-post stands at the bend. The hunters offer it the first feather of each hunt.",
+     "text": "The hunters offered the first feather of each hunt to a totem-post at the bend. The post stands, hung with feathers that no hunter has renewed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
+       "locator": "cell 2,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "A hummock hung with drying skins and feather bundles, three hide tents on cypress platforms and a narrow canoe lane under overhanging roots.",
+     "text": "From the bend, the first thing that a traveller sees is a hunter in stone who kneels at the landing, his spear raised toward the reeds. Three more stand among the tents and racks on the hummock, each caught as he turned to run. Under the overhanging roots a narrow cleft drops into the grotto, a flooded cave of pools and roots where the light comes green through the water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
+       "locator": "cell 2,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Murkwood's medusas lie to the west. The hunters never go beyond the third bend after dusk. Fellrunners also bite.",
+     "text": "Medusas hunt the reeds round the hummock at night, and their gaze stuns. In the grotto the gorgon waits in the deepest pool. A player who fights them face to face is caught; one who strikes from behind or from the dark has the better of them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
+       "locator": "cell 2,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A hunter went into Murkwood wearing a feather band and has not come back; a feather-trader will pay for a missing band recovered.",
+     "text": "The fifth hunter's body lies in the gorgon's pool with the feather armband still on his arm. The hunters' kin at Ixu-Maan would want to know where their dead stand. A feather-trader's ledger of debts lies in the largest tent, the one document on the hummock.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell 6,-77"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell 2,6"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh (Murkwood medusas, fellrunner armband)",
+       "locator": "story/lore/regions/middle-argonia.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Serpents Bluff Redoubt (Skyrim), gives only the spot of a hummock; its Imperial redoubt pieces and hostile figures are removed, so the hummock is built from the pool. Ree-An-Wo (King of the Murkmire) supplies three of its hide tents on cypress platforms raised on posts and its hide fences as the hunters' huts. The redoubt's Nordic pieces are replaced with Ree-An-Wo's hide fences. Still to add: the canoe lane under the roots, the racks for hides and feathers, the feather-trader's stall and the landing at the river bend.",
+     "text": "Its main source becomes Wajeem-Krona (King of the Murkmire), an Argonian cave by water with one interior, which serves as the gorgon's grotto. Serpents Bluff Redoubt (Skyrim), the old allocation, is dropped, because all its redoubt pieces were to be pruned. The hummock's tents and racks come from Ree-An-Wo (King of the Murkmire), and the stone hunters are statues placed by hand. Still to add: the statues, the racks of rotting feather bundles and the cleft under the roots.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -4234,255 +4592,396 @@
     {
      "id": "flat-pad",
      "radius_m": 40,
-     "why": "the station's built ground"
+     "why": "the hummock"
+    },
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 20,
+     "facing_deg": 270,
+     "why": "the cleft into the grotto"
     },
     {
      "id": "shore-access",
      "radius_m": 30,
-     "why": "the landing"
+     "why": "the landing at the bend"
     }
    ],
    "gives": [
     {
-     "kind": "trader-hunter",
-     "detail": "the feather-trader buys hides and feathers",
-     "count": 1
+     "kind": "combat-creature",
+     "detail": "medusas in the reeds round the hummock",
+     "count": 3,
+     "reward": "treasure"
     },
     {
-     "kind": "tanning-rack",
-     "detail": "the hunters' racks",
-     "count": 1
-    },
-    {
-     "kind": "trainer",
-     "detail": "Journeyman Archery (a Root-Folk hunter)",
+     "kind": "treasure",
+     "detail": "the hunters' chest in the largest tent",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "spriggans beyond the third bend",
+     "detail": "a medusa pair in the grotto's side-pools",
      "count": 2,
      "reward": "boss-chest"
     },
     {
-     "kind": "combat-creature",
-     "detail": "a spriggan matron",
+     "kind": "combat-boss",
+     "detail": "the gorgon in the grotto's deepest pool",
      "count": 1,
-     "reward": "boss-chest"
+     "reward": "unique-item"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the goods of the gorgon's victims at the bottom of her pool",
      "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Fellrunner Armband, a band of pale down that hides its wearer's scent and step",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "fellrunner feathers on the abandoned racks",
+     "count": 2
     }
-   ]
+   ],
+   "place_kind_id": "cave",
+   "symbol_id": "icon.cave"
   },
   {
    "id": "outpost-m2-m79",
    "name": "Ixu-Maan",
-   "status": "inhabited",
-   "held_by": "Root-Folk tree-minder of the nearest village tree",
+   "status": "garrisoned",
+   "held_by": "Root-Folk wardens of Helstrom, with grave-singers of the Sisei-Xul",
    "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D5",
-   "importance": 1,
-   "summary": "Ixu-Maan is a small outpost on a small rise south of Helstrom, between the river arms. Its people tend eggs and stand a night watch. The lamp on its rise is the last light on the city's south approach. Travellers slow down when they see it.",
+   "importance": 3,
+   "summary": "Ixu-Maan is a staked rise south of Helstrom, where the Root-Folk light the last lamp before the heart of the marsh. Wardens live on the rise, beside the egg-tenders' nest-pit and the grave-ground of the Sisei-Xul. It is the one safe place in the lethal country: travellers sleep, buy and heal there before they go further in.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Five Saxhleel of the Root-Folk of Helstrom live in stilt huts round a clay nest-pit, with a signal pole on the crest.",
+     "text": "Ixu-Maan is the Root-Folk's warden post on a low rise between the river arms south of Helstrom. A ring of sharpened stakes circles the rise, and a lamp burns all night on a tall pole at its crest. Beyond the lamp the marsh is lethal ground.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Ixu-Maan (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Ixu-Maan",
-       "url": "https://en.uesp.net/w/index.php?search=Ixu-Maan"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -6,4"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "There has been a watch here since the Third Era settlements on Helstrom's approaches. It is now a Root-Folk station.",
+     "text": "There was a night watch on this rise in the Third Era, when the Root-Folk wanted warning of any war party coming up from the south. The Sisei-Xul, the grave-singers who lay the dead to rest, have buried their dead on the rise for longer than that. In 4E 201 the Root-Folk raised the stakes and set wardens here, because hunters were coming back from the heart of the marsh fewer each season.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Five Saxhleel stand a night watch on the rise and tend a clutch of eggs. They light a lamp for travellers on the south road and report each dawn to a tree-minder in Helstrom.",
+     "text": "The warden-captain and a second warden stand watch in turns, and the captain sends hunters, sap-gatherers and any traveller with a blade to the places in the marsh that have gone bad. An egg-tender tends the nest-pit, and a grave-singer of the Sisei-Xul tends the grave-ground. A quartermaster sells what a traveller needs before going further in.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About five Saxhleel, egg-tenders and night watchers, live on the rise south of Helstrom around the clay nest-pit.",
+     "text": "Four Saxhleel live on the rise: the warden-captain, a second warden, the egg-tender who is also the quartermaster, and an old grave-singer of the Sisei-Xul.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -6,4"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Eggs, fish and a small toll for rafts passing between the south fork and Helstrom.",
+     "text": "The wardens live on what Helstrom's tree-minders send them by boat: food, arrows and poultices, which the quartermaster sells on to travellers. The egg-tender takes a small fee from rafts that pass between the south fork and the city.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The rise has no Hist; the watchers carry hatchlings the short way to Helstrom's own tree. A small totem-post with a lamp-niche stands on the crest. The watchers speak to it at dusk.",
+     "text": "No Hist grows on the rise, so the egg-tender carries hatchlings the short way to Helstrom's tree. The grave-singer sings over each grave-stake at dusk. The wardens say the lamp must never go out, because a hunter lost in the marsh walks toward it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Stilt huts around a clay nest-pit on a low rise, a signal pole and a rope bridge to the next hummock.",
+     "text": "A low rise ringed with sharpened stakes, stilt huts round a clay nest-pit, rows of carved grave-stakes on the south slope and a tall pole at the crest with the lamp. From the north road the lamp is the first thing a traveller sees; from the south, it is the last.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Naga raiders from the south-west camp and swamp predators. The watch gives the city its first warning of any party coming up from the south.",
+     "text": "Nothing hostile lives on the rise. The heart of the marsh begins at the foot of the south slope: medusas, wamasu, the Ghost People who steal eggs, and the Naga of Salt-Tooth Camp, who raid the nest-pit when the wardens are few.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A signal went up at night with no visitor in sight; an egg-tender claims the Hist spoke to her in the mud.",
+     "text": "The warden-captain has a list of places in the marsh that have gone bad and pays for word of each. The grave-singer asks travellers to bring back the grave-stakes of any dead whom they find out there. A warden's brother walked east to Hokal-Ush and has not come back.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-79"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -6,4"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Hrodulfs House (Dragonborn), is a homestead of 119 buildings in Dwemer and Nordic style with one interior, which serves as the watch hut. Its Dwemer and Nordic pieces are replaced with Argonian pieces from near Loreisian (King of the Murkmire). Still to add: the clay nest-pit, the signal pole, the lamp-niche totem-post on the crest and the rope bridge to the next hummock.",
+     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian hamlet by water with cypress walkways, platforms on posts and pale hide tents. Its platforms and tents become the wardens' huts round the nest-pit. Hrodulf's House, the old allocation, is dropped, because its Dwemer and Nordic house reads as another culture. Ree-An-Wo also serves Kiil-Tah's landing; Ixu-Maan differs by its stake ring, its lamp pole and its grave-ground. Still to add: the stake ring, the lamp pole on the crest (better made from one of the owner's new building kits), the clay nest-pit and the rows of grave-stakes on the south slope.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -4491,309 +4990,420 @@
     {
      "id": "flat-pad",
      "radius_m": 40,
-     "why": "the station's built ground"
+     "why": "the rise's built ground"
     },
     {
-     "id": "shore-access",
-     "radius_m": 30,
-     "why": "the landing"
+     "id": "rise",
+     "radius_m": 40,
+     "why": "the lamp must be seen from the marsh"
     }
    ],
    "gives": [
     {
      "kind": "free-bed",
-     "detail": "a watch hut",
+     "detail": "the travellers' hut beside the wardens' huts",
      "count": 1
     },
     {
      "kind": "cooking-pot",
-     "detail": "the watch fire",
+     "detail": "the wardens' fire under the lamp pole",
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "Salt-Tooth Naga scouting the nest-pit at night",
-     "count": 3,
-     "reward": "boss-chest",
-     "setting": "nearby",
-     "spot": "the swamp edge south-west of the nest-pit, on the way from the Naga camp",
-     "bearing_deg": 260,
-     "distance_m": 120
+     "kind": "trader-general",
+     "detail": "the quartermaster sells arrows, healing and cure-disease potions, poultices against poison and torches for the marsh",
+     "count": 1
     },
     {
-     "kind": "combat-boss",
-     "detail": "the Naga scout-leader",
-     "count": 1,
-     "reward": "boss-chest",
-     "setting": "nearby",
-     "spot": "the swamp edge south-west of the nest-pit, on the way from the Naga camp",
-     "bearing_deg": 260,
-     "distance_m": 120
+     "kind": "trainer",
+     "detail": "Expert Archery (the warden-captain)",
+     "count": 1
     },
     {
-     "kind": "boss-chest",
-     "detail": "boss chest",
-     "count": 1,
-     "setting": "nearby"
+     "kind": "alchemy-lab",
+     "detail": "the egg-tender's bench of salves",
+     "count": 1
     }
    ]
   },
   {
    "id": "outpost-m3-m83",
    "name": "Vesh-Aneel",
-   "status": "inhabited",
-   "held_by": "Root-Folk tree-minder of the nearest village tree",
-   "population": 4,
+   "status": "abandoned",
+   "held_by": "Wisps and the dead of an old burial mound",
+   "population": 0,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D5",
-   "importance": 1,
-   "summary": "Vesh-Aneel is a small outpost on an isolated hummock in the marsh south-west of Helstrom, used as a hunters' camp and a waypoint on the long route to Nacydes. Hunters crossing to Nacydes rest here. It is the only dry ground for miles around.",
+   "importance": 2,
+   "summary": "Vesh-Aneel is the only dry ground for hours in the marsh south-west of Helstrom, and the hunters who camped on it did not know it was a burial mound. A fire burns on the hummock every night with no hand to tend it, and travellers who follow the wisps over the reeds come toward it and into the deep water. Inside the mound the old dead lie in root-wrapped niches round a wispmother.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Four Saxhleel of the Root-Folk of Helstrom live on the hummock. It has two huts, a firepit and a signal post. Open reed lies on every side.",
+     "text": "Vesh-Aneel is a lone hummock in open reed south-west of Helstrom, the only dry ground on the long way to Nacydes. It is an old Argonian burial mound. The hunters' camp on its top is empty.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Vesh-Aneel (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Vesh-Aneel",
-       "url": "https://en.uesp.net/w/index.php?search=Vesh-Aneel"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -7,0"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "A hunters' camp that became permanent because the marsh to the south-west has no other dry ground.",
+     "text": "Hunters camped on the hummock for generations and called it lucky, because a fire was always lit when they arrived. A guide took a party across last autumn and lost them at the last crossing. Then the hunters found the hummock's side fallen in, and the burial niches behind it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
+       "locator": "cell -7,0"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Four Saxhleel live on the hummock. They hunt in the marsh and feed the hunters who pass on their way to Nacydes. Any hunter going on to Helstrom carries their news.",
+     "text": "By day nothing moves on the hummock. At night the fire lights itself, the wisps drift up out of the deep pools round it, and the dead walk in the mound below.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
+       "locator": "cell -7,0"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About four Saxhleel live on the lone hummock south-west of Helstrom: hunters, and a guide who takes travellers toward Nacydes.",
+     "text": "The hummock is empty of the living. The lost guide's party lies drowned in the reeds within sight of the fire.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -7,0"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Hides, herbs and guide fees for those crossing the marsh toward Nacydes and the ridge.",
+     "text": "It was a hunters' camp and a waypoint where guides sold passage to Nacydes. The guides no longer cross.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
+       "locator": "cell -7,0"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "There is no Hist on the hummock. For hatching and burial, the four who live there walk the long route to the nearest village tree. A totem-post at the path-head is hung with hunters' bone-charms.",
+     "text": "The ancient Argonians buried their dead in the mound before the Hist forest grew over this part of the marsh. A worn totem-post at the path-head is hung with hunters' bone-charms, left for luck by people who did not know what they were standing on.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
+       "locator": "cell -7,0"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "A single hummock with two huts, a firepit and a signal post, with open reed all round.",
+     "text": "From the reeds at dusk, the first thing that a traveller sees is a small fire burning on a bare hummock, and no traveller beside it. Coming closer, a traveller sees the two empty huts, the signal post and the fallen side of the hummock, where root-wrapped burial niches go back into the dark. Inside, a low passage winds down past the niches to a round chamber where the oldest dead lie.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
+       "locator": "cell -7,0"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Deep swamp predators and Naga hunters; the hummock is the only dry ground for hours.",
+     "text": "By day the hummock is quiet. After dark the wisps lead travellers off the path into deep water, the dead rise from their niches, and a wispmother rules the burial chamber. A player who comes by day and goes in with a torch meets the dead awake but the wisps asleep.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
+       "locator": "cell -7,0"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A guide lost a party at the last crossing. Afterwards the post's fire was lit three nights running, with none of the post's hunters there to tend it.",
+     "text": "On the lost guide's body in the reeds is his waterproof pouch. It contains the party's fares and a letter for his daughter in Nacydes. A hunter's bone-charm at the totem-post is carved with a warning in an old hand: do not sleep here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -3,-83"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "forest-green"
+       "locator": "cell -7,0"
       },
       {
        "kind": "reasoning",
-       "title": "Root-Folk station: the PT map marks an outpost in Helstrom's hinterland; Helstrom's Root-Folk hold that hinterland (state §10.2); the interior tribes never left in 4E 48 (state §10.1); Argonians tend eggs and sap under a Hist (Lore:Hist, Lore:Argonian)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/regions/middle-argonia.md",
+       "locator": "story/lore/regions/middle-argonia.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/hist-and-sap.md",
+       "locator": "story/lore/topics/hist-and-sap.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Bleakwind Bluff (Skyrim), is a Nordic tower site of hagraven fences, sticks and tusks, stairs and bones, with no interior and four people. Its Nordic pieces are replaced with the thatched huts on platforms of Alten Meerhleel and the hide tents and fences of Ree-An-Wo (both King of the Murkmire). Alten Meerhleel (King of the Murkmire) adds a small Argonian dock for the guide's landing. Still to add: the hunters' hut with its bed, an interior built from the dockmaster's house of Alten Meerhleel, the post's fire and the hide racks on the hummock.",
+     "text": "Its main source becomes Ixtaxh-Thtithil-Meht (King of the Murkmire), an Argonian ruin with a shrine and one interior, which serves as the burial passage and chamber. Bleakwind Bluff (Skyrim), the old allocation, is dropped, because all its pieces were to be replaced. The huts on the top come from Alten Meerhleel's thatched huts on platforms (King of the Murkmire). Still to add: the fallen side of the hummock and the root-wrapped niches, which would be better made from one of the owner's new building kits.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
    ],
    "terrain_needs": [
     {
-     "id": "flat-pad",
+     "id": "rise",
      "radius_m": 40,
-     "why": "the station's built ground"
+     "why": "the burial mound"
     },
     {
-     "id": "shore-access",
-     "radius_m": 30,
-     "why": "the landing"
+     "id": "entrance-in-slope",
+     "radius_m": 20,
+     "facing_deg": 180,
+     "why": "the fallen side of the mound"
     }
    ],
    "gives": [
     {
-     "kind": "follower",
-     "detail": "the station's guide, hired to Nacydes",
-     "count": 1
-    },
-    {
-     "kind": "trader-hunter",
-     "detail": "the hunters buy hides",
-     "count": 1
-    },
-    {
-     "kind": "free-bed",
-     "detail": "a hunters' hut",
-     "count": 1
-    },
-    {
      "kind": "combat-creature",
-     "detail": "giant spiders at the last crossing",
+     "detail": "wisps over the deep pools round the hummock at night",
      "count": 3,
-     "reward": "boss-chest"
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the lost party's packs in the reeds",
+     "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "a giant spider",
-     "count": 1,
+     "detail": "the old dead in the burial niches",
+     "count": 6,
      "reward": "boss-chest"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the wispmother in the burial chamber",
+     "count": 1,
+     "reward": "unique-item"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the grave-goods of the chief burial in the chamber",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Wispmother's Veil, a hood of pale gauze that wards off cold and quickens its wearer's magicka",
      "count": 1
     }
-   ]
+   ],
+   "place_kind_id": "cave",
+   "symbol_id": "icon.cave"
   },
   {
    "id": "outpost-9-m85",
@@ -5834,209 +6444,327 @@
   {
    "id": "outpost-m7-m77",
    "name": "Hutan-Ketu",
-   "status": "inhabited",
-   "held_by": "Hutan-Tzel naheesh",
-   "population": 4,
+   "status": "abandoned",
+   "held_by": "A storm-wamasu and its young; the Hutan-Tzel post is dead",
+   "population": 0,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Hutan-Ketu is a small outpost on the river west of Helstrom, at the Murkwood edge, set up as a go-between post between Helstrom and the west. Boats on the water routes through the Panther River country stop there. Few outsiders know of it.",
+   "summary": "Hutan-Ketu was the Hutan-Tzel's go-between post on the river at Murkwood's west edge. The Hutan-Tzel kept a storm-wamasu penned in a flooded cave under the bank by the rule of their rune-totem. The totem was split, and the beast killed the post. Its young now lie in the shallows, and its pen crackles with lightning.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Six Hutan-Tzel live behind a reed palisade on the bank, among totem posts and beside a long canoe shed.",
+     "text": "Hutan-Ketu is a dead outpost of the Hutan-Tzel on the river west of Helstrom. Under its bank is a flooded cave, the pen where the Hutan-Tzel kept a storm-wamasu, the great lightning-charged beast of the swamp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Hutan-Ketu (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Hutan-Ketu",
-       "url": "https://en.uesp.net/w/index.php?search=Hutan-Ketu"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "locator": "cell -11,6"
       },
       {
        "kind": "reasoning",
-       "title": "Hutan-Tzel post: the PT map marks an outpost on the Panther River side of Murkwood; the Hutan-Tzel are named among Murkwood's interior tribes (state §10.2, story/lore/tribes.md) and keep fortified river posts (cultures.json)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Hutan-Tzel sit between Helstrom and the Gideon country and act as go-betweens.",
+     "text": "The Hutan-Tzel carried word between Helstrom and the Gideon country, and they penned the storm-wamasu under their post because their naheesh believed a captive beast turned the wood's other beasts away. A rune-totem at the pen's mouth was said to bind it. This spring the totem was found split, and the post was found dead.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
+       "locator": "cell -11,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Six Hutan-Tzel man the post on the Murkwood edge and carry word by mouth between Helstrom and the west. They house the go-betweens overnight. Their own naheesh is the one they answer to.",
+     "text": "The post is empty of the living. The storm-wamasu stays in its pen and has bred; its young lie in the shallows of the bank. Boats on the river pass the landing without stopping.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
+       "locator": "cell -11,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About six Hutan-Tzel live at the post at the Murkwood edge. Among them is a messenger who carries their naheesh's words to Helstrom.",
+     "text": "The post is dead. Six Hutan-Tzel died at the post. Their naheesh, in the west, wants to know who split the totem.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "locator": "cell -11,6"
       },
       {
        "kind": "reasoning",
-       "title": "Hutan-Tzel post: the PT map marks an outpost on the Panther River side of Murkwood; the Hutan-Tzel are named among Murkwood's interior tribes (state §10.2, story/lore/tribes.md) and keep fortified river posts (cultures.json)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "A toll on river boats, guide fees and a share of the loads carried by the go-betweens between Helstrom's Root-Folk and the Gideon country.",
+     "text": "It was a go-between post that took a toll on river boats and guided travellers between Helstrom and the west.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
+       "locator": "cell -11,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A rune-carved totem stands at the Murkwood edge of the post. The six Hutan-Tzel leave a bowl of river water at its foot. According to them, the totem turns the wood's beasts away from the landing.",
+     "text": "The Hutan-Tzel believed the rune-totem bound the beast by a rule only their tribe could read. The split totem still stands at the pen's mouth, its runes scorched black.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
+       "locator": "cell -11,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "A palisade of reed on the bank, totem posts with runes only the tribe reads and a long canoe shed.",
+     "text": "From the river, the first thing that a traveller sees is the reed palisade, burnt in long black streaks, the canoe shed half collapsed and, at the bank's foot, the split totem standing over a cave mouth from which the water flashes blue. Inside, the pen is a long flooded cave with dry ledges along one side and the water running deep in the middle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
+       "locator": "cell -11,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Totem rules; Naga parties from the south-west camp; Murkwood's medusas just across the bend.",
+     "text": "The wamasu young lie in the shallows and ambush from the water. In the pen, the storm-wamasu charges the water with lightning. A player who fights it from the water is struck through it, so the ledges are the place to fight from.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
+       "locator": "cell -11,6"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A go-between's canoe lies empty at the landing with his carved message-stick in it. The naheesh wants a bargain with the Root-Folk over the river toll.",
+     "text": "An axe of Imperial make is buried in the split totem, and a set of Imperial boot-prints is still pressed in the dried mud by it. The Hutan-Tzel's message-stick lies in the canoe shed, carved with the last words that their naheesh sent to the post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-77"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "newworld/sources/research/cultures.json",
-       "locator": "newworld/sources/research/cultures.json",
-       "section": "magenta"
+       "locator": "cell -11,6"
       },
       {
        "kind": "reasoning",
-       "title": "Hutan-Tzel post: the PT map marks an outpost on the Panther River side of Murkwood; the Hutan-Tzel are named among Murkwood's interior tribes (state §10.2, story/lore/tribes.md) and keep fortified river posts (cultures.json)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/tribes.md",
+       "locator": "story/lore/tribes.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/fauna-hazards.md",
+       "locator": "story/lore/topics/fauna-hazards.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/world/74-ecology.md",
+       "locator": "story/design/world/74-ecology.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Sadrith Kegran (Dwarfsphere), gives only its riverbank spot; its Dwemer and Dunmer towers, interiors and hostile figures are all left out, so the post is built from the pool. Near Loreisian (King of the Murkmire) supplies doomstone circles, cypress knees and bog beacons, whose standing stones serve as the totems, and Ree-An-Wo (King of the Murkmire), with its hide tents on cypress platforms, supplies the huts. Sadrith Kegran's Dwemer, Dunmer and Nordic pieces are replaced with these Argonian stones and tents. Still to add: a reed palisade, the canoe shed and the landing.",
+     "text": "Its main source becomes Brood Cavern (Skyrim, as Tropical Skyrim leaves it), a cave by water with one interior, which serves as the flooded pen. Sadrith Kegran (Dwarfsphere), the old allocation, is dropped, because its Dwemer and Dunmer towers read as another culture. The palisade and canoe shed come from near Loreisian's standing stones and Ree-An-Wo's tents (King of the Murkmire), burnt by texture swap where a burnt variant is held. Still to add: the split rune-totem at the pen's mouth and the dry ledges along the pen.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -6045,7 +6773,13 @@
     {
      "id": "flat-pad",
      "radius_m": 40,
-     "why": "the station's built ground"
+     "why": "the post's ground"
+    },
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 20,
+     "facing_deg": 90,
+     "why": "the pen's mouth in the bank"
     },
     {
      "id": "shore-access",
@@ -6055,386 +6789,375 @@
    ],
    "gives": [
     {
-     "kind": "trader-hunter",
-     "detail": "the Hutan-Tzel buy hides",
-     "count": 1
-    },
-    {
-     "kind": "tanning-rack",
-     "detail": "the canoe shed",
-     "count": 1
-    },
-    {
-     "kind": "trainer",
-     "detail": "Journeyman Sneak (a Hutan-Tzel go-between)",
-     "count": 1
-    },
-    {
-     "kind": "combat-foes",
-     "detail": "Naga on the Murkwood edge path",
+     "kind": "combat-creature",
+     "detail": "wamasu young in the shallows of the bank",
      "count": 3,
-     "reward": "boss-chest",
-     "setting": "nearby",
-     "spot": "the Murkwood edge path south of the palisade",
-     "bearing_deg": 180,
-     "distance_m": 120
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the go-betweens' toll chest in the canoe shed",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "half-grown wamasu on the pen's lower ledges",
+     "count": 2,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the Naga band's leader",
+     "detail": "the storm-wamasu in its flooded pen",
      "count": 1,
-     "reward": "boss-chest",
-     "setting": "nearby",
-     "spot": "the Murkwood edge path south of the palisade",
-     "bearing_deg": 180,
-     "distance_m": 120
+     "reward": "unique-item"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
-     "count": 1,
-     "setting": "nearby"
+     "detail": "the Hutan-Tzel's offerings on the pen's highest ledge",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Thunder-Totem, the rune-stone of the split totem worn as an amulet, which turns lightning aside",
+     "count": 1
     }
-   ]
+   ],
+   "place_kind_id": "cave",
+   "symbol_id": "icon.cave"
   },
   {
    "id": "tribal-camp-m2-m71",
    "name": "Dry-Fang Camp",
-   "status": "inhabited",
+   "status": "occupied",
    "held_by": "A tribeless Naga band",
    "population": 7,
    "footprint_radius_m": 30,
    "siting": "swamp",
    "danger_band_id": "D5",
-   "importance": 1,
-   "summary": "Dry-Fang Camp is a Naga camp on dry ground north of Helstrom.",
+   "importance": 2,
+   "summary": "Dry-Fang Camp is a Naga camp on a dry mound north of Helstrom, pitched among the fallen walls of an Imperial plantation post. Under the mound lie the post's cellars, a flooded cistern and the paymaster's strongroom, which the Naga have never opened.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Dry-Fang Camp is a Naga camp north of Helstrom. About nine tribeless Naga live in hide-covered lean-tos on a dry mound, led by a scarred old female.",
+     "text": "Dry-Fang Camp is a Naga band's camp north of Helstrom. The dry mound it stands on is the ruin of an Imperial plantation post from the Third Era, with its cellars still under it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Dry-Fang Camp (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Dry-Fang Camp",
-       "url": "https://en.uesp.net/w/index.php?search=Dry-Fang+Camp"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Naga camp: Lore:Naga (tribeless road-robbers of the old plantation roads); Naga and Paatru camps round Murkwood (state §10.2; story/lore/helstrom.md)",
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Naga were road-robbers on Imperial plantation routes and retreated to the inner swamps when the roads failed; this camp is where one band settled.",
-     "tier": "CANON_DERIVED",
+     "text": "The Empire ran plantations in the marsh in the Third Era and built posts to guard the roads between them. This post was left when the roads failed. The Naga, who were road-robbers on those same roads, moved onto its dry mound and dug into the cellars for shelter.",
+     "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "About nine Naga camp there in 4E 201. They live beyond the reach of Helstrom's assembly and prey on the north river arm.",
+     "text": "Seven Naga live in hide lean-tos among the fallen walls and prey on the north river arm. They use the upper cellars as a store, but the strongroom's door has a lock none of them can work, and the cistern below it is full of slaughterfish.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About nine tribeless Naga, adder-featured, seven to eight feet tall, led by a scarred old female.",
+     "text": "Seven tribeless Naga, adder-featured and seven to eight feet tall, led by a scarred old female.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Naga camp: Lore:Naga (tribeless road-robbers of the old plantation roads); Naga and Paatru camps round Murkwood (state §10.2; story/lore/helstrom.md)",
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "They live on river raids, hunting and the cargo and sap-skins they take from passing boats.",
+     "text": "The band lives on river raids and on the sap-skins and cargo it takes from passing boats. The Imperial post once kept the pay for the plantations' guards.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Sithis, above all. There is no village tree at the camp; its dead are laid in the dry ground north of Helstrom with a snake's fang as marker.",
+     "text": "The Naga follow Sithis above all. They lay their dead in the dry ground of the mound, each with a snake's fang for a marker.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Hide-covered lean-tos on a dry mound, bones strung on lines, a fire pit and a slit-trench latrine.",
+     "text": "From the river arm, the first thing that a traveller sees is a broken Imperial gatehouse on a dry mound, its arch hung with strings of bones, with smoke rising behind it. Inside the walls, hide lean-tos lean on Imperial stone. A stair in the old guardhouse goes down to vaulted cellars; past them a flooded cistern, and past the cistern the strongroom's iron door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Naga ambush boats and lone travellers; needle fangs and poison; they flee from numbers.",
+     "text": "The Naga ambush boats and lone travellers with poisoned blades and flee from numbers. Slaughterfish fill the cistern. The strongroom's door has a Master lock.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The Naga of the camp have taken a Root-Folk sap-gatherer and want a ransom for the captive; they have hidden the sap-skins stolen from Tseli-Oon in the camp; their old leader will bargain for a boat.",
+     "text": "The paymaster's skeleton lies outside the strongroom with a broken key in the lock; the other half of the key is on the old female's belt. A Root-Folk sap-gatherer is tied up in the upper cellar, and his kin at Ixu-Maan will pay for him. A soldier scratched his last letter on the cistern wall in Cyrodiilic, and it tells why the post was left.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -2,-71"
+       "locator": "cell -6,12"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -2,-71",
-       "locator": "[Naga Camp] on the map at cell -2,-71"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Naga camp: Lore:Naga (tribeless road-robbers of the old plantation roads); Naga and Paatru camps round Murkwood (state §10.2; story/lore/helstrom.md)",
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Blizzard Rest (Skyrim), gives the spot of a dry mound and its odd pieces of giant slabs, mammoth skulls and skewers, with no building; the snow-giant pieces are replaced. The camp is built from the pool. Near Loreisian (King of the Murkmire), with doomstone circles, cypress knees and bog beacons, serves as the old leader's place, and Ree-An-Wo (King of the Murkmire) supplies hide tents on cypress platforms as the lean-tos. Still to add: the slit-trench latrine, bones strung on lines, a fire pit, the stolen sap-skins and the captive sap-gatherer.",
+     "text": "Its main source becomes the Old Laboratory (King of the Murkmire), an Imperial ruin by water with Imperial and Argonian pieces and one interior, which serves as the cellars, cistern and strongroom. Blizzard Rest (Skyrim), the old allocation, is dropped, because all its giant's pieces were to be pruned. The Naga's lean-tos come from Ree-An-Wo's hide tents (King of the Murkmire). The Old Laboratory also serves three other places; Dry-Fang differs by its gatehouse, its lean-tos and its flooded cistern. Still to add: the bones on the arch, the cistern and the strongroom's Master lock.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
    ],
    "terrain_needs": [
     {
+     "id": "rise",
+     "radius_m": 30,
+     "why": "the dry mound"
+    },
+    {
      "id": "flat-pad",
      "radius_m": 30,
-     "why": "the camp's cleared ground"
+     "why": "the camp's ground inside the walls"
     }
    ],
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "Naga raiders",
-     "count": 8,
-     "reward": "boss-chest"
+     "detail": "Naga raiders among the fallen walls",
+     "count": 6,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the band's loot in the upper cellar",
+     "count": 1
     },
     {
      "kind": "combat-boss",
-     "detail": "the scarred old female who leads them",
+     "detail": "the scarred old female who leads them, in the guardhouse",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the old female's chest in the guardhouse",
      "count": 1
     },
     {
-     "kind": "harvest-rare",
-     "detail": "Hist-sap in the stolen sap-skins",
-     "count": 2
+     "kind": "combat-creature",
+     "detail": "slaughterfish in the flooded cistern",
+     "count": 4,
+     "reward": "gold-hoard"
+    },
+    {
+     "kind": "gold-hoard",
+     "detail": "the paymaster's strongbox behind the Master lock",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Plantation Captain's Sword, an Imperial officer's blade left in the strongroom",
+     "count": 1
     }
    ]
   },
@@ -6777,313 +7500,292 @@
   {
    "id": "tribal-camp-m7-m80",
    "name": "Salt-Tooth Camp",
-   "status": "inhabited",
-   "held_by": "A tribeless Naga band",
+   "status": "occupied",
+   "held_by": "A tribeless Naga band and their captives",
    "population": 7,
    "footprint_radius_m": 30,
    "siting": "swamp",
    "danger_band_id": "D5",
-   "importance": 1,
-   "summary": "Salt-Tooth Camp is a Naga camp in the marsh south-west of Helstrom.",
+   "importance": 2,
+   "summary": "Salt-Tooth Camp is a Naga camp on a salt-crusted mound in the marsh south-west of Helstrom. Under the mound a brine spring fills a cave of salt, and the Naga make their captives cut it. They sell the salt and stolen feathers, and they raid the egg-pits at Ixu-Maan for more hands.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Salt-Tooth Camp is a Naga camp in the marsh south-west of Helstrom. Seven Naga live in hide tents on a salt-crusted mound, led by a one-eyed male with a feather armband.",
+     "text": "Salt-Tooth Camp is a Naga band's camp south-west of Helstrom, on a mound crusted white with salt. A brine spring rises in caves under it, and the band works it with captives.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Salt-Tooth Camp (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Salt-Tooth Camp",
-       "url": "https://en.uesp.net/w/index.php?search=Salt-Tooth+Camp"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Naga camp: Lore:Naga (tribeless road-robbers of the old plantation roads); Naga and Paatru camps round Murkwood (state §10.2; story/lore/helstrom.md)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "A band of Naga who retreated into the deep swamp when the Imperial roads ended and made their fires here.",
-     "tier": "CANON_DERIVED",
+     "text": "The band retreated into the deep marsh when the Imperial roads ended. They found the salt spring under the mound and learned that every market of the marsh buys salt. They took captives to cut it.",
+     "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Ten Naga hunt the marsh toward Nacydes and Murkwood's edge, and sell Murkwood feathers that they should not have.",
+     "text": "Seven Naga guard the camp and the pit-head. Below, captives cut salt in the caves and sleep in pens beside the cutting faces. A one-eyed leader trades the salt and stolen fellrunner feathers to smugglers' boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About ten Naga, led by a one-eyed male with a feather armband.",
+     "text": "Seven tribeless Naga, led by a one-eyed male, and their captives: Argonians taken from boats and from the outposts round Helstrom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Naga camp: Lore:Naga (tribeless road-robbers of the old plantation roads); Naga and Paatru camps round Murkwood (state §10.2; story/lore/helstrom.md)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The band lives by hunting and raiding, and sells stolen fellrunner feathers taken from the edge of Murkwood.",
+     "text": "The band lives by raiding and by selling salt and stolen feathers to smugglers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Sithis, above all. The band has no tree; its dead are sunk in the marsh south-west of Helstrom with a salt-crusted fang to mark the place.",
+     "text": "The Naga follow Sithis above all. Their dead are sunk in the brine pool with a salt-crusted fang to mark the place.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Hide tents on a salt-crusted mound, bones and feather bundles on poles, smoke from a hidden fire.",
+     "text": "From the marsh, the first thing that a traveller sees is a white mound in the green, hung with bones and feather bundles on poles, with a hidden fire's smoke. A wooden pit-head on the mound drops into the salt caves, where white walls shine in the torchlight, brine pools lie in the hollows and the captives' pens stand along the cutting faces.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Ambushes near Nacydes and the marsh crossing; Murkwood's medusas nearby are a danger to them too.",
+     "text": "The Naga attack on sight. In the deepest brine pool the band keeps its river beast, a great armoured thing of the Naga's rivers, which they feed with captives who stop working.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A feather armband lies in the leader's tent. The people of Nacydes would pay to see the band gone. The one-eyed leader is looking for a boat.",
+     "text": "Three captives can be freed from the pens; one is a sap-gatherer from Tseli-Oon who saw the root die. The leader scratched a tally of what each smuggler paid him on a board in his tent. The leader carries a fang-dagger of salt-white bone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -7,-80"
+       "locator": "cell -11,3"
       },
       {
        "kind": "reasoning",
-       "title": "[Naga Camp] on the map at cell -7,-80",
-       "locator": "[Naga Camp] on the map at cell -7,-80"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md",
-       "section": "Naga and the Naga-Kur"
+       "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Naga camp: Lore:Naga (tribeless road-robbers of the old plantation roads); Naga and Paatru camps round Murkwood (state §10.2; story/lore/helstrom.md)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Sleeping Tree Camp (Skyrim), is a small camp of 18 buildings with one interior in cave pieces. The interior serves as the leader's den. Mor Khazgur (Skyrim) offers a larger Orc and Nordic camp as an alternate, but its Nordic pieces are replaced, so Argonian pieces from near Loreisian (King of the Murkmire) are used. Still to add: the leader's tent with the feather armband, bundles of feathers on poles and a hidden fire.",
+     "text": "Its main source, Sleeping Tree Camp (Skyrim, as Tropical Skyrim leaves it), is a small camp with one interior in cave pieces; its interior becomes the salt caves, re-textured white where held salt textures serve, and its giants' camp pieces are replaced. Mor Khazgur, the alternate, is not taken. The Naga's tents and poles come from near Loreisian's camp pieces (King of the Murkmire). Still to add: the pit-head, the captives' pens and the brine pools.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
    ],
    "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 30,
+     "why": "the salt mound"
+    },
     {
      "id": "flat-pad",
      "radius_m": 30,
@@ -7093,324 +7795,323 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "Naga raiders",
-     "count": 9,
-     "reward": "boss-chest"
+     "detail": "Naga raiders on the mound and at the pit-head",
+     "count": 6,
+     "reward": "treasure"
     },
     {
-     "kind": "combat-boss",
-     "detail": "the one-eyed leader",
+     "kind": "treasure",
+     "detail": "the band's sacks of salt and feathers by the pit-head",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "the Naga's river beast in the deepest brine pool",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "what the drowned captives carried, at the bottom of the brine pool",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the one-eyed leader in his tent",
+     "count": 1,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "unique-item",
+     "detail": "Salt-Tooth, the leader's poisoned fang-dagger of salt-white bone",
      "count": 1
     },
     {
      "kind": "harvest-rare",
      "detail": "fellrunner feathers in the leader's tent",
-     "count": 3
+     "count": 2
     }
    ]
   },
   {
    "id": "tribal-camp-m13-m77",
    "name": "Mud-Croak Camp",
-   "status": "inhabited",
+   "status": "occupied",
    "held_by": "A band of Paatru",
    "population": 7,
    "footprint_radius_m": 30,
    "siting": "swamp",
-   "danger_band_id": "D4",
-   "importance": 1,
-   "summary": "Mud-Croak Camp is a Paatru camp west of Murkwood.",
+   "danger_band_id": "D5",
+   "importance": 2,
+   "summary": "Mud-Croak Camp is a Paatru camp of mud huts on a mere west of Murkwood. The toad-folk believe their dead live on as toads in the pools, and under the mere is the spawning grotto where they give their dead to the water. They kill strangers on sight, but they will hear one who brings a chime tuned by the Chime-Keepers of Nacydes.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Mud-Croak Camp is a Paatru camp on the western edge of Murkwood's reach. The Paatru are toad-like Argonians found only in Middle Argonia.",
+     "text": "Mud-Croak Camp is a camp of the Paatru, the toad-like Argonians of the interior, on the edge of a brown mere west of Murkwood. A grotto under the mere is their holiest ground.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "uesp",
-       "title": "Lore:Mud-Croak Camp (no page)",
-       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Mud-Croak Camp",
-       "url": "https://en.uesp.net/w/index.php?search=Mud-Croak+Camp"
-      },
-      {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Paatru camp: Paatru are toad-like, found only in Middle Argonia, and kill outsiders on sight (story/lore/tribes.md, story/lore/helstrom.md)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Paatru stay in the interior; this camp is one of their lasting grounds, used since before the Empire came.",
-     "tier": "CANON_DERIVED",
+     "text": "The Paatru have used this mere since before the Empire came. They believe that the dead return as toads, and they give each body to the pools of the grotto so that it may.",
+     "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "About twelve Paatru live in the camp and kill outsiders on the spot, as the Paatru are known to do. They bargain only with the chime-makers of Nacydes.",
+     "text": "Seven Paatru live in the mud huts and guard the way down to the grotto. They kill outsiders on sight. They trade only with the Chime-Keepers of Nacydes, whose chimes they hang in the grotto.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "About twelve toad-like Paatru, led by a croaking elder; a hostile tribe.",
+     "text": "Seven toad-like Paatru: warriors, and a croaking elder who speaks for the dead.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Paatru camp: Paatru are toad-like, found only in Middle Argonia, and kill outsiders on sight (story/lore/tribes.md, story/lore/helstrom.md)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Hunting, frogspawn and mudpot herbs; they trade with the Chime-Keepers at Nacydes.",
+     "text": "They hunt, gather frogspawn and mudpot herbs, and trade herbs to Nacydes for tuned chimes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The Hist and Sithis, each in a mud-shrine; the Paatru believe the toad-forms of the dead stay in the pools.",
+     "text": "The Paatru believe the dead live on as toads in the grotto's pools. Their elder sings to them at a mud-shrine hung with chimes. The great frogs of the grotto are sacred to them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
       }
      ]
     },
     {
      "aspect": "look",
-     "text": "Mud huts with reed roofs at the edge of a mere, hung with strings of knuckle-bones. The Paatru croak at dusk.",
+     "text": "From the reeds, the first thing that a traveller sees is mud huts with reed roofs at the edge of a brown mere. Strings of knuckle-bones hang from them. At dusk comes the croaking of the Paatru at dusk. A sloping tunnel of mud goes down from the elder's hut to the grotto, a cave of warm pools and mud where chimes hang over a mud-shrine and great frogs sit in the water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Paatru kill unwary outsiders on sight; their mere is deep and brown.",
-     "tier": "CANON_DERIVED",
+     "text": "The Paatru attack strangers on sight. In the grotto the great frogs, death hoppers that spit poison, guard the pools. A player who carries a chime tuned at Nacydes may speak with the elder and pass in peace; one who kills a frog in the grotto is never forgiven.",
+     "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The elder wants a chime tuned and will let one trusted visitor in; a hunter vanished at the mere's edge; a lost caravan's goods rest in the mud.",
+     "text": "A tuned chime from Nacydes opens the elder's ear, and he will trade the grotto's rarest herbs for it. A hunter from Nacydes vanished at the mere's edge; his body lies in the grotto, given to the pools. A caravan's goods lie half sunk in the mud of the mere.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "map",
        "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -13,-77"
+       "locator": "cell -17,6"
       },
       {
        "kind": "reasoning",
-       "title": "[Paatru Camp] on the map at cell -13,-77",
-       "locator": "[Paatru Camp] on the map at cell -13,-77"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
-       "kind": "dossier",
+       "kind": "extrapolation",
        "title": "story/lore/tribes.md",
        "locator": "story/lore/tribes.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md",
-       "section": "The interior breeds"
-      },
-      {
-       "kind": "reasoning",
-       "title": "Paatru camp: Paatru are toad-like, found only in Middle Argonia, and kill outsiders on sight (story/lore/tribes.md, story/lore/helstrom.md)",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "extrapolation",
+       "title": "story/design/world/province.md",
+       "locator": "story/design/world/province.md"
       }
      ]
     },
     {
      "aspect": "source",
-     "text": "Its main source, Largashbur (Skyrim), is an Orc and Nordic camp of 65 buildings with two interiors and twelve people, more people than the seven Paatru who live here. Its two interiors serve as the elder's den and a storehouse. Its Nordic pieces are swapped for the mud huts of Keeba Hollow and the cypress knees and bog beacons of near Loreisian (both King of the Murkmire). Still to add: the strings of knuckle-bones, the mere with the caravan's goods in the mud and the mudpot herbs round it.",
+     "text": "Its main source becomes Bonestrewn Grove (King of the Murkmire), an Argonian camp of outlaws by water, which gives the camp on the mere. Largashbur (Skyrim), the old allocation, is dropped, because its Orc longhouse reads as another culture. The mud huts come from Keeba Hollow (King of the Murkmire). The spawning grotto has no held room that fits; it would be best made from one of the owner's new building kits, or from a cave kit by place-kit-rooms. Still to add: the knuckle-bone strings, the mud tunnel and the grotto.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+       "title": "the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)",
+       "locator": "docs/design/d5-places-sources.md"
       }
      ]
     }
@@ -7419,31 +8120,52 @@
     {
      "id": "flat-pad",
      "radius_m": 30,
-     "why": "the camp's cleared ground"
+     "why": "the camp's ground"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 30,
+     "why": "the mere's edge"
     }
    ],
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "Paatru warriors",
-     "count": 11,
+     "detail": "Paatru warriors round the huts",
+     "count": 6,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the caravan's goods half sunk in the mere",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "the sacred death hoppers in the grotto's pools",
+     "count": 4,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the croaking elder",
+     "detail": "the croaking elder at the mud-shrine",
      "count": 1,
-     "reward": "boss-chest"
+     "reward": "unique-item"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest",
+     "detail": "the offerings under the mud-shrine",
      "count": 1
     },
     {
-     "kind": "harvest-common",
-     "detail": "mudpot herbs",
-     "count": 4
+     "kind": "unique-item",
+     "detail": "the Elder's Mudstone, a smooth stone from the grotto worn on a cord, which lets its wearer breathe under water and shrug off poison",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "frogspawn and mudpot herbs in the grotto",
+     "count": 3
     }
    ]
   },

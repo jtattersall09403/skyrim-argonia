@@ -7,11 +7,12 @@
 {"place_id":"abandoned-village-9-m97","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the half-buried granary's locked bin)"}
 {"place_id":"abandoned-village-9-m97","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: wild rice at the paddy edges)"}
 {"place_id":"abandoned-village-m10-m100","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Khajiit moon-sugar smugglers in the dry halls)"}
-{"place_id":"abandoned-village-m10-m100","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the village's unstaked dead on the walkways)"}
-{"place_id":"abandoned-village-m10-m100","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smugglers' captain in the headman's hall)"}
-{"place_id":"abandoned-village-m10-m100","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the smugglers' store in a dry hall)"}
+{"place_id":"abandoned-village-m10-m100","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smugglers' captain in the headman's hall)"}
+{"place_id":"abandoned-village-m10-m100","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the smugglers' store in a dry hall)"}
+{"place_id":"abandoned-village-m10-m100","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the village's unstaked dead on the walkways and in the root-hollow)"}
 {"place_id":"abandoned-village-m10-m100","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: clan chests in the empty halls)"}
-{"place_id":"abandoned-village-m10-m100","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: swamp fungal pods on the stilts)"}
+{"place_id":"abandoned-village-m10-m100","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the old headman, first of the unstaked dead, in the root-hollow)"}
+{"place_id":"abandoned-village-m10-m100","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Last Stake of Meris-Keth, the headman's carved grave-stake, a staff that turns the dead)"}
 {"place_id":"abandoned-village-m11-m107","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: scavengers sleeping in the dry halls)"}
 {"place_id":"abandoned-village-m11-m107","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a wamasu denning under the largest hall)"}
 {"place_id":"abandoned-village-m11-m107","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the miners' gold buried under a hall floor)"}
@@ -162,9 +163,12 @@
 {"place_id":"bucalos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the scavenger gang's leader)"}
 {"place_id":"bucalos","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a Kothringi cache of chimes and silver among the footings)"}
 {"place_id":"bucalos","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the scavenger leader's chest)"}
-{"place_id":"cave-11-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sarpa archers and spearmen on the ledges and in the passage)"}
-{"place_id":"cave-11-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Sarpa war-leader in the nest gallery)"}
-{"place_id":"cave-11-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the nest gallery)"}
+{"place_id":"cave-11-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sarpa archers and spearmen on the ledges and bridges)"}
+{"place_id":"cave-11-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the stone caravan's goods in the larder)"}
+{"place_id":"cave-11-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the war-leader's nest-guards at the gallery's edge)"}
+{"place_id":"cave-11-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Sarpa war-leader in the nest gallery)"}
+{"place_id":"cave-11-m71","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the war-leader's hoard in the nest gallery)"}
+{"place_id":"cave-11-m71","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Wing-Bow of Sahlpesh, the war-leader's bow of horn and sinew)"}
 {"place_id":"cave-m32-m92","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Brethren store crew in the dry outer chamber)"}
 {"place_id":"cave-m32-m92","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the store's mate in the dry outer chamber)"}
 {"place_id":"cave-m32-m92","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the store chest in the flooded inner chamber, reached by swimming)"}
@@ -520,11 +524,12 @@
 {"place_id":"ka-asei","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: boatwright's family selling rope, tools, fish and fishing spears)"}
 {"place_id":"ka-asei","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: cooking pot on the longhouse platform)"}
 {"place_id":"ka-asei","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fish traps in the channel mouth)"}
-{"place_id":"kaochalit","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: a dead herbalist's bench left in the outer tomb)"}
-{"place_id":"kaochalit","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: skeletons and ghosts of the flu-dead in the lower halls)"}
-{"place_id":"kaochalit","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a Velothi priestess of Mephala risen in the hall under the well)"}
-{"place_id":"kaochalit","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the hall under the well)"}
-{"place_id":"kaochalit","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: glowing and white cap fungus in the cellars)"}
+{"place_id":"kaochalit","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the house's necromancers in the lower halls)"}
+{"place_id":"kaochalit","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the necromancers' tomes and reagents in their workroom)"}
+{"place_id":"kaochalit","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the bound flu-dead, skeletons and ghosts, in the lower halls)"}
+{"place_id":"kaochalit","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a Velothi priestess of Mephala, risen in the hall under the well)"}
+{"place_id":"kaochalit","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the house's chest in the hall under the well)"}
+{"place_id":"kaochalit","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: glowing and white cap fungus in the cellars)"}
 {"place_id":"karketa","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: fish, sea salt, fishing spears and boat-mending tools)"}
 {"place_id":"karketa","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: buys hides and raw meat from travellers on the Lilmoth road)"}
 {"place_id":"karketa","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: reef-edge fishing from the jetty)"}
@@ -579,10 +584,10 @@
 {"place_id":"korydon","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness)"}
 {"place_id":"korydon","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Illusion, Journeyman trainer, the chime-smiths' elder)"}
 {"place_id":"korydon","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion, Still the Beasts (beasts within 30 feet will not attack for 60 seconds), given once by the tender of the Hist-shrine for a deed. Taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; the deed is to put them down, then hang the chime at the Hist-shrine)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Kothringi dead who walk the colonnade at night)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the hall's chime-master, a ghost under the great column)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the chime-master's chest in the crypt below the stage)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bronze chime-fittings and coins among the leaves)"}
+{"place_id":"kothringi-ruin-m12-m93","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Kothringi dead who walk the colonnade at night)"}
+{"place_id":"kothringi-ruin-m12-m93","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bronze chime-fittings and coins among the leaves)"}
+{"place_id":"kothringi-ruin-m12-m93","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Thalia's four dead players in the crypt)"}
+{"place_id":"kothringi-ruin-m12-m93","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the players' chest at the crypt's far end)"}
 {"place_id":"kothringi-ruin-m14-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sul-Xan diggers on the south side)"}
 {"place_id":"kothringi-ruin-m14-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: restless Kothringi dead at the cairns)"}
 {"place_id":"kothringi-ruin-m14-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Sul-Xan dig-leader)"}
@@ -692,9 +697,10 @@
 {"place_id":"lilmothiit-ruin-m6-m104","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a sealed clay jar of fox-kite relics in the lower burrow)"}
 {"place_id":"lilmothiit-ruin-m6-m104","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: reed and dye plants at the edges)"}
 {"place_id":"lilmothiit-ruin-m6-m97","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the dome and crocodiles in the pools)"}
-{"place_id":"lilmothiit-ruin-m6-m97","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a giant mudcrab in the hearth chamber)"}
-{"place_id":"lilmothiit-ruin-m6-m97","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a hidden Lilmothiit kit-cache in the hearth chamber)"}
-{"place_id":"lilmothiit-ruin-m6-m97","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bone-charms and fox-kite scraps in the passages)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bone-charms and fox-kite scraps in the passages)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a giant crab in the hearth chamber)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Shadowscales' cache in the hearth chamber)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Kit-Charm, a fox-folk charm of orange paper and bone that helps its wearer go unseen, in the hidden kit-cache past the traps)"}
 {"place_id":"logging-camp-25-m63","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk in the sawyers' bunkhouse)"}
 {"place_id":"logging-camp-25-m63","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the camp cook's fire)"}
 {"place_id":"logging-camp-25-m63","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the cook sells food, rope, woodcutter's axes and the sawyers' firewood)"}
@@ -854,6 +860,15 @@
 {"place_id":"olvani","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: a fish-seller selling salt-fish, dried eel and ale)"}
 {"place_id":"olvani","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the drying-rack fire)"}
 {"place_id":"olvani","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the shrine of Dibella that Olvani's Nibenese-descended families tend at the boat-blessing post)"}
+{"place_id":"orestheia","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the knights' restless dead in the lower town's streets)"}
+{"place_id":"orestheia","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the knights' dead in the barracks)"}
+{"place_id":"orestheia","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the Unbound rearguard in the royal hall)"}
+{"place_id":"orestheia","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the round houses' small caches, the barracks' racks of Kothringi arms and the Unbound's packs)"}
+{"place_id":"orestheia","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the knights' dead in the chime galleries and the side hall)"}
+{"place_id":"orestheia","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the side vault off the chime galleries, behind a lock)"}
+{"place_id":"orestheia","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the undercroft's deep water)"}
+{"place_id":"orestheia","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the knight-captain's wraith in the kings' vault)"}
+{"place_id":"orestheia","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the kings' hoard in the vault, with a Kothringi knight's enchanted arms, gold, gems and chime-silver in a great chest and on the plinths)"}
 {"place_id":"outlaw-camp-36-m80","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smuggler lookouts and boat crew)"}
 {"place_id":"outlaw-camp-36-m80","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the bluff caves)"}
 {"place_id":"outlaw-camp-36-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the camp leader)"}
@@ -870,18 +885,19 @@
 {"place_id":"outpost-1-m67","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: on the bank)"}
 {"place_id":"outpost-1-m67","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the weir pool)"}
 {"place_id":"outpost-1-m67","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a drowned trader's strongbox under the weir)"}
-{"place_id":"outpost-1-m75","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: Hist-sap from the bank trees)"}
-{"place_id":"outpost-1-m75","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a keeper's hut)"}
-{"place_id":"outpost-1-m75","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the station fire)"}
-{"place_id":"outpost-1-m75","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant spiders in the bank roots)"}
-{"place_id":"outpost-1-m75","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a giant spider)"}
-{"place_id":"outpost-1-m75","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
-{"place_id":"outpost-1-m81","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: the junction landing)"}
-{"place_id":"outpost-1-m81","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a platform on posts)"}
-{"place_id":"outpost-1-m81","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the station fire)"}
-{"place_id":"outpost-1-m81","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: an egg-thieves' boat crew)"}
-{"place_id":"outpost-1-m81","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the egg-thieves' pilot)"}
-{"place_id":"outpost-1-m81","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
+{"place_id":"outpost-1-m75","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the Hist-root zealots in the stake ring)"}
+{"place_id":"outpost-1-m75","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the zealots' offerings piled at the tunnel's mouth)"}
+{"place_id":"outpost-1-m75","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: sap-made gaunts and voriplasms in the dead tunnel)"}
+{"place_id":"outpost-1-m75","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Xal-Krona at the root-knot)"}
+{"place_id":"outpost-1-m75","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the root-knot hollow where the zealots left their best offerings)"}
+{"place_id":"outpost-1-m75","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Heart of the Dead Root, a lump of the root's last amber worn as a charm, which slowly heals its wearer)"}
+{"place_id":"outpost-1-m75","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: the last Hist sap in the knot-chamber's cracks)"}
+{"place_id":"outpost-1-m81","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the Ghost People hunting in the drowned hatchery)"}
+{"place_id":"outpost-1-m81","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the egg-tenders' goods dropped in the upper tier)"}
+{"place_id":"outpost-1-m81","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant leeches in the flooded lower tiers)"}
+{"place_id":"outpost-1-m81","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the egg-mother of the Ghost People in the deepest niche-hall)"}
+{"place_id":"outpost-1-m81","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the egg-mother's offerings in the deepest niche-hall)"}
+{"place_id":"outpost-1-m81","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Ghost People's night-hood, which lets its wearer see in the dark and move unheard)"}
 {"place_id":"outpost-12-m63","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: the old trapper buys hides and sells smoked meat and arrows)"}
 {"place_id":"outpost-12-m63","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: by the pelt frames)"}
 {"place_id":"outpost-12-m63","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Archery, Journeyman, the old trapper)"}
@@ -933,12 +949,13 @@
 {"place_id":"outpost-6-m65","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: reeds and hawk feathers round the post)"}
 {"place_id":"outpost-6-m65","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a pair of giant snakes denned in the gully)"}
 {"place_id":"outpost-6-m65","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the dead youth's bow in the den)"}
-{"place_id":"outpost-6-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: the feather-trader buys hides and feathers)"}
-{"place_id":"outpost-6-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the hunters' racks)"}
-{"place_id":"outpost-6-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Archery (a Root-Folk hunter))"}
-{"place_id":"outpost-6-m77","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: spriggans beyond the third bend)"}
-{"place_id":"outpost-6-m77","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a spriggan matron)"}
-{"place_id":"outpost-6-m77","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
+{"place_id":"outpost-6-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: medusas in the reeds round the hummock)"}
+{"place_id":"outpost-6-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the hunters' chest in the largest tent)"}
+{"place_id":"outpost-6-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a medusa pair in the grotto's side-pools)"}
+{"place_id":"outpost-6-m77","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the gorgon in the grotto's deepest pool)"}
+{"place_id":"outpost-6-m77","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the goods of the gorgon's victims at the bottom of her pool)"}
+{"place_id":"outpost-6-m77","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Fellrunner Armband, a band of pale down that hides its wearer's scent and step)"}
+{"place_id":"outpost-6-m77","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: fellrunner feathers on the abandoned racks)"}
 {"place_id":"outpost-7-m69","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: sedge reed and hawk feathers)"}
 {"place_id":"outpost-7-m69","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the post's fire)"}
 {"place_id":"outpost-7-m69","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Sneak, Apprentice, the elder, who has watched the Sarpa unseen for years)"}
@@ -1009,11 +1026,11 @@
 {"place_id":"outpost-m19-m103","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant snakes on the causeway)"}
 {"place_id":"outpost-m19-m103","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bandits' purses)"}
 {"place_id":"outpost-m19-m103","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: road bandits who test the post at night)"}
-{"place_id":"outpost-m2-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a watch hut)"}
-{"place_id":"outpost-m2-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the watch fire)"}
-{"place_id":"outpost-m2-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Salt-Tooth Naga scouting the nest-pit at night)"}
-{"place_id":"outpost-m2-m79","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Naga scout-leader)"}
-{"place_id":"outpost-m2-m79","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
+{"place_id":"outpost-m2-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the travellers' hut beside the wardens' huts)"}
+{"place_id":"outpost-m2-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the wardens' fire under the lamp pole)"}
+{"place_id":"outpost-m2-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the quartermaster sells arrows, healing and cure-disease potions, poultices against poison and torches for the marsh)"}
+{"place_id":"outpost-m2-m79","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Expert Archery (the warden-captain))"}
+{"place_id":"outpost-m2-m79","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: the egg-tender's bench of salves)"}
 {"place_id":"outpost-m20-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: a Naka-Desh trader who buys Paatru hides)"}
 {"place_id":"outpost-m20-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: gar at the landing)"}
 {"place_id":"outpost-m20-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: on the landing)"}
@@ -1044,12 +1061,12 @@
 {"place_id":"outpost-m3-m60","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the camp fire)"}
 {"place_id":"outpost-m3-m60","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs on the mud bank and one young crocodile in the cut channels)"}
 {"place_id":"outpost-m3-m60","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the gang-master's strongbox in his lean-to)"}
-{"place_id":"outpost-m3-m83","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (follower: the station's guide, hired to Nacydes)"}
-{"place_id":"outpost-m3-m83","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: the hunters buy hides)"}
-{"place_id":"outpost-m3-m83","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a hunters' hut)"}
-{"place_id":"outpost-m3-m83","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant spiders at the last crossing)"}
-{"place_id":"outpost-m3-m83","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a giant spider)"}
-{"place_id":"outpost-m3-m83","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
+{"place_id":"outpost-m3-m83","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: wisps over the deep pools round the hummock at night)"}
+{"place_id":"outpost-m3-m83","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the lost party's packs in the reeds)"}
+{"place_id":"outpost-m3-m83","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the old dead in the burial niches)"}
+{"place_id":"outpost-m3-m83","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the wispmother in the burial chamber)"}
+{"place_id":"outpost-m3-m83","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the grave-goods of the chief burial in the chamber)"}
+{"place_id":"outpost-m3-m83","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Wispmother's Veil, a hood of pale gauze that wards off cold and quickens its wearer's magicka)"}
 {"place_id":"outpost-m6-m66","give_seq":0,"seq":0,"by":"ref","ref_id":"outpost-m6-m66.TF10FISH","status":"delivered","why":"the traps: a fishing spot stands on the woven weir across the creek (draft.add, need 0), where eels and carp are taken"}
 {"place_id":"outpost-m6-m66","give_seq":1,"seq":0,"by":"ref","ref_id":"outpost-m6-m66.TF29POT","status":"delivered","why":"the place's cooking-pot (place.json stations)"}
 {"place_id":"outpost-m6-m66","give_seq":2,"seq":0,"by":"ref","ref_id":"outpost-m6-m66.TF33TANNING","status":"delivered","why":"the place's tanning-rack (place.json stations)"}
@@ -1058,12 +1075,12 @@
 {"place_id":"outpost-m6-m66","give_seq":5,"seq":0,"by":"record","status":"delivered","why":"combat-foes 'three Unbound sap-takers at the reed hide': the quest's own placements at a fixed level (main quest 3: three hostile sap-takers at the hide), each standing at its spot in the studio's Quests layer: quest.main.mn03/npc.mn03.sap-taker-1, quest.main.mn03/npc.mn03.sap-taker-2, quest.main.mn03/npc.mn03.sap-taker-3"}
 {"place_id":"outpost-m6-m66","give_seq":6,"seq":0,"by":"container","ref_id":"outpost-m6-m66.TF16PACK","status":"delivered","why":"the sap-takers' pack stands at the reed hide (draft.add, need 1), stocked at T2"}
 {"place_id":"outpost-m6-m66","give_seq":7,"seq":0,"by":"person","person_id":"outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V","status":"delivered","why":"MN03's learnPower: its stages 90 and 91 have the young tree give the Wall of Trees once the player tells Heem-Jasa the truth about her tree or a comfort; the scar is MN03's sealed scar on the trunk's east face, where Heem-Jasa works"}
-{"place_id":"outpost-m7-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: the Hutan-Tzel buy hides)"}
-{"place_id":"outpost-m7-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the canoe shed)"}
-{"place_id":"outpost-m7-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Sneak (a Hutan-Tzel go-between))"}
-{"place_id":"outpost-m7-m77","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga on the Murkwood edge path)"}
-{"place_id":"outpost-m7-m77","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Naga band's leader)"}
-{"place_id":"outpost-m7-m77","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
+{"place_id":"outpost-m7-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: wamasu young in the shallows of the bank)"}
+{"place_id":"outpost-m7-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the go-betweens' toll chest in the canoe shed)"}
+{"place_id":"outpost-m7-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: half-grown wamasu on the pen's lower ledges)"}
+{"place_id":"outpost-m7-m77","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the storm-wamasu in its flooded pen)"}
+{"place_id":"outpost-m7-m77","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Hutan-Tzel's offerings on the pen's highest ledge)"}
+{"place_id":"outpost-m7-m77","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Thunder-Totem, the rune-stone of the split totem worn as an amulet, which turns lightning aside)"}
 {"place_id":"outpost-m9-m99","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Sneak trainer, the station lookout)"}
 {"place_id":"outpost-m9-m99","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the post's fire)"}
 {"place_id":"outpost-m9-m99","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: marsh-bird eggs and reed roots)"}
@@ -1323,11 +1340,12 @@
 {"place_id":"toklea","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: cooking pot at the inn)"}
 {"place_id":"toklea","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Smithing trainer, the chime-smith)"}
 {"place_id":"toklea","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing at the river fork)"}
-{"place_id":"tribal-camp-12-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the Sarpa warband: archers and spear-bearers)"}
-{"place_id":"tribal-camp-12-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the warband's chief at the largest tent)"}
-{"place_id":"tribal-camp-12-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the chief's tent)"}
-{"place_id":"tribal-camp-12-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: by the drying racks)"}
-{"place_id":"tribal-camp-12-m71","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the camp fire)"}
+{"place_id":"tribal-camp-12-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sarpa archers and spear-bearers on the shelf)"}
+{"place_id":"tribal-camp-12-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sarpa archers on the stack, who shoot at the bridge)"}
+{"place_id":"tribal-camp-12-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the warband's loot in the tents)"}
+{"place_id":"tribal-camp-12-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the warband's chief at the sky-shrine)"}
+{"place_id":"tribal-camp-12-m71","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the offerings at the sky-shrine)"}
+{"place_id":"tribal-camp-12-m71","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the chief's feather-cloak, which steadies a bow and quiets a step)"}
 {"place_id":"tribal-camp-19-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sarpa archers and spearmen, 6)"}
 {"place_id":"tribal-camp-19-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the wing-chief with the scarred crest)"}
 {"place_id":"tribal-camp-19-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
@@ -1349,10 +1367,13 @@
 {"place_id":"tribal-camp-m12-m74","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga raiders)"}
 {"place_id":"tribal-camp-m12-m74","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the bone-reading seer)"}
 {"place_id":"tribal-camp-m12-m74","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
-{"place_id":"tribal-camp-m13-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Paatru warriors)"}
-{"place_id":"tribal-camp-m13-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the croaking elder)"}
-{"place_id":"tribal-camp-m13-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
-{"place_id":"tribal-camp-m13-m77","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: mudpot herbs)"}
+{"place_id":"tribal-camp-m13-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Paatru warriors round the huts)"}
+{"place_id":"tribal-camp-m13-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the caravan's goods half sunk in the mere)"}
+{"place_id":"tribal-camp-m13-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the sacred death hoppers in the grotto's pools)"}
+{"place_id":"tribal-camp-m13-m77","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the croaking elder at the mud-shrine)"}
+{"place_id":"tribal-camp-m13-m77","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the offerings under the mud-shrine)"}
+{"place_id":"tribal-camp-m13-m77","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Elder's Mudstone, a smooth stone from the grotto worn on a cord, which lets its wearer breathe under water and shrug off poison)"}
+{"place_id":"tribal-camp-m13-m77","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: frogspawn and mudpot herbs in the grotto)"}
 {"place_id":"tribal-camp-m16-m82","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: a Paatru hunter who buys hides and raw meat)"}
 {"place_id":"tribal-camp-m16-m82","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: by the smoke-rack)"}
 {"place_id":"tribal-camp-m16-m82","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the hearth pit)"}
@@ -1367,20 +1388,26 @@
 {"place_id":"tribal-camp-m18-m91","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a hide bundle and purse at the boundary stone)"}
 {"place_id":"tribal-camp-m2-m68","give_seq":0,"seq":0,"by":"record","status":"delivered","why":"combat-foes 'two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest': the place's two hired guards, Jeeta-Sakka by day and Mazh-Teel by night, built hostile as a bandit band that challenges at Skyrim's aggro radius; and the quest's own placement at a fixed level (main quest 4: a hostile Naga guard at the fire by the longhouse), standing at its spot in the studio's Quests layer: quest.main.mn04/npc.mn04.guard-1"}
 {"place_id":"tribal-camp-m2-m68","give_seq":1,"seq":0,"by":"container","ref_id":"Skyrim.esm:097E36","status":"delivered","why":"the longhouse's store chest holds the guards' pay and stolen goods, T3 behind an Adept lock"}
-{"place_id":"tribal-camp-m2-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga raiders)"}
-{"place_id":"tribal-camp-m2-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the scarred old female who leads them)"}
-{"place_id":"tribal-camp-m2-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
-{"place_id":"tribal-camp-m2-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: Hist-sap in the stolen sap-skins)"}
+{"place_id":"tribal-camp-m2-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga raiders among the fallen walls)"}
+{"place_id":"tribal-camp-m2-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the band's loot in the upper cellar)"}
+{"place_id":"tribal-camp-m2-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the scarred old female who leads them, in the guardhouse)"}
+{"place_id":"tribal-camp-m2-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the old female's chest in the guardhouse)"}
+{"place_id":"tribal-camp-m2-m71","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the flooded cistern)"}
+{"place_id":"tribal-camp-m2-m71","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the paymaster's strongbox behind the Master lock)"}
+{"place_id":"tribal-camp-m2-m71","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Plantation Captain's Sword, an Imperial officer's blade left in the strongroom)"}
 {"place_id":"tribal-camp-m22-m83","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: a Paatru hide-seller who buys pelts)"}
 {"place_id":"tribal-camp-m22-m83","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: in the roofed ruin room)"}
 {"place_id":"tribal-camp-m22-m83","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the camp fire)"}
 {"place_id":"tribal-camp-m22-m83","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a hide bedroll in the roofed room)"}
 {"place_id":"tribal-camp-m22-m83","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the Kothringi dead in the ruin's inner rooms)"}
 {"place_id":"tribal-camp-m22-m83","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: burial urns in the inner rooms)"}
-{"place_id":"tribal-camp-m7-m80","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga raiders)"}
-{"place_id":"tribal-camp-m7-m80","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the one-eyed leader)"}
-{"place_id":"tribal-camp-m7-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
-{"place_id":"tribal-camp-m7-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: fellrunner feathers in the leader's tent)"}
+{"place_id":"tribal-camp-m7-m80","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga raiders on the mound and at the pit-head)"}
+{"place_id":"tribal-camp-m7-m80","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the band's sacks of salt and feathers by the pit-head)"}
+{"place_id":"tribal-camp-m7-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the Naga's river beast in the deepest brine pool)"}
+{"place_id":"tribal-camp-m7-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: what the drowned captives carried, at the bottom of the brine pool)"}
+{"place_id":"tribal-camp-m7-m80","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the one-eyed leader in his tent)"}
+{"place_id":"tribal-camp-m7-m80","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Salt-Tooth, the leader's poisoned fang-dagger of salt-white bone)"}
+{"place_id":"tribal-camp-m7-m80","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: fellrunner feathers in the leader's tent)"}
 {"place_id":"tribal-camp-m9-m70","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga brigands)"}
 {"place_id":"tribal-camp-m9-m70","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the band's leader)"}
 {"place_id":"tribal-camp-m9-m70","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: in the leader's hut)"}
@@ -1458,11 +1485,11 @@
 {"place_id":"umpholo","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: a blessing of waterbreathing from the river folk, at their Hist-shoot shrine beside the chapel)"}
 {"place_id":"umpholo","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: by the chapel steps)"}
 {"place_id":"velothi-ruin-23-m73","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: a Sarpa warband sheltering in the outer yard)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the flu-dead of the household, skeletons and ghosts, in the deep halls)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the household's lord, a Velothi wraith in the vault opened by the bronze key)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the vault)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the household's hoard in the vault)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the Sarpa's spoils in the outer yard)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the Sarpa's spoils in the outer yard)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the flu-dead of the household, skeletons and ghosts, in the deep halls)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the household's lord, a Velothi wraith in the vault opened by the bronze key)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the vault)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the household's hoard in the vault)"}
 {"place_id":"velothi-ruin-23-m97","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Velothi ancestor ghosts and undead guards in the lower rooms)"}
 {"place_id":"velothi-ruin-23-m97","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the ghost of the shrine's custodian in the inner dome)"}
 {"place_id":"velothi-ruin-23-m97","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the inner dome)"}

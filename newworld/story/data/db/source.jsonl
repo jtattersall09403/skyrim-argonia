@@ -187,37 +187,55 @@
 {"id":"extrapolation-docs-design-block-test-md","kind":"extrapolation","title":"The block test: the proving ground","locator":"docs/design/block-test.md"}
 {"id":"extrapolation-docs-design-town-character-md","kind":"extrapolation","title":"the place's character, from its record and the living-towns study","locator":"docs/design/town-character.md"}
 {"id":"extrapolation-newworld-sources-research-cultures-json","kind":"extrapolation","title":"research/cultures.json: culture rust","locator":"newworld/sources/research/cultures.json"}
+{"id":"extrapolation-newworld-story-quests-main-mn13-yaml","kind":"extrapolation","title":"newworld/story/quests/main/mn13.yaml","locator":"newworld/story/quests/main/mn13.yaml"}
+{"id":"extrapolation-newworld-story-quests-main-mn16-yaml","kind":"extrapolation","title":"newworld/story/quests/main/mn16.yaml","locator":"newworld/story/quests/main/mn16.yaml"}
+{"id":"extrapolation-story-design-quests-lines-house-cardruhn-md","kind":"extrapolation","title":"story/design/quests/lines/house-cardruhn.md","locator":"story/design/quests/lines/house-cardruhn.md"}
+{"id":"extrapolation-story-design-quests-lines-lamps-md","kind":"extrapolation","title":"story/design/quests/lines/lamps.md","locator":"story/design/quests/lines/lamps.md"}
+{"id":"extrapolation-story-design-quests-lines-shadowscales-md","kind":"extrapolation","title":"story/design/quests/lines/shadowscales.md","locator":"story/design/quests/lines/shadowscales.md"}
+{"id":"extrapolation-story-design-quests-lines-sisei-xul-md","kind":"extrapolation","title":"story/design/quests/lines/sisei-xul.md","locator":"story/design/quests/lines/sisei-xul.md"}
+{"id":"extrapolation-story-design-world-74-ecology-md","kind":"extrapolation","title":"story/design/world/74-ecology.md","locator":"story/design/world/74-ecology.md"}
+{"id":"extrapolation-story-design-world-province-md","kind":"extrapolation","title":"story/design/world/province.md","locator":"story/design/world/province.md"}
+{"id":"extrapolation-story-design-world-regions-chixathe-mesa-md","kind":"extrapolation","title":"story/design/world/regions/chixathe-mesa.md","locator":"story/design/world/regions/chixathe-mesa.md"}
 {"id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","kind":"extrapolation","title":"argonia-4e201-state.md","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
 {"id":"extrapolation-story-lore-extrapolation-settlement-register-md","kind":"extrapolation","title":"Settlement register","locator":"story/lore/extrapolation/settlement-register.md"}
-{"id":"map-cell-1-75","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 1,-75"}
-{"id":"map-cell-1-81","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 1,-81"}
+{"id":"extrapolation-story-lore-regions-middle-argonia-md","kind":"extrapolation","title":"story/lore/regions/middle-argonia.md","locator":"story/lore/regions/middle-argonia.md"}
+{"id":"extrapolation-story-lore-topics-fauna-hazards-md","kind":"extrapolation","title":"story/lore/topics/fauna-hazards.md","locator":"story/lore/topics/fauna-hazards.md"}
+{"id":"extrapolation-story-lore-topics-hist-and-sap-md","kind":"extrapolation","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
+{"id":"extrapolation-story-lore-topics-kothringi-md","kind":"extrapolation","title":"story/lore/topics/kothringi.md","locator":"story/lore/topics/kothringi.md"}
+{"id":"extrapolation-story-lore-topics-lost-peoples-md","kind":"extrapolation","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md"}
+{"id":"extrapolation-story-lore-tribes-md","kind":"extrapolation","title":"story/lore/tribes.md","locator":"story/lore/tribes.md"}
 {"id":"map-cell-1-93","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 1,-93"}
+{"id":"map-cell-10-14","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -10,-14"}
 {"id":"map-cell-10-90","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 10,-90"}
 {"id":"map-cell-11-102","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,-102"}
+{"id":"map-cell-11-3","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,3"}
+{"id":"map-cell-11-6","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,6"}
 {"id":"map-cell-11-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -11,-84"}
 {"id":"map-cell-12-74","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -12,-74"}
 {"id":"map-cell-12-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 12,-83"}
-{"id":"map-cell-12-93","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -12,-93"}
-{"id":"map-cell-13-77","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -13,-77"}
 {"id":"map-cell-13-79","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -13,-79"}
 {"id":"map-cell-13-89","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 13,-89"}
 {"id":"map-cell-13-96","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -13,-96"}
+{"id":"map-cell-14-17","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -14,-17"}
 {"id":"map-cell-14-85","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 14,-85"}
 {"id":"map-cell-14-89","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -14,-89"}
+{"id":"map-cell-16-10","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -16,-10"}
+{"id":"map-cell-16-15","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 16,15"}
 {"id":"map-cell-16-82","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -16,-82"}
 {"id":"map-cell-16-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -16,-87"}
+{"id":"map-cell-17-6","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,6"}
 {"id":"map-cell-17-77","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,-77"}
 {"id":"map-cell-17-86","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,-86"}
 {"id":"map-cell-17-97","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -17,-97"}
 {"id":"map-cell-18-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -18,-84"}
 {"id":"map-cell-18-91","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -18,-91"}
+{"id":"map-cell-19-10","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 19,10"}
 {"id":"map-cell-19-101","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-101"}
 {"id":"map-cell-19-103","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-103"}
 {"id":"map-cell-19-79","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-79"}
 {"id":"map-cell-19-82","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-82"}
 {"id":"map-cell-19-95","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -19,-95"}
-{"id":"map-cell-2-71","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -2,-71"}
-{"id":"map-cell-2-79","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -2,-79"}
+{"id":"map-cell-2-6","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 2,6"}
 {"id":"map-cell-2-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 2,-87"}
 {"id":"map-cell-2-96","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 2,-96"}
 {"id":"map-cell-20-77","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -20,-77"}
@@ -235,20 +253,23 @@
 {"id":"map-cell-26-108","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -26,-108"}
 {"id":"map-cell-26-84","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -26,-84"}
 {"id":"map-cell-27-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -27,-87"}
-{"id":"map-cell-3-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -3,-83"}
+{"id":"map-cell-3-2","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -3,2"}
+{"id":"map-cell-3-8","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -3,8"}
 {"id":"map-cell-3-91","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -3,-91"}
 {"id":"map-cell-34-96","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -34,-96"}
 {"id":"map-cell-35-92","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -35,-92"}
+{"id":"map-cell-4-1-not-marked-on-the-map-ours","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -4,-1 (not marked on the map: ours)"}
 {"id":"map-cell-4-90","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -4,-90"}
 {"id":"map-cell-4-91","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 4,-91"}
 {"id":"map-cell-5-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 5,-83"}
 {"id":"map-cell-5-95","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 5,-95"}
-{"id":"map-cell-6-77","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 6,-77"}
+{"id":"map-cell-6-12","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -6,12"}
+{"id":"map-cell-6-4","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -6,4"}
 {"id":"map-cell-6-95","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -6,-95"}
-{"id":"map-cell-6-97","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -6,-97"}
-{"id":"map-cell-7-77","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -7,-77"}
-{"id":"map-cell-7-80","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -7,-80"}
+{"id":"map-cell-7-0","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -7,0"}
+{"id":"map-cell-7-12","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 7,12"}
 {"id":"map-cell-7-87","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 7,-87"}
+{"id":"map-cell-8-12","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 8,12"}
 {"id":"map-cell-8-85","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell -8,-85"}
 {"id":"map-cell-8-92","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 8,-92"}
 {"id":"map-cell-9-83","kind":"map","title":"PT3-map-Black_Marsh.png","locator":"cell 9,-83"}
@@ -288,6 +309,7 @@
 {"id":"reasoning-argonia-4e201-state-md-10-1-10-4-lore-lilmothiit-lore-knahaten-flu","kind":"reasoning","title":"Tailfall is a Lilmothiit fishers' den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; Fort Reedmoth is an Imperial fort left at the secession (4E 5-10) and re-held by the Archwardens, which fits the garrison (spine 10.2, 10.4)","locator":"argonia-4e201-state.md §10.1, §10.4 (Lore:Lilmothiit, Lore:Knahaten Flu)"}
 {"id":"reasoning-argonia-4e201-state-md-10-2","kind":"reasoning","title":"Archon as the legal port: Archwardens' working offices and customs at the recognised ports, merchant council (10.2); Company and Legion gone at the secession (10.1, 10.4); Shadowscale school closed 4E 187 (10.1); sea trade from Tear, Elsweyr and Valenwood (10.3)","locator":"argonia-4e201-state.md §10.2"}
 {"id":"reasoning-argonia-4e201-state-md-10-3","kind":"reasoning","title":"A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)","locator":"argonia-4e201-state.md §10.3"}
+{"id":"reasoning-argonia-state-story-128b-md-for-the-places-lane-story-design-quests-li","kind":"reasoning","title":"the story lane's needs for the capital and Kyrenos","locator":"~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"}
 {"id":"reasoning-argonian-keepers-worship-sithis-lore-sithis-a-coast-light-on-shoals-is","kind":"reasoning","title":"Argonian keepers worship Sithis (Lore:Sithis); a coast light on shoals is a drowning-place"}
 {"id":"reasoning-argonians-give-the-drowned-to-sithis-divers-working-a-foreign-wreck-ap","kind":"reasoning","title":"Argonians give the drowned to Sithis; divers working a foreign wreck appease its dead"}
 {"id":"reasoning-argonians-worship-sithis-lore-sithis-a-crocodilian-haunted-delta-chann","kind":"reasoning","title":"Argonians worship Sithis (Lore:Sithis); a crocodilian-haunted delta channel is the danger a ferry crew would ward against"}
@@ -310,7 +332,10 @@
 {"id":"reasoning-chalkmoth-pit-no-uesp-page-mesa-stone-and-chalk-workings","kind":"reasoning","title":"Chalkmoth Pit: no UESP page; mesa stone and chalk workings"}
 {"id":"reasoning-chixathe-mesa-no-uesp-page-velothi-sarpa-and-stone-sleeper-facts","kind":"reasoning","title":"Chixathe Mesa: no UESP page; Velothi, Sarpa and Stone-Sleeper facts"}
 {"id":"reasoning-cultures-json-magenta","kind":"reasoning","title":"cultures.json magenta"}
+{"id":"reasoning-docs-design-d5-places-md","kind":"reasoning","title":"the cast of lethal places, owner #128 item 62","locator":"docs/design/d5-places.md"}
+{"id":"reasoning-docs-design-d5-places-sources-md","kind":"reasoning","title":"the place's source places and what they hold (source_place.jsonl, python3 -m tools.newworld.place_card --mined)","locator":"docs/design/d5-places-sources.md"}
 {"id":"reasoning-docs-owner-rulings-md","kind":"reasoning","title":"Tsonac placed by hand round a Xanmeer-and-Hist square, Mesoamerican stone, never thatch (owner, chat, 2026-12-14)","locator":"docs/owner-rulings.md"}
+{"id":"reasoning-docs-research-world-late-game-dangerous-places-md","kind":"reasoning","title":"the rules lethal places are authored by","locator":"docs/research/world/late-game-dangerous-places.md"}
 {"id":"reasoning-dres-slave-raids-on-the-stormhold-border-stormhold-md-hist-pool-siting","kind":"reasoning","title":"Dres slave-raids on the Stormhold border (stormhold.md); Hist pool siting (hist-placement.md)"}
 {"id":"reasoning-east-empire-company-wharves-and-stores-outlast-the-company-argonia-4e2","kind":"reasoning","title":"East Empire Company wharves and stores outlast the Company (argonia-4e201-state.md)"}
 {"id":"reasoning-farm-in-the-tulmek-washes-rose-culture","kind":"reasoning","title":"farm in the Tulmek Washes, rose culture"}
@@ -321,7 +346,6 @@
 {"id":"reasoning-fort-swampmoth-placement-settlement-register-md","kind":"reasoning","title":"Fort Swampmoth placement (settlement-register.md)"}
 {"id":"reasoning-fort-thornmoth-no-uesp-page-searched-2026-11-08-the-moth-naming-of-imp","kind":"reasoning","title":"Fort Thornmoth: no UESP page (searched 2026-11-08), the '-moth' naming of Imperial forts and its place beside Thorn"}
 {"id":"reasoning-guxal-no-uesp-page-root-folk-outposts-in-the-arnesian-jungle","kind":"reasoning","title":"Guxal: no UESP page; Root-Folk outposts in the Arnesian jungle"}
-{"id":"reasoning-hanaxi-roost-no-uesp-page-sarpa-tribes-in-middle-argonia","kind":"reasoning","title":"Hanaxi Roost: no UESP page; Sarpa tribes in Middle Argonia"}
 {"id":"reasoning-helstrom-s-canon-traits-alleys-guard-river-fork-never-besieged-as-stor","kind":"reasoning","title":"Helstrom's canon traits (alleys, guard, river fork, never besieged) as story seeds","locator":"Helstrom's canon traits (alleys, guard, river fork, never besieged) as story seeds"}
 {"id":"reasoning-hereguard-plantation-is-the-canon-precedent-one-of-the-few-breton-rice","kind":"reasoning","title":"Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"}
 {"id":"reasoning-hirecan-no-uesp-page-agaceph-in-middle-argonia","kind":"reasoning","title":"Hirecan: no UESP page; Agaceph in Middle Argonia"}
@@ -332,7 +356,6 @@
 {"id":"reasoning-jade-culture-veesa-teeleel-reed-wardens-of-the-valley-of-storms-and-ba","kind":"reasoning","title":"jade culture: Veesa-Teeleel reed-wardens of the Valley of Storms and Barsaebica"}
 {"id":"reasoning-jal-veesa-s-reed-trade-with-stormhold-reed-beds-on-the-plain-north-of-","kind":"reasoning","title":"Jal-Veesa's reed trade with Stormhold; reed beds on the plain north of Jal-Veesa (map)"}
 {"id":"reasoning-kalaxo-cut-no-uesp-page-mesa-stone-and-chalk-workings","kind":"reasoning","title":"Kalaxo Cut: no UESP page; mesa stone and chalk workings"}
-{"id":"reasoning-kaochalit-no-uesp-page-the-cantemiric-velothi-s-eastern-seaboard-settl","kind":"reasoning","title":"Kaochalit: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"}
 {"id":"reasoning-kharraluhl-no-uesp-page-the-cantemiric-velothi-coast-between-archon-ar","kind":"reasoning","title":"Kharraluhl: no UESP page; the Cantemiric Velothi coast between Archon, Arnesia and Thorn"}
 {"id":"reasoning-landmark-on-cape-percar-great-burn","kind":"reasoning","title":"landmark on Cape Percar, Great Burn"}
 {"id":"reasoning-large-city-in-the-tulmek-washes-olive-culture-blackrose-4e-201-state","kind":"reasoning","title":"large city in the Tulmek Washes, olive culture, Blackrose 4E 201 state"}
@@ -343,8 +366,6 @@
 {"id":"reasoning-metropolis-on-cape-percar-umber-culture-soulrest-4e-201-state","kind":"reasoning","title":"metropolis on Cape Percar, umber culture, Soulrest 4E 201 state"}
 {"id":"reasoning-moth-legion-fort-names-and-the-xeech-leel-s-frontier-screen-cultures-j","kind":"reasoning","title":"'-moth' Legion fort names and the Xeech-Leel's frontier screen (cultures.json crimson-red)"}
 {"id":"reasoning-naga-camp-on-the-map-at-cell-12-74","kind":"reasoning","title":"[Naga Camp] on the map at cell -12,-74","locator":"[Naga Camp] on the map at cell -12,-74"}
-{"id":"reasoning-naga-camp-on-the-map-at-cell-2-71","kind":"reasoning","title":"[Naga Camp] on the map at cell -2,-71","locator":"[Naga Camp] on the map at cell -2,-71"}
-{"id":"reasoning-naga-camp-on-the-map-at-cell-7-80","kind":"reasoning","title":"[Naga Camp] on the map at cell -7,-80","locator":"[Naga Camp] on the map at cell -7,-80"}
 {"id":"reasoning-naga-highwaymen-lore-naga-blackwood-road-trade-via-slough-point-spine-","kind":"reasoning","title":"Naga highwaymen (Lore:Naga); Blackwood Road trade via Slough Point (spine §10.3)"}
 {"id":"reasoning-naga-highwaymen-lore-naga-tribal-camp-icon-s-of-stormhold-near-the-hel","kind":"reasoning","title":"Naga highwaymen (Lore:Naga); tribal-camp icon S of Stormhold near the Helstrom road (map)"}
 {"id":"reasoning-name-echo-of-ten-maur-wolk","kind":"reasoning","title":"name echo of Ten-Maur-Wolk"}
@@ -355,7 +376,6 @@
 {"id":"reasoning-outpost-on-cape-percar-steel-blue-culture","kind":"reasoning","title":"outpost on Cape Percar, steel-blue culture"}
 {"id":"reasoning-ovezza-no-uesp-page-the-cantemiric-velothi-coast","kind":"reasoning","title":"Ovezza: no UESP page; the Cantemiric Velothi coast"}
 {"id":"reasoning-oxayo-no-uesp-page-the-stone-sleepers-hamlets","kind":"reasoning","title":"Oxayo: no UESP page; the Stone-Sleepers' hamlets"}
-{"id":"reasoning-paatru-camp-on-the-map-at-cell-13-77","kind":"reasoning","title":"[Paatru Camp] on the map at cell -13,-77","locator":"[Paatru Camp] on the map at cell -13,-77"}
 {"id":"reasoning-prison-in-the-tulmek-washes-warden-marches-culture-owner-ruling-q3","kind":"reasoning","title":"prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"}
 {"id":"reasoning-reasoning","kind":"reasoning","title":"inland Blackwood swamp","locator":"reasoning"}
 {"id":"reasoning-red-clay-pottery-and-dye-are-canon-trades-of-the-marsh-cultures-json-r","kind":"reasoning","title":"Red clay, pottery and dye are canon trades of the marsh (cultures.json rust)","locator":"Red clay, pottery and dye are canon trades of the marsh (cultures.json rust)"}
@@ -363,7 +383,6 @@
 {"id":"reasoning-road-from-stormhold-toward-helstrom-crosses-the-eastern-branch-map-sto","kind":"reasoning","title":"road from Stormhold toward Helstrom crosses the eastern branch (map); Stormhold's Dunmer families farm and keep the crossings round the city (stormhold.md)"}
 {"id":"reasoning-root-folk-of-helstrom-keep-small-hunting-and-sap-stations-spread-throu","kind":"reasoning","title":"Root-Folk of Helstrom keep small hunting and sap stations spread through the jungle (culture record forest-green); the map's unlabelled green triangle on a forested rise north-west of Tselan"}
 {"id":"reasoning-ruin-on-cape-percar","kind":"reasoning","title":"ruin on Cape Percar"}
-{"id":"reasoning-sahlpesh-cave-no-uesp-page-sarpa-as-an-exclusive-middle-argonia-tribe","kind":"reasoning","title":"Sahlpesh Cave: no UESP page; Sarpa as an exclusive Middle Argonia tribe"}
 {"id":"reasoning-saltrice-is-the-east-empire-company-export-at-thorn-argonia-4e201-stat","kind":"reasoning","title":"Saltrice is the East Empire Company export at Thorn (argonia-4e201-state.md)"}
 {"id":"reasoning-sea-of-mists-region-the-water-south-of-cape-percar-and-the-tulmek-wash","kind":"reasoning","title":"Sea of Mists region, the water south of Cape Percar and the Tulmek Washes"}
 {"id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-bell-station-and","kind":"reasoning","title":"Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"}
@@ -393,7 +412,6 @@
 {"id":"reasoning-the-place-s-source-places-and-what-they-hold-python3-m-tools-newworld-","kind":"reasoning","title":"the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"}
 {"id":"reasoning-the-red-bramman-founding-is-the-town-s-own-telling-canon-names-bramman","kind":"reasoning","title":"the Red Bramman founding is the town's own telling: canon names Bramman a pirate-king of Topal Bay, not this town's founder"}
 {"id":"reasoning-the-river-at-the-post-is-joined-to-the-sea-water-raster-2026-11-17","kind":"reasoning","title":"the river at the post is joined to the sea (water raster, 2026-11-17)"}
-{"id":"reasoning-the-sarpa-are-a-winged-tribe-found-only-in-middle-argonia-tribes-md-lo","kind":"reasoning","title":"The Sarpa are a winged tribe found only in Middle Argonia (tribes.md, Lore:Argonian); the mesa's western edge faces Middle Argonia; the map's cave glyph beside the Sarpa camp"}
 {"id":"reasoning-the-sedge-wardens-of-jal-veesa-cut-reed-and-keep-watch-posts-along-the","kind":"reasoning","title":"The Sedge-Wardens of Jal-Veesa cut reed and keep watch posts along the valleys and guard sick ground (culture record jade); the map's unlabelled jade-green triangle at the mesa's far west on the Tenmal - Ranvos Landing road"}
 {"id":"reasoning-the-stone-sleepers-of-tsonac-build-in-stone-over-velothi-and-ayleid-fo","kind":"reasoning","title":"The Stone-Sleepers of Tsonac build in stone over Velothi and Ayleid foundations and quarry the jungle uplands (culture record sky-blue); the Xit-Xaht, a tribe that never stopped building in stone (Lore:Xit-Xaht, tribes.md); the map's pale-blue triangle on this river"}
 {"id":"reasoning-thorn-uesp-lore-thorn-the-4e-201-state-document-and-its-position-on-th","kind":"reasoning","title":"Thorn: UESP Lore:Thorn, the 4E 201 state document and its position on the map"}
@@ -459,7 +477,6 @@
 {"id":"reasoning-unnamed-root-folk-outposts-of-the-jungle","kind":"reasoning","title":"Unnamed Root-Folk outposts of the jungle"}
 {"id":"reasoning-veesa-teeleel-hold-barsaebica-s-weirs-and-guard-its-ruins-spine-10-2-o","kind":"reasoning","title":"Veesa-Teeleel hold Barsaebica's weirs and guard its ruins (spine §10.2); outpost on the creek NE of Gandranen (map)"}
 {"id":"reasoning-veesa-teeleel-hold-the-weirs-of-the-valley-of-storms-spine-10-2-outpos","kind":"reasoning","title":"Veesa-Teeleel hold the weirs of the Valley of Storms (spine §10.2); outpost on a creek south-east of Stormhold (map)"}
-{"id":"reasoning-velothi-ruin-23-m73-no-uesp-page-the-cantemiric-velothi-s-eastern-seab","kind":"reasoning","title":"Velothi-Ruin-23-M73: no UESP page; the Cantemiric Velothi's eastern seaboard settlements"}
 {"id":"reasoning-village-in-the-tulmek-washes-around-blackrose-olive-culture","kind":"reasoning","title":"village in the Tulmek Washes around Blackrose, olive culture"}
 {"id":"reasoning-village-in-the-tulmek-washes-on-the-south-coast-umber-culture","kind":"reasoning","title":"village in the Tulmek Washes on the south coast, umber culture"}
 {"id":"reasoning-village-in-the-tulmek-washes-toward-lilmoth-rose-culture","kind":"reasoning","title":"village in the Tulmek Washes toward Lilmoth, rose culture"}
@@ -542,34 +559,26 @@
 {"id":"uesp-lore-xal-tarek","kind":"uesp","title":"Lore:Xal-Tarek: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Xal-Tarek"}
 {"id":"uesp-no-page","kind":"uesp","title":"Lore:Hatandros Bight (searched 2026-11-08: no page)","locator":"no page"}
 {"id":"uesp-online-loriasel","kind":"uesp","title":"Online:Loriasel","locator":"Online:Loriasel","url":"https://en.uesp.net/wiki/Online:Loriasel"}
+{"id":"uesp-story-lore-regions-middle-argonia-md","kind":"uesp","title":"Lore:Black Marsh (Murkwood medusas, fellrunner armband)","locator":"story/lore/regions/middle-argonia.md"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-aunike-crown","kind":"uesp","title":"Lore:Aunike Crown (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Aunike Crown","url":"https://en.uesp.net/w/index.php?search=Aunike+Crown"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-aunike-ridge","kind":"uesp","title":"Lore:Aunike Ridge (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Aunike Ridge","url":"https://en.uesp.net/w/index.php?search=Aunike+Ridge"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-dry-fang-camp","kind":"uesp","title":"Lore:Dry-Fang Camp (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Dry-Fang Camp","url":"https://en.uesp.net/w/index.php?search=Dry-Fang+Camp"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-fort-gysilla","kind":"uesp","title":"Lore:Fort Gysilla (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Fort Gysilla","url":"https://en.uesp.net/w/index.php?search=Fort+Gysilla"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-gaxu-reet","kind":"uesp","title":"Lore:Gaxu-Reet (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Gaxu-Reet","url":"https://en.uesp.net/w/index.php?search=Gaxu-Reet"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-hiss-bank-camp","kind":"uesp","title":"Lore:Hiss-Bank Camp (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Hiss-Bank Camp","url":"https://en.uesp.net/w/index.php?search=Hiss-Bank+Camp"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-hokal-ush","kind":"uesp","title":"Lore:Hokal-Ush (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Hokal-Ush","url":"https://en.uesp.net/w/index.php?search=Hokal-Ush"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-hutan-ketu","kind":"uesp","title":"Lore:Hutan-Ketu (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Hutan-Ketu","url":"https://en.uesp.net/w/index.php?search=Hutan-Ketu"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-ixu-maan","kind":"uesp","title":"Lore:Ixu-Maan (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Ixu-Maan","url":"https://en.uesp.net/w/index.php?search=Ixu-Maan"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-julo","kind":"uesp","title":"Lore:Julo (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Julo","url":"https://en.uesp.net/w/index.php?search=Julo"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-korydon","kind":"uesp","title":"Lore:Korydon (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Korydon","url":"https://en.uesp.net/w/index.php?search=Korydon"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-lake-ulaish","kind":"uesp","title":"Lore:Lake Ulaish (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Lake Ulaish","url":"https://en.uesp.net/w/index.php?search=Lake+Ulaish"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-luntoc","kind":"uesp","title":"Lore:Luntoc (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Luntoc","url":"https://en.uesp.net/w/index.php?search=Luntoc"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-marzai","kind":"uesp","title":"Lore:Marzai (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Marzai","url":"https://en.uesp.net/w/index.php?search=Marzai"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-mud-croak-camp","kind":"uesp","title":"Lore:Mud-Croak Camp (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Mud-Croak Camp","url":"https://en.uesp.net/w/index.php?search=Mud-Croak+Camp"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-myroleon","kind":"uesp","title":"Lore:Myroleon (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Myroleon","url":"https://en.uesp.net/w/index.php?search=Myroleon"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-nacydes","kind":"uesp","title":"Lore:Nacydes (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Nacydes","url":"https://en.uesp.net/w/index.php?search=Nacydes"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-nacydes-watch","kind":"uesp","title":"Lore:Nacydes Watch (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Nacydes Watch","url":"https://en.uesp.net/w/index.php?search=Nacydes+Watch"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-neexa-lul","kind":"uesp","title":"Lore:Neexa-Lul (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Neexa-Lul","url":"https://en.uesp.net/w/index.php?search=Neexa-Lul"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-nemeon","kind":"uesp","title":"Lore:Nemeon (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Nemeon","url":"https://en.uesp.net/w/index.php?search=Nemeon"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-orji-hael","kind":"uesp","title":"Lore:Orji-Hael (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Orji-Hael","url":"https://en.uesp.net/w/index.php?search=Orji-Hael"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-salt-tooth-camp","kind":"uesp","title":"Lore:Salt-Tooth Camp (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Salt-Tooth Camp","url":"https://en.uesp.net/w/index.php?search=Salt-Tooth+Camp"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-truowa","kind":"uesp","title":"Lore:Truowa (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Truowa","url":"https://en.uesp.net/w/index.php?search=Truowa"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tseli-oon","kind":"uesp","title":"Lore:Tseli-Oon (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tseli-Oon","url":"https://en.uesp.net/w/index.php?search=Tseli-Oon"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tumnatu-cattail-cam","kind":"uesp","title":"Lore:Tumnatu Cattail Camp (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tumnatu Cattail Camp","url":"https://en.uesp.net/w/index.php?search=Tumnatu+Cattail+Camp"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tumnatu-reed-camp","kind":"uesp","title":"Lore:Tumnatu Reed Camp (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tumnatu Reed Camp","url":"https://en.uesp.net/w/index.php?search=Tumnatu+Reed+Camp"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tydeos","kind":"uesp","title":"Lore:Tydeos (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tydeos","url":"https://en.uesp.net/w/index.php?search=Tydeos"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tzel-haar","kind":"uesp","title":"Lore:Tzel-Haar (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tzel-Haar","url":"https://en.uesp.net/w/index.php?search=Tzel-Haar"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-uzu-tegh","kind":"uesp","title":"Lore:Uzu-Tegh (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Uzu-Tegh","url":"https://en.uesp.net/w/index.php?search=Uzu-Tegh"}
-{"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-vesh-aneel","kind":"uesp","title":"Lore:Vesh-Aneel (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Vesh-Aneel","url":"https://en.uesp.net/w/index.php?search=Vesh-Aneel"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-yalugo","kind":"uesp","title":"Lore:Yalugo (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Yalugo","url":"https://en.uesp.net/w/index.php?search=Yalugo"}
