@@ -316,7 +316,7 @@ outpost, a walk south of Helstrom.
 
 ### Act III: the end of the trade
 
-**11. The Egg Pools** (Ixu-Maan, an egg-tending outpost south of Helstrom). The order teaches Poison Spray
+**11. The Egg Pools** (Ixu-Maan, the wardens' post south of Helstrom, the last lamp before the heart of the marsh). The order teaches Poison Spray
 (Destruction, Magic Expanded), as old marsh fighters used it. The raid has begun when the player arrives. Naga hired
 from Salt-Tooth Camp swarm the clay nest-pit (Curse of Cipactli's Naga; Ixu-Maan's source is a Nordic and Dwemer
 homestead with one watch-hut interior and no nest-pit, so the clay nest-pit is added, as the record lists), and

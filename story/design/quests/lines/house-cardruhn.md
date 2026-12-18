@@ -314,7 +314,7 @@ order first.
 
 ### Act III: the house turns
 
-**11. The Night at Ixu-Maan** (Ixu-Maan, an egg-tending outpost south of Helstrom). Dalvela teaches Command Greater
+**11. The Night at Ixu-Maan** (Ixu-Maan, the wardens' post south of Helstrom, the last lamp before the heart of the marsh). Dalvela teaches Command Greater
 Undead (Conjuration 75, Magic Expanded). Ixu-Maan is a walk south of Helstrom. The house's Naga from Salt-Tooth Camp
 (Curse of Cipactli's Naga) and Dalvela's dead go into the order's grave-ground with the player, placed beside them.
 Okan-Zeel and two grave-singers stand at the clay nest-pit (Ixu-Maan's source is a Nordic and Dwemer homestead with
