@@ -1063,12 +1063,13 @@ class Compiler:
                 elif (fac := _place_faction(r["place"], "town")) is not None:
                     o["allies"] = [fac]
             elif r.get("band"):
-                # a band outside the place's law, as Skyrim's people with no crime faction: one faction of ours the
-                # band shares (each helps the others), no crime faction, so a theft from one of them that one of them
-                # sees is answered by the band itself, and a fight with them is no crime
+                # a band outside the place's law keeps a law of its own, as Skyrim's caravans and hirelings do
+                # (CrimeFactionKhajiitCaravans, MS07BanditFaction: Track Crime, no arrest, attack on sight): the
+                # band's faction of ours is its members' crime faction, so a theft one of them sees is a bounty with
+                # the band, and the band sets on the thief; the place's law never hears of it
                 if r["kind"] != "person" or r["form_key"] or cast or r["hostile"] or r.get("held"):
                     self.refuse("placement", where, f"{ref}: band is for a new person of ours who is not hostile")
-                o["allies"] = [r["band"]]
+                o["crime_faction"] = r["band"]
             elif (r["kind"] == "person" and r["place"] and not r["form_key"] and not cast and not r["hostile"]
                   and (crime := _place_faction(r["place"], "crime")) is not None):
                 # a new person at a drafted place keeps that place's law, as its own people do (its crime faction:

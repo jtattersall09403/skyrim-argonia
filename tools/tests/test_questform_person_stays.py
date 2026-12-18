@@ -58,3 +58,11 @@ def test_a_free_new_person_answers_a_crime_it_sees():
     assert "Responsibility = Responsibility.NoCrime" in CS[CS.index("static AIData WitnessAI"):]
     rd = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/QuestFormRead.cs").read_text()
     assert "a theft it sees goes unanswered" in rd
+
+
+def test_a_band_keeps_the_caravans_law():
+    # MN05 (#128 item 76): a seen theft from the band's pack is a bounty with the band, whose members attack on sight
+    assert 'BandLawModel = "CrimeFactionKhajiitCaravans"' in CS
+    assert "f.CrimeValues = model.CrimeValues?.DeepCopy();" in CS
+    rd = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/QuestFormRead.cs").read_text()
+    assert "a theft it sees would not set the band on the thief" in rd

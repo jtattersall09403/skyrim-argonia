@@ -270,8 +270,8 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    level, where the key is), and the placements build that: an owner under a place's law (the default for a person at a
    drafted place) is in its crime faction, so a seen theft is a bounty and nothing of ours makes a fight; owners the
    record says fight a thief they catch, and anyone it says can be fought without a crime, are a `band`
-   (quests-on-a-world.md, "A band outside the place's law"); every free new person is built to answer a theft it sees
-   (Morality "No crime"), and what the band does then is checked at the quest's first walk. A `goesWrong` that promises a fight on being caught is refused (`caught`) until its owner
+   (quests-on-a-world.md, "A band outside the place's law": the band keeps a law of its own, as Skyrim's caravans,
+   so a seen theft sets the band on the thief). A `goesWrong` that promises a fight on being caught is refused (`caught`) until its owner
    has the band.
 5. **Give every new term a gloss and a topic.** Each Jel word, name, faction, rank or piece of lore met here is a
    `terms` row: told plainly on the path at first use (a few words beside it), and a topic the player can pick to

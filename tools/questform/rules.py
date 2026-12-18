@@ -1039,14 +1039,16 @@ def _sought(fm: Form):
     """A new person of ours whom a shown objective sends the player to talk with keeps her post at any hour while the
     objective is shown (`waits` over its stages), as Bethesda's quest-givers do (TG01's Brynjolf, MG02's Tolfdir): a new
     person at a place has no routine the player can be told, only a sandbox round her spot (MN05's Keel-Raa, #128 item
-    75); the proving ground's keepers stand on a test ground walked straight after they are placed."""
+    75); the proving ground's keepers stand on a test ground walked straight after they are placed, and the retired
+    Black Marsh & Valenwood version's places (`bmv.`) are never worked on (CLAUDE.md, Goal)."""
     out = []
     for o in fm.f["objectives"]:
         live = [n for n in o["shown_at"] if n not in o["completed_at"]]
         for t in o.get("targets") or []:
             r = fm.refs.get(t)
             if (not r or r["kind"] != "person" or "existing" in r["placement"] or r.get("held") or r.get("hostile")
-                    or (r["placement"].get("anchor") or {}).get("place") in (None, "proving-ground")
+                    or (place := (r["placement"].get("anchor") or {}).get("place")) in (None, "proving-ground")
+                    or str(place).startswith("bmv.")
                     or not any(ln["speaker"] == t and ln["first_stage"] <= n <= ln["last_stage"]
                                for ln in fm.lines for n in live)):
                 continue

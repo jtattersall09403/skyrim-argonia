@@ -39,6 +39,7 @@
   {"id": "npc.example.contact", "kind": "person", "enabled": true,
    "placement": {"base": {"kind": "template_person", "id": "0A0011:Example.esp"},
                  "anchor": {"place": "place.example.sample-house", "rule": "navmesh"}},
+   "waits": {"from": 20, "to": 30, "at": "0A0201:Example.esp"},
    "at": {"cell": "0A0200:Example.esp", "interior": true, "x": 0.0, "y": 0.0, "z": 0.0}}
  ],
  "lines": [

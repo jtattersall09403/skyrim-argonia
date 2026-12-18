@@ -99,18 +99,17 @@ as any change to the method; the quest skills carry it step by step, and their m
 - **A foe the place's record promises** is the quest's placement at a fixed `level`, and the place's stock source
   marks that promise `by: record`, `delivered`, listing each `<quest id>/<ref>` in its why.
 - **A band outside the place's law** (a go-between and his hired blades, a crew the levy looks away from): each is
-  a new person with `band: <one faction id of ours>`, the same for the whole band. The compiler gives them
-  `allies` [the band] and no crime faction, as Skyrim.esm's world-encounter templates (WEThiefTemplate 103510,
-  WEAssassinTemplate 1051FB, WEAdventurerTemplate) carry none, so no place's law hears of a theft from them or a
-  fight with them. Every free new person of ours (not hostile, not held), a band's among them, is built with its
-  template's AI data made Unaggressive and Morality "No crime", as Skyrim's townsfolk (Neetrenaza 01412F, who said
-  "Hey! Hands off!" to a seen theft at proving-ground station 31): the world-encounter templates' Morality "Any
-  crime" is a criminal's, and with it a theft in front of the band went unanswered (MN05, F138 and the owner's walk
-  of 2026-12-18); the read-back refuses one that keeps "Any crime". A person left under the place's law (the default
-  at a drafted place) is in its crime faction, which tracks crime (a seen theft is a bounty: value times 0.5). A
-  record whose `goesWrong` promises a fight on being caught gives the thing's owner a band, and the compiler refuses
-  it otherwise (`caught`). What a band's witness does on a seen theft (a warning, a fight) is the walk's to see at the
-  quest's first walk; a red there changes the block.
+  a new person with `band: <one faction id of ours>`, the same for the whole band. The band's faction is its
+  members' crime faction, built as Skyrim's caravans' own law (a copy of CrimeFactionKhajiitCaravans' flags and crime
+  values, read from Skyrim.esm: Track Crime, no arrest, attack on sight; MS07BanditFaction and the hirelings' crime
+  factions are made the same way): a theft one of them sees is a bounty with the band, and its members set on the
+  thief; the place's law never hears of it, and a fight with them is no crime there. The read-back refuses a band law
+  that does not track crime or attack on sight. Every free new person of ours (not hostile, not held), a band's among
+  them, is built with its template's AI data made Unaggressive and Morality "No crime", as 643 of Skyrim.esm's 750
+  people with their own AI data and a crime faction are; the read-back refuses one that keeps "Any crime". A person
+  left under the place's law (the default at a drafted place) is in its crime faction (a seen theft is a bounty:
+  value times 0.5). A record whose `goesWrong` promises a fight on being caught gives the thing's owner a band, and
+  the compiler refuses it otherwise (`caught`).
 - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
   named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
   doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the

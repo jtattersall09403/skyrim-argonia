@@ -733,6 +733,20 @@ static class QuestForm
         mod.Factions.Add(new Faction(k, SkyrimRelease.SkyrimSE) { EditorID = "ARG_F_" + Slug(id), Name = name ?? id });
         return k;
     }
+    /// A band's own law, copied from Skyrim's CrimeFactionKhajiitCaravans (its flags and crime values, read from Skyrim.esm:
+    /// Track Crime, hidden, no arrest, attack on sight), as its caravans, hirelings and MS07's bandits keep one: a theft a
+    /// member sees is a bounty with the band, and its members set on the thief.
+    public const string BandLawModel = "CrimeFactionKhajiitCaravans";
+    static FormKey BandLaw(Ctx c, string id)
+    {
+        var k = Faction0(c, id);
+        var f = c.Mod.Factions.First(x => x.FormKey == k);
+        var model = c.Mods[0].Factions.FirstOrDefault(x => x.EditorID == BandLawModel)
+            ?? throw c.No("person", $"vanilla {BandLawModel} is not in the load order");
+        f.Flags = model.Flags;
+        f.CrimeValues = model.CrimeValues?.DeepCopy();
+        return k;
+    }
     static FormKey Exists<T>(Ctx c, string key, string what) where T : class, IMajorRecordGetter
     {
         FormKey k;
@@ -1779,7 +1793,8 @@ static class QuestForm
             n.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(f.faction), Rank = f.rank });
         if (So(r.Json, "crime_faction") is { } crime && !r.Hostile)
         {
-            var ck = Exists<IFactionGetter>(c, crime, "crime faction");
+            // a band's own faction of ours (`band`) is its crime faction, made as Skyrim's caravans' (BandLaw)
+            var ck = crime.Contains(':') ? Exists<IFactionGetter>(c, crime, "crime faction") : BandLaw(c, crime);
             n.CrimeFaction.SetTo(ck);
             if (!n.Factions.Any(x => x.Faction.FormKey == ck)) n.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(ck), Rank = 0 });
         }

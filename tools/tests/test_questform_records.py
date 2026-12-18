@@ -182,7 +182,8 @@ def test_a_promised_caught_fight_is_built_by_a_band_and_refused_without_one(worl
     assert refused == []
     for who in ("npc.mn.keel-raa", "npc.mn.varus-atrius", "npc.mn.ah-meesei"):
         r = ref(form, who)
-        assert r["allies"] == ["faction.mn05.keel-raa-band"] and "crime_faction" not in r
+        # the band keeps its own law, as Skyrim's caravans (CrimeFactionKhajiitCaravans): a seen theft sets it on the thief
+        assert r["crime_faction"] == "faction.mn05.keel-raa-band" and "allies" not in r
     rec = quest_record.load_yaml(quest_record.view_path("quest.main.mn05"))
     for p in rec["placements"]:
         p.pop("band", None)

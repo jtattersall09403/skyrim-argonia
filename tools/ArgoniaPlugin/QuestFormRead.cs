@@ -295,7 +295,11 @@ static class QuestFormRead
                     {
                         var tf = c.Recs.GetValueOrDefault(b.Template.FormKey) is INpcGetter tn
                             ? QuestForm.TemplateFactions(k2 => c.Recs.GetValueOrDefault(k2) as INpcGetter, tn).Select(x => x.faction).ToHashSet() : [];
-                        if (!b.CrimeFaction.IsNull) j["crime_faction"] = b.CrimeFaction.FormKey.ToString();
+                        if (!b.CrimeFaction.IsNull) j["crime_faction"] = Name("faction", b.CrimeFaction.FormKey);
+                        // a band's law of ours is Skyrim's caravans' (QuestForm.BandLaw): a seen theft sets the band on the thief
+                        if (c.Recs.GetValueOrDefault(b.CrimeFaction.FormKey) is IFactionGetter cf && cf.FormKey.ModKey == b.FormKey.ModKey
+                            && (!cf.Flags.HasFlag(Faction.FactionFlag.TrackCrime) || cf.CrimeValues is not { AttackOnSight: true, Arrest: false }))
+                            throw No($"{a.Name}'s band law {cf.EditorID} is not {QuestForm.BandLawModel}'s (flags {cf.Flags}): a theft it sees would not set the band on the thief");
                         var al = b.Factions.Select(x => x.Faction.FormKey).Where(f => !tf.Contains(f) && f != b.CrimeFaction.FormKey).ToList();
                         var allyWords = al.Select(f => Name("faction", f)).ToList();
                         if (al.Count > 0 && !labels.Contains($"allies={a.Name}|{string.Join(",", allyWords)}")) throw No($"{a.Name}: factions of its own that are no group it stands with");
