@@ -1,6 +1,6 @@
 ---
 name: place-light
-description: A place's light and fire - the source's lights kept with their fixtures, a room lit as Skyrim lights its kind (template, each light's strength, no more than six reaching a spot), light on what we add, rope lanterns hung from the Hist and its trees, a camp fire with its spit, pot, seats and stall; every glow from a fixture and every fixture lit. Use when a light, a lantern, a fire or a room's light is placed, judged or missing, including a lantern floating in the air.
+description: A place's light and fire - the source's lights kept with their fixtures, a room lit as Skyrim lights its kind (template, each light's strength, no more than six reaching a spot), light on what we add, rope lanterns hung from the Hist and its trees, a camp fire with its spit, pot, seats and stall, a town's forks and lanes by night; every glow from a fixture and every fixture lit. Use when a light, a lantern, a fire or a room's light is placed, judged or missing, including a lantern floating in the air.
 ---
 
 # Light and fire
@@ -14,20 +14,9 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
 - What we add is lit as Skyrim lights it: an added forge carries LightForgeFire01 in its own frame (`draft check`
   fails an unlit added forge); an added smelter or alchemy lab carries none. A town's streets on a way in are lit as
   [town-approaches](../../../docs/design/town-approaches.md) says (a lamp post, brazier or lantern every 30 m at most,
-  and at each threshold and junction); other added walks and steps at the rate the source lit its own, usually none.
-- A town's ways by night are lit as Skyrim's walled cities light theirs (measured in Riften and Solitude: the next
-  street light 10 to 13 m on at the median and never past 26 to 29 m; a walked spot's nearest light 7 to 9 m at the
-  median, 19 m at nine spots in ten; at most 1 to 3 lights reach a walked spot). Measure the place's ways the same
-  way (the light-to-light gaps along each named way, a fixture within 8 m counting as lit) and light only the dark
-  runs: a fork where a stranger must choose takes a fire beside its direction post (`place-signs`), whose light
-  falls on the boards; a lane's dark run takes a smaller light of the town's own kind at its edge, off the walk, no
-  more than 24 m from the next light, so each is seen from the last, and unlike the fork's fire, so a walker reads
-  "the way goes on" against "choose here". In a Root-Folk town that is a torchbug jar (`King of the Murkmire.esp:0C1EC5`)
-  set on the top of King of the Murkmire's mud-hut walkway pole (`01FA38`, at its maker's scale 2: top 270 up), the
-  jar seated `on` the pole, its light on the jar, and the Xanmeer standing fire (`056D2E`) at a fork; never another
-  culture's street lamp. Read each fixture's mesh profile before choosing it: a hanging lantern (a hook, a rope and a
-  cage, its top the hook) hangs from a limb, beam or arm and is never stood on the ground.
-  A thing a player comes for at night (a held captive's cage, a quest thing out of doors) stands within the light of
+  and at each threshold and junction; its forks and lanes as A fork by night says); other added walks and steps at the
+  rate the source lit its own, usually none.
+- A thing a player comes for at night (a held captive's cage, a quest thing out of doors) stands within the light of
   a fixture of the place, lit from dusk as the place's own fires are.
 - Every light source we add carries its light: a candle, chandelier, sconce, brazier, fire, forge, glowing crystal or
   anything else the measured pairing holds (`tools/places/light_pairs.json`: what Skyrim, its DLCs and our source mods
@@ -50,6 +39,29 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
 - The mud hut's amber panes (`MudHutWindow01`, `MudHutWindow02`) carry a back-light map and glow by day as by night:
   use them small and sparingly, in a wall, never as a roof dome.
 - A guard's torch is stock (`place-stock`).
+
+## A fork by night
+
+A town's ways are lit as Skyrim's walled cities light theirs, measured in Riften and Solitude: the next street light
+10 to 13 m on at the median and never past 26 to 29 m; a walked spot's nearest light 7 to 9 m at the median and 19 m
+at nine spots in ten; at most 1 to 3 lights reaching a walked spot.
+
+1. Measure the place's ways the same way: the gaps from light to light along each named way, a fixture within 8 m
+   of the way counting as lit. Light only the dark runs.
+2. At a fork where a stranger must choose, stand a fire beside its direction post (`place-signs`), clear of the
+   post's boards and of every door, so its light falls on the boards. The fire marks "choose here" and nothing else.
+3. Along a lane's dark run, set a smaller light of the town's own kind, unlike the fork's fire, so a walker reads
+   "the way goes on" against "choose here". Each stands at the lane's edge on the verge, off the walk (its corridor
+   plus 45), no more than 24 m from the next light, so each is seen from the last.
+4. Choose each fixture from its mesh profile, never its name: a hanging lantern (a hook, a rope and a cage, its top
+   the hook) hangs from a limb, beam or arm and is never stood on the ground; a standing fire stands on level ground
+   with every foot on it (`draft check` fails feet in the air); a pole stands at a scale its maker uses.
+5. In a Root-Folk town the fork's fire is the Xanmeer standing fire (`King of the Murkmire.esp:056D2E`); the lane's
+   light is a torchbug jar (`King of the Murkmire.esp:0C1EC5`) on the top of the mud-hut walkway pole (`01FA38`, at
+   its maker's scale 2, its top 270 up), the jar seated `on` the pole and its light on the jar. Never another
+   culture's street lamp.
+6. Measure again after laying (the gaps, the nearest light from walked spots, how many reach one), and look from
+   each way in: one lane with its lights in a row, one fork with its post and fire.
 
 ## A room's light
 
