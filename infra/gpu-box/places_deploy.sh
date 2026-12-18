@@ -488,9 +488,11 @@ export MADE_FACES="faces faces-check faces-whole"
 # fault ledgers made every face stale)
 # the key that judges the step is the key that marks it: one function (2026-12-15: the mark was made without the
 # exclusions, so no key ever matched and the faces, with their dump of the plugin, ran every pass: 181 to 657 s)
-faces_in() { MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places \
-  ':(exclude,glob)newworld/places/*/walk-*' ':(exclude,glob)newworld/places/*/timelog.jsonl' \
-  ':(exclude,glob)newworld/places/*/rulings.jsonl' ':(exclude)newworld/places/rulings.jsonl' ':(exclude,glob)newworld/places/*/STATE.md'; }
+# reads only what the faces read (tools/places/faces.py inputs): the plugin, the world file, each place's people in its
+# plan and its people rows; never a place's other files (2026-12-18: any place's refs, owed lists or form ids remade
+# every face; ask:narrow-staleness, docs/design/staleness.md)
+faces_in() { "$hs_py" -m tools.places.faces inputs > "$KEY_DIR/faces-people.txt" 2>/dev/null || echo "unread $(date +%s%N)" > "$KEY_DIR/faces-people.txt"
+  MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" "$KEY_DIR/faces-people.txt"; }
 faces_key=$(faces_in)
 if key_fresh faces "$faces_key" && [ -s "$KEY_DIR/faces.json" ]; then
   echo "faces: inputs unchanged, the faces kept"; cp "$KEY_DIR/faces.json" "$stg/faces.json"

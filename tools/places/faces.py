@@ -459,8 +459,26 @@ def built_findings(people: list[dict], resolver, root: Path | None = None) -> li
 KINDS = {"copy": "made from the source's face", "template": "drawn from a template", "bake": "baked by the Creation Kit"}
 
 
+def inputs(out: Path = OUT) -> list[str]:
+    """What gather() reads beside the plugin and the world file, one line each, for the faces step's key: the places
+    the plugin holds, each place's people as its plan has them, and each place's people rows. A place's other files
+    (its refs, ledgers, owed lists, form ids) never reach a face, so they are not here."""
+    b = json.loads((out / "plugin" / "build.json").read_text())
+    lines = []
+    for pid in sorted(PP.all_places(b)):
+        pl = json.loads((out / "shards" / pid / "plan.json").read_text())
+        npcs = json.dumps((pl.get("people") or {}).get("npcs", []), sort_keys=True).encode()
+        f = ROOT / "newworld" / "sources" / "people" / f"{pid}.json"
+        rows = hashlib.sha256(f.read_bytes()).hexdigest()[:16] if f.exists() else "none"
+        lines.append(f"{pid} people {hashlib.sha256(npcs).hexdigest()[:16]} rows {rows}")
+    return lines
+
+
 def main(argv: list[str]) -> int:
     cmd, rest = (argv[0] if argv else "plan"), argv[1:]
+    if cmd == "inputs":   # the faces step's key reads this (infra/gpu-box/places_deploy.sh faces_in)
+        print("\n".join(inputs(OUT)))
+        return 0
     if cmd == "share":   # faces share <from folder> <into folder>: the update's bake back to the check's folder
         got = share_baked(Path(rest[0]), Path(rest[1]))
         print(f"faces: {len(got)} baked face(s) kept for the next game files ({', '.join(got[:8])})")

@@ -66,7 +66,8 @@ only as its step's declared output version in `tools/output_versions.json`.
 - A step that failed is red as it was, its lines said again with no run, until one of its inputs moves: a red is
   cured by a change, and the change moves an input.
 - A file under `~/.argonia/state` or a scratch folder is never an input: results and ledgers there change with every
-  run.
+  run. The one exception is a digest the key function itself writes from the step's real inputs just before keying
+  (`faces inputs` into `faces-people.txt`).
 
 The C# tool is built once per content of its sources and found by `tools/ArgoniaPlugin/bin.sh`; no step builds it.
 
@@ -74,7 +75,10 @@ The C# tool is built once per content of its sources and found by `tools/Argonia
 
 1. Give it a row in `tools/output_versions.json` (version, why, the code that makes its output).
 2. Call it through `keyed` with its declared inputs; add `--reads` when it is Python and `--names` for each folder
-   whose new files it must see.
+   whose new files it must see. Declare the narrowest input that reaches the output: never a whole folder of places
+   or a whole table when the step reads a part. Where it reads a part of a file (a place's people in its plan), give
+   the tool an `inputs` command that prints a digest of that part and key on its output, as `faces inputs` does;
+   docs/design/staleness.md lists every key with its granularity.
 3. Give it a test that changes one input and sees the step run, and changes nothing and sees it kept
    (`tooling/tests/test_steps.py` is the pattern).
 4. Replay it on a scratch tree, never on main's stamps: `python3 tooling/shared_test_replay.py setup <dir>`, then
