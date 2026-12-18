@@ -15,6 +15,15 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
   fails an unlit added forge); an added smelter or alchemy lab carries none. A town's streets on a way in are lit as
   [town-approaches](../../../docs/design/town-approaches.md) says (a lamp post, brazier or lantern every 30 m at most,
   and at each threshold and junction); other added walks and steps at the rate the source lit its own, usually none.
+- A town's ways by night are lit as Skyrim's walled cities light theirs (measured in Riften and Solitude: the next
+  street light 10 to 13 m on at the median and never past 26 to 29 m; a walked spot's nearest light 7 to 9 m at the
+  median, 19 m at nine spots in ten; at most 1 to 3 lights reach a walked spot). Measure the place's ways the same
+  way (the light-to-light gaps along each named way, a fixture within 8 m counting as lit) and light only the dark
+  runs: a fork where a stranger must choose takes a fire beside its direction post (`place-signs`), whose light
+  falls on the boards; a lane's dark run takes the town's own kind of lantern at its edge, off the walk, no more
+  than 24 m from the next light, so each is seen from the last. In a Root-Folk town that is the standing rope-hung
+  lantern (`ArgonianLakeHouse.esl:00000F`, placed `--above 184 --on ground`) and the Xanmeer brazier at a fork
+  (`King of the Murkmire.esp:056D2E`); never another culture's street lamp.
   A thing a player comes for at night (a held captive's cage, a quest thing out of doors) stands within the light of
   a fixture of the place, lit from dusk as the place's own fires are.
 - Every light source we add carries its light: a candle, chandelier, sconce, brazier, fire, forge, glowing crystal or

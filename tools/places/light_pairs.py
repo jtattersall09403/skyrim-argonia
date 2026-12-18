@@ -77,11 +77,12 @@ def table(ev: dict, shapes=None) -> tuple[dict, list[dict]]:
             never.append(b)
     if shapes is not None:
         # the measured bases by class and size, with their heights: a never-lit base takes the light of the nearest
+        # base placed lit often enough to be measured (a base lit once beside a sunlight bounce lends nothing)
         measured: dict = {}
         for k, r in out.items():
             src = next((b for b in ev["bases"] if b["base"] == k), None)
             got = shapes(src.get("model")) if src and src.get("model") else None
-            if got and r["class"] not in (None, "unlit", "not a source"):
+            if got and r["class"] not in (None, "unlit", "not a source") and r["how"] == "measured":   # never a light seen once
                 measured.setdefault(r["class"], []).append((got[1], r["light"], k))
     for b in never:
         cls = kind_of(b.get("edid"), b.get("model"))

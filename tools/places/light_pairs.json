@@ -18,11 +18,94 @@
 "Journey to Baan Malur.esp",
 "Nyhus.esp",
 "Wyrmstooth.esp",
-"moonpath.esp"
+"moonpath.esp",
+"ArgonianLakeHouse.esl"
 ],
 "min_lit": 3,
 "min_share": 0.1,
 "pairs": {
+"ArgonianLakeHouse.esl:00000D": {
+"light": "Dragonborn.esm:0336E8",
+"offset": [
+0.6,
+-0.9,
+-111.8
+],
+"how": "by class",
+"lit": 0,
+"placed": 4,
+"edid": "00GV_ArgonianLantern03",
+"class": "lamp",
+"like": "Dragonborn.esm:039BB8"
+},
+"ArgonianLakeHouse.esl:00000E": {
+"light": "Skyrim.esm:0D0E40",
+"offset": [
+14.7,
+11.9,
+-26.2
+],
+"how": "measured",
+"lit": 3,
+"placed": 13,
+"edid": "00GV_Candle01",
+"class": "flame"
+},
+"ArgonianLakeHouse.esl:00000F": {
+"light": "Skyrim.esm:0B6466",
+"offset": [
+0.6,
+-0.9,
+-143.4
+],
+"how": "by class",
+"lit": 0,
+"placed": 2,
+"edid": "00GV_ArgonianLantern02",
+"class": "lamp",
+"like": "Skyrim.esm:0B7A0E"
+},
+"ArgonianLakeHouse.esl:000016": {
+"light": "Skyrim.esm:0AF8BA",
+"offset": [
+0.7,
+-1.0,
+-30.8
+],
+"how": "by class",
+"lit": 0,
+"placed": 3,
+"edid": "00GV_ArgonianLantern04",
+"class": "lamp",
+"like": "Dragonborn.esm:039BBA"
+},
+"ArgonianLakeHouse.esl:000039": {
+"light": "Skyrim.esm:094E65",
+"offset": [
+12.2,
+6.9,
+119.2
+],
+"how": "measured, rarely",
+"lit": 1,
+"placed": 2,
+"edid": "00GV_ArgonianCandle01",
+"class": "flame"
+},
+"ArgonianLakeHouse.esl:00003B": {
+"light": "Skyrim.esm:0B6466",
+"offset": [
+-8.7,
+44.3,
+-218.3
+],
+"how": "by class",
+"lit": 0,
+"placed": 1,
+"edid": "00GV_ArgonianLantern01",
+"class": "lamp",
+"like": "Skyrim.esm:07D901"
+},
 "Black Marsh North.esp:00C5EF": {
 "light": "Skyrim.esm:07531F",
 "offset": [

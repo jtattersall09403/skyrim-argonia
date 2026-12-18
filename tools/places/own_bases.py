@@ -509,7 +509,11 @@ def _swap_rows(st: dict) -> list[dict]:
 def alt_tex(key: str, alt: list[dict] | None) -> list[dict] | None:
     """A base's alternate textures as the game will draw them with our plugin: a replaced base's rows take their shape's
     place in the shipped mesh (`reindex`), those that resolve to no texture set take our clear set, and its swaps take
-    their sets."""
+    their sets. A palette piece placed under other textures (sign-palette.json `textures`: a signpost arm's board in
+    plain wood, never the town its maker painted on it) draws them on that shape."""
+    if key in RETEXTURE:
+        return [{**a, "txst": f"palette:{key}:{a.get('shape')}", "edid": "Plain" + "".join(c for c in str(a.get("shape")) if c.isalnum()),
+                 "textures": RETEXTURE[key][a["shape"]]} if a.get("shape") in RETEXTURE[key] else a for a in alt or []]
     if key not in REPLACES:
         return alt
     st = STATICS[REPLACES[key]]
@@ -590,10 +594,19 @@ def own_rows() -> list[dict]:
 # piece or a pack static of ours, placed as a named activator over its own model so the crosshair shows its name alone
 PALETTE_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "art" / "sign-palette.json"
 NAMED: dict[str, str] = {}
+# a piece each placing of which names its own way (`named_by_ref`: a direction post and its arms): the ref's `shown`
+# is what the crosshair shows on it ("To the Hist Square"), the row's `shown_name` when it has none
+BY_REF: set[str] = set()
+# a piece drawn under other textures than its maker's (`textures`: {shape: {diffuse, normal}})
+RETEXTURE: dict[str, dict] = {}
 if PALETTE_FILE.exists():
     for _p in json.loads(PALETTE_FILE.read_text()).get("pieces", []):
         if _p.get("shown_name") and _p["key"] not in SIGNS and _p["key"] not in BANNERS:
             NAMED[_p["key"]] = _p["shown_name"]
+        if _p.get("named_by_ref"):
+            BY_REF.add(_p["key"])
+        if _p.get("textures"):
+            RETEXTURE[_p["key"]] = _p["textures"]
 _SHOWN = {}
 if PALETTE_FILE.exists():
     _SHOWN = {p["key"]: p["shown_name"] for p in json.loads(PALETTE_FILE.read_text()).get("pieces", []) if p.get("shown_name")}
@@ -614,6 +627,12 @@ def shown_name(key: str) -> str:
     return n[:1].upper() + n[1:]
 
 
+def own_name(key: str, ref: dict) -> str:
+    """What the crosshair shows on one placing of a named palette piece: the ref's own `shown` where the piece names
+    its way by the ref (a direction post's arm, `named_by_ref`), else the piece's `shown_name`."""
+    return (ref.get("shown") if key in BY_REF else None) or NAMED[key]
+
+
 def named_model(key: str) -> tuple[str, list, list] | None:
     """The model (its still or swaying copy where it has one), bounds and alternate textures (the catalogue's alt_tex
     rows: a held banner's painted cloth) a named palette piece is placed with."""
@@ -623,7 +642,7 @@ def named_model(key: str) -> tuple[str, list, list] | None:
     row = io.catalogue_bases({key}).get(key)
     if not row or not row.get("model"):
         return None
-    return still_model(row["model"], key), row.get("bounds"), row.get("alt_tex") or []
+    return still_model(row["model"], key), row.get("bounds"), alt_tex(key, row.get("alt_tex")) or []
 
 
 def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
@@ -640,7 +659,8 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
     used = sorted({r["base"] for r in refs if is_own(r.get("base", "")) and r.get("base") not in NAMED})
     out, fk = [], {}
     # a palette banner or sign that is not one of ours made: a named activator over its own model, no script
-    for k in sorted({r["base"] for r in refs if r.get("base") in NAMED}):
+    named_refs = [r for r in refs if r.get("base") in NAMED]
+    for k in sorted({r["base"] for r in named_refs}):
         got = named_model(k)
         if not got:
             continue
@@ -653,9 +673,18 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
                 out.append({"kind": "txst", "fk": fk[tk], "edid": f"ArgoniaSign{at.get('edid') or ''}_{tag}",
                             "diffuse": tx.get("diffuse")} | ({"normal": tx["normal"]} if tx.get("normal") else {}))
             swaps.append([at["shape"], at["index"], fk[tk]])
-        fk[k] = ids(f"acti:sign:{k}")
-        out.append({"kind": "modelactivator", "fk": fk[k], "edid": f"ArgoniaSign{''.join(c for c in NAMED[k].title() if c.isalnum())}_{tag}",
-                    "model": got[0], "bounds": got[1], "name": NAMED[k]} | ({"swaps": swaps} if swaps else {}))
+        # one record a name: a direction post's arm "To the Hist Square" is its own record beside "To the Xanmeer"
+        names = sorted({own_name(k, r) for r in named_refs if r["base"] == k})
+        for name in names:
+            nk = k if name == NAMED[k] else f"{k}|{name}"
+            fk[nk] = ids(f"acti:sign:{k}" if nk == k else f"acti:sign:{k}:{name}")
+            out.append({"kind": "modelactivator", "fk": fk[nk], "edid": f"ArgoniaSign{''.join(c for c in name.title() if c.isalnum())}{'' if nk == k else k[-6:]}_{tag}",
+                        "model": got[0], "bounds": got[1], "name": name} | ({"swaps": swaps} if swaps else {}))
+    for r in named_refs:
+        name = own_name(r["base"], r)
+        nk = r["base"] if name == NAMED[r["base"]] else f"{r['base']}|{name}"
+        if nk in fk:
+            r["base"] = fk[nk]
     for k in [u for u in used if u in STATICS]:
         s = STATICS[k]
         for tk in ([s["clear"]] if s.get("clear") else []) + [t for _, _, t in s.get("swaps") or []]:

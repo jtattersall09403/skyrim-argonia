@@ -10,7 +10,8 @@
   "dunmer-cloth-banner": "a Dunmer cloth banner of Raven Rock, its trade shown by a picture",
   "board-sign": "a painted board on a bracket or post in the Imperial and Nordic timber manner, its trade shown by a picture",
   "embroidered-banner": "a cloth banner embroidered in a cross-stitch pattern, unmarked: a Nordic or Imperial hall's colours, never an Argonian place's; only a foreign-run hall hangs it",
-  "picture-banner": "a cloth banner of Skyrim's hall-banner shape with a picture on its dark field: a guild's or trade's figure, drawn in pale line"
+  "picture-banner": "a cloth banner of Skyrim's hall-banner shape with a picture on its dark field: a guild's or trade's figure, drawn in pale line",
+  "direction-post": "a direction post at a fork of a place's ways, as the world's road signposts stand at its junctions: Black Marsh & Valenwood's timber post with Journey to Baan Malur's pointed boards in the post's plain wood; each board names, under the crosshair, the place its way leads to"
  },
  "pieces": [
   {
@@ -1087,6 +1088,30 @@
     "trade": "inn"
    },
    "shown_name": "Inn"
+  },
+  {
+   "key": "Black Marsh.esm:23298A",
+   "kind": "direction-post",
+   "shows": "a tall Dagon Fel timber post with a crossbar, the world's road signpost",
+   "words": "signpost direction post fingerpost wayfinding junction fork",
+   "made_for": "a fork of a place's ways: the post that carries the boards naming where each way leads",
+   "shown_name": "Signpost",
+   "named_by_ref": true
+  },
+  {
+   "key": "Journey to Baan Malur.esp:15B32D",
+   "kind": "direction-post",
+   "shows": "a pointed timber board with a clamp, in the post's plain wood",
+   "words": "signpost arm direction board fingerpost pointer wayfinding",
+   "made_for": "one arm of a direction post, pointing down one way and naming, by the ref's `shown`, the place it leads to",
+   "shown_name": "Signpost",
+   "named_by_ref": true,
+   "textures": {
+    "RoadSignCity01:0": {
+     "diffuse": "textures/sheogorad/dagon fel/woodpost02.dds",
+     "normal": "textures/morrowind/pancake/signs/citysign01_n.dds"
+    }
+   }
   }
  ]
 }

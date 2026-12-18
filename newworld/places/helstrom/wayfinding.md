@@ -24,14 +24,14 @@ rings the lane lanterns, orange the lamps already there).
 - **A fire marks a fork.** At each fork where a stranger must choose, a direction post stands on the corner off every
   way, and beside it a Xanmeer standing brazier (King of the Murkmire's, the city's own stone), whose light falls on
   the boards. By day the post is seen; by night the fire is seen from the last lantern, and the boards read by it.
-- **Lanterns line the lanes.** Where a lane runs dark, timber lantern posts (Raven Rock's, as Journey to Baan Malur
-  places them: a post with a lantern on an arm, the same shape as the city's own lamp posts) stand at its edge so the
-  next is seen from the last: never more than 24 m apart, under Skyrim's own most (26 to 29 m). The main streets keep
-  the lamps they have.
+- **Lanterns line the lanes.** Where a lane runs dark, the Root-Folk's own standing lantern (Mud Mother Grove's
+  rope-bound pole with a cage lantern hung from its crook) stands at its edge so the next is seen from the last:
+  never more than 24 m apart, under Skyrim's own most (26 to 29 m). 30 of them: Heights Lane 11, Market Street 7,
+  Root Lane 6, Dome Lane 4, Mud Lane and Mound Lane 1 each. The main streets keep the lamps they have.
 - **The posts** are the world's road signposts, so the city speaks as the roads do: Black Marsh & Valenwood's timber
   post, Journey to Baan Malur's pointed boards in the post's plain wood, each board pointing down its way and naming,
-  under the crosshair, the place it leads to ("To the Hist Square"); the post names itself "Signpost". The higher arm
-  names the main place, then the nearer.
+  under the crosshair, the place it leads to ("To the Hist Square"); the post names itself "Signpost". At most four
+  boards a post, the main place highest, each turned along the shortest drawn route out of the fork.
 - **What the arms name** (the places a newcomer seeks): the Hist Square, the Xanmeer, the Market Cave, the Landing,
   the halls (the Council House, the Tree-Minders' Hall, the Levy's Post, the Market Smithy), the ways out (the South
   Gate's road to Hutan-Ketu, the north road to Gaxu-Reet, the East Causeway), and on a lane's arm the lane's chief
@@ -40,8 +40,8 @@ rings the lane lanterns, orange the lamps already there).
 
 | Post | Where | Arms |
 |---|---|---|
-| F1 | Market Street leaves the West Road, inside the Xanmeer Way | the Xanmeer; Gaxu-Reet; the Market Cave; the Hist Square; the Weavers' Hall |
-| F2 | Heights Lane leaves the West Road | the Weavers' Hall; the Xanmeer; the Hist Square; the South Gate |
+| F1 | Market Street leaves the West Road, inside the Xanmeer Way | the Xanmeer; Gaxu-Reet; the Market Cave; the Hist Square |
+| F2 | Heights Lane leaves the West Road, where a new 16 m walk crosses to the Market Cave | the Xanmeer; the Market Cave; the Hist Square; the Weavers' Hall |
 | F3 | the East Causeway meets Market Street, by the Market Cave Square | the Xanmeer; the Market Cave; the Hist Square; the East Causeway |
 | F4 | Mud Lane leaves the West Road | the Smokehouse; the Xanmeer; the Hist Square; the South Gate |
 | F5 | Mound Lane leaves the West Road | the Feather Exchange; the Xanmeer; the Hist Square; the South Gate |
@@ -49,11 +49,23 @@ rings the lane lanterns, orange the lamps already there).
 | F7 | Market Street's foot on the Hist Road | the Market Cave; the Xanmeer; the Hist Square; the South Gate |
 | F8 | Root Lane's foot on the Hist Road | the Carvers' Hall; the Hist Square; the Market Cave |
 | F13 | the Levy's Post's walk leaves the Hist Road | the Levy's Post; the Hist Square; the South Gate |
-| F9 | the Hist Square, where the Landing Walk comes in | the Landing; the Council House; the Market Smithy; the Tree-Minders' Hall; the South Gate |
+| F9 | the Hist Square, where the Landing Walk comes in | the Landing; the Council House; the Tree-Minders' Hall; the South Gate |
 | F11 | inside the East Causeway's head | the Market Cave; the Xanmeer |
 | F12 | the Landing, at the raft's stop | the Hist Square; the Boatmen's Lodge |
 
 Dome Lane's head has one way on, so it takes lanterns and no post.
+
+## The one new walk
+
+The West Road and Market Street had no drawn walk between them for 500 m; the walking mesh already crosses the bank by
+Zhasa-Lok's house (reach: 68.6 m from the Heights Lane fork to the Market Cave). A 16 m walk now joins the West Road
+to the walk that runs down to the Market Cave, so F2 points there.
+
+## After laying, measured
+
+Every named way: no run of more than 30 m without a light (was 281 m on Heights Lane). A walked spot's nearest light:
+7.3 m at the median, 16.1 m at nine spots in ten (was 9.1 and 19.0; Riften 7.0 and 19.5). At most 3 lights reach any
+walked spot, as in Solitude.
 
 ## Built by
 
@@ -62,4 +74,6 @@ Dome Lane's head has one way on, so it takes lanterns and no post.
   wood (`textures`); `look place ... --shown "To the Hist Square"`. The crosshair shows the name alone once
   ArgoniaSignNames lists the two models (`skse/ArgoniaSignNames/core/signnames.h`), built at the next play machine
   update.
+- The lantern carries the light Skyrim gives the measured lantern of its size (`light_pairs.json`, Mud Mother Grove
+  measured in: KorvanjundOrangeOmni, an orange flicker of 3.7 m); the fire its paired light.
 - Every piece is placed by hand in the studio scene and committed as agent edits; nothing a hand placed is moved.

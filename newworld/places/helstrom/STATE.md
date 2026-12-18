@@ -14,23 +14,12 @@
 ## Open, reported to the lead: hearings never start (chance-based starts); arrest uses the Orc line (guards-no-jarl).
 ## 2026-12-11: Market Cave wares and light (F135, F096); cook pots the Skyrim way; F137 beds and sabre.
 ## 2026-12-12 F122 arrivals: set from the rooms' triangles (lane helstrom-f122); door check 0 failing.
-## 2026-12-16 #128 items 9, 25, 38, 39 (report ~/.argonia/state/helstrom-128.md)
-- Done: .4's loft walks again (bed back on the maker's mesh); couples share doubles; .10 doll on the floor.
-- Homes dressed by hand, 02:01-04:00, 12 rooms (~5 rooms/hour): .0, .2, .3, .5 (inspector: only the maker's
-  shell), .6 (couple's double upstairs; Kassa-Weel's bed off the wing wall), .15 (couple's double SE; Imeel-Vah to
-  the east wall, touching the maker's drying stand's foot: accepted; Bakheel-Ne to the south wall; rugs clear),
-  Root Talk House (RP29045 onto the maker's mesh; RP29046 out), Causeway Watch (oven out of the walls, loose
-  firewood out, weapon rack to the west wall), Strongroom (coffer settled), .8 (the two beds stand under the mud
-  dome's slope: moved 30 outward they cut it, so they are at the wall: accepted).
-- Accepted: facing boards cutting furniture in .4 and .17 run behind the backs of beds, cupboards, crates and
-  shelves set against the wall (moves either way cut the boards on the other side of narrow bays); seen from the
-  room a board meets the piece's back as a wall does.
-- Full check 2026-12-16 05:38 (hel-dress-chk6): 25/25 green. R29 closed: Saxeena (Meshu-Ka's grown daughter) lodges
-  with Xaleet-Ur's household (.16) in Ruzeel-Ai's freed bed LOOK645SWAP (her mat out of .3; people rows, source,
-  people.md agree; reach door to bed 10.9 m). Overlaps: .3 Bexeeh-Tul's bed 16 N and the maker's ingots 58 E off it;
-  .2 double 25 W off the shelf. ask:i128-38, -39 marked proven by place-dressing. Inspector on .3's sheet: the
-  ingots read cold copper on the maker's ash by the wall (eye view 053850872); fires, lamps, fish board and the cut
-  corner are the maker's (accepted, as the earlier read).
+## 2026-12-16 #128 items 9, 25, 38, 39 (report ~/.argonia/state/helstrom-128.md): homes dressed by hand (12 rooms),
+  couples share doubles, Saxeena lodges in .16; full check 25/25 green at 24a132198. Accepted: facing boards behind
+  furniture backs in .4 and .17; .8's beds at the dome wall; .3 and .2 overlaps by the maker's pieces.
+## 2026-12-18 #128 item 72 (lane helstrom-128b, report ~/.argonia/state/helstrom-128b-128.md): signposts and lights
+  by wayfinding.md: 12 direction posts (palette kind direction-post, arms named by ref `shown`), a Xanmeer brazier
+  at each, Raven Rock lantern posts along the dark lanes (24 m apart at most). IN PROGRESS: see the report.
 - Traps: warm the index with `git status` before the first look. Source rows unchanged by us live in the source
   bundle, not refs.jsonl: list a room with tools.places.look.scene.Scene.
 - Speed: work by numbers, not stills: `look in <room> probe <id>` gives each box; `interiors check --session` after

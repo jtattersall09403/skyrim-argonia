@@ -1767,6 +1767,14 @@ def carried_or_all(sc, th, rows: list[dict], wide: bool) -> tuple[list[dict], di
     return on, rep
 
 
+def carried_lights(sc, rows: list[dict]) -> list[dict]:
+    """The lights seated on any of rows (a brazier's, a lantern's), not themselves among rows."""
+    ids = {r["id"] for r in rows}
+    every = sc.files["spaces"]["exterior"]["refs"] if sc.space == "exterior" else list(sc.refs.values())
+    return [r for r in every if r.get("kind") == "light" and r["id"] not in ids
+            and (r.get("seat") or {}).get("on") in ids]
+
+
 def _rows(sc, th):
     rows = {r["id"]: r for r in sc.files["spaces"]["exterior"]["refs"]} if sc.space == "exterior" else sc.refs
     return [rows[p["id"]] for p in th["pieces"] if p["id"] in rows]
@@ -1834,7 +1842,7 @@ def _hand(sc, verb, args, sess) -> list[dict]:
                           "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True,
                           "grade": False, "width": True, "shoulder": True, "ends": True, "on": True, "radius": True,
                           "height": True, "roof": False, "sink": True, "roll": True, "face": True, "along": True,
-                          "frame": True, "with-touching": False})
+                          "frame": True, "with-touching": False, "shown": True})
     if verb == "flush":
         return _flush(sc, pos, o, sess)
     if verb == "steps":
@@ -1919,8 +1927,9 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         return ops
     if verb == "swap":
         return _swap(sc, rows, pos, o, sess)
-    if verb == "delete":
-        return [{"op": "ref.remove", "space": "exterior", "id": r["id"], "call": "fault", "before": _filed(r)} for r in rows]
+    if verb == "delete":   # a light source goes with the light it carries (seated on it), as the studio removes it
+        return [{"op": "ref.remove", "space": "exterior", "id": r["id"], "call": "fault", "before": _filed(r)}
+                for r in rows + carried_lights(sc, rows)]
     if verb == "duplicate":   # each copy its own seat where it stands and its own reason
         why = str(o.get("why") or "").strip()
         if not why:
@@ -2280,7 +2289,7 @@ def _source_scale(base: str) -> float:
 
 
 def _place(sc, pos, o, sess) -> list[dict]:
-    """`place <base> <x,y[,z]> [--rot deg] [--scale s (default: the sources' own scale for the base)] [--above dz [--on surface|ground]] [--kind k] [--within id] --why "<why>"`: one piece of
+    """`place <base> <x,y[,z]> [--rot deg] [--scale s (default: the sources' own scale for the base)] [--above dz [--on surface|ground]] [--kind k] [--within id] [--shown "<name>"] --why "<why>"`: one piece of
     any base, by hand, as one ref.add: at z as given (seat free), or `--above dz` over the ground there (seat above); a marker or furniture `--above` sits on the walked surface of a deck or platform over the ground there (seat on it, `--on ground` for the terrain). Its
     kind is the base's own (the catalogue's, as the source's rows of that base have it: an effect is `other`, a basket of
     fish `clutter`), `--kind` over it; `--within` names what it rests in (an egg in its nest or a sap pool, a basket on a
@@ -2332,6 +2341,11 @@ def _place(sc, pos, o, sess) -> list[dict]:
            "flags": [], "seat": seat, "why": why, "tier": "AGENT_INVENTED"}
     if o.get("radius") is not None:   # a sound marker heard to this many units (the ref's radius), over its base's own
         row["radius"] = float(o["radius"])
+    if o.get("shown"):   # what the crosshair names on a piece that names its way by the ref (a signpost's arm)
+        from tools.places.own_bases import BY_REF
+        if pos[0] not in BY_REF:
+            raise ValueError(f"place --shown: {pos[0]} names nothing by its ref; only a direction post and its arms do")
+        row["shown"] = str(o["shown"])
     from tools.places.light_pairs import light_row   # a light source comes with its light, as the game places it
     lit = light_row(row, f"{row['id']}L", sc.space == "exterior")
     return [{"op": "ref.add", "space": sc.space, "call": "fault", "ref": r} for r in [row] + ([lit] if lit else [])]

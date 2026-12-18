@@ -14,7 +14,7 @@ inline constexpr std::string_view kPlacesPlugin = "ArgoniaNWPlaces.esp";
 
 // the folders of every sign and banner mesh we build (tools/places/own_bases.py SIGNS and BANNERS), then the model of
 // every other banner and sign of the palette placed as a named activator (own_bases NAMED; sign-palette.json `shown_name`)
-inline constexpr std::array<std::string_view, 32> kSignFolders{
+inline constexpr std::array<std::string_view, 34> kSignFolders{
     "incaendo/banners/",
     "argonia/sway/gv_meshes/argoniannest/",
     "argonia/still/gv_meshes/argoniannest/",
@@ -23,6 +23,7 @@ inline constexpr std::array<std::string_view, 32> kSignFolders{
     "argonia/clutter/saxhleeltapestry01.nif",
     "argonia/clutter/saxhleeltapestry02.nif",
     "argonia/xanmeer/detail/xanmeerbanner01.nif",
+    "architecture/phitt/aldredanyia/signpost.nif",
     "clutter/banners/genericbannerred01.nif",
     "clutter/civilwar/civilwarbannerimp01.nif",
     "clutter/civilwar/civilwarbannerstorm01.nif",
@@ -46,7 +47,8 @@ inline constexpr std::array<std::string_view, 32> kSignFolders{
     "gv_meshes/argoniannest/banner01.nif",
     "here there be monsters - curse of cipactli/clutter/xanlongbanner01.nif",
     "here there be monsters - curse of cipactli/clutter/xanmeerbanner01.nif",
-    "jokerinesresources/signinn/signinn.nif"};
+    "jokerinesresources/signinn/signinn.nif",
+    "morrowind/pancake/signs/roadsigncity01.nif"};
 
 inline std::string lower_slashed(std::string_view s) {
   std::string out(s);

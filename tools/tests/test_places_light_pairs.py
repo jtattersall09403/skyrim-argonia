@@ -101,3 +101,18 @@ def test_a_critter_spawner_or_a_firefly_is_no_light_source():
     t, _ = lp.table(ev, lambda m: ([0, 0, 0], 40.0))
     assert "S:2" not in t and "S:3" not in t
     assert all(lp.kind_of(v["edid"], "") != "not a source" or v["how"] == "measured" for v in lp.pairs().values())
+
+
+def test_a_never_lit_lantern_takes_no_light_from_a_base_lit_only_once():
+    """A tall standing lantern took a sunlight bounce from a glow lantern lit once beside one; a base measured rarely
+    lends nothing, so it takes the light of the measured lantern."""
+    ev = {"plugins": [], "lights": 9, "bound": 8, "bases": [
+        {"base": "S:1", "edid": "LanternRope05", "model": "rope.nif", "type": "STAT", "placed": 10,
+         "lights": [["L:fire", 0, 0, 10], ["L:fire", 0, 0, 12], ["L:fire", 2, 0, 11]]},
+        {"base": "S:2", "edid": "LanternGlow03", "model": "glow.nif", "type": "STAT", "placed": 13,
+         "lights": [["L:sun", 72, 56, 16]]},
+        {"base": "S:3", "edid": "ArgonianLantern02", "model": "tall.nif", "type": "STAT", "placed": 2, "lights": []}]}
+    meshes = {"rope.nif": ([0, 0, 0], 60.0), "glow.nif": ([0, 0, 0], 190.0), "tall.nif": ([0, 0, -143.0], 190.0)}
+    t, _ = lp.table(ev, lambda m: meshes.get(m))
+    assert t["S:2"]["how"] == "measured, rarely"
+    assert t["S:3"]["light"] == "L:fire" and t["S:3"]["like"] == "S:1"

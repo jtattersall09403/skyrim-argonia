@@ -49,9 +49,20 @@ the place's `owners_owed.jsonl`; cure it and delete the row in the same commit a
 company) gets one made by the skill `banner-make`; a piece is never taken over for another owner.
 
 Street name signs are a choice the design makes from what the place should feel like: an ordered city (Gideon,
-Archon) may name its streets on posts; an organic, mysterious one (Helstrom) has none, and a walker finds his way by
-landmarks, the trades' signs and the local map's door markers, as in Skyrim's cities. No written guide to a place is
-hung or handed out. Junction signposts on the world's roads stand whatever the place.
+Archon) may name its streets on posts; an organic one (Helstrom) names none. No written guide to a place is hung or
+handed out. Junction signposts on the world's roads stand whatever the place.
+
+**Direction posts in a town.** Where a stranger must choose between ways inside a town, a direction post stands at
+the fork: the world's signpost (palette kind `direction-post`: Black Marsh's timber post, Journey to Baan Malur's
+pointed boards in the post's plain wood), each board naming a place a newcomer seeks (the landing, the market, the
+Hist, the lodge, the halls, the gates and roads out), never a street. At most four boards a post, the main place
+highest; each points the shortest way along the drawn streets and reads true from every way into the fork. The
+upright stands on the corner off every way (its corridor plus 60), its crossbar out over the verge; the boards sit on
+the pole from 175 down, 25 apart at most, turned `(pi - heading) mod 2pi` (`tools/newworld/signposts.py`
+`arm_rz`, the post's origin from `POST_POLE_X`). Each piece is placed by hand with `look <place> place <base> x,y
+--above 190.7|175.. --on ground --rot <deg> --shown "To the Hist Square"` (the post `--shown "Signpost"`); the build
+makes one named activator a name. Design them with the place's lights (`place-light`, A fork by night), from a
+plan of the place's forks, and look at each from every way in.
 
 **Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows;
 `search query "<plain words>"` finds one ("smith sign", "inn sign", "Dunmer shop banner", "Argonian sign", "woven
