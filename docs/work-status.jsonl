@@ -914,3 +914,4 @@
 {"item": "ask:i128-69:landed", "state": "done", "evidence": "answered in the acknowledgement on #128", "at": "2026-12-18T19:14:38Z"}
 {"item": "ask:i128-36:landed", "state": "done", "evidence": "5d30e8ef9 stands; awaits walk", "at": "2026-12-18T19:14:47Z"}
 {"item": "ask:narrow-staleness:landed", "state": "done", "evidence": "ebaae87d5; plan stale 0 of 37 after rekey; one object 336 s, one reward row 231 s", "at": "2026-12-18T20:03:08Z"}
+{"item": "ask:relief-build-region1:landed", "state": "done", "evidence": "world run nw-rebuild128d green 2026-12-18, relief of the whole province in the world file; plan stale 0 of 37", "at": "2026-12-18T23:20:25Z"}
