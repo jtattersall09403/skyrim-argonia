@@ -1095,6 +1095,8 @@ class Tree:
         """Why the stage's outputs are not of the builds they stand on, or None."""
         for w in s.writes:
             p = self.path_of(w)
+            if p is not None and any(c in p.name for c in "*?["):    # a set of files: none of them there is no fault
+                continue                                                  # (the relief off paints no row)
             if p is not None and not p.exists():
                 if p.name.startswith("check") and s.checks and blackout_on():
                     continue  # its check's own report: the blackout skipped the check that writes it
@@ -2337,6 +2339,35 @@ def restamp_moved(tree: Tree, dx: int, dy: int, before: dict, proven: set, names
     return done
 
 
+SAME_OUTPUT = "newworld/sources/rebuild_same_output.jsonl"
+
+
+def same_output(repo: Path) -> dict:
+    """stage -> {read: the digest its record holds} for code changes proved to leave the stage's output byte for byte
+    as it was (SAME_OUTPUT, one row each with its proof): rekey takes such a record as current under today's code."""
+    f = Path(repo) / SAME_OUTPUT
+    got: dict = {}
+    for ln in (f.read_text().splitlines() if f.exists() else []):
+        if ln.strip():
+            r = json.loads(ln)
+            got.setdefault(r["stage"], {})[r["read"]] = r["was"]
+    return got
+
+
+def adopt(tree: Tree, current: set) -> None:
+    """The stores a stage's narrow run reads, filled from its standing output when the stage is current: the relief
+    paint's rows under their digests, the ecology patch's record of each place."""
+    plugin = tree.out / "newworld/plugin"
+    if "relief-paint" in current and (plugin / "patch/relief-tex").exists():
+        from tools.newworld.world import relief_paint
+        print(f"relief paint rows: {relief_paint.adopt(plugin)}")
+    if "ecology-patch" in current and (plugin / "ecology/manifest.json").exists():
+        from tools.newworld.ecology import patch as eco
+        rec = tree.out / "newworld" / "ecology-places.json"
+        rec.write_text(json.dumps(eco.place_digests()))
+        print(f"ecology places: {len(json.loads(rec.read_text()))} recorded")
+
+
 def rekey(tree: Tree) -> list[str]:
     """Each stage whose record is current under the reads it was made with (every recorded input digests as recorded,
     and each read of today is one of those or a narrower name of one, WIDER) is recorded again under today's reads,
@@ -2350,20 +2381,22 @@ def rekey(tree: Tree) -> list[str]:
         if not word or st.get("running") or st[word] != tree.key_of(was):
             continue
         now = set(s.reads + s.check_reads + tuple(f"code:{m}" for m in s.check_code)) | {"commands", "checks"}
-        if any(k not in was and not any(w in was for w in wider(k)) for k in now):
+        added = {k for k, v in same_output(tree.repo).get(s.name, {}).items() if v == "absent"}   # a read added, proved
+        if any(k not in was and k not in added and not any(w in was for w in wider(k)) for k in now):
             continue
         cur = tree.inputs(s)
         if all((cur.get(k) if k in now else tree.digest(k)) == v for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
             ok[s.name] = (s, st, word)
             continue
         from tools.newworld import codekey     # a record keyed by its sources' bytes (before codekey.code_digest)
+        same = same_output(tree.repo).get(s.name, {})
         codekey.set_legacy(True)
         try:
             old = Tree(repo=tree.repo)
             old.out, old.state = tree.out, tree.state
             cur = old.inputs(s)
-            if old.key_of(was) == st[word] and all((cur.get(k) if k in now else old.digest(k)) == v for k, v in was.items()
-                                                   if k in now or any(k in wider(n) for n in now)):
+            if old.key_of(was) == st[word] and all((cur.get(k) if k in now else old.digest(k)) == v or same.get(k) == v
+                                                   for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
                 ok[s.name] = (s, st, word)
         finally:
             codekey.set_legacy(False)
@@ -2372,6 +2405,7 @@ def rekey(tree: Tree) -> list[str]:
         r = subprocess.run([tree.py, "-m", "tools.newworld.place", "patch", "migrate", "--recorded", str(fp)], cwd=tree.repo,
                            capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(tree.repo)}, timeout=1800)
         print(f"flora cell cache: {(r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1]}")
+    adopt(tree, set(ok))
     from tools.newworld.world import relief_layer
     if (tree.out / "newworld/relief/delta.npy").exists():
         relief_layer.rekey(tree.out / "newworld", current_key="relief-layer" in ok)

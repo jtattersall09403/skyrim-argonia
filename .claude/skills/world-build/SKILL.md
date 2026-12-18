@@ -217,6 +217,11 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
   wider scope moves no ground, and a stage run twice on the same inputs writes the same output: the placement
   places the same references, a patch applied again writes the same rows. The world file comes out the same bytes
   however often its map data is applied.
+- **A code change proved to leave a stage's output as it was** is recorded, not rerun: one row a read in
+  `newworld/sources/rebuild_same_output.jsonl` (the stage, the read, the digest its record holds, the proof: the
+  stage run on a copy of main's output and its files compared, every one the same), then `rebuild.sh rekey` takes
+  the record as current under today's code and fills the narrow runs' stores from the standing output. A change
+  with no such proof runs its stage.
 - **Ids stay.** Form ids are registered, never renumbered: `newworld/sources/world_formids.json` holds the id of
   every land texture, water type, blend, region and copied base by its name, a new one takes the next id of its
   kind's block, and an entry is never edited or removed. Cells and atmosphere records are placed by formula, and

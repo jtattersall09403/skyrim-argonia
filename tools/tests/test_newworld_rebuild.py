@@ -1513,3 +1513,11 @@ def test_a_reworded_message_leaves_a_sources_digest_as_it_was():
     assert codekey.code_digest(a, "m.py") == codekey.code_digest(b, "m.py")
     assert codekey.code_digest(a, "m.py") != codekey.code_digest(c, "m.py")
     assert codekey.code_digest(a, "m.json") != codekey.code_digest(b, "m.json")
+
+
+def test_a_proved_same_output_row_names_the_stage_its_read_and_the_digest_it_takes(tmp_path):
+    f = tmp_path / R.SAME_OUTPUT
+    f.parent.mkdir(parents=True)
+    f.write_text(json.dumps({"stage": "esm", "read": "src:a.cs", "was": "abc", "proof": "849,652 records the same"}) + "\n")
+    assert R.same_output(tmp_path) == {"esm": {"src:a.cs": "abc"}}
+    assert R.same_output(tmp_path / "none") == {}

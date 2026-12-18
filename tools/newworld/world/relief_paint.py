@@ -173,6 +173,29 @@ def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
     return {f"cy{cy:+04d}.bin": data for cy, data in [*results, *kept.items()]}
 
 
+def adopt(plugin: Path) -> str:
+    """Each standing painted row taken into the row store under its inputs' digest (rebuild rekey, the stage being
+    current): the next run reads it rather than painting it again."""
+    from tools.newworld.world import texture as tx
+    want = cells(plugin)
+    g = json.loads((plugin / "land/manifest.json").read_text())["grid"]
+    legend = json.loads((tx.LC / "legend.json").read_text())
+    wants: dict[int, list[int]] = {}
+    for cx, cy in sorted(want):
+        wants.setdefault(cy, []).append(cx)
+    keys = row_keys(plugin, g, legend, wants)
+    store = plugin / KEPT
+    store.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for cy, k in keys.items():
+        f = plugin / OUT / f"cy{cy:+04d}.bin"
+        if f.exists():
+            _atomic(store / f.name, f.read_bytes())
+            _atomic(store / f"cy{cy:+04d}.key", k.encode())
+            n += 1
+    return f"{n} of {len(keys)} rows taken into the store"
+
+
 KEPT = "patch/relief-tex-rows"     # each painted row with the digest of what painted it
 ARRAYS = ("habitat", "kind", "shore", "road", "roadcls", "slope", "region", "canopy", "relief")   # texture.Painter's
 CODE = ("tools/newworld/world/relief_paint.py", "tools/newworld/world/texture.py", "tools/newworld/world/roadpaint.py",
