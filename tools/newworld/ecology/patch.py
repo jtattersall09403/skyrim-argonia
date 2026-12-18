@@ -188,14 +188,21 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
     state = {"actors": actors}
 
     def again(r: dict, cells: set) -> None:
-        """Row r applied again inside `cells` only, after a replace placed them anew: what it does elsewhere is
-        dropped, so the rest of the world stays as it was."""
+        """Row r applied again after a replace placed `cells` anew: inside them whatever it does; outside them only
+        what it adds that was not there (a way's encounter or a place's animals the replaced cells took away), never a
+        change to a thing that stands, so the rest of the world stays as it was."""
         before = {rel: [ln for ln in lines if ln] for rel, lines in shards.items()}
+        ids = {json.loads(ln)["id"] for lines in before.values() for ln in lines}
         one(dict(r, cells=None) if r["op"] not in ("swap", "remove") else dict(r, cells=[list(c) for c in cells]),
             Counter(), quiet=True)
         for rel in set(before) | set(shards):
             old = [ln for ln in before.get(rel, []) if tuple(json.loads(ln)["cell"]) not in cells]
-            new = [ln for ln in shards.get(rel, []) if ln and tuple(json.loads(ln)["cell"]) in cells]
+            new = []
+            for ln in shards.get(rel, []):
+                if ln:
+                    o = json.loads(ln)
+                    if tuple(o["cell"]) in cells or o["id"] not in ids:
+                        new.append(ln)
             shards[rel] = old + new
 
     def one(r: dict, n: Counter, quiet: bool = False) -> None:

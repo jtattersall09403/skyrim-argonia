@@ -80,7 +80,7 @@ STAGES_ = {
     "shrine": (("SHRINE", 0, 0, 0.0), ("LOOSE", 70, 0, 0.0), ("CONTAINER", -70, 100, 0.0), ("boulder", -60, -120, 0.0)),
     "altar": (((K + "AYLDAltar01", 0.0), 0, 0, 0.0), ("LOOSE", 80, 0, 0.0), ("boulder", -70, 110, 0.0),
               ("understorey", 30, -110, 0.0)),
-    "nest": (((K + "mihailgiantsnakeeggs", 0.0), 0, 0, 0.0), ((K + "mihailgiantsnakebones", 0.0), -70, 80, 0.8),
+    "nest": (((K + "ArgonianEggNest01", 0.0), 0, 0, 0.0), ((K + "BoneArgTailStatic", 0.0), -70, 80, 0.8),
              ("LOOSE", 0, 0, 0.0), ("boulder", 90, -90, 0.0)),
     "bones": (((K + "BoneLeviathanRibs02", 0.0), 0, 0, 0.0), ((K + "BoneLeviathanSkull", 0.0), 220, 0, 0.0),
               ("LOOSE", 0, 0, 0.0), ("CONTAINER", -60, 0, 0.0)),
@@ -286,8 +286,38 @@ def bases(rows: list[dict]) -> list[dict]:
     return out
 
 
+def give_models(refs: list[dict], rows: list[dict]) -> list[str]:
+    """Each reference's mesh as the navmesh reads it (tools/navmesh/placed.read_shard): a loose find moves and cuts no
+    navmesh, as Skyrim's items do not (placed.SOLID leaves items out), so it is meshless to it; a container of ours has
+    its source container's mesh; every other piece its record's. Returns the bases no plugin gives a mesh."""
+    import os
+    from tools.navmesh import meshes, placed as PL
+
+    def game_data() -> Path:       # where the game's own plugins and archives are (tools/navmesh/__main__.game_data)
+        root = os.environ.get("ARGONIA_GAME_ROOT")
+        return Path(root) / "Data" if root else Path.home() / "games" / "skyrimse" / "Data"
+    meshes.PROFILE = "NewWorld"      # the new world's card: its mods' meshes, as the navmesh and the game read them
+    src = {"cache:" + r["id"]: r["container"] for r in rows if r.get("container")}
+    names = {src.get(x["base"], x["base"]) for x in refs if x["cls"] != "cache_find"}
+    got = PL.models_by_edid(game_data(), names)
+    res = meshes.shared(game_data())
+    readable = {m: res.read(m) is not None for m in set(got.values())}
+    missing = set()
+    for x in refs:
+        m = got.get(src.get(x["base"], x["base"]))
+        if x["cls"] == "cache_find":
+            x["model"] = PL.NO_MESH
+        elif m and readable.get(m):
+            x["model"] = m
+        else:
+            missing.add(x["base"])      # no mesh the game can draw: never laid as it would stand
+    refs[:] = [x for x in refs if x["base"] not in missing]
+    return sorted(missing)
+
+
 def run(out: Path = OUT) -> dict:
     refs, refused = plan(out)
+    refused += [f"{b}: no plugin gives it a mesh (the navmesh could not read it)" for b in give_models(refs, jsonl(ROWS))]
     d = out / "refs/caches"
     d.mkdir(parents=True, exist_ok=True)
     for old in d.glob("cy*.jsonl"):
@@ -397,6 +427,9 @@ def check(out: Path = OUT) -> int:
     for r in refs:
         if r["cls"] == "cache" and not -25.0 <= r["z"] - float(W.ground(r["x"], r["y"])) <= 10.0:
             faults.append(f"{r['cache']}: seated {r['z'] - float(W.ground(r['x'], r['y'])):.0f} units from the ground (Skyrim's -21 cm to +6 cm)")
+    for r in refs:
+        if not r.get("model"):
+            faults.append(f"{r['cache']}: {r['base']} has no mesh the navmesh and the game can read")
     if len({r["fid"] for r in refs}) != len(refs):
         faults.append("two references share a form id")
     for x in faults:

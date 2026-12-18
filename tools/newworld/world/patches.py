@@ -170,7 +170,8 @@ def apply(plugin: Path, patches: Path) -> dict:
     for p in out.glob("cy*.bin"):
         if p.name not in shards:
             p.unlink()
-    rk = json.loads((plugin.parent / "relief/manifest.json").read_text())["key"] if delta is not None else None
+    rm = json.loads((plugin.parent / "relief/manifest.json").read_text()) if delta is not None else None
+    rk = (rm.get("content") or rm["key"]) if rm else None     # the heights' digest: unchanged heights, unchanged record
     doc = {"base_key": man["key"], "relief_key": rk, "patches": [r["id"] for r in rows],
            "patches_sha256": hashlib.sha256(patches.read_bytes()).hexdigest() if patches.exists() else None,
            "cells": [list(c) for c in sorted(cells)], "shards": sorted(shards)}

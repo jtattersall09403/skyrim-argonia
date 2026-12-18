@@ -34,6 +34,10 @@ def derive(out: Path) -> dict:
         return doc
     if done.exists() and json.loads(done.read_text()).get("key") == m["key"]:
         return json.loads(done.read_text())
+    if done.exists() and m.get("content") and json.loads(done.read_text()).get("content") == m["content"]:
+        doc = dict(json.loads(done.read_text()), key=m["key"])    # the same heights: what was derived from them stands
+        done.write_text(json.dumps(doc, indent=1))
+        return doc
     rd.mkdir(parents=True, exist_ok=True)
     if done.exists():
         done.unlink()
@@ -93,7 +97,7 @@ def derive(out: Path) -> dict:
         a.flush()
         del a
         os.replace(rd / f"{n}.tmp.npy", rd / f"{n}.npy")
-    doc = {"key": m["key"], **counts}
+    doc = {"key": m["key"], "content": m.get("content"), **counts}
     done.write_text(json.dumps(doc, indent=1))
     print(f"relief read: {counts}")
     return doc

@@ -737,6 +737,11 @@ def touch(t: Tree, spec: str, n: int) -> None:
         (t.db / f"{table}.jsonl").write_text(json.dumps(row) + "\n")
     else:
         path, _, fields = rest.partition("#")
+        if fields == "exists":                      # a read of which files there are: one more file
+            p = (t.repo if kind == "src" else t.out) / path.replace("**/*", "d/x").replace("**/", "d/").replace("*", f"x{n}")
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("x")
+            return
         p = (t.repo if kind == "src" else t.out) / path.replace("**/*", "d/x").replace("**/", "d/").replace("*", "x")
         p = p if p.suffix else p / "x.jsonl"
         p.parent.mkdir(parents=True, exist_ok=True)

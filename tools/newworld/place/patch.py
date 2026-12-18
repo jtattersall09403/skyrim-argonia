@@ -258,7 +258,7 @@ CELL_READS_SKIP = ("src:newworld/sources/flora_patches.jsonl",                  
                    "out:newworld/plugin/placed/flora/manifest.json#key,shard_sha256",  # the base: the cell's own rows, below
                    # the relief read's record: its key moves with every input of the relief (the place table among
                    # them) though the heights may not; the heights and layers it gives are the cell's window, below
-                   "out:newworld/relief/read/done.json")
+                   "out:newworld/relief/read/done.json#content,off")
 WINDOW = 2 * P.CELL   # the ground a cell's placing reads past its edge (a thing's seat, its spacing, a stream's bank)
 GROUND = ("habitat", "region", "kind", "shore", "run", "road", "roadcls", "canopy", "slope", "flags")
 
@@ -348,6 +348,28 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print, cache
     log(f"flora patch: {len(per)} cells re-placed ({len(per) - hits} placed by the rules, {hits} unchanged in "
         f"every input and taken from the cell cache); every other cell is the base's")
     return {"cells": per, "new": new}
+
+
+def count(base: Path | None = None, patches: Path | None = None, cache: Path | None = None) -> dict:
+    """What `apply` would place by the rules now: the patched cells whose key has no result in the cell cache."""
+    base, cache = Path(base or P.PLACED), Path(cache or CELL_CACHE)
+    want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
+    if not want:
+        return {"redo": 0, "of": 0, "unit": "patched cells"}
+    man = json.loads((base / "manifest.json").read_text())
+    factor = {i: d["factor"] for i, d in enumerate_habitats(man)}
+    steep = [(float(r["steep_cover_deg"]), {(int(c[0]), int(c[1])) for c in r["cells"]})
+             for r in rows(patches) if r.get("steep_cover_deg") and not r.get("op")]
+    P.STEEP_COVER = steep[0] if steep else None
+    P._FACTOR = factor
+    P._init()
+    common, rows_of, miss = common_key(), {}, 0
+    for cx, cy in want:
+        if cy not in rows_of:
+            rows_of = {cy: [json.loads(ln) for ln in base_rows(base, cy)]}
+        here = [o for o in rows_of[cy] if tuple(o["cell"]) == (cx, cy)]
+        miss += not (cache / f"{cell_key(common, cx, cy, here, factor)}.json").exists()
+    return {"redo": miss, "of": len(want), "unit": "patched cells placed by the rules (the rest from the cell cache)"}
 
 
 def enumerate_habitats(man: dict):
@@ -524,8 +546,11 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
 def main(argv: list[str]) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="tools.newworld.place patch")
-    ap.add_argument("step", choices=("plan", "apply", "check"))
+    ap.add_argument("step", choices=("plan", "apply", "check", "count"))
     a = ap.parse_args(argv)
+    if a.step == "count":
+        print(json.dumps(count()))
+        return 0
     if a.step == "plan":
         plan()
         return 0

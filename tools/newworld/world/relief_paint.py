@@ -171,7 +171,7 @@ def apply(plugin: Path) -> dict:
         if q.name not in rows:
             q.unlink()
     m = RR.manifest(plugin.parent)
-    doc = {"relief_key": m["key"] if m else None, "cells": sorted(map(list, cells(plugin))), "shards": sorted(rows),
+    doc = {"relief_key": (m.get("content") or m["key"]) if m else None, "cells": sorted(map(list, cells(plugin))), "shards": sorted(rows),
            "rule": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16], "peak_gb": peak_gb()}
     _atomic(d / "manifest.json", json.dumps(doc).encode())
     print(f"relief paint: {len(doc['cells'])} cells painted again in {len(rows)} rows of cells, peak {doc['peak_gb']} GB")

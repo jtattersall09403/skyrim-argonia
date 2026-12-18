@@ -143,8 +143,10 @@ def sources_digest() -> str:
     h = hashlib.sha256()
     for p in sorted(SRC.glob("*")):
         h.update(p.name.encode() + p.read_bytes())
-    for t in ("place", "road", "road_vertex", "road_node", "road_class"):
+    for t in ("road", "road_vertex", "road_node", "road_class"):
         h.update((DB / f"{t}.jsonl").read_bytes())
+    cols = ("id", "world_x", "world_y", "footprint_radius_m", "siting", "on_water")    # what the layer reads of a place
+    h.update(json.dumps([[p.get(c) for c in cols] for p in jsonl(DB / "place.jsonl")]).encode())
     h.update(json.dumps(sorted((k, sorted(v)) for k, v in built_places().items())).encode())
     h.update(Path(__file__).read_bytes())
     return h.hexdigest()[:16]
@@ -527,12 +529,22 @@ def build(out: Path = OUT, log=print) -> dict:
     os.replace(tmp, dest / "delta.npy")
     d = np.load(dest / "delta.npy", mmap_mode="r")
     cells = _cells_changed(w, d) if ctx.on else []
-    man = {"key": key, "land_key": w.land_key, "enabled": ctx.on, "regions": sorted(ctx.only) if ctx.only else None,
+    man = {"key": key, "content": content(dest / "delta.npy"), "land_key": w.land_key, "enabled": ctx.on, "regions": sorted(ctx.only) if ctx.only else None,
            "cells": [list(c) for c in cells], "crossings": crossings, "by_region": regions_n,
            "places": [{"id": i, "value_m": round(v, 2), "built": b} for i, v, _, b in ctx.pl]}
     (dest / "manifest.json").write_text(json.dumps(man, indent=1))
     log(f"relief: {'on' if ctx.on else 'off'}, {len(cells)} cells changed, {len(crossings)} ravine crossings")
     return man
+
+
+def content(p: Path) -> str:
+    """The layer's heights' own digest: what every reader is keyed on, so a run that gives the same heights from
+    changed inputs (a place row the layer does not reach) makes nothing after it stale."""
+    h = hashlib.blake2b(digest_size=16)
+    with open(p, "rb") as f:
+        while b := f.read(1 << 24):
+            h.update(b)
+    return h.hexdigest()
 
 
 def _cells_changed(w: World, d) -> list[tuple[int, int]]:
