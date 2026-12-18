@@ -48,7 +48,8 @@ def test_every_allocators_own_constants_are_its_row_of_the_table():
     assert (w["IdWorld"], w["IdMarker"]) == I.SPAN["world"] and w["IdTopCell"] == w["IdWorld"] + 1
     assert (w["IdCells"], w["IdRefs"] - 1) == I.SPAN["cells"]
     assert (w["IdRefs"], w["IdRefsCounted"] - 1) == (I.SPAN["placed"][0], I.SPAN["added"][1])
-    assert (w["IdRefsCounted"], w["IdRefsEnd"]) == I.SPAN["counted"]
+    assert (w["IdRefsCounted"], w["IdCaches"] - 1) == I.SPAN["counted"]
+    assert (w["IdCaches"], w["IdRefsEnd"]) == I.SPAN["caches"]
     assert (w["IdNavmesh"], w["IdNavmeshEnd"]) == I.SPAN["navmesh"] == I.HOLE
     assert (m["IdCoc"], m["IdMarkers"] - 1) == I.SPAN["teleports"] and m["IdMarkers"] == I.SPAN["map-markers"][0]
     assert stitch.NAVM_FIRST == I.SPAN["navmesh"][0]

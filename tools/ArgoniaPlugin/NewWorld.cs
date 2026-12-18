@@ -34,7 +34,7 @@ static class NewWorld
     // IdNavmesh..IdNavmeshEnd inside the references' range (navmesh/stitch.py): no reference may carry one.
     // Every other record's id is its name's in the registry (FormIds.cs), in its kind's block.
     // Every allocator's range is one table, tools/newworld/idspace.py; these are its numbers.
-    const uint IdWorld = 0x800, IdTopCell = 0x801, IdMarker = 0x802, IdCells = 0x100000, IdRefs = 0x200000, IdRefsCounted = 0x740000, IdRefsEnd = 0x7FFFFF;
+    const uint IdWorld = 0x800, IdTopCell = 0x801, IdMarker = 0x802, IdCells = 0x100000, IdRefs = 0x200000, IdRefsCounted = 0x740000, IdCaches = 0x7F0000, IdRefsEnd = 0x7FFFFF;
     const byte FlowerGrassDensity = 40;   // verify.py FLOWER_GRASS_DENSITY
     const uint IdNavmesh = 0x600000, IdNavmeshEnd = 0x609677;
     const uint IdDressing = 0x0A0000, IdDressingEnd = 0x0FFFFF;   // tools/newworld/idspace.py row `dressing`
@@ -371,13 +371,14 @@ static class NewWorld
                 if (refsByCell.TryGetValue((cx, cy), out var rl))
                     foreach (var (bk, pos, rot, sc, fid) in rl)
                     {
-                        if (fid is { } id && (id < IdRefs || id >= IdRefsCounted || (id >= IdNavmesh && id <= IdNavmeshEnd) || !given.Add(id)))
+                        if (fid is { } id && (id < IdRefs || (id >= IdRefsCounted && id < IdCaches) || id > IdRefsEnd || (id >= IdNavmesh && id <= IdNavmeshEnd) || !given.Add(id)))
                             throw new InvalidDataException($"a placed reference's form id {id:X6} is given twice, lies outside {IdRefs:X6}..{IdRefsCounted - 1:X6} or is one of the navmesh's ({IdNavmesh:X6}..{IdNavmeshEnd:X6})");
                         c.Temporary.Add(new PlacedObject(K(fid ?? refId++), Rel)
                         {
                             Base = new FormLinkNullable<IPlaceableObjectGetter>(bk),
                             Placement = new Placement { Position = pos, Rotation = rot },
                             Scale = sc == 1f ? null : sc,
+                            Lock = fid is { } lid && RefLocks.TryGetValue(lid, out var lv) ? new LockData { Level = (LockLevel)lv } : null,
                         });
                     }
                 if (actorsByCell.TryGetValue((cx, cy), out var al))
@@ -466,7 +467,7 @@ static class NewWorld
         NewWorldMusic.Attach(mod, ws, Path.GetDirectoryName(Path.GetFullPath(idsPath))!, fc);  // music records (newworld/sources/music/records.json)
         NewWorldAlarm.Attach(mod, ws, fc);  // the alarm calls (atmosphere.json "alarm"; docs/design/soundscape.md)
         NewWorldNavmesh.Attach(mod, ws, outPath, man.BuildId);  // nw-02 step 10: the navmesh, when built for this land
-        if (IdCells + 2 * k > IdRefs || refId > IdRefsEnd + 1 || k > IdNavmeshEnd - IdNavmesh + 1) throw new InvalidDataException($"cells ran to {IdCells + 2 * k:X6} or counted references to {refId:X6}, out of their ranges");
+        if (IdCells + 2 * k > IdRefs || refId > IdCaches || k > IdNavmeshEnd - IdNavmesh + 1) throw new InvalidDataException($"cells ran to {IdCells + 2 * k:X6} or counted references to {refId:X6}, out of their ranges");
         Console.WriteLine($"  region areas: {RegionAreas.Lay(mod)} row runs of cells (RegionAreas.cs)");
         InIdOrder(mod);
         ids.Save();
@@ -918,6 +919,9 @@ static class NewWorld
         return res;
     }
 
+    // a placed reference's lock level by its form id (a shard row's "lock": 1, 25, 50, 75, 100 or 255), from Refs
+    static readonly Dictionary<uint, byte> RefLocks = new();
+
     // Placed refs from every producer's shards: <plugin dir>/refs/<producer>/cy<+NNN>.jsonl (format: cells.py).
     static Dictionary<(int, int), List<(FormKey, P3Float, P3Float, float, uint?)>> Refs(string plugDir, ForeignCopy fc, FormIds ids, SkyrimMod mod)
     {
@@ -933,12 +937,16 @@ static class NewWorld
         // a bases.json row with "named" (the signposts stage's arms, tools/newworld/signposts.py) is a named activator of
         // ours with no script: the crosshair shows its name ("To Helstrom"); its model takes the row's texture swap
         var named = new Dictionary<string, JsonElement>();
+        // a bases.json row with "container" (the caches stage's rewards, tools/newworld/caches.py) is a container of ours:
+        // the model and kind of its "from" container, its name, and fixed contents (decision 0035: nothing levelled)
+        var conts = new Dictionary<string, JsonElement>();
         var swapSets = new Dictionary<(string, string), FormKey>();
         foreach (var bj in Directory.EnumerateFiles(dir, "bases.json", SearchOption.AllDirectories).Order())
         {
             if (only is not null && !only.Contains(Path.GetFileName(Path.GetDirectoryName(bj)!))) continue;
             foreach (var e in JsonDocument.Parse(File.ReadAllText(bj)).RootElement.GetProperty("bases").EnumerateArray())
-                if (e.TryGetProperty("named", out var nm)) named[e.GetProperty("ref").GetString()!] = nm.Clone();
+                if (e.TryGetProperty("container", out var ct)) conts[e.GetProperty("ref").GetString()!] = ct.Clone();
+                else if (e.TryGetProperty("named", out var nm)) named[e.GetProperty("ref").GetString()!] = nm.Clone();
                 else if (e.TryGetProperty("alt_textures", out var at))
                     alts[e.GetProperty("ref").GetString()!] = at.EnumerateArray().Select(a => (a.GetProperty("shape").GetString()!,
                         a.GetProperty("index").GetInt32(), a.GetProperty("slots").EnumerateArray().Select(x => x.GetString() ?? "").ToArray())).ToList();
@@ -953,7 +961,33 @@ static class NewWorld
                 if (line.Length == 0) continue;
                 var o = JsonDocument.Parse(line).RootElement;
                 var b = o.GetProperty("base").GetString()!;
-                if (!bases.TryGetValue(b, out var bk) && named.TryGetValue(b, out var nm))
+                if (!bases.TryGetValue(b, out var bk) && conts.TryGetValue(b, out var ct))
+                {
+                    var from = ct.GetProperty("from").GetString()!.Split(':', 2);
+                    var src = (IContainerGetter)fc.Find(from[0], from[1]);
+                    var edid = ct.GetProperty("edid").GetString()!;
+                    var co = (Container)src.Duplicate(new FormKey(mod.ModKey, ids.Take("base", "cache:" + edid)));
+                    co.EditorID = edid;
+                    co.Name = ct.GetProperty("name").GetString();
+                    co.VirtualMachineAdapter = null;                      // no script of the source's: a plain container
+                    co.Flags &= ~Container.Flag.Respawns;                  // taken once, as a reward
+                    co.Items = new ExtendedList<ContainerEntry>();
+                    foreach (var it in ct.GetProperty("items").EnumerateArray())
+                    {
+                        var q = it[0].GetString()!.Split(':', 2);
+                        co.Items.Add(new ContainerEntry { Item = new ContainerItem {
+                            Item = new FormLink<IItemGetter>(fc.Get(q[0], q[1])), Count = it[1].GetInt32() } });
+                    }
+                    // what the source's model and sounds link to in a plugin the world file does not master (the
+                    // Xanmeer chest's texture swap) is copied, as every other copy's links are
+                    var remap = new Dictionary<FormKey, FormKey>();
+                    foreach (var lk2 in co.EnumerateFormLinks().Select(x => x.FormKey).Distinct().ToList())
+                        if (!lk2.IsNull && lk2.ModKey != mod.ModKey) { var g2 = fc.Get(lk2, from[0]); if (g2 != lk2) remap[lk2] = g2; }
+                    if (remap.Count > 0) co.RemapLinks(remap);
+                    mod.Containers.Add(co);
+                    bases[b] = bk = co.FormKey;
+                }
+                if (!bases.TryGetValue(b, out bk) && named.TryGetValue(b, out var nm))
                 {
                     var swapped = nm.TryGetProperty("diffuse", out var dv);
                     var diffuse = swapped ? dv.GetString()! : ""; var normal = swapped ? nm.GetProperty("normal").GetString()! : "";
@@ -995,6 +1029,7 @@ static class NewWorld
                 var cell = ((int)Math.Floor(pos.X / CELL), (int)Math.Floor(pos.Y / CELL));
                 if (!res.TryGetValue(cell, out var l)) res[cell] = l = new();
                 uint? fid = o.TryGetProperty("fid", out var fe) ? uint.Parse(fe.GetString()!, System.Globalization.NumberStyles.HexNumber) : null;
+                if (fid is { } lf && o.TryGetProperty("lock", out var lk)) RefLocks[lf] = (byte)lk.GetInt32();
                 l.Add((bk, pos, new P3Float(G("rx"), G("ry"), G("rz")), G("scale"), fid));
             }
         }

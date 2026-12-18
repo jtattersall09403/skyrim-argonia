@@ -46,9 +46,34 @@ def _relief_ring(plugin: Path):
 _W: dict = {}
 
 
-def _init(legend, g, plugin_tex, wants):
+# A face the relief made steep is bare rock, as a cliff's is: the base's rule (texture.py, rock patches on slopes)
+# mixes its own rock with rock_grass, a red-brown pebbled clay, and never reaches a whole share, so the new hills' faces
+# read as dirt (walk of 2026-12-16, Tenmal's bank and the Vel-Sapha tower). Over STEEP_FROM degrees the relief's paint
+# blends to dark rock alone, fully by STEEP_FULL; the base's painter and its rows are untouched.
+STEEP_FROM, STEEP_FULL = 38.0, 45.0
+STEEP_ROCK = {"rock": .5, "rock2": .5}
+
+
+def painter(legend):
+    """The base's painter with the relief's steep faces turned to rock."""
+    import numpy as np
     from tools.newworld.world import texture as tx
-    _W.update(p=tx.Painter(legend), g=g, tex=Path(plugin_tex), wants=wants)
+
+    class ReliefPainter(tx.Painter):
+        def __init__(self, legend):
+            super().__init__(legend)
+            self.steep_rock = tx.vec(STEEP_ROCK)
+
+        def weights(self, r0, r1, c0, c1):
+            out, pull, road_w = super().weights(r0, r1, c0, c1)
+            slope = np.asarray(self.arr["slope"][r0:r1, c0:c1], np.float32)
+            q = np.clip((slope - STEEP_FROM) / (STEEP_FULL - STEEP_FROM), 0, 1)[..., None]
+            return out * (1 - q) + q * self.steep_rock, pull, road_w
+    return ReliefPainter(legend)
+
+
+def _init(legend, g, plugin_tex, wants):
+    _W.update(p=painter(legend), g=g, tex=Path(plugin_tex), wants=wants)
 
 
 def _paint(cy: int) -> tuple[int, bytes]:
