@@ -340,8 +340,13 @@ for each stale stage and ask whether the changed input reaches that stage's outp
 - The change reaches only some cells: the stage keys each cell on what that cell reads and redoes only the cells
   whose key moved (the flora patch: `patch.cell_key`, its common reads, the cell's own base rows and the ground in
   a window round it, results in `out/newworld/cache/flora-patch-cells`; the navmesh: `placed.row_key`; the relief's
-  paint: windows round the wanted cells). A stage that redoes the province for a one-cell change is given such a
-  key, proved bytes equal to a whole run's on a copy, with a test.
+  paint: windows round the wanted cells). A whole-province read in the common part of such a key (the place table:
+  `patch.common_key` leaves it out, as the placing reads places only through the road dressing a patched cell takes
+  from the base) misses every cell at once, so before a world run, for each stage the plan calls stale by a table
+  or a code change, name which part of its key that input enters and how many cells it moves: one cell's or a
+  window's rows only, never the common part unless every cell's output truly depends on it. A stage that redoes the
+  province for a one-cell change is given such a key, proved bytes equal to a whole run's on a copy (its shards
+  against main's with `cmp`), with a test (`tools/tests/test_flora_patch_place_key.py`).
 - Only then is a whole run said to be needed, with the measured reason (the world file is written whole: section
   10 gives its seconds).
 
