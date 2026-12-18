@@ -116,3 +116,13 @@ def test_a_never_lit_lantern_takes_no_light_from_a_base_lit_only_once():
     t, _ = lp.table(ev, lambda m: meshes.get(m))
     assert t["S:2"]["how"] == "measured, rarely"
     assert t["S:3"]["light"] == "L:fire" and t["S:3"]["like"] == "S:1"
+
+
+def test_a_regeneration_keeps_the_row_of_a_base_a_place_sets():
+    """2026-12-18: a fresh table would have changed the Skaal forge's light in Helstrom unseen."""
+    from tools.places import light_pairs as LP
+    committed = {"forge": {"light": "fire512"}, "lamp": {"light": "l"}, "gone": {"light": "g"}}
+    fresh = {"forge": {"light": "candle256"}, "lamp": {"light": "l2"}}
+    kept = LP.keep_placed(fresh, committed, placed={"forge", "gone"})
+    assert fresh == {"forge": {"light": "fire512"}, "lamp": {"light": "l2"}, "gone": {"light": "g"}}
+    assert set(kept) == {"forge", "gone"} and kept["gone"][1] is None

@@ -1,25 +1,25 @@
 {
 "plugins": [
-"Skyrim.esm",
-"Update.esm",
-"Dawnguard.esm",
-"HearthFires.esm",
-"Dragonborn.esm",
-"ccBGSSSE001-Fish.esm",
-"ccBGSSSE025-AdvDSGS.esm",
-"evgSIRENROOT.esm",
-"Black Marsh.esm",
-"Tropical Skyrim.esp",
-"Black Marsh North.esp",
-"King of the Murkmire.esp",
-"Grey_Quarter_Overhaul.esp",
-"Here There Be Monsters.esp",
-"Here There Be Monsters - Curse of Cipactli.esp",
-"Journey to Baan Malur.esp",
-"Nyhus.esp",
-"Wyrmstooth.esp",
-"moonpath.esp",
-"ArgonianLakeHouse.esl"
+"/home/ubuntu/games/skyrimse/Data/Skyrim.esm",
+"/home/ubuntu/games/skyrimse/Data/Update.esm",
+"/home/ubuntu/games/skyrimse/Data/Dawnguard.esm",
+"/home/ubuntu/games/skyrimse/Data/HearthFires.esm",
+"/home/ubuntu/games/skyrimse/Data/Dragonborn.esm",
+"/home/ubuntu/games/skyrimse/Data/ccBGSSSE001-Fish.esm",
+"/home/ubuntu/games/skyrimse/Data/ccBGSSSE025-AdvDSGS.esm",
+"/home/ubuntu/games/skyrimse/Data/evgSIRENROOT.esm",
+"/home/ubuntu/games/skyrimse/Data/Black Marsh.esm",
+"/home/ubuntu/games/skyrimse/Data/Tropical Skyrim.esp",
+"/home/ubuntu/.argonia/stack/MO2/mods/bmv/Black Marsh North.esp",
+"/home/ubuntu/games/skyrimse/Data/King of the Murkmire.esp",
+"/home/ubuntu/games/skyrimse/newworld-assets/grey-quarter-overhaul/Grey_Quarter_Overhaul.esp",
+"/home/ubuntu/games/skyrimse/Data/Here There Be Monsters.esp",
+"/home/ubuntu/games/skyrimse/Data/Here There Be Monsters - Curse of Cipactli.esp",
+"/home/ubuntu/games/skyrimse/newworld-assets/journey-to-baan-malur/Journey to Baan Malur.esp",
+"/home/ubuntu/games/skyrimse/newworld-assets/nyhus/Nyhus.esp",
+"/home/ubuntu/games/skyrimse/newworld-assets/wyrmstooth/Wyrmstooth.esp",
+"/home/ubuntu/games/skyrimse/newworld-assets/moonpath-to-elsweyr/moonpath.esp",
+"/home/ubuntu/games/skyrimse/Data/ArgonianLakeHouse.esl"
 ],
 "min_lit": 3,
 "min_share": 0.1,
@@ -133,7 +133,7 @@
 "class": "lamp"
 },
 "Black Marsh North.esp:016F03": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -260.1,
 -1.9,
@@ -144,10 +144,10 @@
 "placed": 122,
 "edid": "01mushroom",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Black Marsh North.esp:017542": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 72.6,
 54.3,
@@ -158,10 +158,10 @@
 "placed": 118,
 "edid": "01mushroomdot",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Black Marsh North.esp:01754A": {
-"light": "King of the Murkmire.esp:100143",
+"light": "Skyrim.esm:08799C",
 "offset": [
 283.5,
 178.2,
@@ -172,10 +172,10 @@
 "placed": 96,
 "edid": "01mushroomleaning",
 "class": "fungus",
-"like": "King of the Murkmire.esp:0E676D"
+"like": "Skyrim.esm:07EE00"
 },
 "Black Marsh North.esp:017557": {
-"light": "King of the Murkmire.esp:100143",
+"light": "Skyrim.esm:08799C",
 "offset": [
 31.9,
 -1.3,
@@ -186,10 +186,10 @@
 "placed": 524,
 "edid": "01mushroomtree",
 "class": "fungus",
-"like": "King of the Murkmire.esp:0E676D"
+"like": "Skyrim.esm:07EE00"
 },
 "Black Marsh North.esp:017A73": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:0AF8BA",
 "offset": [
 5.0,
 -0.3,
@@ -200,10 +200,10 @@
 "placed": 3,
 "edid": "01planter",
 "class": "lamp",
-"like": "Journey to Baan Malur.esp:005A9F"
+"like": "Dragonborn.esm:039BB9"
 },
 "Black Marsh North.esp:017AAD": {
-"light": "Skyrim.esm:0B215E",
+"light": "Skyrim.esm:0879AC",
 "offset": [
 0.7,
 14.4,
@@ -214,10 +214,10 @@
 "placed": 10,
 "edid": "01tikitorch1",
 "class": "flame",
-"like": "Skyrim.esm:01F249"
+"like": "Skyrim.esm:0E72CB"
 },
 "Black Marsh North.esp:017AAE": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:059B71",
 "offset": [
 0.7,
 14.4,
@@ -228,7 +228,7 @@
 "placed": 6,
 "edid": "01tikitorch2",
 "class": "flame",
-"like": "Skyrim.esm:01B427"
+"like": "Skyrim.esm:035F4A"
 },
 "Black Marsh North.esp:0324BC": {
 "light": "Skyrim.esm:08799C",
@@ -299,7 +299,7 @@
 "like": "Dragonborn.esm:01E137"
 },
 "Black Marsh.esm:0D85A3": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 125.2,
 -49.6,
@@ -310,7 +310,7 @@
 "placed": 8,
 "edid": "01giantmushroom2",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Black Marsh.esm:0D85A4": {
 "light": "Skyrim.esm:0D7BD5",
@@ -327,7 +327,7 @@
 "like": "Dragonborn.esm:01E137"
 },
 "Black Marsh.esm:1B32CB": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -19.1,
 34.5,
@@ -338,7 +338,7 @@
 "placed": 7,
 "edid": "01GiantflowerBlue",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Black Marsh.esm:1B32CE": {
 "light": "Dragonborn.esm:0336E8",
@@ -411,7 +411,7 @@
 "like": "Dawnguard.esm:010F37"
 },
 "Black Marsh.esm:1C3FDB": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -0.5,
 -0.1,
@@ -422,7 +422,7 @@
 "placed": 22,
 "edid": "01TorchPillar",
 "class": "flame",
-"like": "Skyrim.esm:0183F5"
+"like": "Skyrim.esm:05AD5B"
 },
 "Black Marsh.esm:1CE8D6": {
 "light": "Skyrim.esm:0B735D",
@@ -518,7 +518,7 @@
 "class": "flame"
 },
 "Black Marsh.esm:1E44DE": {
-"light": "Skyrim.esm:036464",
+"light": "Skyrim.esm:059B71",
 "offset": [
 0.4,
 1.2,
@@ -529,7 +529,7 @@
 "placed": 2,
 "edid": "01mudfireplace",
 "class": "flame",
-"like": "Skyrim.esm:059ED6"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Dawnguard.esm:00080D": {
 "light": "Skyrim.esm:013FD4",
@@ -571,7 +571,7 @@
 "class": null
 },
 "Dawnguard.esm:003E87": {
-"light": "Skyrim.esm:02EE00",
+"light": "Skyrim.esm:0879AC",
 "offset": [
 -0.4,
 -950.1,
@@ -582,10 +582,10 @@
 "placed": 5,
 "edid": "CasCoffinPuzzleBrazier01",
 "class": "flame",
-"like": "Skyrim.esm:01B410"
+"like": "Skyrim.esm:0E7C2B"
 },
 "Dawnguard.esm:00575B": {
-"light": "Skyrim.esm:0A56A9",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 -0.0,
 -0.7,
@@ -596,10 +596,10 @@
 "placed": 1,
 "edid": "DLC1LD_AetheriumCrest",
 "class": "flame",
-"like": "Skyrim.esm:054174"
+"like": "Skyrim.esm:0B9FAD"
 },
 "Dawnguard.esm:00575C": {
-"light": "Skyrim.esm:0897B4",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 -0.5,
 0.1,
@@ -610,7 +610,7 @@
 "placed": 1,
 "edid": "DLC1LD_AetheriumShard01",
 "class": "flame",
-"like": "Dawnguard.esm:01433E"
+"like": "Skyrim.esm:0C842B"
 },
 "Dawnguard.esm:00575E": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -624,7 +624,7 @@
 "placed": 1,
 "edid": "DLC1LD_AetherialStaff",
 "class": "crystal",
-"like": "Update.esm:0031C1"
+"like": "Update.esm:0031C3"
 },
 "Dawnguard.esm:0074C8": {
 "light": "Dawnguard.esm:00EFE3",
@@ -640,7 +640,7 @@
 "class": null
 },
 "Dawnguard.esm:00A24D": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -0.0,
 0.0,
@@ -651,7 +651,7 @@
 "placed": 1,
 "edid": "DLC01Gleamblossom01old",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Dawnguard.esm:00BF4B": {
 "light": "Dawnguard.esm:00BF49",
@@ -678,7 +678,7 @@
 "placed": 9,
 "edid": "DLC01CrystalPillars",
 "class": "crystal",
-"like": "Update.esm:0031BD"
+"like": "Update.esm:0031EE"
 },
 "Dawnguard.esm:00BF50": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -692,13 +692,13 @@
 "placed": 1,
 "edid": "DLC01CrystalCrater",
 "class": "crystal",
-"like": "Update.esm:0031BD"
+"like": "Update.esm:0031EE"
 },
 "Dawnguard.esm:00F1A0": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
-0.7,
--0.1,
+-0.7,
+0.1,
 -2.8
 ],
 "how": "by class",
@@ -706,24 +706,24 @@
 "placed": 2,
 "edid": "DLC1BoltSteelExplodingFire",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Dawnguard.esm:00F812": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--9.2,
-166.0,
-29.3
+-12.0,
+171.5,
+29.5
 ],
 "how": "by class",
 "lit": 0,
 "placed": 1,
 "edid": "DLC1DawnguardCraftingBlackSmithForge",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Dawnguard.esm:010DFB": {
-"light": "Skyrim.esm:03F29D",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -1.7,
 -3.6,
@@ -734,7 +734,7 @@
 "placed": 16,
 "edid": "DLC1FalmerValleyBrazierLight",
 "class": "flame",
-"like": "Skyrim.esm:0368B6"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Dawnguard.esm:010F37": {
 "light": "Dawnguard.esm:00EFE3",
@@ -750,7 +750,7 @@
 "class": "fungus"
 },
 "Dawnguard.esm:01148C": {
-"light": "Skyrim.esm:0B735D",
+"light": "Skyrim.esm:059B71",
 "offset": [
 0.0,
 2.7,
@@ -761,7 +761,7 @@
 "placed": 2,
 "edid": "DIntRWallHearth01",
 "class": "flame",
-"like": "Skyrim.esm:01B065"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Dawnguard.esm:012DBF": {
 "light": "Skyrim.esm:088241",
@@ -777,7 +777,7 @@
 "class": "lamp"
 },
 "Dawnguard.esm:013F11": {
-"light": "Skyrim.esm:0B215E",
+"light": "Skyrim.esm:0879AC",
 "offset": [
 0.0,
 0.1,
@@ -788,10 +788,10 @@
 "placed": 2,
 "edid": "DweForgeFurniture01nif",
 "class": "flame",
-"like": "Skyrim.esm:01F249"
+"like": "Skyrim.esm:0E72CB"
 },
 "Dawnguard.esm:01433C": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 -0.0,
 -0.0,
@@ -802,10 +802,10 @@
 "placed": 1,
 "edid": "DLC1LD_AetheriumShard03",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Dawnguard.esm:01433D": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 -0.0,
 0.0,
@@ -816,7 +816,7 @@
 "placed": 1,
 "edid": "DLC1LD_AetheriumShard04",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Dawnguard.esm:01433E": {
 "light": "Skyrim.esm:0897B4",
@@ -846,7 +846,7 @@
 "like": "Skyrim.esm:077775"
 },
 "Dawnguard.esm:014B5D": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.2,
 -0.6,
@@ -857,10 +857,10 @@
 "placed": 1,
 "edid": "DweSteppedDias01",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "Dawnguard.esm:014B5E": {
-"light": "Skyrim.esm:0BCC9D",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 -0.5,
@@ -871,7 +871,7 @@
 "placed": 1,
 "edid": "DweSpecialForge01",
 "class": "flame",
-"like": "Skyrim.esm:0CE739"
+"like": "Skyrim.esm:05AD5B"
 },
 "Dawnguard.esm:014E97": {
 "light": "Skyrim.esm:075C32",
@@ -887,7 +887,7 @@
 "class": "flame"
 },
 "Dawnguard.esm:014E98": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -0.0,
 2.3,
@@ -898,14 +898,14 @@
 "placed": 5,
 "edid": "DweSpecialForgeLava03",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Dawnguard.esm:014F0B": {
 "light": "Skyrim.esm:0B15EE",
 "offset": [
 -0.2,
--1.8,
-31.2
+-1.3,
+30.6
 ],
 "how": "by class",
 "lit": 0,
@@ -915,7 +915,7 @@
 "like": "Skyrim.esm:048748"
 },
 "Dawnguard.esm:014F0C": {
-"light": "Skyrim.esm:077FCE",
+"light": "Skyrim.esm:0C1D01",
 "offset": [
 14.4,
 0.8,
@@ -926,10 +926,10 @@
 "placed": 1,
 "edid": "DLC1LD_AetheriumForgeMaterialsChest",
 "class": "flame",
-"like": "Skyrim.esm:075D96"
+"like": "Skyrim.esm:019E25"
 },
 "Dawnguard.esm:014F0D": {
-"light": "Skyrim.esm:0A56A9",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 -0.0,
 -0.7,
@@ -940,7 +940,7 @@
 "placed": 1,
 "edid": "DLC1LD_AetheriumCrestNP",
 "class": "flame",
-"like": "Skyrim.esm:054174"
+"like": "Skyrim.esm:0B9FAD"
 },
 "Dawnguard.esm:014FD1": {
 "light": "ccBGSSSE025-AdvDSGS.esm:000C73",
@@ -1025,32 +1025,32 @@
 "like": "Skyrim.esm:07EA40"
 },
 "Dragonborn.esm:01448D": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.5,
-1.4,
-34.1
+1.6,
+35.0
 ],
 "how": "by class",
 "lit": 0,
 "placed": 11,
 "edid": "DLC2ExpSpiderFireEggJumping",
 "class": "flame",
-"like": "Skyrim.esm:0368B2"
+"like": "Skyrim.esm:05AD5B"
 },
 "Dragonborn.esm:017078": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.5,
-1.4,
-34.1
+1.6,
+35.0
 ],
 "how": "by class",
 "lit": 0,
 "placed": 15,
 "edid": "DLC2ExpSpiderFireEggCloak",
 "class": "flame",
-"like": "Skyrim.esm:0368B2"
+"like": "Skyrim.esm:05AD5B"
 },
 "Dragonborn.esm:018616": {
 "light": "Dragonborn.esm:033970",
@@ -1080,7 +1080,7 @@
 "like": "Skyrim.esm:035F49"
 },
 "Dragonborn.esm:018D90": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -1091,10 +1091,10 @@
 "placed": 2,
 "edid": "Campfire01LandOffLtSnow",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Dragonborn.esm:018D91": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -1105,7 +1105,7 @@
 "placed": 1,
 "edid": "Campfire01LandOffDirtSnowPath",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Dragonborn.esm:01A56C": {
 "light": "Dragonborn.esm:0336E7",
@@ -1134,7 +1134,7 @@
 "class": "ember"
 },
 "Dragonborn.esm:01AD4C": {
-"light": "Skyrim.esm:039E0E",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.0,
 0.0,
@@ -1145,7 +1145,7 @@
 "placed": 9,
 "edid": "DLC2ToldarsTombPuzzlePlate",
 "class": "flame",
-"like": "Skyrim.esm:04B454"
+"like": "Skyrim.esm:0C842B"
 },
 "Dragonborn.esm:01D737": {
 "light": "Skyrim.esm:088237",
@@ -1176,7 +1176,7 @@
 "like": "Skyrim.esm:0C4BC1"
 },
 "Dragonborn.esm:01E136": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -31.2,
 30.3,
@@ -1187,7 +1187,7 @@
 "placed": 376,
 "edid": "DLC2TreeMushroomTree01",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Dragonborn.esm:01E137": {
 "light": "Skyrim.esm:0D7BD5",
@@ -1203,7 +1203,7 @@
 "class": "fungus"
 },
 "Dragonborn.esm:01E142": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 9.6,
 -6.3,
@@ -1214,10 +1214,10 @@
 "placed": 177,
 "edid": "DLC2TreeMushroomTree03",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Dragonborn.esm:01E149": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -1.9,
 47.1,
@@ -1228,10 +1228,10 @@
 "placed": 106,
 "edid": "DLC2TreeMushroomTreeGroup01",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Dragonborn.esm:01FEDA": {
-"light": "Skyrim.esm:0DA626",
+"light": "Skyrim.esm:088241",
 "offset": [
 -1.0,
 -0.6,
@@ -1242,24 +1242,24 @@
 "placed": 38,
 "edid": "DLC2IceTorch",
 "class": "flame",
-"like": "Skyrim.esm:035F50"
+"like": "Skyrim.esm:05F222"
 },
 "Dragonborn.esm:01FF75": {
-"light": "HearthFires.esm:000BC6",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -1.5,
--1.8,
--0.6
+0.6,
+-1.8
 ],
 "how": "by class",
 "lit": 0,
 "placed": 1,
 "edid": "DLC2HangingMoss",
 "class": "fungus",
-"like": "Skyrim.esm:07EE01"
+"like": "Skyrim.esm:07EE00"
 },
 "Dragonborn.esm:020D26": {
-"light": "Skyrim.esm:039E0E",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.0,
 0.0,
@@ -1270,7 +1270,7 @@
 "placed": 25,
 "edid": "DLC2dunKolbjornPressureTile",
 "class": "flame",
-"like": "Skyrim.esm:04B454"
+"like": "Skyrim.esm:0C842B"
 },
 "Dragonborn.esm:020FDD": {
 "light": "Skyrim.esm:0B345B",
@@ -1383,7 +1383,7 @@
 "class": "flame"
 },
 "Dragonborn.esm:028A8D": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -1394,7 +1394,7 @@
 "placed": 6,
 "edid": "Campfire01LandOffAsh",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Dragonborn.esm:0296B6": {
 "light": "Dragonborn.esm:032691",
@@ -1437,7 +1437,7 @@
 "like": "Journey to Baan Malur.esp:20CB75"
 },
 "Dragonborn.esm:02B5F9": {
-"light": "Skyrim.esm:02EE00",
+"light": "Dragonborn.esm:02BCA4",
 "offset": [
 -2.7,
 8.2,
@@ -1448,7 +1448,7 @@
 "placed": 86,
 "edid": "DLC2RieklingCandle",
 "class": "flame",
-"like": "Skyrim.esm:01B410"
+"like": "Dragonborn.esm:02AAB8"
 },
 "Dragonborn.esm:02C0B0": {
 "light": "Skyrim.esm:0AF8BA",
@@ -1465,7 +1465,7 @@
 "like": "Skyrim.esm:035F49"
 },
 "Dragonborn.esm:02C0B1": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -1476,10 +1476,10 @@
 "placed": 1,
 "edid": "Campfire01LandOffDirtPath01",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Dragonborn.esm:0323EA": {
-"light": "Skyrim.esm:039E0E",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.0,
 0.0,
@@ -1490,10 +1490,10 @@
 "placed": 33,
 "edid": "DLC2VahloksTombTrapPlate",
 "class": "flame",
-"like": "Skyrim.esm:04B454"
+"like": "Skyrim.esm:0C842B"
 },
 "Dragonborn.esm:033C52": {
-"light": "Skyrim.esm:0DA626",
+"light": "Skyrim.esm:088241",
 "offset": [
 -16.7,
 22.4,
@@ -1504,20 +1504,7 @@
 "placed": 1,
 "edid": "DLC2Spit01SNOW",
 "class": "flame",
-"like": "Skyrim.esm:035F50"
-},
-"Dragonborn.esm:03572F": {
-"light": "Skyrim.esm:088237",
-"offset": [
-69.7,
--96.2,
-39.6
-],
-"how": "measured, rarely",
-"lit": 1,
-"placed": 29,
-"edid": "DLC2FoodAshfireMead",
-"class": "not a source"
+"like": "Skyrim.esm:05F222"
 },
 "Dragonborn.esm:036A73": {
 "light": "Skyrim.esm:094E65",
@@ -1534,7 +1521,7 @@
 "like": "Skyrim.esm:077775"
 },
 "Dragonborn.esm:039129": {
-"light": "Skyrim.esm:088241",
+"light": "Skyrim.esm:0B6466",
 "offset": [
 -8.4,
 45.3,
@@ -1545,7 +1532,7 @@
 "placed": 2,
 "edid": "DLC2DarkElfLantern01",
 "class": "lamp",
-"like": "Dawnguard.esm:012DBF"
+"like": "Skyrim.esm:07D901"
 },
 "Dragonborn.esm:03912A": {
 "light": "Dragonborn.esm:0336E8",
@@ -1587,7 +1574,7 @@
 "class": null
 },
 "Dragonborn.esm:039BB4": {
-"light": "Skyrim.esm:088241",
+"light": "Skyrim.esm:0B6466",
 "offset": [
 -8.4,
 45.3,
@@ -1598,7 +1585,7 @@
 "placed": 1,
 "edid": "DLC2DarkElfLanternGlow01",
 "class": "lamp",
-"like": "Dawnguard.esm:012DBF"
+"like": "Skyrim.esm:07D901"
 },
 "Dragonborn.esm:039BB5": {
 "light": "Dragonborn.esm:0336E8",
@@ -1747,25 +1734,25 @@
 "like": "Skyrim.esm:035F49"
 },
 "Dragonborn.esm:03CF6E": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--9.2,
-166.0,
-29.3
+-12.0,
+171.5,
+29.5
 ],
 "how": "by class",
 "lit": 0,
 "placed": 2,
 "edid": "DLC2CraftingBlackSmithForge",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Dragonborn.esm:03D43A": {
 "light": "Skyrim.esm:088237",
 "offset": [
-0.4,
 0.0,
-289.8
+0.0,
+314.4
 ],
 "how": "by class",
 "lit": 0,
@@ -1777,9 +1764,9 @@
 "Dragonborn.esm:03D440": {
 "light": "Skyrim.esm:088237",
 "offset": [
-0.4,
 0.0,
-289.8
+0.0,
+314.4
 ],
 "how": "by class",
 "lit": 0,
@@ -1815,10 +1802,10 @@
 "class": "flame"
 },
 "Grey_Quarter_Overhaul.esp:0152E2": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--0.2,
-33.9,
+0.5,
+-33.9,
 512.0
 ],
 "how": "by class",
@@ -1826,7 +1813,7 @@
 "placed": 4,
 "edid": "RTFireplace01WH",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Grey_Quarter_Overhaul.esp:01820A": {
 "light": "Skyrim.esm:0576E5",
@@ -1856,7 +1843,7 @@
 "like": "Update.esm:00316D"
 },
 "Grey_Quarter_Overhaul.esp:0618F7": {
-"light": "Skyrim.esm:039E0E",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.8,
 -0.0,
@@ -1867,7 +1854,7 @@
 "placed": 1,
 "edid": "stacSpitPotOpenLoose",
 "class": "flame",
-"like": "Skyrim.esm:04B454"
+"like": "Skyrim.esm:0C842B"
 },
 "HearthFires.esm:00309C": {
 "light": "Skyrim.esm:088238",
@@ -1896,7 +1883,7 @@
 "class": null
 },
 "HearthFires.esm:00317A": {
-"light": "Skyrim.esm:02F364",
+"light": "Skyrim.esm:059B71",
 "offset": [
 -0.0,
 273.2,
@@ -1907,10 +1894,10 @@
 "placed": 3,
 "edid": "BYOHBYOHWRhubFireplace01",
 "class": "flame",
-"like": "Skyrim.esm:01B063"
+"like": "Skyrim.esm:0C0C6E"
 },
 "HearthFires.esm:0110C2": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:08799C",
 "offset": [
 0.0,
 0.6,
@@ -1921,10 +1908,10 @@
 "placed": 1,
 "edid": "BYOHHouseIngrdMushroom01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA08"
+"like": "Skyrim.esm:07EE00"
 },
 "HearthFires.esm:0110C5": {
-"light": "HearthFires.esm:000BC6",
+"light": "Skyrim.esm:08799C",
 "offset": [
 1.8,
 -0.5,
@@ -1935,7 +1922,7 @@
 "placed": 1,
 "edid": "BYOHHouseIngrdMushroom04",
 "class": "fungus",
-"like": "Skyrim.esm:07EE01"
+"like": "Skyrim.esm:07EE00"
 },
 "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -1949,7 +1936,7 @@
 "placed": 38,
 "edid": "CIPHTBMObsidian",
 "class": "crystal",
-"like": "Update.esm:0031BF"
+"like": "Update.esm:0031C3"
 },
 "Here There Be Monsters - Curse of Cipactli.esp:118F5F": {
 "light": "Skyrim.esm:0AF8BA",
@@ -1966,7 +1953,7 @@
 "like": "Skyrim.esm:0CD824"
 },
 "Here There Be Monsters - Curse of Cipactli.esp:1ABE5D": {
-"light": "Skyrim.esm:0B735D",
+"light": "Skyrim.esm:059B71",
 "offset": [
 -8.6,
 2.7,
@@ -1977,7 +1964,7 @@
 "placed": 21,
 "edid": "CIPHTBMVillKothHutFP",
 "class": "flame",
-"like": "Skyrim.esm:01B065"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Here There Be Monsters - Curse of Cipactli.esp:31D7A9": {
 "light": "Skyrim.esm:0B345B",
@@ -2098,7 +2085,7 @@
 "class": "lamp"
 },
 "Journey to Baan Malur.esp:005A97": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -1.2,
 3.2,
@@ -2109,7 +2096,7 @@
 "placed": 42,
 "edid": "SOMRFireplace",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Journey to Baan Malur.esp:005A9F": {
 "light": "Dragonborn.esm:0336E8",
@@ -2139,7 +2126,7 @@
 "like": "Journey to Baan Malur.esp:005A89"
 },
 "Journey to Baan Malur.esp:00AA3B": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 10.1,
 -14.0,
@@ -2150,10 +2137,10 @@
 "placed": 1,
 "edid": "MushroomSmall01",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:00E904": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -11.0,
 -5.8,
@@ -2164,10 +2151,10 @@
 "placed": 1,
 "edid": "MorrowindShroomCluster02Snow",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02A4A0": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 1.4,
@@ -2178,10 +2165,10 @@
 "placed": 3,
 "edid": "DDRBrazier02Ash",
 "class": "flame",
-"like": "Skyrim.esm:0183F5"
+"like": "Skyrim.esm:05AD5B"
 },
 "Journey to Baan Malur.esp:02F848": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 8.0,
 0.2,
@@ -2192,10 +2179,10 @@
 "placed": 74,
 "edid": "FlatMushroom01",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02F849": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -12.7,
 4.7,
@@ -2206,10 +2193,10 @@
 "placed": 68,
 "edid": "FlatMushroom02",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02F84A": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -0.1,
 -19.0,
@@ -2220,10 +2207,10 @@
 "placed": 80,
 "edid": "FlatMushroom03",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02F84B": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 1.1,
 0.0,
@@ -2234,10 +2221,10 @@
 "placed": 83,
 "edid": "FlatMushroom04",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02F84C": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 9.4,
 -4.3,
@@ -2248,10 +2235,10 @@
 "placed": 90,
 "edid": "FlatMushroom05",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02F84D": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -20.3,
 -4.3,
@@ -2262,10 +2249,10 @@
 "placed": 55,
 "edid": "FlatMushroom06",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02F84E": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -2.3,
 -45.7,
@@ -2276,10 +2263,10 @@
 "placed": 38,
 "edid": "FlatMushroomCluster01",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02F84F": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 41.7,
 17.8,
@@ -2290,10 +2277,10 @@
 "placed": 43,
 "edid": "FlatMushroomCluster02",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:02F850": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 3.7,
 36.3,
@@ -2304,7 +2291,7 @@
 "placed": 43,
 "edid": "FlatMushroomCluster03",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:039E97": {
 "light": "Skyrim.esm:088237",
@@ -2362,7 +2349,7 @@
 "like": "Dragonborn.esm:02AAB8"
 },
 "Journey to Baan Malur.esp:044437": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -0.0,
 32.1,
@@ -2373,7 +2360,7 @@
 "placed": 3,
 "edid": "SOMRStonehouseHearth",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Journey to Baan Malur.esp:0489E0": {
 "light": "Dragonborn.esm:0336E8",
@@ -2390,7 +2377,7 @@
 "like": "Dragonborn.esm:039E51"
 },
 "Journey to Baan Malur.esp:04EEEB": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -1.2,
 3.2,
@@ -2401,7 +2388,7 @@
 "placed": 6,
 "edid": "SOMRFireplaceBricks01",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Journey to Baan Malur.esp:06BB87": {
 "light": "Dragonborn.esm:0336E8",
@@ -2417,7 +2404,7 @@
 "class": "glow"
 },
 "Journey to Baan Malur.esp:08D316": {
-"light": "Skyrim.esm:02EDF5",
+"light": "Skyrim.esm:088241",
 "offset": [
 0.5,
 0.5,
@@ -2428,7 +2415,7 @@
 "placed": 40,
 "edid": "VLTBrazier",
 "class": "flame",
-"like": "Skyrim.esm:0EA69F"
+"like": "Skyrim.esm:05F222"
 },
 "Journey to Baan Malur.esp:0978E2": {
 "light": "Skyrim.esm:088237",
@@ -2461,7 +2448,7 @@
 "light": "Skyrim.esm:0879AC",
 "offset": [
 -1.0,
--12.6,
+-2.6,
 85.9
 ],
 "how": "by class",
@@ -2472,7 +2459,7 @@
 "like": "Skyrim.esm:0E7C2B"
 },
 "Journey to Baan Malur.esp:0C3444": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 1.4,
@@ -2483,7 +2470,7 @@
 "placed": 8,
 "edid": "DDRBrazier02",
 "class": "flame",
-"like": "Skyrim.esm:0183F5"
+"like": "Skyrim.esm:05AD5B"
 },
 "Journey to Baan Malur.esp:0C3475": {
 "light": "Skyrim.esm:088238",
@@ -2541,7 +2528,7 @@
 "like": "Dragonborn.esm:02AAB8"
 },
 "Journey to Baan Malur.esp:10468A": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -14.2,
 21.1,
@@ -2552,10 +2539,10 @@
 "placed": 4,
 "edid": "FirefernPlant01",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "Journey to Baan Malur.esp:10468B": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 9.5,
 23.4,
@@ -2566,10 +2553,10 @@
 "placed": 2,
 "edid": "FirefernPlant02",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "Journey to Baan Malur.esp:12D60B": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.2,
 36.0,
@@ -2580,10 +2567,10 @@
 "placed": 5,
 "edid": "RedoranGuardSabre",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Journey to Baan Malur.esp:1484D3": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -37.2,
 19.1,
@@ -2594,10 +2581,10 @@
 "placed": 1,
 "edid": "MushroomSmall02Red",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1484D4": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.6,
 -11.0,
@@ -2608,7 +2595,7 @@
 "placed": 1,
 "edid": "MushroomSmall03Red",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:14D37F": {
 "light": "Dragonborn.esm:03CF1E",
@@ -2624,7 +2611,7 @@
 "class": null
 },
 "Journey to Baan Malur.esp:150C4A": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 0.0,
 22.0,
@@ -2635,7 +2622,7 @@
 "placed": 4,
 "edid": "MorrImpKeepHearth",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Journey to Baan Malur.esp:19B735": {
 "light": "Dragonborn.esm:03523F",
@@ -2665,7 +2652,7 @@
 "like": "Update.esm:00316E"
 },
 "Journey to Baan Malur.esp:19B742": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -20.3,
 -4.3,
@@ -2676,10 +2663,10 @@
 "placed": 1,
 "edid": "ccBGS_ThinMushroomTree06Morr",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:19B743": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -2.3,
 -45.7,
@@ -2690,10 +2677,10 @@
 "placed": 1,
 "edid": "ccBGS_ThinMushroomTreeCluster01Morr",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:19B746": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 38.9,
 -201.8,
@@ -2704,10 +2691,10 @@
 "placed": 20,
 "edid": "VVFLavaTile",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "Journey to Baan Malur.esp:19B751": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 38.9,
 -201.8,
@@ -2718,7 +2705,7 @@
 "placed": 2,
 "edid": "VVFLavaTileBubblless",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "Journey to Baan Malur.esp:1A4492": {
 "light": "Skyrim.esm:088237",
@@ -2735,7 +2722,7 @@
 "like": "Skyrim.esm:0C4BC1"
 },
 "Journey to Baan Malur.esp:1DD733": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 24.7,
 -129.2,
@@ -2746,10 +2733,10 @@
 "placed": 9,
 "edid": "CormarisMushroomLarge01",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD734": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 15.5,
 -80.7,
@@ -2760,10 +2747,10 @@
 "placed": 4,
 "edid": "CormarisMushroomLarge01Red",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD735": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 124.9,
 -1.6,
@@ -2774,10 +2761,10 @@
 "placed": 14,
 "edid": "CormarisMushroomLarge02",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD736": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 124.9,
 -1.6,
@@ -2788,10 +2775,10 @@
 "placed": 11,
 "edid": "CormarisMushroomLarge02Red",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD737": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.8,
 -19.3,
@@ -2802,10 +2789,10 @@
 "placed": 10,
 "edid": "CormarisMushroomMedium01",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD738": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.8,
 -19.3,
@@ -2816,10 +2803,10 @@
 "placed": 6,
 "edid": "CormarisMushroomMedium01Red",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD739": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 16.7,
 5.2,
@@ -2830,7 +2817,7 @@
 "placed": 7,
 "edid": "CormarisMushroomMedium02",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD73A": {
 "light": "Dragonborn.esm:0336E8",
@@ -2846,7 +2833,7 @@
 "class": "fungus"
 },
 "Journey to Baan Malur.esp:1DD73B": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 10.1,
 -14.0,
@@ -2857,10 +2844,10 @@
 "placed": 15,
 "edid": "CormarisMushroomSmall01",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD73C": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -37.2,
 19.1,
@@ -2871,10 +2858,10 @@
 "placed": 15,
 "edid": "CormarisMushroomSmall02",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD73D": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -37.2,
 19.1,
@@ -2885,10 +2872,10 @@
 "placed": 12,
 "edid": "CormarisMushroomSmall02Red",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD73E": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.6,
 -11.0,
@@ -2899,10 +2886,10 @@
 "placed": 9,
 "edid": "CormarisMushroomSmall03",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD73F": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.6,
 -11.0,
@@ -2913,7 +2900,7 @@
 "placed": 12,
 "edid": "CormarisMushroomSmall03Red",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1DD740": {
 "light": "Dragonborn.esm:0336E8",
@@ -2929,7 +2916,7 @@
 "class": "fungus"
 },
 "Journey to Baan Malur.esp:1DD741": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 18.0,
 -13.3,
@@ -2940,10 +2927,10 @@
 "placed": 5,
 "edid": "CormarisMushroomSmall04Red",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD740"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E286A": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 16.7,
 5.2,
@@ -2954,10 +2941,10 @@
 "placed": 7,
 "edid": "CormarisMushroomMedium02RedNoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E286C": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.6,
 -11.0,
@@ -2968,10 +2955,10 @@
 "placed": 13,
 "edid": "CormarisMushroomSmall03NoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E286D": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.8,
 -19.3,
@@ -2982,10 +2969,10 @@
 "placed": 3,
 "edid": "CormarisMushroomMedium01RedNoLOD",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E2870": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.8,
 -19.3,
@@ -2996,10 +2983,10 @@
 "placed": 7,
 "edid": "CormarisMushroomMedium01NoLOD",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E2872": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -37.2,
 19.1,
@@ -3010,10 +2997,10 @@
 "placed": 7,
 "edid": "CormarisMushroomSmall02NoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E287A": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 18.0,
 -13.3,
@@ -3024,10 +3011,10 @@
 "placed": 1,
 "edid": "CormarisMushroomSmall04NoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD740"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E287D": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 4.6,
 -11.0,
@@ -3038,10 +3025,10 @@
 "placed": 5,
 "edid": "CormarisMushroomSmall03RedNoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E287F": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -37.2,
 19.1,
@@ -3052,10 +3039,10 @@
 "placed": 3,
 "edid": "CormarisMushroomSmall02RedNoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E2881": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 18.0,
 -13.3,
@@ -3066,10 +3053,10 @@
 "placed": 3,
 "edid": "CormarisMushroomSmall04RedNoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD740"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E2883": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 124.9,
 -1.6,
@@ -3080,7 +3067,7 @@
 "placed": 2,
 "edid": "CormarisMushroomLarge02NoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E2889": {
 "light": "Dragonborn.esm:0336E8",
@@ -3096,7 +3083,7 @@
 "class": "fungus"
 },
 "Journey to Baan Malur.esp:1E288C": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 124.9,
 -1.6,
@@ -3107,10 +3094,10 @@
 "placed": 1,
 "edid": "CormarisMushroomLarge02RedNoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E2893": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 24.7,
 -129.2,
@@ -3121,10 +3108,10 @@
 "placed": 3,
 "edid": "CormarisMushroomLarge01NoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E289D": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 16.7,
 5.2,
@@ -3135,10 +3122,10 @@
 "placed": 4,
 "edid": "CormarisMushroomMedium02NoLOD",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:1E4810": {
-"light": "HearthFires.esm:000BC6",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -0.5,
 0.2,
@@ -3149,7 +3136,7 @@
 "placed": 7,
 "edid": "SOMRKwamaQuiche",
 "class": "fungus",
-"like": "Skyrim.esm:07EE01"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:20CB75": {
 "light": "Dragonborn.esm:03CF1E",
@@ -3165,7 +3152,7 @@
 "class": "flame"
 },
 "Journey to Baan Malur.esp:221A53": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.1,
 -6.7,
@@ -3176,14 +3163,14 @@
 "placed": 1,
 "edid": "RedoranBroadsword",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Journey to Baan Malur.esp:23B740": {
 "light": "Skyrim.esm:088238",
 "offset": [
--9.1,
-165.8,
-28.3
+-12.0,
+171.4,
+28.5
 ],
 "how": "by class",
 "lit": 0,
@@ -3206,7 +3193,7 @@
 "class": null
 },
 "Journey to Baan Malur.esp:2A269D": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 27.8,
 27.9,
@@ -3217,10 +3204,10 @@
 "placed": 7,
 "edid": "MorrowindShroom01",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A269E": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -13.2,
 -8.8,
@@ -3231,10 +3218,10 @@
 "placed": 23,
 "edid": "MorrowindShroom02",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A269F": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 1.9,
 6.8,
@@ -3245,10 +3232,10 @@
 "placed": 28,
 "edid": "MorrowindShroom03",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A26A0": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -8.3,
 8.0,
@@ -3259,10 +3246,10 @@
 "placed": 29,
 "edid": "MorrowindShroom04",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A26A1": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 32.0,
 -65.7,
@@ -3273,10 +3260,10 @@
 "placed": 30,
 "edid": "MorrowindShroom05",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A26A2": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 17.9,
 69.8,
@@ -3287,10 +3274,10 @@
 "placed": 32,
 "edid": "MorrowindShroom06",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD740"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A26A3": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -210.6,
 6.8,
@@ -3301,10 +3288,10 @@
 "placed": 2,
 "edid": "MorrowindShroomWall01",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A26A4": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -135.8,
 8.0,
@@ -3315,10 +3302,10 @@
 "placed": 4,
 "edid": "MorrowindShroomWall02",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A26A5": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -216.7,
 -9.7,
@@ -3329,10 +3316,10 @@
 "placed": 1,
 "edid": "MorrowindShroomWall03",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A26A6": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -247.7,
 -21.8,
@@ -3343,7 +3330,7 @@
 "placed": 2,
 "edid": "MorrowindShroomWall04",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD73A"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A6D5C": {
 "light": "Dragonborn.esm:0336E8",
@@ -3359,7 +3346,7 @@
 "class": "lamp"
 },
 "Journey to Baan Malur.esp:2A7821": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 8.3,
 -17.9,
@@ -3370,10 +3357,10 @@
 "placed": 1,
 "edid": "MorrowindShroomSmall03",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A7822": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 5.2,
 16.8,
@@ -3384,10 +3371,10 @@
 "placed": 1,
 "edid": "MorrowindShroomSmall04",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A7824": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -21.8,
 -0.6,
@@ -3398,10 +3385,10 @@
 "placed": 7,
 "edid": "MorrowindShroomCluster01",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2A7825": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -11.0,
 -5.8,
@@ -3412,10 +3399,10 @@
 "placed": 8,
 "edid": "MorrowindShroomCluster02",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2ACAC5": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -21.8,
 -0.6,
@@ -3426,10 +3413,10 @@
 "placed": 9,
 "edid": "MorrowindShroomCluster01B",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2ACAC6": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -11.0,
 -5.8,
@@ -3440,7 +3427,7 @@
 "placed": 16,
 "edid": "MorrowindShroomCluster02B",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:2E4CB5": {
 "light": "Dragonborn.esm:03CF1E",
@@ -3469,7 +3456,7 @@
 "class": "flame"
 },
 "Journey to Baan Malur.esp:2E4CB7": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.6,
 0.4,
@@ -3480,7 +3467,7 @@
 "placed": 1,
 "edid": "CandleBowlSilver02",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:2E4CB6"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Journey to Baan Malur.esp:2E4CB8": {
 "light": "Dragonborn.esm:0336E8",
@@ -3522,7 +3509,7 @@
 "class": "flame"
 },
 "Journey to Baan Malur.esp:2E4CCF": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:02F363",
 "offset": [
 -3.0,
 10.9,
@@ -3533,10 +3520,10 @@
 "placed": 2,
 "edid": "MorrClutterCoalPile",
 "class": "flame",
-"like": "Skyrim.esm:0368C2"
+"like": "Skyrim.esm:0C3D37"
 },
 "Journey to Baan Malur.esp:2E4CF7": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 1.2,
 1.7,
@@ -3547,7 +3534,7 @@
 "placed": 1,
 "edid": "MorrClutterBasketMushrooms",
 "class": "fungus",
-"like": "Skyrim.esm:04DA05"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:3080BF": {
 "light": "Skyrim.esm:0AF8BA",
@@ -3565,9 +3552,9 @@
 "Journey to Baan Malur.esp:325B3B": {
 "light": "Skyrim.esm:088238",
 "offset": [
--9.1,
-165.8,
-28.3
+-12.0,
+171.4,
+28.5
 ],
 "how": "by class",
 "lit": 0,
@@ -3577,7 +3564,7 @@
 "like": "Skyrim.esm:1094AB"
 },
 "Journey to Baan Malur.esp:327786": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -21.8,
 -0.6,
@@ -3588,10 +3575,10 @@
 "placed": 4,
 "edid": "MorrowindShroomCluster01C",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:327787": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -11.0,
 -5.8,
@@ -3602,7 +3589,7 @@
 "placed": 6,
 "edid": "MorrowindShroomCluster02C",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Journey to Baan Malur.esp:3277EC": {
 "light": "Skyrim.esm:088237",
@@ -3647,7 +3634,7 @@
 "like": "Dragonborn.esm:039BB9"
 },
 "Journey to Baan Malur.esp:37E7E2": {
-"light": "Skyrim.esm:03C5A7",
+"light": "Skyrim.esm:0B6466",
 "offset": [
 1.0,
 -0.5,
@@ -3658,10 +3645,10 @@
 "placed": 7,
 "edid": "DLC2DarkElfLanternRope03",
 "class": "lamp",
-"like": "Dragonborn.esm:039BB7"
+"like": "Skyrim.esm:0B7A0E"
 },
 "Journey to Baan Malur.esp:3A7637": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 1.4,
@@ -3672,21 +3659,21 @@
 "placed": 3,
 "edid": "RedoranBrazier01",
 "class": "flame",
-"like": "Skyrim.esm:0183F5"
+"like": "Skyrim.esm:05AD5B"
 },
 "Journey to Baan Malur.esp:44A705": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
-10.4,
-5.3,
-114.5
+14.3,
+7.1,
+155.3
 ],
 "how": "by class",
 "lit": 0,
 "placed": 2,
 "edid": "BFXFireVol01FireOnly",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "King of the Murkmire.esp:000A15": {
 "light": "King of the Murkmire.esp:025D3D",
@@ -3702,7 +3689,7 @@
 "class": null
 },
 "King of the Murkmire.esp:015679": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 0.0,
 22.0,
@@ -3713,7 +3700,7 @@
 "placed": 3,
 "edid": "OldImpHearth",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "King of the Murkmire.esp:01A816": {
 "light": "Skyrim.esm:088238",
@@ -3771,7 +3758,7 @@
 "class": "crystal"
 },
 "King of the Murkmire.esp:01A865": {
-"light": "evgSIRENROOT.esm:014BB7",
+"light": "Skyrim.esm:0FFF48",
 "offset": [
 -0.8,
 0.7,
@@ -3782,7 +3769,7 @@
 "placed": 5,
 "edid": "AYLDRubbleCrystalFragment03",
 "class": "crystal",
-"like": "Update.esm:0031BE"
+"like": "Nyhus.esp:0826F0"
 },
 "King of the Murkmire.esp:01A866": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -3796,10 +3783,10 @@
 "placed": 2,
 "edid": "AYLDRubbleCrystalFragment04",
 "class": "crystal",
-"like": "Update.esm:0031BF"
+"like": "Update.esm:0031C3"
 },
 "King of the Murkmire.esp:01A867": {
-"light": "evgSIRENROOT.esm:014BB7",
+"light": "Skyrim.esm:0DDF68",
 "offset": [
 0.7,
 0.0,
@@ -3810,7 +3797,7 @@
 "placed": 2,
 "edid": "AYLDRubbleCrystalFragment05",
 "class": "crystal",
-"like": "Update.esm:0031C0"
+"like": "Skyrim.esm:0481B0"
 },
 "King of the Murkmire.esp:01A868": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -3824,7 +3811,7 @@
 "placed": 2,
 "edid": "AYLDRubbleCrystalFragment06",
 "class": "crystal",
-"like": "Update.esm:0031C1"
+"like": "Update.esm:0031C3"
 },
 "King of the Murkmire.esp:01A869": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -3838,7 +3825,7 @@
 "placed": 8,
 "edid": "AYLDRubbleCrystals01",
 "class": "crystal",
-"like": "Update.esm:0031C2"
+"like": "Update.esm:0031EE"
 },
 "King of the Murkmire.esp:01A86A": {
 "light": "Skyrim.esm:0E2172",
@@ -3893,7 +3880,7 @@
 "class": null
 },
 "King of the Murkmire.esp:03B761": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.9,
 -0.5,
@@ -3904,10 +3891,10 @@
 "placed": 1,
 "edid": "FloraMushroom05MarshMud02",
 "class": "fungus",
-"like": "Skyrim.esm:04DA0A"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:03B763": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.1,
 -1.7,
@@ -3918,10 +3905,10 @@
 "placed": 2,
 "edid": "FloraMushroom03MarshMud02",
 "class": "fungus",
-"like": "Skyrim.esm:04DA06"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:03B764": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -2.4,
 -2.1,
@@ -3932,10 +3919,10 @@
 "placed": 4,
 "edid": "FloraMushroom03SmallMarshMud02",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:046140": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.1,
 -1.7,
@@ -3946,10 +3933,10 @@
 "placed": 1,
 "edid": "FloraMushroom03Mud",
 "class": "fungus",
-"like": "Skyrim.esm:04DA06"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:046141": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -2.4,
 -2.1,
@@ -3960,7 +3947,7 @@
 "placed": 3,
 "edid": "FloraMushroom03SmallMud",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:046142": {
 "light": "Skyrim.esm:08799C",
@@ -3974,10 +3961,10 @@
 "placed": 2,
 "edid": "FloraMushroom01Mud",
 "class": "fungus",
-"like": "Skyrim.esm:04D9FF"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:046143": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 2.7,
 -5.6,
@@ -3988,7 +3975,7 @@
 "placed": 4,
 "edid": "FloraMushroom01SmallMud",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:04C4F3": {
 "light": "Skyrim.esm:0F7CC2",
@@ -4018,7 +4005,7 @@
 "like": "Skyrim.esm:0E72CB"
 },
 "King of the Murkmire.esp:056D2F": {
-"light": "Skyrim.esm:03F29D",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -0.0,
 2.3,
@@ -4029,10 +4016,10 @@
 "placed": 92,
 "edid": "XanmeerBrazier04",
 "class": "flame",
-"like": "Skyrim.esm:0368B6"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "King of the Murkmire.esp:056D30": {
-"light": "Skyrim.esm:03F29D",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -0.0,
 2.3,
@@ -4043,10 +4030,10 @@
 "placed": 24,
 "edid": "XanmeerBrazier05",
 "class": "flame",
-"like": "Skyrim.esm:0368B6"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "King of the Murkmire.esp:056D31": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -13.2,
 31.9,
@@ -4057,7 +4044,7 @@
 "placed": 22,
 "edid": "XanmeerBrazierDam",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "King of the Murkmire.esp:09E0DE": {
 "light": "King of the Murkmire.esp:09E0F0",
@@ -4085,20 +4072,6 @@
 "edid": "HistRootHall4way",
 "class": null
 },
-"King of the Murkmire.esp:0C1EC5": {
-"light": "Skyrim.esm:088238",
-"offset": [
-0.5,
--0.2,
-15.5
-],
-"how": "by class",
-"lit": 0,
-"placed": 1,
-"edid": "TorchbugLantern01",
-"class": "flame",
-"like": "Skyrim.esm:0368C2"
-},
 "King of the Murkmire.esp:0C2B1E": {
 "light": "Skyrim.esm:08799C",
 "offset": [
@@ -4111,10 +4084,10 @@
 "placed": 2,
 "edid": "FloraMushroom06Rainforest",
 "class": "fungus",
-"like": "Skyrim.esm:04D9FF"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:0C2B1F": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 2.8,
 -5.1,
@@ -4125,10 +4098,10 @@
 "placed": 12,
 "edid": "FloraMushroom06SmallRainforest",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:0C2B20": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.2,
 -2.3,
@@ -4139,10 +4112,10 @@
 "placed": 12,
 "edid": "FloraMushroom04Rainforest",
 "class": "fungus",
-"like": "Skyrim.esm:04DA08"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:0C2B21": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -10.2,
 0.2,
@@ -4153,7 +4126,7 @@
 "placed": 8,
 "edid": "FloraMushroom04SmallRainforest",
 "class": "fungus",
-"like": "Skyrim.esm:04DA08"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:0CC2AD": {
 "light": "Skyrim.esm:075C32",
@@ -4183,7 +4156,7 @@
 "like": "Skyrim.esm:0368C2"
 },
 "King of the Murkmire.esp:0E676C": {
-"light": "King of the Murkmire.esp:100143",
+"light": "Skyrim.esm:08799C",
 "offset": [
 24.9,
 7.7,
@@ -4194,7 +4167,7 @@
 "placed": 11,
 "edid": "ArgoniaTreeMarshroom01Green",
 "class": "fungus",
-"like": "King of the Murkmire.esp:0E676D"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:0E676D": {
 "light": "King of the Murkmire.esp:100143",
@@ -4210,7 +4183,7 @@
 "class": "fungus"
 },
 "King of the Murkmire.esp:0E676E": {
-"light": "King of the Murkmire.esp:100143",
+"light": "Skyrim.esm:08799C",
 "offset": [
 31.9,
 -1.3,
@@ -4221,10 +4194,10 @@
 "placed": 7,
 "edid": "ArgoniaTreeMarshroom02Blue",
 "class": "fungus",
-"like": "King of the Murkmire.esp:0E676D"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:0E676F": {
-"light": "King of the Murkmire.esp:100143",
+"light": "Skyrim.esm:08799C",
 "offset": [
 31.9,
 -1.3,
@@ -4235,10 +4208,10 @@
 "placed": 11,
 "edid": "ArgoniaTreeMarshroom02Green",
 "class": "fungus",
-"like": "King of the Murkmire.esp:0E676D"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:12222F": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:02F363",
 "offset": [
 -6.1,
 -3.3,
@@ -4249,10 +4222,10 @@
 "placed": 12,
 "edid": "ALPAClutterForgeOreIron01",
 "class": "flame",
-"like": "Skyrim.esm:0368C2"
+"like": "Skyrim.esm:0C3D37"
 },
 "King of the Murkmire.esp:122230": {
-"light": "Skyrim.esm:0A56A9",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 4.6,
 -2.8,
@@ -4263,10 +4236,10 @@
 "placed": 5,
 "edid": "ALPAClutterForgeOreIron02",
 "class": "flame",
-"like": "Skyrim.esm:054174"
+"like": "Skyrim.esm:0B9FAD"
 },
 "King of the Murkmire.esp:122232": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:02F363",
 "offset": [
 -6.1,
 -3.3,
@@ -4277,10 +4250,10 @@
 "placed": 5,
 "edid": "ALPAClutterForgeOreSilver01",
 "class": "flame",
-"like": "Skyrim.esm:0368C2"
+"like": "Skyrim.esm:0C3D37"
 },
 "King of the Murkmire.esp:122233": {
-"light": "Skyrim.esm:0A56A9",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 4.6,
 -2.8,
@@ -4291,10 +4264,10 @@
 "placed": 3,
 "edid": "ALPAClutterForgeOreSilver02",
 "class": "flame",
-"like": "Skyrim.esm:054174"
+"like": "Skyrim.esm:0B9FAD"
 },
 "King of the Murkmire.esp:13A7AE": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.2,
 -2.3,
@@ -4305,10 +4278,10 @@
 "placed": 2,
 "edid": "FloraMushroom04MarshMud02",
 "class": "fungus",
-"like": "Skyrim.esm:04DA08"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:13A7AF": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -10.2,
 0.2,
@@ -4319,7 +4292,7 @@
 "placed": 3,
 "edid": "FloraMushroom04SmallMarshMud02",
 "class": "fungus",
-"like": "Skyrim.esm:04DA08"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:1A8442": {
 "light": "Skyrim.esm:0D0E40",
@@ -4336,7 +4309,7 @@
 "like": "Skyrim.esm:0B9FAD"
 },
 "King of the Murkmire.esp:1A8443": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:02F363",
 "offset": [
 -6.1,
 -3.3,
@@ -4347,10 +4320,10 @@
 "placed": 2,
 "edid": "ALPAClutterForgeOreCorundum01",
 "class": "flame",
-"like": "Skyrim.esm:0368C2"
+"like": "Skyrim.esm:0C3D37"
 },
 "King of the Murkmire.esp:1A8444": {
-"light": "Skyrim.esm:0A56A9",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 4.6,
 -2.8,
@@ -4361,7 +4334,7 @@
 "placed": 1,
 "edid": "ALPAClutterForgeOreCorundum02",
 "class": "flame",
-"like": "Skyrim.esm:054174"
+"like": "Skyrim.esm:0B9FAD"
 },
 "King of the Murkmire.esp:1A845D": {
 "light": "Skyrim.esm:0AF8BA",
@@ -4406,7 +4379,7 @@
 "like": "Skyrim.esm:101592"
 },
 "King of the Murkmire.esp:1AD60D": {
-"light": "Skyrim.esm:0DA628",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 0.1,
@@ -4417,10 +4390,10 @@
 "placed": 4,
 "edid": "SpitPotOpen01Argonian",
 "class": "flame",
-"like": "Skyrim.esm:054173"
+"like": "Skyrim.esm:0DAB8B"
 },
 "King of the Murkmire.esp:27F4B8": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 0.4,
 -1.9,
@@ -4431,10 +4404,10 @@
 "placed": 8,
 "edid": "FloraMushroom05SmallRainforest",
 "class": "fungus",
-"like": "Skyrim.esm:04DA0B"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:27F4B9": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.9,
 -0.5,
@@ -4445,7 +4418,7 @@
 "placed": 3,
 "edid": "FloraMushroom05Rainforest",
 "class": "fungus",
-"like": "Skyrim.esm:04DA0A"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:27F4C3": {
 "light": "Skyrim.esm:0AF8BA",
@@ -4462,18 +4435,18 @@
 "like": "Skyrim.esm:035F49"
 },
 "King of the Murkmire.esp:293DC6": {
-"light": "Skyrim.esm:077761",
+"light": "Skyrim.esm:059B71",
 "offset": [
-1.9,
--33.1,
-160.8
+2.0,
+-29.5,
+156.4
 ],
 "how": "by class",
 "lit": 0,
 "placed": 1,
 "edid": "GiantCampfire01BurningMud",
 "class": "flame",
-"like": "Skyrim.esm:051577"
+"like": "Skyrim.esm:0C0C6E"
 },
 "King of the Murkmire.esp:2F01D6": {
 "light": "Dragonborn.esm:0336E8",
@@ -4503,7 +4476,7 @@
 "class": null
 },
 "King of the Murkmire.esp:3CE425": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.2,
 -0.6,
@@ -4514,21 +4487,21 @@
 "placed": 10,
 "edid": "XanmeerPedestal02",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "King of the Murkmire.esp:44E9D7": {
-"light": "Skyrim.esm:077761",
+"light": "Skyrim.esm:059B71",
 "offset": [
-1.9,
--33.1,
-160.8
+2.0,
+-29.5,
+156.4
 ],
 "how": "by class",
 "lit": 0,
 "placed": 1,
 "edid": "GiantCampfire01BurningMarshMud02",
 "class": "flame",
-"like": "Skyrim.esm:051577"
+"like": "Skyrim.esm:0C0C6E"
 },
 "King of the Murkmire.esp:5758C1": {
 "light": "King of the Murkmire.esp:025D3D",
@@ -4570,7 +4543,7 @@
 "class": null
 },
 "King of the Murkmire.esp:5F30D7": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 2.8,
 -5.1,
@@ -4581,7 +4554,7 @@
 "placed": 1,
 "edid": "FloraMushroom06SmallXanmeer",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:5F30D8": {
 "light": "Skyrim.esm:08799C",
@@ -4595,24 +4568,24 @@
 "placed": 1,
 "edid": "FloraMushroom06Xanmeer",
 "class": "fungus",
-"like": "Skyrim.esm:04D9FF"
+"like": "Skyrim.esm:07EE00"
 },
 "King of the Murkmire.esp:68D05B": {
-"light": "Skyrim.esm:01950B",
+"light": "Skyrim.esm:088238",
 "offset": [
-21.6,
+22.6,
 0.0,
-6.8
+12.8
 ],
 "how": "by class",
 "lit": 0,
 "placed": 1,
 "edid": "XanmeerFurnitureLightSource02",
 "class": "flame",
-"like": "Skyrim.esm:04DA73"
+"like": "Update.esm:00316E"
 },
 "King of the Murkmire.esp:735284": {
-"light": "Skyrim.esm:075C32",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 -0.0,
 30.8,
@@ -4623,10 +4596,10 @@
 "placed": 1,
 "edid": "EnchSaxhleelGreatswordFire03",
 "class": "flame",
-"like": "Dawnguard.esm:014E97"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "King of the Murkmire.esp:8404F0": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 38.9,
 -201.8,
@@ -4637,10 +4610,10 @@
 "placed": 1,
 "edid": "DweSpecialForgeLava01NoBubbles",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "King of the Murkmire.esp:8404F1": {
-"light": "ccBGSSSE025-AdvDSGS.esm:000C73",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 38.9,
 -201.8,
@@ -4651,7 +4624,7 @@
 "placed": 3,
 "edid": "DweSpecialForgeLava01BubblesOnly",
 "class": "flame",
-"like": "Dawnguard.esm:014FD1"
+"like": "Skyrim.esm:05AD5B"
 },
 "King of the Murkmire.esp:941EC1": {
 "light": "Skyrim.esm:0E2172",
@@ -4667,7 +4640,7 @@
 "class": null
 },
 "King of the Murkmire.esp:9BCE37": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -4678,7 +4651,7 @@
 "placed": 1,
 "edid": "Campfire01LandOffRainforest",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "King of the Murkmire.esp:9CC588": {
 "light": "Skyrim.esm:0AF8BA",
@@ -4695,7 +4668,7 @@
 "like": "Skyrim.esm:035F49"
 },
 "King of the Murkmire.esp:9CC5A4": {
-"light": "Skyrim.esm:0DA628",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 0.1,
@@ -4706,7 +4679,7 @@
 "placed": 2,
 "edid": "SpitPotClosed01Arg",
 "class": "flame",
-"like": "Skyrim.esm:054173"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Nyhus.esp:0826EC": {
 "light": "Skyrim.esm:089AF6",
@@ -4773,7 +4746,7 @@
 "placed": 65,
 "edid": "FolksteadBlueEyrith",
 "class": "fungus",
-"like": "Skyrim.esm:04D9FF"
+"like": "Skyrim.esm:07EE00"
 },
 "Nyhus.esp:5CB469": {
 "light": "Dragonborn.esm:02BCA4",
@@ -4790,7 +4763,7 @@
 "like": "Dragonborn.esm:02AAB8"
 },
 "Nyhus.esp:F73ABB": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -0.2,
 0.5,
@@ -4801,7 +4774,7 @@
 "placed": 3,
 "edid": "NyhusBarrelTorch",
 "class": "flame",
-"like": "Skyrim.esm:0368BE"
+"like": "Skyrim.esm:05AD5B"
 },
 "Skyrim.esm:0132FC": {
 "light": "Skyrim.esm:088238",
@@ -4999,7 +4972,7 @@
 "class": null
 },
 "Skyrim.esm:01895F": {
-"light": "Skyrim.esm:03F29D",
+"light": "Skyrim.esm:02F363",
 "offset": [
 0.1,
 -0.0,
@@ -5010,7 +4983,7 @@
 "placed": 56,
 "edid": "FirebrandWine",
 "class": "flame",
-"like": "Skyrim.esm:07EA44"
+"like": "Skyrim.esm:0C3D37"
 },
 "Skyrim.esm:018BAE": {
 "light": "Skyrim.esm:088238",
@@ -5052,7 +5025,7 @@
 "class": null
 },
 "Skyrim.esm:0194B9": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:088241",
 "offset": [
 3.5,
 -0.8,
@@ -5063,10 +5036,10 @@
 "placed": 518,
 "edid": "RuinsSconceAndBase",
 "class": "flame",
-"like": "Skyrim.esm:019E27"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:0194BC": {
-"light": "Skyrim.esm:0897B4",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.0,
 0.0,
@@ -5077,7 +5050,7 @@
 "placed": 78,
 "edid": "RuinsSconceBaseNoShadow",
 "class": "flame",
-"like": "Dawnguard.esm:01433E"
+"like": "Skyrim.esm:0C842B"
 },
 "Skyrim.esm:019E25": {
 "light": "Skyrim.esm:0C1D01",
@@ -5315,7 +5288,7 @@
 "class": null
 },
 "Skyrim.esm:028D6E": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 -0.1,
 32.0,
@@ -5326,10 +5299,10 @@
 "placed": 1,
 "edid": "EnchDaedricGreatswordFire06",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:02A572": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 2.2,
 -0.8,
@@ -5340,10 +5313,10 @@
 "placed": 11,
 "edid": "RuinsSconceSnow",
 "class": "flame",
-"like": "Skyrim.esm:0183F5"
+"like": "Skyrim.esm:05AD5B"
 },
 "Skyrim.esm:02A576": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:088241",
 "offset": [
 0.1,
 0.0,
@@ -5354,7 +5327,7 @@
 "placed": 2,
 "edid": "RuinsLargeCeilingSconceSnow",
 "class": "flame",
-"like": "Skyrim.esm:01B061"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:02A577": {
 "light": "Skyrim.esm:0194F3",
@@ -5410,7 +5383,7 @@
 "class": "flame"
 },
 "Skyrim.esm:02DDDF": {
-"light": "Dragonborn.esm:032691",
+"light": "evgSIRENROOT.esm:014BB8",
 "offset": [
 -0.1,
 0.0,
@@ -5421,7 +5394,7 @@
 "placed": 1,
 "edid": "DA09CrystalPedestal",
 "class": "crystal",
-"like": "Skyrim.esm:0D7AFF"
+"like": "Update.esm:003170"
 },
 "Skyrim.esm:02EB0D": {
 "light": "Skyrim.esm:08799C",
@@ -5489,7 +5462,7 @@
 "class": "glow"
 },
 "Skyrim.esm:02FDB2": {
-"light": "Skyrim.esm:03611F",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -0.0,
 0.0,
@@ -5500,7 +5473,7 @@
 "placed": 1,
 "edid": "HHFirePit01",
 "class": "flame",
-"like": "Skyrim.esm:086017"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:030AD1": {
 "light": "Skyrim.esm:01F8C9",
@@ -5685,7 +5658,7 @@
 "class": "flame"
 },
 "Skyrim.esm:0368B4": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.8,
 0.4,
@@ -5696,7 +5669,7 @@
 "placed": 192,
 "edid": "RuinsFloorCandleLampMidOff",
 "class": "flame",
-"like": "Skyrim.esm:0368B2"
+"like": "Skyrim.esm:05AD5B"
 },
 "Skyrim.esm:0368B6": {
 "light": "Skyrim.esm:03F29D",
@@ -5803,7 +5776,7 @@
 "class": "unlit"
 },
 "Skyrim.esm:037E42": {
-"light": "Skyrim.esm:036464",
+"light": "Skyrim.esm:059B71",
 "offset": [
 26.4,
 -293.2,
@@ -5814,7 +5787,7 @@
 "placed": 1,
 "edid": "WHCandlehearthInn",
 "class": "flame",
-"like": "Skyrim.esm:059ED6"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:03836B": {
 "light": "Skyrim.esm:0BCC9D",
@@ -5869,7 +5842,7 @@
 "class": "ember"
 },
 "Skyrim.esm:03CB7F": {
-"light": "Skyrim.esm:036464",
+"light": "Skyrim.esm:059B71",
 "offset": [
 61.4,
 0.4,
@@ -5880,10 +5853,10 @@
 "placed": 5,
 "edid": "NorRmBgWallSideForgeBase01",
 "class": "flame",
-"like": "Skyrim.esm:059ED6"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:03CB80": {
-"light": "Skyrim.esm:036464",
+"light": "Skyrim.esm:059B71",
 "offset": [
 -8.3,
 -71.8,
@@ -5894,7 +5867,7 @@
 "placed": 19,
 "edid": "NorRmBgWallFrontForgeBase01",
 "class": "flame",
-"like": "Skyrim.esm:059ED6"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:03CB81": {
 "light": "Skyrim.esm:019529",
@@ -5949,7 +5922,7 @@
 "class": "lamp"
 },
 "Skyrim.esm:03E740": {
-"light": "Skyrim.esm:0FFF48",
+"light": "Skyrim.esm:059B71",
 "offset": [
 654.2,
 1113.5,
@@ -5960,10 +5933,10 @@
 "placed": 1,
 "edid": "WRSkyForge01",
 "class": "flame",
-"like": "Skyrim.esm:0FFF43"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:03E983": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -5974,10 +5947,10 @@
 "placed": 3,
 "edid": "Campfire01LandOffReachDirt",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Skyrim.esm:03EA52": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -0.0,
 -0.4,
@@ -5988,7 +5961,7 @@
 "placed": 1,
 "edid": "SOVintFloorFirePlace01",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:03EB2E": {
 "light": "Skyrim.esm:059A93",
@@ -6004,7 +5977,7 @@
 "class": "not a source"
 },
 "Skyrim.esm:03EC95": {
-"light": "Skyrim.esm:03F29D",
+"light": "Skyrim.esm:02F363",
 "offset": [
 0.1,
 -1.3,
@@ -6015,7 +5988,7 @@
 "placed": 2,
 "edid": "TG04FirebrandWineCase",
 "class": "flame",
-"like": "Skyrim.esm:07EA44"
+"like": "Skyrim.esm:0C3D37"
 },
 "Skyrim.esm:04318B": {
 "light": "Skyrim.esm:0B345B",
@@ -6055,7 +6028,7 @@
 "placed": 1,
 "edid": "dunCrystalDriftCaveStaff",
 "class": "crystal",
-"like": "Update.esm:0031C1"
+"like": "Update.esm:0031C3"
 },
 "Skyrim.esm:0481B0": {
 "light": "Skyrim.esm:0DDF68",
@@ -6097,7 +6070,7 @@
 "class": null
 },
 "Skyrim.esm:04B155": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Dawnguard.esm:00D260",
 "offset": [
 -0.6,
 22.7,
@@ -6108,10 +6081,10 @@
 "placed": 2,
 "edid": "EnchIronWarAxeFire01",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:2E4CB5"
+"like": "Skyrim.esm:0C841C"
 },
 "Skyrim.esm:04B451": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.0,
 19.5,
@@ -6122,7 +6095,7 @@
 "placed": 1,
 "edid": "EnchSteelSwordFire01",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:04B454": {
 "light": "Skyrim.esm:039E0E",
@@ -6151,21 +6124,21 @@
 "class": null
 },
 "Skyrim.esm:04C5CF": {
-"light": "Skyrim.esm:077761",
+"light": "Skyrim.esm:059B71",
 "offset": [
-1.9,
--33.1,
-160.8
+2.0,
+-29.5,
+156.4
 ],
 "how": "by class",
 "lit": 0,
 "placed": 1,
 "edid": "GiantCampfire01BurningSnow01B",
 "class": "flame",
-"like": "Skyrim.esm:051577"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:04C6CA": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.6,
 25.2,
@@ -6176,7 +6149,7 @@
 "placed": 2,
 "edid": "StaffFirebolt",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:04D9FF": {
 "light": "Skyrim.esm:08799C",
@@ -6205,7 +6178,7 @@
 "class": "fungus"
 },
 "Skyrim.esm:04DA03": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 2.7,
 -5.6,
@@ -6216,10 +6189,10 @@
 "placed": 264,
 "edid": "FloraMushroom01Small",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:04DA04": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -10.1,
 -0.4,
@@ -6230,7 +6203,7 @@
 "placed": 376,
 "edid": "FloraMushroom02",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:04DA05": {
 "light": "Skyrim.esm:08824B",
@@ -6285,7 +6258,7 @@
 "class": "fungus"
 },
 "Skyrim.esm:04DA09": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -10.2,
 0.2,
@@ -6296,7 +6269,7 @@
 "placed": 111,
 "edid": "FloraMushroom04Small",
 "class": "fungus",
-"like": "Skyrim.esm:04DA08"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:04DA0A": {
 "light": "Skyrim.esm:08824B",
@@ -6336,10 +6309,10 @@
 "placed": 281,
 "edid": "FloraMushroom06",
 "class": "fungus",
-"like": "Skyrim.esm:04D9FF"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:04DA1F": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 2.8,
 -5.1,
@@ -6350,7 +6323,7 @@
 "placed": 88,
 "edid": "FloraMushroom06Small",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:04DA20": {
 "light": "Skyrim.esm:088238",
@@ -6366,7 +6339,7 @@
 "class": "fungus"
 },
 "Skyrim.esm:04DA22": {
-"light": "Skyrim.esm:0B9E83",
+"light": "Skyrim.esm:08799C",
 "offset": [
 1.6,
 -1.3,
@@ -6377,10 +6350,10 @@
 "placed": 30,
 "edid": "Mushroom03",
 "class": "fungus",
-"like": "Skyrim.esm:04DA00"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:04DA23": {
-"light": "HearthFires.esm:000BC6",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -0.1,
 -2.0,
@@ -6391,10 +6364,10 @@
 "placed": 38,
 "edid": "Mushroom04",
 "class": "fungus",
-"like": "Skyrim.esm:07EE01"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:04DA24": {
-"light": "Skyrim.esm:0B9E83",
+"light": "Skyrim.esm:08799C",
 "offset": [
 0.6,
 -0.2,
@@ -6405,10 +6378,10 @@
 "placed": 24,
 "edid": "Mushroom05",
 "class": "fungus",
-"like": "Skyrim.esm:04DA00"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:04DA25": {
-"light": "Skyrim.esm:0B9E83",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -0.5,
 1.2,
@@ -6419,7 +6392,7 @@
 "placed": 31,
 "edid": "Mushroom06",
 "class": "fungus",
-"like": "Skyrim.esm:04DA00"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:051577": {
 "light": "Skyrim.esm:077761",
@@ -6461,7 +6434,7 @@
 "class": "flame"
 },
 "Skyrim.esm:054175": {
-"light": "Skyrim.esm:0DA628",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 0.1,
@@ -6472,10 +6445,10 @@
 "placed": 45,
 "edid": "SpitPotClosed01",
 "class": "flame",
-"like": "Skyrim.esm:054173"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:054181": {
-"light": "Skyrim.esm:039E0E",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.8,
 -0.0,
@@ -6486,7 +6459,7 @@
 "placed": 117,
 "edid": "SpitPotOpenLoose01",
 "class": "flame",
-"like": "Skyrim.esm:04B454"
+"like": "Skyrim.esm:0C842B"
 },
 "Skyrim.esm:055F1D": {
 "light": "Dawnguard.esm:00BF49",
@@ -6894,7 +6867,7 @@
 "like": "Dawnguard.esm:00BF4B"
 },
 "Skyrim.esm:05753E": {
-"light": "Skyrim.esm:02EDF5",
+"light": "Skyrim.esm:088241",
 "offset": [
 -0.3,
 0.0,
@@ -6905,7 +6878,7 @@
 "placed": 11,
 "edid": "SLGDArchFire02",
 "class": "flame",
-"like": "Skyrim.esm:0EA69F"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:057596": {
 "light": "Skyrim.esm:088237",
@@ -6922,7 +6895,7 @@
 "like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:058301": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:088241",
 "offset": [
 3.5,
 -0.8,
@@ -6933,10 +6906,10 @@
 "placed": 1,
 "edid": "C06EternalFlameSconce",
 "class": "flame",
-"like": "Skyrim.esm:019E27"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:059B63": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -36.5,
 0.0,
@@ -6947,7 +6920,7 @@
 "placed": 10,
 "edid": "FarmIntWallHearth01",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:059ED6": {
 "light": "Skyrim.esm:036464",
@@ -6963,7 +6936,7 @@
 "class": "flame"
 },
 "Skyrim.esm:05AC24": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -36.5,
 0.0,
@@ -6974,7 +6947,7 @@
 "placed": 15,
 "edid": "FarmIntWallHearth02",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:05AD5B": {
 "light": "Skyrim.esm:0B9BE7",
@@ -7055,7 +7028,7 @@
 "class": "flame"
 },
 "Skyrim.esm:05AFF2": {
-"light": "Skyrim.esm:088237",
+"light": "Skyrim.esm:059B71",
 "offset": [
 -0.0,
 0.0,
@@ -7066,7 +7039,7 @@
 "placed": 6,
 "edid": "FarmInt2Hearth02",
 "class": "flame",
-"like": "Skyrim.esm:01B069"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:05BDB2": {
 "light": "Skyrim.esm:02EE04",
@@ -7228,7 +7201,7 @@
 "class": "flame"
 },
 "Skyrim.esm:05F221": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:088241",
 "offset": [
 0.0,
 0.0,
@@ -7239,7 +7212,7 @@
 "placed": 38,
 "edid": "ImpCandelabraNoCandle",
 "class": "flame",
-"like": "Skyrim.esm:068ADB"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:05F222": {
 "light": "Skyrim.esm:088241",
@@ -7346,7 +7319,7 @@
 "class": "flame"
 },
 "Skyrim.esm:061BFD": {
-"light": "Skyrim.esm:0897B4",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.0,
 0.0,
@@ -7357,10 +7330,10 @@
 "placed": 1,
 "edid": "RuinsSconceBaseNoShadowice",
 "class": "flame",
-"like": "Dawnguard.esm:01433E"
+"like": "Skyrim.esm:0C842B"
 },
 "Skyrim.esm:061C82": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:088241",
 "offset": [
 3.5,
 -0.8,
@@ -7371,7 +7344,7 @@
 "placed": 6,
 "edid": "RuinsSconceAndBaseice",
 "class": "flame",
-"like": "Skyrim.esm:019E27"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:064B39": {
 "light": "Skyrim.esm:0B9522",
@@ -7439,7 +7412,7 @@
 "class": "lamp"
 },
 "Skyrim.esm:06DA93": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -0.5,
 -0.1,
@@ -7450,7 +7423,7 @@
 "placed": 56,
 "edid": "SkyHavenTorchPillar01",
 "class": "flame",
-"like": "Skyrim.esm:0183F5"
+"like": "Skyrim.esm:05AD5B"
 },
 "Skyrim.esm:06ED62": {
 "light": "Skyrim.esm:02EDF0",
@@ -7466,7 +7439,7 @@
 "class": null
 },
 "Skyrim.esm:070B9B": {
-"light": "Skyrim.esm:039E0E",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.0,
 0.0,
@@ -7477,10 +7450,10 @@
 "placed": 101,
 "edid": "TrapNorFirePlate01",
 "class": "flame",
-"like": "Skyrim.esm:04B454"
+"like": "Skyrim.esm:0C842B"
 },
 "Skyrim.esm:070B9C": {
-"light": "Skyrim.esm:039E0E",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.0,
 0.0,
@@ -7491,7 +7464,7 @@
 "placed": 81,
 "edid": "TrapNorFirePlateSafe01",
 "class": "flame",
-"like": "Skyrim.esm:04B454"
+"like": "Skyrim.esm:0C842B"
 },
 "Skyrim.esm:0722BD": {
 "light": "Skyrim.esm:059B71",
@@ -7528,7 +7501,7 @@
 ],
 "how": "measured",
 "lit": 52,
-"placed": 322,
+"placed": 324,
 "edid": "BoneDeerSkullHornedStatic",
 "class": null
 },
@@ -7717,7 +7690,7 @@
 "class": "window"
 },
 "Skyrim.esm:07B9F0": {
-"light": "Skyrim.esm:074ED6",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 -28.6,
 -2.2,
@@ -7728,10 +7701,10 @@
 "placed": 1,
 "edid": "CaveGRoomDoor04UF",
 "class": "flame",
-"like": "Skyrim.esm:07BA01"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07B9F2": {
-"light": "Dragonborn.esm:0327BF",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 80.6,
 -88.9,
@@ -7742,10 +7715,10 @@
 "placed": 3,
 "edid": "CaveGRoomCorner01UF",
 "class": "flame",
-"like": "Dragonborn.esm:03D441"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07B9F4": {
-"light": "Skyrim.esm:074ED6",
+"light": "Skyrim.esm:059A93",
 "offset": [
 13.4,
 -1.8,
@@ -7756,10 +7729,10 @@
 "placed": 5,
 "edid": "CaveGRoomMid01UF",
 "class": "flame",
-"like": "Skyrim.esm:07BA01"
+"like": "Skyrim.esm:024F20"
 },
 "Skyrim.esm:07B9F5": {
-"light": "Dragonborn.esm:0327BF",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 -90.3,
 -89.0,
@@ -7770,10 +7743,10 @@
 "placed": 2,
 "edid": "CaveGRoomCorner04UF",
 "class": "flame",
-"like": "Dragonborn.esm:03D441"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07B9F6": {
-"light": "Dragonborn.esm:0327BF",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 -71.9,
 -12.2,
@@ -7784,10 +7757,10 @@
 "placed": 1,
 "edid": "CaveGRoomWall04UF",
 "class": "flame",
-"like": "Dragonborn.esm:03D441"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07B9F7": {
-"light": "Dragonborn.esm:0327BF",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 65.5,
 -9.4,
@@ -7798,10 +7771,10 @@
 "placed": 3,
 "edid": "CaveGRoomWall02UF",
 "class": "flame",
-"like": "Dragonborn.esm:03D441"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07B9F8": {
-"light": "Skyrim.esm:074ED6",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 -11.8,
 36.5,
@@ -7812,10 +7785,10 @@
 "placed": 1,
 "edid": "CaveGRoomDoorB03UF",
 "class": "flame",
-"like": "Skyrim.esm:07BA01"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07B9F9": {
-"light": "Skyrim.esm:074ED6",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 -19.3,
 36.5,
@@ -7826,7 +7799,7 @@
 "placed": 1,
 "edid": "CaveGRoomInCorner04UF",
 "class": "flame",
-"like": "Skyrim.esm:07BA01"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07B9FF": {
 "light": "Skyrim.esm:059A93",
@@ -7856,7 +7829,7 @@
 "class": "flame"
 },
 "Skyrim.esm:07BA02": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -19.7,
 -228.3,
@@ -7867,10 +7840,10 @@
 "placed": 1,
 "edid": "CaveGHallRamp02UF",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:07BA04": {
-"light": "Skyrim.esm:074ED6",
+"light": "Skyrim.esm:059A93",
 "offset": [
 29.2,
 -52.7,
@@ -7881,10 +7854,10 @@
 "placed": 1,
 "edid": "CaveGHall2Way02UF",
 "class": "flame",
-"like": "Skyrim.esm:07BA01"
+"like": "Skyrim.esm:024F20"
 },
 "Skyrim.esm:07BA05": {
-"light": "Skyrim.esm:03F29D",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -7.1,
 118.9,
@@ -7895,10 +7868,10 @@
 "placed": 1,
 "edid": "WRUnderForgeCistern01",
 "class": "flame",
-"like": "Skyrim.esm:0368B6"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Skyrim.esm:07BA1B": {
-"light": "Dragonborn.esm:0327BF",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 11.7,
 -99.0,
@@ -7909,7 +7882,7 @@
 "placed": 1,
 "edid": "WRUnderforgedoor01",
 "class": "flame",
-"like": "Dragonborn.esm:03D441"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07BA1C": {
 "light": "Skyrim.esm:0AF8BA",
@@ -7926,7 +7899,7 @@
 "like": "Skyrim.esm:035F49"
 },
 "Skyrim.esm:07BA22": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:077FCE",
 "offset": [
 -6.6,
 63.9,
@@ -7937,10 +7910,10 @@
 "placed": 4,
 "edid": "WRUnderForgeCistern01Basin",
 "class": "flame",
-"like": "Skyrim.esm:05F227"
+"like": "Skyrim.esm:0616F0"
 },
 "Skyrim.esm:07BA48": {
-"light": "King of the Murkmire.esp:1F4F1B",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 -18.4,
 -18.8,
@@ -7951,7 +7924,7 @@
 "placed": 1,
 "edid": "WRSkyForge01Door01",
 "class": "flame",
-"like": "Skyrim.esm:0DDF4C"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:07D901": {
 "light": "Skyrim.esm:0B6466",
@@ -8059,7 +8032,7 @@
 "like": "Skyrim.esm:101592"
 },
 "Skyrim.esm:07F8AB": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -8070,7 +8043,7 @@
 "placed": 6,
 "edid": "Campfire01LandOffCoastBeach",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Skyrim.esm:0812C4": {
 "light": "Skyrim.esm:088238",
@@ -8115,7 +8088,7 @@
 "like": "Skyrim.esm:07EA42"
 },
 "Skyrim.esm:08278D": {
-"light": "Skyrim.esm:0B215E",
+"light": "Skyrim.esm:088241",
 "offset": [
 -0.0,
 0.0,
@@ -8126,7 +8099,7 @@
 "placed": 93,
 "edid": "WRBrazier01",
 "class": "flame",
-"like": "Skyrim.esm:01F249"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:082E18": {
 "light": "Skyrim.esm:01FD9B",
@@ -8207,7 +8180,7 @@
 "class": "flame"
 },
 "Skyrim.esm:0860C1": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -8218,7 +8191,7 @@
 "placed": 9,
 "edid": "Campfire01LandOffSnow",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Skyrim.esm:0877F3": {
 "light": "Skyrim.esm:021660",
@@ -8300,7 +8273,7 @@
 "class": "lamp"
 },
 "Skyrim.esm:08F723": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:088241",
 "offset": [
 0.0,
 -0.0,
@@ -8311,7 +8284,7 @@
 "placed": 1,
 "edid": "dunLostEchoCaveUrn",
 "class": "flame",
-"like": "Skyrim.esm:019E27"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:0905E3": {
 "light": "Skyrim.esm:077FCE",
@@ -8325,7 +8298,7 @@
 "placed": 2,
 "edid": "TGRCandlestickActivator",
 "class": "flame",
-"like": "Skyrim.esm:0617B1"
+"like": "Skyrim.esm:0616F0"
 },
 "Skyrim.esm:090726": {
 "light": "Skyrim.esm:0BCC9D",
@@ -8406,7 +8379,7 @@
 "class": "flame"
 },
 "Skyrim.esm:09151F": {
-"light": "Skyrim.esm:0DA628",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 16.0,
@@ -8417,7 +8390,7 @@
 "placed": 1,
 "edid": "RemovableTorch01",
 "class": "flame",
-"like": "Skyrim.esm:054173"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:093A89": {
 "light": "Dragonborn.esm:02BCA4",
@@ -8461,7 +8434,7 @@
 "class": "fungus"
 },
 "Skyrim.esm:097831": {
-"light": "Skyrim.esm:02EE00",
+"light": "Skyrim.esm:0879AC",
 "offset": [
 -0.1,
 -6.2,
@@ -8472,10 +8445,10 @@
 "placed": 7,
 "edid": "RuinsWallSconceSnow",
 "class": "flame",
-"like": "Skyrim.esm:01B410"
+"like": "Skyrim.esm:0E7C2B"
 },
 "Skyrim.esm:0982D5": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:088241",
 "offset": [
 3.5,
 -0.8,
@@ -8486,10 +8459,10 @@
 "placed": 8,
 "edid": "RuinsSconceAndBaseSnow",
 "class": "flame",
-"like": "Skyrim.esm:019E27"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:0982D6": {
-"light": "Skyrim.esm:0897B4",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 0.0,
 0.0,
@@ -8500,7 +8473,7 @@
 "placed": 1,
 "edid": "RuinsSconceBaseSnow",
 "class": "flame",
-"like": "Dawnguard.esm:01433E"
+"like": "Skyrim.esm:0C842B"
 },
 "Skyrim.esm:098593": {
 "light": "moonpath.esp:04AEAD",
@@ -8529,7 +8502,7 @@
 "class": null
 },
 "Skyrim.esm:0997FE": {
-"light": "Skyrim.esm:0DA628",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.3,
 0.1,
@@ -8540,10 +8513,10 @@
 "placed": 9,
 "edid": "SpitPotClosed01AlchemyCommon",
 "class": "flame",
-"like": "Skyrim.esm:054173"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:0997FF": {
-"light": "Skyrim.esm:0A56A9",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 -0.1,
 -0.0,
@@ -8554,10 +8527,10 @@
 "placed": 4,
 "edid": "SpitPotClosedLoose01AlchemyCommon",
 "class": "flame",
-"like": "Skyrim.esm:054174"
+"like": "Skyrim.esm:0B9FAD"
 },
 "Skyrim.esm:099F23": {
-"light": "Skyrim.esm:0FFF48",
+"light": "Skyrim.esm:059B71",
 "offset": [
 602.1,
 1108.5,
@@ -8568,13 +8541,13 @@
 "placed": 1,
 "edid": "WRSkyForge01LOD",
 "class": "flame",
-"like": "Skyrim.esm:0FFF43"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:09C8D3": {
 "light": "Skyrim.esm:03F29D",
 "offset": [
-2702.5,
-1164.1,
+2734.1,
+-1087.8,
 1211.6
 ],
 "how": "by class",
@@ -8585,7 +8558,7 @@
 "like": "Skyrim.esm:078A6C"
 },
 "Skyrim.esm:09DA5F": {
-"light": "Skyrim.esm:03611F",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -2.3,
 0.5,
@@ -8596,7 +8569,7 @@
 "placed": 1,
 "edid": "MerchantWinterholdFrozenHearthChest",
 "class": "flame",
-"like": "Skyrim.esm:086017"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:09DC6B": {
 "light": "Skyrim.esm:074ED2",
@@ -8625,7 +8598,7 @@
 "class": null
 },
 "Skyrim.esm:09F25D": {
-"light": "Skyrim.esm:075C32",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.0,
 12.7,
@@ -8636,10 +8609,10 @@
 "placed": 1,
 "edid": "SkyforgeSteelDagger",
 "class": "flame",
-"like": "Dawnguard.esm:014E97"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:0A2989": {
-"light": "Skyrim.esm:03611F",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -2.3,
 0.5,
@@ -8650,7 +8623,7 @@
 "placed": 1,
 "edid": "MerchantSolitudeSybilleStentorChest",
 "class": "flame",
-"like": "Skyrim.esm:086017"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:0A34E6": {
 "light": "Skyrim.esm:0B33F0",
@@ -8666,7 +8639,7 @@
 "class": null
 },
 "Skyrim.esm:0A3EFF": {
-"light": "Skyrim.esm:03611F",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -2.3,
 0.5,
@@ -8677,7 +8650,7 @@
 "placed": 1,
 "edid": "MerchantWindhelmCandlehearthHallChest",
 "class": "flame",
-"like": "Skyrim.esm:086017"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:0A5606": {
 "light": "Skyrim.esm:088238",
@@ -8721,7 +8694,7 @@
 "class": null
 },
 "Skyrim.esm:0A698F": {
-"light": "Skyrim.esm:075C32",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.0,
 17.5,
@@ -8732,7 +8705,7 @@
 "placed": 2,
 "edid": "EnchSteelGreatswordFire03",
 "class": "flame",
-"like": "Dawnguard.esm:014E97"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:0A6C19": {
 "light": "Skyrim.esm:088245",
@@ -8961,7 +8934,7 @@
 "class": "lamp"
 },
 "Skyrim.esm:0B832E": {
-"light": "Skyrim.esm:0DA628",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 673.3,
 1083.1,
@@ -8972,7 +8945,7 @@
 "placed": 1,
 "edid": "WRSkyforge01Decorations01",
 "class": "flame",
-"like": "Skyrim.esm:054173"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:0B93DB": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -9014,21 +8987,21 @@
 "class": "flame"
 },
 "Skyrim.esm:0BBCF1": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--4.9,
-254.2,
-28.2
+-6.9,
+260.1,
+28.3
 ],
 "how": "by class",
 "lit": 0,
 "placed": 1,
 "edid": "CraftingBlackSmithForgeSkyforge",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:0BD064": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:088241",
 "offset": [
 -0.0,
 0.0,
@@ -9039,13 +9012,13 @@
 "placed": 54,
 "edid": "SOVBrazier01",
 "class": "flame",
-"like": "Skyrim.esm:019E27"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:0BEC2C": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--0.2,
-33.9,
+0.5,
+-33.9,
 512.0
 ],
 "how": "by class",
@@ -9053,12 +9026,12 @@
 "placed": 35,
 "edid": "RTFireplace01",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:0BF407": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
--4.7,
+-4.8,
 0.8,
 0.2
 ],
@@ -9067,13 +9040,13 @@
 "placed": 1,
 "edid": "EnchEbonyBowFire06",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:0BF880": {
-"light": "Skyrim.esm:088237",
+"light": "Skyrim.esm:059B71",
 "offset": [
--0.2,
-33.9,
+0.5,
+-33.9,
 768.0
 ],
 "how": "by class",
@@ -9081,24 +9054,24 @@
 "placed": 1,
 "edid": "RTFireplaceTall01",
 "class": "flame",
-"like": "Skyrim.esm:01B069"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:0BF9E1": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--9.2,
-166.0,
-29.3
+-12.0,
+171.5,
+29.5
 ],
 "how": "by class",
 "lit": 0,
 "placed": 2,
 "edid": "CraftingBlackSmithForgeWR",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:0BFBA7": {
-"light": "Skyrim.esm:0BCC9D",
+"light": "Skyrim.esm:0879AC",
 "offset": [
 0.1,
 -1.6,
@@ -9109,7 +9082,7 @@
 "placed": 2,
 "edid": "CaveLamp01_LightSN",
 "class": "lamp",
-"like": "Skyrim.esm:03E62F"
+"like": "Skyrim.esm:0E7C2D"
 },
 "Skyrim.esm:0C0C6E": {
 "light": "Skyrim.esm:059B71",
@@ -9191,7 +9164,7 @@
 "class": "flame"
 },
 "Skyrim.esm:0C3DF4": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 1.3,
 14.6,
@@ -9202,7 +9175,7 @@
 "placed": 1,
 "edid": "EnchImperialSwordFire1",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:0C4BC1": {
 "light": "Skyrim.esm:088237",
@@ -9231,7 +9204,7 @@
 "class": "flame"
 },
 "Skyrim.esm:0C4DE5": {
-"light": "Dragonborn.esm:032691",
+"light": "evgSIRENROOT.esm:014BB8",
 "offset": [
 -0.1,
 0.0,
@@ -9242,10 +9215,10 @@
 "placed": 7,
 "edid": "dunKilkreathCrystalPedestal",
 "class": "crystal",
-"like": "Skyrim.esm:0D7AFF"
+"like": "Update.esm:003170"
 },
 "Skyrim.esm:0C4F00": {
-"light": "Skyrim.esm:0FFF48",
+"light": "evgSIRENROOT.esm:01F173",
 "offset": [
 0.2,
 0.0,
@@ -9256,7 +9229,7 @@
 "placed": 25,
 "edid": "dunKilkreathCrystal",
 "class": "crystal",
-"like": "Nyhus.esp:08B719"
+"like": "evgSIRENROOT.esm:01F16D"
 },
 "Skyrim.esm:0C56C4": {
 "light": "Skyrim.esm:03611F",
@@ -9280,12 +9253,12 @@
 ],
 "how": "measured",
 "lit": 3,
-"placed": 8,
+"placed": 9,
 "edid": "Campfire01LandBurningFallForestDirt01",
 "class": "flame"
 },
 "Skyrim.esm:0C7A2E": {
-"light": "Skyrim.esm:088252",
+"light": "Skyrim.esm:0B6466",
 "offset": [
 -3.6,
 -1.9,
@@ -9296,7 +9269,7 @@
 "placed": 2,
 "edid": "CaveLamp02_LightSN",
 "class": "lamp",
-"like": "Skyrim.esm:03E631"
+"like": "Skyrim.esm:0B7A0E"
 },
 "Skyrim.esm:0C841C": {
 "light": "Dawnguard.esm:00D260",
@@ -9338,7 +9311,7 @@
 "class": "glow"
 },
 "Skyrim.esm:0CACD9": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -12.4,
 7.6,
@@ -9349,10 +9322,10 @@
 "placed": 14,
 "edid": "BlackreachGiantMush03",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CACDA": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 33.8,
 -73.1,
@@ -9363,10 +9336,10 @@
 "placed": 10,
 "edid": "BlackreachGiantMush04",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CACDB": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 18.9,
 67.4,
@@ -9377,10 +9350,10 @@
 "placed": 3,
 "edid": "BlackreachGiantMush05",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1DD740"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CACDC": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -18.0,
 -21.8,
@@ -9391,10 +9364,10 @@
 "placed": 3,
 "edid": "BlackreachGiantMush01",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CACDD": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 0.1,
 0.9,
@@ -9405,24 +9378,24 @@
 "placed": 5,
 "edid": "BlackreachGiantMush02",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CAE0B": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--9.2,
-166.0,
-29.3
+-12.0,
+171.5,
+29.5
 ],
 "how": "by class",
 "lit": 0,
-"placed": 61,
+"placed": 62,
 "edid": "CraftingBlackSmithForge",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:0CB93B": {
-"light": "Skyrim.esm:036464",
+"light": "Skyrim.esm:059B71",
 "offset": [
 -0.8,
 2.6,
@@ -9433,7 +9406,7 @@
 "placed": 4,
 "edid": "WHfireplace03",
 "class": "flame",
-"like": "Skyrim.esm:059ED6"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:0CBB23": {
 "light": "Skyrim.esm:0AF8BA",
@@ -9488,7 +9461,7 @@
 "class": "ember"
 },
 "Skyrim.esm:0CE026": {
-"light": "Skyrim.esm:02EE00",
+"light": "Skyrim.esm:0879AC",
 "offset": [
 -0.0,
 0.0,
@@ -9499,10 +9472,10 @@
 "placed": 61,
 "edid": "ImpCandelabraCandle02",
 "class": "flame",
-"like": "Skyrim.esm:01B410"
+"like": "Skyrim.esm:0E7C2B"
 },
 "Skyrim.esm:0CE0B4": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -4.3,
 -5.1,
@@ -9513,10 +9486,10 @@
 "placed": 41,
 "edid": "BlackreachSmallMushroom02",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CE0B5": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 8.3,
 -17.9,
@@ -9527,10 +9500,10 @@
 "placed": 32,
 "edid": "BlackreachSmallMushroom03",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CE0B6": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 5.2,
 16.8,
@@ -9541,10 +9514,10 @@
 "placed": 28,
 "edid": "BlackreachSmallMushroom04",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CE0B7": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -0.1,
 0.9,
@@ -9555,10 +9528,10 @@
 "placed": 13,
 "edid": "BlackreachSmallMushroom05",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CE0B8": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -2.7,
 1.7,
@@ -9569,10 +9542,10 @@
 "placed": 85,
 "edid": "BlackreachSmallMushroom01",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CE0BF": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -16.0,
 -0.6,
@@ -9583,10 +9556,10 @@
 "placed": 109,
 "edid": "BlackreachTinyMushroom02",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CE0C0": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -15.5,
 12.8,
@@ -9597,13 +9570,13 @@
 "placed": 297,
 "edid": "BlackreachTinyMushroom01",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0CE0CB": {
 "light": "evgSIRENROOT.esm:014BB8",
 "offset": [
-15.6,
-6.3,
+16.7,
+-2.4,
 41.9
 ],
 "how": "by class",
@@ -9698,7 +9671,7 @@
 "like": "Nyhus.esp:0826F0"
 },
 "Skyrim.esm:0CE0D2": {
-"light": "Dragonborn.esm:032691",
+"light": "evgSIRENROOT.esm:014BB7",
 "offset": [
 -0.6,
 3.1,
@@ -9709,7 +9682,7 @@
 "placed": 23,
 "edid": "BlackreachCrystalS03",
 "class": "crystal",
-"like": "Skyrim.esm:0D7AFF"
+"like": "Update.esm:0031EE"
 },
 "Skyrim.esm:0CE0D3": {
 "light": "Dawnguard.esm:00BF49",
@@ -9782,7 +9755,7 @@
 "like": "Dawnguard.esm:00BF4B"
 },
 "Skyrim.esm:0CE0D8": {
-"light": "Dragonborn.esm:032691",
+"light": "evgSIRENROOT.esm:014BB8",
 "offset": [
 -3.8,
 -2.1,
@@ -9793,7 +9766,7 @@
 "placed": 59,
 "edid": "BlackreachCrystalM01",
 "class": "crystal",
-"like": "Skyrim.esm:0D7AFF"
+"like": "Update.esm:003170"
 },
 "Skyrim.esm:0CE739": {
 "light": "Skyrim.esm:0BCC9D",
@@ -9850,7 +9823,7 @@
 "like": "Update.esm:0031EE"
 },
 "Skyrim.esm:0D1B0C": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -15.5,
 12.8,
@@ -9861,7 +9834,7 @@
 "placed": 57,
 "edid": "BlackreachTinyMushroom01Dirt01",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0D2F8E": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -9905,35 +9878,35 @@
 "class": null
 },
 "Skyrim.esm:0D61B6": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
-10.4,
-5.3,
-114.5
+14.3,
+7.1,
+155.3
 ],
 "how": "by class",
 "lit": 0,
 "placed": 53,
 "edid": "BFXFireVol01",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:0D61BE": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--17.4,
--8.1,
-124.6
+-29.8,
+-14.3,
+200.7
 ],
 "how": "by class",
 "lit": 0,
 "placed": 18,
 "edid": "BFXFireVolCorner",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:0D6D0E": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 0.6,
 -0.3,
@@ -9944,7 +9917,7 @@
 "placed": 5,
 "edid": "SFirePlaceStack01",
 "class": "flame",
-"like": "Skyrim.esm:0183F5"
+"like": "Skyrim.esm:05AD5B"
 },
 "Skyrim.esm:0D7AFF": {
 "light": "Dragonborn.esm:032691",
@@ -10001,7 +9974,7 @@
 "like": "Skyrim.esm:086015"
 },
 "Skyrim.esm:0DAB8A": {
-"light": "Skyrim.esm:03611F",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -0.3,
 -0.6,
@@ -10012,7 +9985,7 @@
 "placed": 12,
 "edid": "SovCandleStick02Static",
 "class": "flame",
-"like": "Skyrim.esm:086016"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:0DAB8B": {
 "light": "Skyrim.esm:0B9BE7",
@@ -10041,7 +10014,7 @@
 "class": "flame"
 },
 "Skyrim.esm:0DB684": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -16.0,
 -0.6,
@@ -10052,10 +10025,10 @@
 "placed": 2,
 "edid": "BlackreachTinyMushroom02Dirt01",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0DB68B": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.1,
 -1.7,
@@ -10066,10 +10039,10 @@
 "placed": 14,
 "edid": "FloraMushroom03Dirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA06"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0DB6BC": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -10.1,
 -0.4,
@@ -10080,10 +10053,10 @@
 "placed": 24,
 "edid": "FloraMushroom02Dirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0DB9CE": {
-"light": "Dragonborn.esm:0336E8",
+"light": "Skyrim.esm:08799C",
 "offset": [
 19.7,
 23.4,
@@ -10094,7 +10067,7 @@
 "placed": 8,
 "edid": "BlackreachEpicMushroom01",
 "class": "fungus",
-"like": "Journey to Baan Malur.esp:1E2889"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0DC2B7": {
 "light": "Skyrim.esm:088238",
@@ -10124,7 +10097,7 @@
 "class": null
 },
 "Skyrim.esm:0DCC1D": {
-"light": "Skyrim.esm:088241",
+"light": "Skyrim.esm:02F363",
 "offset": [
 8.0,
 -13.1,
@@ -10135,10 +10108,10 @@
 "placed": 2,
 "edid": "WRIntCastleFloorFirePit01",
 "class": "flame",
-"like": "Skyrim.esm:0318EC"
+"like": "Skyrim.esm:0C3D37"
 },
 "Skyrim.esm:0DD47A": {
-"light": "Skyrim.esm:0B735D",
+"light": "Skyrim.esm:059B71",
 "offset": [
 0.6,
 53.7,
@@ -10149,10 +10122,10 @@
 "placed": 9,
 "edid": "SMdEFireplace01",
 "class": "flame",
-"like": "Skyrim.esm:01B065"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:0DD676": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -10.1,
 -0.4,
@@ -10163,10 +10136,10 @@
 "placed": 39,
 "edid": "FloraMushroom02FallForestDirt",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0DD679": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.7,
 -3.0,
@@ -10177,10 +10150,10 @@
 "placed": 17,
 "edid": "FloraMushroom02SmallFallForestDirt",
 "class": "fungus",
-"like": "Skyrim.esm:04DA05"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0DD683": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -2.4,
 -2.1,
@@ -10191,10 +10164,10 @@
 "placed": 45,
 "edid": "FloraMushroom03SmallFallForestGrass",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0DFB41": {
-"light": "Skyrim.esm:039E0E",
+"light": "Dragonborn.esm:0336E8",
 "offset": [
 -0.0,
 1.7,
@@ -10205,7 +10178,7 @@
 "placed": 1,
 "edid": "RTKeepFirePit01",
 "class": "flame",
-"like": "Skyrim.esm:04B454"
+"like": "Skyrim.esm:0C842B"
 },
 "Skyrim.esm:0E0E95": {
 "light": "Skyrim.esm:088238",
@@ -10246,7 +10219,7 @@
 "placed": 21,
 "edid": "FloraMushroom01FallForestDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04D9FF"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0E72C6": {
 "light": "Skyrim.esm:0879AC",
@@ -10496,7 +10469,7 @@
 "class": "flame"
 },
 "Skyrim.esm:0EA901": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -10507,7 +10480,7 @@
 "placed": 5,
 "edid": "Campfire01LandOffDirt01",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Skyrim.esm:0EC19D": {
 "light": "Skyrim.esm:074ED6",
@@ -10523,7 +10496,7 @@
 "class": "unlit"
 },
 "Skyrim.esm:0EC19E": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.0,
 -5.9,
@@ -10534,10 +10507,10 @@
 "placed": 1,
 "edid": "UnderforgeTotem1",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:0EC1A1": {
-"light": "Skyrim.esm:021660",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.0,
 0.6,
@@ -10548,7 +10521,7 @@
 "placed": 1,
 "edid": "UnderforgeTotem2",
 "class": "flame",
-"like": "Skyrim.esm:013B42"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:0EC1A2": {
 "light": "ccBGSSSE025-AdvDSGS.esm:000C73",
@@ -10576,10 +10549,10 @@
 "placed": 7,
 "edid": "FloraMushroom01ReachDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04D9FF"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0ECA58": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.7,
 -3.0,
@@ -10590,10 +10563,10 @@
 "placed": 3,
 "edid": "FloraMushroom02SmallReachDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA05"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0ECA59": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.1,
 -1.7,
@@ -10604,10 +10577,10 @@
 "placed": 11,
 "edid": "FloraMushroom03ReachDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA06"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0ECA5B": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.2,
 -2.3,
@@ -10618,10 +10591,10 @@
 "placed": 1,
 "edid": "FloraMushroom04ReachDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA08"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0ECA5C": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -10.2,
 0.2,
@@ -10632,10 +10605,10 @@
 "placed": 3,
 "edid": "FloraMushroom04SmallReachDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA08"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0ECA5D": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.9,
 -0.5,
@@ -10646,10 +10619,10 @@
 "placed": 6,
 "edid": "FloraMushroom05ReachDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA0A"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0EF2D6": {
-"light": "King of the Murkmire.esp:1F4F1B",
+"light": "Dragonborn.esm:0327AF",
 "offset": [
 -0.9,
 -2.8,
@@ -10660,24 +10633,24 @@
 "placed": 6,
 "edid": "TG09NocturnalFXFirePurple",
 "class": "flame",
-"like": "Skyrim.esm:0DDF4C"
+"like": "Dragonborn.esm:03D442"
 },
 "Skyrim.esm:0EF77F": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
--17.2,
--2.0,
-133.4
+-27.3,
+-3.7,
+200.7
 ],
 "how": "by class",
 "lit": 0,
 "placed": 29,
 "edid": "BFXFireVolCornerRound",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:0F2AC6": {
-"light": "Skyrim.esm:0B735D",
+"light": "Skyrim.esm:059B71",
 "offset": [
 -51.1,
 -38.6,
@@ -10688,10 +10661,10 @@
 "placed": 12,
 "edid": "BFXFireVolCornerRoundNoFloor",
 "class": "flame",
-"like": "Skyrim.esm:01B065"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:0F3E57": {
-"light": "Skyrim.esm:08824B",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -5.7,
 -3.0,
@@ -10702,7 +10675,7 @@
 "placed": 6,
 "edid": "FloraMushroom02SmallDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA05"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0F4782": {
 "light": "Skyrim.esm:059A93",
@@ -10718,7 +10691,7 @@
 "class": null
 },
 "Skyrim.esm:0F4850": {
-"light": "Skyrim.esm:03611F",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -0.0,
 1.6,
@@ -10729,10 +10702,10 @@
 "placed": 10,
 "edid": "FarmIntLHFirePit01",
 "class": "flame",
-"like": "Skyrim.esm:086017"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:0F4854": {
-"light": "Skyrim.esm:03611F",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 -0.0,
 -0.0,
@@ -10743,10 +10716,10 @@
 "placed": 7,
 "edid": "FarmIntLHFirePit02",
 "class": "flame",
-"like": "Skyrim.esm:086017"
+"like": "Skyrim.esm:0DAB8B"
 },
 "Skyrim.esm:0F4859": {
-"light": "Skyrim.esm:074ED6",
+"light": "Skyrim.esm:059A93",
 "offset": [
 -1.6,
 0.2,
@@ -10757,10 +10730,10 @@
 "placed": 18,
 "edid": "FarmIntLHFirePit03",
 "class": "flame",
-"like": "Skyrim.esm:07BA01"
+"like": "Skyrim.esm:024F20"
 },
 "Skyrim.esm:0F491C": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -10771,10 +10744,10 @@
 "placed": 3,
 "edid": "Campfire01LandOffRocks01",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Skyrim.esm:0F494C": {
-"light": "Skyrim.esm:075C32",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 0.0,
 23.1,
@@ -10785,7 +10758,7 @@
 "placed": 1,
 "edid": "EnchDraugrGreatswordHonedFire03",
 "class": "flame",
-"like": "Dawnguard.esm:014E97"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:0F494E": {
 "light": "Skyrim.esm:088242",
@@ -10815,35 +10788,35 @@
 "like": "Skyrim.esm:0C4BC1"
 },
 "Skyrim.esm:0F597F": {
-"light": "Skyrim.esm:077761",
+"light": "Skyrim.esm:059B71",
 "offset": [
-1.9,
--33.1,
-160.8
+2.0,
+-29.5,
+156.4
 ],
 "how": "by class",
 "lit": 0,
 "placed": 2,
 "edid": "GiantCampfire01BurningDirt01",
 "class": "flame",
-"like": "Skyrim.esm:051577"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:0F6304": {
-"light": "Skyrim.esm:077761",
+"light": "Skyrim.esm:059B71",
 "offset": [
-1.9,
--33.1,
-160.8
+2.0,
+-29.5,
+156.4
 ],
 "how": "by class",
 "lit": 0,
 "placed": 4,
 "edid": "GiantCampfire01BurningDirt02Blank",
 "class": "flame",
-"like": "Skyrim.esm:051577"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:0F675F": {
-"light": "Skyrim.esm:02EE04",
+"light": "Skyrim.esm:08799C",
 "offset": [
 2.8,
 -5.1,
@@ -10854,7 +10827,7 @@
 "placed": 7,
 "edid": "FloraMushroom06SmallDirt01",
 "class": "fungus",
-"like": "Skyrim.esm:04DA07"
+"like": "Skyrim.esm:07EE00"
 },
 "Skyrim.esm:0FB9B0": {
 "light": "Skyrim.esm:0AF8BA",
@@ -10911,7 +10884,7 @@
 "like": "Skyrim.esm:0FFF43"
 },
 "Skyrim.esm:100D15": {
-"light": "Skyrim.esm:02EE00",
+"light": "Skyrim.esm:0879AC",
 "offset": [
 -0.3,
 -0.4,
@@ -10922,10 +10895,10 @@
 "placed": 2,
 "edid": "MrkBrazierHanging01",
 "class": "flame",
-"like": "Skyrim.esm:01B410"
+"like": "Skyrim.esm:0E7C2B"
 },
 "Skyrim.esm:100D1E": {
-"light": "Skyrim.esm:0879AD",
+"light": "Skyrim.esm:0879AC",
 "offset": [
 -1.3,
 -1.5,
@@ -10936,7 +10909,7 @@
 "placed": 8,
 "edid": "MrkBrazierHanging02",
 "class": "flame",
-"like": "Skyrim.esm:0E72CA"
+"like": "Skyrim.esm:0E7C2B"
 },
 "Skyrim.esm:1010B3": {
 "light": "Skyrim.esm:0AF8BA",
@@ -10947,7 +10920,7 @@
 ],
 "how": "measured",
 "lit": 26,
-"placed": 252,
+"placed": 253,
 "edid": "CraftingCookingPotSm",
 "class": null
 },
@@ -10973,7 +10946,7 @@
 ],
 "how": "measured",
 "lit": 16,
-"placed": 106,
+"placed": 107,
 "edid": "CookingSpitSm01",
 "class": null
 },
@@ -11005,7 +10978,7 @@
 "like": "Skyrim.esm:019E25"
 },
 "Skyrim.esm:10411B": {
-"light": "Skyrim.esm:0DA626",
+"light": "Skyrim.esm:088241",
 "offset": [
 -16.6,
 16.1,
@@ -11016,7 +10989,7 @@
 "placed": 5,
 "edid": "SpitSmall01",
 "class": "flame",
-"like": "Skyrim.esm:035F50"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:10411D": {
 "light": "Skyrim.esm:0C1D01",
@@ -11061,7 +11034,7 @@
 "like": "Skyrim.esm:101592"
 },
 "Skyrim.esm:108B4E": {
-"light": "Skyrim.esm:03F29D",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 4.9,
 46.2,
@@ -11072,7 +11045,7 @@
 "placed": 8,
 "edid": "CookingStand01WithStone",
 "class": "flame",
-"like": "Skyrim.esm:0368B6"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "Skyrim.esm:108D70": {
 "light": "Dragonborn.esm:03CF1E",
@@ -11091,9 +11064,9 @@
 "Skyrim.esm:108D74": {
 "light": "Skyrim.esm:088237",
 "offset": [
-25.1,
-0.3,
--100.0
+30.0,
+0.9,
+-81.2
 ],
 "how": "by class",
 "lit": 0,
@@ -11143,21 +11116,21 @@
 "class": "flame"
 },
 "Skyrim.esm:10963B": {
-"light": "Skyrim.esm:075C32",
+"light": "Skyrim.esm:0D0E40",
 "offset": [
 -9.1,
 63.9,
-58.7
+59.2
 ],
 "how": "by class",
 "lit": 0,
 "placed": 3,
 "edid": "WRUFCistern01BasinBlood01",
 "class": "flame",
-"like": "Dawnguard.esm:014E97"
+"like": "ArgonianLakeHouse.esl:00000E"
 },
 "Skyrim.esm:1097E7": {
-"light": "Skyrim.esm:088241",
+"light": "Skyrim.esm:0B6466",
 "offset": [
 0.2,
 -20.4,
@@ -11165,13 +11138,13 @@
 ],
 "how": "by class",
 "lit": 0,
-"placed": 49,
+"placed": 51,
 "edid": "RTLampPost01",
 "class": "lamp",
-"like": "Dawnguard.esm:012DBF"
+"like": "Skyrim.esm:07D901"
 },
 "Skyrim.esm:10AA22": {
-"light": "Skyrim.esm:088243",
+"light": "Skyrim.esm:088241",
 "offset": [
 0.1,
 0.0,
@@ -11182,10 +11155,10 @@
 "placed": 3,
 "edid": "RuinsLargeCeilingSconceIce",
 "class": "flame",
-"like": "Skyrim.esm:01B061"
+"like": "Skyrim.esm:05F222"
 },
 "Skyrim.esm:10AA23": {
-"light": "Skyrim.esm:01D4EC",
+"light": "Skyrim.esm:0B9BE7",
 "offset": [
 2.2,
 -0.8,
@@ -11196,21 +11169,21 @@
 "placed": 2,
 "edid": "RuinsSconceIce",
 "class": "flame",
-"like": "Skyrim.esm:0183F5"
+"like": "Skyrim.esm:05AD5B"
 },
 "Skyrim.esm:10ACC0": {
-"light": "Skyrim.esm:02F364",
+"light": "Skyrim.esm:059B71",
 "offset": [
-1.5,
--32.8,
-160.3
+1.6,
+-29.3,
+155.9
 ],
 "how": "by class",
 "lit": 0,
 "placed": 17,
 "edid": "GiantCampfire01BurningNoLand",
 "class": "flame",
-"like": "Skyrim.esm:01B063"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Skyrim.esm:10C1B6": {
 "light": "Skyrim.esm:088245",
@@ -11242,8 +11215,8 @@
 "Skyrim.esm:10E3B7": {
 "light": "Skyrim.esm:059B71",
 "offset": [
--1.0,
--52.4,
+1.0,
+52.4,
 20.9
 ],
 "how": "by class",
@@ -11254,10 +11227,10 @@
 "like": "Skyrim.esm:035F4A"
 },
 "Skyrim.esm:10EAC4": {
-"light": "Skyrim.esm:088238",
+"light": "Skyrim.esm:0B15EE",
 "offset": [
--0.1,
--26.8,
+0.1,
+26.8,
 8.2
 ],
 "how": "by class",
@@ -11265,7 +11238,7 @@
 "placed": 1,
 "edid": "SignFrozenHearth01",
 "class": "flame",
-"like": "Dragonborn.esm:0391F1"
+"like": "Skyrim.esm:048748"
 },
 "Skyrim.esm:10F81C": {
 "light": "Skyrim.esm:0FFF48",
@@ -11281,7 +11254,7 @@
 "class": null
 },
 "Tropical Skyrim.esp:00598A": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 0.0,
 -32.4,
@@ -11292,7 +11265,7 @@
 "placed": 285,
 "edid": "LavaFire",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Update.esm:003076": {
 "light": "ccBGSSSE025-AdvDSGS.esm:000C73",
@@ -11308,7 +11281,7 @@
 "class": "flame"
 },
 "Update.esm:00307A": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -12.7,
 4.7,
@@ -11319,10 +11292,10 @@
 "placed": 8,
 "edid": "ccBGS_ThinMushroomTree02",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Update.esm:00307B": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -0.1,
 -19.0,
@@ -11333,10 +11306,10 @@
 "placed": 2,
 "edid": "ccBGS_ThinMushroomTree03",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Update.esm:00307C": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 1.1,
 0.0,
@@ -11347,10 +11320,10 @@
 "placed": 10,
 "edid": "ccBGS_ThinMushroomTree04",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Update.esm:00307D": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 9.4,
 -4.3,
@@ -11361,7 +11334,7 @@
 "placed": 5,
 "edid": "ccBGS_ThinMushroomTree05",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Update.esm:00307E": {
 "light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
@@ -11377,7 +11350,7 @@
 "class": "fungus"
 },
 "Update.esm:00307F": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 -2.3,
 -45.7,
@@ -11388,10 +11361,10 @@
 "placed": 1,
 "edid": "ccBGS_ThinMushroomTreeCluster01",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Update.esm:003080": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 41.7,
 17.8,
@@ -11402,10 +11375,10 @@
 "placed": 2,
 "edid": "ccBGS_ThinMushroomTreeCluster02",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Update.esm:003081": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 3.7,
 36.3,
@@ -11416,10 +11389,10 @@
 "placed": 2,
 "edid": "ccBGS_ThinMushroomTreeCluster03",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Update.esm:003082": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 8.0,
 0.2,
@@ -11430,7 +11403,7 @@
 "placed": 3,
 "edid": "ccBGS_ThinMushroomTree01",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Update.esm:00316D": {
 "light": "Skyrim.esm:088238",
@@ -11642,7 +11615,7 @@
 "class": "flame"
 },
 "Wyrmstooth.esp:2BF85A": {
-"light": "Dragonborn.esm:03CF1E",
+"light": "Skyrim.esm:088237",
 "offset": [
 -36.5,
 0.0,
@@ -11653,10 +11626,10 @@
 "placed": 2,
 "edid": "WTFarmIntWallHearth01",
 "class": "flame",
-"like": "Journey to Baan Malur.esp:20CB75"
+"like": "Skyrim.esm:0C4BC1"
 },
 "Wyrmstooth.esp:2BF863": {
-"light": "Skyrim.esm:088237",
+"light": "Skyrim.esm:059B71",
 "offset": [
 -0.0,
 0.0,
@@ -11667,7 +11640,7 @@
 "placed": 1,
 "edid": "WTFarmInt2Hearth02",
 "class": "flame",
-"like": "Skyrim.esm:01B069"
+"like": "Skyrim.esm:0C0C6E"
 },
 "Wyrmstooth.esp:3B4DEB": {
 "light": "Skyrim.esm:0AF8BA",
@@ -11684,7 +11657,7 @@
 "like": "Skyrim.esm:0CD824"
 },
 "Wyrmstooth.esp:5D90B9": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 16.0,
 0.5,
@@ -11695,10 +11668,10 @@
 "placed": 40,
 "edid": "WTMedMushroom01",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Wyrmstooth.esp:5DB37A": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 13.4,
 1.7,
@@ -11709,10 +11682,10 @@
 "placed": 29,
 "edid": "WTMedMushroom02",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Wyrmstooth.esp:5DB37C": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 11.7,
 0.4,
@@ -11723,10 +11696,10 @@
 "placed": 32,
 "edid": "WTMedMushroom03",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Wyrmstooth.esp:5DB37E": {
-"light": "Skyrim.esm:0D7BD5",
+"light": "Skyrim.esm:08799C",
 "offset": [
 51.8,
 -34.0,
@@ -11737,10 +11710,10 @@
 "placed": 72,
 "edid": "WTMedMushroom04",
 "class": "fungus",
-"like": "Dragonborn.esm:01E137"
+"like": "Skyrim.esm:07EE00"
 },
 "Wyrmstooth.esp:5DB381": {
-"light": "ccBGSSSE025-AdvDSGS.esm:02B7E3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 14.7,
 -0.1,
@@ -11751,7 +11724,7 @@
 "placed": 47,
 "edid": "WTMedMushroom05",
 "class": "fungus",
-"like": "Update.esm:00307E"
+"like": "Skyrim.esm:07EE00"
 },
 "Wyrmstooth.esp:5E6404": {
 "light": "Skyrim.esm:08799C",
@@ -11768,7 +11741,7 @@
 "like": "Skyrim.esm:07EE00"
 },
 "Wyrmstooth.esp:5EEF69": {
-"light": "Dawnguard.esm:00EFE3",
+"light": "Skyrim.esm:08799C",
 "offset": [
 8.0,
 -7.1,
@@ -11779,7 +11752,7 @@
 "placed": 114,
 "edid": "WTSmallMushroom02",
 "class": "fungus",
-"like": "Dawnguard.esm:010F37"
+"like": "Skyrim.esm:07EE00"
 },
 "Wyrmstooth.esp:742C38": {
 "light": "Skyrim.esm:077FCE",
@@ -11793,21 +11766,21 @@
 "placed": 1,
 "edid": "WTGoldJewelCandlestick",
 "class": "flame",
-"like": "Skyrim.esm:0617B1"
+"like": "Skyrim.esm:0616F0"
 },
 "Wyrmstooth.esp:84DE8C": {
-"light": "Dragonborn.esm:0336E7",
+"light": "Skyrim.esm:0AF8BA",
 "offset": [
 -3.1,
 -1.8,
-4.6
+4.5
 ],
 "how": "by class",
 "lit": 0,
 "placed": 1,
 "edid": "WTBonfireAshPileLightable",
 "class": "ember",
-"like": "Dragonborn.esm:01A56D"
+"like": "Skyrim.esm:0CD824"
 },
 "ccBGSSSE001-Fish.esm:00087C": {
 "light": "Skyrim.esm:0AF8BA",
@@ -11820,7 +11793,7 @@
 "lit": 3,
 "placed": 9,
 "edid": "ccBGSSSE001_FoodBucketFishCooked",
-"class": null
+"class": "not a source"
 },
 "ccBGSSSE001-Fish.esm:000FB3": {
 "light": "ccBGSSSE001-Fish.esm:000CB0",
@@ -11849,7 +11822,7 @@
 "class": null
 },
 "ccBGSSSE025-AdvDSGS.esm:00083F": {
-"light": "Skyrim.esm:0AF8BA",
+"light": "Skyrim.esm:0B345B",
 "offset": [
 -2.5,
 12.1,
@@ -11860,7 +11833,7 @@
 "placed": 1,
 "edid": "ccBGSSSE025_Campfire01LandOffTundra",
 "class": "flame",
-"like": "Skyrim.esm:035F4B"
+"like": "Here There Be Monsters - Curse of Cipactli.esp:31D7A9"
 },
 "ccBGSSSE025-AdvDSGS.esm:086ABF": {
 "light": "ccBGSSSE025-AdvDSGS.esm:000C73",
@@ -11873,7 +11846,7 @@
 "lit": 3,
 "placed": 3,
 "edid": "ccBGSSSE025_critterSpawnButterflies24x7",
-"class": null
+"class": "not a source"
 },
 "evgSIRENROOT.esm:003B93": {
 "light": "evgSIRENROOT.esm:014BB7",
@@ -11900,6 +11873,20 @@
 "placed": 2,
 "edid": "EVGSirenVarlaSapphire",
 "class": "crystal"
+},
+"King of the Murkmire.esp:0C1EC5": {
+"light": "Skyrim.esm:088238",
+"offset": [
+0.5,
+-0.2,
+15.5
+],
+"how": "by class",
+"lit": 0,
+"placed": 1,
+"edid": "TorchbugLantern01",
+"class": "flame",
+"like": "Skyrim.esm:0368C2"
 }
 }
 }

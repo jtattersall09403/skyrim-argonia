@@ -179,6 +179,32 @@ def light_row(fix: dict, light_id: str, exterior: bool = True) -> dict | None:
 
 
 @__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("light-pairs")
+def placed_bases(places: Path | None = None) -> set[str]:
+    """Every base a drafted place sets (its exterior and rooms' rows): their lights are what a player sees."""
+    places = places or Path(__file__).resolve().parents[2] / "newworld" / "places"
+    out = set()
+    for f in places.glob("*/spaces/*/refs.jsonl"):
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                out.add(json.loads(ln).get("base"))
+    return out
+
+
+def keep_placed(t: dict, committed: dict | None = None, placed: set | None = None) -> dict:
+    """A regeneration never changes a light a place already shows unseen: a base our places set keeps its committed
+    row, changed in t back to it (dropped rows put back). Returns {base: (committed row, the regenerated row)} for the
+    caller to list; a person changes one by editing its row after looking at the place (2026-12-18: the Skaal forge in
+    Helstrom would have gone from its 512-unit fire light to a 256-unit candle light)."""
+    committed = pairs() if committed is None else committed
+    placed = placed_bases() if placed is None else placed
+    kept = {}
+    for k in placed & set(committed):
+        if t.get(k) != committed[k]:
+            kept[k] = (committed[k], t.get(k))
+            t[k] = committed[k]
+    return kept
+
+
 def main(argv: list[str]) -> int:
     ev = json.loads(Path(argv[0]).read_text())
     memo: dict = {}
@@ -188,6 +214,7 @@ def main(argv: list[str]) -> int:
             memo[model] = mesh_offset(kind_of("", model) or "glow", model)
         return memo[model]
     t, left = table(ev, shapes)
+    kept = keep_placed(t)
     TABLE.write_text(json.dumps({"plugins": ev["plugins"], "min_lit": MIN_LIT, "min_share": MIN_SHARE, "pairs": t},
                                 indent=0, ensure_ascii=False) + "\n")
     hows = Counter(r["how"] for r in t.values())
@@ -195,6 +222,9 @@ def main(argv: list[str]) -> int:
           f"{len(ev['bases'])} bases measured, {ev['bound']} of {ev['lights']} lights bound)")
     print("left out by reason: " + ", ".join(f"{n} {k}" for k, n in Counter(r["why"] for r in left).most_common()))
     print(f"light-looking bases left out: {len(left)}")
+    for k, (was, now) in sorted(kept.items()):
+        print(f"  kept as committed (a place lights it): {k} {was.get('edid')}: {was.get('light')} -> would be "
+              f"{(now or {}).get('light')}")
     for r in left[:int(argv[1]) if len(argv) > 1 else 0]:
         print(f"  {r['base']} {r['edid']} ({r['type']}): {r['why']}")
     return 0

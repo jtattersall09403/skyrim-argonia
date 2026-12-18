@@ -25,7 +25,9 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
   that looks lit but was never placed lit takes the light of the measured thing of its class nearest its size, at the
   flame or glow its own mesh shows; one named an unlit variant, or not a source at all, gets none.
   A new source plugin is measured again (`ArgoniaPlacesBuild lightpairs`, then `python -m tools.places.light_pairs`)
-  before its things are added.
+  before its things are added. A regeneration keeps the committed row of every base a place already sets and lists
+  each it kept with the row it would have become; change one only by editing its row after looking at the places that
+  set it, so no place's light changes unseen.
 - A sconce, torch holder, shelf, sign or banner hangs on a wall: in the studio Hang on a wall and a tap on the face
   (or tap a wall when adding one) puts its back on the wall's real face, turned to face out, seated on that wall.
 - Every glow has a fixture in view and every fixture glows: a lit shell, a white streak on a post or a glow at a
