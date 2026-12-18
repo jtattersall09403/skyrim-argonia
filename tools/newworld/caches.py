@@ -4,6 +4,7 @@
     python3 -m tools.newworld.caches run [--out DIR]   the containers and their cover seated on the ground -> DIR/refs/caches/
     python3 -m tools.newworld.caches check [--out DIR] every rule of the design held to what was written
     python3 -m tools.newworld.caches readback [--out DIR] the world file holds every reward as laid
+    python3 -m tools.newworld.caches variety           no repeats across the finds, and the variety table
 
 A row of `newworld/sources/caches.jsonl` names its landmark (a form of `newworld/sources/relief/forms.jsonl`), the
 container it copies the model of (a King of the Murkmire one), its name, lock, gold and fixed goods. The spot is
@@ -37,9 +38,10 @@ HALF = 40.0                         # units: the container's half width on the g
 CLEAR = 70.0                        # units from the container to any base thing's foot
 ROCK_GAP = 91.0                     # units, Skyrim's median from a hidden container to its nearest static (1.3 m)
 GOLD = "Skyrim.esm:Gold001"
-CONTAINERS = {"King of the Murkmire.esp:" + e for e in (
-    "TreasAlchemySatchelMurkmire", "TreasMurkmireChest01", "TreasXanmeerChest01", "TreasStrongBoxMurkmire",
-    "ccBGS_ARJar01Loot", "BasketEmpty", "MugsumpAmberSatchel")}
+# the marsh's containers whose record never respawns (CONT DATA flag 0x02 clear, measured in King of the Murkmire.esp):
+# a find's fixed goods never come back once taken, and what a traveller leaves in one stays (its chest, basket and
+# alchemy satchel respawn, so they are not used)
+CONTAINERS = {"King of the Murkmire.esp:" + e for e in ("TreasStrongBoxMurkmire", "ccBGS_ARJar01Loot", "MugsumpAmberSatchel")}
 NORDIC = ("nord", "draugr", "skyforge", "dwarven", "falmer", "stalhrim", "forsworn")
 LOCKS = {"Novice": 1, "Apprentice": 25, "Adept": 50, "Expert": 75, "Master": 100}
 
@@ -85,10 +87,22 @@ STAGES_ = {
     "bones": (((K + "BoneLeviathanRibs02", 0.0), 0, 0, 0.0), ((K + "BoneLeviathanSkull", 0.0), 220, 0, 0.0),
               ("LOOSE", 0, 0, 0.0), ("CONTAINER", -60, 0, 0.0)),
     "plant": (("PLANT", 0, 0, 0.0), ("understorey", -60, 90, 0.0), ("boulder", -100, -60, 0.0)),
+    "boat": (((K + "ALPABoat02B", 20.0), 0, 0, 0.35), ("CONTAINER", 120, 60, 0.0), ("LOOSE", -60, -90, 0.0),
+             ("understorey", 160, -70, 0.0)),
+    "roots": (((K + "HistRoot05", 25.0), 0, 0, 0.0), ((K + "HistGland02Roots", 10.0), 90, 40, 1.1), ("LOOSE", 40, -30, 0.0),
+              ("CONTAINER", -50, 70, 0.0)),
+    "wayshrine": (((K + "XanmeerExtWayshrine01Moss", 5.0), 0, 0, 0.0), ((K + "ALPAShamanBoneBowl02", 0.0), 90, 0, 0.0),
+                  ("LOOSE", 110, 30, 0.0), ("boulder", -80, 100, 0.0)),
+    "statue": (((K + "XanmeerBronzeStatue01Moss", 30.0), 0, 0, 0.6), ("LOOSE", 70, -60, 0.0), ("CONTAINER", -40, 110, 0.0),
+               ("understorey", 80, 90, 0.0)),
+    "rack": (((K + "ALPAFurnRack01", 0.0), 0, 0, 0.0), ((S + "Campfire01LandOffRocks01", 0.0), 110, 40, 0.0),
+             ("CONTAINER", -30, -90, 0.0), ("LOOSE", 60, -40, 0.0)),
 }
 # (clear radius round the spot, steepest ground) a staging needs
 STAGE_ROOM = {"camp": (320.0, 12.0), "bones": (320.0, 12.0), "shrine": (180.0, 12.0), "altar": (160.0, 12.0),
-              "skeleton": (130.0, MAX_SLOPE), "nest": (140.0, MAX_SLOPE), "plant": (200.0, 25.0)}
+              "skeleton": (130.0, MAX_SLOPE), "nest": (140.0, MAX_SLOPE), "plant": (200.0, 25.0),
+              "boat": (260.0, 12.0), "roots": (200.0, MAX_SLOPE), "wayshrine": (180.0, 12.0), "statue": (200.0, 12.0),
+              "rack": (220.0, 12.0)}
 
 
 def piece(r: dict, base: str, x: float, y: float, z: float, rz: float, cls: str, ident: str, taken: set) -> dict:
@@ -112,6 +126,19 @@ def flora_near(out: Path, cys: set) -> list[dict]:
     return rows
 
 
+def landmarks(rows: list[dict]) -> dict:
+    """Every landmark by id: the relief's forms, and each row's own `spot` (the widened landmark: a lone Hist, an
+    islet, a confluence, a great tree, a lookout; x, y in units, r its reach in metres, what it is)."""
+    out = {f["id"]: f for f in jsonl(FORMS)}
+    for r in rows:
+        if r.get("spot"):
+            out[r["landmark"]] = dict(r["spot"], id=r["landmark"], kind=r["spot"].get("what", "spot"))
+    return out
+
+
+SPOT_CLEAR = 40.0 * UPM            # a spot landmark's find stays 40 m clear of every place's built area
+
+
 def plan(out: Path = OUT) -> tuple[list[dict], list[str]]:
     """(refs, refused): each row's container and cover, seated."""
     import numpy as np
@@ -119,9 +146,9 @@ def plan(out: Path = OUT) -> tuple[list[dict], list[str]]:
     from tools.newworld.signposts import footprints, inside
     W = World()
     fp = footprints()
-    forms = {f["id"]: f for f in jsonl(FORMS)}
-    places = {p["id"]: p for p in jsonl(DB / "place.jsonl")}
     rows = jsonl(ROWS)
+    forms = landmarks(rows)
+    places = {p["id"]: p for p in jsonl(DB / "place.jsonl")}
     cys = {math.floor(forms[r["landmark"]]["y"] / CELL) + d for r in rows for d in (-1, 0, 1)}
     flora = flora_near(out, cys)
     fxy = np.array([[f["x"], f["y"]] for f in flora]) if flora else np.zeros((0, 2))
@@ -162,6 +189,8 @@ def plan(out: Path = OUT) -> tuple[list[dict], list[str]]:
                 a = away + math.radians(da)
                 x, y = f["x"] + frac * R * math.cos(a), f["y"] + frac * R * math.sin(a)
                 if g(x, y) <= 0.05 * UPM or int(W.at("flags", x, y)) & 2 or inside(fp, x, y):
+                    continue
+                if r.get("spot") and any(math.hypot(x - a, y - b) < rr + SPOT_CLEAR for a, b, rr in fp):
                     continue
                 if slope(x, y) > flat or not free(x, y, need):
                     continue
@@ -222,8 +251,12 @@ def plan(out: Path = OUT) -> tuple[list[dict], list[str]]:
             else:
                 base, sink = what
                 refs.append(piece(r, base, px, py, g(px, py) - sink, rz, "cache_stage", f"{r['id']}/stage{k}", taken))
+        for k, (base, df, ds, turn, sink) in enumerate(r.get("props", [])):   # the find's own pieces: its story told
+            px, py = x + df * fwd[0] + ds * side[0], y + df * fwd[1] + ds * side[1]
+            refs.append(piece(r, base, px, py, g(px, py) - sink, round((face + turn) % (2 * math.pi), 5), "cache_stage",
+                              f"{r['id']}/prop{k}", taken))
     for r in rows:
-        if r.get("dress") and in_world(W, forms[r["landmark"]]):
+        if r.get("dress") and not r.get("spot") and in_world(W, forms[r["landmark"]]):
             refs += dress(r, forms[r["landmark"]], flora, g, slope, free, W, taken)
     return refs, refused
 
@@ -341,7 +374,10 @@ def run(out: Path = OUT) -> dict:
     return man
 
 
-KINDS = {"container", "body", "camp", "shrine", "nest", "plant"}
+KINDS = {"container", "body", "camp", "shrine", "nest", "plant", "wreck", "hist", "offering"}
+REWARDS = {"gear", "jewel", "lesson", "spell", "blessing", "harvest", "provisions", "soul", "material", "curio",
+           "clue", "coin", "use", "rest", "trap", "wear", "story"}
+BOX_SHARE = 1 / 6                  # at most one find in six is a box of any kind
 
 
 def row_faults(rows: list[dict], values: dict) -> list[str]:
@@ -352,7 +388,7 @@ def row_faults(rows: list[dict], values: dict) -> list[str]:
     from collections import Counter
     sc = json.loads(SCALE.read_text())
     tiers = {t["id"]: t for t in sc["tiers"]}
-    forms = {f["id"] for f in jsonl(FORMS)}
+    forms = set(landmarks(rows))
     out, seen = [], set()
     for r in rows:
         t = tiers[sc["danger_tier"][r["band"]]]
@@ -362,7 +398,7 @@ def row_faults(rows: list[dict], values: dict) -> list[str]:
         if r.get("kind") not in KINDS or r.get("stage") not in STAGES_:
             out.append(f"{r['id']}: kind {r.get('kind')} or staging {r.get('stage')} is not one of the design's")
         if r.get("container") and r["container"] not in CONTAINERS:
-            out.append(f"{r['id']}: container {r['container']} is not one of the marsh's")
+            out.append(f"{r['id']}: container {r['container']} is not one of the marsh's that never respawn")
         if not (r.get("tell") or "").strip():
             out.append(f"{r['id']}: no line a player could tell a friend")
         uv = {"uniq:" + u["id"]: int(u["value"]) for u in r.get("uniques", [])}
@@ -373,6 +409,10 @@ def row_faults(rows: list[dict], values: dict) -> list[str]:
         for k, n in list(r.get("items", [])) + list(r.get("loose", [])):
             if k in uv:
                 v += uv[k] * n
+                continue
+            if k == GOLD:                  # loose coin is held to the tier's gold, as a container's is
+                if not t["gold"][0] <= n <= t["gold"][1]:
+                    out.append(f"{r['id']}: {n} loose gold, outside {t['id']}'s {t['gold']}")
                 continue
             if k not in values:
                 out.append(f"{r['id']}: {k} is in no plugin read")
@@ -395,7 +435,26 @@ def row_faults(rows: list[dict], values: dict) -> list[str]:
     return out
 
 
-def item_values(rows: list[dict]) -> dict:
+def item_kind(it: dict) -> str:
+    """The kind of thing a find is, for the variety rules: weapon, ammo, armour, clothing, jewellery, skill-book,
+    spell-tome, book, potion, poison, food, ingredient, scroll, soul-gem, gem, key, light or curio."""
+    sig, kw = it["sig"], set(it.get("keywords") or [])
+    if sig == "ARMO":
+        return "jewellery" if "ArmorJewelry" in kw else "clothing" if "ArmorClothing" in kw else "armour"
+    if sig == "BOOK":
+        t = it.get("teaches") or {}
+        return "skill-book" if "skill" in t else "spell-tome" if "spell" in t else "book"
+    if sig == "ALCH":
+        return "food" if it.get("food") else "poison" if it.get("poison") else "potion"
+    if sig == "MISC":
+        return ("gem" if "VendorItemGem" in kw else "hide" if "VendorItemAnimalHide" in kw
+                else "ore" if "VendorItemOreIngot" in kw else "curio")
+    return {"WEAP": "weapon", "AMMO": "ammo", "INGR": "ingredient", "SCRL": "scroll", "SLGM": "soul-gem",
+            "KEYM": "key", "LIGH": "light"}.get(sig, sig.lower())
+
+
+def item_info(rows: list[dict]) -> dict:
+    """{key: {"value", "kind"}} of every good the rows name and every unique's source, from the plugins."""
     from tools.places.stock.records import Records
     keys = [k for r in rows for k, _ in list(r.get("items", [])) + list(r.get("loose", [])) if not k.startswith("uniq:")]
     keys += [u["frm"] for r in rows for u in r.get("uniques", [])]
@@ -407,20 +466,126 @@ def item_values(rows: list[dict]) -> dict:
     for k in keys:
         it = rec.item(by_edid[k]) if k in by_edid else None
         if it:
-            out[k] = int(it.get("value") or 0)
+            out[k] = {"value": int(it.get("value") or 0), "kind": item_kind(it)}
     return out
+
+
+def item_values(rows: list[dict]) -> dict:
+    return {k: v["value"] for k, v in item_info(rows).items()}
+
+
+def find_kinds(r: dict, kinds: dict) -> list[str]:
+    """The sorted multiset of what one find gives: each good's kind (a unique with text is a note), its gold, its
+    plants and its blessing."""
+    uk = {"uniq:" + u["id"]: ("note" if u.get("text") else kinds.get(u["frm"], "?")) for u in r.get("uniques", [])}
+    out = [uk.get(k) or ("coin" if k == GOLD else kinds.get(k, "?")) for k, _ in list(r.get("items", [])) + list(r.get("loose", []))]
+    out += ["coin"] * bool(r.get("gold"))
+    if r.get("plant"):                     # each harvest is its own plant, each blessing its own god
+        out.append("plant:" + r["plant"]["base"].split(":")[-1])
+    if r.get("shrine"):
+        out.append("blessing:" + r["shrine"].split(":")[-1])
+    return sorted(out)
+
+
+def staging_sig(r: dict) -> tuple:
+    return (r.get("stage"), (r.get("container") or "").split(":")[-1], tuple(sorted(p[0] for p in r.get("props", []))))
+
+
+def opening(tell: str, n: int = 3) -> str:
+    return " ".join(tell.lower().replace(",", " ").replace(":", " ").split()[:n])
+
+
+def variety_faults(rows: list[dict], kinds: dict) -> list[str]:
+    """No repeats across the finds (docs/design/landmark-rewards.md, "No repeats"): a good, a unique's source, a
+    plant, a shrine, a container's name, a gold amount, a story idea or a line's first three words given twice; two
+    finds with the same multiset of kinds or the same staging; gold in more than half the finds; a row without its
+    reward kind or idea."""
+    from collections import defaultdict
+    out = []
+    seen: dict[str, dict] = {w: defaultdict(list) for w in ("good", "source", "plant", "shrine", "name", "gold",
+                                                            "idea", "opening", "kinds", "staging")}
+    for r in rows:
+        i = r["id"]
+        if r.get("reward") not in REWARDS:
+            out.append(f"{i}: reward kind {r.get('reward')!r} is not one of {sorted(REWARDS)}")
+        if not (r.get("idea") or "").strip():
+            out.append(f"{i}: no story idea")
+        for k in {k for k, _ in list(r.get("items", [])) + list(r.get("loose", [])) if not k.startswith("uniq:") and k != GOLD}:
+            seen["good"][k].append(i)
+        for u in r.get("uniques", []):
+            seen["source"][u["frm"]].append(i)
+            seen["good"][u["frm"]].append(i)
+        if r.get("plant"):
+            seen["plant"][r["plant"]["base"]].append(i)
+        if r.get("shrine"):
+            seen["shrine"][r["shrine"]].append(i)
+        if r.get("name"):
+            seen["name"][r["name"].lower()].append(i)
+        for n in [r.get("gold")] + [n for k, n in r.get("loose", []) if k == GOLD]:
+            if n:
+                seen["gold"][str(n)].append(i)
+        seen["idea"][(r.get("idea") or "").lower().strip()].append(i)
+        seen["opening"][opening(r.get("tell") or "")].append(i)
+        seen["kinds"][" + ".join(find_kinds(r, kinds))].append(i)
+        seen["staging"][" | ".join(map(str, staging_sig(r)))].append(i)
+    for what, d in seen.items():
+        for k, ids in d.items():
+            if len(set(ids)) > 1 and k:
+                out.append(f"{what} {k!r} in {len(set(ids))} finds: {', '.join(sorted(set(ids)))}")
+    boxes = sum(1 for r in rows if r.get("container"))
+    if len(rows) >= 12 and boxes > len(rows) * BOX_SHARE:
+        out.append(f"{boxes} of {len(rows)} finds are a box, over one in six")
+    golds = sum(1 for r in rows if r.get("gold") or any(k == GOLD for k, _ in r.get("loose", [])))
+    if len(rows) >= 8 and golds > len(rows) / 2:
+        out.append(f"gold in {golds} of {len(rows)} finds")
+    return out
+
+
+def variety_table(rows: list[dict], kinds: dict) -> str:
+    """Kinds of reward, staging and story idea by band, and finds by region and band."""
+    from collections import Counter
+    bands = sorted({r["band"] for r in rows})
+    lines = ["| | " + " | ".join(bands) + " | all |", "|---|" + "---|" * (len(bands) + 1)]
+    for field in ("reward", "stage", "kind"):
+        for v in sorted({r.get(field) for r in rows}):
+            c = Counter(r["band"] for r in rows if r.get(field) == v)
+            lines.append(f"| {field}: {v} | " + " | ".join(str(c.get(b, "")) for b in bands) + f" | {sum(c.values())} |")
+    for v in sorted({r["region"] for r in rows}):
+        c = Counter(r["band"] for r in rows if r["region"] == v)
+        lines.append(f"| region: {v} | " + " | ".join(str(c.get(b, "")) for b in bands) + f" | {sum(c.values())} |")
+    gk = Counter(k for r in rows for k in set(find_kinds(r, kinds)))
+    lines.append("")
+    lines.append("Kinds of thing given, by finds that give one: " + ", ".join(f"{k} {n}" for k, n in gk.most_common()))
+    return "\n".join(lines)
+
+
+def variety(out_md: Path | None = None) -> int:
+    rows = jsonl(ROWS)
+    info = item_info(rows)
+    kinds = {k: v["kind"] for k, v in info.items()}
+    faults = variety_faults(rows, kinds)
+    t = variety_table(rows, kinds)
+    print(t)
+    if out_md:
+        out_md.write_text(t + "\n", encoding="utf-8")
+    for x in faults:
+        print("FAIL", x)
+    print(f"caches variety: {len(rows)} finds, {len(faults)} repeats")
+    return 1 if faults else 0
 
 
 def check(out: Path = OUT) -> int:
     rows = jsonl(ROWS)
-    faults = row_faults(rows, item_values(rows))
+    info = item_info(rows)
+    faults = row_faults(rows, {k: v["value"] for k, v in info.items()})
+    faults += variety_faults(rows, {k: v["kind"] for k, v in info.items()})
     d = out / "refs/caches"
     refs = [json.loads(ln) for p in sorted(d.glob("cy*.jsonl")) for ln in p.read_text().splitlines() if ln.strip()]
     man = json.loads((d / "manifest.json").read_text())
     got = {r["cache"] for r in refs}
     from tools.newworld.place.place import World
     W = World()
-    forms = {f["id"]: f for f in jsonl(FORMS)}
+    forms = landmarks(rows)
     for r in rows:
         if r["id"] not in got and in_world(W, forms[r["landmark"]]):
             faults.append(f"{r['id']}: not laid ({'; '.join(x for x in man['refused'] if x.startswith(r['id'])) or 'no line'})")
@@ -493,7 +658,7 @@ def readback(out: Path = OUT) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("plan", "run", "check", "readback"))
+    ap.add_argument("cmd", choices=("plan", "run", "check", "readback", "variety"))
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)
     if a.cmd == "plan":
@@ -504,6 +669,8 @@ def main(argv=None) -> int:
         for x in refused:
             print("refused:", x)
         return 0
+    if a.cmd == "variety":
+        return variety()
     if a.cmd == "run":
         run(a.out)
         return 0

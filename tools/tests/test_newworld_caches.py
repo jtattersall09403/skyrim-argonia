@@ -6,7 +6,7 @@ K = "King of the Murkmire.esp:"
 
 def row(**kw):
     r = dict(id="cache.t", landmark=next(iter({f["id"] for f in caches.jsonl(caches.FORMS)})), band="D2",
-             container=K + "BasketEmpty", lock=None, gold=60, items=[["Skyrim.esm:GemGarnet", 1]], kind="container",
+             container=K + "TreasStrongBoxMurkmire", lock=None, gold=60, items=[["Skyrim.esm:GemGarnet", 1]], kind="container",
              stage="cleft", tell="the tower has a basket")
     r.update(kw)
     return r
@@ -26,6 +26,7 @@ def test_a_reward_over_its_tier_or_nordic_or_in_a_skyrim_chest_is_named():
     assert any("over T2" in f for f in caches.row_faults([row(items=[["Skyrim.esm:GemSapphire", 1]])], v))
     assert any("Nordic" in f for f in caches.row_faults([row(items=[["Skyrim.esm:NordHeroSword", 1]])], v))
     assert any("not one of the marsh's" in f for f in caches.row_faults([row(container="Skyrim.esm:TreasBanditChest")], v))
+    assert any("never respawn" in f for f in caches.row_faults([row(container=K + "BasketEmpty")], v))   # its goods come back
     assert any("gold" in f for f in caches.row_faults([row(gold=500)], v))
     assert any("lock" in f for f in caches.row_faults([row(lock="Expert")], v))
 
@@ -47,3 +48,49 @@ def test_a_unique_counts_at_its_own_worth_and_a_line_to_tell_is_owed():
 def test_one_staging_for_most_finds_is_named():
     rows = [row(id=f"c{i}", landmark=f, stage="cleft") for i, f in enumerate(sorted({f["id"] for f in caches.jsonl(caches.FORMS)})[:10])]
     assert any("staging cleft" in f for f in caches.row_faults(rows, {"Skyrim.esm:GemGarnet": 100}))
+
+
+def vrow(i, **kw):
+    r = dict(id=f"c{i}", band="D2", region="r", reward="gear", idea=f"idea {i}", stage="cleft", tell=f"word{i} a b c",
+             items=[[f"Skyrim.esm:Thing{i}", 1]])
+    r.update(kw)
+    return r
+
+
+def test_the_committed_finds_repeat_nothing():
+    rows = caches.jsonl(caches.ROWS)
+    kinds = {k: k for r in rows for k, _ in r.get("items", []) + r.get("loose", [])}
+    kinds.update({u["frm"]: u["frm"] for r in rows for u in r.get("uniques", [])})
+    assert caches.variety_faults(rows, kinds) == []
+    assert {"D1", "D5"} <= {r["band"] for r in rows}
+
+
+def test_a_repeat_of_any_kind_is_named():
+    k = {f"Skyrim.esm:Thing{i}": "gem" for i in range(4)}
+    k["Skyrim.esm:Ring"] = "jewellery"
+    two = [vrow(0), vrow(1, items=[["Skyrim.esm:Ring", 1]], stage="cairn")]
+    assert caches.variety_faults(two, k) == []
+    f = caches.variety_faults([vrow(0), vrow(1, items=[["Skyrim.esm:Thing0", 1]], stage="cairn")], k)
+    assert any(x.startswith("good ") for x in f)
+    assert any(x.startswith("kinds 'gem'") for x in caches.variety_faults([vrow(0), vrow(1, stage="cairn")], k))
+    assert any(x.startswith("staging ") for x in caches.variety_faults([vrow(0), vrow(1, items=[["Skyrim.esm:Ring", 1]])], k))
+    assert any(x.startswith("gold ") for x in caches.variety_faults(
+        [vrow(0, gold=99), vrow(1, items=[["Skyrim.esm:Ring", 1]], stage="cairn", gold=99)], k))
+    assert any(x.startswith("idea ") for x in caches.variety_faults(
+        [vrow(0), vrow(1, items=[["Skyrim.esm:Ring", 1]], stage="cairn", idea="idea 0")], k))
+    assert any(x.startswith("opening ") for x in caches.variety_faults(
+        [vrow(0), vrow(1, items=[["Skyrim.esm:Ring", 1]], stage="cairn", tell="word0 a b d")], k))
+
+
+def test_too_many_boxes_or_too_much_gold_is_named():
+    k = {f"Skyrim.esm:Thing{i}": f"k{i}" for i in range(12)}
+    rows = [vrow(i, stage=f"s{i}", container=K + "TreasStrongBoxMurkmire", name=f"box {i}") for i in range(12)]
+    assert any("over one in six" in x for x in caches.variety_faults(rows, k))
+    rows = [vrow(i, stage=f"s{i}", gold=100 + i) for i in range(12)]
+    assert any(x.startswith("gold in 12 of 12") for x in caches.variety_faults(rows, k))
+
+
+def test_a_spot_is_a_landmark_of_its_own():
+    rows = [dict(id="cache.spot.x", landmark="spot.x", spot={"x": 1.0, "y": 2.0, "r": 15, "what": "islet", "why": "w"})]
+    lm = caches.landmarks(rows)
+    assert lm["spot.x"]["x"] == 1.0 and lm["spot.x"]["kind"] == "islet"
