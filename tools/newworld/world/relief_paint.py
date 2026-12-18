@@ -138,7 +138,18 @@ def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
     for cx, cy in sorted(want):
         if f"cy{cy:+04d}.bin" in man["shards"]:
             wants.setdefault(cy, []).append(cx)
-    rows = sorted(wants)
+    keys = row_keys(plugin, g, legend, wants)
+    kept, rows = {}, []
+    store = plugin / KEPT
+    for cy in sorted(wants):           # a row whose inputs stand is the last run's bytes
+        f = store / f"cy{cy:+04d}.bin"
+        k = store / f"cy{cy:+04d}.key"
+        if f.exists() and k.exists() and k.read_text() == keys[cy]:
+            kept[cy] = f.read_bytes()
+        else:
+            rows.append(cy)
+    print(f"relief paint: {len(rows)} of {len(wants)} rows painted, {len(kept)} as the last run left them "
+          "(the same cells, ground and rule)", flush=True)
     n = pool_size() if workers is None else workers
     if n <= 1:
         _init_pool(legend, g, str(plugin / "tex"), wants, qb)
@@ -151,7 +162,44 @@ def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
                 results.append(r)
                 if k % 10 == 0 or k == len(rows):
                     print(f"relief paint: {k} of {len(rows)} rows", flush=True)
-    return {f"cy{cy:+04d}.bin": data for cy, data in results}
+    results = list(results)
+    store.mkdir(parents=True, exist_ok=True)
+    for cy, data in results:
+        _atomic(store / f"cy{cy:+04d}.bin", data)
+        _atomic(store / f"cy{cy:+04d}.key", keys[cy].encode())
+    for q in store.glob("cy*"):
+        if int(q.name[2:6]) not in wants:
+            q.unlink()
+    return {f"cy{cy:+04d}.bin": data for cy, data in [*results, *kept.items()]}
+
+
+KEPT = "patch/relief-tex-rows"     # each painted row with the digest of what painted it
+ARRAYS = ("habitat", "kind", "shore", "road", "roadcls", "slope", "region", "canopy", "relief")   # texture.Painter's
+CODE = ("tools/newworld/world/relief_paint.py", "tools/newworld/world/texture.py", "tools/newworld/world/roadpaint.py",
+        "tools/newworld/landcover.py", "tools/newworld/frame.py", "tools/newworld/world/relief_read.py")
+
+
+def row_keys(plugin: Path, g: dict, legend: dict, wants: dict) -> dict:
+    """Each row's digest of all its painting reads: its wanted cells, the base's row, the legend, the rule's code and
+    the landcover arrays (with the relief's layers) over the sample rows its windows read (texture.encode_row's halo)."""
+    import numpy as np
+    from tools.newworld import codekey
+    from tools.newworld.world import texture as tx
+    base = hashlib.sha256(json.dumps(legend, sort_keys=True).encode())
+    for c in CODE:
+        base.update(codekey.code_digest((tx.REPO / c).read_bytes() if hasattr(tx, "REPO") else Path(c).read_bytes(), c))
+    arr = {n: np.load(RR.lc(tx.LC, n), mmap_mode="r") for n in ARRAYS}
+    out = {}
+    for cy, xs in wants.items():
+        h = base.copy()
+        h.update(json.dumps([cy, sorted(xs), g]).encode())
+        h.update((plugin / "tex" / f"cy{cy:+04d}.bin").read_bytes())
+        north = (g["cy_top"] - cy) * 32
+        r0, r1 = max(north - 40, 0), north + 33 + 40
+        for n in ARRAYS:
+            h.update(np.ascontiguousarray(arr[n][r0:r1]).tobytes())
+        out[cy] = h.hexdigest()
+    return out
 
 
 def _init_pool(legend, g, tex, wants, qb):

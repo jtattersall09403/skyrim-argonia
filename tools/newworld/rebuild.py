@@ -143,6 +143,9 @@ EDITS_FILE = "newworld/sources/placed_edits.jsonl"                           # t
 GROUND_PATCHES = "newworld/sources/ground_patches.jsonl"   # the world's own local patches of ground, one row each
 PATCH_TEX = "out:newworld/plugin/patch/tex/manifest.json"  # the road paint patch's record: the quadrants repainted, the base's key
 PATCH_RELIEF_TEX = "out:newworld/plugin/patch/relief-tex/manifest.json"  # the relief paint patch's record (relief_paint.py)
+# what the road paint reads of it: which rows and cells it painted, and their bytes; never its relief key or its run's
+# peak memory, which move when the paint does not
+RELIEF_TEX_READS = (PATCH_RELIEF_TEX + "#cells,shards", "out:newworld/plugin/patch/relief-tex/cy*.bin")
 PATCH_LAND = "out:newworld/plugin/patch/land/manifest.json"  # the patched rows' record: the cells patched, the base's key
 # The province's ground is a fixed base (owner, 2026-11-22): the stages marked `base` are never run, and their outputs
 # are held to the identity recorded in BASE_PIN. Only the owner can ask for the base to be made again, with the
@@ -217,6 +220,7 @@ NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: 
             PLACE_CELLS: "out:places/shards/*/plan.json"}
 # reads named more narrowly on 2026-12-18 (ask:narrow-staleness): `rekey` moves a record made under the wider name
 WIDER = {"out:newworld/relief/read/done.json#content,off": "out:newworld/relief/read/done.json",
+         RELIEF_TEX_READS[0]: PATCH_RELIEF_TEX, RELIEF_TEX_READS[1]: PATCH_RELIEF_TEX,
          "out:newworld/relief/manifest.json#content,enabled": "out:newworld/relief/manifest.json",
          "db:place[id,world_x,world_y,footprint_radius_m,siting,on_water]": "db:place",
          "src:newworld/places/*/spaces/exterior/refs.jsonl#exists": "src:newworld/places/*/spaces/exterior/refs.jsonl",
@@ -492,10 +496,10 @@ STAGES: tuple[Stage, ...] = (
           cmds=((PY, "-m", "tools.newworld.world.relief_paint", "apply", "--plugin", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.world.relief_paint", "check", "--plugin", PLUGIN),),
           reads=(LAND, LANDCOVER, PATCH_LAND, RELIEF_CONTENT, "out:newworld/plugin/tex/manifest.json#key",
-                 "out:newworld/plugin/tex/materials.json", "src:tools/newworld/world/relief_paint.py",
+                 "out:newworld/plugin/tex/materials.json", "src:tools/newworld/world/relief_paint.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/world/relief_read.py", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/landcover.py", "src:tools/newworld/frame.py"),
-          writes=(PATCH_RELIEF_TEX,),
+          writes=(PATCH_RELIEF_TEX, RELIEF_TEX_READS[1]),
           gb=5.6, minutes=17.0),
     Stage("road-paint", "the road paint patch over the fixed base: a road keeps its grassless paint to the water's edge and no grass on the triangles its walked corridor touches, "
                         "only the quadrants it reaches, rewritten in rows of their own beside the base's (tools/newworld/world/roadpatch.py)",
@@ -504,8 +508,8 @@ STAGES: tuple[Stage, ...] = (
           reads=(LAND, LANDCOVER, "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json",
                  "src:tools/newworld/world/roadpatch.py", "src:tools/newworld/world/groundmosaic.py", "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/texcheck.py", "src:tools/newworld/world/roadclear.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
-                 "src:tools/newworld/frame.py", "src:tools/newworld/world/relief_paint.py",
-                 "src:tools/newworld/world/groundtex.py", "src:tools/places/assets/resolve.py", PATCH_RELIEF_TEX),
+                 "src:tools/newworld/frame.py", "src:tools/newworld/world/relief_paint.py", "src:tools/newworld/codekey.py",
+                 "src:tools/newworld/world/groundtex.py", "src:tools/places/assets/resolve.py", *RELIEF_TEX_READS),
           writes=(PATCH_TEX,),
           agree=((PATCH_TEX + "#base_key", "out:newworld/plugin/tex/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.2),
