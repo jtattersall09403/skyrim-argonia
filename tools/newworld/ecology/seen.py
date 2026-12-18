@@ -111,7 +111,7 @@ def unhide(shards: dict, actors: dict, out: Path, log=print, taken: set | None =
     moved = []
     from tools.newworld.ecology import country as Cn
     walked_all = Cn.walked(out)
-    walked_cells = set(walked_all["country"])    # the walked country (the road cells hold the most life already)
+    walked_cells = {c for c in walked_all["country"] if P.ONLY is None or c in P.ONLY}    # the walked country (the road cells hold the most life already)
     road_cells = set(walked_all["road"])
     had = spot_counts(shards, actors, walked_cells)    # the calm life in the walker's spot of each walked cell round built places
 
@@ -121,7 +121,8 @@ def unhide(shards: dict, actors: dict, out: Path, log=print, taken: set | None =
         keep = []
         for ln in lines:
             o = json.loads(ln) if ln and '"hostile": false' in ln and any(f'"kind": "{x}"' in ln for x in high) else None
-            if o is None or G.at(np.array([o["x"]]), np.array([o["y"]]))[0] < high[o["kind"]]:
+            if o is None or (P.ONLY is not None and tuple(o["cell"]) not in P.ONLY) \
+                    or G.at(np.array([o["x"]]), np.array([o["y"]]))[0] < high[o["kind"]]:
                 keep.append(ln)
                 continue
             if any(o["kind"] in k and math.hypot(o["x"] - xy[0], o["y"] - xy[1]) <= reach_w for xy, k in promised):
@@ -133,7 +134,7 @@ def unhide(shards: dict, actors: dict, out: Path, log=print, taken: set | None =
             near = sorted({(cx, cy) for cx in range(math.floor((o["x"] - reach) / 4096), math.floor((o["x"] + reach) / 4096) + 1)
                            for cy in range(math.floor((o["y"] - reach) / 4096), math.floor((o["y"] + reach) / 4096) + 1)},
                           key=lambda c: (c != tuple(o["cell"]), math.hypot((c[0] + .5) * 4096 - o["x"], (c[1] + .5) * 4096 - o["y"])))
-            for c in near if r else []:
+            for c in [q for q in near if P.ONLY is None or q in P.ONLY] if r else []:
                 b = judge.band(c)
                 own = c == tuple(o["cell"])
                 home_place = place_of.get(tuple(o["cell"]))   # in a place's country it moves only within that country,

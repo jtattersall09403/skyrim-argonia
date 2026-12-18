@@ -109,6 +109,10 @@ CLEAR_M = 20.0           # benign wildlife and critters in a built place's held 
 PLACE_BENIGN_SD = 3.0     # a built place's country holds at least Skyrim's benign count for it less this many Poisson deviations
 CLEAR_SLACK_M = 3.0      # a spot lies anywhere in its 1.8 m sample, so the check allows this much under CLEAR_M
 SHARDS = REPO / "out/places/shards"
+# a window run (ecology/patch.py, one place's change): the cells the patch ops may act in, and the places whose ways in
+# and legs they may lay round; None: the province
+ONLY: set | None = None
+ONLY_PLACES: set | None = None
 CRITTER_MIN_EXPECT = 3.0  # a region expected to hold at least this many critters holds one
 # Torchbugs at night where Skyrim puts them (docs/design/ecology.md, Torchbugs): over and beside inland still water and
 # round every Hist, SPOT spawners a spot. Skyrim.esm holds 436 torchbug spawners per km2 of its inland still water (marsh, pools, hot springs)

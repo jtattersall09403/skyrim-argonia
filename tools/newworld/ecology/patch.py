@@ -246,7 +246,9 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
             n.update(swarm.grow(shards, r, taken, Path(base).parents[1], ground, say))
         elif r["op"] == "approach":
             from tools.newworld.ecology import approach
-            for name, t in approach.lay(shards, actors, taken, Path(base).parents[1], say).items():
+            from tools.newworld.ecology import place as _PL
+            names = sorted(_PL.ONLY_PLACES) if _PL.ONLY_PLACES is not None else None
+            for name, t in approach.lay(shards, actors, taken, Path(base).parents[1], say, names=names).items():
                 n.update({f"{name}:{k}": v for k, v in t.items()})
         elif r["op"] == "unhide":
             from tools.newworld.ecology import seen
@@ -266,6 +268,12 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
             n["added"] = _landing(shards, r, taken, ground)
             say(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")
         elif r["op"] == "replace":
+            from tools.newworld.ecology import place as _PL
+            if _PL.ONLY is not None:
+                where = where & _PL.ONLY       # a window run places again only its window's cells
+                if not where:
+                    say("ecology patch: replace: none of its cells in the window")
+                    return
             fresh = _fresh(base, where)
             for rel, lines in shards.items():
                 old = [json.loads(ln) for ln in lines if ln and tuple(json.loads(ln)["cell"]) in where]
@@ -423,13 +431,26 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     fids = Path(out).parent / FIDS.name if Path(out) != OUT else FIDS
     # the ledger: id -> form id; first filled from the last run's own output, which records each id beside its form id
     prior = json.loads(fids.read_text()) if fids.exists() else (last_output(out) or (last_output(OUT) if out != OUT else {}))
+    digests = place_digests()
+    win = window_of(out, digests, log)
+    old = {str(f.relative_to(out)): f.read_text().splitlines() for f in _shard_files(out)} if win else None
+    old_actors = json.loads((out / "actors.json").read_text())["actors"] if win else None
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(base, out)
     if not pats:
         log("ecology patch: no rows; the patched ecology is the base, byte for byte")
         return {"rows": 0}
-    got = patch(base, pats, log, ground)
+    from tools.newworld.ecology import place as _PL
+    _PL.ONLY, _PL.ONLY_PLACES = (win["cells"], win["places"]) if win else (None, None)
+    try:
+        got = patch(base, pats, log, ground)
+    finally:
+        _PL.ONLY, _PL.ONLY_PLACES = None, None
+    if win:
+        got = merged(old, old_actors, got, win["cells"])
+        log(f"ecology patch: {len(win['places'])} places changed ({', '.join(sorted(win['places']))}): "
+            f"{len(win['cells'])} cells redone, every other cell as the last run left it")
     log(f"ecology patch: form ids kept: {dict(stabilize(got['shards'], prior))} ({len(prior)} ids in the ledger)")
     ledger = dict(prior)
     ledger.update({key_of(rel, json.loads(ln)): json.loads(ln)["fid"] for rel, ls in got["shards"].items() for ln in ls if ln})
@@ -447,9 +468,87 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
         h.update(f.read_bytes())
     man = json.loads((base / "manifest.json").read_text())
     man.update(shard_sha256=h.hexdigest(), refs=sum(len(got["shards"][str(f.relative_to(out))]) for f in out.glob("cy*.jsonl")),
-               patches_sha256=hashlib.sha256(Path(patches or PATCHES).read_bytes()).hexdigest()[:16], patched=got["tally"])
+               patches_sha256=hashlib.sha256(Path(patches or PATCHES).read_bytes()).hexdigest()[:16], patched=got["tally"],
+               places=digests)
     (out / "manifest.json").write_text(json.dumps(man, indent=1))
     return {"rows": len(pats)}
+
+
+# the stage's reads that are one place's own (tools/newworld/rebuild.py): a change of only these is redone in a window
+PLACE_READS = ("src:newworld/places/*/", "out:places/shards/*/")
+MARGIN = 10        # cells round a changed place's own a window takes in: unhide's reach (UNHIDE_M) and the ways in
+PLACE_FILES = ("arrival.json", "approaches.json", "paths.jsonl", "land.jsonl", "spaces/exterior/refs.jsonl")
+
+
+def place_digests() -> dict:
+    """place -> the digest of what the stage reads of it (its files and its built plan)."""
+    from tools.newworld.ecology import approach as A, place as _PL
+    got = {}
+    for d in sorted(Path(A.PLACES).iterdir()):
+        if not d.is_dir() or "@" in d.name:
+            continue
+        h = hashlib.sha256()
+        for f in [d / n for n in PLACE_FILES] + [_PL.SHARDS / d.name / "plan.json"]:
+            h.update(f.read_bytes() if f.exists() else b"-")
+        got[d.name] = h.hexdigest()[:20]
+    return got
+
+
+def window_of(out: Path, digests: dict, log=print) -> dict | None:
+    """The window a run may redo alone: when the rebuild says only one place's reads moved (NW_STAGE_CHANGED) and the
+    last run's output records each place's digest, the cells round the places whose digest moved; else None."""
+    changed = json.loads(os.environ.get("NW_STAGE_CHANGED", "null"))
+    man = Path(out) / "manifest.json"
+    if not changed or any(not c.startswith(PLACE_READS) for c in changed) or not man.exists():
+        return None
+    was = json.loads(man.read_text()).get("places")
+    if not was:
+        return None
+    moved = {p for p in set(was) | set(digests) if was.get(p) != digests.get(p)}
+    if not moved:
+        return None
+    from tools.newworld.ecology import foes, place as _PL
+    core = set()
+    held = json.loads(_PL.HELD.read_text())["places"]
+    for p in moved:
+        core |= {tuple(c) for c in held.get(p, {}).get("cells", [])}
+        plan = _PL.SHARDS / p / "plan.json"
+        if plan.exists():
+            doc = json.loads(plan.read_text())
+            core |= {(math.floor(o["pos"][0] / 4096), math.floor(o["pos"][1] / 4096)) for o in doc.get("refs", [])
+                     if isinstance(o, dict) and o.get("pos")}
+    for leg in foes.legs():
+        if {leg["a"], leg["b"]} & moved:
+            core |= {(math.floor(x / 4096), math.floor(y / 4096)) for x, y in leg["pts"]}
+    cells = {(c[0] + dx, c[1] + dy) for c in core for dx in range(-MARGIN, MARGIN + 1) for dy in range(-MARGIN, MARGIN + 1)}
+    return {"places": moved, "cells": cells}
+
+
+def merged(old: dict, old_actors: list, got: dict, cells: set) -> dict:
+    """The window's run laid over the last run's output: outside the window every line as it was, inside it the run's,
+    a thing that stands outside never given twice."""
+    outside = {rel: [ln for ln in ls if ln and tuple(json.loads(ln)["cell"]) not in cells] for rel, ls in old.items()}
+    standing = {key_of(rel, json.loads(ln)) for rel, ls in outside.items() for ln in ls}
+    shards = {}
+    for rel in set(outside) | set(got["shards"]):
+        mine = {key_of(rel, json.loads(ln)): ln for ln in outside.get(rel, [])}
+        seq, put = [], set()
+        for ln in got["shards"].get(rel, []):         # the run's order, which keeps the base's
+            if not ln:
+                continue
+            o = json.loads(ln)
+            k = key_of(rel, o)
+            if k in mine:
+                seq.append(mine[k])
+                put.add(k)
+            elif tuple(o["cell"]) in cells and k not in standing:
+                seq.append(ln)
+        seq += [ln for k, ln in mine.items() if k not in put]
+        shards[rel] = seq
+    used = {json.loads(ln)["actor"] for ls in shards.values() for ln in ls if ln and '"actor"' in ln}
+    actors = {a["name"]: a for a in old_actors if a["name"] in used}
+    actors.update({k: v for k, v in got["actors"].items() if k in used})
+    return {**got, "shards": shards, "actors": actors}
 
 
 def check(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None) -> int:

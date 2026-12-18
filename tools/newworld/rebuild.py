@@ -1597,12 +1597,16 @@ class Run:
         with self.lock:
             self.echo(f"[{name}] {line}")
 
-    def _one(self, s: Stage, argv: tuple, log, stage_key: str | None = None, check_key: str | None = None) -> tuple[int, list[str]]:
+    def _one(self, s: Stage, argv: tuple, log, stage_key: str | None = None, check_key: str | None = None,
+             changed: list | None = None) -> tuple[int, list[str]]:
         argv = [self.tree.py if a == PY else a for a in argv]
         self._say(s.name, "$ " + " ".join(argv))
         env = _env()
         env.pop("NW_STAGE_KEY", None)
         env.pop("NW_CHECK_KEY", None)
+        env.pop("NW_STAGE_CHANGED", None)
+        if changed is not None:     # the reads that moved since the stage's last green run: a tool may redo only their part
+            env["NW_STAGE_CHANGED"] = json.dumps(changed)
         if stage_key:
             env["NW_STAGE_KEY"] = stage_key
         if check_key:       # a check that keys its own parts (verify's groups) is told the build it judges
@@ -1655,10 +1659,12 @@ class Run:
             passed = dict(st.get("checks") or {}) if built and st.get("built") == bkey else {}
             with open(tree.state / "logs" / f"{s.name}.log", "w") as log:
                 if not built:
+                    was = st.get("inputs") if st.get("key") and not forced else None
+                    changed = sorted(k for k in inputs if was.get(k) != inputs[k]) if was else None
                     if s.cmds:
                         tree.write_stamp(s, {"running": bkey, "stage_key": stage_key, "at": at})
                     for argv in s.cmds:
-                        rc, tail = self._one(s, argv, log, stage_key)
+                        rc, tail = self._one(s, argv, log, stage_key, changed=changed)
                         if rc:
                             hit = [ln for ln in tail if re.search(r"\bFAIL\b|Error|error:|Traceback", ln)][-8:] or tail[-5:]
                             res.update(result="red", failed="stage", line="\n".join(hit), rc=rc)

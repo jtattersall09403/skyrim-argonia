@@ -503,6 +503,8 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
         return 0
 
     for leg in legs():
+        if P.ONLY_PLACES is not None and not {leg["a"], leg["b"]} & P.ONLY_PLACES:
+            continue        # a window run: only the legs of the places it redoes
         band, reg = leg_band(leg, cells)
         if band not in LOW or not reg:
             continue

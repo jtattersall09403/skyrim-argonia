@@ -181,7 +181,8 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
             c = (g["cx0"] + i, cy)
             info = info_of.get((c[0] // 2, c[1] // 2))
             if info and not info.get("margin") and info.get("danger_band_id") and c not in carried and c not in held \
-                    and c not in walked:     # the walked country round built places is the approach's, at its density
+                    and c not in walked and (P.ONLY is None or c in P.ONLY):     # the walked country round built
+                # places is the approach's, at its density; a window run acts in its window alone
                 cells.append((c, info))
     # first, every calm kind its region's plan gives and the base drew none of: one group where its ground is
     by_reg = defaultdict(list)

@@ -228,3 +228,22 @@ def test_a_moved_thing_keeps_its_id_and_a_new_one_at_its_old_spot_gets_a_new_one
     EP.stabilize(shards, prior)
     got = {json.loads(x)["id"]: json.loads(x)["fid"] for x in shards["cy+000.jsonl"]}
     assert got["old"] == "F00010" and got["new"] not in ("F00010",)
+
+
+def test_a_window_run_only_when_only_a_places_reads_moved(tmp_path, monkeypatch):
+    from tools.newworld.ecology import patch as EP
+    (tmp_path / "manifest.json").write_text(json.dumps({"places": {"a": "1"}}))
+    monkeypatch.delenv("NW_STAGE_CHANGED", raising=False)
+    assert EP.window_of(tmp_path, {"a": "2"}) is None
+    monkeypatch.setenv("NW_STAGE_CHANGED", json.dumps(["src:tools/newworld/ecology/patch.py"]))
+    assert EP.window_of(tmp_path, {"a": "2"}) is None
+
+
+def test_the_window_merge_keeps_every_line_outside_and_the_bases_order():
+    from tools.newworld.ecology import patch as EP
+    ln = lambda i, c, v="": json.dumps({"id": i, "cell": c, "v": v}, sort_keys=True)
+    old = {"cy+000.jsonl": [ln("out1", [50, 0]), ln("in1", [0, 0], "old"), ln("out2", [60, 0])]}
+    got = {"shards": {"cy+000.jsonl": [ln("out1", [50, 0], "rerun"), ln("in1", [0, 0], "new"), ln("out2", [60, 0]),
+                                       ln("far", [70, 0])]}, "actors": {}}
+    m = EP.merged(old, [], got, {(0, 0)})["shards"]["cy+000.jsonl"]
+    assert m == [ln("out1", [50, 0]), ln("in1", [0, 0], "new"), ln("out2", [60, 0])]
