@@ -919,6 +919,54 @@ static class NewWorld
         return res;
     }
 
+    // A unique item of ours (a bases.json row with "item", the caches stage's named finds): a copy of its "from" item
+    // with its own name, an enchantment of Skyrim's put on it ("ench"), a value ("value") and, for a note, its text
+    static FormKey UniqueItem(JsonElement u, ForeignCopy fc, FormIds ids, SkyrimMod mod)
+    {
+        var from = u.GetProperty("from").GetString()!.Split(':', 2);
+        var edid = u.GetProperty("edid").GetString()!;
+        var src = fc.Find(from[0], from[1]);
+        var dup = (IMajorRecord)src.Duplicate(new FormKey(mod.ModKey, ids.Take("base", "unique:" + edid)));
+        dup.EditorID = edid;
+        var remap = new Dictionary<FormKey, FormKey>();
+        foreach (var l in dup.EnumerateFormLinks().Select(x => x.FormKey).Distinct().ToList())
+            if (!l.IsNull && l.ModKey != mod.ModKey) { var g = fc.Get(l, from[0]); if (g != l) remap[l] = g; }
+        if (remap.Count > 0) dup.RemapLinks(remap);
+        FormLinkNullable<IObjectEffectGetter>? ench = null;
+        if (u.TryGetProperty("ench", out var en) && en.ValueKind == JsonValueKind.String)
+        {
+            var e = en.GetString()!.Split(':', 2);
+            ench = new FormLinkNullable<IObjectEffectGetter>(fc.Get(e[0], e[1]));
+        }
+        uint? value = u.TryGetProperty("value", out var v) ? (uint)v.GetInt32() : null;
+        var name = u.GetProperty("name").GetString();
+        switch (dup)
+        {
+            case Weapon w:
+                w.Name = name; w.VirtualMachineAdapter = null;
+                if (ench is not null) { w.ObjectEffect = ench; w.EnchantmentAmount = 1000; }
+                if (value is { } wv && w.BasicStats is not null) w.BasicStats.Value = wv;
+                mod.Weapons.Add(w); break;
+            case Armor a:
+                a.Name = name; a.VirtualMachineAdapter = null;
+                if (ench is not null) a.ObjectEffect = ench;
+                if (value is { } av) a.Value = av;
+                mod.Armors.Add(a); break;
+            case Book b:
+                b.Name = name; b.VirtualMachineAdapter = null; b.Teaches = null;
+                if (u.TryGetProperty("text", out var tx)) b.BookText = tx.GetString()!;
+                if (value is { } bv) b.Value = bv;
+                mod.Books.Add(b); break;
+            case MiscItem m:
+                m.Name = name; m.VirtualMachineAdapter = null;
+                if (value is { } mv) m.Value = mv;
+                mod.MiscItems.Add(m); break;
+            default:
+                throw new InvalidDataException($"unique item {edid}: {src.GetType().Name} is not a weapon, armour, book or misc item");
+        }
+        return dup.FormKey;
+    }
+
     // a placed reference's lock level by its form id (a shard row's "lock": 1, 25, 50, 75, 100 or 255), from Refs
     static readonly Dictionary<uint, byte> RefLocks = new();
 
@@ -945,7 +993,8 @@ static class NewWorld
         {
             if (only is not null && !only.Contains(Path.GetFileName(Path.GetDirectoryName(bj)!))) continue;
             foreach (var e in JsonDocument.Parse(File.ReadAllText(bj)).RootElement.GetProperty("bases").EnumerateArray())
-                if (e.TryGetProperty("container", out var ct)) conts[e.GetProperty("ref").GetString()!] = ct.Clone();
+                if (e.TryGetProperty("item", out var ui)) bases[e.GetProperty("ref").GetString()!] = UniqueItem(ui, fc, ids, mod);
+                else if (e.TryGetProperty("container", out var ct)) conts[e.GetProperty("ref").GetString()!] = ct.Clone();
                 else if (e.TryGetProperty("named", out var nm)) named[e.GetProperty("ref").GetString()!] = nm.Clone();
                 else if (e.TryGetProperty("alt_textures", out var at))
                     alts[e.GetProperty("ref").GetString()!] = at.EnumerateArray().Select(a => (a.GetProperty("shape").GetString()!,
@@ -974,9 +1023,10 @@ static class NewWorld
                     co.Items = new ExtendedList<ContainerEntry>();
                     foreach (var it in ct.GetProperty("items").EnumerateArray())
                     {
-                        var q = it[0].GetString()!.Split(':', 2);
+                        var ik = it[0].GetString()!;
+                        var q = ik.Split(':', 2);
                         co.Items.Add(new ContainerEntry { Item = new ContainerItem {
-                            Item = new FormLink<IItemGetter>(fc.Get(q[0], q[1])), Count = it[1].GetInt32() } });
+                            Item = new FormLink<IItemGetter>(bases.TryGetValue(ik, out var uk) ? uk : fc.Get(q[0], q[1])), Count = it[1].GetInt32() } });
                     }
                     // what the source's model and sounds link to in a plugin the world file does not master (the
                     // Xanmeer chest's texture swap) is copied, as every other copy's links are

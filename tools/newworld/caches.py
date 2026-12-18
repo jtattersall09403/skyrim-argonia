@@ -60,6 +60,42 @@ def fid_of(ident: str, taken: set) -> str:
     return f"{lo + i:06X}"
 
 
+K = "King of the Murkmire.esp:"
+S = "Skyrim.esm:"
+# How each find is staged, never one recipe a player knows by the third: pieces in the frame of the spot, forward
+# along the bearing away from the landmark's nearest place, side to its left (units), each turned from the spot's
+# facing. A piece is a (base, sink units) pair, a cell's own boulder or shrub, or the find itself: CONTAINER (the row's
+# container), LOOSE (its loose finds laid round that point), SHRINE (its shrine), PLANT (its plants round that point).
+STAGES_ = {
+    "cleft": (("CONTAINER", 0, 0, 0.0), ("boulder", 0, ROCK_GAP, 0.0), ("boulder", 0, -ROCK_GAP, 0.0),
+              ("understorey", 60, 70, 0.0), ("LOOSE", 40, 0, 0.0)),
+    "cairn": (((K + "RockCairn01LS", 10.0), 0, 0, 0.0), ("CONTAINER", 0, 80, -1.2), ("LOOSE", 50, -40, 0.0),
+              ("boulder", -80, -90, 0.0)),
+    "stump": (((K + "ArgoniaTreeCypressStump02B", 15.0), 0, 0, 0.0), ("CONTAINER", -60, 0, 0.0),
+              ("understorey", 40, -80, 0.0), ("LOOSE", 50, 40, 0.0)),
+    "skeleton": (((K + "BoneArgSkullFullStatic", 0.0), 0, 0, 0.0), ("LOOSE", 30, 10, 0.0), ("CONTAINER", 40, -80, 0.6),
+                 ("boulder", -90, 60, 0.0)),
+    "camp": (((K + "ALPAScaleTent01", 5.0), -170, 0, 3.14159), ((S + "Campfire01LandOffRocks01", 0.0), 70, 0, 0.0),
+             ((S + "BedrollHay01STATIC", 0.0), -30, 110, 1.5708), ("LOOSE", -30, 170, 0.0), ("CONTAINER", -160, -130, 0.0)),
+    "shrine": (("SHRINE", 0, 0, 0.0), ("LOOSE", 70, 0, 0.0), ("CONTAINER", -70, 100, 0.0), ("boulder", -60, -120, 0.0)),
+    "altar": (((K + "AYLDAltar01", 0.0), 0, 0, 0.0), ("LOOSE", 80, 0, 0.0), ("boulder", -70, 110, 0.0),
+              ("understorey", 30, -110, 0.0)),
+    "nest": (((K + "mihailgiantsnakeeggs", 0.0), 0, 0, 0.0), ((K + "mihailgiantsnakebones", 0.0), -70, 80, 0.8),
+             ("LOOSE", 0, 0, 0.0), ("boulder", 90, -90, 0.0)),
+    "bones": (((K + "BoneLeviathanRibs02", 0.0), 0, 0, 0.0), ((K + "BoneLeviathanSkull", 0.0), 220, 0, 0.0),
+              ("LOOSE", 0, 0, 0.0), ("CONTAINER", -60, 0, 0.0)),
+    "plant": (("PLANT", 0, 0, 0.0), ("understorey", -60, 90, 0.0), ("boulder", -100, -60, 0.0)),
+}
+# (clear radius round the spot, steepest ground) a staging needs
+STAGE_ROOM = {"camp": (320.0, 12.0), "bones": (320.0, 12.0), "shrine": (180.0, 12.0), "altar": (160.0, 12.0),
+              "skeleton": (130.0, MAX_SLOPE), "nest": (140.0, MAX_SLOPE), "plant": (200.0, 25.0)}
+
+
+def piece(r: dict, base: str, x: float, y: float, z: float, rz: float, cls: str, ident: str, taken: set) -> dict:
+    return dict(base=base, x=round(x, 1), y=round(y, 1), z=round(z, 1), rx=0.0, ry=0.0, rz=rz, scale=1.0, cls=cls,
+                cache=r["id"], cell=[math.floor(x / CELL), math.floor(y / CELL)], fid=fid_of(ident, taken))
+
+
 def in_world(W, f: dict) -> bool:
     """The landmark and its two radii lie on this world's grid."""
     r, c = W.rc(f["x"], f["y"])
@@ -118,14 +154,16 @@ def plan(out: Path = OUT) -> tuple[list[dict], list[str]]:
         p = places[r["near"]]
         away = math.atan2(f["y"] - p["world_y"], f["x"] - p["world_x"])
         R = f["r"] * UPM
+        need, flat = STAGE_ROOM.get(r["stage"], (CLEAR, MAX_SLOPE))
+        fracs = (0.05, 0.15, 0.25, 0.35) if r.get("at") == "top" else (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8)
         spot = None
-        for frac in (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8):
-            for da in (0, 20, -20, 40, -40, 60, -60, 80, -80, 100, -100):
+        for frac in fracs:
+            for da in (0, 20, -20, 40, -40, 60, -60, 80, -80, 100, -100, 140, -140, 180):
                 a = away + math.radians(da)
                 x, y = f["x"] + frac * R * math.cos(a), f["y"] + frac * R * math.sin(a)
                 if g(x, y) <= 0.05 * UPM or int(W.at("flags", x, y)) & 2 or inside(fp, x, y):
                     continue
-                if slope(x, y) > MAX_SLOPE or not free(x, y, CLEAR):
+                if slope(x, y) > flat or not free(x, y, need):
                     continue
                 spot = (x, y, a)
                 break
@@ -135,29 +173,55 @@ def plan(out: Path = OUT) -> tuple[list[dict], list[str]]:
             refused.append(f"{r['id']}: no dry, gentle, free spot on {r['landmark']}")
             continue
         x, y, a = spot
-        z = min(g(x + dx, y + dy) for dx in (-HALF, HALF) for dy in (-HALF, HALF))   # every corner on the ground
-        cell = [math.floor(x / CELL), math.floor(y / CELL)]
-        # the container faces back up the landmark, its back to the open side: found by one who climbs
-        refs.append(dict(base="cache:" + r["id"], x=round(x, 1), y=round(y, 1), z=round(z, 1), rx=0.0, ry=0.0,
-                         rz=round((math.pi / 2 - (a + math.pi)) % (2 * math.pi), 5), scale=1.0, cls="cache",
-                         cache=r["id"], cell=cell, ground=round(g(x, y), 1), fid=fid_of(r["id"], taken),
-                         **({"lock": LOCKS[r["lock"]]} if r.get("lock") else {})))
-        # cover: two of the cell's own boulders either side, one of its own shrubs at a front corner
-        side = a + math.pi / 2
-        for k, (cls, ang, dist) in enumerate((("boulder", side, ROCK_GAP), ("boulder", side + math.pi, ROCK_GAP),
-                                              ("understorey", a + math.radians(35), ROCK_GAP * 1.3))):
-            src = nearest(x, y, cls)
-            if src is None:
-                refused.append(f"{r['id']}: no {cls} of the base near {r['landmark']}")
-                continue
-            ext = max(abs(v) for v in (src.get("obnd") or [0] * 6)) * float(src.get("scale", 1.0))
-            d = dist + (ext * 0.6 if cls == "boulder" else 0.0)
-            cx, cy = x + d * math.cos(ang), y + d * math.sin(ang)
-            sink = g(src["x"], src["y"]) - src["z"]      # as deep as the base's own one of its kind
-            refs.append(dict(base=src["base"], x=round(cx, 1), y=round(cy, 1), z=round(g(cx, cy) - sink, 1),
-                             rx=0.0, ry=0.0, rz=round((src.get("rz", 0.0) + k * 1.9) % (2 * math.pi), 5),
-                             scale=src.get("scale", 1.0), cls="cache_cover", cache=r["id"],
-                             cell=[math.floor(cx / CELL), math.floor(cy / CELL)], fid=fid_of(f"{r['id']}/cover{k}", taken)))
+        fwd, side = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+        face = (math.pi / 2 - a) % (2 * math.pi)      # Skyrim's turn that sets a piece's front (+y) to bearing a
+        loose = [k for k, n in r.get("loose", []) for _ in range(int(n))]
+        li = 0
+        for k, (what, df, ds, turn) in enumerate(STAGES_[r["stage"]]):
+            px, py = x + df * fwd[0] + ds * side[0], y + df * fwd[1] + ds * side[1]
+            rz = round((face + turn) % (2 * math.pi), 5)
+            if what == "CONTAINER":
+                if not r.get("container"):
+                    continue
+                z = min(g(px + dx, py + dy) for dx in (-HALF, HALF) for dy in (-HALF, HALF))   # every corner on the ground
+                refs.append(dict(base="cache:" + r["id"], x=round(px, 1), y=round(py, 1), z=round(z, 1), rx=0.0, ry=0.0,
+                                 rz=rz, scale=1.0, cls="cache", cache=r["id"], cell=[math.floor(px / CELL), math.floor(py / CELL)],
+                                 ground=round(g(px, py), 1), fid=fid_of(r["id"], taken),
+                                 **({"lock": LOCKS[r["lock"]]} if r.get("lock") else {})))
+            elif what == "SHRINE":
+                if r.get("shrine"):
+                    refs.append(piece(r, r["shrine"], px, py, g(px, py), rz, "cache_shrine", f"{r['id']}/shrine", taken))
+            elif what == "LOOSE":
+                while li < len(loose):       # every loose find round this point, a hand apart
+                    t = li * 2.39996
+                    lx, ly = px + (25 + 18 * li) * math.cos(t), py + (25 + 18 * li) * math.sin(t)
+                    refs.append(piece(r, loose[li], lx, ly, g(lx, ly) + 3.0, round((rz + t) % (2 * math.pi), 5),
+                                      "cache_find", f"{r['id']}/find{li}", taken))
+                    li += 1
+            elif what == "PLANT":
+                pl = r.get("plant") or {}
+                for n in range(int(pl.get("n", 0))):
+                    t = n * 2.39996
+                    lx, ly = px + (60 + 40 * n) * math.cos(t), py + (60 + 40 * n) * math.sin(t)
+                    if g(lx, ly) <= 0.05 * UPM:
+                        continue
+                    refs.append(piece(r, pl["base"], lx, ly, g(lx, ly), round(t % (2 * math.pi), 5), "cache_plant",
+                                      f"{r['id']}/plant{n}", taken))
+            elif what in ("boulder", "understorey"):
+                src = nearest(x, y, what)
+                if src is None:
+                    refused.append(f"{r['id']}: no {what} of the base near {r['landmark']}")
+                    continue
+                ext = max(abs(v) for v in (src.get("obnd") or [0] * 6)) * float(src.get("scale", 1.0))
+                if what == "boulder":                 # its own reach clear of the find
+                    d = math.hypot(df, ds) or 1.0
+                    px, py = px + ext * 0.6 * (px - x) / d, py + ext * 0.6 * (py - y) / d
+                sink = g(src["x"], src["y"]) - src["z"]      # as deep as the base's own one of its kind
+                refs.append(dict(piece(r, src["base"], px, py, g(px, py) - sink, round((src.get("rz", 0.0) + k * 1.9) % (2 * math.pi), 5),
+                                       "cache_cover", f"{r['id']}/cover{k}", taken), scale=src.get("scale", 1.0)))
+            else:
+                base, sink = what
+                refs.append(piece(r, base, px, py, g(px, py) - sink, rz, "cache_stage", f"{r['id']}/stage{k}", taken))
     for r in rows:
         if r.get("dress") and in_world(W, forms[r["landmark"]]):
             refs += dress(r, forms[r["landmark"]], flora, g, slope, free, W, taken)
@@ -203,8 +267,18 @@ def dress(r: dict, f: dict, flora: list[dict], g, slope, free, W, taken: set) ->
 
 
 def bases(rows: list[dict]) -> list[dict]:
+    """The writer's records: each unique find (a named copy of an item, a note with its text), each container of ours."""
     out = []
     for r in rows:
+        for u in r.get("uniques", []):
+            it = {"from": u["frm"], "edid": "ANW_Find_" + "".join(w.capitalize() for w in u["id"].split("-")),
+                  "name": u["name"], "value": int(u["value"])}
+            if u.get("text"):
+                it["text"] = u["text"]
+            out.append({"ref": "uniq:" + u["id"], "item": it})
+    for r in rows:
+        if not r.get("container"):
+            continue
         items = [list(i) for i in r["items"]] + ([[GOLD, r["gold"]]] if r.get("gold") else [])
         edid = "ANW_Cache_" + "".join(w.capitalize() for w in r["landmark"].replace(".", "-").split("-"))
         out.append({"ref": "cache:" + r["id"], "container": {"from": r["container"], "edid": edid, "name": r["name"],
@@ -237,9 +311,15 @@ def run(out: Path = OUT) -> dict:
     return man
 
 
+KINDS = {"container", "body", "camp", "shrine", "nest", "plant"}
+
+
 def row_faults(rows: list[dict], values: dict) -> list[str]:
-    """The rows against the design: a known landmark once, a marsh container, goods that exist, are not Nordic and
-    fit the band's tier (value and gold), a lock no harder than the tier's."""
+    """The rows against the design: a known landmark once, a kind and a staging of the design, a marsh container
+    where there is one, goods that exist, are not Nordic and fit the band's tier (value, a unique at its own value,
+    and gold), a lock no harder than the tier's, a line a player can tell, no more than half the finds plain
+    containers and no staging used for more than a quarter of them."""
+    from collections import Counter
     sc = json.loads(SCALE.read_text())
     tiers = {t["id"]: t for t in sc["tiers"]}
     forms = {f["id"] for f in jsonl(FORMS)}
@@ -249,10 +329,21 @@ def row_faults(rows: list[dict], values: dict) -> list[str]:
         if r["landmark"] not in forms or r["landmark"] in seen:
             out.append(f"{r['id']}: landmark {r['landmark']} unknown or given twice")
         seen.add(r["landmark"])
-        if r["container"] not in CONTAINERS:
+        if r.get("kind") not in KINDS or r.get("stage") not in STAGES_:
+            out.append(f"{r['id']}: kind {r.get('kind')} or staging {r.get('stage')} is not one of the design's")
+        if r.get("container") and r["container"] not in CONTAINERS:
             out.append(f"{r['id']}: container {r['container']} is not one of the marsh's")
+        if not (r.get("tell") or "").strip():
+            out.append(f"{r['id']}: no line a player could tell a friend")
+        uv = {"uniq:" + u["id"]: int(u["value"]) for u in r.get("uniques", [])}
+        for u in r.get("uniques", []):
+            if u["frm"] not in values:
+                out.append(f"{r['id']}: unique {u['id']} copies {u['frm']}, in no plugin read")
         v = 0
-        for k, n in r["items"]:
+        for k, n in list(r.get("items", [])) + list(r.get("loose", [])):
+            if k in uv:
+                v += uv[k] * n
+                continue
             if k not in values:
                 out.append(f"{r['id']}: {k} is in no plugin read")
                 continue
@@ -261,26 +352,32 @@ def row_faults(rows: list[dict], values: dict) -> list[str]:
             v += values[k] * n
         if v > t["value_max"]:
             out.append(f"{r['id']}: goods worth {v}, over {t['id']}'s {t['value_max']} for band {r['band']}")
-        if not t["gold"][0] <= r.get("gold", 0) <= t["gold"][1]:
+        if r.get("gold") and not t["gold"][0] <= r["gold"] <= t["gold"][1]:
             out.append(f"{r['id']}: {r.get('gold')} gold, outside {t['id']}'s {t['gold']}")
         if r.get("lock") and LOCKS[r["lock"]] > sc["lock_level"][t["lock"]]:
             out.append(f"{r['id']}: lock {r['lock']} past {t['id']}'s {t['lock']}")
+    kinds, stages = Counter(r.get("kind") for r in rows), Counter(r.get("stage") for r in rows)
+    if len(rows) >= 8 and kinds["container"] > len(rows) / 2:
+        out.append(f"{kinds['container']} of {len(rows)} finds are plain containers")
+    for st, n in stages.items():
+        if len(rows) >= 8 and n > len(rows) / 4:
+            out.append(f"staging {st} used for {n} of {len(rows)} finds")
     return out
 
 
 def item_values(rows: list[dict]) -> dict:
     from tools.places.stock.records import Records
-    plugins = sorted({k.split(":", 1)[0] for r in rows for k, _ in r["items"]},
+    keys = [k for r in rows for k, _ in list(r.get("items", [])) + list(r.get("loose", [])) if not k.startswith("uniq:")]
+    keys += [u["frm"] for r in rows for u in r.get("uniques", [])]
+    plugins = sorted({k.split(":", 1)[0] for k in keys},
                      key=lambda p: (not p.endswith(".esm"), p != "Skyrim.esm", p))
     rec = Records.load(["Skyrim.esm", "Update.esm", *[p for p in plugins if p not in ("Skyrim.esm", "Update.esm")]])
     by_edid = {f"{k.split(':', 1)[0]}:{r.edid}": k for k, r in rec.raw.items() if r.edid}
     out = {}
-    for r in rows:
-        for k, _ in r["items"]:
-            key = by_edid.get(k)
-            it = rec.item(key) if key else None
-            if it:
-                out[k] = int(it.get("value") or 0)
+    for k in keys:
+        it = rec.item(by_edid[k]) if k in by_edid else None
+        if it:
+            out[k] = int(it.get("value") or 0)
     return out
 
 
@@ -290,7 +387,7 @@ def check(out: Path = OUT) -> int:
     d = out / "refs/caches"
     refs = [json.loads(ln) for p in sorted(d.glob("cy*.jsonl")) for ln in p.read_text().splitlines() if ln.strip()]
     man = json.loads((d / "manifest.json").read_text())
-    got = {r["cache"] for r in refs if r["cls"] == "cache"}
+    got = {r["cache"] for r in refs}
     from tools.newworld.place.place import World
     W = World()
     forms = {f["id"]: f for f in jsonl(FORMS)}
