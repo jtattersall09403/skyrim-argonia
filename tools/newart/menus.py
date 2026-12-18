@@ -357,10 +357,10 @@ def start_menu(scene=None, title=None) -> bytes:
         (d / "out.xml").write_text(xml, encoding="utf-8")
         jpexs("-xml2swf", str(d / "out.xml"), str(d / "out.swf"))
         out = (d / "out.swf").read_bytes()
-    mark = spec().get("selector", {}).get("mark")
-    if mark:
+    sel = spec().get("selector", {})
+    if sel.get("mark"):
         from PIL import Image
-        out = swap_selector(out, selector_mark(Image.open(source(mark))))
+        out = swap_selector(out, selector_mark(Image.open(source(sel["mark"])), tuple(sel.get("colour", (255, 255, 255)))))
     if scene is None:
         return out
     cv = spec()["cover"]
@@ -372,13 +372,14 @@ def start_menu(scene=None, title=None) -> bytes:
 # placed as SelectionArrow (measured). The swap replaces that one shape with a bitmap-filled shape of the same id and
 # bounds, so the sprite, its placement and the class's tinting stand. menus.json `selector.mark` names the mark
 # (a white-on-alpha PNG in the sources); empty leaves SkyUI's shape (nothing is in the game until he chooses).
+LICENCES = "interface/licences"
 SELECTOR_ID, SELECTOR_TWIPS = 358, (580, 615)
 SELECTOR_PX = (116, 123)   # the mark's bitmap: four pixels to the stage pixel, the shape's aspect
 
 
-def selector_mark(im):
-    """A generated mark (light on dark) as the selector's bitmap: white, alpha from its lightness, trimmed and fitted
-    evenly into SELECTOR_PX, centred."""
+def selector_mark(im, colour=(255, 255, 255)):
+    """A generated mark (light on dark) as the selector's bitmap: `colour`, alpha from its lightness, trimmed and
+    fitted evenly into SELECTOR_PX, centred."""
     import numpy as np
     from PIL import Image
     lum = np.asarray(im.convert("L"), "f4")
@@ -388,7 +389,7 @@ def selector_mark(im):
     W, H = SELECTOR_PX; k = min((W - 4) / a.width, (H - 4) / a.height)
     a = a.resize((max(1, round(a.width * k)), max(1, round(a.height * k))), Image.LANCZOS)
     out = Image.new("L", SELECTOR_PX, 0); out.paste(a, ((W - a.width) // 2, (H - a.height) // 2))
-    rgba = np.zeros((H, W, 4), "u1"); rgba[..., :3] = 255; rgba[..., 3] = np.asarray(out)
+    rgba = np.zeros((H, W, 4), "u1"); rgba[..., :3] = colour; rgba[..., 3] = np.asarray(out)
     return rgba
 
 
@@ -451,7 +452,7 @@ def stamp() -> str:
         h.update(f.read_bytes())
     s = spec()
     for n in (s["mock_loading"], s["mock_menu"], *("fonts/" + v for v in s["fonts"]["faces"].values()),
-              "fonts/" + s["lettering"]["title_font"], *[m for m in [s.get("selector", {}).get("mark")] if m]):
+              "fonts/" + s["lettering"]["title_font"], *("fonts/" + v for v in s["fonts"].get("licences", {}).values()), *[m for m in [s.get("selector", {}).get("mark")] if m]):
         h.update(source(n).read_bytes())
     return h.hexdigest()[:16]
 
@@ -481,6 +482,8 @@ def build(root: Path | None = None, force: bool = False) -> str:
     _write(tmpd / "interface" / s["fonts"]["library"], lib)
     fc = fontconfig(vanilla_interface("fontconfig.txt").decode("utf-8-sig"), s["fonts"]["library"], s["fonts"]["maps"])
     _write(tmpd / "interface" / "fontconfig.txt", fc.encode("utf-8"))
+    for lic in s["fonts"].get("licences", {}).values():   # the OFL asks that its text travel with the font
+        _write(tmpd / LICENCES / lic, source("fonts/" + lic).read_bytes())
     _write(tmpd / "interface" / "loadingmenu.swf", loading_menu(s["loading_menu"], lp))
     _write(tmpd / "interface" / "startmenu.swf", start_menu(scene, title))
     meas = {"stamp": st, "glyphs": counts, "r_gaps": r_gaps(mp, s["lettering"]["r_gap"])}
@@ -534,6 +537,28 @@ def fact_face_faults(base: Path, s: dict) -> list[str]:
     return faults
 
 
+def menu_strings() -> str:
+    """Every character the start menu shows: the game's English text of each $KEY in the start menu's movie."""
+    from tools.newart import menu_cover
+    blob = swf_body_bytes(skyui_interface("startmenu.swf"))
+    return "".join(v for k, v in menu_cover.translation_table().items() if k.encode() + b"\0" in blob)
+
+
+def swf_body_bytes(raw: bytes) -> bytes:
+    from tools.ui_theme import swf
+    return swf.read(raw).body()
+
+
+def glyph_faults(s: dict) -> list[str]:
+    """The start menu's face holds a glyph for every character the menu shows (owner, chat, 2026-12-18: the menu in
+    IM Fell Double Pica)."""
+    from fontTools.ttLib import TTFont
+    face = s["fonts"]["maps"]["$StartMenuFont"]
+    cmap = TTFont(source("fonts/" + s["fonts"]["faces"][face])).getBestCmap()
+    missing = sorted({c for c in menu_strings() if not c.isspace() and ord(c) not in cmap})
+    return [f"{face} has no glyph for {''.join(missing)!r}, which the start menu shows"] if missing else []
+
+
 def shapes(out: Path, root: Path | None = None) -> list[str]:
     """Both menus as built, drawn off the game at every screen shape (menu_cover.SHAPES): a fault for any pixel the
     picture leaves uncovered and for a loading screen whose fact puts no text on the screen."""
@@ -578,6 +603,10 @@ def check(root: Path | None = None) -> list[str]:
         faults.append("loadingmenu.swf: the fact's fader is still pinned to the bottom right (Lock BR): the fact is "
                       "drawn below the screen")
     faults += fact_face_faults(base, s)
+    for face, lic in s["fonts"].get("licences", {}).items():
+        if not (base / LICENCES / lic).exists():
+            faults.append(f"{face}: its licence text {lic} is not sent with the font")
+    faults += glyph_faults(s)
     want = bool(s.get("selector", {}).get("mark"))
     if selector_swapped((base / "interface/startmenu.swf").read_bytes()) != want:
         faults.append("startmenu.swf: the selector is " + ("SkyUI's, not our mark" if want else "swapped, but menus.json names no mark"))
@@ -604,7 +633,7 @@ def render(out: Path) -> dict:
     from PIL import ImageDraw, ImageFont
     s = spec(); out.mkdir(parents=True, exist_ok=True); k = 1600 / 1280
     mp = menuplate(); d = ImageDraw.Draw(mp)
-    mf = ImageFont.truetype(str(source("fonts/" + s["fonts"]["faces"]["Pelagiad"])), 30)
+    mf = ImageFont.truetype(str(source("fonts/" + s["fonts"]["faces"][s["fonts"]["maps"]["$StartMenuFont"]])), 30)
     y = 500
     for i, item in enumerate(("Continue", "New", "Load", "Mod Configuration", "Credits", "Quit")):
         d.text((1600 - 0.05 * 1600, y), item, font=mf, fill=(214, 160, 92) if i == 1 else (233, 223, 198), anchor="ra")

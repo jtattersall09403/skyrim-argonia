@@ -2259,7 +2259,16 @@
   "linked_or_forked_by": "none: the font file is fetched from our bucket and compiled into interface/fonts_argonia.swf by tools/newart/menus.py on the build VM; the licence text travels with it"
  },
  {
-  "name": "Caveat Brush, Macondo, Almendra and IM Fell Double Pica fonts (Google Fonts)",
+  "name": "IM Fell Double Pica font, by Igino Marini (Google Fonts)",
+  "source_url": "https://github.com/google/fonts/tree/main/ofl/imfelldoublepica",
+  "version": "IMFELLDoublePica-Regular.ttf at google/fonts main (fetched 2026-12-15)",
+  "licence": "SIL Open Font License 1.1 (https://raw.githubusercontent.com/google/fonts/main/ofl/imfelldoublepica/OFL.txt, read 2026-12-15); the OFL text is sent with the game files as interface/licences/OFL-imfelldoublepica.txt",
+  "used_by": "the main menu's list ($StartMenuFont), docs/design/menus.md (owner, chat, 2026-12-18: 'Font use IM Fell Double Pica')",
+  "notes": "glyph outlines unchanged (a conversion, not a modification); the private-use ornaments and one glyph wider than DefineFont3 can hold are left out; AI clause: none",
+  "linked_or_forked_by": "none: the font file is fetched from our bucket and compiled into interface/fonts_argonia.swf by tools/newart/menus.py on the build VM; the licence text travels with it"
+ },
+ {
+  "name": "Caveat Brush, Macondo and Almendra fonts (Google Fonts)",
   "source_url": "https://github.com/google/fonts/tree/main/ofl",
   "version": "google/fonts main (fetched 2026-12-15)",
   "licence": "SIL Open Font License 1.1 each (OFL.txt in each folder, read 2026-12-15)",

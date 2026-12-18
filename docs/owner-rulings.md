@@ -2234,3 +2234,10 @@ A person of ours who is not hostile answers a crime they see (Morality "No crime
 "I want Gideon to be walled btw; change Gideon's place record and data and any other necessary places to update it to match what we are building in that repo - the repo contains 'the place as data'"
 
 Gideon is a walled city. Gideon, Castle Giovesse with its hamlet, and Gideon South Watch are built from his city kit (github.com/jtattersall09403/codex-city-kit-builder, cities/gideon), read from the repo as it stands: the wall with its towers and five gates (Causeway, Coach, Castle, Market and Water), the streets, the western quay, the Argonian water district across the harbour, the arena with the Ruction Ring, the civic hill, the Twyllbek ruins, the East Bridge and the south causeway, and their interiors. They take no source place, so Riften is free for another city. This replaces his 2026-12-14 words that Giovesse have two sources (a hamlet and a ruined castle) and that Gideon South Watch keep the Old Laboratory source. We still furnish, dress and people them from pieces we hold.
+
+## 2026-12-18: the main menu's pointer is the talon, in the lettering's colour, and the menu is set in IM Fell Double Pica (chat, ask:menu-talon-and-font)
+
+"On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading). Font use IM Fell Double Pica"
+
+The main menu's selector is the talon (`newworld/sources/art/menus.json` `selector.mark`), drawn in the colour of the menu's lettering. The menu's list, and every menu text we restyle that uses the start menu's face, is set in IM Fell Double Pica. The loading screens' fact keeps Alegreya Italic, as he ruled on #128.
+

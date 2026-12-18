@@ -23,10 +23,11 @@
   "r_gap": [900, 250, 920, 260]
  },
  "fonts": {
-  "_about": "Faces compiled into interface/fonts_argonia.swf and mapped by our fontconfig.txt (made from the player's own, every other map kept). The menu list's face is our pick for his first look (owner, #128: 'do it with one of the new fonts (whatever you judge best initially, I will feedback)'); the loading text keeps the mock-up's face (owner, #128: 'I like the font on the mocked up loading screen for that screen though so keep that'). Licences: mods/sourcing-register.json.",
+  "_about": "Faces compiled into interface/fonts_argonia.swf and mapped by our fontconfig.txt (made from the player's own, every other map kept). The menu list's face is his choice (owner, chat, 2026-12-18: 'Font use IM Fell Double Pica'); the loading text keeps the mock-up's face (owner, #128: 'I like the font on the mocked up loading screen for that screen though so keep that'). Licences: mods/sourcing-register.json; each face's OFL text is sent with the game files (fonts/licences/).",
   "library": "fonts_argonia.swf",
-  "faces": {"Pelagiad": "Pelagiad.ttf", "Alegreya Italic": "Alegreya-Italic.ttf"},
-  "maps": {"$StartMenuFont": "Pelagiad", "$ArgoniaLoadingFont": "Alegreya Italic"}
+  "faces": {"IM Fell Double Pica": "IMFELLDoublePica-Regular.ttf", "Alegreya Italic": "Alegreya-Italic.ttf"},
+  "licences": {"IM Fell Double Pica": "OFL-imfelldoublepica.txt", "Alegreya Italic": "OFL-alegreya.txt"},
+  "maps": {"$StartMenuFont": "IM Fell Double Pica", "$ArgoniaLoadingFont": "Alegreya Italic"}
  },
  "loading_menu": {
   "_about": "The recipe on the loading menu (SkyUI's copy wins in our load order, measured 2026-12-15): the fact's text field centred under the plate as on the mock-up, in the mock-up's face and colour. Stage pixels of 1280 x 720.",
@@ -49,8 +50,9 @@
   "title": {"scale": 0.8, "right": 112, "top": 120}
  },
  "selector": {
-  "_about": "The main menu list's selector (owner, #128, 2026-12-18: 'we should have our own version of the selector icon. Make one with Fal'). mark: a light-on-dark PNG in `sources` (selector/<name>.png), made white on alpha and drawn in place of SkyUI's DefineShape 358 (29 x 30.75 stage px) by tools/newart/menus.py. Empty until he chooses, so SkyUI's own knot stays. Candidates: selector/claw.png, selector/spear.png (the design page's selector section).",
-  "mark": ""
+  "_about": "The main menu list's selector (owner, chat, 2026-12-18: 'On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading)'). mark: the talon, a light-on-dark PNG in `sources`, drawn in `colour` on alpha in place of SkyUI's DefineShape 358 (29 x 30.75 stage px) by tools/newart/menus.py. colour: the list lettering's, measured from the built menu drawn by Ruffle (255,255,255: SkyUI's list text is white); the heading's cream, measured from the title layer, is (233,227,208).",
+  "mark": "selector/claw.png",
+  "colour": [255, 255, 255]
  },
  "texture": [2048, 1024]
 }

@@ -21,10 +21,10 @@ LM = {"width": 860, "centre_x": 640, "top": 548, "size": 22, "colour": "#E9DFC6"
 
 
 def test_fontconfig_adds_our_library_and_maps_keeping_the_rest():
-    out = menus.fontconfig(VANILLA, "fonts_argonia.swf", {"$StartMenuFont": "Pelagiad", "$ArgoniaLoadingFont": "A I"})
+    out = menus.fontconfig(VANILLA, "fonts_argonia.swf", {"$StartMenuFont": "IM Fell Double Pica", "$ArgoniaLoadingFont": "A I"})
     lines = out.split("\r\n")
     assert lines[2] == 'fontlib "Interface\\fonts_argonia.swf"'
-    assert 'map "$StartMenuFont" = "Pelagiad" Normal' in lines
+    assert 'map "$StartMenuFont" = "IM Fell Double Pica" Normal' in lines
     assert 'map "$ArgoniaLoadingFont" = "A I" Normal' in lines
     assert 'map "$EverywhereFont" = "Futura CondensedLight" Normal' in lines
     assert lines.index('map "$ArgoniaLoadingFont" = "A I" Normal') < lines.index('validNameChars "abc"')

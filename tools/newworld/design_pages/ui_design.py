@@ -26,11 +26,11 @@ KUXEESH = ROOT / "newworld/story/talk/helstrom/helstrom.VP6HTF3EAYM7XEM7WECSPEG8
 # the fonts compared for the menu's words (owner, #128: "Make one be Pelagiad. Try this one [Mayan 2], this one
 # [Caveat Brush]"), each with what its licence allows (mods/sourcing-register.json)
 FONTS = [
-    ("Pelagiad", "Pelagiad.ttf", "Open Font License. Morrowind's book face, redrawn. In the game now.", True),
+    ("Pelagiad", "Pelagiad.ttf", "Open Font License. Morrowind's book face, redrawn.", True),
     ("Macondo", "Macondo-Regular.ttf", "Open Font License. Hand-cut letters from a Latin American hand.", True),
     ("Caveat Brush", "CaveatBrush-Regular.ttf", "Open Font License. A loose brush hand.", True),
     ("Almendra", "Almendra-Regular.ttf", "Open Font License. A warm calligraphic book face.", True),
-    ("IM Fell Double Pica", "IMFELLDoublePica-Regular.ttf", "Open Font License. Old inked type with a worn edge.", True),
+    ("IM Fell Double Pica", "IMFELLDoublePica-Regular.ttf", "Open Font License. Old inked type with a worn edge. Your choice for the menu.", True),
     ("Mayan 2", "Mayan.ttf", "Not usable in the game: it has no licence. Its page says only \"100% Free\", and the "
      "download holds no licence text. Shown here so you can see it; using it would need its author's written leave.",
      False),
@@ -111,10 +111,10 @@ The loading screen keeps its own face, as you asked.</li>
         + f"<figcaption><b>{html.escape(n)}</b>. {html.escape(note)}</figcaption></figure>"
         for n, f, note, ok in FONTS)
     parts.append(section("r4-fonts", "Faces for the menu's words",
-        "<p>Each card sets the title and the menu's words in one face. Pelagiad is in the game first, as the closest to the"
-        " Elder Scrolls' own book type; tell me which you prefer and it is a one-line change.</p>" + cards))
+        "<p>Each card sets the title and the menu's words in one face. You chose IM Fell Double Pica, and the menu's"
+        " list is now set in it.</p>" + cards))
     parts.append(section("r4-menu", "The main menu, as built for the game",
-        figure(jpg(Image.open(r["main-menu"])), "The plate and lettering as the game will show them, the list in Pelagiad where the game puts it", "main-menu-built")))
+        figure(jpg(Image.open(r["main-menu"])), "The plate and lettering as the game will show them, the list in IM Fell Double Pica where the game puts it", "main-menu-built")))
     parts.append(selector_section())
     facts = json.loads((ROOT / "story/lore/loading-facts.json").read_text())["facts"]
     wide = sum(1 for f in facts if not f.get("regions"))
@@ -150,10 +150,8 @@ figure{{margin:16px 0}}img{{max-width:100%;display:block}}figcaption{{color:#b9a
 # drawn by Ruffle at the five screen shapes (menu_cover.render_shapes), the stills kept under SELECTOR_STILLS/<mark>/
 SELECTOR_STILLS = Path.home() / ".argonia/state/ui-design/stills/selector-128b"
 SELECTORS = [
-    ("claw", "The claw", "An Argonian talon laid flat as an arrowhead, its point at the entry and its root cut square, drawn "
-     "in the same hand as the map markers."),
-    ("spear", "The bone spearhead", "A broad bone spearhead bound to its socket with cord, its point at the entry, "
-     "taken from the reeds and blades of the map markers and drawn in their hand."),
+    ("talon", "The talon, as chosen", "An Argonian talon laid flat as an arrowhead, its point at the entry, in the "
+     "colour of the menu's words, beside the list set in IM Fell Double Pica."),
 ]
 ENTRY = (1560, 720, 1920, 820)   # the selected entry and its selector in the 16:9 still (1920 x 1080)
 
@@ -162,10 +160,10 @@ def selector_section() -> str:
     from PIL import Image
     shots = ("4x3", "near-square", "16x9", "21x9", "tall-9x16")
     sky = Image.open(SELECTOR_STILLS / "skyrim-16x9.png").convert("RGB").crop((1840, 730, 1910, 795))
-    body = ("<p>Two marks of our own to stand beside the chosen entry in place of Skyrim's knot, drawn in the same "
-            "hand as the map markers, so the menu and the map read as one set. Each was made with Fal and drawn into the menu as the game builds it. Each is shown at its true size beside the entry, "
-            "enlarged, and on five screen shapes. Skyrim's knot comes first, for comparison. None is in the game yet: "
-            "tell me which you want and it goes in with the next update.</p>"
+    body = ("<p>The talon you chose now stands beside the chosen entry in place of Skyrim's knot, in the colour of "
+            "the menu's words, and the list is set in IM Fell Double Pica. It is shown at its true size beside the entry, "
+            "enlarged, and on five screen shapes, with Skyrim's knot first for comparison. It goes in with the next "
+            "update.</p>"
             + figure(png(sky.resize((sky.width * 4, sky.height * 4), Image.LANCZOS)), "Skyrim's knot, enlarged", "selector-skyrim"))
     for key, name, note in SELECTORS:
         d = SELECTOR_STILLS / key

@@ -94,7 +94,9 @@ def build_font(ttf: Path, name: str = NAME) -> tuple[bytes, str, dict[int, swf.G
     glyphset, cmap, hmtx = font.getGlyphSet(), font.getBestCmap(), font["hmtx"]
     glyphs = {}
     for code, gname in sorted(cmap.items()):
-        if code > 0xFFFF:
+        # beyond the BMP, the private use area (a font's own ligatures and ornaments, no text reaches them) and an
+        # advance DefineFont3's signed 16-bit field cannot hold (IM Fell Double Pica's U+E054, measured) are left out
+        if code > 0xFFFF or 0xE000 <= code <= 0xF8FF or not -32768 <= round(hmtx[gname][0] * k) <= 32767:
             continue
         pen = SwfPen(glyphset, k)
         glyphset[gname].draw(pen)

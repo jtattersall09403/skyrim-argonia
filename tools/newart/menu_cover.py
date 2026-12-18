@@ -226,17 +226,18 @@ def polyfill(width: int, height: int) -> Asm:
 
 def render_fonts(menus_dir, into) -> Path:
     """gfxfontlib for Ruffle: our library with Alegreya Italic exported as $ArgoniaLoadingFont (what our fontconfig
-    maps it to); flash_still adds Pelagiad under the menus' other $-names."""
+    maps it to); flash_still adds the face fontconfig maps $StartMenuFont to under the menus' other $-names."""
     from pathlib import Path
     m = swf.read((Path(menus_dir) / "interface" / "fonts_argonia.swf").read_bytes())
     fonts = [t for t in m.tags if t.code == 75]
     ids = [struct.unpack_from("<H", t.data)[0] for t in fonts]
-    names = [t.data[5:5 + t.data[4]].decode("latin-1") for t in fonts]
-    italic = ids[next(i for i, n in enumerate(names) if "Alegreya" in n)]
-    pela = ids[next(i for i, n in enumerate(names) if "Pelagiad" in n)]
-    order = [t for t in m.tags if t.code == 75 and struct.unpack_from("<H", t.data)[0] == pela]
+    names = [t.data[5:5 + t.data[4]].rstrip(b"\0").decode("latin-1") for t in fonts]
+    maps = fontconfig_maps(Path(menus_dir) / "interface" / "fontconfig.txt", Path(menus_dir) / "interface" / "fonts_argonia.swf")
+    italic = ids[names.index(maps["$ArgoniaLoadingFont"])]
+    menu = ids[names.index(maps["$StartMenuFont"])]
+    order = [t for t in m.tags if t.code == 75 and struct.unpack_from("<H", t.data)[0] == menu]
     rest = [t for t in m.tags if t not in order]
-    m.tags = [t for t in rest if t.code == 9] + order + [t for t in rest if t.code != 9]   # Pelagiad first: flash_still exports the first font under the $-names
+    m.tags = [t for t in rest if t.code == 9] + order + [t for t in rest if t.code != 9]   # the menu face first: flash_still exports the first font under the $-names
     endi = next(i for i, t in enumerate(m.tags) if t.code == END)
     m.tags.insert(endi - 1, export([(italic, "$ArgoniaLoadingFont")]))
     out = Path(into) / "fonts_render.swf"; out.parent.mkdir(parents=True, exist_ok=True)
