@@ -429,10 +429,10 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - A thing a giver mentions that the player cannot know gets a topic to ask what it is: Vosh-Leera mentions the
   rootworm, so "she should then have a dialogue topic added for you to ask about what the rootworm is, and she should
   tell you"; a giver who sends the player by paid travel gives the fare (25 gold for the rootworm) (OR 2026-12-06). [B04]
-- Street name signs inside a place are the drafter's call by what the place should feel like: "no to street signs in
-  helstrom … I don't think it fits the vibe of Helstrom, which is more organic and mysterious. We could have them in
-  the more 'organised' cities like Gideon and Archon". The local map's door markers do the work, as in Skyrim's
+- Helstrom has direction signposts and lights that guide along its paths, designed intentionally ("Add signposts within the city, and lights that guide you along the paths", OR 2026-12-18, overruling the earlier no to street signs there); street-name plates stay out of Helstrom and are the drafter's call in ordered cities such as Gideon and Archon. The local map's door markers do the work, as in Skyrim's
   cities; no written guide to a city ("that's corny") (OR 2026-12-06). [not a line rule]
+- The main quest takes option B, the Kothringi Capital, for the deep marsh and D5; the step that sends the player to find and kill the old knot is changed to fit; a minor tweak, no plot rewrite (OR 2026-12-18). [B]
+- The D5 band's places: at most one friendly (a quest-giver and sanctuary, like Ghostgate), the rest dungeon-style, most with an above-ground and a below-ground part, all different; landmarks with no place get a hidden hand-authored reward by cell danger, region and culture, a herb patch only if the herbs are very rare and powerful (OR 2026-12-18). [not a line rule]
 - A speaker never describes their own doings in an accuser's words (a robber does not say "robbery"). No
   closing question that does not follow from the line. The player does not know a speaker's trade until told. No
   two people share a sentence word for word. Talk of trade or of danger is true of what the player will then meet
