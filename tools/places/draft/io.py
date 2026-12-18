@@ -269,9 +269,7 @@ def catalogue_bases(keys: set[str], path: Path | None = None) -> dict[str, dict]
         return {}
     out: dict[str, dict] = {}
     if path.exists():
-        ix = _catalogue_index(path)
-        got = sorted((ix[k][0], k) for k in keys if k in ix)   # in the file's order, as a read of the whole file meets them
-        out = {k: json.loads(ix[k][1]) for _, k in got}
+        out = _catalogue_rows(path, _catalogue_index(path), keys)   # in the file's order, as a read of the whole file meets them
     missing = set(keys) - set(out)
     if missing:   # our own bases as the code has them now (a bed added since the catalogue was built), as the bundle knows them
         from tools.places.assets.catalogue import descriptor, kind
@@ -301,24 +299,38 @@ def _copy_sources(registry: Path) -> set[str]:
 _CAT: dict = {}
 
 
-def _catalogue_index(path: Path) -> dict[str, tuple[int, str]]:
-    """The catalogue's lines by their base key: (where the key first stands, its last line), as a read of the whole
-    file orders and keeps them; read once a run for each state of the file."""
+def _catalogue_index(path: Path) -> dict[str, tuple[int, int]]:
+    """The catalogue's lines by their base key: (where the key first stands, the byte offset of its last line), as a
+    read of the whole file orders and keeps them; read once a run for each state of the file. Offsets, not the lines
+    themselves: the lines held whole were 138 MB of every tool's memory (2026-12-18)."""
     st = path.stat()
     k = (str(path), st.st_size, st.st_mtime_ns)
     if k not in _CAT:
         _CAT.clear()
-        ix: dict[str, tuple[int, str]] = {}
-        with path.open() as f:
-            for n, line in enumerate(f):
-                if line.startswith('{"key": "'):
-                    key = line[9:line.index('"', 9)]
+        ix: dict[str, tuple[int, int]] = {}
+        with path.open("rb") as f:
+            off = 0
+            for n, raw in enumerate(f):
+                if raw.startswith(b'{"key": "'):
+                    key = raw[9:raw.index(b'"', 9)].decode()
                 else:
-                    key = json.loads(line).get("key")
+                    key = json.loads(raw).get("key")
                 if key is not None:
-                    ix[key] = (ix[key][0] if key in ix else n, line)
+                    ix[key] = (ix[key][0] if key in ix else n, off)
+                off += len(raw)
         _CAT[k] = ix
     return _CAT[k]
+
+
+def _catalogue_rows(path: Path, ix: dict, keys) -> dict[str, dict]:
+    """The rows of keys from the catalogue, read at their offsets, in the file's order."""
+    got = sorted((ix[k][0], k) for k in keys if k in ix)
+    out = {}
+    with path.open("rb") as f:
+        for _, k in got:
+            f.seek(ix[k][1])
+            out[k] = json.loads(f.readline())
+    return out
 
 
 def place_bases(src: "Bundle", grd: "Bundle", place: dict) -> dict[str, dict]:
