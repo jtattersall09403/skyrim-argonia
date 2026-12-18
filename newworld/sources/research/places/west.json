@@ -10,7 +10,7 @@
    "siting": "coast",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "Gideon is the western frontier city of Black Marsh, built on the dry road through a flooded hillscape and on the Ayleid ruins of Twyllbek. In 4E 201 a courthouse and a civic council sit in the old Governor's Mansion. The council openly denies the Archwardens' claim to rule the city.",
+   "summary": "Gideon is the walled western frontier city of Black Marsh, built on the dry road through a flooded hillscape and on the Ayleid ruins of Twyllbek. In 4E 201 a courthouse and a civic council sit in the old Governor's Mansion. The council openly denies the Archwardens' claim to rule the city.",
    "lore_page": "Lore:Gideon",
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [
@@ -28,7 +28,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Gideon is the first settlement on the Blackwood Road from Leyawiin: a governor's mansion, a courthouse, a Temple of Dibella, an arena and mud bathhouses in a maze of cramped streets. Most buildings stand along Blackwood Way because it is the only dry ground through the town.",
+     "text": "Gideon is a walled city, the first settlement on the Blackwood Road from Leyawiin. Inside its walls stand a governor's mansion, a courthouse, a Temple of Dibella, an arena and mud bathhouses in a maze of cramped streets. Most buildings stand along Blackwood Way because it is the only dry ground through the town.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -64,7 +64,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 the council still sits in the Governor's Mansion. Judges still hear cases at the courthouse. Its clerks still store their records there; the townsfolk never gave up this Imperial habit. The council denies the Xeech-Leel's claim and deals with the Archwardens only at the toll gate of Fort Silvermoth. Carts on the Blackwood Road to Leyawiin leave from the east gate.",
+     "text": "In 4E 201 the council still sits in the Governor's Mansion. Judges still hear cases at the courthouse. Its clerks still store their records there; the townsfolk never gave up this Imperial habit. The council denies the Xeech-Leel's claim and deals with the Archwardens only at the toll gate of Fort Silvermoth. Carts on the Blackwood Road to Leyawiin leave from the Coach Gate in the east wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -137,7 +137,7 @@
     },
     {
      "aspect": "look",
-     "text": "Imperial brick and timber along Blackwood Way, wet red clay underfoot, crooked alleys running off the causeway and Ayleid white-stone stumps in the plaza and the southern gardens. Steam rises from the bathhouses.",
+     "text": "A curtain wall with a tower at every turn rings the town, about 150 m across, and five gates pierce it. They are the Causeway Gate on the south causeway, the Coach Gate to the East Bridge, the Castle Gate on the road north to Castle Giovesse, and the Market Gate and Water Gate on the western harbour. Inside, Imperial ashlar, brick and ochre plaster under red tile roofs line Blackwood Way, stone setts and wet red clay lie underfoot, and the civic hill rises to the mansion and the courthouse. Ayleid white-stone ruins of Twyllbek stand by the south plaza and steam rises from the bathhouses. Across the harbour, the Argonian water district's reed lodges stand on piles, joined by rope walks.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -190,7 +190,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source is Riften (Skyrim), a walled city (its walled world, RiftenWorld, has 29 interior spaces, among them a smithy, two inns, an alchemist, a Temple of Mara, a jail and many houses); its Nordic pieces are replaced with Imperial brick and timber. Lilmoth (King of the Murkmire) has an apothecary and sewer interiors, which become the forced cellar of the closed Ayleid quarter. The inn's bathhouse is an interior from Baan Malur (Journey to Baan Malur). The pinned Riften source, as measured, covers only the land outside the wall (12 cells, 6 spaces), and its main gate door opens onto a space it does not carry; the walled city is the separate worldspace RiftenWorld, which has no source row yet and is owed before a draft. Still to add: the courthouse, the arena, the Ruction Ring's fighting pit set in one of Riften's Ratway halls, the Topal Bay Company's house from one of Riften's larger houses with a locked strong room added inside, the Ayleid white-stone stumps, the Hist garden and the east gate.",
+     "text": "Gideon is built from the owner's city kit, codex-city-kit-builder (github.com/jtattersall09403/codex-city-kit-builder, commit 8906367), which holds the city as data (cities/gideon). It sets the wall and its five gates, the streets and their rows of shops and houses, the western stone quay with its moored boats, the Argonian reed lodges across the harbour, the arena with the Ruction Ring beneath it, the civic hill, the Twyllbek ruins, the East Bridge and the south causeway, and 61 interiors drawn for its buildings, huts and boats. It takes no source place, so Riften is free for another city. The kit's draft is not yet in the game; furnishing, dressing and people are ours, from pieces we hold.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -372,7 +372,7 @@
     },
     {
      "aspect": "present",
-     "text": "About seven people live in lean-to hide tents on raised cypress platforms below the castle. They sell guided walks to the ruin and tend small yam beds. At Gideon's gate they pay a toll for the right to shelter under the protection of Gideon's guards.",
+     "text": "About seven people live in three plank-and-reed huts below the castle, a guest hut, the keykeeper's shelter and the yam-growers' hut. They sell guided walks to the ruin and tend small yam beds. At Gideon's Castle Gate they pay a toll for the right to shelter under the protection of Gideon's guards.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -453,7 +453,7 @@
     },
     {
      "aspect": "look",
-     "text": "Grey, root-split castle walls on a low mound, half a dozen hide tents below on raised cypress platforms, a plank causeway to Gideon's gate and lamps burning all night.",
+     "text": "Grey, root-split walls of a ducal castle on an old stone podium on the rise north-east of Gideon, with four broken corner keeps and the ducal gate at the head of a stair. Below it three plank-and-reed huts stand round a common with yam beds on Castle Road, the one road from Gideon's Castle Gate. Lamps burn all night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -513,7 +513,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source is BlackMarsh 22,-4 (Black Marsh & Valenwood), a hamlet of thirteen people on a rise with no interior. Its Nordic pieces are replaced with the hide tents and cypress platforms on posts of Ree-An-Wo (King of the Murkmire), a camp of sixteen people with cypress walkways, hide tents and hide fences, which fits as the alternate. One plank hut interior of a bed, a table and a hearth, for the bedroll, comes from Root Whisper Village (King of the Murkmire). It has two sources, both used. The hamlet sources above serve the hamlet, and a second source for the ruined Imperial castle on the mound, not yet chosen (the owner is choosing on #125). None of the hamlet sources has the castle. If no good ruined castle is found, a whole castle or tower is used and dressed as abandoned. Still to add: the root-split castle walls on the mound, the plank causeway, the roadside shrine and the yam beds.",
+     "text": "Giovesse is built from the owner's city kit, codex-city-kit-builder (github.com/jtattersall09403/codex-city-kit-builder, commit 8906367), which sets the ruined castle with its four corner keeps and ducal stair, the three huts and their common on Castle Road, and the castle's undercroft of twelve rooms, among them a records vault, a prison gallery and Empress Tavia's former cell, reached by a hatch. It takes no source place.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3732,7 +3732,7 @@
     },
     {
      "aspect": "look",
-     "text": "A round stone watch-tower that leans on a mud bank, with a broken lantern room on top and green weed around its base. A rotted pier runs out into the channel.",
+     "text": "A round Imperial signal tower that leans about nine degrees on a mud bank south-east of Gideon, with an open spiral stair, a broken lookout on top and green weed round its base. A rotted pier runs from its landing into the channel, and a hidden hatch to the east leads down to a cellar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3783,7 +3783,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Old Laboratory (King of the Murkmire), is a small Imperial ruin on the water with Argonian pieces, a dock and one interior. The interior becomes the tower's inner room, where the smugglers keep their locked chest. As measured, the one door outside is a trapdoor about 23 m from the tower on the side away from the pier and about 45 m from the pier, and the interior is a hall complex of about 1,100 pieces, to be cut down to the chest room, a cellar and the tower stair. The dock pieces become the rotted pier into the channel. Imperial ruin stone replaces its Nordic pieces. Brackwater Waystation also uses Old Laboratory, as a shed over a sea-cave; here it becomes a leaning watch-tower on a pier. Aldanus Watchtower, on the western hills, is a dry tower stump, but this tower stands on the water with its pier and inner room. The source already has the round Imperial guard tower outside (8.2 m across, tilted about 9 degrees). Still to add: the broken lantern room on top, the mud bank it leans on and the green weed round its base.",
+     "text": "Gideon South Watch is built from the owner's city kit, codex-city-kit-builder (github.com/jtattersall09403/codex-city-kit-builder, commit 8906367), which sets the leaning tower, its landing on the channel, the unlit shrine on the stair and a hidden hatch to the east that leads down to the South Watch cellar: five bays, the last of them the smugglers' strongroom, where their chest stands. It takes no source place; Old Laboratory (King of the Murkmire) is no longer used here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

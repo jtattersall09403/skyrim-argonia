@@ -81,7 +81,8 @@ JUDGED = {
                          "a walled fort with two keep interiors for the hall and the cells"),
     "echo-deep": ("kingofthemurkmire.spirelandshistlocation", "an Argonian grove ruin whose one interior is the lair"),
     "imperial-ruin-m25-m85": ("kingofthemurkmire.cluster.oldimplaboratoryext.-23.-37",
-                              "a small Imperial ruin on the water with a dock and one room"),
+                              "no longer its source: South Watch is built from the owner's city kit (codex-city-kit-builder, "
+                              "owner #128, 2026-12-18); kept until kit-built places have their own column"),
     "peak-39-m79": ("dragonborn.marker.dlc2mountmoesringmapmarker", "a bare crag with no buildings, the size of the tooth"),
     "shipwreck-36-m82": ("skyrim.icerunnerlocation",
                          "the Stormwidow's hold and stern cabin are Icerunner's two interiors (MN11)"),
@@ -98,7 +99,9 @@ JUDGED = {
     "gemin": ("kingofthemurkmire.ferentarnlocation",
               "a sunken Ayleid ruin whose one interior is the vaults, its lowest hall drowned for the seal-stone (MN15)"),
     "gideon": ("skyrim.riftenlocation",
-               "a walled city with a market for the relic dealer's stall and thirty-four interiors for the court and houses"),
+               "no longer its source: Gideon is built from the owner's city kit (codex-city-kit-builder, "
+               "owner #128, 2026-12-18); this row only keeps the match from choosing another base until kit-built "
+               "places have their own column (docs/design/kits-audit.md)"),
     "imperial-ruin-m17-m113": ("dragonborn.dlc2highpointtowerlocation",
                                "an Imperial tower by the water whose one interior is the signal tower's base"),
     "inoja": ("kingofthemurkmire.altenmeerhleellocation",

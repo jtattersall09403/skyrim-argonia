@@ -2023,12 +2023,6 @@ The game starts with quest markers off on the map, the compass and over the targ
 
 An agent's walk session in the game, and the wake that orders one, happen only when the owner has asked for a walk session: the lead records his ask with `python3 -m tools.ingame.walklist asked --words "<his words>"` (`~/.argonia/state/walk-asked.json`), and `walklist end` clears it. Without it nothing wakes the lead to update and walk, and no tool or tick tells the lead to start a walk; the loop's fixing goes on as before.
 
-## 2026-12-14: Giovesse has two sources, a hamlet and a ruined Imperial castle (chat)
-
-"Giovesse source needs to be updated to include a ruined imperial castle as well as the hamlet. Can give it two sources, both to be used, one for the hamlet one for the imperial castle (if we can't source a good ruined one then use a non-ruined castle/tower and have the agent dress it as abandoned)"
-
-Giovesse has two sources, both used: one for the hamlet and one for the ruined Imperial castle above it. If no good ruined castle source is found, a non-ruined castle or tower is used and the place's agent dresses it as abandoned. The castle's source is not yet chosen (candidates on #125); it is set only when the owner chooses. Its place note (west.json, place_note.jsonl, the Kotherra Mangroves page) says so; it replaces the earlier plan of a castle interior made from Cracked Tusk pieces.
-
 ## 2026-12-14: major cities each have their own source; size figures are rough; Tropical Skyrim for vanilla pieces; Thorn and South Watch sources (#125)
 
 "We can't have any major city repeat a source" (#125), then, later that day in chat: "You can use some donors from other cities. Basically I just don't want two cities to be clones of each other. You can mix and match some stuff"
@@ -2046,10 +2040,6 @@ Things taken from vanilla Skyrim use Tropical Skyrim's pieces (its version of a 
 "yes to your suggestion"
 
 Thorn's source is Baan Malur's city with Cormaris for its Imperial quarter, both from the Journey to Baan Malur mod. Black Marsh & Valenwood's Thorn is retired as its source: measured, about 55 houses, 3 opening doors, all to one ship, and no dialogue. Archon, which also pinned Baan Malur, is owed a new source (under analysis; its row is unchanged).
-
-"Gideon South Watch - keep the Observatory source"
-
-Gideon South Watch keeps its pinned source (our records call it the Old Laboratory, King of the Murkmire); it is not re-sourced.
 
 ## 2026-12-14: the second slice of places, and how its places are delivered (chat, #125)
 
@@ -2238,3 +2228,9 @@ A new person of ours whom a quest sends the player to waits at her post at any h
 "I stole from the pack right in front of the guards and nothing happened."
 
 A person of ours who is not hostile answers a crime they see (Morality "No crime").
+
+## 2026-12-18: Gideon is walled and built from his city kit, with Giovesse and South Watch (#128 item 77)
+
+"I want Gideon to be walled btw; change Gideon's place record and data and any other necessary places to update it to match what we are building in that repo - the repo contains 'the place as data'"
+
+Gideon is a walled city. Gideon, Castle Giovesse with its hamlet, and Gideon South Watch are built from his city kit (github.com/jtattersall09403/codex-city-kit-builder, cities/gideon), read from the repo as it stands: the wall with its towers and five gates (Causeway, Coach, Castle, Market and Water), the streets, the western quay, the Argonian water district across the harbour, the arena with the Ruction Ring, the civic hill, the Twyllbek ruins, the East Bridge and the south causeway, and their interiors. They take no source place, so Riften is free for another city. This replaces his 2026-12-14 words that Giovesse have two sources (a hamlet and a ruined castle) and that Gideon South Watch keep the Old Laboratory source. We still furnish, dress and people them from pieces we hold.

@@ -881,4 +881,6 @@
 {"item": "ask:menu-dollar-signs:landed", "state": "done", "evidence": "f9faec6d2: menus: the off-game stills read as the game does (the italic fact face, CONTINUE not $CONTINUE); menus check fails if th", "at": "2026-12-18T12:44:01Z"}
 {"item": "ask:border-stage-memory:landed", "state": "done", "evidence": "5426b356e: World file's writer lists the borders; border stage loads nothing whole when nothing is due", "at": "2026-12-18T12:48:42Z"}
 {"item": "ask:i128-60:landed", "state": "done", "evidence": "3d5a46b21: MN15 The Singing Door: quest-review round 2 answered as one set; paper run passes; MN13 markers on", "at": "2026-12-18T12:55:54Z"}
+{"item": "ask:i128-77", "state": "start", "by": "kits-128b: Gideon walled, records to the city-kit repo", "evidence": "kits-128b: Gideon walled, records to the city-kit repo", "at": "2026-12-18T12:59:46Z", "lane": "worktree-agent-a0df828a787b14dd9"}
+{"item": "ask:i128-78", "state": "start", "by": "kits-128b: kits audit", "evidence": "kits-128b: kits audit", "at": "2026-12-18T12:59:47Z", "lane": "worktree-agent-a0df828a787b14dd9"}
 {"item": "ask:i128-76:landed", "state": "done", "evidence": "868968847: MN05: Keel-Raa's band keeps its own law, as Skyrim's caravans: a theft one of the three sees sets them on the thief (#12", "at": "2026-12-18T12:58:43Z"}

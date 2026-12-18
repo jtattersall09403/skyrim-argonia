@@ -299,8 +299,8 @@ silver setting it came in. A player caught at his pocket pays Gideon's watch a f
 talk. The player goes into the ruin's inner room and takes the setting (Skyrim's silver necklace under our name) from
 the smugglers' chest, which has an Apprentice lock; their boss carries its key. They fight the smugglers and take the
 key from the boss, or pass them by stealth and pick the lock (Sneak and Lockpicking); smugglers who see a quiet player
-attack. Gideon South Watch is built from Old Laboratory, a small Imperial ruin on the water in King of the Murkmire
-with one interior, which serves as the inner room where the chest stands. The Collector got there first and left the
+attack. Gideon South Watch is built from the owner's city kit (codex-city-kit-builder); the chest stands in the
+strongroom of the cellar under the tower, reached by a hidden hatch. The Collector got there first and left the
 player a courteous note in the chest. He took nothing. The setting was of no use to him. *Leads on:* a ship's name is scratched inside the
 setting. Nesh-Deeka knows it. The *Pale Harvest* sank in Hatandros Bight with a Gideon dealer's whole stock aboard.
 She marks the wreck. She already knows that two Unbound asked after the glass Eye in Gideon a month ago.
@@ -733,7 +733,7 @@ place its rows, and the place is built to them.
 | Helstrom | the Runners' Room of the Xanmeer, the east door behind the throne, its door showing "Runners' Room" (Adept lock, key on Raxeela-Hut, unlocked by quest 5), with a table, shelves and chests, where the handler, Nesh-Deeka, stands at the table by day and Never-Writes-Twice at the back; her house by the city landing stays her plain home | 5. The Handler; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |
 | Helstrom | the Unbound go-between, Keel-Raa, lodging at the Boatmen's Lodge, the city's inn (the source's ship interior), among the crates at the far end of the hold, with his two hired men beside him, and his pack (his own knapsack, Skyrim's container) on the crates behind them with a jar of stolen sap in it | 5. The Handler | The player lifts the jar from the pack unseen, buys it (he gives them the pack) or fights the three for it. | Nesh-Deeka tells them; markers; the pack and the jar are named things |
 | Gideon | a relic dealer's stall in the market with a glass Eye for sale (the source city's market stalls) | 6. The Glass Eye | The player learns the Eye is glass and where its setting went. | the dealer shows it; a marker |
-| Gideon South Watch | the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note (the second source's one interior) | 6. The Glass Eye | The player takes the setting by force or by stealth. | a marker; the setting and the note are named things |
+| Gideon South Watch | the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note (the cellar's strongroom, under a hidden hatch) | 6. The Glass Eye | The player takes the setting by force or by stealth. | a marker; the setting and the note are named things |
 | Wreck of the Pale Harvest | a ship that can be entered, with air inside, the drowned crew in the hold and the captain's locked strongbox, its key on the captain (the source ship's hold) | 7. The Pale Harvest | The player swims out from Ysan's jetty and opens the strongbox. | the game names the wreck and the strongbox; a marker |
 | Toklea | the Chime-Keepers' elder, in the town's greathouse (the source town's one interior) | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
 | Zul-Etha | a chest under water in the drowned street, holding the grave-stake, with crocodiles on the roof peaks above (the record has the chest and the crocodiles) | 8. The Drowned Street | The player kills, calms or swims under the crocodiles to the chest. | a marker; the stake is a named thing |
@@ -751,8 +751,7 @@ place its rows, and the place is built to them.
 | Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone and the kings' tablet in the lowest hall, guarded by the knights' captain's wraith (a new place; source chosen by its build) | 15. The Singing Door | The player strikes the chimes in the sung order, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
 | Vorannuhl | the third seal-stone in the vault that a bronze key opens, the key on a Sarpa raider in the outer yard (the second source's tomb interior and its locked door) | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the stone is a named thing |
 
-Two source places do not yet fit and are for the place's build to settle. Gideon South Watch's first source is a
-great temple, not a watchtower. Blackrose Prison's first source is one shack.
+One source place does not yet fit and is for the place's build to settle: Blackrose Prison's first source is one shack.
 
 ### What it asks of the ceiling
 
