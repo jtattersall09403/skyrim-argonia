@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (20%), lily (12%), marsh herb
 
 Mine-Burner Argonians, Chime-Keepers, Root-Folk outposts and Paatru hunters; about 100 people. <!-- region_note:banujha-basin/people -->
 
-The places here belong to The Mine-Burners of the Banujha (Banu-Jaleel) (6 places, about 42 people), The Root-Folk of Helstrom (2 places, about 8 people), The Chime-Keepers (Kothringi-named towns) (1 place, about 7 people), The Naka-Desh (Riverbacks) (1 place, about 4 people) and Soulrest and the Topal Coast (1 place, about 3 people); 4 places carry no culture in the data. <!-- place:region=banujha-basin -->
+The places here belong to The Mine-Burners of the Banujha (Banu-Jaleel) (9 places, about 49 people), The Root-Folk of Helstrom (2 places, about 8 people), The Chime-Keepers (Kothringi-named towns) (1 place, about 7 people), The Naka-Desh (Riverbacks) (1 place, about 4 people) and Soulrest and the Topal Coast (1 place, about 3 people); 1 place carries no culture in the data. <!-- place:region=banujha-basin -->
 
 ## Its history, faith, trade and the present
 
@@ -76,7 +76,7 @@ It is to be built from Murkwood in Black Marsh.esm (a town: 153 buildings, 1 int
 
 ### Meris-Keth
 
-An abandoned stilt village, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is occupied, held by Khajiit moon-sugar smugglers in the dry halls; the unstaked dead below; 7 people live there. It is not built yet. <!-- place:abandoned-village-m10-m100 -->
+An abandoned stilt village, about 120 m across, sited on swamp, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is occupied, held by Khajiit moon-sugar smugglers in the dry halls; the unstaked dead below; 7 people live there. It is not built yet. <!-- place:abandoned-village-m10-m100 -->
 
 Meris-Keth is an abandoned Mine-Burner village of tiered timber halls on stilts round a dying Hist. Khajiit smugglers use its dry halls. Its dead lie unstaked in the hollow under the tree. <!-- place_note:abandoned-village-m10-m100/overview --> Seven Khajiit smugglers who bring moon sugar up from the coast store it in the two soundest halls and guard them hard. At night they bar their doors, because the unstaked dead climb out of the root-hollow and walk the walkways. <!-- place_note:abandoned-village-m10-m100/present --> Seven Khajiit smugglers live in the two soundest halls, led by a captain in the headman's hall. Only the dead walk the rest of the village. <!-- place_note:abandoned-village-m10-m100/people --> The village Hist sickened within living memory and its eggs stopped hatching. The families carried their last clutches to the Hist at Jarecai and did not come back. They left the dead of that last sick year in the root-hollow without grave-stakes. <!-- place_note:abandoned-village-m10-m100/history -->
 
@@ -112,7 +112,7 @@ It is to be built from Brodir Grove in Dragonborn.esm (a hamlet: 26 buildings, 0
 
 ### Kyrenos
 
-A Kothringi ruin, about 100 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by The Kothringi dead; the ghost of the chime-master Thalia Anthemis in the crypt; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m12-m93 -->
+A Kothringi ruin, about 100 m across, sited on inland, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is ruined, held by The Kothringi dead; the ghost of the chime-master Thalia Anthemis in the crypt; nobody lives there. It is not built yet. <!-- place:kothringi-ruin-m12-m93 -->
 
 Kyrenos is a Kothringi music-hall on dry ground at the north edge of the Banujha Basin. It is a long hall of tall columns open to the sky, with a crypt below its stage. Its chime-master's ghost, Thalia Anthemis, stands in the crypt beside her empty chime-frame. <!-- place_note:kothringi-ruin-m12-m93/overview --> The hall is empty of the living. Its dead walk the colonnade at night, and the four dead players walk the crypt. Thalia's ghost is not hostile; she speaks first to a living visitor. <!-- place_note:kothringi-ruin-m12-m93/present --> The hall is dead. The ghost of Thalia Anthemis, the chime-master, stands in the crypt. The bards of Gideon still talk of the hall as a place where the columns sing. <!-- place_note:kothringi-ruin-m12-m93/people --> The Kothringi played and feasted here until the Knahaten Flu of 2E 560 killed the players. Thalia Anthemis taught the knights of Orestheia the hymn that opens their door. She died with her four players in the crypt, and she has stayed with them. <!-- place_note:kothringi-ruin-m12-m93/history -->
 
@@ -130,7 +130,7 @@ It is to be built from Teeth of Sithis in King of the Murkmire.esp (a ruin argon
 
 ### Ra'tal Den
 
-A Lilmothiit ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Uninhabited; mudcrabs, crocodiles and a giant crab; the Shadowscales train here in secret; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-m6-m97 -->
+A Lilmothiit ruin, about 80 m across, sited on inland, of The Mine-Burners of the Banujha (Banu-Jaleel). In 4E 201 it is ruined, held by Uninhabited; mudcrabs, crocodiles and a giant crab; the Shadowscales train here in secret; nobody lives there. It is not built yet. <!-- place:lilmothiit-ruin-m6-m97 -->
 
 Ra'tal Den is a ruined turf-and-leaf dome of the Lilmothiit on dry ground in the Banujha Basin. Behind its hearth chamber is a hidden warren where the fox-folk once hid their kits. <!-- place_note:lilmothiit-ruin-m6-m97/overview --> The den is empty of the living. Crocodiles lie in the pools round the mound, and mudcrabs and a giant crab live in the dark passages. The Shadowscales train their novices here in secret, and have set the warren with the traps of their trial. <!-- place_note:lilmothiit-ruin-m6-m97/present --> The den has no residents. The Shadowscales come and go by night. <!-- place_note:lilmothiit-ruin-m6-m97/people --> The Lilmothiit founded Lilmoth and Blackrose and withdrew inland over many generations. Canon tells of a tribe that chose to hide with its kits instead of fighting an invader. This den was one of their hiding places, and the Knahaten Flu took the last of them. <!-- place_note:lilmothiit-ruin-m6-m97/history -->
 
@@ -365,7 +365,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Ra'tal Den.**
 
-- The fox-folk's kit-cache holds a charm their elders gave the kits to keep them hidden. <!-- place_note:lilmothiit-ruin-m6-m97/hooks -->
+- At the warren's heart the fox-folk's kit-cache holds the Kit-Charm that their elders gave the kits to keep them hidden from an invader; it still hides its wearer. <!-- place_note:lilmothiit-ruin-m6-m97/hooks -->
 - A Shadowscale novice dropped training notes that mark where the warren's traps are, for a player who finds them first. <!-- place_note:lilmothiit-ruin-m6-m97/hooks -->
 - The Shadowscales train their novices here in secret, and have set the warren with the traps of their trial. <!-- place_note:lilmothiit-ruin-m6-m97/present -->
 - The Lilmothiit founded Lilmoth and Blackrose and withdrew inland over many generations. <!-- place_note:lilmothiit-ruin-m6-m97/history -->

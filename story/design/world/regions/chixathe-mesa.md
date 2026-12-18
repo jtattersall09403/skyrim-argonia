@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (18%), dry tree (15%), und
 
 No single culture: Stone-Sleepers, Root-Folk, Agaceph, Sedge-Wardens and Clay-Mound families, with Sarpa to the west. <!-- region_note:chixathe-mesa/people -->
 
-The places here belong to The Stone-Sleepers of Tsonac (Tsona-Kaleel) (2 places, about 14 people), The Root-Folk of Helstrom (2 places, about 8 people), The Warden Marches (1 place, about 10 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people), The Agaceph (1 place, about 7 people) and The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (1 place, about 4 people); 8 places carry no culture in the data. <!-- place:region=chixathe-mesa -->
+The places here belong to The Stone-Sleepers of Tsonac (Tsona-Kaleel) (6 places, about 33 people), The Root-Folk of Helstrom (2 places, about 8 people), The Warden Marches (1 place, about 10 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people), The Agaceph (1 place, about 7 people) and The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (1 place, about 4 people); 4 places carry no culture in the data. <!-- place:region=chixathe-mesa -->
 
 ## Its history, faith, trade and the present
 
@@ -76,7 +76,7 @@ It is to be built from Root Whisper Village in King of the Murkmire.esp (a villa
 
 ### Kaochalit
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by House Cardruhn, a Dunmer house of necromancers, and its bound dead; 5 people live there. It is not built yet. <!-- place:kaochalit -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by House Cardruhn, a Dunmer house of necromancers, and its bound dead; 5 people live there. It is not built yet. <!-- place:kaochalit -->
 
 Kaochalit is a ruin of the Cantemiric Velothi, the Dunmer settlers of the eastern coast, on the mesa top south of Tsonac. House Cardruhn's necromancers live in it and work the dead of its lower halls. <!-- place_note:kaochalit/overview --> A Dunmer herbalist in the outer tomb is the house's watch. Necromancers of the house work in the lower halls, binding the flu-dead. Their master, Morvayn, sits in the hall under the well with a risen priestess of Mephala at his side. <!-- place_note:kaochalit/present --> Five living people of House Cardruhn live here. They are the herbalist of the outer tomb, three necromancers and Morvayn Cardruhn, master of the house. <!-- place_note:kaochalit/people --> Dunmer dissidents settled here in the First or Second Era, and the Knahaten Flu emptied the town in 2E 560. The Stone-Sleepers of the mesa avoided its halls. Morvayn Cardruhn bought the ruin's dead late in the Third Era, as he bought living Argonians, and made the hall under the well his seat. <!-- place_note:kaochalit/history -->
 
@@ -94,7 +94,7 @@ It is to be built from Dunnashammipuri in Journey to Baan Malur.esp (a ruin daed
 
 ### Vorannuhl
 
-A Cantemiric Velothi ruin, about 180 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by a Sarpa warband in the outer yard; the flu-dead and their wraith lord below; nobody lives there. It is not built yet. <!-- place:velothi-ruin-23-m73 -->
+A Cantemiric Velothi ruin, about 180 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is ruined, held by a Sarpa warband in the outer yard; the flu-dead and their wraith lord below; nobody lives there. It is not built yet. <!-- place:velothi-ruin-23-m73 -->
 
 Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota Nara call it by this name. <!-- place_note:velothi-ruin-23-m73/overview --> A Sarpa warband shelters in the outer yard and leaves bones there. One of them carries a key of Velothi bronze taken from the ruin. Below, the flu-dead of the household are unquiet. <!-- place_note:velothi-ruin-23-m73/present --> The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard. <!-- place_note:velothi-ruin-23-m73/people --> The Knahaten Flu emptied the town in 2E 560. It lies too far from any road to have been scavenged. The priests of the last Argonian king hid one of their three seal-stones in its deepest hall, where the household's lord had been laid to rest. <!-- place_note:velothi-ruin-23-m73/history -->
 
@@ -130,7 +130,7 @@ It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 build
 
 ### Hanaxi Roost
 
-A tribal camp, about 70 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet. <!-- place:tribal-camp-12-m71 -->
+A tribal camp, about 70 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet. <!-- place:tribal-camp-12-m71 -->
 
 Hanaxi Roost is a Sarpa camp on the western mesa edge, facing Middle Argonia. The Sarpa are winged Argonians found in Middle Argonia alone, hostile to outsiders. Their sky-shrine stands on a rock stack across the gorge. <!-- place_note:tribal-camp-12-m71/overview --> A permanent camp of a warband, watching the mesa and raiding the road to Tsonac. The warband carries its best spoils across the bridge to the sky-shrine as offerings. <!-- place_note:tribal-camp-12-m71/present --> Seven Sarpa live on the shelf: hunters, archers and their chief. <!-- place_note:tribal-camp-12-m71/people --> The Sarpa have hunted the mesa's western edge as long as Oxayo's grave-singers remember. This warband's camp has stood on the shelf for three generations of Stone-Sleepers, and the bridge to the stack is older still. <!-- place_note:tribal-camp-12-m71/history -->
 
@@ -184,7 +184,7 @@ It is to be built from near Stonehollow in Wyrmstooth.esp (a hamlet: 13 building
 
 ### Sahlpesh Cave
 
-A cave, about 60 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet. <!-- place:cave-11-m71 -->
+A cave, about 60 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by a Sarpa warband; 7 people live there. It is not built yet. <!-- place:cave-11-m71 -->
 
 Sahlpesh Cave is the Sarpa warband's nest, a tall chimney inside the mesa's western wall beside their camp at Hanaxi Roost. The Stone-Sleepers of Oxayo call it Sahlpesh. <!-- place_note:cave-11-m71/overview --> The Sarpa use the chimney as their nest and larder. Their own eggs and those they have stolen from Oxayo lie in the nest gallery at the top, where the war-leader guards them. <!-- place_note:cave-11-m71/present --> Seven Sarpa: archers on the ledges, spearmen on the bridges and the war-leader in the nest gallery. <!-- place_note:cave-11-m71/people --> Hunters have known the crack for generations, but none climbed it. The Sarpa took it when their warband settled the mesa edge, because winged folk can nest where no walker can follow. Every visitor since has had to fight to go up. <!-- place_note:cave-11-m71/history -->
 
@@ -378,9 +378,9 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Hanaxi Roost.**
 
-- The caravan's guards on the poles carry Tsonac's mark; their kin pay for their bodies. <!-- place_note:tribal-camp-12-m71/hooks -->
+- The caravan's guards on the poles carry Tsonac's mark, and their kin pay for their bodies. <!-- place_note:tribal-camp-12-m71/hooks -->
 - A Sarpa elder will parley for a gift of fresh fish. <!-- place_note:tribal-camp-12-m71/hooks -->
-- The chief's feather-cloak hangs at the sky-shrine. <!-- place_note:tribal-camp-12-m71/hooks -->
+- The chief's feather-cloak, which steadies a bow and quiets a step, hangs at the sky-shrine on the rock stack, and the only way to it is the warband's rope bridge across the gorge, under the archers' fire from the stack. <!-- place_note:tribal-camp-12-m71/hooks -->
 - A permanent camp of a warband, watching the mesa and raiding the road to Tsonac. <!-- place_note:tribal-camp-12-m71/present -->
 - They hunt and raid the Tsonac road; they trade nothing. <!-- place_note:tribal-camp-12-m71/economy -->
 

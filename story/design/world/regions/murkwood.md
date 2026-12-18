@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: hanging moss (11%), bald cypress (
 
 The Root-Folk of Helstrom (Saxhleel) live at the heart of the forest and the Hutan-Tzel in the west. Tribeless Naga and the toad-like Paatru camp at its margin. <!-- region_note:murkwood/people -->
 
-The places here belong to The Root-Folk of Helstrom (6 places, about 123 people), The Hutan-Tzel (2 places, about 4 people) and The Chime-Keepers (Kothringi-named towns) (1 place, about 6 people); 5 places carry no culture in the data. <!-- place:region=murkwood -->
+The places here belong to The Root-Folk of Helstrom (10 places, about 144 people), The Hutan-Tzel (2 places, about 4 people) and The Chime-Keepers (Kothringi-named towns) (1 place, about 6 people); 1 place carries no culture in the data. <!-- place:region=murkwood -->
 
 ## Its history, faith, trade and the present
 
@@ -58,9 +58,9 @@ It is to be built from Helstrom in Black Marsh.esm (a town: 308 buildings, 2 int
 
 ### Orestheia
 
-A Kothringi ruin, about 300 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by the restless dead of the Kothringi knights; an Unbound rearguard in the royal hall; nobody lives there. It is not built yet. <!-- place:orestheia -->
+A Kothringi ruin, about 300 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is ruined, held by the restless dead of the Kothringi knights; an Unbound rearguard in the royal hall; nobody lives there. It is not built yet. <!-- place:orestheia -->
 
-Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. A broken stone causeway runs to it through the drowned ground from the river junction at Gaxu-Reet. <!-- place_note:orestheia/overview --> Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open. <!-- place_note:orestheia/present --> The city is dead. Five Unbound camp in the royal hall. The knights' dead are many. <!-- place_note:orestheia/people --> The Kothringi built Orestheia on the stone of an older Ayleid town, as they built Zuuk. Their knights, who also served in Gideon's Imperial garrison, made it their seat and played their music in its galleries. When the Knahaten Flu came in 2E 560 the knights carried a seal-stone of the last Argonian king home and sealed it in the kings' vault behind a door of chimes. Then the flu killed them in their halls. <!-- place_note:orestheia/history -->
+Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Gaxu-Reet. <!-- place_note:orestheia/overview --> Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open. <!-- place_note:orestheia/present --> The city is dead. Five Unbound camp in the royal hall. The knights' dead are many. <!-- place_note:orestheia/people --> The Kothringi built Orestheia on the stone of an older Ayleid town, as they built Zuuk. Their knights, who also served in Gideon's Imperial garrison, made it their seat and played their music in its galleries. When the Knahaten Flu came in 2E 560 the knights carried a seal-stone of the last Argonian king home and sealed it in the kings' vault behind a door of chimes. Then the flu killed them in their halls. <!-- place_note:orestheia/history -->
 
 From the river junction at Gaxu-Reet the traveller sees a broken stone causeway running away through drowned trees to a gate of carved stone, cut all over with the three-legged triskelion. Behind the gate lies the lower town: round stone houses with fallen domed roofs, overgrown, along streets that climb to a square. A long barracks hall stands on the square. Beyond it a stepped stone terrace rises to the royal hall's doors. Below the round Kothringi work the stone changes, and the halls under the terrace are pale, arched Ayleid stone. <!-- place_note:orestheia/look --> It was the seat of the knights and a city of music and craft. Now nothing comes out of it, and the Root-Folk do not go in. <!-- place_note:orestheia/economy --> The Kothringi worshipped Z'en with Dibella, Mara and Kynareth, the mothers of the Around-us. Their knights' door opens to four chimes, one for each of those gods, struck in the order of the knights' hymn. <!-- place_note:orestheia/faith -->
 
@@ -72,7 +72,7 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 
 The nearest stop is the boat stop at Julo, 560 m away across the marsh on foot. No road reaches it. <!-- travel_approach:orestheia; road_node:place=orestheia -->
 
-What it will be built from: the data does not say.
+It is to be built from Toil's End in Here There Be Monsters - Curse of Cipactli.esp (a town: 173 buildings, 1 interior, 54 residents, 19 hostile, about 141 m across). The source reads: "Toil's End: a town built in nordic and falmer style with dock, mine, camp pieces. 54 people live there, 19 hostile. 1 interiors (Kothringi Greathouse). By water." Similar sources: JaphetsFollyWorld -1,-1 (hamlet, 598 buildings, 2 interiors), Molten Depths (ruin imperial, 423 buildings, 1 interior) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:orestheia/0; source_place:heretherebemonsterscurseofcipactli.cluster.toil-s-end.-15.0; place_source:orestheia/1; place_source:orestheia/2; place_source:orestheia/3 -->
 
 ### Ixu-Maan
 
@@ -94,7 +94,7 @@ It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 build
 
 ### Dry-Fang Camp
 
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is occupied, held by a tribeless Naga band; 7 people live there. It is not built yet. <!-- place:tribal-camp-m2-m71 -->
+A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band; 7 people live there. It is not built yet. <!-- place:tribal-camp-m2-m71 -->
 
 Dry-Fang Camp is a Naga band's camp north of Helstrom. The dry mound it stands on is the ruin of an Imperial plantation post from the Third Era, with its cellars still under it. <!-- place_note:tribal-camp-m2-m71/overview --> Seven Naga live in hide lean-tos among the fallen walls and prey on the north river arm. They use the upper cellars as a store, but the strongroom's door has a lock none of them can work, and the cistern below it is full of slaughterfish. <!-- place_note:tribal-camp-m2-m71/present --> Seven tribeless Naga, adder-featured and seven to eight feet tall, led by a scarred old female. <!-- place_note:tribal-camp-m2-m71/people --> The Empire ran plantations in the marsh in the Third Era and built posts to guard the roads between them. This post was left when the roads failed. The Naga, who were road-robbers on those same roads, moved onto its dry mound and dug into the cellars for shelter. <!-- place_note:tribal-camp-m2-m71/history -->
 
@@ -130,7 +130,7 @@ It is to be built from Xocei-Tluthek in King of the Murkmire.esp (a ruin argonia
 
 ### Mud-Croak Camp
 
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is occupied, held by a band of Paatru; 7 people live there. It is not built yet. <!-- place:tribal-camp-m13-m77 -->
+A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a band of Paatru; 7 people live there. It is not built yet. <!-- place:tribal-camp-m13-m77 -->
 
 Mud-Croak Camp is a camp of the Paatru, the toad-like Argonians of the interior, on the edge of a brown mere west of Murkwood. A grotto under the mere is their holiest ground. <!-- place_note:tribal-camp-m13-m77/overview --> Seven Paatru live in the mud huts and guard the way down to the grotto. They kill outsiders on sight. They trade only with the Chime-Keepers of Nacydes, whose chimes they hang in the grotto. <!-- place_note:tribal-camp-m13-m77/present --> Seven toad-like Paatru: warriors, and a croaking elder who speaks for the dead. <!-- place_note:tribal-camp-m13-m77/people --> The Paatru have used this mere since before the Empire came. They believe that the dead return as toads, and they give each body to the pools of the grotto so that it may. <!-- place_note:tribal-camp-m13-m77/history -->
 
@@ -148,7 +148,7 @@ It is to be built from Bonestrewn Grove in King of the Murkmire.esp (a camp outl
 
 ### Salt-Tooth Camp
 
-A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is occupied, held by a tribeless Naga band and their captives; 7 people live there. It is not built yet. <!-- place:tribal-camp-m7-m80 -->
+A tribal camp, about 60 m across, sited on swamp, of The Root-Folk of Helstrom. In 4E 201 it is occupied, held by a tribeless Naga band and their captives; 7 people live there. It is not built yet. <!-- place:tribal-camp-m7-m80 -->
 
 Salt-Tooth Camp is a Naga band's camp south-west of Helstrom, on a mound crusted white with salt. A brine spring rises in caves under it, and the band works it with captives. <!-- place_note:tribal-camp-m7-m80/overview --> Seven Naga guard the camp and the pit-head. Below, captives cut salt in the caves and sleep in pens beside the cutting faces. A one-eyed leader trades the salt and stolen fellrunner feathers to smugglers' boats. <!-- place_note:tribal-camp-m7-m80/present --> Seven tribeless Naga, led by a one-eyed male, and their captives: Argonians taken from boats and from the outposts round Helstrom. <!-- place_note:tribal-camp-m7-m80/people --> The band retreated into the deep marsh when the Imperial roads ended. They found the salt spring under the mound and learned that every market of the marsh buys salt. They took captives to cut it. <!-- place_note:tribal-camp-m7-m80/history -->
 
@@ -316,7 +316,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The kings' tablet stands beside the second seal-stone in the vault. <!-- place_note:orestheia/hooks -->
 - A Kothringi knight's enchanted arms lie in the kings' hoard. <!-- place_note:orestheia/hooks -->
 - Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. <!-- place_note:orestheia/overview -->
-- A broken stone causeway runs to it through the drowned ground from the river junction at Gaxu-Reet. <!-- place_note:orestheia/overview -->
+- The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Gaxu-Reet. <!-- place_note:orestheia/overview -->
 - Then the flu killed them in their halls. <!-- place_note:orestheia/history -->
 
 **Ixu-Maan.**

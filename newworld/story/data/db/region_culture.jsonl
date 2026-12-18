@@ -9,7 +9,7 @@
 {"region_id":"banujha-basin","culture_id":"forest-green","places":2}
 {"region_id":"banujha-basin","culture_id":"indigo","places":1}
 {"region_id":"banujha-basin","culture_id":"oxblood","places":1}
-{"region_id":"banujha-basin","culture_id":"steel-blue","places":6}
+{"region_id":"banujha-basin","culture_id":"steel-blue","places":9}
 {"region_id":"banujha-basin","culture_id":"umber","places":1}
 {"region_id":"barsaebica","culture_id":"crimson-red","places":1}
 {"region_id":"barsaebica","culture_id":"forest-green","places":1}
@@ -28,7 +28,7 @@
 {"region_id":"chixathe-mesa","culture_id":"jade","places":1}
 {"region_id":"chixathe-mesa","culture_id":"lime","places":1}
 {"region_id":"chixathe-mesa","culture_id":"rust","places":1}
-{"region_id":"chixathe-mesa","culture_id":"sky-blue","places":2}
+{"region_id":"chixathe-mesa","culture_id":"sky-blue","places":6}
 {"region_id":"hatandros-bight","culture_id":"crimson-red","places":2}
 {"region_id":"hatandros-bight","culture_id":"forest-green","places":1}
 {"region_id":"hatandros-bight","culture_id":"rust","places":1}
@@ -41,7 +41,7 @@
 {"region_id":"lake-ulaish","culture_id":"rose","places":1}
 {"region_id":"lake-ulaish","culture_id":"rust","places":1}
 {"region_id":"lake-ulaish","culture_id":"stone-grey","places":3}
-{"region_id":"murkwood","culture_id":"forest-green","places":6}
+{"region_id":"murkwood","culture_id":"forest-green","places":10}
 {"region_id":"murkwood","culture_id":"magenta","places":2}
 {"region_id":"murkwood","culture_id":"oxblood","places":1}
 {"region_id":"nha-enasa","culture_id":"forest-green","places":1}

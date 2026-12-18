@@ -3352,7 +3352,8 @@
      "detail": "the players' chest at the crypt's far end",
      "count": 1
     }
-   ]
+   ],
+   "culture_id": "steel-blue"
   },
   {
    "id": "imperial-ruin-m19-m82",
@@ -9323,7 +9324,8 @@
      "detail": "the Last Stake of Meris-Keth, the headman's carved grave-stake, a staff that turns the dead",
      "count": 1
     }
-   ]
+   ],
+   "culture_id": "steel-blue"
   },
   {
    "id": "lilmothiit-ruin-m6-m97",
@@ -9610,7 +9612,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The fox-folk's kit-cache holds a charm their elders gave the kits to keep them hidden. A Shadowscale novice dropped training notes that mark where the warren's traps are, for a player who finds them first.",
+     "text": "At the warren's heart the fox-folk's kit-cache holds the Kit-Charm that their elders gave the kits to keep them hidden from an invader; it still hides its wearer. A Shadowscale novice dropped training notes that mark where the warren's traps are, for a player who finds them first.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9689,7 +9691,8 @@
      "detail": "the Kit-Charm, a fox-folk charm of orange paper and bone that helps its wearer go unseen, in the hidden kit-cache past the traps",
      "count": 1
     }
-   ]
+   ],
+   "culture_id": "steel-blue"
   },
   {
    "id": "aphon-belvedere",

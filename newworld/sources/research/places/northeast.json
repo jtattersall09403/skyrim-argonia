@@ -3477,7 +3477,8 @@
      "detail": "glowing and white cap fungus in the cellars",
      "count": 4
     }
-   ]
+   ],
+   "culture_id": "sky-blue"
   },
   {
    "id": "balormaak",
@@ -4119,7 +4120,8 @@
      "detail": "the household's hoard in the vault",
      "count": 1
     }
-   ]
+   ],
+   "culture_id": "sky-blue"
   },
   {
    "id": "ayiin",
@@ -4748,7 +4750,8 @@
      "detail": "the Wing-Bow of Sahlpesh, the war-leader's bow of horn and sinew",
      "count": 1
     }
-   ]
+   ],
+   "culture_id": "sky-blue"
   },
   {
    "id": "tribal-camp-12-m71",
@@ -5002,7 +5005,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The caravan's guards on the poles carry Tsonac's mark; their kin pay for their bodies. A Sarpa elder will parley for a gift of fresh fish. The chief's feather-cloak hangs at the sky-shrine.",
+     "text": "The caravan's guards on the poles carry Tsonac's mark, and their kin pay for their bodies. A Sarpa elder will parley for a gift of fresh fish. The chief's feather-cloak, which steadies a bow and quiets a step, hangs at the sky-shrine on the rock stack, and the only way to it is the warband's rope bridge across the gorge, under the archers' fire from the stack.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5074,7 +5077,8 @@
      "detail": "the chief's feather-cloak, which steadies a bow and quiets a step",
      "count": 1
     }
-   ]
+   ],
+   "culture_id": "sky-blue"
   },
   {
    "id": "fort-chalkmoth",

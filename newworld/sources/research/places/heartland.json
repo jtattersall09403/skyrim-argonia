@@ -7159,7 +7159,8 @@
      "detail": "the Plantation Captain's Sword, an Imperial officer's blade left in the strongroom",
      "count": 1
     }
-   ]
+   ],
+   "culture_id": "forest-green"
   },
   {
    "id": "tribal-camp-m12-m74",
@@ -7831,7 +7832,8 @@
      "detail": "fellrunner feathers in the leader's tent",
      "count": 2
     }
-   ]
+   ],
+   "culture_id": "forest-green"
   },
   {
    "id": "tribal-camp-m13-m77",
@@ -8167,7 +8169,8 @@
      "detail": "frogspawn and mudpot herbs in the grotto",
      "count": 3
     }
-   ]
+   ],
+   "culture_id": "forest-green"
   },
   {
    "id": "tribal-camp-9-m83",

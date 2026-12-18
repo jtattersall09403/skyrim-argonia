@@ -153,7 +153,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. A broken stone causeway runs to it through the drowned ground from the river junction at Gaxu-Reet.",
+     "text": "Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Gaxu-Reet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -406,7 +406,8 @@
       }
      ]
     }
-   ]
+   ],
+   "culture_id": "forest-green"
   }
  ]
 }
