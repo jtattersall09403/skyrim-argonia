@@ -109,9 +109,22 @@ def _shard_files(root: Path) -> list[Path]:
     return sorted(f for s in SHARDS for f in (root / s if s else root).glob("cy*.jsonl"))
 
 
+_FRESH: dict = {}
+
+
 def _fresh(base: Path, want: set) -> dict:
-    """Today's rules' rows in the wanted cells: the ecology stage run whole into a scratch copy of the plugin folder
-    (every other folder linked), {relative shard path: [row]} for those cells, and its actors by name."""
+    """Today's rules' rows in the wanted cells, and its actors by name: the ecology stage's placing run whole once a
+    run (every replace row of the run takes its cells from the one placing)."""
+    import copy
+    if "whole" not in _FRESH:
+        _FRESH["whole"] = _fresh_whole(base)
+    whole = _FRESH["whole"]
+    return {"rows": {rel: [dict(o) for o in rows if tuple(o["cell"]) in want] for rel, rows in whole["rows"].items()},
+            "actors": copy.deepcopy(whole["actors"])}
+
+
+def _fresh_whole(base: Path) -> dict:
+    """The ecology stage run whole into a scratch copy of the plugin folder (every other folder linked)."""
     from tools.newworld.ecology import harvest as H, place as P
     with tempfile.TemporaryDirectory(dir=PLUGIN.parent) as tmp:
         root = Path(tmp)
@@ -127,8 +140,7 @@ def _fresh(base: Path, want: set) -> dict:
         got: dict = {}
         for f in _shard_files(root / "ecology"):
             rel = str(f.relative_to(root / "ecology"))
-            got[rel] = [json.loads(ln) for ln in f.read_text().splitlines()
-                        if ln and tuple(json.loads(ln)["cell"]) in want]
+            got[rel] = [json.loads(ln) for ln in f.read_text().splitlines() if ln]
         acts = {a["name"]: a for a in json.loads((root / "ecology/actors.json").read_text())["actors"]}
     return {"rows": got, "actors": acts}
 
@@ -195,15 +207,17 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
         ids = {json.loads(ln)["id"] for lines in before.values() for ln in lines}
         one(dict(r, cells=None) if r["op"] not in ("swap", "remove") else dict(r, cells=[list(c) for c in cells]),
             Counter(), quiet=True)
-        for rel in set(before) | set(shards):
-            old = [ln for ln in before.get(rel, []) if tuple(json.loads(ln)["cell"]) not in cells]
+        olds = {rel: [ln for ln in before.get(rel, []) if tuple(json.loads(ln)["cell"]) not in cells]
+                for rel in set(before) | set(shards)}
+        standing = {key_of(rel, json.loads(ln)) for rel, ls in olds.items() for ln in ls}   # outside: never changed
+        for rel in olds:
             new = []
             for ln in shards.get(rel, []):
                 if ln:
                     o = json.loads(ln)
-                    if tuple(o["cell"]) in cells or o["id"] not in ids:
+                    if (tuple(o["cell"]) in cells or o["id"] not in ids) and key_of(rel, o) not in standing:
                         new.append(ln)
-            shards[rel] = old + new
+            shards[rel] = olds[rel] + new
 
     def one(r: dict, n: Counter, quiet: bool = False) -> None:
         actors = state["actors"]
@@ -236,7 +250,7 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
                 n.update({f"{name}:{k}": v for k, v in t.items()})
         elif r["op"] == "unhide":
             from tools.newworld.ecology import seen
-            n.update(seen.unhide(shards, actors, Path(base).parents[1], say))
+            n.update(seen.unhide(shards, actors, Path(base).parents[1], say, taken))
         elif r["op"] == "thicken":
             from tools.newworld.ecology import thicken
             n.update({f"{k}:added": v for k, v in thicken.lay(shards, actors, taken, Path(base).parents[1], say,
@@ -316,10 +330,12 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
         state["actors"] = actors
 
     done: list[dict] = []
+    import time
     for r in pats:
-        n = Counter()
+        n, t0 = Counter(), time.time()
         one(r, n)
         done.append(r)
+        n["seconds"] = round(time.time() - t0, 1)
         tally.append(dict(n))
     actors = state["actors"]
     used = {json.loads(ln)["actor"] for lines in shards.values() for ln in lines if ln and '"actor"' in ln}
@@ -347,9 +363,66 @@ def behave(actors: dict) -> None:
             a["shown"] = row["shown_name"]
 
 
+FIDS = PLUGIN.parent / "ecology-fids.json"   # every ecology thing's form id as the world file was given it, by its id
+ECO_SPAN = (0xF00000, 0xFDFFFF)
+
+
+def last_output(out: Path) -> dict:
+    """The ledger's first filling: each thing of the last run's output, its identity (key_of) beside its form id."""
+    led = {}
+    for f in (_shard_files(out) if Path(out).exists() else []):
+        rel = str(f.relative_to(out))
+        for ln in f.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                led[key_of(rel, o)] = o["fid"]
+    return led
+
+
+def key_of(rel: str, o: dict) -> str:
+    """A thing's identity in the ledger: its id within its kind of shard (an actor's, a critter spawner's, a landing
+    marker's), as one id may name a spawner and the marker round it."""
+    return f"{rel.rpartition('/')[0]}|{o['id']}"
+
+
+def stabilize(shards: dict, prior: dict, by_pos: dict | None = None) -> Counter:
+    """Each thing that stands in the ledger (`prior`, id -> form id; else, first, at its spot in the world file,
+    `by_pos`) keeps its form id; a new thing whose id is taken by one of those, or was ever given, takes the next id
+    never given. A form id in a save names the same thing from run to run."""
+    n = Counter()
+    lines = [(rel, i, json.loads(ln)) for rel, ls in shards.items() for i, ln in enumerate(ls) if ln]
+    want, held = {}, set()
+    for rel, _i, o in lines:
+        k = key_of(rel, o)
+        f = prior.get(k) or ((by_pos or {}).get((round(o["x"]), round(o["y"]))) if "x" in o and "y" in o else None)
+        if f and f not in held and k not in want:
+            want[k] = f
+            held.add(f)
+    used = set(want.values()) | set(prior.values())
+    nxt = ECO_SPAN[0]
+    for rel, i, o in lines:
+        f = want.get(key_of(rel, o))
+        if f is None:
+            f = o["fid"]
+            if f in used:
+                while f"{nxt:06X}" in used:
+                    nxt += 1
+                f = f"{nxt:06X}"
+                n["new id given"] += 1
+            used.add(f)
+        if f != o["fid"]:
+            n["kept as before" if key_of(rel, o) in want else "moved off a taken id"] += 1
+            o["fid"] = f
+            shards[rel][i] = json.dumps(o, sort_keys=True)
+    return n
+
+
 def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None) -> dict:
     base, out = Path(base or BASE), Path(out or OUT)
     pats = rows(patches)
+    fids = Path(out).parent / FIDS.name if Path(out) != OUT else FIDS
+    # the ledger: id -> form id; first filled from the last run's own output, which records each id beside its form id
+    prior = json.loads(fids.read_text()) if fids.exists() else (last_output(out) or (last_output(OUT) if out != OUT else {}))
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(base, out)
@@ -357,6 +430,10 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
         log("ecology patch: no rows; the patched ecology is the base, byte for byte")
         return {"rows": 0}
     got = patch(base, pats, log, ground)
+    log(f"ecology patch: form ids kept: {dict(stabilize(got['shards'], prior))} ({len(prior)} ids in the ledger)")
+    ledger = dict(prior)
+    ledger.update({key_of(rel, json.loads(ln)): json.loads(ln)["fid"] for rel, ls in got["shards"].items() for ln in ls if ln})
+    fids.write_text(json.dumps(ledger, sort_keys=True))
     for rel, lines in got["shards"].items():
         (out / rel).parent.mkdir(parents=True, exist_ok=True)
         (out / rel).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")

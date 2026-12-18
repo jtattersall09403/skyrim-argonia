@@ -91,7 +91,10 @@ bounded area:
   SRC}`, every creature of one record made another in place (position, rotation, identity and form id kept, the band
   actor copied with the new record's own toughness); `{"op": "remove", "base": SRC}`, every creature of one record
   taken out with nothing in its place; `{"op": "replace", "cells": [[cx, cy], ...]}`, those cells placed again by
-  today's rules (the cells a place change touched), a thing that lands where the base had it keeping its form id;
+  today's rules (the cells a place change touched), after which every earlier row is applied again inside those
+  cells (outside them it may only add what was not there); every thing keeps the form id the ledger
+  (`out/newworld/ecology-fids.json`, by shard kind and id, first filled from the last run's output) gave it, so a
+  form id in a save names the same thing from run to run, and a new thing never takes an id once given;
   `{"op": "landing", "marker": SRC, "spawners": [SRC, ...], "per": N}`, N landing markers round every critter of
   those spawner records, each its `lift` above the ground at its own spot (over water, above the surface), in
   `ecology/landing` (flying insects die at once without a plant of Skyrim's list or a

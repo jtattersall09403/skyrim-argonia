@@ -195,3 +195,36 @@ def test_behave_lays_the_kinds_shown_name_over_the_base(monkeypatch, tmp_path):
     acts = {"a": {"name": "a", "kind": "trike"}, "b": {"name": "b", "kind": "frog", "shown": "Old"}}
     P.behave(acts)
     assert acts["a"]["shown"] == "Spike Lizard" and "shown" not in acts["b"]
+
+
+def test_a_thing_that_stands_keeps_its_form_id_and_a_new_one_never_takes_a_given_id():
+    from tools.newworld.ecology import patch as EP
+    ln = lambda i, f, x: json.dumps({"id": i, "fid": f, "x": x, "y": 0.0, "cell": [0, 0]}, sort_keys=True)
+    shards = {"cy+000.jsonl": [ln("a", "F00002", 10.0), ln("b", "F00001", 20.0), ln("c", "F00003", 30.0)]}
+    prior = {"|a": "F00001", "|gone": "F00003"}
+    n = EP.stabilize(shards, prior)
+    got = {json.loads(x)["id"]: json.loads(x)["fid"] for x in shards["cy+000.jsonl"]}
+    assert got["a"] == "F00001"                      # stands: its id as before
+    assert got["b"] not in ("F00001", "F00003")      # new: never an id a thing had
+    assert got["c"] not in ("F00001", "F00003") and len(set(got.values())) == 3
+    assert n["kept as before"] == 1
+
+
+def test_the_first_ledger_is_seeded_from_the_world_file_by_spot():
+    from tools.newworld.ecology import patch as EP
+    shards = {"cy+000.jsonl": [json.dumps({"id": "t", "fid": "F0BE70", "x": 49174.2, "y": -5479.6, "cell": [12, -2]})]}
+    EP.stabilize(shards, {}, {(49174, -5480): "F0BE71"})
+    assert json.loads(shards["cy+000.jsonl"][0])["fid"] == "F0BE71"
+
+
+def test_a_moved_thing_keeps_its_id_and_a_new_one_at_its_old_spot_gets_a_new_one(tmp_path):
+    from tools.newworld.ecology import patch as EP
+    out = tmp_path / "ecology"
+    out.mkdir()
+    (out / "cy+000.jsonl").write_text(json.dumps({"id": "old", "fid": "F00010", "x": 5.0, "y": 5.0, "cell": [0, 0]}) + "\n")
+    prior = EP.last_output(out)
+    shards = {"cy+000.jsonl": [json.dumps({"id": "old", "fid": "F00011", "x": 900.0, "y": 5.0, "cell": [0, 0]}),
+                               json.dumps({"id": "new", "fid": "F00010", "x": 5.0, "y": 5.0, "cell": [0, 0]})]}
+    EP.stabilize(shards, prior)
+    got = {json.loads(x)["id"]: json.loads(x)["fid"] for x in shards["cy+000.jsonl"]}
+    assert got["old"] == "F00010" and got["new"] not in ("F00010",)

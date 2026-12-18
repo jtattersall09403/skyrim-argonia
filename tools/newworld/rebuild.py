@@ -599,7 +599,7 @@ STAGES: tuple[Stage, ...] = (
                  "out:newworld/plugin/placed/ecology/manifest.json", "out:newworld/plugin/placed/ecology/actors.json",
                  f"src:{ECOLOGY_PATCHES}", "src:tools/newworld/ecology/patch.py", "src:tools/newworld/place/place.py",
                  *PLACE_APPROACH),
-          writes=("out:newworld/plugin/ecology/manifest.json", "out:newworld/plugin/ecology/actors.json",
+          writes=("out:newworld/plugin/ecology/manifest.json", "out:newworld/plugin/ecology/actors.json", "out:newworld/ecology-fids.json",
                   "out:newworld/plugin/ecology/check.json", "out:newworld/plugin/ecology/harvest/manifest.json",
                   "out:newworld/plugin/ecology/harvest/records.json", "out:newworld/plugin/ecology/harvest/check.json"),
           patch=True, gb=1.0, minutes=0.5),

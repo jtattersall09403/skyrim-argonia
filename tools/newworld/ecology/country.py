@@ -266,9 +266,9 @@ def road_cells(plugin: Path) -> tuple[set, set]:
     return roads, land
 
 
-def pick(plugin: Path, places: Path = PLACES, seed: int = 7) -> dict:
-    """The cells the comparison reads: road cells within ROAD_KM of an arrival, and COUNTRY_N country land cells
-    within COUNTRY_KM of one, none of them a place's own held ground."""
+def walked(plugin: Path, places: Path = PLACES) -> dict:
+    """Every cell a walker crosses round the built places: road cells within ROAD_KM of an arrival and country land
+    cells within COUNTRY_KM of one, none of them a place's own held ground (the pool `pick` draws from)."""
     from tools.newworld.ecology.place import held_cells
     arr = arrivals(places)
     roads, land = road_cells(plugin)
@@ -279,6 +279,13 @@ def pick(plugin: Path, places: Path = PLACES, seed: int = 7) -> dict:
         return min(math.dist((cx, cy), a) for a in arr.values()) <= km * 1000 * UNITS_PER_M
     r = sorted(c for c in roads if near(c, ROAD_KM) and c not in held)
     pool = sorted(c for c in land - roads if near(c, COUNTRY_KM) and c not in held)
+    return {"road": r, "country": pool}
+
+
+def pick(plugin: Path, places: Path = PLACES, seed: int = 7) -> dict:
+    """The cells the comparison reads: every walked road cell, and COUNTRY_N of the walked country cells (walked)."""
+    w = walked(plugin, places)
+    r, pool = w["road"], w["country"]
     rng = np.random.default_rng(seed)
     country = [pool[i] for i in sorted(rng.choice(len(pool), size=min(COUNTRY_N, len(pool)), replace=False))] if pool else []
     return {"road": r, "country": country}
