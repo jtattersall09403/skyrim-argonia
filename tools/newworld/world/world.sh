@@ -41,7 +41,7 @@ writer() {
 esm_key() {
   key=$("$py" -c 'import json,sys; print(json.load(open(sys.argv[1]))["key"])' "$man")
   key="$key:${NW_REF_PRODUCERS:-all}:$(cat "$out/tex/manifest.json" "$out/cells.json" "$out/atmosphere.json" $(find "$out/refs" "$out/ecology" "$out/dressing" -name '*.jsonl' 2>/dev/null | sort) $(ls "$out"/ecology/actors.json "$out"/smithing/records.json "$out"/patch/land/* "$out"/patch/tex/* 2>/dev/null) | sha256sum | cut -c1-16)"
-  codekey=$(cat tools/ArgoniaPlugin/NewWorld.cs tools/ArgoniaPlugin/WaterBlend.cs tools/ArgoniaPlugin/ForeignCopy.cs tools/ArgoniaPlugin/ItemLadder.cs tools/ArgoniaPlugin/FormIds.cs tools/ArgoniaPlugin/NewWorldNavmesh.cs tools/ArgoniaPlugin/NewWorldAtmosphere.cs tools/ArgoniaPlugin/NewWorldTravel.cs tools/ArgoniaPlugin/NewWorldMusic.cs tools/ArgoniaPlugin/NewWorldWorldspaces.cs tools/ArgoniaPlugin/NewWorldMap.cs tools/newworld/world/world.sh "$out"/map/*.json tools/newworld/worldspaces.py newworld/sources/worldspaces.json newworld/sources/travel/menu.json newworld/sources/music/records.json newworld/sources/music/pieces.json newworld/sources/atmosphere/regions.json tools/newworld/idspace.py $(ls "$out"/navmesh/navi.json "$out"/navmesh/navm/cy*.jsonl.gz 2>/dev/null) | sha256sum | cut -c1-16)
+  codekey=$(cat tools/ArgoniaPlugin/NewWorld.cs tools/ArgoniaPlugin/WaterBlend.cs tools/ArgoniaPlugin/ForeignCopy.cs tools/ArgoniaPlugin/ItemLadder.cs tools/ArgoniaPlugin/FormIds.cs tools/ArgoniaPlugin/NewWorldNavmesh.cs tools/ArgoniaPlugin/NewWorldAtmosphere.cs tools/ArgoniaPlugin/NewWorldTravel.cs tools/ArgoniaPlugin/NewWorldMusic.cs tools/ArgoniaPlugin/NewWorldWorldspaces.cs tools/newworld/world/world.sh $(ls tools/ArgoniaPlugin/NewWorldMap.cs "$out"/map/*.json 2>/dev/null) tools/newworld/worldspaces.py newworld/sources/worldspaces.json newworld/sources/travel/menu.json newworld/sources/music/records.json newworld/sources/music/pieces.json newworld/sources/atmosphere/regions.json tools/newworld/idspace.py $(ls "$out"/navmesh/navi.json "$out"/navmesh/navm/cy*.jsonl.gz 2>/dev/null) | sha256sum | cut -c1-16)
   [ -z "${NW_STAGE_KEY:-}" ] || codekey="$codekey:$NW_STAGE_KEY"
 }
 esm_current() { [ -f "$esm" ] && [ -f "$stamp" ] && grep -q "\"key\": \"$key:$codekey\"" "$stamp"; }
@@ -58,7 +58,7 @@ case "$1" in
       # for the split's proof
       "$py" -m tools.newworld.worldspaces plan
       fold=(--map="$out/map")
-      if "$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("split", True) else 1)' "$out/worldspaces.json"; then
+      if [ -f "$out/worldspaces.json" ] && "$py" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("split", True) else 1)' "$out/worldspaces.json"; then
         boxes=$("$py" -c 'import sys; from pathlib import Path; from tools.newworld.border import write_boxes; print(write_boxes(Path(sys.argv[1])))' "$out")
         fold+=(--isles="$out/worldspaces.json" --before="$out/.before-worldspaces/ArgoniaNewWorld.esm" --boxes="$boxes")
       fi

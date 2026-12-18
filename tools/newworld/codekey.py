@@ -110,9 +110,44 @@ def _closure(module: str, repo: Path) -> tuple[Path, ...]:
     return tuple(sorted(loaded | called))
 
 
+# what a message says never changes what a stage makes: a Python file is digested by its syntax tree with its
+# docstrings, its comments and the words of what it prints or logs left out (SAYS), so a reworded message leaves every
+# stage that reads the file current. LEGACY: the file's bytes, as records made before this were keyed (rebuild rekey).
+SAYS = {"print", "log", "say", "warn"}
+LEGACY = False
+
+
+def code_digest(data: bytes, name: str = "") -> bytes:
+    """A Python file's digest as a stage's key reads it (SAYS); any other file's, its bytes'."""
+    if LEGACY or not name.endswith(".py"):
+        return hashlib.sha256(data).digest()
+    try:
+        tree = ast.parse(data)
+    except (SyntaxError, ValueError):
+        return hashlib.sha256(data).digest()
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if isinstance(body, list) and body and isinstance(body[0], ast.Expr) \
+                and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
+            body[0] = ast.Pass()            # a docstring
+        if isinstance(node, ast.Call):
+            f = node.func
+            said = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else None
+            if said in SAYS:
+                node.args = [a if not isinstance(a, (ast.JoinedStr, ast.Constant, ast.BinOp)) else ast.Constant("")
+                             for a in node.args]
+    return hashlib.sha256(b"ast1:" + ast.dump(tree).encode()).digest()
+
+
 @functools.lru_cache(maxsize=None)
 def _file_sha(f: Path) -> bytes:
-    return hashlib.sha256(f.read_bytes()).digest()
+    return code_digest(f.read_bytes(), str(f))
+
+
+def set_legacy(on: bool) -> None:
+    global LEGACY
+    LEGACY = on
+    _file_sha.cache_clear()
 
 
 def files_digest(files, repo: Path = REPO) -> str:

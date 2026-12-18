@@ -221,7 +221,9 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
   every land texture, water type, blend, region and copied base by its name, a new one takes the next id of its
   kind's block, and an entry is never edited or removed. Cells and atmosphere records are placed by formula, and
   a placed reference's id follows from its lasting identity (the cell the rules put it in, its base and place
-  there), so an edit or a re-place of its neighbours leaves it.
+  there), so an edit or a re-place of its neighbours leaves it. The rebuild commits the ids the esm stage gives
+  the moment its commands end (`record_adds`); a run that prints `NOT COMMITTED` is followed at once by
+  `tooling/lane_commit.sh -- newworld/sources/world_formids.json`, before anything levels the main tree.
 - **Every allocator keeps to its range.** `tools/newworld/idspace.py` is the one table of the world file's form
   ids: each allocator's range, sized for the province, none overlapping. A new kind of record takes a new row
   there and gives ids inside it alone; a range is never moved once a build has shipped its ids.

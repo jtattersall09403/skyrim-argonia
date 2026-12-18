@@ -862,13 +862,17 @@ class Tree:
         """A file's sha256. A plan remembers it by the file's inode, size, and times of change (the inode's own
         included: no edit keeps it), so it never reads a large output twice; `fresh` reads the file whatever is
         remembered."""
+        from tools.newworld import codekey
+
         def whole() -> str:
+            if p.suffix == ".py":          # a source's digest leaves out what it says (codekey.code_digest)
+                return codekey.code_digest(p.read_bytes(), p.name).hex()[:20]
             h = hashlib.sha256()
             with open(p, "rb") as f:
                 for blk in iter(lambda: f.read(1 << 20), b""):
                     h.update(blk)
             return h.hexdigest()[:20]
-        return self._remembered(p, str(p), whole)
+        return self._remembered(p, str(p) + ("#ast1" if not codekey.LEGACY and p.suffix == ".py" else ""), whole)
 
     def _remembered(self, p: Path, slot: str, read) -> str:
         if self._cache is None:
@@ -1670,6 +1674,7 @@ class Run:
                             res.update(result="red", failed="stage", line="\n".join(hit), rc=rc)
                             return
                     if s.cmds and s.adds:        # what the commands added to is read as they left it
+                        record_adds(tree, s, self._say)
                         inputs.update({spec: tree.digest(spec) for spec in s.adds})
                         key, bkey = tree.key_of(inputs), tree.build_key(s, inputs)
                     if state != "proved":      # the commands stand: a check is repeated alone
@@ -2069,6 +2074,23 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     return 1 if doc["red"] else 0
 
 
+def record_adds(tree: Tree, s, say=print) -> None:
+    """The tracked files a stage's commands add to (the world file's form ids) are committed in the main tree the moment
+    the commands end: the world file already holds the ids, and an id left uncommitted is set back by the main tree's
+    levelling (tooling/level_main.py: form ids a failed check gave) and given anew to another name by the next run,
+    which breaks saves. A trial's copy or a test tree commits nothing."""
+    tool = tree.repo / "tooling/lane_commit.sh"
+    if not tool.exists() or trial(tree) or not_main(tree):
+        return
+    paths = [a.split(":", 1)[1] for a in s.adds if a.startswith("src:")]
+    moved = [p for p in paths if _git(tree.repo, "status", "--porcelain", "--", p).stdout.strip()]
+    if moved:
+        r = subprocess.run(["bash", str(tool), "-m", f"World form ids the {s.name} stage gave (recorded as it gave them)",
+                            "--", *moved], cwd=tree.repo, capture_output=True, text=True)
+        say(s.name, f"recorded {', '.join(moved)}: " + ("committed" if r.returncode == 0 else
+                                                       f"NOT COMMITTED, commit it now: {(r.stdout + r.stderr).strip()[-300:]}"))
+
+
 def tracked_writes(stages=None) -> list[str]:
     """Every tracked path a run may rewrite: each stage's `src:` writes, the form ids the esm stage adds to and the
     database's tables. A commit of any of them in the main tree starts the shared test (`lane_commit.sh`)."""
@@ -2329,6 +2351,18 @@ def rekey(tree: Tree) -> list[str]:
         cur = tree.inputs(s)
         if all((cur.get(k) if k in now else tree.digest(k)) == v for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
             ok[s.name] = (s, st, word)
+            continue
+        from tools.newworld import codekey     # a record keyed by its sources' bytes (before codekey.code_digest)
+        codekey.set_legacy(True)
+        try:
+            old = Tree(repo=tree.repo)
+            old.out, old.state = tree.out, tree.state
+            cur = old.inputs(s)
+            if old.key_of(was) == st[word] and all((cur.get(k) if k in now else old.digest(k)) == v for k, v in was.items()
+                                                   if k in now or any(k in wider(n) for n in now)):
+                ok[s.name] = (s, st, word)
+        finally:
+            codekey.set_legacy(False)
     fp = tree.state / "flora-patch.json"
     if "flora-patch" in tree.by_name and (tree.stamp(tree.by_name["flora-patch"]).get("inputs")):
         r = subprocess.run([tree.py, "-m", "tools.newworld.place", "patch", "migrate", "--recorded", str(fp)], cwd=tree.repo,
@@ -2389,7 +2423,7 @@ def main(argv=None) -> int:
     if a.cmd == "restore-copy":
         return restore_copy(tree)
     if a.cmd == "rekey":
-        why = not_the_writer(tree)
+        why = None if trial(tree) else not_the_writer(tree)     # a trial rekeys its own copy
         if why:
             print(f"refused: this is {why}")
             return 1

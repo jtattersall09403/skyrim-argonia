@@ -94,3 +94,43 @@ def test_a_spot_is_a_landmark_of_its_own():
     rows = [dict(id="cache.spot.x", landmark="spot.x", spot={"x": 1.0, "y": 2.0, "r": 15, "what": "islet", "why": "w"})]
     lm = caches.landmarks(rows)
     assert lm["spot.x"]["x"] == 1.0 and lm["spot.x"]["kind"] == "islet"
+
+
+def test_the_readback_reads_a_find_laid_on_its_spot_which_has_no_container(tmp_path, monkeypatch):
+    import json
+    import struct
+    from tools.argonia_world import esm
+    from tools.newworld import caches as C
+    d = tmp_path / "refs/caches"
+    d.mkdir(parents=True)
+    (d / "bases.json").write_text(json.dumps({"bases": [{"ref": "new:find1", "item": {"edid": "ANW_Find_1", "name": "Old Blade"}}]}))
+    (d / "cy+000.jsonl").write_text(json.dumps({"fid": "F00001", "cache": "row1", "cls": "find", "base": "new:find1",
+                                                "x": 1.0, "y": 2.0, "z": 3.0}) + "\n")
+    (tmp_path / "ArgoniaNewWorld.esm").write_bytes(b"")
+    monkeypatch.setattr(C, "ROWS", tmp_path / "rows.jsonl")
+    (tmp_path / "rows.jsonl").write_text("")
+
+    class R:
+        def __init__(self, sig, fid, edid=None, subs=None):
+            self.sig, self.formid, self.edid, self.subs = sig, fid, edid, subs or {}
+
+        def zstr(self, k):
+            return self.subs.get(k)
+
+        def sub(self, k):
+            return self.subs.get(k)
+
+        def all(self, k):
+            return []
+
+    def stream(_p, _sigs, laid=0x000777):
+        base = 0x000777
+        class P:
+            def records(self):
+                yield R("WEAP", base, "ANW_Find_1", {"FULL": "Old Blade"})
+                yield R("REFR", 0xF00001, None, {"DATA": struct.pack("<6f", 1, 2, 3, 0, 0, 0), "NAME": struct.pack("<I", laid)})
+        return P()
+    monkeypatch.setattr(esm.Plugin, "stream", staticmethod(stream))
+    assert C.readback(tmp_path) == 0
+    monkeypatch.setattr(esm.Plugin, "stream", staticmethod(lambda p, s: stream(p, s, 0x000778)))
+    assert C.readback(tmp_path) == 1          # the find laid is another thing's reference

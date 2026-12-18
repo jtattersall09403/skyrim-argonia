@@ -471,7 +471,7 @@ def test_the_keyed_tools_run_as_they_do_by_hand_without_a_build_key(monkeypatch,
 WORLD_DOTNET = """#!/usr/bin/env bash
 case "$*" in
   build*) exit 0 ;;
-  *"newworld write"*) echo esm > "${@: -2:1}"; echo x >> "$COUNT" ;;
+  *"newworld write"*) echo esm > "${6}"; echo x >> "$COUNT" ;;
   *"newworld check"*) printf 'cells 12\\n  PASS in 27.3 s\\n' ;;
 esac
 """
@@ -1503,3 +1503,13 @@ def test_rekey_moves_the_flora_cell_cache_by_the_stage_record(tree, monkeypatch,
     monkeypatch.setattr(tree, "stamp", lambda s: {"inputs": {"src:in.txt": "x"}})
     R.rekey(tree)
     assert any("migrate" in c for c in calls)
+
+
+def test_a_reworded_message_leaves_a_sources_digest_as_it_was():
+    from tools.newworld import codekey
+    a = b'def f(x):\n    """Doc."""\n    log(f"cell {x}: kept")  # note\n    return x + 1\n'
+    b = b'def f(x):\n    """Other doc."""\n    log(f"cell {x}: from the cache")\n    return x + 1\n'
+    c = b'def f(x):\n    log(f"cell {x}: kept")\n    return x + 2\n'
+    assert codekey.code_digest(a, "m.py") == codekey.code_digest(b, "m.py")
+    assert codekey.code_digest(a, "m.py") != codekey.code_digest(c, "m.py")
+    assert codekey.code_digest(a, "m.json") != codekey.code_digest(b, "m.json")
