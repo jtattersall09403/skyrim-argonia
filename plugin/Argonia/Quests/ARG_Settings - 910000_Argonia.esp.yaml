@@ -18,11 +18,11 @@ VirtualMachineAdapter:
       - Name: ''
         Object: FF0061:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF00D0:ArgoniaNewWorld.esm
+        Object: FF00D1:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF00D2:ArgoniaNewWorld.esm
+        Object: FF00D3:ArgoniaNewWorld.esm
       - Name: ''
-        Object: FF00DF:ArgoniaNewWorld.esm
+        Object: FF00E0:ArgoniaNewWorld.esm
   FileName: ''
   Aliases:
   - Property:
