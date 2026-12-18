@@ -480,6 +480,19 @@ function Make-Grass {
   }
 }
 
+# DynDOLOD_SSE.ini keys of lod-settings.json's dyndolod.ini, written before every run (the run's export file echoes
+# them): ComplexGrassBillboard picks the model grass LOD is drawn with (dyndolod.info Help/Grass-LOD: "use the settings
+# GrassBillboard and ComplexGrassBillboard to control which billboard model is used"; GrassBillboard1=Internal)
+function Set-DynIni {
+  $f = "$Tools\dyndolod\DynDOLOD\Edit Scripts\DynDOLOD\DynDOLOD_SSE.ini"
+  $want = @{}; if ($Settings.dyndolod.ini) { foreach ($q in $Settings.dyndolod.ini.PSObject.Properties) { $want[$q.Name] = [string]$q.Value } }
+  if (-not $want.Count) { return }
+  $lines = foreach ($l in Get-Content $f) { if ($l -match '^([A-Za-z0-9]+)=' -and $want.ContainsKey($Matches[1])) { "$($Matches[1])=$($want[$Matches[1]])" } else { $l } }
+  Set-Content $f $lines -Encoding ASCII
+  foreach ($k in $want.Keys) { if (-not (Select-String -Path $f -Pattern "^$k=$([regex]::Escape($want[$k]))$" -Quiet)) { throw "dyndolod: $k not set in $f" } }
+  Say "DynDOLOD_SSE.ini: $(($want.GetEnumerator() | % { "$($_.Key)=$($_.Value)" }) -join ' ')"
+}
+
 function Lay-LodSettings {
   New-Item -ItemType Directory -Force "$Mod\LODSettings" | Out-Null
   foreach ($w in $Worlds) {
@@ -717,6 +730,7 @@ switch ($Step) {
     Lay-DynDOLOD-Data
     Lay-LodModels
     if ($GrassOn) { Make-Grass }
+    Set-DynIni
     $p = Start-Tool dyndolod ($Paths + " -o:`"$($Out.dyndolod)\`"")
     $main = Main-Window $p
     # The load's pop-ups (DLL/Scripts not found: Ignore; Resources) come before the wizard: watch them while waiting,
