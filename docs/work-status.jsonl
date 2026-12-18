@@ -853,4 +853,6 @@
 {"item": "ask:i128-36", "state": "start", "by": "mn05-128b ad25dd80a65cd809a", "evidence": "mn05-128b ad25dd80a65cd809a", "at": "2026-12-18T11:56:57Z"}
 {"item": "ask:i128-12", "state": "start", "by": "mn05-128b ad25dd80a65cd809a", "evidence": "mn05-128b ad25dd80a65cd809a", "at": "2026-12-18T11:57:23Z"}
 {"item": "ask:i128-59", "state": "start", "by": "lead", "evidence": "lead", "at": "2026-12-18T11:57:44Z"}
+{"item": "ask:i128-70:landed", "state": "done", "evidence": "ea75056df: menus: the picture covers the screen at any shape; the loading fact shows (owner #128 items 70, 71)", "at": "2026-12-18T11:59:21Z"}
+{"item": "ask:i128-71:landed", "state": "done", "evidence": "ea75056df: menus: the picture covers the screen at any shape; the loading fact shows (owner #128 items 70, 71)", "at": "2026-12-18T11:59:21Z"}
 {"item": "ask:i128-69", "state": "start", "by": "lead", "evidence": "lead", "at": "2026-12-18T11:58:11Z"}
