@@ -91,11 +91,17 @@ def heights():
         import numpy as np
     except ImportError:
         return None
+    """The ground the player walks: the terrain plus the relief layer when it is on (relief_read.path), else the
+    base; ROUTES_GROUND=base reads the base alone (to compare directions before and after the relief)."""
+    import os
+
+    from tools.newworld.world import relief_read
     o = out_dir() / "terrain"
     if not (o / "heightmap.npy").exists():
         return None
     b = json.loads((o / "build.json").read_text())
-    return np.load(o / "heightmap.npy", mmap_mode="r"), b
+    hm = o / "heightmap.npy" if os.environ.get("ROUTES_GROUND") == "base" else relief_read.path(out_dir(), "heightmap")
+    return np.load(hm, mmap_mode="r"), b
 
 
 def body_at(x: float, y: float) -> dict | None:
