@@ -1,0 +1,4870 @@
+{
+ "save_id": "agent-20261218T133210",
+ "place_id": "helstrom",
+ "name": "#128 item 72: the lanes lit by torchbug jars on Root-Folk poles; the fire left to mark the forks",
+ "at": "2026-12-18T13:32:10Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK140FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK140FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -95383.0,
+     84319.0,
+     368.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK140FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK140FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -95383.0,
+     84321.3,
+     500.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK140FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK150FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -95383.0,
+     84319.0,
+     360.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.93412
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK151FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -95383.0,
+     84319.0,
+     495.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK151FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -95383.25,
+     84319.47,
+     510.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK151FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK120FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK120FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -74708.0,
+     68222.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK120FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK120FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -74708.0,
+     68224.3,
+     292.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK120FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK121FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK121FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -73448.0,
+     68965.0,
+     155.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK121FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK121FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -73448.0,
+     68967.3,
+     287.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK121FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK122FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK122FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -71940.0,
+     68726.0,
+     208.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 6,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK122FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK122FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -71940.0,
+     68728.3,
+     340.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK122FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK123FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK123FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -69777.0,
+     68585.0,
+     135.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Dome Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 7,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK123FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK123FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -69777.0,
+     68587.3,
+     267.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK123FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK124FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK124FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -84842.0,
+     62822.0,
+     8.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Mud Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 8,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK124FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK124FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -84842.0,
+     62824.3,
+     140.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK124FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 15,
+   "stroke": 8,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK125FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK125FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -87433.0,
+     89274.0,
+     264.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 9,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK125FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK125FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -87433.0,
+     89276.3,
+     396.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK125FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 17,
+   "stroke": 9,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK126FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK126FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -85673.0,
+     84080.0,
+     107.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 10,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK126FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK126FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -85673.0,
+     84082.3,
+     239.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK126FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 19,
+   "stroke": 10,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK127FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK127FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -83475.0,
+     77587.0,
+     78.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 11,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK127FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK127FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -83475.0,
+     77589.3,
+     210.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK127FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 21,
+   "stroke": 11,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK128FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK128FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -82334.0,
+     71394.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 12,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK128FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK128FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -82334.0,
+     71396.3,
+     316.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK128FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 23,
+   "stroke": 12,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK129FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK129FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -80036.0,
+     64702.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 13,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK129FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK129FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -80036.0,
+     64704.3,
+     316.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK129FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 25,
+   "stroke": 13,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK130FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK130FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -78550.0,
+     62669.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 14,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK130FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK130FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -78550.0,
+     62671.3,
+     316.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK130FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 27,
+   "stroke": 14,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK131FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK131FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -77591.0,
+     61336.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Market Street, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 15,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK131FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK131FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -77591.0,
+     61338.3,
+     316.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK131FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 29,
+   "stroke": 15,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK132FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK132FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -75315.0,
+     67285.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 16,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK132FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK132FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -75315.0,
+     67287.3,
+     292.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK132FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 31,
+   "stroke": 16,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK133FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK133FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -74558.0,
+     65837.0,
+     163.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 17,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK133FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK133FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -74558.0,
+     65839.3,
+     295.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK133FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 33,
+   "stroke": 17,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK134FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK134FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -75045.0,
+     64553.0,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 18,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK134FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK134FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -75045.0,
+     64555.3,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK134FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 35,
+   "stroke": 18,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK135FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK135FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -75238.0,
+     63074.0,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 19,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK135FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK135FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -75238.0,
+     63076.3,
+     300.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK135FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 37,
+   "stroke": 19,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK136FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK136FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -75229.0,
+     61316.0,
+     199.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 20,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK136FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK136FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -75229.0,
+     61318.3,
+     331.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK136FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 39,
+   "stroke": 20,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK137FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK137FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -74981.0,
+     59843.0,
+     8.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Root Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 21,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK137FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK137FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -74981.0,
+     59845.3,
+     140.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK137FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 41,
+   "stroke": 21,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK138FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK138FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -83109.0,
+     57922.0,
+     236.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Mound Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 22,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK138FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK138FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -83109.0,
+     57924.3,
+     368.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK138FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 43,
+   "stroke": 22,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK139FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK139FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -95180.0,
+     85838.0,
+     341.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 23,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK139FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK139FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -95180.0,
+     85840.3,
+     473.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK139FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 45,
+   "stroke": 23,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK141FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK141FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -94929.0,
+     82837.0,
+     346.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 24,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK141FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK141FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -94929.0,
+     82839.3,
+     478.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK141FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 47,
+   "stroke": 24,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK142FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK142FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -93492.0,
+     81977.0,
+     323.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 25,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK142FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK142FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -93492.0,
+     81979.3,
+     455.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK142FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 49,
+   "stroke": 25,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK143FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK143FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -93252.0,
+     80621.0,
+     323.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 26,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK143FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK143FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -93252.0,
+     80623.3,
+     455.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK143FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 51,
+   "stroke": 26,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK144FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK144FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -92035.0,
+     79543.0,
+     323.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 27,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK144FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK144FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -92035.0,
+     79545.3,
+     455.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK144FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 53,
+   "stroke": 27,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK145FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK145FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -90962.0,
+     78264.0,
+     204.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 28,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK145FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK145FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -90962.0,
+     78266.3,
+     336.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK145FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 55,
+   "stroke": 28,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK146FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK146FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -89832.0,
+     77466.0,
+     193.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 29,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK146FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK146FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -89832.0,
+     77468.3,
+     325.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK146FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 57,
+   "stroke": 29,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK147FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK147FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -89149.0,
+     76293.0,
+     192.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 30,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK147FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK147FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -89149.0,
+     76295.3,
+     324.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK147FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 59,
+   "stroke": 30,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK148FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK148FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -87920.0,
+     75425.0,
+     192.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 31,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK148FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK148FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -87920.0,
+     75427.3,
+     324.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK148FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 61,
+   "stroke": 31,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK149FHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK149FHPLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     -86560.0,
+     74637.0,
+     192.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "#128 item 72: a Xanmeer fire of Heights Lane, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 32,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK149FHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK149FHPLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     -86560.0,
+     74639.3,
+     324.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK149FHPLACE",
+     "dz": 132.0
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 63,
+   "stroke": 32,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK152FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -74708.0,
+     68222.0,
+     152.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Dome Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 33,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK153FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -74708.0,
+     68222.0,
+     287.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Dome Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 34,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK153FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -74707.5,
+     68221.8,
+     302.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK153FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 66,
+   "stroke": 34,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK154FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -73448.0,
+     68965.0,
+     147.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.92502
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Dome Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 35,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK155FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -73448.0,
+     68965.0,
+     282.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.50615
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Dome Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 36,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK155FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -73447.66,
+     68964.58,
+     297.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK155FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 69,
+   "stroke": 36,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK156FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -71940.0,
+     68726.0,
+     200.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.85005
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Dome Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 37,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK157FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -71940.0,
+     68726.0,
+     335.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.01229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Dome Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 38,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK157FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -71939.9,
+     68725.47,
+     351.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK157FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 72,
+   "stroke": 38,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK158FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -69777.0,
+     68585.0,
+     127.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77507
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Dome Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 39,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK159FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -69777.0,
+     68585.0,
+     262.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Dome Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 40,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK159FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -69777.17,
+     68584.49,
+     278.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK159FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 75,
+   "stroke": 40,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK160FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -84842.0,
+     62822.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7001
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Mud Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 41,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK161FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -84842.0,
+     62822.0,
+     135.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.02458
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Mud Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 42,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK161FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -84842.4,
+     62821.64,
+     150.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK161FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 78,
+   "stroke": 42,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK162FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -87433.0,
+     89274.0,
+     256.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62512
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Market Street carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 43,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK163FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -87433.0,
+     89274.0,
+     391.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53073
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Market Street, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 44,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK163FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -87433.52,
+     89273.88,
+     407.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK163FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 81,
+   "stroke": 44,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK164FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -85673.0,
+     84080.0,
+     99.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.55015
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Market Street carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 45,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK165FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -85673.0,
+     84080.0,
+     234.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03687
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Market Street, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 46,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK165FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -85673.52,
+     84080.15,
+     249.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK165FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 84,
+   "stroke": 46,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK166FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -83475.0,
+     77587.0,
+     70.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19199
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Market Street carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 47,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK167FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -83475.0,
+     77587.0,
+     205.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54302
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Market Street, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 48,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK167FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -83475.38,
+     77587.38,
+     221.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK167FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 87,
+   "stroke": 48,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK168FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -82334.0,
+     71394.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.11701
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Market Street carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 49,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK169FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -82334.0,
+     71394.0,
+     311.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.04916
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Market Street, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 50,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK169FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -82334.15,
+     71394.52,
+     326.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK169FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 90,
+   "stroke": 50,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK170FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -80036.0,
+     64702.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.04204
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Market Street carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 51,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK171FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -80036.0,
+     64702.0,
+     311.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55531
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Market Street, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 52,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK171FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -80035.88,
+     64702.53,
+     326.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK171FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 93,
+   "stroke": 52,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK172FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -78550.0,
+     62669.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96706
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Market Street carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 53,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK173FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -78550.0,
+     62669.0,
+     311.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Market Street, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 54,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK173FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -78549.64,
+     62669.4,
+     326.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK173FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 96,
+   "stroke": 54,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK174FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -77591.0,
+     61336.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.89208
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Market Street carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 55,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK175FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -77591.0,
+     61336.0,
+     311.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.5676
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Market Street, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 56,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK175FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -77590.49,
+     61336.18,
+     326.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK175FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 99,
+   "stroke": 56,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK176FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -75315.0,
+     67285.0,
+     152.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.81711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Root Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 57,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK177FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -75315.0,
+     67285.0,
+     287.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.07375
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Root Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 58,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK177FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -75314.47,
+     67284.91,
+     302.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK177FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 102,
+   "stroke": 58,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK178FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -74558.0,
+     65837.0,
+     155.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.74213
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Root Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 59,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK179FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -74558.0,
+     65837.0,
+     290.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.29671
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Root Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 60,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK179FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -74557.58,
+     65836.66,
+     305.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK179FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 105,
+   "stroke": 60,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK180FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -75045.0,
+     64553.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.38397
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Root Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 61,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK181FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -75045.0,
+     64553.0,
+     295.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.80285
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Root Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 62,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK181FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -75044.8,
+     64552.5,
+     310.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK181FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 108,
+   "stroke": 62,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK182FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -75238.0,
+     63074.0,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Root Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 63,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK183FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -75238.0,
+     63074.0,
+     295.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Root Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 64,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK183FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -75238.06,
+     63073.47,
+     310.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK183FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 111,
+   "stroke": 64,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK184FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -75229.0,
+     61316.0,
+     191.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.23402
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Root Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 65,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK185FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -75229.0,
+     61316.0,
+     326.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.81514
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Root Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 66,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK185FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -75229.32,
+     61315.56,
+     342.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK185FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 114,
+   "stroke": 66,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK186FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -74981.0,
+     59843.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15905
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Root Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 67,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK187FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -74981.0,
+     59843.0,
+     135.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.32129
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Root Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 68,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK187FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -74981.49,
+     59842.77,
+     150.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK187FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 117,
+   "stroke": 68,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK188FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -83109.0,
+     57922.0,
+     228.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.08407
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Mound Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 69,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK189FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -83109.0,
+     57922.0,
+     363.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82743
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Mound Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 70,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK189FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -83109.54,
+     57922.04,
+     379.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK189FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 120,
+   "stroke": 70,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK190FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -95180.0,
+     85838.0,
+     333.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.00909
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 71,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK191FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -95180.0,
+     85838.0,
+     468.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.33358
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 72,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK191FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -95180.45,
+     85838.29,
+     484.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK191FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 123,
+   "stroke": 72,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK192FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -94929.0,
+     82837.0,
+     338.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.57596
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 73,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK193FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -94929.0,
+     82837.0,
+     473.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.34587
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 74,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK193FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -94928.99,
+     82837.54,
+     489.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK193FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 126,
+   "stroke": 74,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK194FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -93492.0,
+     81977.0,
+     315.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.50098
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 75,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK195FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -93492.0,
+     81977.0,
+     450.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.85202
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 76,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK195FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -93491.73,
+     81977.47,
+     465.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK195FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 129,
+   "stroke": 76,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK196FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -93252.0,
+     80621.0,
+     315.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.42601
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 77,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK197FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -93252.0,
+     80621.0,
+     450.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35816
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 78,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK197FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -93251.54,
+     80621.28,
+     465.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK197FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 132,
+   "stroke": 78,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK198FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -92035.0,
+     79543.0,
+     315.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.35103
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 79,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK199FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -92035.0,
+     79543.0,
+     450.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.86431
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 80,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK199FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -92034.46,
+     79543.02,
+     465.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK199FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 135,
+   "stroke": 80,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK200FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -90962.0,
+     78264.0,
+     196.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.27606
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 81,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK201FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -90962.0,
+     78264.0,
+     331.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.08727
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 82,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK201FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -90961.52,
+     78263.76,
+     347.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK201FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 138,
+   "stroke": 82,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK202FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -89832.0,
+     77466.0,
+     185.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.20108
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 83,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK203FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -89832.0,
+     77466.0,
+     320.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.59341
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 84,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK203FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -89831.7,
+     77465.55,
+     335.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK203FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 141,
+   "stroke": 84,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK204FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -89149.0,
+     76293.0,
+     184.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12611
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 85,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK205FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -89149.0,
+     76293.0,
+     319.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.09956
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 86,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK205FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -89148.95,
+     76292.46,
+     335.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK205FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 144,
+   "stroke": 86,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK206FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -87920.0,
+     75425.0,
+     184.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.76794
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 87,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK207FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -87920.0,
+     75425.0,
+     319.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6057
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 88,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK207FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -87920.22,
+     75424.51,
+     334.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK207FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 147,
+   "stroke": 88,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK208FHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -86560.0,
+     74637.0,
+     184.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "#128 item 72: a Root-Folk pole of Heights Lane carrying a torchbug jar, seen from the last, so the lane is followed by night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 89,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK209FHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -86560.0,
+     74637.0,
+     319.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.11185
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 127.0
+    },
+    "why": "#128 item 72: the torchbug jar on the pole of Heights Lane, a small cool light against the forks' fires",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 149,
+   "stroke": 90,
+   "at": "2026-12-18T13:32:10Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK209FHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -86560.43,
+     74636.67,
+     334.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK209FHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 150,
+   "stroke": 90,
+   "at": "2026-12-18T13:32:10Z"
+  }
+ ]
+}
