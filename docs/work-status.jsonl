@@ -915,6 +915,7 @@
 {"item": "ask:i128-36:landed", "state": "done", "evidence": "5d30e8ef9 stands; awaits walk", "at": "2026-12-18T19:14:47Z"}
 {"item": "ask:narrow-staleness:landed", "state": "done", "evidence": "ebaae87d5; plan stale 0 of 37 after rekey; one object 336 s, one reward row 231 s", "at": "2026-12-18T20:03:08Z"}
 {"item": "ask:relief-build-region1:landed", "state": "done", "evidence": "world run nw-rebuild128d green 2026-12-18, relief of the whole province in the world file; plan stale 0 of 37", "at": "2026-12-18T23:20:25Z"}
+{"item": "ask:rewards-useful", "state": "start", "by": "rewards-useful lane", "evidence": "rewards-useful lane", "at": "2026-12-18T23:28:39Z", "lane": "worktree-agent-a65643e3ff3e75bbe"}
 {"item": "ask:rewards-useful", "state": "start", "by": "deliver a65643e3ff3e75bbe (rewards useful)", "evidence": "deliver a65643e3ff3e75bbe (rewards useful)", "at": "2026-12-18T23:31:20Z"}
 {"item": "ask:i128-36:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:19Z"}
 {"item": "ask:i128-44:deployed", "state": "done", "evidence": "the play machine updated with main at d8df76ed1", "at": "2026-12-18T23:34:20Z"}

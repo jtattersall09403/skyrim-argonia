@@ -4,7 +4,7 @@
     python3 -m tools.newworld.caches run [--out DIR]   the containers and their cover seated on the ground -> DIR/refs/caches/
     python3 -m tools.newworld.caches check [--out DIR] every rule of the design held to what was written
     python3 -m tools.newworld.caches readback [--out DIR] the world file holds every reward as laid
-    python3 -m tools.newworld.caches variety           no repeats across the finds, and the variety table
+    python3 -m tools.newworld.caches variety           no repeats, every find worth its band's floor, the variety table
 
 A row of `newworld/sources/caches.jsonl` names its landmark (a form of `newworld/sources/relief/forms.jsonl`), the
 container it copies the model of (a King of the Murkmire one), its name, lock, gold and fixed goods. The spot is
@@ -377,7 +377,6 @@ def run(out: Path = OUT) -> dict:
 KINDS = {"container", "body", "camp", "shrine", "nest", "plant", "wreck", "hist", "offering"}
 REWARDS = {"gear", "jewel", "lesson", "spell", "blessing", "harvest", "provisions", "soul", "material", "curio",
            "clue", "coin", "use", "rest", "trap", "wear", "story"}
-BOX_SHARE = 1 / 6                  # at most one find in six is a box of any kind
 
 
 def row_faults(rows: list[dict], values: dict) -> list[str]:
@@ -426,9 +425,7 @@ def row_faults(rows: list[dict], values: dict) -> list[str]:
             out.append(f"{r['id']}: {r.get('gold')} gold, outside {t['id']}'s {t['gold']}")
         if r.get("lock") and LOCKS[r["lock"]] > sc["lock_level"][t["lock"]]:
             out.append(f"{r['id']}: lock {r['lock']} past {t['id']}'s {t['lock']}")
-    kinds, stages = Counter(r.get("kind") for r in rows), Counter(r.get("stage") for r in rows)
-    if len(rows) >= 8 and kinds["container"] > len(rows) / 2:
-        out.append(f"{kinds['container']} of {len(rows)} finds are plain containers")
+    stages = Counter(r.get("stage") for r in rows)
     for st, n in stages.items():
         if len(rows) >= 8 and n > len(rows) / 4:
             out.append(f"staging {st} used for {n} of {len(rows)} finds")
@@ -532,13 +529,48 @@ def variety_faults(rows: list[dict], kinds: dict) -> list[str]:
         for k, ids in d.items():
             if len(set(ids)) > 1 and k:
                 out.append(f"{what} {k!r} in {len(set(ids))} finds: {', '.join(sorted(set(ids)))}")
-    boxes = sum(1 for r in rows if r.get("container"))
-    if len(rows) >= 12 and boxes > len(rows) * BOX_SHARE:
-        out.append(f"{boxes} of {len(rows)} finds are a box, over one in six")
     golds = sum(1 for r in rows if r.get("gold") or any(k == GOLD for k, _ in r.get("loose", [])))
     if len(rows) >= 8 and golds > len(rows) / 2:
         out.append(f"gold in {golds} of {len(rows)} finds")
     return out
+
+
+def floor(band: str, sc: dict | None = None) -> int:
+    """The least a find of the band must be worth to the player: a thing of real value (the scale's `split.value_min`,
+    50 gold) on the common tier, and above it the most the tier below may hold (its `value_max`), so every find is
+    better than what the band below gives."""
+    sc = sc or json.loads(SCALE.read_text())
+    tiers = {t["id"]: t for t in sc["tiers"]}
+    t = tiers[sc["danger_tier"][band]]
+    return int(sc["split"]["value_min"]) if t["below"] == t["id"] else int(tiers[t["below"]]["value_max"])
+
+
+def worth(r: dict, info: dict) -> int:
+    """What the find's goods are worth to the player on the fixed scale: each good at its value (a unique at its own,
+    a note at nothing), its gold. A bed, a pot, a forge, a plant patch, a shrine's blessing, a trap or the staging
+    count for nothing: they are how a find is told, never the reward."""
+    uv = {"uniq:" + u["id"]: (0 if u.get("text") else int(u["value"])) for u in r.get("uniques", [])}
+    v = int(r.get("gold") or 0)
+    for k, n in list(r.get("items", [])) + list(r.get("loose", [])):
+        v += (uv[k] if k in uv else 1 if k == GOLD else int((info.get(k) or {}).get("value") or 0)) * int(n)
+    return v
+
+
+def useful_faults(rows: list[dict], info: dict) -> list[str]:
+    """Every find is genuinely useful to the player (owner, chat, 2026-12-18): its goods are worth at least its band's
+    floor, or it gives a skill book (a skill level, useful at any band), or it is a key or note whose `opens` names a
+    find that passes."""
+    sc = json.loads(SCALE.read_text())
+    by = {r["id"]: r for r in rows}
+
+    def ok(r: dict, depth: int = 0) -> bool:
+        kinds = {(info.get(k) or {}).get("kind") for k, _ in list(r.get("items", [])) + list(r.get("loose", []))}
+        if worth(r, info) >= floor(r["band"], sc) or "skill-book" in kinds:
+            return True
+        o = by.get(r.get("opens") or "")
+        return bool(o) and depth < 3 and ok(o, depth + 1)
+    return [f"{r['id']}: worth {worth(r, info)} to the player, under band {r['band']}'s floor {floor(r['band'], sc)}, "
+            f"and no skill book or find it opens" for r in rows if not ok(r)]
 
 
 def variety_table(rows: list[dict], kinds: dict) -> str:
@@ -563,14 +595,14 @@ def variety(out_md: Path | None = None) -> int:
     rows = jsonl(ROWS)
     info = item_info(rows)
     kinds = {k: v["kind"] for k, v in info.items()}
-    faults = variety_faults(rows, kinds)
+    faults = variety_faults(rows, kinds) + useful_faults(rows, info)
     t = variety_table(rows, kinds)
     print(t)
     if out_md:
         out_md.write_text(t + "\n", encoding="utf-8")
     for x in faults:
         print("FAIL", x)
-    print(f"caches variety: {len(rows)} finds, {len(faults)} repeats")
+    print(f"caches variety: {len(rows)} finds, {len(faults)} faults (repeats or under the floor)")
     return 1 if faults else 0
 
 

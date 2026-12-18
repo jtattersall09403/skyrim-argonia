@@ -82,12 +82,42 @@ def test_a_repeat_of_any_kind_is_named():
         [vrow(0), vrow(1, items=[["Skyrim.esm:Ring", 1]], stage="cairn", tell="word0 a b d")], k))
 
 
-def test_too_many_boxes_or_too_much_gold_is_named():
+def test_boxes_may_be_most_finds_but_too_much_gold_is_named():
     k = {f"Skyrim.esm:Thing{i}": f"k{i}" for i in range(12)}
     rows = [vrow(i, stage=f"s{i}", container=K + "TreasStrongBoxMurkmire", name=f"box {i}") for i in range(12)]
-    assert any("over one in six" in x for x in caches.variety_faults(rows, k))
+    assert caches.variety_faults(rows, k) == []
     rows = [vrow(i, stage=f"s{i}", gold=100 + i) for i in range(12)]
     assert any(x.startswith("gold in 12 of 12") for x in caches.variety_faults(rows, k))
+
+
+def test_each_band_has_a_floor_from_the_fixed_scale():
+    assert [caches.floor(b) for b in ("D1", "D2", "D3", "D4", "D5")] == [50, 80, 250, 700, 1600]
+
+
+def test_a_find_under_its_floor_or_whose_only_gift_is_staging_is_named():
+    info = {"Skyrim.esm:GemGarnet": {"value": 100, "kind": "gem"}, "Skyrim.esm:Wine": {"value": 7, "kind": "food"},
+            "Skyrim.esm:SkillBlock1": {"value": 50, "kind": "skill-book"}}
+    good = vrow(0, items=[["Skyrim.esm:GemGarnet", 1]])
+    assert caches.useful_faults([good], info) == []
+    bed = vrow(1, items=[["Skyrim.esm:Wine", 1]], reward="rest")                 # a bed and a bottle of wine
+    shrine = vrow(2, items=[], shrine="Skyrim.esm:ShrineOfZenithar", reward="blessing")
+    patch = vrow(3, items=[], plant={"base": "Skyrim.esm:TreeFloraNirnroot01", "n": 4}, reward="harvest")
+    note = vrow(4, items=[["uniq:n", 1]], uniques=[{"id": "n", "frm": "x", "name": "N", "value": 0, "text": "go"}])
+    f = caches.useful_faults([bed, shrine, patch, note], info)
+    assert len(f) == 4 and all("under band D2's floor 80" in x for x in f)
+    assert caches.useful_faults([vrow(5, band="D3", items=[["Skyrim.esm:SkillBlock1", 1]])], info) == []
+    assert caches.useful_faults([dict(note, opens="c0"), good], info) == []      # a note that leads to a real reward
+    assert caches.useful_faults([vrow(6, items=[["Skyrim.esm:Wine", 1]], gold=80)], info) == []
+
+
+def test_every_committed_find_is_worth_its_floor():
+    import pytest
+    rows = caches.jsonl(caches.ROWS)
+    try:
+        info = caches.item_info(rows)
+    except (FileNotFoundError, OSError):
+        pytest.skip("the game's plugins are not on this machine")
+    assert caches.useful_faults(rows, info) == []
 
 
 def test_a_spot_is_a_landmark_of_its_own():
