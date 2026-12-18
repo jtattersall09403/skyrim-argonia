@@ -887,3 +887,4 @@
 {"item": "ask:i128-78", "state": "start", "by": "kits-128b: kits audit", "evidence": "kits-128b: kits audit", "at": "2026-12-18T12:59:47Z", "lane": "worktree-agent-a0df828a787b14dd9"}
 {"item": "ask:i128-77:landed", "state": "done", "evidence": "6ceadac53: Gideon walled, built from the owner's city kit with Giovesse and South Watch (owner #128 item 77)", "at": "2026-12-18T13:08:06Z"}
 {"item": "ask:mn15-blocks:landed", "state": "done", "evidence": "1b29bd7db: MN15: the sequence block (a chime door), placement contents carried, the hymn's four strikes in one stage (ask:mn15-bloc", "at": "2026-12-18T13:09:21Z"}
+{"item": "ask:i128-12", "state": "proven", "by": "place-stock trader row and talk-write services lines, read against each other after b8910eb61: every ware she names is stocked", "evidence": "place-stock trader row and talk-write services lines, read against each other after b8910eb61: every ware she names is stocked", "at": "2026-12-18T13:10:09Z"}
