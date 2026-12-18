@@ -47,5 +47,75 @@
   "before": "2.60 GB, 37 s",
   "after": "0.50 GB, 63 s under load; the same verdict line",
   "source": "~/.argonia/state/admission-128.md"
+ },
+ "places draft": {
+  "date": "2026-12-16",
+  "what": "door caches released after the door check, source spaces held at most 8",
+  "before": "3.30 GB, 4:10 (helstrom --no-build)",
+  "after": "2.88 GB, 3:32, stdout identical",
+  "source": "~/.argonia/state/admission-128.md, round 5 (cc0668e9b)"
+ },
+ "places extract": {
+  "date": "2026-12-16",
+  "what": "no compiler server outlives a tool build (UseSharedCompilation false); lean .NET GC",
+  "before": "2.6-2.7 GB",
+  "after": "1.5 GB",
+  "source": "admission-128.md round 6 (fad97d3a1)"
+ },
+ "look daemon": {
+  "date": "2026-12-16",
+  "what": "looked at: no holder over 6% of the tree (catalogue 125 MB needed by every asset resolve); single-room mode and a 5 min idle close",
+  "before": "4.30 GB one record",
+  "after": "1.9-2.1 GB measured for overview and views",
+  "source": "admission-128.md round 6"
+ },
+ "time": {
+  "date": "2026-12-18",
+  "what": "the border stage: the world file's writer lists the borders, the stage reads through the overlay",
+  "before": "6.08 GB",
+  "after": "1.16 GB, 2.8 s",
+  "source": "docs/design/process-history.md 2026-12-18 (bb0a55b32)"
+ },
+ "rebuild.sh": {
+  "date": "2026-12-18",
+  "what": "its border stage's second whole load of the world removed; each stage's peak in its stamp",
+  "before": "5.4-6.9 GB",
+  "after": "border stage 1.16 GB (the esm stage's own peak remains)",
+  "source": "process-history 2026-12-18 (bb0a55b32), admission-128.md round 6"
+ },
+ "many": {
+  "date": "2026-12-18",
+  "what": "measured: live heap 0.85-1.88 GB, the rest GC slack; a heap bound at 2.35 GB ran out of memory in queststarts and took 265 s against 208: rejected, unbounded kept",
+  "before": "2.3-3.0 GB",
+  "after": "unchanged (measured irreducible by a bound)",
+  "source": "~/.argonia/state/process-128b.md round 3"
+ },
+ "queststarts": {
+  "date": "2026-12-18",
+  "what": "runs inside the one `many` process since Many.cs (plugin.sh quests); its own kind's records are older standalone runs",
+  "before": "2.3-2.4 GB",
+  "after": "its peak is the many list's",
+  "source": "~/.argonia/state/process-128b.md round 3"
+ },
+ "questcheck": {
+  "date": "2026-12-18",
+  "what": "runs inside the one `many` process; the 4.31 GB record is a standalone run of an old build ('questcheck old')",
+  "before": "4.31 GB",
+  "after": "its peak is the many list's",
+  "source": "~/.argonia/state/process-128b.md round 3"
+ },
+ "studio": {
+  "date": "2026-12-18",
+  "what": "looked at: under 1 GB, the small-job line; nothing worth a cut",
+  "before": "0.86-0.96 GB",
+  "after": "unchanged",
+  "source": "~/.argonia/state/process-128b.md round 3"
+ },
+ "proto.py": {
+  "date": "2026-12-18",
+  "what": "a lane's prototype (relief-plan), not a pipeline tool; admitted by its measured peak",
+  "before": "4.9-5.3 GB",
+  "after": "not a pipeline tool",
+  "source": "admission-128.md, every admission kind has a row"
  }
 }
