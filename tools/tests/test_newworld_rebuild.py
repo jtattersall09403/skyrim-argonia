@@ -1492,3 +1492,14 @@ def test_a_test_tree_never_takes_or_restores_the_world_copy(tree, tmp_path, monk
 
 def test_the_suite_never_points_the_world_copy_at_the_backup():
     assert ".argonia/backup" not in str(R.copy_dir())
+
+
+def test_rekey_moves_the_flora_cell_cache_by_the_stage_record(tree, monkeypatch, tmp_path):
+    (tree.state).mkdir(parents=True, exist_ok=True)
+    tree.write_stamp(tree.by_name["a"], {"key": "k", "inputs": {"src:in.txt": "x"}})
+    calls = []
+    monkeypatch.setattr(R.subprocess, "run", lambda cmd, **k: calls.append(cmd) or type("r", (), {"stdout": '{"moved": 3, "of": 3}', "stderr": ""})())
+    monkeypatch.setattr(tree, "by_name", {**tree.by_name, "flora-patch": tree.by_name["a"]})
+    monkeypatch.setattr(tree, "stamp", lambda s: {"inputs": {"src:in.txt": "x"}})
+    R.rekey(tree)
+    assert any("migrate" in c for c in calls)
