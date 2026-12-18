@@ -869,3 +869,4 @@
 {"item": "ask:i128-66:landed", "state": "done", "evidence": "e08220286: LOD grass on at 4%: DynDOLOD's output on the instance disk G:; grass LOD measured on the small world at 18.2 MB a percen", "at": "2026-12-18T12:24:53Z"}
 {"item": "ask:i128-62:landed", "state": "done", "evidence": "bc5eb7a46: Ixu-Maan's line designs say the wardens' post, not an egg-tending outpost (owner #128 item 62)", "at": "2026-12-18T12:37:53Z"}
 {"item": "ask:loading-fact-italic", "state": "start", "by": "ui-128b a2bdc7706c1d75705", "evidence": "ui-128b a2bdc7706c1d75705", "at": "2026-12-18T12:38:40Z"}
+{"item": "ask:menu-dollar-signs", "state": "start", "by": "ui-128b a2bdc7706c1d75705", "evidence": "ui-128b a2bdc7706c1d75705", "at": "2026-12-18T12:39:05Z"}
