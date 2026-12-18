@@ -904,3 +904,4 @@
 {"item": "ask:rewards-variety", "state": "start", "by": "rewards-variety a485ce893bc214885", "evidence": "rewards-variety a485ce893bc214885", "at": "2026-12-18T15:31:24Z"}
 {"item": "ask:i128-73:landed", "state": "done", "evidence": "4fb62ca85", "at": "2026-12-18T19:13:11Z"}
 {"item": "ask:i128-63:landed", "state": "done", "evidence": "087bdeb16", "at": "2026-12-18T19:13:19Z"}
+{"item": "ask:i128-65:landed", "state": "done", "evidence": "44cc41483, 9249d4171; in the world file by run nw-rebuild128d", "at": "2026-12-18T19:13:27Z"}
