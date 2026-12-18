@@ -342,7 +342,8 @@ for each stale stage and ask whether the changed input reaches that stage's outp
   a window round it, results in `out/newworld/cache/flora-patch-cells`; the navmesh: `placed.row_key`; the relief's
   paint: windows round the wanted cells). A whole-province read in the common part of such a key (the place table:
   `patch.common_key` leaves it out, as the placing reads places only through the road dressing a patched cell takes
-  from the base) misses every cell at once, so before a world run, for each stage the plan calls stale by a table
+  from the base) misses every cell at once (so does a record whose key carries another stage's inputs, as the relief read's
+`done.json` does: the cell keys hash the heights and layers themselves), so before a world run, for each stage the plan calls stale by a table
   or a code change, name which part of its key that input enters and how many cells it moves: one cell's or a
   window's rows only, never the common part unless every cell's output truly depends on it. A stage that redoes the
   province for a one-cell change is given such a key, proved bytes equal to a whole run's on a copy (its shards

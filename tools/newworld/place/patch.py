@@ -255,7 +255,10 @@ def free_fid(ident: str, taken: set[int]) -> int:
 CELL_READS_SKIP = ("src:newworld/sources/flora_patches.jsonl",                   # the cell's own rows, below
                    "out:newworld/plugin/land/manifest.json#key", "out:newworld/landcover/key.txt",  # the ground: windowed, below
                    "out:newworld/terrain/build.json#id,sha256",
-                   "out:newworld/plugin/placed/flora/manifest.json#key,shard_sha256")  # the base: the cell's own rows, below
+                   "out:newworld/plugin/placed/flora/manifest.json#key,shard_sha256",  # the base: the cell's own rows, below
+                   # the relief read's record: its key moves with every input of the relief (the place table among
+                   # them) though the heights may not; the heights and layers it gives are the cell's window, below
+                   "out:newworld/relief/read/done.json")
 WINDOW = 2 * P.CELL   # the ground a cell's placing reads past its edge (a thing's seat, its spacing, a stream's bank)
 GROUND = ("habitat", "region", "kind", "shore", "run", "road", "roadcls", "canopy", "slope", "flags")
 
