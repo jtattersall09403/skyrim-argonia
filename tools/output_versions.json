@@ -28,8 +28,8 @@
  },
  "places-check": {
   "version": 2,
-  "why": "2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name",
-  "checks": {},
+  "why": "2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name; parity 3 (2026-12-18, #128 item 72): a texture the base's alternate textures replace is never owed",
+  "checks": {"parity": 3},
   "code": [
    "tools/places/check.py",
    "tools/places/footing.py",
