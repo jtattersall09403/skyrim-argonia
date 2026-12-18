@@ -112,6 +112,10 @@ if ($GrassOn -and -not $Small) {
       Say 'dyndolod: its output on the instance disk is gone (a stop empties it): the key dropped, the step runs again' }
   }
 }
+# a junction left by a stopped or failed run (its target on G: is gone after a stop, or the run threw) is removed
+# before anything else: only Make-Grass joins Data\Grass, and only to a cache that stands
+$jg = Get-Item "$Data\Grass" -Force -EA SilentlyContinue
+if ($jg -and ($jg.Attributes -band [IO.FileAttributes]::ReparsePoint)) { [IO.Directory]::Delete($jg.FullName) }
 Set-Content $Log ''
 
 Add-Type -TypeDefinition @'
@@ -430,6 +434,10 @@ function Unlink-Grass {   # Data\Grass's links or junction to the cache, then th
   if ($j -and ($j.Attributes -band [IO.FileAttributes]::ReparsePoint)) { [IO.Directory]::Delete($j.FullName); Say 'grass: the junction removed' }
   elseif ([IO.Directory]::Exists("$GrassOut\Grass") -and (Test-Path "$Data\Grass")) { foreach ($f in [IO.Directory]::EnumerateFiles("$GrassOut\Grass")) { [IO.File]::Delete("\\?\$Data\Grass\" + [IO.Path]::GetFileName($f)) } }
   if ([IO.Directory]::Exists($GrassOut)) { [IO.Directory]::Delete($GrassOut, $true) }
+}
+function Unjoin-Grass {   # Data\Grass's junction alone, the cache left: a junction to G: dangles after every stop
+  $j = Get-Item "$Data\Grass" -Force -EA SilentlyContinue
+  if ($j -and ($j.Attributes -band [IO.FileAttributes]::ReparsePoint)) { [IO.Directory]::Delete($j.FullName); Say 'grass: the junction removed (the cache kept)' }
 }
 function Make-Grass {
   $script:GrassOut = Grass-Root
@@ -756,12 +764,12 @@ switch ($Step) {
     $t0 = (Get-Date).AddMinutes(-1)
     # the finish line is read first: once it is there, the tool's own finish dialog is no pop-up for the watcher
     try { Measure-Run $p { if ((Tool-Text $p) -match 'generated successfully') { $true } else { $null = Watch-Popups $p $main; Assert-Only-Ours $t0; $false } } }
-    catch { $p | Stop-Process -Force -EA SilentlyContinue; Get-Process LODGen*, Texconv* -EA SilentlyContinue | Stop-Process -Force -EA SilentlyContinue; throw }
+    catch { $p | Stop-Process -Force -EA SilentlyContinue; Get-Process LODGen*, Texconv* -EA SilentlyContinue | Stop-Process -Force -EA SilentlyContinue; if ($GrassOn) { Unjoin-Grass }; throw }
     Assert-Only-Ours $t0
     $t1 = Get-Date  # as terrain: re-read until the finish line is there (close-8, 20:39), not once
     do { $txt = Tool-Text $p; if ($txt -match 'generated successfully') { break }; Start-Sleep 5 } while (((Get-Date) - $t1).TotalMinutes -lt 10)
     Set-Content "$Work\logs\dyndolod-messages.txt" $txt
-    if ($txt -notmatch 'generated successfully') { $p | Stop-Process -Force; throw 'dyndolod: did not complete' }
+    if ($txt -notmatch 'generated successfully') { $p | Stop-Process -Force; if ($GrassOn) { Unjoin-Grass }; throw 'dyndolod: did not complete' }
     foreach ($w in $Worlds) {
       $bto = @(Get-ChildItem "$($Out.dyndolod)\meshes\terrain\$w\objects" -Filter *.bto -EA SilentlyContinue).Count
       Say "dyndolod: $bto object LOD files of $w under $($Out.dyndolod)"
