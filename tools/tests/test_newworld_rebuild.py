@@ -1430,3 +1430,62 @@ def test_each_stage_records_its_own_commands_peak_memory(tmp_path):
     t = Tree(repo=tmp_path, stages=stages, py=sys.executable)
     assert R.run(t, budget_gb=8.0, check_first=False) == 0
     assert t.stamp(stages[0])["peak_gb"] >= 0.29 > t.stamp(stages[1])["peak_gb"]
+
+
+# ---- narrow staleness (ask:narrow-staleness, owner 2026-12-18) ---------------------------------------------------------
+
+def _rows_tree(tmp_path, spec):
+    (tmp_path / "p.jsonl").write_text('{"pos": [10, 10, 0], "base": "a"}\n')
+    st = (Stage("a", "reads the rows", cmds=(cat("p.jsonl", "a.txt", "a.runs"),), reads=(spec,), writes=("out:a.txt",)),)
+    return Tree(repo=tmp_path, stages=st, py=sys.executable)
+
+
+def test_nothing_changed_plans_zero_stages(tree):
+    R.run(tree, check_first=False)
+    assert [r for r in R.plan(tree) if r["state"] not in ("current", "base")] == []
+
+
+def test_a_field_the_stage_does_not_read_leaves_it_current(tmp_path):
+    t = _rows_tree(tmp_path, "src:p.jsonl#pos")
+    R.run(t, check_first=False)
+    (tmp_path / "p.jsonl").write_text('{"pos": [10, 10, 0], "base": "b"}\n')
+    assert states(t) == {"a": "current"}
+
+
+def test_a_thing_moved_inside_its_cell_leaves_a_cells_reader_current(tmp_path):
+    t = _rows_tree(tmp_path, "src:p.jsonl#cells:pos")
+    R.run(t, check_first=False)
+    (tmp_path / "p.jsonl").write_text('{"pos": [900, 12, 5], "base": "b"}\n{"pos": [20, 30, 0]}\n')
+    assert states(t) == {"a": "current"}
+    (tmp_path / "p.jsonl").write_text('{"pos": [5000, 12, 5]}\n')
+    assert states(t) == {"a": "stale"}
+
+
+def test_rekey_moves_a_record_to_the_narrower_read_without_running(tmp_path, monkeypatch):
+    t = _rows_tree(tmp_path, "src:p.jsonl")
+    R.run(t, check_first=False)
+    monkeypatch.setitem(R.WIDER, "src:p.jsonl#pos", "src:p.jsonl")
+    t2 = _rows_tree(tmp_path, "src:p.jsonl#pos")
+    monkeypatch.setattr(R, "not_the_writer", lambda tree: None)
+    assert states(t2) == {"a": "stale"}
+    assert R.rekey(t2) == ["a"]
+    assert states(t2) == {"a": "current"} and runs(t2, "a") == 1
+
+
+def test_rekey_leaves_a_stage_whose_wider_read_changed_stale(tmp_path, monkeypatch):
+    t = _rows_tree(tmp_path, "src:p.jsonl")
+    R.run(t, check_first=False)
+    monkeypatch.setitem(R.WIDER, "src:p.jsonl#pos", "src:p.jsonl")
+    t2 = _rows_tree(tmp_path, "src:p.jsonl#pos")
+    (tmp_path / "p.jsonl").write_text('{"pos": [10, 10, 0], "base": "a longer row"}\n')
+    assert R.rekey(t2) == []
+
+
+def test_a_test_tree_never_takes_or_restores_the_world_copy(tree, tmp_path, monkeypatch):
+    monkeypatch.setenv("ARGONIA_WORLD_COPY", str(tmp_path / "copy"))
+    assert R.copy_world(tree) is None and not (tmp_path / "copy").exists()
+    assert R.restore_copy(tree) == 1
+
+
+def test_the_suite_never_points_the_world_copy_at_the_backup():
+    assert ".argonia/backup" not in str(R.copy_dir())

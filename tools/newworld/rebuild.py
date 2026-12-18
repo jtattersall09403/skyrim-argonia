@@ -53,6 +53,7 @@ import contextlib
 import fnmatch
 import hashlib
 import json
+import math
 import os
 import queue
 import re
@@ -179,7 +180,7 @@ IDSPACE_EDITS = IDSPACE + "#added,placed,placed-high,navmesh"
 IDSPACE_ECOLOGY = IDSPACE + "#ecology"
 IDSPACE_DRESSING = IDSPACE + "#dressing"
 FORMIDS = "src:newworld/sources/world_formids.json"       # the world file's form ids by name: the writer adds, never changes
-BUILT_PLACES = ("src:newworld/places/*/land.jsonl", "src:newworld/places/*/spaces/exterior/refs.jsonl",
+BUILT_PLACES = ("src:newworld/places/*/land.jsonl", "src:newworld/places/*/spaces/exterior/refs.jsonl#pos",
                 "src:newworld/places/*/arrival.json",
                 "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/variant.py")   # which folders are built places
 DBPY = "src:tools/argonia_world/db.py"
@@ -214,13 +215,20 @@ PLACE_APPROACH = ("src:newworld/places/*/arrival.json#x,y", "src:newworld/places
 # unchanged (the narrower one is then unchanged too), and is carried to the narrower name (Tree.carry).
 NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: "src:newworld/places/*/place.json",
             PLACE_CELLS: "out:places/shards/*/plan.json"}
+# reads named more narrowly on 2026-12-18 (ask:narrow-staleness): `rekey` moves a record made under the wider name
+WIDER = {"out:newworld/relief/read/done.json#content,off": "out:newworld/relief/read/done.json",
+         "out:newworld/relief/manifest.json#content,enabled": "out:newworld/relief/manifest.json",
+         "db:place[id,world_x,world_y,footprint_radius_m,siting,on_water]": "db:place",
+         "src:newworld/places/*/spaces/exterior/refs.jsonl#exists": "src:newworld/places/*/spaces/exterior/refs.jsonl",
+         "src:newworld/places/*/spaces/exterior/refs.jsonl#pos": "src:newworld/places/*/spaces/exterior/refs.jsonl",
+         "src:newworld/sources/travel/network.json": "src:newworld/sources/travel/**/*"}
 DB_SOURCES = (*MAPS, "src:newworld/sources/road_corrections.json", PLACE_PEOPLE,
               PLACE_STATIONS, "src:tools/newworld/regions.py", *ORIGIN,
               "src:tools/newworld/tiles.py", "src:tools/newworld/stylesdb.py", "src:tools/newworld/wfcdb.py", "src:tools/places/stock/*.py",
               "src:newworld/sources/key.json", "src:newworld/sources/research/**/*.json", "src:newworld/sources/danger/**/*",
               "src:newworld/sources/stock/**/*", "src:newworld/sources/people/**/*", "src:newworld/sources/demographics/**/*",
               "src:tools/places/demographics.py", "src:tools/newworld/stylesdb.py", "src:tools/newworld/wfcdb.py", "src:newworld/sources/atmosphere/*.json",
-              "src:newworld/sources/flora/**/*", "src:newworld/sources/travel/**/*", "src:newworld/sources/source_match/*.jsonl", "src:newworld/story/data/schema.sql",
+              "src:newworld/sources/flora/**/*", "src:newworld/sources/travel/network.json", "src:newworld/sources/source_match/*.jsonl", "src:newworld/story/data/schema.sql",
               "src:newworld/sources/water_overrides.json", "src:newworld/sources/water_paint.json",
               "out:newworld/symbols.json", "out:newworld/cell_region.json", "out:newworld/margin_cells.json",
               "out:newworld/raster/water.png", "out:newworld/raster/foreign.png", "out:newworld/roads.json",
@@ -739,6 +747,11 @@ def _picked(doc, name: str):
 def _fields_of(text: str, rows: bool, names: list[str]) -> str:
     """The named fields of a JSON text, of each of its rows when it is a .jsonl's, as one canonical text."""
     docs = [json.loads(ln) for ln in text.splitlines() if ln.strip()] if rows else json.loads(text)
+    if rows and len(names) == 1 and names[0].startswith("cells:"):   # the set of game cells a position field falls in
+        f = names[0][6:]
+        cells = {(math.floor(p[0] / 4096), math.floor(p[1] / 4096)) for p in (_picked(r, f) for r in docs)
+                 if isinstance(p, list) and len(p) >= 2 and None not in p[:2]}
+        return json.dumps(sorted(cells))
     got = [{n: _picked(r, n) for n in names} for r in docs] if rows else {n: _picked(docs, n) for n in names}
     return json.dumps(got, sort_keys=True)
 
@@ -1318,9 +1331,19 @@ def not_the_writer(tree: Tree) -> str | None:
     gd, cd = (_git(tree.repo, "rev-parse", "--path-format=absolute", a).stdout.strip() for a in ("--git-dir", "--git-common-dir"))
     if gd == cd:
         return None
-    if os.environ.get("ARGONIA_OUT_COPY") and own_copy(tree.out / "newworld"):
+    if trial(tree):
         return None         # a worktree whose out/newworld is a copy of its own: a trial writes only there
     return f"a worktree of {Path(cd).parent}"
+
+
+def trial(tree: Tree) -> bool:
+    """A trial run: a worktree whose out/newworld is its own copy, asked for by ARGONIA_OUT_COPY."""
+    return bool(os.environ.get("ARGONIA_OUT_COPY")) and not_main(tree) and own_copy(tree.out / "newworld")
+
+
+def not_main(tree: Tree) -> bool:
+    gd, cd = (_git(tree.repo, "rev-parse", "--path-format=absolute", a).stdout.strip() for a in ("--git-dir", "--git-common-dir"))
+    return gd != cd
 
 
 def own_copy(d: Path) -> bool:
@@ -1370,7 +1393,7 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     if f.returncode:
         out.append(("the tree is level with origin/main", False, "git fetch origin main failed: " + f.stderr.strip()[:120]))
     else:
-        stale_reads = differ(tree, [s.name for s in stale])
+        stale_reads = [] if trial(tree) else differ(tree, [s.name for s in stale])
         out.append(("every file the run reads is origin/main's", not stale_reads,
                     "" if not stale_reads else f"{len(stale_reads)} differ: {', '.join(stale_reads[:3])} (tooling/level_main.sh)"))
     busy = others_running()
@@ -1869,8 +1892,17 @@ def copy_dir() -> Path:
     return Path(os.environ.get("ARGONIA_WORLD_COPY", Path.home() / ".argonia/backup/blackout-world"))
 
 
+def main_world(tree: Tree) -> bool:
+    sys.path.insert(0, str(REPO / "tooling"))
+    import whose_tree
+    return whose_tree.is_main_tree(tree.repo) and not trial(tree)
+
+
 def copy_world(tree: Tree) -> str | None:
-    """One copy of the world's plugin folder and the stages' stamps, the previous copy replaced; None when made."""
+    """One copy of the world's plugin folder and the stages' stamps, the previous copy replaced; None when made, and
+    nothing done for any tree but the main tree's (whose_tree: a test's or a lane's tree never replaces the copy)."""
+    if not main_world(tree):
+        return None
     plugin, stamps = tree.out / "newworld/plugin", tree.state
     need = sum(f.stat().st_size for d in (plugin, stamps) if d.exists() for f in d.rglob("*") if f.is_file())
     dst = copy_dir()
@@ -1900,6 +1932,9 @@ def copy_world(tree: Tree) -> str | None:
 def restore_copy(tree: Tree) -> int:
     """Put the copy taken before the last blackout run back over the world's plugin folder and the stamps."""
     src = copy_dir()
+    if not main_world(tree):
+        print(f"refused: {tree.repo} is not the main tree; the copy is the main tree's world", file=sys.stderr)
+        return 1
     if not (src / "copy.json").exists():
         print(f"no copy at {src}", file=sys.stderr)
         return 1
@@ -1981,7 +2016,7 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
             # gives both back for another turn.
             writes, reads = split_world(todo)
             with admitted(tree, need, "write" if writes else "read"):
-                if check_first and tree.stages is STAGES and differ(tree, todo):
+                if check_first and tree.stages is STAGES and not trial(tree) and differ(tree, todo):
                     print("turn: main moved under the run's files as it was admitted: given back, its turn again")
                     continue
                 if writes and blackout_on():
@@ -2069,6 +2104,8 @@ def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None, todo: list | No
     (others_running), and while a file the run reads is not origin/main's (differ), the main tree being brought level by
     its own tool (tooling/level_main.sh) between those jobs. What it waits for is printed when it changes."""
     assert not WORLD_HELD[0], "a world rebuild never waits while it holds the world"
+    if trial(tree):
+        return              # a trial on a worktree's own copy builds this tree's code into that copy alone
     import time
     level = level or (lambda: subprocess.run([str(tree.repo / "tooling/level_main.sh")], cwd=tree.repo, capture_output=True))
     said = None
@@ -2259,10 +2296,40 @@ def restamp_moved(tree: Tree, dx: int, dy: int, before: dict, proven: set, names
     return done
 
 
+def rekey(tree: Tree) -> list[str]:
+    """Each stage whose record is current under the reads it was made with (every recorded input digests as recorded,
+    and each read of today is one of those or a narrower name of one, WIDER) is recorded again under today's reads,
+    with nothing run. The relief layer's records first take today's key and their heights' digest, as its build now
+    writes them. A stage not current stays as it is and runs."""
+    ok = {}
+    for s in tree.stages:
+        st = tree.stamp(s)
+        was = st.get("inputs") or {}
+        word = "key" if st.get("key") else "proved" if st.get("proved") else None
+        if not word or st.get("running") or st[word] != tree.key_of(was):
+            continue
+        now = set(s.reads + s.check_reads + tuple(f"code:{m}" for m in s.check_code)) | {"commands", "checks"}
+        if any(k not in was and WIDER.get(k) not in was for k in now):
+            continue
+        cur = tree.inputs(s)
+        if all((cur.get(k) if k in now else tree.digest(k)) == v for k, v in was.items() if k in now or k in WIDER.values()):
+            ok[s.name] = (s, st, word)
+    from tools.newworld.world import relief_layer
+    if (tree.out / "newworld/relief/delta.npy").exists():
+        relief_layer.rekey(tree.out / "newworld", current_key="relief-layer" in ok)
+    for s, st, word in ok.values():
+        inputs = tree.inputs(s)
+        tree.write_stamp(s, {**st, word: tree.key_of(inputs), "built": tree.build_key(s, inputs), "inputs": inputs,
+                             "rekeyed_from": st[word]})
+    tree.save_cache()
+    return sorted(ok)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("plan", help="the order and each stage's state; writes nothing but the digest cache, which no run reads")
+    sub.add_parser("rekey", help="record again, under today's narrower reads, every stage current under the reads it was made with")
     sub.add_parser("preflight", help="everything checkable before the first long stage")
     sub.add_parser("restore-copy", help="put back the world file and stamps copied before the last blackout run")
     sub.add_parser("settled", help="exit 0 when the world file cannot change under a long job that reads it; else why")
@@ -2301,6 +2368,13 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "restore-copy":
         return restore_copy(tree)
+    if a.cmd == "rekey":
+        why = not_the_writer(tree)
+        if why:
+            print(f"refused: this is {why}")
+            return 1
+        print("rekeyed: " + (", ".join(rekey(tree)) or "none"))
+        return 0
     if a.cmd == "preflight":
         return 0 if print_preflight(preflight(tree, plan(tree))) else 1
     if a.cmd == "settled":

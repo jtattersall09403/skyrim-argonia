@@ -19,6 +19,7 @@ import atexit as _atexit, shutil as _shutil
 _nb = _tempfile.mkdtemp(prefix="argonia-no-blackout-")
 _atexit.register(_shutil.rmtree, _nb, True)   # the run leaves no folder behind
 os.environ["ARGONIA_BLACKOUT_SWITCH"] = os.path.join(_nb, "blackout")
+os.environ["ARGONIA_WORLD_COPY"] = os.path.join(_nb, "world-copy")   # a test never writes under ~/.argonia/backup
 
 import sys
 from pathlib import Path

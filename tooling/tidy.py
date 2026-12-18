@@ -262,8 +262,9 @@ def _file_unlanded(main, ref, base, snap, f, tmp):
 
 def main_tree(start: Path = MAIN) -> Path:
     """The main working tree, also when this file runs from a lane's worktree."""
-    common = git(start, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip()
-    return Path(common).parent
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import whose_tree
+    return whose_tree.main_tree(start)
 
 
 def worktrees(main: Path) -> list[dict]:
