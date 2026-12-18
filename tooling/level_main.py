@@ -359,9 +359,12 @@ def _held_by(tree: Path, commit: str, target: str) -> bool:
     return True
 
 
-# the files a game-files check writes for itself (infra/gpu-box/deploy_keys.sh SEAL_GENERATED)
-GENERATED = re.compile(r"^(newworld/places/[^/]+/formids[^/]*\.json|newworld/story/(quests|scenes)/formids\.json"
-                       r"|newworld/sources/world_formids\.json)$")
+# the files a game-files check writes for itself (infra/gpu-box/deploy_keys.sh SEAL_GENERATED), which a stopped check
+# leaves: a place's and the quests' ids, given again from what is committed. The world file's registry
+# (newworld/sources/world_formids.json) is not one: the world run in this tree is its writer, and an id it gave stands
+# in the world file it wrote, so it is a record, never set back (three runs' ids were lost so: 7127e2c10, 1b091eb82,
+# 99f7bffbc)
+GENERATED = re.compile(r"^(newworld/places/[^/]+/formids[^/]*\.json|newworld/story/(quests|scenes)/formids\.json)$")
 
 def drop_landed(tree: Path, target: str) -> list[str]:
     """Local commits whose change is already on origin (git cherry marks each "-": lane_commit.sh landed it through a
