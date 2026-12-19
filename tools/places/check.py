@@ -3118,15 +3118,23 @@ def recheck(place_id: str, out: Path, places_dir: Path, names: tuple[str, ...], 
     report = json.loads((shard / "check.json").read_text())
     ctx = load(place_id, out, shared if shared is not None else {})
     ctx["place_dir"] = places_dir / place_id
-    NOTES.clear()
-    res = {n: CHECKS[n](ctx) for n in names}
+    from tools.places import check_reads as CR
+    rec = CR.Recorder()
+    ctx = rec.wrap(ctx)
+    run(ctx, names, rec)
+    raw = dict(ctx["raw"])
     # only the rows of the checks run again: a row of a check not run has no findings here to match, and is not stale
-    res, acc = apply_accepted(res, [r for r in accepted_checks(ctx) if r.get("check") in res])
+    res, acc = apply_accepted(raw, [r for r in accepted_checks(ctx) if r.get("check") in raw])
+    if "reads" in report:
+        report["reads"].update(CR.stamp(rec, ctx))
+        report.setdefault("check_notes", {}).update(ctx["check_notes"])
     for k, v in res.items():
         report["results"][k] = {"ok": not v, "failures": v[:REPORT_MAX], "n": len(v), "accepted": acc.get(k, []),
                                 "n_accepted": len(acc.get(k, []))}
         (shard / "check_failures").mkdir(parents=True, exist_ok=True)
         (shard / "check_failures" / f"{k}.txt").write_text("".join(f"{f}\n" for f in v))
+        if k in raw:
+            (shard / "check_failures" / f"{k}.raw.txt").write_text("".join(f"{f}\n" for f in raw[k]))
     st = report["stamp"]
     st.setdefault("check_codes", {}).update({n: check_codes()[n] for n in names})
     if set(st["check_codes"]) >= set(CHECKS) and all(st["check_codes"][n] == k for n, k in check_codes().items()):
@@ -3147,17 +3155,48 @@ def recheck(place_id: str, out: Path, places_dir: Path, names: tuple[str, ...], 
     return 0 if not any(res.values()) else 1
 
 
-def run(ctx: dict) -> dict[str, list[str]]:
-    """Every check, each one's seconds kept in ctx["check_times"] (the report's `check_times`, printed slowest first)."""
+def run(ctx: dict, names=None, rec=None) -> dict[str, list[str]]:
+    """The checks `names` (every check when None), each one's seconds kept in ctx["check_times"] (the report's
+    `check_times`, printed slowest first), its notes in ctx["check_notes"], its findings before the accepted rows in
+    ctx["raw"]; with a check_reads.Recorder, what each read."""
     NOTES.clear()
-    res, times = {}, {}
-    for name, fn in CHECKS.items():
-        t = time.time()
-        res[name] = fn(ctx)
+    res, times, notes = {}, {}, {}
+    for name in (names or CHECKS):
+        t, n0 = time.time(), len(NOTES)
+        res[name] = rec.run(name, CHECKS[name], ctx) if rec is not None else CHECKS[name](ctx)
         times[name] = round(time.time() - t, 1)
-    ctx["check_times"] = times
+        notes[name] = list(NOTES[n0:])
+    ctx["check_times"], ctx["check_notes"], ctx["raw"] = times, notes, dict(res)
     res, ctx["accepted"] = apply_accepted(res, accepted_checks(ctx))
     return res
+
+
+def kept_raw(shard: Path, name: str) -> list[str] | None:
+    """A check's findings before the accepted rows, as its last run left them; None when none were kept."""
+    f = shard / "check_failures" / f"{name}.raw.txt"
+    return f.read_text().splitlines() if f.exists() else None
+
+
+def narrow(ctx: dict, prev: dict | None, shard: Path) -> tuple[list[str], dict[str, list[str]]]:
+    """The checks to run again for this build, each with why: a check whose code version moved, one never recorded,
+    one whose kept findings are gone, and one a part of whose recorded reads moved (check_reads.moved); the rest keep
+    their findings."""
+    from tools.places import check_reads as CR
+    if not prev or not (prev.get("reads") and prev.get("stamp")):
+        return list(CHECKS), {n: ["no recorded reads"] for n in CHECKS}
+    codes, was = check_codes(), (prev["stamp"].get("check_codes") or {})
+    why: dict[str, list[str]] = {}
+    for n in CHECKS:
+        if was.get(n) != codes[n]:
+            why[n] = ["its code version moved"]
+        elif kept_raw(shard, n) is None or n not in (prev.get("check_notes") or {}):
+            why[n] = ["its findings were not kept"]
+    rest = [n for n in CHECKS if n not in why]
+    why.update(CR.moved(prev["reads"], ctx, rest))
+    for n in list(why):         # a check run again runs with the checks whose values it reads
+        for m in (prev["reads"].get(n) or {}).get("made_by", []):
+            why.setdefault(m, [f"made a value {n} reads"])
+    return [n for n in CHECKS if n in why], why
 
 
 def main(argv: list[str]) -> int:
@@ -3181,6 +3220,8 @@ def _main(argv: list[str]) -> int:
     ap.add_argument("--only", metavar="CHECK[,CHECK]", help="just these checks (names as --list prints them) on the place's "
                     "current build: the rows print as a full check's, nothing is stamped (only a full check stamps)")
     ap.add_argument("--list", action="store_true", help="print the checks' names")
+    ap.add_argument("--whole", action="store_true", help="run every check, whatever its recorded reads say (the "
+                    "narrow run's proof: tools/places/check_replay.py)")
     a = ap.parse_args(argv)
     if a.list:
         print("\n".join(CHECKS))
@@ -3227,23 +3268,44 @@ def check_one(a, place_id: str, shared: dict) -> int:
     ctx["place_dir"] = Path(a.places_dir) / a.place_id
     if a.only_names:
         return only_checks(a, ctx, t0)
-    res = run(ctx)
+    from tools.places import check_reads as CR
+    shard = Path(a.out) / "shards" / a.place_id
+    try:
+        prev = None if getattr(a, "whole", False) else json.loads((shard / "check.json").read_text())
+    except (OSError, ValueError):
+        prev = None
+    rec = CR.Recorder()
+    ctx = rec.wrap(ctx)
+    names, why = narrow(ctx, prev, shard)
+    if len(names) < len(CHECKS):
+        print(f"check {a.place_id}: {len(names)} of {len(CHECKS)} checks read what moved"
+              + "".join(f"; {n} ({', '.join(why[n][:3])}{' ...' if len(why[n]) > 3 else ''})" for n in names), flush=True)
+    run(ctx, names, rec)
+    raw = {n: (ctx["raw"][n] if n in names else kept_raw(shard, n)) for n in CHECKS}
+    notes = {n: (ctx["check_notes"][n] if n in names else prev["check_notes"][n]) for n in CHECKS}
+    times = {n: (ctx["check_times"][n] if n in names else (prev.get("check_times") or {}).get(n, 0.0)) for n in CHECKS}
+    res, accepted = apply_accepted(raw, accepted_checks(ctx))
+    ctx["accepted"], ctx["check_times"] = accepted, times
+    NOTES[:] = [x for n in CHECKS for x in notes[n]]
+    reads = {**((prev or {}).get("reads") or {}), **CR.stamp(rec, ctx)}
     counts = ctx["dump"]["counts"]
     esp_sha = hashlib.sha256((Path(a.out) / "plugin" / B.PLUGIN).read_bytes()).hexdigest()  # which build was checked
-    report = {"place_id": a.place_id, "check_s": round(time.time() - t0, 1), "check_times": ctx.get("check_times", {}),
+    report = {"place_id": a.place_id, "check_s": round(time.time() - t0, 1), "check_times": times,
               "masters": ctx["dump"]["masters"], "counts": counts,
               "esp_sha256": esp_sha,
-              "results": {k: {"ok": not v, "failures": v[:REPORT_MAX], "n": len(v), "accepted": ctx["accepted"].get(k, []),
-                              "n_accepted": len(ctx["accepted"].get(k, []))} for k, v in res.items()},
-              "notes": list(NOTES), "primitives": ctx.get("primitives"),
-              "stamp": check_stamp(Path(a.places_dir) / a.place_id, Path(a.out) / "shards" / a.place_id)}
-    shard = Path(a.out) / "shards" / a.place_id
+              "results": {k: {"ok": not v, "failures": v[:REPORT_MAX], "n": len(v), "accepted": accepted.get(k, []),
+                              "n_accepted": len(accepted.get(k, []))} for k, v in res.items()},
+              "notes": list(NOTES), "check_notes": notes, "reads": reads, "ran": names,
+              "primitives": ctx.get("primitives") if "primitives" in names else (prev or {}).get("primitives"),
+              "stamp": check_stamp(Path(a.places_dir) / a.place_id, shard)}
     (shard / "check.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
-    # the full lists, never cut, one file per check, so nothing is hidden
+    # the full lists, never cut, one file per check, so nothing is hidden; and before the accepted rows (the next
+    # narrow run applies the place's accepted rows to a kept check's findings afresh)
     full = shard / "check_failures"
     full.mkdir(parents=True, exist_ok=True)
     for k, v in res.items():
         (full / f"{k}.txt").write_text("".join(f"{f}\n" for f in v))
+        (full / f"{k}.raw.txt").write_text("".join(f"{f}\n" for f in raw[k]))
     if a.json:
         print(json.dumps(report, sort_keys=True))
     else:

@@ -124,6 +124,9 @@ def _parsed(bdir: Path) -> tuple:
         with open(kf, "rb") as h:
             was, got = pickle.load(h)
         if was == stamp:
+            from tools.places.draft import rowcache
+            for f in files:      # a kept row stands on the bundle's files, never on this cache of them
+                rowcache.note(f)
             return got
     except (OSError, ValueError, EOFError, pickle.UnpicklingError, AttributeError):
         pass

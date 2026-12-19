@@ -51,6 +51,54 @@ def _hook(event: str, args: tuple) -> None:
         s.add(what)
 
 
+_TOOL = 4            # a sys.monitoring tool id of our own (0-5 are free for tools; 0-2 and 5 are taken by debuggers,
+_runs: list = []     # coverage and profilers)
+
+
+def _code_start() -> set:
+    """Begin recording the source file of every function that starts running; the set it fills."""
+    ran: set = set()
+    mon = getattr(sys, "monitoring", None)
+    if mon is None:      # an interpreter without it: every module of ours loaded counts as run
+        ran.update(m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None))
+        ran.add(None)
+        return ran
+    _runs.append(ran)
+    if len(_runs) == 1:
+        try:
+            mon.use_tool_id(_TOOL, "rowcache")
+        except ValueError:
+            pass
+
+        def start(code, _offset):
+            for r in _runs:
+                r.add(code.co_filename)
+            return mon.DISABLE        # once per function: the file is known
+        mon.register_callback(_TOOL, mon.events.PY_START, start)
+        mon.set_events(_TOOL, mon.events.PY_START)
+    mon.restart_events()              # every function seen anew for this row, also those an earlier or outer row saw
+    return ran
+
+
+def _code_stop(ran: set) -> None:
+    mon = getattr(sys, "monitoring", None)
+    if mon is None or None in ran:
+        ran.discard(None)
+        ran.update(m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None))
+        return
+    _runs.remove(ran)
+    if not _runs:
+        mon.set_events(_TOOL, 0)
+        mon.register_callback(_TOOL, mon.events.PY_START, None)
+        mon.free_tool_id(_TOOL)
+
+
+def note(path) -> None:
+    """A file a row reads through a cache of its own (draft/io's parsed bundles): kept as read, as if opened."""
+    for s in _rec:
+        s.add(("f", os.fsdecode(path)))
+
+
 def _install() -> None:
     global _hooked
     if not _hooked:
@@ -65,9 +113,12 @@ def _norm(path: str) -> str:
     return f"@/{p.relative_to(REPO)}" if p == REPO or REPO in p.parents else str(p)
 
 
+HASH_UP_TO = 64 << 20   # a file outside the repository up to this size is stamped by its content, a larger one by size and time
+
+
 def stamp(kind: str, path: str) -> str | None:
-    """A thing read, as it stands now: a repository file's content hash, another file's size and time, a directory's
-    sorted names; None when it is gone."""
+    """A thing read, as it stands now: a file's content hash (outside the repository only up to HASH_UP_TO: a larger
+    one by its size and time), a directory's sorted names; None when it is gone."""
     inrepo = path.startswith("@/")
     p = REPO / path[2:] if inrepo else Path(path)
     try:
@@ -75,9 +126,9 @@ def stamp(kind: str, path: str) -> str | None:
             return hashlib.sha1("\0".join(sorted(os.listdir(p))).encode()).hexdigest()[:16]
         if not p.is_file():
             return None
-        if inrepo:
-            return hashlib.sha1(p.read_bytes()).hexdigest()[:16]
         st = p.stat()
+        if inrepo or st.st_size <= HASH_UP_TO:
+            return hashlib.sha1(p.read_bytes()).hexdigest()[:16]
         return f"{st.st_size}:{int(st.st_mtime)}"
     except OSError:
         return None
@@ -140,12 +191,12 @@ def cached(name: str, fn, args=None, pickled: bool = False):
     _install()
     reads: set = set()
     _rec.append(reads)
+    ran = _code_start()
     try:
-        before = {m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
         result = fn()
-        after = {m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
     finally:
         _rec.remove(reads)
+        _code_stop(ran)
     if _timed(result):
         raise ValueError(f"{name}: a kept result holds its timings ({_timed(result)}): they differ every run, so the "
                          "shared test's fresh copy never matches; return them apart from the kept result")
@@ -159,8 +210,9 @@ def cached(name: str, fn, args=None, pickled: bool = False):
             red.parent.mkdir(parents=True, exist_ok=True)
             with red.open("a") as h:
                 h.write(f"{name}: a kept result differs from the one made afresh (dropped)\n")
-    # the code that ran: every module of ours loaded before the row began, as well as those it imported itself
-    reads |= {("f", f) for f in before | after if f.startswith(str(REPO))}
+    # the code that ran: each file of ours a function of which ran in the row (never every module the process had
+    # loaded: an edit of the checks remade Helstrom's navmesh, 300 s, 2026-12-19)
+    reads |= {("f", f) for f in ran if f.startswith(str(REPO))}
     made = {_norm(p) for k, p in reads if k == "w"}      # what the row wrote is its output, never its input
     kept = sorted({(k, n) for k, p in reads if k != "w" for n in [_norm(p)] if not _volatile(n)} - {("f", m) for m in made})
     stamped = [[k, p, stamp(k, p)] for k, p in kept]
@@ -190,4 +242,9 @@ def _volatile(p: str) -> bool:
     if p.startswith("@/"):
         return any(x in p for x in DERIVED) or "__pycache__" in p
     return any(x in p or p.startswith("@" + x) for x in DERIVED) or p.startswith(("/proc", "/dev", "/sys", "/tmp", sys.prefix, sys.base_prefix, tempfile.gettempdir())) \
-        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"))) or "site-packages" in p
+        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"), str(PARSED))) \
+        or "site-packages" in p
+
+
+# the parsed bundles (draft/io._parsed): a cache of the bundle files, which it notes as read (`note`) in its place
+PARSED = Path(os.environ.get("ARGONIA_BUNDLE_PARSED") or Path.home() / ".argonia" / "state" / "bundle-parsed")
