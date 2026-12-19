@@ -47,6 +47,8 @@ static class Combat
         // No starting spell: the opening's trade teaches one novice spell per school it raises
         // (newworld/story/data/opening-school-spells.yaml), so Skyrim's Flames and Healing leave the base record.
         player.ActorEffect.RemoveAll(l => l.FormKey == FormKey.Factory("012FCD:Skyrim.esm") || l.FormKey == FormKey.Factory("012FCC:Skyrim.esm"));
+        // The race menu opens on the player's base race (owner, #128 item 8): Argonian, set here so every seed carries it.
+        player.Race.SetTo(FormKey.Factory("013740:Skyrim.esm"));
         if (!mod.Npcs.Any(n => n.FormKey == key)) mod.Npcs.Add(player);
 
         BackstabReach(mod, mods);

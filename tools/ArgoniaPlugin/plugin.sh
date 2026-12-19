@@ -82,6 +82,9 @@ build() {
   cp plugin/Argonia.ini out/Argonia.ini      # the plugin's own ini, loaded beside it
   tool seq "$esp" out/SEQ/Argonia.seq        # its start-game quests, started before a new game's first frame (Seq.cs)
   echo "built $esp ($(stat -c %s "$esp") bytes), out/Argonia.ini and out/SEQ/Argonia.seq"
+  # the race menu opens on the player's base race, Argonian (owner #128 item 8; Combat.cs sets it in every seed)
+  grep -qx 'Race: 013740:Skyrim.esm' "$yaml/Npcs/Player - 000007_Skyrim.esm.yaml" \
+    || { echo "plugin.sh: the player's base race is not ArgonianRace 013740 ($yaml/Npcs): seed from Combat.cs" >&2; return 1; }
 }
 loadorder() {  # the staged profile's plugins after the game's, as stack.py lays them
   local data="${ARGONIA_GAME_ROOT:-$HOME/games/skyrimse}/Data" mo2="$HOME/.argonia/stack/MO2" p f c
