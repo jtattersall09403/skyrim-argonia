@@ -1069,6 +1069,7 @@
 {"item": "ask:i131-18:landed", "state": "done", "evidence": "067a39378: quests: the journal records every way a person tells (#131 item 18)", "at": "2026-12-19T15:20:44Z"}
 {"item": "ask:i131-18", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T15:21:16Z", "lane": "worktree-agent-a990e1dc51708dafe"}
 {"item": "ask:i131-18", "state": "judge", "evidence": "walker: at Helstrom's city tree with MN05 at stage 10, ask Cheeval-Xu the way to the Xanmeer; the journal then shows the route (Hist Road, South Gate, Market Street past the Stew Pot's board, the great stone door, the row of lamps, the east door behind the throne) and the topic stays open to ask again", "at": "2026-12-19T15:30:36Z"}
+{"item": "ask:i131-26", "state": "judge", "evidence": "new shape: a stage moved by opening a container (MS01); walker steps in ~/.argonia/state/quests-131.md", "at": "2026-12-19T16:45:46Z"}
 {"item": "ask:i131-35", "state": "start", "by": "mq6", "evidence": "mq6", "at": "2026-12-19T15:28:01Z", "lane": "worktree-agent-a41c11079cede3e3d"}
 {"item": "ask:i131-36", "state": "start", "by": "mq6", "evidence": "mq6", "at": "2026-12-19T15:28:02Z", "lane": "worktree-agent-a41c11079cede3e3d"}
 {"item": "ask:i131-6", "state": "start", "by": "ui", "evidence": "ui", "at": "2026-12-19T15:19:13Z", "lane": "worktree-agent-a3dcce5837e439473"}
