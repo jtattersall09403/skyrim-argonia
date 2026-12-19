@@ -356,7 +356,14 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    actions that build each row; fixed rewards.
 10. **Journal text** is each stage's `journalText` in the record, its one home; it is worded by dialogue-write from
     the journal brief, under its voice rules, the owner's writing rules and its lint, and a rewrite is written back
-    there. With it, each shown stage's `information` (§3a). `python3 -m tools.questform.directions check
+    there. Every way a person tells the player is written in the journal of the stage current when it is told, step
+    by step with the landmarks the line used (where to leave, each turn, what is passed, what says the player has
+    arrived), so a player who forgot it reads it again. A sending stage's entry carries the way its `sends.lines`
+    tell. A way told by someone met after the sending stage (a root-tender at the landing) moves the quest, by
+    `topicHeardFrom` in the sending stage's successors, to a stage marked `told: <the sending stage>` that has the
+    sending stage's objectives and every topic window, and whose entry records that way; the objective's target lists
+    the teller. `python3 -m tools.questform.journal_ways` (run by `directions check`) fails an entry with fewer than
+    two of the landmarks its lines tell. With it, each shown stage's `information` (§3a). `python3 -m tools.questform.directions check
     <record>` passes (its bookkeeping: `sends`, a journal entry and every teller's line written).
 10b. **Terms**: the quest's `terms` (§3a step 5).
 11. **Topics**, per person and stage window, in the order the player meets them:

@@ -1337,6 +1337,57 @@ stages:
   - id: nesh
     text: text.objective.mn05.nesh
     objectiveText: Speak to Nesh-Deeka in the Runners' Room of the Xanmeer, Helstrom.
+    target: npc.mn.nesh-deeka, npc.mn.cheeval-xu
+    completeWhen:
+      questStage:
+      - quest.main.mn05
+      - ≥
+      - 20
+  successors:
+  - to: 12
+    when:
+      topicHeardFrom:
+      - topic.mn05-cheeval
+      - npc.mn.cheeval-xu
+  - to: 20
+    when:
+      topicHeardFrom:
+      - topic.mn05-draught
+      - npc.mn.nesh-deeka
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.nesh-deeka
+  directions: The rootworm comes up at the root landing under Helstrom's city tree. Nesh-Deeka works in the Runners' Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street. The way in is through the Lamp Walk and across the hall.
+  information:
+    going: I carry the Unbound's names, their draught for "the Eye" and the seal to the order's handler.
+    next: Ride the rootworm to Helstrom and speak to Nesh-Deeka in the Runners' Room.
+    ways: One way; the fare is twenty-five gold, and I have more than that.
+    carriers:
+    - know: where to go and how
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.nesh-deeka
+      - name:door.mn.tally-room
+    - know: Cheeval-Xu points the way in Helstrom
+      by:
+      - journal
+      - ask:topic.mn05-cheeval
+- id: 12
+  place: helstrom
+  onEnter:
+  - setDoorAccess:
+    - door.mn.tally-room
+    - unlocked
+  journal: text.journal.mn05.12
+  told: 10
+  journalText: "Cheeval-Xu told me the way to the Xanmeer. I leave the square on its west side, by the assembly's banner, and follow the Hist Road towards the South Gate. Just before the Xanmeer's banner, a street climbs uphill on my right, past the Stew Pot's board. That is Market Street, and if I reach the banner I have gone too far. I climb it to the Xanmeer's great stone door, then cross the hall along the row of lamps to the empty throne. Nesh-Deeka's Runners' Room is the east door behind it."
+  objectives:
+  - id: nesh
+    text: text.objective.mn05.nesh
+    objectiveText: Speak to Nesh-Deeka in the Runners' Room of the Xanmeer, Helstrom.
     target: npc.mn.nesh-deeka
     completeWhen:
       questStage:
@@ -1679,6 +1730,7 @@ topics:
   person: npc.mn.cheeval-xu
   stages:
   - 10
+  - 12
   essential: false
   intent: "Cheeval-Xu, the root-tender at the root landing under the city tree, where the rootworm comes up. Tells: he
     takes the rootworm's fares here and shows riders where to go down to it. Nesh-Deeka keeps the city's runners in the Xanmeer, the great stone hall at the far end of the main street: through the Lamp Walk, across the hall, and the east door behind the empty throne, named Runners' Room. Checks: nothing. Does:
@@ -1701,6 +1753,7 @@ topics:
   core: true
   stages:
   - 10
+  - 12
   essential: true
   intent: 'Nesh-Deeka. Tells: she knows; she hears the player out: the sealed scar, the hide, the camp, Sesk''s names. "The
     Eye" is the Eye of Argonia, the lost jewel of the old priest-kings, who ruled the marsh before any history was written;
@@ -1720,6 +1773,7 @@ topics:
   core: true
   stages:
   - 10
+  - 12
   essential: true
   intent: "Nesh-Deeka. Tells: (after topic.mn05-report: the Eye of Argonia is the priest-kings' jewel of Hist amber, at
     the Root under the sea behind a sealed gate) she agrees: Cuts-the-Old-Knot means to kill the beast that keeps the Root. Now she wants proof of the player. Keel-Raa, an Unbound go-between, lodges at the Boatmen's Lodge, the inn by
@@ -1810,6 +1864,7 @@ topics:
   person: npc.mn.keel-raa
   stages:
   - 10
+  - 12
   - 26
   - 30
   essential: false
@@ -1845,6 +1900,7 @@ topics:
   person: npc.mn.varus-atrius
   stages:
   - 10
+  - 12
   - 20
   - 26
   - 30
@@ -1856,6 +1912,7 @@ topics:
   person: npc.mn.ah-meesei
   stages:
   - 10
+  - 12
   - 20
   - 26
   - 30
@@ -1913,7 +1970,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-okeem-zuul
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Okeem-Zuul, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
     is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
@@ -1928,7 +1985,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-hulun-kesh
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Hulun-Kesh, the city levy, night watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -1942,7 +1999,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-neeza-kai
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Neeza-Kai, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
     is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
@@ -1957,7 +2014,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-gahzeel
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Gahzeel, the city levy, night watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -1971,7 +2028,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-vuh-jeedus
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Vuh-Jeedus, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
     is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
@@ -1986,7 +2043,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-tuxeel-ra
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Tuxeel-Ra, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
     is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
@@ -2001,7 +2058,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-nine-teeth
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Nine-Teeth, the city levy, night watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2015,7 +2072,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-ruweel-ta
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Ruweel-Ta, the city levy, day watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2029,7 +2086,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-tzalun
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Tzalun, the city levy, leads the day watch; teaches the one-handed blade at the Levy''s Post of Helstrom, asked
     about Nesh-Deeka while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the
@@ -2044,7 +2101,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-sleeps-last
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Sleeps-Last, keeper of the boatmen''s lodge of Helstrom, asked about Nesh-Deeka while the player is sent to them.
     Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by
@@ -2058,7 +2115,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-wujeel
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Wujeel, sap and herb seller; teaches alchemy of Helstrom, asked about Nesh-Deeka while the player is sent to them.
     Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by
@@ -2072,7 +2129,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-haj-teesh
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Haj-Teesh, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
     is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
@@ -2087,7 +2144,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-weighs-every-coin
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Weighs-Every-Coin, market trader in Murkwood feathers, sap, eggs and river fish of Helstrom, asked about Nesh-Deeka
     while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners''
@@ -2102,7 +2159,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-raxeela-hut
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Raxeela-Hut, the city levy, day watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2116,7 +2173,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-uxal-dee
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Uxal-Dee, the city levy, night watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2130,7 +2187,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-sakka-zuul
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Sakka-Zuul, the city levy, day watch of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2144,7 +2201,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-seesa-lur
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Seesa-Lur, the city levy, warden of the council house by night of Helstrom, asked about Nesh-Deeka while the player
     is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
@@ -2159,7 +2216,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-meshu-ka
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Meshu-Ka, Root-Folk smith at the market smithy; teaches smithing of Helstrom, asked about Nesh-Deeka while the
     player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from
@@ -2174,7 +2231,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-taleeka-ma
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Taleeka-Ma, tree-minder and healer; sells Restoration and Alteration tomes of Helstrom, asked about Nesh-Deeka
     while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners''
@@ -2189,7 +2246,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-poles-upriver
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Poles-Upriver, raft-master at the city landing of Helstrom, asked about Nesh-Deeka while the player is sent to
     them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand,
@@ -2203,7 +2260,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-okaw-neesa
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Okaw-Neesa, net-maker of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2217,7 +2274,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-nuexa-lei
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Nuexa-Lei, feather-dresser of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2231,7 +2288,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-lumeexa
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Lumeexa, lumberry gatherer and cook of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2245,7 +2302,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-jeenaxi
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Jeenaxi, egg-tender of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own words:
     what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets and landmarks.
@@ -2259,7 +2316,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-lieshu
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Lieshu, herb-gatherer of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2273,7 +2330,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-jeelixus
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Jeelixus, trodh fisher of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person (blocks.md):
@@ -2287,7 +2344,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-paxu-lei
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Paxu-Lei, scale-groomer; sells balms at her hut of Helstrom, asked about Nesh-Deeka while the player is sent to
     them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand,
@@ -2301,7 +2358,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-neeshal
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Neeshal, tanner of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own words:
     what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets and landmarks.
@@ -2315,7 +2372,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-ruusa-wan
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Ruusa-Wan, lets a room behind the market''s stalls of Helstrom, asked about Nesh-Deeka while the player is sent
     to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand,
@@ -2329,7 +2386,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-xuhal-teeus
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Xuhal-Teeus, raft-builder of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2343,7 +2400,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-deetsa-hul
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Deetsa-Hul, porter at the landing of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2357,7 +2414,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-hixee-ra
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Hixee-Ra, naheesh of the assembly of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person
@@ -2371,7 +2428,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-oleeka-tsun
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Oleeka-Tsun, depth-stick carver of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
     their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2385,7 +2442,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-saxeena
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Saxeena, plank-walk mender of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2399,7 +2456,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-shuxeeta
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Shuxeeta, porter at the landing of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
     their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2413,7 +2470,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-huzeel-tan
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Huzeel-Tan, grave-stake carver of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
     their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2427,7 +2484,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-bexeeh-tul
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Bexeeh-Tul, apprentice smith of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2441,7 +2498,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-xilsa-jee
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Xilsa-Jee, root-tender, learning the tree-minder''s work of Helstrom, asked about Nesh-Deeka while the player is
     sent to them. Tells, in their own words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might.
@@ -2455,7 +2512,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-ekaneesh
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Ekaneesh, grave-singer of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2469,7 +2526,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-taxeel-wan
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Taxeel-Wan, fisher; serves turns in the levy of Helstrom, asked about Nesh-Deeka while the player is sent to them.
     Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by
@@ -2483,7 +2540,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-juxee-meen
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Juxee-Meen, pickler of frog''s eyes of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2497,7 +2554,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-nolu-jeel
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Nolu-Jeel, builder of plank walks of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2511,7 +2568,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-heeshu
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Heeshu, sap-gatherer of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2525,7 +2582,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-ohanga-tsei
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Ohanga-Tsei, net-mender of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person (blocks.md):
@@ -2539,7 +2596,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-meeja-tsoi
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Meeja-Tsoi, pilgrim guide of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2553,7 +2610,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-tsiraxi
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Tsiraxi, river fisher of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2567,7 +2624,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-ajum-teel
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Ajum-Teel, maker of fleshfly emollient and scale balm; sells balms at the Balm House of Helstrom, asked about Nesh-Deeka
     while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners''
@@ -2582,7 +2639,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-eleexa-bur
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Eleexa-Bur, Heart-Mud digger of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2596,7 +2653,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-ooxa-leet
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Ooxa-Leet, naheesh of the assembly of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2610,7 +2667,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-heetaxi
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Heetaxi, resin-caulker of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person (blocks.md):
@@ -2624,7 +2681,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-kassa-weel
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Kassa-Weel, porter, working off an Owing of Helstrom, asked about Nesh-Deeka while the player is sent to them.
     Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by
@@ -2638,7 +2695,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-zeexa-num
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Zeexa-Num, frog-catcher of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2652,7 +2709,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-tsaxi-rei
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Tsaxi-Rei, rootworm courier of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2666,7 +2723,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-gathe-ru
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Gathe-Ru, cook to the council house of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells,
     in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2680,7 +2737,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-kuxeesh
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Kuxeesh, pilgrim host and river fisher; lets mats and sells food at the Pilgrims'' Rest of Helstrom, asked about
     Nesh-Deeka while the player is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way
@@ -2695,7 +2752,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-weeruk-ta
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Weeruk-Ta, bark-shingle cutter of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
     their own words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a person (blocks.md):
@@ -2709,7 +2766,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-ruxa-neel
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Ruxa-Neel, water-carrier of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2723,7 +2780,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-gaxeel-oru
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Gaxeel-Oru, river fisher of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their
     own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2737,7 +2794,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-tseeja-num
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Tseeja-Num, sinker-stone shaper of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in
     their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s
@@ -2751,7 +2808,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-ooleesha
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Ooleesha, net-mender of Helstrom, asked about Nesh-Deeka while the player is sent to them. Tells, in their own
     words: what they would know of Nesh-Deeka and the way to Runners'' Room from where they stand, by the place''s streets
@@ -2765,7 +2822,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-mulaxi-re
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Mulaxi-Re, fish-smoker; sells smoked fish at the Smokehouse of Helstrom, asked about Nesh-Deeka while the player
     is sent to them. Tells, in their own words: what they would know of Nesh-Deeka and the way to Runners'' Room from where
@@ -2780,7 +2837,7 @@ topics:
 - id: topic.mn05-find-nesh-deeka
   label: Nesh-Deeka
   person: npc.mn05.find-xeeko-dul
-  stages: [10]
+  stages: [10, 12]
   essential: false
   intent: 'Xeeko-Dul, fish-gutter, learning the nets of Helstrom, asked about Nesh-Deeka while the player is sent to them.
     Tells, in their own words: that they do not know Nesh-Deeka, in a way that fits who they are, and who might. Ask for a

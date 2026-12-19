@@ -313,8 +313,9 @@ def run_check(paths: list[str], quiet: bool = False) -> int:
         for x in check_sends(s, q.get("code", qid)):
             print(f"{where_}: {x}")
             bad += 1
+    from tools.questform import journal_ways     # the journal records the way the lines tell
     for qid in sorted(want):
-        for x in tells_faults(allrecs[qid]):
+        for x in tells_faults(allrecs[qid]) + ([] if qid in late else journal_ways.faults(allrecs[qid])):
             print(x)
             bad += 1
     if not quiet:

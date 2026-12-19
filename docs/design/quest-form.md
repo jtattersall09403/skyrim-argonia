@@ -529,7 +529,9 @@ directions and the journal alone, leg by leg, as a player would, and says where 
 Morrowind and Skyrim as the writer's guide (dialogue-write). What stays automatic is bookkeeping:
 `python3 -m tools.questform.directions check <record>` fails a sending stage with no `sends`, no journal entry or an
 unwritten teller's line, and an ask-around or ask-for-a-person topic open where no stage sends the player there or
-with no line; the lane check runs it for every changed record and the record of every changed line file. Records
+with no line, or a sending or `told` stage whose journal has fewer than two of the landmarks its lines tell
+(`python3 -m tools.questform.journal_ways`, which it runs; a way told after the sending stage moves the quest to a `told`
+stage whose journal writes it down); the lane check runs it for every changed record and the record of every changed line file. Records
 written before the rule are listed in `story/data/directions_owed.json` and leave it when their directions are
 written.
 

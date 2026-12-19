@@ -953,11 +953,6 @@
 {"item": "ask:i128-59:landed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:10Z"}
 {"item": "ask:i128-59:deployed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:18Z"}
 {"item": "ask:i128-59:seen", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:26Z"}
-{"item": "ask:i131-11", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:23Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
-{"item": "ask:i131-12", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:24Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
-{"item": "ask:i131-13", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:26Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
-{"item": "ask:i131-14", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:28Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
-{"item": "ask:i131-15", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:29Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
 {"item": "ask:i131-18", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:22Z", "lane": "worktree-agent-a990e1dc51708dafe"}
 {"item": "ask:i131-23", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:22Z", "lane": "worktree-agent-a990e1dc51708dafe"}
 {"item": "ask:i131-26", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:23Z", "lane": "worktree-agent-a990e1dc51708dafe"}
@@ -1057,6 +1052,12 @@
 {"item": "ask:i131-8:seen", "state": "done", "evidence": "doc/ledger change, nothing to deploy or see (process-131)", "at": "2026-12-19T14:57:14Z"}
 {"item": "ask:i131-2:landed", "state": "done", "evidence": "c8ca00007 new session tab", "at": "2026-12-19T14:54:18Z"}
 {"item": "ask:i131-27:landed", "state": "done", "evidence": "e7b73aafa: MN01: the opening's trades take the classic class names (#131 item 27)", "at": "2026-12-19T15:08:36Z"}
+{"item": "ask:i131-18", "state": "proven", "by": "journal text of built quests (quest-write)", "evidence": "journal text of built quests (quest-write)", "at": "2026-12-19T15:18:55Z"}
+{"item": "ask:i131-11", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:23Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
+{"item": "ask:i131-12", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:24Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
+{"item": "ask:i131-13", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:26Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
+{"item": "ask:i131-14", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:28Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
+{"item": "ask:i131-15", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:29Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
 {"item": "ask:i131-19:landed", "state": "done", "evidence": "posted for his call: #132 / #131 issuecomment-7869397844", "at": "2026-12-19T15:10:23Z"}
 {"item": "ask:i131-20:landed", "state": "done", "evidence": "posted for his call: #132 / #131 issuecomment-7869397844", "at": "2026-12-19T15:11:33Z"}
 {"item": "ask:i131-4:landed", "state": "done", "evidence": "517caa86d: Play machine: the owner's start skips the whole-folder check on a written key (#131 item 4)", "at": "2026-12-19T15:15:44Z"}
