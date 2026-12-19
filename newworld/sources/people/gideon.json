@@ -1,0 +1,2453 @@
+{
+ "place_id": "gideon",
+ "about": "The people of Gideon, the Imperial-Lukiul walled city the owner's kit built: the cast as built, 55 people across 48 households, one per kit room that holds a household or a trade (the rooms hold no furniture yet, so no bed is placed).",
+ "guard_body": "watch",
+ "households": [
+  {
+   "id": "gideon.household.Home36",
+   "home_space": "Home36",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home33",
+   "home_space": "Home33",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home31",
+   "home_space": "Home31",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeCastleGateTollHouse",
+   "home_space": "HomeCastleGateTollHouse",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeCastleBankTallyHouse",
+   "home_space": "HomeCastleBankTallyHouse",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home32",
+   "home_space": "Home32",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Custody",
+   "home_space": "Custody",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Retreat",
+   "home_space": "Retreat",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home15",
+   "home_space": "Home15",
+   "name": null
+  },
+  {
+   "id": "gideon.household.BathInn",
+   "home_space": "BathInn",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home29",
+   "home_space": "Home29",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home16",
+   "home_space": "Home16",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeCompany",
+   "home_space": "HomeCompany",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home27",
+   "home_space": "Home27",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home35",
+   "home_space": "Home35",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeCastleBankFactors",
+   "home_space": "HomeCastleBankFactors",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home30",
+   "home_space": "Home30",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeHerbalist",
+   "home_space": "HomeHerbalist",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Shopfloor",
+   "home_space": "Shopfloor",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home40",
+   "home_space": "Home40",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home14",
+   "home_space": "Home14",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Lodge4",
+   "home_space": "Lodge4",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home20",
+   "home_space": "Home20",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home18",
+   "home_space": "Home18",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home25",
+   "home_space": "Home25",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home17",
+   "home_space": "Home17",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home21",
+   "home_space": "Home21",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home23",
+   "home_space": "Home23",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home24",
+   "home_space": "Home24",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home28",
+   "home_space": "Home28",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home34",
+   "home_space": "Home34",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home37",
+   "home_space": "Home37",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home38",
+   "home_space": "Home38",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home41",
+   "home_space": "Home41",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeUpperGateEelSeller",
+   "home_space": "HomeUpperGateEelSeller",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeUpperGateHerbDryer",
+   "home_space": "HomeUpperGateHerbDryer",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home19",
+   "home_space": "Home19",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home26",
+   "home_space": "Home26",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Home22",
+   "home_space": "Home22",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeWeaver",
+   "home_space": "HomeWeaver",
+   "name": null
+  },
+  {
+   "id": "gideon.household.HomeDyer",
+   "home_space": "HomeDyer",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Lodge1",
+   "home_space": "Lodge1",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Lodge2",
+   "home_space": "Lodge2",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Lodge3",
+   "home_space": "Lodge3",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Lodge6",
+   "home_space": "Lodge6",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Lodge7",
+   "home_space": "Lodge7",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Lodge8",
+   "home_space": "Lodge8",
+   "name": null
+  },
+  {
+   "id": "gideon.household.Lodge9",
+   "home_space": "Lodge9",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61",
+   "name": "Aurelia Hul-Keeth",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home36",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "Speaker of the civic council",
+   "wealth": "W5",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Lukiul elder of a spice family who lost her mother to the An-Xileel's weapon in 4E 48; she has spoken for the council for eleven years and has never once let an Archwarden past the city's gates.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The council has put the Hist-cutting deed before the judge and will not let the Archwarden's people past the gates.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/conflict"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 3
+    }
+   ],
+   "personality": {
+    "situation": "A Lukiul elder of a spice family who lost her mother to the An-Xileel's weapon in 4E 48; she has spoken for the council for eleven years and has never once let an Archwarden past the city's gates",
+    "attitude": "grand",
+    "cares": "the Speaker of the civic council, the household's living and the city's quarrel over the Hist cutting",
+    "register": "careful",
+    "why": "follows from the trade (Speaker of the civic council), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
+   "name": "Hortensia Vel",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home33",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "judge of the civic court",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She trained under the last judge the Empire appointed and still signs her rulings in the Imperial form. The Hist-cutting case has sat on her bench a season.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 2
+    }
+   ],
+   "personality": {
+    "situation": "She trained under the last judge the Empire appointed and still signs her rulings in the Imperial form",
+    "attitude": "curt",
+    "cares": "the judge of the civic court, the household's living and the city's quarrel over the Hist cutting",
+    "register": "official",
+    "why": "follows from the trade (judge of the civic court), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.KS1R8HH0ZFT652AQKRDQBFWNK8",
+   "name": "Lucan Severinus",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home31",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "copyist and scholar of old inscriptions",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its hall.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its hall",
+    "attitude": "civil",
+    "cares": "the copyist and scholar of old inscriptions, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (copyist and scholar of old inscriptions), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY",
+   "name": "Marcia Tullus",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeCastleGateTollHouse",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "toll clerk of the Castle Gate",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She takes Giovesse's gate-toll and counts the eel baskets that pass the Castle Gate.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "She takes Giovesse's gate-toll and counts the eel baskets that pass the Castle Gate",
+    "attitude": "curt",
+    "cares": "the toll clerk of the Castle Gate, the household's living and the city's quarrel over the Hist cutting",
+    "register": "official",
+    "why": "follows from the trade (toll clerk of the Castle Gate), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.AC7CZ7ZADEKY5V61DDDXK9X6XZ",
+   "name": "Teeka-Vel",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeCastleGateTollHouse",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "toll clerk of the Coach Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He reads every seal on the bales going out on the Blackwood Road and lets nothing through that he cannot read.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "He reads every seal on the bales going out on the Blackwood Road and lets nothing through that he cannot read",
+    "attitude": "curt",
+    "cares": "the toll clerk of the Coach Gate, the household's living and the city's quarrel over the Hist cutting",
+    "register": "official",
+    "why": "follows from the trade (toll clerk of the Coach Gate), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.VAFQBJEWH9K2FZ1QNRT122C9GG",
+   "name": "Yusra at-Hadri",
+   "sex": "female",
+   "race": "RedguardRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeCastleBankTallyHouse",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "tally clerk of the Castle Bank",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She keeps the bank's tally of coin owed on the Leyawiin trade.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.X0CWJ63Q640E9EE81RQY4GN245",
+     "kind": "works-for"
+    }
+   ],
+   "personality": {
+    "situation": "She keeps the bank's tally of coin owed on the Leyawiin trade",
+    "attitude": "civil",
+    "cares": "the tally clerk of the Castle Bank, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (tally clerk of the Castle Bank), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.9MWK8HWRTXD2H97GA11HAPPHP2",
+   "name": "Wets-the-Ink",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeCastleBankTallyHouse",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "tally clerk of the Castle Bank",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A quick Lukiul hand who copies the bank's folios; the name was meant as a joke and she kept it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.VAFQBJEWH9K2FZ1QNRT122C9GG",
+     "kind": "works-for"
+    }
+   ],
+   "personality": {
+    "situation": "A quick Lukiul hand who copies the bank's folios; the name was meant as a joke and she kept it",
+    "attitude": "civil",
+    "cares": "the tally clerk of the Castle Bank, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (tally clerk of the Castle Bank), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5",
+   "name": "Captain Severus Arrius",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home32",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "captain of the Gideon watch; leads the watch",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He rows down to Gideon South Watch himself when the smugglers grow bold, and he wants the smuggler held at Fort Silvermoth handed over to Gideon's court.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 2
+    }
+   ],
+   "personality": {
+    "situation": "He rows down to Gideon South Watch himself when the smugglers grow bold, and he wants the smuggler held at Fort Silvermoth handed over to Gideon's court",
+    "attitude": "curt",
+    "cares": "the captain of the Gideon watch; leads the watch, the household's living and the city's quarrel over the Hist cutting",
+    "register": "brisk",
+    "why": "follows from the trade (captain of the Gideon watch; leads the watch), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.ANQ3CT8VNFMKEXGFXDW982KYYT",
+   "name": "Gaius Torquis",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Custody",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "warder of the Gideon watch at the custody house; keeps the cells by day",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He keeps the custody house's cells by day and signs in every prisoner the watch brings, in the Imperial hand he learned in a Leyawiin garrison.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "He keeps the custody house's cells by day and signs in every prisoner the watch brings, in the Imperial hand he learned in a Leyawiin garrison",
+    "attitude": "curt",
+    "cares": "the warder of the Gideon watch at the custody house; keeps the cells by day, the household's living and the city's quarrel over the Hist cutting",
+    "register": "official",
+    "why": "follows from the trade (warder of the Gideon watch at the custody house; keeps the cells by day), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.Z0YDY0J1N1A5WCQRXBFSZNCS8E",
+   "name": "Seeka-Neth",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Custody",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "warder of the Gideon watch at the custody house; keeps the cells by night",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Lukiul who took the night watch at the cells because she keeps her rest by day, and who knows every drunk of the quay by name.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "A Lukiul who took the night watch at the cells because she keeps her rest by day, and who knows every drunk of the quay by name",
+    "attitude": "curt",
+    "cares": "the warder of the Gideon watch at the custody house; keeps the cells by night, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (warder of the Gideon watch at the custody house; keeps the cells by night), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.NEYG65TF7A2V17NN1P76N6YTYZ",
+   "name": "Calvia Ennodius",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Retreat",
+    "role": "head"
+   },
+   "role": "priest",
+   "trade": "priestess of Dibella",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "The temple's priestess, who teaches that Dibella was worshipped here by the Kothringi long before the Empire came.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "The temple's priestess, who teaches that Dibella was worshipped here by the Kothringi long before the Empire came",
+    "attitude": "civil",
+    "cares": "the priestess of Dibella, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (priestess of Dibella), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.D93Y806C7C5RV77M0G8J0NV3W4",
+   "name": "Dips-the-Wick",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home15",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "chandler to the temple",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He dips the temple's candles and sells offerings at the temple entry.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.NEYG65TF7A2V17NN1P76N6YTYZ",
+     "kind": "works-for"
+    }
+   ],
+   "personality": {
+    "situation": "He dips the temple's candles and sells offerings at the temple entry",
+    "attitude": "civil",
+    "cares": "the chandler to the temple, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (chandler to the temple), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP",
+   "name": "Junia Seeleesh",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.BathInn",
+    "role": "head"
+   },
+   "role": "innkeeper",
+   "trade": "keeper of the Blackwood Baths",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Lukiul bath-keeper who learnt to cook for foreign stomachs from her grandmother and charges travellers double for the mud.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The Company's new factor drinks at the baths and asks too many questions about the salvage of the Grey Heron.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/conflict"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "A Lukiul bath-keeper who learnt to cook for foreign stomachs from her grandmother and charges travellers double for the mud",
+    "attitude": "warm",
+    "cares": "the keeper of the Blackwood Baths, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (keeper of the Blackwood Baths), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.E8AWFS8043Z8SHECCS9ZPVEGSE",
+   "name": "Faustina Ree",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home29",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "mender of pilgrims' and fighters' gear",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She patches the boots and cloaks of pilgrims and the fighters' wraps and padding at the cloth bay of the arena yard, under its shears sign.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "She patches the boots and cloaks of pilgrims and the fighters' wraps and padding at the cloth bay of the arena yard, under its shears sign",
+    "attitude": "civil",
+    "cares": "the mender of pilgrims' and fighters' gear, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (mender of pilgrims' and fighters' gear), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN",
+   "name": "Ovinius Calo",
+   "cast": "npc.mn.ovinius-calo",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home16",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "relic dealer at the south arena yard's stall",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia",
+    "attitude": "warm",
+    "cares": "the relic dealer at the south arena yard's stall, the household's living and the city's quarrel over the Hist cutting",
+    "register": "salesman",
+    "why": "follows from the trade (relic dealer at the south arena yard's stall), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.MAC010PX303N4V4XG7BDM7JSMQ",
+   "name": "Opilia Cassena",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeCompany",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "Master of the Topal Bay Company",
+   "wealth": "W5",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "The Company's master, who wants the bay's trade for the Company and the pirates gone.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Topal Bay Company",
+     "rank": 3
+    }
+   ],
+   "personality": {
+    "situation": "The Company's master, who wants the bay's trade for the Company and the pirates gone",
+    "attitude": "grand",
+    "cares": "the Master of the Topal Bay Company, the household's living and the city's quarrel over the Hist cutting",
+    "register": "careful",
+    "why": "follows from the trade (Master of the Topal Bay Company), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW",
+   "name": "Earanwe",
+   "sex": "female",
+   "race": "HighElfRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home27",
+    "role": "head"
+   },
+   "role": "spell-trader",
+   "trade": "the Company's mage",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "An Altmer the Company hired out of Leyawiin; she sells the old schools of Destruction and Conjuration to anyone with Company coin.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.MAC010PX303N4V4XG7BDM7JSMQ",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Topal Bay Company",
+     "rank": 1
+    }
+   ],
+   "personality": {
+    "situation": "An Altmer the Company hired out of Leyawiin; she sells the old schools of Destruction and Conjuration to anyone with Company coin",
+    "attitude": "grand",
+    "cares": "the the Company's mage, the household's living and the city's quarrel over the Hist cutting",
+    "register": "careful",
+    "why": "follows from the trade (the Company's mage), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.R76VGAAE893Z6S21RM1YF73GSA",
+   "name": "Hamid al-Tarik",
+   "sex": "male",
+   "race": "RedguardRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home35",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "the Company's sworn guard",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Redguard sellsword who watches the Company's strongroom door.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.MAC010PX303N4V4XG7BDM7JSMQ",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Topal Bay Company",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "A Redguard sellsword who watches the Company's strongroom door",
+    "attitude": "civil",
+    "cares": "the the Company's sworn guard, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (the Company's sworn guard), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.JBXNW9TRZX0HHQ3YVX500AXG3K",
+   "name": "Nuxal-Tei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeCastleBankFactors",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "factor of the Topal Bay Company",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Lukiul factor of the Company who handles its newcomers and wants her own share of its trade.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.MAC010PX303N4V4XG7BDM7JSMQ",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Topal Bay Company",
+     "rank": 2
+    }
+   ],
+   "personality": {
+    "situation": "A Lukiul factor of the Company who handles its newcomers and wants her own share of its trade",
+    "attitude": "civil",
+    "cares": "the factor of the Topal Bay Company, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (factor of the Topal Bay Company), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.WFZ3603YP85K0TC6GGKNW5XMR9",
+   "name": "Varro Hixeet",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeCastleBankFactors",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "harbour officer of the port customs",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her partner, the council's harbour officer, who inspects goods at the port customs, sold the Company the salvage of the Grey Heron, and receives the Brethren lookouts' count of ships in the bay.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.JBXNW9TRZX0HHQ3YVX500AXG3K",
+     "kind": "partner-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "Her partner, the council's harbour officer, who inspects goods at the port customs, sold the Company the salvage of the Grey Heron, and receives the Brethren lookouts' count of ships in the bay",
+    "attitude": "curt",
+    "cares": "the harbour officer of the port customs, the household's living and the city's quarrel over the Hist cutting",
+    "register": "official",
+    "why": "follows from the trade (harbour officer of the port customs), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+   "name": "Gaxeel Ironhand",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home30",
+    "role": "head"
+   },
+   "role": "smith",
+   "trade": "the town smith by the arena, the Company's smith",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A smith out of Gul-Tej who came downriver with the salt and iron trade and stayed in the lamp repairer's old house by the smithy; he works the Company's iron under contract and forges its banded shield, and mends the fighters' blades at the smith bay of the arena yard, under its anvil sign, in the afternoons.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.MAC010PX303N4V4XG7BDM7JSMQ",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Topal Bay Company",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "A smith out of Gul-Tej who came downriver with the salt and iron trade and stayed in the lamp repairer's old house by the smithy; he works the Company's iron under contract and forges its banded shield, and mends the fighters' blades at the smith bay of the arena yard, under its anvil sign, in the afternoons",
+    "attitude": "curt",
+    "cares": "the the town smith by the arena, the Company's smith, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (the town smith by the arena, the Company's smith), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+   "name": "Meeh-Sei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeHerbalist",
+    "role": "head"
+   },
+   "role": "apothecary",
+   "trade": "herbalist of Marsh Physic",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Lukiul herbalist who buys herbs from Hixinoag's dealers and sells potions a foreigner can drink.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y",
+     "kind": "friend-of"
+    }
+   ],
+   "personality": {
+    "situation": "A Lukiul herbalist who buys herbs from Hixinoag's dealers and sells potions a foreigner can drink",
+    "attitude": "warm",
+    "cares": "the herbalist of Marsh Physic, the household's living and the city's quarrel over the Hist cutting",
+    "register": "careful",
+    "why": "follows from the trade (herbalist of Marsh Physic), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+   "name": "Titus Faenius",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Shopfloor",
+    "role": "head"
+   },
+   "role": "merchant",
+   "trade": "keeper of Blackwood Way Provisions",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Topal Bay Company",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith",
+    "attitude": "warm",
+    "cares": "the keeper of Blackwood Way Provisions, the household's living and the city's quarrel over the Hist cutting",
+    "register": "salesman",
+    "why": "follows from the trade (keeper of Blackwood Way Provisions), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.X5BPK79DAEMN4M2JMP2YVS58ZH",
+   "name": "Drusus Faleria",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home40",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "a fixer of the Ruction Ring",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A fixer who buys cheap and sells dear from a screened counter under the arena, and sleeps in the old pilgrims' wash room a short walk from the Ring.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Ruction Ring",
+     "rank": 0
+    }
+   ],
+   "personality": {
+    "situation": "A fixer who buys cheap and sells dear from a screened counter under the arena, and sleeps in the old pilgrims' wash room a short walk from the Ring",
+    "attitude": "warm",
+    "cares": "the a fixer of the Ruction Ring, the household's living and the city's quarrel over the Hist cutting",
+    "register": "arch",
+    "why": "follows from the trade (a fixer of the Ruction Ring), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.GX4BJ43XNGV3XQ75AB346G7ZHP",
+   "name": "Ma'zahra",
+   "sex": "female",
+   "race": "KhajiitRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home14",
+    "role": "head"
+   },
+   "role": "carter",
+   "trade": "carter at the Coach Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Khajiit carter who drives the old roads to Gul-Tej, Slough Point and Soulrest and mends her own harness at home.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "A Khajiit carter who drives the old roads to Gul-Tej, Slough Point and Soulrest and mends her own harness at home",
+    "attitude": "civil",
+    "cares": "the carter at the Coach Gate, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (carter at the Coach Gate), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.QYAS53JGQG7SHYKSVRMXE96744",
+   "name": "Seeks-Kesh",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge4",
+    "role": "head"
+   },
+   "role": "boatman",
+   "trade": "channel pilot and the Soulrest coaster's pilot",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold",
+    "attitude": "civil",
+    "cares": "the channel pilot and the Soulrest coaster's pilot, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (channel pilot and the Soulrest coaster's pilot), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.G1C2JF83N7X3MP6Z37EJJQH84N",
+   "name": "Heem-Tolu",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home20",
+    "role": "head"
+   },
+   "role": "boatman",
+   "trade": "keeper of the rootworm stop",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She keeps the red-clay pool where the rootworm comes up and sends riders back to Helstrom; her family has held the deed to the Hist garden since the Empire wrote it, and she has brought it to the judge every week this season.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.HRWPX92WFG2X0N8QWG6B03MM5E",
+     "kind": "kin-of"
+    }
+   ],
+   "personality": {
+    "situation": "She keeps the red-clay pool where the rootworm comes up and sends riders back to Helstrom; her family has held the deed to the Hist garden since the Empire wrote it, and she has brought it to the judge every week this season",
+    "attitude": "civil",
+    "cares": "the keeper of the rootworm stop, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (keeper of the rootworm stop), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "name": "Cassius Nerva",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home18",
+    "role": "head"
+   },
+   "role": "trainer",
+   "trade": "spice broker and merchant councillor",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and lost a whole cargo on the Pale Harvest.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 2
+    }
+   ],
+   "personality": {
+    "situation": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and lost a whole cargo on the Pale Harvest",
+    "attitude": "warm",
+    "cares": "the spice broker and merchant councillor, the household's living and the city's quarrel over the Hist cutting",
+    "register": "salesman",
+    "why": "follows from the trade (spice broker and merchant councillor), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.X0CWJ63Q640E9EE81RQY4GN245",
+   "name": "Flavia Castellan",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home25",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "master of the Castle Bank counting house",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She lends on the Leyawiin trade and sits on the council's lesser bench.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [
+    {
+     "faction": "The Gideon civic council",
+     "rank": 2
+    }
+   ],
+   "personality": {
+    "situation": "She lends on the Leyawiin trade and sits on the council's lesser bench",
+    "attitude": "curt",
+    "cares": "the master of the Castle Bank counting house, the household's living and the city's quarrel over the Hist cutting",
+    "register": "careful",
+    "why": "follows from the trade (master of the Castle Bank counting house), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y",
+   "name": "Oleen-Ta",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home17",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "herb sorter",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sorts the herbs Hixinoag sends and sells them from a stall in the Spice market.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "She sorts the herbs Hixinoag sends and sells them from a stall in the Spice market",
+    "attitude": "warm",
+    "cares": "the herb sorter, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (herb sorter), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF",
+   "name": "Pullus Deeh",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home21",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "arcade baker",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He bakes for the arcade and the eating house before the city wakes, and sells bread and skewers to the arena crowd at the west vomitory's food stand after noon.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "He bakes for the arcade and the eating house before the city wakes, and sells bread and skewers to the arena crowd at the west vomitory's food stand after noon",
+    "attitude": "warm",
+    "cares": "the arcade baker, the household's living and the city's quarrel over the Hist cutting",
+    "register": "brisk",
+    "why": "follows from the trade (arcade baker), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.66VS3V4VSRQNTAB4CECYHFH5G7",
+   "name": "Faendir",
+   "sex": "male",
+   "race": "WoodElfRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home23",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "road courier",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Bosmer courier who runs letters to Leyawiin and carries the Naka-Desh of Reek-Anu's message to whoever will take it on.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "A Bosmer courier who runs letters to Leyawiin and carries the Naka-Desh of Reek-Anu's message to whoever will take it on",
+    "attitude": "civil",
+    "cares": "the road courier, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (road courier), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.Z6PEPKXD510V8SKSGFF6T0NT8F",
+   "name": "Smokes-the-Eel",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home24",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "fish smoker",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He smokes eel and fish over green wood and sells them at the fish court.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+     "kind": "rival-of"
+    }
+   ],
+   "personality": {
+    "situation": "He smokes eel and fish over green wood and sells them at the fish court",
+    "attitude": "civil",
+    "cares": "the fish smoker, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (fish smoker), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G",
+   "name": "Sabina Hissel",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home28",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "keeper of the arcade eating house",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She serves the arcade's workers swamp stew and Leyawiin bread at shared tables.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "She serves the arcade's workers swamp stew and Leyawiin bread at shared tables",
+    "attitude": "civil",
+    "cares": "the keeper of the arcade eating house, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (keeper of the arcade eating house), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.00VGN61H54DBBTYDY7P9TAMMN3",
+   "name": "Neeta Kur",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home34",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "herb-basket weaver",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her family came back from Hixinoag after Umbriel; she weaves herb baskets and sells herbs to pilgrims.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "Her family came back from Hixinoag after Umbriel; she weaves herb baskets and sells herbs to pilgrims",
+    "attitude": "civil",
+    "cares": "the herb-basket weaver, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (herb-basket weaver), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.61MS89NJVGW1SKGK60JYMTSMXW",
+   "name": "Uta-Meeh",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home37",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "cobbler of the east wall",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She makes boots for the watch and the carters.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "She makes boots for the watch and the carters",
+    "attitude": "civil",
+    "cares": "the cobbler of the east wall, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (cobbler of the east wall), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3",
+   "name": "Tavius Sharp-Tooth",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home38",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "quay eel dealer",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court, and pays the council's landing toll with bad grace.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court, and pays the council's landing toll with bad grace",
+    "attitude": "curt",
+    "cares": "the quay eel dealer, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (quay eel dealer), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.1FHTQCXW4NY503ADPTEEVT6ETT",
+   "name": "Khajiit-Who-Strikes",
+   "sex": "female",
+   "race": "KhajiitRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home41",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "the Ruction Ring's novice fighter",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Jo'zhira, called Who-Strikes in the Ring, came up the Leyawiin road as a caravan cat and stayed for the fights; she fights the novice bouts and loses more than she wins.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "Jo'zhira, called Who-Strikes in the Ring, came up the Leyawiin road as a caravan cat and stayed for the fights; she fights the novice bouts and loses more than she wins",
+    "attitude": "curt",
+    "cares": "the the Ruction Ring's novice fighter, the household's living and the city's quarrel over the Hist cutting",
+    "register": "brisk",
+    "why": "follows from the trade (the Ruction Ring's novice fighter), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.X4BVTJG92MYC7NSKV32JWV7JS9",
+   "name": "Neetra-Ussa",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeUpperGateEelSeller",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "eel seller from Giovesse",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her family came from Giovesse; she sells eels inside the Castle Gate and pays the gate-toll.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.JVDBNYH7PMSBAM735PK943G7S9",
+     "kind": "friend-of"
+    }
+   ],
+   "personality": {
+    "situation": "Her family came from Giovesse; she sells eels inside the Castle Gate and pays the gate-toll",
+    "attitude": "civil",
+    "cares": "the eel seller from Giovesse, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (eel seller from Giovesse), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.JTETGSPPCABYXBF660A51D1FHX",
+   "name": "Okeel-Wan",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeUpperGateEelSeller",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "eel fisher",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He fishes the castle moat's eels at dawn.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.X4BVTJG92MYC7NSKV32JWV7JS9",
+     "kind": "partner-of"
+    }
+   ],
+   "personality": {
+    "situation": "He fishes the castle moat's eels at dawn",
+    "attitude": "civil",
+    "cares": "the eel fisher, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (eel fisher), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.JVDBNYH7PMSBAM735PK943G7S9",
+   "name": "Tsalla-Mei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeUpperGateHerbDryer",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "herb dryer",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She dries herbs in the north curtain and sells them beside the eel seller.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "She dries herbs in the north curtain and sells them beside the eel seller",
+    "attitude": "civil",
+    "cares": "the herb dryer, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (herb dryer), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.8MXES5GT1P5ZRZ4R67NSBQ39X0",
+   "name": "Hul-Xeeth",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeUpperGateHerbDryer",
+    "role": "partner"
+   },
+   "role": "resident",
+   "trade": "herb dryer",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her partner, who turns the drying herbs on the sill bench and carries them to the gate court.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.JVDBNYH7PMSBAM735PK943G7S9",
+     "kind": "partner-of"
+    }
+   ],
+   "personality": {
+    "situation": "Her partner, who turns the drying herbs on the sill bench and carries them to the gate court",
+    "attitude": "civil",
+    "cares": "the herb dryer, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (herb dryer), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.F2N7KF7AYTQGY0099MNYCVPZ9V",
+   "name": "Ysolde Marrec",
+   "sex": "female",
+   "race": "BretonRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home19",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "the temple's bard and singer",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Breton singer from Leyawiin who rents the old laundry rooms off the quay and sings at the temple; on some days she walks to the hall at Kyrenos to hear its columns sing.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.NEYG65TF7A2V17NN1P76N6YTYZ",
+     "kind": "friend-of"
+    }
+   ],
+   "personality": {
+    "situation": "A Breton singer from Leyawiin who rents the old laundry rooms off the quay and sings at the temple; on some days she walks to the hall at Kyrenos to hear its columns sing",
+    "attitude": "civil",
+    "cares": "the the temple's bard and singer, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (the temple's bard and singer), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.HRWPX92WFG2X0N8QWG6B03MM5E",
+   "name": "Vibius Tsaxi",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home26",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "seed sorter of the garden ward",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Heem-Tolu's cousin of the garden ward, who grinds the ward's seed in the old spice mill and sells its produce and seeds from the stall of the east arena yard.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "Heem-Tolu's cousin of the garden ward, who grinds the ward's seed in the old spice mill and sells its produce and seeds from the stall of the east arena yard",
+    "attitude": "civil",
+    "cares": "the seed sorter of the garden ward, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (seed sorter of the garden ward), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "name": "Ri'shana",
+   "sex": "female",
+   "race": "KhajiitRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Home22",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "seller of Onkobra pottery",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Khajiit who brings red-clay pots from the Onkobra delta and sells them in the Spice market; she ships her pots on the Soulrest coaster and sleeps in its hold while it lies at the quay.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "A Khajiit who brings red-clay pots from the Onkobra delta and sells them in the Spice market; she ships her pots on the Soulrest coaster and sleeps in its hold while it lies at the quay",
+    "attitude": "warm",
+    "cares": "the seller of Onkobra pottery, the household's living and the city's quarrel over the Hist cutting",
+    "register": "salesman",
+    "why": "follows from the trade (seller of Onkobra pottery), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.XVQJTA74MXJDA2E1ZMC942E67Q",
+   "name": "Gemma Ruso",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeWeaver",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "linen weaver",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She weaves linen for the baths and the temple.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0",
+     "kind": "friend-of"
+    }
+   ],
+   "personality": {
+    "situation": "She weaves linen for the baths and the temple",
+    "attitude": "civil",
+    "cares": "the linen weaver, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (linen weaver), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0",
+   "name": "Dyes-Her-Hands",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.HomeDyer",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "cloth dyer",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her hands are red to the elbow from the madder vats; she dyes the weaver's linen.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "Her hands are red to the elbow from the madder vats; she dyes the weaver's linen",
+    "attitude": "curt",
+    "cares": "the cloth dyer, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (cloth dyer), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.50ZYHSWK9FVTQ5K4P8Q4Z0F8F8",
+   "name": "Jeela-Ruus",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge1",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "landing guide",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She guides strangers across the rope walks to the right lodge for a coin.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "She guides strangers across the rope walks to the right lodge for a coin",
+    "attitude": "civil",
+    "cares": "the landing guide, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (landing guide), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.DNMW35MBAWKKFDXTR772KXW7EN",
+   "name": "Paxa",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge1",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "the landing guide's child",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He fishes from the lodge's landing.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.50ZYHSWK9FVTQ5K4P8Q4Z0F8F8",
+     "kind": "child-of"
+    }
+   ],
+   "personality": {
+    "situation": "He fishes from the lodge's landing",
+    "attitude": "civil",
+    "cares": "his fishing and the landing",
+    "register": "plain",
+    "why": "follows from the trade (the landing guide's child), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.C9954SNWVQEPT7814WGPQKGDK6",
+   "name": "Hixal",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge2",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "net-needle maker",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He cuts net needles from bone and reed.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "He cuts net needles from bone and reed",
+    "attitude": "civil",
+    "cares": "the net-needle maker, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (net-needle maker), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.23D4N8V7P82RYX1SDRK7SMEDF0",
+   "name": "Weesha-Tel",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge3",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "canoe-cloth mender",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She stitches the canoes' sail cloth on a rail by the water.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "She stitches the canoes' sail cloth on a rail by the water",
+    "attitude": "civil",
+    "cares": "the canoe-cloth mender, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (canoe-cloth mender), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.RWZAQ9MRQ4WGV5PMN46Y9022RM",
+   "name": "Tsux-Nei",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge6",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "fibre dresser",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He scrapes reed fibre for the roper's cord.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "He scrapes reed fibre for the roper's cord",
+    "attitude": "civil",
+    "cares": "the fibre dresser, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (fibre dresser), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.7ARD3QZYXBM2NH4748F5ESV51V",
+   "name": "Ree-Sheeh",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge7",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "herb-boat keeper",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Saxhleel of the water district who tends the Hist cutting in the garden and says no clerk's paper can own a Hist.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "gideon.G1C2JF83N7X3MP6Z37EJJQH84N",
+     "kind": "rival-of"
+    }
+   ],
+   "personality": {
+    "situation": "A Saxhleel of the water district who tends the Hist cutting in the garden and says no clerk's paper can own a Hist",
+    "attitude": "civil",
+    "cares": "the herb-boat keeper, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (herb-boat keeper), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.BD6K01D3J37ETE5C6CPAFWWGKB",
+   "name": "Moon-Shell",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge8",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "paddle maker",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen",
+    "attitude": "civil",
+    "cares": "the paddle maker, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (paddle maker), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.50FE4VS484CV1YZV605GDPEHN1",
+   "name": "Uxith-Tal",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Lodge9",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "tide watcher",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She keeps the tide's ledger and signals the boats from the lodge's shelf.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/economy"
+     ]
+    }
+   ],
+   "relations": [],
+   "personality": {
+    "situation": "She keeps the tide's ledger and signals the boats from the lodge's shelf",
+    "attitude": "civil",
+    "cares": "the tide watcher, the household's living and the city's quarrel over the Hist cutting",
+    "register": "plain",
+    "why": "follows from the trade (tide watcher), their standing in the city and their own lot"
+   }
+  }
+ ]
+}
