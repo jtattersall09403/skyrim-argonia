@@ -350,3 +350,12 @@ def test_a_room_entered_from_inside_another_is_locked_on_the_door_back_to_it():
             {"id": "s", "space": "Shop", "door": {"to_space": "exterior"}}]
     assert [d["id"] for d in doors.way_in(refs, "Home", "Market")] == ["h"]   # the hatch's pair, not its back room
     assert [d["id"] for d in doors.way_in(refs, "Shop")] == ["s"]
+
+
+def test_a_hatch_is_known_by_its_name_camel_case_and_all():
+    from tools.places.draft import doors as ddoors
+    for name in ("ArgoniaKitGideon_ARGGidHatch", "Argonia/Gideon/ARGGidHatch.nif", "CellarHatch01", "hatch", "TrapDoor",
+                 "trap door", "Hatch_Wood"):
+        assert ddoors.HATCH_RE.search(name), name
+    for name in ("ThatchHut01", "THATCHROOF", "thatched", "Hatchet01", "WoodenDoor"):
+        assert not ddoors.HATCH_RE.search(name), name

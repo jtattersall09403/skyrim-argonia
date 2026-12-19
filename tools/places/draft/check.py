@@ -618,7 +618,7 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
         if g["give_kind_id"] in people.PERSON_GIVES and g["seq"] not in given:
             bad.append(f"promised {g['give_kind_id']} ({g.get('detail')}) has nobody giving it")
     bad += trainer_faults(folk)
-    sleepers = [p for p in folk if p["role"] not in people.NO_BED]   # innkeepers keep the inn all night (Skyrim)
+    sleepers = [p for p in folk if people.needs_bed(p)]   # innkeepers keep the inn all night, a band its post (Skyrim)
     if beds_total < len(sleepers):
         bad.append(f"{len(sleepers)} sleepers for {beds_total} beds")
     use: dict = {}
@@ -631,7 +631,8 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
                 bad.append(f"{p['id']} ({p['role']}) sleeps, but the role keeps its post all day and night")
             continue
         if not p.get("bed"):
-            bad.append(f"{p['id']} ({p['role']}) has no bed")
+            if people.needs_bed(p):
+                bad.append(f"{p['id']} ({p['role']}) has no bed")
             continue
         k = (p["bed"]["space"], p["bed"]["ref"])
         if k not in bed_refs:
@@ -663,7 +664,7 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     from tools.places.demographics import cast_races
     races = cast_races(place_id, places)      # a person cast as a Nord may stand on a Nord actor
     for p in folk:
-        if p["role"] == "guard" and len((p.get("patrol") or {}).get("points") or []) < 2:
+        if people.needs_patrol(p) and len((p.get("patrol") or {}).get("points") or []) < 2:
             bad.append(f"guard {p['id']} has no patrol")
         if not p.get("base_from"):
             bad.append(f"{p['id']} ({p['role']}) has no actor base")

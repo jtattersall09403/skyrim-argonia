@@ -43,6 +43,18 @@ ROLE_MATCH = {
 }
 INDOOR = {"innkeeper", "spell-trader"}
 NO_BED = {"innkeeper"}
+
+
+def needs_bed(p: dict) -> bool:
+    """Whether a person of the place sleeps in a bed of its own: everyone but an innkeeper (who keeps the inn day and
+    night) and a hostile band's member with no bed given, who keeps their post as Skyrim's bandit sentries do
+    (place-npcs, How complete people are: hostiles have none)."""
+    return p.get("role") not in NO_BED and not (p.get("aggression") == "aggressive" and not p.get("bed"))
+
+
+def needs_patrol(p: dict) -> bool:
+    """Whether a guard walks a patrol: a place's watch does; a hostile band's sentry stands its post."""
+    return p.get("role") == "guard" and p.get("aggression") != "aggressive"
 OUTDOOR_WORK = {"smith"}  # a smith works the forge in the yard       # Skyrim's innkeepers keep the inn all day and night: one 24-hour package, no bed
 STATION_OWNER = {"forge": "smith", "anvil": "smith", "grindstone": "smith", "armour-workbench": "smith",
                  "smelter": "smith", "tanning-rack": "smith", "alchemy-lab": "apothecary",
