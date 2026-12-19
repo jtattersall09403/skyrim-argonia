@@ -1099,3 +1099,4 @@
 {"item": "ask:i131-38", "state": "start", "by": "roads lane ad4152c263617000c", "evidence": "roads lane ad4152c263617000c", "at": "2026-12-19T16:10:42Z"}
 {"item": "ask:i131-39", "state": "start", "by": "roads lane ad4152c263617000c", "evidence": "roads lane ad4152c263617000c", "at": "2026-12-19T16:10:59Z"}
 {"item": "ask:i131-40", "state": "start", "by": "localmap lane af36334c6908ea321", "evidence": "localmap lane af36334c6908ea321", "at": "2026-12-19T16:11:16Z"}
+{"item": "ask:i132-1", "state": "start", "by": "precision lane a5b27cbf4ad77372d", "evidence": "precision lane a5b27cbf4ad77372d", "at": "2026-12-19T16:11:32Z"}
