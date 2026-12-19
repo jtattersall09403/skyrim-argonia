@@ -86,7 +86,13 @@ quests_part() {
 # Argonia.esp (spells, books, the generic quests' records the scenes and quests plugins name) built from its YAML
 # whenever its source or builder moved, so the scenes and quests below are built over it and the checked game files carries it
 argonia=out/Argonia.esp
-argonia_key=$(input_key @argonia -- plugin/Argonia tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
+# keyed by what its build reads: the YAML, the tool's files its `fixup` and `seq` reach (tooling/argonia_seed_files.py),
+# and the load order `fixup` reads (the staged profile's lists, each staged row's stamp, the world file); a quest-only
+# C# file moves nothing (#131: 35 of 223 tool commits, 1 to 19 Dec)
+mo2p="$HOME/.argonia/stack/MO2/profiles/Argonia"
+mapfile -t argonia_in < <(python3 tooling/argonia_seed_files.py; echo "$mo2p/plugins.txt"; echo "$mo2p/modlist.txt"
+  echo "${ARGONIA_WORLD_ESM:-$esm}"; ls "$HOME"/.argonia/stack/staged/*.json 2>/dev/null | grep -v '\.files\.json$')
+argonia_key=$(input_key @argonia "${argonia_in[@]}" -- plugin/Argonia "${KEY_BUILD_NOISE[@]}")
 if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: sources unchanged, $argonia kept"; else
   if bash tools/ArgoniaPlugin/plugin.sh build; then key_mark argonia "$argonia_key"
   else red "Argonia.esp: plugin.sh build failed (above)$( [ -f "$argonia" ] && echo ": the steps below read the last one built")"; fi

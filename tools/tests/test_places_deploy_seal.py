@@ -96,7 +96,8 @@ def test_the_record_names_the_seals_commit(tmp_path):
 
 def test_argonia_esp_is_rebuilt_when_its_source_moves_and_is_sealed_and_laid():
     s = (GPU / "places_deploy.sh").read_text()
-    assert 'argonia_key=$(input_key @argonia -- plugin/Argonia tools/ArgoniaPlugin' in s
+    assert 'argonia_key=$(input_key @argonia "${argonia_in[@]}" -- plugin/Argonia' in s
+    assert "tooling/argonia_seed_files.py" in s and "plugins.txt" in s and '$esm}' in s
     assert "plugin.sh build" in s
     for key in ("scenes_in()", "quests_in()", "lay_key=$(input_key"):
         line = next(ln for ln in s.splitlines() if ln.lstrip().startswith(key))

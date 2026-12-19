@@ -48,6 +48,12 @@ are seeded alone into `ArgoniaProvingGround.esp` by `plugin.sh pg-test` and depl
 ([block-test](../../../docs/design/block-test.md)). The seed runs `python3 -m tools.questform proven` on every form:
 a shape no walk has proven is reported, never refused.
 
+Argonia.esp is made again by the game files check only when what its build reads moves: `plugin/Argonia`, the tool
+files `fixup` and `seq` reach (`python3 tooling/argonia_seed_files.py` lists them), the staged load order and the world
+file. A new C# file the build reaches is named by a type in a reached file, so the list finds it by itself; an
+extension method, a partial type or a static using in a file outside the list makes it key every file, so write the
+build's helpers as plain named types.
+
 - **The new world's quests are built apart**: `tooling/job_guard.sh run quests -- bash tools/ArgoniaPlugin/plugin.sh
   quests [ids]` compiles each record of `newworld/story/quests/`, lists every quest's refusal in one dry pass (fix
   them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares
