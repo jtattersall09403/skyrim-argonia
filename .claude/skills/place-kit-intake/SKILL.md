@@ -65,7 +65,12 @@ namespace, sections), and the place has empty `people`, `paths`, `clear` and `le
 Before the first plan, extract the place's ground bundle wide enough for its land rows
 (`python -m tools.places extract --ground <place> --radius-m <m>`: the farthest land cell's corner from the pin). The
 source bundle `src.kit.<place>` is then made on demand by the tools that read it, from the kit table and that ground
-(`kit_intake.ensure_bundle`); nothing is extracted for it.
+(`kit_intake.ensure_bundle`, the studio page among them); nothing is extracted for it.
+
+Every row keeps its `kit` field: by it the checks take the kit's pieces as built. Two pieces the kit placed together
+(ivy on a wall, a stair cheek in its flight) are never an overlap, and a door with a kit `slot` stands as the kit
+hung it in its building. A piece of ours laid into a kit piece is still judged, so never copy a `kit` field onto a
+row you add.
 
 ## 4. Interiors
 
