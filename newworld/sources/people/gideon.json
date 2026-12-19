@@ -2178,7 +2178,12 @@
      ]
     }
    ],
-   "relations": [],
+   "relations": [
+    {
+     "to": "gideon.DNMW35MBAWKKFDXTR772KXW7EN",
+     "kind": "parent-of"
+    }
+   ],
    "personality": {
     "situation": "She guides strangers across the rope walks to the right lodge for a coin",
     "attitude": "civil",
@@ -2214,12 +2219,7 @@
      ]
     }
    ],
-   "relations": [
-    {
-     "to": "gideon.50ZYHSWK9FVTQ5K4P8Q4Z0F8F8",
-     "kind": "child-of"
-    }
-   ],
+   "relations": [],
    "personality": {
     "situation": "He fishes from the lodge's landing",
     "attitude": "civil",

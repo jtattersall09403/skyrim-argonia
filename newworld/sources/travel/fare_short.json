@@ -3,6 +3,9 @@
  "lines": {
   "helstrom.C2855503QH3SHVRJDJSG1E9MKM": "{fare} gold for the ride, stranger. Come back with the coin in your hand.",
   "helstrom.YFMTJK20VGQ52AK51GM46YJQYR": "No gold, no raft. The fare is {fare} gold. The bank path costs nothing, if your feet are good.",
-  "jal-veesa.2W0S9FR08886SKP3HS2VPP27C9": "The fare is {fare} drakes. Come back when you can afford it."
+  "jal-veesa.2W0S9FR08886SKP3HS2VPP27C9": "The fare is {fare} drakes. Come back when you can afford it.",
+  "gideon.QYAS53JGQG7SHYKSVRMXE96744": "No fare, no seat in the coaster. It is {fare} gold to Soulrest, and the tide will not wait.",
+  "gideon.GX4BJ43XNGV3XQ75AB346G7ZHP": "The cart leaves for {fare} gold, traveller. My mule does not carry the poor for love.",
+  "gideon.G1C2JF83N7X3MP6Z37EJJQH84N": "The rootworm rises for {fare} gold. Come back when you can pay it, and the clay pool is yours."
  }
 }
