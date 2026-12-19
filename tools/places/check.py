@@ -3177,11 +3177,19 @@ def run(ctx: dict, names=None, rec=None) -> dict[str, list[str]]:
     """The checks `names` (every check when None), each one's seconds kept in ctx["check_times"] (the report's
     `check_times`, printed slowest first), its notes in ctx["check_notes"], its findings before the accepted rows in
     ctx["raw"]; with a check_reads.Recorder, what each read."""
+    from tools.places import edits
     NOTES.clear()
     res, times, notes = {}, {}, {}
     for name in (names or CHECKS):
         t, n0 = time.time(), len(NOTES)
-        res[name] = rec.run(name, CHECKS[name], ctx) if rec is not None else CHECKS[name](ctx)
+        # a check reads the place's tables only as it asks for them (a quest spot's row change reruns only the checks
+        # that read quests.jsonl), each check from the files afresh so its own reads are the ones recorded
+        edits._LAZY_BASE.clear()
+        lazy, edits.PEOPLE_LAZY = edits.PEOPLE_LAZY, True
+        try:
+            res[name] = rec.run(name, CHECKS[name], ctx) if rec is not None else CHECKS[name](ctx)
+        finally:
+            edits.PEOPLE_LAZY = lazy
         times[name] = round(time.time() - t, 1)
         notes[name] = list(NOTES[n0:])
     ctx["check_times"], ctx["check_notes"], ctx["raw"] = times, notes, dict(res)
