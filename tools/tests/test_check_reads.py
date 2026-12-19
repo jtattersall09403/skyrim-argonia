@@ -59,7 +59,8 @@ def test_a_read_part_reruns_exactly_its_checks(tmp_path):
     assert set(CR.moved(reads, ctx3, list(checks()))) == {"people"}
 
 
-def test_a_file_read_reruns_its_reader(tmp_path):
+def test_a_file_read_reruns_its_reader(tmp_path, monkeypatch):
+    monkeypatch.setattr(CR, "volatile", lambda p: False)   # the test's files lie in the temporary folder
     ctx = _ctx(tmp_path)
     reads = recorded(ctx)
     assert any(t.endswith("rows.jsonl") for t in reads["reader"]["files"])
@@ -74,3 +75,18 @@ def test_a_made_value_ties_its_reader_to_its_maker(tmp_path):
     ctx2 = copy.deepcopy(ctx)
     ctx2["dump"]["refs"].append({"fk": "2"})
     assert set(CR.moved(reads, ctx2, list(checks()))) == {"maker", "taker"}
+
+
+def test_a_lazy_cache_on_a_value_is_no_change(tmp_path):
+    class Mesh:
+        def __init__(self):
+            self.verts = [1, 2]
+    a = CR.digest({"m": Mesh()})
+    m = Mesh()
+    m._g = "made at the first lookup"
+    assert CR.digest({"m": m}) == a
+
+
+def test_the_admissions_and_the_machines_files_are_no_read():
+    assert CR.volatile("/proc/1/statm") and CR.volatile(CR.HOME + "/.argonia/locks/heavy/running/x")
+    assert not CR.volatile(str(CR.ROOT / "newworld" / "places" / "helstrom" / "place.json"))

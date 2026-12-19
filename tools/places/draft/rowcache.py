@@ -97,6 +97,8 @@ def note(path) -> None:
     """A file a row reads through a cache of its own (draft/io's parsed bundles): kept as read, as if opened."""
     for s in _rec:
         s.add(("f", os.fsdecode(path)))
+    from tools.places import check_reads   # a place check reading through it stands on the same files
+    check_reads.note_file(path)
 
 
 def _install() -> None:

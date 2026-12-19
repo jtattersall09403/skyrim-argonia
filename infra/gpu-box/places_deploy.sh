@@ -467,7 +467,14 @@ step "deploy faults of the plugin"
 # Borders in the cells): a cell override without its border holds the player there ("You cannot go that way")
 borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/ArgoniaProvingGround.esp)
 # checked once per set of plugins: the same files passed before need no second read
-border_key=$(input_key @borders "${borders[@]}" -- tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
+# keyed by what each check reads of the plugins (tools/places/plugin_parts.py: borders the worlds, regions, outside
+# cells and the markers a player is moved to; vmad the records' types and scripts; seq the quests), never their whole
+# bytes: a moved reference or a person's package leaves all three standing; the world file by its bytes; the tool by
+# the files the command reaches (tooling/argonia_seed_files.py --entry)
+parts_of() { local kind=$1; shift; local f="$KEY_DIR/parts-$kind.txt"; mkdir -p "$KEY_DIR"
+  { "$HOME/.argonia/venv/bin/python" -m tools.places.plugin_parts "$kind" "$@" || echo "unread $*"; } > "$f"; echo "$f"; }
+mapfile -t border_code < <(python3 tooling/argonia_seed_files.py --entry NewWorldBorders.cs)
+border_key=$(input_key @borders "$esm" "$(parts_of borders "${borders[@]:1}")" -- "${border_code[@]}" "${KEY_BUILD_NOISE[@]}")
 if [ -n "$bonly" ]; then skip "borders" "dotnet ArgoniaPlugin.dll nwborders check"
 elif ! key_fresh borders "$border_key"; then
   DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet "$(bash tools/ArgoniaPlugin/bin.sh)/ArgoniaPlugin.dll" nwborders check "${borders[@]}" \
@@ -478,7 +485,7 @@ step "borders"
 # every script property of the world file, the place layer and our plugin binds in the game: the newer script layout,
 # its form held, of the type it takes (tools/newworld/world/vmad.py); read here, never first at the start proof
 vm_files=("${borders[@]}"); [ -f out/Argonia.esp ] && vm_files+=(out/Argonia.esp)
-vmad_key=$(input_key @vmad "${vm_files[@]}")
+vmad_key=$(input_key @vmad "$esm" "$(parts_of vmad "${vm_files[@]:1}")")
 if [ -n "$bonly" ]; then skip "script properties" "python -m tools.newworld.world.vmad"
 elif ! key_fresh vmad "$vmad_key"; then
   "$HOME/.argonia/venv/bin/python" -m tools.newworld.world.vmad "${vm_files[@]}" \
@@ -488,9 +495,10 @@ fi
 step "script properties"
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 bin=$(bash tools/ArgoniaPlugin/bin.sh)   # this tree's own build of the tool, made once per content of its sources
-seq_key=$(input_key @seq "$esp" "$seq")
+mapfile -t seq_code < <(python3 tooling/argonia_seed_files.py --entry Seq.cs)
+seq_key=$(input_key @seq "$(parts_of seq "$esp")" "$seq" -- "${seq_code[@]}" "${KEY_BUILD_NOISE[@]}")
 key_fresh seq "$seq_key" || { dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
-  key_mark seq "$(input_key @seq "$esp" "$seq")"; }
+  key_mark seq "$(input_key @seq "$(parts_of seq "$esp")" "$seq" -- "${seq_code[@]}" "${KEY_BUILD_NOISE[@]}")"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # every person's face (tools/places/faces.py, docs/design/appearances.md section 5, decision 0014): the copies of an
 # unchanged source face made here, and the made files checked before anything is sent; the people's own findings (no

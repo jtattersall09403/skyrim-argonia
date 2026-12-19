@@ -16,6 +16,9 @@ import os
 import sys
 from pathlib import Path
 
+import tempfile
+import threading
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -113,9 +116,12 @@ class Recorder:
         self.maker: dict[tuple, str] = {}       # a ctx part a check made -> that check
         self.base: set = set()                   # the ctx keys load() gave
         self.now: str | None = None
+        self.root: dict = {}
+        self.digests: dict = {}                  # each part's digest as first read (before any check changed it)
 
     def wrap(self, ctx: dict) -> RecDict:
         self.base = set(dict.keys(ctx))
+        self.root = ctx
         top = {k: (RecDict(v, self, (k,)) if k in NESTED and isinstance(v, dict) and not isinstance(v, RecDict) else v)
                for k, v in dict.items(ctx)}
         return RecDict(top, self)
@@ -134,14 +140,17 @@ class Recorder:
             return
         if len(part) == 1 and top in NESTED:
             return          # the nested value's own keys are noted as they are read
-        r.parts.add(part[:2])
+        part = part[:2]
+        if part not in self.digests:
+            self.digests[part] = part_digest(self.root, part)
+        r.parts.add(part)
 
     def made(self, part: tuple) -> None:
         if self.now is not None:
             self.maker.setdefault(part[:2], self.now)
 
     def open_hook(self, path: str, kind: str) -> None:
-        if self.now is not None:
+        if self.now is not None and not volatile(path):
             self.reads[self.now].files.add(f"{kind}:{path}")
 
     def run(self, name: str, fn, ctx):
@@ -156,13 +165,34 @@ class Recorder:
             _ACTIVE[:] = []
 
 
+HOME = str(Path.home())
+# what a check opens that is no input: the interpreter's own files, the machine's state, the admission's lock files,
+# and the caches tools keep by the content of what they hold (a mesh by its hash, a parsed bundle, a kept row: each
+# notes what it stands on in its place, draft/rowcache.note)
+VOLATILE = ("/proc/", "/sys/", "/dev/", f"{HOME}/.argonia/locks/", f"{HOME}/.argonia/state/draft-rows",
+            f"{HOME}/.argonia/state/bundle-parsed", f"{HOME}/.argonia/cache/", "/out/places/assets/",
+            "/out/places/shapes/", "/out/places/maps/", "/out/places/cache/", "__pycache__", "site-packages")
+
+
+def volatile(path: str) -> bool:
+    return any(v in path for v in VOLATILE) or path.startswith((sys.prefix, sys.base_prefix, tempfile.gettempdir(), "/tmp/"))
+
+
+def note_file(path) -> None:
+    """A file a check reads through a cache of its own: kept as read (draft/rowcache.note calls it)."""
+    if _ACTIVE:
+        _ACTIVE[0].open_hook(os.path.realpath(os.fsdecode(path)), "file")
+
+
 def _hook() -> None:
     if _HOOKED[0]:
         return
     _HOOKED[0] = True
 
+    main = threading.main_thread().ident
+
     def hook(event: str, args: tuple) -> None:
-        if not _ACTIVE:
+        if not _ACTIVE or threading.get_ident() != main:   # a watcher thread's reads (the admission's) are no check's
             return
         if event == "open":
             path, mode = args[0], args[1]
@@ -214,7 +244,7 @@ def _feed(h, v) -> None:
         h.update(f"fn{id(v)}".encode())      # a function given in the context: never the same twice, always read again
     elif hasattr(v, "__dict__") or hasattr(v, "__slots__"):
         h.update(type(v).__qualname__.encode())
-        d = dict(getattr(v, "__dict__", {}))
+        d = {k: x for k, x in getattr(v, "__dict__", {}).items() if not k.startswith("_")}   # never a lazy cache
         for s in getattr(type(v), "__slots__", ()):
             if hasattr(v, s):
                 d[s] = getattr(v, s)
@@ -277,7 +307,7 @@ def stamp(rec: Recorder, ctx: dict) -> dict:
         parts = {}
         for p in sorted(all_parts):
             if p not in cache:
-                cache[p] = part_digest(ctx, p)
+                cache[p] = rec.digests.get(p) or part_digest(ctx, p)
             parts["/".join(map(str, p))] = cache[p]
         files = {}
         for t in sorted(all_files):
@@ -306,6 +336,8 @@ def moved(reads: dict, ctx: dict, names) -> dict[str, list[str]]:
             if cache[part] != d:
                 got.append(p)
         for t, d in r.get("files", {}).items():
+            if volatile(t.split(":", 1)[1]):
+                continue
             if t not in cache:
                 cache[t] = file_digest(t)
             if cache[t] != d:

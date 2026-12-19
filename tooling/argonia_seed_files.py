@@ -5,6 +5,7 @@ to a quest-only file (a file none of these types reaches) leaves Argonia.esp as 
 tools/ArgoniaPlugin from 1 to 19 Dec touched only such files).
 
     python3 tooling/argonia_seed_files.py            the paths, sorted
+    python3 tooling/argonia_seed_files.py --entry NewWorldBorders.cs    the files that command reaches
 """
 import re
 import sys
@@ -19,7 +20,7 @@ HIDDEN = re.compile(r"\(\s*this\s|\busing\s+static\b|\bpartial\s|ModuleInitializ
 NOISE = re.compile(r'//[^\n]*|/\*.*?\*/|@?"(?:\\.|[^"\\])*"', re.S)
 
 
-def reached(tool: Path = TOOL) -> list[str]:
+def reached(tool: Path = TOOL, entry: tuple = ENTRY) -> list[str]:
     srcs = {f.name: f.read_text(encoding="utf-8") for f in tool.glob("*.cs")}
     where: dict[str, set[str]] = {}
     for n, s in srcs.items():
@@ -27,7 +28,7 @@ def reached(tool: Path = TOOL) -> list[str]:
             where.setdefault(m.group(1), set()).add(n)
     code = {n: NOISE.sub("", s) for n, s in srcs.items()}
     names = re.compile(r"\b(" + "|".join(map(re.escape, sorted(where))) + r")\b") if where else None
-    todo, seen = [e for e in ENTRY if e in srcs], set()
+    todo, seen = [e for e in entry if e in srcs], set()
     while todo:
         f = todo.pop()
         if f in seen:
@@ -44,4 +45,6 @@ def reached(tool: Path = TOOL) -> list[str]:
 
 
 if __name__ == "__main__":
-    sys.stdout.write("".join(p + "\n" for p in reached()))
+    # `--entry A.cs[,B.cs]`: the files another command of the tool reaches (the deploy's borders check: NewWorldBorders.cs)
+    ent = tuple(sys.argv[sys.argv.index("--entry") + 1].split(",")) if "--entry" in sys.argv else ENTRY
+    sys.stdout.write("".join(p + "\n" for p in reached(entry=ent)))

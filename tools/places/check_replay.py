@@ -19,6 +19,9 @@ import time
 from pathlib import Path
 
 
+HEAVY = str(Path.home() / ".argonia" / "bin" / "heavy")   # the build is admitted by memory (the checks admit themselves)
+
+
 def sh(*a, cwd=None, check=True) -> str:
     r = subprocess.run(list(a), cwd=cwd, capture_output=True, text=True)
     if check and r.returncode:
@@ -76,14 +79,19 @@ def main(argv: list[str]) -> int:
         if sh("git", "ls-tree", c, talk, cwd=tree).strip():
             sh("git", "checkout", c, "--", talk, cwd=tree)
         t0 = time.time()
-        b = subprocess.run([py, "-m", "tools.places", "build", pid, "--keep-going", "--out", str(out)], cwd=tree,
+        b = subprocess.run([HEAVY, py, "-m", "tools.places", "build", pid, "--keep-going", "--out", str(out)], cwd=tree,
                            capture_output=True, text=True)
         tb = round(time.time() - t0, 1)
         if b.returncode:
             print(f"{c[:9]}: build failed: {b.stdout[-600:]}{b.stderr[-600:]}", flush=True)
             sh("git", "checkout", "HEAD", "--", f"newworld/places/{pid}", cwd=tree)
             return 1
-        row = {"commit": c[:9], "build_s": tb}
+        row = {"commit": c[:9], "build_s": tb,
+               "build_said": [ln for ln in b.stdout.splitlines() + b.stderr.splitlines()
+                              if ln.startswith(("build ", "write"))][:6]}
+        keep = out / "replay-plans" / f"{i:02d}-{c[:9]}"
+        keep.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(shard / "plan.json", keep / "plan.json")
         if i > 0:   # the narrow check, from the narrow line's last state
             for n in ("check.json",):
                 shutil.copy2(line / n, shard / n)
@@ -94,6 +102,7 @@ def main(argv: list[str]) -> int:
                                capture_output=True, text=True)
             row["narrow_s"] = round(time.time() - t1, 1)
             row["narrow_ran"] = json.loads((shard / "check.json").read_text()).get("ran")
+            row["narrow_said"] = [ln for ln in r.stdout.splitlines() if " checks read what moved" in ln][:1]
             narrow = findings(shard)
             if r.returncode not in (0, 1):
                 print(f"{c[:9]}: narrow check crashed: {r.stderr[-1500:]}", flush=True)
