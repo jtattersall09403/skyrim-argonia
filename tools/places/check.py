@@ -2804,9 +2804,14 @@ def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
 
 
 class _BuiltLand:
-    """The built land as a ground the shape tools read (`height(x, y)`)."""
-    def __init__(self, z):
+    """The built land as a ground the shape tools read (`height(x, y)`); `cells`, each landscape cell's heights, key a
+    kept piece's grounding by the land under it (look/piecekeep.ground_key)."""
+    default_water = None
+
+    def __init__(self, z, cells=None):
         self.height = z
+        self.cells = cells
+        self.water_by_cell = {}
 
 
 def check_footing(ctx) -> list[str]:
@@ -2888,8 +2893,14 @@ def footing_found(ctx) -> list[dict]:
                                     "scale": got.get("scale") or row.get("scale") or 1.0}
         pieces, world, _studio = footing.scene_pieces(ctx["place_id"], built)
         pieces = [p for p in pieces if p["id"] in built]          # what the game holds
-    land = ctx.get("ground_fn") or ground(ctx)[0]
-    return footing.measure(pieces, _BuiltLand(land), world)
+    if ctx.get("ground_fn"):
+        return footing.measure(pieces, _BuiltLand(ctx["ground_fn"]), world)
+    from tools.places.look import piecekeep
+    z, steps = ground(ctx)
+    # each piece's grounding kept by exactly what it read (its row, mesh, the candidates near it, the land under it):
+    # a change re-tests only the pieces it reaches; the chain to the ground is worked out whole every run
+    with piecekeep.kept():
+        return footing.measure(pieces, _BuiltLand(z, steps), world)
 
 
 def check_faces(ctx) -> list[str]:

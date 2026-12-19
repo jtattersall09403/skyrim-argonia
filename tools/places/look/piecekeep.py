@@ -14,7 +14,7 @@ The chain of resting (grounded through what holds it) is never kept: it is worke
 parts. A pose's box, feet and hang point are kept too, by mesh key and pose, so a kept piece is never posed at all.
 
 Under ~/.argonia/state/draft-pieces/<code>/ (ARGONIA_DRAFT_PIECES overrides); on only inside `kept()` (the draft
-check); ARGONIA_DRAFT_NOCACHE=1 turns it off, and the place check and the shared test never use it.
+check and the built footing check); ARGONIA_DRAFT_NOCACHE=1 turns it off.
 """
 from __future__ import annotations
 
