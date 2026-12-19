@@ -107,6 +107,20 @@ def test_a_made_new_rooms_floor_is_its_laid_pieces():
     assert f.height(500.0, 128.0) is None
 
 
+def test_a_kit_shells_floor_is_its_lowest_floor_never_its_roof():
+    """A kit room is one shell holding floor, walls and roof: its floor is the floor, never the roof walked over it
+    (the roof put every view of a kit room over the building, drawn black)."""
+    import numpy as np
+    from tools.places import shape
+    from tools.places.look import room
+    v, t = _quads([[[0, 0, 0], [512, 0, 0], [512, 512, 0], [0, 512, 0]],
+                   [[0, 0, 400], [512, 0, 400], [512, 512, 400], [0, 512, 400]]])
+    shape.register("test/kitshell.nif", v, t)
+    f = room.pieces_floor([{"id": "s", "kind": "static", "model": "test/kitshell.nif", "m": np.eye(4).tolist()}])
+    assert f.floor == pytest.approx(0.0, abs=1.0)
+    assert f.height(256.0, 256.0) == pytest.approx(0.0, abs=1.0)
+
+
 def _quads(qs):
     import numpy as np
     V, T = [], []

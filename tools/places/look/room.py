@@ -14,6 +14,7 @@ import re
 
 import numpy as np
 
+ROOF_GAP = 64.0     # a walked layer this far over the floor, with as much over it, is an upper storey; with nothing over it, a roof
 CEILING = 330.0      # a room seen from above: what rises more than this over its floor is cut away (the ceiling)
 
 
@@ -125,21 +126,36 @@ def floor_of(navmesh_jsonl: Path, cut: dict | None = None, near: list | None = N
 
 def pieces_floor(pieces: list[dict]) -> Floor:
     """A room made new (an empty copy: none of its source cell's navmesh belongs to it): its floor from the laid
-    pieces' own geometry, each walked 16-unit cell of their highest walked surface (a stair's tread, never the
-    flight under it) as two triangles at its height."""
+    pieces' own geometry, each walked 16-unit cell as two triangles at its height: the lowest walked layer (the room's
+    floor), and above it a walked layer only where something stands over it (an upper storey, a gallery, a stair's
+    tread under the ceiling). A walked surface with nothing over it is a roof: a kit room is one shell holding its
+    roof, and a floor read off the roof puts every view and its ceiling cut over the building. The room's floor level
+    is the lowest layer's."""
     from tools.places import shape
-    V, T = [], []
+    V, T, low = [], [], []
+
+    def quad(x, y, z):
+        b = len(V)
+        V.extend([[x, y, z], [x + shape.CELL, y, z], [x + shape.CELL, y + shape.CELL, z], [x, y + shape.CELL, z]])
+        T.extend([[b, b + 1, b + 2], [b, b + 2, b + 3]])
+
     for p in pieces:
         if p.get("kind") not in ("building", "static") or not p.get("model") or p.get("m") is None:
             continue
         s = shape.posed(p)
-        W = s.walk
-        for i, j in zip(*np.nonzero(np.isfinite(W))):
-            x, y, z = (s.i0 + i) * shape.CELL, (s.j0 + j) * shape.CELL, float(W[i, j])
-            b = len(V)
-            V += [[x, y, z], [x + shape.CELL, y, z], [x + shape.CELL, y + shape.CELL, z], [x, y + shape.CELL, z]]
-            T += [[b, b + 1, b + 2], [b, b + 2, b + 3]]
-    return Floor(np.asarray(V, float).reshape(-1, 3), np.asarray(T, int).reshape(-1, 3))
+        W, L, top = s.walk, s.walk_low, s.top
+        for i, j in zip(*np.nonzero(np.isfinite(W) | np.isfinite(L))):
+            x, y = (s.i0 + i) * shape.CELL, (s.j0 + j) * shape.CELL
+            lo = float(L[i, j]) if np.isfinite(L[i, j]) else float(W[i, j])
+            quad(x, y, lo)
+            low.append(lo)
+            w = float(W[i, j]) if np.isfinite(W[i, j]) else None
+            if w is not None and w - lo > ROOF_GAP and float(top[i, j]) - w > ROOF_GAP:
+                quad(x, y, w)
+    f = Floor(np.asarray(V, float).reshape(-1, 3), np.asarray(T, int).reshape(-1, 3))
+    if low:
+        f.floor = float(np.median(low))
+    return f
 
 
 def flat_floor(z: float) -> Floor:
