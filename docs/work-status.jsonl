@@ -1075,3 +1075,7 @@
 {"item": "ask:i131-9:landed", "state": "done", "evidence": "a6a46d6e3: menus: the picture covers the screen the game renders, the list in IM Fell, every other loading screen held off (owner #", "at": "2026-12-19T15:21:23Z"}
 {"item": "ask:i131-10:landed", "state": "done", "evidence": "a6a46d6e3: menus: the picture covers the screen the game renders, the list in IM Fell, every other loading screen held off (owner #", "at": "2026-12-19T15:21:23Z"}
 {"item": "ask:i131-6:landed", "state": "done", "evidence": "0edd9a54a: seed: the player's base race is Argonian in every seed; plugin.sh build fails otherwise (owner #128 item 8 kept)", "at": "2026-12-19T15:31:31Z"}
+{"item": "ask:i131-29:landed", "state": "done", "evidence": "67035d54e: map-131: the eight cities reach saves already running; markers an older list showed are hidden again unless found", "at": "2026-12-19T15:37:03Z"}
+{"item": "ask:i131-30:landed", "state": "done", "evidence": "e38185028: map markers: fit by larger side, small holes filled, thin-stroke glyphs thickened", "at": "2026-12-19T15:37:03Z"}
+{"item": "ask:i131-31:landed", "state": "done", "evidence": "af4d83d7e: map-131: built places reach the world map at LOD16", "at": "2026-12-19T15:37:03Z"}
+{"item": "ask:i128-21:landed", "state": "done", "evidence": "74099504e: lod: the roads step (maproads over the LOD32 textures) with its own save point and check", "at": "2026-12-19T15:37:03Z"}
