@@ -679,3 +679,21 @@ def test_a_sequence_trigger_moves_to_its_stage_and_its_wrong_stage():
     fm = rules.Form({**f, "triggers": f["triggers"] + [{"id": "sequence.t", "kind": "sequence", "refs": things,
                                                           "prerequisite": 20, "sets": 30, "wrong": 40}]})
     assert {30, 40} <= fm.edges(20)
+
+
+def test_every_schema_keyword_is_read_by_the_checker():
+    """A keyword the checker does not read stops every check of a form that reaches it (a `pattern` on base.model
+    stopped MN06's check, 2026-12-19): the whole schema is walked here, not only the parts the example reaches."""
+    from tools.questform import validate
+
+    def walk(s, path="$"):
+        if isinstance(s, dict):
+            last = path.rsplit(".", 1)[-1]
+            assert not (set(s) - validate.KNOWN) or last in ("properties", "$defs", "patternProperties"), \
+                f"{path}: {sorted(set(s) - validate.KNOWN)}"
+            for k, v in s.items():
+                walk(v, f"{path}.{k}")
+        elif isinstance(s, list):
+            for i, v in enumerate(s):
+                walk(v, f"{path}[{i}]")
+    walk(validate.SCHEMA)

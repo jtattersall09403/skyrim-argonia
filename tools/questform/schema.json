@@ -146,7 +146,7 @@
                     "properties": {
                       "kind": {"enum": ["template_person", "template_item", "item", "existing_base"]},
                       "id": {"$ref": "#/$defs/id"},
-                      "model": {"type": "string", "pattern": "^argonia/[A-Za-z0-9_/]+\\.nif$"}
+                      "model": {"type": "string"}
                     }
                   },
                   "anchor": {

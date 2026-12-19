@@ -1601,7 +1601,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn05.90
-  journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka. She gave me the order's armour, two hundred gold and a key to the Runners' Room, where a chest is mine now. She also gave me a key to her house. The spare mat there is mine to sleep on. The order's traders will deal with me now. The order means to find the Root before the Unbound. Nesh-Deeka wants me to use the Eye where it sits to heal the trees. Her one lead is that an 'Eye of Argonia' is for sale in Gideon's market. She will send word when she has a way to put me there."
+  journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka. She gave me the order's armour, two hundred gold and a key to the Runners' Room, where a chest is mine now. She also gave me a key to her house. The spare mat there is mine to sleep on. The order's traders will deal with me now. The order means to find the Root before the Unbound. Nesh-Deeka wants me to use the Eye where it sits to heal the trees. Her one lead is that an 'Eye of Argonia' is for sale in Gideon's market. When I am ready, Nesh-Deeka will tell me the way to Gideon."
   onEnter:
   - changeDisposition:
     - npc.mn.nesh-deeka
@@ -1619,7 +1619,7 @@ stages:
   information:
     going: I am a Voh-Vastei of the Toh-Reel-Ka. The order wants the Root found before the Unbound and the Eye used there
       to heal the trees.
-    next: Wait for Nesh-Deeka's word on a way to Gideon, where the "Eye of Argonia" is for sale (MN06, built with Gideon).
+    next: Ask Nesh-Deeka the way to Gideon, where the "Eye of Argonia" is for sale (MN06).
     ways: One way on.
     carriers:
     - know: my rank and what it gives
@@ -1934,8 +1934,8 @@ topics:
     order, and gives them the order's light armour and two hundred gold for the road, a key to the Runners' Room, where the chest by the table is now theirs, and a key to her house, where the spare mat is theirs to sleep on; the order's traders will deal
     with them now. The order's aim: the Root must be found before the Unbound find it, and the player is to use the Eye
     where it sits to heal the trees. She has one lead: an \"Eye of Argonia\" is for sale in Gideon's market, the
-    relic-dealers' city to the west. Most such eyes are glass; find out where this one came from. She will send word
-    when she has a way to put the player there. Does:
+    relic-dealers' city to the west. Most such eyes are glass; find out where this one came from. When the player is ready, she
+    will tell them the way there. Does:
     sets stage 90. "
   uses:
   - fact.mn05.aim

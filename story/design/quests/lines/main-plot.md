@@ -293,11 +293,12 @@ quest 5, and the journal records it there. A player who forgets can always ask t
 hunting, and why" (Nesh-Deeka, and Never-Writes-Twice from quest 10); nothing makes them hear it again.
 
 **6. The Glass Eye** (Gideon, the relic-dealers' city; Gideon South Watch, an Imperial ruin). A dealer in Gideon's
-market, Ovinius Calo, sells the Eye of Argonia (a flawless garnet of Skyrim's under our name). It is glass, and he
+market, Ovinius Calo, sells the Eye of Argonia (our made glass Eye, nw-art A9). It is glass, and he
 admits it for a few coins or a little Speech. He bought it from the smugglers of the South Watch, who kept the old
 silver setting it came in. A player caught at his pocket pays Gideon's watch a fine or fights it, and he will still
-talk. The player goes into the ruin's inner room and takes the setting (Skyrim's silver necklace under our name) from
-the smugglers' chest, which has an Apprentice lock; their boss carries its key. They fight the smugglers and take the
+talk. Ovinius's lead takes the player to Giovesse, whose old keykeeper guided the Collector to the tower and tells the
+way into the smugglers' cellar for a small fee or a little Speech. The player goes down and takes the setting (our
+made silver setting, nw-art A9) from the smugglers' chest, which has an Apprentice lock; their boss carries its key on the tower's lantern floor. They fight the smugglers and take the
 key from the boss, or pass them by stealth and pick the lock (Sneak and Lockpicking); smugglers who see a quiet player
 attack. Gideon South Watch is built from the owner's city kit (codex-city-kit-builder); the chest stands in the
 strongroom of the cellar under the tower, reached by a hidden hatch. The Collector got there first and left the
@@ -668,7 +669,7 @@ places, which a later piece of work names and marks (section 9).
   record for its door), the bronze disc (King of the Murkmire's), the three seal-stones and their sockets (King of
   the Murkmire's crystal and its pedestal), the cage and its key (Skyrim's cage door and key), Sithis' beard (Here
   There Be Monsters' moss), the paralysis poison (Skyrim's), the cup of sap and the jars (Skyrim's potion bottle and
-  clay jars), the glass Eye (Skyrim's flawless garnet), its setting (Skyrim's silver necklace), the parchment map
+  clay jars), the glass Eye and its setting (our made models on copies of Skyrim's flawless garnet, nw-art A9), the parchment map
   (Skyrim's treasure map), the Collector's ring (a Skyrim ring with Skyrim's enchantments), the marker stone and the
   kings' tablet (King of the Murkmire's carved stones), the grave-stake (King of the Murkmire's), and notes, the
   rubbing and the recipe (Skyrim's note). Each is under our name.

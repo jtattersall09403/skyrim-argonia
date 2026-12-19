@@ -57,7 +57,8 @@ foundation: 'Built from main-plot.md §5 quest 6, as passed by the owner. Kept: 
   visit to Gideon''s market that Nesh-Deeka already knows of. Fitted on 2026-12-19 to the three places as the owner''s
   city kit builds them (#131 item 35; consistency: the record gives way): the South Watch''s tower and its cellar do not
   connect, so the chest stands in the strongroom at the far end of the cellar, reached only by a hidden hatch in the
-  ground east of the tower, with the boss at the watch post before it and three crossbowmen on the landing and the pier;
+  ground east of the tower, with the boss and the chest''s key on the tower''s lantern floor and three crossbowmen on the
+  landing and the pier;
   the owner asked that the quest take the player to Giovesse too, so the way to the hatch is learnt from the hamlet''s
   old keykeeper, the guide its record already gives it, who led the Collector there (stage 25), and a player who skips
   her finds the hatch by the smugglers'' crates and the trodden track beside it. Nesh-Deeka gives the way to Gideon at the
@@ -106,8 +107,8 @@ truth:
   who:
   - npc.mn.south-watch-boss
   where: Gideon South Watch
-  what: Salvagers sold the setting to the smugglers; the smugglers put a garnet of green-red glass in it and sold the glass
-    alone to Ovinius Calo as the Eye of Argonia, keeping the silver to melt.
+  what: Salvagers sold the smugglers the setting, taken from the drowned dealer's cabin on the Pale Harvest's deck; the
+    smugglers sold a red glass stone alone to Ovinius Calo as the Eye of Argonia and kept the silver to melt.
 - id: t3
   when: a month ago
   who: []
@@ -202,7 +203,7 @@ cast:
     name: Smuggler Boss
     race: Dunmer
     sex: male
-    role: boss of the delta smugglers at the South Watch, who stands guard in their cellar before the strongroom
+    role: boss of the delta smugglers at the South Watch, who keeps the lantern floor at the top of the tower
   wants: his cellar and its goods safe
   knowledge:
     fact.mn06.south-watch: knows
@@ -220,8 +221,9 @@ things:
   name: Note from the South Watch
   source: 'new: Skyrim''s note'
   where: carried by Ovinius
-  text: Calo. The Eye of Argonia, as promised, green as a tree's heart. The old silver setting stays with us for the melt.
-    Bring the rest of the coin to the pier under the South Watch. - S.
+  text: Calo. The Eye of Argonia, as promised, red as a tree's heart, and glass to anyone who looks hard, so sell it
+    quick. The old silver setting it came in stays with us below the South Watch for the melt. Bring the rest of the
+    coin to the pier. - S.
 - id: thing.mn06.chest
   kind: container
   name: Smugglers' Chest
@@ -279,6 +281,7 @@ placements:
   enabled: true
 - ref: door.mn.tally-room
   kind: door
+  formKey: 'helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C'
   anchor:
     place: helstrom
     rule: surface
@@ -288,7 +291,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: Imperial merchant template
+    id: 'new: Imperial male merchant in a dealer''s good coat'
   anchor:
     place: gideon
     rule: navmesh
@@ -316,17 +319,18 @@ placements:
     id: thing.mn06.south-watch-note
   carriedBy: npc.mn.ovinius-calo
   enabled: true
-  text: see things
 - ref: npc.mn.south-watch-boss
   kind: person
   base:
     kind: template_person
-    id: bandit boss template
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM at the fixed level below, in a smuggler's kit (place-npcs)
   anchor:
     place: imperial-ruin-m25-m85
     rule: navmesh
-    need: the smugglers' boss at the watch post (the fourth bay) of the South Watch cellar, before the strongroom's
-      opening, facing the way in from the hatch
+    need: the smugglers' boss on the open lantern floor at the top of the South Watch's tower (the place card's
+      combat-boss, "in the tower's top room"; the kit's questSpace "the key on the smugglers' boss in the outside upper
+      room"), carrying the chest's key
   name: Smuggler Boss
   level: 12
   hostile: true
@@ -335,7 +339,8 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: bandit archer template (crossbow)
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM at the fixed level below, each with a crossbow and bolts (place-npcs)
   anchor:
     place: imperial-ruin-m25-m85
     rule: navmesh
@@ -347,10 +352,11 @@ placements:
   hostile: true
   enabled: true
 - ref: thing.mn06.chest
-  kind: container
+  kind: thing
   base:
     kind: existing_base
-    id: Skyrim chest
+    id: Skyrim.esm:07AA90
+    about: TreasBanditChestBossEMPTY, an empty great chest; the lock and contents are the quest's
   anchor:
     place: imperial-ruin-m25-m85
     room: South Watch Cellar
@@ -385,6 +391,7 @@ placements:
   enabled: true
 - ref: npc.mn.cheeval-xu
   kind: person
+  formKey: helstrom:actor:helstrom.C2855503QH3SHVRJDJSG1E9MKM
   name: Cheeval-Xu
   anchor:
     place: helstrom
@@ -403,13 +410,6 @@ placements:
   name: Neetra-Lai
   level: 5
   enabled: true
-- ref: marker.mn06.rootworm-helstrom
-  kind: marker
-  name: Rootworm Landing (Helstrom)
-  anchor:
-    place: helstrom
-    rule: navmesh
-    need: the rootworm's landing under the city tree, where Cheeval-Xu takes the fare
 hooks:
 - thing: thing.mn06.south-watch-note
   hook: read
@@ -450,7 +450,7 @@ clues:
   - c1
 shapeData:
   destination: the smugglers' chest in the strongroom of the cellar under the South Watch, down a hidden hatch east of the tower
-  hazards: three smugglers with crossbows on the landing and the pier; their boss on guard in the cellar
+  hazards: three smugglers with crossbows on the landing and the pier; their boss on the tower's lantern floor
   prize: the old silver setting of the Eye
   keeper: the Smuggler Boss carries the key
   waysIn: fight, sneak past and pick the Apprentice lock, or kill the boss for the key
@@ -479,7 +479,7 @@ stages:
   - id: dealer
     text: text.objective.mn06.dealer
     objectiveText: Find the dealer selling the Eye of Argonia in Gideon's Spice market.
-    target: npc.mn.ovinius-calo, marker.mn06.rootworm-helstrom
+    target: npc.mn.ovinius-calo, npc.mn.cheeval-xu
     completeWhen:
       questStage:
       - quest.main.mn06
@@ -549,7 +549,7 @@ stages:
       - journal
       - line:topic.mn06-way
       - objective
-      - marker:marker.mn06.rootworm-helstrom
+      - marker:npc.mn.cheeval-xu
       - ask:topic.mn06-rootworm
     - know: the dealer
       by:
@@ -566,11 +566,11 @@ stages:
   place: giovesse
   journal: text.journal.mn06.20
   sends: {"from": "gideon", "to": "giovesse", "lines": ["topic.mn06-persuade", "topic.mn06-buy-truth", "topic.mn06-giovesse"], "routes": [[{"by": "foot", "to": "giovesse", "note": "out of the Castle Gate in Gideon's north wall and up Castle Road to the three huts below the ruined castle"}]]}
-  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him still have its old silver setting at Gideon South Watch, a leaning Imperial tower on the mud bank south-east of the town. Their goods are in a cellar under it, but Ovinius does not know the way down. A man called the Collector, an Imperial relic-hunter, asked after the Eye too, and Ovinius heard that he hired the old keykeeper of Giovesse to guide him to the tower. Giovesse is the hamlet under the ruined castle, up Castle Road from Gideon's Castle Gate in the north wall. I should ask her how to get into the smugglers' cellar."
+  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers of Gideon South Watch, a leaning Imperial tower on the mud bank south-east of the town, kept the old silver setting it came in. Their goods are in a cellar under the tower, but its door goes only up. Ovinius may know who has been down there. Giovesse is the hamlet under the ruined castle, up Castle Road from Gideon's Castle Gate in the north wall; if the old keykeeper there knows the way, I should ask her how to get into the smugglers' cellar."
   objectives:
   - id: keykeeper
     text: text.objective.mn06.keykeeper
-    objectiveText: Ask Neetra-Lai, the keykeeper of Giovesse, the way into the smugglers' cellar.
+    objectiveText: Ask the old keykeeper of Giovesse the way into the smugglers' cellar.
     target: npc.mn.neetra-lai
     completeWhen:
       questStage:
@@ -637,6 +637,7 @@ stages:
     - know: the keykeeper guided the Collector, and where Giovesse is
       by:
       - journal
+      - ask:topic.mn06-south-watch
       - line:topic.mn06-persuade
       - line:topic.mn06-buy-truth
       - objective
@@ -649,8 +650,8 @@ stages:
 - id: 25
   place: imperial-ruin-m25-m85
   journal: text.journal.mn06.25
-  sends: {"from": "giovesse", "to": "imperial-ruin-m25-m85", "lines": ["topic.mn06-neetra-persuade", "topic.mn06-neetra-pay"], "routes": [[{"by": "foot", "to": "gideon", "note": "back down Castle Road into Gideon"}, {"by": "foot", "to": "imperial-ruin-m25-m85", "note": "out of the Causeway Gate and south-east along the mangrove edge to the leaning tower; the hatch is east of it by the crates"}]]}
-  journalText: "Neetra-Lai told me how to get into the smugglers' cellar. There is no way down from the tower itself. A hatch lies in the ground east of the tower, beside a stack of the smugglers' crates, and a ladder goes down from it into a long cellar with a strongroom at the far end. She guided the Collector there a few days ago, while the smugglers were out on the pier. Their chest is in the strongroom. It is locked, and the smugglers' boss carries its key and stands guard in the cellar before the strongroom. Three more smugglers with crossbows watch from the landing and the pier, and if any of them sees me they will all come for me. To reach the tower I should take the Causeway Gate out of Gideon and follow the mangrove edge south-east."
+  sends: {"from": "giovesse", "to": "imperial-ruin-m25-m85", "lines": ["topic.mn06-neetra-persuade", "topic.mn06-neetra-pay"], "routes": [[{"by": "foot", "to": "gideon", "note": "back down Castle Road into Gideon"}, {"by": "foot", "to": "imperial-ruin-m25-m85", "note": "out of the Coach Gate, then the Watch Track that forks south off the East Road, over the little two-arch bridge to the leaning tower; the hatch is east of it by the crates"}]]}
+  journalText: "Neetra-Lai, the old keykeeper of Giovesse, told me how to get into the smugglers' cellar. There is no way down from the tower itself. A hatch lies in the ground east of the tower, beside a stack of the smugglers' crates, and a ladder goes down from it into a long cellar with a strongroom at the far end. She guided the Collector there a few days ago, while the smugglers were out on the pier. Their chest is in the strongroom. It is locked, and the smugglers' boss carries its key on the open lantern floor at the top of the tower. Three more smugglers with crossbows watch from the landing and the pier, and if any of them sees me, they will all come for me. To reach the tower, I should leave Gideon by the Coach Gate and take the Watch Track south off the East Road, over a little two-arch bridge."
   objectives:
   - id: setting
     text: text.objective.mn06.setting
@@ -690,8 +691,9 @@ stages:
       use: sneak-past
       target: smugglers
       note: "The three on the landing and the pier look out over the channel; the hatch lies behind them, east of the tower.
-        The boss stands at the watch post in the cellar, facing the way in. If the player is caught, every smuggler attacks
-        and it becomes a fight; the chest's key is then on the boss's body. The hatch is not locked. The chest has an
+        The boss keeps the lantern floor at the top of the tower with the chest's key; the cellar below is empty of them.
+        If the player is caught, every smuggler attacks and it becomes a fight; the key is then on the boss's body, up
+        the tower. The hatch is not locked. The chest has an
         Apprentice lock."
     - skill: Lockpicking
       use: pick-a-lock
@@ -724,7 +726,7 @@ stages:
   place: helstrom
   journal: text.journal.mn06.30
   sends: {"from": "imperial-ruin-m25-m85", "to": "helstrom", "lines": ["topic.mn06-way"], "routes": [[{"by": "foot", "to": "gideon"}, {"by": "rootworm", "to": "helstrom", "fare": 25}]]}
-  journalText: "I took the old silver setting from the smugglers' chest. Ennodius Vanin, the Collector, an Imperial relic-hunter who has chased the Eye for twenty years, had opened it before me and left a note. The setting is no use to him, but a ship's name is scratched inside the band. Nesh-Deeka should see it. The rootworm from Gideon's Hist garden goes back to the landing under Helstrom's city tree for the same fare."
+  journalText: "I took the old silver setting from the smugglers' chest. Ennodius Vanin, the Collector, an Imperial relic-hunter, had opened it before me and left a note. The setting is no use to him, but a ship's name is scratched inside the band. Nesh-Deeka should see it. The rootworm from Gideon's Hist garden goes back to the landing under Helstrom's city tree for twenty-five gold."
   objectives:
   - id: report
     text: text.objective.mn06.report
@@ -773,7 +775,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn06.90
-  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. I had said nothing to her of the two Unbound who asked after the glass Eye in Gideon a month ago, but she knew of them already. She paid me 100 gold for the work."
+  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. She told me that two of the Unbound asked after the glass Eye in Gideon's market a month ago. She would not say how she knew. She paid me a hundred gold for the work."
   onEnter:
   - giveGold: 100
   learns:
@@ -905,8 +907,8 @@ topics:
     leaning Imperial tower on the mud bank south-east of the town; they kept the old silver setting it came in, to melt.
     Their goods are in a cellar under the tower, and he has never known the way down. Two Unbound came asking after it
     a month ago and went away when they saw it was glass. A man called the Collector asked too, and Ovinius heard he
-    hired the old keykeeper of Giovesse, the hamlet under the ruined castle up Castle Road from the Castle Gate in the
-    north wall, to guide him to the tower. Does: sets stage 20.'
+    hired Neetra-Lai, the old keykeeper of Giovesse (the hamlet under the ruined castle, up Castle Road from the
+    Castle Gate in the north wall), to guide him to the tower. Does: sets stage 20.'
   fallback: He is an honest dealer and the price is the price; for twenty gold he might remember more.
   new: true
 - id: topic.mn06-buy-truth
@@ -936,7 +938,7 @@ topics:
   label: Who is the Collector?
   person: npc.mn.ovinius-calo
   stages:
-  - 20
+  - 25
   - 30
   - 90
   essential: false
@@ -951,9 +953,13 @@ topics:
   - 25
   - 30
   essential: false
-  intent: 'Ovinius. Tells: an Imperial watch-tower that leans on the mud bank south-east of the town, out of the Causeway
-    Gate and along the mangrove edge; the delta smugglers moor at its rotted pier and shoot at anyone who comes along
-    it; their goods are under the tower, but the tower''s door leads only up. Does: nothing.'
+  intent: 'Ovinius, to every player at stage 20 however they learnt of the tower. Tells: an Imperial watch-tower that
+    leans on the mud bank south-east of the town: out of the Coach Gate, then south off the East Road on the Watch
+    Track, over the little two-arch bridge; the delta smugglers moor at its rotted pier and shoot at anyone who comes
+    along it; their goods are under the tower, but the tower''s door leads only up. Who has been down there: a man
+    called the Collector asked after the Eye too, and Ovinius heard he hired Neetra-Lai,
+    the old keykeeper of Giovesse (the hamlet under the ruined castle, up Castle Road from the Castle Gate), to guide
+    him to the tower. Does: nothing.'
   new: true
 - id: topic.mn06-giovesse
   label: Where is Giovesse?
@@ -962,8 +968,7 @@ topics:
   - 20
   - 25
   essential: false
-  intent: 'Ovinius. Tells: the squatters'' hamlet of three huts under the ruined castle of the Vanins, the old
-    lords; out of the Castle Gate in the north wall and up Castle Road; the keykeeper is the old woman who has the ruin''s
+  intent: 'Ovinius. Tells: the squatters'' hamlet of three huts under the ruined castle; out of the Castle Gate in the north wall and up Castle Road; the keykeeper is the old woman who has the ruin''s
     door-keys. Does: nothing.'
   new: true
 - id: topic.mn06-neetra-opens
@@ -979,7 +984,7 @@ topics:
   uses: []
   new: true
 - id: topic.mn06-neetra-persuade
-  label: (Persuade) You showed the Collector into the smugglers' cellar. Show me the same way.
+  label: (Persuade) You guided the Collector to the South Watch. Show me the way you showed him.
   person: npc.mn.neetra-lai
   core: true
   stages:
@@ -992,7 +997,7 @@ topics:
   intent: 'Neetra-Lai. Tells: the way into the cellar under the South Watch. The tower''s door goes only up; there is no
     stair down. A hatch lies in the ground east of the tower, by the smugglers'' stacked crates, where their track runs
     from the landing; a ladder goes down to a long cellar, and their strongroom is at the far end, with the chest. Their
-    boss stands guard in the cellar before the strongroom and carries the chest''s key; three more with crossbows watch the
+    boss keeps the lantern floor at the top of the tower and carries the chest''s key; three more with crossbows watch the
     channel from the landing and the pier, so keep to the bank east of the tower behind them. She led the Collector down
     while they were out on the pier, a few days ago. Do not tell them who showed you. Does: sets stage 25.'
   fallback: Her way costs ten gold, the same as anyone pays her.
@@ -1051,7 +1056,7 @@ topics:
     knows it: a Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard. Then she says
     the Unbound were in Gideon's market a month ago, two of them, asking after that same glass. She says it as a thing
     she simply knows, and does not say how; only if the player asks how she knows does she answer \"We listen\" and
-    change the subject. She turns to the wreck, pays 100 gold and gives the setting back. Does: sets stage 90."
+    change the subject. She turns to the wreck, pays a hundred gold and gives the setting back. Does: sets stage 90."
   new: true
 - id: topic.mn-how-she-knows
   label: How did you know that?
@@ -1097,3 +1102,174 @@ review:
     - stages.20
     finding: Smugglers at the South Watch.
     answer: 'sourced: place card imperial-ruin-m25-m85'
+  - id: R1
+    severity: blocking
+    ids:
+    - placements.thing.mn06.south-watch-note
+    finding: '(b, g) The Note from the South Watch reads "see things" in the game: its placement row carries `text: see things`,
+      and the compiler takes a placement''s text before the thing''s (tools/questform/compile.py, `text = r["text"] or things
+      text`); the compiled form''s ref has text "see things". The pickpocket way (stage 10 -> 20 on flag.mn06.note-read) then
+      gives the player nothing. Fix: delete `text: see things` from the placement; the thing''s text then compiles.'
+    answer: 'fixed: the placement''s text removed; the thing''s text compiles'
+  - id: R2
+    severity: blocking
+    ids:
+    - placements.door.mn.tally-room
+    - placements.marker.mn06.rootworm-helstrom
+    - placements.thing.mn06.chest
+    - placements.npc.mn.neetra-lai
+    - placements.npc.mn.ovinius-calo
+    - placements.npc.mn.south-watch-boss
+    - placements.npc.mn06.smugglers
+    finding: '(f) questform check fails on rows that do not wait on the three places being drafted: schema `refs[0]`, `refs[3]`
+      placement not one of the allowed shapes (door.mn.tally-room and marker.mn06.rootworm-helstrom compile with base kind and
+      id null although Helstrom is built); schema `refs[11].kind ''container''` is not one of person, thing, door, marker (thing.mn06.chest);
+      base-key `npc.mn.neetra-lai: new: Argonian female elder, a guide is in no plugin of the load order`. The other bases are
+      words, not load-order keys (''Imperial merchant template'', ''bandit boss template'', ''bandit archer template (crossbow)'',
+      ''Skyrim chest''). Fix: give door.mn.tally-room MN05''s formKey (''helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C'')
+      and the rootworm marker its Helstrom ref the same way; make the chest `kind: thing` with its container base, as MN05''s
+      keel-raa-pack is placed; give every person and the chest a load-order key as MN03 and MN04 do. door.mn06.hatch and marker.mn06.place
+      wait on the South Watch''s draft and are not part of this finding.'
+    answer: 'fixed: tally-room and Cheeval-Xu by their Helstrom formKeys (as MN05); the rootworm marker dropped, the objective targets Cheeval-Xu; the chest a thing on Skyrim.esm:07AA90; smugglers and boss on Skyrim.esm:0C3C9F; Ovinius and Neetra-Lai ''new:'' persons made by place-npcs at their places, as MN05''s Nesh-Deeka; their compile waits on the places'' drafts'
+  - id: R3
+    severity: blocking
+    ids:
+    - placements.thing.mn.eye-setting
+    - placements.thing.mn06.glass-eye
+    finding: '(f) No checker can read this form: the worktree''s uncommitted tools/questform/schema.json gives `base.model`
+      a `pattern`, a keyword tools/questform/validate.py does not read, so `python3 -m tools.questform check` and `python3 -m
+      tools.playtest reach` both stop with "schema at $.refs[10].placement.base.model: keyword(s) [''pattern''] are not read
+      by this checker". Fix: drop `pattern` from the schema and check the path in compile.py''s `_made_model` (or teach validate.py
+      `pattern`), with a test. Measured in a scratch run with `pattern` tolerated: check gives R2''s faults; reach with Gideon,
+      Giovesse and the South Watch given stand-in positions reaches every stage and ending for the able and the new character,
+      so reach''s unreached 20, 25, 30 and 90 come only from the undrafted places.'
+    answer: 'fixed: `pattern` dropped from schema.json; compile.py refuses a model path not argonia/<path>.nif; test_every_schema_keyword_is_read_by_the_checker walks the whole schema'
+  - id: R4
+    severity: blocking
+    ids:
+    - placements.npc.mn.south-watch-boss
+    - stages.25.journalText
+    - topics.topic.mn06-neetra-persuade
+    - shapeData.hazards
+    - truth.t4
+    finding: '(b) The boss''s spot contradicts the place and the record''s own truth. The place card of imperial-ruin-m25-m85
+      gives "combat-boss x1: the smugglers'' boss in the tower''s top room", and the city kit''s cities/gideon/southcellar.json
+      questSpace says "unlock with the key on the smugglers'' boss in the outside upper room"; the record stands him in the
+      cellar at the watch post facing the hatch, and its placement has no `room`, so it would compile outdoors. t4 has the Collector
+      go down "while they were out on the pier", which a boss on guard below would have stopped. Fix (the record gives way):
+      put the boss on the tower''s lantern floor with the key, and rewrite journal 25, Neetra-Lai''s line, the sneak note and
+      shapeData to say so; the sneak way then passes only the pier''s three, and the key way is a climb up the tower, a different
+      cost.'
+    answer: 'fixed: the boss and the key on the tower''s lantern floor; journal 25, Neetra-Lai''s line, the sneak note, shapeData and t4 agree'
+  - id: R5
+    severity: blocking
+    ids:
+    - stages.25.sends
+    - stages.25.journalText
+    - topics.topic.mn06-south-watch
+    finding: '(g) The way to the South Watch is not the built way. The record sends the player "out of the Causeway Gate and
+      south-east along the mangrove edge". The kit builds the Watch Track, which forks off the East Road outside the Coach Gate
+      and runs south over a two-arch bridge to the tower (cities/gideon/land.py, roads[''Watch track'']); `python3 -m tools.questform.directions
+      facts gideon imperial-ruin-m25-m85` gives 251 m south-east across a stream about 39 m wide. A walker who follows the journal
+      from the Causeway Gate meets that stream with no bridge. Fix: send by the Coach Gate and the track south off the East
+      Road over the little bridge to the leaning tower, in the journal, the sends and Ovinius''s line, worded from the facts
+      tool once Gideon is drafted.'
+    answer: 'fixed: the Coach Gate, the Watch Track south off the East Road and its two-arch bridge in journal 25, the sends and Ovinius''s line; the final legs reworded from directions facts once Gideon is drafted'
+  - id: R6
+    severity: blocking
+    ids:
+    - hooks
+    - things.thing.mn06.south-watch-note
+    - stages.20.journalText
+    - stages.20.objectives
+    - stages.30.journalText
+    - stages.90.journalText
+    - topics.topic.mn-the-collector
+    finding: '(b, g) A player who reaches stage 20 by reading the pickpocketed note (or the note from Ovinius''s body) gets
+      a journal entry about a talk that never happened: that the Eye is glass, that Ovinius does not know the way down, that
+      the Collector hired Giovesse''s keykeeper; the objective sends him to her, and "Who is the Collector?" is offered to him
+      before he has heard the name. Journal 30 gives the Collector''s "twenty years", which only Ovinius says; journal 90 says
+      "I had said nothing to her of the two Unbound", whom this player never heard of. The note gives none of it. Fix (cut and
+      move, no new stage): journal 20 keeps only what all three ways give (the smugglers of the South Watch kept the old silver
+      setting; their goods are in a cellar under the tower) and adds that Ovinius may know who has been down there; topic.mn06-south-watch,
+      open at 20 to every way while he lives, carries the Collector and the keykeeper; the note''s text adds that the stone
+      he bought is glass; journal 30 drops "twenty years" or the Collector''s note says it; journal 90 says the two Unbound
+      as news she gives.'
+    answer: 'fixed: journal 20 keeps what every way gives; topic.mn06-south-watch (stage 20, every way) carries the Collector and the keykeeper; the note says the stone is glass; journal 30 drops ''twenty years''; journal 90 gives the Unbound as her news; ''Who is the Collector?'' opens at 25'
+  - id: R7
+    severity: blocking
+    ids:
+    - things.thing.mn06.south-watch-note
+    - truth.t2
+    - topics.topic.mn06-persuade
+    - things.thing.mn06.glass-eye
+    finding: '(b) The glass''s colour disagrees: the note says "green as a tree''s heart", t2 "a garnet of green-red glass",
+      Ovinius''s line and the thing''s source "cheap red glass". t2 also has the smugglers set the glass in the setting and
+      then sell the glass alone. Fix: one colour, red, as the model is, in the note and t2; t2 says the smugglers sold a red
+      glass stone alone as the Eye and kept the setting.'
+    answer: 'fixed: red throughout (note, t2)'
+  - id: R8
+    severity: blocking
+    ids:
+    - stages.20.objectives.keykeeper
+    finding: '(i) The objective "Ask Neetra-Lai, the keykeeper of Giovesse..." gives her name before anyone does: Ovinius says
+      only "the old keykeeper". Fix: "Ask the old keykeeper of Giovesse the way into the smugglers'' cellar.", or Ovinius''s
+      line gives her name.'
+    answer: 'fixed: the objective says ''the old keykeeper of Giovesse''; Ovinius''s lines give her name'
+  - id: R9
+    severity: blocking
+    ids:
+    - stages.0
+    - topics.topic.mn06-way
+    - quest.main.mn05 stages.90
+    finding: '(e) Nothing sends the player to Nesh-Deeka to begin. MN05''s last entry and its `next` say to wait for her word
+      on a way to Gideon; no word comes in MN06: the hidden stage 0 waits on the player asking her "You said you would find
+      me a way to Gideon." A player who leaves the Runners'' Room after MN05 waits for a messenger who never comes, with no
+      entry to tell him otherwise. Fix in MN05''s record (a rewrite, no new stage): its stage 90 entry ends "When I am ready,
+      Nesh-Deeka will tell me the way to Gideon" and its next says to ask her; MN06''s label then reads true.'
+    answer: 'fixed: MN05''s stage 90 entry, next, intent and Nesh-Deeka''s written line say to come to her for the way'
+  - id: R10
+    severity: high
+    ids:
+    - topics.topic.mn06-giovesse
+    - cast.npc.mn.ovinius-calo
+    finding: '(i, 24) The Collector, Ennodius Vanin, shares his name with Giovesse''s lords ("the ruined castle of the Vanins,
+      the old lords"; the place card''s Calvus Vanin), in the quest that sends the player to Giovesse in his footsteps. A player
+      will take it for a family tie that nothing pays off. Fix: cut "of the Vanins, the old lords" from Ovinius''s line.'
+    answer: 'fixed: ''of the Vanins, the old lords'' cut'
+  - id: R11
+    severity: high
+    ids:
+    - topics.topic.mn06-neetra-persuade
+    finding: '(8) The prompt "You showed the Collector into the smugglers'' cellar" says more than the player knows: Ovinius
+      heard only that she guided him to the tower. Fix: "You guided the Collector to the South Watch. Show me the way you showed
+      him."'
+    answer: 'fixed: ''You guided the Collector to the South Watch. Show me the way you showed him.'''
+  - id: R12
+    severity: low
+    ids:
+    - things.thing.mn.eye-setting
+    - foundation
+    finding: '(22) The setting''s base differs between the outline, the kit and the record: main-plot.md §5 quest 6 and the
+      kit''s questSpace give Skyrim''s silver necklace; the thing''s source puts the made model on a copy of the flawless garnet;
+      the foundation says "on Skyrim''s silver ring''s look". Settle one and say it in each place (the outline gives way if
+      the made model stands).'
+    answer: 'fixed: the outline (main-plot.md) gives our made models on copies of Skyrim''s garnet; the foundation''s ''silver ring''s look'' is the shader''s donor, as eye-of-argonia.json says; the kit''s questSpace is the kit''s own note'
+  - id: R13
+    severity: low
+    ids:
+    - truth.t2
+    - truth.t1
+    finding: (2) t2 has salvagers sell the setting; the wreck's card (shipwreck-33-m67) says salvagers from Ysan and Arorha
+      have picked at the hull but not reached the hold, where the dealer's stock lies. Say the setting came from the deck or
+      the dealer's cabin, or leave it; no player meets both.
+    answer: 'fixed: t2 has the setting from the dealer''s cabin on the deck'
+  - id: R14
+    severity: low
+    ids:
+    - stages.25.journalText
+    - stages.90.journalText
+    finding: '(19) Lint over the journal texts: B25 in journal 25, "To reach the tower I should take" wants a comma; B74, journal
+      90 writes "100 gold" where journal 10 writes "twenty-five gold": one way throughout; B10 on "Runners'' Room" is the owner''s
+      ruling of 2026-12-05 and stands.'
+    answer: 'fixed: the comma; ''a hundred gold'' in journal 90 and Nesh-Deeka''s report'

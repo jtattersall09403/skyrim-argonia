@@ -1076,6 +1076,8 @@ class Compiler:
                 if model:
                     if r["base_kind"] != "template_item":
                         self.refuse("placement", where, f"{ref}: a made model (base.model) goes on a template_item only")
+                    if not re.fullmatch(r"argonia/[A-Za-z0-9_/]+\.nif", model):
+                        self.refuse("placement", where, f"{ref}: a made model is a path argonia/<path>.nif, not {model!r}")
                     placement["base"]["model"] = model
                 if r["near"] or r["place"]:
                     placement["anchor"] = ({"near": r["near"]} if r["near"] else {"place": r["place"]}) | \
