@@ -1100,7 +1100,8 @@ def check_people(ctx) -> list[str]:
         # a couple's bed is owned by their household's faction (never the vendor faction an inn's rented bed has)
         mine_ = {n["fk"], *(f for f in got.get("faction_keys") or [] if "_Household_" in (fac_edid.get(f) or ""))}
         beds = [r for r in m["refs"].values() if r.get("owner") in mine_ and r.get("base_type") == "FURN"]
-        if not beds and n.get("role") != "innkeeper":  # vanilla's innkeepers keep the inn all day (one 24-hour package)
+        # vanilla's innkeepers keep the inn all day (one 24-hour package); a hostile band keeps its post with no bed
+        if not beds and n.get("role") != "innkeeper" and n.get("aggression") != "aggressive":
             bad.append(f"{who}: no bed owned")
         prev = None
         for k in got["packages"]:

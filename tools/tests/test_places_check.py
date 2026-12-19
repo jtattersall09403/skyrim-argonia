@@ -1267,3 +1267,10 @@ def test_every_built_checks_owed_list_stales_its_check():
     for name, f in C.OWED_LISTS.items():
         assert f in B.CHECKED_TOO, f
         assert name in B.CHECK_READS.get(f, ()), f
+
+
+def test_a_hostile_bands_sentry_owns_no_bed_and_is_not_faulted_for_it():
+    c = ctx()
+    c["dump"]["refs"][3]["owner"] = k(31)          # the bed is not theirs
+    c["plan"]["people"]["npcs"][0]["aggression"] = "aggressive"
+    assert not any("no bed owned" in b for b in C.check_people(c))
