@@ -209,6 +209,11 @@ class Ground:
         hab = self.wet_hab[np.asarray(self.W.at("habitat", x, y)).astype(int)]
         return water | (g < self.water + WET_OVER) | (hab & (g < self.water + MARSH_OVER))
 
+    def held(self, x, y) -> np.ndarray:
+        """Inside the land grid (the small world's block holds a corner of the province's roads)."""
+        r, c = self.W.rc(np.atleast_1d(np.asarray(x, float)), np.atleast_1d(np.asarray(y, float)))
+        return (r >= 0) & (r <= self.W.H - 1) & (c >= 0) & (c <= self.W.W - 1)
+
     def built(self, x, y) -> np.ndarray:
         x, y = np.atleast_1d(x), np.atleast_1d(y)
         pad = (np.asarray(self.W.at("flags", x, y)).astype(int) & 2) > 0
@@ -458,14 +463,34 @@ def end_heading(s: np.ndarray, end: int) -> float:
     return math.atan2(b[1] - a[1], b[0] - a[0])
 
 
+def held_run(G, s: np.ndarray) -> np.ndarray:
+    """The longest stretch of a spine inside the land grid; the whole spine on the province."""
+    k = G.held(s[:, 0], s[:, 1])
+    if k.all():
+        return s
+    best, i = (0, 0), 0
+    while i < len(k):
+        if k[i]:
+            j = i
+            while j < len(k) and k[j]:
+                j += 1
+            best = max(best, (j - i, i))
+            i = j
+        else:
+            i += 1
+    return s[best[1]:best[1] + best[0]]
+
+
 def lay(G, P, builders, db: Path = DB):
     sp, roads, nodes = spines(db)
+    sp = {rid: s for rid, s in ((rid, held_run(G, s)) for rid, s in sp.items()) if len(s) >= 2}
     main = {rid for rid, b in builders.items() if b["class"] == "main"}
     out, faults, cut = [], [], {}
     BARE.clear()
     for n, arms in sorted(junctions(sp, roads, nodes, main).items()):
         node = np.array([nodes[n]["world_x"], nodes[n]["world_y"]])
-        if G.built(node[0], node[1])[0] or G.wet(node[0], node[1])[0]:
+        if not G.held(node[0], node[1])[0] or any(a[0] not in sp for a in arms) \
+                or G.built(node[0], node[1])[0] or G.wet(node[0], node[1])[0]:
             continue
         hs = {a: end_heading(sp[a[0]], a[1]) for a in arms}
 
