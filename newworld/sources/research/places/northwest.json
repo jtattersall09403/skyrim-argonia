@@ -3594,7 +3594,7 @@
    "name": "Karsh-Naal Camp",
    "status": "inhabited",
    "held_by": "Tribeless Naga hired as guards by the Unbound, a sap-takers' cult",
-   "population": 6,
+   "population": 4,
    "footprint_radius_m": 45,
    "siting": "swamp",
    "danger_band_id": "D3",

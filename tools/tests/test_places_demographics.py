@@ -78,7 +78,7 @@ def test_a_cast_within_a_whole_person_of_the_plan_passes(tmp_path):
 
 
 def test_a_cast_that_strays_fails_unless_the_stray_is_recorded(tmp_path):
-    cast = ["ArgonianRace"] * 9 + ["NordRace"]
+    cast = ["ArgonianRace"] * 8 + ["NordRace"] * 2
     places, research, db = _world(tmp_path, PLAN, cast)
     bad = dg.faults("p1", places, research, db)
     assert any("Dunmer" in b for b in bad) and any("Nord" in b for b in bad)
@@ -122,3 +122,20 @@ def test_a_nord_actor_serves_only_a_person_cast_as_a_nord(race):
     nord = {"key": "n1", "edid": "Townsman", "sex": "male", "race_edid": race, "factions": [], "type": "NPC_"}
     assert not people.usable(nord, {})
     assert people.usable(nord, {}, race_wanted=race)
+
+
+def test_an_as_built_place_fails_until_its_record_population_follows_the_cast(tmp_path):
+    built = {"basis": "as-built", "reasoning": "As designed.", "counts": {"ArgonianRace": 8}}
+    places, research, db = _world(tmp_path, built, ["ArgonianRace"] * 8)
+    assert any("record follows the cast" in b for b in dg.faults("p1", places, research, db))
+    (db / "place.jsonl").write_text(json.dumps({"id": "p1", "region_id": "r1", "place_kind_id": "town",
+                                                "population": 8}) + "\n")
+    assert dg.faults("p1", places, research, db) == []
+
+
+def test_the_race_split_is_an_approximate_target_not_an_exact_one(tmp_path):
+    plan = PLAN
+    places, research, db = _world(tmp_path, plan, ["ArgonianRace"] * 32 + ["DarkElfRace"] * 8)
+    assert dg.faults("p1", places, research, db) == []      # plan 12 of 40, cast 8: within a tenth
+    places, research, db = _world(tmp_path / "b", plan, ["ArgonianRace"] * 38 + ["DarkElfRace"] * 2)
+    assert any("Dunmer" in b for b in dg.faults("p1", places, research, db))

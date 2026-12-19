@@ -61,7 +61,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    every structure it names is in the sources or named in the `source` note as added, from which mod's pieces; it
    agrees with the record's `siting` and with the ground: a water word (river, creek, lake, sea, docks, boats,
    fishing) names water the ground has within a few hundred metres of the place, and the `siting` names the water
-   nearest it. A Hist pool is always a pool of Hist sap, never of water. The population is the number Skyrim puts in a
+   nearest it. A Hist pool is always a pool of Hist sap, never of water. The population is an early estimate, replaced by
+   the designed cast when the place is drafted (`place-design`, The cast); estimate it from what Skyrim puts in a
    place of the same kind: the top of the kind's usual range in `tools/places/populations.py` (RULES; the measure is
    docs/research/skyrim/people-in-places.md section 2), more only where a quest, a story or a service needs it and
    never above the kind's ceiling (`python -m tools.places populations` lists every record over its range). Settle
@@ -88,7 +89,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    region's shares of the ten races (`newworld/sources/demographics/regions.json`, each share with why and the lore
    it rests on) scaled by the place's kind. Then reason from the place's own facts, as its region's reasoning does:
    who rules it and whom they admit, its trade, its port, road or border, its history (a Dunmer house, a prison's
-   heirs, a fort's quartermaster, a tribe's closed camp), and set the counts, summing to the population. Write the
+   heirs, a fort's quartermaster, a tribe's closed camp), and set the counts, summing to the population. The shares are the
+   approximate target the place's cast is designed near; the counts are replaced by the cast as built. Write the
    `reasoning` (how its people differ from its region's, and why) and, for every race but the Argonians, `why`: who
    they are and why they live here, in words the place's `people` note agrees with. A race appears wherever the
    place gives it a reason and nowhere for a count; a small place of the region's own people is wholly Argonian. A

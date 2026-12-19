@@ -43,16 +43,17 @@ place is in the skill `place-system`.
 
 ## How many people the place holds
 
-The place's number is its record's population, and that is the number Skyrim puts in a place of its kind (the rule
-table in `tools/places/populations.py`, measured in docs/research/skyrim/people-in-places.md section 2). The quest
-people placed there at the start count in it. Run `python -m tools.places populations <place_id>`: it prints the
+The place's people are its designed cast (`place-design`, The cast): one row per person of it, none added to reach
+the record's number, which is an early estimate the cast replaces. Skyrim's people for a place of its kind (the rule
+table in `tools/places/populations.py`, measured in docs/research/skyrim/people-in-places.md section 2) is the
+ceiling, with the quest people placed there at the start counted against it. Run `python -m tools.places populations <place_id>`: it prints the
 place's count, its people per interior, how many are outdoors by day and the faults against its kind, and lists
 every person in the order they stay. The build's `population` check holds the same three rules: the count within the
 kind's ceiling, at most four people per interior, and no more outdoors by day than the kind allows (at most 3 at a
 small working place or a hostile camp, under half in a settlement). Most people are indoors: give the rest work and
 wander stops inside their own building.
 
-Who stays when there are more drafted people than the number: anyone a quest, a story line, another person's line or
+Who stays when there are more drafted people than the kind's ceiling allows: anyone a quest, a story line, another person's line or
 a place record names; the service givers a player needs (a trader, an innkeeper, a smith, a travel operator, one
 guard for the law); then one person per household. Who goes first: people of no household of their own, second
 guards, a second person of the same trade, then household members with the fewest mentions. Nobody is added to
@@ -94,7 +95,7 @@ none. Cast them after the story's people and before anyone else:
   `home_space` is the hall the design gives it). Fill it first from the place's existing people whose trade and
   household already fit (a warden of the council's house is already the council's), then by recasting an
   unremarkable resident into the office (no quest, story or other person's line names them; Change a person
-  narrowly, below), moving their household only as `place-design` step 6 allows; a new person only where neither
+  narrowly, below), moving their household only as `place-design` step 7 allows; a new person only where neither
   serves, inside the population (How many people the place holds). A quest's person is never recast.
 - **Rank.** The row's `factions`: `[{"faction": "<the body's name as the influences write it>", "rank": n}]`, the
   rank the body's own page or lore gives (its leader highest); a body whose ranks are not written down gets them
@@ -114,11 +115,11 @@ none. Cast them after the story's people and before anyone else:
 
 ## Cast the people to the place's demographics
 
-The place's `demographics` decide how many of its people are of each race; its households and its reasons decide who
+The place's `demographics` give each race's approximate share of its people; its households and its reasons decide who
 they are. A place whose record has none goes back to `place-research` first (the draft check fails until it has one).
 
-1. Give each person a race and a sex as the households are laid out (section 1): the counts say how many of each race,
-   the `why` says who they are. A Dunmer trading house is one household of Dunmer, not three lone Dunmer; a quartermaster
+1. Give each person a race and a sex as the households are laid out (section 1): cast near the shares, never recasting a
+   person only to hit one; the `why` says who they are. A Dunmer trading house is one household of Dunmer, not three lone Dunmer; a quartermaster
    lives where the fort's people do; a sailor who came on a bay-boat and stayed lives in the Argonian household he
    married into, and a mixed household reads as one family. A person a quest record places here keeps the race and sex
    the record gives. Sexes run about even across the place, as Skyrim's places do, with each household's ties agreeing.
@@ -133,8 +134,11 @@ they are. A place whose record has none goes back to `place-research` first (the
    reasoning and their household (the trading house's founding, the licence that admits them, the voyage they left),
    citing `place_note:<place_id>/people` and the record.
 4. `python -m tools.places demographics <place_id>` shows the plan against the people as cast. The draft check fails a
-   race cast more than a whole person off its count scaled to the people cast, unless the record's
-   `demographics.strays` says why for that race (a quest's sailor, a house shut this year).
+   race cast further off its share than a whole person or a tenth of the people cast (whichever is more), unless the
+   record's `demographics.strays` says why for that race (a quest's sailor, a house shut this year).
+5. When the cast is whole, `python -m tools.places demographics recount <place_id>` writes the record's as-built
+   race counts and sets its population to the place's own people rows (0 stays 0: a place nobody lives at). The
+   draft check then fails where the record's population and its people rows differ.
 
 ## 1. Lay out the households
 

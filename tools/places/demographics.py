@@ -21,9 +21,12 @@ A place's entry, in its research record:
                      "counts": {"<race id>": n, ...}, "why": {"<race id>": "<why they live here>", ...},
                      "strays": {"<race id>": "<why the cast differs from the count>"}}
 A planned entry's counts sum to the record's population and give a reason for every race but the Argonians. The
-draft check (`faults`) judges a place's people as cast against its entry: a planned entry within a whole person of each
-race's count scaled to the people cast (the rounding of a share to whole people), or a recorded stray; an as-built
-entry exactly.
+planned entry and the record's population are early estimates, never a figure to reach: the cast is designed from the
+built place, its stories, its culture and its services (place-design), then `recount` writes the as-built entry and
+sets the record's population to the cast. The draft check (`faults`) judges a place's people as cast against its entry: a planned entry's race split is an approximate
+target: each race within a whole person or a tenth of the people cast (whichever is more) of its share, or a recorded
+stray; an as-built
+entry exactly, and the record's population (where not 0) equal to the people cast.
 """
 from __future__ import annotations
 
@@ -151,6 +154,11 @@ def _actor_races(pid: str, places_dir: Path) -> dict[str, str]:
     return {i: race[b] for i, b in want.items() if b in race}
 
 
+# the race split is an approximate target (owner, 2026-12-19): a race is off only when more than a whole person and
+# more than this share of the people cast away from its planned share
+SPLIT_SLACK = 0.1
+
+
 def entry_faults(pid: str, e: dict, population: int | None) -> list[str]:
     """What a demographics entry itself must say."""
     bad = []
@@ -193,15 +201,20 @@ def faults(pid: str, places_dir: Path = PLACES, research: Path = RESEARCH, db: P
         if have != counts:
             bad.append(f"{pid}: its people as cast ({_fmt(have)}) are not its as-built demographics ({_fmt(counts)}): "
                        f"`python -m tools.places demographics recount {rid}`, or plan the place anew by place-research")
+        pop, n = pl[rid].get("population") or 0, sum(c.values())
+        if pop and pop != n:
+            bad.append(f"{pid}: its record's population is {pop}, its designed cast is {n} people of its own (the "
+                       f"quests' people placed there count only against its kind's ceiling): the record follows the cast "
+                       f"(`python -m tools.places demographics recount {rid}`)")
         return bad
     n, total = sum(c.values()), sum(counts.values()) or 1
     strays = e.get("strays") or {}
     # the Argonians are the rest: each other race is judged against its count, and they follow
     for r in sorted((set(counts) | set(c)) - {ARGONIAN}, key=lambda r: RACES.index(r) if r in RACES else 99):
         want = counts.get(r, 0) * n / total
-        if abs(c.get(r, 0) - want) >= 1 and not (strays.get(r) or "").strip():
+        if abs(c.get(r, 0) - want) > max(1, SPLIT_SLACK * n) and not (strays.get(r) or "").strip():
             bad.append(f"{pid}: {c.get(r, 0)} {SHORT.get(r, r)} cast where its demographics plan {want:.1f} of {n} "
-                       f"people: cast to the plan within a whole person, or record why in demographics.strays")
+                       f"people: cast near the plan, or record why in demographics.strays")
     return bad
 
 
@@ -229,6 +242,8 @@ def recount(pid: str, places_dir: Path = PLACES, research: Path = RESEARCH) -> d
                                                      "drafted before the demographics plan fine as they stand.",
                 "counts": counts,
                 "why": {k: v for k, v in (old.get("why") or {}).items() if k in counts}}
+            if r.get("population"):     # 0 is a place nobody lives at (a band works it): it stays 0
+                r["population"] = sum(counts.values())
             f.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             return r["demographics"]
     raise SystemExit(f"{rid}: no research record")

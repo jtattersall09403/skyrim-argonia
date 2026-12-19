@@ -62,9 +62,22 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    old families, the waterside), so a player learns it as a few places and not as a list of doors.
 3. **Functions where a walker needs them.** An inn and a guard inside the main way in; shops round the market or the
    heart; the poor and the secret at the edges; the seat of power at the far end of the main street.
-4. **A building for every trade.** Every trade of the place's people gets a building to work in, staffed by day by
-   people who already live here (`place-npcs`, Indoors by kind of place). No person is added for a building;
-   nobody is renamed.
+4. **The cast.** Design who lives here, person by person, before any is placed; the record's number of people is an
+   early estimate and never a figure to reach. Go building by building and room by room through what is built: each
+   bed, seat, workstation, counter and stall pitch, and who would use it. Add the people the quests and story lines
+   stand here (each `placements` person row anchored at the place in `newworld/story/quests/`, and what the story
+   database says of them), the people who give the services a place of its standing gives a player (by `place-npcs`,
+   Services, and the kind's yardsticks above), and the households the lore and the culture of 4E 201 put here, each
+   cited (`story/lore/`, the record's `people` note). Every person has a reason to be here, a home and a day's work
+   or keep; none is added to reach a number, none kept only because a number allowed it. The record's race shares
+   are an approximate target: cast near them, never recast a person to hit one, and record why where the cast
+   differs (`demographics.strays`). Skyrim's people for the kind (`python -m tools.places populations <place>`) is
+   a ceiling, never a goal. The cast is written as the people rows (`place-people`); then
+   `python -m tools.places demographics recount <place>` sets the record's count and race split to it, and every
+   sentence of the record, design and story lines that counts the people says the same
+   ([consistency](../../../docs/design/consistency.md)).
+5. **A building for every trade.** Every trade of the place's people gets a building to work in, staffed by day by
+   people of the cast (step 4) (`place-npcs`, Indoors by kind of place); nobody is renamed.
    A city or town has armour, light and heavy, for sale at one building at least, beside its weapons, food, potions
    and spells (`place-stock`, Traders' lists). A name promises what a player finds: a place called a market has
    several sellers at its stalls, each stall dressed for what it sells; a hall, a smithy or an exchange holds the
@@ -72,17 +85,17 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    already has, in the stalls and counters the building already shows. Every stall in the open is a row of the
    design (its keeper, her hours, what is on it), as Skyrim's market stalls are each a trader's; a stall no one
    keeps is not placed, never laid as a prop (`draft check`: `stalls.faults`).
-5. **A room behind every door.** Every building has a door into a room of its own. A shell the streets do not need is
+6. **A room behind every door.** Every building has a door into a room of its own. A shell the streets do not need is
    removed; or it becomes what honestly needs no room (an open shed, a lean-to with its work in view); or it becomes
    a home, a store or a workshop of a named household.
-6. **Households moved with care.** Before a household moves or splits, read the people's ties (`place-people`): no
+7. **Households moved with care.** Before a household moves or splits, read the people's ties (`place-people`): no
    couple split, no head of a house or youngest child moved out alone, no tie invented to justify a move; and read
    every story and quest row that names where the person is found. A move that changes what a quest says follows
    the consistency ladder ([consistency](../../../docs/design/consistency.md)).
-7. **The first view inside each way in.** Two or three steps past each threshold a player sees roofs, light, work and
+8. **The first view inside each way in.** Two or three steps past each threshold a player sees roofs, light, work and
    something to walk to: a lodge's banner, people at a trade, a lamp line leading on. Write it beside the way's
    storyboard (`place-streets`, A town's plan).
-8. **Signs and locks.** Every shop and hall carries its sign and its trade's working thing at its door, whole and seated
+9. **Signs and locks.** Every shop and hall carries its sign and its trade's working thing at its door, whole and seated
    as the trade uses it (a log on its sawhorse, a drum before a singing house), in view from the street's approach
    (`place-signs`, Banners and signs, chooses the piece by looking at it whole), and a banner
    only where the table and the place's influences make the building its faction's: the faction that runs the place
@@ -90,7 +103,7 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    whose check reads this design); every lock follows the household's wealth and the place's temper. The
    design says whether the place names its streets on posts, from what it should feel like (an ordered city may; an
    organic one does not), and checks that every door a player is sent to shows its name on the local map.
-9. **The table.** One row per building, the design's deliverable:
+10. **The table.** One row per building, the design's deliverable:
 
    | No. | Name on the door | What it is | Who works it | Open | Openings | What rewards going in |
    |---|---|---|---|---|---|---|

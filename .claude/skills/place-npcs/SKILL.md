@@ -112,16 +112,16 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 - every named person with a role has a bed (their own, or a shared bunk of their faction), a sleep package and a
   work spot;
 - ferrymen and hostiles have none;
-- no crowds: the record's population, and no more than Skyrim's places of the kind hold
+- no crowds: the designed cast (`place-design`, The cast), and no more than Skyrim's places of the kind hold
   ([town-life rule 28](../../../docs/research/skyrim/town-life.md): a camp or outpost 6 to 11, a farm or landing 1
-  to 5, a village 4 to 9, a town 10 to 20, a city's residents 42 to 100). A larger record is cut to the kind's
+  to 5, a village 4 to 9, a town 10 to 20, a city's residents 42 to 100). A larger cast is cut to the kind's
   range, keeping every person a quest or story row names; a story reason to exceed it goes in
   `draft.plan.people.why`.
 
 ## Beds decide the people
 
 1. Every promised service person works; residents fill the homes' remaining beds, then the open beds (a camp's tents
-   and bedrolls), until the place holds its record's population, each with a routine. A place short of beds is given
+   and bedrolls), until every person of the designed cast is housed, each with a routine. A place short of beds is given
    them (`place-adapt`, then `draft add` and `draft people`).
 2. One household per house: a family headed by the working person who lives there, then a partner, then kin;
    never strangers together. A couple shares a double bed owned by their household's faction. A spare bed nobody
