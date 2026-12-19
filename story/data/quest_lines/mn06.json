@@ -1,0 +1,320 @@
+{
+ "topic.mn06-way": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "You said you would find me a way to Gideon.",
+    "lines": [
+     "I did. Gideon is the relic-dealers' city on the western frontier. Go down to the root landing under our city tree and find Cheeval-Xu, the root-tender. He takes riders on the rootworm for twenty-five gold.",
+     "The worm comes up in the Hist garden outside Gideon's south wall. From the garden, walk north through the Causeway Gate into the city. Beyond the gate you will walk past Twyllbek, a ruin of white stone that the Ayleid elves left behind.",
+     "Past the ruin lies a paved court, the Spice market. The dealer who is selling the 'Eye of Argonia' has his stall there. I expect his Eye is glass, as most of them are. What I want from you is where it came from.",
+     "There is a road overland as well. It is a long way. I will not send a new apprentice of the order that far on foot yet."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-report": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here is the setting for the glass Eye.",
+    "lines": [
+     "Let me see it in the light. Someone has scratched a name inside the band. The name is the Pale Harvest. I know that ship.",
+     "She was a cargo ship of the Topal Bay Company, the Imperial merchants of Gideon. She sank in Hatandros Bight, a bay on the east coast south of Thorn. One of Gideon's dealers had his whole stock aboard her when she went down.",
+     "Two of the Unbound were in Gideon's market a month ago. They were asking after that same glass Eye.",
+     "So the wreck is where we look next. Here is a hundred gold for your work. Take the setting back as well. I have read what I needed from it, so it is yours now."
+    ],
+    "facts": [
+     "fact.mn06.pale-harvest",
+     "fact.mn06.unbound-asked"
+    ]
+   }
+  ]
+ },
+ "topic.mn-how-she-knows": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How did you know the Unbound had been asking in Gideon's market?",
+    "lines": [
+     "We listen.",
+     "That is all I will say about it. The wreck of the Pale Harvest is what I want you thinking about now."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "We are hunting the Eye of Argonia. It is a jewel of Hist amber. The old priest-kings cut it from sap that had set as hard as stone. No tree makes sap like that any more.",
+     "The Eye lies at the Root, the place under the sea where the roots of every Hist meet. It sits behind a gate that the last of the kings sealed. Whoever uses the Eye where it lies can heal every sick tree at once.",
+     "The Unbound drain the trees for their sap. They brew it into a draught strong enough to kill the beast that guards the Root. They mean to reach the Eye first.",
+     "The order means to find the Root before they do. When we find it, we want you to be the one who uses the Eye there to heal the trees."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-ask-eye": {
+  "speaker": "npc.mn.ovinius-calo",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "You are selling the Eye of Argonia?",
+    "lines": [
+     "I am. You won't find it on any other stall in Gideon. I've dealt in old things in this market most of my life. Nothing finer has ever crossed my counter.",
+     "That's the Eye of the old priest-kings, who ruled the marsh long before anyone wrote its history down. It was lost for ages. Now it sits on my counter.",
+     "The price is three thousand gold. Where I came by it is my own affair. A dealer who tells everyone where his goods come from soon has nothing left to sell.",
+     "My memory isn't what it was, of course. Some days it needs a little help."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-persuade": {
+  "speaker": "npc.mn.ovinius-calo",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Nobody pays three thousand for glass. Tell me where it came from.",
+    "lines": [
+     "Lower your voice, please. If the council hears that I sold glass as the Eye, they'll have me up before the courthouse. Yes, it's glass. It's cheap red glass. Anyone who looks at it closely in daylight can see that.",
+     "I bought it from the smugglers of Gideon South Watch. That's the old Imperial watch-tower that leans on the mud bank south-east of the town. The stone came to them in an old silver setting. They sold me only the stone. They mean to melt the silver down, so the setting stayed with them.",
+     "Their goods are stored in a cellar under the tower. I've never known the way down to it. I've never wanted to.",
+     "A month ago two of the Unbound came to my stall asking after it. They saw it was glass and walked away. A man called the Collector came asking about it too. I heard that he paid Neetra-Lai to guide him to the tower. She is an old woman who has the door-keys to the ruined castle. She lives at Giovesse, the hamlet below it. You reach it by leaving through the Castle Gate in the north wall and going up Castle Road."
+    ],
+    "facts": [
+     "fact.mn06.glass",
+     "fact.mn06.south-watch",
+     "fact.mn06.unbound-asked",
+     "fact.mn06.keykeeper-guided"
+    ]
+   },
+   {
+    "variant": "fail",
+    "prompt": "Nobody pays three thousand for glass. Tell me where it came from.",
+    "lines": [
+     "I'm an honest dealer, whatever you've heard said in the market. That is the Eye. The price is the price.",
+     "You'll need a better argument than that before I talk about where my goods come from. If you were to put a little coin on my counter, I might remember more."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-buy-truth": {
+  "speaker": "npc.mn.ovinius-calo",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here is something for your memory.",
+    "lines": [
+     "Thank you. It's all coming back to me now. The Eye is a fake, made of red glass and worth a few coins at most. Don't repeat that in the market, I beg you. The council hears cases of false relics at the courthouse.",
+     "A band of smugglers sold it to me. They work out of Gideon South Watch. The Imperials built that tower long ago, on the mud south and east of town. These days it leans badly. The stone reached them set in old silver. They let me have the glass, but they wouldn't part with the setting. They want it for the silver, to melt down.",
+     "Whatever they bring ashore goes into a cellar beneath that tower. How a person gets down there, I couldn't tell you.",
+     "You aren't the first to ask after the stone. Two Unbound came by my stall a month back. One look was enough for them, because they could see it was glass. After them a man wanted to know about it. People in the market call him the Collector. I was told that he hired Neetra-Lai to take him out to the tower. Neetra-Lai is old now. She carries the keys to the castle's doors. She lives at Giovesse, a few huts in the castle's shadow. Leave by the Castle Gate on the town's north side. The road beyond it is Castle Road. Her huts stand beside it, under the castle."
+    ],
+    "facts": [
+     "fact.mn06.glass",
+     "fact.mn06.south-watch",
+     "fact.mn06.unbound-asked",
+     "fact.mn06.keykeeper-guided"
+    ]
+   },
+   {
+    "variant": "fail",
+    "prompt": "Here is something for your memory.",
+    "lines": [
+     "That isn't enough to help an old man remember. Come back when your purse is heavier."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-ovinius-who": {
+  "speaker": "npc.mn.ovinius-calo",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Ovinius Calo. I buy old things from the people who find them, then sell them on from this stall in the Spice market.",
+     "My family came here from the Nibenay, the eastern half of Cyrodiil, two hundred years ago. We've traded in Gideon ever since."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-collector": {
+  "speaker": "npc.mn.ovinius-calo",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who is the Collector?",
+    "lines": [
+     "His name is Ennodius Vanin, though most of the market only ever calls him the Collector. He's an Imperial relic-hunter. He has been chasing the Eye of Argonia for twenty years.",
+     "He has fine manners. He's rich, too. I've never seen him argue over a price.",
+     "Be careful what you tell him. Whatever he learns, he'll pass on to anyone who pays him for it. He came through Gideon not long before you turned up at my stall."
+    ],
+    "facts": [
+     "fact.mn06.collector"
+    ]
+   }
+  ]
+ },
+ "topic.mn06-south-watch": {
+  "speaker": "npc.mn.ovinius-calo",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Gideon South Watch?",
+    "lines": [
+     "It's an old Imperial watch-tower that leans on the mud bank south-east of the town. Go out by the Coach Gate in the east wall, where the carts for Leyawiin leave. Follow the East Road a little way, then turn south onto the Watch Track. The track crosses a little bridge of two arches and comes out at the tower.",
+     "The delta smugglers tie up their boats at its rotted pier. They shoot at anyone who comes along the pier, so don't walk up it in plain sight.",
+     "Their goods are somewhere under the tower. Through the tower's door there is only a stair up to the top.",
+     "The Collector asked me about the Eye as well. I heard he got down there. He paid Neetra-Lai to guide him to the tower. She is the old woman at Giovesse, the hamlet under the castle walls, who has the castle's door-keys. She lives up Castle Road, which starts at the gate on the town's northern side."
+    ],
+    "facts": [
+     "fact.mn06.keykeeper-guided"
+    ]
+   }
+  ]
+ },
+ "topic.mn06-giovesse": {
+  "speaker": "npc.mn.ovinius-calo",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where is Giovesse?",
+    "lines": [
+     "Giovesse is three huts under the ruined castle, north of Gideon. Squatters live there. Nobody gave them leave, but nobody has moved them on either.",
+     "Leave Gideon through the Castle Gate, the gate in the north wall. Castle Road runs from it to the huts below the castle.",
+     "An old Argonian woman there has the door-keys to the ruin. The people of the huts call her the keykeeper."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-gideon": {
+  "speaker": "npc.mn.ovinius-calo",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Gideon?",
+    "lines": [
+     "Gideon is the frontier city of the Blackwood Road. It's the first town on that road for anyone coming down from Leyawiin. Most of our trade goes back up the road to Leyawiin.",
+     "The city council meets in the old Governor's Mansion. Its members deny that the Xeech-Leel have any right to rule Gideon. For a man in my trade, that suits me well enough."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-neetra-opens": {
+  "speaker": "npc.mn.neetra-lai",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You have the look of someone on the Collector's business. I guide people round the marsh, for a fee of ten gold. Where do you want to go?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-neetra-persuade": {
+  "speaker": "npc.mn.neetra-lai",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "You guided the Collector to the South Watch. Show me the way you showed him.",
+    "lines": [
+     "I did take him there. You ask it fairly, so I will tell you the way I showed him. Go back down Castle Road and in through Gideon's Castle Gate. Leave the town again by the Coach Gate and follow the East Road until the Watch Track forks off it to the south. Take that track over a little bridge with two arches to the leaning tower on the mud bank. That is the South Watch.",
+     "Do not try the tower's own door. Its stair goes only up. The way down to their cellar is a hatch in the ground east of the tower, beside the smugglers' stacked crates, by the track they use from the landing. Two of them watch the channel with crossbows, one from the landing and one from the pier. Stay on the bank east of the tower and you are behind them. If either one sees you, the whole band will come for you. Their boss stands watch on the lantern floor at the top of the tower. He carries the key to their chest.",
+     "A ladder goes down from the hatch into a long cellar. Their chest is in the strongroom at the far end. Halfway along, a third smuggler stands guard at a post by a lit brazier, facing the strongroom. There are two ways past him. The lit aisle is the straight way. It goes behind his back. But you walk it in the light of the brazier, so he may see you, and then you must fight him. The other way is the old drain, through the arch on the left at the foot of the stair. It runs behind the cellar's wall and is dry underfoot. He cannot see you while you are in it. The cost of the drain is where it ends. You come out in the strongroom in front of him, far off but in his sight. Whichever way you go, the chest is locked. You must take the key from the boss at the top of the tower, or open the lock without it.",
+     "I learnt that drain when I went into the South Watch to prise out old iron and sell it for scrap. A few days ago I led the Collector along it past the guard, while the rest of them were out on the pier. Do not tell the smugglers who showed you."
+    ],
+    "facts": [
+     "fact.mn06.hatch",
+     "fact.mn06.drain",
+     "fact.mn06.keykeeper-guided"
+    ]
+   },
+   {
+    "variant": "fail",
+    "prompt": "You guided the Collector to the South Watch. Show me the way you showed him.",
+    "lines": [
+     "Perhaps I did. If the smugglers hear that I showed anyone else their hatch, they will come for me. You will need a better tongue than that to make me take the risk for nothing. Or pay my fee. Then at least the risk is paid for."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-neetra-pay": {
+  "speaker": "npc.mn.neetra-lai",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here is your fee. Show me the way into the smugglers' cellar.",
+    "gives": "10 gold",
+    "lines": [
+     "That is the whole fee. Here is the way. From here, walk down Castle Road to Gideon and go in by the Castle Gate. Cross the town to the Coach Gate and go out along the East Road. Where the Watch Track turns south off that road, take it. You cross a little two-arched bridge. Past it, on the mud bank, stands the South Watch. It is the tower that leans.",
+     "The door in the tower is no use to you, because the stair inside only climbs. The smugglers' cellar is under the ground, and their hatch is east of the tower. You will find it beside the crates they stack by their track up from the landing. Two of the band carry crossbows. One watches the channel from the landing and the other from the pier. Come to the hatch along the bank east of the tower, so that both have their backs to you. If one of them sees you, all of them come. Their boss stands high on the tower, on its open lantern floor. The key to their chest is on him.",
+     "Climb down the ladder under the hatch into a long cellar. The strongroom with their chest is at its far end. In the middle a third smuggler guards a post beside a lit brazier, and he faces the strongroom. You choose how to pass him. Down the lit aisle you come up behind his back by the shortest way. The brazier lights you as you go, though. If he sees you, you will have to fight him. At the foot of the stair, an arch on your left opens on the old drain. The drain is dry and runs behind the cellar wall, out of his sight the whole length. When you climb out into the strongroom, you are a long way from him, but you are in front of his eyes. Either way the chest has a lock. Take its key from the boss up the tower, or open it without one.",
+     "I found that drain going into the South Watch for old iron, which I sell as scrap. By that drain I took the Collector past their guard a few days ago, when the others were out on the pier. If the smugglers ask, none of this came from me."
+    ],
+    "facts": [
+     "fact.mn06.hatch",
+     "fact.mn06.drain",
+     "fact.mn06.keykeeper-guided"
+    ]
+   },
+   {
+    "variant": "fail",
+    "prompt": "Here is your fee. Show me the way into the smugglers' cellar.",
+    "lines": [
+     "Your purse is short of my fee. Bring me the whole of it. Then I will show you the way."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-neetra-who": {
+  "speaker": "npc.mn.neetra-lai",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I am Neetra-Lai. I have had the castle's door-keys since the days when it was closed. Nobody pays me for them now.",
+     "The people of the three huts have no right to live below the castle. Still, when I speak, they listen to me.",
+     "To earn coin, I guide visitors round the marsh to any place that they ask to see."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn06-rootworm": {
+  "speaker": "npc.mn.cheeval-xu",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need the rootworm to Gideon.",
+    "lines": [
+     "A worm from this landing will take you to Gideon. It runs through the tunnels along the Hist roots and comes up in the Hist garden there.",
+     "It costs twenty-five gold to ride. When you have paid me, I will bring you to the root where riders go down.",
+     "These last days the worms have been slow to come up to this landing, so I watch the mud closely. I want every rider who pays me to get aboard safely."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

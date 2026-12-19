@@ -532,7 +532,7 @@ stages:
   place: gideon
   journal: text.journal.mn06.10
   sends: {"from": "helstrom", "to": "gideon", "lines": ["topic.mn06-way", "topic.mn06-rootworm"], "routes": [[{"by": "rootworm", "to": "gideon", "fare": 25}, {"by": "foot", "to": "gideon", "note": "from the Hist garden north through the Causeway Gate, past the white Twyllbek ruins, to the Spice market"}], [{"by": "foot", "to": "gideon", "note": "the on-foot way: Nesh-Deeka's line gives it from the world's road data once the places are in (directions facts helstrom gideon)"}]]}
-  journalText: "Nesh-Deeka told me the way to Gideon. Cheeval-Xu takes riders on the rootworm from the root landing under Helstrom's city tree for twenty-five gold, and the worm comes up in the Hist garden outside Gideon's south wall. From there I should go north through the Causeway Gate and past the white Ayleid ruins of Twyllbek to the Spice market, and find the dealer who is selling an 'Eye of Argonia'. Most such eyes are glass, she said. She wants to know where this one came from."
+  journalText: "Nesh-Deeka told me how to reach Gideon. Cheeval-Xu, the root-tender at the landing under Helstrom's city tree, takes riders on the rootworm for twenty-five gold, and the worm comes up in the Hist garden outside Gideon's south wall. From the garden I should go north through the Causeway Gate in that wall, past the white Ayleid ruins of Twyllbek, to the paved court of the Spice market, and find the dealer who is selling an 'Eye of Argonia'. Nesh-Deeka said that most such eyes are glass, and she wants to know where this one came from."
   objectives:
   - id: dealer
     text: text.objective.mn06.dealer
@@ -625,7 +625,7 @@ stages:
   place: giovesse
   journal: text.journal.mn06.20
   sends: {"from": "gideon", "to": "giovesse", "lines": ["topic.mn06-persuade", "topic.mn06-buy-truth", "topic.mn06-giovesse"], "routes": [[{"by": "foot", "to": "giovesse", "note": "out of the Castle Gate in Gideon's north wall and up Castle Road to the three huts below the ruined castle"}]]}
-  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers of Gideon South Watch, a leaning Imperial tower on the mud bank south-east of the town, kept the old silver setting it came in. Their goods are in a cellar under the tower, but its door goes only up. Ovinius may know who has been down there. Giovesse is the hamlet under the ruined castle, up Castle Road from Gideon's Castle Gate in the north wall; if the old keykeeper there knows the way, I should ask her how to get into the smugglers' cellar."
+  journalText: "Ovinius Calo told me that the Eye on his stall is glass. He bought it from the smugglers of Gideon South Watch, a leaning Imperial tower on the mud bank south-east of the town, and they still have the old silver setting in which it came. Their goods are in a cellar under the tower, but the stair inside the tower's door only goes up. He heard that the Collector, a man who also asked after the Eye, hired Neetra-Lai, the old keykeeper of Giovesse, to guide him there, so I should go out of the Castle Gate in Gideon's north wall, up Castle Road to the hamlet under the ruined castle, and ask her the way into the cellar."
   objectives:
   - id: keykeeper
     text: text.objective.mn06.keykeeper
@@ -711,7 +711,7 @@ stages:
   place: imperial-ruin-m25-m85
   journal: text.journal.mn06.25
   sends: {"from": "giovesse", "to": "imperial-ruin-m25-m85", "lines": ["topic.mn06-neetra-persuade", "topic.mn06-neetra-pay"], "routes": [[{"by": "foot", "to": "gideon", "note": "back down Castle Road into Gideon"}, {"by": "foot", "to": "imperial-ruin-m25-m85", "note": "out of the Coach Gate, then the Watch Track that forks south off the East Road, over the little two-arch bridge to the leaning tower; the hatch is east of it by the crates"}]]}
-  journalText: "Neetra-Lai, the old keykeeper of Giovesse, told me how to get into the smugglers' cellar. There is no way down from the tower itself. A hatch lies in the ground east of the tower, beside a stack of the smugglers' crates, and a ladder goes down from it into a long cellar with a strongroom at the far end. Their chest is in the strongroom. It is locked, and the smugglers' boss carries its key on the open lantern floor at the top of the tower. Two smugglers with crossbows watch from the landing and the pier, and if one of them sees me, they will all come for me. Below, a third stands guard at the watch post halfway along the cellar, by a lit brazier, facing the strongroom. Neetra-Lai led the Collector past him a few days ago by the old drain. It opens off the foot of the stair, through the arch on the left, and runs behind the cellar's wall. It comes out in the strongroom. To reach the tower, I should leave Gideon by the Coach Gate and take the Watch Track south off the East Road, over a little two-arch bridge."
+  journalText: "Neetra-Lai, the old keykeeper of Giovesse, told me how to get into the smugglers' cellar. A hatch lies in the ground east of the tower, beside the smugglers' stacked crates, and a ladder goes down from it to a long cellar with a strongroom at the far end. I need the old silver setting from the chest in the strongroom. The chest is locked, and the smugglers' boss carries its key on the lantern floor at the top of the tower. Two smugglers with crossbows watch the channel from the landing and the pier, and a third stands guard at the watch post halfway along the cellar, facing the strongroom. Neetra-Lai told me of an old drain behind the cellar's wall, through the arch on the left at the foot of the stair, which comes out in the strongroom. She led the Collector that way a few days ago. To reach the tower, I should leave Gideon by the Coach Gate, take the Watch Track that forks south off the East Road, and cross the little two-arch bridge."
   objectives:
   - id: setting
     text: text.objective.mn06.setting
@@ -804,7 +804,7 @@ stages:
   place: helstrom
   journal: text.journal.mn06.30
   sends: {"from": "imperial-ruin-m25-m85", "to": "helstrom", "lines": ["topic.mn06-way"], "routes": [[{"by": "foot", "to": "gideon"}, {"by": "rootworm", "to": "helstrom", "fare": 25}]]}
-  journalText: "I took the old silver setting from the smugglers' chest. Ennodius Vanin, the Collector, an Imperial relic-hunter, had opened it before me and left a note. The setting is no use to him, but a ship's name is scratched inside the band. Nesh-Deeka should see it. The rootworm from Gideon's Hist garden goes back to the landing under Helstrom's city tree for twenty-five gold."
+  journalText: "I took the old silver setting from the smugglers' chest. In the chest I found a note from E. Vanin, the Collector, who had opened it before me. He wrote that the silver was no use to him because the stone was gone, and that someone had scratched a ship's name inside the band long ago. Nesh-Deeka should see it, so I need to take the rootworm from Gideon's Hist garden back to the landing under Helstrom's city tree, for twenty-five gold."
   objectives:
   - id: report
     text: text.objective.mn06.report
@@ -880,7 +880,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn06.95
-  journalText: "Nesh-Deeka has died. To everyone else in the Toh-Reel-Ka I am a stranger. I lost the trail of the Eye when she died."
+  journalText: "Nesh-Deeka has died. To everyone else in the Toh-Reel-Ka I am a stranger. With her death I have lost the trail of the Eye."
   ending: failed
   endingId: e-thread
   information:
@@ -1162,8 +1162,7 @@ topics:
   intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel of Hist amber. The old priest-kings cut it from solid sap, and the trees make none now; it lies at the Root, the place under the sea where the
     roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound
     drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s
-    aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far: the Eye sold
-    in Gideon was glass; its old silver setting came from the smugglers of the South Watch. Does: nothing.'
+    aim is to find the Root before them and have the player use the Eye in place to heal the trees. What MN06 finds is told by the report and the journal, not this row. Does: nothing.'
   new: false
 review:
   findings:
