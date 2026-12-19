@@ -110,5 +110,8 @@
     "why": "the smugglers' cellar under the hatch, named as main quest 6 names it (its door's placeName) and as the kit names the room; the band keeps its goods there and lives nowhere"
    }
   }
- }
+ },
+ "agent_saves_applied": [
+  "agent-20261219T214047"
+ ]
 }
