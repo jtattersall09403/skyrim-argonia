@@ -191,6 +191,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # the record is the brief: a plan against it, and nothing of the source's it does not bring
     bad += plan_checks(place, refs)
     bad += unplaceable(refs)
+    bad += unknown_paint(pdir)
     bad += unnamed_use(refs, {**io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)), **bases})
     from tools.places import leftovers                      # no source actor, dead, blood or note left in a room
     bad += leftovers.faults(place_id, places, bundles)
@@ -824,6 +825,26 @@ def unresolved(pdir: Path, bases: dict, cat: dict | None = None) -> list[str]:
             if b and not r.get("removed") and b not in bases and b not in cat and b not in lights:
                 out.append(f"{f.parent.name}/{r['id']}: its base {b} names no record (no bundle, catalogue or base of "
                            f"ours holds it): give it a base that exists")
+    return out
+
+
+def unknown_paint(pdir: Path, known: set | None = None) -> list[str]:
+    """A paint row whose land texture is no record the land table holds (the catalogue's sources, the bundles' ground
+    and every ground material the world file defines: tools/places/assets/land.gather): the studio cannot draw it and
+    the build cannot paint it."""
+    f = Path(pdir) / "paint.jsonl"
+    if not f.exists():
+        return []
+    if known is None:
+        from tools.places.assets import land
+        known = set(land.gather())
+    out = []
+    for ln in f.read_text(encoding="utf-8").splitlines():
+        r = json.loads(ln) if ln.strip() else {}
+        t = r.get("texture")
+        if t and t not in known:
+            out.append(f"paint {r.get('id') or r.get('why', '')[:40]}: texture {t} is no land texture we hold "
+                       f"(tools/places/assets/land.gather); paint with a key the world or a source defines")
     return out
 
 

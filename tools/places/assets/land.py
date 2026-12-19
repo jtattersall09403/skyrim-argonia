@@ -32,6 +32,30 @@ def gather() -> dict[str, dict]:
     for t in bundles_dir().glob("*/spaces/*/terrain.json"):
         for k, r in json.loads(t.read_text(encoding="utf-8")).get("ltex", {}).items():
             out[k] = {"edid": r.get("edid"), "plugin": r.get("plugin"), "diffuse": r.get("diffuse")}
+    out.update({k: r for k, r in world_ltex().items() if k not in out})
+    return out
+
+
+def world_ltex() -> dict[str, dict]:
+    """Every land texture the world file defines for a ground material (`ltex:<material>` in world_formids.json,
+    ANW_Ground_<material>, its diffuse from texture.py MATERIALS), whether or not a cell a bundle carries uses it yet:
+    a place paints with any of them (a road's earth track where the ground round it is marsh)."""
+    root = Path(__file__).resolve().parents[3]
+    f = root / "newworld" / "sources" / "world_formids.json"
+    if not f.exists():
+        return {}
+    ids = (json.loads(f.read_text(encoding="utf-8")).get("ids") or {}).get("ground") or {}
+    try:
+        from tools.newworld.world.texture import MATERIALS
+    except Exception:  # noqa: BLE001 - no world tools here: the bundles' own textures stand
+        return {}
+    out = {}
+    for name, v in ids.items():
+        mat = name[5:] if name.startswith("ltex:") else None
+        if mat in MATERIALS:
+            out[f"ArgoniaNewWorld.esm:{int(str(v), 16):06X}"] = {
+                "edid": f"ANW_Ground_{mat}", "plugin": "ArgoniaNewWorld.esm",
+                "diffuse": "textures/" + MATERIALS[mat][2].replace("\\", "/").lower()}
     return out
 
 
