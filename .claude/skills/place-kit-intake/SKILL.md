@@ -96,8 +96,8 @@ spots <room dir>` lists a room's spots, read only: each role, where the thing's 
 height is an underside, never an origin), its turn and its extent. Each spot is filled by hand, one thing at a time,
 by `place-dressing` (beds, chests, seats), `place-stock` (what is in them), `place-light` and `place-story`, as any
 room of ours is furnished. Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the
-kit's, never placed, moved, swapped or fitted by us (`place-doors`); a gate the kit's `gates` list gives a hinge for
-but no leaf is the kit's opening, filled only where a quest needs its lock, as `place-doors` says for a kit place.
+kit's, never placed, moved, swapped or fitted by us, and an opening it left without a leaf stays as built
+(`place-doors`, rule 3).
 
 ## 5. The ground
 

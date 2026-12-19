@@ -33,9 +33,8 @@ building's seat on the ground leaves part of the door's foot underground, as its
    the kit's door at the kit's offsets. A hatch lies in a floor as its maker lays it (Black Marsh North's pair,
    `place-rooms`, A room inside another, a back door). In a kit-built place every door, hatch and gate leaf the kit
    built stands exactly as the kit set it and is never placed, moved, swapped or fitted by us; only its pair is ours.
-   An opening the kit's room lists in `gates` (a hinge and a swing, no leaf: Giovesse's cells) is left open unless a
-   quest needs its lock; then one held leaf stands at the kit's hinge, turned as its swing closes, never fitted to the
-   opening's reserve.
+   An opening the kit left without a leaf (its room's `gates`, Giovesse's cells) is the kit's as built: no door of
+   ours goes in it.
 4. **A leaf re-pointed to another room is the same door.** A room given to a carried building (a copy, a rehouse)
    changes the leaf's pair only; base, place, turn and scale stay.
 5. **A door whose room was not carried stays, shut**: at its seat, its maker's non-load twin of the leaf (Skyrim's
