@@ -153,6 +153,16 @@ def test_a_cure_row_naming_the_commit_gives_a_commit_with_no_card_its_skill(tmp_
     assert S.ledger_skill("none", tmp_path, "c0ffee123") == ""
 
 
+def test_a_cure_row_saying_no_skill_produced_it_gives_its_commit_that_answer(tmp_path):
+    """2026-12-19: bc5eb7a46 (design documents only) had its `none - why` row; the tick still listed it as no Skill line."""
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/red-lessons.jsonl").write_text(
+        '{"kind": "cure", "id": "cure-ask:i128-62-bc5eb7a46", "card": "ask:i128-62", "cure": "bc5eb7a46", '
+        '"skill": "none - no skill step produced a fault"}\n')
+    assert S.ledger_skill("ask:i128-62", tmp_path, "bc5eb7a46").startswith("none - no skill step")
+    assert S.ledger_skill("ask:i128-62", tmp_path, "c0ffee123") == ""
+
+
 def test_a_fault_taught_with_a_skill_is_not_owed_and_teach_gives_its_class_a_row(tmp_path):
     """2026-12-12: F138 was taught (quest-write) but its class had no row, so the tick printed it owed for ever."""
     import json as _j

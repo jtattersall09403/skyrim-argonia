@@ -320,7 +320,7 @@ def accept_gaps(issue, ks, why):
         else:
             rows.append({"id": f"cure-item:{issue}.{k}-accepted", "kind": "cure", "state": "cure",
                          "key": f"cure: item:{issue}.{k} accepted", "card": f"item:{issue}.{k}", "guard": "none",
-                         "guard_ok": why, "at": now()})
+                         "guard_ok": why, "accepted": why, "at": now()})
         f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
 
 

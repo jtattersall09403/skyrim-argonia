@@ -20,6 +20,7 @@ def _card(cid):
 
 def _rec(tmp_path, monkeypatch, judged=("ask:a",)):
     monkeypatch.setattr(R, "HOME", tmp_path)
+    monkeypatch.setattr(W, "STATE", tmp_path / "state")   # ending a session must never touch the machine's real ask
     rec = R.new("s1", [_card("ask:a"), _card("ask:b")], tmp_path, "abc")
     for s in rec["steps"]:
         if s["card"] in judged:
@@ -49,3 +50,20 @@ def test_walk_state_reads_fresh_stale_and_closed():
     assert P.walk_state(open_, t0 + 60) == "fresh"
     assert P.walk_state(open_, t0 + (P.WALK_IDLE_MIN + 1) * 60) == "stale"
     assert P.walk_state({"steps": [{"state": "seen"}], "updated": stamp}, t0) == "closed"
+
+
+def test_end_keeps_an_ask_made_after_the_session_began(tmp_path, monkeypatch):
+    """2026-12-19: ending the 16 December session would have wiped his ask of 19 December."""
+    state = tmp_path / "state"
+    rec = _rec(tmp_path, monkeypatch, judged=("ask:a", "ask:b"))
+    W.ask("a later walk")
+    a = W.asked()
+    a["at"] = "2999-01-01T00:00:00Z"
+    (state / "walk-asked.json").write_text(__import__("json").dumps(a))
+    W.end()
+    assert W.asked() is not None
+    a["at"] = rec["started"]
+    (state / "walk-asked.json").write_text(__import__("json").dumps(a))
+    _rec(tmp_path, monkeypatch, judged=("ask:a", "ask:b"))
+    W.end()
+    assert W.asked() is None

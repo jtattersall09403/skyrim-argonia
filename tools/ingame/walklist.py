@@ -318,7 +318,9 @@ def end() -> str:
             + ": judge each (seen, reopen) or skip it with its reason (skip <card> --what '<why>'), then end again")
     rec["ended"] = R.now()
     R.write(rec)
-    unask()   # the walk he asked for is over; the next needs his ask again
+    a = asked()   # the walk he asked for is over; the next needs his ask again, and one he made after this session began is that ask
+    if a and not (rec.get("started") and str(a.get("at") or "") > str(rec["started"])):
+        unask()
     return f"session {rec['session']} ended: {len(rec['steps'])} steps, 0 todo"
 
 

@@ -161,6 +161,9 @@ def ledger_skill(cures_line: str, repo: Path = REPO, sha: str = "") -> str:
         ours = r.get("card") in cards or (sha and cure and (cure.startswith(sha) or sha.startswith(cure)))
         if r.get("kind") == "cure" and ours and sk and not sk.lower().startswith("none"):
             return f"{sk} (the ledger's cure row {r.get('id')})"
+        if r.get("kind") == "cure" and sha and cure and (cure.startswith(sha) or sha.startswith(cure)) \
+                and re.match(r"none\s+[-\u2013\u2014]\s+\S", sk, re.I):
+            return f"{sk} (the ledger's cure row {r.get('id')})"   # the cure's own row says why no skill produced it
     return ""
 
 

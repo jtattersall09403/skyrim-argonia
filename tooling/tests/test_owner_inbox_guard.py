@@ -17,6 +17,8 @@ def test_an_unguarded_cure_is_a_gap_until_the_lead_accepts_it(tmp_path, monkeypa
     assert O.guard_gaps(118, [31, 32]) == []
     rows = [json.loads(x) for x in led.read_text().splitlines()]
     assert rows[0]["guard_ok"] and any(r["card"] == "item:118.32" for r in rows)
+    # the row for an item with no cure carries the lead's word as `accepted`, which the ledger's own check skips
+    assert [r for r in rows if r["card"] == "item:118.32"][0]["accepted"]
     led.write_text(json.dumps({"id": "c2", "kind": "cure", "state": "cure", "key": "k", "card": "item:118.40",
                                "cure": "abc", "guard": "tools/x.py y, test_y"}) + "\n")
     assert O.guard_gaps(118, [40]) == []
