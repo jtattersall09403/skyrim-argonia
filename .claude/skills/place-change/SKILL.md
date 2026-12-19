@@ -227,7 +227,8 @@ The order of a change's checks:
    changed since main and the rules they reach: seat, lights, signs, ways, doors of the rooms whose doors
    changed, rooms (each thing of ours in a changed room on a real surface and cut into nothing, by its
    triangles: cured by the room's `settle`, `place-dressing` step 9), life, glaze, promises). Each `FAIL` line is yours: mend it before the next change. A line marked main's
-   is not yours and never blocks; it is carded to the change that made it. `--only <rules>` runs rules over the
+   is not yours and never blocks; it is carded to the change that made it. Run it whether or not the blackout trial is
+   on: it is your look at your own work, not a gate. `--only <rules>` runs rules over the
    whole place when you want a wider look.
 3. `make land GATE_BASE=origin/main` (it runs step 2 again, with the other quick steps) and `tooling/land.sh
    <worktree>`. Nothing is built before landing: the place's game files and every built check run after it, and a red

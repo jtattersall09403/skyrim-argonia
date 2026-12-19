@@ -37,8 +37,60 @@ SHARED = ("tools/places/", "newworld/sources/stock/", "newworld/sources/travel/"
           "newworld/sources/ground_textures.json", "tools/newworld/world/", "newworld/story/data/db/")
 
 
-def touches_shared(paths: list[str]) -> bool:
-    return any(p.startswith(SHARED) and "/tests/" not in p for p in paths)
+def touches_shared(paths: list[str], root: Path = REPO, base: str = "origin/main") -> bool:
+    """Whether the change touches what another place's build or check reads: a place tool's module only when a
+    proving place's build or checks loaded it (`reached_modules`; a kit intake or a look-room module never loads there); a
+    world table only when a row it changed belongs to a place the change does not own (a place's own rows in
+    `place_note.jsonl` reach no other place's verdict); any other shared source always."""
+    own = {p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3}
+    reached = None
+    for p in paths:
+        if not p.startswith(SHARED) or "/tests/" in p:
+            continue
+        if p.startswith("tools/places/") and p.endswith(".py"):
+            reached = reached if reached is not None else (reached_modules(root) or {p})
+            if p in reached:
+                return True
+            continue
+        if p.startswith("newworld/story/data/db/") and p.endswith(".jsonl"):
+            if table_places(p, root, base) - own:
+                return True
+            continue
+        return True
+    return False
+
+
+def reached_modules(root: Path = REPO) -> set[str] | None:
+    """Every tools/places module a green build, check, refresh or draft check of each proving place loaded
+    (`tools/places/__main__.note_modules`, in the state folder; a verb loads the same code for every place but the
+    kit-built ones), or None when nothing is recorded yet."""
+    import json
+    f = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "place-modules.json"
+    try:
+        d = json.loads(f.read_text())
+    except (OSError, ValueError):
+        return None
+    verbs = {v for p in PROVING for v in (d.get(p) or {})}
+    if not {"build", "check"} <= verbs or not all(d.get(p) for p in PROVING):
+        return None     # no build and check recorded among the proving places: every module counts
+    return {m for p in PROVING for mods in d[p].values() for m in mods}
+
+
+def table_places(path: str, root: Path = REPO, base: str = "origin/main") -> set[str]:
+    """The places whose rows a change to a world table added, removed or rewrote ({"?"} when a row names none)."""
+    import json
+    old = subprocess.run(["git", "-C", str(root), "show", f"{base}:{path}"], capture_output=True, text=True).stdout
+    f = root / path
+    new = f.read_text() if f.exists() else ""
+    a, b = set(old.splitlines()), set(new.splitlines())
+    out = set()
+    for ln in a ^ b:
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        out.add(str(r.get("place_id") or (r.get("id") if path.endswith("/place.jsonl") else None) or "?"))
+    return out
 
 
 def changes_check_code(paths: list[str]) -> bool:
@@ -63,7 +115,7 @@ def owed_places(paths: list[str], root: Path = REPO) -> list[str]:
     (tooling/check_my_place.sh takes its places from here through place_set.py)."""
     own = {p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3 and place_reads(p)}
     own = {p for p in own if (root / "newworld/places" / p).is_dir()}
-    if touches_shared(paths):
+    if touches_shared(paths, root):
         own |= set(PROVING)
     return sorted(own)
 

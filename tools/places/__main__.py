@@ -33,6 +33,35 @@ def venv_to_run(prefix: str = sys.prefix, venv: Path = VENV) -> Path | None:
     return None
 
 
+MODULE_VERBS = ("build", "check", "refresh", "draft")   # runs whose loaded modules say what a place's verdict reads
+MODULES = "place-modules.json"
+
+
+def note_modules(verb: str, ids: list[str]) -> None:
+    """The tools/places modules a finished build, check or refresh (green or red) of these places loaded, kept per place and verb in
+    the state folder (tooling/every_place_stamp.py reads them: a change to a module no proving place loads owes no
+    proving place's check)."""
+    import json
+    import os
+    root = Path(__file__).resolve().parents[2]
+    places = [i for i in ids if (root / "newworld/places" / i / "place.json").exists()]
+    if not places:
+        return
+    mods = sorted(m.__file__ for m in list(sys.modules.values())
+                  if getattr(m, "__name__", "").startswith("tools.places") and getattr(m, "__file__", None))
+    rel = sorted({str(Path(f).resolve().relative_to(root)) for f in mods if str(Path(f).resolve()).startswith(str(root))})
+    f = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / MODULES
+    try:
+        d = json.loads(f.read_text()) if f.exists() else {}
+        for pid in places:
+            d.setdefault(pid, {})[verb] = rel
+        tmp = f.with_suffix(".tmp")
+        tmp.write_text(json.dumps(d))
+        tmp.replace(f)
+    except (OSError, ValueError):
+        pass
+
+
 def main(argv: list[str]) -> int:
     verbs =sorted(m.name.replace("_", "-") for m in pkgutil.iter_modules(pkg.__path__)
                    if not m.name.startswith("_") and is_verb(m))
@@ -67,6 +96,8 @@ def main(argv: list[str]) -> int:
         raise
     finally:
         timelog.record(argv, st, rc)
+        if rc in (0, 1) and name in MODULE_VERBS and "--only" not in argv and "--no-build" not in argv:
+            note_modules(name, [a for a in argv[1:] if not a.startswith("-")])
 
 
 if __name__ == "__main__":

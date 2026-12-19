@@ -53,6 +53,8 @@ and every built check (footing, streets, navmesh, people on the walking mesh) ru
 and a red there comes back to you as a card. To see them first, `tooling/job_guard.sh run <name> --
 tooling/check_my_place.sh <place> --whole` (minutes; never a condition of landing).
 
+The after-each-change command is the place agent's own look at its work, not a gate: run it whether or not the blackout trial is on. The trial's terms cover the gates and the shared test, and under it `make land` skips this step (measured on Helstrom's seven states of 2026-12-19: 16 to 35 s, 0.9 GB).
+
 Before a long piece of work and before `make land`, take main's world: a world run on main since your branch began
 (`newworld/sources/world_formids.json` moved) makes the lane check say "rebase first" in its first second, with the
 command (`git rebase origin/main`, then `python -m tools.places refresh <place>`, and commit what it changed).
