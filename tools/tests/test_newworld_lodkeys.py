@@ -144,6 +144,7 @@ def test_the_committed_settings_hold_every_step():
     assert all("rev" in x for x in (s["terrain"]["tool"], s["terrain"]["post"], s["texgen"]["tool"], s["texgen"]["post"], s["dyndolod"]))
     m = s["terrain"]["post"]["meshes"]
     assert m["ProtectCellBorders"] == "True" and m["WaterDeltaLOD32"] == 550
+    assert s["dyndolod"]["tick"] == ["Ultra"]  # tree LOD into object LOD: the world map's trees
     assert s["dyndolod"]["untick"] == ["Dynamic LOD", "Occlusion data", "Terrain underside"]
 
 

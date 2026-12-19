@@ -259,3 +259,41 @@ def test_the_small_worlds_probe_is_a_landmark_beside_the_most_placed_billboarded
     assert p["mask"] == "ArgoniaNewWorld.esm;00000804" and p["tree_shared"] and p["heavy"]
     assert lodplan.rule_masks(rows) == {}            # no model rule for a tree's model, and no reference rule until made
     assert blocks["probe:landmark"][4] == {(0, 0): 1}
+
+
+def _place_row(src, model, refs, mag, tris, at):
+    return {"mech": "object", "cls": "place", "source": src, "model": model, "refs": refs, "magnitude": mag, "lod8": False,
+            "why": "", "triangles": tris, "edid": src}
+
+
+def test_a_places_large_buildings_also_get_lod16_within_the_measured_budget():
+    assert lodplan.BUDGET[16] == 14748  # Tamriel's LOD16 .bto p90 (48 blocks: p50 4,301, max 24,508)
+    rows = [_place_row("a", "house.nif", 2, 1800, 1000, 0), _place_row("b", "hall.nif", 1, 1500, 7000, 0)]
+    blocks = {s: {4: collections.Counter({(0, 0): n}), 8: collections.Counter({(0, 0): n}), 16: collections.Counter({(0, 0): n})}
+              for s, n in (("a", 2), ("b", 1))}
+    lodplan.budget(rows, blocks, {"house.nif": 1000, "hall.nif": 7000})
+    a, b = rows
+    assert a["mech"] == b["mech"] == "object" and a["lod8"] and a["lod16"]  # 7,000 then 9,000 in the one LOD16 block
+    assert b["lod8"] and b["lod16"] and b["block_peak"][16] == 9000 <= lodplan.BUDGET[16]
+
+
+def test_a_crowded_block_drops_its_smallest_buildings_lod16_first_and_keeps_their_lod4():
+    big = _place_row("a", "tower.nif", 1, 2500, 9000, 0)
+    small = _place_row("b", "hut.nif", 1, 1100, 6000, 0)
+    rows = [small, big]
+    blocks = {s: {4: collections.Counter({(i * 4, 0): 1}), 8: collections.Counter({(0, 0): 1}), 16: collections.Counter({(0, 0): 1})}
+              for i, s in enumerate(("a", "b"))}  # two LOD4 blocks, one LOD8 and LOD16 block
+    lodplan.budget(rows, blocks, {"tower.nif": 9000, "hut.nif": 6000})  # 15,000 in the far block, past 14,263 and 14,748
+    assert big["lod16"] and big["lod8"]
+    assert small["mech"] == "object" and not small["lod8"] and not small.get("lod16")  # LOD4 rule stays
+
+
+def test_leafy_trees_get_a_lod16_billboard_and_bare_ones_none_but_the_mangroves_are_the_world_lanes():
+    def tree(edid, model):
+        return {"edid": edid, "mech": "tree", "model": model}
+    rows = [tree("Kapok", "landscape\\trees\\kapok01.nif"), tree("Snag1", "landscape\\trees\\treesnag01.nif"),
+            tree("DeadWillow", "landscape\\trees\\willow02.nif"), tree("01MANGROVEDEAD", "landscape\\trees\\mangrove01.nif"),
+            tree("Leafless", "landscape\\trees\\oak.nif"), {"edid": "Rock", "mech": "object", "model": "r.nif"}]
+    lodplan.tree_lod16(rows)
+    assert [r.get("lod16") for r in rows] == ["billboard", "None", "None", "billboard", "None", None]
+    assert "world_lane_owns" in rows[3]

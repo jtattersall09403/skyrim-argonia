@@ -21,10 +21,14 @@ of 2026-11-09 (DynDOLOD_SSE_BillboardsUsed_ArgoniaBlackMarsh.txt, LODGen_SSE_Exp
   - a place's pieces (the places plugin, ArgoniaNWPlaces.esp, loaded after the world file in the real LOD run) take
     object LOD by the same mechanisms: a static with LOD models of its own is found by DynDOLOD by name, as anywhere;
     a large static without (a house, a temple, a tower, a hull: bounds diagonal at least PLACE_MAGNITUDE and
-    MIN_HEIGHT high) gets the full-model rule at LOD4 within the same per-block budget as the world's own; a
-    static tree, a small piece, a rock under BOULDER_MAGNITUDE and Skyrim's None families get none. A place's TREE
+    MIN_HEIGHT high) gets the full-model rule at LOD4 within the same per-block budget as the world's own, and
+    also at LOD8 and LOD16 (the map draws objects from LOD16) within BUDGET[16], Tamriel's own LOD16 p90 (far_levels:
+    a crowded block drops its smallest buildings' LOD16 first); a static tree, a small piece, a rock under BOULDER_MAGNITUDE and Skyrim's None families get none. A place's TREE
     bases get tree LOD when the world already billboards their base, and none otherwise (TexGen's list is the
     world's). Read from the built plugin by place_refs (--places).
+  - the world map draws object LOD from LOD16 only and hides standard tree LOD: a planned tree's row carries lod16
+    "billboard" (leafy: DynDOLOD's Ultra tree LOD puts a billboard at LOD16, the map shows it) or "None" (bare by
+    model path or editor id: BARE_TREE; the mangrove bases are the world lane's, item 25), written as a tree rule.
   - small things get no LOD in Skyrim (grass, ground cover, herbs, ferns, small rocks: DynDOLOD's Medium preset
     rules \\rockl, \\rockm, \\rockpile None): they are drawn only inside the loaded cells, fading by the ini's
     fLODFadeOutMultObjects; nothing here changes that.
@@ -74,7 +78,14 @@ SKYRIM_NONE = ("\\rockl", "\\rockm", "\\rocks0", "\\rockpile", "\\icepile", "\\s
 # The triangles a full-model rule may add to one LOD block: the 90th percentile of what Tamriel's own object LOD
 # carries per block (Skyrim - Meshes1.bsa, meshes\terrain\tamriel\objects: 517 LOD4 .bto p50 3,864, p90 9,327,
 # max 18,141; 152 LOD8 .bto p50 6,156, p90 14,263), measured 2026-11-10.
-BUDGET = {4: 9327, 8: 14263}
+# LOD16 measured the same way (np.percentile over the 48 LOD16 .bto of meshes/terrain/tamriel/objects/tamriel.16.*.bto in
+# Skyrim - Meshes0/1.bsa, triangles of every shape, 2026-12-19; the same code reads LOD4/LOD8 back to the numbers above):
+# p50 4,301, p90 14,748, max 24,508. The map draws objects at LOD16 only ([MapMenu] uLockedObjectMapLOD).
+BUDGET = {4: 9327, 8: 14263, 16: 14748}
+# A tree whose model or editor id says it has no leaves draws no billboard on the map (LOD16 None): a leafless billboard
+# is a dead grey card, the "mostly bare / dead" trees of owner #131 item 31. The mangrove bases (01MANGROVE*) are the
+# world lane's (item 25): never marked bare here.
+BARE_TREE = re.compile(r"leafless|leefless|dead|dry|twig|trunk|stump|snag")
 # A place's static gets a full-model rule from this bounds diagonal (a house, a tower, a temple, a hull; a tent, a boat,
 # a post is drawn in the loaded cells only, as Skyrim's own clutter-sized architecture), and never a flora model:
 PLACE_MAGNITUDE = 1024.0
@@ -106,8 +117,8 @@ def refs_per_base(plugin: Path) -> tuple[collections.Counter, dict, dict]:
                 n[r["base"]] += 1
                 cls.setdefault(r["base"], r.get("cls"))
                 cx, cy = int(r["x"] // 4096), int(r["y"] // 4096)
-                b = blocks.setdefault(r["base"], {4: collections.Counter(), 8: collections.Counter()})
-                for lvl in (4, 8):
+                b = blocks.setdefault(r["base"], {4: collections.Counter(), 8: collections.Counter(), 16: collections.Counter()})
+                for lvl in (4, 8, 16):
                     b[lvl][(cx // lvl, cy // lvl)] += 1
     return n, cls, blocks
 
@@ -205,10 +216,41 @@ def budget(rows: list[dict], blocks: dict, tris: dict) -> dict:
             continue
         for lvl in add:
             load[lvl].update(add[lvl])
+    far_levels(rows, blocks, tris, load)
     for r in rows:
         if r["mech"] == "object":
-            r["block_peak"] = {lvl: max((load[lvl][k] for k in blocks[r["source"]][lvl]), default=0) for lvl in (4, 8)}
+            r["block_peak"] = {lvl: max((load[lvl][k] for k in blocks[r["source"]].get(lvl, ())), default=0) for lvl in (4, 8, 16)}
     return load
+
+
+def far_levels(rows: list[dict], blocks: dict, tris: dict, load: dict) -> None:
+    """A place's large statics (a house, a tower, a temple, a hull: the PLACE_MAGNITUDE rule) also at LOD8 and LOD16, the
+    level the world map draws objects from, inside each block's BUDGET beside what is already in it (a landmark's own
+    three levels and every full-model rule's LOD8). Largest first: a model that would carry any LOD8 or LOD16 block past
+    BUDGET keeps its LOD4 rule alone, so a crowded block drops its smallest buildings' LOD16 first. A rule is per model,
+    so a model's bases go together. Fills load[16]; load[8] grows by what is taken."""
+    load.setdefault(16, collections.Counter())
+    for r in rows:  # a landmark's LOD16 is its own rule, counted first
+        if r["mech"] == "object" and r.get("lod16") and r.get("landmark"):
+            for k, v in blocks[r["source"]].get(16, {}).items():
+                load[16][k] += v * (r.get("triangles") or 0)
+    by_model: dict[str, list[dict]] = {}
+    for r in rows:
+        if r["mech"] == "object" and r.get("cls") == "place" and not r.get("landmark") and r.get("triangles"):
+            by_model.setdefault(r["model"].lower(), []).append(r)
+    for model, rs in sorted(by_model.items(), key=lambda kv: -max(r["magnitude"] for r in kv[1])):
+        t = rs[0]["triangles"]
+        add = {8: collections.Counter(), 16: collections.Counter()}
+        for r in rs:
+            for lvl in (8, 16):
+                for k, v in blocks[r["source"]].get(lvl, {}).items():
+                    add[lvl][k] += v * t
+        if any(load[lvl][k] + v > BUDGET[lvl] for lvl in add for k, v in add[lvl].items()):
+            continue
+        for r in rs:
+            r["lod8"] = r["lod16"] = True
+        for lvl in add:
+            load[lvl].update(add[lvl])
 
 
 def lod_targets(rows: list[dict], blocks: dict, load: dict) -> dict[str, int]:
@@ -283,8 +325,8 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
         n[src] += 1
         first.setdefault(src, r)
         cx, cy = int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)
-        b = blocks.setdefault(src, {4: collections.Counter(), 8: collections.Counter()})
-        for lvl in (4, 8):
+        b = blocks.setdefault(src, {4: collections.Counter(), 8: collections.Counter(), 16: collections.Counter()})
+        for lvl in (4, 8, 16):
             b[lvl][(cx // lvl, cy // lvl)] += 1
     rows = []
     for src, r in first.items():
@@ -376,6 +418,7 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
         blocks.update(pblocks)
     if plugin.parent.name == SMALL_ROOT:
         probe_row(plugin, rows, blocks, tris, read)
+    tree_lod16(rows)
     shared_tree_models(rows)
     load = budget(rows, blocks, tris)
     targets = lod_targets(rows, blocks, load)
@@ -627,7 +670,7 @@ def probe_row(plugin: Path, rows: list[dict], blocks: dict, tris: dict, read) ->
     tris.setdefault(_model(tree), t)
     x, y = at["x"] + 256.0, at["y"]
     cx, cy = int(x // 4096), int(y // 4096)
-    blocks["probe:landmark"] = {lvl: collections.Counter({(cx // lvl, cy // lvl): 1}) for lvl in (4, 8)}
+    blocks["probe:landmark"] = {lvl: collections.Counter({(cx // lvl, cy // lvl): 1}) for lvl in (4, 8, 16)}
     obnd = next(list(b["obnd"]) for b in json.loads((plugin / "refs" / "flora" / "bases.json").read_text())["bases"]
                 if b["ref"] == tree["source"])
     rows.append({"edid": PROBE_EDID, "plugin": "ArgoniaNewWorld.esm", "key": None, "source": "probe:landmark",
@@ -636,6 +679,24 @@ def probe_row(plugin: Path, rows: list[dict], blocks: dict, tris: dict, read) ->
                  "why": "the small world's LOD probe: a landmark sharing a billboarded tree's model",
                  "landmark": True, "mask": f"ArgoniaNewWorld.esm;{PROBE_REF:08X}", "lod16": True,
                  "probe": {"pos": [x, y, at["z"]], "obnd": obnd, "tree": tree["edid"]}})
+
+
+def is_bare(r: dict) -> bool:
+    """A tree with no leaves by its model path or editor id; the mangrove bases (01MANGROVE*) are the world lane's."""
+    if r["edid"].lower().startswith("01mangrove"):
+        return False
+    return bool(BARE_TREE.search(_model(r)) or BARE_TREE.search(r["edid"].lower()))
+
+
+def tree_lod16(rows: list[dict]) -> None:
+    """What each planned tree's model draws on the world map (LOD16): "billboard" when leafy, "None" when bare. One rule is
+    per model, so a model is bare when any of its trees is."""
+    bare = {_model(r) for r in rows if r["mech"] == "tree" and is_bare(r)}
+    for r in rows:
+        if r["mech"] == "tree":
+            r["lod16"] = "None" if _model(r) in bare else "billboard"
+            if r["edid"].lower().startswith("01mangrove"):
+                r["world_lane_owns"] = "item 25: the mangrove bases' look"
 
 
 def shared_tree_models(rows: list[dict]) -> None:

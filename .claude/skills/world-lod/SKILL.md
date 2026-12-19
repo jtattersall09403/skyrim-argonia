@@ -66,12 +66,19 @@ build that gives the map its trees, buildings and roads must hold:
   that holds the road paint, with its textures at LOD8, LOD16 and LOD32 made with mip levels (Tamriel's: 256 px,
   eight mips; ours of the last run, DXT1 with none). xLODGen keeps its texture options only in its window, so the
   `terrain` step's settings must carry the mip choice and its check must read every LOD32 texture's mip count (owed);
-- objects at LOD16 beyond the landmarks: each place's key buildings flagged as landmarks (`place-adapt`), or model rules
-  at LOD8 and LOD16 for a place's large buildings, within the LOD budgets; a place with nothing at LOD16 is bare on the
-  map;
-- trees on the map: Tamriel's tree LOD is at LOD4 only, none at LOD16, so trees reach its map only as objects at
-  LOD16 or as the ground's colour; ours are planned the same way, a tree drawn on the map only as a landmark;
-- a map session in the read-back (section 8): a still of the map over the province, the south coast at the camera's
+- trees: standard tree LOD is hidden on the map (dyndolod.info Help/Ultra-Tree-LOD: "By default the map shows object LOD
+  from LOD level 16, so billboard trees at that level can appear"). So the `dyndolod` settings tick Ultra
+  (`dyndolod.tick`, which `lod.ps1` ticks beside the unticks) and the plan writes a tree rule for each planned tree's
+  model: `Billboard1` at LOD4, LOD8 and LOD16 when it is leafy, `None` at LOD16 when it is bare (a model path or editor
+  id with leafless, leefless, dead, dry, twig, trunk, stump or snag: `lodplan.BARE_TREE`), the bare rules written above
+  the leafy ones and both above the object rules. The mangrove bases (01MANGROVE*) are never marked bare here; their
+  look is the world lane's;
+- buildings: a place's large statics (the `PLACE_MAGNITUDE` rule: a house, a tower, a temple, a hull) are drawn at LOD4,
+  LOD8 and LOD16 by their full-model rule, each block held to Tamriel's own LOD16 p90, measured from its 48 LOD16 `.bto`
+  (p50 4,301, p90 14,748, max 24,508 triangles; `lodplan.BUDGET[16]`). Largest first: a block that would pass the budget
+  drops its smallest buildings' LOD16 and LOD8 and keeps their LOD4 rule. Each place's key buildings flagged as
+  landmarks keep their own LOD16 rule. A place with nothing at LOD16 is bare on the map;
+- a map session in the read-back (section 8): a still of the map over the province (buildings and green trees over Helstrom and Gideon at the highest and lowest zoom), the south coast at the camera's
   lowest pan, and a road between two places, judged against a still of Skyrim's map.
 
 ## 2. The worldspace rule

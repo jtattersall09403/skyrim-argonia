@@ -338,6 +338,12 @@ static class NewWorldMap
         bool On(string k) => b.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
         return $"{m},{(On("lod8") ? m : "None")},{(On("lod16") ? m : "None")}";
     }
+    // A planned tree's rule (DynDOLOD's own tree rules are Billboard at LOD4, LOD8 and LOD16: dyndolod.info
+    // Ultra-Tree-LOD): its model's billboard at all three levels when leafy, none at LOD16 (the level the world map
+    // draws) when bare, "<model>,Billboard1,Billboard1,Billboard1|None,None,FarLOD,Unchanged,0". Bare rules are written
+    // ahead of the leafy ones and both ahead of the generic object rules (the first matching rule wins).
+    static bool BareTree(JsonElement b) => b.TryGetProperty("lod16", out var v) && v.ValueKind == JsonValueKind.String && v.GetString() == "None";
+    static string TreeLevels(JsonElement b) => BareTree(b) ? "Billboard1,Billboard1,None" : "Billboard1,Billboard1,Billboard1";
     static string ModelMask(JsonElement b) => b.GetProperty("model").GetString()!.Replace('/', '\\').ToLowerInvariant();
     // A landmark whose reference rule draws it (an object or a LOD model) and whose base has no LOD models of its own
     // (DynDOLOD's catch-all draws one that has): its model needs a model rule too
@@ -396,6 +402,8 @@ static class NewWorldMap
         var masters = new Dictionary<ModKey, ISkyrimModDisposableGetter>();
         var bill = new Dictionary<string, List<string>>();
         var rules = new List<string>();
+        var bare = new List<string>();
+        var leafy = new List<string>();
         int flags = 0;
         foreach (var b in d.GetProperty("bases").EnumerateArray())
         {
@@ -430,6 +438,10 @@ static class NewWorldMap
             {
                 if (!bill.TryGetValue(plugin, out var l)) bill[plugin] = l = new();
                 l.Add($"{key};{edid},True");
+                var tm = ModelMask(b);
+                var trule = $"{tm},{TreeLevels(b)},None,FarLOD,Unchanged,0";
+                var into = BareTree(b) ? bare : leafy;
+                if (!into.Any(r => r.StartsWith(tm + ","))) into.Add(trule);
             }
             else
             {
@@ -447,6 +459,9 @@ static class NewWorldMap
             var model = ModelMask(b);
             if (!rules.Any(r => r.StartsWith(model + ","))) rules.Add($"{model},{CarrierLevels(b)},None,FarLOD,Unchanged,0");
         }
+        // reference rules first, then the trees' (bare ahead of leafy), then the object rules
+        var nref = rules.Count(r => r.Split(',')[0].Contains(';'));
+        rules.InsertRange(nref, bare.Concat(leafy.Where(t => !bare.Any(x => x.Split(',')[0] == t.Split(',')[0]))));
         // One order of the STAT group, whatever the file held before: our statics as written, then our overrides of
         // masters' statics by load order and form id, highest first. The group is emptied and filled again, because a
         // record set after one was removed takes the removed one's place: left to that, a first apply and a later one
@@ -582,6 +597,13 @@ static class NewWorldMap
             var objs = plan.Where(b => Mech(b) == "object" || Mech(b) == "lodmodel").GroupBy(RuleMask)
                 .ToDictionary(g => g.Key, g => RuleLevels(g.First()));
             foreach (var b in plan.Where(Carried)) objs.TryAdd(ModelMask(b), CarrierLevels(b));
+            var bareMasks = new HashSet<string>();
+            foreach (var b in plan.Where(b => Mech(b) == "tree"))
+            {
+                var tm = ModelMask(b);
+                if (BareTree(b)) { bareMasks.Add(tm); objs[tm] = TreeLevels(b); }
+                else objs.TryAdd(tm, TreeLevels(b));
+            }
             if (!File.Exists(rf)) fails.Add("no DynDOLOD rule file: nwmap apply owed");
             else
             {
@@ -596,6 +618,8 @@ static class NewWorldMap
                     if (f.Length != 8) { fails.Add($"rule {i}: {f.Length} fields, not 8"); continue; }
                     if (f[0].StartsWith('\\') || !objs.TryGetValue(f[0], out var l8)) { fails.Add($"rule {i}: mask {f[0]} is no planned object model"); continue; }
                     seenMasks.Add(f[0]);
+                    if (f[1] == "Billboard1" && f[3] != "None" && bareMasks.Count > 0 && lines.Skip(i + 1).Any(x => bareMasks.Contains(x.Split('=', 2)[1].Split(',')[0])))
+                        fails.Add($"rule {i}: a leafy tree rule stands above a bare one");
                     if ($"{f[1]},{f[2]},{f[3]}" != l8 || f[4] != "None") fails.Add($"rule {i}: levels {string.Join(",", f[1..5])}, plan {l8}");
                 }
                 foreach (var miss in objs.Keys.Where(k => !seenMasks.Contains(k))) fails.Add($"planned object model {miss} has no rule");

@@ -770,6 +770,9 @@ switch ($Step) {
     # static LOD only: the boxes of lod-settings.json's dyndolod.untick make what only DynDOLOD's own plugins use
     # (dynamic LOD, occlusion data, the terrain underside), and this job never enables those plugins
     foreach ($c in @($Settings.dyndolod.untick)) { Set-Check $p $c $false }
+    # the world map draws tree LOD only as object LOD at LOD16: Ultra tree LOD (dyndolod.tick) moves it there, where the
+    # plan's tree rules (billboards at LOD16, none for bare trees) apply
+    foreach ($c in @($Settings.dyndolod.tick)) { Set-Check $p $c $true }
     if ($GrassOn) { foreach ($c in @($Settings.dyndolod.tick_grass)) { Set-Check $p $c $true }; Set-Combo $p '100%' $Settings.grass.density }
     Dump $p 'before OK'
     Click $p 'OK'
