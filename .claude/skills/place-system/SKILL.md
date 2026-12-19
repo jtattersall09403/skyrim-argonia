@@ -1,6 +1,6 @@
 ---
 name: place-system
-description: The map of Argonia's place skills. What a place draft of ours is (its source carried whole and adapted by hand), the order of work from a place's record to its game files with the sub-skill for each step, who decides what, the working method, the hand-over bar, and how the lead briefs and continues the one agent that owns a place. Read it first, before drafting, changing, checking or handing over any place of the new world, and before briefing a place agent.
+description: The map of Argonia's place skills. What a place draft of ours is (built whole by the owner's city kit and taken in, or its source carried whole and adapted by hand), the order of work from a place's record to its game files with the sub-skill for each step, who decides what, the working method, the hand-over bar, and how the lead briefs and continues the one agent that owns a place. Read it first, before drafting, changing, checking or handing over any place of the new world, and before briefing a place agent.
 ---
 
 # The place system
@@ -10,17 +10,24 @@ the recipe for its step.
 
 ## What a place draft of ours is
 
-A place of the new world is its **source place** (a town, camp or ruin of a plugin we hold, chosen as the closest
-match to the place's record) carried onto our ground **whole**: every source piece inside the footprint at one
-transform and height, the chosen part of the source's ground under it, and what already works in the source
-carried with it (rooms and door pairs, walks, patrols, furniture and idle markers, lights with fixtures, ownership,
-its own walking mesh). The drafter then **adapts it by hand**, looking, until it reads as the record: adapt to our
-ground, relabel, prune, move, add. The Hist's sap pool, lights, stations and plant clearance are laid by their
-stages, and each is looked at.
+A place's physical build comes one of two ways, and the record says which (`place.json` `kind`: `kit` or `carried`):
 
-Where `place-source` shows that most of any source would be thrown away, the place is instead **designed and placed
-by hand from carried components**: whole buildings lifted with their door pairs and furnished interiors from the
-mods we hold and vanilla, each piece treated as its author did, never a new building made; the same steps follow.
+- **Kit-built.** The owner's city kit (`jtattersall09403/codex-city-kit-builder`) builds the place whole off the game:
+  its buildings, walls, roads, bridges, lamps, door leaves and interiors as models of its own, placed at our
+  coordinates. We take it in as built and barely adapt it: its models become statics and doors of ours, its
+  placements our refs, its terrain patch our ground, its interiors our rooms (`place-kit-intake`). Gideon, Castle
+  Giovesse and Gideon South Watch are built so. What the kit's records say (its buildings, their uses, its door pairs)
+  is the place as data, and our place records change to match it.
+- **Carried from a source.** The place's **source place** (a town, camp or ruin of a plugin we hold, chosen as the
+  closest match to the place's record) is carried onto our ground **whole**: every source piece inside the footprint
+  at one transform and height, the chosen part of the source's ground under it, and what already works in the source
+  carried with it (rooms and door pairs, walks, patrols, furniture and idle markers, lights with fixtures, ownership,
+  its own walking mesh). The drafter then **adapts it by hand**, looking, until it reads as the record. Where
+  `place-source` shows that most of any source would be thrown away, the place is instead **designed and placed by
+  hand from carried components**: whole buildings lifted with their door pairs and furnished interiors from the mods we
+  hold and vanilla, each piece treated as its author did, never a new building made.
+
+From the doors onward both kinds take the same steps: people, story, light, grounds, dressing, signs, check and walk.
 
 The draft is the place files under `newworld/places/<place_id>/`; the drafter's calls go in `place.json`'s `draft`
 block, hand changes through `look commit`. The file contract is `docs/design/place-studio.md`; never write mod
@@ -67,7 +74,8 @@ check reads), never prose: what a ruling means in words goes in `means`.
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's) | `place-research` |
 | 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
-| 2b | Find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
+| 2a | A kit-built place: the kit rebuilt and checked against its counts, its models, bases and refs taken in, its ground patched, its doors paired with its interiors, its lamps lit, its walking mesh made and finished, its records matched to what is built (in place of 2b, 3 and 4) | `place-kit-intake` |
+| 2b | A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
@@ -97,7 +105,8 @@ Which skill for a common job:
 
 | Job | Open |
 |---|---|
-| A first draft | `place-plan`, `place-source`, then 3 to 11a in order |
+| A first draft of a kit-built place | `place-plan`, `place-kit-intake`, then 3a and 5 to 11a in order |
+| A first draft of a carried place | `place-plan`, `place-source`, then 3 to 11a in order |
 | A source questioned, or a place's source to choose | `place-source` |
 | What each building is for; a shut shell; a trade with no building | `place-design` |
 | A fault seen in the game: grass on a street, a fallen sign, a dark room, a door's text | `place-walk` (where it goes back) |

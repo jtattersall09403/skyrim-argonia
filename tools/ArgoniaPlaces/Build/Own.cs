@@ -130,6 +130,18 @@ static class Own
                 ctx.Mod.Statics.Add(ms);
                 continue;
             }
+            if (kind == "modeldoor")   // a door built by the owner's city kit: a copy of a door record (its sounds, flags, name) over the kit's own leaf model and bounds
+            {
+                var src = C.Fk(r.GetProperty("copy").GetString()!);
+                var d = (Door)Cache.Resolve<IDoorGetter>(src).Duplicate(fk);
+                var b = r.GetProperty("bounds").EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)Math.Round(v.GetDouble())).ToArray();
+                d.EditorID = r.GetProperty("edid").GetString();
+                d.Model = new Model { File = MeshRel(r.GetProperty("model").GetString()!) };
+                d.ObjectBounds = new ObjectBounds { First = new P3Int16(b[0], b[1], b[2]), Second = new P3Int16(b[3], b[4], b[5]) };
+                ctx.Localize(d);
+                ctx.Mod.Doors.Add(d);
+                continue;
+            }
             if (kind == "furniture")   // a copy of a mod's furniture, every field kept (the hammock bed, a cloth bed: its pelt parts' alternate textures our cloth)
             {
                 var src = C.Fk(r.GetProperty("copy").GetString()!);

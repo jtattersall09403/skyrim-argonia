@@ -1,0 +1,253 @@
+"""Take a place built whole by the owner's city kit into our place files (docs/design/kit-built-places.md, skill
+place-kit-intake).
+
+The kit (jtattersall09403/codex-city-kit-builder) stages a city at our coordinates in `work/<City>/ProjectDraft`:
+its models under `Data/`, one STAT or DOOR base a model (`bases.json`), the placed references by cell row
+(`refs/cy*.jsonl`), door slots (`interactions.json`) and reserved spots (`reservations.json`). This tool moves them
+into our pipeline:
+
+    python -m tools.places.kit_intake statics <ProjectDraft> --namespace gideon   # bases -> newworld/sources/own/kit_statics.json
+    python -m tools.places.kit_intake data <ProjectDraft> --namespace gideon      # Data -> ~/.argonia/derived/argonia-<ns>/
+    python -m tools.places.kit_intake sections <ProjectDraft>                     # the sections and their counts
+    python -m tools.places.kit_intake refs <ProjectDraft> <place_id> --sections Watch   # refs -> spaces/exterior/refs.jsonl
+
+A kit base is a static of ours keyed `ArgoniaOwn.esp:<6 hex>` in the kit block (KIT_BASE onward), stable for life:
+a key once given to a model is never given to another, so a rerun after a kit rebuild keeps every id. The build writes
+each as a `modelstatic` record under the place's own form ids (own_bases.plan_own)."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import shutil
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+KIT_FILE = ROOT / "newworld" / "sources" / "own" / "kit_statics.json"
+KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pack statics 00C000, banners 00D000)
+KIT_END = 0x0EFFFF
+PLUGIN = "ArgoniaOwn.esp"
+UNITS = 70.0
+DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
+
+
+def load(path: Path = KIT_FILE) -> dict:
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path | None = None) -> dict:
+    """Every kit base as a row of kit_statics.json: keys kept from the file, a new model given the next free key."""
+    bases = json.loads((bases_file or draft / "bases.json").read_text())
+    have = load(path)
+    by_kit = {(v["namespace"], v["kit"]): k for k, v in have.items()}
+    nxt = max((int(k.split(":")[1], 16) for k in have), default=KIT_BASE - 1) + 1
+    for kit_key, b in sorted(bases.items()):
+        lo, hi = b["obnd"][:3], b["obnd"][3:]
+        row = {"edid": f"ArgoniaKit{namespace.title()}_{kit_key}", "model": b["model"].replace("\\", "/"),
+               "bounds": [lo, hi], "sig": b["sig"], "kit": kit_key, "namespace": namespace}
+        k = by_kit.get((namespace, kit_key))
+        if k is None:
+            if nxt > KIT_END:
+                raise SystemExit("the kit block of ArgoniaOwn.esp is full")
+            k = f"{PLUGIN}:{nxt:06X}"
+            nxt += 1
+        have[k] = row
+    path.write_text(json.dumps(dict(sorted(have.items())), indent=1) + "\n")
+    return have
+
+
+def data(draft: Path, namespace: str) -> Path:
+    """The kit's models and textures into our derived folder (decision 0014: made on the machine, never committed)."""
+    dest = DERIVED / f"argonia-{namespace}"
+    for sub in ("meshes", "textures"):
+        src = draft / "Data" / sub
+        if src.is_dir():
+            shutil.copytree(src, dest / sub, dirs_exist_ok=True)
+    return dest
+
+
+def kit_refs(draft: Path) -> list[dict]:
+    out = []
+    for f in sorted((draft / "refs").glob("cy*.jsonl")):
+        out += [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
+    return out
+
+
+def in_sections(sec: str, prefixes: list[str], exclude: list[str]) -> bool:
+    return any(sec.startswith(p) for p in prefixes) and not any(sec.startswith(p) for p in exclude)
+
+
+def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[str], namespace: str,
+               table: dict | None = None) -> list[dict]:
+    """The place's kit refs as exterior rows of ours: an id minted from the kit's identity, the base's kit key, the
+    pose as staged (world units, radians), seated free (the kit's heights stand; the ground is patched to them)."""
+    from tools.places.draft.io import mint
+    table = load() if table is None else table
+    keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
+    rows = []
+    for r in kit_refs(draft):
+        if not in_sections(r["section"], prefixes, exclude):
+            continue
+        kit = r["base"].split(":", 1)[1]
+        base = keys.get(kit)
+        if base is None:
+            raise SystemExit(f"{kit}: not in kit_statics.json (run statics first)")
+        rows.append({"id": mint(place_id, "kit", r["id"]), "edid": None, "base": base,
+                     "kind": "door" if table[base]["sig"] == "DOOR" else "static",
+                     "pos": [round(v, 3) for v in r["pos"]], "rot": [r["rx"], r["ry"], r["rz"]], "scale": r["scale"],
+                     "layer": "place", "flags": [], "seat": {"mode": "free"},
+                     "kit": {"id": r["id"], "section": r["section"]}})
+    return sorted(rows, key=lambda q: q["id"])
+
+
+def room_statics(room: Path, namespace: str, path: Path = KIT_FILE) -> dict:
+    """A kit room's models as kit statics (bounds read from each NIF), keys kept as `statics` keeps them."""
+    from tools.navmesh.nif_bounds import bounds
+    mesh_dir = room / "Data" / "meshes" / "Argonia" / namespace.title()
+    bases = {}
+    for p in json.loads((room / "survey" / "placements.json").read_text()):
+        b = bounds((mesh_dir / f"{p['mesh']}.nif").read_bytes())
+        bases[p["mesh"]] = {"sig": p["type"], "model": f"Argonia\\{namespace.title()}\\{p['mesh']}.nif",
+                            "obnd": [*map(math.floor, b["lo"]), *map(math.ceil, b["hi"])]}
+    tmp = room / "Review" / "bases.json"
+    tmp.write_text(json.dumps(bases))
+    return statics(room, namespace, path, bases_file=tmp)
+
+
+def room_rows(room: Path, place_id: str, space: str, outside_door: str, namespace: str,
+              table: dict | None = None) -> tuple[list[dict], dict]:
+    """A kit room as an interior of ours: its pieces as rows in the room's own cell (game units, the room's frame),
+    its door the room's hatch or leaf paired with the exterior door `outside_door` (our id) both ways, each arrival
+    where the kit set it. Returns (the room's rows, the exterior door's `door` field)."""
+    from tools.places.draft.io import mint
+    table = load() if table is None else table
+    keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
+    rec = json.loads((room / "room.json").read_text())
+    rows, door_id = [], None
+    for i, p in enumerate(json.loads((room / "survey" / "placements.json").read_text())):
+        rid = mint(place_id, "kit-room", space, str(i), p["mesh"])
+        row = {"id": rid, "edid": None, "base": keys[p["mesh"]], "kind": "door" if p["type"] == "DOOR" else "static",
+               "pos": [round(float(v), 3) for v in p["position"]], "rot": [0, 0, float(p["yaw"])], "scale": p["scale"],
+               "layer": "place", "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": p.get("slot")}}
+        if p["type"] == "DOOR" and door_id is None:
+            door_id = rid
+            x, y, z, a = rec["arrival"]
+            row["door"] = {"to_space": "exterior", "to_ref": outside_door,
+                           "arrival": [round(x * UNITS, 2), round(y * UNITS, 2), round(z * UNITS, 2)], "arrival_yaw": a}
+        rows.append(row)
+    if door_id is None:
+        raise SystemExit(f"{rec['shell']}: the room has no door")
+    return rows, {"to_space": space, "to_ref": door_id}
+
+
+def ensure_bundle(bundle_id: str, root: Path) -> bool:
+    """The source bundle of a kit-built place (`src.kit.<place_id>`), made on demand and never committed: the kit's
+    statics as its bases, no refs (the place's refs are its own files), and the place's ground as the source's ground,
+    since the kit builds at our coordinates. The tools read a kit place through it as they read a carried one. Returns
+    whether it was made."""
+    if not bundle_id.startswith("src.kit."):
+        return False
+    place_id = bundle_id[len("src.kit."):]
+    ground = root / f"ground.{place_id}"
+    if not (ground / "bundle.json").exists():
+        return False
+    bdir = root / bundle_id
+    table = load()
+    stamp = {"kit_statics": __import__("hashlib").sha256(KIT_FILE.read_bytes()).hexdigest()[:16] if KIT_FILE.exists() else None,
+             "ground": json.loads((ground / "bundle.json").read_text()).get("stamp")}
+    bj = bdir / "bundle.json"
+    if bj.exists() and json.loads(bj.read_text()).get("stamp") == stamp:
+        return True
+    tmp = bdir.with_name(bdir.name + ".part")
+    shutil.rmtree(tmp, ignore_errors=True)
+    (tmp / "spaces" / "exterior").mkdir(parents=True)
+    gmeta = json.loads((ground / "bundle.json").read_text())
+    meta = {"bundle_id": bundle_id, "kind": "source", "title": f"The owner's city kit at {place_id}",
+            "plugins": gmeta.get("plugins", []), "source_plugins": [], "worldspace": gmeta.get("worldspace"),
+            "worldspace_edid": gmeta.get("worldspace_edid"), "anchor": gmeta.get("anchor"),
+            "cells": gmeta.get("cells", []), "stamp": stamp}
+    bj_tmp = tmp / "bundle.json"
+    bj_tmp.write_text(json.dumps(meta, indent=1))
+    rows = [{"key": k, "edid": v["edid"], "type": "Door" if v["sig"] == "DOOR" else "Static",
+             "kind": "door" if v["sig"] == "DOOR" else "static", "name": None, "model": v["model"],
+             "plugin": PLUGIN, "bounds": v["bounds"], "nordic": False} for k, v in sorted(table.items())]
+    (tmp / "bases.jsonl").write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows))
+    (tmp / "npcs.jsonl").write_text("")
+    gx = ground / "spaces" / "exterior"
+    sj = json.loads((gx / "space.json").read_text())
+    (tmp / "spaces" / "exterior" / "space.json").write_text(json.dumps({**sj, "refs": 0, "doors": 0}, indent=1))
+    (tmp / "spaces" / "exterior" / "refs.jsonl").write_text("")
+    (tmp / "spaces" / "exterior" / "navmesh.jsonl").write_text("")
+    for f in ("terrain.json", "terrain.f32"):
+        shutil.copyfile(gx / f, tmp / "spaces" / "exterior" / f)
+    shutil.rmtree(bdir, ignore_errors=True)
+    tmp.rename(bdir)
+    return True
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="kit_intake")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("statics", "data", "sections"):
+        p = sub.add_parser(name)
+        p.add_argument("draft", type=Path)
+        p.add_argument("--namespace", default="gideon")
+    p = sub.add_parser("refs")
+    p.add_argument("draft", type=Path)
+    p.add_argument("place")
+    p.add_argument("--sections", nargs="+", required=True, help="the section name prefixes of this place")
+    p.add_argument("--exclude", nargs="*", default=[])
+    p.add_argument("--namespace", default="gideon")
+    p = sub.add_parser("room")
+    p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
+    p.add_argument("place")
+    p.add_argument("space")
+    p.add_argument("--door", required=True, help="our id of the exterior door the room is entered by")
+    p.add_argument("--name", required=True, help="the room's name, shown on its door and inside")
+    p.add_argument("--copy-of", required=True, help="the header cell `<source_id>/<cell edid>` (lighting, sound, flags)")
+    p.add_argument("--namespace", default="gideon")
+    a = ap.parse_args(argv)
+    if a.cmd == "room":
+        from tools.places.hands import write_rows
+        room_statics(a.room, a.namespace)
+        for sub_ in ("meshes", "textures"):
+            if (a.room / "Data" / sub_).is_dir():
+                shutil.copytree(a.room / "Data" / sub_, DERIVED / f"argonia-{a.namespace}" / sub_, dirs_exist_ok=True)
+        rows, outside = room_rows(a.room, a.place, a.space, a.door, a.namespace)
+        pdir = ROOT / "newworld" / "places" / a.place
+        sdir = pdir / "spaces" / a.space
+        sdir.mkdir(parents=True, exist_ok=True)
+        (sdir / "space.json").write_text(json.dumps({"copy_of": a.copy_of, "cut": {"empty": True}, "name": a.name,
+                                                     "kit": {"room": json.loads((a.room / "room.json").read_text())["shell"]}},
+                                                    indent=1) + "\n")
+        write_rows(sdir / "refs.jsonl", rows)
+        ext = pdir / "spaces" / "exterior" / "refs.jsonl"
+        ext_rows = [json.loads(line) for line in ext.read_text().splitlines() if line.strip()]
+        hit = [r for r in ext_rows if r["id"] == a.door]
+        if not hit:
+            raise SystemExit(f"{a.door}: not an exterior ref of {a.place}")
+        hit[0]["door"] = {**(hit[0].get("door") or {}), **outside}
+        write_rows(ext, ext_rows)
+        print(len(rows), "room refs;", a.door, "->", outside["to_ref"])
+        return 0
+    if a.cmd == "statics":
+        print(len(statics(a.draft, a.namespace)), "kit statics")
+    elif a.cmd == "data":
+        print(data(a.draft, a.namespace))
+    elif a.cmd == "sections":
+        for s, n in sorted(Counter(r["section"] for r in kit_refs(a.draft)).items()):
+            print(n, s)
+    else:
+        from tools.places.hands import write_rows
+        rows = place_rows(a.draft, a.place, a.sections, a.exclude, a.namespace)
+        d = ROOT / "newworld" / "places" / a.place / "spaces" / "exterior"
+        d.mkdir(parents=True, exist_ok=True)
+        write_rows(d / "refs.jsonl", rows)
+        print(len(rows), "refs")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

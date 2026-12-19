@@ -57,8 +57,17 @@ READ_ONLY = False   # set by a reader that changes no bundle it loads (the draft
 _LOADED: dict = {}
 
 
+def _kit(bundle_id: str, root: Path) -> None:
+    """A kit-built place's source bundle is made on demand from the kit's table and the place's ground
+    (tools/places/kit_intake.py)."""
+    if bundle_id.startswith("src.kit."):
+        from tools.places.kit_intake import ensure_bundle
+        ensure_bundle(bundle_id, Path(root))
+
+
 def load(bundle_id: str, root: Path = BUNDLES) -> Bundle:
     bdir = root / bundle_id
+    _kit(bundle_id, root)
     if not (bdir / "bundle.json").exists():
         raise FileNotFoundError(f"bundle {bundle_id} not found under {root}")
     if READ_ONLY:   # the same bundle asked again in a read-only run: its first load (a Helstrom check asked 1,397 times)
@@ -72,6 +81,7 @@ def load(bundle_id: str, root: Path = BUNDLES) -> Bundle:
 def peek(bundle_id: str, root: Path = BUNDLES) -> Bundle:
     """A bundle read for a look and let go: the run's kept copy when it has one, else a fresh read that is not kept."""
     bdir = root / bundle_id
+    _kit(bundle_id, root)
     if not (bdir / "bundle.json").exists():
         raise FileNotFoundError(f"bundle {bundle_id} not found under {root}")
     if READ_ONLY:

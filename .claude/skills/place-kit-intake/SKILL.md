@@ -1,0 +1,102 @@
+---
+name: place-kit-intake
+description: Take a place built whole by the owner's city kit (jtattersall09403/codex-city-kit-builder) into our world - rebuild the kit at its commit and check its counts, take its models, bases, placements and interiors in as statics, doors, refs and rooms of ours, patch our ground under it with the kit's own terrain tool, pair its doors, and match our records to what is built. Use for the first draft of a kit-built place (Gideon, Castle Giovesse, Gideon South Watch) and whenever the kit's commit changes; place-system routes here in place of place-source, place-site and place-adapt.
+---
+
+# Taking in a kit-built place
+
+A kit-built place is built whole off the game by the owner's city kit and is barely adapted: its buildings, walls,
+roads, bridges, lamps, door leaves and interiors are what the owner wants. This skill puts it into our world as built.
+It owns the kit-built place's steps from the kit's commit to place files that build; from there the place takes the
+same skills as any other (`place-system`, from step 3a). Decision 0043; the design is
+`docs/design/kit-built-places.md`.
+
+Never re-score, re-render or re-design what the kit built, never combine its survey-frame output with its project
+output, and never apply its transform twice: use only `work/<City>/ProjectDraft`, at our coordinates already.
+
+## 1. Rebuild the kit
+
+1. Clone the kit's branch beside the main checkout (`/home/ubuntu/codex-city-kit-builder`, never inside the repo)
+   and read its `docs/handover.md` (the commit, the commands, the expected counts), `docs/argonia.md`,
+   `docs/terrain-delta.md`, `docs/performance.md` and the site's own docs.
+2. Tools: Python 3.12 in the kit's `.venv` (`pip install -r requirements.txt`), Blender 4.3 (the release tarball under
+   `~/.local/opt`, linked as `~/.local/bin/blender`), ImageMagick 6 and g++. Install everything before the first long
+   step, never during one: a system package upgrade under a running Python breaks its standard library mid-run.
+3. Link `work/project` to the worktree whose records the kit reads.
+4. Run the steps one at a time under `tooling/job_guard.sh`, each through the admission with no world
+   (`python3 ~/.argonia/lib/heavy_lock/heavy_lock.py run --world none --declare <GB> -- ...`, so a world rebuild does
+   not hold it), each leaving a done marker so a rerun starts at the first step not done: `assets`, `build`,
+   `interiors`, `review`, the pack budget, `transfer`. On a fresh work folder the interiors step comes before review:
+   review reads `survey/interiors.json`, which the interiors step writes. Measured on the build machine (4 cores):
+   build 73 min at 2.5 GB, interiors 29 min at 4.7 GB, review 64 min at 8.9 GB, pack 3.5 min at 1.7 GB, transfer
+   29 min at 3.4 GB.
+5. Compare `work/<City>/Review/transfer.json`'s `project` counts with the handover's "Expected counts" (placements,
+   NIFs, DDS, journeys on both streams, door slots). A failure or a count that differs stops the intake: report it to
+   the lead with the file and the numbers. Report any change, since the kit's checked commit, of our place anchors
+   (`world_x`, `world_y` in `newworld/story/data/db/place.jsonl`).
+
+## 2. Models and bases
+
+1. `python -m tools.places.kit_intake data <ProjectDraft> --namespace <ns>` copies the kit's models and textures to
+   `~/.argonia/derived/argonia-<ns>/` (decision 0014: made on the machine, never committed; the asset resolver and
+   the deploy read every derived folder).
+2. `python -m tools.places.kit_intake statics <ProjectDraft> --namespace <ns>` writes one row a model to
+   `newworld/sources/own/kit_statics.json`: key `ArgoniaOwn.esp:0E....`, model, bounds, signature. A key once given is
+   never given to another model, so a rerun after a kit rebuild keeps every id. The build writes a STAT row as a
+   static of ours and a DOOR row as a door of ours over the kit's leaf, with the sounds and name of Skyrim's Imperial
+   "Wooden Door" (`own_bases.KIT_DOOR_COPY`, as the load order's winner has it).
+3. Measure the collision before the refs go in: read every near model with `tools.navmesh.nif.collision` and list
+   the models with none. Walls, stairs, bridges, quays and floors carry it; roofs, chimneys, creepers, drains and
+   paving laid on the ground need none (the walk over paving is the ground under it). A wall or floor without
+   collision is a kit fault for the lead, with its model's name.
+
+## 3. Placements
+
+Each place takes the kit sections the kit's own staging gives it (its `stage.py`: `Giovesse*` to Giovesse, `Watch*`
+to South Watch, the rest to the city); `python -m tools.places.kit_intake sections <ProjectDraft>` lists them with
+their counts.
+
+`python -m tools.places.kit_intake refs <ProjectDraft> <place> --sections <prefix>... [--exclude <prefix>...]` writes
+the place's `spaces/exterior/refs.jsonl`: an id minted from the kit's own identity (stable across rebuilds), the kit
+key's base, the staged pose as it stands, seated `free` (the ground is patched to the kit's heights, never the kit
+to the ground). `place.json` holds `kind: "kit"` and `kit` (repo, branch, commit, namespace, sections).
+
+## 4. Interiors
+
+The kit's rooms are not in `ProjectDraft`: each is exported as a game folder from `work/<City>`,
+`python src/roomset.py RoomBuild-<tag> --export $PWD/RoomDraft-<tag> --only <Shell>...` (both folders new). Then
+
+`python -m tools.places.kit_intake room <RoomDraft-<tag>/<Shell>> <place> <space> --door <our exterior door id>
+--name "<the room's name>" --copy-of <source_id>/<cell edid>`
+
+writes the room as an empty copy of the header cell (its lighting template, sound and flags; `cut: {empty: true}`),
+every kit piece a row in the room's frame, and the room's door paired with the exterior door both ways, the arrival
+where the kit set it. The exterior door is the one whose kit slot (`interactions.json` `slot`) the room's
+`room.json` names. Choose the header cell by what the room is: an Imperial stone cellar takes an Imperial dungeon's
+(`Skyrim.esm/AbandonedPrison01`); the header's plugin must be on this machine, which a plugin named
+directly always is for Skyrim.esm.
+
+The kit's `reserves` (a chest, a sentry, a follower's spot) and `lights` in `room.json` are spots for `place-story`,
+`place-stock` and `place-light`; they make nothing by themselves.
+
+## 5. The ground
+
+1. Cut the window of our live ground that the kit's `docs/terrain-delta.md` names from the file
+   `tools.newworld.world.relief_read.path(out, "heightmap")` gives (the relief layer's when it is on), never from the
+   base heightmap.
+2. Run the kit's `tools/terrain_delta.py` on it with its own arguments through a wrapper that keeps its applied change
+   on the world's LAND points (`terrain-applied.npz`: X, Y world units, applied metres). Report its required fill and
+   cut and the ground it left as water for spans.
+3. `python -m tools.places.kit_ground <npz> --pin <place> X Y ... --write [--only <place>...]` gives each cell the
+   patch reaches to the one place whose pin is nearest its middle and writes its `land.jsonl` rows `by: "kit"`; a
+   vertex on the edge of two cells is written in both with one change. The province's base is never touched.
+
+## 6. Records to what is built
+
+Read the kit's own list of differences (its site docs) and our records of each place; where they disagree, the
+record changes to what is built and says so where the record is (`docs/design/consistency.md`). A pin moves only to
+stand on what is built, by its measured distance, with its reason.
+
+## Tested on
+
+`python3 -m pytest tools/tests/test_kit_intake.py`; then the place's build and `draft check` (`place-check`).

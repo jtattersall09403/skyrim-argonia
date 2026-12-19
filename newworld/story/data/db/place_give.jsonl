@@ -465,7 +465,7 @@
 {"place_id":"imperial-ruin-m23-m103","seq":5,"give_kind_id":"forge","detail":"the Legion forge in the yard with its anvil","count":1}
 {"place_id":"imperial-ruin-m23-m103","seq":6,"give_kind_id":"grindstone","detail":"grindstone by the Legion forge","count":1}
 {"place_id":"imperial-ruin-m25-m85","seq":0,"give_kind_id":"combat-foes","detail":"delta smugglers with crossbows on the pier","count":1,"reward_kind_id":"treasure"}
-{"place_id":"imperial-ruin-m25-m85","seq":1,"give_kind_id":"combat-boss","detail":"the smugglers' boss in the tower's top room","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"imperial-ruin-m25-m85","seq":1,"give_kind_id":"combat-boss","detail":"the smugglers' boss at the watch post in the cellar","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"imperial-ruin-m25-m85","seq":2,"give_kind_id":"boss-chest","detail":"the smugglers' cache in the hidden cellar","count":1}
 {"place_id":"imperial-ruin-m25-m85","seq":3,"give_kind_id":"treasure","detail":"moon-sugar sacks and purses on the pier","count":2}
 {"place_id":"imperial-ruin-m25-m85","seq":4,"give_kind_id":"combat-creature","detail":"crocodiles under the pier","count":1,"reward_kind_id":"treasure"}

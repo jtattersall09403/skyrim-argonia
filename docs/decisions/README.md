@@ -23,3 +23,4 @@ made redundant and deleted; their text is in git history.
 - [0040](0040-records-fit-the-story-and-the-ground.md) Place records fit the story and the ground; sources serve the record
 - [0041](0041-a-place-is-its-source-carried-whole-and-adapted-by-hand.md) A place is its source carried whole and adapted by hand
 - [0042](0042-the-new-world-is-the-project.md) The new world is the project; BM&V is a mod we depend on
+- [0043](0043-a-place-may-be-built-whole-by-the-owners-city-kit.md) A place may be built whole by the owner's city kit and taken in as built

@@ -1,6 +1,6 @@
 ---
 name: place-plan
-description: Start a place draft of the new world - read the place record as the brief, make the promise list (everything the record, its people and its quests promise of the place, each quest state among them), pass the choice of source to place-source, then write draft.plan and the differs and new-art duties of the pinned source (look, gives, structures kept, relabelled or pruned). Use before a place's first draft, and again when its source or plan changes.
+description: Start a place draft of the new world - read the place record as the brief, make the promise list (everything the record, its people and its quests promise of the place, each quest state among them), pass the choice of source to place-source (a kit-built place has none: place-kit-intake takes it in), then write draft.plan and the differs and new-art duties of the pinned source (look, gives, structures kept, relabelled or pruned). Use before a place's first draft, and again when its source or plan changes.
 ---
 
 # The record and the source
@@ -91,6 +91,9 @@ Before any source is looked at, list everything the place is promised to be: `ne
    went.
 
 ## 3. The source, chosen by place-source
+
+A kit-built place (`place.json` `kind: "kit"`) has no source to choose: it is taken in by
+[place-kit-intake](../place-kit-intake/SKILL.md), and this section does not apply to it.
 
 The source is found, judged, compared with the option of a place placed by hand from components, put to the owner
 where it is his call, and pinned by [place-source](../place-source/SKILL.md), against this section's record and promise

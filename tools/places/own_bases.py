@@ -417,6 +417,13 @@ TWINS = _twins()
 # path as the pack lays it under meshes/. The writer makes a plain static of that model (kind "modelstatic").
 PACK_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own" / "pack_statics.json"
 PACK_STATICS = json.loads(PACK_FILE.read_text()) if PACK_FILE.exists() else {}
+# The statics of a place built whole by the owner's city kit (tools/places/kit_intake.py): one model of ours each, in
+# the kit block of keys, written by the build as the pack statics are (a `modelstatic` under the place's form ids)
+KIT_FILE = PACK_FILE.with_name("kit_statics.json")
+KIT_STATICS = json.loads(KIT_FILE.read_text()) if KIT_FILE.exists() else {}
+# the record a kit door copies (its sounds, flags and the name the crosshair shows): Skyrim.esm's Imperial "Wooden
+# Door" (ImpDoorExtSingleSmallLoad01), as the load order's winner has it; a kit row's own `copy` overrides it
+KIT_DOOR_COPY = "Skyrim.esm:04E33D"
 # A held model whose rigid body the game drops at cell load is placed as its still copy (tools/newart/still.py)
 STILL_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "own" / "still_models.json"
 _STILL_SPEC = json.loads(STILL_FILE.read_text()) if STILL_FILE.exists() else {}
@@ -441,6 +448,7 @@ def still_model(model: str, key: str | None = None) -> str:
 
 for _t in PACK_STATICS.values():
     _t["held"] = _t["model"]; _t["model"] = still_model(_t["model"])
+PACK_STATICS.update({k: {**t, "held": t["model"]} for k, t in KIT_STATICS.items()})
 
 
 # The factions' banners (docs/phases/nw-art.md A6; records newworld/sources/art/faction-banners.json): a static of ours
@@ -742,6 +750,10 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
     for k in [u for u in used if u in PACK_STATICS]:
         t = PACK_STATICS[k]
         fk[k] = ids(f"stat:own:{k}")
+        if t.get("sig") == "DOOR":   # a kit's door leaf: a door record of ours over its model, the sounds of KIT_DOOR_COPY
+            out.append({"kind": "modeldoor", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"],
+                        "bounds": t["bounds"], "copy": t.get("copy") or KIT_DOOR_COPY})
+            continue
         out.append({"kind": "modelstatic", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"], "bounds": t["bounds"]})
     for k in [u for u in used if u in BANNERS or u in SIGNS]:
         t = BANNERS.get(k) or SIGNS[k]

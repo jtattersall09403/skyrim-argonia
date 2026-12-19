@@ -308,7 +308,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         if not (pdir / "spaces" / sid / "space.json").exists():
             bad.append(f"door {d['id']} leads to {sid}, which is not drafted")
 
-    # 8. land patches: small, bounded, never across the waterline
+    # 8. land patches: small, bounded, never across the waterline (the kit's delta apart)
     G0 = Ground.load(grd.path)
     points = 0
     for p in land:
@@ -321,7 +321,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             gx, gy = cx * 32 + col, cy * 32 + row
             h0 = G0.vertex(gx, gy)
             w = G0.water(gx * 128.0, gy * 128.0)
-            if h0 is not None and w is not None and (h0 < w) != (h0 + dz < w):
+            if p.get("by") != "kit" and h0 is not None and w is not None and (h0 < w) != (h0 + dz < w):
+                # the kit's delta lays land and water by design (its quays, canals and moats)
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) moves the ground across the waterline")
     summary["patch_cells"], summary["patch_points"] = len(land), points
     summary["patch_largest"] = max((abs(v[2]) for p in land for v in p["verts"]), default=0.0)
@@ -794,7 +795,12 @@ def land_bound(row: dict, place: dict) -> float:
     if row.get("by") == "ground":
         from tools.places.draft.ground import CAP
         return float((place.get("draft") or {}).get("ground_cap") or CAP)
+    if row.get("by") == "kit":   # the owner's city kit's terrain delta (kit_ground.py), bounded by the kit's own cap
+        return float((place.get("kit") or {}).get("ground_cap") or KIT_CAP)
     return float((place.get("fit") or {}).get("patch_max", 105.0))
+
+
+KIT_CAP = 1400.0   # 20 m: the kit's cuts and fills reach 17.4 m (Giovesse's podium, 1,216 units)
 
 
 UNPLACEABLE = {"GRAS", "LAND", "WATR", "TXST", "LTEX"}   # records the game draws from the land, never as a placed ref

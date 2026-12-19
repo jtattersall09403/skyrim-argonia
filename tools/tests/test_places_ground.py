@@ -161,3 +161,4 @@ def test_the_check_bounds_carried_ground_by_the_ground_cap_and_other_rows_by_the
     assert land_bound({"by": "ground"}, {}) == gr.CAP
     assert land_bound({"by": "sap"}, {"fit": {"patch_max": 105.0}}) == 105.0
     assert land_bound({}, {}) == 105.0
+    assert land_bound({"by": "kit"}, {}) == 1400.0
