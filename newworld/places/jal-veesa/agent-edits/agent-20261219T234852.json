@@ -1,0 +1,338 @@
+{
+ "save_id": "agent-20261219T234852",
+ "place_id": "jal-veesa",
+ "name": "rooms rule: Levy Bunkhouse plank bed back to scale 1 so it fits its booth (cut 16 into the shell at 1.2); woven lantern moved 14 east and 6 off the wall along the cupboard top, clear of the window (cut 18), seated by settle",
+ "at": "2026-12-19T23:48:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F2778",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7325.368,
+     -4082.32,
+     6072.719
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7325.368,
+     -4082.32,
+     6072.719
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707963
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T23:48:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7A6A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7820.244,
+     -4521.897,
+     5989.869
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7823.574,
+     -4519.677,
+     5990.799
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T23:48:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7A6A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7823.574,
+     -4519.677,
+     5990.799
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7843.574,
+     -4519.677,
+     5990.799
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T23:48:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7A6A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7843.574,
+     -4519.677,
+     5990.799
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7843.574,
+     -4519.677,
+     5986.949
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-19T23:48:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7A6A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7843.574,
+     -4519.677,
+     5986.949
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7835.574,
+     -4519.677,
+     5986.949
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-19T23:48:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7A6A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7835.574,
+     -4519.677,
+     5986.949
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7835.574,
+     -4519.677,
+     5990.059
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-19T23:48:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7A6A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7835.574,
+     -4519.677,
+     5990.059
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7835.574,
+     -4513.677,
+     5990.059
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-19T23:48:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenBunkhouse",
+   "id": "King of the Murkmire.esp:0F7A6A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7835.574,
+     -4513.677,
+     5990.059
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7835.574,
+     -4513.677,
+     5990.799
+    ],
+    "rot": [
+     0,
+     0,
+     5.8831873
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-19T23:48:52Z"
+  }
+ ]
+}
