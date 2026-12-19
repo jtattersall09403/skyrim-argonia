@@ -1,0 +1,15 @@
+{
+ "call": "several",
+ "how_strongly": "full",
+ "why": "Gideon's civic council sits in the old Governor's Mansion, decides the city's business and keeps its watch and its courthouse; it denies the Xeech-Leel's claim and deals with the Archwardens only at Fort Silvermoth's toll gate, so the party shows nothing here. The Topal Bay Company has its own house on the harbour, and the Ruction Ring is a presence under the arena that runs nothing above ground.",
+ "shows": [
+  {"way": "members", "faction": "The Gideon civic council", "count": 8},
+  {"way": "guards", "faction": "The Gideon civic council"},
+  {"way": "hall", "faction": "The Gideon civic council", "spaces": ["CouncilSeat", "HearingHall", "Archive", "Custody"]},
+  {"way": "talk", "faction": "The Gideon civic council", "speakers": 9},
+  {"way": "members", "faction": "The Topal Bay Company", "count": 4},
+  {"way": "hall", "faction": "The Topal Bay Company", "spaces": ["HomeCompany"]},
+  {"way": "hooks", "faction": "The Topal Bay Company"},
+  {"way": "members", "faction": "The Ruction Ring", "count": 1}
+ ]
+}

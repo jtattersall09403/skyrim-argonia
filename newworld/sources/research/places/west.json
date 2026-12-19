@@ -198,6 +198,42 @@
        "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Gideon is the one city of Black Marsh that still keeps written law. Its council sits in the old Governor's Mansion, its judges hear cases in the courthouse and its clerks file every deed, so a stranger who brings a paper gets a hearing that a stranger who brings a blade does not.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "The city quarrels over the Hist cutting in the garden outside the Causeway Gate. A Lukiul family of the garden ward holds an old deed to the garden and says the courthouse must rule on it as on any land. A Saxhleel family of the water district says a Hist belongs to the people who tend it and no clerk's paper can own one. The council's merchants side with the deed, the boatmen and the reed lodges with the tenders, and the case has sat on the judge's bench for a season.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "At the Coach Gate in the morning the carter loads his cart for Leyawiin while a toll clerk of the council reads every seal on the bales, and the two of them argue over a crate the clerk will not pass. At the Castle Gate the eel and herb sellers from Giovesse set out their baskets inside the arch.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "terrain_needs": [
@@ -307,6 +343,52 @@
      "kind": "trader-spells",
      "detail": "the Topal Bay Company's mage: classic Destruction and Conjuration to Adept",
      "count": 1
+    }
+   ],
+   "influences": [
+    {
+     "faction": "The Gideon civic council",
+     "role": "governs",
+     "what": "a civic council of Lukiul and Nibenese merchants and elders sits in the old Governor's Mansion and decides the city's business; it denies the Xeech-Leel's claim and deals with the Archwardens only at the toll gate of Fort Silvermoth",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §4 'Gideon — the western frontier and the records city' (Who runs it)"
+    },
+    {
+     "faction": "The Gideon civic council",
+     "role": "guards",
+     "what": "the city watch is the council's: it mans the five gates, the custody house and the garrison lodging on the civic hill",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §4 'Gideon — the western frontier and the records city' (Who runs it)"
+    },
+    {
+     "faction": "The Gideon civic council",
+     "role": "hall",
+     "what": "the Governor's Mansion where the council sits, the courthouse, its records house and the custody house",
+     "spaces": [
+      "CouncilSeat",
+      "HearingHall",
+      "Archive",
+      "Custody"
+     ],
+     "tier": "EXTRAPOLATED",
+     "source": "newworld/places/gideon/design.md 'Who runs it'"
+    },
+    {
+     "faction": "The Topal Bay Company",
+     "role": "hall",
+     "what": "the Company house on the harbour, where its master and its factor keep their office, its mage sells spells and its strongroom stands",
+     "spaces": [
+      "HomeCompany"
+     ],
+     "tier": "EXTRAPOLATED",
+     "source": "story/design/quests/36-cast-roster.md (The Topal Bay Company: Opilia Cassena and Nuxal-Tei in the Company house in Gideon); story/design/quests/lines/merchants.md"
+    },
+    {
+     "faction": "The Ruction Ring",
+     "role": "presence",
+     "what": "a fighting ring and fixers' market under the arena, where Drusus Faleria buys stolen goods; it runs nothing above ground",
+     "tier": "EXTRAPOLATED",
+     "source": "story/design/quests/36-cast-roster.md (Drusus Faleria, a fixer of the Ruction Ring under Gideon); the record's gives (fence)"
     }
    ]
   },

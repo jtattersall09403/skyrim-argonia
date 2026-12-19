@@ -1765,6 +1765,8 @@
 {"place_id":"gemin","aspect_id":"present","source_id":"dossier-story-lore-stormhold-md"}
 {"place_id":"gemin","aspect_id":"present","source_id":"dossier-story-lore-topics-guilds-and-orders-md"}
 {"place_id":"gemin","aspect_id":"source","source_id":"reasoning-the-place-s-source-places-and-what-they-hold-python3-m-tools-newworld-"}
+{"place_id":"gideon","aspect_id":"arrival","source_id":"extrapolation-docs-design-town-character-md"}
+{"place_id":"gideon","aspect_id":"conflict","source_id":"extrapolation-docs-design-town-character-md"}
 {"place_id":"gideon","aspect_id":"dangers","source_id":"dossier-story-lore-gideon-md"}
 {"place_id":"gideon","aspect_id":"dangers","source_id":"uesp-lore-gideon"}
 {"place_id":"gideon","aspect_id":"economy","source_id":"dossier-10-the-spine"}
@@ -1775,6 +1777,7 @@
 {"place_id":"gideon","aspect_id":"history","source_id":"uesp-lore-gideon"}
 {"place_id":"gideon","aspect_id":"hooks","source_id":"dossier-story-lore-gideon-md"}
 {"place_id":"gideon","aspect_id":"hooks","source_id":"uesp-lore-gideon"}
+{"place_id":"gideon","aspect_id":"idea","source_id":"extrapolation-docs-design-town-character-md"}
 {"place_id":"gideon","aspect_id":"look","source_id":"dossier-story-lore-gideon-md"}
 {"place_id":"gideon","aspect_id":"look","source_id":"map-cell-26-84"}
 {"place_id":"gideon","aspect_id":"overview","source_id":"dossier-story-lore-gideon-md"}
