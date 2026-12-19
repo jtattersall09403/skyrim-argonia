@@ -194,9 +194,7 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
   spell seller's) are taken out (`look delete`), and the keeper's goods laid in their place:
   1. Take each item from the keeper's row; a smith's arms of the marsh's own make (King of the Murkmire's Saxhleel
      arms) are added to the row first where the row lacks them. The loose row names the keeper as `owner_person` and
-     the item as it stands on the row, so the stock checks judge it as a ware (no kit's `never`). The place's gear mix
-     moves with it: where the place is pinned in `tools/tests/data/stock_six_places_pin.json`, its pin row is
-     rewritten from `reach.mix` in the same commit, and `tools/tests/test_stock_ladder.py` passes before it lands.
+     the item as it stands on the row, so the stock checks judge it as a ware (no kit's `never`).
   2. Check the item is in our game: it has a copy in the world file (`newworld/sources/world_formids.json`,
      `copy:<id>:<plugin>`), and it shows a model (section 7).
   3. Lay it by hand on a stretch of the counter clear of what already stands there, the spot chosen from above as
@@ -354,7 +352,10 @@ place's goods reach, `reach.json`) lives in a file the build never reads, so cha
    `python3 -m tools.newworld.refresh` (the tables, the story digest and the story explorer, in order). A load error reports the row and the
    column: fix the source, never the table.
 2. `python3 -m tools.newworld.stockdb promises <place>`: nothing open. `python -m tools.places stock reach
-   <place>`: no row flagged; `stock mix <place>`: each share as expected or explained.
+   <place>`: no row flagged; `stock mix <place>`: each share as expected or explained. A place pinned in
+   `tools/tests/data/stock_six_places_pin.json` (the six Act I places) whose rows changed has its pin row taken
+   again from `reach.mix` and `reach.flagged` in the same commit, that place's row only, and
+   `pytest tools/tests/test_stock_ladder.py` passes before it lands.
 3. Build and check the place (`python3 -m tools.places build <place>`, `check <place>`). Its `stock` check passes
    only when every significant thing traces to a row, every row is built, owners and locks are set, every keyed lock's key is with its holder, nothing respawns
    but a merchant chest, and each holder is within its budget and band. Its `promises` check passes only when no
