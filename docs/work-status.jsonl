@@ -945,3 +945,4 @@
 {"item": "ask:rewards-useful:landed", "state": "done", "evidence": "17a5081a3; world run nw-rebuild128e green; read-back 975 of 975, 0 faults", "at": "2026-12-18T23:58:45Z"}
 {"item": "ask:rewards-useful:deployed", "state": "done", "evidence": "the play machine updated with main at f097be896", "at": "2026-12-19T00:53:05Z"}
 {"item": "ask:fault:world:water-white-from-height:landed", "state": "start", "by": "deliver a6d9feea0bd6fd9ba", "evidence": "deliver a6d9feea0bd6fd9ba", "at": "2026-12-19T03:17:50Z"}
+{"item": "ask:i128-34:landed", "state": "done", "evidence": "province far landscape with grass at 25% made on the play machine 2026-12-19 (job lod128b-prov5 rc 0, 98b13c924); stills ~/.argonia/state/lod-128b-stills/r-ANWSpot*.jpg, d-near.jpg", "at": "2026-12-19T05:15:34Z"}
