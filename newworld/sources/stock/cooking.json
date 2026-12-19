@@ -1,5 +1,5 @@
 {
- "about": "The cooking recipes of our world (owner, #128 item 27: recipes from our creatures' and plants' ingredients, made as Skyrim makes them). Each row is a cooking-pot recipe (COBJ at Skyrim's CraftingCookpot) its mod's author made for the creatures and plants we carry; the asset-only mods' plugins do not load, so the smithing stage copies each recipe into the world file with its food and ingredients, as their authors made them (a creature from a mod is used as its mod designed it). Skyrim's own shape, measured from Skyrim.esm: a cooked meat is the raw meat and a salt pile at the cooking pot, a stew several ingredients; the mods' recipes follow it. `python -m tools.newworld.world.smithing check` reads each back. Left out: Root Snapper Steak (no Root Snapper Meat reaches our world).",
+ "about": "The cooking recipes of our world (owner, #128 item 27: recipes from our creatures' and plants' ingredients, made as Skyrim makes them). Each row is a cooking-pot recipe (COBJ at Skyrim's CraftingCookpot) its mod's author made for the creatures and plants we carry; the asset-only mods' plugins do not load, so the smithing stage copies each recipe into the world file with its food and ingredients, as their authors made them (a creature from a mod is used as its mod designed it). Skyrim's own shape, measured from Skyrim.esm: a cooked meat is the raw meat and a salt pile at the cooking pot, a stew several ingredients; the mods' recipes follow it. `python -m tools.newworld.world.smithing check` reads each back. Left out: Root Snapper Steak (no Root Snapper Meat reaches our world) and Eelfin (no eelfin meat reaches it).",
  "recipes": [
   {
    "plugin": "King of the Murkmire.esp",
@@ -84,10 +84,6 @@
   {
    "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
    "edid": "CIPHTBMSwamprayRecipe"
-  },
-  {
-   "plugin": "Here There Be Monsters - Curse of Cipactli.esp",
-   "edid": "CIPHTBMEelfinRecipe"
   },
   {
    "plugin": "Here There Be Monsters - Curse of Cipactli.esp",

@@ -425,6 +425,13 @@ long as its tier under the keyword-and-value rule it was stocked by fits. A row 
 
 The small test world proves it, and a places build in a scratch `--out` proves the places path.
 
+A cooking-pot recipe is in the game only if every ingredient appears in our world (the items the world's references,
+containers, plants, creatures, levelled lists and stock tables hold, and what recipes make of them:
+`tools/newworld/world/reachable.py`). Ours that fail it are dropped from `cooking.json`; a vanilla or mod recipe
+that fails it is held off by the smithing stage (`held_off`): its winner copied with one never-true condition, as
+`Loading.cs` holds the loading screens off. `python -m tools.newworld.world.smithing check` fails a cooking-pot
+winner in the built file with a missing ingredient and no such condition.
+
 ## Mods
 
 The ladder uses only content we own: HTBM Cipactli, King of the Murkmire, BM&V and Dragonborn. Five more mods were

@@ -12,6 +12,8 @@ of tools/newworld/rebuild.py.
 - `recipes`: every forge and tempering recipe (a forge row with no station is a relic's: none is written);
 - `new_items`: the MISC records of ours an ingredient needs (ANW_Flint);
 - `cooking`: the mods' cooking-pot recipes we carry (cooking.json), copied whole by the writer;
+- `held_off`: the vanilla and mod cooking-pot recipes with an ingredient our world never has (reachable.py), which the
+  writer overrides with one never-true condition, as Loading.cs holds the loading screens off;
 - `perk_text`: each smithing perk a forge recipe asks for -> its description naming our materials it forges.
 The writer (tools/ArgoniaPlugin/NewWorld.cs `Smithing`) copies each item, sets the overrides, adds the new items and one
 COBJ per recipe, and writes `smithing/copies.json` (each source key -> our copy's key), which the places' build links
@@ -62,7 +64,15 @@ def records() -> dict:
     names = {r["item"]: r["name"] for r in split.item_materials()["wares"].values() if r.get("name")}
     return {"items": items, "overrides": overrides, "recipes": recipes, "new_items": rules["new_items"], "ware_names": names,
             "perk_text": perk_text(rdoc["recipes"], rules["perk_text"]),
-            "cooking": json.loads((STOCK / "cooking.json").read_text())["recipes"]}
+            "cooking": json.loads((STOCK / "cooking.json").read_text())["recipes"],
+            "held_off": held_off()}
+
+
+def held_off() -> list[dict]:
+    """The cooking-pot recipes of the vanilla game and the mods with an ingredient that never appears in our world (owner,
+    #131 item 21), read from the world as last built; the writer holds each off (reachable.py)."""
+    from tools.newworld.world import reachable
+    return reachable.held_off()
 
 
 def perk_text(recipes: list[dict], rules: dict) -> dict[str, str]:
@@ -173,6 +183,7 @@ def check(out: Path = OUT, esm: Path | None = None) -> int:
     for c in doc.get("cooking") or []:
         if not any(e and e.endswith("_" + c["edid"]) for e in cooked):
             bad.append(f"cooking recipe {c['plugin']}:{c['edid']}: not copied into the world file")
+    bad += _unheld(esm)
     for b in bad[:60]:
         print(b)
     n_c = sum(len(v) for v in by_out.values() if v and v[0]["out"] in ours.values())
@@ -180,6 +191,16 @@ def check(out: Path = OUT, esm: Path | None = None) -> int:
           f"{len(doc['recipes'])} recipes ({n_c} COBJs making a ladder item); {len(bad)} problem(s)")
     (out / "smithing" / "check.json").write_text(json.dumps({"problems": bad}, indent=1) + "\n")
     return 1 if bad else 0
+
+
+def _unheld(esm: Path) -> list[str]:
+    """Each cooking-pot winner of the built file with an ingredient outside the world's items and no never-true condition."""
+    from tools.newworld.world import reachable
+    if not reachable.PLACES.exists():
+        return []
+    items, cobjs = reachable.load(Path(esm), reachable.PLACES)
+    return [f"cooking recipe {cobjs[k]['edid']} ({k}): an ingredient never appears in our world and the recipe is not held off"
+            for k in reachable.unobtainable_cookpot(cobjs, items)]
 
 
 def main(argv: list[str]) -> int:

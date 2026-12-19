@@ -408,3 +408,25 @@ def test_each_carried_cooking_recipe_is_a_cooking_pot_recipe_of_its_mod():
             pytest.skip(f"{r['plugin']} is not on this machine")
         hit = [c for c in p.records("COBJ") if c.edid == r["edid"]]
         assert hit and hit[0].ref("BNAM") == "0A5CB3:Skyrim.esm", r
+
+
+# ---- a cooking-pot recipe with an ingredient our world never has is held off (owner, #131 item 21) ---------------------
+
+def _cobj(ings, **kw):
+    return {"cookpot": True, "never": False, "ours": False, "out": "S:F", "ings": [(i, 1) for i in ings], "plugin": "S", "edid": "R", **kw}
+
+
+def test_a_cooking_recipe_with_an_ingredient_the_world_never_has_is_flagged_and_held_off():
+    from tools.newworld.world import reachable as r
+    items = {"S:salt", "S:meat"}
+    cobjs = {"S:a": _cobj(["S:salt", "S:meat"]), "S:b": _cobj(["S:salt", "S:horse"]),
+             "S:c": _cobj(["S:horse"], never=True), "S:d": _cobj(["S:horse"], cookpot=False)}
+    assert r.unobtainable_cookpot(cobjs, items) == ["S:b"]                      # c is held already, d is another bench
+    assert r.unobtainable_cookpot(cobjs, items, held=True) == ["S:b", "S:c"]    # the stage's list keeps what was held
+    assert r.made({"S:salt"}, {"S:x": _cobj(["S:salt"], out="S:cooked")}) == {"S:salt", "S:cooked"}
+    assert r.closure(["S:list"], {"S:list": {"sig": "LVLI", "items": ["S:meat"]}, "S:meat": {"sig": "INGR"}}) == {"S:meat"}
+
+
+def test_our_cooking_rows_leave_out_the_eelfin_recipe():
+    rows = json.loads((STOCK / "cooking.json").read_text())
+    assert "CIPHTBMEelfinRecipe" not in {c["edid"] for c in rows["recipes"]} and "Eelfin" in rows["about"]

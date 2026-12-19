@@ -913,6 +913,36 @@ static class NewWorld
                 cooked++;
             }
         Console.WriteLine($"  smithing: {cooked} cooking recipes");
+        // the vanilla and mod cooking-pot recipes with an ingredient our world never has (smithing.py held_off; owner,
+        // #131 item 21) held off as Loading.cs holds the loading screens off: the winner copied, one never-true condition
+        var held = 0;
+        if (JsonDocument.Parse(File.ReadAllText(rj)).RootElement.TryGetProperty("held_off", out var ho) && ho.GetArrayLength() > 0)
+        {
+            var never = mod.Globals.FirstOrDefault(g => g.EditorID == "ARG_RecipeNever");
+            if (never == null)
+            {
+                never = new GlobalShort(new FormKey(mod.ModKey, ids.Take("loading", "glob:ARG_RecipeNever")), SkyrimRelease.SkyrimSE)
+                { EditorID = "ARG_RecipeNever", Data = 0 };
+                mod.Globals.Add(never);
+            }
+            foreach (var h in ho.EnumerateArray())
+            {
+                var q = h.GetProperty("key").GetString()!.Split(':', 2);
+                var from = ModKey.FromFileName(h.GetProperty("plugin").GetString()!);
+                var id = Convert.ToUInt32(q[1], 16) & 0xFFFFFF;
+                var win = fc.Plugin(from.FileName).ConstructibleObjects.First(x => x.FormKey.ID == id && x.FormKey.ModKey.FileName == q[0]);
+                var o = (ConstructibleObject)win.DeepCopy();
+                o.Conditions.Add(new ConditionFloat
+                {
+                    Data = new GetGlobalValueConditionData { Global = { Link = { FormKey = never.FormKey } } },
+                    CompareOperator = CompareOperator.EqualTo, ComparisonValue = 1,
+                });
+                mod.ConstructibleObjects.Set(o);
+                if (!Overrides.Masters.Contains(from)) Overrides.Masters.Add(from);
+                held++;
+            }
+        }
+        Console.WriteLine($"  smithing: {held} cooking recipes held off");
     }
 
     // The small signature things (<plugin dir>/dressing/cy*.jsonl, tools/newworld/dressing/place.py): one reference a line,
