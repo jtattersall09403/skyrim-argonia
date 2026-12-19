@@ -1144,3 +1144,6 @@
 {"item": "ask:i131-gideon-cast", "state": "start", "by": "place-drafter abd8557d2804b9965 (Gideon)", "evidence": "place-drafter abd8557d2804b9965 (Gideon)", "at": "2026-12-19T21:16:58Z"}
 {"item": "ask:i131-16:landed", "state": "done", "evidence": "367320263: Helstrom: each rope lantern carries its maker's light; a post on a slope stands where its pole meets the ground (#131 it", "at": "2026-12-19T21:20:24Z"}
 {"item": "ask:i131-17:landed", "state": "done", "evidence": "122e299f8: Helstrom: 56 direction posts along every named way, each seen from the last; the Xanmeer's board on all 68 (#131 item 17", "at": "2026-12-19T21:20:24Z"}
+{"item": "ask:i131-16:landed", "state": "done", "evidence": "bbb5e137b: hung torchbug jars became rope lanterns with their maker's light; falls.py driven()", "at": "2026-12-19T21:20:35Z"}
+{"item": "ask:i131-17:landed", "state": "done", "evidence": "bbb5e137b: 56 posts along every way at measured sight, the Xanmeer's board on all 68", "at": "2026-12-19T21:20:35Z"}
+{"item": "ask:i131-16", "state": "proven", "by": "place-light hanging lanterns (rope lantern 1A845D, already standing in Helstrom)", "evidence": "place-light hanging lanterns (rope lantern 1A845D, already standing in Helstrom)", "at": "2026-12-19T21:20:36Z"}
