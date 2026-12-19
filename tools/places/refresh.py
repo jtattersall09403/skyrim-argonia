@@ -188,12 +188,14 @@ def reopen_sightlines(pid: str, rows_before: list[dict]) -> list[str]:
     from tools.places import approach
     from tools.places.draft import stages
     from tools.places.draft.stages import Standing
-    st = Standing(pid)
-    now = {(r.get("ref"), r.get("base")) for r in st.files["clear"]}
-    lost = [r for r in rows_before if r.get("by") not in ("draft", "owner") and stages.sightline(r)
-            and (r.get("ref"), r.get("base")) not in now]
+    lost = [r for r in rows_before if r.get("by") not in ("draft", "owner") and stages.sightline(r)]
+    if lost:
+        f = B.PLACES / pid / "clear.jsonl"
+        now = {(r.get("ref"), r.get("base")) for r in (B.jsonl(f) if f.exists() else [])}
+        lost = [r for r in lost if (r.get("ref"), r.get("base")) not in now]
     if not lost:
         return []
+    st = Standing(pid)
     world = {r["id"]: r for r in (st.grd.exterior.refs if st.grd.exterior else []) if r.get("layer", "world") == "world"}
     said = []
     for _ in range(SIGHT_ROUNDS):   # a line shows only its first blocker: cleared, the one behind it shows next
