@@ -622,7 +622,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     elif verb == "overview":
         cl = sc.clusters()
         keep_c = [c for c, ps in cl.items() if not c.startswith("w") and c != "outside"] or list(cl)
-        allp = [p for c in keep_c for p in cl[c]]
+        allp = [p for c in keep_c for p in cl[c]] or list(sc.pieces)   # a kit-built place's refs carry no source cluster
         th = sc._of(place, "place", allp)
         c1 = geom.frame(th["lo"], th["hi"], side, "high" if o.get("high") else "oblique", w, h,   # --high, --distance k: steeper, k times as far
                         ground_z=sc.ground_under(th["lo"], th["hi"]), fill=0.95 / float(o.get("distance") or 1))
