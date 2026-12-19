@@ -1068,5 +1068,7 @@
 {"item": "ask:i131-13:landed", "state": "done", "evidence": "e5d4c1f5b docs/design/kits-audit.md underground.md wonders.md kothringi.md", "at": "2026-12-19T15:16:59Z"}
 {"item": "ask:i131-14:landed", "state": "done", "evidence": "e5d4c1f5b docs/design/kits-audit.md underground.md wonders.md kothringi.md", "at": "2026-12-19T15:16:59Z"}
 {"item": "ask:i131-15:landed", "state": "done", "evidence": "e5d4c1f5b docs/design/kits-audit.md underground.md wonders.md kothringi.md", "at": "2026-12-19T15:16:59Z"}
+{"item": "ask:i131-9:landed", "state": "done", "evidence": "25e93ee9b: menus: the picture covers the screen the game renders, the list in IM Fell, every other loading screen held off (owner #", "at": "2026-12-19T15:20:59Z"}
+{"item": "ask:i131-10:landed", "state": "done", "evidence": "25e93ee9b: menus: the picture covers the screen the game renders, the list in IM Fell, every other loading screen held off (owner #", "at": "2026-12-19T15:20:59Z"}
 {"item": "ask:i131-18", "state": "proven", "by": "journal text of built quests (quest-write)", "evidence": "journal text of built quests (quest-write)", "at": "2026-12-19T15:18:55Z"}
 {"item": "ask:i131-18:landed", "state": "done", "evidence": "067a39378: quests: the journal records every way a person tells (#131 item 18)", "at": "2026-12-19T15:20:44Z"}
