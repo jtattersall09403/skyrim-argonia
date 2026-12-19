@@ -54,7 +54,29 @@ def last_row(ledger: Path = LEDGER) -> dict:
 
 def duty_jobs() -> tuple[list[str], list[str], list[str]]:
     rc, out = run([PY, "tooling/tick_jobs.py"])
-    return out.splitlines(), long_jobs(), []
+    rc, status = run(["tooling/job_guard.sh", "status"])
+    return out.splitlines() + running_commands(status), long_jobs(status), []
+
+
+def running_commands(status: str, jobs_dir: Path | None = None) -> list[str]:
+    """What every running job runs, however short it has run: its log's first line, so the lead judges each tick
+    whether the job is needed at all (a proof, a replay, a whole build or a re-render that a narrower run or a
+    number already in a log would replace), not only whether it is long (owner, chat, 2026-12-19)."""
+    import re
+    jobs_dir = jobs_dir or Path.home() / ".argonia" / "jobs"
+    lines = []
+    for line in status.splitlines():
+        m = re.match(r"\s*(\S+)\s+running\s+(\d+)m", line)
+        if not m:
+            continue
+        head = ""
+        try:
+            with open(jobs_dir / f"{m.group(1)}.log", errors="replace") as fh:
+                head = fh.readline().strip()
+        except OSError:
+            pass
+        lines.append(f"  running {m.group(2)} min: {m.group(1)}: {head[:200] or '(no log line yet)'}")
+    return (["  every running job, to be judged needed or not this tick:"] + lines) if lines else []
 
 
 LONG_JOB_MIN = 20
