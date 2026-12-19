@@ -2265,3 +2265,7 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - The Eye of Argonia art is made by the Fal and Tripo approach as nw-art schedules, with no review by him.
 - Map markers: our new designs, the 'between' edge thickness, a narrower glow, fewer interior lines so the fill colour reads when zoomed out.
 - Kits are far more ambitious (the Gideon kit's variety and detail or beyond): dungeons, Kothringi ruins, their underground places and capital, and Argonia's own otherworldly architecture; the Tsonac Xanmeer stone kit is reused and expanded.
+
+## 2026-12-19: the walk of the kit-built places
+
+- **The kit-built places are walked by their fewest shapes** (owner, chat, 2026-12-19): "when you get to the point of doing agent in-game walks of Gideon, don't go crazy walking and checking absolutely everything. Work out what the smallest number of shapes you can check is, such that you'd be reasonably confident a check of one shape will generalise to a bunch of other things too. Also, put one of those films of that agent check walk with captions, like we were doing before, on the artifact when you do it." The walk of Gideon, Castle Giovesse and Gideon South Watch checks the smallest set of shapes (one of each kind of building, gate, wall, street, door pair and room) whose check generalises to the rest, chosen and written down before the walk; one captioned film of it goes on the artifact. This narrows "One session checks everything" (2026-12-07) for these places only: the walk of every new-shape card elsewhere stands.
