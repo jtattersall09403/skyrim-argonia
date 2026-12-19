@@ -15,7 +15,7 @@ station or last_blocks or hostile"` runs them, and a test that guards the old be
 in that commit, never left for the shared test to find. A change to which conditions the builder writes on a line, or
 in what order (the core holds, a service's conditions), is proven on a built plugin before it lands:
 `tooling/check_my_quests.sh` builds every quest over this tree's places and scenes, reads each back and compares it
-with its design, and fails a line the read-back cannot read. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
+with its design (it makes again, through the machine's admission, only the places whose quest files your change touches: quest spots, promises, people, a room's references, stock; any other place comes from the shared test's plans), and fails a line the read-back cannot read. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
 load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 ## 1. The forms, as one game

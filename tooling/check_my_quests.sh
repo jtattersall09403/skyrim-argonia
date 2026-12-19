@@ -27,7 +27,9 @@ if [ -d plugin/Argonia ] && { [ ! -f out/Argonia.esp ] || [ -n "$(find plugin/Ar
   bash tools/ArgoniaPlugin/plugin.sh build >/dev/null || { echo "check_my_quests: Argonia.esp could not be made from plugin/ (plugin.sh build)"; exit 1; }
 fi
 mine=$( { git diff --name-only origin/main...HEAD; git status --porcelain | cut -c4-; } 2>/dev/null | sort -u)
-changed=$(grep -oE '^newworld/places/[^/]+/' <<<"$mine" | cut -d/ -f3 | sort -u | tr '\n' ' ')
+# only the places the quest change itself touches (tooling/quest_places.py): a place changed in other ways is another
+# lane's place work, taken here from the shared test's plans
+changed=$(python3 tooling/quest_places.py <<<"$mine")
 # the places game file is always this commit's: every place this change does not touch is taken from the shared test's
 # own plans of main's newest commit (its tree, READY_TREE), each kept only where its plan is of this tree's files (the
 # build's key: a place whose files differ here is planned again), then the plugin is written here; never another
@@ -42,7 +44,7 @@ if [ -d "$rshards" ]; then
   done
 fi
 if [ -n "${changed// }" ]; then
-  "$py" -m tools.places refresh $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
+  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
 else
   # shellcheck disable=SC2046
   "$py" -m tools.places build $("$py" -c 'from pathlib import Path; from tools.places import variant; print(" ".join(variant.game_places(Path("newworld/places"))))') \
