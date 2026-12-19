@@ -31,7 +31,8 @@ COND_TERMS = {"all", "any", "not", "topicHeardFrom", "hasItem", "goldAtLeast", "
 ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "removeGold", "setFlag", "enableRef",
              "disableRef", "giveOwnership", "setStage", "killRef", "showMessage", "fadeToBlack", "showChoice",
              "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace",
-             "makeEnemy", "grantAbility", "giveHome", "addCounter", "setDoorAccess", "learnPower"}
+             "makeEnemy", "grantAbility", "giveHome", "addCounter", "setDoorAccess", "learnPower",
+             "changeDisposition"}
 COMMANDS = ("look", "journal", "talk", "say", "take", "use", "read", "fight", "pick", "pickpocket", "go", "answer",
             "choose", "name")
 HELP = ("Commands: look, journal, talk <person>, say <topic or number> [pass|fail], take <thing>, use <thing or door>, "
@@ -337,6 +338,12 @@ def _cond_faults(R, c, where) -> list[str]:
     return bad
 
 
+def _stock_key(v) -> bool:
+    """A stock item given by its form key (`0210C8:ArgoniaNewWorld.esm`) or a place's door key
+    (`helstrom:keym:door:...`), as the quest form's rewards name them: the game knows them, the record need not."""
+    return isinstance(v, str) and (re.fullmatch(r"[0-9A-Fa-f]{6}:[^:]+\.es[mpl]", v) is not None or ":keym:" in v)
+
+
 def _act_faults(R, v, where) -> list[str]:
     bad = []
     for k, args in _actions(v):
@@ -369,7 +376,7 @@ def _act_faults(R, v, where) -> list[str]:
         if k in ("raiseSkill", "setFactionRank", "grantAbility", "learnPower", "addCounter") and len(args) < 2:
             bad.append(f"{where}: {k} takes two values")
         if k in ("giveItem", "takeItem", "removeItem", "enableRef", "disableRef", "giveOwnership") and args \
-                and not R.known(args[0]):
+                and not R.known(args[0]) and not (k in ("giveItem", "takeItem") and _stock_key(args[0])):
             bad.append(f"{where}: {k} {args[0]} is not a placement or thing row")
         if k in ("giveItem",) and args and R.known(args[0]) and not R.name(args[0]):
             bad.append(f"{where}: giveItem {args[0]} has no name the game could show")
@@ -624,7 +631,7 @@ class Game:
                 self.s["flags"][a[0]] = a[1] if len(a) > 1 else True
             elif k in ("enableRef", "disableRef"):
                 self.s["enabled"][a[0]] = k == "enableRef"
-            elif k == "giveOwnership":
+            elif k in ("giveOwnership", "changeDisposition"):   # nothing the player reads on paper
                 pass
             elif k == "showMessage":
                 out.append(self._box(self.R.message(a[0])))
@@ -1197,12 +1204,15 @@ def _rel(p) -> str:
         return str(p)
 
 
-def parse_after(specs) -> list[tuple[str, int | None]]:
-    """`<record.yaml>[@<ending stage>]` each."""
+def parse_after(specs) -> list[tuple[str, int | None, bool]]:
+    """`<record.yaml>[@<ending stage>[!]]` each; `!` takes the quest as ended at that stage without playing it (an
+    earlier quest whose own playtest stands, when the chain before it cannot be played)."""
     out = []
     for sp in specs or ():
         path, _, tail = str(sp).rpartition("@")
-        out.append((path, int(tail)) if path and tail.isdigit() else (str(sp), None))
+        given = tail.endswith("!")
+        tail = tail.rstrip("!")
+        out.append((path, int(tail), given) if path and tail.isdigit() else (str(sp), None, False))
     return out
 
 
@@ -1239,7 +1249,7 @@ def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effor
         after = auto_after(path)
     if after:
         from tools.playtest import record_after as A
-        earlier, state = A.play_before([(load(p), n, p) for p, n in parse_after(after)])
+        earlier, state = A.play_before([(load(p), n, p, g) for p, n, g in parse_after(after)])
     g = Game(q, state, earlier=[e["record"] for e in earlier])
     screen = g.begin()
     folder = Path(root) / q["id"] / f"{S.utc_stamp()}-designed"

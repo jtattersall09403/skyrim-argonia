@@ -75,7 +75,7 @@ recordSources:
   - story/lore/topics/hist-and-sap.md (amber)
   - story/lore/topics/lost-peoples.md (Kothringi)
   - story/design/retired-names.json
-centrepiece: STEAL
+centrepiece: HEIST
 actionPlan:
 - skill: Speech
   use: persuade
@@ -183,6 +183,13 @@ cast:
     fact.mn06.collector: knows
     fact.mn06.unbound-asked: knows
     fact.mn06.keykeeper-guided: knows
+- id: npc.mn.cheeval-xu
+  persona:
+    status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
+    race: Argonian
+    sex: male
+    role: the root-tender at the root landing
+  name: Cheeval-Xu
 - id: npc.mn.neetra-lai
   persona:
     invented: true
@@ -279,6 +286,10 @@ placements:
     rule: navmesh
     need: Nesh-Deeka at the table of the Runners' Room in the Xanmeer, its door named "Runners' Room"
   enabled: true
+  waits:
+    from: 0
+    to: 90
+    at: helstrom:ref:helstrom.XANTALLYNESH
 - ref: door.mn.tally-room
   kind: door
   formKey: 'helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C'
@@ -524,9 +535,10 @@ stages:
       note: Speech 25 gets the truth
   - id: pay
     actions:
-    - system: gold
-      use: pay 20 gold
+    - skill: Speech
+      use: bribe
       target: Ovinius Calo
+      note: 20 gold for the truth
   - id: pickpocket
     actions:
     - skill: Pickpocket
@@ -617,9 +629,10 @@ stages:
       note: Speech 20
   - id: pay
     actions:
-    - system: gold
-      use: pay 10 gold, her guide's fee
+    - skill: Speech
+      use: buy-out
       target: Neetra-Lai
+      note: her guide's fee, 10 gold
   information:
     going: 'The Eye in Gideon is glass. Its old silver setting, the only true part, is with the smugglers of the South Watch,
       in a cellar under their tower. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every
@@ -679,7 +692,7 @@ stages:
   - id: fight
     actions:
     - skill: Archery
-      use: fight-at-range
+      use: kill-from-range
       target: smugglers on the landing and the pier
     - skill: One-Handed
       use: fight
@@ -868,8 +881,7 @@ topics:
     paved court beyond them, where the dealer selling the "Eye of Argonia" keeps his stall. She gives the overland way
     too, by the road (its legs from the travel network''s road data once the places are in), but would not send a
     Voh-Vastei that far on foot yet. Find out where the Eye came from; most are glass. Checks: nothing. Does: sets stage 10.'
-  uses:
-  - fact.mn05.gideon
+  uses: []
   new: true
 - id: topic.mn06-rootworm
   label: I need the rootworm to Gideon.

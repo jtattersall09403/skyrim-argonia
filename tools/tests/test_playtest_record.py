@@ -279,7 +279,7 @@ def test_after_at_a_stage_plays_to_that_ending_and_a_fail_is_never_chosen_otherw
     s = json.loads((folder / "session.json").read_text())["state"]
     assert s["loaded"]["quest.a"]["stage"] == 92 and s["flags"] == {"f.river": True} and s["stage"] == 10
     assert s["items"] == {} and s["gold"] == 0
-    assert R.parse_after([f"{a}@91", str(a)]) == [(str(a), 91), (str(a), None)]
+    assert R.parse_after([f"{a}@91", str(a), f"{a}@90!"]) == [(str(a), 91, False), (str(a), None, False), (str(a), 90, True)]
     q = earlier_a()
     q["stages"] = [s_ for s_ in q["stages"] if s_["id"] not in (90, 92)]
     q["stages"][0]["onEnter"][0]["showChoice"]["buttons"] = [{"label": "Ruin", "sets": 91}]

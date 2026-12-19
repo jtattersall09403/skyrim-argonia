@@ -50,8 +50,8 @@ def main(argv=None) -> int:
     rr.add_argument("--choose", help="the ending id the player means to take")
     rr.add_argument("--check", action="store_true", help="only validate the record: one line per fault")
     rr.add_argument("--new", action="store_true", help="make the session and print its opening; play it with do")
-    rr.add_argument("--after", nargs="+", default=[], metavar="EARLIER[@ENDING]",
-                    help="earlier records, each played to a completed ending (or the named ending stage) first")
+    rr.add_argument("--after", nargs="+", default=[], metavar="EARLIER[@ENDING[!]]",
+                    help="earlier records, each played to a completed ending (or the named ending stage) first; @STAGE! takes one as ended there unplayed")
     rr.add_argument("--max-commands", type=int, default=60)
     rr.add_argument("--out", default=str(S.RUNS), help="the runs folder (default story/playtests)")
     n = sub.add_parser("new")

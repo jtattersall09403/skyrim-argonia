@@ -156,11 +156,16 @@ class Search:
 
 
 def play_before(specs) -> tuple[list[dict], dict]:
-    """specs: [(record, ending stage or None, path)]. Returns the earlier quests [{path, ending, record}] and the
+    """specs: [(record, ending stage or None, path[, given])]; a given one (`@<stage>!`) is taken as ended there. Returns the earlier quests [{path, ending, record}] and the
     state the played quest starts from."""
     shared = R.Game._fresh(None)
     done = []
-    for q, ending, path in specs:
+    for q, ending, path, *rest in specs:
+        given = bool(rest and rest[0])
+        if given:   # taken as ended at that stage, not played: its own playtest judges it
+            shared["loaded"][q["id"]] = {"stage": ending, "done": [q.get("start"), ending], "ended": "complete"}
+            done.append({"path": str(path), "ending": ending, "record": q})
+            continue
         bad = R.check(q)
         if bad:
             raise HarnessError(f"--after {path}: the record has {len(bad)} fault(s):\n  " + "\n  ".join(bad))

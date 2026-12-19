@@ -67,7 +67,8 @@ What it reads, by field:
 
 **`--after`.** `record <record.yaml> --after <earlier.yaml>[@<ending stage>] ...` loads each earlier record, in the
 order given, and before the player starts plays it to a completed ending by a shortest path (to the named ending stage
-with `@<stage>`; a `fail` ending is never chosen unless named), as an able character who passes every check and wins
+with `@<stage>`; a `fail` ending is never chosen unless named; `@<stage>!` takes the record as ended at that stage
+without playing it, its stage recorded and nothing else carried), as an able character who passes every check and wins
 every fight, applying every stage's `onEnter` and every ending's `world` and `rewards`. The path takes what a
 condition or action wants held, sets the flags a condition reads, hears the topics a successor waits on, kills the
 people a condition needs dead and presses each button of a choice. What carries into the played quest: things held,
