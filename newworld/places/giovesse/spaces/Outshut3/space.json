@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+ "cut": {
+  "empty": true
+ },
+ "name": "Giovesse hut 3",
+ "kit": {
+  "room": "Outshut3"
+ }
+}

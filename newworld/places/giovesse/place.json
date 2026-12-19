@@ -1,0 +1,17 @@
+{
+ "place_id": "giovesse",
+ "source_id": "kit.giovesse",
+ "kind": "kit",
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "claude/peaceful-feynman-lbjgmr",
+  "commit": "94ea501",
+  "namespace": "gideon",
+  "sections": [
+   "Giovesse"
+  ],
+  "why": "built whole by the owner's city kit with Gideon and Gideon South Watch (owner, #131); taken in by place-kit-intake"
+ },
+ "similar": [],
+ "draft": {}
+}
