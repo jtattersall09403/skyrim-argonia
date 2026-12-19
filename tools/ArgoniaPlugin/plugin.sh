@@ -310,11 +310,19 @@ case "${1:-}" in
     many_row "$tmp/rd.txt" questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" > "$tmp/ArgoniaQuests-checks"
     if [ -z "${QUESTS_FAST:-}" ]; then
       many_row "$tmp/qc.txt" questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" >> "$tmp/ArgoniaQuests-checks"
-      many_row "$tmp/pc.txt" placecheck out/ArgoniaQuests.esp "${lo[@]}" >> "$tmp/ArgoniaQuests-checks"
+      # the placement check again only when what it reads moved (tools/questform/placecheck_key.py): else its last
+      # output and verdict, kept beside its key
+      pck=$("$py" -m tools.questform.placecheck_key out/ArgoniaQuests.esp "$(bash "$(dirname "${BASH_SOURCE[0]}")/bin.sh")" "${lo[@]}" 2>/dev/null || echo none)
+      pcd=out/questform-nw-placecheck
+      if [ "$pck" != none ] && [ "$(cat "$pcd/key" 2>/dev/null)" = "$pck" ] && [ -f "$pcd/pc.txt.rc" ]; then
+        cp "$pcd/pc.txt" "$pcd/pc.txt.rc" "$tmp/"; echo "quests: placecheck: what it reads unchanged ($pck): its last verdict kept"
+      else many_row "$tmp/pc.txt" placecheck out/ArgoniaQuests.esp "${lo[@]}" >> "$tmp/ArgoniaQuests-checks"; fi
       many_row "$tmp/qs.txt" queststarts out/ArgoniaQuests.esp "${lo[@]}" >> "$tmp/ArgoniaQuests-checks"
       many_row "$tmp/ch.txt" coreholds --check out/ArgoniaQuests.esp "${lo[-3]}" out/questform-nw "${lo[@]}" out/ArgoniaQuests.esp >> "$tmp/ArgoniaQuests-checks"
     fi
     tool many "$tmp/ArgoniaQuests-checks" >/dev/null
+    if [ -z "${QUESTS_FAST:-}" ] && [ "$pck" != none ] && [ "$(cat "$pcd/key" 2>/dev/null)" != "$pck" ] && [ -f "$tmp/pc.txt.rc" ]; then
+      mkdir -p "$pcd"; cp "$tmp/pc.txt" "$tmp/pc.txt.rc" "$pcd/"; echo "$pck" > "$pcd/key"; fi
     grep -E "^FAIL|read back" "$tmp/rd.txt"
     # each quest against its read-back in one process (diff --each: each pair as its own call would compare it)
     "$py" -m tools.questform diff --each out/questform-nw out/questform-nw-read --results "$tmp/diff.txt" || diffs=1

@@ -61,7 +61,11 @@ and squares round their placements, the places' talk, the editor-id index and th
 (`Talk.PlaceIds` logs them; `tools/questform/ids_used.py`). So the seed's C# reads a place's form ids only through
 `Talk.PlaceFormIds` (a lookup by key, never an enumeration of the map), and a record of the places plugin it needs is
 reached by a form key its forms or its built records hold, or by a cell it places in: anything read another way is
-missed by the key. A reseed prints which quests' own slice moved.
+missed by the key. A reseed prints which quests' own slice moved. Inside the seed, `placecheck` runs again only when
+its key moves (`tools/questform/placecheck_key.py`: the quests plugin but its talk, the places by the quests' view,
+the other plugins, the tool's build), else its kept verdict is read; a check run under `many` gets its load-order
+tables (`Survey.Placed`, `Navs`, `Records`) shared with the other checks, so a check looks a base up in
+`Survey.Records(all)` and reads only the cells near our refs, never builds a map of every record or every ref.
 
 - **The new world's quests are built apart**: `tooling/job_guard.sh run quests -- bash tools/ArgoniaPlugin/plugin.sh
   quests [ids]` compiles each record of `newworld/story/quests/`, lists every quest's refusal in one dry pass (fix

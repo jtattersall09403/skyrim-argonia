@@ -71,16 +71,16 @@ static class PlaceCheck
     // base's model path holds a Nordic fragment.
     public static List<Result> NordicCheck(List<ISkyrimModGetter> all, ModKey ours)
     {
-        var models = new Dictionary<FormKey, (string? EditorID, string? Model)>();
-        foreach (var m in all)
-            foreach (var r in m.EnumerateMajorRecords())
-                if (r is IModeledGetter md && r is not IPlacedGetter && !IsDoorOrHatch(r, md))
-                    models[r.FormKey] = (r.EditorID, md.Model?.File.DataRelativePath.Path);
+        // each base looked up as the load order's winner (the one table of winners, Survey.Records, shared by every check
+        // of the process), never a map of every record's model made for the few things we place
+        var recs = Survey.Records(all);
         var results = new List<Result>();
         var mod = all.First(m => m.ModKey == ours);
         foreach (var o in mod.EnumerateMajorRecords<IPlacedObjectGetter>().Where(o => o.FormKey.ModKey == ours))
         {
-            if (!models.TryGetValue(o.Base.FormKey, out var b) || string.IsNullOrEmpty(b.Model)) continue;
+            if (recs.Get(o.Base.FormKey) is not { } r || r is not IModeledGetter md || IsDoorOrHatch(r, md)) continue;
+            var b = (r.EditorID, Model: md.Model?.File.DataRelativePath.Path);
+            if (string.IsNullOrEmpty(b.Model)) continue;
             var hit = NordicFragments.Any(f => b.Model.Contains(f, StringComparison.OrdinalIgnoreCase));
             results.Add(new Result(o.FormKey, "", b.EditorID ?? o.EditorID, o.Placement?.Position ?? new P3Float(), hit ? b.Model : null, b.Model, null, false));
         }
@@ -600,11 +600,31 @@ static class PlaceCheck
     // model are not checked; a host disabled at start is not a place.
     public static List<Result> Models(List<ISkyrimModGetter> all, ModKey ours, Surface.Assets assets)
     {
+        // a base by the load order's winner (Survey.Records, shared), and only the spaces our refs stand in, and of a
+        // world only the cells within reach of them (a host is judged within 8,000 units of one of ours: two cells and
+        // a margin), never every ref of every world
+        var recs = Survey.Records(all);
         var baseOf = new Dictionary<FormKey, (string? EditorID, string? Model, IObjectBoundsGetter? Bounds)>();
-        foreach (var m in all)
-            foreach (var r in m.EnumerateMajorRecords())
-                if (r is IModeledGetter md && r is not IPlacedGetter)
-                    baseOf[r.FormKey] = (r.EditorID, md.Model?.File.DataRelativePath.Path, (r as IObjectBoundedGetter)?.ObjectBounds);
+        bool BaseOf(FormKey k, out (string? EditorID, string? Model, IObjectBoundsGetter? Bounds) b)
+        {
+            if (!baseOf.TryGetValue(k, out b))
+                baseOf[k] = b = recs.Get(k) is { } r && r is IModeledGetter md
+                    ? (r.EditorID, md.Model?.File.DataRelativePath.Path, (r as IObjectBoundedGetter)?.ObjectBounds) : (null, null, null);
+            return b.Model != null || b.EditorID != null;
+        }
+        var oursMod = all.First(m => m.ModKey == ours);
+        var ourCells = new HashSet<FormKey>(); var ourGrid = new Dictionary<FormKey, HashSet<(int, int)>>();
+        foreach (var w in oursMod.Worldspaces)
+        {
+            var g = ourGrid[w.FormKey] = [];
+            foreach (var r in (w.TopCell?.Persistent ?? []).Concat(w.TopCell?.Temporary ?? []).Concat(w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items).SelectMany(c => c.Persistent.Concat(c.Temporary))))
+                if (r.FormKey.ModKey == ours && r.Placement != null)
+                {
+                    var (gx, gy) = ((int)MathF.Floor(r.Placement.Position.X / 4096), (int)MathF.Floor(r.Placement.Position.Y / 4096));
+                    for (var i = -3; i <= 3; i++) for (var j = -3; j <= 3; j++) g.Add((gx + i, gy + j));
+                }
+        }
+        foreach (var c in oursMod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells)) ourCells.Add(c.FormKey);
         var spaces = new Dictionary<FormKey, (Dictionary<FormKey, (Snap r, string where)> objs, List<P3Float> ourAt)>();
         foreach (var m in all)
         {
@@ -620,10 +640,13 @@ static class PlaceCheck
             }
             foreach (var w in m.Worldspaces)
             {
+                if (!ourGrid.TryGetValue(w.FormKey, out var near)) continue;
                 if (w.TopCell != null) Add(w.FormKey, w.EditorID ?? "", w.TopCell.Persistent.Concat(w.TopCell.Temporary));
-                foreach (var c in w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items)) Add(w.FormKey, w.EditorID ?? "", c.Persistent.Concat(c.Temporary));
+                foreach (var c in w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items))
+                    if (c.Grid is { } cg && near.Contains((cg.Point.X, cg.Point.Y))) Add(w.FormKey, w.EditorID ?? "", c.Persistent.Concat(c.Temporary));
             }
-            foreach (var c in m.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells)) Add(c.FormKey, c.EditorID ?? c.FormKey.ToString(), c.Persistent.Concat(c.Temporary));
+            foreach (var c in m.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells))
+                if (ourCells.Contains(c.FormKey)) Add(c.FormKey, c.EditorID ?? c.FormKey.ToString(), c.Persistent.Concat(c.Temporary));
         }
         var exists = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
         bool Resolves(string model)
@@ -638,7 +661,7 @@ static class PlaceCheck
             if (at.Count == 0) continue;
             foreach (var (r, where) in objs.Values)
             {
-                if (!r.HasPl || !baseOf.TryGetValue(r.Base, out var b) || string.IsNullOrEmpty(b.Model)) continue;
+                if (!r.HasPl || !BaseOf(r.Base, out var b) || string.IsNullOrEmpty(b.Model)) continue;
                 var pl = (Position: r.Pos, Rotation: r.Rot);
                 if (r.Key.ModKey != ours)
                 {

@@ -18,6 +18,21 @@ static class Survey
     }
     public static List<ISkyrimModGetter> Load(IEnumerable<string> paths) => paths.Select(One).ToList();
 
+    /// Under `many` (Keep), one list for every list of the same opened plugins in the same order: the tables kept per
+    /// load order (Placed, Navs, WorldWinner) are then made once for the process, where each command and each check
+    /// that built its own list (`mods.Append(ours).ToList()`) made them again. Without Keep, the list itself.
+    static readonly Dictionary<string, List<ISkyrimModGetter>> same = new(StringComparer.Ordinal);
+    public static List<ISkyrimModGetter> Same(List<ISkyrimModGetter> mods)
+    {
+        if (!Keep) return mods;
+        var key = string.Join("|", mods.Select(m => $"{m.ModKey.FileName}@{System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(m)}"));
+        lock (same)
+        {
+            if (same.TryGetValue(key, out var hit) && hit.Count == mods.Count && hit.Zip(mods).All(p => ReferenceEquals(p.First, p.Second))) return hit;
+            same[key] = mods; return mods;
+        }
+    }
+
     /// With ARGONIA_MEMLOG set, one stderr line per step: seconds since start, the managed heap and the process's peak.
     static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
     /// Every run also appends each step to ARGONIA_PHASES (a JSONL file: plugin.sh names one per plugin under
@@ -130,16 +145,17 @@ static class Survey
     /// the world's refs: one pass keeps where each ref's winner stands (its plugin and its cell's place in that plugin's
     /// groups), and a record is read from its cell only when asked for.
     /// One table per load order (the list of plugins a command loaded), shared by every step that asks for it.
-    public static PlacedTable Placed(List<ISkyrimModGetter> mods) => placedOf.GetValue(mods, m => new PlacedTable(m));
+    public static PlacedTable Placed(List<ISkyrimModGetter> mods) => placedOf.GetValue(Same(mods), m => new PlacedTable(m));
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<List<ISkyrimModGetter>, PlacedTable> placedOf = new();
     /// The load order's navmeshes (every copy), one table per load order.
-    public static NavTable Navs(List<ISkyrimModGetter> mods) => navsOf.GetValue(mods, m => new NavTable(m));
+    public static NavTable Navs(List<ISkyrimModGetter> mods) => navsOf.GetValue(Same(mods), m => new NavTable(m));
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<List<ISkyrimModGetter>, NavTable> navsOf = new();
 
     /// The load order's winning records of every kind but refs, navmeshes and dialogue responses, by form key, read
     /// only when asked for: one pass keeps each key's winning plugin and record type; a lookup reads that plugin's
     /// records of that type once (one table per type asked for, never one of every record).
-    public static RecordTable Records(List<ISkyrimModGetter> mods) => new(mods);
+    public static RecordTable Records(List<ISkyrimModGetter> mods) => recordsOf.GetValue(Same(mods), m => new(m));
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<List<ISkyrimModGetter>, RecordTable> recordsOf = new();
 
     /// One world's winning record and its plugin: the last plugin whose Worldspaces group holds it, looked up by key
     /// and kept per load order. Never Winners<IWorldspaceGetter>: that enumerates every world of every plugin, and in an
@@ -147,7 +163,7 @@ static class Survey
     /// every quest placement, so every quests seed ran again unbounded at 6.6 to 9.6 GB; 2026-12-15).
     public static (IWorldspaceGetter rec, ModKey from) WorldWinner(List<ISkyrimModGetter> mods, FormKey wk)
     {
-        var byKey = worldsOf.GetValue(mods, _ => new());
+        var byKey = worldsOf.GetValue(Same(mods), _ => new());
         lock (byKey)
         {
             if (byKey.TryGetValue(wk, out var hit)) return hit;
