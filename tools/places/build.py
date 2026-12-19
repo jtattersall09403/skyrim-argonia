@@ -3194,6 +3194,34 @@ def kept_problems(pid: str, shard: Path, keep_going: bool) -> bool:
     return keep_going or not probs
 
 
+def alone_here(a) -> bool:
+    """Whether this build writes its named places alone: in a lane's worktree (under .claude/worktrees, or
+    ARGONIA_PLACES_ALONE=1), unless `--whole-plugin` or ARGONIA_PLACES_WHOLE=1 asks for every place. Every other tree
+    (the main tree, the shared test's tree, the play machine's update) writes the merged plugin. 2026-12-19: South Watch alone wrote at 1.41 GB, inside the merged plugin at 3.87 to 4.67 GB."""
+    if getattr(a, "whole_plugin", False) or os.environ.get("ARGONIA_PLACES_WHOLE") == "1":
+        return False
+    return os.environ.get("ARGONIA_PLACES_ALONE") == "1" or "/.claude/worktrees/" in str(ROOT.resolve())
+
+
+def with_neighbours(out: Path, named, places) -> list[str]:
+    """The named places and every place whose planned cells lie within the navmesh ring of theirs (what the checks
+    read of other places: the seams of land and navmesh with a neighbour, check.this_place), by each shard's world.json
+    cells (a small file)."""
+    def cells(pid):
+        try:
+            return {tuple(c[:2]) if isinstance(c, list) else (c["x"], c["y"])
+                    for c in json.loads((out / "shards" / pid / "world.json").read_text())["cells"]}
+        except (OSError, ValueError, KeyError, TypeError):
+            return set()
+    mine = set().union(*(cells(p) for p in named)) if named else set()
+    r = NAV_RING + 4
+    keep = set(named)
+    for pid in places:
+        if pid not in keep and any(abs(x - a) <= r and abs(y - b) <= r for x, y in cells(pid) for a, b in mine):
+            keep.add(pid)
+    return [p for p in places if p in keep]
+
+
 def written_shards(out: Path, places: list[str], stands=None) -> list[str]:
     """The plans the plugin is written from: each place of this tree's places that has one. The shards folder is
     shared by every checkout, so a shard of a place this tree does not hold (another lane's test place) is left out.
@@ -3253,6 +3281,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--places-dir", default=str(PLACES))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--no-navmesh", action="store_true")
+    ap.add_argument("--whole-plugin", action="store_true", help="in a lane, write every place (a lane writes its named "
+                    "places and their neighbours alone)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--keep-going", action="store_true", help="build despite problems (they are still listed): to see what else fails")
     ap.add_argument("--plan", action="store_true", help="plan only (no navmesh, no plugin): list every problem, exit 1 if any")
@@ -3335,9 +3365,14 @@ def main(argv: list[str]) -> int:
             log(f"  note: {n}")
     if a.plan or a.no_write:
         return 0
-    for pid in variant.game_places(root):
+    games = variant.game_places(root)
+    if ids and alone_here(a):
+        games = with_neighbours(out, ids, games)
+        log(f"write: {', '.join(sorted(games))} alone (a lane's plugin: the named places and those whose cells reach "
+            "theirs; the merged plugin is main's)")
+    for pid in games:
         unnamed_from_elsewhere(pid, root, out, ids)
-    shards = written_shards(out, variant.game_places(root), stands=lambda pid, sh: pid in ids or world_stands(pid, sh))
+    shards = written_shards(out, games, stands=lambda pid, sh: pid in ids or world_stands(pid, sh))
     esp = out / "plugin" / PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)
     t2 = time.time()
