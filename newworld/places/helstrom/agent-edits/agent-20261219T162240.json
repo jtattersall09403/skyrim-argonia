@@ -1,0 +1,77 @@
+{
+ "save_id": "agent-20261219T162240",
+ "place_id": "helstrom",
+ "name": "Helstrom 01Ship: a walk zone across the door platform's shared edge with the hold's deck (#131 item 28)",
+ "at": "2026-12-19T16:22:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "walk.remove",
+   "walk": {
+    "id": "helstrom.LODGEDOORJOIN.join",
+    "kind": "join",
+    "space": "01Ship",
+    "points": [
+     [
+      6050,
+      5810,
+      8063
+     ],
+     [
+      6050,
+      5880,
+      8062
+     ]
+    ],
+    "gap": 128,
+    "by": "agent",
+    "note": "the lodge's door platform (23 triangles of the carried mesh) meets the deck ring of the hold (75 triangles, y 4603 to 6107) at one shared vertex (6066, 5835, 8064) with no edge between them: a walker through the door was cut off from the hold's far end (#131 item 28)"
+   },
+   "call": "fault",
+   "note": "a join over edges that already meet adds nothing",
+   "space": "01Ship",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T16:22:40Z"
+  },
+  {
+   "op": "walk.add",
+   "walk": {
+    "id": "helstrom.LODGEDOORWALK.walk",
+    "kind": "walk",
+    "space": "01Ship",
+    "by": "agent",
+    "outline": [
+     [
+      5995,
+      5800,
+      8064
+     ],
+     [
+      6115,
+      5800,
+      8064
+     ],
+     [
+      6115,
+      5875,
+      8064
+     ],
+     [
+      5995,
+      5875,
+      8064
+     ]
+    ],
+    "note": "the lodge's door platform (23 triangles) and the hold's deck ring (75 triangles) share one edge along y 5835 from x 6018 to 6066 with no link between them; a walk zone laid across that edge, a body wide and more, meshes them as one so a walker through the door reaches the hold's far end (#131 item 28)"
+   },
+   "call": "fault",
+   "note": "walk zone across the shared edge",
+   "space": "01Ship",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-19T16:22:40Z"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "save_id": "agent-20261219T152751",
+ "place_id": "helstrom",
+ "name": "Helstrom 01Ship: a walking join from the door's platform to the hold's deck ring (#131 item 28)",
+ "at": "2026-12-19T15:27:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "walk.add",
+   "walk": {
+    "id": "helstrom.LODGEDOORJOIN.join",
+    "kind": "join",
+    "space": "01Ship",
+    "points": [
+     [
+      6050,
+      5810,
+      8063
+     ],
+     [
+      6050,
+      5880,
+      8062
+     ]
+    ],
+    "gap": 128,
+    "by": "agent",
+    "note": "the lodge's door platform (23 triangles of the carried mesh) meets the deck ring of the hold (75 triangles, y 4603 to 6107) at one shared vertex (6066, 5835, 8064) with no edge between them: a walker through the door was cut off from the hold's far end (#131 item 28)"
+   },
+   "call": "fault",
+   "note": "join the door's platform to the hold's deck",
+   "space": "01Ship",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T15:27:51Z"
+  }
+ ]
+}
