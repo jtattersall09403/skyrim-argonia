@@ -1,0 +1,8731 @@
+{
+ "blocks": [
+  {
+   "id": "serpent",
+   "label": "Giant snakes",
+   "name": "ANWCreatureSerpent",
+   "candidates": [
+    {
+     "cell": [
+      -9,
+      23
+     ],
+     "kind": "giant-snake",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      24,
+      0
+     ],
+     "kind": "giant-snake",
+     "region": "Okuwun Rahei",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      24,
+      6
+     ],
+     "kind": "giant-snake",
+     "region": "Okuwun Rahei",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      36,
+      -22
+     ],
+     "kind": "giant-snake",
+     "region": "Nushara Bayou",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      41,
+      -7
+     ],
+     "kind": "giant-snake",
+     "region": "Okuwun Rahei",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -58,
+      3
+     ],
+     "kind": "giant-snake",
+     "region": "Kotherra Mangroves",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -49,
+      -46
+     ],
+     "kind": "giant-snake",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -47,
+      -7
+     ],
+     "kind": "giant-snake",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -41,
+      5
+     ],
+     "kind": "giant-snake",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -39,
+      -16
+     ],
+     "kind": "giant-snake",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -39,
+      -11
+     ],
+     "kind": "giant-snake",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -36,
+      -6
+     ],
+     "kind": "giant-snake",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -34,
+      6
+     ],
+     "kind": "kaj-thux",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -33,
+      -8
+     ],
+     "kind": "giant-snake",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -31,
+      -12
+     ],
+     "kind": "giant-snake",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -31,
+      21
+     ],
+     "kind": "giant-snake",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -31,
+      45
+     ],
+     "kind": "giant-snake",
+     "region": "Barsaebica",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -27,
+      -29
+     ],
+     "kind": "giant-snake",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -26,
+      -27
+     ],
+     "kind": "giant-snake",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -24,
+      5
+     ],
+     "kind": "kaj-thux",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -13,
+      -26
+     ],
+     "kind": "giant-snake",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -13,
+      -5
+     ],
+     "kind": "giant-snake",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -11,
+      -8
+     ],
+     "kind": "giant-snake",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -10,
+      -2
+     ],
+     "kind": "giant-snake",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -9,
+      9
+     ],
+     "kind": "kaj-thux",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -8,
+      -12
+     ],
+     "kind": "kaj-thux",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -7,
+      -5
+     ],
+     "kind": "kaj-thux",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -6,
+      14
+     ],
+     "kind": "kaj-thux",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -4,
+      8
+     ],
+     "kind": "giant-snake",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      -2,
+      -27
+     ],
+     "kind": "giant-snake",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      1,
+      -14
+     ],
+     "kind": "giant-snake",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      1,
+      16
+     ],
+     "kind": "giant-snake",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      8,
+      11
+     ],
+     "kind": "giant-snake",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      14,
+      -24
+     ],
+     "kind": "giant-snake",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      14,
+      7
+     ],
+     "kind": "giant-snake",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      15,
+      -20
+     ],
+     "kind": "giant-snake",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      15,
+      14
+     ],
+     "kind": "giant-snake",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      16,
+      -19
+     ],
+     "kind": "giant-snake",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      17,
+      2
+     ],
+     "kind": "kaj-thux",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    },
+    {
+     "cell": [
+      22,
+      -16
+     ],
+     "kind": "giant-snake",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent"
+    }
+   ]
+  },
+  {
+   "id": "boar",
+   "label": "Boars",
+   "name": "ANWCreatureBoar",
+   "candidates": [
+    {
+     "cell": [
+      -31,
+      10
+     ],
+     "kind": "wild-boar",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 3,
+     "src": "Dragonborn.esm:DLC2EncBoarWild"
+    },
+    {
+     "cell": [
+      -10,
+      -1
+     ],
+     "kind": "wild-boar",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 3,
+     "src": "Dragonborn.esm:DLC2EncBoarWild"
+    },
+    {
+     "cell": [
+      -5,
+      8
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 3,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -5,
+      14
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -3,
+      8
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      6,
+      7
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -37,
+      5
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -30,
+      9
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncGorgon"
+    },
+    {
+     "cell": [
+      -28,
+      23
+     ],
+     "kind": "wild-boar",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dragonborn.esm:DLC2EncBoar01"
+    },
+    {
+     "cell": [
+      -27,
+      56
+     ],
+     "kind": "medusa",
+     "region": "Barsaebica",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncGorgon"
+    },
+    {
+     "cell": [
+      -24,
+      35
+     ],
+     "kind": "medusa",
+     "region": "Barsaebica",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -23,
+      4
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -22,
+      3
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -17,
+      1
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -13,
+      -1
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -12,
+      -14
+     ],
+     "kind": "wild-boar",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dragonborn.esm:DLC2EncBoar01"
+    },
+    {
+     "cell": [
+      -10,
+      9
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -9,
+      -9
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -9,
+      -7
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -9,
+      -2
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncGorgon"
+    },
+    {
+     "cell": [
+      -8,
+      -23
+     ],
+     "kind": "medusa",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncGorgon"
+    },
+    {
+     "cell": [
+      -7,
+      -30
+     ],
+     "kind": "medusa",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -7,
+      8
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -5,
+      -10
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncGorgon"
+    },
+    {
+     "cell": [
+      -5,
+      24
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -4,
+      -30
+     ],
+     "kind": "medusa",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -3,
+      -17
+     ],
+     "kind": "medusa",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -3,
+      -2
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncGorgon"
+    },
+    {
+     "cell": [
+      -2,
+      6
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      -2,
+      24
+     ],
+     "kind": "wild-boar",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dragonborn.esm:DLC2EncBoar01"
+    },
+    {
+     "cell": [
+      -1,
+      -11
+     ],
+     "kind": "wild-boar",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dragonborn.esm:DLC2EncBoar01"
+    },
+    {
+     "cell": [
+      0,
+      -15
+     ],
+     "kind": "wild-boar",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dragonborn.esm:DLC2EncBoar01"
+    },
+    {
+     "cell": [
+      0,
+      -12
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      0,
+      11
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      1,
+      29
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      4,
+      -13
+     ],
+     "kind": "medusa",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      4,
+      7
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      5,
+      -11
+     ],
+     "kind": "medusa",
+     "region": "Lake Ulaish",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    },
+    {
+     "cell": [
+      5,
+      21
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncGorgon"
+    },
+    {
+     "cell": [
+      6,
+      23
+     ],
+     "kind": "medusa",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Medusas ENG.esp:EncMedusa"
+    }
+   ]
+  },
+  {
+   "id": "fish",
+   "label": "Fish and crocodiles",
+   "name": "ANWCreatureFish",
+   "candidates": [
+    {
+     "cell": [
+      -35,
+      -9
+     ],
+     "kind": "crocodile",
+     "region": "Banujha Basin",
+     "hostile": 1,
+     "n": 3,
+     "src": "King of the Murkmire.esp:EncCrocodileBlackMarsh01"
+    },
+    {
+     "cell": [
+      -29,
+      -61
+     ],
+     "kind": "anglerfish",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 3,
+     "src": "FA06Anglerfish.esp:FA06AnglerfishBase"
+    },
+    {
+     "cell": [
+      16,
+      -5
+     ],
+     "kind": "crocodile",
+     "region": "Lake Ulaish",
+     "hostile": 2,
+     "n": 3,
+     "src": "King of the Murkmire.esp:EncCrocodileBlackMarsh01"
+    },
+    {
+     "cell": [
+      18,
+      -2
+     ],
+     "kind": "sabretooth-salmon",
+     "region": "Lake Ulaish",
+     "hostile": 2,
+     "n": 3,
+     "src": "Sabertooth Salmon.esp:EncSabertoothSalmonBase2"
+    },
+    {
+     "cell": [
+      36,
+      42
+     ],
+     "kind": "slaughterfish",
+     "region": "Arnesian Jungle",
+     "hostile": 3,
+     "n": 3,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      57,
+      11
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Hatandros Bight",
+     "hostile": 3,
+     "n": 3,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      69,
+      -3
+     ],
+     "kind": "anglerfish",
+     "region": "Padomaic Ocean",
+     "hostile": 2,
+     "n": 3,
+     "src": "FA06Anglerfish.esp:FA06AnglerfishBase"
+    },
+    {
+     "cell": [
+      72,
+      -1
+     ],
+     "kind": "anglerfish",
+     "region": "Padomaic Ocean",
+     "hostile": 2,
+     "n": 3,
+     "src": "FA06Anglerfish.esp:FA06AnglerfishBase"
+    },
+    {
+     "cell": [
+      -83,
+      -27
+     ],
+     "kind": "goliath-grouper",
+     "region": "Topal Bay",
+     "hostile": 2,
+     "n": 2,
+     "src": "GoliathGrouper.esp:EncGoliathGrouperGreen"
+    },
+    {
+     "cell": [
+      -83,
+      -26
+     ],
+     "kind": "shark",
+     "region": "Topal Bay",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters.esp:HTBMSharkLargeEncPhorcys"
+    },
+    {
+     "cell": [
+      -81,
+      -32
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Topal Bay",
+     "hostile": 2,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -80,
+      -22
+     ],
+     "kind": "shark",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters.esp:HTBMSharkEncPhorcys"
+    },
+    {
+     "cell": [
+      -74,
+      -31
+     ],
+     "kind": "shark",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters.esp:HTBMSharkLargeEnc"
+    },
+    {
+     "cell": [
+      -69,
+      -25
+     ],
+     "kind": "shark",
+     "region": "Topal Bay",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters.esp:HTBMSharkEncPhorcys"
+    },
+    {
+     "cell": [
+      -67,
+      -17
+     ],
+     "kind": "shark",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters.esp:HTBMSharkEncPhorcys"
+    },
+    {
+     "cell": [
+      -65,
+      -20
+     ],
+     "kind": "shark",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters.esp:HTBMSharkEncPhorcys"
+    },
+    {
+     "cell": [
+      -63,
+      -13
+     ],
+     "kind": "goliath-grouper",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 2,
+     "src": "GoliathGrouper.esp:EncGoliathGrouperGreen"
+    },
+    {
+     "cell": [
+      -62,
+      -23
+     ],
+     "kind": "goliath-grouper",
+     "region": "Topal Bay",
+     "hostile": 2,
+     "n": 2,
+     "src": "GoliathGrouper.esp:EncGoliathGrouperGreen"
+    },
+    {
+     "cell": [
+      -60,
+      -42
+     ],
+     "kind": "lurker-shark",
+     "region": "Topal Bay",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudShark"
+    },
+    {
+     "cell": [
+      -60,
+      -27
+     ],
+     "kind": "goliath-grouper",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 2,
+     "src": "GoliathGrouper.esp:EncGoliathGrouperGreen"
+    },
+    {
+     "cell": [
+      -59,
+      -23
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -59,
+      -11
+     ],
+     "kind": "shark",
+     "region": "Kotherra Mangroves",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters.esp:HTBMSharkEncPhorcys"
+    },
+    {
+     "cell": [
+      -58,
+      -60
+     ],
+     "kind": "anglerfish",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 2,
+     "src": "FA06Anglerfish.esp:FA06AnglerfishBase"
+    },
+    {
+     "cell": [
+      -58,
+      -42
+     ],
+     "kind": "shark",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters.esp:HTBMSharkLargeEnc"
+    },
+    {
+     "cell": [
+      -57,
+      -47
+     ],
+     "kind": "goliath-grouper",
+     "region": "Topal Bay",
+     "hostile": 2,
+     "n": 2,
+     "src": "GoliathGrouper.esp:EncGoliathGrouperBlue"
+    },
+    {
+     "cell": [
+      -55,
+      -62
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -34,
+      -59
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -30,
+      -59
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -28,
+      -64
+     ],
+     "kind": "goliath-grouper",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 2,
+     "src": "GoliathGrouper.esp:EncGoliathGrouperBlue"
+    },
+    {
+     "cell": [
+      -27,
+      -61
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -27,
+      -38
+     ],
+     "kind": "crocodile",
+     "region": "Banujha Basin",
+     "hostile": 1,
+     "n": 2,
+     "src": "King of the Murkmire.esp:EncCrocodileBlackMarsh01"
+    },
+    {
+     "cell": [
+      -27,
+      -16
+     ],
+     "kind": "crocodile",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:EncCrocodileBlackMarsh01"
+    },
+    {
+     "cell": [
+      -16,
+      -58
+     ],
+     "kind": "goliath-grouper",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 2,
+     "src": "GoliathGrouper.esp:EncGoliathGrouperGreen"
+    },
+    {
+     "cell": [
+      -13,
+      -57
+     ],
+     "kind": "anglerfish",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 2,
+     "src": "FA06Anglerfish.esp:FA06AnglerfishBase"
+    },
+    {
+     "cell": [
+      -13,
+      -55
+     ],
+     "kind": "goliath-grouper",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 2,
+     "src": "GoliathGrouper.esp:EncGoliathGrouperGreen"
+    },
+    {
+     "cell": [
+      -13,
+      -52
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -7,
+      -60
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -5,
+      -58
+     ],
+     "kind": "reef-slaughterfish",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 2,
+     "src": "Skyrim.esm:EncSlaughterfish"
+    },
+    {
+     "cell": [
+      -1,
+      -55
+     ],
+     "kind": "anglerfish",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 2,
+     "src": "FA06Anglerfish.esp:FA06AnglerfishBase"
+    },
+    {
+     "cell": [
+      9,
+      -56
+     ],
+     "kind": "sabretooth-salmon",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 2,
+     "src": "Sabertooth Salmon.esp:EncSabertoothSalmonBase"
+    }
+   ]
+  },
+  {
+   "id": "horker",
+   "label": "Leeches and snails",
+   "name": "ANWCreatureHorker",
+   "candidates": [
+    {
+     "cell": [
+      -29,
+      33
+     ],
+     "kind": "giant-snail",
+     "region": "Barsaebica",
+     "hostile": 3,
+     "n": 5,
+     "src": "King of the Murkmire.esp:ArgoniaEncGiantSnailBase"
+    },
+    {
+     "cell": [
+      -45,
+      -44
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 3,
+     "n": 3,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    },
+    {
+     "cell": [
+      -38,
+      32
+     ],
+     "kind": "giant-leech",
+     "region": "Barsaebica",
+     "hostile": 1,
+     "n": 3,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    },
+    {
+     "cell": [
+      -28,
+      -22
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 3,
+     "n": 3,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    },
+    {
+     "cell": [
+      -21,
+      -20
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 3,
+     "n": 3,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall3"
+    },
+    {
+     "cell": [
+      -18,
+      -49
+     ],
+     "kind": "giant-leech",
+     "region": "Tulmek Washes",
+     "hostile": 3,
+     "n": 3,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    },
+    {
+     "cell": [
+      1,
+      1
+     ],
+     "kind": "giant-leech",
+     "region": "Lake Ulaish",
+     "hostile": 3,
+     "n": 3,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0"
+    },
+    {
+     "cell": [
+      24,
+      -4
+     ],
+     "kind": "giant-snail",
+     "region": "Lake Ulaish",
+     "hostile": 1,
+     "n": 3,
+     "src": "King of the Murkmire.esp:ArgoniaEncGiantSnailBase"
+    },
+    {
+     "cell": [
+      -52,
+      8
+     ],
+     "kind": "giant-leech",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechMedium0"
+    },
+    {
+     "cell": [
+      -46,
+      -37
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -45,
+      -36
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -43,
+      -21
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -43,
+      -14
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall1"
+    },
+    {
+     "cell": [
+      -42,
+      -14
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall1"
+    },
+    {
+     "cell": [
+      -37,
+      -9
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    },
+    {
+     "cell": [
+      -36,
+      -29
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -36,
+      -16
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall3"
+    },
+    {
+     "cell": [
+      -36,
+      -15
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall3"
+    },
+    {
+     "cell": [
+      -35,
+      -4
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -34,
+      -35
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall1"
+    },
+    {
+     "cell": [
+      -34,
+      -12
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -33,
+      -21
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0"
+    },
+    {
+     "cell": [
+      -31,
+      -17
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechMedium0"
+    },
+    {
+     "cell": [
+      -31,
+      7
+     ],
+     "kind": "swamp-leech",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -30,
+      -43
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechMedium0"
+    },
+    {
+     "cell": [
+      -30,
+      -33
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -29,
+      27
+     ],
+     "kind": "giant-leech",
+     "region": "Barsaebica",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0"
+    },
+    {
+     "cell": [
+      -27,
+      -33
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -27,
+      -26
+     ],
+     "kind": "swamp-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      -24,
+      -27
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0"
+    },
+    {
+     "cell": [
+      -20,
+      -36
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    },
+    {
+     "cell": [
+      -19,
+      -32
+     ],
+     "kind": "giant-leech",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0"
+    },
+    {
+     "cell": [
+      -12,
+      -29
+     ],
+     "kind": "giant-leech",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechMedium0"
+    },
+    {
+     "cell": [
+      -10,
+      -50
+     ],
+     "kind": "giant-leech",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechMedium0"
+    },
+    {
+     "cell": [
+      -10,
+      -49
+     ],
+     "kind": "giant-leech",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechMedium0"
+    },
+    {
+     "cell": [
+      -7,
+      -29
+     ],
+     "kind": "giant-leech",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    },
+    {
+     "cell": [
+      -2,
+      -2
+     ],
+     "kind": "swamp-leech",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2"
+    },
+    {
+     "cell": [
+      0,
+      -33
+     ],
+     "kind": "giant-leech",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    },
+    {
+     "cell": [
+      0,
+      -17
+     ],
+     "kind": "giant-leech",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0"
+    },
+    {
+     "cell": [
+      4,
+      -46
+     ],
+     "kind": "giant-leech",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0"
+    }
+   ]
+  },
+  {
+   "id": "canine",
+   "label": "Hounds and alit",
+   "name": "ANWCreatureCanine",
+   "candidates": [
+    {
+     "cell": [
+      46,
+      -18
+     ],
+     "kind": "bog-dog",
+     "region": "Okuwun Rahei",
+     "hostile": 4,
+     "n": 4,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      49,
+      29
+     ],
+     "kind": "kagouti",
+     "region": "Hatandros Bight",
+     "hostile": 1,
+     "n": 3,
+     "src": "mihailkagouti.esp:mihailkagouti"
+    },
+    {
+     "cell": [
+      55,
+      28
+     ],
+     "kind": "alit",
+     "region": "Hatandros Bight",
+     "hostile": 1,
+     "n": 3,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      -51,
+      -42
+     ],
+     "kind": "guar",
+     "region": "Cape Percar",
+     "hostile": 1,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAGwarWild01"
+    },
+    {
+     "cell": [
+      -50,
+      -43
+     ],
+     "kind": "alit",
+     "region": "Cape Percar",
+     "hostile": 1,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      -49,
+      -43
+     ],
+     "kind": "bog-dog",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -46,
+      -60
+     ],
+     "kind": "bog-dog",
+     "region": "Cape Percar",
+     "hostile": 1,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -46,
+      -45
+     ],
+     "kind": "alit",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      -44,
+      20
+     ],
+     "kind": "bog-dog",
+     "region": "Blackwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -40,
+      -51
+     ],
+     "kind": "alit",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      -40,
+      -50
+     ],
+     "kind": "alit",
+     "region": "Cape Percar",
+     "hostile": 1,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      -40,
+      -43
+     ],
+     "kind": "bog-dog",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -36,
+      -56
+     ],
+     "kind": "bog-dog",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -31,
+      -48
+     ],
+     "kind": "alit",
+     "region": "Cape Percar",
+     "hostile": 1,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      -31,
+      0
+     ],
+     "kind": "bog-dog",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -24,
+      -13
+     ],
+     "kind": "bog-dog",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -23,
+      51
+     ],
+     "kind": "storm-wamasu",
+     "region": "Valley of Storms",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMWamasuAlpha"
+    },
+    {
+     "cell": [
+      -18,
+      60
+     ],
+     "kind": "spike-ox",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrikeBaby"
+    },
+    {
+     "cell": [
+      -17,
+      58
+     ],
+     "kind": "bog-dog",
+     "region": "Valley of Storms",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -15,
+      -3
+     ],
+     "kind": "bog-dog",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -14,
+      -18
+     ],
+     "kind": "bog-dog",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -13,
+      -10
+     ],
+     "kind": "bog-dog",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -12,
+      35
+     ],
+     "kind": "spike-ox",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrikeBaby"
+    },
+    {
+     "cell": [
+      -6,
+      38
+     ],
+     "kind": "bog-dog",
+     "region": "Valley of Storms",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -4,
+      33
+     ],
+     "kind": "bog-dog",
+     "region": "Valley of Storms",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -3,
+      32
+     ],
+     "kind": "bog-dog",
+     "region": "Valley of Storms",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      -2,
+      49
+     ],
+     "kind": "spike-ox",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrikeBaby"
+    },
+    {
+     "cell": [
+      5,
+      40
+     ],
+     "kind": "spike-ox",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrikeBaby"
+    },
+    {
+     "cell": [
+      8,
+      49
+     ],
+     "kind": "alit",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      22,
+      3
+     ],
+     "kind": "bog-dog",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      25,
+      10
+     ],
+     "kind": "alit",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      25,
+      48
+     ],
+     "kind": "alit",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      26,
+      2
+     ],
+     "kind": "bog-dog",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      26,
+      20
+     ],
+     "kind": "bog-dog",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      28,
+      10
+     ],
+     "kind": "alit",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      30,
+      2
+     ],
+     "kind": "bog-dog",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      31,
+      3
+     ],
+     "kind": "alit",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    },
+    {
+     "cell": [
+      32,
+      -5
+     ],
+     "kind": "bog-dog",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      33,
+      4
+     ],
+     "kind": "bog-dog",
+     "region": "Okuwun Rahei",
+     "hostile": 2,
+     "n": 2,
+     "src": "mihailnixcreatures.esp:mihailnixhound_NPC"
+    },
+    {
+     "cell": [
+      33,
+      22
+     ],
+     "kind": "alit",
+     "region": "Chixathe Mesa",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:ALPAAlit01"
+    }
+   ]
+  },
+  {
+   "id": "sabrecat",
+   "label": "Big cats and lizards",
+   "name": "ANWCreatureSabrecat",
+   "candidates": [
+    {
+     "cell": [
+      10,
+      25
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 4,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      12,
+      15
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      -60,
+      -15
+     ],
+     "kind": "megalania",
+     "region": "Kotherra Mangroves",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      -55,
+      10
+     ],
+     "kind": "megalania",
+     "region": "Kotherra Mangroves",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      -31,
+      6
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      -27,
+      -43
+     ],
+     "kind": "stalker-cat",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      -17,
+      -34
+     ],
+     "kind": "stalker-cat",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      -15,
+      -55
+     ],
+     "kind": "megalania",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      -13,
+      5
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      -11,
+      4
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      -9,
+      -1
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      -9,
+      2
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      -9,
+      24
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      -8,
+      -2
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      -6,
+      -44
+     ],
+     "kind": "stalker-cat",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      -5,
+      1
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      1,
+      15
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      6,
+      3
+     ],
+     "kind": "megalania",
+     "region": "Lake Ulaish",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      8,
+      23
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      9,
+      -8
+     ],
+     "kind": "megalania",
+     "region": "Lake Ulaish",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      10,
+      40
+     ],
+     "kind": "stalker-cat",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      11,
+      3
+     ],
+     "kind": "megalania",
+     "region": "Lake Ulaish",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      12,
+      8
+     ],
+     "kind": "stalker-cat",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      12,
+      43
+     ],
+     "kind": "stalker-cat",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      14,
+      -33
+     ],
+     "kind": "stalker-cat",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Black Marsh.esm:Panther"
+    },
+    {
+     "cell": [
+      14,
+      38
+     ],
+     "kind": "stalker-cat",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack"
+    },
+    {
+     "cell": [
+      17,
+      -30
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      18,
+      -21
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      20,
+      -29
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      20,
+      0
+     ],
+     "kind": "megalania",
+     "region": "Lake Ulaish",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      27,
+      55
+     ],
+     "kind": "stalker-cat",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Black Marsh.esm:Panther"
+    },
+    {
+     "cell": [
+      28,
+      -20
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      30,
+      -11
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      33,
+      -12
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      35,
+      -36
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      41,
+      -28
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      41,
+      -23
+     ],
+     "kind": "megalania",
+     "region": "Nushara Bayou",
+     "hostile": 2,
+     "n": 2,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      42,
+      37
+     ],
+     "kind": "stalker-cat",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar"
+    },
+    {
+     "cell": [
+      -63,
+      -4
+     ],
+     "kind": "megalania",
+     "region": "Kotherra Mangroves",
+     "hostile": 1,
+     "n": 1,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    },
+    {
+     "cell": [
+      -60,
+      -14
+     ],
+     "kind": "megalania",
+     "region": "Kotherra Mangroves",
+     "hostile": 1,
+     "n": 1,
+     "src": "BirbWalker21_Megalania.esp:BW21_EncMegalania"
+    }
+   ]
+  },
+  {
+   "id": "spider",
+   "label": "Spiders and dreugh",
+   "name": "ANWCreatureSpider",
+   "candidates": [
+    {
+     "cell": [
+      -41,
+      26
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Shroom Beetles.esp:EncShroomBeetleRed"
+    },
+    {
+     "cell": [
+      -49,
+      15
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -43,
+      16
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Shroom Beetles.esp:EncShroomBeetleRed"
+    },
+    {
+     "cell": [
+      -29,
+      1
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -28,
+      5
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -24,
+      -14
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -13,
+      -16
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -13,
+      -8
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      12,
+      39
+     ],
+     "kind": "giant-spider",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Black Marsh.esm:0Forestspider"
+    },
+    {
+     "cell": [
+      33,
+      41
+     ],
+     "kind": "giant-spider",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Black Marsh.esm:0Forestspider"
+    },
+    {
+     "cell": [
+      37,
+      34
+     ],
+     "kind": "giant-spider",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Black Marsh.esm:0Forestspider"
+    },
+    {
+     "cell": [
+      39,
+      47
+     ],
+     "kind": "giant-spider",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Black Marsh.esm:0Forestspidergiant"
+    },
+    {
+     "cell": [
+      49,
+      39
+     ],
+     "kind": "giant-spider",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Black Marsh.esm:0Forestspidergiant"
+    },
+    {
+     "cell": [
+      -58,
+      15
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -56,
+      12
+     ],
+     "kind": "giant-spider",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Black Marsh.esm:0Forestspider"
+    },
+    {
+     "cell": [
+      -49,
+      14
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleRed"
+    },
+    {
+     "cell": [
+      -48,
+      16
+     ],
+     "kind": "giant-spider",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Black Marsh.esm:0Forestspidergiant"
+    },
+    {
+     "cell": [
+      -48,
+      19
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -43,
+      23
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleRed"
+    },
+    {
+     "cell": [
+      -40,
+      21
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleRed"
+    },
+    {
+     "cell": [
+      -40,
+      23
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleRed"
+    },
+    {
+     "cell": [
+      -39,
+      26
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleRed"
+    },
+    {
+     "cell": [
+      -38,
+      1
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -38,
+      3
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -38,
+      17
+     ],
+     "kind": "shroom-beetle",
+     "region": "Blackwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -34,
+      -4
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -34,
+      2
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -34,
+      3
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -33,
+      -1
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -32,
+      -1
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -31,
+      -10
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleRed"
+    },
+    {
+     "cell": [
+      -31,
+      -4
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -25,
+      -2
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -24,
+      0
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -22,
+      -9
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -21,
+      -11
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -21,
+      -9
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    },
+    {
+     "cell": [
+      -21,
+      -2
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -18,
+      -22
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleYellow"
+    },
+    {
+     "cell": [
+      -18,
+      -7
+     ],
+     "kind": "shroom-beetle",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Shroom Beetles.esp:EncShroomBeetleBlue"
+    }
+   ]
+  },
+  {
+   "id": "chaurus",
+   "label": "Centipedes",
+   "name": "ANWCreatureChaurus",
+   "candidates": [
+    {
+     "cell": [
+      -29,
+      0
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      9,
+      32
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      33,
+      28
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      38,
+      30
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      -27,
+      -2
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      -27,
+      2
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      -26,
+      -12
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      -26,
+      -1
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      -22,
+      1
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      -21,
+      -15
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      -21,
+      -13
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      -15,
+      -6
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      -15,
+      -5
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      -14,
+      -19
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      -12,
+      -3
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      -11,
+      -22
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      4,
+      34
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      5,
+      30
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      7,
+      33
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      13,
+      24
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      14,
+      33
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      15,
+      32
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      17,
+      18
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      22,
+      32
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      27,
+      26
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      32,
+      24
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      33,
+      22
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      33,
+      23
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      33,
+      27
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      34,
+      26
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      35,
+      24
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      36,
+      22
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      36,
+      27
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      36,
+      28
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      36,
+      30
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      38,
+      18
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    },
+    {
+     "cell": [
+      39,
+      30
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede03"
+    },
+    {
+     "cell": [
+      39,
+      31
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      40,
+      29
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede02"
+    },
+    {
+     "cell": [
+      41,
+      29
+     ],
+     "kind": "giant-centipede",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "King of the Murkmire.esp:GiantCentipede01"
+    }
+   ]
+  },
+  {
+   "id": "flyer",
+   "label": "Flying insects",
+   "name": "ANWCreatureFlyer",
+   "candidates": [
+    {
+     "cell": [
+      -27,
+      45
+     ],
+     "kind": "meganeura",
+     "region": "Barsaebica",
+     "hostile": 3,
+     "n": 4,
+     "src": "King of the Murkmire.esp:BW21_EncMeganeuraRavenous"
+    },
+    {
+     "cell": [
+      -16,
+      1
+     ],
+     "kind": "hackwing",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      27,
+      2
+     ],
+     "kind": "hackwing",
+     "region": "Okuwun Rahei",
+     "hostile": 4,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      36,
+      43
+     ],
+     "kind": "giant-mosquito",
+     "region": "Arnesian Jungle",
+     "hostile": 3,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMosquito"
+    },
+    {
+     "cell": [
+      -46,
+      -41
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -45,
+      -7
+     ],
+     "kind": "hackwing",
+     "region": "Nha Enasa",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -41,
+      4
+     ],
+     "kind": "meganeura",
+     "region": "Nha Enasa",
+     "hostile": 1,
+     "n": 3,
+     "src": "King of the Murkmire.esp:BW21_EncMeganeuraRavenous"
+    },
+    {
+     "cell": [
+      -39,
+      -43
+     ],
+     "kind": "hackwing",
+     "region": "Cape Percar",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -39,
+      4
+     ],
+     "kind": "giant-mosquito",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMosquito"
+    },
+    {
+     "cell": [
+      -32,
+      -24
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -31,
+      -33
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -30,
+      4
+     ],
+     "kind": "hackwing",
+     "region": "Aunike Ridge",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -29,
+      -43
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -28,
+      6
+     ],
+     "kind": "hummingbird",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 3,
+     "src": "mihailhummingbird.esp:mihailhummingbird"
+    },
+    {
+     "cell": [
+      -4,
+      20
+     ],
+     "kind": "giant-mosquito",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMosquito"
+    },
+    {
+     "cell": [
+      29,
+      15
+     ],
+     "kind": "hackwing",
+     "region": "Okuwun Rahei",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -56,
+      -36
+     ],
+     "kind": "giant-mosquito",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMosquito"
+    },
+    {
+     "cell": [
+      -49,
+      -2
+     ],
+     "kind": "hackwing",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -48,
+      -39
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -48,
+      -26
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -44,
+      -43
+     ],
+     "kind": "giant-mosquito",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMosquito"
+    },
+    {
+     "cell": [
+      -44,
+      -14
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -43,
+      -35
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -42,
+      -48
+     ],
+     "kind": "hackwing",
+     "region": "Cape Percar",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -42,
+      -37
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -41,
+      7
+     ],
+     "kind": "hackwing",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -38,
+      24
+     ],
+     "kind": "hackwing",
+     "region": "Blackwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -35,
+      -39
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -34,
+      -28
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -34,
+      -15
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -33,
+      1
+     ],
+     "kind": "hackwing",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -32,
+      -33
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -32,
+      22
+     ],
+     "kind": "giant-mosquito",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMosquito"
+    },
+    {
+     "cell": [
+      -30,
+      -26
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -30,
+      6
+     ],
+     "kind": "giant-mosquito",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMosquito"
+    },
+    {
+     "cell": [
+      -29,
+      -19
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    },
+    {
+     "cell": [
+      -29,
+      4
+     ],
+     "kind": "hackwing",
+     "region": "Aunike Ridge",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -28,
+      -19
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -27,
+      27
+     ],
+     "kind": "hackwing",
+     "region": "Barsaebica",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing"
+    },
+    {
+     "cell": [
+      -25,
+      -34
+     ],
+     "kind": "hackwing",
+     "region": "Banujha Basin",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2"
+    }
+   ]
+  },
+  {
+   "id": "snake",
+   "label": "Snakes",
+   "name": "ANWCreatureSnake",
+   "candidates": [
+    {
+     "cell": [
+      -11,
+      -15
+     ],
+     "kind": "moon-adder",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
+    },
+    {
+     "cell": [
+      -9,
+      -20
+     ],
+     "kind": "moon-adder",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
+    },
+    {
+     "cell": [
+      11,
+      -38
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake1"
+    },
+    {
+     "cell": [
+      14,
+      -52
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      16,
+      -37
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      19,
+      36
+     ],
+     "kind": "tree-viper",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      19,
+      38
+     ],
+     "kind": "tree-viper",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
+    },
+    {
+     "cell": [
+      28,
+      43
+     ],
+     "kind": "tree-viper",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      41,
+      42
+     ],
+     "kind": "tree-viper",
+     "region": "Arnesian Jungle",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
+    },
+    {
+     "cell": [
+      -32,
+      -57
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -32,
+      -53
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -26,
+      -43
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -25,
+      -55
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -25,
+      -53
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -24,
+      -54
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -24,
+      -53
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake1"
+    },
+    {
+     "cell": [
+      -24,
+      -46
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -23,
+      -51
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -21,
+      -44
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -21,
+      -42
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
+    },
+    {
+     "cell": [
+      -20,
+      -38
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -18,
+      -52
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -18,
+      -45
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -18,
+      -36
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -17,
+      -51
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -17,
+      -47
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -16,
+      -52
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -16,
+      -47
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2"
+    },
+    {
+     "cell": [
+      -12,
+      -39
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -12,
+      -19
+     ],
+     "kind": "moon-adder",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake1"
+    },
+    {
+     "cell": [
+      -11,
+      -52
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -10,
+      -49
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -10,
+      -26
+     ],
+     "kind": "giant-centipede",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMCentipede"
+    },
+    {
+     "cell": [
+      -9,
+      -55
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
+    },
+    {
+     "cell": [
+      -9,
+      -22
+     ],
+     "kind": "moon-adder",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake1"
+    },
+    {
+     "cell": [
+      -7,
+      -14
+     ],
+     "kind": "moon-adder",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
+    },
+    {
+     "cell": [
+      -7,
+      -12
+     ],
+     "kind": "moon-adder",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER"
+    },
+    {
+     "cell": [
+      -6,
+      -27
+     ],
+     "kind": "moon-adder",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake1"
+    },
+    {
+     "cell": [
+      -5,
+      -37
+     ],
+     "kind": "tree-viper",
+     "region": "Tulmek Washes",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3"
+    },
+    {
+     "cell": [
+      -5,
+      -32
+     ],
+     "kind": "moon-adder",
+     "region": "Ultherus Swamp",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake1"
+    }
+   ]
+  },
+  {
+   "id": "netch",
+   "label": "Netch and jellies",
+   "name": "ANWCreatureNetch",
+   "candidates": [
+    {
+     "cell": [
+      -57,
+      -64
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -21,
+      -59
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -5,
+      -56
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      43,
+      -50
+     ],
+     "kind": "stinging-jelly",
+     "region": "Benthic Yobesh",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      54,
+      -56
+     ],
+     "kind": "stinging-jelly",
+     "region": "Benthic Yobesh",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      63,
+      13
+     ],
+     "kind": "stinging-jelly",
+     "region": "Padomaic Ocean",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -82,
+      -31
+     ],
+     "kind": "stinging-jelly",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -81,
+      -17
+     ],
+     "kind": "stinging-jelly",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -72,
+      -31
+     ],
+     "kind": "stinging-jelly",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -68,
+      -14
+     ],
+     "kind": "stinging-jelly",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -63,
+      -54
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -62,
+      -24
+     ],
+     "kind": "stinging-jelly",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -60,
+      -28
+     ],
+     "kind": "stinging-jelly",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -58,
+      -35
+     ],
+     "kind": "stinging-jelly",
+     "region": "Topal Bay",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -47,
+      -63
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -42,
+      -63
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -31,
+      -63
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -27,
+      -62
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -24,
+      -60
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -15,
+      -59
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -14,
+      -56
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      -3,
+      -55
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      7,
+      -61
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      7,
+      -57
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      13,
+      -66
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      15,
+      -61
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      16,
+      -63
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      17,
+      -66
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      24,
+      -62
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      26,
+      -62
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      30,
+      -63
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      32,
+      -57
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      33,
+      -62
+     ],
+     "kind": "stinging-jelly",
+     "region": "Sea of Mists",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      38,
+      -52
+     ],
+     "kind": "stinging-jelly",
+     "region": "Benthic Yobesh",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      45,
+      -54
+     ],
+     "kind": "stinging-jelly",
+     "region": "Benthic Yobesh",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      48,
+      -27
+     ],
+     "kind": "stinging-jelly",
+     "region": "Padomaic Ocean",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      51,
+      -44
+     ],
+     "kind": "stinging-jelly",
+     "region": "Benthic Yobesh",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      51,
+      -24
+     ],
+     "kind": "stinging-jelly",
+     "region": "Padomaic Ocean",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      59,
+      7
+     ],
+     "kind": "stinging-jelly",
+     "region": "Padomaic Ocean",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    },
+    {
+     "cell": [
+      61,
+      -7
+     ],
+     "kind": "stinging-jelly",
+     "region": "Padomaic Ocean",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf"
+    }
+   ]
+  },
+  {
+   "id": "skeever",
+   "label": "Rats and otters",
+   "name": "ANWCreatureSkeever",
+   "candidates": [
+    {
+     "cell": [
+      -48,
+      -52
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 6,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -3,
+      46
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 5,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -54,
+      -54
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -36,
+      -51
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -24,
+      61
+     ],
+     "kind": "marsh-rat",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -23,
+      51
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -22,
+      54
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -17,
+      49
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -6,
+      41
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -2,
+      32
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -47,
+      -55
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -42,
+      -43
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -38,
+      -54
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -36,
+      31
+     ],
+     "kind": "marsh-rat",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -33,
+      46
+     ],
+     "kind": "marsh-rat",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -18,
+      -10
+     ],
+     "kind": "spitting-lizard",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Black Marsh.esm:HornedLizard"
+    },
+    {
+     "cell": [
+      -12,
+      33
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -12,
+      56
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -7,
+      39
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -3,
+      32
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      4,
+      49
+     ],
+     "kind": "marsh-rat",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      21,
+      33
+     ],
+     "kind": "spitting-lizard",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Black Marsh.esm:bluelizard"
+    },
+    {
+     "cell": [
+      -56,
+      -28
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -53,
+      -38
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -53,
+      16
+     ],
+     "kind": "marsh-rat",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -51,
+      19
+     ],
+     "kind": "marsh-rat",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -50,
+      -34
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -48,
+      -53
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -45,
+      -58
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -44,
+      26
+     ],
+     "kind": "marsh-rat",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -39,
+      -55
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -37,
+      -46
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -37,
+      27
+     ],
+     "kind": "marsh-rat",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -36,
+      -55
+     ],
+     "kind": "marsh-rat",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -33,
+      50
+     ],
+     "kind": "marsh-rat",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -30,
+      56
+     ],
+     "kind": "marsh-rat",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -27,
+      -5
+     ],
+     "kind": "spitting-lizard",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Black Marsh.esm:HornedLizard"
+    },
+    {
+     "cell": [
+      -27,
+      29
+     ],
+     "kind": "marsh-rat",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -27,
+      32
+     ],
+     "kind": "marsh-rat",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat"
+    },
+    {
+     "cell": [
+      -26,
+      -3
+     ],
+     "kind": "spitting-lizard",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Black Marsh.esm:HornedLizard"
+    }
+   ]
+  },
+  {
+   "id": "mudcrab",
+   "label": "Crabs",
+   "name": "ANWCreatureMudcrab",
+   "candidates": [
+    {
+     "cell": [
+      -58,
+      -19
+     ],
+     "kind": "mudcrab",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 4,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -58,
+      -18
+     ],
+     "kind": "mudcrab",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      -57,
+      -11
+     ],
+     "kind": "giant-spider-crab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 3,
+     "src": "Spider Crabs.esp:EncSpiderCrab"
+    },
+    {
+     "cell": [
+      -41,
+      -58
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 3,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -33,
+      -12
+     ],
+     "kind": "mudcrab",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      18,
+      -16
+     ],
+     "kind": "mudcrab",
+     "region": "Nushara Bayou",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      25,
+      -43
+     ],
+     "kind": "giant-spider-crab",
+     "region": "Althii Archipelago",
+     "hostile": 0,
+     "n": 3,
+     "src": "Spider Crabs.esp:EncKingSpiderCrab"
+    },
+    {
+     "cell": [
+      31,
+      -22
+     ],
+     "kind": "mudcrab",
+     "region": "Nushara Bayou",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      53,
+      -1
+     ],
+     "kind": "mudcrab",
+     "region": "Okuwun Rahei",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      56,
+      1
+     ],
+     "kind": "mudcrab",
+     "region": "Okuwun Rahei",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      -60,
+      -19
+     ],
+     "kind": "mudcrab",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -59,
+      -18
+     ],
+     "kind": "mudcrab",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -58,
+      -9
+     ],
+     "kind": "giant-spider-crab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 2,
+     "src": "Spider Crabs.esp:EncSpiderCrab"
+    },
+    {
+     "cell": [
+      -58,
+      -7
+     ],
+     "kind": "mudcrab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      -58,
+      -6
+     ],
+     "kind": "giant-spider-crab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 2,
+     "src": "Spider Crabs.esp:EncSpiderCrab"
+    },
+    {
+     "cell": [
+      -57,
+      -14
+     ],
+     "kind": "mudcrab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -57,
+      5
+     ],
+     "kind": "giant-spider-crab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 2,
+     "src": "Spider Crabs.esp:EncKingSpiderCrab"
+    },
+    {
+     "cell": [
+      -55,
+      -8
+     ],
+     "kind": "giant-spider-crab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 2,
+     "src": "Spider Crabs.esp:EncSpiderCrab"
+    },
+    {
+     "cell": [
+      -55,
+      9
+     ],
+     "kind": "giant-spider-crab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 2,
+     "src": "Spider Crabs.esp:EncKingSpiderCrab"
+    },
+    {
+     "cell": [
+      -54,
+      -42
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -54,
+      -20
+     ],
+     "kind": "mudcrab",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -54,
+      -9
+     ],
+     "kind": "giant-spider-crab",
+     "region": "Kotherra Mangroves",
+     "hostile": 0,
+     "n": 2,
+     "src": "Spider Crabs.esp:EncKingSpiderCrab"
+    },
+    {
+     "cell": [
+      -53,
+      -39
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -53,
+      -29
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -53,
+      -28
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -52,
+      -31
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -49,
+      -33
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -49,
+      -30
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -49,
+      -23
+     ],
+     "kind": "mudcrab",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -49,
+      -21
+     ],
+     "kind": "mudcrab",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -47,
+      -25
+     ],
+     "kind": "mudcrab",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -46,
+      -39
+     ],
+     "kind": "mudcrab",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      -46,
+      -33
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    },
+    {
+     "cell": [
+      -46,
+      10
+     ],
+     "kind": "mudcrab",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      -43,
+      -48
+     ],
+     "kind": "mudcrab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      -41,
+      -12
+     ],
+     "kind": "mudcrab",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -39,
+      -49
+     ],
+     "kind": "mudcrab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -39,
+      13
+     ],
+     "kind": "mudcrab",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabLarge"
+    },
+    {
+     "cell": [
+      -38,
+      -42
+     ],
+     "kind": "mudcrab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncMudcrabMedium"
+    },
+    {
+     "cell": [
+      -37,
+      -47
+     ],
+     "kind": "burglar-crab",
+     "region": "Cape Percar",
+     "hostile": 0,
+     "n": 2,
+     "src": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot"
+    }
+   ]
+  },
+  {
+   "id": "mammoth",
+   "label": "Turtles and spike ox",
+   "name": "ANWCreatureMammoth",
+   "candidates": [
+    {
+     "cell": [
+      -48,
+      -9
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 6,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -44,
+      -8
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 6,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -43,
+      -9
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 6,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      -42,
+      1
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 6,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -47,
+      -1
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 5,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      -44,
+      -36
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 5,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -22,
+      47
+     ],
+     "kind": "spike-ox",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 5,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrike"
+    },
+    {
+     "cell": [
+      -3,
+      -20
+     ],
+     "kind": "elder-haj-mota",
+     "region": "Ultherus Swamp",
+     "hostile": 0,
+     "n": 5,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      -48,
+      2
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -42,
+      4
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -40,
+      -2
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -37,
+      -40
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -30,
+      33
+     ],
+     "kind": "spike-ox",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrike"
+    },
+    {
+     "cell": [
+      -21,
+      50
+     ],
+     "kind": "spike-ox",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrike"
+    },
+    {
+     "cell": [
+      -50,
+      -25
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -49,
+      -6
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      -48,
+      0
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -48,
+      11
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -47,
+      15
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      -46,
+      -16
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      -46,
+      -3
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -45,
+      -2
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -42,
+      -9
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -42,
+      6
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -39,
+      -7
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -37,
+      -28
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -37,
+      36
+     ],
+     "kind": "spike-ox",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrike"
+    },
+    {
+     "cell": [
+      -35,
+      -16
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -28,
+      55
+     ],
+     "kind": "spike-ox",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrike"
+    },
+    {
+     "cell": [
+      -28,
+      57
+     ],
+     "kind": "spike-ox",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrike"
+    },
+    {
+     "cell": [
+      -26,
+      -14
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung"
+    },
+    {
+     "cell": [
+      -25,
+      36
+     ],
+     "kind": "marsh-turtle",
+     "region": "Barsaebica",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -24,
+      -18
+     ],
+     "kind": "marsh-turtle",
+     "region": "Banujha Basin",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -20,
+      52
+     ],
+     "kind": "marsh-turtle",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -7,
+      29
+     ],
+     "kind": "marsh-turtle",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale"
+    },
+    {
+     "cell": [
+      -4,
+      -23
+     ],
+     "kind": "marsh-turtle",
+     "region": "Ultherus Swamp",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      5,
+      44
+     ],
+     "kind": "spike-ox",
+     "region": "Valley of Storms",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrike"
+    },
+    {
+     "cell": [
+      27,
+      -50
+     ],
+     "kind": "marsh-turtle",
+     "region": "Althii Archipelago",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      40,
+      -5
+     ],
+     "kind": "marsh-turtle",
+     "region": "Okuwun Rahei",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    },
+    {
+     "cell": [
+      -59,
+      -20
+     ],
+     "kind": "marsh-turtle",
+     "region": "Nha Enasa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale"
+    }
+   ]
+  },
+  {
+   "id": "deer",
+   "label": "Deer and mudrunners",
+   "name": "ANWCreatureDeer",
+   "candidates": [
+    {
+     "cell": [
+      -51,
+      15
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 4,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -44,
+      31
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -36,
+      2
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -25,
+      5
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -21,
+      -16
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -19,
+      1
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -16,
+      -28
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -15,
+      -50
+     ],
+     "kind": "lizard-steed-wild",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMDuckbill"
+    },
+    {
+     "cell": [
+      -15,
+      -49
+     ],
+     "kind": "mudrunner",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner"
+    },
+    {
+     "cell": [
+      -15,
+      -38
+     ],
+     "kind": "lizard-steed-wild",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMDuckbill"
+    },
+    {
+     "cell": [
+      -13,
+      -7
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -12,
+      -31
+     ],
+     "kind": "mudrunner",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner"
+    },
+    {
+     "cell": [
+      3,
+      -46
+     ],
+     "kind": "mudrunner",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner"
+    },
+    {
+     "cell": [
+      11,
+      -43
+     ],
+     "kind": "mudrunner",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner"
+    },
+    {
+     "cell": [
+      17,
+      44
+     ],
+     "kind": "marsh-deer",
+     "region": "Arnesian Jungle",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      45,
+      32
+     ],
+     "kind": "marsh-deer",
+     "region": "Arnesian Jungle",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -56,
+      15
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -56,
+      16
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -55,
+      12
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -53,
+      18
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -53,
+      19
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -44,
+      17
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -44,
+      27
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -43,
+      20
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -42,
+      22
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -38,
+      0
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -38,
+      17
+     ],
+     "kind": "marsh-deer",
+     "region": "Blackwood",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -34,
+      -4
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -31,
+      -10
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -28,
+      -9
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -27,
+      3
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -26,
+      -57
+     ],
+     "kind": "mudrunner",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner"
+    },
+    {
+     "cell": [
+      -26,
+      -11
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -26,
+      -9
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -25,
+      3
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -24,
+      -12
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -20,
+      -10
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -20,
+      -6
+     ],
+     "kind": "marsh-deer",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncDeer"
+    },
+    {
+     "cell": [
+      -19,
+      -51
+     ],
+     "kind": "mudrunner",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner"
+    },
+    {
+     "cell": [
+      -19,
+      -50
+     ],
+     "kind": "mudrunner",
+     "region": "Tulmek Washes",
+     "hostile": 0,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner"
+    }
+   ]
+  },
+  {
+   "id": "goat",
+   "label": "Goats",
+   "name": "ANWCreatureGoat",
+   "candidates": [
+    {
+     "cell": [
+      -35,
+      2
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -23,
+      -14
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -13,
+      -27
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -12,
+      -9
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -12,
+      -4
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 3,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -36,
+      1
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -32,
+      -2
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -31,
+      -4
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -29,
+      -3
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -27,
+      -7
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -26,
+      -5
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -24,
+      -13
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -24,
+      -9
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -23,
+      -16
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -23,
+      -2
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -22,
+      -15
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -22,
+      -11
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -22,
+      0
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -20,
+      -15
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -20,
+      -1
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -19,
+      -14
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      7,
+      32
+     ],
+     "kind": "mountain-goat",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      8,
+      30
+     ],
+     "kind": "mountain-goat",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      11,
+      27
+     ],
+     "kind": "mountain-goat",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      14,
+      29
+     ],
+     "kind": "mountain-goat",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      16,
+      20
+     ],
+     "kind": "mountain-goat",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      24,
+      25
+     ],
+     "kind": "mountain-goat",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      26,
+      23
+     ],
+     "kind": "mountain-goat",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      43,
+      30
+     ],
+     "kind": "mountain-goat",
+     "region": "Chixathe Mesa",
+     "hostile": 0,
+     "n": 2,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -38,
+      1
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -38,
+      2
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -37,
+      3
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -35,
+      1
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -34,
+      0
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -33,
+      -4
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -33,
+      3
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -32,
+      -3
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -32,
+      1
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -32,
+      3
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    },
+    {
+     "cell": [
+      -31,
+      -9
+     ],
+     "kind": "mountain-goat",
+     "region": "Aunike Ridge",
+     "hostile": 0,
+     "n": 1,
+     "src": "Skyrim.esm:EncGoatWild"
+    }
+   ]
+  },
+  {
+   "id": "spriggan",
+   "label": "Miregaunts and giants",
+   "name": "ANWCreatureSpriggan",
+   "candidates": [
+    {
+     "cell": [
+      6,
+      11
+     ],
+     "kind": "marsh-giant",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 3,
+     "src": "Dawnguard.esm:DLC1EncSprigganEarthMother"
+    },
+    {
+     "cell": [
+      -10,
+      -9
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -6,
+      -8
+     ],
+     "kind": "marsh-giant",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dawnguard.esm:DLC1EncSprigganEarthMother"
+    },
+    {
+     "cell": [
+      -4,
+      12
+     ],
+     "kind": "marsh-giant",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dawnguard.esm:DLC1EncSprigganEarthMother"
+    },
+    {
+     "cell": [
+      -2,
+      1
+     ],
+     "kind": "marsh-giant",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dawnguard.esm:DLC1EncSprigganEarthMother"
+    },
+    {
+     "cell": [
+      3,
+      10
+     ],
+     "kind": "marsh-giant",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 2,
+     "src": "Dawnguard.esm:DLC1EncSprigganEarthMother"
+    },
+    {
+     "cell": [
+      -38,
+      8
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -38,
+      10
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -36,
+      6
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -33,
+      19
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -31,
+      9
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -31,
+      10
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -31,
+      16
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -24,
+      2
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -23,
+      4
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -23,
+      26
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -22,
+      2
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -22,
+      29
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -19,
+      2
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -15,
+      -1
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -15,
+      28
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -10,
+      25
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -9,
+      -3
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -9,
+      10
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -9,
+      18
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -8,
+      -8
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -8,
+      -6
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -8,
+      -3
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -8,
+      14
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -7,
+      17
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -6,
+      5
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt"
+    },
+    {
+     "cell": [
+      -6,
+      23
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -5,
+      -4
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -4,
+      -10
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -4,
+      1
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -4,
+      4
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -4,
+      6
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -4,
+      11
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -3,
+      7
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    },
+    {
+     "cell": [
+      -2,
+      10
+     ],
+     "kind": "miregaunt",
+     "region": "Murkwood",
+     "hostile": 1,
+     "n": 1,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt"
+    }
+   ]
+  },
+  {
+   "id": "atronach",
+   "label": "Grove guardian",
+   "name": "ANWCreatureAtronach",
+   "candidates": [
+    {
+     "cell": [
+      -19,
+      -3
+     ],
+     "kind": "treant-grove-guardian",
+     "region": "Aunike Ridge",
+     "hostile": 1,
+     "n": 1,
+     "src": "Black Marsh.esm:0GuardianNature"
+    },
+    {
+     "cell": [
+      25,
+      32
+     ],
+     "kind": "treant-grove-guardian",
+     "region": "Arnesian Jungle",
+     "hostile": 1,
+     "n": 1,
+     "src": "Black Marsh.esm:0GuardianNature"
+    }
+   ]
+  },
+  {
+   "id": "wisp",
+   "label": "Lamias",
+   "name": "ANWCreatureWisp",
+   "candidates": [
+    {
+     "cell": [
+      39,
+      22
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 3,
+     "n": 3,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      -26,
+      35
+     ],
+     "kind": "lamia",
+     "region": "Barsaebica",
+     "hostile": 2,
+     "n": 2,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      20,
+      26
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 2,
+     "n": 2,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      27,
+      30
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 2,
+     "n": 2,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      33,
+      30
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 2,
+     "n": 2,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      37,
+      23
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 2,
+     "n": 2,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      -34,
+      48
+     ],
+     "kind": "lamia",
+     "region": "Barsaebica",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template"
+    },
+    {
+     "cell": [
+      -33,
+      49
+     ],
+     "kind": "lamia",
+     "region": "Barsaebica",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      -30,
+      51
+     ],
+     "kind": "lamia",
+     "region": "Barsaebica",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      -29,
+      52
+     ],
+     "kind": "lamia",
+     "region": "Barsaebica",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      -28,
+      58
+     ],
+     "kind": "lamia",
+     "region": "Barsaebica",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      -23,
+      59
+     ],
+     "kind": "lamia",
+     "region": "Barsaebica",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      5,
+      33
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      9,
+      32
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      11,
+      32
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      12,
+      29
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      13,
+      25
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      13,
+      26
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      14,
+      29
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      16,
+      33
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template"
+    },
+    {
+     "cell": [
+      17,
+      19
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      18,
+      25
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      19,
+      25
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      21,
+      25
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      23,
+      26
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      23,
+      31
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02"
+    },
+    {
+     "cell": [
+      24,
+      26
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      25,
+      22
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      26,
+      26
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      28,
+      22
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      28,
+      24
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      28,
+      28
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      29,
+      26
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      30,
+      23
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      35,
+      19
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      35,
+      20
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      35,
+      32
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      36,
+      33
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03"
+    },
+    {
+     "cell": [
+      37,
+      31
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    },
+    {
+     "cell": [
+      39,
+      25
+     ],
+     "kind": "lamia",
+     "region": "Chixathe Mesa",
+     "hostile": 1,
+     "n": 1,
+     "src": "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04"
+    }
+   ]
+  },
+  {
+   "id": "witchlight",
+   "label": "Wisps",
+   "name": "ANWCreatureWitchlight",
+   "candidates": [
+    {
+     "cell": [
+      -2,
+      33
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 2,
+     "n": 2,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      1,
+      48
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 2,
+     "n": 2,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -23,
+      51
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -16,
+      38
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -14,
+      36
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -13,
+      39
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -12,
+      58
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -11,
+      37
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -10,
+      56
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -7,
+      30
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -7,
+      43
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -6,
+      47
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -5,
+      40
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -2,
+      30
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -2,
+      37
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -1,
+      34
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      -1,
+      35
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    },
+    {
+     "cell": [
+      1,
+      49
+     ],
+     "kind": "wisp",
+     "region": "Valley of Storms",
+     "hostile": 1,
+     "n": 1,
+     "src": "Skyrim.esm:EncWisp"
+    }
+   ]
+  },
+  {
+   "id": "draugr",
+   "label": "Restless dead",
+   "name": "ANWCreatureDraugr",
+   "candidates": [
+    {
+     "cell": [
+      9,
+      16
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 4,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      18,
+      4
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 4,
+     "n": 4,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -36,
+      5
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -35,
+      5
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -33,
+      -56
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      -17,
+      -33
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      0,
+      17
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      6,
+      -28
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      8,
+      -25
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      13,
+      -53
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      40,
+      8
+     ],
+     "kind": "restless-dead",
+     "region": "Okuwun Rahei",
+     "hostile": 3,
+     "n": 3,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan1"
+    },
+    {
+     "cell": [
+      -54,
+      16
+     ],
+     "kind": "bog-blight",
+     "region": "Blackwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      -50,
+      -14
+     ],
+     "kind": "restless-dead",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "King of the Murkmire.esp:EncArgonianSkeletonMelee1H"
+    },
+    {
+     "cell": [
+      -49,
+      10
+     ],
+     "kind": "restless-dead",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonNaga3"
+    },
+    {
+     "cell": [
+      -48,
+      -17
+     ],
+     "kind": "restless-dead",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan3"
+    },
+    {
+     "cell": [
+      -48,
+      1
+     ],
+     "kind": "restless-dead",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan3"
+    },
+    {
+     "cell": [
+      -47,
+      -5
+     ],
+     "kind": "restless-dead",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan1"
+    },
+    {
+     "cell": [
+      -47,
+      9
+     ],
+     "kind": "restless-dead",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan1"
+    },
+    {
+     "cell": [
+      -44,
+      26
+     ],
+     "kind": "bog-blight",
+     "region": "Blackwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -43,
+      15
+     ],
+     "kind": "restless-dead",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan3"
+    },
+    {
+     "cell": [
+      -42,
+      -2
+     ],
+     "kind": "restless-dead",
+     "region": "Nha Enasa",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan1"
+    },
+    {
+     "cell": [
+      -41,
+      28
+     ],
+     "kind": "bog-blight",
+     "region": "Blackwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      -32,
+      21
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      -26,
+      45
+     ],
+     "kind": "restless-dead",
+     "region": "Barsaebica",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan1"
+    },
+    {
+     "cell": [
+      -24,
+      -55
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      -20,
+      -49
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      -16,
+      28
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -14,
+      -44
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -13,
+      1
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -12,
+      -37
+     ],
+     "kind": "bog-blight",
+     "region": "Tulmek Washes",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -11,
+      -17
+     ],
+     "kind": "bog-blight",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -10,
+      -22
+     ],
+     "kind": "bog-blight",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -9,
+      2
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      -8,
+      -28
+     ],
+     "kind": "bog-blight",
+     "region": "Ultherus Swamp",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -7,
+      0
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -5,
+      25
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -3,
+      19
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -3,
+      26
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight"
+    },
+    {
+     "cell": [
+      -2,
+      21
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    },
+    {
+     "cell": [
+      -1,
+      5
+     ],
+     "kind": "bog-blight",
+     "region": "Murkwood",
+     "hostile": 2,
+     "n": 2,
+     "src": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF"
+    }
+   ]
+  }
+ ]
+}

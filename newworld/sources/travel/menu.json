@@ -2,7 +2,7 @@
  "root": "root",
  "pages": {
   "root": {
-   "title": "Argonia Travel\nThe start: where a new game of the new world begins\nPlaces: every place, by region\nAphon Isle: its own worldspace, by boat in the game\nSkeith Isle: its own worldspace, by boat in the game\nWaters: the walk checks' waters\nWalk spots: the walk checks' spots\nProving ground: the quest blocks' stations (docs/design/block-test.md)",
+   "title": "Argonia Travel\nThe start: where a new game of the new world begins\nPlaces: every place, by region\nIsles: Aphon Isle, Skeith Isle, each its own worldspace\nWaters: the walk checks' waters\nWalk spots: the walk checks' spots\nCreatures: each kind of creature Precision covers, where it stands, to fight\nProving ground: the quest blocks' stations (docs/design/block-test.md)",
    "buttons": [
     {
      "label": "The start",
@@ -13,12 +13,8 @@
      "page": "regions"
     },
     {
-     "label": "Aphon Isle",
-     "page": "isle-aphon"
-    },
-    {
-     "label": "Skeith Isle",
-     "page": "isle-skeith"
+     "label": "Isles",
+     "page": "isles"
     },
     {
      "label": "Waters",
@@ -29,8 +25,191 @@
      "page": "spots"
     },
     {
+     "label": "Creatures",
+     "page": "creatures"
+    },
+    {
      "label": "Proving ground",
      "cell": "ANWProvingGround"
+    }
+   ]
+  },
+  "creatures": {
+   "title": "Creatures (Precision) (1 of 6)\nGiant snakes: giant snake in Murkwood\nBoars: wild boar in Murkwood\nFish and crocodiles: crocodile in Banujha Basin\nLeeches and snails: giant snail in Barsaebica",
+   "buttons": [
+    {
+     "label": "Giant snakes",
+     "cell": "ANWCreatureSerpent",
+     "about": "giant snake in Murkwood"
+    },
+    {
+     "label": "Boars",
+     "cell": "ANWCreatureBoar",
+     "about": "wild boar in Murkwood"
+    },
+    {
+     "label": "Fish and crocodiles",
+     "cell": "ANWCreatureFish",
+     "about": "crocodile in Banujha Basin"
+    },
+    {
+     "label": "Leeches and snails",
+     "cell": "ANWCreatureHorker",
+     "about": "giant snail in Barsaebica"
+    },
+    {
+     "label": "More...",
+     "page": "creatures-2"
+    },
+    {
+     "label": "Back",
+     "page": "root"
+    }
+   ]
+  },
+  "creatures-2": {
+   "title": "Creatures (Precision) (2 of 6)\nHounds and alit: bog dog in Okuwun Rahei\nBig cats and lizards: stalker cat in Murkwood\nSpiders and dreugh: shroom beetle in Blackwood",
+   "buttons": [
+    {
+     "label": "Hounds and alit",
+     "cell": "ANWCreatureCanine",
+     "about": "bog dog in Okuwun Rahei"
+    },
+    {
+     "label": "Big cats and lizards",
+     "cell": "ANWCreatureSabrecat",
+     "about": "stalker cat in Murkwood"
+    },
+    {
+     "label": "Spiders and dreugh",
+     "cell": "ANWCreatureSpider",
+     "about": "shroom beetle in Blackwood"
+    },
+    {
+     "label": "More...",
+     "page": "creatures-3"
+    },
+    {
+     "label": "Back",
+     "page": "creatures"
+    }
+   ]
+  },
+  "creatures-3": {
+   "title": "Creatures (Precision) (3 of 6)\nCentipedes: giant centipede in Aunike Ridge\nFlying insects: meganeura in Barsaebica\nSnakes: moon adder in Ultherus Swamp\nNetch and jellies: stinging jelly in Sea of Mists",
+   "buttons": [
+    {
+     "label": "Centipedes",
+     "cell": "ANWCreatureChaurus",
+     "about": "giant centipede in Aunike Ridge"
+    },
+    {
+     "label": "Flying insects",
+     "cell": "ANWCreatureFlyer",
+     "about": "meganeura in Barsaebica"
+    },
+    {
+     "label": "Snakes",
+     "cell": "ANWCreatureSnake",
+     "about": "moon adder in Ultherus Swamp"
+    },
+    {
+     "label": "Netch and jellies",
+     "cell": "ANWCreatureNetch",
+     "about": "stinging jelly in Sea of Mists"
+    },
+    {
+     "label": "More...",
+     "page": "creatures-4"
+    },
+    {
+     "label": "Back",
+     "page": "creatures-2"
+    }
+   ]
+  },
+  "creatures-4": {
+   "title": "Creatures (Precision) (4 of 6)\nRats and otters: marsh rat in Cape Percar\nCrabs: mudcrab in Nha Enasa\nTurtles and spike ox: marsh turtle in Nha Enasa\nDeer and mudrunners: marsh deer in Blackwood",
+   "buttons": [
+    {
+     "label": "Rats and otters",
+     "cell": "ANWCreatureSkeever",
+     "about": "marsh rat in Cape Percar"
+    },
+    {
+     "label": "Crabs",
+     "cell": "ANWCreatureMudcrab",
+     "about": "mudcrab in Nha Enasa"
+    },
+    {
+     "label": "Turtles and spike ox",
+     "cell": "ANWCreatureMammoth",
+     "about": "marsh turtle in Nha Enasa"
+    },
+    {
+     "label": "Deer and mudrunners",
+     "cell": "ANWCreatureDeer",
+     "about": "marsh deer in Blackwood"
+    },
+    {
+     "label": "More...",
+     "page": "creatures-5"
+    },
+    {
+     "label": "Back",
+     "page": "creatures-3"
+    }
+   ]
+  },
+  "creatures-5": {
+   "title": "Creatures (Precision) (5 of 6)\nGoats: mountain goat in Aunike Ridge\nMiregaunts and giants: marsh giant in Murkwood\nGrove guardian: treant grove guardian in Aunike Ridge\nLamias: lamia in Chixathe Mesa\nWisps: wisp in Valley of Storms",
+   "buttons": [
+    {
+     "label": "Goats",
+     "cell": "ANWCreatureGoat",
+     "about": "mountain goat in Aunike Ridge"
+    },
+    {
+     "label": "Miregaunts and giants",
+     "cell": "ANWCreatureSpriggan",
+     "about": "marsh giant in Murkwood"
+    },
+    {
+     "label": "Grove guardian",
+     "cell": "ANWCreatureAtronach",
+     "about": "treant grove guardian in Aunike Ridge"
+    },
+    {
+     "label": "Lamias",
+     "cell": "ANWCreatureWisp",
+     "about": "lamia in Chixathe Mesa"
+    },
+    {
+     "label": "Wisps",
+     "cell": "ANWCreatureWitchlight",
+     "about": "wisp in Valley of Storms"
+    },
+    {
+     "label": "More...",
+     "page": "creatures-6"
+    },
+    {
+     "label": "Back",
+     "page": "creatures-4"
+    }
+   ]
+  },
+  "creatures-6": {
+   "title": "Creatures (Precision) (6 of 6)\nRestless dead: bog blight in Murkwood",
+   "buttons": [
+    {
+     "label": "Restless dead",
+     "cell": "ANWCreatureDraugr",
+     "about": "bog blight in Murkwood"
+    },
+    {
+     "label": "Back",
+     "page": "creatures-5"
     }
    ]
   },
@@ -55,7 +234,7 @@
     },
     {
      "label": "Back",
-     "page": "root"
+     "page": "isles"
     }
    ]
   },
@@ -93,7 +272,7 @@
     },
     {
      "label": "Back",
-     "page": "root"
+     "page": "isles"
     }
    ]
   },
@@ -116,6 +295,23 @@
     {
      "label": "Back",
      "page": "isle-skeith"
+    }
+   ]
+  },
+  "isles": {
+   "title": "Isles: each its own worldspace, by boat in the game",
+   "buttons": [
+    {
+     "label": "Aphon Isle",
+     "page": "isle-aphon"
+    },
+    {
+     "label": "Skeith Isle",
+     "page": "isle-skeith"
+    },
+    {
+     "label": "Back",
+     "page": "root"
     }
    ]
   },

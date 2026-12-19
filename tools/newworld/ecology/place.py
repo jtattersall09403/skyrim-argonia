@@ -212,11 +212,13 @@ def jsonl(name: str) -> list[dict]:
 
 
 def landings(out: Path) -> dict:
-    """Travel-menu spot name -> (x, y) of its landing (map/teleports.json)."""
+    """Travel-menu spot name -> (x, y) of its landing (map/teleports.json); the creature spots (teleports.py
+    CREATURES) are taken among the creatures already placed, so they keep nothing clear."""
     tp = out / "map/teleports.json"
     if not tp.exists():
         return {}
-    return {t["coc"]: (t["x"], t["y"]) for t in json.loads(tp.read_text()).get("teleports", [])}
+    return {t["coc"]: (t["x"], t["y"]) for t in json.loads(tp.read_text()).get("teleports", [])
+            if t["kind"] != "creature"}
 
 
 def promises() -> tuple[float, dict]:
@@ -269,7 +271,9 @@ def held_cells(out: Path) -> set:
     held = {tuple(c) for p in json.loads(HELD.read_text())["places"].values() for c in p["cells"]}
     tp = out / "map/teleports.json"
     if tp.exists():
-        held |= {tuple(c["cell"]) for c in json.loads(tp.read_text()).get("cells", [])}
+        doc = json.loads(tp.read_text())
+        mine = {t["coc"] for t in doc.get("teleports", []) if t["kind"] == "creature"}
+        held |= {tuple(c["cell"]) for c in doc.get("cells", []) if c["coc"] not in mine}
     return held
 
 

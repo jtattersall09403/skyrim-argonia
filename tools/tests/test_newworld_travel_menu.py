@@ -52,7 +52,7 @@ def test_every_place_button_names_a_current_place_teleport():
     built file, and the power then does nothing (Aphon Belvedere, now Bramman's Watch, owner #118)."""
     from tools.newworld import teleports as tp
     rows = [json.loads(x) for x in (T.DB / "place.jsonl").read_text().splitlines() if x.strip()]
-    known = {tp.coc_name(p["name"]) for p in rows} | {s["name"] for s in tp.SPOTS + tp.WALK}
+    known = {tp.coc_name(p["name"]) for p in rows} | {s["name"] for s in tp.SPOTS + tp.WALK + tp.CREATURES}
     known |= {tp.START_CELL, T.PROVING_GROUND}
     doc = json.loads(T.MENU.read_text())
     stale = sorted({b["cell"] for p in doc["pages"].values() for b in p["buttons"] if "cell" in b} - known)
@@ -75,3 +75,14 @@ def test_the_map_stage_regenerates_and_checks_the_pages():
     assert any("tools.newworld.travel_menu" in c and "generate" in c for c in st.cmds)
     assert any("tools.newworld.travel_menu" in c and "check" in c for c in st.checks)
     assert "src:newworld/sources/travel/menu.json" in st.writes
+
+
+def test_every_precision_body_type_has_a_creature_button():
+    """The travel power's "Creatures (Precision)" page (owner, #132 item 1): one button per body type our Precision
+    toml covers, each to the named cell where its creatures stand."""
+    from tools.newworld import teleports as tp
+    doc = json.loads(T.MENU.read_text())
+    assert any(b.get("page") == "creatures" for b in doc["pages"]["root"]["buttons"])
+    cells = {b["cell"] for k, p in doc["pages"].items() if k.startswith("creatures") for b in p["buttons"] if "cell" in b}
+    blocks = json.loads((T.REPO / "newworld/sources/precision/blocks.json").read_text())["blocks"]
+    assert cells == {c["name"] for c in tp.CREATURES} and len(cells) == len(blocks)

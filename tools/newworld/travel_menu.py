@@ -10,9 +10,11 @@ the player to a named cell, the way `coc <cell>` does (`Debug.CenterOnCell`). Th
 A page's title is the box's text: its name, then one line for each button whose short label stands for a longer
 description ("<label>: <description>"); a button keeps that description as "about".
 
-`generate` writes the pages the world makes (the start, the places by region, the walk-check waters and the ecology
-walk's spots, each list paged with More... and Back) from teleports.json and the place database: a spot is a row of
-`SPOTS` in tools/newworld/teleports.py (a named cell with its reason). `check` holds the file to the menu's rules (and,
+`generate` writes the pages the world makes (the start, the places by region, the isles, the walk-check waters, the
+ecology walk's spots and the creatures Precision covers, each list paged with More... and Back) from teleports.json and
+the place database: a spot is a row of `SPOTS` in tools/newworld/teleports.py (a named cell with its reason), a
+creature a row of its `CREATURES` (one body type of newworld/sources/precision/blocks.json, standing where its
+creatures are placed). `check` holds the file to the menu's rules (and,
 given a teleports.json, to its cells):
 
     python3 -m tools.newworld.travel_menu generate [--plugin out/newworld/plugin]
@@ -126,10 +128,12 @@ def generate(plugin: Path, tele: list[dict] | None = None) -> dict:
     place = {p["id"]: p for p in rows("place.jsonl")}
     pages: dict = {}
     by_region: dict[str, list[dict]] = {}
-    walk, spots = [], []
+    walk, spots, creatures = [], [], []
     for t in tele:
         if t["kind"] == "place":
             by_region.setdefault(place[t["id"]]["region_id"], []).append(_item(t["what"], cell=t["coc"]))
+        elif t["kind"] == "creature":
+            creatures.append({"label": t["label"], "cell": t["coc"], "about": t["what"].split(": ", 1)[1]})
         else:
             (spots if t["kind"] == "spot" else walk).append(_item(t["what"], cell=t["coc"]))
     region_items = []
@@ -140,6 +144,8 @@ def generate(plugin: Path, tele: list[dict] | None = None) -> dict:
     pages.update(_chunks("regions", "Places by region", region_items, "root"))
     pages.update(_chunks("walk", "Walk-check waters", walk, "root"))
     pages.update(_chunks("spots", "Walk-check spots", spots, "root"))
+    if creatures:
+        pages.update(_chunks("creatures", "Creatures (Precision)", creatures, "root"))
     # each isle, a worldspace of its own (docs/design/worldspaces.md), a page of its places from the first page: a
     # button moves the player into the isle's worldspace as `coc` does, a loading screen between
     isle_root = []
@@ -147,19 +153,26 @@ def generate(plugin: Path, tele: list[dict] | None = None) -> dict:
         items = sorted((_item(t["what"], cell=t["coc"]) for t in tele if t["kind"] == "place" and t["id"] in members),
                        key=lambda b: b["label"])
         if items:
-            pages.update(_chunks(f"isle-{isle['id']}", isle["name"], items, "root"))
+            pages.update(_chunks(f"isle-{isle['id']}", isle["name"], items, "isles"))
             isle_root.append({"label": isle["name"], "page": f"isle-{isle['id']}"})
+    # the isles share one page from the first: the first page's row of buttons holds no more (ROW_CHARS)
+    if isle_root:
+        pages.update(_chunks("isles", "Isles: each its own worldspace, by boat in the game", isle_root, "root"))
     root = [{"label": "The start", "cell": "ArgoniaNWStart"},
             {"label": "Places", "page": "regions"},
-            *isle_root,
+            *([{"label": "Isles", "page": "isles"}] if isle_root else []),
             {"label": "Waters", "page": "walk"},
             {"label": "Walk spots", "page": "spots"},
+            *([{"label": "Creatures", "page": "creatures"}] if creatures else []),
             *([{"label": "Proving ground", "cell": PROVING_GROUND}] if PROVING_GROUND else [])]
     pages["root"] = {"title": "Argonia Travel\nThe start: where a new game of the new world begins\n"
                               "Places: every place, by region\n"
-                              + "".join(f"{b['label']}: its own worldspace, by boat in the game\n" for b in isle_root)
+                              + ("Isles: " + ", ".join(b["label"] for b in isle_root) + ", each its own worldspace\n"
+                                 if isle_root else "")
                               + "Waters: the walk checks' waters\n"
                               "Walk spots: the walk checks' spots"
+                              + ("\nCreatures: each kind of creature Precision covers, where it stands, to fight"
+                                 if creatures else "")
                               + ("\nProving ground: the quest blocks' stations (docs/design/block-test.md)" if PROVING_GROUND else ""),
                      "buttons": root}
     return {"root": "root", "pages": dict(sorted(pages.items(), key=lambda kv: (kv[0] != "root", kv[0])))}

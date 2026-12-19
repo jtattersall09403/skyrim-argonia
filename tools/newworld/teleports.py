@@ -93,6 +93,12 @@ SPOTS = [
     {"name": "ANWSpotKotherra", "what": "red mud mangroves: Kotherra Mangroves", "near": [-50, -160]},
     {"name": "ANWSpotValleyOfStorms", "what": "storm light: Valley of Storms", "near": [0, -116]},
 ]
+# The creatures Precision covers (owner, #132 item 1): one named cell per body type, where its placed creatures stand,
+# landing on dry clear ground in that very cell; the first candidate cell (hostile ones first) with such ground and
+# no other name wins (newworld/sources/precision/creature_spots.json, `python -m tools.newworld.precision spots`). The
+# cells are the plugin's own grid. The travel menu's page "creatures" lists them.
+CREATURE_SPOTS = REPO / "newworld/sources/precision/creature_spots.json"
+CREATURES = json.loads(CREATURE_SPOTS.read_text())["blocks"] if CREATURE_SPOTS.exists() else []
 for _s in SPOTS:
     WALK.append({**_s, "check": "E", "kind": "spot", "water": ""})
 for _w in WALK:
@@ -396,6 +402,32 @@ def build(plugin: Path, built: Path | None = PLACES, write: bool = True, world_r
         n, shared = name_cell(lnd["cell"], w["name"])
         out.append({"kind": w.get("kind", "walk"), "id": w["name"], "check": w["check"], "what": w["what"], "water": w["water"],
                     "place_cell": list(near), "coc": n, "shared": shared, **lnd})
+    for c in CREATURES:
+        # first a cell of its creatures with dry clear ground of its own; else (creatures of the water) the dry
+        # ground nearest one of their cells, within SEARCH_CELLS; none when no cell of theirs is on this land (the
+        # small test world)
+        inside = [cd for cd in c["candidates"] if g.cx0 <= cd["cell"][0] < g.cx0 + g.cells_x
+                  and g.cy_bottom <= cd["cell"][1] <= g.cy_top]
+        if not inside:
+            continue
+        got = None
+        for own_only in (True, False):
+            for cand in inside:
+                cell = tuple(cand["cell"])
+                lnd = landing(g, h, refs, (cell[0] + 0.5) * su.CELL_UNITS, (cell[1] + 0.5) * su.CELL_UNITS, cell,
+                              lambda cx, cy, own=cell, o=own_only: (cx, cy) not in names and (not o or (cx, cy) == own))
+                if lnd is not None:
+                    got = cand, cell, lnd
+                    break
+            if got:
+                break
+        if got is None:
+            raise ValueError(f"{c['name']}: no dry clear ground within {SEARCH_CELLS} cells of its creatures")
+        cand, cell, lnd = got
+        n, shared = name_cell(lnd["cell"], c["name"])
+        out.append({"kind": "creature", "id": c["name"], "label": c["label"],
+                    "what": f"{c['label']}: {cand['kind'].replace('-', ' ')} in {cand['region']}",
+                    "place_cell": list(cell), "coc": n, "shared": shared, **lnd})
     doc = {"build_id": g.build_id, "world": WORLD, "marker_base": "000032:Skyrim.esm",  # COCMarkerHeading
            "start": start,
            "cells": [{"coc": n, "cell": list(c)} for c, n in sorted(names.items(), key=lambda kv: kv[1]) if n != START_CELL],

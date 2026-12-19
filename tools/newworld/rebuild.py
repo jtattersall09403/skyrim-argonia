@@ -564,6 +564,7 @@ STAGES: tuple[Stage, ...] = (
                  BUILT_PLACES[0], *BUILT_PLACES[2:],
                  "src:tools/newworld/world/lod_models.json", LAID,
                  "src:tools/newworld/world/mapdata.py", "src:tools/newworld/teleports.py",
+                 "src:newworld/sources/precision/creature_spots.json",
                  "src:tools/newworld/world/lodplan.py", "src:tools/newworld/world/units.py",
                  "src:tools/newworld/travel_menu.py", "src:tools/newworld/worldspaces.py", "src:newworld/sources/worldspaces.json",
                  "src:newworld/sources/music/place_cells.json", "ext:out/places/plugin/ArgoniaNWPlaces.esp"),

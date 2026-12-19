@@ -1,0 +1,1130 @@
+{
+ "header": [
+  "# Argonia: Precision's melee collisions for our creatures (owner, #132 item 1). Rendered from",
+  "# newworld/sources/precision/blocks.json by `python -m tools.newworld.precision write`; every bone and attack is",
+  "# measured in newworld/sources/precision/measured.json and held to it by `precision check`."
+ ],
+ "base_left_out": {
+  "0CDD85:Skyrim.esm": {
+   "events": [
+    "AttackStartHowlExplode"
+   ],
+   "why": "Skyrim.esm's WerewolfBeastRace has this attack and Precision_base.toml's werewolf definition leaves it out: Precision's design, kept"
+  }
+ },
+ "blocks": [
+  {
+   "id": "serpent",
+   "label": "Giant snakes",
+   "bptd": [
+    "020CB6:ArgoniaNewWorld.esm"
+   ],
+   "about": [
+    "Giant snake, Kaj-Thux: the world file's copy of Dragonborn's dragon body part data (owner, #128 item 16);",
+    "Precision_base.toml's dragon collisions, named to the copy."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStartBite",
+      "attackStartBiteLeft",
+      "attackStartBiteRight"
+     ],
+     "collisions": [
+      {
+       "node": "NPC Head",
+       "ID": 1,
+       "Scale": 1.5
+      },
+      {
+       "node": "NPC Jaw",
+       "ID": 1,
+       "Scale": 1.5
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStartTail",
+      "attackStartTailLeft",
+      "attackStartTailRight"
+     ],
+     "collisions": [
+      {
+       "node": "NPC Tail4",
+       "ID": 1,
+       "Scale": 1.5
+      },
+      {
+       "node": "NPC Tail5",
+       "ID": 1,
+       "Scale": 1.5
+      },
+      {
+       "node": "NPC Tail6",
+       "ID": 1,
+       "Scale": 1.5
+      },
+      {
+       "node": "NPC Tail7",
+       "ID": 1,
+       "Scale": 2
+      },
+      {
+       "node": "NPC Tail8",
+       "ID": 1,
+       "Scale": 1.5
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStartWingLeft"
+     ],
+     "collisions": [
+      {
+       "node": "NPC LHand",
+       "Rotation": [
+        0,
+        -90,
+        90
+       ],
+       "Translation": [
+        100,
+        -100,
+        0
+       ],
+       "RadiusMult": 4,
+       "LengthMult": 4
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStartWingRight"
+     ],
+     "collisions": [
+      {
+       "node": "NPC RHand",
+       "Rotation": [
+        0,
+        -90,
+        90
+       ],
+       "Translation": [
+        100,
+        -100,
+        0
+       ],
+       "RadiusMult": 4,
+       "LengthMult": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boar",
+   "label": "Boars",
+   "bptd": [
+    "00001D:Skyrim.esm"
+   ],
+   "about": [
+    "Boars (wild boar, brush boar): the default body part data, whose people attacks Precision_base.toml names;",
+    "the boar's own six attacks are added here. Bites and charges on the head capsule and the jaw."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1",
+      "attackStart_AttackLeft1",
+      "attackStart_AttackRight1",
+      "attackStart_ForwardPowerLarge",
+      "attackStart_ForwardPowerShort",
+      "attackStart_StandingPower"
+     ],
+     "collisions": [
+      {
+       "node": "Boar_Head",
+       "Scale": 1.5
+      },
+      {
+       "node": "Boar_Jaw1",
+       "Radius": 8,
+       "Length": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fish",
+   "label": "Fish and crocodiles",
+   "bptd": [
+    "040C6A:Skyrim.esm"
+   ],
+   "about": [
+    "Fish, crocodiles, sharks, eels, sea drakes, leviathan spawn (slaughterfish body part data): bites.",
+    "The head and jaw bones carry no capsule; sized from the neck capsule (radius 7.6, length 15)."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStart_LCross",
+      "AttackStart_LSlash",
+      "AttackStart_RCorss",
+      "AttackStart_RUppercut"
+     ],
+     "collisions": [
+      {
+       "node": "SlaughterfishHead",
+       "Radius": 10,
+       "Length": 25
+      },
+      {
+       "node": "SlaughterfishJaw",
+       "Radius": 8,
+       "Length": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "horker",
+   "label": "Leeches and snails",
+   "bptd": [
+    "08CA6B:Skyrim.esm"
+   ],
+   "about": [
+    "Leeches, giant snail, voriplasm (horker body part data): bites and lunges on the head capsule and jaw."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack2",
+      "attackStart_AttackLeft1",
+      "attackStart_AttackLeft2",
+      "attackStart_AttackRight1",
+      "attackStart_ForwardPowerShort",
+      "attackStart_HorkerSwim"
+     ],
+     "collisions": [
+      {
+       "node": "Horker_Head01",
+       "Scale": 1.5
+      },
+      {
+       "node": "Horker_JawBone",
+       "Radius": 12,
+       "Length": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "canine",
+   "label": "Hounds and alit",
+   "bptd": [
+    "04FBF5:Skyrim.esm"
+   ],
+   "about": [
+    "Alit, bog dog, kagouti, guar hound, wamasu (dog body part data): bites on the head capsule and jaw; the",
+    "wamasu's side swipes add the front paw."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1",
+      "attackStart_Attack2",
+      "attackStart_ForwardPower",
+      "attackStart_ForwardPowerShort",
+      "attackStart_SkeeverLungeLong",
+      "attackStart_SkeeverLungeMedium",
+      "attackStart_SkeeverLungeShort",
+      "attackStart_StandingPower"
+     ],
+     "collisions": [
+      {
+       "node": "Canine_Head",
+       "Scale": 1.5
+      },
+      {
+       "node": "Canine_JawBone",
+       "Radius": 8,
+       "Length": 18
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_AttackLeft1",
+      "attackStart_AttackLeft2"
+     ],
+     "collisions": [
+      {
+       "node": "Canine_Head",
+       "Scale": 1.5
+      },
+      {
+       "node": "Canine_LFrontLegPalm",
+       "Scale": 2
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_AttackRight1",
+      "attackStart_AttackRight2"
+     ],
+     "collisions": [
+      {
+       "node": "Canine_Head",
+       "Scale": 1.5
+      },
+      {
+       "node": "Canine_RFrontLegPalm",
+       "Scale": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sabrecat",
+   "label": "Big cats and lizards",
+   "bptd": [
+    "020E26:Skyrim.esm"
+   ],
+   "about": [
+    "Stalker cat, megalania, wamasu, swamp leviathan (sabre cat body part data): bites on the head and jaw,",
+    "paw swipes on the hand and forearm of their side."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1",
+      "attackStart_Attack2",
+      "attackStart_ForwardPower",
+      "attackStart_ForwardPowerShort"
+     ],
+     "collisions": [
+      {
+       "node": "Sabrecat_Head [Head]",
+       "Scale": 1.5
+      },
+      {
+       "node": "Sabrecat_Head[jaw]",
+       "Radius": 10,
+       "Length": 20
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_AttackLeft1",
+      "attackStart_AttackLeft2"
+     ],
+     "collisions": [
+      {
+       "node": "Sabrecat_LeftHand[LHnd]",
+       "Scale": 2
+      },
+      {
+       "node": "Sabrecat_LeftForearm[LFar]"
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_AttackRight1",
+      "attackStart_AttackRight2"
+     ],
+     "collisions": [
+      {
+       "node": "Sabrecat_RightHand[RHnd]",
+       "Scale": 2
+      },
+      {
+       "node": "Sabrecat_RightForearm[RFar]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spider",
+   "label": "Spiders and dreugh",
+   "bptd": [
+    "017929:Skyrim.esm"
+   ],
+   "about": [
+    "Giant spider, dreugh, shroom beetle, giant squid (frostbite spider body part data): bites on the fangs and",
+    "head (no capsule: sized from the claw capsule, radius 6.6), chops on the claw of their side."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStartLungeBite",
+      "attackStart",
+      "attackStart_Bite1",
+      "attackStart_Bite2",
+      "bashPowerStart",
+      "bashStart"
+     ],
+     "collisions": [
+      {
+       "node": "NPC Head [Head]",
+       "Radius": 14,
+       "Length": 20
+      },
+      {
+       "node": "FangL[00]",
+       "Radius": 5,
+       "Length": 20
+      },
+      {
+       "node": "FangR[00]",
+       "Radius": 5,
+       "Length": 20
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_LeftChop"
+     ],
+     "collisions": [
+      {
+       "node": "ArmLClaw",
+       "Scale": 1.5
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_RightChop"
+     ],
+     "collisions": [
+      {
+       "node": "ArmRClaw",
+       "Scale": 1.5
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_ComboChop"
+     ],
+     "collisions": [
+      {
+       "node": "ArmLClaw",
+       "Scale": 1.5
+      },
+      {
+       "node": "ArmRClaw",
+       "Scale": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chaurus",
+   "label": "Centipedes",
+   "bptd": [
+    "059060:Skyrim.esm"
+   ],
+   "about": [
+    "Giant centipede, rootworm (chaurus body part data): bites and head bashes on the head capsule and pincers",
+    "(no capsule: sized from the hand capsule), chops and side swipes on the foreleg of their side."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStartLungeBite",
+      "attackStart_Bite1",
+      "attackStart_Bite2",
+      "AttackStart_LBite4",
+      "AttackStart_RBite3",
+      "AttackStart_LHeadBash",
+      "AttackStart_RHeadBash"
+     ],
+     "collisions": [
+      {
+       "node": "NPC Head [Head]",
+       "Scale": 1.2
+      },
+      {
+       "node": "Head[LeftPincher]",
+       "Radius": 5,
+       "Length": 20
+      },
+      {
+       "node": "Head[RightPincher]",
+       "Radius": 5,
+       "Length": 20
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_LeftChop",
+      "AttackStart_LeftSide"
+     ],
+     "collisions": [
+      {
+       "node": "L UpperArm[LLar]"
+      },
+      {
+       "node": "L UpperArm[LHnd]",
+       "Scale": 2
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_RightChop",
+      "AttackStart_RightSide"
+     ],
+     "collisions": [
+      {
+       "node": "R UpperArm[RLar]"
+      },
+      {
+       "node": "R UpperArm[RHnd]",
+       "Scale": 2
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_ComboChop"
+     ],
+     "collisions": [
+      {
+       "node": "L UpperArm[LLar]"
+      },
+      {
+       "node": "R UpperArm[RLar]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flyer",
+   "label": "Flying insects",
+   "bptd": [
+    "02028D:ArgoniaNewWorld.esm"
+   ],
+   "about": [
+    "Hackwing, giant mosquito, hummingbird, meganeura (our copy of Dawnguard's chaurus flyer body part data):",
+    "strikes and dives on the head and the two forelimb palms."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackPowerStart_GroundDive",
+      "attackPowerStart_PowerAttack",
+      "attackStart_AttackLtoR",
+      "attackStart_AttackRtoL"
+     ],
+     "collisions": [
+      {
+       "node": "ChaurusFlyerHead",
+       "Scale": 2
+      },
+      {
+       "node": "ChaurusFlyerLArmPalm",
+       "Scale": 1.5
+      },
+      {
+       "node": "ChaurusFlyerRArmPalm",
+       "Scale": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snake",
+   "label": "Snakes",
+   "bptd": [
+    "0538F9:Skyrim.esm"
+   ],
+   "about": [
+    "Moon adder, tree viper, giant centipede (ice wraith body part data): strikes on the head (a box, not a",
+    "capsule) and jaw, sized by hand."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackPowerStart_GroundDive",
+      "attackPowerStart_PowerAttack",
+      "attackStart_AttackLtoR",
+      "attackStart_AttackRtoL"
+     ],
+     "collisions": [
+      {
+       "node": "IW Head",
+       "Radius": 10,
+       "Length": 25
+      },
+      {
+       "node": "IW Jaw",
+       "Radius": 6,
+       "Length": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "netch",
+   "label": "Netch and jellies",
+   "bptd": [
+    "0201A5:ArgoniaNewWorld.esm"
+   ],
+   "about": [
+    "Netch, swamp jelly, stinging jelly (our copy of Dragonborn's netch body part data): tentacle lashes on the",
+    "tips of the front and middle arms of their side."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStartLeft"
+     ],
+     "collisions": [
+      {
+       "node": "NetchFrontLeftArm04"
+      },
+      {
+       "node": "NetchFrontLeftArm05"
+      },
+      {
+       "node": "NetchMidLeftArm04"
+      },
+      {
+       "node": "NetchMidLeftArm05"
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStartRight"
+     ],
+     "collisions": [
+      {
+       "node": "NetchFrontRightArm04"
+      },
+      {
+       "node": "NetchFrontRightArm05"
+      },
+      {
+       "node": "NetchMidRightArm04"
+      },
+      {
+       "node": "NetchMidRightArm05"
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStartPowerStanding"
+     ],
+     "collisions": [
+      {
+       "node": "NetchFrontLeftArm05"
+      },
+      {
+       "node": "NetchFrontRightArm05"
+      },
+      {
+       "node": "NetchMidLeftArm05"
+      },
+      {
+       "node": "NetchMidRightArm05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skeever",
+   "label": "Rats and otters",
+   "bptd": [
+    "0264EF:Skyrim.esm"
+   ],
+   "about": [
+    "Marsh rat, otters, spitting lizard, wild lizard steed (skeever body part data): bites on the head capsule and",
+    "jaw (no capsule: sized from the head capsule, radius 7.1)."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1",
+      "attackStart_Attack2",
+      "attackStart_ForwardPower",
+      "attackStart_SkeeverLungeLong",
+      "attackStart_SkeeverLungeMedium",
+      "attackStart_SkeeverLungeShort"
+     ],
+     "collisions": [
+      {
+       "node": "HEAD",
+       "Scale": 1.5
+      },
+      {
+       "node": "Jaw",
+       "Radius": 6,
+       "Length": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mudcrab",
+   "label": "Crabs",
+   "bptd": [
+    "0BA549:Skyrim.esm"
+   ],
+   "about": [
+    "Mudcrab, burglar crab, giant spider crab (mudcrab body part data): pinches on the claw of their side."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStart_LeftChop",
+      "AttackStart_LSide"
+     ],
+     "collisions": [
+      {
+       "node": "Mcrab_LClaw",
+       "Scale": 1.2
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_RightChop",
+      "AttackStart_RSide"
+     ],
+     "collisions": [
+      {
+       "node": "Mcrab_RClaw",
+       "Scale": 1.2
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStartLungeBite",
+      "AttackStart_ComboChop"
+     ],
+     "collisions": [
+      {
+       "node": "Mcrab_LClaw",
+       "Scale": 1.2
+      },
+      {
+       "node": "Mcrab_RClaw",
+       "Scale": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mammoth",
+   "label": "Turtles and spike ox",
+   "bptd": [
+    "059255:Skyrim.esm"
+   ],
+   "about": [
+    "Turtles, haj-mota, spike ox (mammoth body part data): butts and bites on the head capsule, the stamp on",
+    "the two front feet."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1",
+      "attackStart_Attack2",
+      "attackStart_AttackLeft1",
+      "attackStart_AttackRight1",
+      "attackStart_ForwardPower"
+     ],
+     "collisions": [
+      {
+       "node": "Mammoth Head"
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_StandingPower"
+     ],
+     "collisions": [
+      {
+       "node": "Mammoth Front L Foot",
+       "Scale": 1.5
+      },
+      {
+       "node": "Mammoth Front R Foot",
+       "Scale": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deer",
+   "label": "Deer and mudrunners",
+   "bptd": [
+    "076B30:Skyrim.esm"
+   ],
+   "about": [
+    "Marsh deer, mudrunner, wild lizard steed (deer body part data): butts and bites on the skull capsule, the",
+    "rear on the front hooves."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1",
+      "attackStart_Attack2",
+      "attackStart_AttackLeft1",
+      "attackStart_AttackLeft2",
+      "attackStart_AttackRight1",
+      "attackStart_AttackRight2",
+      "attackStart_ForwardPower",
+      "attackStart_ForwardPowerShort",
+      "attackStart_SkeeverLungeLong",
+      "attackStart_SkeeverLungeMedium",
+      "attackStart_SkeeverLungeShort"
+     ],
+     "collisions": [
+      {
+       "node": "ElkScull",
+       "Scale": 1.5
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_StandingPower"
+     ],
+     "collisions": [
+      {
+       "node": "ElkLFrontHoof",
+       "Scale": 2
+      },
+      {
+       "node": "ElkRFrontHoof",
+       "Scale": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goat",
+   "label": "Goats",
+   "bptd": [
+    "06F276:Skyrim.esm"
+   ],
+   "about": [
+    "Mountain goat (goat body part data): butts on the head capsule, the rear on the front feet."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1",
+      "attackStart_ForwardPower"
+     ],
+     "collisions": [
+      {
+       "node": "Goat_Head01",
+       "Scale": 1.5
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_StandingPower"
+     ],
+     "collisions": [
+      {
+       "node": "Goat_LFrontLegPalm",
+       "Scale": 2
+      },
+      {
+       "node": "Goat_RFrontLegPalm",
+       "Scale": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spriggan",
+   "label": "Miregaunts and giants",
+   "bptd": [
+    "0A0420:Skyrim.esm"
+   ],
+   "about": [
+    "Miregaunt, marsh giant (spriggan body part data): swipes on the hand and forearm of their side, both for the power attacks."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_L1"
+     ],
+     "collisions": [
+      {
+       "node": "NPC L Hand [LHnd]",
+       "Scale": 2
+      },
+      {
+       "node": "NPC L Forearm [LLar]"
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_R1"
+     ],
+     "collisions": [
+      {
+       "node": "NPC R Hand [RHnd]",
+       "Scale": 2
+      },
+      {
+       "node": "NPC R Forearm [RLar]"
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_PowerAttackForward",
+      "attackStart_PowerAttackForwardShort",
+      "bashStart"
+     ],
+     "collisions": [
+      {
+       "node": "NPC L Hand [LHnd]",
+       "Scale": 2
+      },
+      {
+       "node": "NPC R Hand [RHnd]",
+       "Scale": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atronach",
+   "label": "Grove guardian",
+   "bptd": [
+    "08691C:Skyrim.esm"
+   ],
+   "about": [
+    "Treant grove guardian (flame atronach body part data): swipes on the hand and forearm of their side."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_L1"
+     ],
+     "collisions": [
+      {
+       "node": "FireAtronach_L Hand [LHnd]",
+       "Scale": 2
+      },
+      {
+       "node": "FireAtronach_L Forearm [LLar]"
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_R1"
+     ],
+     "collisions": [
+      {
+       "node": "FireAtronach_R Hand [RHnd]",
+       "Scale": 2
+      },
+      {
+       "node": "FireAtronach_R Forearm [RLar]"
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_PowerAttackForward1",
+      "attackStart_PowerAttackForward2"
+     ],
+     "collisions": [
+      {
+       "node": "FireAtronach_L Hand [LHnd]",
+       "Scale": 2
+      },
+      {
+       "node": "FireAtronach_R Hand [RHnd]",
+       "Scale": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wisp",
+   "label": "Lamias",
+   "bptd": [
+    "042529:Skyrim.esm"
+   ],
+   "about": [
+    "Lamia, ancient lamia queen (wispmother body part data): swipes and pushes on both hands and forearms."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1",
+      "attackStart_Attack2",
+      "attackStart_TouchPush",
+      "bashStart"
+     ],
+     "collisions": [
+      {
+       "node": "Wisp L Hand",
+       "Scale": 2
+      },
+      {
+       "node": "Wisp L Forearm"
+      },
+      {
+       "node": "Wisp R Hand",
+       "Scale": 2
+      },
+      {
+       "node": "Wisp R Forearm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "witchlight",
+   "label": "Wisps",
+   "bptd": [
+    "086F43:Skyrim.esm"
+   ],
+   "about": [
+    "Wisp (witchlight body part data): its body is a box, no capsule; a sphere of its size set by hand."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack1"
+     ],
+     "collisions": [
+      {
+       "node": "Witchlight Body",
+       "Radius": 15,
+       "Length": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "draugr",
+   "label": "Restless dead",
+   "bptd": [
+    "048C13:Skyrim.esm"
+   ],
+   "about": [
+    "Bog blight, restless dead (draugr body part data): weapon attacks on the held weapon, unarmed on the hands,",
+    "as Precision_base.toml defines them for people."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart1HMBackSlash",
+      "attackStart1HMForwardPower",
+      "attackStart1HMPowerChop",
+      "attackStart1HMPowerSlash",
+      "attackStart1HMSwipe",
+      "attackStart1HMX2",
+      "attackStart2HMBackSwipe",
+      "attackStart2HMForwardPowerChop",
+      "attackStart2HMForwardSwipe",
+      "attackStart2HMPowerChop",
+      "attackStart2HMSlash",
+      "attackStartGSBackSlash",
+      "attackStartGSChop",
+      "attackStartGSForwardPowerB",
+      "attackStartGSX2"
+     ],
+     "collisions": [
+      {
+       "node": "WEAPON"
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStartH2HRight"
+     ],
+     "collisions": [
+      {
+       "node": "NPC R Hand [RHnd]",
+       "Translation": [
+        -25,
+        0,
+        15
+       ],
+       "Scale": 3,
+       "LengthMult": 2
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStartH2HLeft"
+     ],
+     "collisions": [
+      {
+       "node": "NPC L Hand [LHnd]",
+       "Translation": [
+        25,
+        0,
+        15
+       ],
+       "Scale": 3,
+       "LengthMult": 2
+      }
+     ]
+    },
+    {
+     "events": [
+      "bashStart"
+     ],
+     "collisions": [
+      {
+       "node": "WEAPON",
+       "Translation": [
+        -25,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
