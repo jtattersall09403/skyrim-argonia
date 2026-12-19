@@ -1160,4 +1160,5 @@
 {"item": "ask:i131-placing-quality", "state": "start", "by": "deliver ab79cd0e6e67f7160 (placing-131.md)", "evidence": "deliver ab79cd0e6e67f7160 (placing-131.md)", "at": "2026-12-19T22:40:09Z"}
 {"item": "ask:i131-kit-seams-and-stalls", "state": "start", "by": "place-drafters: South Watch a166962c5e9fb5283, Giovesse a805c6f2f9d4b0002, Gideon abd8557d2804b9965", "evidence": "place-drafters: South Watch a166962c5e9fb5283, Giovesse a805c6f2f9d4b0002, Gideon abd8557d2804b9965", "at": "2026-12-19T22:53:40Z"}
 {"item": "ask:i131-33:landed", "state": "done", "evidence": "d7979a264: Place skills: every seam where a built piece meets the ground dressed its full length (seams tool); an empty kit pitch m", "at": "2026-12-19T22:56:31Z"}
+{"item": "ask:i131-placing-quality", "state": "start", "by": "placing-131", "evidence": "placing-131", "at": "2026-12-19T23:04:22Z", "lane": "worktree-agent-ab79cd0e6e67f7160"}
 {"item": "ask:i131-land-first-time:landed", "state": "done", "evidence": "49960589f, 01cec7041, cbd85922e; lane check 16-35 s on Helstrom's seven states (was 329-1592 s); CLAUDE.md line", "at": "2026-12-19T23:04:42Z"}
