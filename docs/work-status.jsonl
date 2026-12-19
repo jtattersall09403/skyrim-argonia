@@ -1153,3 +1153,4 @@
 {"item": "ask:i131-skills-review", "state": "start", "by": "deliver a81a82b4708f91e67 (skills-review-131.md)", "evidence": "deliver a81a82b4708f91e67 (skills-review-131.md)", "at": "2026-12-19T21:54:07Z"}
 {"item": "ask:i131-gideon-cast:landed", "state": "done", "evidence": "460500dae: Places: the cast in the owner's order (who runs it and the state first), built things first, guards' beds as Skyrim's; k", "at": "2026-12-19T21:59:19Z"}
 {"item": "ask:i131-34:landed", "state": "done", "evidence": "460500dae: Places: the cast in the owner's order (who runs it and the state first), built things first, guards' beds as Skyrim's; k", "at": "2026-12-19T21:59:19Z"}
+{"item": "ask:i131-34:landed", "state": "done", "evidence": "c11c9a576: Place skills: a place lands in pieces, others' waits first; kit findings settled by a rule in the check", "at": "2026-12-19T22:00:33Z"}
