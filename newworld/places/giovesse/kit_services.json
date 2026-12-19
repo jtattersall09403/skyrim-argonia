@@ -1,0 +1,30 @@
+{
+ "buildings": [
+  {
+   "section": "Giovesse hut 1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Giovesse hut 2",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Giovesse hut 3",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  }
+ ],
+ "stations": [],
+ "signs": []
+}
