@@ -7593,7 +7593,7 @@
     },
     {
      "path": "SKSE/Plugins/CommunityShaders/Weathers/0xA6858~Skyrim.esm.json",
-     "text": "{\"_argonia\": {\"weather\": \"WorldMapWeather\", \"map\": true}, \"featureSettings\": {\"ExponentialHeightFog\": {\"__enabled\": true, \"Fog Density\": 0.00298, \"Fog Height\": 22000.0, \"Fog Height Falloff\": 0.001, \"Start Distance\": 0.0, \"disableVanillaFog\": true, \"volumetricFogEnabled\": false, \"Directional Inscattering Multiplier\": 0.6, \"Original Fog Color Amount\": 0.25, \"Fog Inscattering Color\": [0.8, 0.74, 0.5, 1.0], \"Inscattering Cubemap Tint\": [1.0, 1.0, 1.0, 0.0], \"Volumetric Albedo\": [0.8, 0.74, 0.5, 1.0]}}}\n"
+     "text": "{\"_argonia\": {\"weather\": \"WorldMapWeather\", \"map\": true}, \"featureSettings\": {\"ExponentialHeightFog\": {\"__enabled\": true, \"Fog Density\": 0.00112, \"Fog Height\": 22000.0, \"Fog Height Falloff\": 0.001, \"Start Distance\": 0.0, \"disableVanillaFog\": true, \"volumetricFogEnabled\": false, \"Directional Inscattering Multiplier\": 0.6, \"Original Fog Color Amount\": 0.0, \"Fog Inscattering Color\": [0.52, 0.64, 0.46, 1.0], \"Inscattering Cubemap Tint\": [1.0, 1.0, 1.0, 0.0], \"Volumetric Albedo\": [0.52, 0.64, 0.46, 1.0]}}}\n"
     }
    ],
    "ai_clause_evidence": {
