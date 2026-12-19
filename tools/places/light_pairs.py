@@ -91,6 +91,11 @@ def table(ev: dict, shapes=None) -> tuple[dict, list[dict]]:
                    None: "its name names no kind of light source"}[cls]
             left.append({"base": b["base"], "edid": b.get("edid") or "", "type": b.get("type"), "why": why})
             continue
+        if cls == "fungus" and int(b["placed"]) >= MIN_LIT:
+            # a mushroom glows only where its makers light it: placed this often and never lit, it is a plain one
+            left.append({"base": b["base"], "edid": b.get("edid") or "", "type": b.get("type"),
+                         "why": f"a fungus its makers placed {int(b['placed'])} times and never lit (it does not glow)"})
+            continue
         got = shapes(b.get("model")) if shapes is not None and b.get("model") else None
         if got is None:
             left.append({"base": b["base"], "edid": b.get("edid") or "", "type": b.get("type"), "why": "no mesh the game would draw"})

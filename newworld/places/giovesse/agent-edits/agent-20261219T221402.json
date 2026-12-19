@@ -1,0 +1,76 @@
+{
+ "save_id": "agent-20261219T221402",
+ "place_id": "giovesse",
+ "name": "the swamp fungus carries no light: it does not glow",
+ "at": "2026-12-19T22:14:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK013DHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK013DHPLACEL",
+    "base": "Skyrim.esm:08799C",
+    "kind": "light",
+    "pos": [
+     -235297.3,
+     4104.4,
+     935.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK013DHPLACE",
+     "dz": 23.7
+    },
+    "why": "the light King of the Murkmire.esp:046143 carries where the game places it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:14:02Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK014DHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK014DHPLACEL",
+    "base": "Skyrim.esm:08799C",
+    "kind": "light",
+    "pos": [
+     -235187.3,
+     4099.4,
+     935.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK014DHPLACE",
+     "dz": 23.7
+    },
+    "why": "the light King of the Murkmire.esp:046143 carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T22:14:02Z"
+  }
+ ]
+}

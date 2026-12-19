@@ -25,7 +25,9 @@ Every thing is put in position by the one recipe, `place-look`, Placing a thing:
   place with a light beside it, that light and its offset in the thing's own frame). The `lights` stage, `look place`
   and the studio's Add things all add it, seated on the thing; `draft check` fails an added source without it. A thing
   that looks lit but was never placed lit takes the light of the measured thing of its class nearest its size, at the
-  flame or glow its own mesh shows; one named an unlit variant, or not a source at all, gets none.
+  flame or glow its own mesh shows; one named an unlit variant, or not a source at all, gets none, and so does a
+  mushroom its makers placed three times or more and never lit (a plain one, not a glowing one). Whatever `look place`
+  adds, read its light row in the output: a light on a thing that does not glow in the game is deleted at once.
   A new source plugin is measured again (`ArgoniaPlacesBuild lightpairs`, then `python -m tools.places.light_pairs`)
   before its things are added. A regeneration keeps the committed row of every base a place already sets and lists
   each it kept with the row it would have become; change one only by editing its row after looking at the places that

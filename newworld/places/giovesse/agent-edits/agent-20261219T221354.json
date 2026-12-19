@@ -1,0 +1,234 @@
+{
+ "save_id": "agent-20261219T221354",
+ "place_id": "giovesse",
+ "name": "ash yams to pick in the two yam beds and swamp fungus at the castle wall's foot (give harvest-common)",
+ "at": "2026-12-19T22:13:54Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK010DHPLACE",
+    "base": "Dragonborn.esm:0206E8",
+    "kind": "flora",
+    "pos": [
+     -235275.0,
+     3860.0,
+     935.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "yams to pick in the hut beds' yam row (give harvest-common)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:13:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK011DHPLACE",
+    "base": "Dragonborn.esm:0206E8",
+    "kind": "flora",
+    "pos": [
+     -235215.0,
+     3990.0,
+     935.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "yams to pick in the hut beds' yam row (give harvest-common)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T22:13:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK012DHPLACE",
+    "base": "Dragonborn.esm:0206E8",
+    "kind": "flora",
+    "pos": [
+     -232941.0,
+     4100.0,
+     935.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "yams to pick in the east yam bed (give harvest-common)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T22:13:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK013DHPLACE",
+    "base": "King of the Murkmire.esp:046143",
+    "kind": "flora",
+    "pos": [
+     -235300.0,
+     4110.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "swamp fungus at the foot of the castle wall, free to pick (give harvest-common)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-19T22:13:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK013DHPLACEL",
+    "base": "Skyrim.esm:08799C",
+    "kind": "light",
+    "pos": [
+     -235297.3,
+     4104.4,
+     935.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK013DHPLACE",
+     "dz": 23.7
+    },
+    "why": "the light King of the Murkmire.esp:046143 carries where the game places it"
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-19T22:13:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK014DHPLACE",
+    "base": "King of the Murkmire.esp:046143",
+    "kind": "flora",
+    "pos": [
+     -235190.0,
+     4105.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "swamp fungus at the foot of the castle wall, free to pick (give harvest-common)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-19T22:13:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK014DHPLACEL",
+    "base": "Skyrim.esm:08799C",
+    "kind": "light",
+    "pos": [
+     -235187.3,
+     4099.4,
+     935.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK014DHPLACE",
+     "dz": 23.7
+    },
+    "why": "the light King of the Murkmire.esp:046143 carries where the game places it"
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-19T22:13:54Z"
+  }
+ ]
+}

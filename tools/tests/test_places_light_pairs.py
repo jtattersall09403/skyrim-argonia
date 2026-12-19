@@ -34,6 +34,18 @@ def test_never_lit_sources_take_their_class_light_at_their_own_mesh_offset_and_u
     assert {r["base"]: r["why"].split(" (")[0] for r in left} == {"S:3": "an unlit variant", "S:4": "not a light source"}
 
 
+def test_a_mushroom_its_makers_place_often_and_never_light_stays_dark():
+    ev = {"plugins": [], "lights": 3, "bound": 3, "bases": [
+        {"base": "S:1", "edid": "GlowingMushroom", "model": "g.nif", "type": "STAT", "placed": 10,
+         "lights": [["L:1", 0, 0, 10], ["L:1", 0, 0, 12], ["L:1", 0, 0, 11]]},
+        {"base": "S:2", "edid": "FloraMushroom01SmallMud", "model": "m.nif", "type": "STAT", "placed": 4, "lights": []},
+        {"base": "S:3", "edid": "OurMushroom", "model": "o.nif", "type": "STAT", "placed": 1, "lights": []}]}
+    t, left = lp.table(ev, lambda m: ([0, 0, 5.0], 20.0))
+    assert set(t) == {"S:1", "S:3"}
+    assert [r["base"] for r in left] == ["S:2"] and "never lit" in left[0]["why"]
+    assert "King of the Murkmire.esp:046143" not in lp.pairs()   # the committed table agrees
+
+
 def test_the_committed_table_lights_a_burning_campfire():
     t = lp.pairs()
     assert len(t) > 100
