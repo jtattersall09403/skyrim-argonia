@@ -89,6 +89,17 @@ BARE_TREE = re.compile(r"leafless|leefless|dead|dry|twig|trunk|stump|snag")
 # A place's static gets a full-model rule from this bounds diagonal (a house, a tower, a temple, a hull; a tent, a boat,
 # a post is drawn in the loaded cells only, as Skyrim's own clutter-sized architecture), and never a flora model:
 PLACE_MAGNITUDE = 1024.0
+# A place's building under the large-static floor (a hut, a small house, a wall run, a gate, a watchtower) reaches the
+# world map too: drawn at LOD16 alone (its LOD4 and LOD8 stay the loaded cells'), by its full model when the block's
+# LOD16 budget allows, else by a derived LOD model (the map is Skyrim's own bar: its cities read there, Whiterun's
+# LOD16 block carries 20,323 triangles, Riften's 10,827 to 15,818: 48 Tamriel LOD16 .bto, p90 14,748).
+BUILDING_MAGNITUDE, BUILDING_HEIGHT = 450.0, 100.0
+BUILDING_WORDS = re.compile(r"house|hut\b|hall|tower|wall|stockade|palisade|gate|temple|dwelling|entrance|dome|longhouse|keep|"
+                            r"platform|shack|lodge|inn\b|cabin|manor|castle|fort|ext_|exttower|ziggurat|pyramid|shrine|building")
+NOT_BUILDING = re.compile(r"boat|ship|dock|walkway|bridge|tent|stairs|steps|clutter|rubble|marker|root|rope|post\b|"
+                          r"\\trees\\|\\plants\\|flora|rock|stump|log\d|debris|mushroom|bunting|fence|banner|sign|posts")
+# a place's large static of these is never drawn at LOD16 (Skyrim gives rocks, stumps and plants none)
+FAR_SKIP = re.compile(r"rock|stump|debris|mushroom|root|rope|rubble|\\trees\\|\\plants\\|flora|posts")
 PLACE_FLORA = ("\\trees\\", "\\plants\\", "\\vurt\\", "\\flora\\")
 # A place row flagged visible_when_distant (the reference flag Skyrim.esm sets on 10,149 of the 16,494 refs whose base
 # has distant LOD) is a landmark: its own reference rule, at LOD4, LOD8 and LOD16 as Skyrim's landmark LOD models are
@@ -196,7 +207,7 @@ def budget(rows: list[dict], blocks: dict, tris: dict) -> dict:
     accepted rules put in each block, {level: Counter}."""
     by_model: dict[str, list[dict]] = {}
     for r in rows:
-        if r["mech"] == "object":
+        if r["mech"] == "object" and r.get("lod4", True):
             by_model.setdefault(r.get("mask") or r["model"].lower(), []).append(r)  # a landmark: its own rule
     load = {4: collections.Counter(), 8: collections.Counter()}
     for model, rs in sorted(by_model.items(), key=lambda kv: -max(r["magnitude"] for r in kv[1])):
@@ -216,41 +227,89 @@ def budget(rows: list[dict], blocks: dict, tris: dict) -> dict:
             continue
         for lvl in add:
             load[lvl].update(add[lvl])
-    far_levels(rows, blocks, tris, load)
     for r in rows:
         if r["mech"] == "object":
-            r["block_peak"] = {lvl: max((load[lvl][k] for k in blocks[r["source"]].get(lvl, ())), default=0) for lvl in (4, 8, 16)}
+            r["block_peak"] = {lvl: max((load[lvl][k] for k in blocks[r["source"]].get(lvl, ())), default=0) for lvl in (4, 8)}
     return load
 
 
-def far_levels(rows: list[dict], blocks: dict, tris: dict, load: dict) -> None:
-    """A place's large statics (a house, a tower, a temple, a hull: the PLACE_MAGNITUDE rule) also at LOD8 and LOD16, the
-    level the world map draws objects from, inside each block's BUDGET beside what is already in it (a landmark's own
-    three levels and every full-model rule's LOD8). Largest first: a model that would carry any LOD8 or LOD16 block past
-    BUDGET keeps its LOD4 rule alone, so a crowded block drops its smallest buildings' LOD16 first. A rule is per model,
-    so a model's bases go together. Fills load[16]; load[8] grows by what is taken."""
+def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: dict) -> None:
+    """The world map's level for a place's buildings: LOD16, inside each block's BUDGET[16] beside what is already in it
+    (a landmark's own three levels first). Largest first, a model's bases together (a rule is per model):
+      - a large static drawn at LOD4 (the PLACE_MAGNITUDE rule) also at LOD8 and LOD16 by the same model, when no LOD8
+        or LOD16 block would pass its BUDGET; else it keeps LOD4 alone;
+      - a building under that floor, or a large one the LOD4 budget refused: at LOD16 alone, by its full model when it
+        fits, else by a derived LOD model (lodmodels.py: <model>_lod_0.nif, LOD_RATIO of the triangles, at most LOD_MAX)
+        shrunk to what the crowded block has room for (its target joins lod_targets); drawn once made, owed till then;
+        a block with no room for LOD_MIN triangles a building drops that building: the smallest go first.
+    Fills load[8] and load[16]; load[16] holds what is taken."""
     load.setdefault(16, collections.Counter())
     for r in rows:  # a landmark's LOD16 is its own rule, counted first
-        if r["mech"] == "object" and r.get("lod16") and r.get("landmark"):
+        if r.get("landmark") and r.get("lod16") and r["mech"] in ("object", "lodmodel"):
+            t = r.get("lod_triangles") or r.get("triangles") or 0
             for k, v in blocks[r["source"]].get(16, {}).items():
-                load[16][k] += v * (r.get("triangles") or 0)
+                load[16][k] += v * t
     by_model: dict[str, list[dict]] = {}
     for r in rows:
-        if r["mech"] == "object" and r.get("cls") == "place" and not r.get("landmark") and r.get("triangles"):
-            by_model.setdefault(r["model"].lower(), []).append(r)
-    for model, rs in sorted(by_model.items(), key=lambda kv: -max(r["magnitude"] for r in kv[1])):
-        t = rs[0]["triangles"]
-        add = {8: collections.Counter(), 16: collections.Counter()}
-        for r in rs:
-            for lvl in (8, 16):
-                for k, v in blocks[r["source"]].get(lvl, {}).items():
-                    add[lvl][k] += v * t
-        if any(load[lvl][k] + v > BUDGET[lvl] for lvl in add for k, v in add[lvl].items()):
+        if r.get("cls") != "place" or r.get("landmark") or not r.get("triangles"):
             continue
+        if FAR_SKIP.search(_model(r)):
+            continue
+        if r["mech"] in ("object", "lodmodel") or (r["mech"] == "none" and r.get("heavy")):
+            by_model.setdefault(_model(r), []).append(r)
+    for model, rs in sorted(by_model.items(), key=lambda kv: -max(r["magnitude"] for r in kv[1])):
+        full = rs[0]["triangles"]
+        planned = rs[0]["mech"] == "none" and model in targets  # LOD4 by a derived model owed: the same model at LOD16
+        lod4 = rs[0]["mech"] in ("object", "lodmodel") and rs[0].get("lod4", True) or planned
+        if rs[0]["mech"] == "lodmodel":  # drawn at LOD4 by its derived model: the same model at LOD16
+            full = rs[0]["lod_triangles"]
+        elif planned:
+            full = targets[model]
+
+        def room(t: int, lvls: tuple) -> bool:
+            return all(load[lvl][k] + v * t <= BUDGET[lvl] for lvl in lvls for r in rs for k, v in blocks[r["source"]].get(lvl, {}).items())
+
+        def take(t: int, lvls: tuple) -> None:
+            for lvl in lvls:
+                for r in rs:
+                    for k, v in blocks[r["source"]].get(lvl, {}).items():
+                        load[lvl][k] += v * t
+        lvls = (8, 16) if lod4 and rs[0]["mech"] == "object" else (16,)
+        if room(full, lvls):
+            take(full, lvls)
+            for r in rs:
+                r["lod16"] = True
+                r["lod8"] = r["lod8"] or lvls == (8, 16)
+                if not lod4:
+                    r.update(mech="object", lod4=False, lod8=False, heavy=False,
+                             why="a place's building: its full model at LOD16 alone, for the world map")
+            continue
+        if lod4:  # a drawn-at-LOD4 large static that does not fit LOD8 and LOD16 keeps LOD4 alone
+            continue
+        t0 = max(LOD_MIN, min(LOD_MAX, round(full * LOD_RATIO), full))
+        t = t0
         for r in rs:
-            r["lod8"] = r["lod16"] = True
-        for lvl in add:
-            load[lvl].update(add[lvl])
+            for k, v in blocks[r["source"]].get(16, {}).items():
+                t = min(t, (BUDGET[16] - load[16][k]) // max(v, 1))
+        if t < LOD_MIN:
+            for r in rs:
+                r.update(mech="none", lod4=False, lod8=False, lod16=False, heavy=True,
+                         why=f"a place's building: no room for a LOD16 model of {LOD_MIN} triangles in its block (past Tamriel's {BUDGET[16]})")
+            continue
+        take(t, (16,))
+        targets[model] = min(targets.get(model, t), t)
+        ok = model in made and made[model]["target"] == targets[model] and made[model]["triangles"] <= targets[model]
+        for r in rs:
+            r.update(lod4=False, lod8=False, lod16=True, heavy=False, far16=targets[model])
+            if ok:
+                r.update(mech="lodmodel", lod_model=made[model]["lod"], lod_triangles=made[model]["triangles"],
+                         why=f"a place's building: its derived LOD model {made[model]['lod']} ({made[model]['triangles']} triangles) at LOD16 alone, for the world map")
+            else:
+                r.update(mech="none", why=f"a place's building: a LOD model of {targets[model]} triangles is owed for LOD16 (lodmodels.py build)")
+    for r in rows:
+        if r["mech"] in ("object", "lodmodel"):
+            r["block_peak"] = {lvl: max((load[lvl][k] for k in blocks[r["source"]].get(lvl, ())), default=0) for lvl in (4, 8, 16)
+                               if lvl in blocks[r["source"]]}
 
 
 def lod_targets(rows: list[dict], blocks: dict, load: dict) -> dict[str, int]:
@@ -316,6 +375,13 @@ def place_refs(esp: Path, data: Path | None = None) -> list[dict]:
     return out
 
 
+def is_building(model: str, mag: float, height: float) -> bool:
+    """A place's building below the large-static floor: a building word in its model path, no boat, dock, tent, clutter or
+    flora word, from BUILDING_MAGNITUDE across and BUILDING_HEIGHT high."""
+    return mag >= BUILDING_MAGNITUDE and height >= BUILDING_HEIGHT and bool(BUILDING_WORDS.search(model)) \
+        and not NOT_BUILDING.search("\\" + model)
+
+
 def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]:
     """The plan's rows for a place's statics (one per base, cls "place") and their refs per LOD block, as
     refs_per_base gives the world's."""
@@ -333,6 +399,7 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
         o, model = r["obnd"], r["model"].replace("/", "\\").lower()
         mag = math.dist(o[:3], o[3:])
         lm = None
+        far_only = False
         mark = bool(r.get("landmark"))
         if mark and model not in own and not (lm := lod_model(model, read)):
             mech, why = "object", "a landmark: its full model at LOD4, LOD8 and LOD16 by a rule naming the reference"
@@ -348,12 +415,17 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
             mech, why = "none", f"rock under {BOULDER_MAGNITUDE:.0f} units: no LOD, as Skyrim's RockL/M/S"
         elif mag >= PLACE_MAGNITUDE and o[5] >= MIN_HEIGHT:
             mech, why = "object", "a place's large static without LOD models: full model rule at LOD4"
+        elif is_building(model, mag, o[5]):
+            mech, why = "object", "a place's building under the large-static floor: LOD16 alone, for the world map"
+            far_only = True
         else:
             mech, why = "none", f"small or low (bounds {mag:.0f}, {o[5]} units high): drawn in the loaded cells only"
         row = {"edid": r["edid"], "plugin": r["base"].split(":", 1)[1], "key": r["base"], "source": src,
                "sig": r.get("sig", "STAT"), "cls": "place", "refs": n[src], "magnitude": round(mag), "model": r["model"],
                "mech": mech, "why": why, "triangles": triangles(model, read) if mech == "object" else None,
                "lod_model": lm, "lod8": mark and mech == "object"}
+        if far_only:
+            row["lod4"] = False
         if mark:  # a base with LOD models of its own is drawn by DynDOLOD's catch-all rule; one without needs a model rule
             row.update(landmark=True, mask=r["mask"], lod16=mech == "object", distant_lod=bool(r.get("distant_lod")))
         rows.append(row)
@@ -446,6 +518,7 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             r["block_peak"] = {4: max((load[4][k] for k in blocks[r["source"]][4]), default=0)}
             if r["block_peak"][4] > BUDGET[4]:
                 raise ValueError(f"{r['edid']}: LOD4 block at {r['block_peak'][4]} triangles with its LOD model, past {BUDGET[4]}")
+    far_levels(rows, blocks, load, targets, made)
     trees = [r for r in rows if r["mech"] == "tree"]
     if len(trees) > BILLBOARD_CAP:  # the atlas holds 256: the most-placed keep theirs
         trees.sort(key=lambda r: -r["refs"])
@@ -600,6 +673,8 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
         e = r["edid"].lower()
         have = "tree" if bb.get(e) else ("object" if e in obj else "none")
         got[(r["mech"], have)] += r["refs"]
+        if r.get("lod4") is False:
+            continue  # drawn at LOD16 alone: the LOD4 lists do not hold it (the map read-back owns it)
         if r["mech"] in ("tree", "object", "lodmodel", "own") and have == "none" and r["refs"]:
             miss.append(f"{r['edid']} ({r['refs']} refs) planned {r['mech']}, got none")
         elif r["mech"] == "tree" and have != "tree":
@@ -609,7 +684,7 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
     # every rule of ours matched references: each model a rule names is the LOD4 model of some base
     rules = collections.Counter()
     for r in plan["bases"]:
-        if r["mech"] in ("object", "lodmodel") and not r.get("landmark"):
+        if r["mech"] in ("object", "lodmodel") and not r.get("landmark") and r.get("lod4") is not False:
             rules[r["model"].replace("/", "\\").lower()] += r["edid"].lower() in obj
     dead = sorted(m for m, v in rules.items() if not v)
     unlisted = sorted(own - own_lod_models() - {r["model"].replace("/", "\\").lower() for r in plan["bases"] if r["mech"] == "lodmodel"})

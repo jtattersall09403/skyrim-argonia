@@ -336,7 +336,8 @@ static class NewWorldMap
     {
         var m = b.GetProperty("mech").GetString() == "lodmodel" ? "Level0" : "Full";
         bool On(string k) => b.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
-        return $"{m},{(On("lod8") ? m : "None")},{(On("lod16") ? m : "None")}";
+        bool lod4 = !(b.TryGetProperty("lod4", out var l4) && l4.ValueKind == JsonValueKind.False);  // a place's building under the large-static floor: LOD16 alone
+        return $"{(lod4 ? m : "None")},{(On("lod8") ? m : "None")},{(On("lod16") ? m : "None")}";
     }
     // A planned tree's rule (DynDOLOD's own tree rules are Billboard at LOD4, LOD8 and LOD16: dyndolod.info
     // Ultra-Tree-LOD): its model's billboard at all three levels when leafy, none at LOD16 (the level the world map

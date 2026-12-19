@@ -271,7 +271,8 @@ def test_a_places_large_buildings_also_get_lod16_within_the_measured_budget():
     rows = [_place_row("a", "house.nif", 2, 1800, 1000, 0), _place_row("b", "hall.nif", 1, 1500, 7000, 0)]
     blocks = {s: {4: collections.Counter({(0, 0): n}), 8: collections.Counter({(0, 0): n}), 16: collections.Counter({(0, 0): n})}
               for s, n in (("a", 2), ("b", 1))}
-    lodplan.budget(rows, blocks, {"house.nif": 1000, "hall.nif": 7000})
+    load = lodplan.budget(rows, blocks, {"house.nif": 1000, "hall.nif": 7000})
+    lodplan.far_levels(rows, blocks, load, {}, {})
     a, b = rows
     assert a["mech"] == b["mech"] == "object" and a["lod8"] and a["lod16"]  # 7,000 then 9,000 in the one LOD16 block
     assert b["lod8"] and b["lod16"] and b["block_peak"][16] == 9000 <= lodplan.BUDGET[16]
@@ -283,7 +284,8 @@ def test_a_crowded_block_drops_its_smallest_buildings_lod16_first_and_keeps_thei
     rows = [small, big]
     blocks = {s: {4: collections.Counter({(i * 4, 0): 1}), 8: collections.Counter({(0, 0): 1}), 16: collections.Counter({(0, 0): 1})}
               for i, s in enumerate(("a", "b"))}  # two LOD4 blocks, one LOD8 and LOD16 block
-    lodplan.budget(rows, blocks, {"tower.nif": 9000, "hut.nif": 6000})  # 15,000 in the far block, past 14,263 and 14,748
+    load = lodplan.budget(rows, blocks, {"tower.nif": 9000, "hut.nif": 6000})
+    lodplan.far_levels(rows, blocks, load, {}, {})  # 15,000 in the far block, past 14,263 and 14,748
     assert big["lod16"] and big["lod8"]
     assert small["mech"] == "object" and not small["lod8"] and not small.get("lod16")  # LOD4 rule stays
 
@@ -297,3 +299,48 @@ def test_leafy_trees_get_a_lod16_billboard_and_bare_ones_none_but_the_mangroves_
     lodplan.tree_lod16(rows)
     assert [r.get("lod16") for r in rows] == ["billboard", "None", "None", "billboard", "None", None]
     assert "world_lane_owns" in rows[3]
+
+
+def _far(rows, blocks, targets=None, made=None):
+    load = {4: collections.Counter(), 8: collections.Counter()}
+    lodplan.far_levels(rows, blocks, load, targets if targets is not None else {}, made or {})
+    return load
+
+
+def test_a_building_under_the_large_static_floor_is_drawn_at_lod16_alone():
+    assert lodplan.is_building("argonia\\blackwood\\thatchhouse07.nif", 600, 300)
+    assert lodplan.is_building("argonia\\blackwood\\plankwall02b.nif", 788, 150)
+    assert not lodplan.is_building("argonia\\blackwood\\boat01.nif", 765, 300)
+    assert not lodplan.is_building("architecture\\docks\\dockstrsol01.nif", 792, 69)
+    assert not lodplan.is_building("argonia\\blackwood\\house1.nif", 300, 300)  # under the floor
+    assert not lodplan.is_building("landscape\\trees\\treehouse.nif", 900, 500)
+
+
+def _hut(src, model, mag, tris, refs=1):
+    r = _place_row(src, model, refs, mag, tris, 0)
+    r["lod4"] = False
+    return r
+
+
+def test_a_far_only_building_takes_its_full_model_when_the_block_has_room_else_a_derived_model_owed():
+    a, b = _hut("a", "hut1.nif", 600, 3000), _hut("b", "hut2.nif", 500, 4000, refs=3)
+    blocks = {s: {4: collections.Counter(), 8: collections.Counter(), 16: collections.Counter({(0, 0): n})} for s, n in (("a", 1), ("b", 3))}
+    targets = {}
+    load = _far([b, a], blocks, targets)
+    assert a["mech"] == "object" and a["lod16"] and a["lod4"] is False and not a["lod8"]  # 3,000 fits
+    # hut2: 3 x 4,000 = 12,000 beside 3,000 is past 14,748: its derived model, shrunk to the room left
+    assert b["mech"] == "none" and b["far16"] == targets["hut2.nif"] and "owed" in b["why"]
+    assert 12 <= targets["hut2.nif"] <= lodplan.LOD_MAX and load[16][(0, 0)] <= lodplan.BUDGET[16]
+    made = {"hut2.nif": {"lod": "lod\\hut2_lod_0.nif", "target": targets["hut2.nif"], "triangles": targets["hut2.nif"]}}
+    a2, b2 = _hut("a", "hut1.nif", 600, 3000), _hut("b", "hut2.nif", 500, 4000, refs=3)
+    _far([b2, a2], blocks, {}, made)
+    assert b2["mech"] == "lodmodel" and b2["lod_model"] == "lod\\hut2_lod_0.nif" and b2["lod4"] is False and b2["lod16"]
+
+
+def test_a_block_with_no_room_drops_the_building():
+    full = _hut("a", "tower.nif", 900, 14745)
+    late = _hut("b", "hut.nif", 500, 4000)
+    blocks = {s: {4: collections.Counter(), 8: collections.Counter(), 16: collections.Counter({(0, 0): 1})} for s in ("a", "b")}
+    load = _far([late, full], blocks)
+    assert full["lod16"] and late["mech"] == "none" and not late["lod16"] and "no room" in late["why"]
+    assert load[16][(0, 0)] <= lodplan.BUDGET[16]
