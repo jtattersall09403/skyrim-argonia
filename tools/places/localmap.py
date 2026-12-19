@@ -31,7 +31,8 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-UNITS_PER_M = 70.0           # tools/places/extract.py: 1 game unit = 1.428 cm
+UNITS_PER_M = 70.0
+HIST_R = 40                  # the Hist's drawn radius in px at the size shown           # tools/places/extract.py: 1 game unit = 1.428 cm
 SS = 2                       # drawn at twice the size, then reduced
 MIN_LABEL_PX = 13            # the bar: the smallest label's cap-to-descender height at the size shown
 FONTS = Path.home() / ".argonia/art/menus/fonts"
@@ -277,6 +278,163 @@ def north(d: ImageDraw.ImageDraw, x, y, s, ink, fill, f):
     d.text((x - tw / 2, y - s - f.size * 1.15), "N", font=f, fill=ink)
 
 
+def oriented(pts):
+    """A piece's centre, long axis, short axis (unit vectors) and half-length and half-width, from its points."""
+    n = len(pts)
+    cx, cy = sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n
+    best = None
+    for k in range(0, 180, 3):
+        a = math.radians(k)
+        ux, uy = math.cos(a), math.sin(a)
+        us = [(p[0] - cx) * ux + (p[1] - cy) * uy for p in pts]
+        vs = [-(p[0] - cx) * uy + (p[1] - cy) * ux for p in pts]
+        L, Wd = (max(us) - min(us)) / 2, (max(vs) - min(vs)) / 2
+        if best is None or L - Wd > best[0]:
+            best = (L - Wd, (ux, uy), (-uy, ux), L, Wd, (sum(us) / n, sum(vs) / n))
+    _, u, v, L, Wd, _ = best
+    return (cx, cy), u, v, L, Wd
+
+
+def xanmeer_tiers(M, r, P):
+    """The Xanmeer drawn in plan: its footprint's box in its own frame, the door's side for the stair."""
+    fp = M["models"].get(M["base_models"].get(r["base"]) or "")
+    pts = [q for ring in fp["rings"] for q in ring]
+    u0, u1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    v0, v1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    k = r.get("scale") or 1.0
+    rz = r["rot"][2]
+    c, s = math.cos(rz), math.sin(rz)
+
+    def W(u, v):
+        return P(r["pos"][0] + k * (u * c + v * s), r["pos"][1] + k * (-u * s + v * c))
+    door = next((d for d in M["doors"] if d["to"] == "HelstromXanmeer"), None)
+    cu, cv = (u0 + u1) / 2, (v0 + v1) / 2
+    side = (0, -1)
+    if door:
+        dx, dy = door["pos"][0] - r["pos"][0], door["pos"][1] - r["pos"][1]
+        du, dv = (dx * c - dy * s) / k, (dx * s + dy * c) / k
+        nu, nv = (du - cu) / max(1, (u1 - u0) / 2), (dv - cv) / max(1, (v1 - v0) / 2)
+        side = (1 if nu > 0 else -1, 0) if abs(nu) > abs(nv) else (0, 1 if nv > 0 else -1)
+    return {"W": W, "box": (u0, v0, u1, v1), "side": side}
+
+
+def landmarks(img, S, style, hists, xan):
+    """The two things a player looks for first, drawn as themselves: the Xanmeer's stepped tiers with its stair on
+    the door's side and its shrine on top, and the Hist as a great tree with its roots."""
+    d = ImageDraw.Draw(img)
+    ink = S["ink"]
+    if xan:
+        W = xan["W"]
+        u0, v0, u1, v1 = xan["box"]
+        cu, cv = (u0 + u1) / 2, (v0 + v1) / 2
+        hu, hv = (u1 - u0) / 2, (v1 - v0) / 2
+        tones = [S["building"], S["paper"], S["building"], S["paper"], ink]
+        if style == "woodcut":
+            tones = [ink, S["paper"], ink, S["paper"], ink]
+        for t, f in enumerate((1.0, 0.8, 0.6, 0.42, 0.24)):
+            q = [W(cu - hu * f, cv - hv * f), W(cu + hu * f, cv - hv * f), W(cu + hu * f, cv + hv * f), W(cu - hu * f, cv + hv * f)]
+            d.polygon(q, fill=tones[t], outline=ink)
+            d.polygon(q, outline=ink, width=max(2, SS + 1))
+        su, sv = xan["side"]
+        # the stair: a band from the outer edge to the top, on the door's side, ruled with its steps
+        wu, wv = (hu * 0.16, 0) if sv else (0, hv * 0.16)
+        ou, ov = cu + su * hu * 1.0, cv + sv * hv * 1.0
+        iu, iv = cu + su * hu * 0.24, cv + sv * hv * 0.24
+        band = [W(ou - wu, ov - wv), W(ou + wu, ov + wv), W(iu + wu, iv + wv), W(iu - wu, iv - wv)]
+        d.polygon(band, fill=S["paper"] if style != "woodcut" else S["paper"], outline=ink)
+        for k in range(1, 12):
+            t = k / 12
+            a_ = (ou + (iu - ou) * t, ov + (iv - ov) * t)
+            d.line([W(a_[0] - wu, a_[1] - wv), W(a_[0] + wu, a_[1] + wv)], fill=ink, width=max(1, SS))
+        d.polygon(band, outline=ink, width=max(2, SS))
+    for x, y in hists:
+        rr = HIST_R * SS
+        rnd = random.Random(int(x + y))
+        # roots, spreading and tapering
+        for i in range(14):
+            a = i * 2 * math.pi / 14 + rnd.random() * 0.2
+            pts = [(x + rr * t * math.cos(a + 0.25 * math.sin(t * 3)), y + rr * t * math.sin(a + 0.25 * math.sin(t * 3)))
+                   for t in [0.6 + 0.08 * j for j in range(13)]]
+            for j in range(len(pts) - 1):
+                d.line([pts[j], pts[j + 1]], fill=ink, width=max(1, int((3.2 - j * 0.22) * SS)))
+        # the crown: lobes round a darker heart
+        green = (96, 118, 70) if style != "woodcut" else S["paper"]   # cut white out of the black ground
+        light = (142, 160, 98) if style != "woodcut" else ink
+        for i in range(9):
+            a = i * 2 * math.pi / 9
+            cx_, cy_ = x + rr * 0.48 * math.cos(a), y + rr * 0.48 * math.sin(a)
+            r_ = rr * 0.42
+            d.ellipse([cx_ - r_, cy_ - r_, cx_ + r_, cy_ + r_], fill=green, outline=ink, width=max(1, SS))
+        r_ = rr * 0.55
+        d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=green)
+        for i in range(9):
+            a = i * 2 * math.pi / 9 + 0.3
+            cx_, cy_ = x + rr * 0.3 * math.cos(a), y + rr * 0.3 * math.sin(a)
+            d.arc([cx_ - rr * .2, cy_ - rr * .2, cx_ + rr * .2, cy_ + rr * .2], 200, 340, fill=light, width=max(1, SS))
+        d.ellipse([x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS], fill=ink)
+
+
+def exits(M, box, P):
+    """Each world road's way out of the frame: where it crosses the frame's edge (or ends inside it), and the place
+    it leads to (the place map's ways in: the road's `from`, walked outward against its `look`)."""
+    X0, Y0, X1, Y1 = box
+    roads = {r["id"]: r["pts"] for r in M.get("roads") or []}
+    inside = (lambda p: X0 < p[0] < X1 and Y0 < p[1] < Y1)
+    out = []
+    for w in M.get("ways_in") or []:
+        if w.get("kind") != "road" or not w.get("from") or w.get("road") not in roads:
+            continue
+        pts = roads[w["road"]]
+        i = min(range(len(pts)), key=lambda j: math.hypot(pts[j][0] - w["at"][0], pts[j][1] - w["at"][1]))
+        lx, ly = -w["look"][0], -w["look"][1]
+        step = 1 if i + 1 < len(pts) and ((pts[i + 1][0] - pts[i][0]) * lx + (pts[i + 1][1] - pts[i][1]) * ly) > 0 else -1
+        seq = list(pts[i::step] if step > 0 else pts[i::-1])
+        used = {w["road"]}
+        for _ in range(6):   # a road that ends inside the frame goes on along the road that meets its end
+            if not all(inside(q) for q in seq):
+                break
+            end = seq[-1]
+            nxt = None
+            for rid, rp in roads.items():
+                if rid in used:
+                    continue
+                for cand in (rp, rp[::-1]):
+                    if math.hypot(cand[0][0] - end[0], cand[0][1] - end[1]) < 200:
+                        nxt = (rid, cand)
+            if not nxt:
+                break
+            used.add(nxt[0])
+            seq += list(nxt[1][1:])
+        last, cross = seq[0], None
+        for q in seq[1:]:
+            if not inside(q):
+                cross = (last, q)
+                break
+            last = q
+        if cross:
+            a, b = cross
+            ts = []
+            for k, (lo, hi) in enumerate(((X0, X1), (Y0, Y1))):
+                da = b[k] - a[k]
+                for edge in (lo, hi):
+                    if da and 0 <= (edge - a[k]) / da <= 1:
+                        ts.append((edge - a[k]) / da)
+            t = min(ts) if ts else 1.0
+            e = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+            dirv = (b[0] - a[0], b[1] - a[1])
+        else:
+            e = seq[-1]
+            dirv = (seq[-1][0] - seq[-2][0], seq[-1][1] - seq[-2][1]) if len(seq) > 1 else (lx, ly)
+        dest = w["from"][0]
+        same = next((o for o in out if math.hypot(o["at"][0] - e[0], o["at"][1] - e[1]) < 1500), None)
+        if same:   # one road out to two places: one sign for both
+            if dest not in same["to"]:
+                same["to"] += f" and {dest}"
+            continue
+        out.append({"to": dest, "at": e, "dir": dirv, "edge": bool(cross)})
+    return out
+
+
 # ---------- the map ------------------------------------------------------------------------------------------------
 
 def default_route(M, named) -> list[list[float]]:
@@ -394,8 +552,13 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     bm, wm, rm = (Image.new("L", (mw, mh), 0) for _ in range(3))
     db, dw, dr = ImageDraw.Draw(bm), ImageDraw.Draw(wm), ImageDraw.Draw(rm)
     signs = []
+    planks = []          # (centre, along, across, half-length, half-width) of each boardwalk piece, in px
+    xan_ref = next((d_["structure"] for d_ in M["doors"] if d_["to"] == "HelstromXanmeer"), None)
+    xan_ref = next((r for r in M["refs"] if r["id"] == xan_ref), None)
     for r in M["refs"]:
         mod = model_of(M, r)
+        if xan_ref is not None and r["id"] == xan_ref["id"]:
+            continue
         if r["kind"] in ("tree", "door", "marker") or any(k in mod for k in SKIP_MODELS):
             continue
         if any(k in mod for k in SIGN_MODELS):
@@ -415,6 +578,8 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
             pts = [P(*q) for q in ring_world(M, r, ring)]
             if len(pts) >= 3:
                 target.polygon(pts, fill=255)
+        if target is dw:
+            planks.append(oriented([P(*q) for g in fp["rings"] for q in ring_world(M, r, g)]))
     # close the small gaps between a building's pieces, so each reads as one body
     bm = bm.filter(ImageFilter.MaxFilter(4 * SS + 1)).filter(ImageFilter.MinFilter(4 * SS + 1))
     rm = rm.filter(ImageFilter.GaussianBlur(4 * SS)).point(lambda v: 255 if v > 110 else 0)
@@ -450,8 +615,16 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     img = tint(img, edge_of(rm, SS), S["ink"], 0.6)
     # walks, plank hatched
     img = tint(img, wm, S["walk"])
-    hp = hatch(mw, mh, 5 * SS, 0.6, max(1, SS // 2), seed=6)
-    img = tint(img, ImageChops.multiply(wm, hp), S["ink"], 0.45 if style != "woodcut" else 0.9)
+    pl = Image.new("L", (mw, mh), 0)
+    pd = ImageDraw.Draw(pl)
+    for (cx_, cy_), (ax_, ay_), (bx_, by_), hl, hw in planks:
+        # planks across the walk's length, every 5 px, the whole width
+        n_ = int(2 * hl / (4 * SS))
+        for k in range(n_ + 1):
+            t = -hl + k * 2 * hl / max(1, n_)
+            px_, py_ = cx_ + ax_ * t, cy_ + ay_ * t
+            pd.line([px_ - bx_ * hw, py_ - by_ * hw, px_ + bx_ * hw, py_ + by_ * hw], fill=255, width=max(1, SS // 2))
+    img = tint(img, ImageChops.multiply(wm, pl), S["ink"], 0.95)
     img = tint(img, edge_of(wm, SS), S["ink"], 0.9)
     # buildings
     img = tint(img, bm, S["building"])
@@ -467,19 +640,9 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         inner = edge_of(bm.filter(ImageFilter.MinFilter(2 * SS + 1)), SS)
         img = tint(img, inner, S["paper"], 0.8)
 
-    # the Hist: a great canopy with its roots
     d = ImageDraw.Draw(img)
     hist = [n for n in M.get("notable") or [] if n["what"] == "hist" and n["space"] == "exterior"]
-    for n in hist:
-        x, y = P(*n["pos"][:2])
-        rr = 34 * SS
-        for i in range(16):
-            a = i * math.pi / 8
-            d.line([(x, y), (x + rr * 1.35 * math.cos(a), y + rr * 1.35 * math.sin(a))], fill=S["ink"], width=SS)
-        pts = [(x + rr * (1 + 0.15 * math.sin(i * 1.7)) * math.cos(i * math.pi / 9),
-                y + rr * (1 + 0.15 * math.sin(i * 1.7)) * math.sin(i * math.pi / 9)) for i in range(18)]
-        d.polygon(pts, fill=(120, 136, 84) if style != "woodcut" else S["ink"], outline=S["ink"])
-        d.polygon(pts, outline=S["ink"], width=2 * SS)
+    landmarks(img, S, style, [P(*n["pos"][:2]) for n in hist], xan_ref and xanmeer_tiers(M, xan_ref, P))
     for x, y in signs:
         d.line([x, y - 8 * SS, x, y + 4 * SS], fill=S["ink"], width=SS)
         d.polygon([(x, y - 8 * SS), (x + 8 * SS, y - 6 * SS), (x, y - 4 * SS)], fill=S["ink"])
@@ -490,7 +653,8 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     occupied = np.asarray(bm.resize((mw // 4, mh // 4))) > 0
 
     def free(b):
-        if b[0] < 4 or b[1] < 4 or b[2] > mw - 4 or b[3] > mh - 4:
+        m_ = 10 * SS   # clear of the frame's line
+        if b[0] < m_ or b[1] < m_ or b[2] > mw - m_ or b[3] > mh - m_:
             return False
         return not any(b[0] < q[2] and q[0] < b[2] and b[1] < q[3] and q[1] < b[3] for q in placed)
 
@@ -511,8 +675,16 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     m100 = 100 * UNITS_PER_M * sc
     cart = (12 * SS, mh - 84 * SS * u, 12 * SS + 52 * SS * u + m100 + 30 * SS * u, mh - 12 * SS)
     placed.append(cart)
+    for hx, hy in [P(*n["pos"][:2]) for n in hist]:
+        r_ = HIST_R * SS * 0.75
+        placed.append((hx - r_, hy - r_, hx + r_, hy + r_))
+    if xan_ref is not None:
+        xt = xanmeer_tiers(M, xan_ref, P)
+        u0, v0, u1, v1 = xt["box"]
+        cs = [xt["W"](u, v) for u in (u0, u1) for v in (v0, v1)]
+        placed.append((min(c[0] for c in cs), min(c[1] for c in cs), max(c[0] for c in cs), max(c[1] for c in cs)))
 
-    def place_label(text, ax, ay, kind, glyphs=(), must=True, gap=10, reach=15):
+    def place_label(text, ax, ay, kind, glyphs=(), must=True, gap=10, reach=22):
         fn, px = face[kind]
         f = font(fn, px * SS)
         tb = f.getbbox(text)
@@ -522,7 +694,7 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         bw, bh = tw + gw + 6 * SS, max(th, gs) + 6 * SS
         best = None
         g = gap * SS
-        for dist in [k * g for k in (0, 1, 2, 3.5, 5, 7, 9, 12, 15) if k <= reach]:
+        for dist in [k * g for k in (0, 1, 2, 3.5, 5, 7, 9, 12, 15, 18, 22) if k <= reach]:
             for ang in range(0, 360, 30 if dist else 360):
                 a = math.radians(ang)
                 cx, cy = ax + dist * math.cos(a), ay + dist * math.sin(a)
@@ -543,6 +715,17 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         return b
 
     big = {"The Xanmeer", "The Hist Square", "The Landing"}
+    # the ways out first, at the frame's edge where each road leaves it
+    face["exit"] = ("IMFELLDoublePica-Regular.ttf", face["street"][1] + 1)
+    ways_out = exits(M, (X0, Y0, X1, Y1), P)
+    for e in ways_out:
+        ex, ey = P(*e["at"])
+        dx, dy = e["dir"][0], -e["dir"][1]
+        L = math.hypot(dx, dy) or 1
+        e["px"], e["u"] = (min(max(ex, 20 * SS), mw - 20 * SS), min(max(ey, 20 * SS), mh - 20 * SS)), (dx / L, dy / L)
+        ix, iy = e["px"][0] - e["u"][0] * 40 * SS, e["px"][1] - e["u"][1] * 40 * SS
+        e["label"] = (place_label(f"to {e['to']}", ix, iy, "exit", gap=8, reach=5) is not None
+                      or place_label(f"to {e['to']}", ix, iy, "exit", gap=8) is not None)
     inset = 0.04 * (Y1 - Y0)
     inside = (lambda x, y: X0 + inset <= x <= X1 - inset and Y0 + inset <= y <= Y1 - inset)
     named = [n for n in named if inside(*n["at"])]
@@ -556,7 +739,7 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     sq = {q["name"]: P(*q["at"]) for q in M.get("squares") or []}
     xan = next((n for n in named if n["space"] == "HelstromXanmeer"), None)
     if xan:
-        place_label("The Xanmeer", *P(*xan["at"]), "big")
+        place_label("The Xanmeer", *P(*xan["door"]), "big")   # by its door, at the stair's foot
     for n in M.get("notable") or []:
         if n["what"] == "hist" and n["space"] == "exterior" and inside(*n["pos"][:2]):
             pass   # the Hist is named by its square
@@ -628,7 +811,8 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
                 place_label(str(i), *P(*n["at"]), "num", gap=6)
     for n in sorted(halls, key=lambda n: -len(n["glyphs"])):
         ax, ay = P(*n["at"])
-        place_label(short(n["name"]), ax, ay, "hall", n["glyphs"])
+        if place_label(short(n["name"]), ax, ay, "hall", n["glyphs"], reach=3.5) is None:
+            place_label(short(n["name"]), ax, ay, "hall", n["glyphs"])
     # ---------- the fog ----------
     revealed = None
     if fog:
@@ -645,6 +829,8 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         revealed = fa
         cloud = paper(mw, mh, S["fog"], seed=21)
         img = Image.composite(img, cloud, Image.fromarray((fa * 255).astype(np.uint8)))
+        # the Xanmeer and the Hist stand above the marsh: seen from afar, they are on the map before they are reached
+        landmarks(img, S, style, [P(*n["pos"][:2]) for n in hist], xan_ref and xanmeer_tiers(M, xan_ref, P))
 
     def seen(x, y):
         if revealed is None:
@@ -662,7 +848,10 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
         if math.hypot(cx - ax, cy - ay) > 14 * SS:
             ex = min(max(ax, b[0]), b[2]); ey = min(max(ay, b[1]), b[3])
-            d.line([(ax, ay), (ex, ey)], fill=ink, width=SS)
+            n_ = max(2, int(math.hypot(ex - ax, ey - ay) / (5 * SS)))
+            for k in range(1, n_):   # a dotted lead, so it never reads as a post or a fence
+                px_, py_ = ax + (ex - ax) * k / n_, ay + (ey - ay) * k / n_
+                d.ellipse([px_ - .9 * SS, py_ - .9 * SS, px_ + .9 * SS, py_ + .9 * SS], fill=ink)
             d.ellipse([ax - 2.5 * SS, ay - 2.5 * SS, ax + 2.5 * SS, ay + 2.5 * SS], fill=ink)
         x = b[0] + 3 * SS
         if lb["kind"] == "num":
@@ -689,6 +878,16 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         t = t.rotate(-ang, expand=True, resample=Image.BICUBIC)
         img.paste(t, (int(cx - t.width / 2), int(cy - t.height / 2)), t)
 
+    d = ImageDraw.Draw(img)
+    for e in ways_out:
+        if not e.get("label") or not seen(*e["px"]):
+            continue
+        (x, y), (ux, uy) = e["px"], e["u"]
+        tip = (x, y)
+        base = (x - ux * 22 * SS, y - uy * 22 * SS)
+        d.line([base, tip], fill=ink, width=3 * SS)
+        d.polygon([tip, (tip[0] - ux * 12 * SS - uy * 7 * SS, tip[1] - uy * 12 * SS + ux * 7 * SS),
+                   (tip[0] - ux * 12 * SS + uy * 7 * SS, tip[1] - uy * 12 * SS - ux * 7 * SS)], fill=ink)
     # north and scale, in the map's lower left
     d = ImageDraw.Draw(img)
     d.rounded_rectangle(cart, 8 * SS * u, fill=halo, outline=ink, width=SS)
@@ -780,7 +979,9 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     res = {"png": str(path), "size": [W, H], "style": style, "fog": fog, "named_held": len(named),
            "named_drawn": len(named) - len([u for u in unplaced if u not in big]), "unplaced": unplaced,
            "streets_unnamed": streets_missing, "label_overlaps": overl, "smallest_label_px": small,
-           "north": True, "scale_m": 100, "ok": not unplaced and overl == 0 and small >= MIN_LABEL_PX}
+           "ways_out": [e["to"] for e in ways_out if e.get("label")],
+           "ways_out_unlabelled": [e["to"] for e in ways_out if not e.get("label")],
+           "north": True, "scale_m": 100, "ok": not unplaced and not [e for e in ways_out if not e.get("label")] and overl == 0 and small >= MIN_LABEL_PX}
     return res
 
 

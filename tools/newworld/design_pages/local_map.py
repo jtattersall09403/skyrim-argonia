@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-ROUND = "r1"
+ROUND = "r2"
 FONTS = Path.home() / ".argonia/art/menus/fonts"
 STYLES = [
     ("ink", "Ink on parchment",
@@ -61,14 +61,17 @@ def build(sheets: Path, out: Path) -> Path:
     def pic(stem: str) -> str:
         rel = f"i/{stem}.jpg"
         jpg(sheets / f"{stem}.png", out / rel)
-        files.append(rel)
+        if rel not in files:
+            files.append(rel)
         return rel
 
     hero = (f'<header class="hero">{fig(pic("ink-wide"), "Helstrom in ink on parchment, as it would fill a 16:9 screen.", "hero-ink-wide")}'
             """<div class="lede"><h1>Helstrom's map, drawn by hand</h1>
 <p>Skyrim's map of a town is a photograph taken from above: grey roofs, no names, and nothing to tell a smithy from
 a house. These sheets draw Helstrom instead, as a mapmaker would. Each hall and trade has its name and a sign for
-what it sells, each street has its name along its line, and each home has a number with its household in the key.</p>
+what it sells, each street has its name along its line, and each home has a number with its household in the key.
+The Xanmeer is drawn as its stepped tiers with the stair on its door's side, and the Hist as a great tree with its
+roots. Where each road leaves the town, the map says where it goes.</p>
 <p>Everything on these maps comes from Helstrom's own place files: every building's real outline, its door and the
 room behind it, the streets and lanes, the water, the Hist and the Landing. The same tool draws any town of ours.</p>
 <p>Give each picture a thumb up or down, and add a note anywhere. Nothing here is in the game.</p></div></header>""")
@@ -91,7 +94,8 @@ room behind it, the streets and lanes, the water, the Hist and the Landing. The 
     parts.append(section("fog", "Before the town is explored",
         "<p>The same maps as a player would have them after a first walk: off the boat at the Landing, across the "
         "Hist Square, up the Hist Road and Market Street to the Market Cave. The rest is still under cloud, and the "
-        "key names only the homes already seen.</p>"
+        "key names only the homes already seen. The Xanmeer and the Hist stand above the marsh, so they show "
+        "through the cloud from the start.</p>"
         '<div class="stack">' + "".join(fig(pic(f"{k}-fog"), t, f"{k}-fog") for k, t, _ in STYLES) + "</div>"))
     w = by.get("ink-wide", {})
     rows = "".join(
@@ -101,8 +105,8 @@ room behind it, the streets and lanes, the water, the Hist and the Landing. The 
         f"<p>The tool that draws each sheet also checks it. Every named building inside the sheet carries its name or "
         f"number ({w.get('named_held', '?')} named buildings in Helstrom). No two labels touch. The smallest letters "
         f"are at least 13 pixels tall at the size shown. North and a 100-metre scale are on every sheet. A reader "
-        f"who had not seen the brief then looked for the Xanmeer, a place to buy food and the way from the Landing "
-        f"to the Hist, and found each at the first look.</p>"
+        f"who had not seen the brief then looked for the Xanmeer, a place to buy food, the way from the Landing "
+        f"to the Hist and the way out to the west.</p>"
         f"<details><summary>The table for every sheet</summary><table><tr><th>Sheet</th><th>Named buildings shown</th>"
         f"<th>Labels touching</th><th>Smallest letters</th></tr>{rows}</table></details>"))
     parts.append(section("in-game", "How a drawn map could go into the game",
