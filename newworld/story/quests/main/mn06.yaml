@@ -13,16 +13,20 @@ region: kotherra-mangroves
 settlement: gideon
 anchorPlaces:
 - gideon
+- giovesse
 - imperial-ruin-m25-m85
 - helstrom
-premise: The order's new Voh-Vastei finds the "Eye of Argonia" sold in Gideon is glass, takes its old silver setting from
-  the smugglers of the South Watch, and brings it to Nesh-Deeka, who reads the ship's name scratched inside it.
+premise: The order's new Voh-Vastei finds the "Eye of Argonia" sold in Gideon is glass, learns from Giovesse's keykeeper the
+  hidden way into the smugglers' cellar under the South Watch, takes the Eye's old silver setting from their chest, and
+  brings it to Nesh-Deeka, who reads the ship's name scratched inside it.
 costTier: M
 milestone: 1
 touches:
 - id: npc.mn.nesh-deeka
   access: read
 - id: npc.mn.ennodius-vanin
+  access: read
+- id: npc.mn.neetra-lai
   access: read
 - id: thing.mn.eye-setting
   access: write
@@ -32,6 +36,7 @@ sources:
 - story/design/quests/lines/main-plot.md §5 quest 6
 - §9
 essentialTopics:
+- topic.mn06-way
 - topic.mn06-ask-eye
 - topic.mn06-persuade
 - topic.mn06-buy-truth
@@ -41,15 +46,23 @@ startWhen:
   - quest.main.mn05
   - '='
   - 90
-start: 10
+start: 0
 recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 6, as passed by the owner. Kept: the glass Eye in Gideon''s market, the dealer
   who admits it for a few coins or a little Speech, the smugglers of the South Watch who kept the old silver setting in
-  a locked chest in the ruin''s inner room (Old Laboratory''s one interior), the Collector''s courteous note in the chest,
-  the ship''s name scratched inside the setting and Nesh-Deeka''s reading of it. Filled from the plot and the lore, smallest
-  reading first: the dealer''s name (Ovinius Calo, a Nibenese-descended trader of Gideon); a third way to the dealer''s
-  fact (his note from the South Watch, carried, to pickpocket or take from his body); the lock''s level (Apprentice) and
-  the key on the smugglers'' boss; the Unbound''s visit to Gideon''s market that Nesh-Deeka already knows of.'
+  a locked chest, the Collector''s courteous note in the chest, the ship''s name scratched inside the setting and
+  Nesh-Deeka''s reading of it. Filled from the plot and the lore, smallest reading first: the dealer''s name (Ovinius
+  Calo, a Nibenese-descended trader of Gideon); a third way to the dealer''s fact (his note from the South Watch, carried,
+  to pickpocket or take from his body); the lock''s level (Apprentice) and the key on the smugglers'' boss; the Unbound''s
+  visit to Gideon''s market that Nesh-Deeka already knows of. Fitted on 2026-12-19 to the three places as the owner''s
+  city kit builds them (#131 item 35; consistency: the record gives way): the South Watch''s tower and its cellar do not
+  connect, so the chest stands in the strongroom at the far end of the cellar, reached only by a hidden hatch in the
+  ground east of the tower, with the boss at the watch post before it and three crossbowmen on the landing and the pier;
+  the owner asked that the quest take the player to Giovesse too, so the way to the hatch is learnt from the hamlet''s
+  old keykeeper, the guide its record already gives it, who led the Collector there (stage 25), and a player who skips
+  her finds the hatch by the smugglers'' crates and the trodden track beside it. Nesh-Deeka gives the way to Gideon at the
+  quest''s opening, the send MN05 left to this quest. The glass Eye and the setting are our made models (nw-art A9),
+  on Skyrim''s garnet and on Skyrim''s silver ring''s look.'
 recordSources:
   places:
   - gideon
@@ -71,7 +84,7 @@ actionPlan:
   reason: the dealer carries the South Watch's note offering him the stone
 - skill: Sneak
   use: sneak-past
-  reason: the smugglers stand on the pier and in the tower; the inner room can be reached unseen
+  reason: the crossbowmen on the landing and the pier look out over the channel; the hatch east of the tower lies behind them
 - skill: Lockpicking
   use: pick-a-lock
   reason: the smugglers' chest has an Apprentice lock
@@ -105,8 +118,9 @@ truth:
   who:
   - npc.mn.ennodius-vanin
   where: Gideon South Watch
-  what: The Collector, Ennodius Vanin, slipped into the inner room, opened the chest, found the setting of no use to him
-    and left a note for whoever came next.
+  what: The Collector, Ennodius Vanin, paid Giovesse's old keykeeper to guide him to the hidden hatch east of the tower,
+    went down into the smugglers' cellar while they were out on the pier, opened the chest, found the setting of no use
+    to him and left a note for whoever came next.
 facts:
 - id: fact.mn06.glass
   claim: The Eye of Argonia on Ovinius Calo's stall is glass.
@@ -125,6 +139,13 @@ facts:
 - id: fact.mn06.unbound-asked
   claim: Two Unbound asked after the Eye in Gideon's market a month ago.
   from: t3
+- id: fact.mn06.hatch
+  claim: The smugglers' cellar under the South Watch is reached only by a hidden hatch in the ground east of the tower, by
+    their stacked crates; the tower's own door does not lead down to it.
+  from: t4
+- id: fact.mn06.keykeeper-guided
+  claim: Giovesse's old keykeeper guided the Collector to the South Watch's hatch a few days ago.
+  from: t4
 playerStart:
 - the Hist
 - the Toh-Reel-Ka
@@ -160,21 +181,37 @@ cast:
     fact.mn06.south-watch: knows
     fact.mn06.collector: knows
     fact.mn06.unbound-asked: knows
+    fact.mn06.keykeeper-guided: knows
+- id: npc.mn.neetra-lai
+  persona:
+    invented: true
+    name: Neetra-Lai
+    race: Argonian
+    sex: female
+    role: the old keykeeper of Giovesse, who holds the ruined castle's door-keys from the days when it was closed and
+      guides visitors round the marsh for coin (the place record's "old woman who keeps the ruin's door-keys")
+    home: giovesse
+  wants: coin for her guiding, and to stay out of the smugglers' quarrels
+  fears: the smugglers learning who showed the Collector their hatch
+  knowledge:
+    fact.mn06.hatch: knows
+    fact.mn06.keykeeper-guided: knows
 - id: npc.mn.south-watch-boss
   persona:
     invented: true
     name: Smuggler Boss
     race: Dunmer
     sex: male
-    role: boss of the delta smugglers at the South Watch
-  wants: the pier kept
+    role: boss of the delta smugglers at the South Watch, who stands guard in their cellar before the strongroom
+  wants: his cellar and its goods safe
   knowledge:
     fact.mn06.south-watch: knows
 things:
 - id: thing.mn06.glass-eye
   kind: item
   name: Eye of Argonia (Glass)
-  source: 'new: Skyrim''s flawless garnet under our name'
+  source: 'new: our made model of the Eye in cheap red glass (nw-art A9, tools/newart/eye.py, meshes/argonia/eye/glasseye.nif)
+    on a copy of Skyrim''s flawless garnet'
   where: on Ovinius's stall
   states:
     all: for sale
@@ -188,8 +225,9 @@ things:
 - id: thing.mn06.chest
   kind: container
   name: Smugglers' Chest
-  source: 'existing base: Skyrim''s chest, placed in the inner room (Old Laboratory''s interior)'
-  where: the South Watch's inner room
+  source: 'existing base: Skyrim''s chest, placed in the strongroom of the South Watch cellar (the city kit''s cache bay, its
+    chest spot)'
+  where: the strongroom at the far end of the South Watch cellar
   states:
     all: locked (Apprentice), key on the Smuggler Boss
 - id: thing.mn06.chest-key
@@ -200,7 +238,8 @@ things:
 - id: thing.mn.eye-setting
   kind: item
   name: Old Silver Setting
-  source: 'new: Skyrim''s silver necklace under our name'
+  source: 'new: our made model of the Eye''s empty setting in tarnished silver (nw-art A9, tools/newart/eye.py,
+    meshes/argonia/eye/setting.nif) on a copy of Skyrim''s flawless garnet'
   where: in thing.mn06.chest
   states:
     before-20: in the chest
@@ -213,13 +252,14 @@ things:
   where: in thing.mn06.chest
   text: "To whoever opens this box after me. The silver is old and good, but it is of no use to me. The stone is gone. It is the stone that I hunt. Look inside the band. Someone scratched a ship's name there long ago. It means nothing to me. Perhaps it will to you. With my compliments, E. Vanin, collector."
 placements:
-- ref: door.mn06.inner
+- ref: door.mn06.hatch
   kind: door
   anchor:
     place: imperial-ruin-m25-m85
     rule: surface
-    need: the inner room's door off the pier
-  placeName: South Watch Inner Room
+    need: the hidden hatch in the ground east of the tower (the city kit's Watch trap), beside the smugglers' stacked
+      crates, that leads down to the cellar; unlocked
+  placeName: South Watch Cellar
 - ref: marker.mn06.place
   kind: marker
   name: Gideon South Watch
@@ -252,7 +292,8 @@ placements:
   anchor:
     place: gideon
     rule: navmesh
-    need: a relic dealer's stall in the market on Blackwood Way
+    need: behind the relic dealer's stall in the Spice market (the city kit's pitch "relic dealer's stall"), the paved
+      court north-east of the white Twyllbek ruins
   name: Ovinius Calo
   level: 6
   enabled: true
@@ -260,11 +301,12 @@ placements:
   kind: thing
   base:
     kind: template_item
-    id: flawless garnet (Skyrim)
+    id: 068521:Skyrim.esm
+    model: argonia/eye/glasseye.nif
   anchor:
     place: gideon
     rule: surface
-    need: on the stall's counter
+    need: on the counter of the relic dealer's stall in the Spice market
   owner: npc.mn.ovinius-calo
   enabled: true
 - ref: thing.mn06.south-watch-note
@@ -283,7 +325,8 @@ placements:
   anchor:
     place: imperial-ruin-m25-m85
     rule: navmesh
-    need: the smugglers' boss in the tower's top room
+    need: the smugglers' boss at the watch post (the fourth bay) of the South Watch cellar, before the strongroom's
+      opening, facing the way in from the hatch
   name: Smuggler Boss
   level: 12
   hostile: true
@@ -296,10 +339,11 @@ placements:
   anchor:
     place: imperial-ruin-m25-m85
     rule: navmesh
-    need: three smugglers with crossbows on the rotted pier, two in the inner room's far end, away from the chest
+    need: three smugglers with crossbows on the landing and the rotted pier below the tower, looking out over the
+      channel, so a player who keeps to the bank east of the tower passes behind them to the hatch
   name: Delta Smuggler
   level: 8
-  count: 5
+  count: 3
   hostile: true
   enabled: true
 - ref: thing.mn06.chest
@@ -309,9 +353,9 @@ placements:
     id: Skyrim chest
   anchor:
     place: imperial-ruin-m25-m85
-    room: South Watch Inner Room
+    room: South Watch Cellar
     rule: surface
-    need: the smugglers' locked chest in the inner room, by the door in from the pier
+    need: the smugglers' locked chest at the chest spot of the strongroom, the last bay of the South Watch cellar
   lock:
     level: apprentice
     key: thing.mn06.chest-key
@@ -328,7 +372,8 @@ placements:
   kind: thing
   base:
     kind: template_item
-    id: silver necklace (Skyrim)
+    id: 068521:Skyrim.esm
+    model: argonia/eye/setting.nif
   container: thing.mn06.chest
   enabled: true
 - ref: thing.mn06.collector-note
@@ -345,6 +390,18 @@ placements:
     place: helstrom
     rule: navmesh
     need: Cheeval-Xu at the rootworm landing under the city tree
+  enabled: true
+- ref: npc.mn.neetra-lai
+  kind: person
+  base:
+    kind: template_person
+    id: 'new: Argonian female elder, a guide'
+  anchor:
+    place: giovesse
+    rule: navmesh
+    need: at the keykeeper's shelter on the common of the three huts on Castle Road, below the castle
+  name: Neetra-Lai
+  level: 5
   enabled: true
 - ref: marker.mn06.rootworm-helstrom
   kind: marker
@@ -392,24 +449,36 @@ clues:
   supports:
   - c1
 shapeData:
-  destination: the smugglers' chest in the South Watch's inner room
-  hazards: smugglers with crossbows on the pier; crocodiles under it
+  destination: the smugglers' chest in the strongroom of the cellar under the South Watch, down a hidden hatch east of the tower
+  hazards: three smugglers with crossbows on the landing and the pier; their boss on guard in the cellar
   prize: the old silver setting of the Eye
   keeper: the Smuggler Boss carries the key
   waysIn: fight, sneak past and pick the Apprentice lock, or kill the boss for the key
   afterwards: the smugglers have no crime faction; Gideon does not punish their deaths
 stages:
+- id: 0
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.mn06-way
+      - npc.mn.nesh-deeka
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.nesh-deeka
 - id: 10
   place: gideon
   journal: text.journal.mn06.10
-  journalText: "Nesh-Deeka made me a Voh-Vastei of the Toh-Reel-Ka and gave me my first lead: someone in Gideon's market is selling an 'Eye of Argonia'. She said most such eyes are glass. She wants to know where this one came from. I should ride the rootworm from the pool under Helstrom's city tree to Gideon and find the dealer who is selling it."
-  directions: Cheeval-Xu takes the rootworm's fare at the landing under Helstrom's great tree; the fare is 25 gold. In Gideon the
-    rootworm comes up at the red-clay stop by the Hist garden; the market lies along Blackwood Way, the one dry street through
-    the town.
+  sends: {"from": "helstrom", "to": "gideon", "lines": ["topic.mn06-way", "topic.mn06-rootworm"], "routes": [[{"by": "rootworm", "to": "gideon", "fare": 25}, {"by": "foot", "to": "gideon", "note": "from the Hist garden north through the Causeway Gate, past the white Twyllbek ruins, to the Spice market"}], [{"by": "foot", "to": "gideon", "note": "the on-foot way: Nesh-Deeka's line gives it from the world's road data once the places are in (directions facts helstrom gideon)"}]]}
+  journalText: "Nesh-Deeka told me the way to Gideon. Cheeval-Xu takes riders on the rootworm from the root landing under Helstrom's city tree for twenty-five gold, and the worm comes up in the Hist garden outside Gideon's south wall. From there I should go north through the Causeway Gate and past the white Ayleid ruins of Twyllbek to the Spice market, and find the dealer who is selling an 'Eye of Argonia'. Most such eyes are glass, she said. She wants to know where this one came from."
   objectives:
   - id: dealer
     text: text.objective.mn06.dealer
-    objectiveText: Find the dealer selling the Eye of Argonia in Gideon's market.
+    objectiveText: Find the dealer selling the Eye of Argonia in Gideon's Spice market.
     target: npc.mn.ovinius-calo, marker.mn06.rootworm-helstrom
     completeWhen:
       questStage:
@@ -436,6 +505,11 @@ stages:
   - to: 20
     when:
       flag: flag.mn06.note-read
+  - to: 30
+    when:
+      hasItem:
+      - thing.mn.eye-setting
+      - 1
   failForward:
   - to: 95
     when:
@@ -466,16 +540,14 @@ stages:
       which lies at the Root; an "Eye of Argonia" is for sale in Gideon, and Nesh-Deeka wants to know if it is real. The
       hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees''
       roots meet under the sea, before the Unbound do.'
-    next: Ride the rootworm from Helstrom's city tree to Gideon and find the dealer in the market.
+    next: Ride the rootworm from Helstrom's city tree to Gideon's Hist garden and find the dealer in the Spice market.
     ways: Ask the dealer about the Eye. He will tell the truth about it to a little persuasion (Speech) or for 20 gold;
       or his note can be lifted from his pocket (Pickpocket) and read.
     carriers:
-    - know: who I serve and why
+    - know: the way to Gideon by rootworm, and the market
       by:
       - journal
-    - know: the way to Gideon by rootworm
-      by:
-      - journal
+      - line:topic.mn06-way
       - objective
       - marker:marker.mn06.rootworm-helstrom
       - ask:topic.mn06-rootworm
@@ -487,21 +559,103 @@ stages:
       - name:thing.mn06.glass-eye
     - know: persuade, pay or pick his pocket
       by:
-      - journal
       - ask:topic.mn06-ask-eye
       - line:topic.mn06-persuade
       - line:topic.mn06-buy-truth
 - id: 20
-  place: imperial-ruin-m25-m85
+  place: giovesse
   journal: text.journal.mn06.20
-  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him still have its old silver setting at Gideon South Watch, a leaning tower south-east of the quay. I need to take the setting from their locked chest in the tower's inner room. If any smuggler there sees me, I will have all of them against me. Their boss carries the key to the chest. A man called the Collector, an Imperial relic-hunter, has been asking after the Eye too."
-  directions: From Gideon's quay, follow the mangrove edge south-east to the leaning stone tower with the rotted pier; the
-    inner room's door opens off the pier.
+  sends: {"from": "gideon", "to": "giovesse", "lines": ["topic.mn06-persuade", "topic.mn06-buy-truth", "topic.mn06-giovesse"], "routes": [[{"by": "foot", "to": "giovesse", "note": "out of the Castle Gate in Gideon's north wall and up Castle Road to the three huts below the ruined castle"}]]}
+  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him still have its old silver setting at Gideon South Watch, a leaning Imperial tower on the mud bank south-east of the town. Their goods are in a cellar under it, but Ovinius does not know the way down. A man called the Collector, an Imperial relic-hunter, asked after the Eye too, and Ovinius heard that he hired the old keykeeper of Giovesse to guide him to the tower. Giovesse is the hamlet under the ruined castle, up Castle Road from Gideon's Castle Gate in the north wall. I should ask her how to get into the smugglers' cellar."
+  objectives:
+  - id: keykeeper
+    text: text.objective.mn06.keykeeper
+    objectiveText: Ask Neetra-Lai, the keykeeper of Giovesse, the way into the smugglers' cellar.
+    target: npc.mn.neetra-lai
+    completeWhen:
+      questStage:
+      - quest.main.mn06
+      - ≥
+      - 25
+  successors:
+  - to: 25
+    when:
+      all:
+      - topicHeardFrom:
+        - topic.mn06-neetra-persuade
+        - npc.mn.neetra-lai
+      - skillAtLeast:
+        - Speech
+        - 20
+  - to: 25
+    when:
+      all:
+      - topicHeardFrom:
+        - topic.mn06-neetra-pay
+        - npc.mn.neetra-lai
+      - goldAtLeast: 10
+  - to: 30
+    when:
+      hasItem:
+      - thing.mn.eye-setting
+      - 1
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.nesh-deeka
+  learns:
+  - fact.mn06.glass
+  - fact.mn06.south-watch
+  - fact.mn06.keykeeper-guided
+  approaches:
+  - id: talk
+    actions:
+    - skill: Speech
+      use: persuade
+      target: Neetra-Lai
+      note: Speech 20
+  - id: pay
+    actions:
+    - system: gold
+      use: pay 10 gold, her guide's fee
+      target: Neetra-Lai
+  information:
+    going: 'The Eye in Gideon is glass. Its old silver setting, the only true part, is with the smugglers of the South Watch,
+      in a cellar under their tower. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every
+      tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
+    next: Go up Castle Road to Giovesse and ask the old keykeeper, Neetra-Lai, the way into the smugglers' cellar.
+    ways: She tells it for her guide's fee of 10 gold or to a little persuasion (Speech). A player who goes straight to the
+      tower can find the hatch by the smugglers' crates.
+    carriers:
+    - know: the Eye is glass and the setting is at the South Watch
+      by:
+      - journal
+      - line:topic.mn06-persuade
+      - line:topic.mn06-buy-truth
+      - read:thing.mn06.south-watch-note
+    - know: the keykeeper guided the Collector, and where Giovesse is
+      by:
+      - journal
+      - line:topic.mn06-persuade
+      - line:topic.mn06-buy-truth
+      - objective
+      - marker:npc.mn.neetra-lai
+      - ask:topic.mn06-giovesse
+    - know: the Collector is a rival relic-hunter
+      by:
+      - journal
+      - ask:topic.mn-the-collector
+- id: 25
+  place: imperial-ruin-m25-m85
+  journal: text.journal.mn06.25
+  sends: {"from": "giovesse", "to": "imperial-ruin-m25-m85", "lines": ["topic.mn06-neetra-persuade", "topic.mn06-neetra-pay"], "routes": [[{"by": "foot", "to": "gideon", "note": "back down Castle Road into Gideon"}, {"by": "foot", "to": "imperial-ruin-m25-m85", "note": "out of the Causeway Gate and south-east along the mangrove edge to the leaning tower; the hatch is east of it by the crates"}]]}
+  journalText: "Neetra-Lai told me how to get into the smugglers' cellar. There is no way down from the tower itself. A hatch lies in the ground east of the tower, beside a stack of the smugglers' crates, and a ladder goes down from it into a long cellar with a strongroom at the far end. She guided the Collector there a few days ago, while the smugglers were out on the pier. Their chest is in the strongroom. It is locked, and the smugglers' boss carries its key and stands guard in the cellar before the strongroom. Three more smugglers with crossbows watch from the landing and the pier, and if any of them sees me they will all come for me. To reach the tower I should take the Causeway Gate out of Gideon and follow the mangrove edge south-east."
   objectives:
   - id: setting
     text: text.objective.mn06.setting
-    objectiveText: Take the old silver setting from the smugglers' chest at Gideon South Watch.
-    target: thing.mn06.chest, npc.mn.south-watch-boss
+    objectiveText: Take the old silver setting from the smugglers' chest in the cellar under Gideon South Watch.
+    target: thing.mn06.chest, door.mn06.hatch, npc.mn.south-watch-boss
     completeWhen:
       questStage:
       - quest.main.mn06
@@ -519,14 +673,13 @@ stages:
       not:
         npcAlive: npc.mn.nesh-deeka
   learns:
-  - fact.mn06.glass
-  - fact.mn06.south-watch
+  - fact.mn06.hatch
   approaches:
   - id: fight
     actions:
     - skill: Archery
       use: fight-at-range
-      target: smugglers on the pier
+      target: smugglers on the landing and the pier
     - skill: One-Handed
       use: fight
       target: the Smuggler Boss
@@ -536,50 +689,46 @@ stages:
     - skill: Sneak
       use: sneak-past
       target: smugglers
-      note: "If the player is caught, every smuggler in the tower attacks and it becomes a fight; the chest's key is
-        then on the boss's body. The chest has an Apprentice lock."
+      note: "The three on the landing and the pier look out over the channel; the hatch lies behind them, east of the tower.
+        The boss stands at the watch post in the cellar, facing the way in. If the player is caught, every smuggler attacks
+        and it becomes a fight; the chest's key is then on the boss's body. The hatch is not locked. The chest has an
+        Apprentice lock."
     - skill: Lockpicking
       use: pick-a-lock
       target: the chest
       note: Apprentice
   information:
-    going: 'The Eye in Gideon is glass. Its old silver setting, the only true part, is with the smugglers of the South Watch.
-      The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the
-      trees'' roots meet under the sea, before the Unbound do.'
-    next: Go to Gideon South Watch and take the setting from the smugglers' chest in the inner room.
-    ways: Fight the smugglers (their boss carries the chest's key), or sneak past them and pick the chest's lock.
+    going: 'The setting is in the smugglers'' chest in the strongroom of their cellar under the South Watch, reached by a
+      hatch east of the tower. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree,
+      at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
+    next: Go to Gideon South Watch, down the hatch east of the tower, and take the setting from the chest in the strongroom.
+    ways: Fight the smugglers (their boss carries the chest's key), or get past them unseen and pick the chest's lock.
     carriers:
-    - know: the Eye is glass and the setting is at the South Watch
+    - know: where the hatch and the chest are
       by:
       - journal
-      - line:topic.mn06-persuade
-      - line:topic.mn06-buy-truth
-      - read:thing.mn06.south-watch-note
-    - know: where the chest is
-      by:
-      - journal
+      - line:topic.mn06-neetra-persuade
+      - line:topic.mn06-neetra-pay
       - objective
+      - marker:door.mn06.hatch
       - marker:thing.mn06.chest
+      - name:door.mn06.hatch
       - name:thing.mn06.chest
-    - know: the Collector is a rival relic-hunter
-      by:
-      - journal
-      - ask:topic.mn-the-collector
     - know: who guards it and the chest's lock
-      key on the boss: null
       by:
       - journal
+      - line:topic.mn06-neetra-persuade
       - marker:npc.mn.south-watch-boss
       - name:thing.mn06.chest-key
 - id: 30
   place: helstrom
   journal: text.journal.mn06.30
-  journalText: "I took the old silver setting from the smugglers' chest. Ennodius Vanin, the Collector, an Imperial relic-hunter who has chased the Eye for twenty years, had opened it before me and left a note. The setting is no use to him, but a ship's name is scratched inside the band. Nesh-Deeka should see it; the rootworm from Gideon's
-    Hist garden goes back to Helstrom."
+  sends: {"from": "imperial-ruin-m25-m85", "to": "helstrom", "lines": ["topic.mn06-way"], "routes": [[{"by": "foot", "to": "gideon"}, {"by": "rootworm", "to": "helstrom", "fare": 25}]]}
+  journalText: "I took the old silver setting from the smugglers' chest. Ennodius Vanin, the Collector, an Imperial relic-hunter who has chased the Eye for twenty years, had opened it before me and left a note. The setting is no use to him, but a ship's name is scratched inside the band. Nesh-Deeka should see it. The rootworm from Gideon's Hist garden goes back to the landing under Helstrom's city tree for the same fare."
   objectives:
   - id: report
     text: text.objective.mn06.report
-    objectiveText: Bring the old silver setting to Nesh-Deeka in Helstrom.
+    objectiveText: Bring the old silver setting to Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer.
     target: npc.mn.nesh-deeka
     completeWhen:
       questStage:
@@ -680,8 +829,16 @@ terms:
   ask: topic.mn06-gideon
 - term: Gideon South Watch
   meets: 20 line
-  told: 'topic.mn06-persuade: a leaning Imperial watch-tower south-east of the quay'
+  told: 'topic.mn06-persuade: a leaning Imperial watch-tower on the mud bank south-east of the town'
   ask: topic.mn06-south-watch
+- term: Giovesse and its keykeeper
+  meets: 20 line
+  told: 'topic.mn06-persuade: the hamlet under the ruined castle up Castle Road; the old woman who keeps its keys'
+  ask: topic.mn06-giovesse
+- term: the hatch
+  meets: 25 line
+  told: 'topic.mn06-neetra-persuade: in the ground east of the tower by the smugglers'' crates'
+  ask: topic.mn06-neetra-persuade
 - term: the Collector (Ennodius Vanin)
   meets: 20 line / 30 note
   told: 'Ovinius: an Imperial relic-hunter twenty years after the Eye; his note'
@@ -695,6 +852,23 @@ terms:
   told: Nesh-Deeka turns aside the question of how she knows
   ask: topic.mn-how-she-knows
 topics:
+- id: topic.mn06-way
+  label: You said you would find me a way to Gideon.
+  person: npc.mn.nesh-deeka
+  core: true
+  stages:
+  - 0
+  essential: true
+  intent: 'Nesh-Deeka, in the Runners'' Room, once the player is a Voh-Vastei (MN05 at 90). Tells: the way to Gideon,
+    the relic-dealers'' city on the western frontier. Cheeval-Xu at the root landing under Helstrom''s city tree takes
+    riders on the rootworm for twenty-five gold; the worm comes up in the Hist garden outside Gideon''s south wall. From
+    the garden go north through the Causeway Gate, past the white Ayleid ruins of Twyllbek, and the Spice market is the
+    paved court beyond them, where the dealer selling the "Eye of Argonia" keeps his stall. She gives the overland way
+    too, by the road (its legs from the travel network''s road data once the places are in), but would not send a
+    Voh-Vastei that far on foot yet. Find out where the Eye came from; most are glass. Checks: nothing. Does: sets stage 10.'
+  uses:
+  - fact.mn05.gideon
+  new: true
 - id: topic.mn06-rootworm
   label: I need the rootworm to Gideon.
   person: npc.mn.cheeval-xu
@@ -727,10 +901,12 @@ topics:
     skillAtLeast:
     - Speech
     - 25
-  intent: 'Ovinius. Tells: it is glass, a garnet of the cheap kind; he bought it from the smugglers of Gideon South Watch,
-    the leaning Imperial tower south-east of the quay; they kept the glass''s silver setting, to melt. Two Unbound
-    came asking after it a month ago and went away when they saw it was glass. A man called the Collector asked too. Does:
-    sets stage 20.'
+  intent: 'Ovinius. Tells: it is glass, cheap red glass; he bought it from the smugglers of Gideon South Watch, the
+    leaning Imperial tower on the mud bank south-east of the town; they kept the old silver setting it came in, to melt.
+    Their goods are in a cellar under the tower, and he has never known the way down. Two Unbound came asking after it
+    a month ago and went away when they saw it was glass. A man called the Collector asked too, and Ovinius heard he
+    hired the old keykeeper of Giovesse, the hamlet under the ruined castle up Castle Road from the Castle Gate in the
+    north wall, to guide him to the tower. Does: sets stage 20.'
   fallback: He is an honest dealer and the price is the price; for twenty gold he might remember more.
   new: true
 - id: topic.mn06-buy-truth
@@ -753,7 +929,7 @@ topics:
   - 30
   - 90
   essential: false
-  intent: 'Ovinius Calo, a dealer in old things at his stall on Blackwood Way; his family came from the Nibenay two hundred
+  intent: 'Ovinius Calo, a dealer in old things at his stall in the Spice market; his family came from the Nibenay two hundred
     years ago. Does: nothing.'
   new: true
 - id: topic.mn-the-collector
@@ -772,10 +948,83 @@ topics:
   person: npc.mn.ovinius-calo
   stages:
   - 20
+  - 25
   - 30
   essential: false
-  intent: 'Ovinius. Tells: an Imperial watch-tower that leans on the mud south-east of the quay; the delta smugglers moor
-    under it and shoot at anyone on the pier; their boss keeps to the top. Does: nothing.'
+  intent: 'Ovinius. Tells: an Imperial watch-tower that leans on the mud bank south-east of the town, out of the Causeway
+    Gate and along the mangrove edge; the delta smugglers moor at its rotted pier and shoot at anyone who comes along
+    it; their goods are under the tower, but the tower''s door leads only up. Does: nothing.'
+  new: true
+- id: topic.mn06-giovesse
+  label: Where is Giovesse?
+  person: npc.mn.ovinius-calo
+  stages:
+  - 20
+  - 25
+  essential: false
+  intent: 'Ovinius. Tells: the squatters'' hamlet of three huts under the ruined castle of the Vanins, the old
+    lords; out of the Castle Gate in the north wall and up Castle Road; the keykeeper is the old woman who has the ruin''s
+    door-keys. Does: nothing.'
+  new: true
+- id: topic.mn06-neetra-opens
+  label: (greeting)
+  person: npc.mn.neetra-lai
+  kind: greeting
+  stages:
+  - 20
+  essential: false
+  intent: 'Neetra-Lai, at her shelter in Giovesse, when a player sent for the smugglers'' cellar speaks to her. She leads:
+    a stranger with the look of the Collector''s business; she guides people round the marsh for a fee and asks where they
+    want to go (its answers are topic.mn06-neetra-persuade and topic.mn06-neetra-pay). Checks: nothing. Does: nothing.'
+  uses: []
+  new: true
+- id: topic.mn06-neetra-persuade
+  label: (Persuade) You showed the Collector into the smugglers' cellar. Show me the same way.
+  person: npc.mn.neetra-lai
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    skillAtLeast:
+    - Speech
+    - 20
+  intent: 'Neetra-Lai. Tells: the way into the cellar under the South Watch. The tower''s door goes only up; there is no
+    stair down. A hatch lies in the ground east of the tower, by the smugglers'' stacked crates, where their track runs
+    from the landing; a ladder goes down to a long cellar, and their strongroom is at the far end, with the chest. Their
+    boss stands guard in the cellar before the strongroom and carries the chest''s key; three more with crossbows watch the
+    channel from the landing and the pier, so keep to the bank east of the tower behind them. She led the Collector down
+    while they were out on the pier, a few days ago. Do not tell them who showed you. Does: sets stage 25.'
+  fallback: Her way costs ten gold, the same as anyone pays her.
+  uses:
+  - fact.mn06.hatch
+  - fact.mn06.keykeeper-guided
+  new: true
+- id: topic.mn06-neetra-pay
+  label: Here is your fee. Show me the way into the smugglers' cellar. (10 gold)
+  person: npc.mn.neetra-lai
+  core: true
+  stages:
+  - 20
+  essential: true
+  when:
+    goldAtLeast: 10
+  intent: 'Neetra-Lai. Takes 10 gold. Tells: all that topic.mn06-neetra-persuade tells. Does: sets stage 25.'
+  fallback: Ten, and not a coin less.
+  uses:
+  - fact.mn06.hatch
+  - fact.mn06.keykeeper-guided
+  new: true
+- id: topic.mn06-neetra-who
+  label: Who are you?
+  person: npc.mn.neetra-lai
+  stages:
+  - 25
+  - 30
+  - 90
+  essential: false
+  intent: 'Neetra-Lai, the old keykeeper of Giovesse: she has held the castle''s door-keys since it was closed, and
+    the squatters of the three huts listen to her; she guides visitors round the marsh for coin. Does: nothing.'
   new: true
 - id: topic.mn06-gideon
   label: What is Gideon?
@@ -818,6 +1067,7 @@ topics:
   stages:
   - 10
   - 20
+  - 25
   - 30
   - 90
   essential: false

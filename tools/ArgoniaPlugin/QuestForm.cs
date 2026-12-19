@@ -841,6 +841,15 @@ static class QuestForm
             case Ingestible ie: c.Mod.Ingestibles.Add(ie); break;
             default: throw c.No("item", $"{id}: its template {tk} is a {copy.GetType().Name}, which the builder does not copy");
         }
+        // a made model of ours (base.model, a path under meshes/argonia/): the copy draws it in place of its template's;
+        // the model's own texture data (MODT) is left out, as the engine rebuilds it
+        var model = bas.ValueKind == JsonValueKind.Object ? So(bas, "model") : null;
+        if (model != null)
+        {
+            if (copy is not MiscItem mm) throw c.No("item", $"{id}: a made model is given only to a misc item, not a {copy.GetType().Name}");
+            if (!model.StartsWith("argonia/")) throw c.No("item", $"{id}: a made model lies under meshes/argonia/, not {model}");
+            mm.Model = new Model { File = new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimModelAssetType>(model.Replace('/', '\\')) };
+        }
         if (template != null) Label(c, $"name=template|{k}|{template}");
         return Named(c, "item", id, k);
     }

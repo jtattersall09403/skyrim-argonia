@@ -1047,6 +1047,14 @@ class Compiler:
                             "ours>`")
 
     # -- refs: every row of the record's placements --------------------------------------------------------------
+    def _made_model(self, ref: str) -> str | None:
+        """A made model of ours for a new item (the view's `placements[].base.model`, a path under meshes/argonia/ that
+        tools.newart.eye and its like build on the machine; quests-on-a-world.md, "Things of ours")."""
+        for p in (self.rec or {}).get("placements") or []:
+            if p.get("ref") == ref and isinstance(p.get("base"), dict):
+                return p["base"].get("model")
+        return None
+
     def refs(self) -> list[dict]:
         for ref, where in sorted(self.used_refs.items()):
             if ref not in self.rows:
@@ -1064,6 +1072,11 @@ class Compiler:
                 placement = {"existing": r["form_key"]}
             else:
                 placement = {"base": {"kind": r["base_kind"], "id": form_key_of(r["base"])}}
+                model = self._made_model(ref)
+                if model:
+                    if r["base_kind"] != "template_item":
+                        self.refuse("placement", where, f"{ref}: a made model (base.model) goes on a template_item only")
+                    placement["base"]["model"] = model
                 if r["near"] or r["place"]:
                     placement["anchor"] = ({"near": r["near"]} if r["near"] else {"place": r["place"]}) | \
                         {"rule": r["rule"]}

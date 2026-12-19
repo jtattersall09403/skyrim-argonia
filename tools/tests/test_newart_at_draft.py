@@ -10,7 +10,7 @@ def ids(place):
 
 def test_the_owed_art_follows_the_record():
     assert ids("lilmothiit-ruin-23-m103") == ["tailfall-carvings"]
-    assert ids("sunken-ruin-23-m112") == ["eye-of-argonia", "overgrown-xanmeer", "root-chamber"]
+    assert ids("sunken-ruin-23-m112") == ["overgrown-xanmeer", "root-chamber"]   # the Eye is made (#131 item 36)
     assert "overgrown-xanmeer" in ids("soulrest")
     assert ids("abandoned-village-2-m104") == []
     assert "hall-music" in ids("stormhold") and "hall-music" not in ids("helstrom")   # made at helstrom

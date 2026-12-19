@@ -294,6 +294,15 @@ YAML and form ids with the change; then `bash tooling/map_check.sh <the lane's t
 `FAIL` line left is a marker the world file already holds that the change moved or dropped, or a fault of the plugin
 itself (another world file's key, a record that is not a marker, a marker in both files).
 
+## Made item models
+
+- A change to `tools/newart/eye.py`, `tools/newart/nifitem/` or `newworld/sources/art/eye-of-argonia.json` lands with
+  `pytest tools/tests/test_newart_eye.py`; before it lands run `ARGONIA_DERIVED=<scratch> ~/.argonia/venv/bin/python -m
+  tools.newart.eye build`, then `check` (each model present, inside its triangle and size bars, the donor's collision
+  and inventory marker kept, the setting's textures drawn); `places_deploy.sh` runs both in its `eye` step. A quest
+  thing's `base.model` is compiled only on a `template_item` and built only on a misc-item copy (the builder refuses
+  otherwise).
+
 ## The main menu and the loading screens
 
 - A change to `tools/newart/menus.py`, `tools/newart/menu_cover.py` or `newworld/sources/art/menus.json` lands with

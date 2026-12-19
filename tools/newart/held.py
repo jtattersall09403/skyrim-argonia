@@ -45,6 +45,10 @@ def held(key: str, out: str, px: int = 1024, override: dict = None) -> dict:
         if img is not None: img = img.convert("RGBA" if cut else "RGB"); img.thumbnail((px, px))
         if nrm is not None: nrm = nrm.convert("RGB"); nrm.thumbnail((px // 2, px // 2))
         uv[:, 1] = 1 - uv[:, 1]
+        if s["shader"].get("vertex_colors") and s.get("C") is not None and (not tex or not tex[0] or "greynoise" in tex[0]):
+            # a gem: its colour is its vertex colours under a noise map (garnet.nif), drawn here as the colours alone
+            mesh.visual = trimesh.visual.ColorVisuals(mesh, vertex_colors=(np.clip(np.asarray(s["C"], float), 0, 1) * 255).astype(np.uint8))
+            mesh.apply_transform(T); sc.add_geometry(mesh, node_name=f"shape{i}"); tris += len(mesh.faces); continue
         mesh.visual = trimesh.visual.TextureVisuals(uv=uv, material=trimesh.visual.material.PBRMaterial(baseColorTexture=img, normalTexture=nrm, metallicFactor=0.0, roughnessFactor=0.85, alphaMode="MASK" if cut else None, alphaCutoff=cutoff if cut else None, doubleSided=bool(s["shader"].get("two_sided"))))
         mesh.apply_transform(T); sc.add_geometry(mesh, node_name=f"shape{i}"); tris += len(mesh.faces)
     sc.apply_transform(ZUP_TO_YUP @ np.diag([1 / UNITS_PER_M] * 3 + [1]))

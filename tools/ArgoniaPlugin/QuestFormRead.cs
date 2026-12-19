@@ -158,8 +158,15 @@ static class QuestFormRead
             .GroupBy(p => (p[0], p[1])).ToDictionary(g => g.Key, g => g.First()[2]);
         string Name(string k, FormKey key) => names.TryGetValue((k, key.ToString()), out var n) || shared.TryGetValue((k, key.ToString()), out n) ? n : key.ToString();
         // an item base: a new item of ours copied from a template (template_item, its template's word), else the item's word
-        JsonObject ItemBase(FormKey key) => names.TryGetValue(("template", key.ToString()), out var tw)
-            ? new JsonObject { ["kind"] = "template_item", ["id"] = tw } : new JsonObject { ["kind"] = "item", ["id"] = Name("item", key) };
+        JsonObject ItemBase(FormKey key)
+        {
+            var o = names.TryGetValue(("template", key.ToString()), out var tw)
+                ? new JsonObject { ["kind"] = "template_item", ["id"] = tw } : new JsonObject { ["kind"] = "item", ["id"] = Name("item", key) };
+            // a made model of ours on the copy (QuestForm.OwnItem `model`): read back as the form says it
+            var m = c.Mod.MiscItems.FirstOrDefault(x => x.FormKey == key)?.Model?.File.DataRelativePath.Path;
+            if (tw != null && m != null && m.StartsWith("argonia\\", StringComparison.OrdinalIgnoreCase)) o["model"] = m.Replace('\\', '/');
+            return o;
+        }
         string QuestName(FormKey key) => c.Rows.TryGetValue(key, out var r) ? r.qid : Name("quest", key);
 
         // ---- refs: one per alias, the alias's name is the ref id

@@ -1,0 +1,14 @@
+{
+ "id": "eye-of-argonia",
+ "action": "A9",
+ "about": "The Eye of Argonia's made models (docs/research/new-art/PROPOSAL.md section 7; owner, #131 item 36, 2026-12-19: 'use our fal/tripo approach to create and implement the Eye of Argonia modules ... (the real eye, the glass version, the setting), as required. I don't need to review it.'). Made on the machine by `python -m tools.newart.eye build` into the derived folder argonia-eye (never committed); places_deploy.sh builds, checks and sends it.",
+ "pieces": [
+  {"id": "glasseye", "model": "meshes/argonia/eye/glasseye.nif", "for": "MN06 thing.mn06.glass-eye", "how": "a cut oval stone (table, two crown rings, girdle, two pavilion rings; 240 triangles a shape, an outer skin over an inner body, flat facets) in the garnet's own two shapes and environment-map glass shader, coloured cheap red by vertex colour; 14 cm long", "donor": "Skyrim garnet.nif (GemGarnetFlawless)"},
+  {"id": "eye", "model": "meshes/argonia/eye/eye.nif", "for": "MN19 (not built yet)", "how": "the same cut stone in Hist amber, clouded gold at the rim, the dark slit down its body", "donor": "Skyrim garnet.nif"},
+  {"id": "setting", "model": "meshes/argonia/eye/setting.nif", "for": "MN06 thing.mn.eye-setting", "how": "Tripo H3.1 model from a Nano Banana reference (a root-pronged silver cage with a loop), cut to 3,000 triangles with its texture layout kept, 23 cm long; colour graded to the held silver ring's lightness and chroma, normal map turned for DirectX with gloss in alpha; the silver ring's environment-map shader on the garnet's body and inventory marker; convex collision from its own hull in the garnet's hull-to-shape proportion", "donor": "Skyrim garnet.nif; shader from silverringgarnetgo.nif"}
+ ],
+ "sources": "s3://argonia-private-050977237313/nw/art/eye-of-argonia/ (the Tripo GLBs under gen/, the shaped setting and its three maps); local copy ~/.argonia/art/eye-of-argonia",
+ "spend": "2 Nano Banana images (~$0.15) and 2 Tripo H3.1 jobs (~$0.80)",
+ "checks": "eye check: present, 200-3000 triangles (stone) and 300-3000 (setting), long side 12-16 cm and 20-26 cm, the donor's convex body and inventory marker kept, the setting's textures drawn. Stills beside the held garnet and silver ring read by a no-brief reader (2026-12-19): setting reads as an empty pronged silver mount, gnarled; first stones read as pebbles, recut with a jeweller's facet rings; black undersides and matte look are the preview's light without the game's environment map, the same on the held garnet.",
+ "later": "MN19: the real Eye (made here) and its root plinth, made with the Root's chamber (at-draft root-chamber, A14)."
+}
