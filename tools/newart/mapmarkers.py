@@ -61,12 +61,13 @@ def parse(svg: Path) -> list[list[tuple[float, float]]]:
 
 
 def raster(rings, height: int) -> np.ndarray:
-    """Evenodd fill of the rings, fitted (bbox) to `height` rows."""
+    """Evenodd fill of the rings, fitted by the larger side of the bbox to `height` (as Skyrim's are in their box)."""
     pts = np.array([p for r in rings for p in r])
     x0, y0 = pts.min(0)
     x1, y1 = pts.max(0)
-    s = (height - 1) / (y1 - y0)
+    s = (height - 1) / max(y1 - y0, x1 - x0)
     w = int(round((x1 - x0) * s)) + 1
+    height = int(round((y1 - y0) * s)) + 1
     mask = np.zeros((height, w), bool)
     for r in rings:
         im = Image.new("1", (w, height), 0)
@@ -76,7 +77,7 @@ def raster(rings, height: int) -> np.ndarray:
 
 
 def share(mask: np.ndarray, edge: float = EDGE) -> float:
-    h = mask.shape[0]
+    h = max(mask.shape)
     holes = ndi.binary_fill_holes(mask) & ~mask
     outer = ndi.distance_transform_edt(~mask) <= edge * h
     rim = (outer & ~mask) | holes
@@ -94,7 +95,7 @@ def limits() -> dict[str, dict]:
 def check(art: Path = ART, edge: float = EDGE, out=sys.stdout) -> bool:
     ok = True
     lim = limits()
-    print(f"edge {edge:.3f} of height; limit = min(Skyrim counterpart, {CAP})", file=out)
+    print(f"edge {edge:.3f} of the glyph's larger side; limit = min(Skyrim counterpart, {CAP})", file=out)
     print(f"{'type':20} {'24px':>6} {'32px':>6} {'limit24':>8} {'limit32':>8}  verdict", file=out)
     for t, row in lim.items():
         f = art / f"{t}.svg"
@@ -114,7 +115,7 @@ def check(art: Path = ART, edge: float = EDGE, out=sys.stdout) -> bool:
 
 def marker_rgba(mask: np.ndarray, finish: str, discovered: bool, edge: float = EDGE, glow: float = GLOW) -> np.ndarray:
     """RGBA marker for a glyph mask (rows = glyph height); canvas has the edge and glow around it."""
-    h = mask.shape[0]
+    h = max(mask.shape)
     pad = int(np.ceil((edge + glow) * h)) + 2
     m = np.pad(mask, pad)
     holes = ndi.binary_fill_holes(m) & ~m
@@ -149,9 +150,9 @@ def shrink(img: Image.Image, h: int) -> Image.Image:
 
 def marker_image(rings, finish, discovered, px: int) -> Image.Image:
     big = png(marker_rgba(raster(rings, 256), finish, discovered))
-    # px is the glyph height; the canvas scales with it
-    pad = (EDGE + GLOW) * 256 + 2
-    return shrink(big, max(1, round(big.height * px / 256))) if pad else big
+    # px is the glyph's larger side; the canvas scales with it
+    k = px / 256
+    return big.resize((max(1, round(big.width * k)), max(1, round(big.height * k))), Image.LANCZOS)
 
 
 def sheet(px: int, art: Path = ART, sky_dir: Path | None = None) -> Image.Image:
@@ -174,7 +175,9 @@ def sheet(px: int, art: Path = ART, sky_dir: Path | None = None) -> Image.Image:
             f = sky_dir / f"{limits()[t]['sprite']}.png"
             if f.exists():
                 sk = Image.open(f).convert("RGBA")
-                sk = shrink(sk, int(px * (1 + 2 * (EDGE + GLOW))))
+                box = int(px * (1 + 2 * (EDGE + GLOW)))
+                k = box / max(sk.size)
+                sk = sk.resize((max(1, round(sk.width * k)), max(1, round(sk.height * k))), Image.LANCZOS)
                 im.paste(sk, (120 + c * cell + (cell - sk.width) // 2, r * cell + (cell - sk.height) // 2), sk)
     return im
 
@@ -196,7 +199,7 @@ def sheets(outdir: Path = DEFAULT_OUT, van: Path | None = None) -> list[Path]:
     outdir.mkdir(parents=True, exist_ok=True)
     made = []
     sky = None
-    van = van or Path.home() / ".argonia/scratch/map131/van"
+    van = van or Path.home() / ".argonia/scratch/map131/markers/van"
     if van.exists():
         sky = skyrim_pngs(van, outdir / "skyrim")
     for px in (24, 32, 100):
@@ -219,8 +222,9 @@ def swfsvg(outdir: Path) -> None:
         pts = np.array([p for r in rings for p in r])
         x0, y0 = pts.min(0)
         x1, y1 = pts.max(0)
-        s = H / (y1 - y0)
+        s = H / max(y1 - y0, x1 - x0)
         w = (x1 - x0) * s
+        hh = (y1 - y0) * s
         pad = (EDGE + GLOW) * H
         fin_pale, fin_dark = FINISHES["bone"]
         for disc in (True, False):
@@ -232,7 +236,7 @@ def swfsvg(outdir: Path) -> None:
 
             outer = max(rings, key=lambda r: abs(sum(x0_ * y1_ - x1_ * y0_ for (x0_, y0_), (x1_, y1_) in zip(r, r[1:] + r[:1]))))
             body = path(rings)
-            svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w + 2 * pad:.2f}" height="{H + 2 * pad:.2f}">'
+            svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w + 2 * pad:.2f}" height="{hh + 2 * pad:.2f}">'
                    f'<path fill="{rimhex}" stroke="{rimhex}" stroke-linejoin="round" stroke-width="{2 * EDGE * H:.2f}" d="{path([outer])}"/>'
                    f'<path fill="{fillhex}" fill-rule="evenodd" d="{body}"/></svg>')
             (outdir / f"{t}{'' if disc else 'Undiscovered'}.svg").write_text(svg)
@@ -245,7 +249,7 @@ def trace(mask: np.ndarray, size: int = 1024) -> str:
     h, w = mask.shape
     pad = np.pad(ndi.gaussian_filter(mask.astype(float), 1.0), 1)
     rings = measure.find_contours(pad, 0.5)
-    s = (size - 1) / h
+    s = (size - 1) / max(h, w)
     parts = []
     for c in rings:
         c = measure.approximate_polygon(c, 0.9)
@@ -257,19 +261,37 @@ def trace(mask: np.ndarray, size: int = 1024) -> str:
 
 
 def levels():
-    """Increasing changes: fill small holes, close gaps, fatten. (hole area frac of glyph, close radius, grow radius)."""
-    for a in (0.0004, 0.001, 0.0025, 0.006, 0.015, 0.04, 0.1, 1.0):
+    """Increasing changes: fill small holes, then close gaps and fatten while the big cut-outs (a cave's mouth) stay,
+    then fill every hole. Each is (hole area as a share of the glyph, close radius, grow radius)."""
+    grow = (0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.02, 0.025, 0.03)
+    for a in (0.0004, 0.001, 0.0025, 0.006, 0.015, 0.04, 0.1):
         yield a, 0.0, 0.0
-    for a in (1.0,):
-        for c in (0.01, 0.02, 0.03):
-            yield a, c, 0.0
-    for g in (0.005, 0.01, 0.015, 0.02, 0.03):
+    for c in (0.0, 0.01, 0.02):
+        for g in grow:
+            yield 0.1, c, g
+    for c in (0.0, 0.01, 0.02, 0.03):
+        yield 1.0, c, 0.0
+    for g in grow:
         yield 1.0, 0.02, g
 
 
-def modify(mask: np.ndarray, hole: float, close: float, grow: float) -> np.ndarray:
-    h = mask.shape[0]
+SMALL_HOLE = 0.06  # holes whose narrower side is under this share of the glyph's larger side are filled: they read as line at map size
+MORE = {"Farm": 0.09, "Mine": 0.10, "Clearing": 0.06, "City": 0.12, "Lighthouse": 0.05}  # thin strokes: read at 24 and 32 px by eye
+MARGIN = 0.04  # a redrawn glyph clears its limit by this much, so it reads as fill and not just within the number
+
+
+def fill_small(mask: np.ndarray) -> np.ndarray:
     m = mask.copy()
+    lab, n = ndi.label(ndi.binary_fill_holes(m) & ~m)
+    for i, sl in enumerate(ndi.find_objects(lab), 1):
+        if min(sl[0].stop - sl[0].start, sl[1].stop - sl[1].start) < SMALL_HOLE * max(m.shape):
+            m |= lab == i
+    return m
+
+
+def modify(mask: np.ndarray, hole: float, close: float, grow: float) -> np.ndarray:
+    h = max(mask.shape)
+    m = fill_small(mask)
     area = m.sum()
     lab, n = ndi.label(ndi.binary_fill_holes(m) & ~m)
     for i in range(1, n + 1):
@@ -291,17 +313,14 @@ def redraw(src: Path, art: Path = ART) -> None:
         l24, l32 = min(row["share24"], CAP), min(row["share32"], CAP)
         orig = parse(src / f"{t}.svg")
         s = shares(orig)
-        if s[24] <= l24 and s[32] <= l32:
-            (art / f"{t}.svg").write_text((src / f"{t}.svg").read_text())
-            print(f"{t:20} kept     {s[24]:.3f} {s[32]:.3f}")
-            continue
+        mg = MARGIN + MORE.get(t, 0.0) - (MARGIN if t in MORE else 0.0)
         base = raster(orig, 512)
-        for lv in levels():
+        for lv in [(0.0, 0.0, 0.0), *levels()]:
             svg = trace(modify(base, *lv))
             tmp = art / f".{t}.tmp.svg"
             tmp.write_text(svg)
             s2 = shares(parse(tmp))
-            if s2[24] <= l24 - 0.002 and s2[32] <= l32 - 0.002:
+            if s2[24] <= l24 - mg and s2[32] <= l32 - mg:
                 tmp.rename(art / f"{t}.svg")
                 print(f"{t:20} redrawn  {s[24]:.3f} {s[32]:.3f} -> {s2[24]:.3f} {s2[32]:.3f} at {lv}")
                 break
