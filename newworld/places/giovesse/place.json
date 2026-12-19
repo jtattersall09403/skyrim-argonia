@@ -70,8 +70,20 @@
    {
     "check": "life",
     "ids": [
-     "Outshut1",
-     "Outshut2",
+     "Outshut1"
+    ],
+    "why": "the city kit's own huts reserve bedrolls and a sleeping mat ('freeBedroll', 'keeperBedroll', 'guestBedroll', 'sleepingMat'): the owner's design for squatters' plank-and-reed huts (W2 Poor), kept as he built them"
+   },
+   {
+    "check": "life",
+    "ids": [
+     "Outshut2"
+    ],
+    "why": "the city kit's own huts reserve bedrolls and a sleeping mat ('freeBedroll', 'keeperBedroll', 'guestBedroll', 'sleepingMat'): the owner's design for squatters' plank-and-reed huts (W2 Poor), kept as he built them"
+   },
+   {
+    "check": "life",
+    "ids": [
      "Outshut3"
     ],
     "why": "the city kit's own huts reserve bedrolls and a sleeping mat ('freeBedroll', 'keeperBedroll', 'guestBedroll', 'sleepingMat'): the owner's design for squatters' plank-and-reed huts (W2 Poor), kept as he built them"
@@ -90,6 +102,14 @@
      "giovesse.JWFMNASGTHV016EMDTMPRXKC8X"
     ],
     "why": "the city kit's own arrival in the keykeeper's shelter: the room is 3.8 m deep and her key desk, part of the kit's shell, stands 1.5 m ahead of the arrival; the player arrives facing into the room, at the desk the quest sends them to"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "giovesse.LOOK004DHPLACE",
+     "giovesse.FVF15Z10MJAVK0F0A7F2257JPD"
+    ],
+    "why": "the lamp pole stands on the paved court's slab with its foot set into the paving as a post is set (still 230509662-0001: the posts rise from the stones, nothing pokes through), so its mesh meets the slab's"
    }
   ],
   "accepted_faults": [

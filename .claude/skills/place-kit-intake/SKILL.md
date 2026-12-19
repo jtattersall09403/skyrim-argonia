@@ -113,8 +113,11 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
 
 4. The kit's ground paint (`ProjectDraft/ground-intent.json`, textures by editor id) goes to each place's
    `paint.jsonl` by `kit_intake.paint_rows`: each stroke to the place nearest its middle, each editor id resolved to the
-   land texture key the place's ground bundle lists (`terrain.json` `ltex`); a texture we lack takes our nearest
-   (the kit's earth track is our mud track).
+   land texture key of the same id in the world (`ANW_Ground_<id>` is `ltex:<id>` in
+   `newworld/sources/world_formids.json`: the kit's earth track is our `earth_track`, gravel track our `gravel_track`),
+   whether or not the place's ground bundle lists it yet; only an id the world lacks takes our nearest, chosen by its
+   look against the kit's draft. Read the painted road from eye height in a still: a track that reads as the ground
+   round it is the wrong texture.
 5. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
    cross the waterline, since the kit lays its quays and canals by design.
 
