@@ -693,8 +693,9 @@ def first_run_floor(d: Path, kind: str) -> float:
     It is a wait, never its charge: the run is charged all the free memory there is (acquire)."""
     top = {k: max(v) for k, v in current_runs(estimates(d)).items()}
     words = kind.split()
+    alone = "alone" in words      # an alone run is never charged the merged plugin's runs of its family
     for n in (3, 2, 1):
-        fam = [m for k, m in top.items() if k.split()[:n] == words[:n]]
+        fam = [m for k, m in top.items() if k.split()[:n] == words[:n] and ("alone" in k.split()) == alone]
         if fam:
             return max(fam) * GB
     return max(top.values(), default=0.0) * GB
@@ -769,9 +770,10 @@ def by_place_size(top: dict[str, float], words: list[str]) -> float | None:
     same step's measured peak for the place nearest in size, scaled by the two places' sizes, never above the largest
     nor below the smallest of the step's measured places (2026-12-19: South Watch's `check --only streets,kitsigns`,
     40 things, was charged 3.9 GB, every place's median check; it held 0.7). None for any other kind."""
-    if len(words) < 3 or words[0] != "places" or words[2] not in known_places():
+    if len(words) < 3 or words[0] not in ("places", "tools.places") or words[2] not in known_places():
         return None
-    if any(k.split()[:3] == words[:3] for k in top):
+    alone = "alone" in words
+    if any(k.split()[:3] == words[:3] and ("alone" in k.split()) == alone for k in top):
         return None       # the place's own runs of the step (its whole check for an `--only`) say it: first_charge
     mine = place_size(words[2])
     if mine is None:
@@ -780,7 +782,7 @@ def by_place_size(top: dict[str, float], words: list[str]) -> float | None:
     for k, m in top.items():
         w = k.split()
         if len(w) >= 3 and w[:2] == words[:2] and w[2] != words[2] and w[2] in known_places():
-            if len(w) == 3 and (n := place_size(w[2])):
+            if w[3:] == (["alone"] if alone else []) and (n := place_size(w[2])):
                 seen.append((n, m))
     if not seen:
         return None
@@ -800,8 +802,9 @@ def first_charge(d: Path, kind: str) -> float:
     words = kind.split()
     if (sized := by_place_size(top, words)) is not None:
         return sized
+    alone = "alone" in words      # an alone run is never charged the merged plugin's runs of its family
     for n in (3, 2, 1):
-        fam = [m for k, m in top.items() if k.split()[:n] == words[:n]]
+        fam = [m for k, m in top.items() if k.split()[:n] == words[:n] and ("alone" in k.split()) == alone]
         if fam:
             return statistics.median(fam) * GB
     return (statistics.median(top.values()) if top else 0.5) * GB
@@ -1214,7 +1217,22 @@ def command_kind(argv) -> str:
             out.append(x.split("=")[0] if x.startswith("--") else x)
         if len(out) >= 6:
             break
-    return " ".join(out) or "heavy"
+    return alone_word(" ".join(out) or "heavy")
+
+
+ALONE_VERBS = ("build", "refresh", "check")
+
+
+def alone_word(kind: str) -> str:
+    """A place build, refresh or check run in a lane's worktree writes and reads its places alone (build.alone_here):
+    its own kind, never charged the merged plugin's runs (2026-12-19: South Watch's refresh charged 5.0 GB from merged
+    runs; alone its build holds 1.29, its check 1.45)."""
+    w = kind.split()
+    if len(w) >= 2 and w[0] in ("places", "tools.places") and w[1] in ALONE_VERBS and "alone" not in w \
+            and "--whole-plugin" not in w and os.environ.get("ARGONIA_PLACES_WHOLE") != "1" \
+            and (os.environ.get("ARGONIA_PLACES_ALONE") == "1" or "/.claude/worktrees/" in os.getcwd() + "/"):
+        return kind + " alone"
+    return kind
 
 
 LIGHT_GB = {"rulings": 0.2}   # verbs that read a few small files: what each declares until its runs are measured
@@ -1233,7 +1251,7 @@ def heavy_main(verb: str):
             args = args[:2]
             if "--only" in av and av.index("--only") + 1 < len(av):   # a subset is its own kind, after the place
                 args.append("only=" + ",".join(sorted(av[av.index("--only") + 1].split(","))))
-            kind = " ".join(["places", verb, *args, *flags_of(av)])
+            kind = alone_word(" ".join(["places", verb, *args, *flags_of(av)]))
             with heavy_lock(kind, declared_gb=LIGHT_GB.get(verb)):
                 return f(argv, *a, **k)
         main.__wrapped__ = f

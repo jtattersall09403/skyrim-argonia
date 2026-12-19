@@ -1162,6 +1162,7 @@ def test_a_place_step_never_measured_for_its_place_is_charged_by_the_places_size
 
 def test_an_only_subset_is_its_own_kind_and_its_value_is_no_place(monkeypatch):
     from tools.places import heavy_lock as H
+    monkeypatch.setenv("ARGONIA_PLACES_WHOLE", "1")
     seen = []
 
     class L:
@@ -1176,3 +1177,17 @@ def test_an_only_subset_is_its_own_kind_and_its_value_is_no_place(monkeypatch):
     monkeypatch.setattr(H, "heavy_lock", L)
     H.heavy_main("check")(lambda argv: 0)(["south-watch", "--only", "streets,kitsigns", "--out", "o"])
     assert seen == ["places check south-watch only=kitsigns,streets --out"]
+
+
+def test_a_lanes_place_run_is_its_own_kind_never_charged_the_merged_runs(monkeypatch, tmp_path):
+    """South Watch's lane refresh was charged 5.0 GB from merged-plugin runs; alone it holds 1.3 to 1.5."""
+    from tools.places import heavy_lock as H
+    monkeypatch.delenv("ARGONIA_PLACES_WHOLE", raising=False)
+    monkeypatch.setenv("ARGONIA_PLACES_ALONE", "1")
+    assert H.alone_word("tools.places refresh sw") == "tools.places refresh sw alone"
+    assert H.alone_word("tools.places look sw") == "tools.places look sw"
+    monkeypatch.setattr(H, "current_runs", lambda raw, strict=False: {"tools.places refresh sw": [5.0],
+                                                                       "other": [0.7]})
+    monkeypatch.setattr(H, "estimates", lambda d: {})
+    monkeypatch.setattr(H, "known_places", lambda: set())
+    assert H.first_charge(tmp_path, "tools.places refresh sw alone") < 5.0 * H.GB
