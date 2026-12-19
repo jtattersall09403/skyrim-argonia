@@ -1,0 +1,111 @@
+{
+ "method": "rim-colour area / painted area on an 8x supersampled mask, Skyrim SkyUI mapmarkerart.swf sprites exported by FFDec; measured 2026-12-19 by marker_lines.py",
+ "types": {
+  "Camp": {
+   "sprite": "Camp",
+   "share24": 0.544,
+   "share32": 0.542
+  },
+  "Cave": {
+   "sprite": "Cave",
+   "share24": 0.35,
+   "share32": 0.348
+  },
+  "City": {
+   "sprite": "City00",
+   "share24": 0.438,
+   "share32": 0.433
+  },
+  "Clearing": {
+   "sprite": "Clearing",
+   "share24": 0.494,
+   "share32": 0.491
+  },
+  "DLC02TelvanniTower": {
+   "sprite": "DLC02TelvanniTower",
+   "share24": 0.414,
+   "share32": 0.409
+  },
+  "Docks": {
+   "sprite": "Docks",
+   "share24": 0.524,
+   "share32": 0.521
+  },
+  "Dwemer": {
+   "sprite": "Dwemer",
+   "share24": 0.407,
+   "share32": 0.407
+  },
+  "Farm": {
+   "sprite": "Farm",
+   "share24": 0.541,
+   "share32": 0.539
+  },
+  "Fort": {
+   "sprite": "Fort",
+   "share24": 0.343,
+   "share32": 0.344
+  },
+  "ImperialTower": {
+   "sprite": "Imperial Tower",
+   "share24": 0.384,
+   "share32": 0.382
+  },
+  "Landmark": {
+   "sprite": "Landmark",
+   "share24": 0.437,
+   "share32": 0.434
+  },
+  "Lighthouse": {
+   "sprite": "Lighthouse",
+   "share24": 0.421,
+   "share32": 0.422
+  },
+  "Mine": {
+   "sprite": "Mine",
+   "share24": 0.491,
+   "share32": 0.491
+  },
+  "NordicDwelling": {
+   "sprite": "Nordic Dwelling",
+   "share24": 0.396,
+   "share32": 0.396
+  },
+  "NordicRuin": {
+   "sprite": "Nordic Ruin",
+   "share24": 0.545,
+   "share32": 0.546
+  },
+  "NordicTower": {
+   "sprite": "Nordic Tower",
+   "share24": 0.333,
+   "share32": 0.332
+  },
+  "Settlement": {
+   "sprite": "Settlement",
+   "share24": 0.38,
+   "share32": 0.382
+  },
+  "Shack": {
+   "sprite": "Shack_House",
+   "share24": 0.382,
+   "share32": 0.381
+  },
+  "Shipwreck": {
+   "sprite": "Shipwreck",
+   "share24": 0.427,
+   "share32": 0.426
+  },
+  "Town": {
+   "sprite": "Town",
+   "share24": 0.411,
+   "share32": 0.407
+  },
+  "WoodMill": {
+   "sprite": "Wood Mill",
+   "share24": 0.452,
+   "share32": 0.449
+  }
+ },
+ "skyrim_max_rim_share": 0.605
+}
