@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261219T221016",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "a smuggler's purse on the pier's tip deck",
+ "at": "2026-12-19T22:10:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK025XCPLACE",
+    "base": "Skyrim.esm:0D8E7F",
+    "kind": "plant",
+    "pos": [
+     -233780.0,
+     -14040.0,
+     80.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a smuggler's purse dropped on the pier's tip deck by the moon-sugar sack (record give: moon-sugar sacks and purses on the pier); Skyrim's own coin purse, picked for its gold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:10:16Z"
+  }
+ ]
+}

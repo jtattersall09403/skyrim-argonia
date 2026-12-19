@@ -1,0 +1,160 @@
+{
+ "save_id": "agent-20261219T221220",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "the Tally's two bolts of Leyawiin cloth on the cloth crate",
+ "at": "2026-12-19T22:12:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK026XCPLACE",
+    "base": "Skyrim.esm:034CD6",
+    "kind": "clutter",
+    "pos": [
+     -730.0,
+     130.0,
+     178.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Cellar Tally's 'Leyawiin cloth, two bolts, wet' laid out to dry on the cloth crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:12:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK027XCPLACE",
+    "base": "Skyrim.esm:034CD6",
+    "kind": "clutter",
+    "pos": [
+     -690.0,
+     128.0,
+     178.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the second bolt of the Tally's Leyawiin cloth on the crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T22:12:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK026XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -730.0,
+     130.0,
+     178.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -730.0,
+     130.0,
+     -15.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -193.7
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T22:12:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK027XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -690.0,
+     128.0,
+     178.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -690.0,
+     128.0,
+     -15.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -193.6
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-19T22:12:20Z"
+  }
+ ]
+}

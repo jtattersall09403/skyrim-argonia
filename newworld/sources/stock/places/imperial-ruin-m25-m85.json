@@ -1,0 +1,331 @@
+{
+ "place_id": "imperial-ruin-m25-m85",
+ "about": "Gideon South Watch's stock (place-stock): a smugglers' drop-point in a ruined Imperial tower, nobody's but the band's; their goods at the cellar's stair foot match the Cellar Tally, the strongroom chest is main quest 6's, the lookout's stash on the lantern floor is the owner's ruling (tower-top-loot), and the pier holds the record's moon-sugar sacks and purses.",
+ "facts": {
+  "wealth": null,
+  "ceiling": "T3",
+  "open": "T2",
+  "danger": "D2",
+  "why": "ruined: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)"
+ },
+ "goods": [
+  {
+   "good": "salvage",
+   "relation": "trades",
+   "why": "smugglers bring goods up the delta and keep them in the cellar (place note: present, economy)",
+   "cites": [
+    "place_note:imperial-ruin-m25-m85/present",
+    "place_note:imperial-ruin-m25-m85/economy"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "ref": "imperial-ruin-m25-m85.LOOK006XCPLACE",
+   "space": "WatchCellar",
+   "kind": "barrel",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0B91D7",
+     "count": 6,
+     "worn": false,
+     "why": "Cyrodilic brandy drawn off for the buyers: the Cellar Tally's 'brandy, eleven casks' (MN06), the open barrel of the stack"
+    }
+   ],
+   "why": "the band's brandy barrel at the cellar's stair foot, on the north side clear of the drain (the Tally: 'Stack nothing in it'): nobody's but the hostile band's, so open (S0), at the place's open tier T2",
+   "cites": [
+    "newworld/story/quests/main/mn06.yaml"
+   ]
+  },
+  {
+   "ref": "imperial-ruin-m25-m85.LOOK007XCPLACE",
+   "space": "WatchCellar",
+   "kind": "sack",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0D8E3F",
+     "count": 4,
+     "worn": false,
+     "why": "moon sugar kept dry: the Cellar Tally's 'Moon sugar, four sacks, dry' (MN06)"
+    }
+   ],
+   "why": "the band's moon-sugar sack at the cellar's stair foot, north of the drain: open (S0), T2",
+   "cites": [
+    "newworld/story/quests/main/mn06.yaml"
+   ]
+  },
+  {
+   "ref": "imperial-ruin-m25-m85.LOOK018XCPLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 95,
+   "items": [
+    {
+     "item": "Skyrim.esm:0D8E3F",
+     "count": 2,
+     "worn": false,
+     "why": "the lookout's own cut of the moon sugar"
+    },
+    {
+     "item": "Skyrim.esm:063B45",
+     "count": 1,
+     "worn": false,
+     "why": "a garnet a buyer paid with, kept back from the tally"
+    }
+   ],
+   "why": "the lookout's stash on the open lantern floor where the boss keeps watch (owner, chat 2026-12-19: 'The south watch tower itself should also have some loot at the top of it'): nobody's but the band's, unlocked (S0), so at the open tier T2 with its top coin",
+   "cites": [
+    "place_give:imperial-ruin-m25-m85/1"
+   ]
+  },
+  {
+   "ref": "imperial-ruin-m25-m85.LOOK019XCPLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0D8E3F",
+     "count": 3,
+     "worn": false,
+     "why": "moon sugar landed from a boat and not yet carried up"
+    }
+   ],
+   "why": "a moon-sugar sack on the pier's tip deck (record give: 'moon-sugar sacks and purses on the pier'): open (S0), T2",
+   "cites": [
+    "place_give:imperial-ruin-m25-m85/3"
+   ]
+  }
+ ],
+ "loose": [
+  {
+   "id": "imperial-ruin-m25-m85.LOOK026XCPLACE",
+   "space": "WatchCellar",
+   "item": "Skyrim.esm:034CD6",
+   "count": 1,
+   "why": "one of the Cellar Tally's 'Leyawiin cloth, two bolts, wet' (MN06), laid out on the cloth crate at the stair foot: the band's, a hostile band's, so nobody's (S0, T1)"
+  },
+  {
+   "id": "imperial-ruin-m25-m85.LOOK027XCPLACE",
+   "space": "WatchCellar",
+   "item": "Skyrim.esm:034CD6",
+   "count": 1,
+   "why": "one of the Cellar Tally's 'Leyawiin cloth, two bolts, wet' (MN06), laid out on the cloth crate at the stair foot: the band's, a hostile band's, so nobody's (S0, T1)"
+  }
+ ],
+ "possessions": [
+  {
+   "person": "imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG",
+   "why": "Nuxi-Lah: poles the band's flat-boat and keeps the landing with a crossbow (people source, place note dangers), kit pirate (a smuggler), W1",
+   "items": [
+    {
+     "item": "Dawnguard.esm:000801",
+     "count": 1,
+     "worn": true,
+     "why": "a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows"
+    },
+    {
+     "item": "Dawnguard.esm:000BB3",
+     "count": 30,
+     "worn": false,
+     "why": "her bolts for the crossbow"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00083F",
+     "count": 1,
+     "worn": true,
+     "why": "an Argonian fish knife at her belt: she grew up on the channels (backstory)"
+    },
+    {
+     "item": "Pirate Armor.esp:000811",
+     "count": 1,
+     "worn": true,
+     "why": "a corsair's leather coat off a boat, what fits a smuggler (kit pirate: corsair)"
+    },
+    {
+     "item": "Pirate Armor.esp:000803",
+     "count": 1,
+     "worn": true,
+     "why": "boots off the same boat"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "a torch for the channels after dark"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "her share, carried"
+    }
+   ]
+  },
+  {
+   "person": "imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF",
+   "why": "Marus Venatus: an Imperial of Gideon's old Nibenese families who meets the buyers and keeps the pier's tip with a crossbow (people source), kit pirate, W1",
+   "items": [
+    {
+     "item": "Dawnguard.esm:000801",
+     "count": 1,
+     "worn": true,
+     "why": "a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows"
+    },
+    {
+     "item": "Dawnguard.esm:000BB3",
+     "count": 24,
+     "worn": false,
+     "why": "his bolts for the crossbow"
+    },
+    {
+     "item": "Pirates Wield Cutlasses.esp:000D63",
+     "count": 1,
+     "worn": true,
+     "why": "a cutlass at his belt (kit pirate)"
+    },
+    {
+     "item": "Cyrodiilic Thief.esp:000872",
+     "count": 1,
+     "worn": true,
+     "why": "a Cyrodiilic leather jerkin, a Nibenese town-dweller's own (leather, kit pirate)"
+    },
+    {
+     "item": "Cyrodiilic Thief.esp:000873",
+     "count": 1,
+     "worn": true,
+     "why": "its boots"
+    },
+    {
+     "item": "Cyrodiilic Thief.esp:000874",
+     "count": 1,
+     "worn": true,
+     "why": "its gloves"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "his share, carried"
+    }
+   ]
+  },
+  {
+   "person": "imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29",
+   "why": "the cellar keeper: stands the post by the brazier with a short blade (MN06 cast), kit pirate, W1",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:098EC2",
+     "count": 1,
+     "worn": true,
+     "why": "a Saxhleel dagger, the short blade MN06 gives him"
+    },
+    {
+     "item": "Skyrim.esm:03619E",
+     "count": 1,
+     "worn": true,
+     "why": "a plain leather cuirass for the cellar watch (kit pirate: leather)"
+    },
+    {
+     "item": "Skyrim.esm:013920",
+     "count": 1,
+     "worn": true,
+     "why": "leather boots"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "his share, carried"
+    }
+   ]
+  },
+  {
+   "person": "imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6",
+   "why": "the Smuggler Boss: a Dunmer who leads the band from the lantern floor (people source, MN06), kit pirate with the dunmer overlay, W3; the chest's key is MN06's, carried by him",
+   "items": [
+    {
+     "item": "Pirate Armor.esp:00081D",
+     "count": 1,
+     "worn": true,
+     "why": "a pirate's sword (kit pirate: corsair)"
+    },
+    {
+     "item": "Pirate Armor.esp:000801",
+     "count": 1,
+     "worn": true,
+     "why": "a captain's coat: he leads the band"
+    },
+    {
+     "item": "Pirate Armor.esp:000805",
+     "count": 1,
+     "worn": true,
+     "why": "its gloves"
+    },
+    {
+     "item": "Pirate Armor.esp:000803",
+     "count": 1,
+     "worn": true,
+     "why": "boots"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery (W3)"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 19,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ]
+  }
+ ],
+ "traders": [],
+ "deliveries": [
+  {
+   "give_seq": 0,
+   "by": "record",
+   "status": "delivered",
+   "why": "combat-foes 'delta smugglers with crossbows on the landing and the pier, and a guard in the cellar': the place's band, built hostile (Nuxi-Lah with a crossbow on the landing, Marus Venatus with a crossbow on the pier, the cellar keeper at the kit's sentry spot facing the strongroom), the quest's own hatch and chest beside them: quest.main.mn06/door.mn06.hatch"
+  },
+  {
+   "give_seq": 1,
+   "by": "person",
+   "person": "imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6",
+   "status": "delivered",
+   "why": "the Smuggler Boss on the open lantern floor at the top of the tower, carrying MN06's chest key"
+  },
+  {
+   "give_seq": 2,
+   "by": "record",
+   "status": "delivered",
+   "why": "the smugglers' strongroom chest is main quest 6's own (Apprentice lock, key on the boss), at the kit's chest spot in the strongroom: quest.main.mn06/thing.mn06.chest"
+  },
+  {
+   "give_seq": 3,
+   "by": "container",
+   "ref": "imperial-ruin-m25-m85.LOOK019XCPLACE",
+   "status": "delivered",
+   "why": "the moon-sugar sack on the pier's tip deck, and beside it Skyrim's coin purse (imperial-ruin-m25-m85.LOOK025XCPLACE)"
+  }
+ ],
+ "taken_out": [],
+ "owner_kept": []
+}
