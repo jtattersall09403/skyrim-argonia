@@ -1,0 +1,9380 @@
+{
+ "save_id": "agent-20261219T162423",
+ "place_id": "helstrom",
+ "name": "#131 item 17: direction posts along every named way of Helstrom, each seen from the last (the way's median sight distance, measured on the real triangles), four boards each naming the Xanmeer, the Hist Square or the Landing and the nearest places each way; the Xanmeer's board on every earlier post",
+ "at": "2026-12-19T16:24:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK001QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -74477.55,
+     68319.2,
+     350.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.46741
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Dome Lane, 12 m along, each seen from the last (31.2 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK002QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74465.84,
+     68272.34,
+     334.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14356
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK001QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK003QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74465.84,
+     68272.34,
+     320.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14356
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK001QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK004QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74465.84,
+     68272.34,
+     306.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15905
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK001QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK005QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74465.84,
+     68272.34,
+     292.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14356
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK001QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK006QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -73043.48,
+     69325.66,
+     612.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.25905
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Dome Lane, 39 m along, each seen from the last (31.2 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK007QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73022.32,
+     69282.24,
+     596.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK006QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK008QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73022.32,
+     69282.24,
+     582.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK006QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK009QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73022.32,
+     69282.24,
+     568.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK006QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK010QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73022.32,
+     69282.24,
+     554.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK006QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK011QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -71632.33,
+     67863.42,
+     447.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.13547
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Dome Lane, 67 m along, each seen from the last (31.2 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 11,
+   "stroke": 3,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK012QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71606.48,
+     67904.22,
+     431.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.99484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK011QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 12,
+   "stroke": 3,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK013QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71606.48,
+     67904.22,
+     417.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.99484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK011QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 13,
+   "stroke": 3,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK014QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71606.48,
+     67904.22,
+     403.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07178
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK011QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Root Talk House"
+   },
+   "n": 14,
+   "stroke": 3,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK015QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71606.48,
+     67904.22,
+     389.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.99484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK011QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Dome Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 15,
+   "stroke": 3,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK016QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -84715.83,
+     62606.65,
+     199.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.07014
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Mud Lane, 27 m along, each seen from the last (17.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 16,
+   "stroke": 4,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK017QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84692.7,
+     62649.05,
+     183.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.40339
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK016QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Mud Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 17,
+   "stroke": 4,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK018QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84692.7,
+     62649.05,
+     169.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.40339
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK016QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Mud Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 18,
+   "stroke": 4,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK019QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84692.7,
+     62649.05,
+     155.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK016QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Mud Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Smokehouse"
+   },
+   "n": 19,
+   "stroke": 4,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK020QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -64220.35,
+     47929.2,
+     313.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.80137
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The Landing Walk, 27 m along, each seen from the last (23.2 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 20,
+   "stroke": 5,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK021QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -64174.82,
+     47945.32,
+     297.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK020QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 21,
+   "stroke": 5,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK022QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -64174.82,
+     47945.32,
+     283.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK020QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 22,
+   "stroke": 5,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK023QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -64174.82,
+     47945.32,
+     269.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31613
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK020QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Landing"
+   },
+   "n": 23,
+   "stroke": 5,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK024QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -64174.82,
+     47945.32,
+     255.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK020QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Council House"
+   },
+   "n": 24,
+   "stroke": 5,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK025QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -65101.77,
+     49319.91,
+     334.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.7261
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The Landing Walk, 56 m along, each seen from the last (23.2 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 25,
+   "stroke": 6,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK026QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -65057.58,
+     49339.4,
+     318.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.94248
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK025QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 26,
+   "stroke": 6,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK027QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -65057.58,
+     49339.4,
+     304.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.94248
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK025QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 27,
+   "stroke": 6,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK028QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -65057.58,
+     49339.4,
+     290.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01426
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK025QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Landing"
+   },
+   "n": 28,
+   "stroke": 6,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK029QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -65057.58,
+     49339.4,
+     276.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.94248
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK025QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Council House"
+   },
+   "n": 29,
+   "stroke": 6,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK031QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -66005.44,
+     50161.63,
+     342.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.74038
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The Landing Walk, 78 m along, each seen from the last (23.2 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 30,
+   "stroke": 7,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK032QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66041.09,
+     50194.21,
+     326.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8203
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK031QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 31,
+   "stroke": 7,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK033QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66041.09,
+     50194.21,
+     312.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8203
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK031QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 32,
+   "stroke": 7,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK034QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -66041.09,
+     50194.21,
+     298.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.61283
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK031QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Landing"
+   },
+   "n": 33,
+   "stroke": 7,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK035QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -67129.0,
+     50991.7,
+     350.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The Landing Walk, 101 m along, each seen from the last (23.2 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 34,
+   "stroke": 8,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK036QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -67129.0,
+     51040.0,
+     334.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.94248
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK035QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 35,
+   "stroke": 8,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK037QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -67129.0,
+     51040.0,
+     320.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.94248
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK035QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 36,
+   "stroke": 8,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK038QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -67129.0,
+     51040.0,
+     306.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.9968
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK035QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Landing"
+   },
+   "n": 37,
+   "stroke": 8,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK039QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -67129.0,
+     51040.0,
+     292.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.94248
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK035QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The Landing Walk",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Tree-Minders' Hall"
+   },
+   "n": 38,
+   "stroke": 8,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK041QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -86943.76,
+     88798.18,
+     446.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79299
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 35 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 39,
+   "stroke": 9,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK042QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86986.37,
+     88775.45,
+     430.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK041QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 40,
+   "stroke": 9,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK043QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86986.37,
+     88775.45,
+     416.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.4855
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK041QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 41,
+   "stroke": 9,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK044QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86986.37,
+     88775.45,
+     402.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.4855
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK041QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 42,
+   "stroke": 9,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK045QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -85715.1,
+     84563.67,
+     393.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.05271
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 100 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 43,
+   "stroke": 10,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK046QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85762.12,
+     84552.64,
+     377.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.16937
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK045QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 44,
+   "stroke": 10,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK047QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85762.12,
+     84552.64,
+     363.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.81711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK045QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 45,
+   "stroke": 10,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK048QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85762.12,
+     84552.64,
+     349.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.81711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK045QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 46,
+   "stroke": 10,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK049QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85762.12,
+     84552.64,
+     335.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.16937
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK045QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 47,
+   "stroke": 10,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK050QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -85239.14,
+     82196.76,
+     461.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 133 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 48,
+   "stroke": 11,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK051QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85283.13,
+     82176.84,
+     445.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.90757
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK050QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 49,
+   "stroke": 11,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK052QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85283.13,
+     82176.84,
+     431.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7473
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK050QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 50,
+   "stroke": 11,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK053QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85283.13,
+     82176.84,
+     417.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7473
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK050QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 51,
+   "stroke": 11,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK054QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -85283.13,
+     82176.84,
+     403.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.90757
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK050QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 52,
+   "stroke": 11,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK055QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -84523.26,
+     80513.17,
+     341.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.64216
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 163 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 53,
+   "stroke": 12,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK056QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84561.97,
+     80484.29,
+     325.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.68068
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK055QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 54,
+   "stroke": 12,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK057QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84561.97,
+     80484.29,
+     311.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.31096
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK055QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 55,
+   "stroke": 12,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK058QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84561.97,
+     80484.29,
+     297.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.31096
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK055QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 56,
+   "stroke": 12,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK059QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84561.97,
+     80484.29,
+     283.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.68068
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK055QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 57,
+   "stroke": 12,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK060QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -83608.69,
+     78274.09,
+     198.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.95375
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 197 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 58,
+   "stroke": 13,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK061QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83654.39,
+     78258.47,
+     182.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.99484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK060QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 59,
+   "stroke": 13,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK062QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83654.39,
+     78258.47,
+     168.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7473
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK060QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 60,
+   "stroke": 13,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK063QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83654.39,
+     78258.47,
+     154.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7473
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK060QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 61,
+   "stroke": 13,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK064QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83654.39,
+     78258.47,
+     140.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.99484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK060QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 62,
+   "stroke": 13,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK065QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -83409.33,
+     76518.01,
+     198.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.1588
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 221 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 63,
+   "stroke": 14,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK066QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83382.53,
+     76558.2,
+     182.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3439
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK065QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 64,
+   "stroke": 14,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK067QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83382.53,
+     76558.2,
+     168.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.29867
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK065QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 65,
+   "stroke": 14,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK068QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83382.53,
+     76558.2,
+     154.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.29867
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK065QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 66,
+   "stroke": 14,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK069QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -83382.53,
+     76558.2,
+     140.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3439
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK065QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 67,
+   "stroke": 14,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK070QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -81808.33,
+     75342.94,
+     277.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.32407
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 256 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 68,
+   "stroke": 15,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK071QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81854.12,
+     75358.32,
+     261.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.90757
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK070QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 69,
+   "stroke": 15,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK072QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81854.12,
+     75358.32,
+     247.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27089
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK070QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 70,
+   "stroke": 15,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK073QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81854.12,
+     75358.32,
+     233.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27089
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK070QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 71,
+   "stroke": 15,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK074QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81854.12,
+     75358.32,
+     219.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.90757
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK070QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 72,
+   "stroke": 15,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK075QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -82001.26,
+     71820.83,
+     416.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.59892
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 310 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 73,
+   "stroke": 16,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK076QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82041.15,
+     71848.05,
+     400.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55334
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK075QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 74,
+   "stroke": 16,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK077QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82041.15,
+     71848.05,
+     386.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK075QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 75,
+   "stroke": 16,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK078QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82041.15,
+     71848.05,
+     372.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK075QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 76,
+   "stroke": 16,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK079QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82041.15,
+     71848.05,
+     358.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55334
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK075QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the East Causeway"
+   },
+   "n": 77,
+   "stroke": 16,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK080QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -81872.16,
+     69856.41,
+     654.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.15525
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 345 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 78,
+   "stroke": 17,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK081QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81919.88,
+     69863.88,
+     638.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.43117
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK080QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 79,
+   "stroke": 17,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK082QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81919.88,
+     69863.88,
+     624.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK080QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 80,
+   "stroke": 17,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK083QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81919.88,
+     69863.88,
+     610.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK080QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 81,
+   "stroke": 17,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK084QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81919.88,
+     69863.88,
+     596.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.36136
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK080QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 82,
+   "stroke": 17,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK085QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -81667.7,
+     67976.0,
+     423.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 380 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 83,
+   "stroke": 18,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK086QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81716.0,
+     67976.0,
+     407.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.50615
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK085QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 84,
+   "stroke": 18,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK087QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81716.0,
+     67976.0,
+     393.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.83456
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK085QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 85,
+   "stroke": 18,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK088QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81716.0,
+     67976.0,
+     379.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.83456
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK085QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 86,
+   "stroke": 18,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK089QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -81482.36,
+     66031.42,
+     198.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.00849
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 416 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 87,
+   "stroke": 19,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK090QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81528.85,
+     66018.32,
+     182.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.62832
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK089QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 88,
+   "stroke": 19,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK091QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81528.85,
+     66018.32,
+     168.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7822
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK089QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 89,
+   "stroke": 19,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK092QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81528.85,
+     66018.32,
+     154.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7822
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK089QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 90,
+   "stroke": 19,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK093QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -81528.85,
+     66018.32,
+     140.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.62832
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK089QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 91,
+   "stroke": 19,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK094QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -79971.84,
+     64711.18,
+     374.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.21355
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 451 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 92,
+   "stroke": 20,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK095QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -79995.05,
+     64668.82,
+     358.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK094QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 93,
+   "stroke": 20,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK096QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -79995.05,
+     64668.82,
+     344.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29351
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK094QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 94,
+   "stroke": 20,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK097QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -79995.05,
+     64668.82,
+     330.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29351
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK094QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 95,
+   "stroke": 20,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK098QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -79995.05,
+     64668.82,
+     316.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK094QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 96,
+   "stroke": 20,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK099QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -78562.77,
+     62739.84,
+     374.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.38467
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 487 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 97,
+   "stroke": 21,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK100QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -78592.85,
+     62702.05,
+     358.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.40143
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK099QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 98,
+   "stroke": 21,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK101QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -78592.85,
+     62702.05,
+     344.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK099QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 99,
+   "stroke": 21,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK102QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -78592.85,
+     62702.05,
+     330.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK099QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 100,
+   "stroke": 21,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK103QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -78592.85,
+     62702.05,
+     316.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.40143
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK099QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 101,
+   "stroke": 21,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK104QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -77033.98,
+     60949.14,
+     378.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28109
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Market Street, 521 m along, each seen from the last (36.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 102,
+   "stroke": 22,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK105QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -77059.99,
+     60908.45,
+     362.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41888
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK104QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 103,
+   "stroke": 22,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK106QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -77059.99,
+     60908.45,
+     348.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97935
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK104QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 104,
+   "stroke": 22,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK107QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -77059.99,
+     60908.45,
+     334.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97935
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK104QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 105,
+   "stroke": 22,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK108QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -77059.99,
+     60908.45,
+     320.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41888
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK104QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Market Street",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 106,
+   "stroke": 22,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK109QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -87739.28,
+     84366.59,
+     442.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.57954
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 104 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 107,
+   "stroke": 23,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK110QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87779.7,
+     84393.04,
+     426.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.8675
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK109QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 108,
+   "stroke": 23,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK111QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87779.7,
+     84393.04,
+     412.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK109QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 109,
+   "stroke": 23,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK112QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87779.7,
+     84393.04,
+     398.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK109QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 110,
+   "stroke": 23,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK113QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87779.7,
+     84393.04,
+     384.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.8675
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK109QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 111,
+   "stroke": 23,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK114QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -89184.02,
+     81225.24,
+     709.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.23136
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 156 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 112,
+   "stroke": 24,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK115QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -89232.25,
+     81222.74,
+     693.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK114QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 113,
+   "stroke": 24,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK116QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -89232.25,
+     81222.74,
+     679.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97419
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK114QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 114,
+   "stroke": 24,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK117QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -89232.25,
+     81222.74,
+     665.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97419
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK114QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 115,
+   "stroke": 24,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK118QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -89232.25,
+     81222.74,
+     651.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK114QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 116,
+   "stroke": 24,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK119QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -88348.02,
+     79333.8,
+     257.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58447
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 187 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 117,
+   "stroke": 25,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK120QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -88385.0,
+     79302.74,
+     241.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.57596
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK119QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 118,
+   "stroke": 25,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK121QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -88385.0,
+     79302.74,
+     227.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.2586
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK119QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 119,
+   "stroke": 25,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK122QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -88385.0,
+     79302.74,
+     213.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.2586
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK119QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 120,
+   "stroke": 25,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK123QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -88385.0,
+     79302.74,
+     199.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.57596
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK119QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To Gaxu-Reet"
+   },
+   "n": 121,
+   "stroke": 25,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK124QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -86037.29,
+     76632.31,
+     382.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.71921
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 239 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 122,
+   "stroke": 26,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK125QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86078.11,
+     76606.5,
+     366.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK124QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 123,
+   "stroke": 26,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK126QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86078.11,
+     76606.5,
+     352.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK124QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 124,
+   "stroke": 26,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK127QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86078.11,
+     76606.5,
+     338.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK124QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 125,
+   "stroke": 26,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK128QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -87263.27,
+     70312.54,
+     718.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.06972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 336 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 126,
+   "stroke": 27,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK129QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87311.46,
+     70315.9,
+     702.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK128QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 127,
+   "stroke": 27,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK130QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87311.46,
+     70315.9,
+     688.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.79966
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK128QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 128,
+   "stroke": 27,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK131QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87311.46,
+     70315.9,
+     674.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.79966
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK128QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Smokehouse"
+   },
+   "n": 129,
+   "stroke": 27,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK132QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87311.46,
+     70315.9,
+     660.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK128QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 130,
+   "stroke": 27,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK133QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -86647.08,
+     69322.14,
+     700.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41625
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 356 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 131,
+   "stroke": 28,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK134QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86678.33,
+     69285.32,
+     684.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.47124
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK133QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 132,
+   "stroke": 28,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK135QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86678.33,
+     69285.32,
+     670.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13643
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK133QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 133,
+   "stroke": 28,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK136QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86678.33,
+     69285.32,
+     656.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13643
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK133QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Smokehouse"
+   },
+   "n": 134,
+   "stroke": 28,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK137QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -86678.33,
+     69285.32,
+     642.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.47124
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK133QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 135,
+   "stroke": 28,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK138QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -84124.85,
+     66961.25,
+     678.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.56636
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 405 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 136,
+   "stroke": 29,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK139QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84161.27,
+     66929.51,
+     662.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55851
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK138QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 137,
+   "stroke": 29,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK140QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84161.27,
+     66929.51,
+     648.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29351
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK138QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 138,
+   "stroke": 29,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK141QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84161.27,
+     66929.51,
+     634.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29351
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK138QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Smokehouse"
+   },
+   "n": 139,
+   "stroke": 29,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK142QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -84161.27,
+     66929.51,
+     620.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55851
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK138QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 140,
+   "stroke": 29,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK143QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -82597.8,
+     64944.69,
+     491.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.88926
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 441 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 141,
+   "stroke": 30,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK144QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82642.4,
+     64926.16,
+     475.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8203
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK143QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 142,
+   "stroke": 30,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK145QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82642.4,
+     64926.16,
+     461.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.79966
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK143QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 143,
+   "stroke": 30,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK146QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82642.4,
+     64926.16,
+     447.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.79966
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK143QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Smokehouse"
+   },
+   "n": 144,
+   "stroke": 30,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK147QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82642.4,
+     64926.16,
+     433.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8203
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK143QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 145,
+   "stroke": 30,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK148QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -82567.99,
+     61356.22,
+     293.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.9097
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 493 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 146,
+   "stroke": 31,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK149QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82612.96,
+     61338.59,
+     277.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.02974
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK148QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 147,
+   "stroke": 31,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK150QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82612.96,
+     61338.59,
+     263.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.59022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK148QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 148,
+   "stroke": 31,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK151QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82612.96,
+     61338.59,
+     249.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.59022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK148QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Feather Exchange"
+   },
+   "n": 149,
+   "stroke": 31,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK152QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82612.96,
+     61338.59,
+     235.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.02974
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK148QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Smokehouse"
+   },
+   "n": 150,
+   "stroke": 31,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK153QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -80350.46,
+     59622.19,
+     583.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.84624
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 540 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 151,
+   "stroke": 32,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK154QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -80356.91,
+     59574.32,
+     567.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12611
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK153QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 152,
+   "stroke": 32,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK155QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -80356.91,
+     59574.32,
+     553.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54302
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK153QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 153,
+   "stroke": 32,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK156QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -80356.91,
+     59574.32,
+     539.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54302
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK153QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 154,
+   "stroke": 32,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK157QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -80356.91,
+     59574.32,
+     525.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12611
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK153QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Feather Exchange"
+   },
+   "n": 155,
+   "stroke": 32,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK158QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -76830.64,
+     58494.46,
+     443.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.40759
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The West Road, 592 m along, each seen from the last (52.5 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 156,
+   "stroke": 33,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK159QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -76861.58,
+     58457.37,
+     427.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.40143
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK158QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 157,
+   "stroke": 33,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK160QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -76861.58,
+     58457.37,
+     413.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.38078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK158QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 158,
+   "stroke": 33,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK161QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -76861.58,
+     58457.37,
+     399.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.38078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK158QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 159,
+   "stroke": 33,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK162QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -76861.58,
+     58457.37,
+     385.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.40143
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK158QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The West Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Feather Exchange"
+   },
+   "n": 160,
+   "stroke": 33,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK163QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -73241.52,
+     55735.31,
+     368.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15883
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The Hist Road, 123 m along, each seen from the last (41.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 161,
+   "stroke": 34,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK164QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73289.45,
+     55729.32,
+     352.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.11701
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK163QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The Hist Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 162,
+   "stroke": 34,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK165QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73289.45,
+     55729.32,
+     338.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK163QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The Hist Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 163,
+   "stroke": 34,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK166QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73289.45,
+     55729.32,
+     324.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK163QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The Hist Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Tree-Minders' Hall"
+   },
+   "n": 164,
+   "stroke": 34,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK167QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73289.45,
+     55729.32,
+     310.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.11701
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK163QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The Hist Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 165,
+   "stroke": 34,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK168QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -71590.87,
+     54919.31,
+     366.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92832
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The Hist Road, 162 m along, each seen from the last (41.0 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 166,
+   "stroke": 35,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK169QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71556.76,
+     54885.11,
+     350.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.96903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK168QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The Hist Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 167,
+   "stroke": 35,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK170QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71556.76,
+     54885.11,
+     336.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.50811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK168QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The Hist Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 168,
+   "stroke": 35,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK171QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71556.76,
+     54885.11,
+     322.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.96903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK168QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The Hist Road",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 169,
+   "stroke": 35,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK172QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -75646.34,
+     67635.32,
+     350.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01765
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Root Lane, 23 m along, each seen from the last (24.6 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 170,
+   "stroke": 36,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK173QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75615.42,
+     67598.22,
+     334.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.03171
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK172QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 171,
+   "stroke": 36,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK174QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75615.42,
+     67598.22,
+     320.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.03171
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK172QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 172,
+   "stroke": 36,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK175QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75615.42,
+     67598.22,
+     306.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.02458
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK172QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 173,
+   "stroke": 36,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK176QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -74601.48,
+     66324.66,
+     350.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23718
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Root Lane, 46 m along, each seen from the last (24.6 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 174,
+   "stroke": 37,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK177QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74625.68,
+     66282.86,
+     334.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.90438
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK176QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 175,
+   "stroke": 37,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK178QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74625.68,
+     66282.86,
+     320.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.90438
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK176QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 176,
+   "stroke": 37,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK179QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74625.68,
+     66282.86,
+     306.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61087
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK176QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 177,
+   "stroke": 37,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK180QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -75033.65,
+     64948.44,
+     352.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.0033
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Root Lane, 71 m along, each seen from the last (24.6 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 178,
+   "stroke": 38,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK181QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75080.07,
+     64935.09,
+     336.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.85202
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK180QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 179,
+   "stroke": 38,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK182QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75080.07,
+     64935.09,
+     322.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.85202
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK180QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 180,
+   "stroke": 38,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK183QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75080.07,
+     64935.09,
+     308.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.85202
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK180QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 181,
+   "stroke": 38,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK184QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75080.07,
+     64935.09,
+     294.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK180QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 182,
+   "stroke": 38,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK185QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -75165.8,
+     63251.33,
+     358.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.52091
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Root Lane, 95 m along, each seen from the last (24.6 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 183,
+   "stroke": 39,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK186QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75207.69,
+     63275.36,
+     342.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93928
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK185QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 184,
+   "stroke": 39,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK187QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75207.69,
+     63275.36,
+     328.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93928
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK185QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 185,
+   "stroke": 39,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK188QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75207.69,
+     63275.36,
+     314.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93928
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK185QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 186,
+   "stroke": 39,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK189QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75207.69,
+     63275.36,
+     300.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.58825
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK185QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 187,
+   "stroke": 39,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK190QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -75011.39,
+     61788.79,
+     391.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.62182
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Root Lane, 119 m along, each seen from the last (24.6 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 188,
+   "stroke": 40,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK191QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75050.65,
+     61816.92,
+     375.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.32325
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK190QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 189,
+   "stroke": 40,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK192QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75050.65,
+     61816.92,
+     361.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.32325
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK190QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 190,
+   "stroke": 40,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK193QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75050.65,
+     61816.92,
+     347.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.32325
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK190QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 191,
+   "stroke": 40,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK194QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75050.65,
+     61816.92,
+     333.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK190QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 192,
+   "stroke": 40,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK195QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -74800.55,
+     60772.62,
+     198.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19194
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Root Lane, 138 m along, each seen from the last (24.6 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 193,
+   "stroke": 41,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK196QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74848.65,
+     60768.22,
+     182.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.00909
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK195QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 194,
+   "stroke": 41,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK197QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74848.65,
+     60768.22,
+     168.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.00909
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK195QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 195,
+   "stroke": 41,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK198QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74848.65,
+     60768.22,
+     154.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.00909
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK195QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the South Gate"
+   },
+   "n": 196,
+   "stroke": 41,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK199QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -74848.65,
+     60768.22,
+     140.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.76794
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK195QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Root Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Carvers' Hall"
+   },
+   "n": 197,
+   "stroke": 41,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK200QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -82712.17,
+     58341.78,
+     436.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.54223
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Mound Lane, 30 m along, each seen from the last (21.7 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 198,
+   "stroke": 42,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK201QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82713.54,
+     58390.06,
+     420.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.9147
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK200QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Mound Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 199,
+   "stroke": 42,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK202QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82713.54,
+     58390.06,
+     406.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.9147
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK200QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Mound Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 200,
+   "stroke": 42,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK203QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82713.54,
+     58390.06,
+     392.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10865
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK200QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Mound Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Feather Exchange"
+   },
+   "n": 201,
+   "stroke": 42,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK204QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -82713.54,
+     58390.06,
+     378.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.9147
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK200QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Mound Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Smokehouse"
+   },
+   "n": 202,
+   "stroke": 42,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK205QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -69149.8,
+     73761.7,
+     350.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56997
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The East Causeway, 64 m along, each seen from the last (37.8 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 203,
+   "stroke": 43,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK206QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -69149.84,
+     73810.0,
+     334.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27925
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK205QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 204,
+   "stroke": 43,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK207QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -69149.84,
+     73810.0,
+     320.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27925
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK205QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 205,
+   "stroke": 43,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK208QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -69149.84,
+     73810.0,
+     306.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.27925
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK205QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 206,
+   "stroke": 43,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK209QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -69149.84,
+     73810.0,
+     292.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82743
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK205QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the East Causeway"
+   },
+   "n": 207,
+   "stroke": 43,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK210QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -71712.13,
+     73986.14,
+     414.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.98975
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The East Causeway, 99 m along, each seen from the last (37.8 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 208,
+   "stroke": 44,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK211QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71692.48,
+     74030.26,
+     398.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.83776
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK210QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 209,
+   "stroke": 44,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK212QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71692.48,
+     74030.26,
+     384.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.83776
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK210QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 210,
+   "stroke": 44,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK213QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71692.48,
+     74030.26,
+     370.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.83776
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK210QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 211,
+   "stroke": 44,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK214QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -71692.48,
+     74030.26,
+     356.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.19395
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK210QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the East Causeway"
+   },
+   "n": 212,
+   "stroke": 44,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK215QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -72942.05,
+     74669.0,
+     553.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22113
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The East Causeway, 122 m along, each seen from the last (37.8 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 213,
+   "stroke": 45,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK216QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -72958.59,
+     74714.38,
+     537.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24828
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK215QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 214,
+   "stroke": 45,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK217QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -72958.59,
+     74714.38,
+     523.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24828
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK215QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 215,
+   "stroke": 45,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK218QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -72958.59,
+     74714.38,
+     509.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24828
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK215QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 216,
+   "stroke": 45,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK219QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -72958.59,
+     74714.38,
+     495.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07178
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK215QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the East Causeway"
+   },
+   "n": 217,
+   "stroke": 45,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK220QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -75247.93,
+     74312.7,
+     412.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.9151
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The East Causeway, 157 m along, each seen from the last (37.8 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 218,
+   "stroke": 46,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK221QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75277.37,
+     74350.99,
+     396.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8294
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK220QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 219,
+   "stroke": 46,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK222QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75277.37,
+     74350.99,
+     382.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8294
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK220QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 220,
+   "stroke": 46,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK223QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75277.37,
+     74350.99,
+     368.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8294
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK220QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 221,
+   "stroke": 46,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK224QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -75277.37,
+     74350.99,
+     354.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.6529
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK220QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the East Causeway"
+   },
+   "n": 222,
+   "stroke": 46,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK225QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -77618.0,
+     73699.7,
+     347.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The East Causeway, 192 m along, each seen from the last (37.8 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 223,
+   "stroke": 47,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK226QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -77618.0,
+     73748.0,
+     331.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.73304
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK225QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 224,
+   "stroke": 47,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK227QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -77618.0,
+     73748.0,
+     317.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.73304
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK225QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 225,
+   "stroke": 47,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK228QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -77618.0,
+     73748.0,
+     303.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.73304
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK225QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 226,
+   "stroke": 47,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK229QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -77618.0,
+     73748.0,
+     289.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.84489
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK225QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the East Causeway"
+   },
+   "n": 227,
+   "stroke": 47,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK230QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -80088.41,
+     74680.61,
+     355.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.06177
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on The East Causeway, 229 m along, each seen from the last (37.8 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 228,
+   "stroke": 48,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK231QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -80065.64,
+     74723.21,
+     339.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK230QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 229,
+   "stroke": 48,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK232QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -80065.64,
+     74723.21,
+     325.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK230QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 230,
+   "stroke": 48,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK233QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -80065.64,
+     74723.21,
+     311.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK230QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 231,
+   "stroke": 48,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK234QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -80065.64,
+     74723.21,
+     297.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36849
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK230QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on The East Causeway",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the East Causeway"
+   },
+   "n": 232,
+   "stroke": 48,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK235QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -95214.79,
+     84938.64,
+     527.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.26423
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Heights Lane, 25 m along, each seen from the last (25.9 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 233,
+   "stroke": 49,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK236QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -95261.41,
+     84951.26,
+     511.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28835
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK235QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 234,
+   "stroke": 49,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK237QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -95261.41,
+     84951.26,
+     497.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28835
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK235QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 235,
+   "stroke": 49,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK238QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -95261.41,
+     84951.26,
+     483.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28835
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK235QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 236,
+   "stroke": 49,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK239QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -95027.28,
+     83586.47,
+     543.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.65855
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Heights Lane, 51 m along, each seen from the last (25.9 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 237,
+   "stroke": 50,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK240QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -95066.46,
+     83558.23,
+     527.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76475
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK239QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 238,
+   "stroke": 50,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK241QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -95066.46,
+     83558.23,
+     513.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76475
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK239QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 239,
+   "stroke": 50,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK242QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -95066.46,
+     83558.23,
+     499.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76475
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK239QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 240,
+   "stroke": 50,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK243QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -93462.06,
+     82004.24,
+     514.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.29814
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Heights Lane, 87 m along, each seen from the last (25.9 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 241,
+   "stroke": 51,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK244QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -93488.76,
+     81963.99,
+     498.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.43314
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK243QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 242,
+   "stroke": 51,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK245QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -93488.76,
+     81963.99,
+     484.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.43314
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK243QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 243,
+   "stroke": 51,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK246QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -93488.76,
+     81963.99,
+     470.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.43314
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK243QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 244,
+   "stroke": 51,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK247QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -93309.04,
+     80226.46,
+     514.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.97866
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Heights Lane, 112 m along, each seen from the last (25.9 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 245,
+   "stroke": 52,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK248QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -93289.88,
+     80270.8,
+     498.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68264
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK247QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 246,
+   "stroke": 52,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK249QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -93289.88,
+     80270.8,
+     484.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68264
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK247QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 247,
+   "stroke": 52,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK250QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -93289.88,
+     80270.8,
+     470.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68264
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK247QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 248,
+   "stroke": 52,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK251QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -91952.54,
+     79506.78,
+     512.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.36127
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Heights Lane, 135 m along, each seen from the last (25.9 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 249,
+   "stroke": 53,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK252QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -91981.73,
+     79468.29,
+     496.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.27606
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK251QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 250,
+   "stroke": 53,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK253QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -91981.73,
+     79468.29,
+     482.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.27606
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK251QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 251,
+   "stroke": 53,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK254QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -91981.73,
+     79468.29,
+     468.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.27606
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK251QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 252,
+   "stroke": 53,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK255QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -90803.43,
+     77484.74,
+     384.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.23184
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Heights Lane, 168 m along, each seen from the last (25.9 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 253,
+   "stroke": 54,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK256QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -90773.77,
+     77522.86,
+     368.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.21141
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK255QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 254,
+   "stroke": 54,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK257QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -90773.77,
+     77522.86,
+     354.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.21141
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK255QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 255,
+   "stroke": 54,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK258QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -90773.77,
+     77522.86,
+     340.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.21141
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK255QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 256,
+   "stroke": 54,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK259QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -89517.13,
+     76671.18,
+     383.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.74605
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Heights Lane, 201 m along, each seen from the last (25.9 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 257,
+   "stroke": 55,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK260QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -89518.75,
+     76622.91,
+     367.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK259QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 258,
+   "stroke": 55,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK261QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -89518.75,
+     76622.91,
+     353.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK259QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 259,
+   "stroke": 55,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK262QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -89518.75,
+     76622.91,
+     339.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK259QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 260,
+   "stroke": 55,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK263QGPLACE",
+    "base": "Black Marsh.esm:23298A",
+    "kind": "building",
+    "pos": [
+     -87359.71,
+     75133.68,
+     382.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.24811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 190.7
+    },
+    "why": "#131 item 17: direction post on Heights Lane, 247 m along, each seen from the last (25.9 m apart)",
+    "tier": "AGENT_INVENTED",
+    "shown": "Signpost"
+   },
+   "n": 261,
+   "stroke": 56,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK264QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87384.37,
+     75092.14,
+     366.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13643
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK263QGPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 262,
+   "stroke": 56,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK265QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87384.37,
+     75092.14,
+     352.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13643
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK263QGPLACE",
+     "dz": -30.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Hist Square"
+   },
+   "n": 263,
+   "stroke": 56,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK266QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87384.37,
+     75092.14,
+     338.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13643
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK263QGPLACE",
+     "dz": -44.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Market Cave"
+   },
+   "n": 264,
+   "stroke": 56,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK267QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -87384.37,
+     75092.14,
+     324.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.29671
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK263QGPLACE",
+     "dz": -58.0
+    },
+    "why": "#131 item 17: arm of the post on Heights Lane",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Weavers' Hall"
+   },
+   "n": 265,
+   "stroke": 56,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK032FHPLACE",
+   "call": "fault",
+   "before": {
+    "rot": [
+     0.0,
+     0.0,
+     2.23315
+    ],
+    "why": "#128 item 72: arm of the post at fork F6"
+   },
+   "after": {
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "why": "#131 item 17: the Xanmeer's arm on every post"
+   },
+   "n": 266,
+   "stroke": 57,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK268QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -73559.3,
+     56963.8,
+     348.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.50615
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK040FHPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: the Xanmeer's arm on every post",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 267,
+   "stroke": 58,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK041FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     345.54
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK040FHPLACE",
+     "dz": -18.67
+    }
+   },
+   "after": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     334.21
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK040FHPLACE",
+     "dz": -30.0
+    }
+   },
+   "n": 268,
+   "stroke": 58,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK042FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     324.54
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK040FHPLACE",
+     "dz": -39.67
+    }
+   },
+   "after": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     320.21
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK040FHPLACE",
+     "dz": -44.0
+    }
+   },
+   "n": 269,
+   "stroke": 58,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK043FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     303.54
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK040FHPLACE",
+     "dz": -60.67
+    }
+   },
+   "after": {
+    "pos": [
+     -73559.3,
+     56963.8,
+     306.21
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK040FHPLACE",
+     "dz": -58.0
+    }
+   },
+   "n": 270,
+   "stroke": 58,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK269QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -70228.7,
+     54181.8,
+     349.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.75049
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK044FHPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: the Xanmeer's arm on every post",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 271,
+   "stroke": 59,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK045FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70228.7,
+     54181.8,
+     345.93
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK044FHPLACE",
+     "dz": -19.19
+    }
+   },
+   "after": {
+    "pos": [
+     -70228.7,
+     54181.8,
+     335.12
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK044FHPLACE",
+     "dz": -30.0
+    }
+   },
+   "n": 272,
+   "stroke": 59,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK046FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70228.7,
+     54181.8,
+     324.93
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK044FHPLACE",
+     "dz": -40.19
+    }
+   },
+   "after": {
+    "pos": [
+     -70228.7,
+     54181.8,
+     321.12
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK044FHPLACE",
+     "dz": -44.0
+    }
+   },
+   "n": 273,
+   "stroke": 59,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK047FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70228.7,
+     54181.8,
+     303.93
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK044FHPLACE",
+     "dz": -61.19
+    }
+   },
+   "after": {
+    "pos": [
+     -70228.7,
+     54181.8,
+     307.12
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK044FHPLACE",
+     "dz": -58.0
+    }
+   },
+   "n": 274,
+   "stroke": 59,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK083FHPLACE",
+   "call": "fault",
+   "before": {
+    "rot": [
+     0.0,
+     0.0,
+     1.23918
+    ],
+    "why": "#128 item 72: arm of the post at fork F9"
+   },
+   "after": {
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "why": "#131 item 17: the Xanmeer's arm on every post"
+   },
+   "n": 275,
+   "stroke": 60,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK270QGPLACE",
+    "base": "Journey to Baan Malur.esp:15B32D",
+    "kind": "static",
+    "pos": [
+     -63099.5,
+     47798.4,
+     212.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24435
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK057FHPLACE",
+     "dz": -16.0
+    },
+    "why": "#131 item 17: the Xanmeer's arm on every post",
+    "tier": "AGENT_INVENTED",
+    "shown": "To the Xanmeer"
+   },
+   "n": 276,
+   "stroke": 61,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK058FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63099.5,
+     47798.4,
+     213.24
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK057FHPLACE",
+     "dz": -14.96
+    }
+   },
+   "after": {
+    "pos": [
+     -63099.5,
+     47798.4,
+     198.2
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK057FHPLACE",
+     "dz": -30.0
+    }
+   },
+   "n": 277,
+   "stroke": 61,
+   "at": "2026-12-19T16:24:23Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK059FHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63099.5,
+     47798.4,
+     188.24
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK057FHPLACE",
+     "dz": -39.96
+    }
+   },
+   "after": {
+    "pos": [
+     -63099.5,
+     47798.4,
+     184.2
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK057FHPLACE",
+     "dz": -44.0
+    }
+   },
+   "n": 278,
+   "stroke": 61,
+   "at": "2026-12-19T16:24:23Z"
+  }
+ ]
+}

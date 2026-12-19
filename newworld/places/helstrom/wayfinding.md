@@ -58,6 +58,27 @@ rings the lane lights, orange the lamps already there).
 
 Dome Lane's head has one way on, so it takes lane lights and no post.
 
+## Posts along the ways (owner #131 item 17, 2026-12-19)
+
+His words: "All signs in helstrom should have an arm pointing to the Xanmeer to make it easier to find your way back to
+Nesh-Deeka. And need more signposts generally in the city, at regular intervals along all the roads/streets."
+
+- Every one of the 68 posts carries a board "To the Xanmeer". F8, F13 and F12 took a fourth board; on F6 the Market
+  Cave's board (pointing the Hist Square's way) and on F9 the South Gate's board (pointing the Xanmeer's way, down
+  the Hist Road) were turned to the Xanmeer.
+- 56 more posts stand along the named ways between the forks, each seen from the last. The interval is each way's
+  median sight distance, measured from eye height (120 units, 1.7 m) to a post's boards (175 units, 2.5 m) every
+  5 m along the way against the real triangles and the ground: the West Road 52.5 m, the Hist Road 41 m, the East
+  Causeway 37.8 m, Market Street 36 m, Dome Lane 31 m, Heights Lane 26 m, Root Lane 25 m, the Landing Walk 23 m,
+  Mound Lane 22 m, Mud Lane 17.5 m. Market Street 14 posts, the West Road 11, Heights Lane 8, Root Lane 6, the East
+  Causeway 6, the Landing Walk 4, Dome Lane 3, the Hist Road 2, Mud Lane and Mound Lane 1 each.
+- Each post between forks has four boards: the Xanmeer; the Hist Square (on the Landing Walk both the Hist Square and
+  the Landing); and the nearest named place ahead and behind along the way (the Market Cave, the South Gate, the
+  Weavers' Hall, the Smokehouse, the Feather Exchange, the Carvers' Hall, the Root Talk House, the Council House, the
+  Tree-Minders' Hall, Gaxu-Reet, the East Causeway), each turned along its shortest drawn route.
+- Each pole stands on the verge, clear of every walk (its half width plus 45), every door (3 m) and anything over it
+  or under its crossbar (rays down onto the real triangles); its crossbar points away from the way.
+
 ## How a walker reads a post, as built
 
 Coming up a way to a fork, the walker sees the fire first by night and the post by day. Each board points down the

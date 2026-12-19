@@ -52,11 +52,17 @@ Street name signs are a choice the design makes from what the place should feel 
 Archon) may name its streets on posts; an organic one (Helstrom) names none. No written guide to a place is hung or
 handed out. Junction signposts on the world's roads stand whatever the place.
 
-**Direction posts in a town.** Where a stranger must choose between ways inside a town, a direction post stands at
-the fork: the world's signpost (palette kind `direction-post`: Black Marsh's timber post, Journey to Baan Malur's
-pointed boards in the post's plain wood), each board naming a place a newcomer seeks (the landing, the market, the
-Hist, the lodge, the halls, the gates and roads out), never a street. At most four boards a post, the main place
-highest; each points the shortest way along the drawn streets and reads true from every way into the fork. The
+**Direction posts in a town.** A direction post stands at every fork where a stranger must choose between ways, and
+along every named way between them, each next post seen from the last: measure, along each way, how far a post's
+boards (175 up) are seen from eye height (120 up) by lines of sight against the real triangles and the ground, and
+set the next post at the farthest point seen from the last, never further on than that way's median sight distance;
+a way shorter than one and a half of its intervals takes none between its forks. It is the world's signpost (palette
+kind `direction-post`: Black Marsh's timber post, Journey to Baan Malur's pointed boards in the post's plain wood),
+each board naming a place a newcomer seeks (the landing, the market, the Hist, the lodge, the halls, the gates and
+roads out), never a street. Every post carries a board to the place's heart where the main quest sends the player
+back (Helstrom's Xanmeer); between forks the others name the square or landing and the nearest place each way along
+the way. At most four boards a post, the main place highest; each points the shortest way along the drawn streets
+and reads true from every way into the fork. The
 upright stands on the corner off every way (its corridor plus 60), its crossbar out over the verge; the boards sit on
 the pole from 175 down, 25 apart at most, turned `(pi - heading) mod 2pi` (`tools/newworld/signposts.py`
 `arm_rz`, the post's origin from `POST_POLE_X`). Each piece is placed by hand with `look <place> place <base> x,y
