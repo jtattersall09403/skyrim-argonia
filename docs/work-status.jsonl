@@ -1131,3 +1131,4 @@
 {"item": "ask:i131-watch-tower-loot", "state": "start", "by": "gideon lane, South Watch place agent", "evidence": "gideon lane, South Watch place agent", "at": "2026-12-19T17:52:16Z"}
 {"item": "ask:i131-25:landed", "state": "done", "evidence": "d9af99bac: flora patch: a row's cells outside the world's ground are left to the world that holds them; the never-true recipe globa", "at": "2026-12-19T18:45:33Z"}
 {"item": "ask:i131-mq6-cellar", "state": "start", "by": "deliver a89e880ccb052de99 (mq6 successor)", "evidence": "deliver a89e880ccb052de99 (mq6 successor)", "at": "2026-12-19T19:33:13Z"}
+{"item": "ask:i131-7", "state": "start", "by": "lead: far hills and steep faces are walk steps (world-131.md); roads on the map done by the map lane", "evidence": "lead: far hills and steep faces are walk steps (world-131.md); roads on the map done by the map lane", "at": "2026-12-19T19:50:07Z"}
