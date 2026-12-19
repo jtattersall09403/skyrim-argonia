@@ -953,3 +953,4 @@
 {"item": "ask:i128-59:landed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:10Z"}
 {"item": "ask:i128-59:deployed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:18Z"}
 {"item": "ask:i128-59:seen", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:26Z"}
+{"item": "ask:i131-2:landed", "state": "done", "evidence": "c8ca00007 new session tab", "at": "2026-12-19T14:54:18Z"}
