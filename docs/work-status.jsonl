@@ -1136,3 +1136,4 @@
 {"item": "ask:i131-watch-tower-loot", "state": "start", "by": "place-drafter a166962c5e9fb5283 (South Watch)", "evidence": "place-drafter a166962c5e9fb5283 (South Watch)", "at": "2026-12-19T20:13:26Z"}
 {"item": "ask:i131-40:landed", "state": "done", "evidence": "8e386d65d; page https://claude.ai/artifact/XUA1WeE9xy2A8tAeiRVwah", "at": "2026-12-19T20:49:22Z"}
 {"item": "ask:i131-40", "state": "proven", "by": "design page for his notes (off game); nothing goes to the play machine", "evidence": "design page for his notes (off game); nothing goes to the play machine", "at": "2026-12-19T20:49:50Z"}
+{"item": "ask:i131-39:landed", "state": "done", "evidence": "a7b901281; in the world rebuild nw-rebuild 2026-12-19", "at": "2026-12-19T20:50:13Z"}
