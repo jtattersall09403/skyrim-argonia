@@ -1618,3 +1618,17 @@ def test_the_creatures_read_the_plants_by_place_and_kind_alone(tmp_path):
     assert states(t) == {"a": "current"}
     (tmp_path / "f/cy+001.jsonl").write_text(json.dumps({**row, "x": 500.0}) + "\n")            # moved
     assert states(t) == {"a": "stale"}
+
+
+def test_a_mist_row_key_moves_with_its_own_samples_cells_and_counts_alone():
+    import numpy as np
+    from tools.newworld.world import mist
+    a = (np.zeros((33, 64), np.float32), np.zeros((33, 64), np.uint8))
+    k = mist.row_key(b"c", 5, a, [[0, {"water": "land"}]], [3])
+    assert k == mist.row_key(b"c", 5, (a[0].copy(), a[1].copy()), [[0, {"water": "land"}]], [3])
+    b = a[0].copy()
+    b[10, 10] = 1.0
+    assert k != mist.row_key(b"c", 5, (b, a[1]), [[0, {"water": "land"}]], [3])
+    assert k != mist.row_key(b"c", 5, a, [[0, {"water": "sea"}]], [3])
+    assert k != mist.row_key(b"c", 5, a, [[0, {"water": "land"}]], [4])
+    assert k != mist.row_key(b"c", 6, a, [[0, {"water": "land"}]], [3])

@@ -389,7 +389,8 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
   whose key moved (the flora patch: `patch.cell_key`, its common reads, the cell's own base rows and the ground in
   a window round it, results in `out/newworld/cache/flora-patch-cells`; the navmesh: `placed.row_key`; the relief's
   paint: windows round the wanted cells; the road pieces: `roadpieces.road_key`, one road's spine, builder row and junction
-  cut over a common key, each road's pieces kept in `out/newworld/roadpieces-roads`). A whole-province read in the common part of such a key (the place table:
+  cut over a common key, each road's pieces kept in `out/newworld/roadpieces-roads`; the mist: `mist.row_key`, one cell row's
+  samples, cells and flora counts, rows kept in `out/newworld/cache/mist-rows`). A whole-province read in the common part of such a key (the place table:
   `patch.common_key` leaves it out, as the placing reads places only through the road dressing a patched cell takes
   from the base) misses every cell at once (so does a record whose key carries another stage's inputs, as the relief read's
 `done.json` does: the cell keys hash the heights and layers themselves), so before a world run, for each stage the plan calls stale by a table

@@ -22,10 +22,15 @@ it). The class also sets the full-opacity share and the scale. The centre sits 0
 ground under the ref (bilinear on the heightmap, as the LAND is read): below eye level, and high enough that most of
 the 2.5 m mesh stands above the surface. A cell takes at most CAP mist refs and never more than the placer's budget
 (REFS_CAP natural plus mist refs) leaves after the cell's flora refs (`<out>/refs/flora/`).
+
+A row is made again only when its key moves (`row_key`: this code, the class tables, the grid, the row's samples of
+the ground, water, kind, habitat and shore, its cells' records and their flora counts); every other row is read from
+ROWS, the rows of the run before, so a local change of ground or plants redoes only its rows, the same bytes.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -40,6 +45,7 @@ from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[3]
 LC = REPO / "out/newworld/landcover"
+ROWS = REPO / "out/newworld/cache/mist-rows"   # each cell row's refs and tallies under its key (row_key)
 SAMPLE = 128.0           # units per landcover sample
 CELL_HA = (4096 / 70) ** 2 / 1e4   # a cell: 0.342 ha
 HJAAL_PER_HA = 3.53      # Hjaalmarch's marsh-water cells (section 3.5)
@@ -69,7 +75,8 @@ def per_site(density):
     return np.minimum(1.0, density * HJAAL_PER_HA / (1e4 / LATTICE_M ** 2))
 
 
-def build(out: Path) -> dict:
+def build(out: Path, rows: Path | None = None) -> dict:
+    rows = rows or ROWS
     man = json.loads((out / "land/manifest.json").read_text())
     legend = json.loads((LC / "legend.json").read_text())
     if legend["build_id"] != man["build_id"]:
@@ -103,12 +110,32 @@ def build(out: Path) -> dict:
     natural = flora_counts(out / "refs/flora")
     n = int(math.ceil(32 / lat))
     by_region, by_class = Counter(), Counter()
+    common = json.dumps([code_key(), cls, sorted(rc.items()), habs, kinds, [ox, oy], g], sort_keys=True, default=str).encode()
+    rows.mkdir(parents=True, exist_ok=True)
+    made = kept = 0
     for cy in range(g["cy_top"], g["cy_bottom"] - 1, -1):
         rng = np.random.default_rng((5150, cy - g["cy_bottom"]))
         north = (g["cy_top"] - cy) * 32
         sl_r = slice(north, north + 33)
         H_ = np.asarray(hm[sl_r]); FL = np.asarray(flags[sl_r]); K = np.asarray(kind[sl_r])
         HB = np.asarray(hab[sl_r]); SH = np.asarray(shore[sl_r]).astype(np.float32) / 10
+        row_cells = [[cx, cj["cells"].get(f"{cx},{cy}")] for cx in range(g["cx0"], g["cx0"] + g["cells_x"])]
+        key = row_key(common, cy, (H_, FL, K, HB, SH), row_cells,
+                      [natural.get((cx, cy), 0) for cx in range(g["cx0"], g["cx0"] + g["cells_x"])])
+        f = rows / f"cy{cy:+04d}.json"
+        try:
+            got = json.loads(f.read_text()) if f.exists() else None
+        except ValueError:
+            got = None
+        if got and got["key"] == key:
+            lines = got["lines"]
+            by_region.update(got["by_region"])
+            by_class.update(got["by_class"])
+            (refs_dir / f"cy{cy:+04d}.jsonl").write_text("\n".join(lines) + ("\n" if lines else ""))
+            kept += 1
+            continue
+        made += 1
+        row_region, row_class = Counter(), Counter()
         lines = []
         for i in range(g["cells_x"]):
             cx = g["cx0"] + i
@@ -151,13 +178,30 @@ def build(out: Path) -> dict:
                                              "rx": 0, "ry": 0, "rz": round(rng.uniform(0, 2 * math.pi), 3),
                                              "scale": round(rng.uniform(*c["scale"]), 2)}))
                     placed += 1
-            by_region[cell["region"]] += placed
-            by_class[cid] += placed
+            row_region[cell["region"]] += placed
+            row_class[cid] += placed
+        by_region.update(row_region)
+        by_class.update(row_class)
+        f.write_text(json.dumps({"key": key, "lines": lines, "by_region": row_region, "by_class": row_class}))
         (refs_dir / f"cy{cy:+04d}.jsonl").write_text("\n".join(lines) + ("\n" if lines else ""))
     res = {"build_id": man["build_id"], "refs": int(sum(by_region.values())), "by_region": dict(by_region), "by_class": dict(by_class)}
     (refs_dir / "manifest.json").write_text(json.dumps(res, indent=1))
-    log(f"mist: {res['refs']} refs; by class {dict(by_class)}")
+    log(f"mist: {res['refs']} refs; by class {dict(by_class)}; {made} rows made, {kept} kept")
     return res
+
+
+def code_key() -> str:
+    from tools.newworld import codekey
+    return codekey.files_digest(codekey.closure("tools.newworld.world.mist", REPO), REPO)
+
+
+def row_key(common: bytes, cy: int, arrays, cells: list, natural: list) -> str:
+    """One cell row's key: the common part (code, tables, grid), the row's raster samples, its cells and counts."""
+    h = hashlib.sha256(common + str(cy).encode())
+    for a in arrays:
+        h.update(np.ascontiguousarray(a).tobytes())
+    h.update(json.dumps([cells, natural], sort_keys=True).encode())
+    return h.hexdigest()[:24]
 
 
 def ground(h, ry: float, rx: float) -> float:
@@ -267,7 +311,9 @@ def rows(mist: list[dict], natural: list[dict], cells: dict) -> list[tuple[str, 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=REPO / "out/newworld/plugin")
-    build(ap.parse_args(argv).out)
+    ap.add_argument("--rows", type=Path, help="the rows' store (default ROWS)")
+    a = ap.parse_args(argv)
+    build(a.out, a.rows)
     return 0
 
 

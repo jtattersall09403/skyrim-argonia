@@ -543,7 +543,7 @@ STAGES: tuple[Stage, ...] = (
           cmds=((PY, "-m", "tools.newworld.world.mist", "--out", PLUGIN),
                 (PY, "-m", "tools.newworld.world.shore_sound", "--out", PLUGIN)),
           reads=(*ORIGIN, LAND, LANDCOVER, CELLS, "out:newworld/plugin/refs/flora/counts.json", BUILD, "db:region_atmosphere", "db:atmosphere_class",
-                 "src:newworld/sources/atmosphere/classes.json", "src:tools/newworld/world/mist.py",
+                 "src:newworld/sources/atmosphere/classes.json", "src:tools/newworld/world/mist.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/atmosphere.py", "src:tools/newworld/world/shore_sound.py", DBPY),
           writes=("out:newworld/plugin/refs/mist/manifest.json", "out:newworld/plugin/refs/shore/manifest.json"),
           agree=(("out:newworld/plugin/refs/mist/manifest.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),),
