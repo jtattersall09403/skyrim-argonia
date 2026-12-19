@@ -298,6 +298,13 @@ def cell_key(common: str, cx: int, cy: int, here: list[dict], factor: dict) -> s
     return h.hexdigest()[:32]
 
 
+def holds(grid: dict, shape: tuple, cx: int, cy: int) -> bool:
+    """Whether this world's ground holds the whole of cell (cx, cy): a patch row names the province's cells, and a
+    smaller world (the small world's block) places only those it holds."""
+    r0, c0 = (grid["cy_top"] - cy) * 32, (cx - grid["cx0"]) * 32
+    return 0 <= r0 and r0 + 32 <= shape[0] and 0 <= c0 and c0 + 32 <= shape[1]
+
+
 def plan(base: Path | None = None, patches: Path | None = None, log=print, cache: Path | None = None) -> dict:
     """Per patched cell, the base's natural things against today's rules: kept (same identity), added, removed."""
     base = Path(base or P.PLACED)
@@ -317,6 +324,11 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print, cache
     per, new = {}, {}
     P._FACTOR = factor
     P._init()
+    held = [c for c in want if holds(P._W.grid, P._W.habitat.shape, *c)]
+    if len(held) < len(want):
+        log(f"flora patch: {len(want) - len(held)} patched cells lie outside this world's ground, left to the world "
+            f"that holds them")
+    want = held
     cache = Path(cache or CELL_CACHE)
     cache.mkdir(parents=True, exist_ok=True)
     common, used, hits = common_key(), set(), 0

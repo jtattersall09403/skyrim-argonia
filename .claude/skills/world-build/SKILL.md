@@ -84,7 +84,7 @@ bounded area:
   hashes the shards as written; a new op that writes rows does the same, and its stage's `reads` list every module
   its code runs (`patch.py`, `seat.py`, `hollow.py`). Before it
   writes, it prints each patched cell's count of things kept, added and removed;
-  `python -m tools.newworld.place patch plan` prints the same without writing. Each stratum of a cell (region,
+  `python -m tools.newworld.place patch plan` prints the same without writing. A row names the province's cells; a world that holds only some of them (the small world's block) places only those it holds (`patch.holds`). A new or changed row lands only after `tools/newworld/rebuild.sh small` has run green in the lane, as for any change a stage reads (section 8). Each stratum of a cell (region,
   habitat, shore, verge or open ground) and each candidate thing draws from a random stream of its own
   (`place.stream`), so a rule that changes one kind in one cell moves nothing else. With no rows the patched
   placement is the base byte for byte, and so is every output after it: a change to the placer's code alone

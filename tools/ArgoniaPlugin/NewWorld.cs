@@ -921,7 +921,7 @@ static class NewWorld
             var never = mod.Globals.FirstOrDefault(g => g.EditorID == "ARG_RecipeNever");
             if (never == null)
             {
-                never = new GlobalShort(new FormKey(mod.ModKey, ids.Take("loading", "glob:ARG_RecipeNever")), SkyrimRelease.SkyrimSE)
+                never = new GlobalShort(new FormKey(mod.ModKey, ids.Take("base", "glob:ARG_RecipeNever")), SkyrimRelease.SkyrimSE)
                 { EditorID = "ARG_RecipeNever", Data = 0 };
                 mod.Globals.Add(never);
             }
