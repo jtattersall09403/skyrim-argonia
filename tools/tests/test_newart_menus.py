@@ -138,3 +138,22 @@ def test_rename_entries_rewrites_the_pool_only():
     m = swf.Movie(b"FWS", 8, b"\x00\x00\x18\x01\x00", [swf.Tag(59, code), swf.Tag(0, b"")])
     out = menus.rename_entries(m.to_bytes(), {"$NEW": "New", "$QUIT": "Quit"})
     assert menus.entry_names(out) == {"New", "x", "Quit"}
+
+
+# the measured import and entry field of SkyUI's startmenu.swf as JPEXS writes it (#131), cut to what list_face reads
+_IMPORT = ('<item type="ImportAssets2Tag" downloadNow="1" forceWriteAsLong="true" hasDigest="0" url="gfxfontlib.swf">\n'
+           '      <tags>\n        <item>281</item>\n      </tags>\n      <names>\n        <item>$EverywhereFont</item>\n'
+           '      </names>\n    </item>')
+
+
+def _field(cid):
+    return (f'<item type="DefineEditTextTag" characterID="{cid}" fontHeight="400" fontId="281" '
+            'initialText="&lt;font face=&quot;$EverywhereFont&quot; size=&quot;20&quot;&gt;OPTION&lt;/font&gt;">')
+
+
+def test_list_face_gives_the_entries_the_start_menu_font():
+    xml, missing = menus.list_face(_IMPORT + _field("282") + "".join(_field(c) for c in menus.LIST_FIELDS), [])
+    assert not missing
+    assert "<item>$StartMenuFont</item>" in xml and f"<item>{menus.LIST_FONT}</item>" in xml
+    assert xml.count(f'fontId="{menus.LIST_FONT}"') == len(menus.LIST_FIELDS)
+    assert xml.count("$EverywhereFont&quot;") == 1   # field 282, not an entry, keeps its face

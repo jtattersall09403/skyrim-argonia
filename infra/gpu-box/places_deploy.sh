@@ -91,6 +91,9 @@ if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: so
   if bash tools/ArgoniaPlugin/plugin.sh build; then key_mark argonia "$argonia_key"
   else red "Argonia.esp: plugin.sh build failed (above)$( [ -f "$argonia" ] && echo ": the steps below read the last one built")"; fi
 fi
+# every loading screen not ours held off by the never-true condition alone (one OR-ed with a record's own still showed)
+[ ! -f "$argonia" ] || python3 -m tools.newart.loading_check "$argonia" >/dev/null \
+  || red "Argonia.esp: python -m tools.newart.loading_check $argonia (a loading screen not ours can still show)"
 step "Argonia.esp"
 # the world map's marker plugin (plugin/ArgoniaMapMarkers, laid after the world file): built from its YAML, and sent only
 # when it is keyed to the world file this update sends and owes no marker (plugin.sh markers --check)

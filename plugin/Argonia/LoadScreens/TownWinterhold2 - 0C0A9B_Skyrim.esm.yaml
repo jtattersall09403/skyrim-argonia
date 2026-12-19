@@ -5,16 +5,6 @@ Description:
   Value: Winterhold's large population of Dark Elves was driven out by Nords convinced they were involved in evil magic.
 Conditions:
 - MutagenObjectType: ConditionFloat
-  CompareOperator: LessThanOrEqualTo
-  Data:
-    MutagenObjectType: GetRandomPercentConditionData
-  ComparisonValue: 5
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: GetInCurrentLocConditionData
-    Location: 018A51:Skyrim.esm
-  ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 910100:Argonia.esp

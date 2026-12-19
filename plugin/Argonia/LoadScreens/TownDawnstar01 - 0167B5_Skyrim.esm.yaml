@@ -5,16 +5,6 @@ Description:
   Value: Dawnstar is the capital of The Pale, known for its rich mines and harbor.
 Conditions:
 - MutagenObjectType: ConditionFloat
-  CompareOperator: LessThanOrEqualTo
-  Data:
-    MutagenObjectType: GetRandomPercentConditionData
-  ComparisonValue: 5
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: GetInCurrentLocConditionData
-    Location: 018A50:Skyrim.esm
-  ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 910100:Argonia.esp

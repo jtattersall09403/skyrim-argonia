@@ -5,16 +5,6 @@ Description:
   Value: The Nords first conquered Markarth from the native people of The Reach thousands of years ago.
 Conditions:
 - MutagenObjectType: ConditionFloat
-  CompareOperator: LessThanOrEqualTo
-  Data:
-    MutagenObjectType: GetRandomPercentConditionData
-  ComparisonValue: 5
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: GetInCurrentLocConditionData
-    Location: 018A59:Skyrim.esm
-  ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 910100:Argonia.esp

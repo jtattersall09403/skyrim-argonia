@@ -5,22 +5,6 @@ Description:
   Value: The Jarl of Falkreath is Siddgeir. Among the youngest of the Jarls in Skyrim, Siddgeir took the place of the former Jarl, his uncle Dengeir.
 Conditions:
 - MutagenObjectType: ConditionFloat
-  CompareOperator: LessThanOrEqualTo
-  Data:
-    MutagenObjectType: GetRandomPercentConditionData
-  ComparisonValue: 5
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: GetInCurrentLocConditionData
-    Location: 018A49:Skyrim.esm
-  ComparisonValue: 1
-- MutagenObjectType: ConditionGlobal
-  Data:
-    MutagenObjectType: GetKeywordDataForLocationConditionData
-    Location: 018A49:Skyrim.esm
-    Keyword: 02A456:Skyrim.esm
-  ComparisonValue: 073F10:Skyrim.esm
-- MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 910100:Argonia.esp

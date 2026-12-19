@@ -28,11 +28,12 @@ DEFINE_SHAPE, DEFINE_BITS_JPEG2, DEFINE_SPRITE, PLACE_OBJECT2, EXPORT_ASSETS = 2
 DO_ACTION, SHOW_FRAME, END = 12, 1, 0
 DEFINE_TAGS = {2, 6, 10, 11, 13, 14, 20, 21, 22, 32, 33, 34, 35, 36, 37, 39, 46, 48, 60, 75, 83, 84, 87, 90, 91}
 SUB, MUL, DIV, DEFINE_LOCAL, EQUALS2, CALL_METHOD, POP = 0x0B, 0x0C, 0x0D, 0x3C, 0x49, 0x52, 0x17
+LESS2, NOT, RETURN = 0x48, 0x12, 0x3E
 BACK = "ArgoniaBack"          # the root clip that holds the picture and the title, under everything of the menu
 BACK_DEPTH = -16384           # the lowest depth a script may use; the movie's own placements start at -16383
 
 # the shapes the off-game proof draws: name, width, height
-SHAPES = (("4x3", 1600, 1200), ("near-square", 1400, 1300), ("16x9", 1920, 1080), ("21x9", 2520, 1080),
+SHAPES = (("4x3", 1600, 1200), ("near-square", 1400, 1300), ("phone", 2352, 2172), ("16x9", 1920, 1080), ("21x9", 2520, 1080),
           ("tall-9x16", 1080, 1920))
 
 
@@ -124,23 +125,42 @@ def fit_function(pic: tuple[int, int], focus: tuple[float, float], title: dict |
     b = Asm()
     b.push("r").path("Stage.visibleRect").op(DEFINE_LOCAL)
     b.path("r").push(None).op(EQUALS2).jump("done", cond=True)              # not drawn yet
-    _local(b, "s", "@r.width", W, "/", "@r.height", H, "/", "max")
+    # The screen's own shape, a = iSize W / iSize H, read through SKSE's skse.GetINISetting: in the game the
+    # menu's Stage.visibleRect is the centred 16:9 part of a taller screen (his 2352 x 2172 still, #131), while the
+    # movie draws past it. Without SKSE or the setting, a is visibleRect's own shape and nothing changes.
+    _local(b, "a", "@r.width", "@r.height", "/")
+    b.path("_global.skse").push(None).op(EQUALS2).jump("shaped", cond=True)
+    b.push("sw").push("iSize W:Display", 1).path("_global.skse").push("GetINISetting")
+    b.op(CALL_METHOD).op(DEFINE_LOCAL)
+    b.push("sh").push("iSize H:Display", 1).path("_global.skse").push("GetINISetting").op(CALL_METHOD).op(DEFINE_LOCAL)
+    _local(b, "q", "@sw", "@sh", "/")
+    b.push(0).path("q").op(LESS2).op(NOT).jump("shaped", cond=True)        # not a number above 0
+    _local(b, "a", "@q")
+    b.label("shaped")
+    _local(b, "rw", "@r.width", "@r.height", "@a", "*", "max")
+    _local(b, "rh", "@r.height", "@r.width", "@a", "/", "max")
+    _local(b, "rx", "@r.x", "@r.width", "@rw", "-", 2, "/", "+")
+    _local(b, "ry", "@r.y", "@r.height", "@rh", "-", 2, "/", "+")
+    _local(b, "s", "@rw", W, "/", "@rh", H, "/", "max")
     _local(b, "p", "@" + BACK + ".P")
     b.push("p").op(GET_VARIABLE).push("_xscale"); _ex(b, "@s", 100, "*"); b.op(SET_MEMBER)
     b.push("p").op(GET_VARIABLE).push("_yscale"); _ex(b, "@s", 100, "*"); b.op(SET_MEMBER)
-    _member(b, "p", "_x", "@r.x", "@r.width", W, "@s", "*", "-", fx, "*", "+")
-    _member(b, "p", "_y", "@r.y", "@r.height", H, "@s", "*", "-", fy, "*", "+")
+    _member(b, "p", "_x", "@rx", "@rw", W, "@s", "*", "-", fx, "*", "+")
+    _member(b, "p", "_y", "@ry", "@rh", H, "@s", "*", "-", fy, "*", "+")
     if title:
         tw = title["width"] * title["scale"]
         # k = min(scale, scale * (visible width - 2 * right) / tw): Math.min through max of negatives
-        _local(b, "k", 0, title["scale"], "-", 0, "@r.width", 2 * title["right"], "-", title["scale"], "*", tw, "/",
+        _local(b, "k", 0, title["scale"], "-", 0, "@rw", 2 * title["right"], "-", title["scale"], "*", tw, "/",
                "-", "max")
         _local(b, "k", 0, "@k", "-")
         _local(b, "t", "@" + BACK + ".T")
         b.push("t").op(GET_VARIABLE).push("_xscale"); _ex(b, "@k", 100, "*"); b.op(SET_MEMBER)
         b.push("t").op(GET_VARIABLE).push("_yscale"); _ex(b, "@k", 100, "*"); b.op(SET_MEMBER)
-        _member(b, "t", "_x", "@r.x", "@r.width", "+", title["right"], "-", title["width"], "@k", "*", "-")
-        _member(b, "t", "_y", "@r.y", title["top"], "+")
+        _member(b, "t", "_x", "@rx", "@rw", "+", title["right"], "-", title["width"], "@k", "*", "-")
+        _member(b, "t", "_y", "@ry", title["top"], "+")
+        # the list, as StartMenu.InitExtensions' Lock("BR") pins it, on the screen's corner instead of visibleRect's
+        _member(b, "_root.MenuHolder", "_x", "@rx", "@rw", "+", "@Stage.safeRect.x", "-")
+        _member(b, "_root.MenuHolder", "_y", "@ry", "@rh", "+", "@Stage.safeRect.y", "-")
     b.label("done")
     return Asm().function("__argoniaFit", [], b)
 
@@ -214,19 +234,28 @@ def visible_rect(width: int, height: int, stage=(1280, 720)) -> dict:
     return {"x": (sw - vw) / 2, "y": (sh - vh) / 2, "width": vw, "height": vh}
 
 
-def polyfill(width: int, height: int) -> Asm:
-    """Ruffle has no Stage.visibleRect or Stage.safeRect (Scaleform's): the render sets them for the screen drawn,
-    showAll's, with a safe margin of 0, before the menu's InitExtensions."""
+def polyfill(width: int, height: int, skse: bool = True) -> Asm:
+    """Ruffle has no Stage.visibleRect, Stage.safeRect or SKSE: the render sets them as the game gives them. In the
+    game the menu's visibleRect is the 1280 x 720 stage itself, the screen's centred 16:9 part, whatever the screen's
+    shape (his 2352 x 2172 still, #131: the title pinned to visibleRect's top and the list to its bottom sit at that
+    band's edges, the list drawn past it), with a safe margin of 0; SKSE's skse.GetINISetting gives the screen's
+    iSize W and iSize H. skse=False draws the movie as a game without SKSE would, his still's fault."""
     a = Asm()
     a.set("Stage", "scaleMode", "showAll")
-    a.set("Stage", "visibleRect", visible_rect(width, height))
+    a.set("Stage", "visibleRect", {"x": 0, "y": 0, "width": 1280, "height": 720})
     a.set("Stage", "safeRect", {"x": 0, "y": 0, "width": 1280, "height": 720})
+    if skse:
+        body = Asm().path("n").push("iSize W:Display").op(EQUALS2).jump("w", cond=True)
+        body.push(height).op(RETURN).label("w").push(width).op(RETURN)
+        a.out += Asm().function("__argoniaIni", ["n"], body).out
+        a.set("_global", "skse", {"GetINISetting": Ref("__argoniaIni")})
     return a
 
 
 def render_fonts(menus_dir, into) -> Path:
     """gfxfontlib for Ruffle: our library with Alegreya Italic exported as $ArgoniaLoadingFont (what our fontconfig
-    maps it to); flash_still adds the face fontconfig maps $StartMenuFont to under the menus' other $-names."""
+    maps it to), and under the menus' other $-names (flash_still exports the first font so), so only a field that asks
+    for $StartMenuFont, which as_fontconfig maps to its face, shows the menu face, as in the game."""
     from pathlib import Path
     m = swf.read((Path(menus_dir) / "interface" / "fonts_argonia.swf").read_bytes())
     fonts = [t for t in m.tags if t.code == 75]
@@ -234,10 +263,10 @@ def render_fonts(menus_dir, into) -> Path:
     names = [t.data[5:5 + t.data[4]].rstrip(b"\0").decode("latin-1") for t in fonts]
     maps = fontconfig_maps(Path(menus_dir) / "interface" / "fontconfig.txt", Path(menus_dir) / "interface" / "fonts_argonia.swf")
     italic = ids[names.index(maps["$ArgoniaLoadingFont"])]
-    menu = ids[names.index(maps["$StartMenuFont"])]
-    order = [t for t in m.tags if t.code == 75 and struct.unpack_from("<H", t.data)[0] == menu]
+    # a field asking for any other $-name gets the italic, never the menu face: a list in the wrong face shows so
+    order = [t for t in m.tags if t.code == 75 and struct.unpack_from("<H", t.data)[0] == italic]
     rest = [t for t in m.tags if t not in order]
-    m.tags = [t for t in rest if t.code == 9] + order + [t for t in rest if t.code != 9]   # the menu face first: flash_still exports the first font under the $-names
+    m.tags = [t for t in rest if t.code == 9] + order + [t for t in rest if t.code != 9]
     endi = next(i for i, t in enumerate(m.tags) if t.code == END)
     m.tags.insert(endi - 1, export([(italic, "$ArgoniaLoadingFont")]))
     out = Path(into) / "fonts_render.swf"; out.parent.mkdir(parents=True, exist_ok=True)
@@ -364,7 +393,7 @@ def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, ta
 STAND_IN_OFF = (5, 6, 7)
 
 
-def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT) -> list[dict]:
+def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT, skse: bool = True) -> list[dict]:
     """Both menus as built (menus_dir/interface) drawn by Ruffle at each screen shape, Stage.visibleRect set as
     showAll gives it: the start menu on its main list, the loading menu with a fact. Returns, per still, how much
     of the screen the picture leaves uncovered and how many light text pixels the fact puts on the screen."""
@@ -386,7 +415,7 @@ def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT) -> list[dict]
     for name, w, h in shapes:
         for menu in ("startmenu", "loadingmenu"):
             for bare in (False, True):
-                a = polyfill(w, h)
+                a = polyfill(w, h, skse)
                 if menu == "startmenu":
                     a.call("_root", "InitExtensions")
                     a.call("_root.MenuHolder.Menu_mc", "StartState", "Main")

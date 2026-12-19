@@ -347,11 +347,43 @@ def start_recipe(xml: str) -> tuple[str, list[str]]:
     return xml, missing
 
 
+# SkyUI's list entries (DefineEditText 316 and 318, the text fields of the entry sprites 317 and 319) ask for
+# $EverywhereFont (font 281, imported from gfxfontlib.swf by that name); no field of the movie asks for
+# $StartMenuFont (measured, #131), so the fontconfig's map of it reached nothing. The two fields get an import of
+# their own, $StartMenuFont, which the fontconfig maps to the menu face.
+LIST_FIELDS, LIST_FONT = ("316", "318"), 990
+
+
+def list_face(xml: str, missing: list) -> tuple[str, list]:
+    imp = re.search(r'<item type="ImportAssets2Tag"[^>]*url="gfxfontlib.swf">\s*<tags>\s*<item>281</item>.*?</item>\s*'
+                    r'</names>\s*</item>', xml, re.S)
+    if not imp or f'characterID="{LIST_FONT}"' in xml or f"<item>{LIST_FONT}</item>" in xml:
+        return xml, missing + ["the $EverywhereFont import"]
+    own = imp.group(0).replace("<item>281</item>", f"<item>{LIST_FONT}</item>").replace(
+        "<item>$EverywhereFont</item>", "<item>$StartMenuFont</item>")
+    xml = xml[:imp.end()] + "\n" + own + xml[imp.end():]
+    for cid in LIST_FIELDS:
+        m = re.search(r'<item type="DefineEditTextTag"[^>]*characterID="' + cid + r'"[^>]*>', xml)
+        if not m or 'fontId="281"' not in m.group(0):
+            missing.append(f"list field {cid}")
+            continue
+        tag = m.group(0).replace('fontId="281"', f'fontId="{LIST_FONT}"').replace(
+            "face=&quot;$EverywhereFont&quot;", "face=&quot;$StartMenuFont&quot;")
+        xml = xml[:m.start()] + tag + xml[m.end():]
+    return xml, missing
+
+
+def list_face_ok(blob: bytes) -> bool:
+    """The check's half: the built start menu imports $StartMenuFont, and no entry field asks for $EverywhereFont."""
+    body = swf_body_bytes(blob)
+    return b"$StartMenuFont\0" in body and body.count(b'face="$StartMenuFont"') >= len(LIST_FIELDS)
+
+
 def start_menu(scene=None, title=None) -> bytes:
     with tempfile.TemporaryDirectory() as d:
         d = Path(d); (d / "in.swf").write_bytes(skyui_interface("startmenu.swf"))
         jpexs("-swf2xml", str(d / "in.swf"), str(d / "in.xml"))
-        xml, missing = start_recipe((d / "in.xml").read_text(encoding="utf-8"))
+        xml, missing = list_face(*start_recipe((d / "in.xml").read_text(encoding="utf-8")))
         if missing:
             raise SystemExit("menus: the start menu is not the file measured: no " + ", ".join(missing))
         (d / "out.xml").write_text(xml, encoding="utf-8")
@@ -685,6 +717,8 @@ def check(root: Path | None = None) -> list[str]:
     if names:
         held = entry_names((base / "interface" / "startmenu.swf").read_bytes())
         faults += [f"the list entry {k} is not shown as {v!r}" for k, v in names.items() if k in held or v not in held]
+    if not list_face_ok((base / "interface" / "startmenu.swf").read_bytes()):
+        faults.append("startmenu.swf: the list's entries do not ask for $StartMenuFont: they show in Futura")
     want = bool(s.get("selector", {}).get("mark"))
     if selector_swapped((base / "interface/startmenu.swf").read_bytes()) != want:
         faults.append("startmenu.swf: the selector is " + ("SkyUI's, not our mark" if want else "swapped, but menus.json names no mark"))

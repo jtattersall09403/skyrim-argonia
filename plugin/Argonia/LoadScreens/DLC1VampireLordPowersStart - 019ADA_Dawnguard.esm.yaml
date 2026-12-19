@@ -5,17 +5,6 @@ Description:
   Value: Vampire Lords start with a powerful Drain Life spell in their right hand, a Reanimate Corpse spell in their left hand. The power button transforms him into a cloud of bats that reforms in the distance.
 Conditions:
 - MutagenObjectType: ConditionFloat
-  CompareOperator: LessThanOrEqualTo
-  Data:
-    MutagenObjectType: GetRandomPercentConditionData
-  ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: GetStageDoneConditionData
-    Quest: 002F65:Dawnguard.esm
-    Stage: 200
-  ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 910100:Argonia.esp

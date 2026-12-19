@@ -5,16 +5,6 @@ Description:
   Value: The Dark Brotherhood Sanctuary in Dawnstar is now an ancient ruin, its ominous Black Door feared and avoided by the city's residents.
 Conditions:
 - MutagenObjectType: ConditionFloat
-  CompareOperator: LessThanOrEqualTo
-  Data:
-    MutagenObjectType: GetRandomPercentConditionData
-  ComparisonValue: 50
-- MutagenObjectType: ConditionFloat
-  Data:
-    MutagenObjectType: GetInCurrentLocConditionData
-    Location: 019429:Skyrim.esm
-  ComparisonValue: 1
-- MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: GetGlobalValueConditionData
     Global: 910100:Argonia.esp

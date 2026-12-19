@@ -79,7 +79,12 @@ static class Loading
         {
             if (key.ModKey == mod.ModKey) continue;
             var o = (LoadScreen)win.DeepCopy();
+            // the never-true condition stands alone: added after the record's own, it was OR-ed with them wherever the
+            // last of them carries the OR flag (32 of Skyrim's and the DLCs' screens, CrimeAutoAttack among them,
+            // measured in Argonia.esp, #131), and those screens still showed
+            o.Conditions.Clear();
             o.Conditions.Add(Cond(new GetGlobalValueConditionData { Global = { Link = { FormKey = never.FormKey } } }, 1));
+            if (o.Conditions.Count != 1) throw new InvalidOperationException($"loading: {key} is not held off by the never-true condition alone");
             mod.LoadScreens.Add(o);
             if (!Overrides.Masters.Contains(from)) Overrides.Masters.Add(from);
             held++;
