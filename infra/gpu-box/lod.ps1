@@ -333,6 +333,7 @@ function Start-Tool($name, $argline) {
 }
 $Paths = "-sse -autoload -d:`"$Data\`" -p:`"$PluginsFile`" -m:`"$Ini`""
 function Link-Into-Data($src, $sub = '') {
+  Remove-Item "$Root\stack-state\laid-key" -Force -EA SilentlyContinue   # Data now differs from the profile's lay
   Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class HL2 {
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     public static extern bool CreateHardLink(string link, string target, IntPtr sa); }' -EA SilentlyContinue
@@ -622,6 +623,7 @@ switch ($Step) {
     foreach ($s in @($Out.Keys)) { if ($s -notin $kept -or -not ((Test-Path "$Work\out\$s.key") -or (Test-Path "$Work\out\$s-tool.key") -or (Test-Path "$Work\out\$s-running.key"))) { Clear-Output $s } }
     Lay-LodSettings
     & $Stack
+    Remove-Item "$Root\stack-state\laid-key" -Force -EA SilentlyContinue   # the LOD run writes into Data from here
     if ($Small) { Lay-Small-Data; foreach ($w in $Worlds) { Copy-Into-Data "$Work\$w.lod" "LODSettings\$w.lod" } }
     foreach ($w in $Worlds) { if (-not (Test-Path "$Data\LODSettings\$w.lod")) { throw "prepare: LODSettings\$w.lod not laid in Data" } }
     if (-not (Test-Path "$Data\$(Split-Path $WorldFile -Leaf)")) { throw "prepare: $(Split-Path $WorldFile -Leaf) not in Data (lod.sh sends it)" }
@@ -837,6 +839,7 @@ switch ($Step) {
     Set-Content $mark "$srcN $($files.Count) $stepKeys"
     Say "mod: $($files.Count) files, $([math]::Round(($files | Measure-Object Length -Sum).Sum / 1MB)) MB"
     & $Stack
+    Remove-Item "$Root\stack-state\laid-key" -Force -EA SilentlyContinue   # the LOD run writes into Data from here
     Say "laid again with the LOD folder"
   }
   default { throw "lod.ps1: step $Step has no code (a step named in the parameter's list and missing from this switch)" }

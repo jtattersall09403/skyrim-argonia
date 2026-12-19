@@ -28,6 +28,8 @@ have=$("$run" ps 'Get-Content C:\argonia\state\deployed.key -EA SilentlyContinue
 if [ -z "${DEPLOY_FORCE:-}" ] && [ "$have" = "$key" ]; then echo "DEPLOY held: $key, skipped in $(( SECONDS - t0 )) s"; exit 0; fi
 echo "deploy: machine holds ${have:-nothing}, laying $key"
 [ -n "$have" ] && "$run" ps 'Remove-Item C:\argonia\state\deployed.key -EA SilentlyContinue' >/dev/null 2>&1 || true
+# a deploy writes files the lay has not yet read: the owner's start must not skip its check on the last lay's key
+"$run" ps 'Remove-Item C:\argonia\stack-state\laid-key -EA SilentlyContinue' >/dev/null 2>&1 || true
 
 send() {
   "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\ours, C:\argonia\infra, C:\argonia\state | Out-Null' >/dev/null

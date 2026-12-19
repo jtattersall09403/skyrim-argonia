@@ -76,6 +76,23 @@ function Set-Progress($Phase, $Done, $Total, [switch]$Force) {
   [IO.File]::WriteAllText($t, "$Phase|$Done|$Total")
   if (Test-Path $f) { [IO.File]::Replace($t, $f, [NullString]::Value) } else { [IO.File]::Move($t, $f) }
 }
+# The written key of "this profile, for this start, is laid in Data" ($State\laid-key): the profile, the flags that
+# change what is laid (-Hand, -Proof) and a fingerprint of every source the lay reads outside the mod folders' files
+# (profile lists, installed record, our plugins, ini, SEQ, scripts, controlmap, each derived folder's send marks).
+# Written last by `on`; removed first by `on`, by `off` and by everything else that writes into Data afterwards (a
+# bench lay, Shaders off, the LOD tools' links, a deploy). Only the owner's play-newworld start reads it: equal means
+# Data is what the check would make it, so the whole-folder check is skipped (item 4 of #131).
+function Get-LayKey {
+  $p = [Collections.Generic.List[string]]::new()
+  $p.Add("$World|hand=$([bool]$Hand)|proof=$([bool]$Proof)")
+  $files = @("$Profile\modlist.txt", "$Profile\plugins.txt", $Installed, "$Root\infra\vanilla-data-files.txt", "$Root\ours\Argonia.ini", "$Root\controls\controlmap.txt") +
+    @($OursPlugins | % { $_.src }) + @(Get-ChildItem "$Root\ours\SEQ\*.seq", "$Root\ours\newworld\SEQ\*.seq", "$Root\ours\scripts\*.pex" -EA SilentlyContinue | % FullName)
+  foreach ($d in @($Derived | % { Get-ChildItem $_ -Directory -EA SilentlyContinue })) { $files += @(Get-ChildItem $d.FullName -Force -File -EA SilentlyContinue | ? { $_.Name -in '.sent', '.stamp' } | % FullName) }
+  foreach ($f in $files) { $i = Get-Item -LiteralPath $f -EA SilentlyContinue; $p.Add($(if ($i) { "$f|$($i.Length)|$($i.LastWriteTimeUtc.Ticks)" } else { "$f|none" })) }
+  $sha = [Security.Cryptography.SHA256]::Create()
+  ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($p -join "`n")))) -replace '-', '').ToLower()
+}
+function Clear-LayKey { Remove-Item "$State\laid-key" -Force -EA SilentlyContinue }
 function Get-Mode { if (Test-Path "$State\mode-on") { 'on' } else { 'off' } }
 function Wait-Steam {
   # Steam restarts itself to apply an update about 5–6 min after a boot (bootstrap_log "Checking for available
@@ -204,6 +221,7 @@ function Wait-DataFree {
 switch ($Cmd) {
   'on' {
     Wait-DataFree
+    Clear-LayKey
     # One Community Shaders cache per card: the cards lay different shader sources (the New World card adds height
     # fog), so one shared Data\ShaderCache was recompiled (~11 min) at every switch of card. The leaving card's cache
     # is parked in $Root\shadercache\<card> and the arriving card's laid back; Data\ShaderCache\argonia-card names it.
@@ -310,9 +328,11 @@ switch ($Cmd) {
     if (Test-Path "$State\bench") { Remove-Item "$State\bench" -Force; 'bench: the checked places plugin laid back' }
     if (Test-Path "$State\bench-world") { Remove-Item "$State\bench-world" -Force; 'bench: the deployed world file laid back' }
     Set-Content "$State\world" $World -Encoding ASCII
+    Set-Content "$State\laid-key" (Get-LayKey) -Encoding ASCII
     "$World profile on: $n files laid, $kept already laid, $removed removed, from $($order.Count) mods"
   }
   'off' {
+    Clear-LayKey
     # Independent of any record: everything in Data that the vanilla install does not have goes (the game's own
     # shader cache stays). Vanilla Data has no loose files the mods replace, so nothing needs restoring.
     Wait-DataFree
@@ -336,6 +356,7 @@ switch ($Cmd) {
     "argonia profile off (vanilla): $removed files removed"
   }
   'nemesis' {
+    Clear-LayKey   # these write into Data
     # Nemesis 0.84-beta (DSC sets B and B2 only: Pandora did not wire DSC's FNIS list, game-10). Its output goes in
     # the same pandora-output mod, so the profile, verify and pandora-check read it unchanged. Nemesis has no output
     # path: it writes into Data, and a file there is a hard link into a mod, so every file it may write is first made
@@ -382,6 +403,7 @@ switch ($Cmd) {
     "nemesis: $n output files from $($codes.Count) mods ($($codes -join ', '))"
   }
   'pandora' {
+    Clear-LayKey   # these write into Data
     if (Test-Path "$Mo2\tools\nemesis") { & $PSCommandPath nemesis; break }  # the DSC sets' engine (stack.py lays it)
     # Pandora (a GUI app: run in the desktop session) writes to the outputPath in its Settings.json and, with
     # --auto_run, patches the mods cached in <output>\Pandora_Engine\ActiveMods.json (code, active, priority).
@@ -675,7 +697,11 @@ public static class ParHash {
     Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-ExecutionPolicy', 'Bypass', '-File', "$Root\infra\splash.ps1", '-Parent', $PID, '-World', $(switch ($Cmd) { 'play-newworld' { 'NewWorld' } 'play-vanilla' { 'vanilla' } default { 'Argonia' } })
     if ($Cmd -eq 'play-vanilla') { & $PSCommandPath off; Set-Progress done 0 0 -Force; Wait-Steam | Out-Null; Start-Process "$Game\SkyrimSE.exe" -WorkingDirectory $Game }
     else {
-      & $PSCommandPath on -World $(if ($Cmd -eq 'play-newworld') { 'NewWorld' } else { 'Argonia' }) -Hand:$Hand -Proof:$Proof
+      # The owner's start (no walk flag, no bench, no shader switch) skips the whole-folder check when the written key
+      # says this profile is laid and no source has changed since; any other start lays, and its key differs after.
+      $playKey = if ($Cmd -eq 'play-newworld' -and -not ($Hand -or $Proof -or $Bench -or $BenchScenes -or $BenchWorld -or $Shaders) -and (Test-Path "$State\mode-on") -and (Test-Path "$State\laid-key")) { Get-LayKey } else { '' }
+      if ($playKey -and $playKey -eq (Get-Content "$State\laid-key" -TotalCount 1).Trim() -and (Get-Content "$State\world" -TotalCount 1).Trim() -eq 'NewWorld') { 'NewWorld profile already laid: check skipped' }
+      else { & $PSCommandPath on -World $(if ($Cmd -eq 'play-newworld') { 'NewWorld' } else { 'Argonia' }) -Hand:$Hand -Proof:$Proof }
       if ($Bench -and $Cmd -eq 'play-newworld') {
         Copy-Item $Bench "$Data\ArgoniaNWPlaces.esp" -Force; Set-Content "$State\bench" $Bench -Encoding ASCII
         "bench: $Bench laid as ArgoniaNWPlaces.esp" }
@@ -690,6 +716,7 @@ public static class ParHash {
       $cs = "$Data\SKSE\Plugins\CommunityShaders.dll"
       if ($Shaders -eq 'off' -and (Test-Path $cs)) { Remove-Item -LiteralPath $cs -Force; 'community shaders: off (DLL set aside)' }
       elseif ($Shaders) { "community shaders: $(if (Test-Path $cs) { 'on' } else { 'on asked, DLL not in the profile' })" }
+      if ($Bench -or $BenchScenes -or $BenchWorld -or $Shaders) { Clear-LayKey }   # Data now differs from the lay
       Set-Progress done 0 0 -Force
       Wait-Steam | Out-Null
       Start-Process "$Game\skse64_loader.exe" -WorkingDirectory $Game
