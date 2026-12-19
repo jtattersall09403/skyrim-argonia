@@ -1,0 +1,831 @@
+{
+ "save_id": "agent-20261219T222540",
+ "place_id": "giovesse",
+ "name": "each hut dressed for its household: a reed basket and a small pot in the guest hut, Gratian's basket by his bedroll, Meeka-Sul's yam sacks; all seated on the hut floors",
+ "at": "2026-12-19T22:25:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK015DHPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     130.0,
+     95.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the guest hut's reed basket for a visitor's things, in the corner past the bedroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK016DHPLACE",
+    "base": "King of the Murkmire.esp:1AD601",
+    "kind": "clutter",
+    "pos": [
+     -135.0,
+     -115.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a small Argonian cooking pot by the guest's seat, for a meal brought down from the huts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut2",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK017DHPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     75.0,
+     95.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Gratian's basket of salvaged iron and ghost-hunting odds at the foot of his bedroll's side of the hut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK018DHPLACE",
+    "base": "Journey to Baan Malur.esp:0D0B10",
+    "kind": "clutter",
+    "pos": [
+     125.0,
+     85.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of yams from her beds, ready for Gideon's gate in the morning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK019DHPLACE",
+    "base": "Journey to Baan Malur.esp:0D0B12",
+    "kind": "clutter",
+    "pos": [
+     125.0,
+     -85.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second, emptied yam sack laid flat by the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK020DHPLACE",
+    "base": "Journey to Baan Malur.esp:18F83C",
+    "kind": "clutter",
+    "pos": [
+     -60.0,
+     95.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeka-Sul's hoe for the yam beds, laid by the rack",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK003DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76.17,
+     -17.17,
+     0.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76.17,
+     -17.17,
+     -0.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK003DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -54.97,
+     -23.97,
+     21.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -54.97,
+     -23.97,
+     19.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK015DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     130.0,
+     95.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     130.0,
+     95.0,
+     18.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 7,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK016DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -135.0,
+     -115.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -135.0,
+     -115.0,
+     10.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 7,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut2",
+   "id": "giovesse.LOOK001DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -9.0,
+     63.0,
+     93.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -20.77,
+     65.34,
+     94.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 8,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut2",
+   "id": "giovesse.LOOK001DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     12.2,
+     56.2,
+     113.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     0.43,
+     58.54,
+     114.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 8,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut2",
+   "id": "giovesse.LOOK017DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     75.0,
+     95.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     75.0,
+     95.0,
+     16.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 8,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK002DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -15.0,
+     57.0,
+     92.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -15.0,
+     57.0,
+     93.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 9,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK002DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6.2,
+     50.2,
+     112.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6.2,
+     50.2,
+     113.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 9,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK018DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     125.0,
+     85.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     125.0,
+     85.0,
+     21.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 9,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK019DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     125.0,
+     -85.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     125.0,
+     -85.0,
+     18.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 9,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK020DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -60.0,
+     95.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -50.0,
+     50.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 10,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK018DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     125.0,
+     85.0,
+     21.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     125.0,
+     85.0,
+     38.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 11,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK019DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     125.0,
+     -85.0,
+     18.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     125.0,
+     -85.0,
+     33.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 11,
+   "at": "2026-12-19T22:25:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK020DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK020DHPLACE",
+    "base": "Journey to Baan Malur.esp:18F83C",
+    "kind": "clutter",
+    "pos": [
+     -50.0,
+     50.0,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeka-Sul's hoe for the yam beds, laid by the rack",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 12,
+   "at": "2026-12-19T22:25:40Z"
+  }
+ ]
+}

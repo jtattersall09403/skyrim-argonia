@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261219T223033",
+ "place_id": "giovesse",
+ "name": "the keykeeper's lantern light back at its lantern's flame",
+ "at": "2026-12-19T22:30:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Outshut2",
+   "id": "giovesse.LOOK001DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -163.8,
+     -76.8,
+     0.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -38.8,
+     -76.8,
+     25.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:30:33Z"
+  }
+ ]
+}
