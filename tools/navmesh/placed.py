@@ -156,7 +156,7 @@ def read_shard(path: Path, exclude: Cleared | None = None) -> list[dict]:
         if not ln.strip():
             continue
         x = json.loads(ln)
-        if x.get("disabled"):
+        if x.get("disabled") or x.get("floor"):   # a deck is walked on: floors() feeds it, it blocks nothing
             continue
         pos = x.get("pos") or [x.get("x"), x.get("y"), x.get("z")]
         if x.get("key"):

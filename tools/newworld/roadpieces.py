@@ -1,0 +1,654 @@
+"""The road-pieces stage: every road of the province laid in pieces by its builder and class, as Skyrim and King of
+the Murkmire lay theirs (docs/design/roads-by-builder.md; the measured rules in docs/research/skyrim/roads.md
+sections 2, 10 and 12).
+
+    python3 -m tools.newworld.roadpieces plan               the pieces each kind would lay (no write)
+    python3 -m tools.newworld.roadpieces run [--out DIR]    the pieces seated on the ground -> DIR/refs/roads/
+    python3 -m tools.newworld.roadpieces check [--out DIR]  every piece measured against the land's own triangles
+
+Who built a road and its class is `newworld/sources/roads/builders.jsonl`; each builder's pieces and skins are
+`newworld/sources/roads/pieces.json`. A main road's dry run is a chain of road bodies centre to centre at their
+length, each pitched and rolled to the land under it with its surface just over the land, chunks along its sides,
+and a three-way piece where a branch leaves. A wet run (water, or the marsh's wet ground) is a boardwalk of dock
+modules one module apart at one deck height, end modules on the banks; a short gap with dry land at both banks is
+one plank bridge resting on both. A trail stays painted but crosses water on the same boardwalks and bridges.
+Nothing is laid on a built place's ground (its own streets carry it). Deterministic: the same network, ground and
+tables write the same bytes.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+DB = REPO / "newworld/story/data/db"
+BUILDERS = REPO / "newworld/sources/roads/builders.jsonl"
+PIECES = REPO / "newworld/sources/roads/pieces.json"
+PLACES = REPO / "newworld/places"
+OUT = REPO / "out/newworld/plugin"
+UPM = 70.0
+CELL = 4096.0
+STEP = 0.5 * UPM                  # the spine resampled every half metre
+LIFT = 0.20 * UPM                 # a body's surface over the land at its middle (Skyrim 0.10-0.36 m)
+HOVER = 1.00 * UPM                # no point of a piece's surface further over the land than this (a step's height)
+RIM_GAP = {"body": 0.15 * UPM,    # nor a body's skirt rim over the land: the rim goes into the land, as Skyrim's does
+           "chunk": 0.35 * UPM}   # a chunk has no skirt: its edge lies on the land or on the road under it
+SINK = 0.10 * UPM                 # nor the land further over its surface than this
+DEVIATE = 1.2 * UPM               # a body's chord strays no further from the spine than this
+WET_OVER = 0.30 * UPM             # ground this little over the water is wet
+WET_HABITATS = {"reed_marsh", "drowned_forest", "mangrove_fringe", "open_still_water", "cypress_swamp"}
+MARSH_OVER = 0.50 * UPM           # in a wet habitat, ground this little over the water is wet
+DECK_OVER = 0.30 * UPM            # a boardwalk's deck over the water (King of the Murkmire's low decks 0.14-0.37 m)
+BANK_FOOT = 1.0 * UPM             # a plank bridge rests this far onto each bank
+MIN_WET = 2.0 * UPM               # a wet stretch shorter than this is stepped over by the road's own pieces
+JUNCTION_CLEAR = 8.0 * UPM        # other bodies start this far from a three-way piece's origin (its arm, 8.0 m)
+CHUNKS_PER_100M = (7, 17)         # Skyrim's plain roads
+CHUNK_OFF = (0.5 * UPM, 2.2 * UPM)
+
+
+def jsonl(p: Path) -> list[dict]:
+    return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
+
+
+def rng(*key) -> np.random.Generator:
+    """A random stream of its own for each thing laid: a change to one road moves nothing on another."""
+    h = hashlib.sha256("|".join(map(str, key)).encode()).digest()
+    return np.random.default_rng(int.from_bytes(h[:8], "big"))
+
+
+# ---------------------------------------------------------------- geometry
+
+def rotation(rx: float, ry: float, rz: float) -> np.ndarray:
+    from tools.navmesh.pose import rotation as R
+    return R(rx, ry, rz)
+
+
+def yaw(heading: float) -> float:
+    """The rz that turns a piece's +y along `heading` (radians counter-clockwise from +x): Skyrim turns clockwise."""
+    return (math.pi / 2 - heading) % (2 * math.pi)
+
+
+def pose_for(heading: float, normal: np.ndarray) -> tuple[float, float, float]:
+    """(rx, ry, rz) turning a piece's +y along `heading` and its +z onto `normal` (tools/navmesh/pose.rotation)."""
+    from scipy.optimize import least_squares
+    rz = yaw(heading)
+    n = normal / np.linalg.norm(normal)
+    along = np.array([math.cos(heading), math.sin(heading), 0.0])
+    along = along - n * along.dot(n)
+    along /= np.linalg.norm(along)
+
+    def f(p):
+        m = rotation(p[0], p[1], p[2])
+        return np.concatenate([m[:, 2] - n, m[:, 1] - along])
+    s = least_squares(f, [0.0, 0.0, rz], bounds=([-0.7, -0.7, rz - 0.7], [0.7, 0.7, rz + 0.7]), xtol=1e-12, ftol=1e-12)
+    return float(s.x[0]), float(s.x[1]), float(s.x[2]) % (2 * math.pi)
+
+
+_RES: dict = {}
+
+
+def resolver():
+    if "r" not in _RES:
+        import os
+        from tools.navmesh import meshes
+        root = os.environ.get("ARGONIA_GAME_ROOT")
+        meshes.PROFILE = "NewWorld"
+        _RES["r"] = meshes.shared(Path(root) / "Data" if root else Path.home() / "games" / "skyrimse" / "Data")
+    return _RES["r"]
+
+
+@lru_cache(maxsize=None)
+def collision(model: str) -> np.ndarray:
+    c = resolver().collision(model)
+    if c is None or not len(c.tris):
+        raise SystemExit(f"roadpieces: {model} has no collision to seat it by")
+    return np.asarray(c.tris, float)
+
+
+def tops(tris: np.ndarray, pts: np.ndarray) -> np.ndarray:
+    """The highest point of the triangles over each plan point (nan where none covers it)."""
+    a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
+    v0, v1 = (b - a)[:, :2], (c - a)[:, :2]
+    den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]
+    ok = np.abs(den) > 1e-9
+    dd = np.where(ok, den, 1.0)
+    out = np.full(len(pts), np.nan)
+    for k, p in enumerate(pts):
+        v2 = p[None, :] - a[:, :2]
+        u = (v2[:, 0] * v1[:, 1] - v1[:, 0] * v2[:, 1]) / dd
+        v = (v0[:, 0] * v2[:, 1] - v2[:, 0] * v0[:, 1]) / dd
+        inside = ok & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+        if inside.any():
+            z = a[inside, 2] + u[inside] * (b[inside, 2] - a[inside, 2]) + v[inside] * (c[inside, 2] - a[inside, 2])
+            out[k] = z.max()
+    return out
+
+
+@lru_cache(maxsize=None)
+def top_grid(model: str, box: tuple | None = None, nx: int = 7, ny: int = 11) -> np.ndarray:
+    """A piece's walked top in its own frame: points over its surface (`box`: x0, y0, x1, y1 in mesh units, else the
+    collision's plan bounds) and the highest collision over each, (n, 3)."""
+    tris = collision(model)
+    lo, hi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0)
+    x0, y0, x1, y1 = box if box else (lo[0], lo[1], hi[0], hi[1])
+    pts = np.array([(x, y) for x in np.linspace(x0 + 6, x1 - 6, nx) for y in np.linspace(y0 + 6, y1 - 6, ny)])
+    z = tops(tris, pts)
+    keep = np.isfinite(z)
+    return np.column_stack([pts[keep], z[keep]])
+
+
+def surface_world(piece: dict, origin: np.ndarray, rot, scale: float) -> np.ndarray:
+    g = top_grid(piece["model"], tuple(piece["surface"]) if piece.get("surface") else None)
+    return (rotation(*rot) @ (g * scale).T).T + origin
+
+
+# ---------------------------------------------------------------- the tables and the ground
+
+def tables():
+    return json.loads(PIECES.read_text(encoding="utf-8")), {r["road_id"]: r for r in jsonl(BUILDERS)}
+
+
+def spines(db: Path = DB) -> tuple[dict, dict, dict]:
+    """road id -> (n, 2) spine every STEP from its from-node; the roads; the nodes."""
+    nodes = {n["id"]: n for n in jsonl(db / "road_node.jsonl")}
+    roads = {r["id"]: r for r in jsonl(db / "road.jsonl")}
+    line: dict[str, list] = defaultdict(list)
+    for v in jsonl(db / "road_vertex.jsonl"):
+        line[v["road_id"]].append(v)
+    out = {}
+    for rid, vs in line.items():
+        vs.sort(key=lambda v: v["seq"])
+        p = np.array([(v["world_x"], v["world_y"]) for v in vs], float)
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+        if s[-1] < 2 * STEP:
+            continue
+        t = np.append(np.arange(0, s[-1], STEP), s[-1])
+        out[rid] = np.column_stack([np.interp(t, s, p[:, 0]), np.interp(t, s, p[:, 1])])
+    return out, roads, nodes
+
+
+class Ground:
+    """The land as the flora and signposts read it (place.World: the relief on), its water and the built places."""
+
+    def __init__(self):
+        from tools.newworld.place.place import World
+        from tools.places import variant
+        self.W = World()
+        self.water = float(self.W.grid.get("water", 0.0))
+        self.build_id = self.W.build_id
+        self.wet_hab = np.array([h in WET_HABITATS for h in self.W.legend["habitats"]])
+        self.places = []
+        for pid in variant.game_places(PLACES):
+            try:
+                fit = json.loads((PLACES / pid / "place.json").read_text(encoding="utf-8")).get("fit") or {}
+            except (OSError, ValueError):
+                continue
+            if fit.get("anchor") and fit.get("radius_m"):
+                self.places.append((float(fit["anchor"][0]), float(fit["anchor"][1]), float(fit["radius_m"]) * UPM))
+
+    def z(self, x, y) -> np.ndarray:
+        return np.asarray(self.W.ground(np.atleast_1d(x), np.atleast_1d(y)), float)
+
+    def tri(self, x, y):
+        """The land under both triangulations of each quad (the engine draws one): the higher and the lower."""
+        a, b = self.W.tri_grounds(np.atleast_1d(x), np.atleast_1d(y))
+        return np.maximum(a, b), np.minimum(a, b)
+
+    def wet(self, x, y) -> np.ndarray:
+        x, y = np.atleast_1d(x), np.atleast_1d(y)
+        g = self.z(x, y)
+        water = (np.asarray(self.W.at("flags", x, y)).astype(int) & 1) > 0
+        hab = self.wet_hab[np.asarray(self.W.at("habitat", x, y)).astype(int)]
+        return water | (g < self.water + WET_OVER) | (hab & (g < self.water + MARSH_OVER))
+
+    def built(self, x, y) -> np.ndarray:
+        x, y = np.atleast_1d(x), np.atleast_1d(y)
+        pad = (np.asarray(self.W.at("flags", x, y)).astype(int) & 2) > 0
+        for a, b, r in self.places:
+            pad = pad | (np.hypot(x - a, y - b) < r)
+        return pad
+
+
+# ---------------------------------------------------------------- laying
+
+def runs(mask: np.ndarray) -> list[tuple[int, int, bool]]:
+    """(first, one past the last, value) of each run of equal values."""
+    out, i = [], 0
+    while i < len(mask):
+        j = i
+        while j < len(mask) and mask[j] == mask[i]:
+            j += 1
+        out.append((i, j, bool(mask[i])))
+        i = j
+    return out
+
+
+def ref(base: str, model: str, p, rot, scale: float, cls: str, road: str, **kw) -> dict:
+    return dict(base=base, model=model, x=round(float(p[0]), 1), y=round(float(p[1]), 1), z=round(float(p[2]), 1),
+                rx=round(rot[0], 5), ry=round(rot[1], 5), rz=round(rot[2], 5), scale=round(scale, 3), cls=cls, road=road,
+                cell=[math.floor(p[0] / CELL), math.floor(p[1] / CELL)], **kw)
+
+
+def seat(G: Ground, piece: dict, centre, heading: float, scale: float):
+    """A piece on the land: turned to the plane of the land under its surface, then lifted so its surface's middle
+    stands LIFT over the land, and further where the land would stand more than SINK over any point of it.
+    Returns (origin, rot, its highest point over the land, the land's highest point over it)."""
+    g = top_grid(piece["model"], tuple(piece["surface"]) if piece.get("surface") else None)
+    flat = (rotation(0, 0, yaw(heading)) @ (g * scale).T).T
+    px, py = flat[:, 0] + centre[0], flat[:, 1] + centre[1]
+    gz = G.z(px, py)
+    A = np.column_stack([flat[:, 0], flat[:, 1], np.ones(len(flat))])
+    (gx, gy, z0), *_ = np.linalg.lstsq(A, gz, rcond=None)
+    rot = pose_for(heading, np.array([-gx, -gy, 1.0]))
+    origin = np.array([centre[0], centre[1], z0])
+    s = surface_world(piece, origin, rot, scale)
+    hi, lo = G.tri(s[:, 0], s[:, 1])
+    lift = LIFT - float(np.median(s[:, 2] - (hi + lo) / 2))
+    sink = float((hi - (s[:, 2] + lift)).max())
+    if sink > SINK:
+        lift += sink - SINK
+    origin[2] += lift
+    s[:, 2] += lift
+    return origin, rot, misfit(G, piece, origin, rot, scale, s), float((hi - s[:, 2]).max())
+
+
+@lru_cache(maxsize=None)
+def rim(model: str) -> np.ndarray:
+    """The outer ring of a piece's top: where its skirt meets the land, in its own frame."""
+    g = top_grid(model, None, 15, 21)
+    lo, hi = g[:, :2].min(0), g[:, :2].max(0)
+    edge = (np.isclose(g[:, 0], lo[0]) | np.isclose(g[:, 0], hi[0]) | np.isclose(g[:, 1], lo[1]) | np.isclose(g[:, 1], hi[1]))
+    return g[edge]
+
+
+def misfit(G, piece: dict, origin, rot, scale: float, s=None) -> float:
+    """How far the piece stands off the land, in units, as the larger of its surface's height over the land against
+    HOVER and its rim's against RIM_GAP, both put on HOVER's scale: at most HOVER where it fits."""
+    if s is None:
+        s = surface_world(piece, origin, rot, scale)
+    _, lo = G.tri(s[:, 0], s[:, 1])
+    r = (rotation(*rot) @ (rim(piece["model"]) * scale).T).T + origin
+    _, rlo = G.tri(r[:, 0], r[:, 1])
+    gap = RIM_GAP["chunk" if "Chunk" in piece.get("key", "") else "body"]
+    return max(float((s[:, 2] - lo).max()), float((r[:, 2] - rlo).max()) * HOVER / gap)
+
+
+def chord_ok(spine: np.ndarray, i: int, j: int) -> bool:
+    a, b = spine[i], spine[j]
+    d = b - a
+    L = float(np.hypot(*d))
+    if L < 1:
+        return True
+    pts = spine[i:j + 1] - a
+    return float((np.abs(pts[:, 0] * d[1] - pts[:, 1] * d[0]) / L).max()) <= DEVIATE
+
+
+def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list, faults: list):
+    """Bodies centre to centre at their length along spine[i0:i1], the longest whose chord keeps to the spine and
+    whose surface the land lets lie within HOVER; chunks along the sides."""
+    bodies = sorted(P["bodies"], key=lambda b: -b["length"])
+    i = i0
+    while i < i1 - 1:
+        for b in bodies:
+            last = b is bodies[-1]
+            scale = float(rng(rid, i, b["key"]).uniform(*P["scale"]))
+            j = i + max(2, int(round(b["length"] * UPM * scale / STEP)))
+            if j >= i1:
+                if not last:
+                    continue
+                if (i1 - 1 - i) * STEP < 0.5 * b["length"] * UPM:
+                    i = i1
+                    break
+                j = i1 - 1
+            if not last and not chord_ok(spine, i, j):
+                continue
+            a, c = spine[i], spine[j]
+            heading = math.atan2(c[1] - a[1], c[0] - a[0])
+            origin, rot, hover, _ = seat(G, b, (a + c) / 2, heading, scale)
+            if hover > HOVER and not last:
+                continue
+            if hover > HOVER:
+                # land too broken for a body: the stretch is paved with the large chunks, each seated on its own
+                # land, as Skyrim paves a road's ragged edge
+                patch(G, P, skin, rid, spine, i, j, out, faults)
+            else:
+                out.append(ref(skin["bodies"][b["key"]], b["model"], origin, rot, scale, "road_body", rid))
+            i = j
+            break
+    R = rng(rid, i0, "chunks")
+    n = int(round((i1 - i0) * STEP / UPM / 100 * R.uniform(*CHUNKS_PER_100M)))
+    for _ in range(n):
+        t = int(R.integers(i0, max(i0 + 1, i1 - 1)))
+        keys = sorted(skin["chunks"])
+        key = keys[int(R.integers(0, len(keys)))]
+        ch = next(c for c in P["chunks"] if c["key"] == key)
+        side = 1 if R.random() < 0.5 else -1
+        off, heading, scale = float(R.uniform(*CHUNK_OFF)), float(R.uniform(0, 2 * math.pi)), float(R.uniform(*P["scale"]))
+        if t + 1 >= len(spine):
+            continue
+        d = spine[t + 1] - spine[t]
+        p = spine[t] + side * off * np.array([-d[1], d[0]]) / max(1e-6, float(np.hypot(*d)))
+        if G.wet(p[0], p[1])[0] or G.built(p[0], p[1])[0]:
+            continue
+        origin, rot, hover, _ = seat(G, ch, p, heading, scale)
+        if hover <= HOVER:
+            out.append(ref(skin["chunks"][ch["key"]], ch["model"], origin, rot, scale, "road_chunk", rid))
+
+
+PATCH_STEP = 3.0 * UPM            # the large chunks' spacing where a stretch is paved with them (L01-L03 4.1-5.3 m)
+PATCH_ACROSS = (-1.6 * UPM, 1.6 * UPM)
+
+
+BARE: list = []   # (road, x, y, metres) where no piece lies on the land: a bank too steep for any; left painted
+
+
+def patch(G, P, skin, rid, spine, i: int, j: int, out: list, faults: list, bare: list = BARE):
+    large = sorted(k for k in skin["chunks"] if k.startswith("ChunkL"))
+    seg = spine[i:j + 1]
+    sc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(seg, axis=0).T))])
+    for k, t in enumerate(np.arange(PATCH_STEP / 2, max(sc[-1], PATCH_STEP / 2 + 1), PATCH_STEP)):
+        p = at_len(seg, sc, t)
+        q = at_len(seg, sc, min(sc[-1], t + 1)) - at_len(seg, sc, max(0.0, t - 1))
+        nrm = np.array([-q[1], q[0]]) / max(1e-6, float(np.hypot(*q)))
+        for a, off in enumerate(PATCH_ACROSS):
+            R = rng(rid, i, k, a, "patch")
+            key = large[int(R.integers(0, len(large)))]
+            ch = next(c for c in P["chunks"] if c["key"] == key)
+            c = p + nrm * off
+            sc_ = float(R.uniform(*P["scale"]))
+            origin, rot, hover, _ = seat(G, ch, c, float(R.uniform(0, 2 * math.pi)), sc_)
+            if hover > HOVER:
+                bare.append([rid, round(float(c[0])), round(float(c[1])), round(hover / UPM, 2)])
+                continue
+            out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid))
+
+
+def at_len(pts: np.ndarray, sc: np.ndarray, t: float) -> np.ndarray:
+    return np.array([np.interp(t, sc, pts[:, 0]), np.interp(t, sc, pts[:, 1])])
+
+
+def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list):
+    """A wet stretch spine[i0:i1]: one plank bridge resting on both banks where both are dry and a span covers the
+    gap; else a boardwalk of dock modules one module apart at one deck height, an end module on each bank."""
+    ia, ib = max(0, i0 - 1), min(len(spine) - 1, i1)
+    a, b = spine[ia], spine[ib]
+    gap = float(np.hypot(*(b - a)))
+    heading = math.atan2(b[1] - a[1], b[0] - a[0])
+    dry = i0 > 0 and i1 < len(spine) and not G.wet(a[0], a[1])[0] and not G.wet(b[0], b[1])[0]
+    if dry and chord_ok(spine, ia, ib):
+        for br in sorted(W["bridges"], key=lambda r: r["span"]):
+            if br["span"] * UPM < gap + 2 * BANK_FOOT:
+                continue
+            u = np.array([math.cos(heading), math.sin(heading)])
+            half = br["span"] * UPM / 2 - BANK_FOOT
+            c = (a + b) / 2
+            ea, eb = c - u * half, c + u * half
+            if G.wet(np.array([ea[0], eb[0]]), np.array([ea[1], eb[1]])).any():
+                continue
+            za, zb = float(G.tri(ea[0], ea[1])[0][0]), float(G.tri(eb[0], eb[1])[0][0])
+            rise = math.atan2(zb - za, 2 * half)
+            n = np.array([-math.sin(rise) * u[0], -math.sin(rise) * u[1], math.cos(rise)])
+            rot = pose_x(heading, n) if br.get("axis") == "x" else pose_for(heading, n)   # the span's long axis
+            # the model's own middle (`cx`, mesh units along its long axis) over the gap's middle; its deck at both
+            # resting points on the banks' land
+            ax = 0 if br.get("axis") == "x" else 1
+            lp = np.zeros((2, 2))
+            lp[:, ax] = [br.get("cx", 0.0) - half, br.get("cx", 0.0) + half]
+            dz = tops(collision(br["model"]), lp)
+            m = rotation(*rot)
+            off = m @ np.array([br.get("cx", 0.0) if ax == 0 else 0.0, br.get("cx", 0.0) if ax == 1 else 0.0, 0.0])
+            origin = np.array([c[0] - off[0], c[1] - off[1], (za + zb) / 2 - float(np.nanmean(dz)) - off[2]])
+            out.append(ref(br["base"], br["model"], origin, rot, 1.0, "road_bridge", rid, span=br["span"], floor=True))
+            return
+    mod = W["module"] * UPM
+    deck = G.water + DECK_OVER
+    s0, s1 = max(0, i0 - 2), min(len(spine) - 1, i1 + 1)
+    pts = spine[s0:s1 + 1]
+    sc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+    n = max(2, int(math.ceil(sc[-1] / mod)))
+    for k in range(n):
+        t = min(sc[-1], (k + 0.5) * mod)
+        p = at_len(pts, sc, t)
+        q0, q1 = at_len(pts, sc, max(0.0, t - mod / 2)), at_len(pts, sc, min(sc[-1], t + mod / 2))
+        h = math.atan2(q1[1] - q0[1], q1[0] - q0[0])
+        end = k in (0, n - 1)
+        piece = W["end"] if end else W["middle"]
+        # a module's way through is its x; an end module's deck stops short on its -x side, which faces its bank
+        hh = h + math.pi if k == n - 1 else h
+        out.append(ref(piece["base"], piece["model"], (p[0], p[1], deck - piece["deck"]), (0.0, 0.0, (-hh) % (2 * math.pi)),
+                       1.0, "road_boardwalk", rid, floor=True))
+
+
+def pose_x(heading: float, normal: np.ndarray) -> tuple[float, float, float]:
+    """(rx, ry, rz) turning a piece's +x along `heading` and its +z onto `normal`."""
+    from scipy.optimize import least_squares
+    n = normal / np.linalg.norm(normal)
+    along = np.array([math.cos(heading), math.sin(heading), 0.0])
+    along = along - n * along.dot(n)
+    along /= np.linalg.norm(along)
+    rz = (-heading) % (2 * math.pi)
+
+    def f(p):
+        m = rotation(p[0], p[1], p[2])
+        return np.concatenate([m[:, 2] - n, m[:, 0] - along])
+    s = least_squares(f, [0.0, 0.0, rz], bounds=([-0.7, -0.7, rz - 0.7], [0.7, 0.7, rz + 0.7]), xtol=1e-12, ftol=1e-12)
+    return float(s.x[0]), float(s.x[1]), float(s.x[2]) % (2 * math.pi)
+
+
+def junctions(sp: dict, roads: dict, nodes: dict, main: set) -> dict:
+    """node -> its main roads' ends [(road id, 0 or -1)] where three or more main roads meet at a junction."""
+    at = defaultdict(list)
+    for rid, r in roads.items():
+        if rid in main and rid in sp:
+            at[r["from_node_id"]].append((rid, 0))
+            at[r["to_node_id"]].append((rid, -1))
+    return {n: v for n, v in at.items() if len(v) >= 3 and nodes[n]["kind"] == "junction"}
+
+
+def end_heading(s: np.ndarray, end: int) -> float:
+    a, b = (s[0], s[min(len(s) - 1, 20)]) if end == 0 else (s[-1], s[max(0, len(s) - 21)])
+    return math.atan2(b[1] - a[1], b[0] - a[0])
+
+
+def lay(G, P, builders, db: Path = DB):
+    sp, roads, nodes = spines(db)
+    main = {rid for rid, b in builders.items() if b["class"] == "main"}
+    out, faults, cut = [], [], {}
+    BARE.clear()
+    for n, arms in sorted(junctions(sp, roads, nodes, main).items()):
+        node = np.array([nodes[n]["world_x"], nodes[n]["world_y"]])
+        if G.built(node[0], node[1])[0] or G.wet(node[0], node[1])[0]:
+            continue
+        hs = {a: end_heading(sp[a[0]], a[1]) for a in arms}
+
+        def opposed(p, q):
+            return abs(abs((hs[p] - hs[q] + math.pi) % (2 * math.pi) - math.pi) - math.pi)
+        _, p, q = min((opposed(p, q), p, q) for i, p in enumerate(arms) for q in arms[i + 1:])
+        branch = [a for a in arms if a not in (p, q)][0]
+        through = hs[q] + math.pi                            # along the through road, from q's side to p's
+        right = math.sin(hs[branch] - through) < 0           # the piece's arm is its +x: the right of its +y
+        heading = through if right else through + math.pi
+        if builders[p[0]]["builder"] not in P["skins"]:
+            continue
+        skin = P["skins"][builders[p[0]]["builder"]]
+        j = P["junction"]
+        scale = float(rng(n, "junction").uniform(*P["scale"]))
+        origin, rot, hover, _ = seat(G, j, node, heading, scale)
+        if hover > HOVER:
+            continue                                         # the land there takes no junction piece: the roads run on
+        out.append(ref(skin["junction"], j["model"], origin, rot, scale, "road_junction", p[0]))
+        for a in arms:
+            cut[a] = int(JUNCTION_CLEAR / STEP)
+    for rid in sorted(sp, key=lambda r: (len(r), r)):
+        b = builders.get(rid)
+        if not b:
+            faults.append(f"road {rid}: no row in builders.jsonl")
+            continue
+        if b["builder"] in P.get("elsewhere", {}):
+            continue                                         # laid by its own stage (pieces.json "elsewhere")
+        skin = P["skins"].get(b["builder"])
+        if skin is None:
+            faults.append(f"road {rid}: builder {b['builder']} has no skin in pieces.json")
+            continue
+        s = sp[rid]
+        wet, built = G.wet(s[:, 0], s[:, 1]), G.built(s[:, 0], s[:, 1])
+        for i0, i1, v in runs(wet):
+            if v and (i1 - i0) * STEP < MIN_WET:
+                wet[i0:i1] = False
+        lo, hi = cut.get((rid, 0), 0), len(s) - cut.get((rid, -1), 0)
+        for i0, i1, v in runs(wet):
+            if v:
+                if not built[i0:i1].all():
+                    lay_wet(G, P["wet"][skin["wet"]], rid, s, i0, i1, out)
+                continue
+            if b["class"] != "main":
+                continue
+            for k0, k1, inside in runs(built[i0:i1]):
+                a, c = max(i0 + k0, lo), min(i0 + k1, hi)
+                if not inside and c - a > 2:
+                    lay_dry(G, P, skin, rid, s, a, c, out, faults)
+    return out, faults
+
+
+def alts(model: str, skin: dict) -> list[dict]:
+    """The model's surface (3D index 0) and skirt (index 1) given the skin's textures (paths after textures\\)."""
+    from tools.newworld.place import texsets
+    out = []
+    for s in texsets.shapes(resolver().read(model)):
+        for idx, key in ((0, "surface"), (1, "skirt")):
+            if s.index == idx and skin.get(key):
+                out.append({"shape": s.name, "index": idx, "slots": skin[key] + [""] * (8 - len(skin[key]))})
+    return out
+
+
+def bases(P: dict) -> list[dict]:
+    """bases.json rows: each skinned body, chunk and junction base, its surface and skirt swapped (NewWorld.cs Refs)."""
+    rows, seen = [], set()
+    for _, skin in sorted(P["skins"].items()):
+        pairs = [(skin["bodies"][p["key"]], p["model"]) for p in P["bodies"]]
+        pairs += [(skin["chunks"][p["key"]], p["model"]) for p in P["chunks"] if p["key"] in skin["chunks"]]
+        pairs += [(skin["junction"], P["junction"]["model"])]
+        for base, model in pairs:
+            if base not in seen:
+                seen.add(base)
+                at = alts(model, skin)
+                if at:
+                    rows.append({"ref": base, "alt_textures": at})
+    return rows
+
+
+def write(out: Path, refs: list[dict], P: dict, build_id: str, faults: list[str]) -> dict:
+    d = out / "refs/roads"
+    d.mkdir(parents=True, exist_ok=True)
+    for old in d.glob("cy*.jsonl"):
+        old.unlink()
+    rows: dict[int, list[str]] = defaultdict(list)
+    for r in refs:
+        rows[r["cell"][1]].append(json.dumps(r, separators=(",", ":")))
+    h = hashlib.sha256()
+    for cy in sorted(rows):
+        txt = "\n".join(rows[cy]) + "\n"
+        h.update(txt.encode())
+        (d / f"cy{cy:+04d}.jsonl").write_text(txt, encoding="utf-8")
+    (d / "bases.json").write_text(json.dumps({"schema": 1, "bases": bases(P)}, indent=1), encoding="utf-8")
+    count: dict = defaultdict(int)
+    for r in refs:
+        count[r["cls"]] += 1
+    man = {"build_id": build_id, "count": dict(sorted(count.items())), "faults": faults, "bare": BARE,
+           "shard_sha256": h.hexdigest()[:16]}
+    (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
+    return man
+
+
+def run(out: Path = OUT) -> dict:
+    P, builders = tables()
+    G = Ground()
+    refs, faults = lay(G, P, builders)
+    man = write(out, refs, P, G.build_id, faults)
+    print("roadpieces:", ", ".join(f"{v} {k}" for k, v in man["count"].items()), f"; {len(faults)} faults")
+    return man
+
+
+def read_refs(out: Path) -> list[dict]:
+    return [json.loads(ln) for f in sorted((out / "refs/roads").glob("cy*.jsonl"))
+            for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()]
+
+
+def check_faults(G, P, refs: list[dict]) -> list[str]:
+    """Every body and junction measured against the land's own two triangulations (no surface point more than HOVER
+    over the land, none of the land more than SINK over it; a chunk only the latter); every boardwalk module's deck
+    at DECK_OVER over the water; every plank bridge with dry land under both ends."""
+    by_model = {p["model"]: p for p in P["bodies"] + P["chunks"] + [P["junction"]]}
+    out = []
+    for r in refs:
+        o = np.array([r["x"], r["y"], r["z"]])
+        rot = (r["rx"], r["ry"], r["rz"])
+        at = f"{r['cls']} {r['base']} road {r['road']} at ({r['x']:.0f}, {r['y']:.0f})"
+        if r["cls"] in ("road_body", "road_chunk", "road_junction"):
+            pc = by_model[r["model"]]
+            s = surface_world(pc, o, rot, r["scale"])
+            hi, _ = G.tri(s[:, 0], s[:, 1])
+            mis, snk = misfit(G, pc, o, rot, r["scale"], s), float((hi - s[:, 2]).max())
+            if mis > HOVER + 1 or snk > SINK + 1:
+                out.append(f"{at}: stands off the land (surface or rim; {mis / UPM:.2f} on the step's scale), "
+                           f"the land {snk / UPM:.2f} m over it")
+        elif r["cls"] == "road_boardwalk":
+            w = next(w for w in P["wet"].values() for k in ("end", "middle") if w[k]["model"] == r["model"])
+            piece = w["end"] if w["end"]["model"] == r["model"] else w["middle"]
+            if abs(r["z"] + piece["deck"] - (G.water + DECK_OVER)) > 2:
+                out.append(f"{at}: deck not at {DECK_OVER / UPM:.2f} m over the water")
+        elif r["cls"] == "road_bridge":
+            br = next(b for w in P["wet"].values() for b in w["bridges"] if b["model"] == r["model"])
+            m = rotation(*rot)
+            ax = 0 if br.get("axis") == "x" else 1
+            for sgn in (-1, 1):
+                lp = np.zeros(3)
+                lp[ax] = br.get("cx", 0.0) + sgn * (br["span"] * UPM / 2 - BANK_FOOT)
+                e = o + m @ lp
+                if G.wet(e[0], e[1])[0]:
+                    out.append(f"{at}: an end rests on water or wet ground")
+    return out
+
+
+def check(out: Path = OUT) -> int:
+    P, _ = tables()
+    G = Ground()
+    refs = read_refs(out)
+    fl = check_faults(G, P, refs)
+    man = json.loads((out / "refs/roads/manifest.json").read_text(encoding="utf-8"))
+    fl += [f"stage: {f}" for f in man.get("faults", [])]
+    print(f"roadpieces check: {len(refs)} pieces, {len(fl)} faults")
+    for f in fl[:60]:
+        print("  FAIL", f)
+    return 1 if fl else 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=("plan", "run", "check"))
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args(argv)
+    if a.cmd == "run":
+        run(a.out)
+        return 0
+    if a.cmd == "check":
+        return check(a.out)
+    P, builders = tables()
+    refs, faults = lay(Ground(), P, builders)
+    count: dict = defaultdict(int)
+    for r in refs:
+        count[r["cls"]] += 1
+    print(dict(sorted(count.items())), f"{len(faults)} faults")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

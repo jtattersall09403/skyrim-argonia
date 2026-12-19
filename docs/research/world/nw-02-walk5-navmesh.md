@@ -28,6 +28,24 @@ CK's climb and agent height) and a point of it is tested against the navmesh tri
   largest piece. Pieces under 50 m2: 1,906 of them, 0.215 % of the area (0.18 % in forest cells, 0.28 % in rock
   cells); 940 are under 10 m2. Bethesda leaves small sealed pieces in the mesh.
 
+## Decks
+
+Skyrim.esm's navmesh over 35 stone Bridge01, 7 StockadeBridgeLong01, a wooden bridge and the Riften and Docks-folder
+docks (scripts and numbers: the roads lane's navdeck study, 2026-12-19):
+
+- The navmesh lies on the deck: vertex height minus deck top, median 0 units on stone bridges and docks, -0.9 to +2.6
+  on wooden bridges; absolute p90 under 8 on most decks.
+- It runs from the land onto the deck by shared edges, not portals: usually two join edges, one at each end, 12 to
+  18 units inside the deck's end.
+- A separate layer lies under the deck where there is ground or a bed (25 of 35 stone bridges), with no edge to the
+  deck; 64 % of its triangles on stone bridges carry the water flag, none of the deck's.
+- It stops 15 to 25 units inside the rim on narrow decks, 34 to 55 on docks. Stone bridge decks carry the preferred
+  flag (712 of 791 triangles), wooden ones do not.
+
+Ours: a deck's up-facing faces are handed to ArgoniaNav as walkable triangles (`tools/navmesh/floors.py`), which it
+rasterises as spans and keeps the mesh's vertices on, giving the same join and the same separate layer underneath;
+the deck is never reduced to blocked columns (`placed.read_shard` leaves a `floor` reference out).
+
 ## How ours applies it
 
 - Every producer's shards (`plugin/refs/<producer>/cy*.jsonl`) are read; a reference is collidable when its base's

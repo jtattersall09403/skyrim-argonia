@@ -56,15 +56,20 @@ builders file, the patched land, the water and wetness, the places' footprints a
 - **Wet runs** (a vertex `on_water`, or ground the landcover calls marsh or shallows): King of the Murkmire walkways
   and docks, a plank (stockade) bridge for a gap the longest span covers with a footing on dry land at each end, the
   mud-hut jetties for a run of four or less.
-- **Imperial**: the Gideon kit, through the gideon lane's route only (`newworld/sources/own/kit_statics.json`, meshes
-  under `~/.argonia/derived`). The kit lays a ground road per route in 24 m chunks and stock Causeway and Viaduct
-  pieces; it has no road wear control yet. Owed to the kit (asked of the gideon lane): a road wear key (moss, mud,
-  loss) per chunk, set from the distance to the nearest living Imperial place and blended over neighbouring chunks.
-  The roads the Gideon draft already lays are left to it.
-- **Dunmer**: no held mod has a Dunmer ground road (searched: every installed mod's files and the vanilla archives);
-  the held Dunmer pieces are docks and bridges (Journey to Baan Malur's Dagon Fel docks and Velothi bridge, the
-  Hlaalu bridges and docks). Wet runs and bridges use them; the ground runs use Skyrim's pieces in a dry dirt skin
-  (call 2).
+- **Imperial**: the Gideon kit's own roadway (its `lanes`/`roadway` generator and export), run in a local copy of the
+  kit's clone apart from the gideon lane's, with a road site made by our script from `builders.jsonl` and the road
+  vertices on the patched land, one route at a time, resumable; the made statics enter by the gideon lane's route
+  (`python -m tools.places.kit_intake statics <ProjectDraft> --namespace roads`, `newworld/sources/own/kit_statics.json`).
+  Wear (loss of edges and setts) is the kit's own `Loss` stamps, made per piece from a seed and graded by the distance
+  to the nearest living Imperial place, smoothed over neighbouring pieces; moss and mud are the kit's oldstone, worn
+  and silt materials, graded the same way. Bridges are the kit's Causeway, Viaduct and Abutment. The roads the Gideon
+  draft already lays (Castle Road, Giovesse way, East Bridge and East Road, South Road, Watch Track, six outbound
+  ways) are left to it. Laid by a `road-kit` stage of its own.
+- **Dunmer**: no held mod and nothing on Nexus has a Dunmer ground road (searched: every installed mod's files, the
+  vanilla and Dragonborn archives, about 40 Nexus searches). Raven Rock's own road is Skyrim's road pieces in
+  Dragonborn's ash skin (`DLC2Road01Ash01`), so Dunmer main roads are Skyrim's pieces in that skin, with Dragonborn's
+  own ash chunks; wet runs are Journey to Baan Malur's Dagon Fel docks in their ash finish, and a long gap the Velothi
+  bulwark bridge.
 - **Trails**: painted as now.
 
 The paint under and beside a piece stays as `road-paint` lays it. Signposts, fences and verge plants stand clear of
@@ -76,12 +81,14 @@ footprint: no corner more than 0.6 m in the air, none of its surface under the l
 The new stage, then `navmesh` (it reads the new shards' collision), `esm`, `border`, `markers`, `readback`, `upload`.
 No base stage, no flora placement, no paint. The plan `rebuild.sh` prints goes to the lead before any run.
 
-## 5. Calls, with my leaning
+## 5. Calls, as ruled by the lead (2026-12-19)
 
-1. The world navmesh treats every placed piece as something in the way. A ground piece stays under the climb and is
-   left whole, but a deck or bridge would cut it. Leaning: the navmesh takes the decks' top faces as floor (a
-   heightfield span of their own in ArgoniaNav, vertices kept on the deck), a change to the navmesh tool proved on
-   the small world.
-2. Dunmer ground roads: Skyrim's pieces in a dry dirt skin, Dunmer docks and bridges on the wet runs. Leaning: yes.
-3. Imperial roads wait on the kit's wear key from the gideon lane; until it lands they are laid with Skyrim's pieces
-   in the marsh-mud skin so no road is left bare. Leaning: lay them now, swap when the kit's pieces come.
+1. Decks are navmesh floor, as Skyrim's are (measured: docs/research/world/nw-02-walk5-navmesh.md, Decks).
+2. Dunmer ground roads: Skyrim's pieces in Dragonborn's ash skin (no Dunmer ground road piece exists).
+3. Imperial roads: the kit's own roadway, never a stand-in; proved on one short route end to end before the rest.
+
+## 6. As built (non-Imperial)
+
+`road-pieces` lays 112 bodies (1.9 km), 572 chunks, 195 boardwalk modules and 11 plank or bulwark bridges; 37
+chunk spots on banks too steep for any piece stay painted; its check finds 0 faults (2026-12-19, the patched land of
+main).

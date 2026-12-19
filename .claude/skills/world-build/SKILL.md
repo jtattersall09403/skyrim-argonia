@@ -62,6 +62,18 @@ bounded area:
   material index, so a vertex shared by quadrants comes out the same in each; a change to these steps is judged by
   the seams of the patched rows against the base patch's, never by look alone.
 
+- the pieces a road is laid in follow its builder and class, laid by the `road-pieces` patch stage
+  (`tools/newworld/roadpieces.py`; docs/design/roads-by-builder.md) into `refs/roads`: who built each road and its
+  class are rows of `newworld/sources/roads/builders.jsonl` (each with its lore line), each builder's pieces and
+  skins `newworld/sources/roads/pieces.json` (a skin is put on its own copy of a base, so two skins never share a base;
+  a builder another stage lays is named under `elsewhere`). Main roads take Skyrim's road bodies centre to centre at
+  their length, pitched and rolled to the land's plane under them, the surface 0.2 m over the land, the skirt's rim
+  into the land; where no body lies on the land the stretch is paved with the large chunks, and where no chunk lies
+  either it stays painted (`bare` in the manifest); every road crosses water and wet ground on dock modules one module
+  apart at one deck height, or on one plank bridge whose two ends rest on dry banks. Decks are marked `floor`: the
+  navmesh walks on their up-facing faces (`tools/navmesh/floors.py`) and never cuts round them. The stage's check
+  seats every piece again on the land's two triangulations. A change to a rule or a table here runs this stage, then
+  `navmesh` and the world file.
 - the world's plants follow a changed placement rule only where a row of `newworld/sources/flora_patches.jsonl`
   names the cells (`{"cells": [[cx, cy], ...], "why": ..., "by": ...}`): the `flora-patch` stage
   (`tools/newworld/place/patch.py`) places those cells' natural things again by today's rules, keeps their road

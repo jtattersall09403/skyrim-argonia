@@ -167,6 +167,12 @@ def _build(out: Path, box=None, plugin: Path = world.PLUGIN, run_check: bool = T
     t = {}
     t0 = time.time()
     build_tool()
+    if refs is not None:   # the decks the shards mark `floor` are walked on, not cut round (floors.py)
+        import numpy as np
+        from tools.navmesh.floors import floors
+        deck = floors(refs, game_data(), box, resolver)
+        if len(deck):
+            objects = deck if objects is None or not len(objects) else np.concatenate([np.asarray(objects).reshape(-1, 3, 3), deck])
     grid = inputs.write(out / "in", land, box, cells, objects=objects, polylines=polylines, heights=heights, refs=refs,
                         data=game_data(), resolver=resolver, cleared=cleared)
     if "placed" in grid:

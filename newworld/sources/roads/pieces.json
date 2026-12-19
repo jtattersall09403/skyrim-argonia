@@ -1,0 +1,252 @@
+{
+ "about": "Each builder's road pieces and skins (docs/design/roads-by-builder.md). A skin's surface and skirt are the texture paths (after textures\\) put on the model's surface shape (3D index 0) and skirt (index 1) of its own copy of each base; a base carries one skin, so each skin names bases of its own (Skyrim's variant records share one model each).",
+ "scale": [
+  0.95,
+  1.05
+ ],
+ "bodies": [
+  {
+   "key": "Straight01",
+   "model": "Landscape\\Roads\\RoadStraight01.nif",
+   "length": 10.3,
+   "surface": [
+    -254,
+    -360,
+    229,
+    360
+   ]
+  },
+  {
+   "key": "Straight02",
+   "model": "Landscape\\Roads\\RoadStraight02.nif",
+   "length": 17.6,
+   "surface": [
+    -254,
+    -616,
+    229,
+    616
+   ]
+  },
+  {
+   "key": "StraightLong01",
+   "model": "Landscape\\Roads\\RoadStraightLong01.nif",
+   "length": 24.9,
+   "surface": [
+    -254,
+    -871,
+    229,
+    871
+   ]
+  }
+ ],
+ "chunks": [
+  {
+   "key": "ChunkS01",
+   "model": "Landscape\\Roads\\RoadChunkS01.nif"
+  },
+  {
+   "key": "ChunkS02",
+   "model": "Landscape\\Roads\\RoadChunkS02.nif"
+  },
+  {
+   "key": "ChunkS03",
+   "model": "Landscape\\Roads\\RoadChunkS03.nif"
+  },
+  {
+   "key": "ChunkS04",
+   "model": "Landscape\\Roads\\RoadChunkS04.nif"
+  },
+  {
+   "key": "ChunkM01",
+   "model": "Landscape\\Roads\\RoadChunkM01.nif"
+  },
+  {
+   "key": "ChunkM02",
+   "model": "Landscape\\Roads\\RoadChunkM02.nif"
+  },
+  {
+   "key": "ChunkM03",
+   "model": "Landscape\\Roads\\RoadChunkM03.nif"
+  },
+  {
+   "key": "ChunkM04",
+   "model": "Landscape\\Roads\\RoadChunkM04.nif"
+  },
+  {
+   "key": "ChunkL01",
+   "model": "Landscape\\Roads\\RoadChunkL01.nif"
+  },
+  {
+   "key": "ChunkL02",
+   "model": "Landscape\\Roads\\RoadChunkL02.nif"
+  },
+  {
+   "key": "ChunkL03",
+   "model": "Landscape\\Roads\\RoadChunkL03.nif"
+  }
+ ],
+ "junction": {
+  "key": "3way01",
+  "model": "Landscape\\Roads\\Road3way01.nif",
+  "length": 10.3,
+  "surface": [
+   -254,
+   -360,
+   560,
+   360
+  ]
+ },
+ "wet": {
+  "murkmire": {
+   "module": 3.657,
+   "middle": {
+    "base": "King of the Murkmire.esp:MurkmirePlatform2way03",
+    "model": "argonia\\Blackwood\\dockscentrenopost.nif",
+    "deck": 17
+   },
+   "end": {
+    "base": "King of the Murkmire.esp:MurkmirePlatformEnd02",
+    "model": "argonia\\Blackwood\\docksendnopost.nif",
+    "deck": 17
+   },
+   "bridges": [
+    {
+     "base": "King of the Murkmire.esp:CypressStockadeBridgeA01",
+     "model": "argonia\\stockades\\stockadebridgeshort01.nif",
+     "span": 3.5,
+     "axis": "x"
+    },
+    {
+     "base": "King of the Murkmire.esp:CypressStockadeBridgeA02",
+     "model": "argonia\\stockades\\stockadebridgelong01.nif",
+     "span": 6.4,
+     "axis": "x"
+    },
+    {
+     "base": "King of the Murkmire.esp:CypressStockadeBridgeA03",
+     "model": "argonia\\stockades\\stockadebridgeextralong01.nif",
+     "span": 8.7,
+     "axis": "x"
+    },
+    {
+     "base": "King of the Murkmire.esp:CypressStockadeBridgeA04",
+     "model": "argonia\\stockades\\stockadebridgeextraextralong01.nif",
+     "span": 14.5,
+     "axis": "x"
+    }
+   ]
+  },
+  "dagonfel": {
+   "module": 3.657,
+   "middle": {
+    "base": "Journey to Baan Malur.esp:SOMRHutDock3Ash",
+    "model": "morrowind\\sheogorad\\dagon fel\\dockscentrenopost.nif",
+    "deck": 17
+   },
+   "end": {
+    "base": "Journey to Baan Malur.esp:SOMRHutDock5Ash",
+    "model": "morrowind\\sheogorad\\dagon fel\\docksendnopost.nif",
+    "deck": 17
+   },
+   "bridges": [
+    {
+     "base": "Journey to Baan Malur.esp:BulwarkBridge01Ash",
+     "model": "morrowind\\sheogorad\\velothi\\extbridge.nif",
+     "span": 42.0,
+     "axis": "x",
+     "cx": 860
+    }
+   ]
+  }
+ },
+ "skins": {
+  "native": {
+   "surface": [
+    "_resourcepack\\landscape\\roads\\road01marshmud02_d.dds",
+    "landscape\\roads\\road01_n.dds"
+   ],
+   "skirt": [
+    "_resourcepack\\landscape\\marshmud02_d.dds",
+    "_resourcepack\\landscape\\marshmud02_n.dds"
+   ],
+   "wet": "murkmire",
+   "bodies": {
+    "Straight01": "Skyrim.esm:RoadStraight01",
+    "Straight02": "Skyrim.esm:RoadStraight02",
+    "StraightLong01": "Skyrim.esm:RoadStraightLong01"
+   },
+   "chunks": {
+    "ChunkS01": "Skyrim.esm:RoadChunkS01",
+    "ChunkS02": "Skyrim.esm:RoadChunkS02",
+    "ChunkS03": "Skyrim.esm:RoadChunkS03",
+    "ChunkS04": "Skyrim.esm:RoadChunkS04",
+    "ChunkM01": "Skyrim.esm:RoadChunkM01",
+    "ChunkM02": "Skyrim.esm:RoadChunkM02",
+    "ChunkM03": "Skyrim.esm:RoadChunkM03",
+    "ChunkM04": "Skyrim.esm:RoadChunkM04",
+    "ChunkL01": "Skyrim.esm:RoadChunkL01",
+    "ChunkL02": "Skyrim.esm:RoadChunkL02",
+    "ChunkL03": "Skyrim.esm:RoadChunkL03"
+   },
+   "junction": "Skyrim.esm:Road3way01"
+  },
+  "other": {
+   "surface": [
+    "_resourcepack\\landscape\\roads\\road01marshmud02_d.dds",
+    "landscape\\roads\\road01_n.dds"
+   ],
+   "skirt": [
+    "_resourcepack\\landscape\\marshmud02_d.dds",
+    "_resourcepack\\landscape\\marshmud02_n.dds"
+   ],
+   "wet": "murkmire",
+   "bodies": {
+    "Straight01": "Skyrim.esm:RoadStraight01",
+    "Straight02": "Skyrim.esm:RoadStraight02",
+    "StraightLong01": "Skyrim.esm:RoadStraightLong01"
+   },
+   "chunks": {
+    "ChunkS01": "Skyrim.esm:RoadChunkS01",
+    "ChunkS02": "Skyrim.esm:RoadChunkS02",
+    "ChunkS03": "Skyrim.esm:RoadChunkS03",
+    "ChunkS04": "Skyrim.esm:RoadChunkS04",
+    "ChunkM01": "Skyrim.esm:RoadChunkM01",
+    "ChunkM02": "Skyrim.esm:RoadChunkM02",
+    "ChunkM03": "Skyrim.esm:RoadChunkM03",
+    "ChunkM04": "Skyrim.esm:RoadChunkM04",
+    "ChunkL01": "Skyrim.esm:RoadChunkL01",
+    "ChunkL02": "Skyrim.esm:RoadChunkL02",
+    "ChunkL03": "Skyrim.esm:RoadChunkL03"
+   },
+   "junction": "Skyrim.esm:Road3way01"
+  },
+  "dunmer": {
+   "surface": [
+    "dlc02\\landscape\\dlc2road01ash01.dds",
+    "dlc02\\landscape\\dlc2road01ash01_n.dds"
+   ],
+   "skirt": [
+    "_resourcepack\\landscape\\marshmud02_d.dds",
+    "_resourcepack\\landscape\\marshmud02_n.dds"
+   ],
+   "wet": "dagonfel",
+   "bodies": {
+    "Straight01": "Skyrim.esm:RoadStraight01ReachDirt01",
+    "Straight02": "Skyrim.esm:RoadStraight02ReachDirt01",
+    "StraightLong01": "Skyrim.esm:RoadStraightLong01ReachDirt01"
+   },
+   "chunks": {
+    "ChunkS01": "Dragonborn.esm:DLC2RoadChunkS01",
+    "ChunkM01": "Dragonborn.esm:DLC2RoadChunkM01",
+    "ChunkM02": "Dragonborn.esm:DLC2RoadChunkM02",
+    "ChunkL01": "Dragonborn.esm:DLC2RoadChunkL01",
+    "ChunkL02": "Dragonborn.esm:DLC2RoadChunkL02",
+    "ChunkL03": "Dragonborn.esm:DLC2RoadChunkL03"
+   },
+   "junction": "Skyrim.esm:Road3way01ReachDirt01"
+  }
+ },
+ "elsewhere": {
+  "imperial": "the Gideon kit's own roadway, laid by the road-kit stage (docs/design/roads-by-builder.md)"
+ }
+}
