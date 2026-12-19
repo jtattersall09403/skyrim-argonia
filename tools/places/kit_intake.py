@@ -142,6 +142,24 @@ def room_rows(room: Path, place_id: str, space: str, outside_door: str, namespac
     return rows, {"to_space": space, "to_ref": door_id}
 
 
+def paint_rows(intent: dict, textures: dict[str, str], pins: dict[str, tuple[float, float]]) -> dict[str, list[dict]]:
+    """The kit's symbolic ground paint (ProjectDraft/ground-intent.json rows, each naming a texture by editor id) as
+    paint.jsonl strokes of the place whose pin is nearest the stroke's middle, each texture resolved to our land
+    texture's key (`textures`: editor id -> key); numbered from paint.0001 in each place."""
+    out: dict[str, list[dict]] = {p: [] for p in pins}
+    for r in intent["rows"]:
+        pts = r.get("polygon") or [p[:2] for p in r.get("points") or []]
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        place = min(pins, key=lambda p: (pins[p][0] - cx) ** 2 + (pins[p][1] - cy) ** 2)
+        row = {k: v for k, v in r.items() if k not in ("id", "edid")}
+        row.update(texture=textures[r["edid"]], by="agent", why=f"{r.get('why', '')} (the city kit's {r['edid']})")
+        out[place].append(row)
+    for rows in out.values():
+        for i, row in enumerate(rows, 1):
+            row["id"] = f"paint.{i:04d}"
+    return out
+
+
 def ensure_bundle(bundle_id: str, root: Path) -> bool:
     """The source bundle of a kit-built place (`src.kit.<place_id>`), made on demand and never committed: the kit's
     statics as its bases, no refs (the place's refs are its own files), and the place's ground as the source's ground,

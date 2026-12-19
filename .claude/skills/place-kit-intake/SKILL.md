@@ -59,7 +59,13 @@ their counts.
 `python -m tools.places.kit_intake refs <ProjectDraft> <place> --sections <prefix>... [--exclude <prefix>...]` writes
 the place's `spaces/exterior/refs.jsonl`: an id minted from the kit's own identity (stable across rebuilds), the kit
 key's base, the staged pose as it stands, seated `free` (the ground is patched to the kit's heights, never the kit
-to the ground). `place.json` holds `kind: "kit"` and `kit` (repo, branch, commit, namespace, sections).
+to the ground). `place.json` holds `source_id: "kit.<place>"`, `kind: "kit"` and `kit` (repo, branch, commit,
+namespace, sections), and the place has empty `people`, `paths`, `clear` and `ledger` files from the start.
+
+Before the first plan, extract the place's ground bundle wide enough for its land rows
+(`python -m tools.places extract --ground <place> --radius-m <m>`: the farthest land cell's corner from the pin). The
+source bundle `src.kit.<place>` is then made on demand by the tools that read it, from the kit table and that ground
+(`kit_intake.ensure_bundle`); nothing is extracted for it.
 
 ## 4. Interiors
 
@@ -72,9 +78,12 @@ The kit's rooms are not in `ProjectDraft`: each is exported as a game folder fro
 writes the room as an empty copy of the header cell (its lighting template, sound and flags; `cut: {empty: true}`),
 every kit piece a row in the room's frame, and the room's door paired with the exterior door both ways, the arrival
 where the kit set it. The exterior door is the one whose kit slot (`interactions.json` `slot`) the room's
-`room.json` names. Choose the header cell by what the room is: an Imperial stone cellar takes an Imperial dungeon's
-(`Skyrim.esm/AbandonedPrison01`); the header's plugin must be on this machine, which a plugin named
-directly always is for Skyrim.esm.
+`room.json` names. Choose the header cell by what the room is, from a Skyrim.esm cell whose editor id is read from the
+plugin first (a name that is not there fails the plan): an Imperial cellar, gaol or hold `AbandonedPrison01` or
+`RiftenRatway01`, a home `WhiterunAmrensHouse`, an inn `WhiterunBanneredMare`, a shop or smithy the Whiterun one of
+its trade, a temple `MarkarthTempleofDibella` or `SolitudeTempleoftheDivines`, a hall of rule
+`WindhelmPalaceoftheKings` or `SolitudeCastleDour`. A kit place's rooms are taken in by one loop over
+`work/<City>/atlas/rooms/*/room.json`, each room's door found by its slot's kit id among the places' exterior rows.
 
 The kit's `reserves` (a chest, a sentry, a follower's spot) and `lights` in `room.json` are spots for `place-story`,
 `place-stock` and `place-light`; they make nothing by themselves.
@@ -90,6 +99,13 @@ The kit's `reserves` (a chest, a sentry, a follower's spot) and `lights` in `roo
 3. `python -m tools.places.kit_ground <npz> --pin <place> X Y ... --write [--only <place>...]` gives each cell the
    patch reaches to the one place whose pin is nearest its middle and writes its `land.jsonl` rows `by: "kit"`; a
    vertex on the edge of two cells is written in both with one change. The province's base is never touched.
+
+4. The kit's ground paint (`ProjectDraft/ground-intent.json`, textures by editor id) goes to each place's
+   `paint.jsonl` by `kit_intake.paint_rows`: each stroke to the place nearest its middle, each editor id resolved to the
+   land texture key the place's ground bundle lists (`terrain.json` `ltex`); a texture we lack takes our nearest
+   (the kit's earth track is our mud track).
+5. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
+   cross the waterline, since the kit lays its quays and canals by design.
 
 ## 6. Records to what is built
 

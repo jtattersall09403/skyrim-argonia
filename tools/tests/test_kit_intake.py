@@ -71,3 +71,14 @@ def test_studio_serves_a_kit_source_bundle_made_on_demand(tmp_path, monkeypatch)
     resp = asyncio.run(server.bundle_file(req))
     assert made == [("src.kit.giovesse", tmp_path / "bundles")]
     assert resp.status == 404   # nothing made in this empty folder: the usual answer, never an error
+
+
+def test_paint_rows_go_to_the_nearest_place_with_our_texture():
+    from tools.places.kit_intake import paint_rows
+    intent = {"rows": [{"id": "paint.0001", "edid": "G", "brush": "soft", "strength": 1.0, "size": 100,
+                        "polygon": [[0, 0], [10, 0], [10, 10]], "why": "w"},
+                       {"id": "paint.0002", "edid": "G", "brush": "soft", "strength": 1.0, "size": 100,
+                        "points": [[1000, 0, 1], [1010, 0, 1]], "why": "x"}]}
+    out = paint_rows(intent, {"G": "P.esm:000001"}, {"a": (0, 0), "b": (1000, 0)})
+    assert [r["id"] for r in out["a"]] == ["paint.0001"] and out["b"][0]["id"] == "paint.0001"
+    assert out["b"][0]["texture"] == "P.esm:000001" and "edid" not in out["b"][0]
