@@ -315,7 +315,7 @@
    "name": "Giovesse",
    "status": "inhabited",
    "held_by": "Gideon's poorer families and ghost-hunters, who squat below the ruined Castle Giovesse",
-   "population": 4,
+   "population": 3,
    "footprint_radius_m": 60,
    "siting": "inland",
    "danger_band_id": "D2",
@@ -372,7 +372,7 @@
     },
     {
      "aspect": "present",
-     "text": "Four people live in three plank-and-reed huts below the castle: the guest hut, kept for visitors, the keykeeper's shelter and the yam-growers' hut. They sell guided walks to the ruin and tend small yam beds. At Gideon's Castle Gate they pay a toll for the right to shelter under the protection of Gideon's guards.",
+     "text": "Three people live in three plank-and-reed huts below the castle: the guest hut, kept for visitors, the keykeeper's shelter and the yam-grower's hut. They sell guided walks round the marsh and the ruin and tend small yam beds. At Gideon's Castle Gate they pay a toll for the right to shelter under the protection of Gideon's guards.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -390,7 +390,7 @@
     },
     {
      "aspect": "people",
-     "text": "A poor Lukiul Argonian couple who grow yams and dig the castle walls for stone and iron, a Nibenese ghost-hunter who lodges with the keykeeper, and the keykeeper herself, an old woman who keeps the ruin's door-keys from the days when it was closed.",
+     "text": "A poor Lukiul Argonian widow who grows yams and digs the castle walls for stone, a Nibenese ghost-hunter who lodges with the keykeeper, and the keykeeper herself, an old woman who keeps the ruin's door-keys from the days when it was closed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -524,7 +524,7 @@
     },
     {
      "aspect": "idea",
-     "text": "Giovesse is three squatters' huts at the foot of a haunted ducal castle, where an old woman with the castle's keys sells walks into the ruin and the dead are left offerings on the stair.",
+     "text": "Giovesse is three squatters' huts at the foot of a haunted ducal castle, where an old woman with the castle's keys sells walks round the marsh and the walls and the dead are left offerings on the stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -536,7 +536,7 @@
     },
     {
      "aspect": "conflict",
-     "text": "Neetra-Lai wants the undercroft left shut and the dead left alone, and takes coin only to walk visitors round the walls; Gratian Muro, the ghost-hunter who lodges with her, wants her keys to the gaol below, where he is sure Empress Tavia's cell still holds something. Meeka-Sul and Tum-Raseel need the iron he digs out and the coin he pays, and side with whoever is paying that week.",
+     "text": "Neetra-Lai wants the undercroft left shut and the dead left alone, and takes coin only to guide visitors round the marsh and the castle walls; Gratian Muro, the ghost-hunter who lodges with her, wants her keys to the gaol below, where he is sure Empress Tavia's cell still holds something. Meeka-Sul needs the coin he pays for the stone and iron she digs out, and sides with whoever is paying that week.",
      "tier": "AGENT_INVENTED",
      "sources": [
       {
@@ -548,7 +548,7 @@
     },
     {
      "aspect": "arrival",
-     "text": "Coming up Castle Road from Gideon by day, a player finds Meeka-Sul bent over the yam beds on the common and Tum-Raseel prising stone from the breach beside the ducal stair; the keykeeper's shelter stands between them with its door open, and above them the grey walls and the stair lead up to the ducal gate.",
+     "text": "Coming up Castle Road from Gideon in the afternoon, a player finds Meeka-Sul prising stone from the breach at the foot of the ducal stair, with the yam beds and the three huts on the common below her. Gratian Muro paces the top of the stair under the ducal gate, and the keykeeper's shelter stands with its door shut, where Neetra-Lai waits by her key rail.",
      "tier": "AGENT_INVENTED",
      "sources": [
       {
@@ -590,9 +590,9 @@
    ],
    "demographics": {
     "basis": "as-built",
-    "reasoning": "The built hamlet holds four sleepers in its three huts (the guest hut's bedroll is kept for visitors): three Lukiul Argonians and one Imperial from the Nibenay who has come for the castle's ghosts. The record's Argonian-and-Nibenese mix is kept as a rough share.",
+    "reasoning": "The built hamlet holds three sleepers: the keykeeper's shelter has the keeper's pallet and a guest's, the yam-growers' hut one sleeping platform, and the guest hut's bedroll is kept for visitors. Two are Lukiul Argonians and one is an Imperial from the Nibenay, who has come for the castle's ghosts. The record's Argonian-and-Nibenese mix is kept as a rough share.",
     "counts": {
-     "ArgonianRace": 3,
+     "ArgonianRace": 2,
      "ImperialRace": 1
     },
     "why": {

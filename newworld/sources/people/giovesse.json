@@ -1,0 +1,164 @@
+{
+ "place_id": "giovesse",
+ "about": "The people of Castle Giovesse, the squatters' hamlet of three huts below the ruined ducal castle on Castle Road above Gideon: the cast as built (the keykeeper's shelter sleeps two, the yam-growers' hut one, the guest hut is kept for visitors).",
+ "guard_body": null,
+ "households": [
+  {
+   "id": "giovesse.household.Outshut2",
+   "home_space": "Outshut2",
+   "name": null
+  },
+  {
+   "id": "giovesse.household.Outshut3",
+   "home_space": "Outshut3",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "giovesse.BVSNYT4HNPG6ASEXPRE99WPQEC",
+   "name": "Neetra-Lai",
+   "cast": "npc.mn.neetra-lai",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "giovesse.household.Outshut2",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "keykeeper of the ruin; guides visitors round the marsh for coin",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She keeps the castle's old door-keys on a rail in her shelter, from the years when the ruin was shut and someone had to hold them. She guides visitors round the marsh and the walls for coin, and she knows the old drain from her own scavenging, though she seldom says so.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:giovesse/people",
+      "place_note:giovesse/present",
+      "newworld/story/quests/main/mn06.yaml"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "old",
+   "age_band_why": "the record and the main quest make her an old woman",
+   "personality": {
+    "situation": "she rents her guest pallet to a ghost-hunter who keeps asking for the gaol's keys, and a stranger who wants a guide is a week's coin",
+    "attitude": "civil",
+    "cares": "her keys, her coin, the dead left alone, and staying out of the smugglers' quarrels",
+    "register": "careful",
+    "ties": [
+     {
+      "who": "Gratian Muro",
+      "how": "her lodger, who wants her keys"
+     }
+    ],
+    "why": "an old guide who sells what she knows and fears who might hear it"
+   }
+  },
+  {
+   "id": "giovesse.PSM6NTYAW6242ZBQS9CFS5NKNA",
+   "name": "Gratian Muro",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "giovesse.household.Outshut2",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "ghost-hunter; digs the castle for iron to pay his way",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He came from the Nibenay to hunt the ghosts of Castle Giovesse and lodges on Neetra-Lai's guest pallet. He pays his rent with iron prised from the walls, and he is sure Empress Tavia's old cell below still holds something worth the keys he cannot get.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:giovesse/people",
+      "place_note:giovesse/hooks",
+      "place_note:giovesse/dangers"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a lodger in his working years",
+   "personality": {
+    "situation": "he has hunted the castle's ghosts for a season without the keys to the gaol, and he pays for stone and iron in coin he is running short of",
+    "attitude": "warm",
+    "cares": "the castle's ghosts, Tavia's cell, the gaol keys he cannot get",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Neetra-Lai",
+      "how": "his landlady, who will not lend him the keys"
+     },
+     {
+      "who": "Meeka-Sul",
+      "how": "buys what she digs from the walls"
+     }
+    ],
+    "why": "an outsider glad of anyone who will hear about his ghosts"
+   }
+  },
+  {
+   "id": "giovesse.N32HW063Z2M5289RBDN9JS8FPQ",
+   "name": "Meeka-Sul",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "giovesse.household.Outshut3",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "yam-grower and digger; sells yams and eels at Gideon's Castle Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She tends the yam beds below the huts and carries yams and eels down Castle Road to sell at Gideon's Castle Gate each morning, where she pays the hamlet's toll. Since her husband died she digs stone from the castle's breach in the afternoons and sells it to whoever pays.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:giovesse/economy",
+      "newworld/sources/ties/ties.jsonl",
+      "place_note:giovesse/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "giovesse.PSM6NTYAW6242ZBQS9CFS5NKNA",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "the household's head",
+   "personality": {
+    "situation": "a widow working the yam beds alone, she walks to Gideon's gate every morning with her basket and the hamlet's toll",
+    "attitude": "curt",
+    "cares": "the yam beds, the toll at Gideon's gate, what a cart of stone fetches",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Gratian Muro",
+      "how": "pays her for the stone and iron she digs"
+     }
+    ],
+    "why": "hard work and little coin leave her short with strangers"
+   }
+  }
+ ]
+}
