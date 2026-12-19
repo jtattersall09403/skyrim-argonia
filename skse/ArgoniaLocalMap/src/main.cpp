@@ -7,6 +7,8 @@
 // (decision 0003); no engine function is patched.
 #include "pch.h"
 
+#include <set>
+
 #include "localmap.h"
 
 using namespace argonia::localmap;
@@ -70,10 +72,31 @@ struct AdvanceMovie {
   static inline REL::Relocation<decltype(thunk)> func;
 };
 
+// ArgoniaLocalMap.HideIfUnfound(marker): a save keeps a marker's visible flag (change flags kGameOnlyExtra), so a marker an
+// older list showed stays on the map; one still visible and not yet travel-to (never found) is hidden again.
+bool HideIfUnfound(RE::StaticFunctionTag*, RE::TESObjectREFR* ref) {
+  if (!ref) return false;
+  auto* extra = ref->extraList.GetByType<RE::ExtraMapMarker>();
+  if (!extra || !extra->mapData) return false;
+  using F = RE::MapMarkerData::Flag;
+  auto& flags = extra->mapData->flags;
+  if (!argonia::localmap::should_hide_unfound(flags.any(F::kVisible), flags.any(F::kCanTravelTo))) return false;
+  extra->mapData->SetVisible(false);
+  static std::set<std::uint32_t> logged;
+  if (logged.insert(ref->GetFormID()).second) SKSE::log::info("map marker {:08X}: never found, hidden", ref->GetFormID());
+  return true;
+}
+
+bool RegisterPapyrus(RE::BSScript::IVirtualMachine* vm) {
+  vm->RegisterFunction("HideIfUnfound", "ArgoniaLocalMap", HideIfUnfound);
+  return true;
+}
+
 }  // namespace
 
 SKSEPluginLoad(const SKSE::LoadInterface* skse) {
   SKSE::Init(skse);
+  SKSE::GetPapyrusInterface()->Register(RegisterPapyrus);
   REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_MapMenu[0] };
   AdvanceMovie::func = vtbl.write_vfunc(0x05, AdvanceMovie::thunk);
   return true;

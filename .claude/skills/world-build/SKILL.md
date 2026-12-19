@@ -314,9 +314,14 @@ hold every marker as the places give it". Commit `plugin/ArgoniaMapMarkers` and 
 tree>` exits 0 with no `owed:` line. A line `FAIL` left is a marker the world file already holds that the change
 moved or dropped, a fault to mend in the change. The rebuild's `markers` stage writes the plugin again over every new
 world file, so a rebuild that gives the file every marker leaves the plugin with no record. A record of ours that names
-a world-file marker by form id is written by that stage too: the settings page's major cities
-(`python3 -m tools.newworld.settings_cities fix`, then `check`), since a new world file numbers its markers afresh;
-any other such record is added to the stage the same way, never left to a seed run by hand.
+a world-file marker by form id is written by that stage too: the settings page's lists, the FormLists
+ARG_CitiesOnMap and ARG_MapMarkersRetired (`python3 -m tools.newworld.settings_cities fix`, then `check`), since a new
+world file numbers its markers afresh; any other such record is added to the stage the same way, never left to a seed
+run by hand. A script never takes a list of world markers as a property: a save keeps the values a property was first
+given, so a game already running would keep an old list. The script reads the list as a FormList record by
+`Game.GetFormFromFile(<id>, "Argonia.esp")` each time it runs. The flags a save holds of a marker (its visible flag
+among them) outlast any list that dropped it, so a marker a list once showed goes in the retired list, which the
+script passes to `ArgoniaLocalMap.HideIfUnfound` to hide it again unless the player found it.
 
 ## 4. Plan
 

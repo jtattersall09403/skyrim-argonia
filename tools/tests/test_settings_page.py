@@ -57,3 +57,21 @@ def test_roll_distance_slider():
     ini.read(CFG / "settings.ini")
     assert ini["Main"]["fRollDistance"] == "80"
     assert 'kKey = "fRollDistance"' in (REPO / "skse/ArgoniaDodgeBuffer/core/roll.h").read_text()
+
+
+def test_the_script_reads_its_marker_lists_from_records_never_properties():
+    """A save keeps a script's property values, so the lists are FormList records read by their ids each time."""
+    script = (REPO / "papyrus" / "ARG_Settings.psc").read_text()
+    ids = json.loads((REPO / "plugin" / "questform-formids.json").read_text())
+    block = next(v for k, v in _walk(ids) if isinstance(v, dict) and "flst:ARG_CitiesOnMap" in v)
+    assert "Property Cities" not in script
+    assert f'GetFormFromFile({int(block["flst:ARG_CitiesOnMap"], 16):#x}, "Argonia.esp")' in script
+    assert f'GetFormFromFile({int(block["flst:ARG_MapMarkersRetired"], 16):#x}, "Argonia.esp")' in script
+    assert "ArgoniaLocalMap.HideIfUnfound" in script
+
+
+def _walk(d):
+    for k, v in d.items():
+        yield k, v
+        if isinstance(v, dict):
+            yield from _walk(v)

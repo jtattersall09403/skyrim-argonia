@@ -21,6 +21,10 @@ int main() {
   CHECK((indices_to_hide(types, quests, false) == std::vector<std::size_t>{ 1, 3, 4 }));  // off: quest ones only
   CHECK(indices_to_hide({}, {}, false).empty());
   CHECK((indices_to_hide({ 62, 5 }, {}, false) == std::vector<std::size_t>{ 0 }));        // no quest flags given
+  CHECK(should_hide_unfound(true, false));    // shown, never found: hidden
+  CHECK(!should_hide_unfound(true, true));    // found: stays
+  CHECK(!should_hide_unfound(false, false));  // already hidden
+  CHECK(!should_hide_unfound(false, true));
   std::puts("localmap: ok");
   return 0;
 }

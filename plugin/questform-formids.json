@@ -2796,6 +2796,8 @@
    "watchmsg:main": "0x800204"
   },
   "settings": {
+   "flst:ARG_CitiesOnMap": "0x910001",
+   "flst:ARG_MapMarkersRetired": "0x910002",
    "quest:ARG_Settings": "0x910000"
   }
  }

@@ -28,4 +28,8 @@ inline std::vector<std::size_t> indices_to_hide(const std::vector<std::uint32_t>
   return out;
 }
 
+// a marker a save shows that the player never found: visible but not yet travel-to (found markers can be travelled to).
+// Such a marker is hidden again (ArgoniaLocalMap.HideIfUnfound); the map has no fast travel here, so the flag marks "found".
+constexpr bool should_hide_unfound(bool visible, bool can_travel_to) { return visible && !can_travel_to; }
+
 }  // namespace argonia::localmap
