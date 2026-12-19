@@ -66,12 +66,13 @@ build that gives the map its trees, buildings and roads must hold:
   a quarter darker than the ground beside (0.75 of its luminance, measured from its textures). Our roads are ground
   paint 4 to 7 m wide (280 to 480 units, under one texel), which xLODGen's bake averages into the ground around them
   (road texels 1.24 times the luminance of the ground beside, under the ground's own noise), so they do not read.
-  After `terrain`, our own pass `python -m tools.newworld.maproads apply <the terrain output>` reads each LOD32
-  texture, takes the share of every texel a road covers from `landcover/road.npy`, takes that share to 0.6 of the
-  ground beside it (Skyrim's 0.75 is barely a line once the map's haze flattens it in the preview; 0.55 reads plainly), and writes the texture uncompressed with its eight mips; it keys on the terrain key and the road
-  field. Judge a change of its numbers off-game: `python -m tools.newworld.mappreview --tex 256 --roads --height
-  50000` and `160000` against the same without `--roads`, over a city and a road between two places. The check reads
-  every LOD32 texture's size and mip count;
+  The `roads` step (section 3) puts our own pass over the LOD32 textures after `terrain`: for each texel the share a
+  road covers, from `landcover/road.npy`, is taken to 0.6 of the ground beside it (`lod-settings.json` `roads`;
+  Skyrim's 0.75 is barely a line once the map's haze flattens it in the preview, 0.55 reads plainly) and drawn one to
+  three texels wide, and the texture is written uncompressed with its eight mips; the step's own check refuses a
+  texture that is not square with its full mips. Judge a change of its numbers off-game: `python -m
+  tools.newworld.mappreview --tex 256 --roads --height 50000` and `160000` against the same without `--roads`, over a
+  city and a road between two places;
 - trees: standard tree LOD is hidden on the map (dyndolod.info Help/Ultra-Tree-LOD: "By default the map shows object LOD
   from LOD level 16, so billboard trees at that level can appear"). So the `dyndolod` settings tick Ultra
   (`dyndolod.tick`, which `lod.ps1` ticks beside the unticks) and the plan writes a tree rule for each planned tree's
@@ -114,6 +115,7 @@ and stops at the first breach:
 | `map` | build VM | Map box, markers, the `.lod` file, teleports, the plan; the derived LOD models; the records and plan files applied to the world file and checked. While the plan and the markers stand, every apply writes the same bytes | Not keyed: seconds; each LOD model on its full model and target | under a minute |
 | `prepare` | machine | The NewWorld profile laid fresh without our LOD; the outputs that stand linked into Data again | Runs when a step will | 1 min |
 | `terrain` | machine | xLODGen, then our mesh pass | The ESM's land, water, cell grid and ground textures (each land texture and the texture set it names); the `.lod`; the xLODGen archive; `terrain.tool` for the tool run, `terrain.post` for our pass | 34 min, then 82 s |
+| `roads` | build VM, over the machine's files | Our road emphasis (`tools/newworld/maproads.py`) over the terrain output's LOD32 ground textures: the 96 files fetched, recoloured, checked for size and mips, put back; `roads.key` written beside the output | `terrain`'s key, the road field (`landcover/road.npy`, `roadcls.npy`, the land's grid), `maproads.py`, `lod-settings.json` `roads` (`off` when `roads.on` is false; skipped on the small world, which has no road field) | under a minute |
 | `texgen` | machine | TexGen with our billboard files, then every planned billboard checked | The billboard files; the ESM's tree and static base records; the DynDOLOD archives; `texgen.tool`, `texgen.post` | 6 min |
 | `dyndolod` | machine | DynDOLOD (preset Medium) with our rule file and the derived LOD models, over the world file and the places plugin | The whole ESM bar markers and names; the places plugin's bytes (the one `places_deploy.sh` laid: `lod.sh send` stops when the machine's differs from the game files'); the plan files; the LOD models' key; the terrain and texgen keys; the `dyndolod` settings; the preset; the archives | 16 min |
 | (grass) | machine | Inside `dyndolod`, before the tool: FasterNGIO's cache, linked into Data; skipped when its folder's `grass.key` is the one wanted | The whole ESM, the places plugin, `grass` settings, the tool; enters `dyndolod`'s key; `texgen-tool` reads only the `grass` settings | measured in the selftest |
@@ -133,7 +135,8 @@ own: a change reaches only the steps that read it.
 | Edits of placed things, one thing or every thing of a base (`seat`, `drop`) (the skill `world-build`, [changes.md](../world-build/changes.md)) | `dyndolod`, `collect`, once for a session's edits; `texgen` only when an edit brings a tree or static base new to the world. Without the run an edit shows in the loaded cells and not far off: a seated or dropped tree's billboard stands where it stood | `terrain`, always |
 | A new or changed tree base, or the billboard plan | `texgen`, `dyndolod`, `collect` | `terrain` |
 | A new or changed static base that is no tree | `texgen` (it reads every static base record), `dyndolod`, `collect` | `terrain` |
-| Terrain, water or ground paint, in any cells | `terrain` (its textures are made again only for what is missing: section 6), `dyndolod`, `collect` | `texgen` |
+| Terrain, water or ground paint, in any cells | `terrain` (its textures are made again only for what is missing: section 6), `roads`, `dyndolod`, `collect` | `texgen` |
+| The road field, `maproads.py` or the `roads` settings | `roads`, `collect` | `terrain`, `texgen`, `dyndolod` |
 | The mesh settings of our pass (`terrain.post`) | Our mesh pass alone (82 s), `dyndolod`, `collect` | xLODGen's run, `texgen` |
 | A rule, a derived LOD model, the DynDOLOD settings or preset | `dyndolod`, `collect` | `terrain`, `texgen` |
 | Map markers, teleports, cell names, the map box | Nothing on the machine: `map` alone | every machine step |

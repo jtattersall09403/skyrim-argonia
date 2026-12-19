@@ -19,6 +19,13 @@
    }
   }
  },
+ "roads": {
+  "about": "Our road emphasis over xLODGen's LOD32 ground textures (tools/newworld/maproads.py), after terrain and before collect: each road texel is taken to ratio of the ground beside it, drawn 1 to 3 texels wide, and the texture written uncompressed with eight mips (what Tamriel's are). Skyrim's own road is 0.75 of its ground (measured, 2026-12-19); 0.6 is taken because the map's haze flattens 0.75 to barely a line in the off-game preview. on=false leaves xLODGen's textures as they are.",
+  "rev": 1,
+  "on": true,
+  "ratio": 0.6,
+  "gain": 1.0
+ },
  "texgen": {
   "tool": {
    "rev": 1,

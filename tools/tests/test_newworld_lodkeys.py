@@ -44,14 +44,16 @@ def esm(land=b"\x01" * 40, water=1.0, ref_x=10.0, stat_flags=0, mnam=b"\0" * 28,
     return rec(b"TES4", 0, sub(b"HEDR", b"\0" * 12)) + txst + ltex + stat + cells + world
 
 
-def keys(tmp_path, raw, settings=SETTINGS, tools=TOOLS, preset="Medium", lodmodels="", bill=b"p;00000800;Tree,True\n", rules=b"[Skyrim LODGen]\n"):
+def keys(tmp_path, raw, settings=SETTINGS, tools=TOOLS, preset="Medium", lodmodels="", bill=b"p;00000800;Tree,True\n", rules=b"[Skyrim LODGen]\n", inputs=("f", "c"), full=False):
     plugin = tmp_path / "plugin"
     (plugin / "map" / "LODSettings").mkdir(parents=True, exist_ok=True)
     (plugin / "ArgoniaNewWorld.esm").write_bytes(raw)
     (plugin / "map" / "LODSettings" / "ArgoniaBlackMarsh.lod").write_bytes(b"\0" * 16)
     (plugin / "map" / "DynDOLOD_SSE_TexGen_Billboards_argonianewworldesm.txt").write_bytes(bill)
     (plugin / "map" / "DynDOLOD_SSE_argonianewworldesm.ini").write_bytes(rules)
-    k = lodkeys.keys(plugin, preset, lodmodels, settings, tools)
+    k = lodkeys.keys(plugin, preset, lodmodels, settings, tools, roads_inputs_=inputs)
+    if full:
+        return k
     return k["terrain"], k["texgen"], k["dyndolod"]
 
 
@@ -230,3 +232,31 @@ def test_the_committed_grass_setting_and_tool_pin():
     s = json.loads(lodkeys.SETTINGS.read_text())
     assert isinstance(s["grass"]["on"], bool) and s["dyndolod"]["tick_grass"] == ["Grass LOD"]
     assert "fasterngio" in {m["id"] for m in json.loads(lodkeys.TOOLS.read_text())["mods"]}
+
+
+ROADS = {"rev": 1, "on": True, "ratio": 0.6, "gain": 1.0}
+
+
+def test_the_roads_key_follows_the_terrain_the_road_field_the_pass_and_its_settings_alone(tmp_path):
+    """Our road pass over the LOD32 textures: stale when the textures it recolours are made again, the road field, its
+    code or its settings change; nothing else reads it, and it moves no other step's key."""
+    cfg = {**SETTINGS, "roads": ROADS}
+    base = keys(tmp_path, esm(), cfg, full=True)
+    assert keys(tmp_path, esm(), cfg, full=True)["roads"] == base["roads"]
+    for what, k in (("field", keys(tmp_path, esm(), cfg, inputs=("f2", "c"), full=True)),
+                    ("code", keys(tmp_path, esm(), cfg, inputs=("f", "c2"), full=True)),
+                    ("settings", keys(tmp_path, esm(), {**cfg, "roads": {**ROADS, "ratio": 0.5}}, full=True)),
+                    ("terrain", keys(tmp_path, esm(land=b"\x02" * 40), cfg, full=True))):
+        assert k["roads"] != base["roads"], what
+    other = keys(tmp_path, esm(), cfg, inputs=("f2", "c2"), full=True)
+    assert {s: other[s] for s in ("terrain", "texgen", "dyndolod")} == {s: base[s] for s in ("terrain", "texgen", "dyndolod")}
+    assert keys(tmp_path, esm(), {**cfg, "roads": {**ROADS, "on": False}}, full=True)["roads"] == "off"
+    assert keys(tmp_path, esm(), SETTINGS, full=True)["roads"] == "off"
+
+
+def test_the_committed_roads_setting():
+    import json
+    r = json.loads(lodkeys.SETTINGS.read_text())["roads"]
+    assert r["on"] is True and 0 < r["ratio"] < 1 and r["gain"] == 1.0
+    for f in lodkeys.ROAD_FIELD + lodkeys.ROAD_CODE:
+        assert f.startswith("out/") or (lodkeys.REPO / f).exists(), f

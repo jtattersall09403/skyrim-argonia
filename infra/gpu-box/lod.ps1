@@ -813,7 +813,8 @@ switch ($Step) {
     foreach ($src in $Out.texgen, $Out.terrain, $Out.dyndolod) { if (Test-Path $src) { $srcN += (Get-ChildItem $src -Recurse -File).Count } }
     $mark = "$Mod\argonia-collect.count"
     foreach ($s in 'terrain', 'texgen', 'dyndolod') { if (-not (Test-Path "$Work\out\$s.key")) { throw "collect: the $s step has no finished output (no $Work\out\$s.key)" } }
-    $stepKeys = (@('terrain', 'texgen', 'dyndolod') | % { "$_=$((Get-Content "$Work\out\$_.key" -Raw).Trim())" }) -join ','
+    # our road emphasis (lod.sh roads) writes roads.key over the terrain textures: a collect made before it is made again
+    $stepKeys = (@('terrain', 'roads', 'texgen', 'dyndolod') | ? { $_ -ne 'roads' -or (Test-Path "$Work\out\roads.key") } | % { "$_=$((Get-Content "$Work\out\$_.key" -Raw).Trim())" }) -join ','
     if (Test-Path $mark) {
       $was = (Get-Content $mark -Raw).Trim() -split ' '
       $modN = (Get-ChildItem $Mod -Recurse -File | ? { $_.Name -notin "argonia-collect.count", "argonia-lod.key" }).Count

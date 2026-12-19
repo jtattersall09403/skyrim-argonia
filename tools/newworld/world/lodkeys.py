@@ -11,6 +11,10 @@
             land's); the .lod file; lod-settings.json's terrain.tool; the xLODGen archive.
   terrain   (our pass over it: LODGen again with our mesh settings, the counts, the link into Data) stands on
             terrain-tool and reads lod-settings.json's terrain.post. A change there never reruns xLODGen.
+  roads     (our road emphasis over the LOD32 ground textures, tools/newworld/maproads.py) stands on terrain and reads
+            lod-settings.json's roads section, the road field (landcover/road.npy, roadcls.npy and the land's grid)
+            and the pass's own code; "off" when roads.on is false. It runs after terrain and before collect; nothing
+            else reads it. A change to any of the three reruns it alone, on the LOD32 files of the terrain output.
   texgen-tool  (TexGen, the long run) reads the bases a billboard is made for: the billboard files, the ESM's tree
             and static base records (model, bounds, flags); lod-settings.json's texgen.tool; the DynDOLOD and
             Resources archives.
@@ -172,9 +176,24 @@ def proof_keys(settings: dict | None = None, tools: dict | None = None, repo: Pa
                        settings[step], own[step]) for step, files in PROOF.items()}
 
 
+ROAD_FIELD = ("out/newworld/landcover/road.npy", "out/newworld/landcover/roadcls.npy", "out/newworld/plugin/land/manifest.json")
+ROAD_CODE = ("tools/newworld/maproads.py",)
+
+
+def roads_inputs(repo: Path = REPO) -> tuple[str, str]:
+    """(the road field's sha, the pass's code sha), "" for a file this tree does not hold (the key is then of nothing)."""
+    def one(files):
+        h = hashlib.sha256()
+        for f in files:
+            p = repo / f
+            h.update(hashlib.sha256(p.read_bytes()).digest() if p.is_file() else b"-")
+        return h.hexdigest()
+    return one(ROAD_FIELD), one(ROAD_CODE)
+
+
 def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: dict | None = None,
          tools: dict | None = None, parts: dict | None = None, esm: str = "ArgoniaNewWorld.esm",
-         world: str = "ArgoniaBlackMarsh", places: str = "") -> dict:
+         world: str = "ArgoniaBlackMarsh", places: str = "", roads_inputs_: tuple[str, str] | None = None) -> dict:
     settings = settings or json.loads(SETTINGS.read_text())
     tools = tools or {m["id"]: m["sha256"] for m in json.loads(TOOLS.read_text())["mods"]}
     parts = parts or esm_parts(plugin / esm)
@@ -195,6 +214,9 @@ def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: di
     # a save point inside a step: the long tool run alone, then our own pass over its output
     terrain_tool = _sha("terrain-tool", parts["terrain"], lod, settings["terrain"]["tool"], tools["xlodgen"])
     terrain = _sha("terrain", terrain_tool, settings["terrain"]["post"])
+    rs = settings.get("roads")
+    field, code = roads_inputs_ if roads_inputs_ is not None else roads_inputs()
+    roads = _sha("roads", terrain, rs, field, code) if rs and rs.get("on") else "off"
     texgen_tool = _sha("texgen-tool", parts["bases"], bills, settings["texgen"]["tool"], dyn,
                        *([{"on": True}] if grass_on else []))  # grass billboards: the grass models; density and cells never
     texgen = _sha("texgen", texgen_tool, settings["texgen"]["post"])
@@ -205,7 +227,7 @@ def keys(plugin: Path, preset: str = "Medium", lodmodels: str = "", settings: di
     if grass_on:
         dyn_parts.append(grass)
     dyndolod = _sha("dyndolod", *dyn_parts)
-    return {"terrain": terrain, "texgen": texgen, "dyndolod": dyndolod, "grass": grass, "terrain-tool": terrain_tool, "texgen-tool": texgen_tool,
+    return {"terrain": terrain, "roads": roads, "texgen": texgen, "dyndolod": dyndolod, "grass": grass, "terrain-tool": terrain_tool, "texgen-tool": texgen_tool,
             "proof": proof_keys(settings, tools),
             "parts": {**parts, "lod": lod, "billboards": bills, "rules": rules, "lodmodels": lodmodels, "preset": preset}}
 

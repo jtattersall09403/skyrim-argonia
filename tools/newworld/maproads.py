@@ -15,6 +15,7 @@ file only; nothing it writes is committed.
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import struct
 from pathlib import Path
@@ -129,23 +130,54 @@ def dds_mips(path: Path) -> int:
     return struct.unpack_from("<I", path.read_bytes()[:32], 28)[0]
 
 
+def textures(folder: Path, world: str) -> list[tuple[Path, int, int]]:
+    """The world's LOD32 ground textures under <folder>/textures/terrain (the folder and file names in whatever case the
+    machine wrote them), as (path, south-west cell x, y)."""
+    out = []
+    base = folder / "textures" / "terrain"
+    for d in sorted(base.iterdir()) if base.is_dir() else []:
+        if d.name.lower() != world.lower():
+            continue
+        for p in sorted(d.iterdir()):
+            m = re.fullmatch(rf"{re.escape(world)}\.32\.(-?\d+)\.(-?\d+)\.dds", p.name, re.I)
+            if m:
+                out.append((p, int(m[1]), int(m[2])))
+    return out
+
+
 def apply(folder: Path, world: str = "argoniablackmarsh", ratio: float = ROAD_RATIO, gain: float = GAIN) -> dict:
     import json
     grid = json.loads((NW / "plugin/land/manifest.json").read_text())["grid"]
     road = np.load(NW / "landcover/road.npy", mmap_mode="r")
     cls = np.load(NW / "landcover/roadcls.npy", mmap_mode="r")
     done = changed = 0
-    for p in sorted((folder / "textures/terrain" / world).glob(f"{world}.32.*.dds")):
-        m = re.match(rf"{world}\.32\.(-?\d+)\.(-?\d+)\.dds$", p.name, re.I)
-        if not m or p.stem.endswith("_n"):
-            continue
+    for p, tx, ty in textures(folder, world):
         rgb = read_dds(p)
-        cov = cover_for(road, cls, grid, int(m[1]), int(m[2]), rgb.shape[0])
-        out = emphasise(rgb, cov, ratio, gain)
-        p.write_bytes(dds_bytes(out))
+        cov = cover_for(road, cls, grid, tx, ty, rgb.shape[0])
+        p.write_bytes(dds_bytes(emphasise(rgb, cov, ratio, gain)))
         done += 1
         changed += int(cov.any())
     return {"textures": done, "with_roads": changed}
+
+
+def check(folder: Path, world: str = "argoniablackmarsh") -> list[str]:
+    """Faults of the LOD32 textures under <folder>: none found, a size that is not square, or fewer mips than the
+    size gives down to 2 px (Tamriel's 256 px have eight)."""
+    found = textures(folder, world)
+    faults = [] if found else [f"no LOD32 texture of {world} under {folder}"]
+    for p, _, _ in found:
+        d = p.read_bytes()[:32]
+        h, w, mips = (struct.unpack_from("<I", d, o)[0] for o in (12, 16, 28))
+        want = max(int(math.log2(min(h, w))), 1)
+        if h != w or mips != want:
+            faults.append(f"{p.name}: {w} x {h} px with {mips} mips (a square one with {want} wanted)")
+    return faults
+
+
+def settings_of(path: str | Path) -> dict:
+    import json
+    r = json.loads(Path(path).read_text())["roads"]
+    return {"ratio": r["ratio"], "gain": r["gain"]}
 
 
 def main(argv=None) -> int:
@@ -154,10 +186,19 @@ def main(argv=None) -> int:
     a = sub.add_parser("apply")
     a.add_argument("folder")
     a.add_argument("--world", default="argoniablackmarsh")
+    a.add_argument("--settings", help="lod-settings.json: its roads section gives the ratio and gain")
     a.add_argument("--ratio", type=float, default=ROAD_RATIO)
     a.add_argument("--gain", type=float, default=GAIN)
+    c = sub.add_parser("check")
+    c.add_argument("folder")
+    c.add_argument("--world", default="argoniablackmarsh")
     ns = ap.parse_args(argv)
-    print(apply(Path(ns.folder), ns.world, ns.ratio, ns.gain))
+    if ns.cmd == "check":
+        faults = check(Path(ns.folder), ns.world)
+        print("\n".join(faults) or "roads check: every LOD32 texture square with its full mips")
+        return 1 if faults else 0
+    kw = settings_of(ns.settings) if ns.settings else {"ratio": ns.ratio, "gain": ns.gain}
+    print(apply(Path(ns.folder), ns.world, **kw))
     return 0
 
 

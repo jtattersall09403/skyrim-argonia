@@ -24,7 +24,7 @@
 #                              checks (scripts parsed, tools at their hashes, disk, memory, inputs as sent, DynDOLOD's
 #                              preset holding our world alone). Run it after `lod.sh map`, before any run.
 #   lod.sh keys                each step's key as wanted and as the machine holds it
-#   lod.sh run [step ...]      prepare terrain texgen dyndolod collect (default: all, in that order) on the machine;
+#   lod.sh run [step ...]      prepare terrain roads texgen dyndolod collect (default: all, in that order) on the machine;
 #                              prepare runs only when a step will, and keeps the outputs of the steps that stand
 #   lod.sh check               the derived folder listed on the machine, then every expected terrain LOD file per level
 #                              checked (mapdata.py check): out/newworld/lod/check.txt
@@ -298,6 +298,28 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
   [ $bad = 0 ] && echo "preflight OK" | tee -a "$f" || { echo "preflight FAILED (see $f)" >&2; return 1; }
 }
 
+do_roads() {  # our road emphasis over the LOD32 ground textures (tools/newworld/maproads.py): its own save point
+  local k have name io="$out/roads-io" forced=${1:-}
+  k=$(want roads)
+  if [ -n "$SMALL" ]; then echo "== roads: the small world has no road field; skipped"; return; fi
+  if [ "$k" = off ]; then echo "== roads: off in lod-settings.json; skipped"; return; fi
+  have=$("$run" ps "Get-Content '$MWORK\\out\\roads.key' -EA SilentlyContinue" | tr -d '\r' | tail -1)
+  if [ -z "$forced" ] && [ "$have" = "$k" ]; then echo "== roads: its output stands for $k; skipped"; return; fi
+  local t0=$SECONDS
+  "$run" ps "Remove-Item '$MWORK\\out\\roads.key' -Force -EA SilentlyContinue" >/dev/null
+  # only the LOD32 ground textures (about 33 MB), staged on the machine under the layout the pass reads
+  name=$("$run" ps "\$t='$MWORK\\out\\terrain\\textures\\terrain'; \$d=(Get-ChildItem \$t -Directory | ? { \$_.Name -ieq '${WORLD}' }).Name; if (-not \$d) { throw 'roads: no LOD32 textures of ${WORLD} under ' + \$t }; \$io='$MWORK\\roads-io'; Remove-Item \$io -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force \"\$io\\textures\\terrain\\\$d\" | Out-Null; Get-ChildItem \"\$t\\\$d\" -File | ? { \$_.Name -match '\\.32\\.-?\\d+\\.-?\\d+\\.dds\$' } | Copy-Item -Destination \"\$io\\textures\\terrain\\\$d\"; \$d" | tr -d '\r' | tail -1)
+  [ -n "$name" ] || { echo "lod.sh: roads: the machine's terrain output holds no ${WORLD} folder" >&2; exit 1; }
+  rm -rf "$io"; mkdir -p "$out"
+  "$run" get "$MW/roads-io" "$out/" >/dev/null
+  "$PY" -m tools.newworld.maproads apply "$io" --world "$name" --settings infra/gpu-box/lod-settings.json
+  "$PY" -m tools.newworld.maproads check "$io" --world "$name" || { echo "lod.sh: roads failed (its check)" >&2; exit 1; }
+  "$run" put "$io/textures" "$MW/out/terrain/" >/dev/null
+  "$run" ps "Set-Content '$MWORK\\out\\roads.key' '$k' -Encoding ASCII; Remove-Item '$MWORK\\roads-io' -Recurse -Force" >/dev/null
+  rm -rf "$io"
+  echo "== roads: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"
+}
+
 do_run() {
   local steps=("$@") s have keep="" todo="" msha
   if [ -z "$SMALL" ]; then  # a key stands for the file the tools read, never for a newer local one
@@ -305,7 +327,7 @@ do_run() {
     "$PY" -m tools.newworld.world.lodpin --same --local "$esm" --machine "$msha" || { echo "lod.sh: refused, nothing run" >&2; exit 1; }
   fi
   keys   # once, here: a $(want ...) is a subshell and would compute them again each time
-  [ ${#steps[@]} -gt 0 ] || steps=(prepare terrain texgen dyndolod collect)
+  [ ${#steps[@]} -gt 0 ] || steps=(prepare terrain roads texgen dyndolod collect)
   have=$(machine_keys)
   # a step stands when the machine's output carries the key wanted now (and it is not forced)
   for s in terrain texgen dyndolod; do
@@ -320,6 +342,7 @@ do_run() {
   echo "== keys: stand:${keep//,/ }; to run:${todo:- none}" | tee -a "$out/timings.txt"
   for s in "${steps[@]}"; do
     case "$s" in
+      roads) do_roads "$(grep -qw terrain <<<"$todo" && echo forced)"; continue ;;   # new terrain textures are owed it again
       prepare) if [ -z "$todo" ]; then echo "== prepare: nothing to run; skipped"; continue; fi; ps1 prepare -Keep "none$keep"; continue ;;   # never an empty argument
       terrain|texgen|dyndolod)
         if ! grep -qw "$s" <<<"$todo"; then echo "== $s: its output stands for $(want $s); skipped"; continue; fi
@@ -407,7 +430,7 @@ case "$cmd" in
   map-only) do_map_only ;;
   models) do_models ;;
   preflight) put_ps1; do_preflight ;;
-  keys) put_ps1; keys; echo "wanted: terrain=$(want terrain) texgen=$(want texgen) dyndolod=$(want dyndolod)"; echo "machine: $(machine_keys | tr '\n' ' ')"
+  keys) put_ps1; keys; echo "wanted: terrain=$(want terrain) roads=$(want roads) texgen=$(want texgen) dyndolod=$(want dyndolod)"; echo "machine: $(machine_keys | tr '\n' ' ')"
         echo "code keys: terrain=$(proof terrain) texgen=$(proof texgen) dyndolod=$(proof dyndolod); proven on the small world: $(proved | tr '\n' ' ')" ;;
   selftest) t0=$SECONDS; do_selftest "$@"; echo "== selftest: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt" ;;
   tools) put_ps1; do_tools ;;

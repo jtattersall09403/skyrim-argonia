@@ -64,3 +64,20 @@ def test_cover_grid_takes_a_land_with_one_vertex_more_than_its_cells():
     cov = mr.cover_grid(8, {"cells_x": 1, "cells_y": 64}, road, cls)
     assert cov.shape == (512, 8)
     assert cov[75:170, 2].min() > 0 and cov[:, 3:].max() == 0
+
+
+def test_textures_and_check_read_the_machines_names_and_count_the_mips(tmp_path):
+    d = tmp_path / "textures" / "terrain" / "argoniablackmarsh"
+    d.mkdir(parents=True)
+    rgb = np.zeros((256, 256, 3), np.float32)
+    (d / "argoniablackmarsh.32.-96.0.dds").write_bytes(mr.dds_bytes(rgb))
+    (d / "argoniablackmarsh.32.-96.0_n.dds").write_bytes(b"x")          # a normal map: not ours to touch
+    (d / "argoniablackmarsh.16.-96.0.dds").write_bytes(b"x")            # another level
+    found = mr.textures(tmp_path, "ArgoniaBlackMarsh")
+    assert [(p.name, x, y) for p, x, y in found] == [("argoniablackmarsh.32.-96.0.dds", -96, 0)]
+    assert mr.check(tmp_path, "ArgoniaBlackMarsh") == []
+    raw = bytearray((d / "argoniablackmarsh.32.-96.0.dds").read_bytes())
+    raw[28:32] = (1).to_bytes(4, "little")                              # xLODGen's own: no mips
+    (d / "argoniablackmarsh.32.-96.0.dds").write_bytes(bytes(raw))
+    assert "1 mips" in mr.check(tmp_path, "argoniablackmarsh")[0]
+    assert "no LOD32 texture" in mr.check(tmp_path / "x", "argoniablackmarsh")[0]
