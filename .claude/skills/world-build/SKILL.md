@@ -372,7 +372,8 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
 - The stage reads more of a file than it uses: name only what it uses. A field list (`refs.jsonl#pos`), the cells a
   position falls in (`#cells:pos`, for a stage that works per cell), which files exist (`#exists`), the columns of a
   table (`db:place[id,world_x]`), or another stage's output by its content digest (`relief/read/done.json#content,off`,
-  never a record of that stage's inputs), what the reader's own functions return from a file
+  never a record of that stage's inputs), the fields of every row of a set of shards (the creatures read the plants'
+  `refs/flora/cy*.jsonl#x,y,cls,base,cell,key`, so a re-seat leaves them current), what the reader's own functions return from a file
   (`map/teleports.json#fn=tools.newworld.ecology.place:landings,held_cells`: the ecology and dressing take the
   landings and named cells, never the creature spots those functions leave out), or a check of the read-back by the
   code of the groups it runs (`verifygroups:relief`, which `check_code_specs` gives a `verify --only/--skip` check).
@@ -387,7 +388,8 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
 - The change reaches only some cells: the stage keys each cell on what that cell reads and redoes only the cells
   whose key moved (the flora patch: `patch.cell_key`, its common reads, the cell's own base rows and the ground in
   a window round it, results in `out/newworld/cache/flora-patch-cells`; the navmesh: `placed.row_key`; the relief's
-  paint: windows round the wanted cells). A whole-province read in the common part of such a key (the place table:
+  paint: windows round the wanted cells; the road pieces: `roadpieces.road_key`, one road's spine, builder row and junction
+  cut over a common key, each road's pieces kept in `out/newworld/roadpieces-roads`). A whole-province read in the common part of such a key (the place table:
   `patch.common_key` leaves it out, as the placing reads places only through the road dressing a patched cell takes
   from the base) misses every cell at once (so does a record whose key carries another stage's inputs, as the relief read's
 `done.json` does: the cell keys hash the heights and layers themselves), so before a world run, for each stage the plan calls stale by a table

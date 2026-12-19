@@ -139,6 +139,9 @@ RELIEF_CONTENT = RELIEF_READ + "#content,off"   # what a reader reads of it: the
 PLACED = "out:newworld/plugin/placed/flora/manifest.json#key,shard_sha256"   # the placement as the rules made it
 PATCHED = "out:newworld/plugin/patch/flora/manifest.json#key,shard_sha256"  # the base placement with its local patches
 FLORA = "out:newworld/plugin/refs/flora/manifest.json#key,shard_sha256"      # the same with the edits of single things applied
+# what the creatures read of the plants (ecology/place.py flora_near, approach.py, harvest.py, census.py): each row's
+# place, class, base and record, never its height, turn or scale, so a re-seat leaves the creatures current
+FLORA_SPOTS = ("out:newworld/plugin/refs/flora/cy*.jsonl#x,y,cls,base,cell,key", "out:newworld/plugin/refs/flora/bases.json")
 EDITS_FILE = "newworld/sources/placed_edits.jsonl"                           # those edits, one row each
 GROUND_PATCHES = "newworld/sources/ground_patches.jsonl"   # the world's own local patches of ground, one row each
 PATCH_TEX = "out:newworld/plugin/patch/tex/manifest.json"  # the road paint patch's record: the quadrants repainted, the base's key
@@ -232,6 +235,7 @@ WIDER = {"out:newworld/relief/read/done.json#content,off": "out:newworld/relief/
          "src:newworld/places/*/spaces/exterior/refs.jsonl#pos": "src:newworld/places/*/spaces/exterior/refs.jsonl",
          "src:newworld/sources/travel/network.json": "src:newworld/sources/travel/**/*",
          TELEPORTS_CLEAR: TELEPORTS,
+         FLORA_SPOTS[0]: FLORA, FLORA_SPOTS[1]: FLORA,
          "src:newworld/places/*/spaces/exterior/refs.jsonl#cells:pos": ("src:newworld/places/*/spaces/exterior/refs.jsonl",
                                                                          "src:newworld/places/*/spaces/exterior/refs.jsonl#pos")}
 
@@ -448,7 +452,8 @@ STAGES: tuple[Stage, ...] = (
                        "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py", LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "db:water_kind", "db:road", "db:road_class",
                        "db:road_vertex", "src:tools/navmesh/pose.py", "src:tools/navmesh/solid.py", "src:tools/navmesh/params.py"),
           writes=("out:newworld/plugin/refs/flora/manifest.json", "out:newworld/plugin/refs/flora/bases.json",
-                  "out:newworld/plugin/refs/flora/counts.json", "out:newworld/plugin/refs/flora/edits.json"),
+                  "out:newworld/plugin/refs/flora/counts.json", "out:newworld/plugin/refs/flora/edits.json",
+                  "out:newworld/plugin/refs/flora/cy*.jsonl"),
           agree=(("out:newworld/plugin/refs/flora/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
           gb=0.8, minutes=0.2),
     Stage("signposts", "a signpost at each road junction whose roads lead to two or more settlements, an arm named for each "
@@ -487,7 +492,7 @@ STAGES: tuple[Stage, ...] = (
           redo=(PY, "-m", "tools.newworld.roadpieces", "count", "--out", PLUGIN), grain="roads",
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
-                 "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py",
+                 "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py",
                  "src:tools/navmesh/nif.py", "src:tools/navmesh/bsa.py", "src:tools/navmesh/params.py", LAID_MODELS),
@@ -617,7 +622,7 @@ STAGES: tuple[Stage, ...] = (
                   (PY, "-m", "tools.newworld.ecology.harvest", "check", "--out", PLUGIN),
                   (PY, "-m", "tools.newworld.ecology.roster_check"),
                   (PY, "-m", "tools.newworld.ecology.anim_audit", "--actors", PLUGIN + "/ecology/actors.json", "--esm", "")),
-          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, TELEPORTS_CLEAR,
+          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", *FLORA_SPOTS, TELEPORTS_CLEAR,
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/thicken.py", "src:tools/newworld/ecology/foes.py", "src:tools/newworld/ecology/looks.py", "src:tools/newworld/ecology/people.py", "src:newworld/sources/ecology/skyrim_roads.json", "src:tools/newworld/ecology/seen.py", "src:tools/newworld/ecology/grass.py", "src:newworld/sources/ecology/grass_heights.json", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
                  "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR,

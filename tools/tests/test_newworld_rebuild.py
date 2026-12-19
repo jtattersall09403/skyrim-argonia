@@ -1603,3 +1603,18 @@ def test_atmosphere_reads_no_writer_cs_and_landings_reads_the_creature_spots():
     by = {s.name: s for s in R.STAGES}
     assert not [r for r in by["atmosphere"].reads if r.endswith(".cs")]
     assert "src:newworld/sources/precision/creature_spots.json" in by["landings"].reads
+
+
+def test_the_creatures_read_the_plants_by_place_and_kind_alone(tmp_path):
+    by = {s.name: s for s in R.STAGES}
+    assert R.FLORA not in by["ecology-patch"].reads and set(R.FLORA_SPOTS) <= set(by["ecology-patch"].reads)
+    assert "edits" in R.deps(R.STAGES)["ecology-patch"]
+    t = _rows_tree(tmp_path, "src:f/cy+001.jsonl#x,y,cls,base,cell,key")
+    (tmp_path / "f").mkdir()
+    row = {"x": 1.0, "y": 2.0, "z": 3.0, "cls": "tree", "base": "b", "cell": [0, 0], "key": "k", "rz": 0.1}
+    (tmp_path / "f/cy+001.jsonl").write_text(json.dumps(row) + "\n")
+    R.run(t, check_first=False)
+    (tmp_path / "f/cy+001.jsonl").write_text(json.dumps({**row, "z": 9.0, "rz": 0.7}) + "\n")   # re-seated
+    assert states(t) == {"a": "current"}
+    (tmp_path / "f/cy+001.jsonl").write_text(json.dumps({**row, "x": 500.0}) + "\n")            # moved
+    assert states(t) == {"a": "stale"}
