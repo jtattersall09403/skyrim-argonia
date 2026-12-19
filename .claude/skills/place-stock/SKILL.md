@@ -200,12 +200,10 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
      the item as it stands on the row, so the stock checks judge it as a ware (no kit's `never`).
   2. Check the item is in our game: it has a copy in the world file (`newworld/sources/world_formids.json`,
      `copy:<id>:<plugin>`), and it shows a model (section 7).
-  3. Lay it by hand on a stretch of the counter clear of what already stands there, the spot chosen from above as
-     `place-dressing` chooses one (Lay each thing as it rests: Seat each thing on the real surface), a blade along
-     the counter's length (`look <place> in <room> place <base> x,y,z --kind clutter --why`); then `interiors <place>
-     settle --space <room> --ids ...` until a `--dry` pass finds every one "already seated" (`place-dressing`,
-     Settle the seats). It lies as its shape rests (`tools.places.rest`), and `look probe <it>` shows `crosses`
-     empty.
+  3. Lay it by hand on a stretch of the counter clear of what already stands there, a blade along the counter's
+     length, as `place-look`, Placing a thing, places any thing (`look <place> in <room> place <base> x,y,z --kind
+     clutter --why`: the verb seats it on the counter and refuses it where it would cut); it lies as its shape rests
+     (`place-dressing`, Lay each thing as it rests).
   4. Give each a loose row in the place's stock source with no position, its id the ref's and `owner_person` the
      keeper, so taking one is stealing; then `python3 -m tools.newworld.refresh` (the tables and the story digest
      made from them) and commit the source, the tables and `story/design/world/` together by path.

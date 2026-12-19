@@ -9,6 +9,8 @@ A room is carried from a source wherever one serves (`place-rooms`). Where none 
 room is built from the kit of the culture the record names, by hand and by eye: the agent chooses each piece, sets
 it, looks; the kit tool measures and checks openings, it never designs the room.
 
+Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+
 ## Made new, or grown
 
 - **Made new** (the usual case): an empty copy of a source cell of the same kit, `room.cut` `{"empty": true}`. It

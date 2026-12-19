@@ -7,6 +7,8 @@ description: A place's light and fire - the source's lights kept with their fixt
 
 Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands (`draft <stage> <place_id>`) and is then looked at; what the baseline carried from the source (its lights with fixtures, its lanterns) stays as it came.
 
+Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+
 ## Lights
 
 - A light belongs to its fixture: the nearest lantern, sconce, window or fire within 128 units in the source. It

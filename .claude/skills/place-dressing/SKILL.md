@@ -7,6 +7,8 @@ description: A place's rooms dressed - each room furnished by hand for its house
 
 Stages: `primitives`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)): light and fire are `place-light`, signs and banners `place-signs`, sap, stations and things outdoors `place-grounds`. What the baseline carried from the source (its collision boxes) stays as it came.
 
+Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+
 ## Furnishing a room
 
 Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece.

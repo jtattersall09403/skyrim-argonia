@@ -13,6 +13,8 @@ the stone outside and the growth on it. It passes on:
 - the open ground beyond the structure's feet (paths, stations, sap pools): `place-grounds`;
 - moving, sinking, probing and the cold look: `place-look`.
 
+Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+
 ## 1. The kit and its measures
 
 The kits we own for Argonian stone are tabled in [reference.md](reference.md): each piece's size, its origin, its

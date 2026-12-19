@@ -118,6 +118,34 @@ its questions are what Project Tamriel's reviewers and Bethesda's own rooms and 
 table says what a still cannot show (fire, glows drawn as bulbs, light, the backdrop past an open side, people) and
 how to tell the viewer from a real fault in one step; a question marked for the game goes on the walk sheet.
 
+## Placing a thing
+
+The one way every place skill puts a thing in position (furniture, a chest, clutter, a lantern, a sign, a plant, a
+stall's wares), the way the owner's city kit places its own: chosen by looking, seated and cleared from the meshes'
+real triangles at the moment it is placed, never by a typed or copied height.
+
+1. **Choose the spot by looking** at the room's sheet or the outdoor `at` view, and say what holds it: the floor, a
+   named table or shelf, a kit room's spot (`place-kit-intake`, `kit_intake spots`: the spot's height is the thing's
+   underside), a wall or post (`flush`), a limb or beam it hangs from (`place-light`, `place-signs`). Every thing is
+   placed by a hand verb of this skill; no tool writes things into a place from a role, a table or a list of spots.
+2. **The verb seats and clears it as it is written.** `place`, `move`, `turn`, `tilt`, `roll`, `scale`, `duplicate`
+   and `swap` judge each thing they add or move before the stroke is written:
+   - in a room, each loose thing is settled (`settle`: onto the surface truly under its mesh, the least way out of a
+     wall or neighbour it cuts, its heading kept) and the answer's `_seated` says how far it went; a thing settle
+     cannot seat is refused with why, and is moved by hand or given another spot or base;
+   - outdoors, its seat rule sets its height on the ground or deck under it (`place-site`, `--above`, `--on`), and a
+     piece of furniture, a container or clutter that cuts a hard neighbour deeper than contact is refused;
+   - `--force` writes a stroke as typed, only for a thing let in or hung by design that the tests cannot tell (a
+     beam in its wall, a hook in its post), its reason in `--why`.
+3. **What stands on a thing goes with it.** A `move` or `sink` carries what rests on the thing and its light; a
+   `swap` puts the new mesh's underside where the old one's was, keeps what rides on it at its height and lists what
+   the new mesh cuts into; a world run that moves the ground under a place sets what stood on a moved world thing
+   down again (`place-change`, after a world run). A thing whose support you delete or move by `--piece` is moved or
+   deleted with it in the same stroke.
+4. **The check is the same standard.** The lane check judges every thing of ours by its triangles: `rooms` in each
+   room a change touched (on a real surface, cut into nothing) and `seat` outdoors (at the height its seat rule
+   gives on the ground or deck under it); `probe` and `interiors check` show the same numbers while you work.
+
 ## Working a fault
 
 1. `overview`, `probe --all` and `measure`; the measure table's flags are the fault list to start from. A probe
@@ -143,7 +171,7 @@ how to tell the viewer from a real fault in one step; a question marked for the 
    `sink` answer with each deck's height over the ground before and after, which is the number to judge; a move's
    after tile is the same camera carried with the thing, so it shows the thing at its new spot. After every move,
    look at the thing where it now is (`at <thing>` from two sides) and `probe` its height over the real ground
-   there: a move keeps the height it had. A copy
+   there (Placing a thing, below, says how each stroke is seated). A copy
    is seated where it stands and carries the reason you give it. `steps` lays one flight of the place's own kit
    from the deck edge facing the point down to the ground. Seat by sinking; never stretch.
 4. `probe <thing>` to prove it held, and `survey <place> --changed` after every structure placed or changed

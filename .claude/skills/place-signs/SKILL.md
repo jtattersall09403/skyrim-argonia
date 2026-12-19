@@ -7,6 +7,8 @@ description: The signs and banners that say whose a place, a locale or a single 
 
 Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); a new banner is made by `banner-make`.
 
+Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+
 ## Banners and signs
 
 Whose a place, a hall or a quarter is, and whether it shows at all, is the design's call (`place-design`, Who

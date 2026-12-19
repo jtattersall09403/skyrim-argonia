@@ -1835,13 +1835,77 @@ def _shift(r, dx, dy, dz, rot=None, moved=frozenset()):
     return a
 
 
+SEATED_VERBS = ("place", "move", "turn", "tilt", "roll", "scale", "duplicate", "swap")
+OUTDOOR_LOOSE = ("furniture", "container", "clutter")
+
+
 def hand(sc, verb, args, sess) -> list[dict]:
-    """One stroke's ops, in the space the scene is of."""
+    """One stroke's ops, in the space the scene is of. A thing the stroke adds, moves, turns or swaps is seated and
+    cleared at once, as the city kit seats and clears each thing it places (`seat_and_clear`)."""
     ops = _hand(sc, verb, args, sess)
+    if verb in SEATED_VERBS and "--force" not in args:
+        ops = seat_and_clear(sc, ops)
     for op in ops:
         if verb != "op" or not op.get("space"):   # a raw op keeps the space it names (a room's row from his session)
             op["space"] = sc.space
     return ops
+
+
+def seat_and_clear(sc, ops: list[dict]) -> list[dict]:
+    """The stroke's added and moved things judged and seated from the meshes' real triangles before anything is
+    written. In a room each loose thing is settled (tools/places/settle.py: onto the surface truly under it, the least
+    way out of what it cuts, its heading kept) and the settled pose written into its op; one settle cannot seat is
+    refused with why. Outdoors a seat rule sets its height on the ground (place-site), so only its clearance is
+    judged: a piece of furniture, a container or clutter cutting a hard neighbour deeper than contact is refused.
+    `--force` writes the stroke as typed (a thing that hangs or is let in by design that the tests cannot tell)."""
+    from tools.places import settle
+    new = {}
+    for op in ops:
+        if op.get("op") == "ref.add" and op.get("ref", {}).get("pos"):
+            new[op["ref"]["id"]] = (op, op["ref"])
+        elif op.get("op") == "ref.move" and op.get("id") in sc.refs:
+            new[op["id"]] = (op, {**sc.refs[op["id"]], **op["after"]})
+    if not new:
+        return ops
+    have = {p["id"]: p for p in sc.pieces}
+
+    def posed_piece(r):   # the scene's own piece of a moved row at its new pose; a new row's from its base
+        p = have.get(r["id"])
+        if p is None or not p.get("model"):
+            return sc.piece(r)
+        return dict(p, m=xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1)))
+    pieces = [p for p in sc.pieces if p["id"] not in new] + [q for q in (posed_piece(r) for _, r in new.values()) if q]
+    bad = []
+    if sc.space != "exterior":
+        for g in settle.settle(pieces, list(new), {}):
+            op, r = new[g["id"]]
+            if g["left"]:
+                if not g["did"].startswith("left alone"):
+                    bad.append(f"{g['id']}: {g['did']}")
+                continue
+            d = [g["dx"], g["dy"], g["dz"]]
+            pose = op["ref"] if op["op"] == "ref.add" else op["after"]
+            pose["pos"] = [round(pose["pos"][i] + d[i], 2) for i in range(3)]
+            op["_seated"] = g["did"]
+    else:
+        by_id = {p["id"]: p for p in pieces}
+        hard = [p for p in pieces if p.get("model") and p.get("kind") not in ("light", "marker", "other", "actor")]
+        for i, (op, r) in new.items():
+            p = by_id.get(i)
+            if p is None or (r.get("kind") or p.get("kind")) not in OUTDOOR_LOOSE or settle.fixed_why(p):
+                continue
+            depth, into = settle.cut(p, [q for q in hard if q["id"] != i and not check_rests(r, sc.refs.get(q["id"]) or q)])
+            if depth > settle.CLEAR:
+                bad.append(f"{i}: cuts {depth:.0f} units into {into}")
+    if bad:
+        raise ValueError("not written: " + "; ".join(bad) + " (move it by hand, choose another spot or base, or "
+                         "--force where it is let in or hung by design)")
+    return ops
+
+
+def check_rests(a: dict, b: dict) -> bool:
+    from tools.places.check import rests
+    return rests(a, b)
 
 
 def _hand(sc, verb, args, sess) -> list[dict]:

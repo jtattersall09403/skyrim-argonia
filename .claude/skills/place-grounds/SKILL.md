@@ -7,6 +7,8 @@ description: A place's outdoors beyond its buildings - bare ground at the feet o
 
 Stages: `sap`, `stations`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands and is then looked at.
 
+Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+
 ## Bare ground
 
 What stands on the ground meets it in two ways a player sees, and both are made here: no grass through what is
