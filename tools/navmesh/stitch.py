@@ -414,10 +414,22 @@ RING = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy]
 KEY_RING = [(dx, dy) for dx in range(-2, 3) for dy in range(-2, 3) if dx or dy]
 
 
-def _salt(grid: Grid, world_local: int) -> bytes:
+def _salt(grid: Grid, world_local: int, legacy: bool = False) -> bytes | None:
+    """What every cell's stitch key shares: the grid, the masters and the code the stitch runs - `run` and every
+    definition it reaches (codekey.defs_code), so an edit to code the stitch never runs (read_navm, the checks) keeps
+    every cell. `legacy`: the older key over the four files' whole bytes at memo.LEGACY_REV, whose stitch is proven
+    to write the same bytes; a cell kept under it is taken and its key rewritten (the rekey path)."""
     h = hashlib.sha256(f"{STITCH_VERSION}|{grid}|{world_local}|{MASTERS}|{SELF_FILE}".encode() + (b"|stacked" if STACKED else b""))
-    for name in ("stitch.py", "nvnm.py", "params.py", "esm.py"):
-        h.update((Path(__file__).parent / name).read_bytes())
+    if legacy:
+        from tools.navmesh.memo import legacy_bytes
+        for name in ("stitch.py", "nvnm.py", "params.py", "esm.py"):
+            b = legacy_bytes(name)
+            if b is None:
+                return None
+            h.update(b)
+    else:
+        from tools.newworld import codekey
+        h.update(b"defs1:" + codekey.defs_code(__name__, ("run",)).encode())
     return h.digest()
 
 
@@ -461,14 +473,27 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
     cells = {k for k, d in digests.items() if d is not None}
     salt = _salt(grid, world_local)
     keys = {c: cell_key(salt, digests, c) for c in cells}
+    legacy = _salt(grid, world_local, legacy=True)
     meta = {}
     built = set()
+    rekeyed = 0
     for c in cells:
-        m = _read_meta(store / f"{c[0]}_{c[1]}.json")
+        p = store / f"{c[0]}_{c[1]}.json"
+        m = _read_meta(p)
         if m and m.get("key") == keys[c]:
             meta[c] = m
+        elif m and legacy is not None and m.get("key") == cell_key(legacy, digests, c):
+            m["key"] = keys[c]
+            lines = p.read_bytes().split(b"\n", 1)
+            tmp = p.with_suffix(".tmp")
+            tmp.write_bytes(json.dumps(m, sort_keys=True).encode() + b"\n" + (lines[1] if len(lines) > 1 else b""))
+            tmp.replace(p)
+            meta[c] = m
+            rekeyed += 1
         else:
             built.add(c)
+    if rekeyed:
+        print(f"stitch: {rekeyed} cells kept under the older whole-file key, rekeyed", flush=True)
     active = set(built)
     for (x, y) in built:
         active.update((x + dx, y + dy) for dx, dy in RING if (x + dx, y + dy) in cells)

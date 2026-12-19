@@ -91,12 +91,7 @@ def test_a_cleared_reference_is_left_out_by_where_it_stands(tmp_path):
 
 def test_a_row_kept_under_other_code_is_built_again(tmp_path, monkeypatch, capsys):
     write_refs(tmp_path / "refs", ROCK)
-    code = []
-    for f in placed.ROW_CODE:
-        code.append(tmp_path / f.name)
-        code[-1].write_bytes(f.read_bytes())
-    assert [f.name for f in code] == ["solid.py", "pose.py", "placed.py"]
-    monkeypatch.setattr(placed, "ROW_CODE", tuple(code))
+    monkeypatch.setattr(placed, "row_code_key", lambda legacy=False: None if legacy else "code-a")
 
     def run():
         placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, ground(), FRAME, cache=tmp_path / "rows",
@@ -104,10 +99,13 @@ def test_a_row_kept_under_other_code_is_built_again(tmp_path, monkeypatch, capsy
         return json.loads(capsys.readouterr().out.strip().splitlines()[-1])["placed rows"]
     assert run() == {"built": 2, "reused": 0}
     assert run() == {"built": 0, "reused": 2}
-    for f in code:  # an edit to either file: every kept row is stale
-        f.write_bytes(f.read_bytes() + b"\n# edited\n")
-        assert run() == {"built": 2, "reused": 0}
-        assert run() == {"built": 0, "reused": 2}
+    monkeypatch.setattr(placed, "row_code_key", lambda legacy=False: None if legacy else "code-b")
+    assert run() == {"built": 2, "reused": 0}
+    # a row kept under the older whole-file key of the same code is taken and rekeyed, not built
+    monkeypatch.setattr(placed, "row_code_key", lambda legacy=False: "code-b" if legacy else "code-c")
+    assert run() == {"built": 0, "reused": 2}
+    monkeypatch.setattr(placed, "row_code_key", lambda legacy=False: None if legacy else "code-c")
+    assert run() == {"built": 0, "reused": 2}
 
 
 def test_what_blocks_a_column():

@@ -183,8 +183,10 @@ def run(out, cells: set, ras) -> dict:
                 missing.append([x, y])
     extra = sorted([list(c) for c in have - cells])
     edges_by = {}
-    from tools.navmesh.memo import Memo, code_key
-    memo = Memo(out, "seams", code_key("province.py", "stitch.py", "nvnm.py", "memo.py"))
+    from tools.navmesh.memo import Memo, code_key, defs_key
+    memo = Memo(out, "seams", defs_key(("tools.navmesh.province", "seam_open_edges"), ("tools.navmesh.stitch", "Mesh"),
+                                     ("tools.navmesh.nvnm", "decode")),
+                legacy=code_key("province.py", "stitch.py", "nvnm.py", "memo.py"))
 
     def edges(x, y, n):
         m = stitch.Mesh(x, y, n.verts.astype(np.float64).tolist(), n.tris["v"].astype(int).tolist(), [0] * len(n.tris))

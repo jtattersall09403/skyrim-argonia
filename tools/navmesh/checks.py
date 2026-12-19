@@ -31,7 +31,7 @@ import numpy as np
 from tools.navmesh import nvnm, params, stitch
 from tools.navmesh import world as su
 from tools.navmesh.esm import subrecords
-from tools.navmesh.memo import Memo, code_key
+from tools.navmesh.memo import Memo, code_key, defs_key
 
 
 class Rasters:
@@ -48,6 +48,22 @@ class Rasters:
         # triangles are not read here; its probe points are (a point on each sampled tall thing's collision)
         probe = d / "objects" / "probe.npy"
         self.probe = np.load(probe) if probe.exists() else np.zeros((0, 4))
+
+    def tris_key(self, x: int, y: int, pad: float) -> bytes:
+        """The digest of the object triangles whose plan box, grown by `pad`, meets cell (x, y): all `top_dist` can
+        read for that cell's vertices, so a deck laid elsewhere leaves the cell's memo standing."""
+        if self.tris is None or not len(self.tris):
+            return b"-"
+        if not hasattr(self, "_cells"):
+            lo = np.floor((self.tris[:, :, :2].min(axis=1) - pad) / su.CELL_UNITS).astype(int)
+            hi = np.floor((self.tris[:, :, :2].max(axis=1) + pad) / su.CELL_UNITS).astype(int)
+            self._cells = {}
+            for i in range(len(self.tris)):
+                for cx in range(lo[i, 0], hi[i, 0] + 1):
+                    for cy in range(lo[i, 1], hi[i, 1] + 1):
+                        self._cells.setdefault((cx, cy), []).append(i)
+        idx = self._cells.get((x, y))
+        return hashlib.sha256(self.tris[idx].tobytes()).digest() if idx else b"-"
 
     def top_dist(self, x, y, z, margin: float):
         """|z - the nearest placed-collision surface| at (x, y), over every object triangle that holds the point in
@@ -288,8 +304,9 @@ def run(out: Path) -> dict:
     pr = ras.probe
     pr_cell = np.floor(pr[:, :2] / su.CELL_UNITS).astype(int)
     stand = {"tall": [0, 0], "low": [0, 0]}  # probes on a navmeshed cell, and those of them the navmesh leaves a hole for
-    memo = Memo(out, "cells", code_key("checks.py", "params.py", "nvnm.py", "world.py", "memo.py"))
-    objs = (out / "in" / "objects.f32")
+    memo = Memo(out, "cells", defs_key(("tools.navmesh.checks", "_cell"), ("tools.navmesh.nvnm", "decode")),
+                legacy=code_key("checks.py", "params.py", "nvnm.py", "world.py", "memo.py"))
+    objs = out / "in" / "objects.f32"   # the older key's part: the whole province's object triangles (rekey only)
     objs_key = hashlib.sha256(objs.read_bytes()).digest() if objs.exists() else b"-"
     for x, y, fk, n, rec in stitch.read_navm(out, raw=True):
         local = int(fk.split(":")[0], 16)
@@ -299,8 +316,10 @@ def run(out: Path) -> dict:
         r0 = int(round((ras.g["ytop"] - gy0 - su.CELL_UNITS) / ras.g["step"]))
         Q = su.LAND_VERTS
         win = (slice(max(r0 - 2, 0), r0 + Q + 2), slice(max(c0 - 2, 0), c0 + Q + 2))   # what the cell's part reads
-        k = memo.key(rec, x, y, np.ascontiguousarray(ras.h[win]).tobytes(), np.ascontiguousarray(ras.w[win]).tobytes(),
-                     np.ascontiguousarray(ras.f[win]).tobytes(), here.tobytes(), objs_key, ras.g["x0"], ras.g["ytop"], ras.g["step"])
+        own = (rec, x, y, np.ascontiguousarray(ras.h[win]).tobytes(), np.ascontiguousarray(ras.w[win]).tobytes(),
+               np.ascontiguousarray(ras.f[win]).tobytes(), here.tobytes())
+        grid = (ras.g["x0"], ras.g["ytop"], ras.g["step"])
+        k = memo.key(*own, ras.tris_key(x, y, 2 * params.TOLERANCE_Z), *grid, legacy_parts=(*own, objs_key, *grid))
         c = memo.get(k, lambda: _cell(x, y, n, here, ras, cos_max))
         tri_count[local] = c["tris"]
         for name in ("tall", "low"):

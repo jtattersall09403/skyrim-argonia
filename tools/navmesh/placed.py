@@ -249,12 +249,22 @@ class Models:
 ROW_CODE = (Path(__file__).with_name("solid.py"), Path(__file__).with_name("pose.py"), Path(__file__))  # the code that makes a row's blocked columns
 
 
-def row_code_key() -> str:
-    """The digest of ROW_CODE's bytes, part of every row's key: a row kept under other code is built again."""
+def row_code_key(legacy: bool = False) -> str | None:
+    """The code part of every row's key: `_row_job` and `row_key` and every definition they reach (codekey.defs_code),
+    so an edit to code that makes no row (reading shards, the floors) keeps every row. `legacy`: the older key over
+    ROW_CODE's whole bytes at memo.LEGACY_REV, whose rows are proven the same; a row kept under it is taken and its
+    key rewritten (the rekey path)."""
     import hashlib
+    if not legacy:
+        from tools.newworld import codekey
+        return "defs1:" + codekey.defs_code(__name__, ("_row_job", "row_key"))
+    from tools.navmesh.memo import legacy_bytes
     h = hashlib.sha256()
     for f in ROW_CODE:
-        h.update(f.name.encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
+        b = legacy_bytes(f.name)
+        if b is None:
+            return None
+        h.update(f.name.encode() + b"\0" + hashlib.sha256(b).digest())
     return h.hexdigest()
 
 
@@ -402,7 +412,7 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
     if exclude is not None:
         tally["cleared"] = len(exclude.found)
     h = np.ascontiguousarray(heights, np.float32)
-    code = row_code_key()
+    code, code_old = row_code_key(), row_code_key(legacy=True)
     keys = {}
     for s, xs in rows.items():
         keys[s] = row_key(code, window, (x0u, ytop, step), h, sample, s, xs, digest)
@@ -417,7 +427,11 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
         try:
             rec = json.loads((cache / f"cy{s:+04d}.json").read_text())
             if rec["key"] != keys[s]:
-                raise ValueError
+                if code_old is None or rec["key"] != row_key(code_old, window, (x0u, ytop, step), h, sample, s, rows[s], digest):
+                    raise ValueError
+                rec["key"] = keys[s]          # kept under the older whole-file key of this same code: rekeyed
+                (cache / f"cy{s:+04d}.json.tmp").write_text(json.dumps(rec, sort_keys=True) + "\n")
+                (cache / f"cy{s:+04d}.json.tmp").replace(cache / f"cy{s:+04d}.json")
             built[s] = (np.load(cache / f"cy{s:+04d}.npy"), rec)
         except (OSError, ValueError, KeyError, TypeError):
             stale.append(s)

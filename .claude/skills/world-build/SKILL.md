@@ -399,7 +399,14 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
   or a code change, name which part of its key that input enters and how many cells it moves: one cell's or a
   window's rows only, never the common part unless every cell's output truly depends on it. A stage that redoes the
   province for a one-cell change is given such a key, proved bytes equal to a whole run's on a copy (its shards
-  against main's with `cmp`), with a test (`tools/tests/test_flora_patch_place_key.py`).
+  against main's with `cmp`), with a test (`tools/tests/test_flora_patch_place_key.py`). The code part of a
+  per-cell or per-row key is the definitions that make the kept bytes and all they reach (`codekey.defs_code`: the
+  navmesh's stitch salt over `stitch.run`, its rows over `placed._row_job,row_key`, its check memos over
+  `checks._cell` and `province.seam_open_edges`), never a whole file's bytes: an edit to a reader or a check beside
+  them keeps every cell (`tools/tests/test_navmesh_code_keys.py`). When a key's code part is narrowed, the kept
+  cells are carried over, not rebuilt: build a sample of cells with the old and new code, compare bytes, then take
+  a cell kept under the old key computed from the old code's revision (`navmesh/memo.py` `LEGACY_REV`) and write
+  it back under the new key.
 - Only then is a whole run said to be needed, with the measured reason (the world file is written whole: section
   10 gives its seconds).
 

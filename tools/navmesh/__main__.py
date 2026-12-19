@@ -210,13 +210,14 @@ def _build(out: Path, box=None, plugin: Path = world.PLUGIN, run_check: bool = T
     return res
 
 
-# The fast test's blocks, (x0, y0, x1, y1) in cells, each for what it holds
+# The fast test's blocks, (x0, y0, x1, y1) in cells of today's province (box -107,-91 to 104,86), each chosen from
+# the placed rows and the road table for what it holds; a block that builds no cell or feeds no placed thing is red
 SAMPLES = {
-    "jungle-road": (-16, -152, -9, -145),  # a hist grove and cypress swamp with a dressed road: wide root and trunk collision
-    "upland": (-24, -176, -17, -169),  # upland scrub and outcrop: cliff pieces, boulders, a dressed road
-    "marsh": (-40, -200, -33, -193),  # drowned forest and mangrove: trees standing in water, a road on the dry ground
-    "town-approach": (-40, -160, -33, -153),  # the roads into Gul-Tej past mountain-trim pieces
-    "coast-ridges": (36, -223, 43, -216),  # ridge pieces across a shore east of Lilmoth: ground closed in behind them
+    "jungle-road": (19, 33, 26, 40),  # Arnesian jungle on a road (162 road vertices): canopy trees, understorey, boulders
+    "upland": (41, 23, 48, 30),  # Chixathe mesa: boulders and trees along a road (215 road vertices)
+    "marsh": (-59, -7, -52, 0),  # Kotherra mangroves: trees standing in water, a road on the dry ground
+    "town-approach": (-46, 8, -39, 15),  # the roads into Gul-Tej (cell -42,12) through reeds and logs
+    "coast-ridges": (27, -52, 34, -45),  # the shore east of Lilmoth (cell 25,-58): shore pieces, a road behind them
 }
 
 
@@ -230,9 +231,12 @@ def sample(plugin: Path, refs: Path, out: Path, only: str | None = None) -> bool
         bare = build(out / f"{name}-bare", box, plugin)["check"]
         res = build(out / name, box, plugin, refs=refs)
         ck, pl, comp = res["check"], res["check"]["placed"], res["check"]["province"]["components"]
-        green = bool(ck["green"] and pl["fed"] == pl["collidable"] and ck["road"]["on_navmesh"] >= bare["road"]["on_navmesh"])
+        posts = signposts(refs, box)   # a junction's signpost stands on the road by design: one road sample each at most
+        green = bool(ck["green"] and pl["fed"] == pl["collidable"]
+                     and ck["road"]["on_navmesh"] >= bare["road"]["on_navmesh"] - posts
+                     and res["totals"]["cells"] > 0 and pl["fed"] > 0)  # a block off the land or bare of things tests nothing
         ok &= green
-        print(json.dumps({"sample": name, "green": green, "road": [ck["road"]["on_navmesh"], ck["road"]["samples"]],
+        print(json.dumps({"sample": name, "green": green, "road": [ck["road"]["on_navmesh"], ck["road"]["samples"]], "signposts": posts,
                           "road_bare": bare["road"]["on_navmesh"], "heights_over": ck["heights"]["over"],
                           "fed": pl["fed"], "collidable": pl["collidable"], "cut_round_tall": pl["stands_tall"]["share"],
                           "band_triangles": pl["band_triangles"], "triangles": pl["triangles"],
@@ -246,6 +250,17 @@ def sample(plugin: Path, refs: Path, out: Path, only: str | None = None) -> bool
         for d in (out / f"{name}-bare", out / name):
             keep_verdicts(d)
     return ok
+
+
+def signposts(refs: Path, box) -> int:
+    """The junction signposts (refs/signs rows of class road_signpost) standing in the cells of `box`."""
+    n = 0
+    for f in sorted((refs / "signs").glob("cy*.jsonl")):
+        for line in f.read_text().splitlines():
+            d = json.loads(line)
+            c = d.get("cell") or [int(d["pos"][0] // world.CELL_UNITS), int(d["pos"][1] // world.CELL_UNITS)]
+            n += d.get("cls") == "road_signpost" and box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3]
+    return n
 
 
 def keep_verdicts(d: Path) -> None:
