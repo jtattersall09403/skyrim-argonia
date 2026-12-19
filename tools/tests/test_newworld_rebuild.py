@@ -1414,6 +1414,21 @@ def test_a_run_that_left_tracked_outputs_waits_for_their_commit(monkeypatch, tmp
     assert "plugin/ArgoniaMapMarkers/RecordData.yaml" in R.tracked_writes()
 
 
+def test_a_green_run_in_the_main_tree_commits_its_tracked_outputs_itself(monkeypatch, tmp_path):
+    """2026-12-15 (red-586eac again): the marker plugin's YAML waited six hours for an agent's commit while other
+    landings' passes judged main's old plugin against the new world file."""
+    (tmp_path / "tooling").mkdir()
+    (tmp_path / "tooling/lane_commit.sh").write_text(f'echo "$@" > {tmp_path}/args\n')
+    monkeypatch.setattr(R, "not_main", lambda t: False)
+    tree = type("T", (), {"stages": R.STAGES, "by_name": {s.name: s for s in R.STAGES}, "repo": tmp_path})()
+    doc = {"ran": ["esm", "markers"], "red": [], "tracked_changes": ["M plugin/ArgoniaMapMarkers/RecordData.yaml"]}
+    R.world_moved(tree, doc)
+    assert (tmp_path / "args").read_text().strip().endswith("-- plugin/ArgoniaMapMarkers/RecordData.yaml")
+    (tmp_path / "args").unlink()
+    R.world_moved(tree, {**doc, "red": ["markers"]})
+    assert not (tmp_path / "args").exists()
+
+
 def test_the_read_back_and_upload_hold_the_world_as_readers():
     """2026-12-10 20:06: a patch run's read-back held the world as a writer for 19 minutes while the walk's steps waited."""
     assert R.split_world(["tools", "border", "readback", "upload"]) == (["tools", "border"], ["readback", "upload"])

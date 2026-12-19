@@ -2115,7 +2115,19 @@ def world_moved(tree: Tree, doc: dict) -> None:
     if doc.get("tracked_changes"):
         # the game files hold tracked outputs not yet on main (the marker plugin over the new world file): a pass now
         # judges main's old copies against the new file and goes red (2026-12-12, ready-build-1459466bb); their
-        # commit by tooling/lane_commit.sh starts the shared test instead
+        # commit by tooling/lane_commit.sh starts the shared test instead. In the main tree a green run commits them
+        # itself: left to an agent, they waited six hours (2026-12-15, red-586eac) while every other landing's pass
+        # judged the new world file against main's old marker plugin
+        tool = tree.repo / "tooling/lane_commit.sh"
+        paths = [t.split(None, 1)[-1] for t in doc["tracked_changes"]]
+        if tool.exists() and not doc["red"] and not trial(tree) and not not_main(tree):
+            r = subprocess.run(["bash", str(tool), "-m", f"world run: the tracked files it rewrote ({', '.join(wrote)})",
+                                "--", *paths], cwd=tree.repo, capture_output=True, text=True)
+            if r.returncode == 0:
+                print(f"the world file was written ({', '.join(wrote)}): its tracked files committed "
+                      f"({', '.join(paths)}); that commit starts the shared test")
+                return
+            print(f"NOT COMMITTED: {(r.stdout + r.stderr).strip()[-300:]}")
         print(f"the world file was written ({', '.join(wrote)}): commit the tracked files it rewrote "
               f"({', '.join(doc['tracked_changes'])}) with tooling/lane_commit.sh, which starts the shared test")
         return
