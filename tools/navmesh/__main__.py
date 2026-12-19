@@ -173,6 +173,10 @@ def _build(out: Path, box=None, plugin: Path = world.PLUGIN, run_check: bool = T
         deck = floors(refs, game_data(), box, resolver)
         if len(deck):
             objects = deck if objects is None or not len(objects) else np.concatenate([np.asarray(objects).reshape(-1, 3, 3), deck])
+    from tools.navmesh import checks
+    rk = checks.rekey(out)   # before the inputs change: parts kept under the older whole-province key, rekeyed per cell
+    if rk:
+        print(f"check memo: {rk} cells kept under the older key, rekeyed", flush=True)
     grid = inputs.write(out / "in", land, box, cells, objects=objects, polylines=polylines, heights=heights, refs=refs,
                         data=game_data(), resolver=resolver, cleared=cleared)
     if "placed" in grid:

@@ -83,3 +83,24 @@ def test_a_cells_check_part_reads_only_the_object_triangles_round_it():
     assert key(a, 0, 0, 64) == key(b, 0, 0, 64)
     assert key(a, 5, 0, 64) != key(b, 5, 0, 64)
     assert key(b, -1, 0, 64) != b"-" and key(b, 2, 0, 64) == b"-"          # within the pad of a seam, and not past it
+
+
+def test_check_parts_are_rekeyed_before_the_objects_change(tmp_path, monkeypatch):
+    from tools.navmesh import checks
+    (tmp_path / "in").mkdir()
+    (tmp_path / "in" / "grid.json").write_text("{}")
+    (tmp_path / "navm").mkdir()
+    old = Memo(tmp_path, "cells", b"old")
+    for c in range(3):
+        old.get(old.key(b"cell", c), lambda: c)    # kept under the older key (it hashes every cell's objects)
+    old.save()
+    monkeypatch.setattr(checks, "Rasters", lambda d: None)
+    monkeypatch.setattr(checks, "cell_memo", lambda out: Memo(out, "cells", b"new", legacy=b"old"))
+
+    def keys(out, ras, memo):
+        for c in range(3):
+            yield c, 0, "", None, b"", None, memo.key(b"cell", c, b"own", legacy_parts=(b"cell", c))
+    monkeypatch.setattr(checks, "cell_keys", keys)
+    assert checks.rekey(tmp_path) == 3
+    m = Memo(tmp_path, "cells", b"new")
+    assert [m.get(m.key(b"cell", c, b"own"), lambda: "built") for c in range(3)] == [0, 1, 2]

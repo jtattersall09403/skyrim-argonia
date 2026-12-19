@@ -285,6 +285,53 @@ def _cell(x: int, y: int, n, here: np.ndarray, ras: "Rasters", cos_max: float) -
             "gap": ground_gap(v, tv, x, y, ras).astype(np.float32), "cdev": _dist_band(cen[:, 2], clo, chi).astype(np.float32),
             "slope_max": slope_max, "steep": steep, "links": lks, "comp": dict(comp), "lab": lab, "road": road, "walk": walk}
 
+def cell_memo(out: Path) -> Memo:
+    return Memo(out, "cells", defs_key(("tools.navmesh.checks", "_cell"), ("tools.navmesh.nvnm", "decode")),
+                legacy=code_key("checks.py", "params.py", "nvnm.py", "world.py", "memo.py"))
+
+
+def cell_keys(out: Path, ras: "Rasters", memo: Memo):
+    """Each navmesh cell under `out` with its probes and its memo key (the older key beside it in memo.alt)."""
+    pr = ras.probe
+    pr_cell = np.floor(pr[:, :2] / su.CELL_UNITS).astype(int)
+    objs = out / "in" / "objects.f32"   # the older key's part: the whole province's object triangles (rekey only)
+    objs_key = hashlib.sha256(objs.read_bytes()).digest() if objs.exists() else b"-"
+    for x, y, fk, n, rec in stitch.read_navm(out, raw=True):
+        here = pr[(pr_cell[:, 0] == x) & (pr_cell[:, 1] == y)]
+        gx0, gy0 = su.cell_origin(x, y)
+        c0 = int(round((gx0 - ras.g["x0"]) / ras.g["step"]))
+        r0 = int(round((ras.g["ytop"] - gy0 - su.CELL_UNITS) / ras.g["step"]))
+        Q = su.LAND_VERTS
+        win = (slice(max(r0 - 2, 0), r0 + Q + 2), slice(max(c0 - 2, 0), c0 + Q + 2))   # what the cell's part reads
+        own = (rec, x, y, np.ascontiguousarray(ras.h[win]).tobytes(), np.ascontiguousarray(ras.w[win]).tobytes(),
+               np.ascontiguousarray(ras.f[win]).tobytes(), here.tobytes())
+        grid = (ras.g["x0"], ras.g["ytop"], ras.g["step"])
+        k = memo.key(*own, ras.tris_key(x, y, 2 * params.TOLERANCE_Z), *grid, legacy_parts=(*own, objs_key, *grid))
+        yield x, y, fk, n, rec, here, k
+
+
+def rekey(out: Path) -> int:
+    """Before a build changes the inputs under `out/in`: every check part kept under the older key, which hashes the
+    whole province's objects as they stand now (the last green build's), is written back under its cell's own key,
+    so a change of objects then misses only the cells it reaches. Returns the parts rekeyed."""
+    if not (out / "in" / "grid.json").exists() or not (out / "navm").exists():
+        return 0
+    memo = cell_memo(out)
+    if not memo.old or memo.legacy is None:
+        return 0
+    ras = Rasters(out / "in")
+    n = 0
+    for *_, k in cell_keys(out, ras, memo):
+        if k in memo.old:
+            memo.new[k] = memo.old[k]
+        elif memo.alt.get(k) in memo.old:
+            memo.new[k] = memo.old[memo.alt[k]]
+            n += 1
+    if n:
+        memo.save()
+    return n
+
+
 def run(out: Path) -> dict:
     ras = Rasters(out / "in")
     box = ras.g["cells"]
@@ -301,25 +348,10 @@ def run(out: Path) -> dict:
     walk = {"under_30": [0, 0], "30_to_40": [0, 0], "40_to_45": [0, 0]}
     max_slope_ground, steep_ground = 0.0, 0
     degenerate, degenerate_at = 0, []
-    pr = ras.probe
-    pr_cell = np.floor(pr[:, :2] / su.CELL_UNITS).astype(int)
     stand = {"tall": [0, 0], "low": [0, 0]}  # probes on a navmeshed cell, and those of them the navmesh leaves a hole for
-    memo = Memo(out, "cells", defs_key(("tools.navmesh.checks", "_cell"), ("tools.navmesh.nvnm", "decode")),
-                legacy=code_key("checks.py", "params.py", "nvnm.py", "world.py", "memo.py"))
-    objs = out / "in" / "objects.f32"   # the older key's part: the whole province's object triangles (rekey only)
-    objs_key = hashlib.sha256(objs.read_bytes()).digest() if objs.exists() else b"-"
-    for x, y, fk, n, rec in stitch.read_navm(out, raw=True):
+    memo = cell_memo(out)
+    for x, y, fk, n, rec, here, k in cell_keys(out, ras, memo):
         local = int(fk.split(":")[0], 16)
-        here = pr[(pr_cell[:, 0] == x) & (pr_cell[:, 1] == y)]
-        gx0, gy0 = su.cell_origin(x, y)
-        c0 = int(round((gx0 - ras.g["x0"]) / ras.g["step"]))
-        r0 = int(round((ras.g["ytop"] - gy0 - su.CELL_UNITS) / ras.g["step"]))
-        Q = su.LAND_VERTS
-        win = (slice(max(r0 - 2, 0), r0 + Q + 2), slice(max(c0 - 2, 0), c0 + Q + 2))   # what the cell's part reads
-        own = (rec, x, y, np.ascontiguousarray(ras.h[win]).tobytes(), np.ascontiguousarray(ras.w[win]).tobytes(),
-               np.ascontiguousarray(ras.f[win]).tobytes(), here.tobytes())
-        grid = (ras.g["x0"], ras.g["ytop"], ras.g["step"])
-        k = memo.key(*own, ras.tris_key(x, y, 2 * params.TOLERANCE_Z), *grid, legacy_parts=(*own, objs_key, *grid))
         c = memo.get(k, lambda: _cell(x, y, n, here, ras, cos_max))
         tri_count[local] = c["tris"]
         for name in ("tall", "low"):
