@@ -421,7 +421,9 @@ case "$cmd" in
   archive) do_archive ;;
   survey) [ -n "${1:-}" ] || { sed -n '2,35p' "$0"; exit 2; }; put_ps1; DESKTOP_WAIT=400 ps1 survey -Tool "$1"; fetch_back ;;
   stage)
-    t0=$SECONDS; do_map; echo "== map: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"
+    # the map, the LOD plan and their apply into the world file are the rebuild's map and esm stages' outputs: the LOD
+    # stage reads them and never writes them (a stage run that rewrote lodplan.json left the world file stale, 12-19)
+    if [ "${NW_LOD:-0}" = 1 ]; then do_models; else t0=$SECONDS; do_map; echo "== map: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"; fi
     if [ "${NW_LOD:-0}" = 1 ]; then put_ps1; do_preflight; do_run "$@"; do_check; do_archive; fi ;;
   *) sed -n '2,35p' "$0"; exit 2 ;;
 esac

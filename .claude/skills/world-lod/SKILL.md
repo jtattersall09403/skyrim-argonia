@@ -190,6 +190,8 @@ since the last update, not yet checked) runs pinned. Set three variables:
   (`~/.argonia/state/seals/<key>/places/plugin/`).
 Every `run` refuses before any step when the local world file is not the machine's: a step's key always stands for
 the file its tool read.
+`stage` with `NW_LOD=1` reads the map, the LOD plan and the world file as the rebuild's map and esm stages left them
+and never writes them; a changed plan is made by `tools/newworld/rebuild.sh`, never by the LOD stage.
 
 A fault about the machine quotes what the machine printed, in place of the line the preflight wanted. A machine
 that answered with no report at all gives one fault that says so. Mend every fault and run the preflight again: no
