@@ -1133,3 +1133,4 @@
 {"item": "ask:i131-mq6-cellar", "state": "start", "by": "deliver a89e880ccb052de99 (mq6 successor)", "evidence": "deliver a89e880ccb052de99 (mq6 successor)", "at": "2026-12-19T19:33:13Z"}
 {"item": "ask:i131-7", "state": "start", "by": "lead: far hills and steep faces are walk steps (world-131.md); roads on the map done by the map lane", "evidence": "lead: far hills and steep faces are walk steps (world-131.md); roads on the map done by the map lane", "at": "2026-12-19T19:50:07Z"}
 {"item": "ask:i131-24", "state": "start", "by": "lead: grass ground trial at the walk (world-131.md stands)", "evidence": "lead: grass ground trial at the walk (world-131.md stands)", "at": "2026-12-19T19:50:25Z"}
+{"item": "ask:i131-watch-tower-loot", "state": "start", "by": "place-drafter a166962c5e9fb5283 (South Watch)", "evidence": "place-drafter a166962c5e9fb5283 (South Watch)", "at": "2026-12-19T20:13:26Z"}
