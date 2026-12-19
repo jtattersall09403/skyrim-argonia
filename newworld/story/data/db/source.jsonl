@@ -2,10 +2,13 @@
 {"id":"cite-newworld-places-helstrom-design-md","kind":"dossier","title":"newworld/places/helstrom/design.md","locator":"newworld/places/helstrom/design.md"}
 {"id":"cite-newworld-sources-magic-magic-json","kind":"dossier","title":"newworld/sources/magic/magic.json","locator":"newworld/sources/magic/magic.json"}
 {"id":"cite-newworld-sources-research-places-heartland-json-helstrom-the-state","kind":"dossier","title":"newworld/sources/research/places/heartland.json (helstrom the_state)","locator":"newworld/sources/research/places/heartland.json (helstrom the_state)"}
+{"id":"cite-newworld-sources-ties-ties-jsonl","kind":"dossier","title":"newworld/sources/ties/ties.jsonl","locator":"newworld/sources/ties/ties.jsonl"}
 {"id":"cite-newworld-story-quests-main-mn01-yaml","kind":"dossier","title":"newworld/story/quests/main/mn01.yaml","locator":"newworld/story/quests/main/mn01.yaml"}
 {"id":"cite-newworld-story-quests-main-mn03-yaml","kind":"dossier","title":"newworld/story/quests/main/mn03.yaml","locator":"newworld/story/quests/main/mn03.yaml"}
 {"id":"cite-newworld-story-quests-main-mn04-yaml","kind":"dossier","title":"newworld/story/quests/main/mn04.yaml","locator":"newworld/story/quests/main/mn04.yaml"}
 {"id":"cite-newworld-story-quests-main-mn06-yaml","kind":"dossier","title":"newworld/story/quests/main/mn06.yaml","locator":"newworld/story/quests/main/mn06.yaml"}
+{"id":"cite-person-giovesse-bvsnyt4hnpg6asexpre99wpqec","kind":"dossier","title":"person:giovesse.BVSNYT4HNPG6ASEXPRE99WPQEC","locator":"person:giovesse.BVSNYT4HNPG6ASEXPRE99WPQEC"}
+{"id":"cite-person-giovesse-n32hw063z2m5289rbdn9js8fpq","kind":"dossier","title":"person:giovesse.N32HW063Z2M5289RBDN9JS8FPQ","locator":"person:giovesse.N32HW063Z2M5289RBDN9JS8FPQ"}
 {"id":"cite-person-helstrom-4c6fp1mgnzfsxnh3gmzvxdjngt","kind":"dossier","title":"person:helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT","locator":"person:helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT"}
 {"id":"cite-person-helstrom-54h88q0zdg962bbnkgmwpqgmnj","kind":"dossier","title":"person:helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ","locator":"person:helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ"}
 {"id":"cite-person-helstrom-70xb8vd8s4a3j2cheshxf26b2c","kind":"dossier","title":"person:helstrom.70XB8VD8S4A3J2CHESHXF26B2C","locator":"person:helstrom.70XB8VD8S4A3J2CHESHXF26B2C"}
@@ -39,6 +42,7 @@
 {"id":"cite-person-outpost-m13-m65-rhyfydyg75ynbgw69r8x9pzfba","kind":"dossier","title":"person:outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA","locator":"person:outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA"}
 {"id":"cite-person-outpost-m13-m65-vd51zd4gp90n4wygpgw43d7ppc","kind":"dossier","title":"person:outpost-m13-m65.VD51ZD4GP90N4WYGPGW43D7PPC","locator":"person:outpost-m13-m65.VD51ZD4GP90N4WYGPGW43D7PPC"}
 {"id":"cite-person-outpost-m6-m66-yd5kbebaej872qv0fz3x1w0d5v","kind":"dossier","title":"person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V","locator":"person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V"}
+{"id":"cite-place-give-giovesse-0","kind":"reasoning","title":"place_give:giovesse/0","locator":"place_give:giovesse/0"}
 {"id":"cite-place-give-helstrom-1","kind":"reasoning","title":"place_give:helstrom/1","locator":"place_give:helstrom/1"}
 {"id":"cite-place-give-helstrom-11","kind":"reasoning","title":"place_give:helstrom/11","locator":"place_give:helstrom/11"}
 {"id":"cite-place-give-helstrom-13","kind":"reasoning","title":"place_give:helstrom/13","locator":"place_give:helstrom/13"}
@@ -78,6 +82,11 @@
 {"id":"cite-place-give-outpost-m6-m66-4","kind":"reasoning","title":"place_give:outpost-m6-m66/4","locator":"place_give:outpost-m6-m66/4"}
 {"id":"cite-place-give-outpost-m6-m66-6","kind":"reasoning","title":"place_give:outpost-m6-m66/6","locator":"place_give:outpost-m6-m66/6"}
 {"id":"cite-place-give-tribal-camp-m2-m68-1","kind":"reasoning","title":"place_give:tribal-camp-m2-m68/1","locator":"place_give:tribal-camp-m2-m68/1"}
+{"id":"cite-place-note-giovesse-dangers","kind":"reasoning","title":"place_note:giovesse/dangers","locator":"place_note:giovesse/dangers"}
+{"id":"cite-place-note-giovesse-economy","kind":"reasoning","title":"place_note:giovesse/economy","locator":"place_note:giovesse/economy"}
+{"id":"cite-place-note-giovesse-hooks","kind":"reasoning","title":"place_note:giovesse/hooks","locator":"place_note:giovesse/hooks"}
+{"id":"cite-place-note-giovesse-people","kind":"reasoning","title":"place_note:giovesse/people","locator":"place_note:giovesse/people"}
+{"id":"cite-place-note-giovesse-present","kind":"reasoning","title":"place_note:giovesse/present","locator":"place_note:giovesse/present"}
 {"id":"cite-place-note-helstrom-conflict","kind":"reasoning","title":"place_note:helstrom/conflict","locator":"place_note:helstrom/conflict"}
 {"id":"cite-place-note-helstrom-dangers","kind":"reasoning","title":"place_note:helstrom/dangers","locator":"place_note:helstrom/dangers"}
 {"id":"cite-place-note-helstrom-economy","kind":"reasoning","title":"place_note:helstrom/economy","locator":"place_note:helstrom/economy"}
@@ -120,6 +129,7 @@
 {"id":"cite-place-note-tribal-camp-m2-m68-history","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/history","locator":"place_note:tribal-camp-m2-m68/history"}
 {"id":"cite-place-note-tribal-camp-m2-m68-people","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/people","locator":"place_note:tribal-camp-m2-m68/people"}
 {"id":"cite-place-note-tribal-camp-m2-m68-present","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/present","locator":"place_note:tribal-camp-m2-m68/present"}
+{"id":"cite-place-wealth-giovesse","kind":"dossier","title":"place_wealth:giovesse","locator":"place_wealth:giovesse"}
 {"id":"cite-place-wealth-helstrom","kind":"dossier","title":"place_wealth:helstrom","locator":"place_wealth:helstrom"}
 {"id":"cite-place-wealth-jal-veesa","kind":"dossier","title":"place_wealth:jal-veesa","locator":"place_wealth:jal-veesa"}
 {"id":"cite-place-wealth-outpost-m13-m65","kind":"dossier","title":"place_wealth:outpost-m13-m65","locator":"place_wealth:outpost-m13-m65"}
@@ -190,6 +200,7 @@
 {"id":"extrapolation-argonia-4e201-state-md","kind":"extrapolation","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"argonia-4e201-state.md"}
 {"id":"extrapolation-docs-design-block-test-md","kind":"extrapolation","title":"The block test: the proving ground","locator":"docs/design/block-test.md"}
 {"id":"extrapolation-docs-design-town-character-md","kind":"extrapolation","title":"the place's character, from its record and the living-towns study","locator":"docs/design/town-character.md"}
+{"id":"extrapolation-newworld-places-giovesse","kind":"extrapolation","title":"the place's character, from its record, the built huts (codex-city-kit-builder 94ea501, cities/gideon/reedrooms.json) and main quest 6","locator":"newworld/places/giovesse"}
 {"id":"extrapolation-newworld-sources-research-cultures-json","kind":"extrapolation","title":"research/cultures.json: culture rust","locator":"newworld/sources/research/cultures.json"}
 {"id":"extrapolation-newworld-story-quests-main-mn13-yaml","kind":"extrapolation","title":"newworld/story/quests/main/mn13.yaml","locator":"newworld/story/quests/main/mn13.yaml"}
 {"id":"extrapolation-newworld-story-quests-main-mn16-yaml","kind":"extrapolation","title":"newworld/story/quests/main/mn16.yaml","locator":"newworld/story/quests/main/mn16.yaml"}
@@ -586,10 +597,3 @@
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tzel-haar","kind":"uesp","title":"Lore:Tzel-Haar (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tzel-Haar","url":"https://en.uesp.net/w/index.php?search=Tzel-Haar"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-uzu-tegh","kind":"uesp","title":"Lore:Uzu-Tegh (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Uzu-Tegh","url":"https://en.uesp.net/w/index.php?search=Uzu-Tegh"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-yalugo","kind":"uesp","title":"Lore:Yalugo (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Yalugo","url":"https://en.uesp.net/w/index.php?search=Yalugo"}
-{"id":"extrapolation-newworld-places-giovesse","kind":"extrapolation","title":"the place's character, from its record, the built huts (codex-city-kit-builder 94ea501, cities/gideon/reedrooms.json) and main quest 6","locator":"newworld/places/giovesse"}
-{"id":"cite-newworld-sources-ties-ties-jsonl","kind":"dossier","title":"newworld/sources/ties/ties.jsonl","locator":"newworld/sources/ties/ties.jsonl"}
-{"id":"cite-place-note-giovesse-dangers","kind":"reasoning","title":"place_note:giovesse/dangers","locator":"place_note:giovesse/dangers"}
-{"id":"cite-place-note-giovesse-economy","kind":"reasoning","title":"place_note:giovesse/economy","locator":"place_note:giovesse/economy"}
-{"id":"cite-place-note-giovesse-hooks","kind":"reasoning","title":"place_note:giovesse/hooks","locator":"place_note:giovesse/hooks"}
-{"id":"cite-place-note-giovesse-people","kind":"reasoning","title":"place_note:giovesse/people","locator":"place_note:giovesse/people"}
-{"id":"cite-place-note-giovesse-present","kind":"reasoning","title":"place_note:giovesse/present","locator":"place_note:giovesse/present"}

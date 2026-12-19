@@ -1,3 +1,5 @@
+{"place_id":"giovesse","good_id":"river-fish","relation":"trades","why":"They sell eels and herbs at Gideon's gate (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
+{"place_id":"giovesse","good_id":"salvage","relation":"makes","why":"They scavenge stone and iron from the castle walls (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"helstrom","good_id":"eggs","relation":"makes","why":"its market traders sell eggs (economy note)","statement_tier_id":"CANON_EXPLICIT"}
 {"place_id":"helstrom","good_id":"feathers","relation":"makes","why":"its market traders sell Murkwood feathers (economy note); a feather-dresser and a feather-trapper live here","statement_tier_id":"CANON_EXPLICIT"}
 {"place_id":"helstrom","good_id":"hide-and-leather","relation":"makes","why":"a tanner tans hides at the smithy's rack","statement_tier_id":"EXTRAPOLATED"}

@@ -1,0 +1,3066 @@
+{
+ "place_id": "giovesse",
+ "about": "Giovesse's stock: three squatters' possessions, their two household stores, and the gaoler's chest in Tavia's old cell (place-stock; derived by `stock derive giovesse`, read row by row against the record).",
+ "facts": {
+  "wealth": "P1",
+  "ceiling": "T1",
+  "open": "T1",
+  "danger": "D2",
+  "why": "score 28 = outpost 6 + importance 2 10 + population 3 6 + trade 6 (1 roads, major, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D2 T2)"
+ },
+ "goods": [
+  {
+   "good": "salvage",
+   "relation": "makes",
+   "why": "They scavenge stone and iron from the castle walls (place note: economy)",
+   "cites": [
+    "place_note:giovesse/economy"
+   ]
+  },
+  {
+   "good": "river-fish",
+   "relation": "trades",
+   "why": "They sell eels and herbs at Gideon's gate (place note: economy)",
+   "cites": [
+    "place_note:giovesse/economy"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "ref": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "space": "Gaol",
+   "kind": "chest",
+   "lock": null,
+   "security": "S3",
+   "tier": "T2",
+   "gold": 160,
+   "items": [
+    {
+     "item": "Skyrim.esm:02E4E4",
+     "count": 1,
+     "why": "a lesser soul gem the gaolers kept against a mage prisoner, T2"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "why": "a silver ring taken from a prisoner and never given back"
+    },
+    {
+     "item": "Skyrim.esm:063B45",
+     "count": 1,
+     "why": "a garnet among the gaol's old takings, T2"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 1,
+     "why": "a restore-health potion, the last of the gaol's stores"
+    }
+   ],
+   "why": "the gaoler's chest in Tavia's old cell (place give 0, boss-chest; economy note: 'a rotted strongbox'): nobody's (the castle is a ruin), behind the cell's Expert-locked rusted door, which is the step of security; the reward band's tier T2 (D2) and twice its gold (T2 gold 40-120, middle 80); its things 228 of T2's 250",
+   "cites": [
+    "place_give:giovesse/0",
+    "place_note:giovesse/economy",
+    "place_note:giovesse/hooks",
+    "place_wealth:giovesse"
+   ]
+  },
+  {
+   "ref": "giovesse.9J81BB0SG3XXV5PGZ7H30E755K",
+   "space": "Outshut2",
+   "kind": "chest",
+   "owner_household": "giovesse.household.Outshut2",
+   "lock": null,
+   "security": "S0",
+   "tier": "T1",
+   "gold": 12,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "saltrice flatbread, the household's food"
+    }
+   ],
+   "why": "the keykeeper's household store under her key rail (W2 Poor, head of 2: home gold 0-15, an unlocked chest): her walk fees put by",
+   "cites": [
+    "place_wealth:giovesse",
+    "person:giovesse.BVSNYT4HNPG6ASEXPRE99WPQEC"
+   ]
+  },
+  {
+   "ref": "giovesse.259HQPY8PP7P0R48ZKBKDZ6Z5W",
+   "space": "Outshut3",
+   "kind": "basket",
+   "owner_household": "giovesse.household.Outshut3",
+   "lock": null,
+   "security": "S0",
+   "tier": "T1",
+   "gold": 6,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 2,
+     "why": "eelfin meat for Gideon's gate, with the yams (economy note: eels)"
+    },
+    {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 3,
+     "why": "swamp fungal pods from the castle wall (economy note: herbs)"
+    }
+   ],
+   "why": "the yam-grower's produce basket, her household's store (W2 Poor, head of 1: home gold 0-15, unlocked)",
+   "cites": [
+    "place_wealth:giovesse",
+    "person:giovesse.N32HW063Z2M5289RBDN9JS8FPQ"
+   ]
+  }
+ ],
+ "loose": [],
+ "possessions": [
+  {
+   "person": "giovesse.BVSNYT4HNPG6ASEXPRE99WPQEC",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "keykeeper of the ruin; guides visitors round the marsh for coin: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "keykeeper of the ruin; guides visitors round the marsh for coin: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Neetra-Lai: resident, keykeeper of the ruin; guides visitors round the marsh for coin, W2; best tier T1"
+  },
+  {
+   "person": "giovesse.N32HW063Z2M5289RBDN9JS8FPQ",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "yam-grower and digger; sells yams and eels at Gideon's Castle Gate: a dagger of T1, flint (a fishing knife, kit fisher) (from a neighbour (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "yam-grower and digger; sells yams and eels at Gideon's Castle Gate: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (from a neighbour (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    },
+    {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 2,
+     "worn": false,
+     "why": "swamp fungal pods picked from the castle wall to sell with her eels at Gideon's gate (economy note: herbs)"
+    }
+   ],
+   "why": "Meeka-Sul: resident, yam-grower and digger; sells yams and eels at Gideon's Castle Gate, W2; best tier T1"
+  },
+  {
+   "person": "giovesse.PSM6NTYAW6242ZBQS9CFS5NKNA",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 1,
+     "worn": true,
+     "why": "ghost-hunter; digs the castle for iron to pay his way: a bow of T1, wood (the hunting bow, kit hunter) (from a neighbour (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "worn": true,
+     "why": "ghost-hunter; digs the castle for iron to pay his way: Farm Clothes (rough: the W2 band's clothes, scale.json person_wealth_bands; plain Cyrodiilic dress of his own people, kit imperial-household)"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "a torch for the castle's dark rooms, where he hunts the ghosts at night (people source: Nibenese ghost-hunter)"
+    }
+   ],
+   "why": "Gratian Muro: resident, ghost-hunter; digs the castle for iron to pay his way, W2; best tier T1"
+  }
+ ],
+ "traders": [],
+ "deliveries": [
+  {
+   "give_seq": 0,
+   "by": "container",
+   "ref": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "status": "delivered",
+   "why": "the gaoler's chest stands in Tavia's old cell in the Gaol under the castle, behind her Expert-locked rusted door, stocked at T2 with twice its gold"
+  },
+  {
+   "give_seq": 1,
+   "by": "ref",
+   "ref": "giovesse.CA5006CTEERFRBB44ZQ46YYS5J",
+   "status": "delivered",
+   "why": "the free bedroll in the guest hut (Outshut1), owned by nobody: the kit's own 'freeBedroll'"
+  },
+  {
+   "give_seq": 2,
+   "by": "ref",
+   "ref": "giovesse.LOOK010DHPLACE",
+   "status": "delivered",
+   "why": "ash yams to pick in both yam beds (LOOK010, LOOK011, LOOK012) and swamp fungus at the castle wall's foot (LOOK013, LOOK014)"
+  }
+ ],
+ "taken_out": [
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E4B",
+   "edid": "ArmorIronBoots",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E4B",
+   "edid": "ArmorIronBoots",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E4B",
+   "edid": "ArmorIronBoots",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E4B",
+   "edid": "ArmorIronBoots",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013910",
+   "edid": "ArmorHideBoots",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013910",
+   "edid": "ArmorHideBoots",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013910",
+   "edid": "ArmorHideBoots",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013910",
+   "edid": "ArmorHideBoots",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E49",
+   "edid": "ArmorIronCuirass",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013948",
+   "edid": "ArmorIronBandedCuirass",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E49",
+   "edid": "ArmorIronCuirass",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013948",
+   "edid": "ArmorIronBandedCuirass",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E49",
+   "edid": "ArmorIronCuirass",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013948",
+   "edid": "ArmorIronBandedCuirass",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E49",
+   "edid": "ArmorIronCuirass",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013948",
+   "edid": "ArmorIronBandedCuirass",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013911",
+   "edid": "ArmorHideCuirass",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01B3A2",
+   "edid": "ArmorStuddedCuirass",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013911",
+   "edid": "ArmorHideCuirass",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01B3A2",
+   "edid": "ArmorStuddedCuirass",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E46",
+   "edid": "ArmorIronGauntlets",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E46",
+   "edid": "ArmorIronGauntlets",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E46",
+   "edid": "ArmorIronGauntlets",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E46",
+   "edid": "ArmorIronGauntlets",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013912",
+   "edid": "ArmorHideGauntlets",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013912",
+   "edid": "ArmorHideGauntlets",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013912",
+   "edid": "ArmorHideGauntlets",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013912",
+   "edid": "ArmorHideGauntlets",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E4D",
+   "edid": "ArmorIronHelmet",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E4D",
+   "edid": "ArmorIronHelmet",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E4D",
+   "edid": "ArmorIronHelmet",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012E4D",
+   "edid": "ArmorIronHelmet",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013913",
+   "edid": "ArmorHideHelmet",
+   "chance": 0.013
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013913",
+   "edid": "ArmorHideHelmet",
+   "chance": 0.013
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012EB6",
+   "edid": "ArmorIronShield",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01394B",
+   "edid": "ArmorIronBandedShield",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012EB6",
+   "edid": "ArmorIronShield",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01394B",
+   "edid": "ArmorIronBandedShield",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013914",
+   "edid": "ArmorHideShield",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013914",
+   "edid": "ArmorHideShield",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013914",
+   "edid": "ArmorHideShield",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013914",
+   "edid": "ArmorHideShield",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397D",
+   "edid": "IronArrow",
+   "chance": 0.047
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397D",
+   "edid": "IronArrow",
+   "chance": 0.047
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397D",
+   "edid": "IronArrow",
+   "chance": 0.047
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397D",
+   "edid": "IronArrow",
+   "chance": 0.047
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB32",
+   "edid": "FortifySkillBlock01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB32",
+   "edid": "FortifySkillBlock01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB32",
+   "edid": "FortifySkillBlock01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB32",
+   "edid": "FortifySkillBlock01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2F",
+   "edid": "FortifySkillHeavyArmor01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2F",
+   "edid": "FortifySkillHeavyArmor01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2F",
+   "edid": "FortifySkillHeavyArmor01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2F",
+   "edid": "FortifySkillHeavyArmor01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2C",
+   "edid": "FortifySkillMarksman01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2C",
+   "edid": "FortifySkillMarksman01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2C",
+   "edid": "FortifySkillMarksman01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2C",
+   "edid": "FortifySkillMarksman01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2A",
+   "edid": "FortifySkillOneHanded01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2A",
+   "edid": "FortifySkillOneHanded01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2A",
+   "edid": "FortifySkillOneHanded01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2A",
+   "edid": "FortifySkillOneHanded01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2E",
+   "edid": "FortifySkillSmithing01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2E",
+   "edid": "FortifySkillSmithing01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2E",
+   "edid": "FortifySkillSmithing01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2E",
+   "edid": "FortifySkillSmithing01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2B",
+   "edid": "FortifySkillTwoHanded01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2B",
+   "edid": "FortifySkillTwoHanded01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2B",
+   "edid": "FortifySkillTwoHanded01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2B",
+   "edid": "FortifySkillTwoHanded01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB30",
+   "edid": "FortifySkillLightArmor01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB30",
+   "edid": "FortifySkillLightArmor01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB30",
+   "edid": "FortifySkillLightArmor01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB30",
+   "edid": "FortifySkillLightArmor01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2C",
+   "edid": "FortifySkillMarksman01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2C",
+   "edid": "FortifySkillMarksman01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2C",
+   "edid": "FortifySkillMarksman01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB2C",
+   "edid": "FortifySkillMarksman01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB31",
+   "edid": "FortifySkillPickpocket01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB31",
+   "edid": "FortifySkillPickpocket01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB31",
+   "edid": "FortifySkillPickpocket01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB31",
+   "edid": "FortifySkillPickpocket01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB33",
+   "edid": "FortifySkillSneak01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB33",
+   "edid": "FortifySkillSneak01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB33",
+   "edid": "FortifySkillSneak01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB33",
+   "edid": "FortifySkillSneak01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB35",
+   "edid": "FortifySkillBarter01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB35",
+   "edid": "FortifySkillBarter01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB35",
+   "edid": "FortifySkillBarter01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB35",
+   "edid": "FortifySkillBarter01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0D6948",
+   "edid": "FortifySkillPersuasion01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0D6948",
+   "edid": "FortifySkillPersuasion01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0D6948",
+   "edid": "FortifySkillPersuasion01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0D6948",
+   "edid": "FortifySkillPersuasion01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039930",
+   "edid": "FortifySkillLockpicking01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039930",
+   "edid": "FortifySkillLockpicking01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039930",
+   "edid": "FortifySkillLockpicking01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039930",
+   "edid": "FortifySkillLockpicking01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE5",
+   "edid": "RestoreStamina01",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE5",
+   "edid": "RestoreStamina01",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE5",
+   "edid": "RestoreStamina01",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE5",
+   "edid": "RestoreStamina01",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B4A",
+   "edid": "ResistFire25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039B8A",
+   "edid": "ResistFrost25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039BE1",
+   "edid": "ResistShock25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:039E52",
+   "edid": "ResistMagic25",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03AC2E",
+   "edid": "Waterbreathing01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03AC2E",
+   "edid": "Waterbreathing01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03AC2E",
+   "edid": "Waterbreathing01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03AC2E",
+   "edid": "Waterbreathing01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB3E",
+   "edid": "Invisibility01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB3E",
+   "edid": "Invisibility01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB3E",
+   "edid": "Invisibility01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB3E",
+   "edid": "Invisibility01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB02",
+   "edid": "FortifyCarry01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB02",
+   "edid": "FortifyCarry01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB02",
+   "edid": "FortifyCarry01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB02",
+   "edid": "FortifyCarry01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB02",
+   "edid": "FortifyCarry01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB02",
+   "edid": "FortifyCarry01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB02",
+   "edid": "FortifyCarry01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EB02",
+   "edid": "FortifyCarry01",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03A5A4",
+   "edid": "DamageHealth01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03A5A4",
+   "edid": "DamageHealth01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03A5A4",
+   "edid": "DamageHealth01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03A5A4",
+   "edid": "DamageHealth01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:065A65",
+   "edid": "DamageMagicka01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:065A65",
+   "edid": "DamageMagicka01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:065A65",
+   "edid": "DamageMagicka01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:065A65",
+   "edid": "DamageMagicka01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:065A66",
+   "edid": "DamageStamina01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:065A66",
+   "edid": "DamageStamina01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:065A66",
+   "edid": "DamageStamina01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:065A66",
+   "edid": "DamageStamina01",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 0.004
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 0.004
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 0.004
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 0.004
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.25
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.25
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.25
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.25
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0166FF",
+   "edid": "ClothesCirclet05",
+   "chance": 0.017
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0166FF",
+   "edid": "ClothesCirclet05",
+   "chance": 0.017
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0166FF",
+   "edid": "ClothesCirclet05",
+   "chance": 0.017
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.002
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0166FF",
+   "edid": "ClothesCirclet05",
+   "chance": 0.017
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0C8911",
+   "edid": "ReligiousAkatoshTime",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0CC848",
+   "edid": "ReligiousArkayLifeDeath",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0C8915",
+   "edid": "ReligiousDibellaBeauty",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0C8917",
+   "edid": "ReligiousJulianosMagic",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0C8919",
+   "edid": "ReligiousKynarethAir",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0C891B",
+   "edid": "ReligiousMaraLove",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0CC844",
+   "edid": "ReligiousStendarrMercy",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0CC846",
+   "edid": "ReligiousTalosMankind",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0878BB",
+   "edid": "ReligiousZenitharCommerce",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0A44A5",
+   "edid": "DreadZombieScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0A44B1",
+   "edid": "FireStormScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0A44BD",
+   "edid": "HysteriaScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0A44BB",
+   "edid": "MayhemScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0A44A1",
+   "edid": "ConjureStormAtronachScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0A44BC",
+   "edid": "HarmonyScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0A44B2",
+   "edid": "BlizzardScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0A44BE",
+   "edid": "CallToArmsScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:021876",
+   "edid": "MassParalysisScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0218F2",
+   "edid": "BaneOfTheUndeadScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:0E0CD5",
+   "edid": "GuardianCircleScroll",
+   "chance": 0.009
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013980",
+   "edid": "IronBattleaxe",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013980",
+   "edid": "IronBattleaxe",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013980",
+   "edid": "IronBattleaxe",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B562",
+   "edid": "LongBow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013985",
+   "edid": "HuntingBow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B562",
+   "edid": "LongBow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013985",
+   "edid": "HuntingBow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03B562",
+   "edid": "LongBow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013985",
+   "edid": "HuntingBow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397E",
+   "edid": "IronDagger",
+   "chance": 0.004
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397E",
+   "edid": "IronDagger",
+   "chance": 0.004
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397E",
+   "edid": "IronDagger",
+   "chance": 0.004
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397E",
+   "edid": "IronDagger",
+   "chance": 0.004
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01359D",
+   "edid": "IronGreatsword",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01359D",
+   "edid": "IronGreatsword",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01359D",
+   "edid": "IronGreatsword",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013982",
+   "edid": "IronMace",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013982",
+   "edid": "IronMace",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013982",
+   "edid": "IronMace",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012EB7",
+   "edid": "IronSword",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012EB7",
+   "edid": "IronSword",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:012EB7",
+   "edid": "IronSword",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013790",
+   "edid": "IronWarAxe",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013790",
+   "edid": "IronWarAxe",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013790",
+   "edid": "IronWarAxe",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013981",
+   "edid": "IronWarhammer",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013981",
+   "edid": "IronWarhammer",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:013981",
+   "edid": "IronWarhammer",
+   "chance": 0.006
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397D",
+   "edid": "IronArrow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397D",
+   "edid": "IronArrow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397D",
+   "edid": "IronArrow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:01397D",
+   "edid": "IronArrow",
+   "chance": 0.003
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE0",
+   "edid": "RestoreMagicka01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE0",
+   "edid": "RestoreMagicka01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE0",
+   "edid": "RestoreMagicka01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE0",
+   "edid": "RestoreMagicka01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE5",
+   "edid": "RestoreStamina01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE5",
+   "edid": "RestoreStamina01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE5",
+   "edid": "RestoreStamina01",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
+   "item": "Skyrim.esm:03EAE5",
+   "edid": "RestoreStamina01",
+   "chance": 0.021
+  }
+ ]
+}
