@@ -1157,3 +1157,4 @@
 {"item": "ask:i131-place-pictures", "state": "start", "by": "lead with the three place agents and the roads agent", "evidence": "lead with the three place agents and the roads agent", "at": "2026-12-19T22:10:59Z"}
 {"item": "ask:i131-skills-review:landed", "state": "done", "evidence": "693762c36, 09e655a8a; ~/.argonia/state/skills-review-131.md", "at": "2026-12-19T22:12:18Z"}
 {"item": "ask:i131-gideon-cast:landed", "state": "done", "evidence": "skills b8be9612e, 693762c36; Gideon's own cast lands with the place (card i131-33)", "at": "2026-12-19T22:12:40Z"}
+{"item": "ask:i131-placing-quality", "state": "start", "by": "deliver ab79cd0e6e67f7160 (placing-131.md)", "evidence": "deliver ab79cd0e6e67f7160 (placing-131.md)", "at": "2026-12-19T22:40:09Z"}
