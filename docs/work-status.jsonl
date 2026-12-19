@@ -1054,3 +1054,4 @@
 {"item": "ask:i131-27:landed", "state": "done", "evidence": "e7b73aafa: MN01: the opening's trades take the classic class names (#131 item 27)", "at": "2026-12-19T15:08:36Z"}
 {"item": "ask:i131-19:landed", "state": "done", "evidence": "posted for his call: #132 / #131 issuecomment-7869397844", "at": "2026-12-19T15:10:23Z"}
 {"item": "ask:i131-20:landed", "state": "done", "evidence": "posted for his call: #132 / #131 issuecomment-7869397844", "at": "2026-12-19T15:11:33Z"}
+{"item": "ask:i131-4:landed", "state": "done", "evidence": "517caa86d: Play machine: the owner's start skips the whole-folder check on a written key (#131 item 4)", "at": "2026-12-19T15:15:44Z"}
