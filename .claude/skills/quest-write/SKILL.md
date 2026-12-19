@@ -26,6 +26,14 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
 - **A quest of a line** starts from its outline in `story/design/quests/lines/<line>.md`: its people, places, things,
   ways through, stages, choice and endings are given. Build them; invent nothing the outline does not give. A gap goes
   back to the story's author (story-line §6, "Hand on").
+- **Every quest the outline names is a record, and every quest the places table names is built.** A side quest an
+  outline puts inside a quest ("A side quest here: ...") is a record of its own, a minor quest from its premise
+  (group `local`, code two capitals and two digits), kept at `newworld/story/quests/side/<code lower>.yaml` and started
+  by the person or stage the outline gives; the parent record names it in `foundation` as its own record and never as
+  left out. Its strongbox, key and contents are already placed by the place's promise rows: the record names them as
+  placements by form key and moves its stage by their use, never placing them again. A quest whose things stand in a
+  drafted place is not done until `python3 -m tools.questform.designed_built` passes, which fails a quest the plot's
+  places table or a place's promises name, whose things are placed, with no built quest.
 - **A minor quest with a row** (most places already have quests as premises: `db query "SELECT id, code, premise
   FROM quest WHERE settlement = '<place id>'"`) starts from it: `python3 -m tools.argonia_world.quest_record export
   <quest id> -o <quest>.yaml`, read its entry in `story/design/quests/50-side-quests.md`, and build on its premise,
@@ -254,6 +262,9 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
       `claim` and plot prose too.
    3. End with the call to action of rule 10; "I'm to" at most once a record (lint B19).
    4. The objective (the toast and the quest list) follows rule 10.
+   5. Every journal entry and objective said at a drafted place is a sentence of that place's promise rows: add its
+      key to the quest's row (`python -m tools.places promises --gather --new <place>`, then `--fill`) in the same
+      commit, so `python -m tools.places promises --check <place>` passes.
 3. **Plan when each fact lands.** A fact comes at the step that needs it, told once in the world; the journal
    records it there once. A reminder of a central fact is an optional topic the player can ask whenever they
    like. Where the plot leaves a question open on purpose (a mystery), the plan says the player knows the question,
@@ -441,7 +452,10 @@ Run until all pass, before anyone else reads the quest:
    started by the lane as dialogue-write section 3 says.
    The lane puts the returned lines into the quest's lines file (quest-record.md "The lines file") and compiles
    again: the lines replace the gists. A writer's fact request comes back here: add the fact to the record and rebuild the briefs.
-4. **A fact lives in one row; a cut is a search.** To change or cut a thing, `grep -rn` its id, name and words over
+4. `python3 -m tools.questform.designed_built`: every quest named by the plot's places table or a drafted place's
+   promises, with its things placed, is a record and is built (`quest-build`); one owed is listed in
+   `story/data/designed_built_owed.json` with its reason, and the list only shrinks.
+5. **A fact lives in one row; a cut is a search.** To change or cut a thing, `grep -rn` its id, name and words over
    `story/data/` and change every hit in the same commit.
 
 ## Finishing a change
