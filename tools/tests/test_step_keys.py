@@ -81,7 +81,7 @@ def test_the_places_view_reads_paths_set_before_it():
     part of the places plugin."""
     src = DEPLOY.read_text()
     assert src.index("quests=out/ArgoniaQuests.esp") < src.index("view() {")
-    assert "sha256sum < \"$esp\"" in src[src.index("view() {"):src.index("view() {") + 300]
+    assert "sha256sum < \"$esp\"" in src[src.index("view() {"):src.index("view() {") + 900]
 
 
 def test_the_early_quests_run_has_every_variable_it_reads(tmp_path):

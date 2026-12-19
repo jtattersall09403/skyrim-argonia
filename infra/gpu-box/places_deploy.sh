@@ -120,7 +120,17 @@ fi
 # of it rebuilds neither (2026-12-14: every place change rebuilt both, about 330 s); their tools' code by declared
 # version alone (tools/output_versions.json)
 # a view that cannot be read keys the step on the whole plugin, never on nothing
-view() { "$hs_py" -m tools.questform.places_view "$esp" "$scenes" "$quests" > "$KEY_DIR/places-view.txt" || sha256sum < "$esp" > "$KEY_DIR/places-view.txt"
+# (the records they and their forms name, followed through; their cells and squares whole; the places' talk; which
+# record has which editor id; the cells' headers), and each quest's own slice of it beside (quests-slices.json), so a
+# reseed says which quests moved
+# (made again only when one of the files it reads changed size or time since it was last made: the scenes' and the
+# quests' keys both ask for it)
+view() { local st; st=$(stat -c '%n %s %Y' "$esp" "$scenes" "$quests" out/questform-nw/* "$forms_dir"/scenes/* "$forms_dir"/rumours/* 2>/dev/null | sha256sum || true)
+  if [ ! -s "$KEY_DIR/places-view.txt" ] || [ "$st" != "$(cat "$KEY_DIR/places-view.stat" 2>/dev/null)" ]; then
+    "$hs_py" -m tools.questform.places_view "$esp" "$scenes" "$quests" --forms out/questform-nw --forms "$forms_dir/scenes" \
+      --forms "$forms_dir/rumours" --per-quest "$KEY_DIR/quests-slices.json" > "$KEY_DIR/places-view.txt" \
+      && echo "$st" > "$KEY_DIR/places-view.stat" || { sha256sum < "$esp" > "$KEY_DIR/places-view.txt"; rm -f "$KEY_DIR/places-view.stat"; }
+  fi
   echo "$KEY_DIR/places-view.txt"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # and of Argonia.esp only its records (tools/questform/argonia_view.py): never its header, never a loading screen
@@ -139,19 +149,26 @@ argonia_view() { "$hs_py" -m tools.questform.argonia_view "$argonia" > "$KEY_DIR
 forms_dir=$KEY_DIR/forms
 forms_of() { tree_manifest "$1" "${@:3}" > "$KEY_DIR/$2-forms.manifest" 2>/dev/null || : > "$KEY_DIR/$2-forms.manifest"; echo "$KEY_DIR/$2-forms.manifest"; }
 reads_of() { python3 tooling/steps.py reads-sum "$1" > "$KEY_DIR/$1-reads.txt"; echo "$KEY_DIR/$1-reads.txt"; }
-with_reads() {   # <step> <command...>: the command with its Python processes' reads recorded; kept when it ends green
-  local n=$1 rc=0; shift; : > "$KEY_DIR/$n.reads.new"
-  env ARGONIA_READ_LOG="$KEY_DIR/$n.reads.new" PYTHONPATH="$repo/tooling/importlog${PYTHONPATH:+:$PYTHONPATH}" "$@" || rc=$?
-  if [ $rc = 0 ]; then python3 tooling/steps.py reads-keep "$n" "$KEY_DIR/$n.reads.new"; else rm -f "$KEY_DIR/$n.reads.new"; fi
+with_reads() {   # <step> <command...>: the command with its Python processes' reads and the places' form ids its seed
+  # looked up recorded (Talk.PlaceIds); both kept when it ends green
+  local n=$1 rc=0; shift; : > "$KEY_DIR/$n.reads.new"; : > "$KEY_DIR/$n.ids.new"
+  env ARGONIA_READ_LOG="$KEY_DIR/$n.reads.new" ARGONIA_IDS_LOG="$KEY_DIR/$n.ids.new" PYTHONPATH="$repo/tooling/importlog${PYTHONPATH:+:$PYTHONPATH}" "$@" || rc=$?
+  if [ $rc = 0 ]; then python3 tooling/steps.py reads-keep "$n" "$KEY_DIR/$n.reads.new"
+    python3 -m tools.questform.ids_used keep "$KEY_DIR/$n.ids.new" "$KEY_DIR/$n.ids"; fi
+  rm -f "$KEY_DIR/$n.reads.new" "$KEY_DIR/$n.ids.new"
   return $rc; }
+# the places' form ids a seed reads: the values of the keys its last green run looked up, never every place's
+# formids*.json whole (2026-12-15: a renumbering of the places' refs, 2,135 files, reseeded both, 1,566 s); with no
+# kept list yet, every one
+ids_of() { python3 -m tools.questform.ids_used of "$KEY_DIR/$1.ids" > "$KEY_DIR/$1-ids.txt"; echo "$KEY_DIR/$1-ids.txt"; }
 # what the C# seed and checks read beside the forms (Talk.cs, ServiceGate.cs, QuestForm.cs, QuestCheck.cs)
-QUEST_DATA=(newworld/story/talk ':(glob)newworld/places/*/formids*.json' newworld/sources/people newworld/sources/magic/patch.json
+QUEST_DATA=(newworld/story/talk newworld/sources/people newworld/sources/magic/patch.json
   newworld/story/data/service_gates.json newworld/story/data/db/place_give.jsonl tools/questform tools/ArgoniaPlugin papyrus)
 ls "$forms_dir"/scenes/*.json >/dev/null 2>&1 || rm -f "$KEY_DIR/scenes-forms.step.json"   # the forms gone: compiled again
 scenes_forms_ok=1
 keyed scenes-forms --version scenes --names newworld/story --names newworld/places --reads -- \
   bash tools/ArgoniaPlugin/plugin.sh scenes-forms "$forms_dir/scenes" "$forms_dir/rumours" || scenes_forms_ok=""
-scenes_in() { input_key @scenes "$(view)" "$esm" "$(argonia_view)" out/questform-windows.json "$scenes" "$(forms_of "$forms_dir" scenes scenes rumours)" "$(reads_of scenes)" \
+scenes_in() { input_key @scenes "$(view)" "$esm" "$(argonia_view)" out/questform-windows.json "$scenes" "$(forms_of "$forms_dir" scenes scenes rumours)" "$(reads_of scenes)" "$(ids_of scenes)" \
   -- newworld/story/scenes/formids.json "${QUEST_DATA[@]}" "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}"; }
 scenes_key=$(scenes_in)
 if [ -z "$scenes_forms_ok" ]; then red "scenes: their forms did not compile (above)$( [ -f "$scenes" ] && echo ": the quests below are built over the last scenes built")"
@@ -175,7 +192,7 @@ if [ -z "${DEPLOY_QUESTS:-}" ]; then
     bash tools/ArgoniaPlugin/plugin.sh quests-forms || quests_forms_ok=""
   quests_ready=(QUESTS_FORMS_READY=1)
 fi
-quests_in() { input_key @quests "$(view)" "$esm" "$(argonia_view)" "$scenes" "$quests" "$(forms_of out/questform-nw quests)" "$(reads_of quests)" -- newworld/story/quests/formids.json "${QUEST_DATA[@]}" "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${quests_named[@]}"; }
+quests_in() { input_key @quests "$(view)" "$esm" "$(argonia_view)" "$scenes" "$quests" "$(forms_of out/questform-nw quests)" "$(reads_of quests)" "$(ids_of quests)" -- newworld/story/quests/formids.json "${QUEST_DATA[@]}" "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${quests_named[@]}"; }
 quests_key=$(quests_in)
 if [ -z "$quests_forms_ok" ]; then red "quests: their forms did not compile (above)"
 elif key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"
@@ -183,12 +200,15 @@ elif key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quest
 else
   # run whatever the places found: on the last good plan of a place whose plan failed (held above), and said so
   [ -z "${held// }" ] || echo "quests: built over the places plugin with the last good plans of:$held"
+  # which quests' own slice of the places plugin moved since the last green seed (the rest moved by forms or shared reads)
+  "$hs_py" -m tools.questform.places_view --moved "$KEY_DIR/quests-slices.kept.json" "$KEY_DIR/quests-slices.json" || true
   if [ ! -f "$scenes" ]; then red "quests: not built: no scenes plugin to build them over"
   elif ! FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" with_reads quests env "${quests_ready[@]}" ${bonly:+QUESTS_FAST=1} QUESTS_WORLD_APART=1 bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-}; then
     red "quests: plugin.sh quests failed (above; each quest's row in the table)"
   else
   # built only (QUESTS_FAST): never marked, so the next pass with its checks seeds and checks them in full
-  [ -n "$bonly" ] || key_mark quests "$(quests_in)"; rm -f out/questform-nw-verdicts.prev
+  [ -n "$bonly" ] || { key_mark quests "$(quests_in)"; cp -f "$KEY_DIR/quests-slices.json" "$KEY_DIR/quests-slices.kept.json" 2>/dev/null || true; }
+  rm -f out/questform-nw-verdicts.prev
   fi
 fi
 # The quests against the built places (hostiles at switch-on, reach, start states): they read the forms, the place

@@ -26,7 +26,7 @@ static class Talk
 
     /// A place's form ids, read as tools/places/formids.py writes them: formids.json and its parts formids.N.json,
     /// one map; a key in two parts is an error.
-    public static Dictionary<string, uint> PlaceFormIds(string placeDir)
+    public static PlaceIds PlaceFormIds(string placeDir)
     {
         var files = new List<string> { Path.Combine(placeDir, "formids.json") };
         files.AddRange(Directory.GetFiles(placeDir, "formids.*.json")
@@ -36,7 +36,18 @@ static class Talk
         foreach (var f in files.Where(File.Exists))
             foreach (var p in JsonDocument.Parse(File.ReadAllText(f)).RootElement.EnumerateObject())
                 if (!ids.TryAdd(p.Name, p.Value.GetUInt32())) throw new InvalidOperationException($"{f}: form id key {p.Name} is in two parts");
-        return ids;
+        return new PlaceIds(Path.GetFileName(Path.GetFullPath(placeDir).TrimEnd('/')), ids);
+    }
+
+    /// A place's form ids, each key looked up written to ARGONIA_IDS_LOG (`<place>\t<key>`) when it is set: the scenes'
+    /// and quests' keys hold the values of the keys their last build looked up, never every id of every place
+    /// (tools/questform/ids_used.py)
+    public sealed class PlaceIds(string place, Dictionary<string, uint> ids)
+    {
+        static readonly string? Log = Environment.GetEnvironmentVariable("ARGONIA_IDS_LOG");
+        void Note(string key) { if (Log != null) lock (ids) File.AppendAllText(Log, $"{place}\t{key}\n"); }
+        public bool TryGetValue(string key, out uint value) { Note(key); return ids.TryGetValue(key, out value); }
+        public uint this[string key] { get { Note(key); return ids[key]; } }
     }
 
     /// One line of a person's store: `<topic>\t<text>`, and a third column, its gate, when the answer holds only for some

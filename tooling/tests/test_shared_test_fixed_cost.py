@@ -102,9 +102,13 @@ def test_the_scenes_and_quests_seeds_are_keyed_on_their_compiled_forms_never_on_
         assert f"\n  {cmd}" in PLUGIN, cmd
     # what the C# seed reads beside the forms is declared (Talk.cs, ServiceGate.cs, QuestForm.cs)
     data = DEPLOY[DEPLOY.index("QUEST_DATA=("):DEPLOY.index("\n", DEPLOY.index("QUEST_DATA=(") + 200)]
-    for d in ("newworld/story/talk", "newworld/places/*/formids*.json", "newworld/sources/people", "service_gates.json", "place_give.jsonl", "papyrus"):
+    for d in ("newworld/story/talk", "newworld/sources/people", "service_gates.json", "place_give.jsonl", "papyrus"):
         assert d in DEPLOY[DEPLOY.index("QUEST_DATA=("):DEPLOY.index("QUEST_DATA=(") + 400], d
     assert data
+    # the places' form ids by the keys the seed looked up (tools/questform/ids_used.py), never every place's whole
+    assert "formids*.json" not in data
+    for fn in ("scenes_in() {", "quests_in() {"):
+        assert '"$(ids_of ' in DEPLOY[DEPLOY.index(fn):DEPLOY.index("; }", DEPLOY.index(fn))], fn
 
 
 def test_the_quest_checks_that_only_read_run_in_one_process():

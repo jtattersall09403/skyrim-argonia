@@ -206,7 +206,9 @@ Every quest is one form built by one generic builder into the same shape of reco
   (`ArgoniaPlugin many`, Many.cs). The checks against the built places (hostiles at switch-on, reach, start states)
   read the forms and the places, never the quests plugin: `plugin.sh quests` runs them last, and the game files check
   runs them as their own step (`plugin.sh quests-world`). The forms alone are compiled by `plugin.sh quests-forms`
-  and `plugin.sh scenes-forms`, which the game files check runs first to decide whether a seed is due. Its form ids stay in `newworld/story/quests/formids.json`; the places
+  and `plugin.sh scenes-forms`, which the game files check runs first to decide whether a seed is due; beside the
+  forms the seed is keyed on what it reads of the places (the records its forms and built records name, its cells and
+  squares, the places' talk, and the place form ids it looked up: quest-build, "Seed the plugin"). Its form ids stay in `newworld/story/quests/formids.json`; the places
   deploy builds and lays it after `ArgoniaScenes.esp`. A quest's person or thing that is a place's own (a cast person,
   a door, a key) is named `<place>:<its formids key>` and built as that existing ref.
 - **A quest's person keeps her place's routine, and the quest holds her only while it needs her:** a person the

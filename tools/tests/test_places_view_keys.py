@@ -66,3 +66,51 @@ def test_the_scenes_and_quests_keys_both_hold_the_view():
     for step in ("scenes_in() {", "quests_in() {"):
         body = src[src.index(step):src.index("}", src.index(step))]
         assert '"$(view)"' in body, step
+
+
+def _wide(path: Path, cont_count: int = 1, far_actor_x: float = 50000.0, named_x: float = 50000.0) -> Path:
+    """A places plugin with a container no one names, a person far off whose base no one names, and a far ref the
+    first quest's form names."""
+    hdr = _rec("TES4", 0, _sub("HEDR", struct.pack("<fiI", 1.7, 5, 0x800)))
+    stat = _grup(b"STAT", 0, _rec("STAT", 0x01000800, _sub("MODL", b"a.nif")))
+    cont = _grup(b"CONT", 0, _rec("CONT", 0x01000810, _sub("CNTO", struct.pack("<Ii", 0x01000800, cont_count))))
+    npc = _grup(b"NPC_", 0, _rec("NPC_", 0x01000820, _sub("EDID", b"far\0")))
+    cells = _grup(b"CELL", 0,
+                  _cell(0x01000900, (0, 0), _placed("REFR", 0x01000901, 0x01000800, 20.0))
+                  + _cell(0x01000A00, (12, 0), _placed("ACHR", 0x01000A02, 0x01000820, far_actor_x)
+                          + _placed("REFR", 0x01000A03, 0x01000800, named_x)))
+    path.write_bytes(hdr + stat + cont + npc + cells)
+    return path
+
+
+def _forms(d: Path) -> Path:
+    d.mkdir(exist_ok=True)
+    (d / "quest.a.json").write_text('{"ref": "000A03:ArgoniaNWPlaces.esp"}')
+    (d / "quest.b.json").write_text('{"ref": "nothing"}')
+    return d
+
+
+def test_a_change_no_one_reads_moves_no_key_and_a_named_ref_moves_only_its_quest(tmp_path):
+    built = [_built(tmp_path / "ArgoniaQuests.esp")]
+    forms = [_forms(tmp_path / "forms")]
+
+    def esp(name, **kw):
+        p = tmp_path / name / "ArgoniaNWPlaces.esp"
+        p.parent.mkdir()
+        return _wide(p, **kw)
+    base = esp("a")
+    whole = places_view.digest(base, built, forms)
+    slices = places_view.per_quest(base, forms, built)
+    for name, kw in (("b", {"cont_count": 5}), ("c", {"far_actor_x": 60000.0})):   # unread: a form, a far person
+        e = esp(name, **kw)
+        assert places_view.digest(e, built, forms) == whole, name
+        assert places_view.per_quest(e, forms, built) == slices, name
+    e = esp("d", named_x=60000.0)   # the ref quest.a's form names, moved
+    assert places_view.digest(e, built, forms) != whole
+    now = places_view.per_quest(e, forms, built)
+    assert now["quest.a"] != slices["quest.a"] and now["quest.b"] == slices["quest.b"]
+    k, n = tmp_path / "kept.json", tmp_path / "now.json"
+    import json
+    k.write_text(json.dumps(slices))
+    n.write_text(json.dumps(now))
+    assert places_view.moved(k, n) == ["quest.a"]

@@ -54,6 +54,15 @@ file. A new C# file the build reaches is named by a type in a reached file, so t
 extension method, a partial type or a static using in a file outside the list makes it key every file, so write the
 build's helpers as plain named types.
 
+The scenes and the quests are seeded again by the game files check only when what their seed reads moves: their
+compiled forms, and of the places plugin only the records their plugins and forms name (followed through), the cells
+and squares round their placements, the places' talk, the editor-id index and the cells' headers
+(`tools/questform/places_view.py`), and of the places' form ids only the keys the last green seed looked up
+(`Talk.PlaceIds` logs them; `tools/questform/ids_used.py`). So the seed's C# reads a place's form ids only through
+`Talk.PlaceFormIds` (a lookup by key, never an enumeration of the map), and a record of the places plugin it needs is
+reached by a form key its forms or its built records hold, or by a cell it places in: anything read another way is
+missed by the key. A reseed prints which quests' own slice moved.
+
 - **The new world's quests are built apart**: `tooling/job_guard.sh run quests -- bash tools/ArgoniaPlugin/plugin.sh
   quests [ids]` compiles each record of `newworld/story/quests/`, lists every quest's refusal in one dry pass (fix
   them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares
