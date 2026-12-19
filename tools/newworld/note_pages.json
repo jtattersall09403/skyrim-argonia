@@ -3,6 +3,7 @@
   "pages": [
     {"name": "The main menu and the interface", "page": "ui-design", "slug": "04fdcf0d-d372-474b-a397-c09b2e426792", "source": "tools/newworld/design_pages/ui_design.py"},
     {"name": "Kit trials, as they stand", "page": "kit-trials", "slug": "f4a0f43d-e6d7-4748-b283-37f4dc42b377", "source": "tools/newworld/design_pages/kit_trials.py"},
-    {"name": "Map markers for Black Marsh", "page": "map-markers", "slug": "aeccaa9e-c5ce-4738-8918-d7ca59262261", "source": "~/.argonia/scratch/map-markers (map-marker lane)"}
+    {"name": "Map markers for Black Marsh", "page": "map-markers", "slug": "aeccaa9e-c5ce-4738-8918-d7ca59262261", "source": "~/.argonia/scratch/map-markers (map-marker lane)"},
+    {"name": "Helstrom's map, drawn by hand", "page": "local-map", "slug": "f6bccb20-a773-4761-a0b9-750366f7347a", "source": "tools/newworld/design_pages/local_map.py"}
   ]
 }
