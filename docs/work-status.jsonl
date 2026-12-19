@@ -1167,3 +1167,4 @@
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "e9cb9ab10: placing: the hand verbs seat and clear each thing as they write it (in a room by settle, outdoors a cut refused); place-", "at": "2026-12-19T23:39:54Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "d9588087b d4451e76f: rooms rule, hand verbs seat and clear, reserves tool deleted, placing recipe in place-look", "at": "2026-12-19T23:40:15Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "3aeee8519: skills: placing said once, in place-look (Placing a thing, Laying a thing on a surface, Settling a room); place-adapt, p", "at": "2026-12-19T23:43:33Z"}
+{"item": "ask:i131-narrow-rebuilds:landed", "state": "done", "evidence": "643c960d2: browser slots: waiters admitted in arrival order by flock'd tickets; interactive renders queue only behind interactive; ", "at": "2026-12-19T23:49:17Z"}
