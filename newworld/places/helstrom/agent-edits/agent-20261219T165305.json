@@ -1,0 +1,7220 @@
+{
+ "save_id": "agent-20261219T165305",
+ "place_id": "helstrom",
+ "name": "#131 items 16, 17: each rope lantern carries the light its maker pairs with it; the new posts seated by their rule",
+ "at": "2026-12-19T16:53:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.0GYBHG5QZ1931013KMM0VC4F2S",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.0GYBHG5QZ1931013KMM0VC4F2S",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -97030.06,
+     57732.63,
+     1078.618
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005FA",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s124"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK133SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -97030.06,
+     57732.63,
+     1078.618
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK133SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.0NG90ZYCGS802DW6292KF79ZY6",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.0NG90ZYCGS802DW6292KF79ZY6",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -88984.54,
+     76601.25,
+     561.368
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9165",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK108SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -88984.54,
+     76601.25,
+     561.368
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK108SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.0YGC506MPSEFFY74QD475YT0PR",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.0YGC506MPSEFFY74QD475YT0PR",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -93222.19,
+     57342.05,
+     866.288
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200701",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s131"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK143SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -93222.19,
+     57342.05,
+     866.288
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK143SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.133KSCMN6T1DCETH2JX3G29ZXE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.133KSCMN6T1DCETH2JX3G29ZXE",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -71395.05,
+     44593.74,
+     133.188
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200ED5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s158"
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK204SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -71395.05,
+     44593.74,
+     133.188
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK204SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 8,
+   "stroke": 4,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.1BMMPMCHMX107A0AA360KZAP2C",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.1BMMPMCHMX107A0AA360KZAP2C",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -93470.55,
+     54491.13,
+     881.498
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2006E2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s128"
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK208SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -93470.55,
+     54491.13,
+     881.498
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK208SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 10,
+   "stroke": 5,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.1D9YN956YT5P1S74DSNZS2ZFDA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.1D9YN956YT5P1S74DSNZS2ZFDA",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -98725.11,
+     80935.08,
+     1064.668
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200276",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w28"
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK132SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -98725.11,
+     80935.08,
+     1064.668
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK132SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 12,
+   "stroke": 6,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.1F45RHA5TPRQ7BZFJD5F5N4E19",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.1F45RHA5TPRQ7BZFJD5F5N4E19",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94091.68,
+     57398.25,
+     663.238
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2006FF",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s130"
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK206SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94091.68,
+     57398.25,
+     663.238
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK206SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 14,
+   "stroke": 7,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.1FYD5N1E0M87FQD54PFZKWT600",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.1FYD5N1E0M87FQD54PFZKWT600",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -78134.4,
+     67607.78,
+     1034.318
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E981D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "n": 15,
+   "stroke": 8,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK113SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -78134.4,
+     67607.78,
+     1034.318
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK113SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 16,
+   "stroke": 8,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.22VTB2NA9TBT0W39416B5VDY5S",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.22VTB2NA9TBT0W39416B5VDY5S",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -97766.18,
+     59197.64,
+     835.508
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20058F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s104"
+   },
+   "n": 17,
+   "stroke": 9,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK150SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -97766.18,
+     59197.64,
+     835.508
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK150SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 18,
+   "stroke": 9,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.27SK94HZQTWZSHAVAEVQ5H8DTB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.27SK94HZQTWZSHAVAEVQ5H8DTB",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -70930.25,
+     51127.8,
+     940.928
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9185",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s58"
+   },
+   "n": 19,
+   "stroke": 10,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK125SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -70930.25,
+     51127.8,
+     940.928
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK125SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 20,
+   "stroke": 10,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.3A29YQRG31X8S77W1BRVJWZKYX",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.3A29YQRG31X8S77W1BRVJWZKYX",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -97953.35,
+     64689.41,
+     1090.748
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005DA",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s122"
+   },
+   "n": 21,
+   "stroke": 11,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK192SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -97953.35,
+     64689.41,
+     1090.748
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK192SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 22,
+   "stroke": 11,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.3D8T5PDWQH4P60M4KR2R0EWEG9",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.3D8T5PDWQH4P60M4KR2R0EWEG9",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -62848.47,
+     57522.15,
+     538.978
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016A7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s160"
+   },
+   "n": 23,
+   "stroke": 12,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK139SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -62848.47,
+     57522.15,
+     538.978
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK139SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 24,
+   "stroke": 12,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.3Y1BXC6M5Q96JGQ4GX85Y6CBG6",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.3Y1BXC6M5Q96JGQ4GX85Y6CBG6",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94856.69,
+     64997.42,
+     833.128
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20067E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s116"
+   },
+   "n": 25,
+   "stroke": 13,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK209SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94856.69,
+     64997.42,
+     833.128
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK209SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 26,
+   "stroke": 13,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.4FVZH7JE8NC348DX874PZBDGFE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.4FVZH7JE8NC348DX874PZBDGFE",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -83906.3,
+     72682.79,
+     718.388
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF12",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 27,
+   "stroke": 14,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK119SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -83906.3,
+     72682.79,
+     718.388
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK119SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 28,
+   "stroke": 14,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.4TQR0XQ37G2WAZEX5TBZY3434X",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.4TQR0XQ37G2WAZEX5TBZY3434X",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -93750.52,
+     60116.03,
+     907.018
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200722",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s133"
+   },
+   "n": 29,
+   "stroke": 15,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK146SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -93750.52,
+     60116.03,
+     907.018
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK146SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 30,
+   "stroke": 15,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.5CJ8VDBFBZ96VN4BP6BMX3DGY0",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.5CJ8VDBFBZ96VN4BP6BMX3DGY0",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -76075.29,
+     63585.58,
+     1096.138
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9171",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w18"
+   },
+   "n": 31,
+   "stroke": 16,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK098SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -76075.29,
+     63585.58,
+     1096.138
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK098SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 32,
+   "stroke": 16,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.5TGJXV0W3GCZS9SWP6Y0ZXGN88",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.5TGJXV0W3GCZS9SWP6Y0ZXGN88",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -62755.67,
+     57389.01,
+     538.978
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016D0",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s160"
+   },
+   "n": 33,
+   "stroke": 17,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK124SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -62755.67,
+     57389.01,
+     538.978
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK124SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 34,
+   "stroke": 17,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.618EXCSVE8H8FEAT3SB9294V0K",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.618EXCSVE8H8FEAT3SB9294V0K",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -86693.21,
+     64660.95,
+     1107.058
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9836",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "n": 35,
+   "stroke": 18,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK160SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -86693.21,
+     64660.95,
+     1107.058
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK160SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 36,
+   "stroke": 18,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.6WBCKZ712RW9RZXFA9BF7WWMAE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.6WBCKZ712RW9RZXFA9BF7WWMAE",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94718.75,
+     66310.45,
+     634.538
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200536",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s115"
+   },
+   "n": 37,
+   "stroke": 19,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK109SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94718.75,
+     66310.45,
+     634.538
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK109SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 38,
+   "stroke": 19,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.73NSKD4J2Z1JN0GWZP93T3Q6SH",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.73NSKD4J2Z1JN0GWZP93T3Q6SH",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -70798.21,
+     51033.43,
+     940.928
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9183",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s58"
+   },
+   "n": 39,
+   "stroke": 20,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK128SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -70798.21,
+     51033.43,
+     940.928
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK128SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 40,
+   "stroke": 20,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.76MH8XWP4XH480QEJDFD4KR08T",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.76MH8XWP4XH480QEJDFD4KR08T",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -91238.1,
+     53319.65,
+     653.408
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200849",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s135"
+   },
+   "n": 41,
+   "stroke": 21,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK130SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -91238.1,
+     53319.65,
+     653.408
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK130SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 42,
+   "stroke": 21,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.7B2AA37SP0BX22AZ46VVH7H6WK",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.7B2AA37SP0BX22AZ46VVH7H6WK",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -97673.38,
+     59064.51,
+     835.508
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20059A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s104"
+   },
+   "n": 43,
+   "stroke": 22,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK159SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -97673.38,
+     59064.51,
+     835.508
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK159SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 44,
+   "stroke": 22,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.7JRCCPNYB1XN5GHT7NCCJ8S67A",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.7JRCCPNYB1XN5GHT7NCCJ8S67A",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -71045.64,
+     58214.08,
+     572.298
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEED",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s64"
+   },
+   "n": 45,
+   "stroke": 23,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK167SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -71045.64,
+     58214.08,
+     572.298
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK167SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 46,
+   "stroke": 23,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.7PRWKXEK50QJ6AZJX5H9KTMFY7",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.7PRWKXEK50QJ6AZJX5H9KTMFY7",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94669.52,
+     59505.66,
+     835.508
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200633",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s104"
+   },
+   "n": 47,
+   "stroke": 24,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK171SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94669.52,
+     59505.66,
+     835.508
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK171SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 48,
+   "stroke": 24,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.7QE02C3R7ZNMHQTJP918GRMX64",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.7QE02C3R7ZNMHQTJP918GRMX64",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -77549.99,
+     65337.36,
+     2492.368
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9813",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "n": 49,
+   "stroke": 25,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK145SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -77549.99,
+     65337.36,
+     2492.368
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK145SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 50,
+   "stroke": 25,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.9CPTH5VGNGX6GK325Z4V7CFWHE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.9CPTH5VGNGX6GK325Z4V7CFWHE",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -59834.28,
+     49971.31,
+     722.028
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEB1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w20"
+   },
+   "n": 51,
+   "stroke": 26,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK187SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -59834.28,
+     49971.31,
+     722.028
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK187SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 52,
+   "stroke": 26,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.9KGRPKFACZ68HXDT5K5JBPEMB3",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.9KGRPKFACZ68HXDT5K5JBPEMB3",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94576.71,
+     59372.52,
+     835.508
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20063E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s104"
+   },
+   "n": 53,
+   "stroke": 27,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK151SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94576.71,
+     59372.52,
+     835.508
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK151SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 54,
+   "stroke": 27,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.9M8R7WKD8Y6ZCY7NQQVJVT59M5",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.9M8R7WKD8Y6ZCY7NQQVJVT59M5",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -97332.22,
+     61782.28,
+     1159.928
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005B2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s118"
+   },
+   "n": 55,
+   "stroke": 28,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK181SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -97332.22,
+     61782.28,
+     1159.928
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK181SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 56,
+   "stroke": 28,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.AEMBSCT40SFR6Q9V2W1NG4R0FC",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.AEMBSCT40SFR6Q9V2W1NG4R0FC",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -98294.51,
+     61971.63,
+     597.098
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005B7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s119"
+   },
+   "n": 57,
+   "stroke": 29,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK147SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -98294.51,
+     61971.63,
+     597.098
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK147SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 58,
+   "stroke": 29,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.AZZE3XCEAF6QA7000G6J687C5S",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.AZZE3XCEAF6QA7000G6J687C5S",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -95130.88,
+     78379.31,
+     1023.728
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF1D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s68"
+   },
+   "n": 59,
+   "stroke": 30,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK173SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -95130.88,
+     78379.31,
+     1023.728
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK173SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 60,
+   "stroke": 30,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.BS1FJP03Z22HDV71ZBDS0GT4PB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.BS1FJP03Z22HDV71ZBDS0GT4PB",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -77414.2,
+     65426.23,
+     2492.368
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9810",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s55"
+   },
+   "n": 61,
+   "stroke": 31,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK185SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -77414.2,
+     65426.23,
+     2492.368
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK185SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 62,
+   "stroke": 31,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.CFAVK63FHGHG6DT658VX3TE541",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.CFAVK63FHGHG6DT658VX3TE541",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -93843.32,
+     60249.17,
+     907.018
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200725",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s133"
+   },
+   "n": 63,
+   "stroke": 32,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK152SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -93843.32,
+     60249.17,
+     907.018
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK152SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 64,
+   "stroke": 32,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.CK2AVH8ZPGGRWDVZR8EC0WNV9M",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.CK2AVH8ZPGGRWDVZR8EC0WNV9M",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -87671.14,
+     50362.98,
+     586.348
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200A56",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s145"
+   },
+   "n": 65,
+   "stroke": 33,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK106SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -87671.14,
+     50362.98,
+     586.348
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK106SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 66,
+   "stroke": 33,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.CZ00QEYPDYSZK0W374X1YP5EB8",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.CZ00QEYPDYSZK0W374X1YP5EB8",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -67622.6,
+     51851.96,
+     922.618
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEED0",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s63"
+   },
+   "n": 67,
+   "stroke": 34,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK116SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -67622.6,
+     51851.96,
+     922.618
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK116SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 68,
+   "stroke": 34,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.D539NPXT65J38754JSQ9TGT2W7",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.D539NPXT65J38754JSQ9TGT2W7",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -77998.6,
+     67696.65,
+     1034.318
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E981A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "n": 69,
+   "stroke": 35,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK196SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -77998.6,
+     67696.65,
+     1034.318
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK196SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 70,
+   "stroke": 35,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.D8V395A5Z4NPM9F175EP0QGHQ2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.D8V395A5Z4NPM9F175EP0QGHQ2",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -91145.3,
+     53186.51,
+     653.408
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200842",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s135"
+   },
+   "n": 71,
+   "stroke": 36,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK175SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -91145.3,
+     53186.51,
+     653.408
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK175SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 72,
+   "stroke": 36,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.DARQKS4QB48WB672FF13RM3M0S",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.DARQKS4QB48WB672FF13RM3M0S",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -88329.71,
+     76622.55,
+     954.638
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9160",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 73,
+   "stroke": 37,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK172SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -88329.71,
+     76622.55,
+     954.638
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK172SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 74,
+   "stroke": 37,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.DB7X8QBFV663R9WCQ0M22D8PDK",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.DB7X8QBFV663R9WCQ0M22D8PDK",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -96979.29,
+     59268.85,
+     835.508
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200628",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s104"
+   },
+   "n": 75,
+   "stroke": 38,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK195SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -96979.29,
+     59268.85,
+     835.508
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK195SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 76,
+   "stroke": 38,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.DPPZM1QR4QFJXHJNMZ3MX4DWJ5",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.DPPZM1QR4QFJXHJNMZ3MX4DWJ5",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -96937.26,
+     57599.49,
+     1078.618
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005FD",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s124"
+   },
+   "n": 77,
+   "stroke": 39,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK205SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -96937.26,
+     57599.49,
+     1078.618
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK205SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 78,
+   "stroke": 39,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.DXG9Z5GKWE8832MHXVP1NM2K20",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.DXG9Z5GKWE8832MHXVP1NM2K20",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -78493.51,
+     61730.66,
+     580.418
+    ],
+    "rot": [
+     3.10419,
+     0.04487,
+     5.58795
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEFF",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w22"
+   },
+   "n": 79,
+   "stroke": 40,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK197SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -78493.51,
+     61730.66,
+     580.418
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK197SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 80,
+   "stroke": 40,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.DY6QFKSA0ZK746SHRHCHP2X7PJ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.DY6QFKSA0ZK746SHRHCHP2X7PJ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -99038.33,
+     63490.12,
+     574.558
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004F6",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s97"
+   },
+   "n": 81,
+   "stroke": 41,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK103SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -99038.33,
+     63490.12,
+     574.558
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK103SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 82,
+   "stroke": 41,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.ENJPWKXKH9FC8GV3N36853CGM1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.ENJPWKXKH9FC8GV3N36853CGM1",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94184.48,
+     57531.39,
+     663.238
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200712",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s130"
+   },
+   "n": 83,
+   "stroke": 42,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK207SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94184.48,
+     57531.39,
+     663.238
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK207SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 84,
+   "stroke": 42,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.EVHCFAD2J3FVB89ZTZYPBATWZQ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.EVHCFAD2J3FVB89ZTZYPBATWZQ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -86518.63,
+     65449.63,
+     1381.678
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E983B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "n": 85,
+   "stroke": 43,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK117SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -86518.63,
+     65449.63,
+     1381.678
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK117SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 86,
+   "stroke": 43,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.FDZ8KWRBZAFQBAJAJ9F1QVC8D4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FDZ8KWRBZAFQBAJAJ9F1QVC8D4",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -97425.02,
+     61915.43,
+     1159.928
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005B9",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s118"
+   },
+   "n": 87,
+   "stroke": 44,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK166SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -97425.02,
+     61915.43,
+     1159.928
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK166SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 88,
+   "stroke": 44,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.FGTV0BSBQC4HFAAQJ1RP3WB35X",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FGTV0BSBQC4HFAAQJ1RP3WB35X",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -96452.23,
+     55625.21,
+     1007.988
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200718",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s132"
+   },
+   "n": 89,
+   "stroke": 45,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK157SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -96452.23,
+     55625.21,
+     1007.988
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK157SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 90,
+   "stroke": 45,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.FWX0AN9B2M95A7AMBAHEPKSJBZ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FWX0AN9B2M95A7AMBAHEPKSJBZ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -77132.92,
+     66925.25,
+     2014.828
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E981F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "n": 91,
+   "stroke": 46,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK102SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -77132.92,
+     66925.25,
+     2014.828
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK102SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 92,
+   "stroke": 46,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.G041GBK4VNWR2YDWZKS2D33EEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.G041GBK4VNWR2YDWZKS2D33EEA",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -93129.39,
+     57208.91,
+     866.288
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2006FA",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s131"
+   },
+   "n": 93,
+   "stroke": 47,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK140SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -93129.39,
+     57208.91,
+     866.288
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK140SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 94,
+   "stroke": 47,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.G32J77QXTNRW8QKQFBGSJHKK8A",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.G32J77QXTNRW8QKQFBGSJHKK8A",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -98387.31,
+     62104.77,
+     597.098
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005CA",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s119"
+   },
+   "n": 95,
+   "stroke": 48,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK177SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -98387.31,
+     62104.77,
+     597.098
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK177SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 96,
+   "stroke": 48,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.GEN3GBRJ4R83X85EM3JS9H2EMG",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.GEN3GBRJ4R83X85EM3JS9H2EMG",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -78700.59,
+     46062.71,
+     721.788
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200CE6",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s153"
+   },
+   "n": 97,
+   "stroke": 49,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK168SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -78700.59,
+     46062.71,
+     721.788
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK168SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 98,
+   "stroke": 49,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.GTXSCVM71NY12QBNQ90RZ7646H",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.GTXSCVM71NY12QBNQ90RZ7646H",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -97072.09,
+     59402.0,
+     835.508
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005FF",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s104"
+   },
+   "n": 99,
+   "stroke": 50,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK164SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -97072.09,
+     59402.0,
+     835.508
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK164SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 100,
+   "stroke": 50,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.H597D1BTJZSD5GQ9MT1E2X0QKN",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.H597D1BTJZSD5GQ9MT1E2X0QKN",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -78793.39,
+     46195.85,
+     721.788
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200CE9",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s153"
+   },
+   "n": 101,
+   "stroke": 51,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK099SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -78793.39,
+     46195.85,
+     721.788
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK099SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 102,
+   "stroke": 51,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.H7HFPVHN92VRTWAZDDKB5A098K",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.H7HFPVHN92VRTWAZDDKB5A098K",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -88056.75,
+     74536.46,
+     958.405
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D915D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s56"
+   },
+   "n": 103,
+   "stroke": 52,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK097SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -88056.75,
+     74536.46,
+     958.405
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK097SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 104,
+   "stroke": 52,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.HR0QGDNB4B6MTNDX67YBHXDQ4V",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.HR0QGDNB4B6MTNDX67YBHXDQ4V",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -98046.16,
+     64822.55,
+     1090.748
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2005DD",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s122"
+   },
+   "n": 105,
+   "stroke": 53,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK135SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -98046.16,
+     64822.55,
+     1090.748
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK135SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 106,
+   "stroke": 53,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.J9YTYN7MCA0233B683WXK3BEJS",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.J9YTYN7MCA0233B683WXK3BEJS",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -95223.67,
+     78512.45,
+     1023.728
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF1E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s68"
+   },
+   "n": 107,
+   "stroke": 54,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK154SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -95223.67,
+     78512.45,
+     1023.728
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK154SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 108,
+   "stroke": 54,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.K9591XCR29Q30FQXYT19SRZPZT",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.K9591XCR29Q30FQXYT19SRZPZT",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -91859.23,
+     56226.77,
+     1042.348
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20086D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s138"
+   },
+   "n": 109,
+   "stroke": 55,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK183SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -91859.23,
+     56226.77,
+     1042.348
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK183SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 110,
+   "stroke": 55,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.KEX7T3WXWG7H9ANSPJT5BSGG2R",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.KEX7T3WXWG7H9ANSPJT5BSGG2R",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -92200.39,
+     53508.99,
+     752.638
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20085A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s137"
+   },
+   "n": 111,
+   "stroke": 56,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK105SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -92200.39,
+     53508.99,
+     752.638
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK105SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 112,
+   "stroke": 56,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.KQ8A79WK5BPX7Q56XRB84RJ073",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.KQ8A79WK5BPX7Q56XRB84RJ073",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -65116.21,
+     55615.97,
+     166.738
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016B1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s161"
+   },
+   "n": 113,
+   "stroke": 57,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK188SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -65116.21,
+     55615.97,
+     166.738
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK188SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 114,
+   "stroke": 57,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.KSD4ZTFRTCFN04XG37GSTYS1D7",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.KSD4ZTFRTCFN04XG37GSTYS1D7",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -58765.37,
+     51877.69,
+     684.848
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:201A6E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w35"
+   },
+   "n": 115,
+   "stroke": 58,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK170SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -58765.37,
+     51877.69,
+     684.848
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK170SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 116,
+   "stroke": 58,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.KV1GH9WMJJ1M5K77TNVK8JZKYA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.KV1GH9WMJJ1M5K77TNVK8JZKYA",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -87924.72,
+     74442.09,
+     958.398
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D915B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s56"
+   },
+   "n": 117,
+   "stroke": 59,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK174SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -87924.72,
+     74442.09,
+     958.398
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK174SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 118,
+   "stroke": 59,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.KXVMY3SET3V5JGVJ8GPBVEXKF0",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.KXVMY3SET3V5JGVJ8GPBVEXKF0",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94656.86,
+     66460.48,
+     634.538
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200539",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s115"
+   },
+   "n": 119,
+   "stroke": 60,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK155SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94656.86,
+     66460.48,
+     634.538
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK155SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 120,
+   "stroke": 60,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.M35ZT39S82JSX1K2Q3E7WX9X7Q",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.M35ZT39S82JSX1K2Q3E7WX9X7Q",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -95290.65,
+     62412.78,
+     855.538
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20066E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s118"
+   },
+   "n": 121,
+   "stroke": 61,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK179SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -95290.65,
+     62412.78,
+     855.538
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK179SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 122,
+   "stroke": 61,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.MADKZ790B4KC6JEHMWVZGW5J1J",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.MADKZ790B4KC6JEHMWVZGW5J1J",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -61377.2,
+     52989.69,
+     729.988
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEAC",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w19"
+   },
+   "n": 123,
+   "stroke": 62,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK193SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -61377.2,
+     52989.69,
+     729.988
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK193SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 124,
+   "stroke": 62,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.MBKRYTE4Y0CSGED76HGZG4TAK2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.MBKRYTE4Y0CSGED76HGZG4TAK2",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -71772.35,
+     48374.92,
+     670.328
+    ],
+    "rot": [
+     3.19862,
+     6.27056,
+     1.78843
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEED5",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s49"
+   },
+   "n": 125,
+   "stroke": 63,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK163SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -71772.35,
+     48374.92,
+     670.328
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK163SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 126,
+   "stroke": 63,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.MNB95CWTT2N8QBWA3DNY94PPCS",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.MNB95CWTT2N8QBWA3DNY94PPCS",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -70681.12,
+     41553.48,
+     290.298
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200EAA",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s155"
+   },
+   "n": 127,
+   "stroke": 64,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK144SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -70681.12,
+     41553.48,
+     290.298
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK144SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 128,
+   "stroke": 64,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.MXMX8K7FJG4P8SPYYSVW9G89KE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.MXMX8K7FJG4P8SPYYSVW9G89KE",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -71933.45,
+     48355.33,
+     670.328
+    ],
+    "rot": [
+     3.19862,
+     6.27056,
+     1.78843
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEED6",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s49"
+   },
+   "n": 129,
+   "stroke": 65,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK182SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -71933.45,
+     48355.33,
+     670.328
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK182SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 130,
+   "stroke": 65,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.N1BYP0TBNK06MBSBRKMTQZ2RCD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.N1BYP0TBNK06MBSBRKMTQZ2RCD",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -58858.17,
+     52010.83,
+     684.848
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:201A70",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w35"
+   },
+   "n": 131,
+   "stroke": 66,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK129SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -58858.17,
+     52010.83,
+     684.848
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK129SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 132,
+   "stroke": 66,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.N4JP8CSGGAAPFVMJBDX8SQVN71",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.N4JP8CSGGAAPFVMJBDX8SQVN71",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -84045.76,
+     72768.1,
+     718.388
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF11",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 133,
+   "stroke": 67,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK176SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -84045.76,
+     72768.1,
+     718.388
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK176SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 134,
+   "stroke": 67,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.NF6RMVDAA0CGH7G42FR3MFSHF4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.NF6RMVDAA0CGH7G42FR3MFSHF4",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -75976.34,
+     66729.29,
+     589.468
+    ],
+    "rot": [
+     3.11385,
+     0.05141,
+     5.78807
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF05",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s66"
+   },
+   "n": 135,
+   "stroke": 68,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK110SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -75976.34,
+     66729.29,
+     589.468
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK110SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 136,
+   "stroke": 68,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.P8VFWDYX12ABH7PEB2JX3Q8XDA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.P8VFWDYX12ABH7PEB2JX3Q8XDA",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -61509.24,
+     53084.06,
+     729.988
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEAB",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w19"
+   },
+   "n": 137,
+   "stroke": 69,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK123SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -61509.24,
+     53084.06,
+     729.988
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK123SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 138,
+   "stroke": 69,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.PDZ7813M3PQV6DMBQ545Q2PZS7",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.PDZ7813M3PQV6DMBQ545Q2PZS7",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -95197.85,
+     62279.64,
+     855.538
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20065B",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s118"
+   },
+   "n": 139,
+   "stroke": 70,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK121SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -95197.85,
+     62279.64,
+     855.538
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK121SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 140,
+   "stroke": 70,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.PF4MMVWKCK0EYZFMKANYMCTPEF",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.PF4MMVWKCK0EYZFMKANYMCTPEF",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -88465.46,
+     76705.47,
+     954.638
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9162",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 141,
+   "stroke": 71,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK112SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -88465.46,
+     76705.47,
+     954.638
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK112SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 142,
+   "stroke": 71,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.PHRH90DY9JGJ5V134N48YBYQFT",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.PHRH90DY9JGJ5V134N48YBYQFT",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -70913.61,
+     58119.71,
+     572.298
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEEEE",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s64"
+   },
+   "n": 143,
+   "stroke": 72,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK149SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -70913.61,
+     58119.71,
+     572.298
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK149SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 144,
+   "stroke": 72,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.PJS9SDASVW5DM5SY1B2V6PG83B",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.PJS9SDASVW5DM5SY1B2V6PG83B",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -75943.26,
+     63491.21,
+     1096.138
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D916F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w18"
+   },
+   "n": 145,
+   "stroke": 73,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK189SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -75943.26,
+     63491.21,
+     1096.138
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK189SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 146,
+   "stroke": 73,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.Q11Q3XA4VEPXT3XHDVX5BW4V52",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.Q11Q3XA4VEPXT3XHDVX5BW4V52",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -96505.17,
+     64821.48,
+     1151.298
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200515",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s111"
+   },
+   "n": 147,
+   "stroke": 74,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK141SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -96505.17,
+     64821.48,
+     1151.298
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK141SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 148,
+   "stroke": 74,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.QA25RGK1E05SD35EKP0S8AYS1Z",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.QA25RGK1E05SD35EKP0S8AYS1Z",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -93563.36,
+     54624.27,
+     881.498
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2006D7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s128"
+   },
+   "n": 149,
+   "stroke": 75,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK203SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -93563.36,
+     54624.27,
+     881.498
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK203SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 150,
+   "stroke": 75,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.QGD6TFSXB80DJZ1AG1XZ74M9KT",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.QGD6TFSXB80DJZ1AG1XZ74M9KT",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94328.36,
+     62223.44,
+     1174.328
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20065D",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s125"
+   },
+   "n": 151,
+   "stroke": 76,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK153SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94328.36,
+     62223.44,
+     1174.328
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK153SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 152,
+   "stroke": 76,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.RGEHFY7ENS6RM5ARCQR0F32QV0",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.RGEHFY7ENS6RM5ARCQR0F32QV0",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -67852.24,
+     52016.03,
+     922.618
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEECF",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s63"
+   },
+   "n": 153,
+   "stroke": 77,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK101SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -67852.24,
+     52016.03,
+     922.618
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK101SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 154,
+   "stroke": 77,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.RJYYSAWQRRCG1M8FC5TP5PSW03",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.RJYYSAWQRRCG1M8FC5TP5PSW03",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -75885.87,
+     66864.01,
+     589.468
+    ],
+    "rot": [
+     3.11385,
+     0.05141,
+     5.78807
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF06",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s66"
+   },
+   "n": 155,
+   "stroke": 78,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK107SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -75885.87,
+     66864.01,
+     589.468
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK107SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 156,
+   "stroke": 78,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.S73RVC2RTWHJH9BQXS6JH99KK8",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.S73RVC2RTWHJH9BQXS6JH99KK8",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -91766.43,
+     56093.63,
+     1042.348
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20086A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s138"
+   },
+   "n": 157,
+   "stroke": 79,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK142SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -91766.43,
+     56093.63,
+     1042.348
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK142SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 158,
+   "stroke": 79,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.S7GWTSNWYZM4R2J3412YSSYQVK",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.S7GWTSNWYZM4R2J3412YSSYQVK",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -92107.59,
+     53375.85,
+     752.638
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200847",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s137"
+   },
+   "n": 159,
+   "stroke": 80,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK137SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -92107.59,
+     53375.85,
+     752.638
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK137SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 160,
+   "stroke": 80,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SRQEM81C423C574AWJRXD9Y6SM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SRQEM81C423C574AWJRXD9Y6SM",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -89121.6,
+     76673.83,
+     561.368
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9167",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 161,
+   "stroke": 81,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK190SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -89121.6,
+     76673.83,
+     561.368
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK190SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 162,
+   "stroke": 81,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.T0P3D2PZ95KVX3C6E9JX5D6TZ8",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.T0P3D2PZ95KVX3C6E9JX5D6TZ8",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -87763.95,
+     50496.12,
+     586.348
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200A59",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s145"
+   },
+   "n": 163,
+   "stroke": 82,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK136SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -87763.95,
+     50496.12,
+     586.348
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK136SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 164,
+   "stroke": 82,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.TEWEM8T798KSJ70F2R1SVAVVR7",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.TEWEM8T798KSJ70F2R1SVAVVR7",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -86557.42,
+     64749.81,
+     1107.058
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9833",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "n": 165,
+   "stroke": 83,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK198SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -86557.42,
+     64749.81,
+     1107.058
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK198SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 166,
+   "stroke": 83,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.TFEBKRYVFC6SR5FJGBQHC5FGXS",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.TFEBKRYVFC6SR5FJGBQHC5FGXS",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -64775.19,
+     43099.74,
+     -54.842
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E425F",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s70"
+   },
+   "n": 167,
+   "stroke": 84,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK134SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -64775.19,
+     43099.74,
+     -54.842
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK134SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 168,
+   "stroke": 84,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.TX3MVJPXVNSEC305S80MQS5WY5",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.TX3MVJPXVNSEC305S80MQS5WY5",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -78378.07,
+     61844.73,
+     580.418
+    ],
+    "rot": [
+     3.10419,
+     0.04487,
+     5.58795
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF00",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w22"
+   },
+   "n": 169,
+   "stroke": 85,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK165SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -78378.07,
+     61844.73,
+     580.418
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK165SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 170,
+   "stroke": 85,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.V2MCQC0AZB2F9QKHTZ4NCXNCJ4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.V2MCQC0AZB2F9QKHTZ4NCXNCJ4",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -77268.71,
+     66836.38,
+     2014.828
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9822",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s19"
+   },
+   "n": 171,
+   "stroke": 86,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK127SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -77268.71,
+     66836.38,
+     2014.828
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK127SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 172,
+   "stroke": 86,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.VZM0A44159AQSXXSJQSAJ96YJA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.VZM0A44159AQSXXSJQSAJ96YJA",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -86382.84,
+     65538.49,
+     1381.678
+    ],
+    "rot": [
+     3.09602,
+     0.03655,
+     5.38796
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E9838",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b28"
+   },
+   "n": 173,
+   "stroke": 87,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK169SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -86382.84,
+     65538.49,
+     1381.678
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK169SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 174,
+   "stroke": 87,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.W7HCNPJREMSNC2WEGZD3YXYZPQ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.W7HCNPJREMSNC2WEGZD3YXYZPQ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -65209.01,
+     55749.11,
+     166.738
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016C3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s161"
+   },
+   "n": 175,
+   "stroke": 88,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK104SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -65209.01,
+     55749.11,
+     166.738
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK104SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 176,
+   "stroke": 88,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.WD116TNNY56M83P2RD5YJ7QQS4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.WD116TNNY56M83P2RD5YJ7QQS4",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -96567.06,
+     64671.47,
+     1151.298
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20050E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s111"
+   },
+   "n": 177,
+   "stroke": 89,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK100SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -96567.06,
+     64671.47,
+     1151.298
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK100SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 178,
+   "stroke": 89,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.WESPSQN8JFSTXNN5CHX66T4S8W",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.WESPSQN8JFSTXNN5CHX66T4S8W",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -98976.42,
+     63640.14,
+     574.558
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2004EB",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s97"
+   },
+   "n": 179,
+   "stroke": 90,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK201SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -98976.42,
+     63640.14,
+     574.558
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK201SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 180,
+   "stroke": 90,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.WHD8V3EMY4KWHW2153FWCYB1PP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.WHD8V3EMY4KWHW2153FWCYB1PP",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94949.49,
+     65130.56,
+     833.128
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200681",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s116"
+   },
+   "n": 181,
+   "stroke": 91,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK138SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94949.49,
+     65130.56,
+     833.128
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK138SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 182,
+   "stroke": 91,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.WVR9VHDMY9HW5TZR21838QK2CF",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.WVR9VHDMY9HW5TZR21838QK2CF",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -64643.15,
+     43005.37,
+     -54.842
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4269",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s70"
+   },
+   "n": 183,
+   "stroke": 92,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK186SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -64643.15,
+     43005.37,
+     -54.842
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK186SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 184,
+   "stroke": 92,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.XC5M9ZEE54DFYDVYYY6DKPF3JQ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XC5M9ZEE54DFYDVYYY6DKPF3JQ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -70773.92,
+     41686.62,
+     290.298
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200EB1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s155"
+   },
+   "n": 185,
+   "stroke": 93,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK156SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -70773.92,
+     41686.62,
+     290.298
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK156SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 186,
+   "stroke": 93,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.YMVVP30NHDQZDKMAGJFNR8K3A9",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.YMVVP30NHDQZDKMAGJFNR8K3A9",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -95889.16,
+     83895.26,
+     757.608
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF23",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s69"
+   },
+   "n": 187,
+   "stroke": 94,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK178SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -95889.16,
+     83895.26,
+     757.608
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK178SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 188,
+   "stroke": 94,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.YQW1BX2XXDVP5DKJ8C4DVQ10CQ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.YQW1BX2XXDVP5DKJ8C4DVQ10CQ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -71302.25,
+     44460.6,
+     133.188
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200ED2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s158"
+   },
+   "n": 189,
+   "stroke": 95,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK184SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -71302.25,
+     44460.6,
+     133.188
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK184SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 190,
+   "stroke": 95,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.YXSP7D739W5E6YF32YBF80M81P",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.YXSP7D739W5E6YF32YBF80M81P",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -95757.13,
+     83800.89,
+     757.608
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF24",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s69"
+   },
+   "n": 191,
+   "stroke": 96,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK158SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -95757.13,
+     83800.89,
+     757.608
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK158SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 192,
+   "stroke": 96,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.ZS7S87F58SF9BXBGNBGXA9PJ6T",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.ZS7S87F58SF9BXBGNBGXA9PJ6T",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -94235.56,
+     62090.3,
+     1174.328
+    ],
+    "rot": [
+     3.17949,
+     0.04445,
+     0.70644
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:200656",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s125"
+   },
+   "n": 193,
+   "stroke": 97,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK120SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -94235.56,
+     62090.3,
+     1174.328
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK120SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 194,
+   "stroke": 97,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.ZTNXYBG9N5E1D5HD12EH2HYRKQ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.ZTNXYBG9N5E1D5HD12EH2HYRKQ",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -98593.07,
+     80840.71,
+     1064.668
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20027A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "w28"
+   },
+   "n": 195,
+   "stroke": 98,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK199SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -98593.07,
+     80840.71,
+     1064.668
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK199SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 196,
+   "stroke": 98,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK011QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71632.33,
+     67863.42,
+     447.69
+    ]
+   },
+   "after": {
+    "pos": [
+     -71632.33,
+     67863.42,
+     466.4
+    ]
+   },
+   "n": 197,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK012QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71606.48,
+     67904.22,
+     431.69
+    ]
+   },
+   "after": {
+    "pos": [
+     -71606.48,
+     67904.22,
+     450.4
+    ]
+   },
+   "n": 198,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK013QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71606.48,
+     67904.22,
+     417.69
+    ]
+   },
+   "after": {
+    "pos": [
+     -71606.48,
+     67904.22,
+     436.4
+    ]
+   },
+   "n": 199,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK014QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71606.48,
+     67904.22,
+     403.69
+    ]
+   },
+   "after": {
+    "pos": [
+     -71606.48,
+     67904.22,
+     422.4
+    ]
+   },
+   "n": 200,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK015QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71606.48,
+     67904.22,
+     389.69
+    ]
+   },
+   "after": {
+    "pos": [
+     -71606.48,
+     67904.22,
+     408.4
+    ]
+   },
+   "n": 201,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK045QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85715.1,
+     84563.67,
+     393.08
+    ]
+   },
+   "after": {
+    "pos": [
+     -85715.1,
+     84563.67,
+     409.5
+    ]
+   },
+   "n": 202,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK046QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85762.12,
+     84552.64,
+     377.08
+    ]
+   },
+   "after": {
+    "pos": [
+     -85762.12,
+     84552.64,
+     393.5
+    ]
+   },
+   "n": 203,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK047QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85762.12,
+     84552.64,
+     363.08
+    ]
+   },
+   "after": {
+    "pos": [
+     -85762.12,
+     84552.64,
+     379.5
+    ]
+   },
+   "n": 204,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK048QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85762.12,
+     84552.64,
+     349.08
+    ]
+   },
+   "after": {
+    "pos": [
+     -85762.12,
+     84552.64,
+     365.5
+    ]
+   },
+   "n": 205,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK049QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85762.12,
+     84552.64,
+     335.08
+    ]
+   },
+   "after": {
+    "pos": [
+     -85762.12,
+     84552.64,
+     351.5
+    ]
+   },
+   "n": 206,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK055QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84523.26,
+     80513.17,
+     341.83
+    ]
+   },
+   "after": {
+    "pos": [
+     -84523.26,
+     80513.17,
+     264.4
+    ]
+   },
+   "n": 207,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK056QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84561.97,
+     80484.29,
+     325.83
+    ]
+   },
+   "after": {
+    "pos": [
+     -84561.97,
+     80484.29,
+     248.4
+    ]
+   },
+   "n": 208,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK057QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84561.97,
+     80484.29,
+     311.83
+    ]
+   },
+   "after": {
+    "pos": [
+     -84561.97,
+     80484.29,
+     234.4
+    ]
+   },
+   "n": 209,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK058QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84561.97,
+     80484.29,
+     297.83
+    ]
+   },
+   "after": {
+    "pos": [
+     -84561.97,
+     80484.29,
+     220.4
+    ]
+   },
+   "n": 210,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK059QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84561.97,
+     80484.29,
+     283.83
+    ]
+   },
+   "after": {
+    "pos": [
+     -84561.97,
+     80484.29,
+     206.4
+    ]
+   },
+   "n": 211,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK070QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81808.33,
+     75342.94,
+     277.48
+    ]
+   },
+   "after": {
+    "pos": [
+     -81808.33,
+     75342.94,
+     267.4
+    ]
+   },
+   "n": 212,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK071QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81854.12,
+     75358.32,
+     261.48
+    ]
+   },
+   "after": {
+    "pos": [
+     -81854.12,
+     75358.32,
+     251.4
+    ]
+   },
+   "n": 213,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK072QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81854.12,
+     75358.32,
+     247.48
+    ]
+   },
+   "after": {
+    "pos": [
+     -81854.12,
+     75358.32,
+     237.4
+    ]
+   },
+   "n": 214,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK073QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81854.12,
+     75358.32,
+     233.48
+    ]
+   },
+   "after": {
+    "pos": [
+     -81854.12,
+     75358.32,
+     223.4
+    ]
+   },
+   "n": 215,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK074QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81854.12,
+     75358.32,
+     219.48
+    ]
+   },
+   "after": {
+    "pos": [
+     -81854.12,
+     75358.32,
+     209.4
+    ]
+   },
+   "n": 216,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK119QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88348.02,
+     79333.8,
+     257.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -88348.02,
+     79333.8,
+     319.1
+    ]
+   },
+   "n": 217,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK120QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88385.0,
+     79302.74,
+     241.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -88385.0,
+     79302.74,
+     303.1
+    ]
+   },
+   "n": 218,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK121QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88385.0,
+     79302.74,
+     227.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -88385.0,
+     79302.74,
+     289.1
+    ]
+   },
+   "n": 219,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK122QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88385.0,
+     79302.74,
+     213.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -88385.0,
+     79302.74,
+     275.1
+    ]
+   },
+   "n": 220,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK122SWAPL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -96545.03,
+     55758.36,
+     995.615
+    ],
+    "base": "Skyrim.esm:088238",
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK122SWAP",
+     "dz": 8.9
+    }
+   },
+   "after": {
+    "pos": [
+     -96545.03,
+     55758.36,
+     1007.988
+    ],
+    "base": "Skyrim.esm:0AF8BA",
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK122SWAP",
+     "dz": -87.6
+    }
+   },
+   "n": 221,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK123QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88385.0,
+     79302.74,
+     199.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -88385.0,
+     79302.74,
+     261.1
+    ]
+   },
+   "n": 222,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK148QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82567.99,
+     61356.22,
+     293.75
+    ]
+   },
+   "after": {
+    "pos": [
+     -82567.99,
+     61356.22,
+     303.2
+    ]
+   },
+   "n": 223,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK149QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82612.96,
+     61338.59,
+     277.75
+    ]
+   },
+   "after": {
+    "pos": [
+     -82612.96,
+     61338.59,
+     287.2
+    ]
+   },
+   "n": 224,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK150QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82612.96,
+     61338.59,
+     263.75
+    ]
+   },
+   "after": {
+    "pos": [
+     -82612.96,
+     61338.59,
+     273.2
+    ]
+   },
+   "n": 225,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK151QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82612.96,
+     61338.59,
+     249.75
+    ]
+   },
+   "after": {
+    "pos": [
+     -82612.96,
+     61338.59,
+     259.2
+    ]
+   },
+   "n": 226,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK152QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82612.96,
+     61338.59,
+     235.75
+    ]
+   },
+   "after": {
+    "pos": [
+     -82612.96,
+     61338.59,
+     245.2
+    ]
+   },
+   "n": 227,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK210QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71712.13,
+     73986.14,
+     414.49
+    ]
+   },
+   "after": {
+    "pos": [
+     -71712.13,
+     73986.14,
+     424.3
+    ]
+   },
+   "n": 228,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK211QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71692.48,
+     74030.26,
+     398.49
+    ]
+   },
+   "after": {
+    "pos": [
+     -71692.48,
+     74030.26,
+     408.3
+    ]
+   },
+   "n": 229,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK212QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71692.48,
+     74030.26,
+     384.49
+    ]
+   },
+   "after": {
+    "pos": [
+     -71692.48,
+     74030.26,
+     394.3
+    ]
+   },
+   "n": 230,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK213QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71692.48,
+     74030.26,
+     370.49
+    ]
+   },
+   "after": {
+    "pos": [
+     -71692.48,
+     74030.26,
+     380.3
+    ]
+   },
+   "n": 231,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK214QGPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71692.48,
+     74030.26,
+     356.49
+    ]
+   },
+   "after": {
+    "pos": [
+     -71692.48,
+     74030.26,
+     366.3
+    ]
+   },
+   "n": 232,
+   "stroke": 99,
+   "at": "2026-12-19T16:53:05Z"
+  }
+ ]
+}

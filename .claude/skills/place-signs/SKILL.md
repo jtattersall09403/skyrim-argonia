@@ -67,7 +67,10 @@ upright stands on the corner off every way (its corridor plus 60), its crossbar 
 the pole from 175 down, 25 apart at most, turned `(pi - heading) mod 2pi` (`tools/newworld/signposts.py`
 `arm_rz`, the post's origin from `POST_POLE_X`). Each piece is placed by hand with `look <place> place <base> x,y
 --above 190.7|175.. --on ground --rot <deg> --shown "To the Hist Square"` (the post `--shown "Signpost"`); the build
-makes one named activator a name. Design them with the place's lights (`place-light`, A fork by night), from a
+makes one named activator a name. The `above` seat reads the ground at the post's origin, 48 units off its pole: where
+the ground there and under the pole differ by more than a few units (a bank, a ditch's edge), the post is set at the
+pole's ground plus 190.7 and seated `free`, the boards still `on` it, and `draft check`'s sign check then finds the
+pole in the ground. Design them with the place's lights (`place-light`, A fork by night), from a
 plan of the place's forks, and look at each from every way in.
 
 **Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows;

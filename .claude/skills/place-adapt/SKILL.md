@@ -57,7 +57,9 @@ doors exactly as designed, part of the building; the swap pass touches only loos
    old one's was. Set the new piece to its maker's scale (`scale <piece> 1` unless its maker places it otherwise),
    since the old piece's scale was chosen for the old mesh, then seat it as the original was held: a hung piece moved
    so its hook meets the rope's or beam's end. Read the answer: the footprint before and after, what the new mesh
-   cuts into (move or turn it till nothing is listed), and a lantern's light carried with it. `--same` swaps every
+   cuts into (move or turn it till nothing is listed), and the light: a lantern takes the light its maker pairs with it
+(the swap adds it), and the old fixture's source light, bound to the old mesh's offset, is deleted, since `draft
+check` holds a source light at its source offset from its fixture. `--same` swaps every
    piece of that base in the space at once. `draft check` fails a loose body with nothing under it (falls.py).
 5. Look at the before and after, and at the room or group as a whole: does it now read as this place's?
 
