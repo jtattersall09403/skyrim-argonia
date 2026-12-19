@@ -229,11 +229,14 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
   wider scope moves no ground, and a stage run twice on the same inputs writes the same output: the placement
   places the same references, a patch applied again writes the same rows. The world file comes out the same bytes
   however often its map data is applied.
-- **A code change proved to leave a stage's output as it was** is recorded, not rerun: one row a read in
-  `newworld/sources/rebuild_same_output.jsonl` (the stage, the read, the digest its record holds, the proof: the
-  stage run on a copy of main's output and its files compared, every one the same), then `rebuild.sh rekey` takes
-  the record as current under today's code and fills the narrow runs' stores from the standing output. A change
-  with no such proof runs its stage.
+- **A change proved to leave a stage's output as it was** is recorded, not rerun: one row a read in
+  `newworld/sources/rebuild_same_output.jsonl` (the stage, the read, the digest its record holds, the proof). The
+  proof is one of: the stage run on a copy of main's output and its files compared, every one the same; the stage's
+  command run in the lane's own tree over a tracked output (the database: `build_db`, then `git status` clean); or
+  the changed lines guarded by a value no input of the stage holds (a `floor` key no shard carries, found by grep).
+  Then `rebuild.sh rekey` in the main tree takes the record as current under today's digests and fills the narrow
+  runs' stores from the standing output. A lane that commits a stage's tracked output it rebuilt by hand (the
+  database) writes this row in the same commit. A change with no such proof runs its stage.
 - **Ids stay.** Form ids are registered, never renumbered: `newworld/sources/world_formids.json` holds the id of
   every land texture, water type, blend, region and copied base by its name, a new one takes the next id of its
   kind's block, and an entry is never edited or removed. Cells and atmosphere records are placed by formula, and
@@ -363,8 +366,12 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
 - The stage reads more of a file than it uses: name only what it uses. A field list (`refs.jsonl#pos`), the cells a
   position falls in (`#cells:pos`, for a stage that works per cell), which files exist (`#exists`), the columns of a
   table (`db:place[id,world_x]`), or another stage's output by its content digest (`relief/read/done.json#content,off`,
-  never a record of that stage's inputs). Add the old name to `WIDER` in `rebuild.py` and run `rebuild.sh rekey`
-  once in the main tree: it records again, under the narrower names, every stage that was current, and runs nothing.
+  never a record of that stage's inputs), what the reader's own functions return from a file
+  (`map/teleports.json#fn=tools.newworld.ecology.place:landings,held_cells`: the ecology and dressing take the
+  landings and named cells, never the creature spots those functions leave out), or a check of the read-back by the
+  code of the groups it runs (`verifygroups:relief`, which `check_code_specs` gives a `verify --only/--skip` check).
+  Add the old name to `WIDER` in `rebuild.py` and run `rebuild.sh rekey` once in the main tree: it records again,
+  under the narrower names, every stage that was current, and runs nothing.
 
 - The changed thing does not reach the output (a constant of the navmesh's shard reading in a file the plants'
   placing also imports): the stage's reads are too wide. Cure it in the stage table before running: move what the

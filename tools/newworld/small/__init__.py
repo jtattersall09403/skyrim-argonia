@@ -526,7 +526,8 @@ def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = F
 def code_specs(s) -> list[str]:
     """What of a stage's reads is code, script, plan or settings: the tracked files under tools/ and infra/, and the
     modules its checks run."""
-    return [r for r in (*s.reads, *s.check_reads) if r.startswith(("src:tools/", "src:infra/"))] + [f"code:{m}" for m in s.check_code]
+    from tools.newworld import rebuild
+    return [r for r in (*s.reads, *s.check_reads) if r.startswith(("src:tools/", "src:infra/"))] + [rebuild.code_spec(m) for m in s.check_code]
 
 
 def unproven(real_tree, stale: list, state: Path | None = None) -> list[str]:

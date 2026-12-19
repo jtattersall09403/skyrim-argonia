@@ -214,6 +214,11 @@ PLACE_APPROACH = ("src:newworld/places/*/arrival.json#x,y", "src:newworld/places
                   "src:newworld/places/*/spaces/exterior/refs.jsonl#base,pos",
                   "src:tools/newworld/ecology/approach.py", "src:newworld/sources/ecology/skyrim_villages.json",
                   "src:tools/newworld/ecology/swarm.py")
+# What the ecology's readers read of the teleports (ecology/place.py landings and held_cells, the only two that open
+# it): the landings and named cells that keep wildlife clear, never the creature spots, which they leave out. A key of
+# the form `#fn=<module>:<function>,...` digests what those functions return on the plugin folder.
+TELEPORTS = "out:newworld/plugin/map/teleports.json"
+TELEPORTS_CLEAR = TELEPORTS + "#fn=tools.newworld.ecology.place:landings,held_cells"
 # A read named more narrowly than a stage's record names it: the record stands while the wider read it holds is
 # unchanged (the narrower one is then unchanged too), and is carried to the narrower name (Tree.carry).
 NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: "src:newworld/places/*/place.json",
@@ -226,6 +231,7 @@ WIDER = {"out:newworld/relief/read/done.json#content,off": "out:newworld/relief/
          "src:newworld/places/*/spaces/exterior/refs.jsonl#exists": "src:newworld/places/*/spaces/exterior/refs.jsonl",
          "src:newworld/places/*/spaces/exterior/refs.jsonl#pos": "src:newworld/places/*/spaces/exterior/refs.jsonl",
          "src:newworld/sources/travel/network.json": "src:newworld/sources/travel/**/*",
+         TELEPORTS_CLEAR: TELEPORTS,
          "src:newworld/places/*/spaces/exterior/refs.jsonl#cells:pos": ("src:newworld/places/*/spaces/exterior/refs.jsonl",
                                                                          "src:newworld/places/*/spaces/exterior/refs.jsonl#pos")}
 
@@ -365,7 +371,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("landings", "every teleport has its landing: dry land in each place's cell, each walk check's water near it",
           checks=((PY, "-m", "tools.newworld.teleports", "landings", "--plugin", PLUGIN),),
           reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, *BUILT_PLACES, "src:tools/newworld/teleports.py",
-                 "src:tools/newworld/world/units.py"),
+                 "src:newworld/sources/precision/creature_spots.json", "src:tools/newworld/world/units.py"),
           gb=1.0, minutes=0.3),
     Stage("relief-layer", "the relief layer: new hills over the fixed ground, one added layer of height shaped round "
                           "every place and road where they stand, switched by newworld/sources/relief/layers.json "
@@ -542,7 +548,6 @@ STAGES: tuple[Stage, ...] = (
           after=("tools",),
           reads=(*ORIGIN, "src:newworld/sources/atmosphere/*.json", "src:newworld/sources/identity/*.json", "src:tools/newworld/sound.py",
                  "src:newworld/sources/soundscape/*.json", "src:tools/newworld/soundscape.py", "db:atmosphere_class", "db:region_atmosphere",
-                 "src:tools/ArgoniaPlugin/NewWorldAtmosphere.cs",
                  f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Update.esm", f"ext:{GAME}/Tropical Skyrim.esp", "src:tools/newworld/atmosphere.py",
                  "src:tools/newworld/looks.py", DBPY),
           writes=("out:newworld/plugin/atmosphere.json",), gb=0.5, minutes=0.2, lock="dotnet"),
@@ -611,7 +616,7 @@ STAGES: tuple[Stage, ...] = (
                   (PY, "-m", "tools.newworld.ecology.harvest", "check", "--out", PLUGIN),
                   (PY, "-m", "tools.newworld.ecology.roster_check"),
                   (PY, "-m", "tools.newworld.ecology.anim_audit", "--actors", PLUGIN + "/ecology/actors.json", "--esm", "")),
-          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
+          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, TELEPORTS_CLEAR,
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/thicken.py", "src:tools/newworld/ecology/foes.py", "src:tools/newworld/ecology/looks.py", "src:tools/newworld/ecology/people.py", "src:newworld/sources/ecology/skyrim_roads.json", "src:tools/newworld/ecology/seen.py", "src:tools/newworld/ecology/grass.py", "src:newworld/sources/ecology/grass_heights.json", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
                  "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR,
@@ -625,7 +630,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("dressing", "the small signature things of each region (two kinds no neighbour has), by Skyrim's rate per sort; checked",
           cmds=((PY, "-m", "tools.newworld.dressing.place", "run"),),
           checks=((PY, "-m", "tools.newworld.dressing.place", "check"),),
-          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
+          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, TELEPORTS_CLEAR,
                  "db:cell", "src:newworld/sources/dressing/**/*", "src:newworld/sources/identity/adjacency.json",
                  "src:newworld/sources/terrain_held.json", "src:tools/newworld/dressing/place.py", "src:tools/newworld/dressing/hang_points.py", "src:tools/newworld/place/seat.py", "src:tools/newworld/place/audit.py", "src:tools/navmesh/pose.py",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/world/texture.py", "src:tools/newworld/assets_audit.py",
@@ -725,10 +730,40 @@ def check_modules(argv: tuple) -> list[str]:
     return [argv[i + 1] for i, t in enumerate(argv[:-1]) if t == "-m"]
 
 
+VERIFY = "tools.newworld.verify"
+
+
+def verify_groups(argv: tuple) -> list[str] | None:
+    """The read-back's groups a `verify` check runs (`--only a,b`, or every group but `--skip a,b`), else None."""
+    if VERIFY not in check_modules(argv):
+        return None
+    from tools.newworld import verify
+    a = list(argv)
+    if "--only" in a:
+        return sorted(a[a.index("--only") + 1].split(","))
+    skip = set(a[a.index("--skip") + 1].split(",")) if "--skip" in a else set()
+    return sorted(g for g in verify.GROUPS if g not in skip)
+
+
+def check_code_specs(argv: tuple) -> list[str]:
+    """What a check's own code is keyed by: each module it runs, whole (`code:`); the read-back by the code of the
+    groups it runs alone (`verifygroups:`, verify.group_keys), so an edit to another group leaves it current."""
+    g = verify_groups(argv)
+    return [f"verifygroups:{','.join(g)}" if m == VERIFY and g is not None else m for m in check_modules(argv)]
+
+
+def code_spec(m: str) -> str:
+    """The read a check_code entry names: a module's whole code (`code:<module>`), or a spec as it stands."""
+    return m if ":" in m else f"code:{m}"
+
+
 # each stage's checks are read by their own code: the modules they run, with all they import
 STAGES = tuple(s if s.check_code else
-               __import__("dataclasses").replace(s, check_code=tuple(dict.fromkeys(m for c in s.checks for m in check_modules(c))))
+               __import__("dataclasses").replace(s, check_code=tuple(dict.fromkeys(m for c in s.checks for m in check_code_specs(c))))
                for s in STAGES)
+
+# a read-back check keyed by its groups' code was keyed by verify's whole code before (rekey moves its record)
+WIDER.update({m: "code:" + VERIFY for s in STAGES for m in s.check_code if m.startswith("verifygroups:")})
 
 # every stage that reads the ground or the landcover after ground-patch reads the relief's heights too (relief_read.py),
 # so switching the relief makes it stale; the fixed base's stages never read it (their plants and creatures move only
@@ -917,6 +952,28 @@ class Tree:
                 return "unreadable"
         return self._remembered(p, f"{p}#{','.join(names)}", fields)
 
+    def _fn_digest(self, p: Path, spec: str) -> str:
+        """`<module>:<f>,<g>`: the digest of what each function returns, called with the folder that holds the
+        stage's plugin (the file's parent's parent: map/teleports.json -> plugin), read afresh each time. The
+        reader's own code and the other files the functions open are reads of the stage beside it."""
+        import importlib
+        if not p.exists():
+            return "absent"
+        mod, _, names = spec.partition(":")
+        m = importlib.import_module(mod)
+
+        def norm(v):
+            if isinstance(v, (set, frozenset)):
+                return sorted(norm(x) for x in v)
+            if isinstance(v, dict):
+                return {str(k): norm(x) for k, x in v.items()}
+            if isinstance(v, (list, tuple)):
+                return [norm(x) for x in v]
+            return v
+
+        got = {n: norm(getattr(m, n)(p.parent.parent)) for n in names.split(",")}
+        return hashlib.sha256(json.dumps(got, sort_keys=True).encode()).hexdigest()[:20]
+
     def _idspace_rows(self, p: Path, names: list[str]) -> str:
         """The digest of the named rows (allocators) of the form id table, each row's range and nothing else."""
         if not p.exists():
@@ -980,6 +1037,15 @@ class Tree:
             return f"{p.stat().st_size}:{p.stat().st_mtime_ns}" if p.exists() else "absent"
         if kind in ("laid", "laidmodels"):
             return self._laid_digest(rest, kind == "laidmodels")
+        if kind == "verifygroups":       # the read-back's named groups by their own code (verify.group_keys)
+            from tools.newworld import verify
+            me = self.repo / "tools/newworld/verify.py"
+            if not me.exists():
+                return "absent"
+            try:
+                return self.key_of(verify.group_keys(rest.split(","), "", "", repo=self.repo, me=me))
+            except (StopIteration, SyntaxError, KeyError, ValueError):    # not the read-back as written: the whole file
+                return "file:" + self._file_sha(me)
         if kind == "db":
             m = re.fullmatch(r"([a-z_]+)(?:\{([a-z_]+)=([^}]*)\})?(?:\[(.*)\])?", rest)
             p = self.db / f"{m.group(1)}.jsonl"
@@ -1001,6 +1067,8 @@ class Tree:
             return h.hexdigest()[:20]
         root = self.repo if kind == "src" else self.out
         path, _, fields = rest.partition("#")
+        if fields.startswith("fn="):     # what the named functions of a reader return on the file's folder
+            return self._fn_digest(root / path, fields[3:])
         if fields and path.endswith("idspace.py"):
             return self._idspace_rows(root / path, fields.split(","))
         if fields == "exists":           # which files there are, never what is in them
@@ -1038,7 +1106,7 @@ class Tree:
         return h.hexdigest()[:20]
 
     def inputs(self, s: Stage) -> dict:
-        d = {spec: self.digest(spec) for spec in s.reads + s.check_reads + tuple(f"code:{m}" for m in s.check_code)}
+        d = {spec: self.digest(spec) for spec in s.reads + s.check_reads + tuple(code_spec(m) for m in s.check_code)}
         d["commands"] = hashlib.sha256(json.dumps(s.cmds).encode()).hexdigest()[:20]
         d["checks"] = hashlib.sha256(json.dumps(s.checks).encode()).hexdigest()[:20]
         return d
@@ -1050,7 +1118,7 @@ class Tree:
     def check_key(self, s: Stage, argv: tuple, inputs: dict, bkey: str) -> str:
         """One check's key: the build it judges, what the stage's checks alone read, and its own code."""
         return self.key_of({"argv": list(argv), "built": bkey, **{k: inputs[k] for k in s.check_reads},
-                            **{f"code:{m}": inputs.get(f"code:{m}") or self.digest(f"code:{m}") for m in check_modules(argv)}})
+                            **{code_spec(m): inputs.get(code_spec(m)) or self.digest(code_spec(m)) for m in check_code_specs(argv)}})
 
     @staticmethod
     def key_of(inputs: dict) -> str:
@@ -2408,16 +2476,17 @@ def rekey(tree: Tree) -> list[str]:
         word = "key" if st.get("key") else "proved" if st.get("proved") else None
         if not word or st.get("running") or st[word] != tree.key_of(was):
             continue
-        now = set(s.reads + s.check_reads + tuple(f"code:{m}" for m in s.check_code)) | {"commands", "checks"}
+        now = set(s.reads + s.check_reads + tuple(code_spec(m) for m in s.check_code)) | {"commands", "checks"}
         added = {k for k, v in same_output(tree.repo).get(s.name, {}).items() if v == "absent"}   # a read added, proved
         if any(k not in was and k not in added and not any(w in was for w in wider(k)) for k in now):
             continue
         cur = tree.inputs(s)
-        if all((cur.get(k) if k in now else tree.digest(k)) == v for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
+        same = same_output(tree.repo).get(s.name, {})
+        if all((cur.get(k) if k in now else tree.digest(k)) == v or same.get(k) == v
+               for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
             ok[s.name] = (s, st, word)
             continue
         from tools.newworld import codekey     # a record keyed by its sources' bytes (before codekey.code_digest)
-        same = same_output(tree.repo).get(s.name, {})
         codekey.set_legacy(True)
         try:
             old = Tree(repo=tree.repo)

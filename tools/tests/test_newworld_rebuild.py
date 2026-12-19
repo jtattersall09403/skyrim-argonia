@@ -136,7 +136,8 @@ def test_each_stage_reads_the_code_its_tool_runs_on(s):
     """A stage goes stale with an edit to any file its commands import; a check's own imports may be check_reads."""
     no_lazy = {f for (n, f) in NO_LAZY if n == s.name}
     from tools.newworld import codekey
-    by_code = [str(f.relative_to(REPO)) for m in s.check_code for f in codekey.closure(m)]   # the checks' own code, read whole
+    by_code = [str(f.relative_to(REPO)) for m in s.check_code                               # the checks' own code
+               for f in codekey.closure(R.VERIFY if m.startswith("verifygroups:") else m)]
     for cmds, specs in ((s.cmds, s.reads), (s.checks, s.reads + s.check_reads)):
         globs = [r[4:].partition("#")[0] for r in specs if r.startswith("src:")] + (by_code if cmds is s.checks else [])
         files = set().union(*[code_read(m, no_lazy) for c in cmds for m in R.tool_modules(c)]) if cmds else set()
@@ -747,6 +748,9 @@ def touch(t: Tree, spec: str, n: int) -> None:
         p.parent.mkdir(parents=True, exist_ok=True)
         if path.endswith("idspace.py"):             # the form id table: the named rows' ranges
             p.write_text("RANGES = (" + "".join(f'("{f}", {n}, {n + 1}, "x", 0),' for f in fields.split(",")) + ")\n")
+            return
+        if fields.startswith("fn="):                 # a read by the reader's functions (the teleports): a landing moved
+            p.write_text(json.dumps({"teleports": [{"coc": "c", "x": n, "y": n, "kind": "place"}], "cells": []}))
             return
         if fields.startswith("cells:"):              # a read of the cells a position falls in: a cell further on
             p.write_text(json.dumps({fields[6:]: [4096.0 * (n + 1), 0.0, 0.0]}))
@@ -1536,3 +1540,66 @@ def test_a_proved_same_output_row_names_the_stage_its_read_and_the_digest_it_tak
     f.write_text(json.dumps({"stage": "esm", "read": "src:a.cs", "was": "abc", "proof": "849,652 records the same"}) + "\n")
     assert R.same_output(tmp_path) == {"esm": {"src:a.cs": "abc"}}
     assert R.same_output(tmp_path / "none") == {}
+
+
+def test_a_proved_same_output_row_lets_rekey_take_a_record_under_todays_digests(tmp_path, monkeypatch):
+    t = _rows_tree(tmp_path, "src:p.jsonl")
+    R.run(t, check_first=False)
+    was = t.stamp(t.by_name["a"])["inputs"]["src:p.jsonl"]
+    (tmp_path / "p.jsonl").write_text('{"pos": [10, 10, 0], "base": "prose only"}\n')
+    monkeypatch.setattr(R, "not_the_writer", lambda tree: None)
+    assert R.rekey(t) == [] and states(t) == {"a": "stale"}
+    (tmp_path / R.SAME_OUTPUT).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / R.SAME_OUTPUT).write_text(json.dumps({"stage": "a", "read": "src:p.jsonl", "was": was, "proof": "t"}) + "\n")
+    assert R.rekey(t) == ["a"] and states(t) == {"a": "current"} and runs(t, "a") == 1
+
+
+def _fn_tree(tmp_path, monkeypatch):
+    (tmp_path / "fnmod_t.py").write_text(
+        "import json\n"
+        "def kept(plugin):\n"
+        "    d = json.loads((plugin / 'map/t.json').read_text())\n"
+        "    return {r['coc'] for r in d['rows'] if r['kind'] != 'creature'}\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    (tmp_path / "out/plugin/map").mkdir(parents=True)
+    (tmp_path / "out/plugin/map/t.json").write_text(json.dumps({"rows": [{"coc": "A", "kind": "place"}]}))
+    st = (Stage("a", "reads what kept() returns", cmds=(cat("p.jsonl", "a.txt", "a.runs"),),
+                reads=("out:plugin/map/t.json#fn=fnmod_t:kept",), writes=("out:a.txt",)),)
+    (tmp_path / "p.jsonl").write_text("{}\n")
+    return Tree(repo=tmp_path, stages=st, py=sys.executable)
+
+
+def test_a_reader_key_by_function_ignores_rows_the_function_leaves_out(tmp_path, monkeypatch):
+    t = _fn_tree(tmp_path, monkeypatch)
+    R.run(t, check_first=False)
+    f = tmp_path / "out/plugin/map/t.json"
+    f.write_text(json.dumps({"rows": [{"coc": "A", "kind": "place"}, {"coc": "C", "kind": "creature"}]}))
+    assert states(t) == {"a": "current"}
+    f.write_text(json.dumps({"rows": [{"coc": "B", "kind": "place"}]}))
+    assert states(t) == {"a": "stale"}
+
+
+def test_the_ecology_readers_take_the_teleports_by_what_their_functions_read():
+    by = {s.name: s for s in R.STAGES}
+    for n in ("ecology-patch", "dressing"):
+        assert R.TELEPORTS_CLEAR in by[n].reads and R.TELEPORTS not in by[n].reads
+    assert R.WIDER[R.TELEPORTS_CLEAR] == R.TELEPORTS
+
+
+def test_a_read_back_check_is_keyed_by_the_code_of_the_groups_it_runs():
+    by = {s.name: s for s in R.STAGES}
+    assert by["relief"].check_code == ("verifygroups:relief",)
+    rb = by["readback"].check_code[0]
+    assert rb.startswith("verifygroups:") and not {"relief", "lod", "deploy", "places"} & set(rb[13:].split(","))
+    assert R.verify_groups((PY, "-m", R.VERIFY, "--only", "relief")) == ["relief"]
+    assert R.verify_groups((PY, "-m", "tools.newworld.border")) is None
+    assert R.WIDER["verifygroups:relief"] == "code:" + R.VERIFY
+    from tools.newworld import verify
+    t = Tree()
+    assert t.digest("verifygroups:relief") == t.key_of(verify.group_keys(["relief"], "", ""))
+
+
+def test_atmosphere_reads_no_writer_cs_and_landings_reads_the_creature_spots():
+    by = {s.name: s for s in R.STAGES}
+    assert not [r for r in by["atmosphere"].reads if r.endswith(".cs")]
+    assert "src:newworld/sources/precision/creature_spots.json" in by["landings"].reads
