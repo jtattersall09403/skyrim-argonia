@@ -213,7 +213,7 @@ in all of them from the rank of Breaker (quest 9). Each is a small addition to i
 | Truowa | a room of a merchant's house on the lake shore (a merchant manor interior of Lilmoth) |
 | Alten Corimont | a room of the lodging house by the docks, where the raft-masters winter (the Lodging House interior of Alten Meerhleel) |
 | Helstrom | a room dug under the Market Cave's floor, reached by a hatch behind the market's stalls and a ladder down (one of the Argonian house interiors of Black Marsh & Valenwood's Helstrom, the town's own source) |
-| Gideon | a room of Haelga's Bunkhouse (a Riften interior), set aside for people the Brethren have not yet carried out |
+| Gideon | the north vesting room of the Temple of Dibella's cloister (the city kit's room), set aside by the priestess for people the Brethren have not yet carried out |
 | Soulrest | a room of a house of Solitude (Erikur's house), set aside in the same way |
 | Archon | a room of a dockhouse of Baan Malur, set aside in the same way |
 | Lilmoth | a room of Mergua's Bunkhouse (Lilmoth's own interior), set aside in the same way |

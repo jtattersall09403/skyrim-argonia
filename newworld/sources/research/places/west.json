@@ -5,7 +5,7 @@
    "name": "Gideon",
    "status": "inhabited",
    "held_by": "The Gideon civic council in the old Governor's Mansion, over a Lukiul Argonian majority with Nibenese-descended families",
-   "population": 64,
+   "population": 55,
    "footprint_radius_m": 300,
    "siting": "coast",
    "danger_band_id": "D0",
@@ -82,7 +82,7 @@
     },
     {
      "aspect": "people",
-     "text": "Most people are Lukiul Argonians who speak Cyrodiilic, trade with outsiders and stand apart from Argonian philosophy, beside Nibenese-descended families two centuries settled. Archein families survive as landholders and council servants. Some sixty people live inside the walls; Khajiit and Bosmer traders pass through.",
+     "text": "Most people are Lukiul Argonians who speak Cyrodiilic, trade with outsiders and stand apart from Argonian philosophy, beside Nibenese-descended families two centuries settled. Archein families survive as landholders and council servants. Some fifty-five people live inside the walls; Khajiit and Bosmer traders pass through.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -390,7 +390,30 @@
      "tier": "EXTRAPOLATED",
      "source": "story/design/quests/36-cast-roster.md (Drusus Faleria, a fixer of the Ruction Ring under Gideon); the record's gives (fence)"
     }
-   ]
+   ],
+   "the_state": {
+    "xeech-leel": {
+     "text": "None of the party's people live in Gideon, because the civic council refuses the Archwardens inside its walls and denies the Xeech-Leel's claim to rule the city; it carries no banner of theirs. The party is felt at the edges: the Archwardens of Fort Silvermoth hold the toll chain on the coast road and those of Fort Rustmoth levy goods bound for Gideon, and the council deals with their captains at the toll gate as it must, politely and in writing. Most of Gideon's Lukiul think of the party as the heirs of the An-Xileel who killed their grandparents in 4E 48; the Saxhleel of the water district are less sure, and some say a Hist cutting should answer to the trees and not to a clerk's deed.",
+     "people": [],
+     "hooks": "The captain of the watch wants the smuggler held in Fort Silvermoth's stockade handed over to Gideon's court. A Gideon trader who would not pay the Xeech-Leel's toll is held at Slough Point's fort.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §4 (Gideon and Lilmoth keep the Xeech-Leel at arm's length); story/design/quests/lines/merchants.md (Fort Silvermoth); place ties fort-silvermoth, fort-rustmoth, slough-point"
+    },
+    "toh-reel-ka": {
+     "text": "The order has no handler in Gideon, but it watches the Hist cutting in the garden outside the Causeway Gate and the people who come to Gideon for the Hist's sake. Heem-Tolu, the keeper of the rootworm stop, sends word up the rootworm to the runners of Helstrom of who asks after the trees and the old relics, and does not ask what is done with it: that is how Nesh-Deeka already knows the Unbound have been asking in Gideon. To the city, and to a Voh-Vastei arriving by the rootworm, she is only the keeper of the stop.",
+     "people": [
+      {
+       "name": "Heem-Tolu",
+       "job": "passes word to the order's runners without asking what is done with it",
+       "trade": "keeper of the rootworm stop",
+       "household": "Home20"
+      }
+     ],
+     "hooks": "Nothing she says names the order; a player of the order who asks her about the Unbound hears what she sent up the line.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §5 (handlers, and local people who pass things on); newworld/story/quests/main/mn06.yaml, mn08.yaml (Nesh-Deeka already knows)"
+    }
+   }
   },
   {
    "id": "giovesse",

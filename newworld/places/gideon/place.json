@@ -53,7 +53,7 @@
     },
     {
      "kind": "boat-stop",
-     "by": "Kharzaad, captain of the Soulrest coaster, at the kit's boatman spot on the quay"
+     "by": "Seeks-Kesh, the Soulrest coaster's pilot, at the kit's boatman station at the root of the second pier"
     },
     {
      "kind": "trader-general",
@@ -131,6 +131,37 @@
     "buildings": "61 rooms, each with its household or its workers (design.md)"
    },
    "hostiles": []
-  }
+  },
+  "add": [
+   {
+    "base": "King of the Murkmire.esp:0460D4",
+    "kind": "clutter",
+    "pos": [
+     -241138.7,
+     -7415.6
+    ],
+    "rot_z": 1.5708,
+    "scale": 0.5,
+    "dz": -10.0,
+    "need": 22,
+    "tier": "AGENT_INVENTED",
+    "key": "3",
+    "stop": "rootworm-stop",
+    "why": "the mouth of the rootworm's tunnel at the kit's rootworm stop on the paved bed at the centre of the Hist garden (stations outside 'rootworm stop', 3 by 5 m): King of the Murkmire's rootworm tunnel entrance, as at Helstrom, at half size to sit in the kit's reserved bed"
+   },
+   {
+    "base": "Skyrim.esm:000010",
+    "kind": "marker",
+    "pos": [
+     -240920.3,
+     -7240.6
+    ],
+    "map_marker": "Rootworm Stop (Gideon)",
+    "need": 22,
+    "tier": "AGENT_INVENTED",
+    "key": "4",
+    "why": "the map marker of the rootworm's stop in the Hist garden, at the kit's arriving traveller's spot beside the tunnel mouth (where MN06's rider comes up from Helstrom)"
+   }
+  ]
  }
 }
