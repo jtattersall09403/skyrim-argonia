@@ -35,3 +35,28 @@ def test_a_glyph_cut_into_pieces_fails_the_check(tmp_path):
 def test_edge_and_glow_numbers_are_the_chosen_ones():
     assert (mm.EDGE, mm.GLOW) == (0.045, 0.010)
     assert json.loads(mm.SKY.read_text())["skyrim_max_rim_share"] == 0.605
+
+
+def test_every_glyph_has_a_solid_core_and_fill_above_skyrims_lowest():
+    for t in mm.limits():
+        rings = mm.parse(mm.ART / f"{t}.svg")
+        assert mm.core(rings) >= mm.CORE_FLOOR, t
+        assert all(1 - v >= mm.FILL_FLOOR for v in mm.shares(rings).values()), t
+
+
+def test_a_glyph_of_thin_strokes_fails_the_check(tmp_path):
+    bars = "".join(f"M{20 + i * 120} 20 L{70 + i * 120} 20 L{70 + i * 120} 1000 L{20 + i * 120} 1000 Z" for i in range(8))
+    svg = f'<svg viewBox="0 0 1024 1024"><path fill="#fff" fill-rule="evenodd" d="{bars}"/></svg>'
+    for t in mm.limits():
+        (tmp_path / f"{t}.svg").write_text(svg)
+    out = io.StringIO()
+    assert not mm.check(art=tmp_path, out=out)
+    assert " OVER" in out.getvalue()
+
+
+def test_the_update_builds_and_lays_the_patched_swf_from_a_derived_folder():
+    from pathlib import Path
+    sh = (Path(mm.__file__).resolve().parents[2] / "infra/gpu-box/places_deploy.sh").read_text()
+    assert "tools.newart.mapmarkers build" in sh
+    assert "lay_step mapmarkers" in sh and "argonia-mapmarkers" in sh
+    assert "mapmarkers" in json.loads((Path(mm.__file__).resolve().parents[2] / "tools/output_versions.json").read_text())

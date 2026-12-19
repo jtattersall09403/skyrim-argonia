@@ -527,6 +527,7 @@ hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
 bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
 mn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-menus"
 sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
+mk_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mapmarkers"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 ey_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-eye"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
@@ -552,6 +553,10 @@ else red "signs: python -m tools.newart.signs check"; fi
 # the main menu and the loading screens (tools/newart/menus.py): the plates, the planes, the fonts and the loading menu
 keyed menus-build --version menus --tree newworld/sources/art --dir "$mn_dir" --reads -- "$hs_py" -m tools.newart.menus build \
   || red "menus: python -m tools.newart.menus build failed (above)"
+# the map markers (tools/newart/mapmarkers.py): SkyUI's own mapmarkerart.swf patched with our glyphs by FFDec on this
+# machine, laid as a derived folder like the menus (never committed)
+keyed mapmarkers-build --version mapmarkers --tree newworld/art/map-markers --dir "$mk_dir" --reads -- "$hs_py" -m tools.newart.mapmarkers build \
+  || red "map markers: python -m tools.newart.mapmarkers build failed (above)"
 mn_key=$(made_key menus "$mn_dir" newworld/sources/art/menus.json)
 if [ -n "$bonly" ]; then skip "menus check" "python -m tools.newart.menus check"
 elif key_fresh menus "$mn_key"; then echo "menus: the made menus and their check unchanged: kept"
@@ -604,6 +609,7 @@ hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
 bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
 mn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-menus"
 sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
+mk_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mapmarkers"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 ey_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-eye"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
@@ -613,10 +619,10 @@ mc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mcm"; [ -d "$mc_dir" 
 # share a real update refuses
 lay_plan() {
   local n plan nold ndel
-  for n in plugins hist-states banners menus signs still eye sway mcm faces stack bake start-proof record; do
+  for n in plugins hist-states banners menus mapmarkers signs still eye sway mcm faces stack bake start-proof record; do
     key_fresh "lay-$n" "$lay_key" 2>/dev/null && echo "  step $n: done for this build, skipped" || echo "  step $n: runs"
   done
-  for n in "argonia-hist-states=$hs_dir" "argonia-banners=$bn_dir" "argonia-menus=$mn_dir" "argonia-signs=$sg_dir" "argonia-still=$st_dir" \
+  for n in "argonia-hist-states=$hs_dir" "argonia-banners=$bn_dir" "argonia-menus=$mn_dir" "argonia-mapmarkers=$mk_dir" "argonia-signs=$sg_dir" "argonia-still=$st_dir" \
            "argonia-eye=$ey_dir" "argonia-sway=$sw_dir" "argonia-mcm=$mc_dir" "argonia-faces=$fc_dir"; do
     local tmp; tmp=$(mktemp); [ -d "${n#*=}" ] && tree_manifest "${n#*=}" > "$tmp" || : > "$tmp"
     plan=$(sync_plan "$KEY_DIR/sent/${n%%=*}.manifest" "$tmp" 2>/dev/null || true)
@@ -663,6 +669,7 @@ lay_step plugins "$lay_key" put_plugins
 lay_step hist-states "$lay_key" sync_dir "$hs_dir" C:/argonia/ours/derived-NewWorld/argonia-hist-states argonia-hist-states textures
 lay_step banners "$lay_key" sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/argonia-banners argonia-banners textures
 lay_step menus "$lay_key" sync_dir "$mn_dir" C:/argonia/ours/derived-NewWorld/argonia-menus argonia-menus textures meshes interface
+lay_step mapmarkers "$lay_key" sync_dir "$mk_dir" C:/argonia/ours/derived-NewWorld/argonia-mapmarkers argonia-mapmarkers interface
 lay_step signs "$lay_key" sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures
 lay_step still "$lay_key" sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes
 lay_step eye "$lay_key" sync_dir "$ey_dir" C:/argonia/ours/derived-NewWorld/argonia-eye argonia-eye meshes textures

@@ -154,6 +154,13 @@
    "tools/newart/menus.py"
   ]
  },
+ "mapmarkers": {
+  "version": 1,
+  "why": "the map markers' swf patched from SkyUI's own file, keyed by the glyphs it reads, from 2026-12-19",
+  "code": [
+   "tools/newart/mapmarkers.py"
+  ]
+ },
  "papyrus": {
   "version": 1,
   "why": "the scripts' compiled copies asked for by the scripts' content, never a file's time, from 2026-12-15",

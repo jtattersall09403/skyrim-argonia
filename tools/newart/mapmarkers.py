@@ -10,8 +10,10 @@ Numbers (owner, #131 item 30: "Go with the 'between' edge thickness, but reduce 
   EDGE = 0.045 of glyph height. The owner's 'between' value is recorded in no file (the page that drew it is gone);
   it lies between our thin round-2 edge (0.03 of height, the sweep's thin end) and Skyrim's 16/256 = 0.0625 weight;
   0.045 is that midpoint (0.046) and Skyrim's own measured median rim (4.4% of height).
-  GLOW = 0.010 of height, the shadow beyond the edge; the page's old glow width is recorded nowhere, so the
-  'before' is the page's code, gone; 0.010 is under a quarter of the edge.
+  GLOW = 0.010 of height, the shadow beyond the edge, under a quarter of the edge.
+  The design page (artifact aeccaa9e, round 7) holds only base64 pictures; its text names no edge or glow width and
+  the claude-artifacts tools return the page only through the model's context (1.1 MB), so no width was measured
+  from its 'between' picture; the numbers above stand until the picture is measured.
 
 Line share (the measure of "reads as line colour at map size"): rim-colour area / painted area on a mask
 supersampled 8x, the glyph fitted to height H (24 and 32 px); the rim is the glyph grown by EDGE*H plus the glyph's
@@ -21,7 +23,14 @@ SkyUI's mapmarkerart.swf.
   python -m tools.newart.mapmarkers check            # table; exit 1 when a glyph is over its limit
   python -m tools.newart.mapmarkers sheets [OUTDIR]  # PNG sheets at 24, 32 and 100 px (+ beside Skyrim's)
   python -m tools.newart.mapmarkers redraw SRCDIR    # redraw the glyphs over their limit into newworld/art/map-markers
-  python -m tools.newart.mapmarkers swfsvg OUTDIR    # the per-type SVGs the swf script imports
+  python -m tools.newart.mapmarkers thicken          # redraw glyphs whose solid core is under CORE_FLOOR
+  python -m tools.newart.mapmarkers swfsvg OUTDIR    # the per-type SVGs the swf is patched from
+  python -m tools.newart.mapmarkers build            # SkyUI's own mapmarkerart.swf patched with our glyphs, into
+                                                     # $ARGONIA_DERIVED/argonia-mapmarkers/interface/skyui/ (never committed)
+
+The swf is patched on the build VM by FFDec (java -jar), from SkyUI's own file (MAPMARKERS_SWF, default
+~/argonia-private/ui-extract/skyui/interface/skyui/mapmarkerart.swf), and laid like every derived folder by the update
+(places_deploy.sh lays argonia-mapmarkers, stack.ps1 copies it over the mods). The play machine runs no FFDec.
 """
 from __future__ import annotations
 
@@ -42,7 +51,10 @@ DEFAULT_OUT = Path.home() / ".argonia/scratch/map131/markers/out"
 EDGE = 0.045
 GLOW = 0.010
 CAP = 0.545  # the most line any counterpart of ours shows
+FILL_FLOOR = 1 - 0.546  # Skyrim's lowest fill share across its types (1 - its highest line share, NordicRuin 0.546)
 SS = 8
+CORE_DEPTH = 0.03  # a glyph's solid core: the part of it deeper than this share of its larger side from its own edge
+CORE_FLOOR = 0.60  # the least share of the glyph that is core: below it the glyph is strokes, which read as line at map size
 HEIGHTS = (24, 32)
 FINISHES = {  # pale, dark
     "bone": ((232, 223, 200), (43, 36, 26)),
@@ -88,6 +100,16 @@ def shares(rings, edge: float = EDGE) -> dict[int, float]:
     return {h: float(share(raster(rings, h * SS), edge)) for h in HEIGHTS}
 
 
+def core_share(mask: np.ndarray) -> float:
+    """Share of the glyph's pixels deeper than CORE_DEPTH from its own edge (thin strokes have none: they read as line)."""
+    d = ndi.distance_transform_edt(mask)
+    return float((d > CORE_DEPTH * max(mask.shape)).sum() / mask.sum())
+
+
+def core(rings) -> float:
+    return core_share(raster(rings, 24 * SS))
+
+
 def limits() -> dict[str, dict]:
     return json.loads(SKY.read_text())["types"]
 
@@ -96,7 +118,8 @@ def check(art: Path = ART, edge: float = EDGE, out=sys.stdout) -> bool:
     ok = True
     lim = limits()
     print(f"edge {edge:.3f} of the glyph's larger side; limit = min(Skyrim counterpart, {CAP})", file=out)
-    print(f"{'type':20} {'24px':>6} {'32px':>6} {'limit24':>8} {'limit32':>8}  verdict", file=out)
+    print(f"fill = 1 - line; fill floor {FILL_FLOOR:.3f} = Skyrim's lowest fill share across its types", file=out)
+    print(f"{'type':20} {'line24':>6} {'line32':>6} {'fill24':>6} {'fill32':>6} {'skyF24':>6} {'skyF32':>6} {'core':>5}  verdict", file=out)
     for t, row in lim.items():
         f = art / f"{t}.svg"
         if not f.exists():
@@ -105,9 +128,12 @@ def check(art: Path = ART, edge: float = EDGE, out=sys.stdout) -> bool:
             continue
         s = shares(parse(f), edge)
         l24, l32 = min(row["share24"], CAP), min(row["share32"], CAP)
-        good = s[24] <= l24 and s[32] <= l32
+        good = s[24] <= l24 and s[32] <= l32 and 1 - s[24] >= FILL_FLOOR and 1 - s[32] >= FILL_FLOOR
+        c = core(parse(f))
+        good = good and c >= CORE_FLOOR
         ok &= good
-        print(f"{t:20} {s[24]:6.3f} {s[32]:6.3f} {l24:8.3f} {l32:8.3f}  {'ok' if good else 'OVER'}", file=out)
+        print(f"{t:20} {s[24]:6.3f} {s[32]:6.3f} {1 - s[24]:6.3f} {1 - s[32]:6.3f} {1 - row['share24']:6.3f} "
+              f"{1 - row['share32']:6.3f} {c:5.2f}  {'ok' if good else 'OVER'}", file=out)
     return ok
 
 
@@ -329,6 +355,89 @@ def redraw(src: Path, art: Path = ART) -> None:
             print(f"{t:20} NOT MET")
 
 
+def thicken(art: Path = ART) -> None:
+    """Redraw each glyph whose solid core is under CORE_FLOOR by the mildest level that clears it (strokes closed and
+    fattened, silhouette kept)."""
+    for t, row in limits().items():
+        f = art / f"{t}.svg"
+        if core(parse(f)) >= CORE_FLOOR:
+            continue
+        base = raster(parse(f), 512)
+        for lv in levels():
+            m = modify(base, *lv)
+            svg = trace(m)
+            tmp = art / f".{t}.tmp.svg"
+            tmp.write_text(svg)
+            rings = parse(tmp)
+            sh = shares(rings)
+            if core(rings) >= CORE_FLOOR + 0.02 and sh[24] <= min(row["share24"], CAP) and sh[32] <= min(row["share32"], CAP):
+                tmp.rename(f)
+                print(f"{t:20} thickened at {lv}: core {core(rings):.2f}")
+                break
+            tmp.unlink()
+        else:
+            print(f"{t:20} NOT MET")
+
+
+# Skyrim sprite name of each of our types (the sprite's two states are "<name>" and "<name> Undiscovered").
+SPRITE = {"City": "City00", "ImperialTower": "Imperial Tower", "NordicDwelling": "Nordic Dwelling",
+          "NordicRuin": "Nordic Ruin", "NordicTower": "Nordic Tower", "Shack": "Shack_House", "WoodMill": "Wood Mill"}
+ALIAS = {"Docks Undiscovered": "Docs Undiscovered"}  # the swf spells Docks' undiscovered sprite "Docs"
+
+
+def build(out: Path | None = None) -> Path:
+    """Patch each marker sprite's shape in SkyUI's mapmarkerart.swf with our glyph (FFDec -replace, SVG)."""
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+    from urllib.parse import unquote
+    swf = Path(os.environ.get("MAPMARKERS_SWF", Path.home() / "argonia-private/ui-extract/skyui/interface/skyui/mapmarkerart.swf"))
+    jar = Path(os.environ.get("FFDEC_JAR", Path.home() / "argonia-private/ffdec/ffdec-cli.jar"))
+    if not jar.exists():
+        jar = jar.with_name("ffdec.jar")
+    out = out or Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia/derived")) / "argonia-mapmarkers"
+    work = Path(tempfile.mkdtemp(prefix="argonia-mapmarkers-"))
+    try:
+        svgs = work / "svg"
+        swfsvg(svgs)
+        ff = ["java", "-Djava.awt.headless=true", "-jar", str(jar)]
+        subprocess.run([*ff, "-format", "sprite:svg", "-export", "sprite", str(work / "sprites"), str(swf)],
+                       check=True, capture_output=True)
+        shape: dict[str, str] = {}
+        for d in sorted((work / "sprites").iterdir()):
+            m = re.match(r"DefineSprite_\d+_(.+)$", d.name)
+            f = d / "1.svg"
+            if m and f.exists():
+                name = re.sub(r"\s+", " ", unquote(m.group(1)).strip().replace("Marker", ""))
+                cid = re.search(r'characterId="(\d+)"', f.read_text())
+                if cid:
+                    shape.setdefault(name, cid.group(1))
+        cur = work / "cur.swf"
+        shutil.copy(swf, cur)
+        n = 0
+        for t in limits():
+            for state in ("", " Undiscovered"):
+                key = (SPRITE.get(t, t) + state).strip()
+                key = ALIAS.get(key, key)
+                if key not in shape:
+                    raise SystemExit(f"mapmarkers: no sprite '{key}' in {swf}")
+                nxt = work / "next.swf"
+                subprocess.run([*ff, "-replace", str(cur), str(nxt), shape[key], str(svgs / f"{t}{state.strip()}.svg")],
+                               check=True, capture_output=True)
+                if not nxt.exists():
+                    raise SystemExit(f"mapmarkers: FFDec wrote nothing for {key}")
+                nxt.replace(cur)
+                n += 1
+        dest = out / "interface" / "skyui"
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy(cur, dest / "mapmarkerart.swf")
+        print(f"mapmarkers: {n} shapes replaced -> {dest / 'mapmarkerart.swf'}")
+        return dest / "mapmarkerart.swf"
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def main(argv: list[str]) -> int:
     cmd = argv[1] if len(argv) > 1 else "check"
     if cmd == "check":
@@ -339,6 +448,12 @@ def main(argv: list[str]) -> int:
         return 0
     if cmd == "redraw":
         redraw(Path(argv[2]))
+        return 0
+    if cmd == "build":
+        build()
+        return 0
+    if cmd == "thicken":
+        thicken()
         return 0
     if cmd == "swfsvg":
         swfsvg(Path(argv[2]))
