@@ -1165,3 +1165,4 @@
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "61b4d217a: placing: things in rooms judged by their triangles at the lane check (rule `rooms`); kit reserves read as spots, never f", "at": "2026-12-19T23:06:40Z"}
 {"item": "ask:i131-jalveesa-rooms", "state": "start", "by": "place-drafter aed37a3ecaca2b115", "evidence": "place-drafter aed37a3ecaca2b115", "at": "2026-12-19T23:33:23Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "e9cb9ab10: placing: the hand verbs seat and clear each thing as they write it (in a room by settle, outdoors a cut refused); place-", "at": "2026-12-19T23:39:54Z"}
+{"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "d9588087b d4451e76f: rooms rule, hand verbs seat and clear, reserves tool deleted, placing recipe in place-look", "at": "2026-12-19T23:40:15Z"}
