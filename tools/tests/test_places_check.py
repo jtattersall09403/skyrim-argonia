@@ -449,6 +449,18 @@ def broken(name):
         lean = {"id": "t.leanto", "model": "test/leanto-check.nif", "m": xform.matrix([0, 0, 64], [0, 0, 0], 1.0),
                 "lo": [0, 0, 0], "hi": [300, 120, 220], "resolved": True, "kind": "building", "edid": "leanto"}
         c["footing_scene"], c["ground_fn"] = ([lean], []), (lambda x, y: 0.0)
+    elif name == "kitsigns":   # a kit-built place with no table of what its kit built
+        import json
+        import tempfile
+        from pathlib import Path
+        import atexit, shutil
+        top = Path(tempfile.mkdtemp(prefix="pc-fixture-"))
+        atexit.register(shutil.rmtree, top, True)
+        pd = top / "places/kit-town"
+        (pd / "spaces" / "exterior").mkdir(parents=True)
+        (pd / "place.json").write_text(json.dumps({"kind": "kit"}))
+        (pd / "spaces/exterior/refs.jsonl").write_text("")
+        c["kitsigns_dir"] = pd
     elif name == "takeable":   # the hut's base made a chest of ours with no name: no prompt to open it
         r = next(r for r in c["dump"]["refs"] if r["fk"] == k(1))
         r.update(base="ArgoniaNWPlaces.esp:000999", base_type="CONT", base_name="")

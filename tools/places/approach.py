@@ -445,11 +445,12 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True, blockers: di
             for s0, L in gaps_without(p["points"], lights, LIGHT_GAP, LIGHT_REACH):
                 out.append(f"A5 lights: {p.get('name') or p['id']} on way {w['id']} runs {L / M:.0f} m (from {s0 / M:.0f} m) "
                            f"with no light within {LIGHT_REACH / M:.0f} m: a lamp post or a brazier every {LIGHT_GAP / M:.0f} m at most")
-    # A6
+    # A6 (a kit-built place's signs are the owner's own, kept as placed and never added to: place-signs)
+    kit_built = (ctx.get("place") or {}).get("kind") == "kit"
     signs = [r["pos"] for r in ctx.get("refs") or [] if "SIGN" in str(r.get("id")) or SIGNISH.search(f"{r.get('model') or ''} {r.get('edid') or ''}")]
     way_streets = [paths[i]["points"] for w in ways for i in w.get("streets") or [] if i in paths]
     seen = set()
-    for s in ctx.get("services") or []:
+    for s in [] if kit_built else ctx.get("services") or []:
         if not SERVICE.search(f"{s.get('kind')} {s.get('role')}") or s.get("space") not in (None, "exterior") and not s.get("door_at"):
             continue
         door = s.get("door_at") or s.get("pos")

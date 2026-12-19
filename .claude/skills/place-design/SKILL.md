@@ -66,9 +66,15 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    early estimate and never a figure to reach. Go building by building and room by room through what is built: each
    bed, seat, workstation, counter and stall pitch, and who would use it. Add the people the quests and story lines
    stand here (each `placements` person row anchored at the place in `newworld/story/quests/`, and what the story
-   database says of them), the people who give the services a place of its standing gives a player (by `place-npcs`,
-   Services, and the kind's yardsticks above), and the households the lore and the culture of 4E 201 put here, each
-   cited (`story/lore/`, the record's `people` note). Every person has a reason to be here, a home and a day's work
+   database says of them); the presence of every faction the plan puts here, each in the building made for it (a
+   company's headquarters, the Xeech-Leel's and the Toh-Reel-Ka's people by the record's `the_state` entries), found
+   by the thorough search (`tooling/plan_find.py`, the story database, the lore, the rulings); the people who give
+   the services; and the households the lore and the culture of 4E 201 put here, each cited (`story/lore/`, the
+   record's `people` note). The services of a kit-built place are what its kit built (`place-kit-intake`, What the
+   kit built for its services): every service building, stall, pitch, moored boat and travel stop of that table is
+   staffed, and no service is added that the kit gave no place, but where a quest needs one, said why. A carried
+   place gives the services a place of its standing gives a player (by `place-npcs`, Services, and the kind's
+   yardsticks above). Every person has a reason to be here, a home and a day's work
    or keep; none is added to reach a number, none kept only because a number allowed it. The record's race shares
    are an approximate target: cast near them, never recast a person to hit one, and record why where the cast
    differs (`demographics.strays`). Skyrim's people for the kind (`python -m tools.places populations <place>`) is

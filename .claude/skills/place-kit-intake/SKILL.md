@@ -97,6 +97,17 @@ Read the kit's own list of differences (its site docs) and our records of each p
 record changes to what is built and says so where the record is (`docs/design/consistency.md`). A pin moves only to
 stand on what is built, by its measured distance, with its reason.
 
+## 7. What the kit built for its services
+
+`python -m tools.places kit_services table <place> --draft <ProjectDraft>` writes the place's `kit_services.json`
+and prints it: one row per kit building or outdoor piece with its door slots, its reserved spots by role (a smith's,
+a weaver's, a seat, a strongbox), its outdoor stations (moored boats, rafts and canoes for boat travel, stalls,
+pitches, carts and coach stops) and the signs and banners the kit hung on it; then every kit sign with its pose.
+Read it with the building names before the cast is designed (`place-design`, The cast): it is the place's list of
+services, each staffed; a travel server stands at the boat or stop the kit built. The kit's signs are kept as it
+placed them (`place-signs`, A kit-built place's signs), and the draft check `kitsigns` judges them against this file.
+Make it again whenever the kit's commit changes.
+
 ## Tested on
 
-`python3 -m pytest tools/tests/test_kit_intake.py`; then the place's build and `draft check` (`place-check`).
+`python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py`; then the place's build and `draft check` (`place-check`).

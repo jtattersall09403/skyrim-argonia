@@ -2842,6 +2842,22 @@ def check_owners(ctx) -> list[str]:
     return fails
 
 
+def check_kitsigns(ctx) -> list[str]:
+    """A kit-built place's signs and banners exactly as the owner's kit placed them, and none of ours added
+    (tools/places/kit_services.py), less the place's owed list (one row a ref id)."""
+    from tools.places import kit_services as K
+    pdir = Path(ctx.get("kitsigns_dir") or ctx.get("place_dir") or B.PLACES / ctx["place_id"])   # kitsigns_dir: the fixture
+    if not (pdir / "spaces").is_dir():
+        return []
+    rows = [json.loads(x) for x in (pdir / OWED_LISTS["kitsigns"]).read_text().splitlines() if x.strip()] \
+        if (pdir / OWED_LISTS["kitsigns"]).is_file() else []
+    ids = {r.get("id") for r in rows}
+    found = K.faults(pdir.name, pdir.parent)
+    owed = [f for f in found if f.split(" ")[1] in ids]
+    NOTES.extend(f"kitsigns owed ({OWED_LISTS['kitsigns']}): {o}" for o in owed)
+    return [f for f in found if f not in owed]
+
+
 def check_takeable(ctx) -> list[str]:
     """Every loose thing to take or open shows its name and prompt, and nothing laid as clutter rolls when nudged yet
     can never be taken (tools/places/takeable.py), less the place's owed list."""
@@ -2895,13 +2911,14 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity,
           "faces": check_faces, "wildlife": check_wildlife, "footing": check_footing, "owners": check_owners,
-          "takeable": check_takeable}
+          "takeable": check_takeable, "kitsigns": check_kitsigns}
 
 
 # a place check added since 2026-12-07 lands with its owed list in every drafted place (one row a finding it makes there
 # on the day it lands, each cured by the place's agent and its row deleted), never red on them
 # (docs/design/what-your-change-is-tested-on.md; tools/tests/test_places_owed_lists.py)
-OWED_LISTS = {"footing": "footing_owed.jsonl", "owners": "owners_owed.jsonl", "takeable": "takeable_owed.jsonl"}
+OWED_LISTS = {"footing": "footing_owed.jsonl", "owners": "owners_owed.jsonl", "takeable": "takeable_owed.jsonl",
+              "kitsigns": "kitsigns_owed.jsonl"}
 CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "population", "navmesh", "streets", "land", "clear",
                       "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
                       "parity", "faces", "wildlife")

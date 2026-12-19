@@ -28,12 +28,19 @@ trade.
   whoever runs it.
 - **A trade's sign** (a woven disc, a trade banner, a board) hangs within 10 m of the door or stall of that trade,
   facing the street: a lodge's mark where someone lets a bed or a mat, an inn board on an inn. Each trader, smith, inn
-  and healer by a way's street has one (town-approaches.md; the approach check's A6).
+  and healer by a way's street of a carried place has one (town-approaches.md; the approach check's A6).
 - **No town has a mark of its own**: no disc or banner is hung as "the town's" or "the place's". A state's banner is a
   faction's banner, and a tribe that runs a place flies its own weave as its banner (the Veesa-Teeleel's).
 - **A banner carried from a mod** stands for that mod's world, so in general it is replaced by our own version: the
   same held model with our cloth carrying the mark of whoever it hangs for, made by `banner-make` (the Xanmeer banners
   of a xanmeer the Xeech-Leel sit in carry the Xeech-Leel's mark).
+
+**A kit-built place's signs** are the owner's own work: every sign, guild board and set of door flags the kit hung
+is kept exactly as placed, none replaced, moved, re-textured or removed, and no sign of ours is added (their list is
+the place's `kit_services.json`, `place-kit-intake` section 7). Its banners follow the rules above: a kit banner may
+be swapped for the owning faction's banner of ours where needed, and ours are added by who gets one. The built check
+`kitsigns` fails a kit sign missing, moved or changed and a sign of ours added; the approach check asks a kit-built
+place for no sign.
 
 Within that, where, which and how many is decided case by case from the record, its people and its stories. Skyrim's
 measure is a guide, never a quota (Skyrim.esm, a hold's banner): on the road out 0 to 6 (Whiterun 6, Riften 4);
