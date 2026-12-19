@@ -1,0 +1,356 @@
+# MS01 What the Herald Sent: the quest record's YAML view (new world; side quest of the main line, at Ashgate Landing).
+id: quest.local.ms01
+code: MS01
+title: What the Herald Sent
+line: quest.line.local
+group: local
+tier: 0
+status: concept
+shapes:
+- THEFT
+region: barsaebica
+settlement: outpost-m13-m65
+anchorPlaces:
+- outpost-m13-m65
+premise: Vosh-Leera sent the player a purse, a knife, a ring and two scrolls with her order, and Dralin Uveran has locked them
+  in his strongbox and says he has mislaid the key.
+costTier: S
+milestone: 1
+touches:
+- id: npc.mn.okeeh
+  access: write
+- id: npc.mn.dralin-uveran
+  access: write
+- id: npc.mn.vosh-leera
+  access: read
+sources:
+- story/design/quests/lines/main-plot.md §5 quest 1 "A side quest here: What the Herald Sent"
+- docs/owner-rulings.md (the strongbox's ring is a plain enchanted ring, #80, 2026-11-19)
+essentialTopics:
+- topic.ms01-parcel
+start: 0
+recordStatus: design
+foundation: 'Built from main-plot.md §5 quest 1, "A side quest here: What the Herald Sent" (passed by the owner), which MN01 left
+  out until now (owner, #131 item 26: it was designed and never built). Kept: Okeeh tells the player of the things Vosh-Leera
+  sent; Dralin has "mislaid" the key to his strongbox; the three ways to the box (his belt, its lock, his tongue) on three
+  skills, the easiest lock, the easiest pocket, a Speech check of 20; the main quest does not wait. Filled: Okeeh tells it
+  in the hold once the door is unbarred and any time after (her topic stands open while this quest waits), and the box''s
+  things are the ones the place stocked in it (promise p06).'
+recordSources:
+  place: "outpost-m13-m65 (promise p06, the strongbox, its key on the gang-master's belt, its contents)"
+  lore:
+  - story/lore/topics/labour-and-bondage.md (the Owing)
+  - story/lore/extrapolation/argonia-4e201-state.md §1
+centrepiece: DELVE
+actionPlan:
+- skill: Pickpocket
+  use: pickpocket
+  reason: the strongbox's key hangs on Dralin's belt; his pocket is the easiest kind
+- skill: Lockpicking
+  use: pick-a-lock
+  reason: the strongbox's lock is the easiest kind (Novice), and the player's pack holds two lockpicks
+- skill: Speech
+  use: persuade
+  reason: Dralin gives the key up to a little persuasion
+truth:
+- id: t1
+  when: the morning the game opens
+  who:
+  - npc.mn.vosh-leera
+  - npc.mn.dralin-uveran
+  where: Ashgate Landing
+  what: Vosh-Leera left a bundle with her order, for the stranger whose name she had struck from the roll, as a gift towards
+    the road, a purse, a knife, a ring and two scrolls. Dralin put it in his strongbox in his hut and hung the key on his belt.
+- id: t2
+  when: the morning the game opens
+  who:
+  - npc.mn.dralin-uveran
+  where: Ashgate Landing
+  what: Dralin lost a paid cutter to the order and does not see why a stranger should have a gift for it. He means to say
+    that the key is mislaid.
+- id: t3
+  when: the morning the game opens
+  who:
+  - npc.mn.okeeh
+  where: the barge's hold
+  what: Okeeh saw Dralin carry the bundle off the landing to his hut and hang the key at his belt, and heard him say the
+    bundle was nothing to do with the stranger.
+playerStart:
+- The player knows the gang-master struck their name from his roll on Vosh-Leera's word, and nothing of a bundle.
+facts:
+- id: fact.ms01.sent
+  claim: Vosh-Leera sent the player things with her order, a purse, a knife, a ring and two scrolls, and Dralin keeps them
+    in his strongbox in his hut.
+  from: t1
+- id: fact.ms01.mislaid
+  claim: Dralin says the key is mislaid and will not open the strongbox.
+  from: t2
+- id: fact.ms01.belt
+  claim: The strongbox's key hangs on Dralin's belt.
+  from: t3
+cast:
+- id: npc.mn.okeeh
+  wants: the stranger to have what was sent and the gang-master to look no better for keeping it
+  knowledge:
+    fact.ms01.sent: knows
+    fact.ms01.mislaid: knows
+    fact.ms01.belt: knows
+- id: npc.mn.dralin-uveran
+  wants: his cutter's loss to be paid for by someone
+  fears: a root-herald who hears he kept her gift
+  knowledge:
+    fact.ms01.sent: knows
+    fact.ms01.mislaid: knows
+    fact.ms01.belt: knows
+things:
+- id: thing.ms01.strongbox
+  kind: container
+  name: Dralin's Strongbox
+  source: 'existing: the place''s strongbox in the Gang-Master''s Hut (place promise p06), the easiest lock, its key on Dralin''s belt'
+  where: in the Gang-Master's Hut, beside his hammock
+  states:
+    all: locked (Novice); holds the herald's things
+placements:
+- ref: npc.mn.okeeh
+  kind: person
+  base:
+    kind: template_person
+    id: 'new: Argonian female commoner'
+  name: Okeeh
+  anchor:
+    place: outpost-m13-m65
+    rule: navmesh
+    need: in the barge's hold (cell 01dock3to4), behind her table of food a few steps from where the player wakes
+    room: Barge Hold
+  enabled: true
+- ref: npc.mn.dralin-uveran
+  kind: person
+  base:
+    kind: template_person
+    id: 'new: Dunmer male in plain clothes'
+  name: Dralin Uveran
+  anchor:
+    place: outpost-m13-m65
+    rule: navmesh
+    need: on the landing at the jetty's land end, where the player comes ashore from the barge (his speaks-first spot);
+      from stage 90 his routine is the hut and the reed beds
+  enabled: true
+- ref: thing.ms01.strongbox
+  kind: thing
+  formKey: outpost-m13-m65:ref:outpost-m13-m65.LOOK034PLACE
+  enabled: true
+  name: Dralin's Strongbox
+conclusions:
+- id: c1
+  statement: What Vosh-Leera sent is in the strongbox in Dralin's hut, and he will not open it.
+  clues:
+  - k1
+  - k2
+  - k3
+clues:
+- id: k1
+  kind: lead
+  form: line
+  carrier: npc.mn.okeeh
+  gives:
+  - fact.ms01.sent
+  - fact.ms01.belt
+  supports:
+  - c1
+- id: k2
+  kind: lead
+  form: line
+  carrier: npc.mn.dralin-uveran
+  gives:
+  - fact.ms01.mislaid
+  supports:
+  - c1
+- id: k3
+  kind: concept
+  form: thing
+  carrier: thing.ms01.strongbox
+  gives:
+  - fact.ms01.sent
+  supports:
+  - c1
+shapeData:
+  theftMode: commit
+  prize: the purse, the knife, the ring and the two scrolls Vosh-Leera sent, in Dralin's strongbox
+  kept: the strongbox in the Gang-Master's Hut at Ashgate Landing, a Novice lock, its key on Dralin's belt
+  tellers: Okeeh tells where the things are and where the key hangs; Dralin says the key is mislaid
+  waysIn: lift the key from Dralin's belt (Pickpocket), pick the lock (Lockpicking) or talk him into handing it over (Speech)
+  goesWrong: Dralin sees a hand at his belt or a pick in his lock; as at any place of the new world, the place's law marks
+    a seen theft as a bounty and Dralin will not fight over it; the things are still the player's by the herald's gift
+  afterwards: the strongbox stands open and empty; Dralin says nothing of it, because the herald's word is his master's
+stages:
+- id: 0
+  place: outpost-m13-m65
+  journal: text.journal.ms01.0
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.ms01-parcel
+      - npc.mn.okeeh
+  hidden: 1
+- id: 10
+  place: outpost-m13-m65
+  journal: text.journal.ms01.10
+  journalText: "Okeeh told me that Vosh-Leera left things for me with her order: a purse of gold, a knife, a ring and two scrolls. Dralin Uveran locked them in the strongbox in his hut on the landing and says he has mislaid the key. Okeeh says it hangs on his belt. I should get the herald's things out of that strongbox."
+  objectives:
+  - id: box
+    text: text.objective.ms01.box
+    objectiveText: Get what Vosh-Leera sent out of Dralin's strongbox in his hut at Ashgate Landing.
+    target: thing.ms01.strongbox, npc.mn.dralin-uveran
+    completeWhen:
+      questStage:
+      - quest.local.ms01
+      - ≥
+      - 20
+  successors:
+  - to: 20
+    when:
+      flag: flag.ms01.box-opened
+  approaches:
+  - id: belt
+    actions:
+    - skill: Pickpocket
+      use: pickpocket
+      target: Dralin Uveran
+      note: "The key hangs on his belt and his pocket is the easiest kind. If he sees the hand, the place's law marks a bounty
+        and he does not fight; the key is still in the player's hand if the lift came off."
+  - id: lock
+    actions:
+    - skill: Lockpicking
+      use: pick-a-lock
+      target: the strongbox
+      note: "Novice, the easiest lock; the player's pack holds two lockpicks. A picker the hut's household sees is a bounty,
+        as for any theft at the place."
+  - id: tongue
+    actions:
+    - skill: Speech
+      use: persuade
+      target: Dralin Uveran
+      note: "Speech 20 gets the key: a new character who chose Speech as a trade skill or one of five passes. A player who fails
+        has the other two ways."
+  information:
+    going: 'Vosh-Leera, who had my name struck from the roll, sent me a purse of gold, a knife, a ring and two scrolls. Dralin Uveran,
+      the gang-master, has locked them in his strongbox and says he has mislaid the key. The main road does not wait for this.'
+    next: Get the herald's things out of Dralin's strongbox in his hut.
+    ways: The key is on Dralin's belt; the strongbox has the easiest lock; and Dralin gives way to a little persuasion.
+    carriers:
+    - know: what was sent, where it is and what stands in the way
+      by:
+      - journal
+      - objective
+      - line:topic.ms01-parcel
+      - marker:thing.ms01.strongbox
+      - name:thing.ms01.strongbox
+    - know: Dralin says the key is mislaid
+      by:
+      - journal
+      - ask:topic.ms01-ask-things
+      - marker:npc.mn.dralin-uveran
+    - know: the key hangs on his belt
+      by:
+      - journal
+      - line:topic.ms01-parcel
+- id: 20
+  place: outpost-m13-m65
+  journal: text.journal.ms01.20
+  journalText: "I opened Dralin's strongbox in his hut. What Vosh-Leera sent was there: a purse of a hundred gold, an iron dagger, a Ring of Minor Health, and a scroll each of firebolt and fast healing. They are mine now."
+  ending: complete
+  endingId: e-opened
+  information:
+    going: I have what Vosh-Leera sent from Dralin's strongbox. Nothing more is owed here.
+    next: Nothing more in this quest.
+    ways: none
+endings:
+- id: e-opened
+  when: the strongbox was opened, by the key from Dralin's belt, by the pick or by the key Dralin gave
+  gives: a purse of a hundred gold, Skyrim's iron dagger, a Ring of Minor Health and a scroll each of firebolt and fast healing
+  seen: in the pack, at once
+hooks:
+- thing: thing.ms01.strongbox
+  hook: open
+  setsFlag: flag.ms01.box-opened
+terms: []
+rumours:
+- place: outpost-m13-m65
+  person: outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18
+  text: The herald left more than an order here this morning. Ask Okeeh, in the hold, what Dralin put in his strongbox.
+topics:
+- id: topic.ms01-parcel
+  label: Is there anything I should know before I step out there?
+  person: npc.mn.okeeh
+  stages:
+  - 0
+  essential: true
+  when:
+    questStage:
+    - quest.main.mn01
+    - ≥
+    - 31
+  intent: 'Okeeh, in the hold. Tells: Vosh-Leera left a bundle with her order, for the player, a purse of gold, a knife, a ring
+    and two scrolls; Dralin carried it to his hut and put it in his strongbox, and he will say he has mislaid the key; the
+    key hangs on his belt, she saw him hang it there. Does: sets stage 10.'
+  new: true
+- id: topic.ms01-ask-things
+  label: Okeeh says Vosh-Leera sent things for me, and that you locked them in your strongbox.
+  person: npc.mn.dralin-uveran
+  stages:
+  - 10
+  essential: true
+  intent: 'Dralin Uveran. Tells: he was told to strike a name, not to hand out gifts; the key to the box is mislaid and he
+    cannot open it. Checks: nothing. Does: nothing.'
+  replies:
+  - topic.ms01-persuade
+  new: true
+- id: topic.ms01-persuade
+  label: (Persuade) She sent them for me. A herald will not like to hear they were kept. Find your key.
+  person: npc.mn.dralin-uveran
+  stages:
+  - 10
+  essential: true
+  when:
+    skillAtLeast:
+    - Speech
+    - 20
+  intent: 'Dralin Uveran. Tells: the herald''s people have long memories, he does not want hers; the key was in his other belt
+    all along; it was never his to keep from the player. Does: gives the key to the strongbox, and gives the strongbox
+    over to the player so that what it holds is theirs.'
+  grants:
+  - giveItem:
+    - outpost-m13-m65:keym:stock:AshgateHut:outpost-m13-m65.LOOK034PLACE
+    - 1
+  - giveOwnership: thing.ms01.strongbox
+  fallback: Mislaid, I said. A better tongue might help me remember where.
+  new: true
+- id: topic.ms01-okeeh-after
+  label: (greeting)
+  person: npc.mn.okeeh
+  kind: greeting
+  stages:
+  - 10
+  essential: false
+  intent: 'Okeeh, to the player she has told of the herald''s things. Tells: she asks whether Dralin has let go of what is the
+    player''s, and reminds them the box is in his hut and the key on his belt. Checks: nothing. Does: nothing.'
+  new: true
+- id: topic.ms01-okeeh-done
+  label: (greeting)
+  person: npc.mn.okeeh
+  kind: greeting
+  stages:
+  - 20
+  essential: false
+  intent: 'Okeeh, after the box is opened. Tells: she is glad it is out of his hut, and Dralin will not speak of it, because
+    the herald''s word is above his. Checks: nothing. Does: nothing.'
+  new: true
+review:
+  findings:
+  - id: L1
+    severity: lore
+    ids:
+    - topics.topic.ms01-parcel
+    finding: A root-herald of Jal-Veesa sends a gift with her order, and a gang-master of the Owing keeps it back.
+    answer: 'sourced: story/lore/topics/labour-and-bondage.md (the Owing), main-plot.md quest 1 (owner-passed)'

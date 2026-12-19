@@ -2638,12 +2638,12 @@ static class QuestForm
                 b.Labels.Add($"trigger={id}|{kind}|{r.Id}|{untilLabel}{pre}|{sets}|{(B(t, "choice") ? "choice" : "")}");
                 continue;
             }
-            // a door the player opens (picked, keyed or already unlocked): ARG_AliasEffects on OnOpen, which a locked
+            // a door or a container the player opens (picked, keyed or already unlocked): ARG_AliasEffects on OnOpen, which a locked
             // door does not raise when the player only tries it, as OnActivate would; the rows guard the prerequisite,
             // an until and the stage
             if (kind == "open")
             {
-                if (r.Kind != "door") throw c.No("trigger", $"{id}: only a door is opened");
+                if (r.Kind == "thing" ? !IsContainer(c.Mods.Append(c.Mod), r.Base) : r.Kind != "door") throw c.No("trigger", $"{id}: only a door or a container is opened");
                 var oe = new ScriptEntry { Name = AliasScript };
                 var rows = new List<Row> { new(Op.IfStageDone, b.Q.FormKey, pre) };
                 if (until is { } uo)

@@ -122,7 +122,9 @@ class Game:
                     self.ents[r["ref"]]["lock"] = {"level": "key"}
         self.holders = {e["container"] for e in self.ents.values() if e["container"]} | \
             {e["carried_by"] for e in self.ents.values() if e["carried_by"]} | \
-            {k for k, e in self.ents.items() if e["contents"] or (e["lock"] and e["kind"] == "thing")}
+            {k for k, e in self.ents.items() if e["contents"] or (e["lock"] and e["kind"] == "thing")} | \
+            {t["ref"] for f in forms for t in f["triggers"] if t["kind"] == "open" and t.get("ref") in self.ents
+             and self.ents[t["ref"]]["kind"] == "thing"}      # a container the place locks and stocks, opened by the quest
         if strict:
             self._check_names()
         self.s = state if state is not None else self._fresh(sheet or new_sheet())
@@ -1194,7 +1196,7 @@ class Game:
         else:
             out.append(f"You use {self.name(e)}.")
         out += self._fire("use", e)
-        if kind == "door":              # a door opened, never only tried: a locked one returned above
+        if kind == "door" or e in self.holders:   # a door or a container opened, never only tried: a locked one returned above
             out += self._fire("open", e)
         if kind == "door" and self.world.get("doors", {}).get(e):
             out += self._speaks_first()

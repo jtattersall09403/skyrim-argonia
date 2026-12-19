@@ -284,7 +284,7 @@ def form_shapes(form: dict) -> set[str]:
             k = R.kind(t["ref"])
             out.add(f"trigger.use:{k}@{R.where(t['ref'])}")
         elif t["kind"] == "open":
-            out.add(f"trigger.open:door@{R.where(t['ref'])}")
+            out.add(f"trigger.open:{'door' if R.kind(t['ref']) == 'door' else 'container'}@{R.where(t['ref'])}")
         elif t["kind"] == "death":
             out.add(f"trigger.death:{R.kind(t['ref'])}@{R.where(t['ref'])}")
         elif t["kind"] == "arrive":

@@ -1,0 +1,84 @@
+{
+ "topic.ms01-parcel": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is there anything I should know before I step out there?",
+    "lines": [
+     "Aye, there is. The herald did not only bring her order. She left a bundle for you, wrapped in a sash. There is a purse in it, a knife, a ring and two scrolls.",
+     "Dralin carried it off to his hut and locked it in his strongbox. If you ask him for it, he will tell you he has mislaid the key.",
+     "He has not. I watched him hang it on his belt."
+    ],
+    "facts": [
+     "fact.ms01.sent",
+     "fact.ms01.belt"
+    ]
+   }
+  ]
+ },
+ "topic.ms01-ask-things": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Okeeh says Vosh-Leera sent things for me, and that you locked them in your strongbox.",
+    "lines": [
+     "Okeeh talks too much over her pots. I was told to strike a name from my roll, and I struck it. Nobody told me to hand out gifts after it.",
+     "The key to that box is mislaid. I could not open it for you if I wished to."
+    ],
+    "facts": [
+     "fact.ms01.mislaid"
+    ]
+   }
+  ]
+ },
+ "topic.ms01-persuade": {
+  "speaker": "npc.mn.dralin-uveran",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "(Persuade) She sent them for me. A herald will not like to hear they were kept. Find your key.",
+    "lines": [
+     "Hm. The herald's people have long memories, and I would not give her one of mine.",
+     "The key was in my other belt all along. Take it, and be quick about it. Whatever is in that box was never mine to keep from you."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "(Persuade) She sent them for me. A herald will not like to hear they were kept. Find your key.",
+    "lines": [
+     "Mislaid, I said. A better tongue might help me remember where."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.ms01-okeeh-after": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Has he let go of what is yours yet? The box is in his hut, and his key is on his belt."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.ms01-okeeh-done": {
+  "speaker": "npc.mn.okeeh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "It is out of his hut, then. Good. He will not speak of it, the herald's word being above his."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

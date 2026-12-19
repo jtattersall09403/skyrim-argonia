@@ -297,8 +297,8 @@ def check(q: dict) -> list[str]:
     for h in R.hooks:
         if h.get("thing") not in R.rows and h.get("thing") not in R.things:
             bad.append(f"hook: thing {h.get('thing')} is not a placement or thing row")
-        if h.get("hook") not in ("activate", "read"):
-            bad.append(f"hook on {h.get('thing')}: hook is activate or read, not {h.get('hook')!r}")
+        if h.get("hook") not in ("activate", "read", "open"):
+            bad.append(f"hook on {h.get('thing')}: hook is activate, read or open, not {h.get('hook')!r}")
         if not h.get("setsFlag"):
             bad.append(f"hook on {h.get('thing')}: no setsFlag")
     for ref, r in R.rows.items():
@@ -1050,10 +1050,13 @@ class Game:
                 raise HarnessError(f"door {r} leads nowhere: give it a placeName")
             self.s["at"] = to
             self._hook(r, "activate")
+            self._hook(r, "open")
             return "\n".join(pre + [f"You go through {self.R.must_name(r)}.", "", self.c_look()] + self._speaks_first())
         contents = [x for x, row in self.R.rows.items() if row.get("container") == r and x not in self.s["taken"]
                     and self._enabled(x)]
         self._hook(r, "activate")
+        if k == "container" or contents:
+            self._hook(r, "open")           # a container opened, never only tried: a locked one returned above
         if contents or k == "container" or any(row.get("container") == r for row in self.R.rows.values()):
             if r not in self.s["opened"]:
                 self.s["opened"].append(r)

@@ -353,7 +353,7 @@ first stage; at most the last stage; then the form's conditions (`not` inverts t
   carrying `until=<stage>`. Its `On` names the event the vanilla script of the kind hooks: left out for a death
   (OnDeath), 1 for a take (OnContainerChanged into the player), 2 for a use (OnActivate by the player), 3 for a book's
   use (OnRead);
-- `open` (a door the player opens, picked, keyed or unlocked, never only tried): always `ARG_AliasEffects` On 9
+- `open` (a door or a container the player opens, picked, keyed or unlocked, never only tried): always `ARG_AliasEffects` On 9
   (OnOpen by the player) on the door's alias, its rows IfStageDone(prerequisite), an `until`'s IfStageAtMost(until - 1),
   SetStageIfRunning(sets);
 - `quest_stage` (another form's quest): two guarded rows on that quest's stage, IfStageDone(prerequisite) then

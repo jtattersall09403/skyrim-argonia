@@ -1,0 +1,86 @@
+{
+ "quest": "quest.local.ms01",
+ "moment": "written",
+ "source": "designed",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "know": "story/playtests/quest.main.mn01/20261129T162935Z-designed/notes.md",
+ "commands_used": [
+  "journal",
+  "map",
+  "go Ashgate Landing",
+  "use Ashgate Landing",
+  "look",
+  "go Ashgate Landing",
+  "use Barge Hold (from the landing)",
+  "look",
+  "go Reed-Sill Weir",
+  "talk Okeeh",
+  "say 1",
+  "answer 1. My sentence is ended by the herald Vosh-Leera, who wants Sithis beard moss from the weir. She also left me a bundle (purse, knife, ring, two scrolls) which Dralin locked in his hut strongbox. 2. Get the bundle from the strongbox in Dralin hut on the landing, then go to Reed-Sill Weir for the moss. 3. Ask Dralin for it, pick the strongbox lock (I have a lockpick), steal the key from his belt by pickpocket, or leave it. 4. I do not know why Vosh-Leera helps me, what Sithis means, or what the moss is for. I could ask Okeeh, Dralin or Vosh-Leera.",
+  "go Dralin",
+  "go Dralin Uveran",
+  "talk Dralin Uveran",
+  "say 1",
+  "say 1",
+  "pickpocket Dralin Uveran",
+  "pick Dralin's Strongbox win",
+  "look",
+  "journal",
+  "take purse",
+  "talk Dralin Uveran",
+  "say 1",
+  "say 1",
+  "map",
+  "use Dralin's Strongbox",
+  "answer 1. I am a freed Argonian thief called Tavi. The herald Vosh-Leera of Jal-Veesa ended my Owing and left me a bundle, which I took from Dralin strongbox by picking the lock. 2. Go north-east up the road to Reed-Sill Weir, gather Sithis beard moss there, then take it to Vosh-Leera house in Jal-Veesa. 3. At the weir I can kill the crocodiles, shoot them from the log walk, or sneak past. I could also ask Okeeh or Dralin more first. 4. I do not know why Vosh-Leera helps me, what the moss is for, or what Sithis means. I could ask Vosh-Leera or the villagers. Notes: I have a purse of 100 gold, an iron dagger, a Ring of Minor Health, scrolls of firebolt and fast healing, a lockpick, a bamboo bow with twenty flint arrows, a flint knife and a Naga warhammer.",
+  "answer I am Tavi, a freed Argonian thief at Ashgate Landing. The herald Vosh-Leera of Jal-Veesa ended my Owing. Her bundle was in Dralin Uveran strongbox in his hut; I picked the lock and took it. I carry 100 gold, an iron dagger, a Ring of Minor Health, scrolls of firebolt and fast healing, a lockpick, a bamboo bow with twenty flint arrows, a flint knife and a Naga warhammer. Next: go north-east up the road to Reed-Sill Weir, gather Sithis beard moss (beware the crocodiles under the weir), then take it to Vosh-Leera house in Jal-Veesa, the town built round a Hist. I still do not know why she helped me, what the moss is for, or what Sithis means."
+ ],
+ "milestones": 2,
+ "form_files": [
+  "/home/ubuntu/.argonia/scratch/herald131/w/quest.local.ms01.json",
+  "/home/ubuntu/.argonia/scratch/herald131/w/quest.main.mn01.json"
+ ],
+ "forms_hash": "53744f37774d1d46",
+ "created": "20261219T153018Z",
+ "counts": {
+  "commands": 26,
+  "stalls": 0,
+  "harness_errors": 0
+ },
+ "stages": {
+  "quest.main.mn01": [
+   10,
+   20,
+   31,
+   51,
+   90
+  ],
+  "quest.local.ms01": [
+   0,
+   10,
+   20
+  ]
+ },
+ "ended": "all quests ended (quest.local.ms01 completed, quest.main.mn01 completed)",
+ "after": [
+  "quest.main.mn01"
+ ],
+ "names_from_file": [
+  "09CD53:Skyrim.esm"
+ ],
+ "notes": true,
+ "answers": false,
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1195856,
+ "minutes": 1.2,
+ "turns": 30,
+ "tokens": {
+  "input_tokens": 56,
+  "output_tokens": 4109,
+  "cache_read_input_tokens": 240436,
+  "cache_creation_input_tokens": 13585
+ }
+}

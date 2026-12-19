@@ -1,0 +1,46 @@
+[
+ {
+  "quest": "quest.local.ms01",
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "What the Herald Sent",
+  "journal": "Okeeh told me that Vosh-Leera left things for me with her order: a purse of gold, a knife, a ring and two scrolls. Dralin Uveran locked them in the strongbox in his hut on the landing and says he has mislaid the key. Okeeh says it hangs on his belt. I should get the herald's things out of that strongbox.",
+  "objectives": [
+   "Get what Vosh-Leera sent out of Dralin's strongbox in his hut at Ashgate Landing."
+  ],
+  "answers": [
+   "My sentence is ended by the herald Vosh-Leera, who wants Sithis beard moss from the weir. She also left me a bundle (purse, knife, ring, two scrolls) which Dralin locked in his hut strongbox.",
+   "Get the bundle from the strongbox in Dralin hut on the landing, then go to Reed-Sill Weir for the moss.",
+   "Ask Dralin for it, pick the strongbox lock (I have a lockpick), steal the key from his belt by pickpocket, or leave it.",
+   "I do not know why Vosh-Leera helps me, what Sithis means, or what the moss is for. I could ask Okeeh, Dralin or Vosh-Leera."
+  ],
+  "raw": "1. My sentence is ended by the herald Vosh-Leera, who wants Sithis beard moss from the weir. She also left me a bundle (purse, knife, ring, two scrolls) which Dralin locked in his hut strongbox. 2. Get the bundle from the strongbox in Dralin hut on the landing, then go to Reed-Sill Weir for the moss. 3. Ask Dralin for it, pick the strongbox lock (I have a lockpick), steal the key from his belt by pickpocket, or leave it. 4. I do not know why Vosh-Leera helps me, what Sithis means, or what the moss is for. I could ask Okeeh, Dralin or Vosh-Leera.",
+  "plan": {
+   "going": "Vosh-Leera, who had my name struck from the roll, sent me a purse of gold, a knife, a ring and two scrolls. Dralin Uveran, the gang-master, has locked them in his strongbox and says he has mislaid the key. The main road does not wait for this.",
+   "next": "Get the herald's things out of Dralin's strongbox in his hut.",
+   "ways": "The key is on Dralin's belt; the strongbox has the easiest lock; and Dralin gives way to a little persuasion."
+  }
+ },
+ {
+  "quest": "quest.local.ms01",
+  "stage": 20,
+  "kind": "ending",
+  "ending": "completed",
+  "title": "What the Herald Sent",
+  "journal": "I opened Dralin's strongbox in his hut. What Vosh-Leera sent was there: a purse of a hundred gold, an iron dagger, a Ring of Minor Health, and a scroll each of firebolt and fast healing. They are mine now.",
+  "objectives": [],
+  "answers": [
+   "I am a freed Argonian thief called Tavi. The herald Vosh-Leera of Jal-Veesa ended my Owing and left me a bundle, which I took from Dralin strongbox by picking the lock.",
+   "Go north-east up the road to Reed-Sill Weir, gather Sithis beard moss there, then take it to Vosh-Leera house in Jal-Veesa.",
+   "At the weir I can kill the crocodiles, shoot them from the log walk, or sneak past. I could also ask Okeeh or Dralin more first.",
+   "I do not know why Vosh-Leera helps me, what the moss is for, or what Sithis means. I could ask Vosh-Leera or the villagers. Notes: I have a purse of 100 gold, an iron dagger, a Ring of Minor Health, scrolls of firebolt and fast healing, a lockpick, a bamboo bow with twenty flint arrows, a flint knife and a Naga warhammer."
+  ],
+  "raw": "1. I am a freed Argonian thief called Tavi. The herald Vosh-Leera of Jal-Veesa ended my Owing and left me a bundle, which I took from Dralin strongbox by picking the lock. 2. Go north-east up the road to Reed-Sill Weir, gather Sithis beard moss there, then take it to Vosh-Leera house in Jal-Veesa. 3. At the weir I can kill the crocodiles, shoot them from the log walk, or sneak past. I could also ask Okeeh or Dralin more first. 4. I do not know why Vosh-Leera helps me, what the moss is for, or what Sithis means. I could ask Vosh-Leera or the villagers. Notes: I have a purse of 100 gold, an iron dagger, a Ring of Minor Health, scrolls of firebolt and fast healing, a lockpick, a bamboo bow with twenty flint arrows, a flint knife and a Naga warhammer.",
+  "plan": {
+   "going": "I have what Vosh-Leera sent from Dralin's strongbox. Nothing more is owed here.",
+   "next": "Nothing more in this quest.",
+   "ways": "none"
+  }
+ }
+]
