@@ -373,22 +373,6 @@ placements:
   level: 12
   hostile: true
   enabled: true
-- ref: npc.mn06.smugglers
-  kind: person
-  base:
-    kind: template_person
-    id: Skyrim.esm:0C3C9F
-    about: EncBandit01MagicArgonianM at the fixed level below, each with a crossbow and bolts (place-npcs)
-  anchor:
-    place: imperial-ruin-m25-m85
-    rule: navmesh
-    need: two smugglers with crossbows on the landing and the rotted pier below the tower, looking out over the
-      channel, so a player who stays on the bank east of the tower passes behind them to the hatch
-  name: Delta Smuggler
-  level: 8
-  count: 2
-  hostile: true
-  enabled: true
 - ref: npc.mn06.cellar-keeper
   kind: person
   base:
