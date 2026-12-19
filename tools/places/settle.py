@@ -385,10 +385,13 @@ def ops(sc, got: list[dict]) -> list[dict]:
     for g in got:
         if g.get("left") or not (g["dx"] or g["dy"] or g["dz"]):
             continue
-        r = sc.refs[g["id"]]
-        op = verbs._move_op(r, verbs._shift(r, g["dx"], g["dy"], g["dz"]))
-        op["space"] = sc.space
-        out.append(op)
+        for rid in (g["id"], f"{g['id']}L"):   # a fixture's light (`look place` names it <id>L) moves with it
+            r = sc.refs.get(rid)
+            if r is None or (rid != g["id"] and r.get("kind") != "light"):
+                continue
+            op = verbs._move_op(r, verbs._shift(r, g["dx"], g["dy"], g["dz"]))
+            op["space"] = sc.space
+            out.append(op)
     return out
 
 

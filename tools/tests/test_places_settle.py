@@ -182,3 +182,13 @@ def test_feathers_in_a_basket_rest_in_it_and_a_feather_bundle_lying_down_is_no_h
     got = settle.settle(room, ["in", "lying"])
     assert one(got, "in")["on"] == "basket" and one(got, "in")["dz"] == pytest.approx(-6, abs=1.5)
     assert not one(got, "lying")["left"] and one(got, "lying")["dz"] == pytest.approx(-20, abs=1.5)
+
+
+def test_a_settled_lamp_takes_its_light_along():
+    from types import SimpleNamespace
+    lamp = {"id": "p.LOOK001PLACE", "kind": "clutter", "pos": [10.0, 0.0, 80.0], "rot": [0, 0, 0]}
+    lit = {"id": "p.LOOK001PLACEL", "kind": "light", "pos": [31.0, -7.0, 100.0], "rot": [0, 0, 0]}
+    sc = SimpleNamespace(refs={r["id"]: r for r in (lamp, lit)}, space="Hut")
+    got = [{"id": lamp["id"], "dx": -44.0, "dy": 0.0, "dz": 7.0, "left": False}]
+    moved = {o["id"]: o["after"]["pos"] for o in settle.ops(sc, got)}
+    assert moved == {lamp["id"]: [-34.0, 0.0, 87.0], lit["id"]: [-13.0, -7.0, 107.0]}

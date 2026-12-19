@@ -1,0 +1,133 @@
+{
+ "save_id": "agent-20261219T220225",
+ "place_id": "giovesse",
+ "name": "each hut lantern's light moved with its lantern where the settle seated it (settle now carries a fixture's light)",
+ "at": "2026-12-19T22:02:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Outshut2",
+   "id": "giovesse.LOOK001DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     56.2,
+     56.2,
+     105.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     12.2,
+     56.2,
+     113.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:02:25Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK003DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -57.8,
+     -26.8,
+     22.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -54.97,
+     -23.97,
+     21.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T22:02:25Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Outshut3",
+   "id": "giovesse.LOOK002DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6.2,
+     50.2,
+     105.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6.2,
+     50.2,
+     112.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T22:02:25Z"
+  }
+ ]
+}
