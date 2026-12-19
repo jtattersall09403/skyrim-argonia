@@ -1,0 +1,92 @@
+{
+ "save_id": "agent-20261219T235258",
+ "place_id": "jal-veesa",
+ "name": "rooms rule: dockmaster's double bed to scale 0.9 (furniture's least) and 4 out of the alcove's wall, which it cut 13 at 1.0; seated by settle",
+ "at": "2026-12-19T23:52:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "AltenDockmasterHouse",
+   "id": "King of the Murkmire.esp:0FCDFC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7610.629,
+     -4273.361,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415925
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7610.629,
+     -4273.361,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415925
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T23:52:58Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "AltenDockmasterHouse",
+   "id": "King of the Murkmire.esp:0FCDFC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7610.629,
+     -4273.361,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415925
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7614.629,
+     -4273.361,
+     5839.798
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415925
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T23:52:58Z"
+  }
+ ]
+}
