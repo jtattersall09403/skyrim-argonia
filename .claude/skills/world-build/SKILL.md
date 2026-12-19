@@ -376,7 +376,9 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
   `refs/flora/cy*.jsonl#x,y,cls,base,cell,key`, so a re-seat leaves them current), what the reader's own functions return from a file
   (`map/teleports.json#fn=tools.newworld.ecology.place:landings,held_cells`: the ecology and dressing take the
   landings and named cells, never the creature spots those functions leave out), or a check of the read-back by the
-  code of the groups it runs (`verifygroups:relief`, which `check_code_specs` gives a `verify --only/--skip` check).
+  code of the groups it runs (`verifygroups:relief`, which `check_code_specs` gives a `verify --only/--skip` check), or the
+  named definitions of a module and all they reach across modules (`defs:tools.newworld.place.seat:mesh_points`:
+  the dressing runs that one function of the seating code, so a change to the seat rules beside it leaves it current).
   Add the old name to `WIDER` in `rebuild.py` and run `rebuild.sh rekey` once in the main tree: it records again,
   under the narrower names, every stage that was current, and runs nothing.
 
@@ -453,8 +455,11 @@ stage whose inputs stand is not run again.
 - A red check marks its stage and the run goes on, so one run shows every fault. Mend each at its cause and run
   it again until it is green.
 - A lane runs it in its own worktree: it reads the main tree's build and writes `out/newworld-small/`.
-- `rebuild.sh run` refuses a stale stage whose code is not the code of its last green small run, and names it. A
-  stage whose code stands is not asked to be proven again.
+- `rebuild.sh run` refuses a stale stage whose code is not the code of a green small run, and names it. Every
+  green small stage of every tree (a lane's worktree or the main tree) writes its code's digests to
+  `~/.argonia/state/small-green.jsonl`, and each tree's small stamps are read too: a lane's green small run of the
+  same code proves the stage on main, so main never runs the small world again for it. A stage whose code stands is
+  not asked to be proven again; the small run itself runs only the stages its stamps call stale.
 - An input a stage or its checks read that is not there, and that no stage of the run makes, refuses the run before
   anything starts, on the small world and in `preflight` alike, naming the file and the stage that writes it.
 - What the block does not prove, so what a full run still risks: memory and time at the province's size; the

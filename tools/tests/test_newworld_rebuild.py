@@ -140,6 +140,8 @@ def test_each_stage_reads_the_code_its_tool_runs_on(s):
                for f in codekey.closure(R.VERIFY if m.startswith("verifygroups:") else m)]
     for cmds, specs in ((s.cmds, s.reads), (s.checks, s.reads + s.check_reads)):
         globs = [r[4:].partition("#")[0] for r in specs if r.startswith("src:")] + (by_code if cmds is s.checks else [])
+        globs += [str(f.relative_to(REPO)) for r in specs if r.startswith("defs:")      # named definitions: their files
+                  for f in codekey.closure(r[5:].partition(":")[0])]
         files = set().union(*[code_read(m, no_lazy) for c in cmds for m in R.tool_modules(c)]) if cmds else set()
         miss = sorted(f for f in files if not any(fnmatch.fnmatch(f, g) for g in globs) and (s.name, f) not in NOT_READ)
         assert not miss, f"{s.name} does not read {miss}"
@@ -725,6 +727,13 @@ def test_the_cache_holds_only_while_the_file_is_untouched_and_a_run_never_trusts
 def touch(t: Tree, spec: str, n: int) -> None:
     """Change the thing a read names (make it, the first time)."""
     kind, _, rest = spec.partition(":")
+    if kind == "defs":                   # the named definition's own body
+        mod, _, names = rest.partition(":")
+        p = t.repo / Path(*mod.split(".")).with_suffix(".py")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("".join(f"def {nm}():\n    return {n}\n\n\n" for nm in names.split(",")))
+        os.utime(p, ns=(n * 10**9, n * 10**9))
+        return
     if kind in ("laid", "laidmodels"):   # x is a model: both reads see it
         laid(t, x=f"h{n}")
     elif kind == "db":
@@ -1632,3 +1641,23 @@ def test_a_mist_row_key_moves_with_its_own_samples_cells_and_counts_alone():
     assert k != mist.row_key(b"c", 5, a, [[0, {"water": "sea"}]], [3])
     assert k != mist.row_key(b"c", 5, a, [[0, {"water": "land"}]], [4])
     assert k != mist.row_key(b"c", 6, a, [[0, {"water": "land"}]], [3])
+
+
+def test_a_defs_read_moves_with_what_the_named_definitions_reach_alone(tmp_path):
+    from tools.newworld import codekey
+    pkg = tmp_path / "tools"
+    pkg.mkdir()
+    (pkg / "__init__.py").write_text("")
+    (pkg / "b.py").write_text("def used(x):\n    return x + 1\n\n\ndef other():\n    return 2\n")
+    (pkg / "a.py").write_text("from tools import b\n\n\ndef f(x):\n    return b.used(x)\n")
+    k = codekey.defs_code("tools.a", ("f",), tmp_path)
+    (pkg / "b.py").write_text("def used(x):\n    return x + 1\n\n\ndef other():\n    return 3\n")
+    assert codekey.defs_code("tools.a", ("f",), tmp_path) == k
+    (pkg / "b.py").write_text("def used(x):\n    return x + 2\n\n\ndef other():\n    return 3\n")
+    assert codekey.defs_code("tools.a", ("f",), tmp_path) != k
+    assert R.DRESS_SEAT in {s.name: s for s in R.STAGES}["dressing"].reads
+
+
+def test_the_callers_own_shell_is_never_another_rebuild():
+    up = R.ancestors()
+    assert os.getpid() in up and os.getppid() in up

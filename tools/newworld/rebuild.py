@@ -220,6 +220,9 @@ PLACE_APPROACH = ("src:newworld/places/*/arrival.json#x,y", "src:newworld/places
 # What the ecology's readers read of the teleports (ecology/place.py landings and held_cells, the only two that open
 # it): the landings and named cells that keep wildlife clear, never the creature spots, which they leave out. A key of
 # the form `#fn=<module>:<function>,...` digests what those functions return on the plugin folder.
+# what the dressing runs of the seating code: hang_points calls seat.mesh_points alone (`defs:`, codekey.defs_code:
+# those definitions and all they reach, across modules), never the trunk and seat rules beside it
+DRESS_SEAT = "defs:tools.newworld.place.seat:mesh_points"
 TELEPORTS = "out:newworld/plugin/map/teleports.json"
 TELEPORTS_CLEAR = TELEPORTS + "#fn=tools.newworld.ecology.place:landings,held_cells"
 # A read named more narrowly than a stage's record names it: the record stands while the wider read it holds is
@@ -235,6 +238,7 @@ WIDER = {"out:newworld/relief/read/done.json#content,off": "out:newworld/relief/
          "src:newworld/places/*/spaces/exterior/refs.jsonl#pos": "src:newworld/places/*/spaces/exterior/refs.jsonl",
          "src:newworld/sources/travel/network.json": "src:newworld/sources/travel/**/*",
          TELEPORTS_CLEAR: TELEPORTS,
+         DRESS_SEAT: ("src:tools/newworld/place/seat.py", "src:tools/newworld/place/audit.py"),
          FLORA_SPOTS[0]: FLORA, FLORA_SPOTS[1]: FLORA,
          "src:newworld/places/*/spaces/exterior/refs.jsonl#cells:pos": ("src:newworld/places/*/spaces/exterior/refs.jsonl",
                                                                          "src:newworld/places/*/spaces/exterior/refs.jsonl#pos")}
@@ -638,7 +642,7 @@ STAGES: tuple[Stage, ...] = (
           checks=((PY, "-m", "tools.newworld.dressing.place", "check"),),
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, TELEPORTS_CLEAR,
                  "db:cell", "src:newworld/sources/dressing/**/*", "src:newworld/sources/identity/adjacency.json",
-                 "src:newworld/sources/terrain_held.json", "src:tools/newworld/dressing/place.py", "src:tools/newworld/dressing/hang_points.py", "src:tools/newworld/place/seat.py", "src:tools/newworld/place/audit.py", "src:tools/navmesh/pose.py",
+                 "src:newworld/sources/terrain_held.json", "src:tools/newworld/dressing/place.py", "src:tools/newworld/dressing/hang_points.py", DRESS_SEAT, "src:tools/navmesh/pose.py",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/world/texture.py", "src:tools/newworld/assets_audit.py",
                  "src:tools/places/assets/resolve.py", "src:tools/argonia_world/esm.py", IDSPACE_DRESSING),
           writes=("out:newworld/plugin/dressing/manifest.json", "out:newworld/plugin/dressing/check.json"),
@@ -1045,6 +1049,10 @@ class Tree:
             return f"{p.stat().st_size}:{p.stat().st_mtime_ns}" if p.exists() else "absent"
         if kind in ("laid", "laidmodels"):
             return self._laid_digest(rest, kind == "laidmodels")
+        if kind == "defs":               # named definitions of a module and all they reach (codekey.defs_code)
+            from tools.newworld import codekey
+            mod, _, names = rest.partition(":")
+            return codekey.defs_code(mod, tuple(names.split(",")), self.repo) if codekey.module_file(mod, self.repo) else "absent"
         if kind == "verifygroups":       # the read-back's named groups by their own code (verify.group_keys)
             from tools.newworld import verify
             me = self.repo / "tools/newworld/verify.py"
@@ -1412,6 +1420,19 @@ def in_main_tree(proc: Path) -> bool:
     return cwd == REPO.resolve() or REPO.resolve() in cwd.parents
 
 
+def ancestors(pid: int | None = None) -> set[int]:
+    """This process and every process above it: the shell that called it (`rebuild.sh preflight | tail`, whose
+    command line names rebuild.sh) is never another rebuild, whatever group it runs in."""
+    out, p = set(), pid or os.getpid()
+    while p > 1 and p not in out:
+        out.add(p)
+        try:
+            p = int((Path("/proc") / str(p) / "stat").read_text().rsplit(")", 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):
+            break
+    return out
+
+
 def others_running() -> list[str]:
     """Other writers of out/: a place build, a studio finalise, a stage tool or another rebuild, outside this
     process's own group. While this run holds the world lock alone there are none to wait for: every heavy job (a
@@ -1420,7 +1441,7 @@ def others_running() -> list[str]:
     for ever."""
     if WORLD_HELD[0]:
         return []
-    mine, hits = os.getpgid(0), []
+    mine, hits, mine_up = os.getpgid(0), [], ancestors()
     # a place build, check or finalise reads the world only under the world lock (tools/places/heavy_lock.py): the run
     # waits for it there, never by process, so a stream of place checks never keeps it from its turn
     for d in Path("/proc").iterdir():
@@ -1428,7 +1449,8 @@ def others_running() -> list[str]:
             continue
         try:
             cmd = (d / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
-            if cmd and BUSY.search(cmd) and os.getpgid(int(d.name)) != mine and "job_guard.sh" not in cmd \
+            if cmd and BUSY.search(cmd) and os.getpgid(int(d.name)) != mine and int(d.name) not in mine_up \
+                    and "job_guard.sh" not in cmd \
                     and not re.search(r"tools[./]places", cmd) and in_main_tree(d):
                 hits.append(f"pid {d.name}: {cmd[:110]}")
         except (OSError, ValueError):

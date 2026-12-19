@@ -9,7 +9,10 @@ under out/newworld-small/; the stages after the terrain then run on it: the same
 tool's module paths under out/newworld pointed at out/newworld-small (`tool`). Nothing under out/newworld is
 written: the run ends by proving it. Each stage keeps its stamp under out/newworld-small/rebuild/, as the rebuild's
 stages do, so a stage whose inputs stand is not run again, and `rebuild.sh run` reads the stamps: a stale stage of
-the real world whose code is not the code of its last green small run is refused (`unproven`).
+the real world whose code is not the code of a green small run is refused (`unproven`). Every green small stage, in
+any tree of the machine (a lane's worktree or the main tree), is written to the green ledger (GREEN) with the digests
+of its code; a stage whose code today is that of any row there is proven, so main never repeats a lane's small run
+of the same code.
 
 `play` writes out/newworld-small/play/: the block's world file as ArgoniaSmallWorld.esm with the worldspace
 ArgoniaSmallWorld, its .lod and its LOD plan files under that plugin's name, for `infra/gpu-box/lod.sh selftest`.
@@ -446,6 +449,55 @@ def tree(src: Path | None = None):
 
 
 OTHERS_OWN = ("refresh",)
+# every green small stage of every tree on this machine, by its code's digests (code_specs): one JSON row each
+GREEN = Path(os.environ.get("ARGONIA_SMALL_GREEN") or Path.home() / ".argonia/state/small-green.jsonl")
+
+
+def record_green(t, names) -> int:
+    """A row in GREEN for each named stage of the small tree `t`: its code's digests as they stand now."""
+    rows = []
+    for n in names:
+        s = t.by_name[n]
+        code = {r: t.digest(r) for r in code_specs(s)}
+        if code:
+            rows.append(json.dumps({"stage": n, "code": code, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                    "tree": str(REPO)}, sort_keys=True))
+    if rows:
+        GREEN.parent.mkdir(parents=True, exist_ok=True)
+        with open(GREEN, "a") as f:
+            f.write("\n".join(rows) + "\n")
+    return len(rows)
+
+
+def green_codes(stage: str) -> list[dict]:
+    """The code digests of every green small run of `stage` the ledger holds."""
+    out = []
+    for ln in (GREEN.read_text().splitlines() if GREEN.exists() else []):
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if r.get("stage") == stage:
+            out.append(r.get("code") or {})
+    for st in green_stamps(stage):     # and the stamps of the green small runs standing in every tree of this repo
+        out.append(st.get("inputs") or {})
+    return out
+
+
+def green_stamps(stage: str) -> list[dict]:
+    """The small world's green records of `stage` in the main tree and in each worktree (their inputs hold the
+    digests of the code they ran)."""
+    common = Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=REPO,
+                                 capture_output=True, text=True).stdout.strip() or REPO / ".git").parent
+    out = []
+    for d in [common / "out/newworld-small/rebuild", *sorted((common / ".claude/worktrees").glob("*/out/newworld-small/rebuild"))]:
+        try:
+            st = json.loads((d / f"{stage}.json").read_text())
+        except (OSError, ValueError):
+            continue
+        if st.get("key") and not st.get("running"):
+            out.append(st)
+    return out
 
 
 def untouched(since: float, real: Path = REAL) -> list[str]:
@@ -511,6 +563,9 @@ def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = F
         t.save_cache()
     red = [n for n, r in done.items() if r["result"] == "red"]
     ran = [n for n, r in done.items() if r["result"] == "green"]
+    if not red:
+        record_green(t, [r["stage"] for r in rows if r["stage"] in t.by_name and r["stage"] != "cut"
+                         and (r["stage"] in ran or r["state"] == "current")])
     wrote = untouched(t0)
     print("summary (the small world)")
     print(f"  stages run: {len(ran)} of {len(t.stages)} ({', '.join(ran) or 'none'}) in {time.time() - t0:.0f} s; "
@@ -545,11 +600,14 @@ def unproven(real_tree, stale: list, state: Path | None = None) -> list[str]:
             st = json.loads((state / f"{s.name}.json").read_text())
         except (OSError, ValueError):
             st = {}
+        now = {r: real_tree.digest(r) for r in specs}
+        if any(all(c.get(r) == v for r, v in now.items()) for c in green_codes(s.name)):
+            continue                        # a green small run of this very code, in this tree or a lane's
         if not st.get("key"):
             out.append(f"{s.name}: no green small run")
             continue
         was = st.get("inputs") or {}
-        ch = [r.split(":", 1)[1] for r in specs if was.get(r) != real_tree.digest(r)]
+        ch = [r.split(":", 1)[1] for r in specs if was.get(r) != now[r]]
         if ch:
             out.append(f"{s.name}: changed since its green small run: {', '.join(ch[:3])}" + (f" and {len(ch) - 3} more" if len(ch) > 3 else ""))
     return out

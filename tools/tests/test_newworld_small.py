@@ -220,3 +220,19 @@ def test_the_block_writer_finds_the_travel_menu(tmp_path, monkeypatch):
     monkeypatch.setattr(small, "_dotnet", lambda *a, **k: 1)
     small.esm("write", tmp_path)
     assert (tmp_path / "plugin" / "travel" / "menu.json").read_text() == '{"pages": []}'
+
+
+def test_a_green_small_run_of_the_same_code_in_another_tree_proves_the_stage(tmp_path, monkeypatch):
+    monkeypatch.setattr(small, "GREEN", tmp_path / "green.jsonl")
+    monkeypatch.setattr(small, "green_stamps", lambda stage: [])
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools/land.py").write_text("v1")
+    land = R.Stage("land", "", reads=("src:tools/land.py",))
+    monkeypatch.setattr(small, "STAGES", ("land",))
+    tree = R.Tree(repo=tmp_path, stages=(land,), py=sys.executable)
+    assert small.unproven(tree, [land], tmp_path / "none") == ["land: no green small run"]
+    assert small.record_green(tree, ["land"]) == 1                          # a lane's green run of this code
+    assert small.unproven(tree, [land], tmp_path / "none") == []
+    (tmp_path / "tools/land.py").write_text("v2")
+    fresh = R.Tree(repo=tmp_path, stages=(land,), py=sys.executable, fresh=True)
+    assert small.unproven(fresh, [land], tmp_path / "none") == ["land: no green small run"]

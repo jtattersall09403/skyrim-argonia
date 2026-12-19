@@ -194,3 +194,96 @@ def names_code(path: Path, roots: list[ast.AST], repo: Path = REPO, leave: tuple
         h.update((ast.get_source_segment(src, node) or ast.dump(node)).encode() + b"\0")
     h.update(files_digest(files, repo).encode())
     return h.hexdigest()[:20]
+
+
+def _resolve(node: ast.ImportFrom, here: str, is_pkg: bool) -> str:
+    if not node.level:
+        return node.module or ""
+    base = (here if is_pkg else here.rpartition(".")[0]).split(".")
+    base = base[:len(base) - (node.level - 1)] if node.level > 1 else base
+    return ".".join(base + ([node.module] if node.module else []))
+
+
+def defs_code(module: str, names: tuple[str, ...], repo: Path = REPO) -> str:
+    """A digest of the named top-level definitions of one module of ours and of everything they reach, followed
+    definition by definition across modules: a name of the same file, `mod.attr` of a module of ours imported
+    under any name, and `from mod import name`. A module of ours used whole (passed on, not through an attribute)
+    is read whole (`closure`). So an edit to a function the named ones never reach leaves the digest as it was."""
+    parts: dict = {}
+    seen: set = set()
+    whole: set = set()
+    todo = [(module, n) for n in names]
+    while todo:
+        mod, name = todo.pop()
+        if (mod, name) in seen:
+            continue
+        seen.add((mod, name))
+        path = module_file(mod, repo)
+        if path is None:
+            continue
+        st = path.stat()
+        src, tree = _parsed(path, st.st_mtime_ns, st.st_size)
+        is_pkg = path.name == "__init__.py"
+        top: dict = {}
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                top.setdefault(node.name, []).append(node)
+            elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+                for t in (node.targets if isinstance(node, ast.Assign) else [node.target]):
+                    for n in ast.walk(t):
+                        if isinstance(n, ast.Name):
+                            top.setdefault(n.id, []).append(node)
+        if name not in top:          # a submodule named as an attribute, or a name the module imports
+            sub = f"{mod}.{name}"
+            if module_file(sub, repo) is not None:
+                whole.add(sub)
+                continue
+        alias: dict = {}             # name -> (module, attribute or None)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    if a.asname:
+                        alias[a.asname] = (a.name, None)
+                    else:
+                        alias[a.name.split(".")[0]] = (a.name.split(".")[0], None)
+            elif isinstance(node, ast.ImportFrom):
+                m = _resolve(node, mod, is_pkg)
+                for a in node.names:
+                    sub = f"{m}.{a.name}"
+                    alias[a.asname or a.name] = (sub, None) if module_file(sub, repo) is not None else (m, a.name)
+        taken: list = []
+        stack = list(top.get(name, []))
+        while stack:
+            node = stack.pop()
+            if any(node is t for t in taken):
+                continue
+            taken.append(node)
+            for n in ast.walk(node):
+                if isinstance(n, ast.Name) and n.id in top and n.id != name:
+                    stack += top[n.id]
+        parts[(mod, name)] = [ast.get_source_segment(src, n) or ast.dump(n)
+                              for n in sorted(taken, key=lambda n: (n.lineno, n.col_offset))]
+        for node in taken:
+            attrs = {id(n.value) for n in ast.walk(node) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name)}
+            for n in ast.walk(node):
+                if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in alias:
+                    m, attr = alias[n.value.id]
+                    if attr is None and module_file(m, repo) is not None:
+                        todo.append((m, n.attr))
+                elif isinstance(n, ast.Name) and n.id in alias and n.id not in top:
+                    m, attr = alias[n.id]
+                    if attr is not None and module_file(m, repo) is not None:
+                        todo.append((m, attr))
+                    elif attr is None and id(n) not in attrs and module_file(m, repo) is not None:
+                        whole.add(m)
+    h = hashlib.sha256()
+    for k in sorted(parts):
+        h.update(f"{k[0]}:{k[1]}\0".encode() + "\0".join(parts[k]).encode())
+    h.update(files_digest({f for m in sorted(whole) for f in closure(m, repo)}, repo).encode())
+    return h.hexdigest()[:20]
+
+
+@functools.lru_cache(maxsize=None)
+def _parsed(path: Path, mtime_ns: int = 0, size: int = 0):    # the file's time and size: an edit is read again
+    src = path.read_text(encoding="utf-8")
+    return src, ast.parse(src)
