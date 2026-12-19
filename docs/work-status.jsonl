@@ -1052,3 +1052,4 @@
 {"item": "ask:i131-8:seen", "state": "done", "evidence": "doc/ledger change, nothing to deploy or see (process-131)", "at": "2026-12-19T14:57:14Z"}
 {"item": "ask:i131-2:landed", "state": "done", "evidence": "c8ca00007 new session tab", "at": "2026-12-19T14:54:18Z"}
 {"item": "ask:i131-27:landed", "state": "done", "evidence": "e7b73aafa: MN01: the opening's trades take the classic class names (#131 item 27)", "at": "2026-12-19T15:08:36Z"}
+{"item": "ask:i131-19:landed", "state": "done", "evidence": "posted for his call: #132 / #131 issuecomment-7869397844", "at": "2026-12-19T15:10:23Z"}
