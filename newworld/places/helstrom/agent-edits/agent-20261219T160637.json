@@ -1,0 +1,5566 @@
+{
+ "save_id": "agent-20261219T160637",
+ "place_id": "helstrom",
+ "name": "#131 item 16: the torchbug jars hung from the source's ropes in Helstrom's trees and in Nesh-Deeka's house become King of the Murkmire's rope lanterns (made to hang, fixed body), each carrying its source light; two room jars with nothing under them and their lights go",
+ "at": "2026-12-19T16:06:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK097SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -88056.75,
+     74536.46,
+     973.998
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "after": {
+    "base": "Journey to Baan Malur.esp:37E7E1",
+    "pos": [
+     -88056.75,
+     74536.46,
+     1136.461
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#131 item 16: a hanging lantern made to hang for the torchbug jar hung from the rope, whose loose body fell to the ground",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK097SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88056.75,
+     74536.46,
+     1136.461
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88056.75,
+     74536.46,
+     1136.461
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK097SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88056.75,
+     74536.46,
+     1136.461
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88056.75,
+     74536.46,
+     1043.001
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK097SWAP",
+   "call": "fault",
+   "before": {
+    "base": "Journey to Baan Malur.esp:37E7E1",
+    "pos": [
+     -88056.75,
+     74536.46,
+     1043.001
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#131 item 16: a hanging lantern made to hang for the torchbug jar hung from the rope, whose loose body fell to the ground",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -88056.75,
+     74536.46,
+     1092.505
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope, whose loose body fell to the ground",
+    "swapped_from": "Skyrim.esm:02D847"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK097SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88056.75,
+     74536.46,
+     1092.505
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -88056.75,
+     74536.46,
+     1046.005
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.8",
+   "id": "helstrom.LOOK420SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -6090.975,
+     19680.285,
+     15337.031
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -6090.975,
+     19680.285,
+     15409.031
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.8",
+   "id": "helstrom.LOOK421SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -6233.6016,
+     19735.066,
+     15337.031
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -6233.6016,
+     19735.066,
+     15409.031
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK098SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -76075.29,
+     63585.58,
+     1111.738
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -76075.29,
+     63585.58,
+     1183.738
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK099SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -78793.39,
+     46195.85,
+     737.388
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -78793.39,
+     46195.85,
+     809.388
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK100SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -96567.06,
+     64671.47,
+     1166.898
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -96567.06,
+     64671.47,
+     1238.898
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK101SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -67852.24,
+     52016.03,
+     938.218
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -67852.24,
+     52016.03,
+     1010.218
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK102SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -77132.92,
+     66925.25,
+     2030.428
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -77132.92,
+     66925.25,
+     2102.428
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK103SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -99038.33,
+     63490.12,
+     590.158
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -99038.33,
+     63490.12,
+     662.158
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK104SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -65209.01,
+     55749.11,
+     182.338
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -65209.01,
+     55749.11,
+     254.338
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK105SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -92200.39,
+     53508.99,
+     768.238
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -92200.39,
+     53508.99,
+     840.238
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK106SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -87671.14,
+     50362.98,
+     601.948
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -87671.14,
+     50362.98,
+     673.948
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK107SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -75885.87,
+     66864.01,
+     605.068
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -75885.87,
+     66864.01,
+     677.068
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK108SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -88984.54,
+     76601.25,
+     576.968
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -88984.54,
+     76601.25,
+     648.968
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK109SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94718.75,
+     66310.45,
+     650.138
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94718.75,
+     66310.45,
+     722.138
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK110SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -75976.34,
+     66729.29,
+     605.068
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -75976.34,
+     66729.29,
+     677.068
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK112SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -88465.46,
+     76705.47,
+     970.238
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -88465.46,
+     76705.47,
+     1042.238
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK113SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -78134.4,
+     67607.78,
+     1049.918
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -78134.4,
+     67607.78,
+     1121.918
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK116SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -67622.6,
+     51851.96,
+     938.218
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -67622.6,
+     51851.96,
+     1010.218
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK117SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -86518.63,
+     65449.63,
+     1397.278
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -86518.63,
+     65449.63,
+     1469.278
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK119SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -83906.3,
+     72682.79,
+     733.988
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -83906.3,
+     72682.79,
+     805.988
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK120SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94235.56,
+     62090.3,
+     1189.928
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94235.56,
+     62090.3,
+     1261.928
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK121SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -95197.85,
+     62279.64,
+     871.138
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -95197.85,
+     62279.64,
+     943.138
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK122SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -96545.03,
+     55758.36,
+     1023.588
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -96545.03,
+     55758.36,
+     1095.588
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK123SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -61509.24,
+     53084.06,
+     745.588
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -61509.24,
+     53084.06,
+     817.588
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK124SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -62755.67,
+     57389.01,
+     554.578
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -62755.67,
+     57389.01,
+     626.578
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK125SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -70930.25,
+     51127.8,
+     956.528
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -70930.25,
+     51127.8,
+     1028.528
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 31,
+   "stroke": 31,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK127SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -77268.71,
+     66836.38,
+     2030.428
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -77268.71,
+     66836.38,
+     2102.428
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 32,
+   "stroke": 32,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK128SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -70798.21,
+     51033.43,
+     956.528
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -70798.21,
+     51033.43,
+     1028.528
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 33,
+   "stroke": 33,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK129SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -58858.17,
+     52010.83,
+     700.448
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -58858.17,
+     52010.83,
+     772.448
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 34,
+   "stroke": 34,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK130SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -91238.1,
+     53319.65,
+     669.008
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -91238.1,
+     53319.65,
+     741.008
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 35,
+   "stroke": 35,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK132SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -98725.11,
+     80935.08,
+     1080.268
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -98725.11,
+     80935.08,
+     1152.268
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 36,
+   "stroke": 36,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK133SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -97030.06,
+     57732.63,
+     1094.218
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -97030.06,
+     57732.63,
+     1166.218
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 37,
+   "stroke": 37,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK134SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -64775.19,
+     43099.74,
+     -39.242
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -64775.19,
+     43099.74,
+     32.758
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 38,
+   "stroke": 38,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK135SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -98046.16,
+     64822.55,
+     1106.348
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -98046.16,
+     64822.55,
+     1178.348
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 39,
+   "stroke": 39,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK136SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -87763.95,
+     50496.12,
+     601.948
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -87763.95,
+     50496.12,
+     673.948
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 40,
+   "stroke": 40,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK137SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -92107.59,
+     53375.85,
+     768.238
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -92107.59,
+     53375.85,
+     840.238
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 41,
+   "stroke": 41,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK138SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94949.49,
+     65130.56,
+     848.728
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94949.49,
+     65130.56,
+     920.728
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 42,
+   "stroke": 42,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK139SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -62848.47,
+     57522.15,
+     554.578
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -62848.47,
+     57522.15,
+     626.578
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 43,
+   "stroke": 43,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK140SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -93129.39,
+     57208.91,
+     881.888
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -93129.39,
+     57208.91,
+     953.888
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 44,
+   "stroke": 44,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK141SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -96505.17,
+     64821.48,
+     1166.898
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -96505.17,
+     64821.48,
+     1238.898
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 45,
+   "stroke": 45,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK142SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -91766.43,
+     56093.63,
+     1057.948
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -91766.43,
+     56093.63,
+     1129.948
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 46,
+   "stroke": 46,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK143SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -93222.19,
+     57342.05,
+     881.888
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -93222.19,
+     57342.05,
+     953.888
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 47,
+   "stroke": 47,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK144SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -70681.12,
+     41553.48,
+     305.898
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -70681.12,
+     41553.48,
+     377.898
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 48,
+   "stroke": 48,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK145SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -77549.99,
+     65337.36,
+     2507.968
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -77549.99,
+     65337.36,
+     2579.968
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 49,
+   "stroke": 49,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK146SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -93750.52,
+     60116.03,
+     922.618
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -93750.52,
+     60116.03,
+     994.618
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 50,
+   "stroke": 50,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK147SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -98294.51,
+     61971.63,
+     612.698
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -98294.51,
+     61971.63,
+     684.698
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 51,
+   "stroke": 51,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK149SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -70913.61,
+     58119.71,
+     587.898
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -70913.61,
+     58119.71,
+     659.898
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 52,
+   "stroke": 52,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK150SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -97766.18,
+     59197.64,
+     851.108
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -97766.18,
+     59197.64,
+     923.108
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 53,
+   "stroke": 53,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK151SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94576.71,
+     59372.52,
+     851.108
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94576.71,
+     59372.52,
+     923.108
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 54,
+   "stroke": 54,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK152SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -93843.32,
+     60249.17,
+     922.618
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -93843.32,
+     60249.17,
+     994.618
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 55,
+   "stroke": 55,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK153SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94328.36,
+     62223.44,
+     1189.928
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94328.36,
+     62223.44,
+     1261.928
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 56,
+   "stroke": 56,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK154SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -95223.67,
+     78512.45,
+     1039.328
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -95223.67,
+     78512.45,
+     1111.328
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 57,
+   "stroke": 57,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK155SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94656.86,
+     66460.48,
+     650.138
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94656.86,
+     66460.48,
+     722.138
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 58,
+   "stroke": 58,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK156SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -70773.92,
+     41686.62,
+     305.898
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -70773.92,
+     41686.62,
+     377.898
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 59,
+   "stroke": 59,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK157SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -96452.23,
+     55625.21,
+     1023.588
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -96452.23,
+     55625.21,
+     1095.588
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 60,
+   "stroke": 60,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK158SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -95757.13,
+     83800.89,
+     773.208
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -95757.13,
+     83800.89,
+     845.208
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 61,
+   "stroke": 61,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK159SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -97673.38,
+     59064.51,
+     851.108
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -97673.38,
+     59064.51,
+     923.108
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 62,
+   "stroke": 62,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK160SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -86693.21,
+     64660.95,
+     1122.658
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -86693.21,
+     64660.95,
+     1194.658
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 63,
+   "stroke": 63,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK163SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -71772.35,
+     48374.92,
+     685.928
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -71772.35,
+     48374.92,
+     757.928
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 64,
+   "stroke": 64,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK164SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -97072.09,
+     59402.0,
+     851.108
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -97072.09,
+     59402.0,
+     923.108
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 65,
+   "stroke": 65,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK165SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -78378.07,
+     61844.73,
+     596.018
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -78378.07,
+     61844.73,
+     668.018
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 66,
+   "stroke": 66,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK166SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -97425.02,
+     61915.43,
+     1175.528
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -97425.02,
+     61915.43,
+     1247.528
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 67,
+   "stroke": 67,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK167SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -71045.64,
+     58214.08,
+     587.898
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -71045.64,
+     58214.08,
+     659.898
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 68,
+   "stroke": 68,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK168SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -78700.59,
+     46062.71,
+     737.388
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -78700.59,
+     46062.71,
+     809.388
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 69,
+   "stroke": 69,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK169SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -86382.84,
+     65538.49,
+     1397.278
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -86382.84,
+     65538.49,
+     1469.278
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 70,
+   "stroke": 70,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK170SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -58765.37,
+     51877.69,
+     700.448
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -58765.37,
+     51877.69,
+     772.448
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 71,
+   "stroke": 71,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK171SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94669.52,
+     59505.66,
+     851.108
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94669.52,
+     59505.66,
+     923.108
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 72,
+   "stroke": 72,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK172SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -88329.71,
+     76622.55,
+     970.238
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -88329.71,
+     76622.55,
+     1042.238
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 73,
+   "stroke": 73,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK173SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -95130.88,
+     78379.31,
+     1039.328
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -95130.88,
+     78379.31,
+     1111.328
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 74,
+   "stroke": 74,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK174SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -87924.72,
+     74442.09,
+     973.998
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -87924.72,
+     74442.09,
+     1045.998
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 75,
+   "stroke": 75,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK175SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -91145.3,
+     53186.51,
+     669.008
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -91145.3,
+     53186.51,
+     741.008
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 76,
+   "stroke": 76,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK176SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -84045.76,
+     72768.1,
+     733.988
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -84045.76,
+     72768.1,
+     805.988
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 77,
+   "stroke": 77,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK177SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -98387.31,
+     62104.77,
+     612.698
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -98387.31,
+     62104.77,
+     684.698
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 78,
+   "stroke": 78,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK178SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -95889.16,
+     83895.26,
+     773.208
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -95889.16,
+     83895.26,
+     845.208
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 79,
+   "stroke": 79,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK179SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -95290.65,
+     62412.78,
+     871.138
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -95290.65,
+     62412.78,
+     943.138
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 80,
+   "stroke": 80,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK181SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -97332.22,
+     61782.28,
+     1175.528
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -97332.22,
+     61782.28,
+     1247.528
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 81,
+   "stroke": 81,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK182SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -71933.45,
+     48355.33,
+     685.928
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -71933.45,
+     48355.33,
+     757.928
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 82,
+   "stroke": 82,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK183SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -91859.23,
+     56226.77,
+     1057.948
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -91859.23,
+     56226.77,
+     1129.948
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 83,
+   "stroke": 83,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK184SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -71302.25,
+     44460.6,
+     148.788
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -71302.25,
+     44460.6,
+     220.788
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 84,
+   "stroke": 84,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK185SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -77414.2,
+     65426.23,
+     2507.968
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -77414.2,
+     65426.23,
+     2579.968
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 85,
+   "stroke": 85,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK186SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -64643.15,
+     43005.37,
+     -39.242
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -64643.15,
+     43005.37,
+     32.758
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 86,
+   "stroke": 86,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK187SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -59834.28,
+     49971.31,
+     737.628
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -59834.28,
+     49971.31,
+     809.628
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 87,
+   "stroke": 87,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK188SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -65116.21,
+     55615.97,
+     182.338
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -65116.21,
+     55615.97,
+     254.338
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 88,
+   "stroke": 88,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK189SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -75943.26,
+     63491.21,
+     1111.738
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -75943.26,
+     63491.21,
+     1183.738
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 89,
+   "stroke": 89,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK190SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -89121.6,
+     76673.83,
+     576.968
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -89121.6,
+     76673.83,
+     648.968
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 90,
+   "stroke": 90,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK192SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -97953.35,
+     64689.41,
+     1106.348
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -97953.35,
+     64689.41,
+     1178.348
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 91,
+   "stroke": 91,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK193SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -61377.2,
+     52989.69,
+     745.588
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -61377.2,
+     52989.69,
+     817.588
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 92,
+   "stroke": 92,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK195SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -96979.29,
+     59268.85,
+     851.108
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -96979.29,
+     59268.85,
+     923.108
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 93,
+   "stroke": 93,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK196SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -77998.6,
+     67696.65,
+     1049.918
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -77998.6,
+     67696.65,
+     1121.918
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 94,
+   "stroke": 94,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK197SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -78493.51,
+     61730.66,
+     596.018
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -78493.51,
+     61730.66,
+     668.018
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 95,
+   "stroke": 95,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK198SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -86557.42,
+     64749.81,
+     1122.658
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -86557.42,
+     64749.81,
+     1194.658
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 96,
+   "stroke": 96,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK199SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -98593.07,
+     80840.71,
+     1080.268
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -98593.07,
+     80840.71,
+     1152.268
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 97,
+   "stroke": 97,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK201SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -98976.42,
+     63640.14,
+     590.158
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -98976.42,
+     63640.14,
+     662.158
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 98,
+   "stroke": 98,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK203SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -93563.36,
+     54624.27,
+     897.098
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -93563.36,
+     54624.27,
+     969.098
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 99,
+   "stroke": 99,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK204SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -71395.05,
+     44593.74,
+     148.788
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -71395.05,
+     44593.74,
+     220.788
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 100,
+   "stroke": 100,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK205SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -96937.26,
+     57599.49,
+     1094.218
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -96937.26,
+     57599.49,
+     1166.218
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 101,
+   "stroke": 101,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK206SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94091.68,
+     57398.25,
+     678.838
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94091.68,
+     57398.25,
+     750.838
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 102,
+   "stroke": 102,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK207SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94184.48,
+     57531.39,
+     678.838
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94184.48,
+     57531.39,
+     750.838
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 103,
+   "stroke": 103,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK208SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -93470.55,
+     54491.13,
+     897.098
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -93470.55,
+     54491.13,
+     969.098
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 104,
+   "stroke": 104,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK209SWAP",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "pos": [
+     -94856.69,
+     64997.42,
+     848.728
+    ],
+    "scale": 2.6,
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:1A845D",
+    "pos": [
+     -94856.69,
+     64997.42,
+     920.728
+    ],
+    "scale": 1.0,
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground"
+   },
+   "n": 105,
+   "stroke": 105,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.H7HFPVHN92VRTWAZDDKB5A098K",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88053.85,
+     74542.8,
+     930.73
+    ]
+   },
+   "after": {
+    "pos": [
+     -88056.75,
+     74536.46,
+     958.405
+    ]
+   },
+   "n": 106,
+   "stroke": 106,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.8",
+   "id": "Black Marsh.esm:1FAEC9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -6055.8047,
+     19678.012,
+     15310.721
+    ]
+   },
+   "after": {
+    "pos": [
+     -6090.975,
+     19680.285,
+     15321.431
+    ]
+   },
+   "n": 107,
+   "stroke": 107,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.8",
+   "id": "Black Marsh.esm:1FAECA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -6231.6953,
+     19741.777,
+     15297.968
+    ]
+   },
+   "after": {
+    "pos": [
+     -6233.6016,
+     19735.066,
+     15321.431
+    ]
+   },
+   "n": 108,
+   "stroke": 108,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5CJ8VDBFBZ96VN4BP6BMX3DGY0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76072.39,
+     63591.92,
+     1068.48
+    ]
+   },
+   "after": {
+    "pos": [
+     -76075.29,
+     63585.58,
+     1096.138
+    ]
+   },
+   "n": 109,
+   "stroke": 109,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.H597D1BTJZSD5GQ9MT1E2X0QKN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78830.03,
+     46197.3,
+     706.88
+    ]
+   },
+   "after": {
+    "pos": [
+     -78793.39,
+     46195.85,
+     721.788
+    ]
+   },
+   "n": 110,
+   "stroke": 110,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WD116TNNY56M83P2RD5YJ7QQS4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -96573.9,
+     64672.84,
+     1123.64
+    ]
+   },
+   "after": {
+    "pos": [
+     -96567.06,
+     64671.47,
+     1151.298
+    ]
+   },
+   "n": 111,
+   "stroke": 111,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RGEHFY7ENS6RM5ARCQR0F32QV0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -67849.33,
+     52022.36,
+     894.96
+    ]
+   },
+   "after": {
+    "pos": [
+     -67852.24,
+     52016.03,
+     922.618
+    ]
+   },
+   "n": 112,
+   "stroke": 112,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FWX0AN9B2M95A7AMBAHEPKSJBZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77130.41,
+     66961.83,
+     1999.92
+    ]
+   },
+   "after": {
+    "pos": [
+     -77132.92,
+     66925.25,
+     2014.828
+    ]
+   },
+   "n": 113,
+   "stroke": 113,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.DY6QFKSA0ZK746SHRHCHP2X7PJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -99045.15,
+     63491.5,
+     546.9
+    ]
+   },
+   "after": {
+    "pos": [
+     -99038.33,
+     63490.12,
+     574.558
+    ]
+   },
+   "n": 114,
+   "stroke": 114,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.W7HCNPJREMSNC2WEGZD3YXYZPQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65245.65,
+     55750.56,
+     151.83
+    ]
+   },
+   "after": {
+    "pos": [
+     -65209.01,
+     55749.11,
+     166.738
+    ]
+   },
+   "n": 115,
+   "stroke": 115,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KEX7T3WXWG7H9ANSPJT5BSGG2R",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92237.03,
+     53510.44,
+     737.73
+    ]
+   },
+   "after": {
+    "pos": [
+     -92200.39,
+     53508.99,
+     752.638
+    ]
+   },
+   "n": 116,
+   "stroke": 116,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CK2AVH8ZPGGRWDVZR8EC0WNV9M",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87676.0,
+     50357.98,
+     558.68
+    ]
+   },
+   "after": {
+    "pos": [
+     -87671.14,
+     50362.98,
+     586.348
+    ]
+   },
+   "n": 117,
+   "stroke": 117,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RJYYSAWQRRCG1M8FC5TP5PSW03",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75897.81,
+     66898.69,
+     574.56
+    ]
+   },
+   "after": {
+    "pos": [
+     -75885.87,
+     66864.01,
+     589.468
+    ]
+   },
+   "n": 118,
+   "stroke": 118,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.0NG90ZYCGS802DW6292KF79ZY6",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88954.56,
+     76590.38,
+     546.46
+    ]
+   },
+   "after": {
+    "pos": [
+     -88984.54,
+     76601.25,
+     561.368
+    ]
+   },
+   "n": 119,
+   "stroke": 119,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6WBCKZ712RW9RZXFA9BF7WWMAE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94725.58,
+     66311.84,
+     606.87
+    ]
+   },
+   "after": {
+    "pos": [
+     -94718.75,
+     66310.45,
+     634.538
+    ]
+   },
+   "n": 120,
+   "stroke": 120,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.NF6RMVDAA0CGH7G42FR3MFSHF4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75982.77,
+     66732.0,
+     561.81
+    ]
+   },
+   "after": {
+    "pos": [
+     -75976.34,
+     66729.29,
+     589.468
+    ]
+   },
+   "n": 121,
+   "stroke": 121,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PF4MMVWKCK0EYZFMKANYMCTPEF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88462.55,
+     76711.8,
+     926.97
+    ]
+   },
+   "after": {
+    "pos": [
+     -88465.46,
+     76705.47,
+     954.638
+    ]
+   },
+   "n": 122,
+   "stroke": 122,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1FYD5N1E0M87FQD54PFZKWT600",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78139.26,
+     67612.79,
+     1006.65
+    ]
+   },
+   "after": {
+    "pos": [
+     -78134.4,
+     67607.78,
+     1034.318
+    ]
+   },
+   "n": 123,
+   "stroke": 123,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CZ00QEYPDYSZK0W374X1YP5EB8",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -67587.6,
+     51862.88,
+     907.72
+    ]
+   },
+   "after": {
+    "pos": [
+     -67622.6,
+     51851.96,
+     922.618
+    ]
+   },
+   "n": 124,
+   "stroke": 124,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EVHCFAD2J3FVB89ZTZYPBATWZQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86523.49,
+     65454.63,
+     1354.01
+    ]
+   },
+   "after": {
+    "pos": [
+     -86518.63,
+     65449.63,
+     1381.678
+    ]
+   },
+   "n": 125,
+   "stroke": 125,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.4FVZH7JE8NC348DX874PZBDGFE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83878.73,
+     72684.65,
+     703.48
+    ]
+   },
+   "after": {
+    "pos": [
+     -83906.3,
+     72682.79,
+     718.388
+    ]
+   },
+   "n": 126,
+   "stroke": 126,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZS7S87F58SF9BXBGNBGXA9PJ6T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94240.41,
+     62085.3,
+     1146.66
+    ]
+   },
+   "after": {
+    "pos": [
+     -94235.56,
+     62090.3,
+     1174.328
+    ]
+   },
+   "n": 127,
+   "stroke": 127,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PDZ7813M3PQV6DMBQ545Q2PZS7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -95202.7,
+     62274.64,
+     827.87
+    ]
+   },
+   "after": {
+    "pos": [
+     -95197.85,
+     62279.64,
+     855.538
+    ]
+   },
+   "n": 128,
+   "stroke": 128,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK122SWAPL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -96546.42,
+     55758.19,
+     1032.488
+    ]
+   },
+   "after": {
+    "pos": [
+     -96545.03,
+     55758.36,
+     995.615
+    ]
+   },
+   "n": 129,
+   "stroke": 129,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.P8VFWDYX12ABH7PEB2JX3Q8XDA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -61506.33,
+     53090.39,
+     702.32
+    ]
+   },
+   "after": {
+    "pos": [
+     -61509.24,
+     53084.06,
+     729.988
+    ]
+   },
+   "n": 130,
+   "stroke": 130,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5TGJXV0W3GCZS9SWP6Y0ZXGN88",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62760.52,
+     57384.01,
+     511.32
+    ]
+   },
+   "after": {
+    "pos": [
+     -62755.67,
+     57389.01,
+     538.978
+    ]
+   },
+   "n": 131,
+   "stroke": 131,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.27SK94HZQTWZSHAVAEVQ5H8DTB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70927.34,
+     51134.13,
+     913.27
+    ]
+   },
+   "after": {
+    "pos": [
+     -70930.25,
+     51127.8,
+     940.928
+    ]
+   },
+   "n": 132,
+   "stroke": 132,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.V2MCQC0AZB2F9QKHTZ4NCXNCJ4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77273.57,
+     66841.39,
+     1987.17
+    ]
+   },
+   "after": {
+    "pos": [
+     -77268.71,
+     66836.38,
+     2014.828
+    ]
+   },
+   "n": 133,
+   "stroke": 133,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.73NSKD4J2Z1JN0GWZP93T3Q6SH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70763.21,
+     51044.35,
+     926.02
+    ]
+   },
+   "after": {
+    "pos": [
+     -70798.21,
+     51033.43,
+     940.928
+    ]
+   },
+   "n": 134,
+   "stroke": 134,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N1BYP0TBNK06MBSBRKMTQZ2RCD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -58894.81,
+     52012.27,
+     669.94
+    ]
+   },
+   "after": {
+    "pos": [
+     -58858.17,
+     52010.83,
+     684.848
+    ]
+   },
+   "n": 135,
+   "stroke": 135,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.76MH8XWP4XH480QEJDFD4KR08T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -91274.73,
+     53321.1,
+     638.5
+    ]
+   },
+   "after": {
+    "pos": [
+     -91238.1,
+     53319.65,
+     653.408
+    ]
+   },
+   "n": 136,
+   "stroke": 136,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1D9YN956YT5P1S74DSNZS2ZFDA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -98722.2,
+     80941.41,
+     1037.0
+    ]
+   },
+   "after": {
+    "pos": [
+     -98725.11,
+     80935.08,
+     1064.668
+    ]
+   },
+   "n": 137,
+   "stroke": 137,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.0GYBHG5QZ1931013KMM0VC4F2S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -97066.7,
+     57734.07,
+     1063.71
+    ]
+   },
+   "after": {
+    "pos": [
+     -97030.06,
+     57732.63,
+     1078.618
+    ]
+   },
+   "n": 138,
+   "stroke": 138,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TFEBKRYVFC6SR5FJGBQHC5FGXS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -64772.28,
+     43106.07,
+     -82.5
+    ]
+   },
+   "after": {
+    "pos": [
+     -64775.19,
+     43099.74,
+     -54.842
+    ]
+   },
+   "n": 139,
+   "stroke": 139,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HR0QGDNB4B6MTNDX67YBHXDQ4V",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -98082.79,
+     64823.99,
+     1075.84
+    ]
+   },
+   "after": {
+    "pos": [
+     -98046.16,
+     64822.55,
+     1090.748
+    ]
+   },
+   "n": 140,
+   "stroke": 140,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.T0P3D2PZ95KVX3C6E9JX5D6TZ8",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87800.58,
+     50497.57,
+     571.44
+    ]
+   },
+   "after": {
+    "pos": [
+     -87763.95,
+     50496.12,
+     586.348
+    ]
+   },
+   "n": 141,
+   "stroke": 141,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.S7GWTSNWYZM4R2J3412YSSYQVK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92112.44,
+     53370.85,
+     724.98
+    ]
+   },
+   "after": {
+    "pos": [
+     -92107.59,
+     53375.85,
+     752.638
+    ]
+   },
+   "n": 142,
+   "stroke": 142,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WHD8V3EMY4KWHW2153FWCYB1PP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94986.13,
+     65132.01,
+     818.22
+    ]
+   },
+   "after": {
+    "pos": [
+     -94949.49,
+     65130.56,
+     833.128
+    ]
+   },
+   "n": 143,
+   "stroke": 143,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3D8T5PDWQH4P60M4KR2R0EWEG9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62885.11,
+     57523.6,
+     524.07
+    ]
+   },
+   "after": {
+    "pos": [
+     -62848.47,
+     57522.15,
+     538.978
+    ]
+   },
+   "n": 144,
+   "stroke": 144,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.G041GBK4VNWR2YDWZKS2D33EEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93134.25,
+     57203.91,
+     838.62
+    ]
+   },
+   "after": {
+    "pos": [
+     -93129.39,
+     57208.91,
+     866.288
+    ]
+   },
+   "n": 145,
+   "stroke": 145,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Q11Q3XA4VEPXT3XHDVX5BW4V52",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -96523.74,
+     64853.1,
+     1136.39
+    ]
+   },
+   "after": {
+    "pos": [
+     -96505.17,
+     64821.48,
+     1151.298
+    ]
+   },
+   "n": 146,
+   "stroke": 146,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.S73RVC2RTWHJH9BQXS6JH99KK8",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -91771.28,
+     56088.63,
+     1014.69
+    ]
+   },
+   "after": {
+    "pos": [
+     -91766.43,
+     56093.63,
+     1042.348
+    ]
+   },
+   "n": 147,
+   "stroke": 147,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.0YGC506MPSEFFY74QD475YT0PR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93258.83,
+     57343.5,
+     851.37
+    ]
+   },
+   "after": {
+    "pos": [
+     -93222.19,
+     57342.05,
+     866.288
+    ]
+   },
+   "n": 148,
+   "stroke": 148,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MNB95CWTT2N8QBWA3DNY94PPCS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70685.98,
+     41548.47,
+     262.63
+    ]
+   },
+   "after": {
+    "pos": [
+     -70681.12,
+     41553.48,
+     290.298
+    ]
+   },
+   "n": 149,
+   "stroke": 149,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7QE02C3R7ZNMHQTJP918GRMX64",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77554.85,
+     65342.37,
+     2464.71
+    ]
+   },
+   "after": {
+    "pos": [
+     -77549.99,
+     65337.36,
+     2492.368
+    ]
+   },
+   "n": 150,
+   "stroke": 150,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.4TQR0XQ37G2WAZEX5TBZY3434X",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93755.38,
+     60111.03,
+     879.35
+    ]
+   },
+   "after": {
+    "pos": [
+     -93750.52,
+     60116.03,
+     907.018
+    ]
+   },
+   "n": 151,
+   "stroke": 151,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AEMBSCT40SFR6Q9V2W1NG4R0FC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -98299.37,
+     61966.63,
+     569.43
+    ]
+   },
+   "after": {
+    "pos": [
+     -98294.51,
+     61971.63,
+     597.098
+    ]
+   },
+   "n": 152,
+   "stroke": 152,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PHRH90DY9JGJ5V134N48YBYQFT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70878.61,
+     58130.63,
+     557.39
+    ]
+   },
+   "after": {
+    "pos": [
+     -70913.61,
+     58119.71,
+     572.298
+    ]
+   },
+   "n": 153,
+   "stroke": 153,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.22VTB2NA9TBT0W39416B5VDY5S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -97802.82,
+     59199.09,
+     820.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -97766.18,
+     59197.64,
+     835.508
+    ]
+   },
+   "n": 154,
+   "stroke": 154,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9KGRPKFACZ68HXDT5K5JBPEMB3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94581.57,
+     59367.52,
+     807.85
+    ]
+   },
+   "after": {
+    "pos": [
+     -94576.71,
+     59372.52,
+     835.508
+    ]
+   },
+   "n": 155,
+   "stroke": 155,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CFAVK63FHGHG6DT658VX3TE541",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93879.96,
+     60250.62,
+     892.11
+    ]
+   },
+   "after": {
+    "pos": [
+     -93843.32,
+     60249.17,
+     907.018
+    ]
+   },
+   "n": 156,
+   "stroke": 156,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QGD6TFSXB80DJZ1AG1XZ74M9KT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94365.0,
+     62224.89,
+     1159.42
+    ]
+   },
+   "after": {
+    "pos": [
+     -94328.36,
+     62223.44,
+     1174.328
+    ]
+   },
+   "n": 157,
+   "stroke": 157,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.J9YTYN7MCA0233B683WXK3BEJS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -95260.32,
+     78513.9,
+     1008.81
+    ]
+   },
+   "after": {
+    "pos": [
+     -95223.67,
+     78512.45,
+     1023.728
+    ]
+   },
+   "n": 158,
+   "stroke": 158,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KXVMY3SET3V5JGVJ8GPBVEXKF0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94675.43,
+     66492.09,
+     619.63
+    ]
+   },
+   "after": {
+    "pos": [
+     -94656.86,
+     66460.48,
+     634.538
+    ]
+   },
+   "n": 159,
+   "stroke": 159,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XC5M9ZEE54DFYDVYYY6DKPF3JQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70810.56,
+     41688.06,
+     275.39
+    ]
+   },
+   "after": {
+    "pos": [
+     -70773.92,
+     41686.62,
+     290.298
+    ]
+   },
+   "n": 160,
+   "stroke": 160,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FGTV0BSBQC4HFAAQJ1RP3WB35X",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -96457.08,
+     55620.21,
+     980.33
+    ]
+   },
+   "after": {
+    "pos": [
+     -96452.23,
+     55625.21,
+     1007.988
+    ]
+   },
+   "n": 161,
+   "stroke": 161,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YXSP7D739W5E6YF32YBF80M81P",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -95722.12,
+     83811.81,
+     742.7
+    ]
+   },
+   "after": {
+    "pos": [
+     -95757.13,
+     83800.89,
+     757.608
+    ]
+   },
+   "n": 162,
+   "stroke": 162,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7B2AA37SP0BX22AZ46VVH7H6WK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -97678.24,
+     59059.51,
+     807.85
+    ]
+   },
+   "after": {
+    "pos": [
+     -97673.38,
+     59064.51,
+     835.508
+    ]
+   },
+   "n": 163,
+   "stroke": 163,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.618EXCSVE8H8FEAT3SB9294V0K",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86698.07,
+     64665.95,
+     1079.4
+    ]
+   },
+   "after": {
+    "pos": [
+     -86693.21,
+     64660.95,
+     1107.058
+    ]
+   },
+   "n": 164,
+   "stroke": 164,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MBKRYTE4Y0CSGED76HGZG4TAK2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71770.21,
+     48368.29,
+     642.66
+    ]
+   },
+   "after": {
+    "pos": [
+     -71772.35,
+     48374.92,
+     670.328
+    ]
+   },
+   "n": 165,
+   "stroke": 165,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GTXSCVM71NY12QBNQ90RZ7646H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -97108.73,
+     59403.44,
+     820.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -97072.09,
+     59402.0,
+     835.508
+    ]
+   },
+   "n": 166,
+   "stroke": 166,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TX3MVJPXVNSEC305S80MQS5WY5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78382.88,
+     61881.09,
+     565.5
+    ]
+   },
+   "after": {
+    "pos": [
+     -78378.07,
+     61844.73,
+     580.418
+    ]
+   },
+   "n": 167,
+   "stroke": 167,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FDZ8KWRBZAFQBAJAJ9F1QVC8D4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -97461.66,
+     61916.87,
+     1145.02
+    ]
+   },
+   "after": {
+    "pos": [
+     -97425.02,
+     61915.43,
+     1159.928
+    ]
+   },
+   "n": 168,
+   "stroke": 168,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7JRCCPNYB1XN5GHT7NCCJ8S67A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71042.74,
+     58220.42,
+     544.63
+    ]
+   },
+   "after": {
+    "pos": [
+     -71045.64,
+     58214.08,
+     572.298
+    ]
+   },
+   "n": 169,
+   "stroke": 169,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GEN3GBRJ4R83X85EM3JS9H2EMG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78705.44,
+     46057.71,
+     694.13
+    ]
+   },
+   "after": {
+    "pos": [
+     -78700.59,
+     46062.71,
+     721.788
+    ]
+   },
+   "n": 170,
+   "stroke": 170,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VZM0A44159AQSXXSJQSAJ96YJA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86380.32,
+     65575.08,
+     1366.77
+    ]
+   },
+   "after": {
+    "pos": [
+     -86382.84,
+     65538.49,
+     1381.678
+    ]
+   },
+   "n": 171,
+   "stroke": 171,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KSD4ZTFRTCFN04XG37GSTYS1D7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -58770.22,
+     51872.69,
+     657.19
+    ]
+   },
+   "after": {
+    "pos": [
+     -58765.37,
+     51877.69,
+     684.848
+    ]
+   },
+   "n": 172,
+   "stroke": 172,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7PRWKXEK50QJ6AZJX5H9KTMFY7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94706.16,
+     59507.11,
+     820.6
+    ]
+   },
+   "after": {
+    "pos": [
+     -94669.52,
+     59505.66,
+     835.508
+    ]
+   },
+   "n": 173,
+   "stroke": 173,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.DARQKS4QB48WB672FF13RM3M0S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -88298.42,
+     76622.02,
+     939.73
+    ]
+   },
+   "after": {
+    "pos": [
+     -88329.71,
+     76622.55,
+     954.638
+    ]
+   },
+   "n": 174,
+   "stroke": 174,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AZZE3XCEAF6QA7000G6J687C5S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -95135.73,
+     78374.31,
+     996.06
+    ]
+   },
+   "after": {
+    "pos": [
+     -95130.88,
+     78379.31,
+     1023.728
+    ]
+   },
+   "n": 175,
+   "stroke": 175,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KV1GH9WMJJ1M5K77TNVK8JZKYA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87889.72,
+     74453.02,
+     943.48
+    ]
+   },
+   "after": {
+    "pos": [
+     -87924.72,
+     74442.09,
+     958.398
+    ]
+   },
+   "n": 176,
+   "stroke": 176,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.D8V395A5Z4NPM9F175EP0QGHQ2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -91150.15,
+     53181.51,
+     625.75
+    ]
+   },
+   "after": {
+    "pos": [
+     -91145.3,
+     53186.51,
+     653.408
+    ]
+   },
+   "n": 177,
+   "stroke": 177,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N4JP8CSGGAAPFVMJBDX8SQVN71",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84042.86,
+     72774.43,
+     690.73
+    ]
+   },
+   "after": {
+    "pos": [
+     -84045.76,
+     72768.1,
+     718.388
+    ]
+   },
+   "n": 178,
+   "stroke": 178,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.G32J77QXTNRW8QKQFBGSJHKK8A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -98423.95,
+     62106.21,
+     582.19
+    ]
+   },
+   "after": {
+    "pos": [
+     -98387.31,
+     62104.77,
+     597.098
+    ]
+   },
+   "n": 179,
+   "stroke": 179,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YMVVP30NHDQZDKMAGJFNR8K3A9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -95886.25,
+     83901.59,
+     729.95
+    ]
+   },
+   "after": {
+    "pos": [
+     -95889.16,
+     83895.26,
+     757.608
+    ]
+   },
+   "n": 180,
+   "stroke": 180,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.M35ZT39S82JSX1K2Q3E7WX9X7Q",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -95327.29,
+     62414.23,
+     840.62
+    ]
+   },
+   "after": {
+    "pos": [
+     -95290.65,
+     62412.78,
+     855.538
+    ]
+   },
+   "n": 181,
+   "stroke": 181,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9M8R7WKD8Y6ZCY7NQQVJVT59M5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -97337.08,
+     61777.28,
+     1132.27
+    ]
+   },
+   "after": {
+    "pos": [
+     -97332.22,
+     61782.28,
+     1159.928
+    ]
+   },
+   "n": 182,
+   "stroke": 182,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MXMX8K7FJG4P8SPYYSVW9G89KE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71951.88,
+     48323.63,
+     655.42
+    ]
+   },
+   "after": {
+    "pos": [
+     -71933.45,
+     48355.33,
+     670.328
+    ]
+   },
+   "n": 183,
+   "stroke": 183,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.K9591XCR29Q30FQXYT19SRZPZT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -91895.87,
+     56228.22,
+     1027.44
+    ]
+   },
+   "after": {
+    "pos": [
+     -91859.23,
+     56226.77,
+     1042.348
+    ]
+   },
+   "n": 184,
+   "stroke": 184,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YQW1BX2XXDVP5DKJ8C4DVQ10CQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71307.11,
+     44455.6,
+     105.53
+    ]
+   },
+   "after": {
+    "pos": [
+     -71302.25,
+     44460.6,
+     133.188
+    ]
+   },
+   "n": 185,
+   "stroke": 185,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.BS1FJP03Z22HDV71ZBDS0GT4PB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77411.68,
+     65462.81,
+     2477.46
+    ]
+   },
+   "after": {
+    "pos": [
+     -77414.2,
+     65426.23,
+     2492.368
+    ]
+   },
+   "n": 186,
+   "stroke": 186,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WVR9VHDMY9HW5TZR21838QK2CF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -64608.15,
+     43016.29,
+     -69.75
+    ]
+   },
+   "after": {
+    "pos": [
+     -64643.15,
+     43005.37,
+     -54.842
+    ]
+   },
+   "n": 187,
+   "stroke": 187,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9CPTH5VGNGX6GK325Z4V7CFWHE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -59831.37,
+     49977.64,
+     694.37
+    ]
+   },
+   "after": {
+    "pos": [
+     -59834.28,
+     49971.31,
+     722.028
+    ]
+   },
+   "n": 188,
+   "stroke": 188,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KQ8A79WK5BPX7Q56XRB84RJ073",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65121.07,
+     55610.97,
+     139.08
+    ]
+   },
+   "after": {
+    "pos": [
+     -65116.21,
+     55615.97,
+     166.738
+    ]
+   },
+   "n": 189,
+   "stroke": 189,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PJS9SDASVW5DM5SY1B2V6PG83B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75908.26,
+     63502.14,
+     1081.23
+    ]
+   },
+   "after": {
+    "pos": [
+     -75943.26,
+     63491.21,
+     1096.138
+    ]
+   },
+   "n": 190,
+   "stroke": 190,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SRQEM81C423C574AWJRXD9Y6SM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -89118.69,
+     76680.16,
+     533.7
+    ]
+   },
+   "after": {
+    "pos": [
+     -89121.6,
+     76673.83,
+     561.368
+    ]
+   },
+   "n": 191,
+   "stroke": 191,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3A29YQRG31X8S77W1BRVJWZKYX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -97958.21,
+     64684.4,
+     1063.09
+    ]
+   },
+   "after": {
+    "pos": [
+     -97953.35,
+     64689.41,
+     1090.748
+    ]
+   },
+   "n": 192,
+   "stroke": 192,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MADKZ790B4KC6JEHMWVZGW5J1J",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -61342.2,
+     53000.61,
+     715.08
+    ]
+   },
+   "after": {
+    "pos": [
+     -61377.2,
+     52989.69,
+     729.988
+    ]
+   },
+   "n": 193,
+   "stroke": 193,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.DB7X8QBFV663R9WCQ0M22D8PDK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -96984.15,
+     59263.86,
+     807.85
+    ]
+   },
+   "after": {
+    "pos": [
+     -96979.29,
+     59268.85,
+     835.508
+    ]
+   },
+   "n": 194,
+   "stroke": 194,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.D539NPXT65J38754JSQ9TGT2W7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77996.09,
+     67733.23,
+     1019.41
+    ]
+   },
+   "after": {
+    "pos": [
+     -77998.6,
+     67696.65,
+     1034.318
+    ]
+   },
+   "n": 195,
+   "stroke": 195,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.DXG9Z5GKWE8832MHXVP1NM2K20",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78499.26,
+     61734.6,
+     552.75
+    ]
+   },
+   "after": {
+    "pos": [
+     -78493.51,
+     61730.66,
+     580.418
+    ]
+   },
+   "n": 196,
+   "stroke": 196,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TEWEM8T798KSJ70F2R1SVAVVR7",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86554.91,
+     64786.4,
+     1092.15
+    ]
+   },
+   "after": {
+    "pos": [
+     -86557.42,
+     64749.81,
+     1107.058
+    ]
+   },
+   "n": 197,
+   "stroke": 197,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZTNXYBG9N5E1D5HD12EH2HYRKQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -98558.07,
+     80851.63,
+     1049.76
+    ]
+   },
+   "after": {
+    "pos": [
+     -98593.07,
+     80840.71,
+     1064.668
+    ]
+   },
+   "n": 198,
+   "stroke": 198,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WESPSQN8JFSTXNN5CHX66T4S8W",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -98995.01,
+     63671.75,
+     559.65
+    ]
+   },
+   "after": {
+    "pos": [
+     -98976.42,
+     63640.14,
+     574.558
+    ]
+   },
+   "n": 199,
+   "stroke": 199,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QA25RGK1E05SD35EKP0S8AYS1Z",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93599.99,
+     54625.72,
+     866.59
+    ]
+   },
+   "after": {
+    "pos": [
+     -93563.36,
+     54624.27,
+     881.498
+    ]
+   },
+   "n": 200,
+   "stroke": 200,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.133KSCMN6T1DCETH2JX3G29ZXE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71431.69,
+     44595.18,
+     118.28
+    ]
+   },
+   "after": {
+    "pos": [
+     -71395.05,
+     44593.74,
+     133.188
+    ]
+   },
+   "n": 201,
+   "stroke": 201,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.DPPZM1QR4QFJXHJNMZ3MX4DWJ5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -96942.11,
+     57594.49,
+     1050.95
+    ]
+   },
+   "after": {
+    "pos": [
+     -96937.26,
+     57599.49,
+     1078.618
+    ]
+   },
+   "n": 202,
+   "stroke": 202,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1F45RHA5TPRQ7BZFJD5F5N4E19",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94096.54,
+     57393.25,
+     635.57
+    ]
+   },
+   "after": {
+    "pos": [
+     -94091.68,
+     57398.25,
+     663.238
+    ]
+   },
+   "n": 203,
+   "stroke": 203,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ENJPWKXKH9FC8GV3N36853CGM1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94221.13,
+     57532.84,
+     648.32
+    ]
+   },
+   "after": {
+    "pos": [
+     -94184.48,
+     57531.39,
+     663.238
+    ]
+   },
+   "n": 204,
+   "stroke": 204,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1BMMPMCHMX107A0AA360KZAP2C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93475.4,
+     54486.13,
+     853.84
+    ]
+   },
+   "after": {
+    "pos": [
+     -93470.55,
+     54491.13,
+     881.498
+    ]
+   },
+   "n": 205,
+   "stroke": 205,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3Y1BXC6M5Q96JGQ4GX85Y6CBG6",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94861.54,
+     64992.42,
+     805.47
+    ]
+   },
+   "after": {
+    "pos": [
+     -94856.69,
+     64997.42,
+     833.128
+    ]
+   },
+   "n": 206,
+   "stroke": 206,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.8",
+   "id": "helstrom.LOOK417SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK417SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -6726.004,
+     19441.809,
+     14753.183
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1E4440"
+   },
+   "n": 207,
+   "stroke": 207,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.TB8744AF",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.TB8744AF",
+    "edid": null,
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     7048.1953,
+     -5162.1,
+     5959.088
+    ],
+    "rot": [
+     0,
+     0,
+     1.6
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:8744AF",
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern"
+   },
+   "n": 208,
+   "stroke": 208,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.8",
+   "id": "helstrom.LOOK417SWAPL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK417SWAPL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -6725.5,
+     19441.61,
+     14768.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 209,
+   "stroke": 209,
+   "at": "2026-12-19T16:06:37Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.7",
+   "id": "King of the Murkmire.esp:87447C",
+   "call": "fault",
+   "before": {
+    "id": "King of the Murkmire.esp:87447C",
+    "edid": null,
+    "base": "Skyrim.esm:0CD065",
+    "kind": "light",
+    "pos": [
+     7051.8267,
+     -5186.568,
+     5998.914
+    ],
+    "rot": [
+     0,
+     0,
+     1
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:87447C",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 210,
+   "stroke": 210,
+   "at": "2026-12-19T16:06:37Z"
+  }
+ ]
+}

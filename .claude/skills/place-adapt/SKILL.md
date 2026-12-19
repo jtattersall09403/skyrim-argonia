@@ -45,13 +45,20 @@ doors exactly as designed, part of the building; the swap pass touches only loos
    (a bed for a bed, a bedroll for a bedroll, a light for a light, a basket for a basket) and like size, native
    first, never a foreign culture, on one sheet beside the original. Read the sheet; choose by eye for this place
    (King of the Murkmire's rustic set for a camp or a poor hut, its finer set for a rich house, a paper or woven
-   lantern for a candle lantern, a hay bedroll or a cloth mat for a fur bedroll).
+   lantern for a candle lantern, a hay bedroll or a cloth mat for a fur bedroll). The chosen piece is held up the way
+   the original is: first see how the original is held (`probe <piece>`: on a table, a shelf or the ground, or hung
+   from a rope, a hook or a beam). A hung piece takes one made to hang, its hook or ring at its top and its body fixed
+   (a rope lantern, `place-light`, Hanging lanterns); a standing piece takes one that stands. A moveable static with a
+   loose body (King of the Murkmire's torchbug jar, a woven disc) only ever stands on a surface: hung in the air, the
+   game drops it at cell load and it lies on its side on the ground below.
 4. Swap it: `look <place> [in <room>] swap <piece> <base> [--same] --why "<why it fits>" --view at <piece> --eye`.
    The piece keeps its id, so whatever names it (a bed a person sleeps in, a work spot, a quest spot, the owner's
-   open session) stays right, and its pose, owner, flags and seat; the new mesh's underside is set where the old
-   one's was. Read the answer: the footprint before and after, what the new mesh cuts into (move or turn it till
-   nothing is listed), and a lantern's light carried with it. `--same` swaps every piece of that base in the space at
-   once.
+   open session) stays right, and its pose, owner, flags, scale and seat; the new mesh's underside is set where the
+   old one's was. Set the new piece to its maker's scale (`scale <piece> 1` unless its maker places it otherwise),
+   since the old piece's scale was chosen for the old mesh, then seat it as the original was held: a hung piece moved
+   so its hook meets the rope's or beam's end. Read the answer: the footprint before and after, what the new mesh
+   cuts into (move or turn it till nothing is listed), and a lantern's light carried with it. `--same` swaps every
+   piece of that base in the space at once. `draft check` fails a loose body with nothing under it (falls.py).
 5. Look at the before and after, and at the room or group as a whole: does it now read as this place's?
 
 **Beds.** No bed of the marsh wears fur. A fur bed or fur bedroll is swapped for a bed without fur of the household's

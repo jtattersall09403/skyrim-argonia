@@ -953,6 +953,8 @@
 {"item": "ask:i128-59:landed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:10Z"}
 {"item": "ask:i128-59:deployed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:18Z"}
 {"item": "ask:i128-59:seen", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:26Z"}
+{"item": "ask:i131-16", "state": "start", "by": "helstrom-131", "evidence": "helstrom-131", "at": "2026-12-19T15:07:58Z", "lane": "worktree-agent-a4aa8ecb8e65a1366"}
+{"item": "ask:i131-17", "state": "start", "by": "helstrom-131", "evidence": "helstrom-131", "at": "2026-12-19T15:07:59Z", "lane": "worktree-agent-a4aa8ecb8e65a1366"}
 {"item": "ask:i131-21", "state": "start", "by": "world", "evidence": "world", "at": "2026-12-19T14:54:34Z", "lane": "worktree-agent-ab14bd3667c385406"}
 {"item": "ask:i131-22", "state": "start", "by": "world", "evidence": "world", "at": "2026-12-19T14:54:34Z", "lane": "worktree-agent-ab14bd3667c385406"}
 {"item": "ask:i131-24", "state": "start", "by": "world", "evidence": "world", "at": "2026-12-19T14:54:35Z", "lane": "worktree-agent-ab14bd3667c385406"}

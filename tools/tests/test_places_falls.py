@@ -1,6 +1,6 @@
 """What falls at cell load (tools/places/draft/falls.py), from real placings: a loose moving body with nothing under it
-falls (the woven disc, alone on Jal-Veesa's hut wall); an animated model's body stays (King of the Murkmire's torchbug
-lantern, hung in Helstrom); still copies stay; King of the Murkmire's eggs take a static of ours over the still copy
+falls (the woven disc, alone on Jal-Veesa's hut wall; King of the Murkmire's torchbug lantern, whose animation flies
+only its bugs, hung in Helstrom's trees); still copies stay; King of the Murkmire's eggs take a static of ours over the still copy
 at the build; Don't Havok Settle is carried from the source ref. Reads the player's own held models; skipped on a machine without them."""
 import json
 import shutil
@@ -93,12 +93,15 @@ def test_still_copies_hung_stay(files):
     assert falls.faults(pair, _bases("copy.nif"), files.get, ground=_Flat(0.0)) == []
 
 
-def test_a_hung_torchbug_lantern_stays_its_body_follows_its_animation(files):
-    lantern = {"id": "helstrom.LOOK350SWAP", "base": "X:1", "pos": [7510.104, -4149.5225, 6317.709], "rot": [0, 0, 5.5831876]}
+def test_a_hung_torchbug_lantern_falls_its_animation_flies_only_the_bugs(files):
+    """The jar's body sits on the root while the controllers drive the bugs: hung from a rope in Helstrom's trees, it
+    lay on its side on the ground (owner, #131 item 16); stood on a pole's top it rests."""
+    hung = {"id": "helstrom.LOOK097SWAP", "base": "X:1", "pos": [-88056.75, 74536.46, 973.998], "rot": [0, 0, 5.43599]}
     assert still.falls(files["lantern.nif"]) and falls.animated(files["lantern.nif"])
-    assert not falls.animated(files["held.nif"])
-    bases = {"X:1": {"edid": "TorchbugLantern01", "type": "MSTT", "model": "lantern.nif", "bounds": [[-5, -5, -10], [5, 5, 10]]}}
-    assert falls.faults([lantern], bases, files.get, ground=_Flat(0.0)) == []
+    assert falls.driven(files["lantern.nif"]) == set() and not falls.animated(files["held.nif"])
+    bases = {"X:1": {"edid": "TorchbugLantern01", "type": "MSTT", "model": "lantern.nif", "bounds": [[-12, -12, 0], [12, 12, 30]]}}
+    assert [g.split(" ")[0] for g in falls.faults([hung], bases, files.get, ground=_Flat(0.0))] == [hung["id"]]
+    assert falls.faults([hung], bases, files.get, ground=_Flat(973.998)) == []      # stood on the ground it rests
 
 
 def test_bethesdas_hinged_board_has_no_free_body():

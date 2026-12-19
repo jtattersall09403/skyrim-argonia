@@ -3,9 +3,10 @@
 The rule, from what the game showed (stills 584, 630, 631, 634 of 2026-12-03) and Bethesda's own placing: a moving
 body (tools/newart/still.py reads them) is simulated once its cell loads, whatever record places it, and so falls
 unless something holds it: a surface under it (King of the Murkmire's eggs, laid inside one another in their nests,
-stayed; a scroll on a table) or a model the engine drives itself, its BSXFlags Animated with controllers, whose body
-follows the animation (the torchbug lantern, an MSTT whose bugs fly: 147 hung in Helstrom, all hanging). The woven disc
-is neither: hung alone on a hut's wall (Jal-Veesa's spell seller) or back to back on a beam, it lay on the floor.
+stayed; a scroll on a table) or a body on a node the model's own animation drives (`driven`). An animated model's
+other bodies are free: King of the Murkmire's torchbug lantern flies its bugs while its jar's body sits on the root, and
+the jars hung from ropes in Helstrom's trees lay on their sides on the ground. The woven disc is neither: hung alone on
+a hut's wall (Jal-Veesa's spell seller) or back to back on a beam, it lay on the floor.
 A body hinged to a fixed one (Bethesda's swinging shop boards) or on a layer of fixed things is held (still.falls).
 
 A place's fault: a ref of a kind set to stay (STAYS) whose model carries a free moving body, not animated, with no
@@ -45,19 +46,33 @@ def moving(model: str, read=None) -> list:
         from tools.newart import still
         data = (read or _reader())(model)
         try:
-            _memo[model] = still.falls(data) if data and not animated(data) else []
+            _memo[model] = [b for b in still.falls(data) if b.block not in driven(data)] if data else []
         except (ValueError, IndexError, KeyError, AttributeError):
             _memo[model] = []
     return _memo[model]
 
 
 def animated(data: bytes) -> bool:
-    """BSXFlags says Animated and the model carries a controller: the engine drives its body."""
+    """BSXFlags says Animated and the model carries a controller."""
     from tools.newart import still
     import struct
     n = still._nif(data)
     bsx = [struct.unpack_from("<I", data, n.offsets[i] + 4)[0] for i, t in enumerate(n.types) if t == "BSXFlags"]
     return bool(bsx and bsx[0] & ANIMATED) and any(t.endswith("Controller") for t in n.types)
+
+
+def driven(data: bytes) -> set[int]:
+    """The bodies the model's own animation carries: on a node a transform controller drives, in an animated model.
+    A body on any other node is free, animated model or not: King of the Murkmire's torchbug lantern animates its two
+    bugs (nodes 17 and 21) while its jar's body sits on the root, and the jars hung in Helstrom's trees lay on their
+    sides under them (owner, #131 item 16, 2026-12-19)."""
+    from tools.newart import still
+    if not animated(data):
+        return set()
+    n = still._nif(data)
+    moved = {n.i32(n.offsets[i] + 22) for i, t in enumerate(n.types) if t.endswith("TransformController")}
+    return {n.i32(n.offsets[i] + 6) for i, t in enumerate(n.types)
+            if t == "bhkCollisionObject" and n.i32(n.offsets[i]) in moved}
 
 
 def _rests(pieces: list[dict], x: float, y: float, z: float, skip: str) -> bool:
