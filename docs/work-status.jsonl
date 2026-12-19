@@ -1129,3 +1129,4 @@
 {"item": "ask:i131-mq6-cellar", "state": "start", "by": "mq6 successor (waits on South Watch)", "evidence": "mq6 successor (waits on South Watch)", "at": "2026-12-19T17:51:36Z"}
 {"item": "ask:i131-gideon-walk-film", "state": "start", "by": "lead, at the walk", "evidence": "lead, at the walk", "at": "2026-12-19T17:51:54Z"}
 {"item": "ask:i131-watch-tower-loot", "state": "start", "by": "gideon lane, South Watch place agent", "evidence": "gideon lane, South Watch place agent", "at": "2026-12-19T17:52:16Z"}
+{"item": "ask:i131-25:landed", "state": "done", "evidence": "d9af99bac: flora patch: a row's cells outside the world's ground are left to the world that holds them; the never-true recipe globa", "at": "2026-12-19T18:45:33Z"}
