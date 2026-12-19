@@ -142,6 +142,28 @@ def room_rows(room: Path, place_id: str, space: str, outside_door: str, namespac
     return rows, {"to_space": space, "to_ref": door_id}
 
 
+def reserve_rows(room: Path, place_id: str, space: str, roles: dict[str, tuple[str, str]]) -> list[dict]:
+    """The kit room's reserves (`room.json` `reserves`: a role, a pose in metres in the room's frame, an extent) given
+    held things of ours: `roles` maps a reserve's role to (kind, base). Each row stands at its reserve's pose in game
+    units, turned as the reserve is, with an id minted from the room, the role and its order (reruns keep ids). It
+    carries no `kit` field: the kit made the spot, we made the thing, so the checks judge it as ours."""
+    from tools.places.draft.io import mint
+    rec = json.loads((room / "room.json").read_text())
+    rows, seen = [], Counter()
+    for r in rec.get("reserves") or []:
+        role = r["role"]
+        seen[role] += 1
+        if role not in roles:
+            continue
+        kind, base = roles[role]
+        x, y, z, yaw = (list(r["position"]) + [0.0])[:4]
+        rows.append({"id": mint(place_id, "kit-reserve", space, role, str(seen[role])), "edid": None, "base": base,
+                     "kind": kind, "pos": [round(x * UNITS, 2), round(y * UNITS, 2), round(z * UNITS, 2)],
+                     "rot": [0, 0, float(yaw)], "scale": 1, "layer": "place", "flags": [], "seat": {"mode": "free"},
+                     "why": f"the city kit's reserve '{role}' in {rec['shell']}"})
+    return rows
+
+
 def paint_rows(intent: dict, textures: dict[str, str], pins: dict[str, tuple[float, float]]) -> dict[str, list[dict]]:
     """The kit's symbolic ground paint (ProjectDraft/ground-intent.json rows, each naming a texture by editor id) as
     paint.jsonl strokes of the place whose pin is nearest the stroke's middle, each texture resolved to our land
@@ -200,6 +222,8 @@ def ensure_bundle(bundle_id: str, root: Path) -> bool:
     (tmp / "spaces" / "exterior" / "navmesh.jsonl").write_text("")
     for f in ("terrain.json", "terrain.f32"):
         shutil.copyfile(gx / f, tmp / "spaces" / "exterior" / f)
+    if bdir.is_symlink():   # a link to another tree's copy (the look daemon's bundles): this tree's own made in its place
+        bdir.unlink()
     shutil.rmtree(bdir, ignore_errors=True)
     tmp.rename(bdir)
     return True
@@ -226,7 +250,27 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--name", required=True, help="the room's name, shown on its door and inside")
     p.add_argument("--copy-of", required=True, help="the header cell `<source_id>/<cell edid>` (lighting, sound, flags)")
     p.add_argument("--namespace", default="gideon")
+    p = sub.add_parser("reserves")
+    p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
+    p.add_argument("place")
+    p.add_argument("space")
+    p.add_argument("--role", action="append", default=[], required=True,
+                   help="ROLE=KIND:BASE, e.g. \"keeperBedroll=furniture:CampNewZainab.esp:000036\"")
     a = ap.parse_args(argv)
+    if a.cmd == "reserves":
+        from tools.places.hands import write_rows
+        roles = {}
+        for spec in a.role:
+            role, rest = spec.split("=", 1)
+            kind, base = rest.split(":", 1)
+            roles[role] = (kind, base)
+        f = ROOT / "newworld" / "places" / a.place / "spaces" / a.space / "refs.jsonl"
+        have = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
+        new = reserve_rows(a.room, a.place, a.space, roles)
+        ids = {r["id"] for r in new}
+        write_rows(f, [r for r in have if r["id"] not in ids] + new)
+        print(len(new), "reserve rows in", a.space)
+        return 0
     if a.cmd == "room":
         from tools.places.hands import write_rows
         room_statics(a.room, a.namespace)

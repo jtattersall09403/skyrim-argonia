@@ -82,3 +82,33 @@ def test_paint_rows_go_to_the_nearest_place_with_our_texture():
     out = paint_rows(intent, {"G": "P.esm:000001"}, {"a": (0, 0), "b": (1000, 0)})
     assert [r["id"] for r in out["a"]] == ["paint.0001"] and out["b"][0]["id"] == "paint.0001"
     assert out["b"][0]["texture"] == "P.esm:000001" and "edid" not in out["b"][0]
+
+
+def test_a_rooms_reserves_become_our_things_at_their_poses(tmp_path):
+    room = tmp_path / "Outshut2"
+    room.mkdir()
+    (room / "room.json").write_text(json.dumps({"shell": "Outshut2", "reserves": [
+        {"role": "keeperBedroll", "position": [-1.735, -0.116, 0.008, 0.0], "extent": [0.8, 2.0, 0.35]},
+        {"role": "keeperBedrollAccess", "position": [-0.763, -0.266, 0.008, 0.0], "extent": [0.9, 0.9, 1.9]},
+        {"role": "keyContainer", "position": [-0.364, 0.902, 0.903, 1.5707963267948966], "extent": [0.6, 0.4, 0.6]}]}))
+    rows = K.reserve_rows(room, "giovesse", "Outshut2", {"keeperBedroll": ("furniture", "B"), "keyContainer": ("container", "C")})
+    assert [r["base"] for r in rows] == ["B", "C"]
+    assert rows[0]["pos"] == [-121.45, -8.12, 0.56] and rows[1]["rot"] == [0, 0, 1.5707963267948966]
+    assert all("kit" not in r for r in rows)     # ours: the checks judge it so
+    assert rows == K.reserve_rows(room, "giovesse", "Outshut2", {"keeperBedroll": ("furniture", "B"), "keyContainer": ("container", "C")})
+
+
+def test_a_stale_kit_bundle_behind_a_link_is_made_again_in_place(tmp_path, monkeypatch):
+    root, other = tmp_path / "bundles", tmp_path / "other"
+    g = root / "ground.p" / "spaces" / "exterior"
+    g.mkdir(parents=True)
+    (root / "ground.p" / "bundle.json").write_text(json.dumps({"stamp": "g1"}))
+    (g / "space.json").write_text("{}")
+    for f in ("terrain.json", "terrain.f32"):
+        (g / f).write_text("")
+    (other / "src.kit.p").mkdir(parents=True)
+    (other / "src.kit.p" / "bundle.json").write_text(json.dumps({"stamp": "old"}))
+    (root / "src.kit.p").symlink_to(other / "src.kit.p")
+    monkeypatch.setattr(K, "load", lambda *a: {})
+    assert K.ensure_bundle("src.kit.p", root)
+    assert not (root / "src.kit.p").is_symlink() and (root / "src.kit.p" / "bases.jsonl").exists()
