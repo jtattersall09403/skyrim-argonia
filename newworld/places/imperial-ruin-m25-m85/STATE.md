@@ -1,0 +1,30 @@
+# Gideon South Watch (imperial-ruin-m25-m85): state
+
+What it is: the city kit's Watch section, taken in whole (decision 0043): a leaning Imperial signal tower on a terrace
+by the delta channel south-east of Gideon, two landing flights to a pier and its tip, a wreck, the Watch Track's two
+viaducts, and a hidden hatch east of the tower down to the WatchCellar (descent, crossing, post, strongroom). Held by
+a hostile smugglers' band (their faction, no beds, no patrols). Main quest 6 runs through it.
+
+Done (landed unless said):
+- Intake, ground, band and faction, people (boss on the lantern floor, Nuxi-Lah on the landing, Marus Venatus at the
+  pier's tip, the cellar keeper at the kit's sentry spot), MN06 spots (marker, tally, chest), map marker, stair join.
+- Cellar lit at the kit's warm-light spots (two Imperial sconces, a brazier at the post); the niche's unlit sconce
+  (light_pairs: an unlit variant carries no light, test added).
+- Stock: the Tally's goods at the stair foot (brandy barrel, casks, moon-sugar sack, cloth crate with two bolts), the
+  lookout's stash on the lantern floor (ruling tower-top-loot), the pier's sack and purse; possessions with the
+  smugglers' kit as an `exception` (a band, not a levy). Promises 16 rows, all built or accepted.
+- Hatch: crates and a cask beside it, a trodden track from the terrace's east grade; the Watch Track's land runs.
+- Seams: 85 held pieces along every kit piece's foot (ruling seams-dressed).
+- Land: two stale rows 20 km west removed; the kit ground's edge eased over a 12-vertex band where it ended in a
+  dry cliff; every vertex written in each cell that shares it.
+
+Doors: the kit hatch and frame untouched. Only the ways through changed: into the cellar faces down the descent
+(heading 241); out stands a step west of the frame at the track's end, facing down the track.
+
+Checks (last): built check 26/26 before the seams and land work; refresh sw-place7 running on the landing commit.
+Drain route: `reach --space WatchCellar` from the drain inlet to the strongroom: yes, 20.2 m.
+
+Next: refresh verdict, seams check, draft check, make land, land.sh.
+
+Decisions: the boss's chest is MN06's own (stocked by the quest); the band speaks to nobody; crocodiles dropped
+from the record; overlap findings on the pier deck, the round drum and the terrace accepted (box rule).

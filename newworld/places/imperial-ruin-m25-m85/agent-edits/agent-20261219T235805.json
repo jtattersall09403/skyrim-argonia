@@ -1,0 +1,195 @@
+{
+ "save_id": "agent-20261219T235805",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "the pier's and wreck's reed clumps made cattails",
+ "at": "2026-12-19T23:58:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK165XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:02FE20",
+    "pos": [
+     -233670.2,
+     -13952.0,
+     -224.78
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at the pier's landward end and piles (owner, chat 2026-12-19: dress the seam along its full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:000041",
+    "pos": [
+     -233670.2,
+     -13952.0,
+     -161.327
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 63.453
+    },
+    "why": "cattails at the water's edge (the reed clump was ground cover the lane plugin cannot carry)",
+    "swapped_from": "King of the Murkmire.esp:02FE20"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T23:58:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK166XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:02FE20",
+    "pos": [
+     -233904.4,
+     -14022.0,
+     -207.85
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at the pier tip's piles (owner, chat 2026-12-19: dress the seam along its full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:000041",
+    "pos": [
+     -233904.4,
+     -14022.0,
+     -152.258
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 55.592
+    },
+    "why": "cattails at the water's edge (the reed clump was ground cover the lane plugin cannot carry)",
+    "swapped_from": "King of the Murkmire.esp:02FE20"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T23:58:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK169XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:02FE20",
+    "pos": [
+     -234473.9,
+     -14137.6,
+     -223.42
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at the wreck at the water's edge (owner, chat 2026-12-19: dress the seam along its full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:000041",
+    "pos": [
+     -234473.9,
+     -14137.6,
+     -165.582
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 57.838
+    },
+    "why": "cattails at the water's edge (the reed clump was ground cover the lane plugin cannot carry)",
+    "swapped_from": "King of the Murkmire.esp:02FE20"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T23:58:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK170XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:02FE20",
+    "pos": [
+     -234655.1,
+     -13857.3,
+     -166.09
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at the wreck at the water's edge (owner, chat 2026-12-19: dress the seam along its full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:000041",
+    "pos": [
+     -234655.1,
+     -13857.3,
+     -112.183
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 53.907
+    },
+    "why": "cattails at the water's edge (the reed clump was ground cover the lane plugin cannot carry)",
+    "swapped_from": "King of the Murkmire.esp:02FE20"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-19T23:58:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK171XCPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:02FE20",
+    "pos": [
+     -234561.3,
+     -13891.3,
+     -206.65
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at the wreck at the water's edge (owner, chat 2026-12-19: dress the seam along its full length)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgonianLakeHouse.esl:000041",
+    "pos": [
+     -234561.3,
+     -13891.3,
+     -147.128
+    ],
+    "seat": {
+     "mode": "above",
+     "dz": 59.522
+    },
+    "why": "cattails at the water's edge (the reed clump was ground cover the lane plugin cannot carry)",
+    "swapped_from": "King of the Murkmire.esp:02FE20"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-19T23:58:05Z"
+  }
+ ]
+}
