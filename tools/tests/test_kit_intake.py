@@ -1,5 +1,6 @@
 """kit_intake: kit bases keep their keys across reruns, and a place's refs carry the kit's pose and our kit key."""
 import json
+import math
 
 from tools.places import kit_intake as K
 
@@ -112,3 +113,14 @@ def test_a_stale_kit_bundle_behind_a_link_is_made_again_in_place(tmp_path, monke
     monkeypatch.setattr(K, "load", lambda *a: {})
     assert K.ensure_bundle("src.kit.p", root)
     assert not (root / "src.kit.p").is_symlink() and (root / "src.kit.p" / "bases.jsonl").exists()
+
+
+def test_a_kit_door_pair_leads_into_the_room_and_a_step_out_of_the_leaf():
+    ext = {"id": "e", "pos": [1000.0, 2000.0, 960.0], "rot": [0, 0, math.pi / 2], "kit": {"slot": "entry"},
+           "door": {"to_space": "Hut", "to_ref": "r"}}
+    room = {"id": "r", "door": {"to_space": "exterior", "to_ref": "e", "arrival": [0.0, -46.9, 1.96], "arrival_yaw": 0}}
+    K.ways(ext, room)
+    assert ext["door"]["to_pos"] == [0.0, -46.9, 1.96] and ext["door"]["to_rot"] == [0, 0, 0.0]
+    assert room["door"]["to_pos"] == [900.0, 2000.0, 960.0]      # the hut stands east of a leaf turned a quarter
+    assert ext["door"]["arrival"] == room["door"]["to_pos"] and "arrival" not in room["door"]
+    assert abs(room["door"]["to_rot"][2] - 3 * math.pi / 2) < 1e-4

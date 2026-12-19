@@ -709,11 +709,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
-   "wealth_score": 31,
-   "band": "P2",
+   "wealth_score": 29,
+   "band": "P1",
    "open_tier": "T1",
-   "ceiling_tier": "T2",
-   "why": "score 31 = outpost 6 + importance 2 10 + population 7 9 + trade 6 (1 roads, major, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)",
+   "ceiling_tier": "T1",
+   "why": "score 29 = outpost 6 + importance 2 10 + population 4 7 + trade 6 (1 roads, major, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D2 T2)",
    "owner": null
   },
   {

@@ -134,12 +134,32 @@ def room_rows(room: Path, place_id: str, space: str, outside_door: str, namespac
         if p["type"] == "DOOR" and door_id is None:
             door_id = rid
             x, y, z, a = rec["arrival"]
-            row["door"] = {"to_space": "exterior", "to_ref": outside_door,
-                           "arrival": [round(x * UNITS, 2), round(y * UNITS, 2), round(z * UNITS, 2)], "arrival_yaw": a}
+            row["door"] = {"to_space": "exterior", "to_ref": outside_door}
+            inside = {"to_pos": [round(x * UNITS, 2), round(y * UNITS, 2), round(z * UNITS, 2)], "to_rot": [0, 0, float(a)]}
         rows.append(row)
     if door_id is None:
         raise SystemExit(f"{rec['shell']}: the room has no door")
-    return rows, {"to_space": space, "to_ref": door_id}
+    return rows, {"to_space": space, "to_ref": door_id, **inside}
+
+
+STEP_OUT = 100.0   # units: a step out from an outside door's leaf, where its way out lands (place-doors, The arrival)
+
+
+def ways(ext: dict, room_door: dict) -> None:
+    """A kit door pair's ways through, each in the space it leads to: into the room at the kit's arrival (the outside
+    door's `to_pos`, `to_rot`), out a step from the outside leaf on its open side, facing away from it (the room
+    door's `to_pos`, `to_rot`, and the outside door's `arrival`, the same value). A kit building stands behind its
+    leaf's local +y, so its open side is local -y."""
+    x, y, z = ext["pos"]
+    t = float((ext.get("rot") or [0, 0, 0])[2])
+    out = [round(x - STEP_OUT * math.sin(t), 2), round(y - STEP_OUT * math.cos(t), 2), round(z, 2)]
+    d = room_door["door"]
+    if "arrival" in d:   # an older intake wrote the room's arrival on the room's own door
+        ext["door"].setdefault("to_pos", d.pop("arrival"))
+    if "arrival_yaw" in d:
+        ext["door"].setdefault("to_rot", [0, 0, float(d.pop("arrival_yaw"))])
+    d["to_pos"], d["to_rot"] = out, [0, 0, round((t + math.pi) % (2 * math.pi), 5)]
+    ext["door"]["arrival"] = list(out)
 
 
 def reserve_rows(room: Path, place_id: str, space: str, roles: dict[str, tuple[str, str]]) -> list[dict]:
@@ -256,7 +276,27 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("space")
     p.add_argument("--role", action="append", default=[], required=True,
                    help="ROLE=KIND:BASE, e.g. \"keeperBedroll=furniture:CampNewZainab.esp:000036\"")
+    p = sub.add_parser("ways", help="write every kit door pair's ways through of a place already taken in")
+    p.add_argument("place")
     a = ap.parse_args(argv)
+    if a.cmd == "ways":
+        from tools.places.hands import write_rows
+        pdir = ROOT / "newworld" / "places" / a.place
+        ext_f = pdir / "spaces" / "exterior" / "refs.jsonl"
+        ext_rows = [json.loads(line) for line in ext_f.read_text().splitlines() if line.strip()]
+        n = 0
+        for e in ext_rows:
+            d = e.get("door") or {}
+            if not (e.get("kit") and d.get("to_space") and d["to_space"] != "exterior"):
+                continue
+            f = pdir / "spaces" / d["to_space"] / "refs.jsonl"
+            rows = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
+            ways(e, next(r for r in rows if r["id"] == d["to_ref"]))
+            write_rows(f, rows)
+            n += 1
+        write_rows(ext_f, ext_rows)
+        print(n, "door pairs given their ways through")
+        return 0
     if a.cmd == "reserves":
         from tools.places.hands import write_rows
         roles = {}
@@ -291,6 +331,8 @@ def main(argv: list[str] | None = None) -> int:
         if not hit:
             raise SystemExit(f"{a.door}: not an exterior ref of {a.place}")
         hit[0]["door"] = {**(hit[0].get("door") or {}), **outside}
+        ways(hit[0], next(r for r in rows if r["id"] == outside["to_ref"]))
+        write_rows(sdir / "refs.jsonl", rows)
         write_rows(ext, ext_rows)
         print(len(rows), "room refs;", a.door, "->", outside["to_ref"])
         return 0

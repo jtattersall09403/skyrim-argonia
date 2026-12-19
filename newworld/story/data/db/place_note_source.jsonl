@@ -1784,6 +1784,8 @@
 {"place_id":"gideon","aspect_id":"present","source_id":"dossier-10-the-spine"}
 {"place_id":"gideon","aspect_id":"present","source_id":"uesp-lore-gideon"}
 {"place_id":"gideon","aspect_id":"source","source_id":"reasoning-the-place-s-source-places-and-what-they-hold-python3-m-tools-newworld-"}
+{"place_id":"giovesse","aspect_id":"arrival","source_id":"extrapolation-newworld-places-giovesse"}
+{"place_id":"giovesse","aspect_id":"conflict","source_id":"extrapolation-newworld-places-giovesse"}
 {"place_id":"giovesse","aspect_id":"dangers","source_id":"dossier-story-lore-gideon-md"}
 {"place_id":"giovesse","aspect_id":"dangers","source_id":"map-cell-25-83"}
 {"place_id":"giovesse","aspect_id":"dangers","source_id":"reasoning-castle-giovesse-is-haunted-ruin-an-arm-s-reach-from-gideon-s-north-gat"}
@@ -1797,6 +1799,7 @@
 {"place_id":"giovesse","aspect_id":"history","source_id":"uesp-lore-tavia"}
 {"place_id":"giovesse","aspect_id":"hooks","source_id":"reasoning-reasoning"}
 {"place_id":"giovesse","aspect_id":"hooks","source_id":"uesp-lore-gideon"}
+{"place_id":"giovesse","aspect_id":"idea","source_id":"extrapolation-newworld-places-giovesse"}
 {"place_id":"giovesse","aspect_id":"look","source_id":"dossier-story-lore-gideon-md"}
 {"place_id":"giovesse","aspect_id":"look","source_id":"map-cell-25-83"}
 {"place_id":"giovesse","aspect_id":"look","source_id":"reasoning-castle-giovesse-is-haunted-ruin-an-arm-s-reach-from-gideon-s-north-gat"}
