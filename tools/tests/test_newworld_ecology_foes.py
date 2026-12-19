@@ -112,3 +112,26 @@ def test_committed_hostile_groups_hold_only_looks_that_attack():
     except (FileNotFoundError, OSError):
         pytest.skip("the game's plugins are not held here")
     assert F.look_faults(json.loads((P.SRC / "bindings.json").read_text())) == []
+
+
+def test_people_and_undead_meet_a_way_only_with_a_local_reason():
+    enc = {"regions": {"r": {"groups": [{"group": "raiders", "support": "x"},
+                                        {"group": "highwaymen", "support": "x", "on_ways": {"why": "they hold the road"}}]}}}
+    bind = {"npc_groups": {"r|raiders": {"records": ["A"]}, "r|highwaymen": {"records": ["B"]}}}
+    assert [g["key"] for g in F.way_groups(enc, bind)["r"]] == ["r|highwaymen"]
+
+
+def test_a_way_draws_animals_and_minor_monsters_never_giants_or_the_dead():
+    assert F.way_kind({"kind": "giant-snake", "size_class": "predator"})
+    assert F.way_kind({"kind": "giant-leech", "size_class": "insect"})
+    assert not F.way_kind({"kind": "restless-dead", "size_class": "predator"})
+    assert not F.way_kind({"kind": "wamasu", "size_class": "giant"})
+    assert not F.way_kind({"kind": "kotu-gava", "size_class": "insect"})   # relabelled calm
+
+
+def test_reach_is_the_attack_radius_whenever_the_radius_is_on(monkeypatch):
+    monkeypatch.setattr(F, "ai_of", lambda rec: {"wolf": (0, 21.4), "calm": (0, None), "biter": (2, None)}[rec])
+    monkeypatch.setattr(F, "roads", lambda: {"people_off_road_m": {"q25": 36.0}})
+    assert F.reach_m("wolf") == 21.4          # Skyrim's EncWolf: aggression 0, attacks inside its radius
+    assert F.reach_m("calm") is None
+    assert F.reach_m("biter") == 36.0

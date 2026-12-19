@@ -16,11 +16,10 @@ falls along the roads: low difficulty only (owner #128 item 32). Each is a group
 
 - a ford: the region's hostile water kind (a leech, a slaughterfish) in water within its record's attack radius of the
   way;
-- a pair crossing: two of the region's hostile people (its lore groups, npc_encounters.json), off the way by no more
-  than Skyrim's people stand off its roads (the lower quartile);
-- the dead: one to three of the region's undead group, likewise;
 - a nest: a group of the region's other hostile kinds whose record attacks on its own (aggression above
-  Unaggressive), within its record's attack radius of the way.
+  Unaggressive), within its record's attack radius of the way;
+- people or the dead (a pair crossing, one to three undead) only from a lore group whose encounter row names
+  `on_ways` with its local reason (`way_groups`); every other group keeps to its own ground (owner #131).
 
 A group's reach is its record's attack radius (AIDT, when its aggro radius behaviour is on), else Skyrim's people
 distance off a road (reach x 0.8, at least WAY_OFF_M off the line). Kinds are drawn in that order, the least used on
@@ -203,7 +202,7 @@ def leg_band(leg: dict, cells: dict) -> tuple[str | None, str | None]:
 LOAD = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "ccBGSSSE001-Fish.esm",
         "Black Marsh.esm", "Black Marsh North.esp", "Here There Be Monsters.esp",
         "Here There Be Monsters - Curse of Cipactli.esp", "King of the Murkmire.esp", "Tropical Skyrim.esp",
-        "BirbWalker21_Leeches.esp", "LamiaEnemies.esp", "Medusas ENG.esp")
+        "BirbWalker21_Leeches.esp", "LamiaEnemies.esp", "Medusas ENG.esp", "mihailnixcreatures.esp")
 
 
 @functools.cache
@@ -246,12 +245,14 @@ def _by_edid(plugins: tuple) -> dict:
 
 
 def reach_m(rec: str) -> float | None:
-    """How far off the way a group of this record may stand and still be met: its attack radius, else Skyrim's people
-    distance off a road (lower quartile); None for a record that never attacks on its own."""
+    """How far off the way a group of this record may stand and still be met: its attack radius whenever its aggro
+    radius behaviour is on, whatever its aggression (Skyrim's EncWolf is aggression 0 with a 21.4 m attack radius,
+    and attacks inside it); else, for a record that attacks on sight, Skyrim's people distance off a road (lower
+    quartile); None for a record that never attacks on its own."""
     ag, rad = ai_of(rec)
-    if ag < 1:
-        return None
-    return rad if rad is not None else float(roads()["people_off_road_m"]["q25"])
+    if rad is not None:
+        return rad
+    return None if ag < 1 else float(roads()["people_off_road_m"]["q25"])
 
 
 # --- laying -------------------------------------------------------------------------------------------------------
@@ -271,6 +272,35 @@ def _foe_points(shards: dict, actors: dict) -> tuple[dict, dict, list]:
                 elif not o.get("people"):
                     calm[c].append((o["x"], o["y"]))
     return every, calm, foes
+
+
+WAY_SIZES = ("insect", "small", "game", "predator")   # an animal or a minor monster; a giant is never a way's
+UNDEAD = re.compile(r"dead|undead|skeleton|draugr|ghost|wraith", re.I)
+
+
+@functools.cache
+def calmed() -> frozenset[str]:
+    """Kinds a `relabel` row of the ecology patches makes calm: never a way's encounter, whatever their records' ring."""
+    rows = [json.loads(x) for x in (P.SRC.parent / "ecology_patches.jsonl").read_text().splitlines() if x.strip()]
+    return frozenset(r["kind"] for r in rows if r.get("op") == "relabel" and r.get("hostile") is False)
+
+
+def way_kind(r: dict) -> bool:
+    """A region's hostile kind a way's nest or ford may draw: an animal or a minor monster of the region's ecology,
+    never a giant and never the dead (the dead meet a way only from a group with its local reason, `way_groups`).
+    Its size class is the kind's; its blow is D1's band actor whatever that class, as Skyrim's first roads give wolves
+    (owner #131: "I would expect these to all be animals and minor monsters")."""
+    return r["size_class"] in WAY_SIZES and not UNDEAD.search(r["kind"]) and r["kind"] not in calmed()
+
+
+def way_groups(enc: dict, bind: dict) -> dict[str, list[dict]]:
+    """The people and undead groups a way may meet, by region: only a group whose encounter row gives `on_ways`, the
+    local reason it is met on the open way (owner #131: "I would expect these to all be animals and minor monsters, not
+    raiders and skeletons, unless there's a good local reason for them"). A group without it keeps to its own ground."""
+    return {reg: [dict(b, key=f"{reg}|{gr['group']}") for gr in e.get("groups", [])
+                  if gr.get("support") != "none" and (gr.get("on_ways") or {}).get("why")
+                  for b in [bind.get("npc_groups", {}).get(f"{reg}|{gr['group']}")] if b and b.get("records")]
+            for reg, e in enc["regions"].items()}
 
 
 def friendly_points(out: Path) -> list[tuple[float, float]]:
@@ -364,9 +394,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
     keep_u = clear_m() * U
     cast = P.hostile_spells()
     by_tag = {P.cast_tag(k, cast): v for k, v in cast.items() if v}
-    groups = {reg: [dict(b, key=f"{reg}|{gr['group']}") for gr in e.get("groups", []) if gr.get("support") != "none"
-                    for b in [bind.get("npc_groups", {}).get(f"{reg}|{gr['group']}")] if b and b.get("records")]
-              for reg, e in enc["regions"].items()}
+    groups = way_groups(enc, bind)
     added: dict = {}
     jj, ii = np.mgrid[0:32, 0:32]
 
@@ -399,14 +427,13 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
         """(what, row) in the order a leg takes them: fords, people, the dead, nests."""
         out_ = []
         hostile = [r for r in rows.get(reg, []) if r["hostility"] == "hostile" and r["kind"] in bind["kinds"]
-                   and P.SIZE_WEIGHT[band][r["size_class"]] > 0]
+                   and way_kind(r)]
         hostile = [r for r in hostile if any(reach_m(x) for x in bind["kinds"][r["kind"]]["records"])]
         out_ += [("ford", r) for r in hostile if r["habitat"].startswith("water")]
+        out_ += [("nest", r) for r in hostile if not r["habitat"].startswith("water")]
         for g in groups.get(reg, []):
             undead = re.search(r"undead|skeleton|dead", (g.get("race", "") + g["key"]).lower()) is not None
             out_.append(("dead" if undead else "pair", {"npc": g, "habitat": "open", "size_class": "npc"}))
-        out_.sort(key=lambda w: {"ford": 0, "pair": 1, "dead": 2}[w[0]])
-        out_ += [("nest", r) for r in hostile if not r["habitat"].startswith("water")]
         return out_
 
     def try_lay(leg: dict, what: str, r: dict, at: tuple, band: str, reg: str, seed: int) -> int:

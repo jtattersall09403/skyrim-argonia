@@ -426,9 +426,11 @@ a median 51 m off the line (lower quartile 36 m), its creatures 51 m (19 m).
    on), or, for a record that attacks on detection, Skyrim's people distance off a road (36 m). It stands within 0.8
    of its reach and at least 3 m off the line and off a road surface. A record its author made Unaggressive never
    counts (the kotu-gava is calm by the `relabel` row).
-3. Kinds, the least used on the leg first: a ford (the region's hostile water kind in water within reach), a pair
-   crossing (two of the region's hostile people, its lore groups), the dead (one to three of its undead group), a
-   nest (its other hostile kinds of D1's size weights). Encounters are spread along the leg and stand 60 m apart; a
+3. Kinds are animals and minor monsters (owner #131: "I would expect these to all be animals and minor monsters, not
+   raiders and skeletons, unless there's a good local reason for them"): a ford (the region's hostile water kind in
+   water within reach), a nest (its other hostile kinds, any size but a giant, never the dead or a kind a `relabel`
+   row calms); people or the dead only from a lore group whose `npc_encounters.json` row gives `on_ways` with its
+   local reason (none does today). The least used kind on the leg goes first. Encounters are spread along the leg and stand 60 m apart; a
    base hostile 30 m off.
 4. Every encounter is D1's whatever the cell's band (D1 or D2): Skyrim's first animals' blow (7.5), level 1 people in
    the band's lowest kit, no group spell (the groups' strongest, Firebolt and Ice Spike, land 25, over D1's 15). The
