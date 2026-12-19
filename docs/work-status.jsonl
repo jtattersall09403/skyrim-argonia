@@ -1127,3 +1127,4 @@
 {"item": "ask:i131-22:landed", "state": "done", "evidence": "8a4c60138: ecology: the ways' encounters are animals and minor monsters; reach is the attack radius whenever the ring is on; mihail", "at": "2026-12-19T17:46:49Z"}
 {"item": "ask:i131-narrow-rebuilds", "state": "start", "by": "deliver lanes stale-131, narrow-places-131, narrow-quests-131", "evidence": "deliver lanes stale-131, narrow-places-131, narrow-quests-131", "at": "2026-12-19T17:51:11Z"}
 {"item": "ask:i131-mq6-cellar", "state": "start", "by": "mq6 successor (waits on South Watch)", "evidence": "mq6 successor (waits on South Watch)", "at": "2026-12-19T17:51:36Z"}
+{"item": "ask:i131-gideon-walk-film", "state": "start", "by": "lead, at the walk", "evidence": "lead, at the walk", "at": "2026-12-19T17:51:54Z"}
