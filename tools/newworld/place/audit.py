@@ -49,6 +49,9 @@ FLOAT_M = 0.5
 OPEN_MIN = 0.2
 TRUNK_BAND_M = (0.3, 1.2)
 TRUNK_REACH_M = 4.0
+FOOT_RUN_M = 0.5   # a canopy tree's closed trunk run at least this long is its foot ...
+FOOT_RISE_M = 0.2  # ... when it starts at least this far above the ring the arches meet
+FOOT_AXIS_M = 1.0  # ... and the trunk's own axis (within a quarter radius) goes on below it no further than this
 RIM_STEP_M = 0.25
 RIM_Q = 95
 SAMPLE_MAX = 1500
@@ -115,7 +118,7 @@ def _cap(pts, low=200):
     return pts[np.unique(keep)]
 
 
-def _trunk(V, F) -> np.ndarray | None:
+def _trunk(V, F) -> tuple[np.ndarray, np.ndarray | None] | None:
     reach = TRUNK_REACH_M * UPM
     lo_b, hi_b = TRUNK_BAND_M[0] * UPM, TRUNK_BAND_M[1] * UPM
     near = (np.linalg.norm(V[:, :2], axis=1) <= reach * 1.5) & (V[:, 2] <= hi_b)
@@ -143,8 +146,28 @@ def _trunk(V, F) -> np.ndarray | None:
             break
         z -= step
         zt = z
+
+    def closed(top):  # every sector of the shell held by surface in the slab under `top`
+        m = shell & (S[:, 2] >= top - step) & (S[:, 2] < top)
+        return len(np.unique(sec[m])) == 8
+    # the trunk's base (a canopy tree's foot): the lowest level its cross-section is closed all round, the closed
+    # run (FOOT_RUN_M or longer) met in the foot band and followed down; the root arches and buttresses below it
+    # (FOOT_RISE_M or more under it by the ring above) are left to go into the ground
+    foot, top = None, hi_b
+    while top > lo_b - 1e-6 and not closed(top):
+        top -= step
+    if top > lo_b - 1e-6:
+        t0 = top
+        while top > S[:, 2].min() and closed(top):
+            top -= step
+        axis = S[rr <= 0.25 * R]  # a trunk that goes on down the axis past the closed run has its base lower
+        below = top - float(axis[:, 2].min()) if len(axis) else 0.0
+        if t0 - top >= FOOT_RUN_M * UPM - 1e-6 and top - zt >= FOOT_RISE_M * UPM - 1e-6 and below <= FOOT_AXIS_M * UPM:
+            foot = top
     ang = np.linspace(0, 2 * np.pi, 8, endpoint=False)
-    return np.vstack([np.column_stack([c[0] + R * np.cos(ang), c[1] + R * np.sin(ang), np.full(8, zt)]), [c[0], c[1], zt]])
+    def ring(h):
+        return np.vstack([np.column_stack([c[0] + R * np.cos(ang), c[1] + R * np.sin(ang), np.full(8, h)]), [c[0], c[1], h]])
+    return ring(zt), None if foot is None else ring(foot)
 
 
 def _rim(V, F) -> np.ndarray:
@@ -185,9 +208,9 @@ def profile(model: str, resolver=None) -> dict | None:
     thick = S[order[last]][:, 2] - under[:, 2]
     zmin = float(V[:, 2].min())
     height = float(V[:, 2].max()) - zmin
-    trunk = _trunk(V, F)
+    trunk, foot = _trunk(V, F) or (None, None)
     return {"model": model, "pts": _cap(V), "under": under,
-            "bulk": thick >= BULK_SHARE * float(np.percentile(thick, 90)), "trunk": trunk, "rim": _rim(V, F),
+            "bulk": thick >= BULK_SHARE * float(np.percentile(thick, 90)), "trunk": trunk, "foot": foot, "rim": _rim(V, F),
             "open_side": float(math.hypot(o[0], o[1])), "open_down": float(-o[2]), "height": height,
             "upright": bool(height >= 0.5 * float(np.ptp(V[:, :2], axis=0).max()))}
 
@@ -202,6 +225,11 @@ def measure_of(kind: str, prof: dict) -> str:
     return "low"
 
 
+def ring_of(prof: dict, kind: str):
+    """The ring a trunk-measured thing is seated by: a canopy tree's closed trunk base where it has one, else the foot ring."""
+    return prof["foot"] if kind == "canopy_tree" and prof.get("foot") is not None else prof["trunk"]
+
+
 def _h(pts, M, pos, ground):
     q = pts @ M.T + pos
     return (q[:, 2] - ground(q[:, 0], q[:, 1])) / UPM
@@ -214,7 +242,7 @@ def judge(prof: dict, kind: str, pos, rot, scale: float, ground) -> dict:
     m = measure_of(kind, prof)
     out = {"measure": m, "low": float(_h(prof["pts"], M, pos, ground).min())}
     if m in ("trunk", "stump"):
-        out[m] = float(_h(prof["trunk"], M, pos, ground).max())
+        out[m] = float(_h(ring_of(prof, kind), M, pos, ground).max())
     elif m == "bulk":
         g = _h(prof["under"], M, pos, ground)
         out[m] = float(np.median(g[prof["bulk"]] if prof["bulk"].any() else g))
@@ -261,7 +289,7 @@ def seat(prof: dict, kind: str, pos, rot, scale: float, ground, ok=None) -> tupl
         return (z, tuple(rot)) if ok(z, tuple(rot)) else None
     M = rotation(*rot) * float(scale)
     if m in ("trunk", "stump"):  # the foot ring's highest point to its target; refused on ground rougher under the
-        h = _h(prof["trunk"], M, np.asarray(pos), ground)  # trunk than the tree slope window allows across it
+        h = _h(ring_of(prof, kind), M, np.asarray(pos), ground)  # trunk than the tree slope window allows across it
         r = float(np.linalg.norm(prof["trunk"][0, :2] - prof["trunk"][8, :2])) * float(scale) / UPM
         if h.max() - h.min() > 2 * r * math.tan(math.radians(P.SLOPE_MAX["canopy_tree"])) + SPREAD_SLACK_M:
             return None

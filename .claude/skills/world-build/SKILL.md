@@ -186,11 +186,17 @@ only on the owner's word: section 11.
 A tree or plant the world placed is moved at a place by the place, never by the world: the place clears the world's
 placement there (`clear.jsonl`, `veg.clear`) and carries the same base as its own row at the new pose (`world: {base,
 pos}` naming where the world had it). A rebuild of the world keeps placing the tree there and the place keeps
-clearing it, so the move is never undone. A depth the owner corrects on trees of one type becomes that type's rule:
-`python -m tools.places tree_rules` lists his sent tree notes by tree type with the sink window each would set and how
-many placed trees the next rebuild reseats; `--apply` sets `flora_base` `sink_lo_m`, `sink_hi_m` and `sink_m` from his
-depths and answers each note with the old and new window. The world's plants are not placed again for it: the new
-window reaches the world only in the cells a `flora_patches.jsonl` row names.
+clearing it, so the move is never undone. A tree's depth is set by how the placer seats its kind (step 7, `audit.seat`,
+from the base's own mesh): a trunk tree stands with its foot ring at the ground, and a canopy tree whose trunk is
+closed all round above root arches or buttresses stands with the trunk's base there (the lowest level where every
+sector of the cross-section holds surface, `audit._trunk`), the arches below it going into the ground. A depth the
+owner corrects on trees of one such type is therefore a change to that rule, read from the mesh's real triangles and
+proved by a before and after table of the seat of every base placed (only bases with real roots move). The sink
+window (`python -m tools.places tree_rules` lists his sent tree notes by type with the window each would set and how
+many placed trees the next rebuild reseats; `--apply` sets `flora_base` `sink_lo_m`, `sink_hi_m` and `sink_m`) is the
+seat only of a kind step 7 leaves to it (the "low" measure: plants without a trunk). Neither reaches the world
+except in the cells a `flora_patches.jsonl` row names, so a rule or window change comes with the row naming the cells
+that hold the changed bases.
 
 ## 1. Measure first
 
