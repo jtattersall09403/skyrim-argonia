@@ -1,0 +1,1072 @@
+{
+ "buildings": [
+  {
+   "section": "Arena",
+   "signs": [],
+   "banners": [
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner",
+    "ARGGidRimBanner"
+   ],
+   "stations": {},
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Bathhouse",
+   "signs": [
+    "ARGGidDoorFlagsFan"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Castle bank factors",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Castle bank tally house",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Castle gate toll house",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Cloister -1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "Cloister 1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 2
+   },
+   "doors": 1
+  },
+  {
+   "section": "Company",
+   "signs": [
+    "ARGGidReedSign"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Courthouse",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Dibellaseum",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Dispatch boat",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidBoatShoe": 1,
+    "ARGGidCanoe": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Dyer",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "East arena yard",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidRimStall": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "General store",
+   "signs": [
+    "ARGGidReedSign"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Governor",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Herbalist",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Jail",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Net ferry",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidBoatShoe": 1,
+    "ARGGidCanoe": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Pilot canoe",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidBoatShoe": 1,
+    "ARGGidCanoe": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Port customs",
+   "signs": [
+    "ARGGidGuildBoard"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "strongbox": 1
+   },
+   "doors": 0
+  },
+  {
+   "section": "Public Bathhouse steam court",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 1
+   },
+   "doors": 0
+  },
+  {
+   "section": "Records",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Reed carrier",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidRaftShoe": 1,
+    "ARGGidTailRaft": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Reed mooring 1",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidCanoe": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Reed mooring 2",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidRaftShoe": 1,
+    "ARGGidTailRaft": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Reed mooring 3",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidTailRaft": 1,
+    "ARGGidRaftShoe": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Reed mooring 4",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidCanoe": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Reed mooring 5",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidCanoe": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "River float",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidRaftShoe": 1,
+    "ARGGidTailRaft": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Saxhleel",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 9
+  },
+  {
+   "section": "Smithy",
+   "signs": [
+    "ARGGidGuildBoard"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Soulrest coaster",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "South arena yard",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidRimStall": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Tenement 14",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 15",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidPitch2x2": 1
+   },
+   "roles": {
+    "seat": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "Tenement 16",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "Tenement 17",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 18",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 19",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 20",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "Tenement 21",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "Tenement 22",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 23",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "Tenement 24",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 25",
+   "signs": [
+    "ARGGidDoorFlagsFan"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 26",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 27",
+   "signs": [
+    "ARGGidDoorFlagsSet"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 28",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "Tenement 29",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 30",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 31",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 32",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "Tenement 33",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 34",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 35",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 36",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 37",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 38",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidPitch3x1": 1
+   },
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 39",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 40",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tenement 41",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGGidPitch3x1": 1
+   },
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Tide-Born visitor",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Upper gate eel seller",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Upper gate herb dryer",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Upper terraces",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 5
+   },
+   "doors": 0
+  },
+  {
+   "section": "Weaver",
+   "signs": [
+    "ARGGidGuildBoard"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "West arena yard",
+   "signs": [
+    "ARGGidReedSign",
+    "ARGGidReedSign"
+   ],
+   "banners": [],
+   "stations": {
+    "ARGGidRimStall": 1
+   },
+   "roles": {
+    "smith": 1,
+    "cloth": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "West promenade",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "seat": 2
+   },
+   "doors": 0
+  }
+ ],
+ "stations": [
+  {
+   "id": "gideon.1DKN3XR33MG6GY23RXC1Y8RQQP",
+   "section": "River float",
+   "model": "ARGGidRaftShoe",
+   "pos": [
+    -250118.09,
+    -3255.43,
+    32.76
+   ]
+  },
+  {
+   "id": "gideon.2D1BNXKHVFKW3EZB56WZZ9RW37",
+   "section": "South arena yard",
+   "model": "ARGGidRimStall",
+   "pos": [
+    -244632.994,
+    -3989.6,
+    183.68
+   ]
+  },
+  {
+   "id": "gideon.6JM8Z1SHMQ9XADDRSR9DGPQZ5Z",
+   "section": "Tenement 15",
+   "model": "ARGGidPitch2x2",
+   "pos": [
+    -246596.973,
+    59.994,
+    683.13
+   ]
+  },
+  {
+   "id": "gideon.7288D7S3EH9QCGZTMYGZZ0NF86",
+   "section": "Tenement 38",
+   "model": "ARGGidPitch3x1",
+   "pos": [
+    -247439.61,
+    -1894.14,
+    683.13
+   ]
+  },
+  {
+   "id": "gideon.833RNY1DP6B85MHQP22KMHW7ZZ",
+   "section": "Reed mooring 1",
+   "model": "ARGGidCanoe",
+   "pos": [
+    -249379.818,
+    2467.345,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.A90VRRM8ENN0NSTZ036M59J7XP",
+   "section": "Tenement 41",
+   "model": "ARGGidPitch3x1",
+   "pos": [
+    -244085.91,
+    -3042.77,
+    683.13
+   ]
+  },
+  {
+   "id": "gideon.BD3P9E6B0PJF94X55758TH3DG6",
+   "section": "Pilot canoe",
+   "model": "ARGGidBoatShoe",
+   "pos": [
+    -249257.79,
+    -3029.134,
+    32.76
+   ]
+  },
+  {
+   "id": "gideon.BD5YMYRPJ6C9TJHT23QMSJJ3BQ",
+   "section": "Reed mooring 2",
+   "model": "ARGGidRaftShoe",
+   "pos": [
+    -250465.05,
+    1344.333,
+    32.34
+   ]
+  },
+  {
+   "id": "gideon.D0KHC60RG76Y7QBVMTW8DAS3RC",
+   "section": "Reed mooring 5",
+   "model": "ARGGidCanoe",
+   "pos": [
+    -248265.795,
+    1843.378,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.E13HAY61X7RK5BG29J8924REYP",
+   "section": "East arena yard",
+   "model": "ARGGidRimStall",
+   "pos": [
+    -244381.486,
+    -3450.24,
+    183.68
+   ]
+  },
+  {
+   "id": "gideon.EC55QAP68ATFBPJ9A7MJTY1WZB",
+   "section": "Reed mooring 3",
+   "model": "ARGGidTailRaft",
+   "pos": [
+    -251806.361,
+    3614.909,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.EK9GNQ6PCHDS3KD7M06NRHC7RB",
+   "section": "West arena yard",
+   "model": "ARGGidRimStall",
+   "pos": [
+    -246594.046,
+    -2857.386,
+    183.68
+   ]
+  },
+  {
+   "id": "gideon.F37ZAEMBM29RF8A897CRARJ884",
+   "section": "Reed mooring 4",
+   "model": "ARGGidCanoe",
+   "pos": [
+    -251415.795,
+    513.378,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.K8H9T0VPW4P24YDTQRAA7CSYGH",
+   "section": "Reed carrier",
+   "model": "ARGGidRaftShoe",
+   "pos": [
+    -249199.457,
+    -217.766,
+    32.76
+   ]
+  },
+  {
+   "id": "gideon.KFY062RMP3VR4R7RQKRSZQF2FR",
+   "section": "Reed carrier",
+   "model": "ARGGidTailRaft",
+   "pos": [
+    -249199.457,
+    -154.696,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.MV704535220KX83DAHE00PNV40",
+   "section": "Net ferry",
+   "model": "ARGGidBoatShoe",
+   "pos": [
+    -250284.62,
+    669.4,
+    32.76
+   ]
+  },
+  {
+   "id": "gideon.MX1CMEVCHWQYGGY2QP7YRRW3CE",
+   "section": "Reed mooring 3",
+   "model": "ARGGidRaftShoe",
+   "pos": [
+    -251856.359,
+    3581.505,
+    32.34
+   ]
+  },
+  {
+   "id": "gideon.PAMQYAZT3WK5H80TS7DYNBNS4S",
+   "section": "Pilot canoe",
+   "model": "ARGGidCanoe",
+   "pos": [
+    -249257.79,
+    -3084.854,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.WW36K2WR965VN4QEMEQNZJP4N7",
+   "section": "Dispatch boat",
+   "model": "ARGGidBoatShoe",
+   "pos": [
+    -249712.79,
+    -217.766,
+    32.76
+   ]
+  },
+  {
+   "id": "gideon.X14WXQ6YBBHWREP5KBEEK276M9",
+   "section": "River float",
+   "model": "ARGGidTailRaft",
+   "pos": [
+    -250118.09,
+    -3318.5,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.XV9A6D19YH50TR6RPAEMBX3VV5",
+   "section": "Reed mooring 2",
+   "model": "ARGGidTailRaft",
+   "pos": [
+    -250453.304,
+    1285.361,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.Z9ZKTR41R978FWC4Q3HFWJP9J9",
+   "section": "Net ferry",
+   "model": "ARGGidCanoe",
+   "pos": [
+    -250340.34,
+    669.4,
+    0.0
+   ]
+  },
+  {
+   "id": "gideon.ZYZMQVNB5J5YDJTV4PTRBE94NE",
+   "section": "Dispatch boat",
+   "model": "ARGGidCanoe",
+   "pos": [
+    -249712.79,
+    -162.046,
+    0.0
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "id": "gideon.0507MTMMPE65PEQ1QS7JZQPSKC",
+   "kit": "gideon/8a46e86bde0ff00d",
+   "base": "ArgoniaOwn.esp:0E0256",
+   "model": "ARGGidReedSign",
+   "pos": [
+    -246674.197,
+    -3534.126,
+    418.88
+   ],
+   "rot": [
+    0,
+    0,
+    -4.886921905584122
+   ],
+   "scale": 1,
+   "section": "West arena yard"
+  },
+  {
+   "id": "gideon.468X5RVBF23TF8B3YYJ20GS9K6",
+   "kit": "gideon/34e299d13542cb5f",
+   "base": "ArgoniaOwn.esp:0E0256",
+   "model": "ARGGidReedSign",
+   "pos": [
+    -247099.928,
+    678.81,
+    440.02
+   ],
+   "rot": [
+    0,
+    0,
+    -0.5410520681182421
+   ],
+   "scale": 1,
+   "section": "Company"
+  },
+  {
+   "id": "gideon.5N5KVVGWKTY1PJNSAXBEJHK1AS",
+   "kit": "gideon/727e82a573940c57",
+   "base": "ArgoniaOwn.esp:0E0256",
+   "model": "ARGGidReedSign",
+   "pos": [
+    -246674.197,
+    -2967.074,
+    418.88
+   ],
+   "rot": [
+    0,
+    0,
+    -4.537856055185257
+   ],
+   "scale": 1,
+   "section": "West arena yard"
+  },
+  {
+   "id": "gideon.609GQC9N5ARKFH6GYBWEVE50HR",
+   "kit": "gideon/37eced6a7a68625c",
+   "base": "ArgoniaOwn.esp:0E0256",
+   "model": "ARGGidReedSign",
+   "pos": [
+    -245651.805,
+    -675.088,
+    440.02
+   ],
+   "rot": [
+    0,
+    0,
+    1.413716694115407
+   ],
+   "scale": 1,
+   "section": "General store"
+  },
+  {
+   "id": "gideon.F9SEDXR67B39MZRK6XQT785PC2",
+   "kit": "gideon/4145950c71f4c12a",
+   "base": "ArgoniaOwn.esp:0E0047",
+   "model": "ARGGidDoorFlagsSet",
+   "pos": [
+    -246427.285,
+    1492.503,
+    189.63
+   ],
+   "rot": [
+    0,
+    0,
+    -1.064650843716541
+   ],
+   "scale": 1,
+   "section": "Tenement 27"
+  },
+  {
+   "id": "gideon.G8PDPSZ8YCDWCJ5MEKGDGTQ1GS",
+   "kit": "gideon/c1885db951c7c91c",
+   "base": "ArgoniaOwn.esp:0E016D",
+   "model": "ARGGidGuildBoard",
+   "pos": [
+    -243857.47,
+    -3712.988,
+    434.91
+   ],
+   "rot": [
+    0,
+    0,
+    -1.71
+   ],
+   "scale": 1,
+   "section": "Smithy"
+  },
+  {
+   "id": "gideon.KXBQFHN51N6KS1S81JS7M3N7SQ",
+   "kit": "gideon/2d0cc9cf71a2be10",
+   "base": "ArgoniaOwn.esp:0E016D",
+   "model": "ARGGidGuildBoard",
+   "pos": [
+    -248365.85,
+    -709.6,
+    413.35
+   ],
+   "rot": [
+    0,
+    0,
+    1.5707963267948966
+   ],
+   "scale": 1,
+   "section": "Port customs"
+  },
+  {
+   "id": "gideon.S15D41KZX84TB67ZMWY4DVQ70P",
+   "kit": "gideon/04845af05d8564b4",
+   "base": "ArgoniaOwn.esp:0E0046",
+   "model": "ARGGidDoorFlagsFan",
+   "pos": [
+    -245562.954,
+    1436.791,
+    189.63
+   ],
+   "rot": [
+    0,
+    0,
+    -3.7873644768276953
+   ],
+   "scale": 1,
+   "section": "Bathhouse"
+  },
+  {
+   "id": "gideon.S7K4DZ09KJHQNC1HF1F4N9N8GY",
+   "kit": "gideon/81d8045b9eae9203",
+   "base": "ArgoniaOwn.esp:0E0046",
+   "model": "ARGGidDoorFlagsFan",
+   "pos": [
+    -238492.7,
+    -134.9,
+    189.63
+   ],
+   "rot": [
+    0,
+    0,
+    -1.5707963267948966
+   ],
+   "scale": 1,
+   "section": "Tenement 25"
+  },
+  {
+   "id": "gideon.YJBAR6TGGGM1NPD1RRCM0K4W6M",
+   "kit": "gideon/b133a0bb0f7fff59",
+   "base": "ArgoniaOwn.esp:0E016D",
+   "model": "ARGGidGuildBoard",
+   "pos": [
+    -241340.51,
+    2373.305,
+    440.02
+   ],
+   "rot": [
+    0,
+    0,
+    -3.141592653589793
+   ],
+   "scale": 1,
+   "section": "Weaver"
+  }
+ ]
+}

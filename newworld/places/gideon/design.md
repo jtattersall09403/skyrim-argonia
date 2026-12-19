@@ -40,8 +40,11 @@ The quarters follow where the kit put each building (measured from the door posi
 - **Services**: the inn (Blackwood Baths) and the general store stand on Blackwood Way in the west; the smith by the
   arena; the herbalist in the north streets; spells at the temple and the Company house; the fence under the arena;
   the Speech trainer is the merchant councillor Cassius Nerva at the Governor's Mansion by day.
-- **The market**: the Spice market's four pitches are each kept: the relic dealer's stall (Ovinius Calo, main quest 6),
-  the herb stall (Oleen-Ta), the pottery stall (Ri'shana) and the hunting produce stall (Vibius Tsaxi). The fish court
+- **The market**: the kit built three stalls with counters, in the arena's yards: the west yard's is the smith's and
+  draper's bays, the south yard's is Ovinius Calo's (relic dealer, main quest 6, the glass Eye on its counter) and the
+  east yard's is Vibius Tsaxi's (hunting produce). The Spice market's pitches are empty envelopes the kit left for
+  a separate stall (its guide, site.md: "Pitches stay as envelopes ... for a separate stall, cart or attendant"), so
+  only the traders with no built stall stand there: the herb stall (Oleen-Ta) and the pottery stall (Ri'shana). The fish court
   has its two fish stalls (Smokes-the-Eel, Tavius Sharp-Tooth); the Castle Gate court its eel and herb sellers
   (Neetra-Ussa, Tsalla-Mei); the temple entry its offering seller (Dips-the-Wick); the Pilgrim court its herb seller
   (Neeta Kur). The west vomitory's food stand is the baker Pullus Deeh's after noon.
@@ -115,7 +118,8 @@ stations in those rooms stay as the old trade's things.
 | Weaver, shuttle guild board | linen | Gemma Ruso |
 | Dyer, drop medallion | dyed cloth | Dyes-Her-Hands |
 | Arena yard cloth bay, shears reed sign | mending of gear | Faustina Ree |
-| Spice market: relic, herb, pottery, hunting produce stalls | stalls | Ovinius Calo; Oleen-Ta; Ri'shana; Vibius Tsaxi |
+| South arena yard stall (built, counter); east arena yard stall (built, counter) | relics; hunting produce | Ovinius Calo; Vibius Tsaxi |
+| Spice market pitches (empty envelopes): herb, pottery | stalls | Oleen-Ta; Ri'shana |
 | Fish court: two fish stalls | fish | Smokes-the-Eel; Tavius Sharp-Tooth |
 | Upper gate court: eel and herb sellers | eels, herbs | Neetra-Ussa; Tsalla-Mei |
 | Temple entry offering seller; West vomitory food seller; Pilgrim court herb seller | stalls | Dips-the-Wick; Pullus Deeh; Neeta Kur |
@@ -149,7 +153,7 @@ Company's cog cloth is its own banner, so ours is not added.
 | 3 | Arena and south plaza | Arena Forge | SmithyShop | the town smith by the arena: sales rail, forge, grindstone, armour bench | Gaxeel Ironhand (the town smith by the arena, the Company's smith, 8-20) | 8-20 | steel and Imperial weapons, light and heavy armour, ingots; forge, grindstone and armour bench |
 | 4 | Arena and south plaza | Fighters' Lodging | Home41 | home of Khajiit-Who-Strikes; the Ruction Ring's novice fighter | - | private home, locked by its household's lock | the household's own things and chest |
 | 5 | Arena and south plaza | Lamp Repairer's House | Home30 | home of Gaxeel Ironhand; the town smith by the arena, the Company's smith | - | private home, locked by its household's lock | the household's own things and chest |
-| 6 | Arena and south plaza | Letter Writer's House | Home16 | home of Ovinius Calo; relic dealer at the Spice market | - | private home, locked by its household's lock | the household's own things and chest |
+| 6 | Arena and south plaza | Letter Writer's House | Home16 | home of Ovinius Calo; relic dealer at the south arena yard's stall | - | private home, locked by its household's lock | the household's own things and chest |
 | 7 | Arena and south plaza | Nerva House | Home18 | home of Cassius Nerva; spice broker and merchant councillor | - | private home, locked by its household's lock | the household's own things and chest |
 | 8 | Arena and south plaza | Pilgrim Mender's | Home29 | home of Faustina Ree; mender of pilgrims' and fighters' gear | - | private home, locked by its household's lock | the household's own things and chest |
 | 9 | Arena and south plaza | Pilgrims' Wash Room | Home40 | home of Drusus Faleria; a fixer of the Ruction Ring | - | private home, locked by its household's lock | the household's own things and chest |
