@@ -1,0 +1,4 @@
+{"_note": "proposed map weather values (look.md section 1): start values to iterate, not measured results",
+ "sunlight": [255, 214, 140], "ambient": [176, 196, 128], "fog_far": [176, 200, 112],
+ "cs": {"density": 0.00112, "inscatter": [0.60, 0.66, 0.30], "original_fog_amount": 0.0},
+ "imgs": {"saturation": 1.60, "brightness": 0.92, "contrast": 1.45, "tint_amount": 0.30, "tint_rgb": [199, 204, 115]}}

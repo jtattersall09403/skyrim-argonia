@@ -1,0 +1,4 @@
+{"_note": "today's map weather values (look.md, 2026-12-19): Skyrim.esm WTHR 0A6858 day, IMSP 0681F6, atmosphere_cs map_settings",
+ "sunlight": [239, 195, 166], "ambient": [202, 210, 210], "fog_far": [194, 233, 252],
+ "cs": {"density": 0.00298, "inscatter": [0.80, 0.74, 0.50], "original_fog_amount": 0.25},
+ "imgs": {"saturation": 1.425, "brightness": 0.95, "contrast": 1.45, "tint_amount": 0.65, "tint_rgb": [179, 170, 155]}}
