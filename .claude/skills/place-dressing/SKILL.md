@@ -20,7 +20,10 @@ Every room of every interior, carried or made, is dressed by hand for what it is
   another use or culture, what is missing, what is out of place.
 - **Plan on paper**: from the sheet's plan (its coordinates) and the check, write every removal, move and addition with its spot
   (x,y,z on a named surface) before touching the room, by the rules below and the interior guidance (`place-rooms`,
-  [room goods](../../../docs/design/room-goods.md)).
+  [room goods](../../../docs/design/room-goods.md)). In a kit-built room the kit's spots come first
+  (`place-kit-intake`, Interiors: `kit_intake spots`): each bed, chest or seat goes at its spot's underside and turn,
+  a held piece chosen by looking that fits the spot's extent; nothing is ever written into the place files by a
+  tool from a role. A height is never typed or copied as a finished seat: every placed thing is seated by `settle`.
 - **Implement in one batch**: every hand of the plan in a scratch session, `probe` after each placing (numbers,
   seconds; never a still), then `settle` the room once.
 - **One look, mend, one look**: `interiors <place> check --space <room> --session`, then the room's sheet again;

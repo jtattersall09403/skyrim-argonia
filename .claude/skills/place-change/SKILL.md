@@ -225,7 +225,8 @@ The order of a change's checks:
    it changed, so your rows stand on the world they will land on.
 2. After each hand change, the lane check's own place step: `tooling/check_my_place.sh <place>` (the rows your branch
    changed since main and the rules they reach: seat, lights, signs, ways, doors of the rooms whose doors
-   changed, life, glaze, promises). Each `FAIL` line is yours: mend it before the next change. A line marked main's
+   changed, rooms (each thing of ours in a changed room on a real surface and cut into nothing, by its
+   triangles: cured by the room's `settle`, `place-dressing` step 9), life, glaze, promises). Each `FAIL` line is yours: mend it before the next change. A line marked main's
    is not yours and never blocks; it is carded to the change that made it. `--only <rules>` runs rules over the
    whole place when you want a wider look.
 3. `make land GATE_BASE=origin/main` (it runs step 2 again, with the other quick steps) and `tooling/land.sh

@@ -4,7 +4,7 @@ place agent runs after each hand change. It judges only what this branch changed
 1. the place's rows changed since the merge base (every *.jsonl row by its id; any other place file reaches every
    rule), from this branch's own commit plus the working tree;
 2. the draft check's scoped rules those rows reach (tools/places/draft/check.py `scoped`: seat, lights, signs,
-   ways, doors, life, glaze, promises), in seconds; `floating` (a support chain over the town's meshes, 86 to 784 s
+   ways, doors, life, glaze, promises, rooms), in seconds; `floating` (a support chain over the town's meshes, 86 to 784 s
    for Helstrom) is the full draft check's, after landing, or `check_my_place.sh <place> --only floating` by hand;
 3. the same rules over the place's files as they stand at the merge base (exported from git, never another tree),
    so each finding is attributed: new at this branch's commit is the lane's own and blocks; one the merge base
@@ -35,14 +35,14 @@ def _state() -> Path:
 
 STATE = _state()
 MAINS = "mains-findings.jsonl"
-ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises")
+ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms")
 # the place files no rule reads (logs, notes, owed lists the built checks read, form ids): they reach nothing
 QUIET = re.compile(r"(^|/)(edits|agent-edits)/|timelog.*\.jsonl$|walk-faults\.jsonl$|formids(\.\d+)?\.json$|\.md$|"
                    r"\.sh$|talk-seen\.jsonl$|localmap\.json$")
 # which rules a changed file reaches (the first match); a file matched by none reaches every rule
 REACH = (
     (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors"}),
-    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze"}),
+    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
     (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways"}),
     (re.compile(r"^clear\.jsonl$|^paint\.jsonl$"), {"ways"}),
@@ -226,7 +226,14 @@ def close_mains(pid: str, state: Path | None = None) -> None:
         fh.write(json.dumps({"place": pid, "kind": "close", "at": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
 
 
-def kw(rule: str, spaces: set[str] | None, rows: set[str] | None) -> dict:
+def room_spaces(files: list[str]) -> set[str]:
+    """The rooms whose own files this branch changed: the rooms the `rooms` rule judges."""
+    return {f.split("/")[1] for f in files if f.startswith("spaces/") and f.count("/") >= 2 and f.split("/")[1] != "exterior"}
+
+
+def kw(rule: str, spaces: set[str] | None, rows: set[str] | None, rooms: set[str] | None = None) -> dict:
+    if rule == "rooms":
+        return {"spaces": rooms}
     return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways") else {}
 
 
@@ -257,7 +264,7 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
         rules = rules - {"doors"}   # no door row changed: the door rules judge nothing of this branch's
     for rule in sorted(rules):   # one rule at a time: its time said, and only a rule with findings judged at the base
         t = time.time()
-        got = scoped(pid, {rule}, **kw(rule, spaces, own))
+        got = scoped(pid, {rule}, **kw(rule, spaces, own, room_spaces(files)))
         took.append(f"{rule} {time.time() - t:.0f}s")
         print(f"lanecheck {pid}: {took[-1]}, {len(got)} found", file=sys.stderr, flush=True)
         head += got
@@ -273,7 +280,7 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
             bplaces = export_base(pid, mb, Path(tmp), repo)
             if (bplaces / pid / "place.json").exists():
                 t = time.time()
-                base_found = [f for rule in sorted(red) for f in scoped(pid, {rule}, places=bplaces, **kw(rule, spaces, own))]
+                base_found = [f for rule in sorted(red) for f in scoped(pid, {rule}, places=bplaces, **kw(rule, spaces, own, room_spaces(files)))]
                 took.append(f"merge base ({','.join(sorted(red))}) {time.time() - t:.0f}s")
     mine, mains = attribute(rest, base_found)
     mine = ours + mine

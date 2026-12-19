@@ -162,68 +162,18 @@ def ways(ext: dict, room_door: dict) -> None:
     ext["door"]["arrival"] = list(out)
 
 
-def reserve_rows(room: Path, place_id: str, space: str, roles: dict[str, tuple[str, str]]) -> list[dict]:
-    """The kit room's reserves (`room.json` `reserves`: a role, a pose in metres in the room's frame, an extent) given
-    held things of ours: `roles` maps a reserve's role to (kind, base). Each row stands at its reserve's pose in game
-    units, turned as the reserve is, with an id minted from the room, the role and its order (reruns keep ids). It
-    carries no `kit` field: the kit made the spot, we made the thing, so the checks judge it as ours."""
-    from tools.places.draft.io import mint
+def spots(room: Path) -> list[dict]:
+    """A kit room's reserved spots (`room.json` `reserves`), read only: each its role, where the thing's underside
+    stands in the room's frame in game units (the kit's reserve height is the underside, never an origin), its turn
+    and its extent in game units. A spot is where a hand places a thing of ours by looking (place-dressing); nothing
+    is written from it."""
     rec = json.loads((room / "room.json").read_text())
-    rows, seen = [], Counter()
+    out = []
     for r in rec.get("reserves") or []:
-        role = r["role"]
-        seen[role] += 1
-        if role not in roles:
-            continue
-        kind, base = roles[role]
         x, y, z, yaw = (list(r["position"]) + [0.0])[:4]
-        rows.append({"id": mint(place_id, "kit-reserve", space, role, str(seen[role])), "edid": None, "base": base,
-                     "kind": kind, "pos": [round(x * UNITS, 2), round(y * UNITS, 2), round(z * UNITS, 2)],
-                     "rot": [0, 0, float(yaw)], "scale": 1, "layer": "place", "flags": [], "seat": {"mode": "free"},
-                     "why": f"the city kit's reserve '{role}' in {rec['shell']}",
-                     "reserve": {"role": role, "extent": [round(v * UNITS, 1) for v in (r.get("extent") or [])]}})
-    return rows
-
-
-FIT_SLACK = 1.15   # a thing up to this much wider or deeper than its reserve still sits in the kit's spot
-
-
-def seat_reserves(place: str, space: str) -> tuple[list[str], list[str]]:
-    """Seat the room's reserve rows as the kit seats a reserved thing (its bearing fit): the reserve's z is where the
-    thing's underside stands, never its origin, so each row is set on the surface truly under its mesh and pushed out
-    of what it cuts (tools/places/settle.py, from the meshes' triangles), and the settled pose written back to the
-    rows. Returns what is still wrong: a row settle could not seat, or a thing wider or deeper than its reserve (a
-    base too big for the kit's spot: choose a smaller one)."""
-    from tools.places import settle, shape
-    from tools.places.hands import write_rows
-    from tools.places.look.scene import Scene
-    from tools.places.seat import PLACES
-    f = PLACES / place / "spaces" / space / "refs.jsonl"
-    rows = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
-    res = {r["id"]: r for r in rows if r.get("reserve")}
-    sc = Scene(place, None, space=space)
-    bad, notes = [], []
-    for i, r in res.items():
-        p = next((q for q in sc.pieces if q["id"] == i), None)
-        ext = r["reserve"].get("extent") or []
-        if p is None or len(ext) < 2:
-            continue
-        S = shape.posed(p)
-        w, d = float(S.hi[0] - S.lo[0]), float(S.hi[1] - S.lo[1])
-        if r["rot"][2] % math.pi > math.pi / 4 and r["rot"][2] % math.pi < 3 * math.pi / 4:
-            w, d = d, w
-        if w > ext[0] * FIT_SLACK or d > ext[1] * FIT_SLACK:
-            notes.append(f"{i} ({r['reserve']['role']}): {r['base']} is {w:.0f} x {d:.0f} units, the kit's reserve "
-                       f"{ext[0]:.0f} x {ext[1]:.0f}")
-    got = settle.settle(sc.pieces, list(res), {})
-    for g in got:
-        if g.get("left"):
-            bad.append(f"{g['id']}: {g['did']}")
-            continue
-        r = res[g["id"]]
-        r["pos"] = [round(r["pos"][0] + g["dx"], 2), round(r["pos"][1] + g["dy"], 2), round(r["pos"][2] + g["dz"], 2)]
-    write_rows(f, rows)
-    return bad, notes
+        out.append({"role": r["role"], "underside": [round(x * UNITS, 1), round(y * UNITS, 1), round(z * UNITS, 1)],
+                    "yaw": round(float(yaw), 4), "extent": [round(v * UNITS, 1) for v in (r.get("extent") or [])]})
+    return out
 
 
 def paint_rows(intent: dict, textures: dict[str, str], pins: dict[str, tuple[float, float]]) -> dict[str, list[dict]]:
@@ -324,12 +274,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--name", required=True, help="the room's name, shown on its door and inside")
     p.add_argument("--copy-of", required=True, help="the header cell `<source_id>/<cell edid>` (lighting, sound, flags)")
     p.add_argument("--namespace", default="gideon")
-    p = sub.add_parser("reserves")
+    p = sub.add_parser("spots", help="a kit room's reserved spots, read only")
     p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
-    p.add_argument("place")
-    p.add_argument("space")
-    p.add_argument("--role", action="append", default=[], required=True,
-                   help="ROLE=KIND:BASE, e.g. \"keeperBedroll=furniture:CampNewZainab.esp:000036\"")
     p = sub.add_parser("ways", help="write every kit door pair's ways through of a place already taken in")
     p.add_argument("place")
     a = ap.parse_args(argv)
@@ -351,25 +297,10 @@ def main(argv: list[str] | None = None) -> int:
         write_rows(ext_f, ext_rows)
         print(n, "door pairs given their ways through")
         return 0
-    if a.cmd == "reserves":
-        from tools.places.hands import write_rows
-        roles = {}
-        for spec in a.role:
-            role, rest = spec.split("=", 1)
-            kind, base = rest.split(":", 1)
-            roles[role] = (kind, base)
-        f = ROOT / "newworld" / "places" / a.place / "spaces" / a.space / "refs.jsonl"
-        have = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
-        new = reserve_rows(a.room, a.place, a.space, roles)
-        ids = {r["id"] for r in new}
-        write_rows(f, [r for r in have if r["id"] not in ids] + new)
-        bad, notes = seat_reserves(a.place, a.space)
-        print(len(new), "reserve rows in", a.space, "seated on the surfaces under them")
-        for b in notes:
-            print("bigger than its reserve (look at it):", b)
-        for b in bad:
-            print("NOT SEATED:", b)
-        return 1 if bad else 0
+    if a.cmd == "spots":
+        for sp in spots(a.room):
+            print(json.dumps(sp))
+        return 0
     if a.cmd == "room":
         from tools.places.hands import write_rows
         room_statics(a.room, a.namespace)

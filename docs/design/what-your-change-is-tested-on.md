@@ -44,7 +44,8 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 
 The lane check judges the rows your branch changed: `tooling/check_my_place.sh <place>` (the same command `make land`
 runs, `python -m tools.places.lanecheck`). It takes every row changed since your branch left main, runs the draft
-check's rules those rows reach (seat, lights, signs, ways, doors of the changed rooms, life, glaze,
+check's rules those rows reach (seat, lights, signs, ways, doors of the changed rooms, rooms (every thing of
+ours in a changed room on a real surface and cut into nothing, by its triangles; cured by the room's `settle`), life, glaze,
 promises) and prints each finding of your branch as `FAIL`; a finding main already has is printed apart as main's
 and never blocks. Run it after each hand change, not once at the end: a fault is cheapest the minute it is made.
 Helstrom with a change to its outdoor pieces: measured below. Nothing is built before landing; the place's game files

@@ -985,7 +985,7 @@ def _read_only(fn):
         io._LOADED.clear()
 
 
-SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises")   # `--only a,b`: seconds
+SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms")   # `--only a,b`: seconds
 
 
 NEAR = 2100.0   # units (30 m): the pieces and world trees that can hold up a changed piece, for `floating` over rows
@@ -1056,6 +1056,9 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     if "promises" in names:
         from tools.places import promises as promise_list
         out += promise_list.faults(place_id, pdir)
+    if "rooms" in names:   # each thing we set in a room rests on a real surface and cuts into nothing (triangles)
+        from tools.places import rooms_rest
+        out += rooms_rest.place_faults(place_id, places, spaces)
     return out
 
 

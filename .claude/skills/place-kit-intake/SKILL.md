@@ -90,8 +90,14 @@ its trade, a temple `MarkarthTempleofDibella` or `SolitudeTempleoftheDivines`, a
 `WindhelmPalaceoftheKings` or `SolitudeCastleDour`. A kit place's rooms are taken in by one loop over
 `work/<City>/atlas/rooms/*/room.json`, each room's door found by its slot's kit id among the places' exterior rows.
 
-The kit's `reserves` (a chest, a sentry, a follower's spot) and `lights` in `room.json` are spots for `place-story`,
-`place-stock` and `place-light`; they make nothing by themselves.
+The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a cell's gate) and `lights` in
+`room.json` are the kit's spots for things of ours; they make nothing by themselves. `python -m tools.places.kit_intake
+spots <room dir>` lists a room's spots, read only: each role, where the thing's underside stands (the kit's reserve
+height is an underside, never an origin), its turn and its extent. Each spot is filled by hand, one thing at a time,
+by `place-dressing` (beds, chests, seats), `place-stock` (what is in them), `place-light` and `place-story`, as any
+room of ours is furnished. Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the
+kit's, never placed, moved, swapped or fitted by us (`place-doors`); a gate the kit's `gates` list gives a hinge for
+but no leaf is the kit's opening, filled only where a quest needs its lock, as `place-doors` says for a kit place.
 
 ## 5. The ground
 
