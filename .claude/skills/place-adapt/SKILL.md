@@ -47,22 +47,15 @@ doors exactly as designed, part of the building; the swap pass touches only loos
    (a bed for a bed, a bedroll for a bedroll, a light for a light, a basket for a basket) and like size, native
    first, never a foreign culture, on one sheet beside the original. Read the sheet; choose by eye for this place
    (King of the Murkmire's rustic set for a camp or a poor hut, its finer set for a rich house, a paper or woven
-   lantern for a candle lantern, a hay bedroll or a cloth mat for a fur bedroll). The chosen piece is held up the way
-   the original is: first see how the original is held (`probe <piece>`: on a table, a shelf or the ground, or hung
-   from a rope, a hook or a beam). A hung piece takes one made to hang, its hook or ring at its top and its body fixed
-   (a rope lantern, `place-light`, Hanging lanterns); a standing piece takes one that stands. A moveable static with a
-   loose body (King of the Murkmire's torchbug jar, a woven disc) only ever stands on a surface: hung in the air, the
-   game drops it at cell load and it lies on its side on the ground below.
+   lantern for a candle lantern, a hay bedroll or a cloth mat for a fur bedroll), held up the way the original is
+   (`place-look`, Placing a thing).
 4. Swap it: `look <place> [in <room>] swap <piece> <base> [--same] --why "<why it fits>" --view at <piece> --eye`.
    The piece keeps its id, so whatever names it (a bed a person sleeps in, a work spot, a quest spot, the owner's
-   open session) stays right, and its pose, owner, flags, scale and seat; the new mesh's underside is set where the
-   old one's was. Set the new piece to its maker's scale (`scale <piece> 1` unless its maker places it otherwise),
-   since the old piece's scale was chosen for the old mesh, then seat it as the original was held: a hung piece moved
-   so its hook meets the rope's or beam's end. Read the answer: the footprint before and after, what the new mesh
-   cuts into (move or turn it till nothing is listed), and the light: a lantern takes the light its maker pairs with it
+   open session) stays right; it is seated as `place-look`, Placing a thing, says a swap is. Read the answer's light:
+   a lantern takes the light its maker pairs with it
 (the swap adds it), and the old fixture's source light, bound to the old mesh's offset, is deleted, since `draft
 check` holds a source light at its source offset from its fixture. `--same` swaps every
-   piece of that base in the space at once. `draft check` fails a loose body with nothing under it (falls.py).
+   piece of that base in the space at once.
 5. Look at the before and after, and at the room or group as a whole: does it now read as this place's?
 
 **Beds.** No bed of the marsh wears fur. A fur bed or fur bedroll is swapped for a bed without fur of the household's
@@ -107,24 +100,13 @@ was seen.
 - **Add**: what the record and stories need that the source lacks: a building and its rooms, a cage, a jar stack, a
   trophy pole, market stalls, a footing rock, a flight of steps (`look steps <deck> <point>`), a single piece (`look
   place <base> <x,y[,z]> [--scale s] --why "<why>"`, `look duplicate <thing> --why "<why>"`). Take additions from the place's own
-  source first, then one other source of the same culture; nothing levelled, no Nordic sign. A thing made of several
-  models is added as one unit, whether its source sets it (a ship's hull, masts and rigging: every model at the
-  source's offsets turned with the first) or it is put together here (a weir: its fences, the walk laid along them,
-  what lies on the walk and hangs from it): each piece that rests on another is placed with `--within <the one
-  under it>`, and every piece is given one `unit` (a `ref.move` of its `unit` through `look <place> op`), so it moves
-  as one after, in the look session and in the studio (`draft check` holds them together).
+  source first, then one other source of the same culture; nothing levelled, no Nordic sign; a thing of several
+  models (a ship, a weir) is added as one unit (`place-look`, Placing a thing).
 
-Loose things are placed by relation, never by coordinates: each stands against, on or under what it belongs to,
-seen at eye level. A wood pile against a tent's back or by the fire or chopping block it feeds; a bedroll inside its
-tent or under its fly; reed bundles heaped against the shed or stall where they are loaded, crates and barrels in a
-group against a wall. A heap is made by hand: each piece its own turn, some leaning on or laid over another (`look
-place --within <the one under it>`), never a row at even spacing with one turn, and never alone on open ground or
-in a way. Growth hung on or laid over a structure (moss from a walk or a fence, vines, a drying net) is placed the
-same way: a clump or two where the eye falls, at the middle or by a post, each its own size and turn, never repeated
-along the structure's whole length. `python -m tools.places interiors <place> check --session` names every loose
-thing standing alone (nothing within about a metre, fewer than three together) and every ruled row of one base;
-mend each, then look again. When a unit moves, its loose things go with it by the same shift and turn, and are
-looked at again after. A hostile's camp, a hide, or anything the story needs unfound is moved or added by
+Loose things go where they belong in this place (`place-look`, Placing a thing, says how): a wood pile against a
+tent's back or by the fire or chopping block it feeds; a bedroll inside its tent or under its fly; reed bundles heaped
+against the shed or stall where they are loaded, crates and barrels in a group against a wall; growth (moss, vines,
+a drying net) a clump or two where the eye falls. A hostile's camp, a hide, or anything the story needs unfound is moved or added by
 `place-story` (Who sees what): far from the place's people and out of their sight.
 
 Every keep, move and addition stands off the world's road and the place's walks (`place-streets`, Walks first):

@@ -234,8 +234,6 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   the beam's height (a stall's corner post ends under its canopy), the sign stands on a pole of its own beside the
   stall or door (`CypressStockadeWoodbeam04` upright) and hangs from that. A hanging is never copied by offsets from
   another one: `signhang` reads this post's triangles, and the set is looked at from the walking side.
-- A building rescaled or moved whole leaves the signs on its walls where they were: hang each again by `signhang` on
-  the building as it now stands, and read the sign faults after.
 - A sign on its own post (a board sign's post and arm) stands beside the door with its upright by the building
   and its arm projecting out toward the street, the board hanging from the arm's outer end, its face square to the
   building's wall so a walker along the street sees it. It is held at its own scale: a board sign is the size of Skyrim's (the Bannered Mare's board,

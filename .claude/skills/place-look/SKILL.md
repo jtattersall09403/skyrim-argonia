@@ -142,9 +142,75 @@ real triangles at the moment it is placed, never by a typed or copied height.
    the new mesh cuts into; a world run that moves the ground under a place sets what stood on a moved world thing
    down again (`place-change`, after a world run). A thing whose support you delete or move by `--piece` is moved or
    deleted with it in the same stroke.
-4. **The check is the same standard.** The lane check judges every thing of ours by its triangles: `rooms` in each
+4. **How a thing is held.**
+   - A thing is held as its kind is: a standing piece on a surface; a hung piece (made to hang, its hook or ring at
+     its top, its body fixed) from a rope, hook or beam, its hook meeting the rope's or beam's end; a moveable static
+     with a loose body (a torchbug jar, a woven disc) only ever on a surface, since the game drops a hung one at cell
+     load (`draft check`, falls). A swapped-in piece is held as the original was (`probe <piece>` first) and set to
+     its maker's scale (`scale <piece> 1` unless its maker places it otherwise).
+   - Nothing stands on its rim or through a wall: a disc, shield or dish stands against something or lies flat; a
+     trough, rack or stack stands against a wall, never in it; on a deck or tier a thing stands on the paving
+     (`place` with z on the walking surface), never `--above 0`, which seats it on the ground under the deck.
+   - Loose things by relation, never by coordinates: each against, on or under what it belongs to, seen at eye
+     level. A heap is made by hand, each piece its own turn, some leaning on or laid over another (`place --within
+     <the one under it>`); never a row at even spacing with one turn, a mirrored pair either side of a way, a grid,
+     or one thing alone on open ground or in a way (`interiors check` lists things alone and ruled rows).
+   - A thing of several models (a ship's hull, masts and rigging; a weir's fences, walk and what lies on it) is one
+     unit: each piece resting on another placed `--within` it, every piece given one `unit` (a `ref.move` of its
+     `unit` through `look <place> op`), so it moves as one in the session and the studio.
+   - A building moved or rescaled whole: what is hung on its walls is hung again by `signhang` on it as it now
+     stands (`place-signs`).
+5. **The check is the same standard.** The lane check judges every thing of ours by its triangles: `rooms` in each
    room a change touched (on a real surface, cut into nothing) and `seat` outdoors (at the height its seat rule
    gives on the ground or deck under it); `probe` and `interiors check` show the same numbers while you work.
+
+
+### Laying a thing on a surface
+
+**Lay each thing as it rests under gravity.** A fish, a blade, a tool or a feather lies on its side, its thinnest
+axis upright; a jar, a bottle or a bundle stands on a face of its own shape that holds its centre over what it
+stands on, never on a point, an edge or its fins. Choose the face from the mesh, never its bounds:
+`python -m tools.places.rest <place> [--space <room>]` names every laid thing that does not rest so, and the draft
+check fails it. A thing set as it is used (a rope, a stake, a woven panel, a book on a shelf) is not laid. Turn a
+thing only to set it as the thing rests, never to make the studio's drawing of it look right: where a model's own
+bounds (OBND, in the catalogue) and its drawn box disagree by a turn, the drawing is at fault; report it to the
+process lane and leave the row as the thing rests in the game.
+**Seat each thing on the real surface.** Choose the spot first, from above, against everything that already
+stands on the surface or reaches over it: `look in <room> at <surface> --top` shows the surface's real faces and
+every piece there (candles and their holders, a floor lamp's top at the counter's edge, the goods already laid,
+the source's own clutter); under a roof or an awning, `at <surface> --stand x,y,z` from where a buyer stands
+looks down on it instead. The spot is a stretch flat enough that the thing's whole base rests on one face, with
+its whole length and width clear of every one of those pieces and of the surface's edge; a long thing (a blade, a
+staff) needs the longest clear stretch, measured before it is laid (the uneven tops of rough marsh furniture
+have few such spots). What stood there first stays as it stood: a thing with no clear stretch goes to another
+surface. `look place <base> <x,y,z> --within <what it rests on>`, then `probe` it: its feet meet the surface with
+neither gap nor cut, and its `crosses` is empty (every piece its real triangles pass through, however thin, a
+lit candle among them). On a sloped or uneven top, `tilt` and
+`roll` in small steps (a degree, then a tenth), dropping it again (`sink` to contact) whenever it floats, until it
+rests flat; then `at <thing> --eye` from close by on two sides: the thing's lower edge meets the surface's edge,
+with no light under it and nothing of it hidden in the surface. Turn it about the vertical last, freely. Practise
+on round and square things before bones and skulls, which need the turn first and all three axes.
+
+
+### Settling a room
+
+Place each piece by hand where it belongs, near enough; then `python -m tools.places
+interiors <place> settle --space <room> [--ids <id> ...]` finishes every seat at once from the meshes' real
+triangles: each piece drops (or comes up out of a sink) onto the surface truly under it (floor, table top, shelf
+board) and moves the least distance out of a wall or a neighbour, keeping its heading, never through a wall and
+never off its surface. A light (a candle, a lamp) is no neighbour to it: a thing set across one stays across it,
+so the spot is chosen clear of every light by hand (Laying a thing on a surface). Only a surface meant to bear the piece holds it: the
+room's floor bears anything; a table, shelf, counter, desk, cupboard, chest, crate, barrel or bench bears small
+things on it, and an open
+basket, bowl, tub, trough or nest bears small things in it, never furniture (no
+chair on a table, no bed on a bed); a thing merely underneath bears nothing. It never chooses a spot: a piece it
+cannot clear stays exactly where you put it and is reported with what it still cuts, and is yours to move. A pot, cauldron or spit over its fire or stand is left as you set it, and
+the fire is never an obstacle to it; a thing standing on a table rides on it. It leaves alone the room's shell,
+walls, frames, beams and doors, a thing set on a wall (flat, upright, its face against the wall; a flat thing lying level is on a surface: a mat, a hide, a
+runner, a net, hung game), a lantern or rope with no surface under its foot (a lantern on a table is seated), a piece whose
+fault is accepted (`draft.accepted_faults`) and a row the owner placed. With no `--ids` it settles the hand's own
+furnishing of the room. Its moves are one stroke in the look session: look, `look undo` what you do not keep,
+then `look commit`; `--dry` only reports, `--commit "<why>"` writes it as your draft edit at once.
 
 ## Working a fault
 

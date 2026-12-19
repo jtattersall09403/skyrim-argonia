@@ -93,8 +93,8 @@ is useless. Leave one or two farther off to frame it.
 1. Pick one origin and heading; place each piece in that frame:
    `look <place> place <form key> <x,y,z> --rot <deg> --why "<what it is in the plan>"`. `--rot` turns clockwise
    from above; a piece's `-X` side faces west at 0, north at 90, east at 180, south at 270. Form keys, origins and
-   the placing offsets of corners, flights and busts are in reference.md. Plants and loose things go on the
-   ground with `--above 0` and no z. Keep the ids of every
+   the placing offsets of corners, flights and busts are in reference.md. Plants and loose things are placed as
+   `place-look`, Placing a thing, says. Keep the ids of every
    piece you place in a file as you go: a group subject (`id+id+...`) is how you look at the structure, and the
    only way to take it back out.
    After each stroke, probe one piece of each base it added: a base given by a wrong key places a ref with no
@@ -119,8 +119,7 @@ is useless. Leave one or two farther off to frame it.
 6. A hole in paving (round a tree) is lined with walls turned finished face in, so it reads as a well, not a pit.
 7. After each course, take a still (section 6). Move, turn or swap what reads wrong before the next. `look <place>
    undo` takes back the session's last stroke, whatever structure it belonged to: build one structure at a time and
-   undo only while it is the last one built. `look <place> move` carries every piece touching the one moved: to
-   shift one piece, delete it and place it again.
+   undo only while it is the last one built.
 
 ## 5. Dress it
 
@@ -139,8 +138,6 @@ or a plant laid first stops the next:
    two clumps match and no wall foot is an even carpet.
 4. Bigger growth behind and beside: a date palm, a tree fern or a swamp cypress framing it (palms 0.5 to 0.6,
    cypress 0.4), never in front of the face it is seen by; a tree stands on earth, never on paving.
-5. On decks and tiers, plants and household things stand on the paving at its measured height (`place` with z = the
-   walking surface + 1), never with `--above 0`, which seats them on the ground under the deck.
 6. Bare trodden earth where people walk, painted (`look <place> paint ArgoniaNewWorld.esm:010039 --stroke ...`, size
    150 to 200) from each flight's or step's foot out along the way in, so grass stops at the path.
 

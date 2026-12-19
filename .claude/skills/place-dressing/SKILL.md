@@ -43,11 +43,7 @@ The room is judged looking from the way in at eye
 level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands
 (`move`, `turn`, `tilt`, `roll`, `sink`, `scale`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.
 The shell is right first (`place-rooms`, Fitting the building outside), and the large pieces are settled before
-anything goes on them. Whatever rests on a piece, hangs from it or stands in it moves with it, always: move a stall,
-a table or a shelf only with `look move` (named by its id it carries what rests on it, each board of a shelf
-included, and lists in `left` what only touches it; `place-look`, step 3), never by writing a new `pos` on its row by hand. The draft check (15f, `python -m
-tools.places.riders <place>`) names every source piece a moved carrier left behind and does not bear where it now stands;
-`riders <place> --carry` moves each by its carrier's shift. A trader's stall or counter is dressed with the
+anything goes on them. What rests on a piece moves with it (`place-look`, Placing a thing). A trader's stall or counter is dressed with the
 trader's own goods (`place-stock`, Goods on show), never with the source's display pieces.
 
 1. **Who lives here decides it.** Read the household's people (`place-people`): trade, wealth band, culture, the
@@ -81,29 +77,8 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    a static of it (Skyrim keeps one for most clutter pots: `RuinsPot02` has `RuinsPot02Static`), or take it out. A
    pot hung on a cook fire's spit (`SpitPotOpen01`) is hinged to its hook in its model and swings as a lantern does:
    it stays. The build's `takeable` check fails one, and a thing to take or open whose record carries no name.
-4. **Lay each thing as it rests under gravity.** A fish, a blade, a tool or a feather lies on its side, its thinnest
-   axis upright; a jar, a bottle or a bundle stands on a face of its own shape that holds its centre over what it
-   stands on, never on a point, an edge or its fins. Choose the face from the mesh, never its bounds:
-   `python -m tools.places.rest <place> [--space <room>]` names every laid thing that does not rest so, and the draft
-   check fails it. A thing set as it is used (a rope, a stake, a woven panel, a book on a shelf) is not laid. Turn a
-   thing only to set it as the thing rests, never to make the studio's drawing of it look right: where a model's own
-   bounds (OBND, in the catalogue) and its drawn box disagree by a turn, the drawing is at fault; report it to the
-   process lane and leave the row as the thing rests in the game.
-   **Seat each thing on the real surface.** Choose the spot first, from above, against everything that already
-   stands on the surface or reaches over it: `look in <room> at <surface> --top` shows the surface's real faces and
-   every piece there (candles and their holders, a floor lamp's top at the counter's edge, the goods already laid,
-   the source's own clutter); under a roof or an awning, `at <surface> --stand x,y,z` from where a buyer stands
-   looks down on it instead. The spot is a stretch flat enough that the thing's whole base rests on one face, with
-   its whole length and width clear of every one of those pieces and of the surface's edge; a long thing (a blade, a
-   staff) needs the longest clear stretch, measured before it is laid (the uneven tops of rough marsh furniture
-   have few such spots). What stood there first stays as it stood: a thing with no clear stretch goes to another
-   surface. `look place <base> <x,y,z> --within <what it rests on>`, then `probe` it: its feet meet the surface with
-   neither gap nor cut, and its `crosses` is empty (every piece its real triangles pass through, however thin, a
-   lit candle among them). On a sloped or uneven top, `tilt` and
-   `roll` in small steps (a degree, then a tenth), dropping it again (`sink` to contact) whenever it floats, until it
-   rests flat; then `at <thing> --eye` from close by on two sides: the thing's lower edge meets the surface's edge,
-   with no light under it and nothing of it hidden in the surface. Turn it about the vertical last, freely. Practise
-   on round and square things before bones and skulls, which need the turn first and all three axes.
+4. **Each thing rests as it lies under gravity, on a clear stretch of the real surface** (`place-look`, Placing a
+   thing, Laying a thing on a surface).
 5. **Soft things give, hard things never.** A sack or a pillow sinks a little into what it leans on or lies on, as a
    filled sack would, but never along its sewn seam and never into the floor so its seam vanishes; a cushion sinks
    into nothing and nothing sinks into it but a sack or a pillow. Clothing laid on a chest or a bed may sink a little,
@@ -133,23 +108,7 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. The interiors check's `blocking` names furniture at a stair's head or foot, a doorway or
    an arrival (each with its distance in units and metres), and a bed standing free of every wall; each is moved
    until the check is quiet.
-9. **Settle the seats.** Place each piece by hand where it belongs, near enough; then `python -m tools.places
-   interiors <place> settle --space <room> [--ids <id> ...]` finishes every seat at once from the meshes' real
-   triangles: each piece drops (or comes up out of a sink) onto the surface truly under it (floor, table top, shelf
-   board) and moves the least distance out of a wall or a neighbour, keeping its heading, never through a wall and
-   never off its surface. A light (a candle, a lamp) is no neighbour to it: a thing set across one stays across it,
-   so the spot is chosen clear of every light by hand (step 4). Only a surface meant to bear the piece holds it: the
-   room's floor bears anything; a table, shelf, counter, desk, cupboard, chest, crate, barrel or bench bears small
-   things on it, and an open
-   basket, bowl, tub, trough or nest bears small things in it, never furniture (no
-   chair on a table, no bed on a bed); a thing merely underneath bears nothing. It never chooses a spot: a piece it
-   cannot clear stays exactly where you put it and is reported with what it still cuts, and is yours to move. A pot, cauldron or spit over its fire or stand is left as you set it, and
-   the fire is never an obstacle to it; a thing standing on a table rides on it. It leaves alone the room's shell,
-   walls, frames, beams and doors, a thing set on a wall (flat, upright, its face against the wall; a flat thing lying level is on a surface: a mat, a hide, a
-   runner, a net, hung game), a lantern or rope with no surface under its foot (a lantern on a table is seated), a piece whose
-   fault is accepted (`draft.accepted_faults`) and a row the owner placed. With no `--ids` it settles the hand's own
-   furnishing of the room. Its moves are one stroke in the look session: look, `look undo` what you do not keep,
-   then `look commit`; `--dry` only reports, `--commit "<why>"` writes it as your draft edit at once.
+9. **Settle the seats** of the whole room once its pieces are in (`place-look`, Settling a room).
 10. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
    floater, every hard thing cut into another or into a wall, every piece of ours whose real triangles pass through
    another's (`crosses`: a blade through a candle), every loose thing alone, every ruled row, every
