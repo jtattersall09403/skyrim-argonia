@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261219T235615",
+ "place_id": "jal-veesa",
+ "name": "rooms rule: Weeltul's log bed moved 4 out of the hut's sloping wall (cut 11), seated by settle",
+ "at": "2026-12-19T23:56:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SeekhatAccommodationHut",
+   "id": "King of the Murkmire.esp:1C1D1A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7981.5156,
+     -4605.33,
+     6745.788
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7979.986,
+     -4601.63,
+     6745.918
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T23:56:15Z"
+  }
+ ]
+}
