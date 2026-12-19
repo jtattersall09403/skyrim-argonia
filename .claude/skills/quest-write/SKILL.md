@@ -406,6 +406,9 @@ Run until all pass, before anyone else reads the quest:
    `setFlag`, `addCounter`, `takeGold` and the rest of the stage vocabulary) are what saying its line does besides
    moving a stage: a choice the player makes several times over (choosing skills one at a time) is lines with
    `grants`, gated on flags and a counter, not a stage per choice.
+   Every gift a line speaks ("take this", "here is your", "I give you", an intent's "Does: gives") is a give in
+   that topic's `grants` or in the stage it sets (`giveItem`, `giveGold`, a container or ownership give);
+   `python3 -m tools.questform.gifts` fails a spoken gift with none, and `gate` fails a new one.
 3. `python3 -m tools.questform check --set out/<lane>/questform/<quest id>.json` with the forms of the quests it
    chains to (a quest another starts is judged with its starter's form): each failed rule is one line that gives the rule ([quest-form](../../../docs/design/quest-form.md) "The
    rules" says what each means). A `base-key` line means a load-order key is in no plugin or is the wrong kind of

@@ -1,0 +1,7 @@
+[
+ "quest.main.mn03: topic.mn03-comfort: gift spoken, nothing given: \"Take these three potions for the road. Each one cu\"",
+ "quest.main.mn03: topic.mn03-task: gift spoken, nothing given: \"I did. Take this cup. It holds sap from our Hist, the la\"",
+ "quest.main.mn05: topic.mn05-give-jar: gift spoken, nothing given: \" order. Our traders will deal with you. Take this armour and two hundred gold for the roa\"",
+ "quest.main.mn10: topic.mn10-pay: gift spoken, nothing given: \"Zish. Takes 100 gold and gives the key. Does: gives thing.mn10.door-key.\"",
+ "quest.main.mn10: topic.mn10-persuade: gift spoken, nothing given: \"Ah-Zish. Gives the key. Does: gives thing.mn10.door-key.\""
+]

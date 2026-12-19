@@ -123,6 +123,8 @@ def gate(w: db.World) -> list[str]:
     errs += [f"{qid} is on {OWED.name} and is not a staged quest record" for qid in owed if qid not in staged]
     fit = fitting(w)
     errs += [f"set: {r}: {m}" for r, m in rules.check_set(fit)]
+    from tools.questform import gifts           # a spoken gift with no give (the baseline's reported, a new one fails)
+    errs += [f"gift: {m}" for m in gifts.new_faults()]
     base = rules.acquainted_baseline()   # a met person greeting as a stranger after: the baseline's reported, a new one fails
     errs += [f"acquainted: {m}: give them a quest greeting gated to that stage (quest-write section 4)"
              for f in fit for m in rules.acquainted(rules.Form(f)) if m not in base]
