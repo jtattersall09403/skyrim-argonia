@@ -1155,3 +1155,4 @@
 {"item": "ask:i131-34:landed", "state": "done", "evidence": "460500dae: Places: the cast in the owner's order (who runs it and the state first), built things first, guards' beds as Skyrim's; k", "at": "2026-12-19T21:59:19Z"}
 {"item": "ask:i131-34:landed", "state": "done", "evidence": "c11c9a576: Place skills: a place lands in pieces, others' waits first; kit findings settled by a rule in the check", "at": "2026-12-19T22:00:33Z"}
 {"item": "ask:i131-place-pictures", "state": "start", "by": "lead with the three place agents and the roads agent", "evidence": "lead with the three place agents and the roads agent", "at": "2026-12-19T22:10:59Z"}
+{"item": "ask:i131-skills-review:landed", "state": "done", "evidence": "693762c36, 09e655a8a; ~/.argonia/state/skills-review-131.md", "at": "2026-12-19T22:12:18Z"}
