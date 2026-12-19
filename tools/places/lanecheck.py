@@ -28,7 +28,11 @@ from io import BytesIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state"))
+def _state() -> Path:
+    return Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state"))
+
+
+STATE = _state()
 MAINS = "mains-findings.jsonl"
 ALL = ("seat", "floating", "lights", "signs", "ways", "doors", "life", "glaze", "promises")
 # the place files no rule reads (logs, notes, owed lists the built checks read, form ids): they reach nothing
@@ -211,8 +215,8 @@ def mains_owed(state: Path | None = None) -> list[str]:
             by.pop(r["place"], None)
         else:
             by.setdefault(r["place"], []).append(r)
-    return [f"{pid}: {len(rs)} finding(s) of main's (first: {rs[0]['finding'][:90]}; last place commit {rs[-1]['commit'][:60]}): "
-            "owed by that change's lane" for pid, rs in sorted(by.items())]
+    return [f"{pid}: {len(rs)} finding(s) of main's, owed by the lane of {rs[-1]['commit'][:80]} "
+            f"(the last commit on main that touched {pid}; first: {rs[0]['finding'][:90]})" for pid, rs in sorted(by.items())]
 
 
 def close_mains(pid: str, state: Path | None = None) -> None:

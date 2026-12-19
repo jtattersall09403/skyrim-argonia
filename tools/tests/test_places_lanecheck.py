@@ -3,7 +3,15 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from tools.places import lanecheck as L
+
+
+@pytest.fixture(autouse=True)
+def _scratch_state(tmp_path, monkeypatch):
+    """A test never writes the live ledgers the tick reads."""
+    monkeypatch.setattr(L, "STATE", tmp_path / "state")
 
 
 def _repo(tmp: Path) -> Path:
