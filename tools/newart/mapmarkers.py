@@ -7,13 +7,12 @@ holes are the inner cut-outs). A marker is a glyph with an edge (the rim), drawn
 Finishes: bone and obsidian only (owner, 2026-12-11).
 
 Numbers (owner, #131 item 30: "Go with the 'between' edge thickness, but reduce the width of the glow/shadow"):
-  EDGE = 0.045 of glyph height. The owner's 'between' value is recorded in no file (the page that drew it is gone);
-  it lies between our thin round-2 edge (0.03 of height, the sweep's thin end) and Skyrim's 16/256 = 0.0625 weight;
-  0.045 is that midpoint (0.046) and Skyrim's own measured median rim (4.4% of height).
-  GLOW = 0.010 of height, the shadow beyond the edge, under a quarter of the edge.
-  The design page (artifact aeccaa9e, round 7) holds only base64 pictures; its text names no edge or glow width and
-  the claude-artifacts tools return the page only through the model's context (1.1 MB), so no width was measured
-  from its 'between' picture; the numbers above stand until the picture is measured.
+  Measured from the design page's own 'between' card (artifact aeccaa9e, card thin-edge/between, version
+  1796985944-45e1), glyphs drawn in a 1024 box: rim stroke 64 wide, centred, so 32 beyond the glyph = 0.031;
+  shadow stroke 176 (88 beyond) at opacity 0.7 blurred by stdDeviation 22.4, so 56 solid beyond the rim
+  (0.055) plus a blur of sigma 0.022. ('Now', Skyrim's weight: stroke 128 = 0.0625; 'hairline': 24 = 0.012.)
+  EDGE = 0.031, the page's 'between' rim.
+  GLOW = 0.010 beyond the rim, against the page's 0.055 plus blur: narrower, as he asked.
 
 Line share (the measure of "reads as line colour at map size"): rim-colour area / painted area on a mask
 supersampled 8x, the glyph fitted to height H (24 and 32 px); the rim is the glyph grown by EDGE*H plus the glyph's
@@ -48,7 +47,7 @@ ART = ROOT / "newworld" / "art" / "map-markers"
 SKY = Path(__file__).with_name("mapmarkers_skyrim.json")
 DEFAULT_OUT = Path.home() / ".argonia/scratch/map131/markers/out"
 
-EDGE = 0.045
+EDGE = 0.031
 GLOW = 0.010
 CAP = 0.545  # the most line any counterpart of ours shows
 FILL_FLOOR = 1 - 0.546  # Skyrim's lowest fill share across its types (1 - its highest line share, NordicRuin 0.546)
