@@ -42,6 +42,16 @@ Event OnUpdate()
 		If openingQuest
 			ArgoniaNaming.Shape()
 		EndIf
+		; the race menu shows the player's body as it stands: just after the outfit is taken off, the first screen showed
+		; it on its side, and a change of race (which rebuilds the body) set it upright (walk 128). The body is rebuilt
+		; and loaded before the menu opens, as a change of race does (SKSE Actor.QueueNiNodeUpdate)
+		player.QueueNiNodeUpdate()
+		Int tries = 0
+		Utility.Wait(0.2)
+		While !player.Is3DLoaded() && tries < 20
+			Utility.Wait(0.1)
+			tries += 1
+		EndWhile
 		Game.ShowRaceMenu()
 		Utility.Wait(0.1) ; game time only: returns after the race menu closes
 		Game.ForceThirdPerson() ; the game starts, and is mostly played, in third person (owner, 2026-12-07)
