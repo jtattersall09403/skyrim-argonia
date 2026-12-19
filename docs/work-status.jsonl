@@ -953,6 +953,17 @@
 {"item": "ask:i128-59:landed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:10Z"}
 {"item": "ask:i128-59:deployed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:18Z"}
 {"item": "ask:i128-59:seen", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:26Z"}
+{"item": "ask:i131-2:landed", "state": "done", "evidence": "c8ca00007 new session tab", "at": "2026-12-19T14:54:18Z"}
+{"item": "ask:i131-35", "state": "start", "by": "mq6", "evidence": "mq6", "at": "2026-12-19T15:28:01Z", "lane": "worktree-agent-a41c11079cede3e3d"}
+{"item": "ask:i131-36", "state": "start", "by": "mq6", "evidence": "mq6", "at": "2026-12-19T15:28:02Z", "lane": "worktree-agent-a41c11079cede3e3d"}
+{"item": "ask:i131-6", "state": "start", "by": "ui", "evidence": "ui", "at": "2026-12-19T15:19:13Z", "lane": "worktree-agent-a3dcce5837e439473"}
+{"item": "ask:i131-9", "state": "start", "by": "ui", "evidence": "ui", "at": "2026-12-19T15:19:15Z", "lane": "worktree-agent-a3dcce5837e439473"}
+{"item": "ask:i131-10", "state": "start", "by": "ui", "evidence": "ui", "at": "2026-12-19T15:19:17Z", "lane": "worktree-agent-a3dcce5837e439473"}
+{"item": "ask:i131-11", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:23Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
+{"item": "ask:i131-12", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:24Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
+{"item": "ask:i131-13", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:26Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
+{"item": "ask:i131-14", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:28Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
+{"item": "ask:i131-15", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:29Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
 {"item": "ask:i131-18", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:22Z", "lane": "worktree-agent-a990e1dc51708dafe"}
 {"item": "ask:i131-23", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:22Z", "lane": "worktree-agent-a990e1dc51708dafe"}
 {"item": "ask:i131-26", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:23Z", "lane": "worktree-agent-a990e1dc51708dafe"}
@@ -1050,14 +1061,7 @@
 {"item": "ask:i131-5:seen", "state": "done", "evidence": "doc/ledger change, nothing to deploy or see (process-131)", "at": "2026-12-19T14:57:14Z"}
 {"item": "ask:i131-8:deployed", "state": "done", "evidence": "doc/ledger change, nothing to deploy or see (process-131)", "at": "2026-12-19T14:57:14Z"}
 {"item": "ask:i131-8:seen", "state": "done", "evidence": "doc/ledger change, nothing to deploy or see (process-131)", "at": "2026-12-19T14:57:14Z"}
-{"item": "ask:i131-2:landed", "state": "done", "evidence": "c8ca00007 new session tab", "at": "2026-12-19T14:54:18Z"}
 {"item": "ask:i131-27:landed", "state": "done", "evidence": "e7b73aafa: MN01: the opening's trades take the classic class names (#131 item 27)", "at": "2026-12-19T15:08:36Z"}
-{"item": "ask:i131-18", "state": "proven", "by": "journal text of built quests (quest-write)", "evidence": "journal text of built quests (quest-write)", "at": "2026-12-19T15:18:55Z"}
-{"item": "ask:i131-11", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:23Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
-{"item": "ask:i131-12", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:24Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
-{"item": "ask:i131-13", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:26Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
-{"item": "ask:i131-14", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:28Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
-{"item": "ask:i131-15", "state": "start", "by": "kits", "evidence": "kits", "at": "2026-12-19T14:58:29Z", "lane": "worktree-agent-a9ae9c10f6ead8a09"}
 {"item": "ask:i131-19:landed", "state": "done", "evidence": "posted for his call: #132 / #131 issuecomment-7869397844", "at": "2026-12-19T15:10:23Z"}
 {"item": "ask:i131-20:landed", "state": "done", "evidence": "posted for his call: #132 / #131 issuecomment-7869397844", "at": "2026-12-19T15:11:33Z"}
 {"item": "ask:i131-4:landed", "state": "done", "evidence": "517caa86d: Play machine: the owner's start skips the whole-folder check on a written key (#131 item 4)", "at": "2026-12-19T15:15:44Z"}
@@ -1066,17 +1070,10 @@
 {"item": "ask:i131-13:landed", "state": "done", "evidence": "e5d4c1f5b docs/design/kits-audit.md underground.md wonders.md kothringi.md", "at": "2026-12-19T15:16:59Z"}
 {"item": "ask:i131-14:landed", "state": "done", "evidence": "e5d4c1f5b docs/design/kits-audit.md underground.md wonders.md kothringi.md", "at": "2026-12-19T15:16:59Z"}
 {"item": "ask:i131-15:landed", "state": "done", "evidence": "e5d4c1f5b docs/design/kits-audit.md underground.md wonders.md kothringi.md", "at": "2026-12-19T15:16:59Z"}
-{"item": "ask:i131-18:landed", "state": "done", "evidence": "067a39378: quests: the journal records every way a person tells (#131 item 18)", "at": "2026-12-19T15:20:44Z"}
-{"item": "ask:i131-18", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T15:21:16Z", "lane": "worktree-agent-a990e1dc51708dafe"}
-{"item": "ask:i131-18", "state": "judge", "evidence": "walker: at Helstrom's city tree with MN05 at stage 10, ask Cheeval-Xu the way to the Xanmeer; the journal then shows the route (Hist Road, South Gate, Market Street past the Stew Pot's board, the great stone door, the row of lamps, the east door behind the throne) and the topic stays open to ask again", "at": "2026-12-19T15:30:36Z"}
-{"item": "ask:i131-26", "state": "judge", "evidence": "new shape: a stage moved by opening a container (MS01); walker steps in ~/.argonia/state/quests-131.md", "at": "2026-12-19T16:45:46Z"}
-{"item": "ask:i131-35", "state": "start", "by": "mq6", "evidence": "mq6", "at": "2026-12-19T15:28:01Z", "lane": "worktree-agent-a41c11079cede3e3d"}
-{"item": "ask:i131-36", "state": "start", "by": "mq6", "evidence": "mq6", "at": "2026-12-19T15:28:02Z", "lane": "worktree-agent-a41c11079cede3e3d"}
-{"item": "ask:i131-6", "state": "start", "by": "ui", "evidence": "ui", "at": "2026-12-19T15:19:13Z", "lane": "worktree-agent-a3dcce5837e439473"}
-{"item": "ask:i131-9", "state": "start", "by": "ui", "evidence": "ui", "at": "2026-12-19T15:19:15Z", "lane": "worktree-agent-a3dcce5837e439473"}
-{"item": "ask:i131-10", "state": "start", "by": "ui", "evidence": "ui", "at": "2026-12-19T15:19:17Z", "lane": "worktree-agent-a3dcce5837e439473"}
 {"item": "ask:i131-9:landed", "state": "done", "evidence": "25e93ee9b: menus: the picture covers the screen the game renders, the list in IM Fell, every other loading screen held off (owner #", "at": "2026-12-19T15:20:59Z"}
 {"item": "ask:i131-10:landed", "state": "done", "evidence": "25e93ee9b: menus: the picture covers the screen the game renders, the list in IM Fell, every other loading screen held off (owner #", "at": "2026-12-19T15:20:59Z"}
+{"item": "ask:i131-18", "state": "proven", "by": "journal text of built quests (quest-write)", "evidence": "journal text of built quests (quest-write)", "at": "2026-12-19T15:18:55Z"}
+{"item": "ask:i131-18:landed", "state": "done", "evidence": "067a39378: quests: the journal records every way a person tells (#131 item 18)", "at": "2026-12-19T15:20:44Z"}
 {"item": "ask:i131-9:landed", "state": "done", "evidence": "a6a46d6e3: menus: the picture covers the screen the game renders, the list in IM Fell, every other loading screen held off (owner #", "at": "2026-12-19T15:21:23Z"}
 {"item": "ask:i131-10:landed", "state": "done", "evidence": "a6a46d6e3: menus: the picture covers the screen the game renders, the list in IM Fell, every other loading screen held off (owner #", "at": "2026-12-19T15:21:23Z"}
 {"item": "ask:i131-6:landed", "state": "done", "evidence": "0edd9a54a: seed: the player's base race is Argonian in every seed; plugin.sh build fails otherwise (owner #128 item 8 kept)", "at": "2026-12-19T15:31:31Z"}
@@ -1098,6 +1095,12 @@
 {"item": "ask:i131-32", "state": "start", "by": "gideon lane aa38076fb272255af", "evidence": "gideon lane aa38076fb272255af", "at": "2026-12-19T15:53:32Z"}
 {"item": "ask:i131-33", "state": "start", "by": "gideon lane aa38076fb272255af", "evidence": "gideon lane aa38076fb272255af", "at": "2026-12-19T15:54:04Z"}
 {"item": "ask:i131-34", "state": "start", "by": "gideon lane aa38076fb272255af", "evidence": "gideon lane aa38076fb272255af", "at": "2026-12-19T15:54:32Z"}
+{"item": "ask:i131-37", "state": "start", "by": "roads", "evidence": "roads", "at": "2026-12-19T16:08:58Z", "lane": "worktree-agent-ad4152c263617000c"}
+{"item": "ask:i131-38", "state": "start", "by": "roads", "evidence": "roads", "at": "2026-12-19T16:09:00Z", "lane": "worktree-agent-ad4152c263617000c"}
+{"item": "ask:i131-39", "state": "start", "by": "roads", "evidence": "roads", "at": "2026-12-19T16:09:01Z", "lane": "worktree-agent-ad4152c263617000c"}
+{"item": "ask:i131-18", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T15:21:16Z", "lane": "worktree-agent-a990e1dc51708dafe"}
+{"item": "ask:i131-18", "state": "judge", "evidence": "walker: at Helstrom's city tree with MN05 at stage 10, ask Cheeval-Xu the way to the Xanmeer; the journal then shows the route (Hist Road, South Gate, Market Street past the Stew Pot's board, the great stone door, the row of lamps, the east door behind the throne) and the topic stays open to ask again", "at": "2026-12-19T15:30:36Z"}
+{"item": "ask:i131-26", "state": "judge", "evidence": "new shape: a stage moved by opening a container (MS01); walker steps in ~/.argonia/state/quests-131.md", "at": "2026-12-19T16:45:46Z"}
 {"item": "ask:i132-1", "state": "proven", "by": "the travel power's pages (tools/newworld/travel_menu.py, its existing sections) and our Precision toml row (d77e29ff3); the feel is the owner's own check, no agent walk (owner, #132, 2026-12-19)", "evidence": "the travel power's pages (tools/newworld/travel_menu.py, its existing sections) and our Precision toml row (d77e29ff3); the feel is the owner's own check, no agent walk (owner, #132, 2026-12-19)", "at": "2026-12-19T16:21:27Z"}
 {"item": "ask:i131-37", "state": "start", "by": "roads lane ad4152c263617000c", "evidence": "roads lane ad4152c263617000c", "at": "2026-12-19T16:10:16Z"}
 {"item": "ask:i131-38", "state": "start", "by": "roads lane ad4152c263617000c", "evidence": "roads lane ad4152c263617000c", "at": "2026-12-19T16:10:42Z"}

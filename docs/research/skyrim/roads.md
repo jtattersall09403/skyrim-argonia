@@ -609,3 +609,225 @@ Each is "Skyrim does X at Y m", measured above. Distances from the centre line u
 - Region records (REGN grass lists, object lists): not read; the texture-driven grass is what the road tables show.
 
 Covered: Tamriel LAND, all 5,498 road meshes, 24,911 base records, 693,333 placed objects; Skyrim.esm, Update.esm, Meshes0/1.bsa, Textures0-8.bsa · Skipped: other worldspaces (their roads are the same pieces); interiors.
+
+## 12. How the pieces are chained (measured 2026-12-19, #131 roads)
+
+
+Units: 70 game units = 1 m (tools/game_units.py:17). Every number measured 2026-12-19 from the files on this machine:
+`Skyrim.esm` + `Update.esm` (Update overrides refs by id), `King of the Murkmire.esp` (all in /home/ubuntu/games/skyrimse/Data),
+meshes through `tools/places/assets` (resolver + nifdump), Skyrim meshes as resolved by the NewWorld profile (USSEP's
+`Unofficial Skyrim Special Edition Patch.bsa` supplies most road NIFs; Meshes1.bsa the rest). Repo docs read first: docs/research/skyrim/roads.md
+(sizes, chunks, lift, width, paint: not repeated), docs/design/road-edges.md. The one doc to edit: docs/research/skyrim/roads.md (add this as its
+section on laying) or the road design doc that consumes it; no new file.
+Scripts and tables: ~/.argonia/scratch/roads/measure/ (ext.py, ext2.py, lib.py, pairs2.py, pairs3.py, slope.py, turn3.py, way3.py, k*.py).
+
+Method notes (all measured here): REFR rotation convention chosen by minimum height spread of the surface over the land among 296 sloped
+straights: matrix = Ry(-ry) Rx(-rx) Rz(-rz) (heading first, then X, then Y, all angles negated); median spread 27 units (0.4 m), the
+textbook order Rz Ry Rx gave 69. Land from every Tamriel LAND VHGT (Skyrim + Update), bilinear. Body refs in Tamriel (world 0x3C), not
+deleted or initially disabled, signs excluded: 1,672 (matches roads.md). Road refs carry no flags (6,095 body+chunk refs all 0x0).
+
+### A. SKYRIM BODY PIECES
+
+### A1. Base records and meshes (Skyrim.esm STAT, model under Meshes\Landscape\Roads\)
+Plain-dirt EDIDs; each has Snow (flag 0x10800), FallForestDirt01, ReachDirt01, CaveDirt, ice variants sharing the same NIF with other textures.
+
+| EDID (plain) | model | surface across x along (m) | origin-to-end along y (m) | surface z (m) | placed in Tamriel |
+|---|---|---|---|---|---|
+| RoadStraight01 | RoadStraight01.nif | 6.9 x 10.3 | -5.1..+5.2 | 0.02..0.22 | 459 |
+| RoadStraight01End | RoadStraight01End.nif | 6.9 x 7.2 | -4.4..+2.8 | 0.04..0.23 | 74 |
+| RoadStraight02 | RoadStraight02.nif | 6.9 x 17.6 | -8.8..+8.8 | -0.59..-0.36 (origin sits 0.8 m above land) | 218 |
+| RoadStraightLong01 / 02 | RoadStraightLong01/02.nif (identical size) | 6.9 x 24.9 | -12.4..+12.5 | -0.05..0.18 | 100 / 94 |
+| RoadStraight02Down01 | RoadStraight02Down01.nif | 6.9 x 17.2 | -8.8..+8.4 | falls 2.5 m (-0.37 to -2.87) | 31 |
+| RoadStraightLongRamp01 | ...Ramp01.nif | 6.9 x 24.8 | -12.4..+12.4 | rises 2.06 m (4.75 deg built in) | 65 |
+| RoadStraightLongRamp02 | ...Ramp02.nif | 6.9 x 24.5 | -12.4..+12.1 | rises 3.95 m (9.2 deg built in) | 41 |
+| RoadCurve90R01 | RoadCurve90R01.nif | 8.1 x 10.7 | -5.3..+5.3 (x -4.1..+4.0) | -0.05..0.14 | 114 |
+| RoadCurveLong45R01 | RoadCurveLong45R01.nif | 13.8 x 23.4 | -12.9..+10.5 (x -7.5..+6.3) | -0.05..0.17 | 203 |
+| RoadSCurveR01 | RoadSCurveR01.nif | 9.6 x 28.3 | -14.1..+14.2 | -0.05..0.20 | 90 |
+| RoadSCurveRamp01 | RoadSCurveRamp01.nif | 10.6 x 28.0 | -12.2..+15.8 | rises 2.1 m | 62 |
+| RoadStrToCurveRampL01 / R01 | RoadStrToCurveRampL01/R01.nif | 7.4 x 24.7 | -13.0..+11.7 | -0.85..1.23 | 27 / 13 |
+| RoadCurveLong45L/RRamp01, 02 | RoadCurveLong45LRamp01/02, RRamp01/02.nif | 13.8 x 23.4 | | falls 1.6 m (01) / 4.4 m (02) | 18+17+6+12 |
+| Road3way01 | Road3way01.nif | 11.6 x 10.3 (x -3.6..+8.0) | -5.1..+5.2 | 0.02..0.22 | 28 |
+| RoadChunkS/M/L 01-04 (not body) | RoadChunk*.nif | see roads.md | | | 3,826 |
+
+Each NIF = 2 shapes: `:0` the road surface (Road01.dds) and `:2` the skirt (Dirt02.dds, rim down to -0.53..-1.14 m; ramps -2.2..-5.2 m).
+Pieces are centred on their origin along y (straights: symmetric +-L/2 to within 0.1 m); across x the surface centre is at -0.17 m.
+Only R (right) curves exist; the L curve of a bend is the same R mesh laid reversed (all measured exits are on the +x side of the piece,
+see A4). L-named meshes exist only as ramps (LRamp, StrToCurveRampL).
+
+### A2. Spacing of consecutive straight bodies (direct neighbours only: nearest piece ahead along the axis, lateral offset < 5 m; n = 573 pairs)
+Gap = centre-to-centre distance along the piece axis minus the mean of the two lengths (negative = overlap).
+
+| quantity | value |
+|---|---|
+| gap, median | +0.17 m (mean +0.50) |
+| gap, p5 / p25 / p75 / p95 | -2.02 / -0.54 / +1.30 / +4.38 m |
+| share overlapping > 0.1 m / abutting +-0.1 m / gapped > 0.1 m | 42% / 6% / 52% |
+| lateral offset of next origin in this piece's frame, median / p75 / p95 | 0.89 / 1.57 / 3.04 m |
+| heading change between neighbouring straights: median / p25-p75 / p95 | 5.4 / 1.6-10.0 / 18.3 deg (21% under 1 deg) |
+| vertical mismatch between the two facing ends (957 pairs): median / p90 / p99 | 0.12 / 0.52 / 1.41 m; 57% under 0.15 m |
+| pitch difference between neighbouring plain pieces: median / p90 | 2.9 / 8.4 deg |
+| per-type-pair median gap (n>=8) | 01-01 +0.37 (151) · 01-02 +0.57 · 02-01 -0.08 · 02-02 +0.41 · 02-Long01 -0.44 · Long01-Long01 -0.15 · 01-RampLong01 -0.35 |
+Rule: **Skyrim sets the centre spacing to the average piece length (median gap 0.17 m), tolerating -2..+4 m, and does not butt exactly; the
+ragged mesh ends and the skirt (longer than the surface by 2 m each end, roads.md) hide the slack. Heading steps 5 deg median, never a clean
+grid; lateral origin wobble ~0.9 m.**
+
+### A3. Pitch follows the ground 1:1 (per piece, 1,500 straights)
+Pitch = tilt of the piece's long axis (from REFR rotation); ground slope = land height at +-L/2 along that axis.
+
+| piece | n | corr | fit pitch = a*ground + b | median abs(pitch - ground) | ground slope p5..p95 (deg) | surface above land at centre, median (p10-p90) m |
+|---|---|---|---|---|---|---|
+| Straight01 | 459 | 0.92 | 0.88 g + 0.43 | 0.9 deg | -17..+22 | 0.30 (0.10-0.71) |
+| Straight01End | 74 | 0.98 | 0.97 g - 1.15 | 1.6 | -19..+16 | 0.24 |
+| Straight02 | 218 | 0.99 | 1.01 g + 0.20 | 0.7 | -17..+18 | 0.34 (0.14-0.69) |
+| StraightLong01 | 100 | 0.99 | 1.00 g + 0.02 | 0.5 | -20..+9 | 0.34 (0.21-0.87) |
+| StraightLong02 | 94 | 0.94 | 0.97 g + 0.33 | 0.4 | -13..+12 | 0.36 (0.10-0.81) |
+| Straight02Down01 | 31 | 0.93 | 0.98 g + 6.84 | 7.2 | -22..+5 | |
+| StraightLongRamp01 | 65 | 0.99 | 1.05 g - 4.70 | 4.3 | -7..+21 | 0.50 (0.19-1.04) |
+| StraightLongRamp02 | 41 | 0.99 | 1.04 g - 9.24 | 8.5 | +4..+26 | 0.63 (0.13-1.00) |
+| Curve90R01 / CurveLong45R01 / SCurveR01 | 114/203/90 | | | | | 0.29 / 0.35 / 0.37 |
+Cross slope: piece roll vs land cross-slope corr 0.43-0.83 (median |roll| 0.1-1.2 deg): roll follows loosely, heading/pitch strictly.
+Rule: **each straight is pitched to the land slope along its own axis (fit slope 0.88-1.05, offset 0-0.4 deg), rolled loosely (<=1.2 deg median),
+and sits so its surface centre is 0.3-0.36 m above the land (0.5-0.63 for ramps). A ramp is pitched to (land slope - its built-in 4.7 / 9.2 deg),
+Down01 to (land slope + 6.8 deg).**
+
+### A4. Which curve piece for which turn (exit-side nearest straight, local x > 4 m; entry = local -y end)
+| piece | n | heading change entry->exit straight: median / p25 / p75 | exit neighbour centre in piece frame | entry neighbour centre |
+|---|---|---|---|---|
+| Curve90R01 | 65 | -38.3 / -51.7 / -25.0 deg (hist peak -50..-30 deg; 6 of 65 near +-90) | (+8.8, +10.2) m | (-1.2, -12.4) m |
+| CurveLong45R01 | 113 | -41.7 / -48.2 / -36.8 deg | (+10.8, +16.1) m | (-4.7, -21.4) m |
+| CurveLong45RRamp02 | 9 | -42.9 | (+10.6, +15.1) | (-4.5, -20.5) |
+| CurveLong45LRamp01 | 10 | +44.9 | (-11.9, +18.2) | (+5.2, -24.8) |
+| SCurveR01 | | exit parallel (neighbour heading diff 5-12 deg), shifted sideways | | |
+Chains in Falkreath use curve pieces back to back: 7 CurveLong45R01 and 3 Curve90R01 in one 33-piece chain with 24-85 deg heading steps between neighbours.
+Rule: **the name "90" is not the turn. Both Curve90R01 (10.7 m) and CurveLong45R01 (23.4 m) turn the road about 40 deg (measured exit-straight
+heading -38 and -42 deg median); Curve90 is the tight one (8.1 x 10.7 m, exit 9 m right, 10 m ahead) and Long45 the wide one (exit 11 m right, 16 m ahead).
+A 90 deg corner is two or three of them in a row; turns of any angle are made by choosing a curve, then letting the following straights wobble 5 deg.**
+(Not measured: curve piece ports from mesh tangents; UV is planar, not along the road, so the centre-line tangent could not be read from it.)
+
+### A5. 3-way junction (Road3way01, 28 placed; 8 have all three arms found, 10 have only the through-road)
+- Mesh: through-road along local y (-5.1..+5.2 m), branch toward local +x ending at x = +8.0 m; origin = the point on the through-road where the branch
+  leaves (the through road is centred x ~ -0.2 m, branch y ~ 0 m).
+- Placed neighbours (nearest piece on each arm; gap measured from the mesh end of the arm, negative = overlap):
+
+| arm | n | gap from arm end: median / p25-p75 | lateral centre offset median | heading diff to arm axis |
+|---|---|---|---|---|
+| -y (through, behind) | 30 | +1.19 / -0.04..+8.0 m | -1.56 m | 5 deg |
+| +y (through, ahead) | 29 | +1.47 / -0.09..+8.7 | +0.08 | 10 deg |
+| +x (branch) | 14 | +0.86 / +0.07..+8.7 | +0.10 | 82 deg (perpendicular) |
+Arm neighbours are Straight01 (8,8,7), Straight02, CurveLong45R (6 behind, 4 ahead). Arms found: both through sides 10, all three 8, one side 5, none 2.
+Rule: **put the Road3way01 origin on the through-road centre-line where the side road leaves; the through-road continues with ordinary bodies at
+the mesh's +-5.2 m ends (gap about 0-1.5 m), the side road starts at 8.0 m along the branch, perpendicular within 8 deg. The junction mesh is the same
+10.3 m long as Straight01, so it swaps in for a straight.**
+
+### A6. Ramps: no slope threshold; they are chosen for roughly 8-25% of steep placements
+Share of straight-family placements (plain 01/02/Long/End vs ramp pieces) by |land slope along the axis|:
+
+| |slope| bin deg | total | plain | Ramp01 | Ramp02 | Down01 |
+|---|---|---|---|---|---|
+| 0-2 | 261 | 98% | 1% | 0% | 2 |
+| 2-4 | 145 | 95% | 2% | 1% | 3 |
+| 4-6 | 145 | 86% | 12% | 1% | 2 |
+| 6-8 | 116 | 84% | 8% | 3% | 6 |
+| 8-10 | 93 | 74% | 15% | 8% | 3 |
+| 10-12 | 81 | 86% | 2% | 7% | 3 |
+| 12-15 | 65 | 77% | 8% | 9% | 4 |
+| 15-20 | 87 | 75% | 8% | 11% | 5 |
+| 20-60 | 89 | 84% | 7% | 6% | 3 |
+Median |slope| under pieces: plain 4.0-5.6 deg, Ramp01 8.4, Ramp02 12.8, Down01 9.4. Plain pieces are still pitched up to 20-35 deg on the steepest ground.
+Rule: **Skyrim has no slope cut-off. Plain pieces are pitched to any slope; Ramp01 (4.75 deg built in) is used mostly on 4-10 deg, Ramp02 (9.2 deg) on 8-20 deg,
+~16% of placements above 4 deg.**
+
+### A7. Scale
+Of 1,672 body refs: scale exactly 1.00: 1,596 (95.5%); 97% within 0.95-1.05; range 0.80-1.09. (Scale is not a width control.)
+
+### A8. LOD
+- No road base has the STAT "Has Distant LOD" flag (0x8000): 142 road STAT bases, 0 with it (all STAT bases: 814 of 9,908 have it). Flags are 0x0 (98 bases) or 0x10800 (44 snow/ice variants).
+- No LOD model exists: Meshes\Landscape\Roads in all archives holds the 28 body/chunk NIFs and nothing named lod; no road ref has the Visible-When-Distant flag
+  (6,095 refs, all flags 0x0; for comparison 11,776 of 388,459 STAT refs have it).
+Rule: **road meshes have no distant LOD at all; the far view of a road is only the terrain texture (roads.md).**
+
+### A9. Three real roads (largest chain in each region; same measurements, piece by piece)
+Columns: centre distance from previous (m), gap (m), heading change (deg, axis mod 180), piece pitch (deg), land slope along (deg). Full lists in ex.py output.
+- Whiterun-Riverwood (cells 4..10 x -18..-4), chain of 11: Curve90R01, SCurveRamp01, StraightLongRamp01, Road3way01, Straight01, SCurveR01, Straight01, CurveLong45R01, Straight01.
+  gaps -0.82, +2.30, -0.44, -1.32, +0.91, +1.19, +1.11, -2.07 m.
+- Falkreath (cells -4..8 x -26..-18), chain of 33 (path of 14): CurveLong45R x7, Ramp02 x5, Straight01 x4, SCurveR x3, Curve90R x3, 3way x2. Gaps -5.9..+0.7 m (curves overlap more: -3 to -8 m), headings +-24..+85 deg.
+- Hjaalmarch marsh (cells -22..-8 x 8..16), chain of 13: Straight02 x6, StraightLong02 x2, CurveLong45R x2, 3way, Straight01, SCurveR. Gaps -2.6..+4.1 m, pitch follows land (-11.1 vs -12.0; 22.3 vs 23.8 deg), no ramps used on a 22 deg stretch.
+Curve pieces show gaps of -3 to -8 m against their neighbours in the chain lists (gap measured with the bounding length).
+
+### B. KING OF THE MURKMIRE BOARDWALKS (King of the Murkmire.esp; mod meshes in ~/.argonia/stack/MO2/mods/king-of-the-murkmire/meshes/argonia/)
+
+Plugin ids: STAT bases below; 449 placed refs (not deleted/disabled): 224 in worldspace `ArgoniaWorld` (default water 0.0 units, land -2048), 225 in interior cells.
+Mesh dimensions from the NIF vertices (all shapes, with their transforms) - deck = the top flat-up-facing level holding >=25% of the largest flat area.
+Mesh origin is NOT the piece centre for walkways (it is for dock modules).
+
+### B1. Bases, models and sizes
+| EDID | model (meshes\argonia\...) | bbox (m) x,y,z | deck top above origin | deck size m | refs |
+|---|---|---|---|---|---|
+| MurkmireWalkwayLong01 (+Cypress) | blackwood\walkway01.nif | 5.3 x 19.0 x 7.4 (x 154..524, y -542..787 u) | 0.91 m (z 64 u) | 4.79 x 18.26 (deck width 4.6 m) | 15 (+1) |
+| MurkmireWalkwayShort01 | walkway02.nif | 6.2 x 11.9 x 7.3 | 0.91 | 5.74 x 11.38 (side stub: widens to 5.7 m) | 11 |
+| MurkmireWalkwayCurved01 / 02 | walkway03 / 04.nif | 20.5 x 13.5 / 27.5 x 12.8 | 0.91 | 19.2 x 11.3 / 23.2 x 12.0 | 0 / 2 |
+| MurkmireWalkwayShort02 | walkway05.nif | 5.3 x 16.4 x 7.3 | 0.91 | 5.34 x 15.37 | 4 |
+| MurkmireWalkwayShort03 (+Cypress) | walkway06.nif | 6.2 x 9.6 x 7.1 | 0.91 | 5.67 x 9.09 | 1 (+1) |
+| MurkmireWalkwayLong02 | walkway07.nif | 19.8 x 10.4 x 5.5 | 3.66 m (z 256 u): raised deck | 17.5 x 5.5 | 0 |
+| MurkmireWalkwayStairs01 | walkwaystairs.nif (shape RTCanalsStairs01: a Riften canal stair) | 3.05 x 11.9 x 12.8 | treads rise 90 -> 514 u (1.3 -> 7.3 m) over 10 m at 33 deg | width 3.0 | 9 |
+| MurkmirePlatform2way01..04, 3way01, 4way01, Cor | blackwood\dockscentre, dockscentrealt, dockscentrenopost, dockscentresmall, docks3way, docks4way, dockscorner.nif | 3.66 x 3.7 x 9.2 (nopost 7.6) | 0.23 m (z 16 u) | 256 u = 3.66 m square (centresmall 1.83 x 3.7) | 18 nopost, 7 small, 5 4way, 2 cor, 1 centre |
+| MurkmirePlatformEnd01 / End02 | docksend / docksendnopost.nif | 2.5 x 3.7 x 9.2 / 7.6 | 0.23 | 2.52 x 3.7 | 55 / 75 |
+| MurkmirePlatformPillar01 / 02 | dockspilings / dockspilingsdamage.nif | 0.74 x 0.75 x 8.3 / 0.39 x 0.39 x 8.4 | top 4.1 m above origin, bottom 4.1 m below | | 154 / 1 |
+| MudHutWalkway01 / 02 / 03 | mudhuts\Tamu_WoodDock01 / 02 / Short01.nif | 3.66 x 1.83 x 2.0 (short 1.94 x 1.83) | 1.43 m (z 100 u) at scale 1 | deck 1.74 m wide, 3.66 long (short 1.66) | 25 / 21 / 34 |
+| MudHutWalkway04 | mudhuts\WoodDockBroken01.nif | 4.8 x 11.8 x 7.8 | | 4.25 x 4.0 | 3 |
+| CypressStockadeBridgeA01..A04 | stockades\stockadebridge short01 / long01 / extralong01 / extraextralong01.nif | 4.9 / 7.7 / 10.4 / 15.8 m long x 2.22 wide x 0.41-0.97 high | deck ~0.1-0.2 m above origin | 2.2 m wide | 0 placed in any plugin (checked: 0 refs in King of the Murkmire.esp) |
+Docks modules carry their pilings in the mesh: z -514..+130 u (7.3 m below deck top, 1.6 m of posts above; "nopost" variants stop at +17 u = 0.24 m).
+Walkways carry supports to -5.6 m below the origin and rails to +1.8 m. Stockade bridges are a 2.2 m wide plank span, 0.4-1.0 m thick: no pilings.
+Base fields: all STAT, no Has-Distant-LOD flag on the Murkmire pieces (flags 0x0), the tamu docks 01-03 carry 0x8000.
+
+### B2. Dock modules lie on a 256-unit (3.657 m) grid
+Nearest-neighbour centre distance among 164 dock modules (159 with a neighbour): median 3.657 m; histogram (0.25 m bins from 3.0): [2, 9, 95, 8, 15 ...]; 111 are exactly one module apart:
+|dx| 3.63 m, |dy| 0 in the module's frame, |dz| 0.00 (max 0.05 m), headings 0 or 180 deg (neighbouring ends face each other), 90 deg for corners (5+5 pairs).
+Deck-to-deck contact (sampled deck points, ends of modules): Platform nopost 53% of ends touch another piece, dockscentresmall 79%, docksend 49%, 4way 30%; when they touch the gap is 0.18-0.30 m and the height mismatch 0.02-0.04 m.
+Rule: **dock modules are 256 u squares set centre to centre at exactly 256 u, same height (mismatch < 0.05 m), end pieces (docksend) at the open ends, rotation in 90 deg steps.**
+
+### B3. Walkways (Long01 / Short01 / Short02 / Short03 / Curved) meet docks and each other
+- Decks of walkways are 4.6 m wide, 0.91 m above the origin: the same height as everything else they meet: connected deck ends differ by 0.03 m (median |dz|) for walkway01, 02, 04, 06.
+- Contact gap between deck edges when touching: walkway01 0.18 m (partners: docksend 6, walkway02 5, walkway01 3), walkway02 0.16 m (walkway01 9, walkway05 3), walkway04 0.07 m, walkway06 0.16 m.
+- Only 21-50% of walkway ends touch another placed piece (the rest are open ends or end at the shore, ladders or houses).
+- Walkway origins are offset from the deck centre (walkway01 deck centre local x +4.6 m, y +1.6 m): the author places by deck ends, not origins: two Long01 in a row have rows like
+  (12.1,-14.2) m with 90 deg turn or (18.5, 3.2) at 180 deg, never origin-to-origin multiples of the length.
+- Placed heights: walkways are not at one level: deck top above the world default water (0): walkway01 median 1.27 m, walkway02 2.81, walkway05 1.40; deck above the land: 2.1 / 2.4 / 1.6 m (range 0.3-10.7 m above water: runs are raised onto stairs).
+
+### B4. Heights: deck over water and ground (224 exterior refs; water = world default 0 because only 15 cells carry their own XCLW, none with these refs)
+| piece | n ext | deck top above water, median [min..max] m | above land, median |
+|---|---|---|---|
+| docks4way | 5 | 0.21 [0.14, 0.37] | 0.14 |
+| dockscentre | 1 | 0.37 | 0.22 |
+| dockscentrenopost / small | 13 / 5 | 4.5 [0.28..10.35] / 4.6 | 1.9 / 2.8 |
+| docksend | 51 | 4.62 [-4.8..10.8] | 3.96 |
+| docksendnopost | 33 | 1.01 [0.09..7.9] | 1.58 |
+| walkway01 | 16 | 1.27 [0.26..10.7] | 2.10 |
+| walkway02 | 11 | 2.81 [0.27..10.4] | 2.42 |
+| tamu_wooddock01 / 02 / short01 | 20 / 19 / 13 | 0.81 [0.28..2.8] / 0.77 / 1.13 | 0.89 / 1.44 / 1.73 |
+So the lowest decks (4way hubs, centre modules) sit 0.14-0.37 m above the water plane (the 3.7 m piles stand in water), the mud-hut docks at 0.8-1.1 m, and the long raised
+runs rise in 2-4 m steps via stairs to 4-10 m above water; mesh piles are always long enough: docksend's pile bottom (origin - 514 u) is below land in 78% of refs (median 3.6 m below), nopost variants 100% (median 6.0 m below), docks4way 100% (7.4 m below).
+
+### B5. Pilings (dockspilings 154 refs, one piling mesh)
+Scales: 1.0 (84), 0.74 (61), 0.59 (4), 0.71 (3), 0.5 (2), 1.3 (1). Only 37 of 155 stand within 12.9 m of a dock module (the rest stand under walkways and mud-hut platforms).
+For those 37: position in the nearest module's frame |x| 2.06 m, |y| 2.10 m (i.e. at the corners and ends beyond the 1.83 m half-width), z median -0.46 m below module origin; top of the piling
+(origin + 290 u*scale) is 3.46 m above that module's deck on median (p10 -0.08, p90 +8.3 m): pilings carry the higher decks next to it. Bottom of the piling vs land (12 exterior): median 2.91 m below ground (p10 -4.7, p90 -1.3).
+Rule: **the piling's bottom is always set 1.3-4.7 m into the ground/bed (never short of it); the same holds for the piles baked into the dock modules. Pilings are added next to modules at corners and where the deck steps up.**
+
+### B6. Stairs connect decks, not ground (9 refs)
+- Mesh: low tread at z +90 u (deck is 64 u: the first riser is 0.37 m), top tread 506-514 u: 5.9 m rise over 10 m run (33.4 deg fit z = 0.659 y + 364).
+- Of 9 stairs, 7 have a deck piece (walkway01 3, docksendnopost 2, docksend 1, walkway05 1) within 5.7 m at the low end, and 7 at the high end (walkway01 3, dockscentrenopost, docksendnopost, dockscentresmall, docksend).
+  Horizontal gap to the nearest deck point: low end 1.31 m median, high end 0.63 m; deck minus tread height: +0.11 m (low), -0.04 m (high): decks and the tread level agree to a few cm.
+- Heading steps in the stairs placements: -174, -157, -90, -67, 0, 90, 113 deg .
+- Low tread above the land at the stair origin: 1.26, -1.57, 1.32, -0.18, 1.37, -1.77, -0.44, 0.61 m: no rule against the ground; a stair meets a deck at the top, and its foot ends on a deck, a landing or the water edge.
+Rule: **a stair joins two DECKS (low end 0.11 m above the lower deck top, high end level with the upper deck), 5.9 m rise in 10 m; the ground is not part of it.**
+
+### B7. Mud-hut docks (Tamu_WoodDock01/02/Short01, 80 refs)
+- Scale: 73 at 2.0, 6 at 1.4, 1 at 1.5 (so 7.3 m x 3.5 m at 2.0; short 3.9 m).
+- Forward neighbours along the long axis (53): gap median -0.50 m (overlap), p10 -0.77, p90 +4.2; lateral |0.07| m; |dz| 0.00; heading wobble median 9 deg.
+- Runs: 4, 4, 3 x10, 2 x6, singles; most piers are 1-4 pieces, deck 0.8-1.7 m above the ground/water.
+- Deck above land median 0.89 (01), 1.44 (02), 1.73 (short): sits on posts at the shore.
+Rule: **mud-hut docks overlap by 0.5 m end to end at the same height, in runs of at most 4, 7 m a piece at scale 2.**
+
+### B8. Stockade bridges (dimensions only)
+No placed refs in any plugin on the machine (King of the Murkmire.esp has bases CypressStockadeBridgeA01..A04 and 0 refs); spans 4.9, 7.7, 10.4, 15.8 m long x 2.2 m wide; so the rule for span vs gap cannot be measured here.
