@@ -63,6 +63,10 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   so more work runs in parallel; the build machine is never called too small and no count of lanes or jobs is ever
   the cure (owner, #128, 2026-12-15: "not just the heaviest. Add memory optimisation to your list of things to check
   at the tick").
+- long jobs: every job the readings show running past 20 minutes is challenged that tick, with its lane: read its
+  log's head, ask what it runs, what one unit of it costs and why nothing shorter proves or makes the same thing
+  (a smaller place, one commit of each kind, a built file reused, a number read from a log); stop it where the
+  answer is not measured (owner, chat, 2026-12-19: "Why is your tick not picking up on these things?").
 - jobs and the bottleneck: finished work waiting more than one tick, or one step refused twice for a cause that is
   not in the work, is a process fault: remove its cause at the root that tick.
 

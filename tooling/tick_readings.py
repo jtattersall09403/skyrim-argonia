@@ -54,7 +54,26 @@ def last_row(ledger: Path = LEDGER) -> dict:
 
 def duty_jobs() -> tuple[list[str], list[str], list[str]]:
     rc, out = run([PY, "tooling/tick_jobs.py"])
-    return out.splitlines(), [], []
+    return out.splitlines(), long_jobs(), []
+
+
+LONG_JOB_MIN = 20
+
+
+def long_jobs(status: str | None = None) -> list[str]:
+    """Every job running past LONG_JOB_MIN minutes is owed a challenge: what it runs, why nothing shorter proves
+    or makes the same thing, and what one unit of it costs (owner, chat, 2026-12-19)."""
+    import re
+    if status is None:
+        rc, status = run(["tooling/job_guard.sh", "status"])
+    owed = []
+    for line in status.splitlines():
+        m = re.match(r"\s*(\S+)\s+running\s+(\d+)m", line)
+        if m and int(m.group(2)) >= LONG_JOB_MIN:
+            owed.append(f"long job: {m.group(1)} running {m.group(2)} min: challenge its lane this tick (what it "
+                        f"runs, why nothing shorter does it, the cost of one unit); read its log head "
+                        f"(~/.argonia/jobs/{m.group(1)}.log)")
+    return owed
 
 
 def duty_lost() -> tuple[list[str], list[str], list[str]]:
