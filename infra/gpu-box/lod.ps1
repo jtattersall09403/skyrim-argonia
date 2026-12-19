@@ -463,15 +463,15 @@ function Make-Grass {
     } while ($drop.Count)
     $gp = "$Work\grass-plugins.txt"; Set-Content $gp $rows -Encoding ASCII
     # a form id in the args is written {index:<plugin>}<six hex>: the plugin's load-order index as FasterNGIO counts it
-    # (its load order: the masters first, .esm/.esl or ESM-flagged, then the rest, each in Plugins order, light ones
-    # counted too), worked out here at every run from the list just written, never kept: a mod change moves it
-    $isM = { param($n) if ($n -match '\.es[ml]$') { return $true }
+    # (its load order: the masters first, .esm or ESM-flagged, then the rest, each in Plugins order, light ones
+    # counted too; an .esl without the ESM flag is not a master to it: 0x10 failed, 0x0D read the land, 2026-12-19), worked out here at every run from the list just written, never kept: a mod change moves it
+    $isM = { param($n) if ($n -match '\.esm$') { return $true }
       $fs = [IO.File]::OpenRead("$Data\$n"); try { $h = New-Object byte[] 12; [void]$fs.Read($h, 0, 12) } finally { $fs.Close() }
       [bool]([BitConverter]::ToUInt32($h, 8) -band 1) }
     $names = @($rows | % { $_.TrimStart('*') }); $order = @($names | ? { & $isM $_ }) + @($names | ? { -not (& $isM $_) })
     $gargs = @($Settings.grass.args | % { $a = [string]$_
       if ($a -match '^\{index:(.+)\}([0-9A-Fa-f]{6})$') { $i = [array]::IndexOf($order, $Matches[1]); if ($i -lt 0) { throw "grass: $($Matches[1]) not in the load order" }
-        $a = '0x{0:X2}{1}' -f $i, $Matches[2].ToUpper(); Say "grass: $($Matches[1]) is index $('{0:X2}' -f $i) in FasterNGIO's load order: $a" }
+        $a = '0x{0:X2}{1}' -f $i, $Matches[2].ToUpper(); $null = Say "grass: $($Matches[1]) is index $('{0:X2}' -f $i) in FasterNGIO's load order: $a" }
       $a })
     $fa = @('--data', $Data, '--plugins', $gp, '--game-ini-dir', $Ini.TrimEnd('\'), '--out', "$GrassOut\Grass", '--world', 'all', '--ngio-config', $cfg) + $gargs
     Say "grass: FasterNGIO $($fa -join ' ')"
