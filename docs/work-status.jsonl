@@ -1126,3 +1126,4 @@
 {"item": "ask:i131-25:landed", "state": "done", "evidence": "22f3dd4b8: place: a trunk tree is seated by its trunk's closed base, not its root arches; patch the cells of the 16 bases it moves ", "at": "2026-12-19T17:46:49Z"}
 {"item": "ask:i131-22:landed", "state": "done", "evidence": "8a4c60138: ecology: the ways' encounters are animals and minor monsters; reach is the attack radius whenever the ring is on; mihail", "at": "2026-12-19T17:46:49Z"}
 {"item": "ask:i131-narrow-rebuilds", "state": "start", "by": "deliver lanes stale-131, narrow-places-131, narrow-quests-131", "evidence": "deliver lanes stale-131, narrow-places-131, narrow-quests-131", "at": "2026-12-19T17:51:11Z"}
+{"item": "ask:i131-mq6-cellar", "state": "start", "by": "mq6 successor (waits on South Watch)", "evidence": "mq6 successor (waits on South Watch)", "at": "2026-12-19T17:51:36Z"}
