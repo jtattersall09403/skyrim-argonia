@@ -45,6 +45,10 @@ t0=$(date +%s)
 landed=""
 for try in 1 2 3 4 5; do
   git -C "$wt" fetch -q origin || die "fetch failed"
+  # the marks of an earlier try name the lane's commits by the shas they had before this rebase: dropped, written again below
+  while [[ "$(git -C "$wt" log -1 --format=%s)" == "Cards marked: "* ]]; do
+    git -C "$wt" reset -q --hard HEAD~1 || die "the earlier try's card marks could not be dropped"
+  done
   if [ -z "$(git -C "$wt" rev-list -n1 origin/main..HEAD)" ]; then landed="nothing left to land: $branch is on origin/main"; break; fi
   if ! git -C "$wt" rebase -q origin/main >/dev/null 2>&1; then
     files=$(git -C "$wt" diff --name-only --diff-filter=U | tr '\n' ' ')

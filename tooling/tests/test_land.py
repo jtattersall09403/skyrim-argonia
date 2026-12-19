@@ -183,3 +183,19 @@ def test_what_the_checks_own_runs_wrote_is_committed_and_never_refuses_a_green_l
     (lane / "a.txt").write_text("c\n\n\n\nz\n")                                  # anything else still refuses
     r = land(main, lane)
     assert r.returncode == 1 and "uncommitted changes" in r.stderr
+
+
+def test_card_marks_of_an_earlier_try_are_dropped_so_no_row_keeps_a_pre_rebase_sha(tmp_path):
+    """2026-12-19: a push race left the first try's `Cards marked` commit in the lane; after the rebase it named shas that no
+    longer existed (cure-ask:i131-9-25e93ee9b), and the ledger's check failed them."""
+    main, lane = setup(tmp_path)
+    (lane / "b.txt").write_text("b\n")
+    git(lane, "add", "b.txt"); git(lane, "commit", "-qm", "the lane's work")
+    (lane / "docs/owner-items.jsonl").write_text('{"n": 1}\n{"n": 2}\n')
+    git(lane, "commit", "-qam", "Cards marked: ask:x")
+    stamp(lane)
+    main_moves(main, "a.txt", "a\n\n\n\nzz\n")
+    r = land(main, lane)
+    assert r.returncode == 0, r.stderr
+    log = git(main, "log", "--format=%s", "origin/main")
+    assert "the lane's work" in log and "Cards marked: ask:x" not in log
