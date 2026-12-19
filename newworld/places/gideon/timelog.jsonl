@@ -17,3 +17,4 @@
 {"t": "cmd", "place": "gideon", "verb": "promises", "sub": "", "kind": "checking", "start": 1797714698.52, "end": 1797714698.83, "secs": 0.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797712387", "args": "gideon --fill", "counts": {}}
 {"t": "cmd", "place": "gideon", "verb": "draft", "sub": "", "kind": "editing", "start": 1797714720.68, "end": 1797714722.0, "secs": 1.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797712387", "args": "plan gideon", "counts": {}}
 {"t": "phase", "at": 1797714887.96, "name": "rooms: light", "note": "", "pass": "p1797712387"}
+{"t": "cmd", "place": "gideon", "verb": "demographics", "sub": "", "kind": "other", "start": 1797715550.58, "end": 1797715550.62, "secs": 0.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797712387", "args": "gideon", "counts": {}}

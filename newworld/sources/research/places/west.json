@@ -5,7 +5,7 @@
    "name": "Gideon",
    "status": "inhabited",
    "held_by": "The Gideon civic council in the old Governor's Mansion, over a Lukiul Argonian majority with Nibenese-descended families",
-   "population": 89,
+   "population": 64,
    "footprint_radius_m": 300,
    "siting": "coast",
    "danger_band_id": "D0",
@@ -82,7 +82,7 @@
     },
     {
      "aspect": "people",
-     "text": "Most people are Lukiul Argonians who speak Cyrodiilic, trade with outsiders and stand apart from Argonian philosophy, beside Nibenese-descended families two centuries settled. Archein families survive as landholders and council servants. About 90 people live in the walls; Khajiit and Bosmer traders pass through.",
+     "text": "Most people are Lukiul Argonians who speak Cyrodiilic, trade with outsiders and stand apart from Argonian philosophy, beside Nibenese-descended families two centuries settled. Archein families survive as landholders and council servants. Some sixty people live inside the walls; Khajiit and Bosmer traders pass through.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
