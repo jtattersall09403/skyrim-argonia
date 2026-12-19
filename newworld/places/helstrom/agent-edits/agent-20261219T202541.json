@@ -1,0 +1,181 @@
+{
+ "save_id": "agent-20261219T202541",
+ "place_id": "helstrom",
+ "name": "Helstrom: the rope and two lanterns left hanging 11 m up in the air at the west end once the world run moved the tree they hung from are taken away",
+ "at": "2026-12-19T20:25:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.JT6BDY0TYX749VP5H2V4QA6NKX",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.JT6BDY0TYX749VP5H2V4QA6NKX",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -96507.26,
+     55679.42,
+     1019.36
+    ],
+    "rot": [
+     0,
+     0,
+     8.71918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2006E7",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s132"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T20:25:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK122SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK122SWAP",
+    "base": "King of the Murkmire.esp:1A845D",
+    "kind": "clutter",
+    "pos": [
+     -96545.03,
+     55758.36,
+     1095.588
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s132",
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:200719"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-19T20:25:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK122SWAPL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK122SWAPL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -96545.03,
+     55758.36,
+     1007.988
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK122SWAP",
+     "dz": -87.6
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-19T20:25:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK157SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK157SWAP",
+    "base": "King of the Murkmire.esp:1A845D",
+    "kind": "clutter",
+    "pos": [
+     -96452.23,
+     55625.21,
+     1095.588
+    ],
+    "rot": [
+     0,
+     0,
+     8.91918
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s132",
+    "why": "#131 item 16: King of the Murkmire's rope lantern, made to hang, for the torchbug jar hung from the rope here, whose loose body the game dropped to the ground",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:2006E1"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-19T20:25:41Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK157SWAPRL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK157SWAPRL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     -96452.23,
+     55625.21,
+     1007.988
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK157SWAP",
+     "dz": -87.6
+    },
+    "why": "#131 item 16: the light King of the Murkmire.esp:1A845D carries where the game places it"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-19T20:25:41Z"
+  }
+ ]
+}
