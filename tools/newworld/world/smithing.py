@@ -199,8 +199,11 @@ def _unheld(esm: Path) -> list[str]:
     if not reachable.PLACES.exists():
         return []
     items, cobjs = reachable.load(Path(esm), reachable.PLACES)
-    return [f"cooking recipe {cobjs[k]['edid']} ({k}): an ingredient never appears in our world and the recipe is not held off"
-            for k in reachable.unobtainable_cookpot(cobjs, items)]
+    out = [f"cooking recipe {cobjs[k]['edid']} ({k}): an ingredient never appears in our world and the recipe is not held off"
+           for k in reachable.unobtainable_cookpot(cobjs, items)]
+    return out + [f"recipe {cobjs[k]['edid']} ({k}) of ours: an ingredient has no source in our world"
+                  for k in reachable.unobtainable_ours(cobjs, items)
+                  if not cobjs[k].get("cookpot")]
 
 
 def main(argv: list[str]) -> int:

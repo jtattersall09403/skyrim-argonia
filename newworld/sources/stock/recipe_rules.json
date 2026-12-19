@@ -154,6 +154,7 @@
    "edid": "ANW_Flint",
    "name": "Flint",
    "record": "MISC",
+   "good": "flint-and-obsidian",
    "value": 4,
    "weight": 1.0,
    "model_from": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",

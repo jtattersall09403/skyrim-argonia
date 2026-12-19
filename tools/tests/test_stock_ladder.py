@@ -427,6 +427,27 @@ def test_a_cooking_recipe_with_an_ingredient_the_world_never_has_is_flagged_and_
     assert r.closure(["S:list"], {"S:list": {"sig": "LVLI", "items": ["S:meat"]}, "S:meat": {"sig": "INGR"}}) == {"S:meat"}
 
 
+def test_a_recipe_of_ours_on_any_bench_with_an_ingredient_the_world_never_has_is_flagged():
+    from tools.newworld.world import reachable as r
+    items = {"S:salt", "S:flint"}
+    cobjs = {"O:a": _cobj(["S:salt", "S:flint"], ours=True, cookpot=False),
+             "O:b": _cobj(["S:salt", "S:gone"], ours=True, cookpot=False),
+             "O:c": _cobj(["S:gone"], ours=True),
+             "V:d": _cobj(["S:gone"], cookpot=False)}
+    assert r.unobtainable_ours(cobjs, items) == ["O:b", "O:c"]                 # any bench; a recipe not ours is not judged
+
+
+def test_a_smith_of_flint_country_sells_our_flint_and_one_elsewhere_does_not(w):
+    """ANW_Flint is in 29 recipes of ours: the smiths of a region that lists flint-and-obsidian sell it (#131 item 21)."""
+    from tools.places.stock.derive import smithing_wares
+    ids = json.loads((STOCK.parent / "world_formids.json").read_text())["ids"]["base"]
+    flint = "ArgoniaNewWorld.esm:%06X" % int(ids["smithing-new:ANW_Flint"], 16)
+    mesa = next(p for p in w.rows("place") if p.region_id == "chixathe-mesa")
+    got = {r["item"]: r for r in smithing_wares(w, mesa.id, mesa.region_id, "trader-blacksmith")}
+    assert got[flint]["count"] == 3 and "flint-and-obsidian" in got[flint]["why"]
+    assert flint not in {r["item"] for r in smithing_wares(w, "helstrom", "murkwood", "trader-blacksmith")}
+
+
 def test_our_cooking_rows_leave_out_the_eelfin_recipe():
     rows = json.loads((STOCK / "cooking.json").read_text())
     assert "CIPHTBMEelfinRecipe" not in {c["edid"] for c in rows["recipes"]} and "Eelfin" in rows["about"]

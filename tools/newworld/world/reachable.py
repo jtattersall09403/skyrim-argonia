@@ -164,6 +164,14 @@ def unobtainable_cookpot(cobjs: dict, items: set[str], held: bool = False) -> li
                   and any(i not in items for i, _ in c["ings"]))
 
 
+def unobtainable_ours(cobjs: dict, items: set[str]) -> list[str]:
+    """The keys of OUR recipes, on every bench (forge, tempering, armour table, cooking pot, ...), with an ingredient
+    outside `items`: an ingredient needs a source in the world (a placed thing, stock, a trader's list) before a recipe
+    of ours may use it (owner, #131 item 21; ANW_Flint had none)."""
+    return sorted(k for k, c in cobjs.items()
+                  if c.get("ours") and c["ings"] and any(i not in items for i, _ in c["ings"]))
+
+
 def held_off(world: Path = WORLD, places: Path | None = PLACES) -> list[dict]:
     """What the smithing stage writes: each vanilla or mod cooking-pot winner to hold off, `key` its record, `plugin`
     the plugin whose copy wins. A recipe of ours is never listed: its source drops it (newworld/sources/stock/cooking.json)."""
@@ -178,7 +186,10 @@ def main() -> int:
     items, cobjs = load()
     for k in unobtainable_cookpot(cobjs, items):
         print(k, cobjs[k]["edid"], "ours" if cobjs[k]["ours"] else "")
-    return 0
+    bad = unobtainable_ours(cobjs, items)
+    for k in bad:
+        print("OURS, ingredient with no source:", k, cobjs[k]["edid"])
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

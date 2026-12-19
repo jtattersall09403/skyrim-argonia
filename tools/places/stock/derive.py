@@ -210,6 +210,13 @@ SMITH_WARES = {"trader-blacksmith": None, "trader-general": {"hide-and-leather",
 WARE_COUNT = {"made here": 5, "the region's": 3, "binding": 6}
 
 
+def our_item_key(new_key: str) -> str | None:
+    """`new:<edid>` -> `ArgoniaNewWorld.esm:<id>`, from the world's form id ledger (None before the id is taken)."""
+    ids = json.loads((split.STOCK.parent / "world_formids.json").read_text())["ids"]["base"]
+    v = ids.get(f"smithing-{new_key}")
+    return f"ArgoniaNewWorld.esm:{int(v, 16):06X}" if v else None
+
+
 def smithing_wares(w, pid: str, region_id: str, give_kind: str) -> list[dict]:
     """The smithing ingredients a trader sells (recipe_ingredient, item_good): a smith every ingredient whose good the
     place makes or its region lists among its goods, a general trader the leather and wood of those; leather strips,
@@ -222,9 +229,16 @@ def smithing_wares(w, pid: str, region_id: str, give_kind: str) -> list[dict]:
     only = SMITH_WARES[give_kind]
     binding = json.loads((split.STOCK / "recipe_rules.json").read_text())["binding"]["item"]
     ware = {r.item_id: r.good_id for r in w.rows("item_good")}
-    used = sorted({r.ingredient for r in w.rows("recipe_ingredient") if not r.ingredient.startswith("new:")})
+    used = sorted({r.ingredient for r in w.rows("recipe_ingredient")})
+    new = {f"new:{n['edid']}": n for n in json.loads((split.STOCK / "recipes.json").read_text())["new_items"]}
     out = []
     for k in used:
+        if k.startswith("new:"):            # a new item of ours is sold under its key in our world file, by its `good`
+            n = new.get(k)
+            key = our_item_key(k) if n and n.get("good") else None
+            if key:
+                ware[key] = n["good"]
+                k = key
         g = ware.get(k)
         if g is None or (only is not None and g not in only):
             continue
