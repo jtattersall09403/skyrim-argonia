@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261219T215904",
+ "place_id": "giovesse",
+ "name": "the key chest seated on the keykeeper's desk below the key rail, out of the desk top",
+ "at": "2026-12-19T21:59:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Outshut2",
+   "id": "giovesse.9J81BB0SG3XXV5PGZ7H30E755K",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -25.48,
+     63.14,
+     63.21
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -23.26,
+     59.81,
+     81.9
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T21:59:04Z"
+  }
+ ]
+}
