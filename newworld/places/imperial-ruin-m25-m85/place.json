@@ -118,6 +118,30 @@
      "imperial-ruin-m25-m85.Z547A60B63GZ7FTNNSDQE55QGA"
     ],
     "why": "The moon-sugar sack rests on the pier's tip deck, its foot on the planks (probe: no crossings, box bottom at the deck's top). The overlap rule judges the pier by its whole box, which reaches up its posts, so anything set on the deck stands inside it."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "imperial-ruin-m25-m85.LOOK094XCPLACE",
+     "imperial-ruin-m25-m85.8YH1743NAG48K1KR7RYJGMB11B"
+    ],
+    "why": "A mossy stone at the round tower's foot, outside its wall (probe: no crossings). The overlap rule judges the round drum by its square box, whose corners reach past the wall onto the ground where the seam is dressed."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "imperial-ruin-m25-m85.LOOK104XCPLACE",
+     "imperial-ruin-m25-m85.N2G9A59ZANK1V4B3385BMMJ336"
+    ],
+    "why": "Seam dressing at the terrace's foot, outside its stones (probe: no crossings). The overlap rule judges the terrace by its box, which spans the ground round its broken outline."
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "imperial-ruin-m25-m85.LOOK109XCPLACE",
+     "imperial-ruin-m25-m85.N2G9A59ZANK1V4B3385BMMJ336"
+    ],
+    "why": "Seam dressing at the terrace's foot, outside its stones (probe: no crossings). The overlap rule judges the terrace by its box, which spans the ground round its broken outline."
    }
   ],
   "accepted_faults": [
@@ -134,6 +158,7 @@
   "agent-20261219T221016",
   "agent-20261219T221220",
   "agent-20261219T223937",
-  "agent-20261219T232018"
+  "agent-20261219T232018",
+  "agent-20261219T234135"
  ]
 }

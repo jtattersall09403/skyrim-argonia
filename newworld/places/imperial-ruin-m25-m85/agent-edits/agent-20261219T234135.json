@@ -1,0 +1,140 @@
+{
+ "save_id": "agent-20261219T234135",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "two seam stones that stood inside the tower's wall removed",
+ "at": "2026-12-19T23:41:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK173XCPLACE",
+    "base": "Skyrim.esm:0B8A67",
+    "kind": "tree",
+    "pos": [
+     -231100.0,
+     -11380.0,
+     341.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern at the track's left edge south of the second viaduct (Skyrim: a plant or rock at least every 30 m of a path's edge)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T23:41:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK174XCPLACE",
+    "base": "ArgoniaOwn.esp:00B051",
+    "kind": "rock",
+    "pos": [
+     -231700.0,
+     -11540.0,
+     226.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 0.35,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a mossy stone at the track's right edge south of the second viaduct (a plant or rock at least every 30 m of a path's edge)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T23:41:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK100XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK100XCPLACE",
+    "base": "Skyrim.esm:03F958",
+    "kind": "static",
+    "pos": [
+     -231475.2,
+     -13958.4,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3439
+    ],
+    "scale": 0.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at the tower's foot (owner, chat 2026-12-19: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T23:41:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK101XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK101XCPLACE",
+    "base": "ArgoniaOwn.esp:00B051",
+    "kind": "rock",
+    "pos": [
+     -231244.3,
+     -14085.4,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08923
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at the tower's foot (owner, chat 2026-12-19: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-19T23:41:35Z"
+  }
+ ]
+}
