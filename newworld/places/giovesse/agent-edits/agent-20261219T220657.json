@@ -1,0 +1,698 @@
+{
+ "save_id": "agent-20261219T220657",
+ "place_id": "giovesse",
+ "name": "a lamp pole with a torchbug jar at the common's edge where the Giovesse road comes in, lit all night",
+ "at": "2026-12-19T22:06:57Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK004DHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -234680.0,
+     3560.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lamp pole at the common's entry from the Giovesse road, for the lamps that burn all night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK005DHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -234440.0,
+     3930.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lamp pole on the common before the three hut doors, for the lamps that burn all night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK006DHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -234680.0,
+     3560.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a torchbug jar on the common's entry pole, lit all night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK006DHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -234679.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK007DHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -234440.0,
+     3930.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a torchbug jar on the pole before the hut doors, lit all night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK007DHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -234439.5,
+     3929.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK007DHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK005DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK005DHPLACE",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "building",
+    "pos": [
+     -234440.0,
+     3930.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a lamp pole on the common before the three hut doors, for the lamps that burn all night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK007DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK007DHPLACE",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "static",
+    "pos": [
+     -234440.0,
+     3930.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a torchbug jar on the pole before the hut doors, lit all night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 6,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK007DHPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK007DHPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -234439.5,
+     3929.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK007DHPLACE",
+     "dz": 15.5
+    },
+    "why": "the light King of the Murkmire.esp:0C1EC5 carries where the game places it"
+   },
+   "n": 9,
+   "stroke": 6,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK004DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234680.0,
+     3560.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -234720.0,
+     3560.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 7,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234680.0,
+     3560.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -234720.0,
+     3560.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 7,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234679.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "after": {
+    "pos": [
+     -234719.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "n": 12,
+   "stroke": 7,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234720.0,
+     3560.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -234760.0,
+     3560.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 8,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234719.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "after": {
+    "pos": [
+     -234759.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "n": 14,
+   "stroke": 8,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234759.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "after": {
+    "pos": [
+     -234799.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "n": 15,
+   "stroke": 9,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234760.0,
+     3560.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -234720.0,
+     3560.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 10,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234799.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "after": {
+    "pos": [
+     -234759.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "n": 17,
+   "stroke": 10,
+   "at": "2026-12-19T22:06:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234759.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "after": {
+    "pos": [
+     -234719.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "n": 18,
+   "stroke": 11,
+   "at": "2026-12-19T22:06:57Z"
+  }
+ ]
+}

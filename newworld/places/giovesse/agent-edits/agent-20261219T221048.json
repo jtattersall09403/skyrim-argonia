@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261219T221048",
+ "place_id": "giovesse",
+ "name": "the grave-stake below the castle's north wall and the Dibella offering at the ducal gate's stair head",
+ "at": "2026-12-19T22:10:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK008DHPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:2EF781",
+    "kind": "static",
+    "pos": [
+     -233754.0,
+     6420.0,
+     913.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the grave-stake below the castle's north wall, where the restless ghost of the hook wants its name carved (place_note giovesse hooks)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:10:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK009DHPLACE",
+    "base": "Journey to Baan Malur.esp:2E4CB5",
+    "kind": "static",
+    "pos": [
+     -233860.0,
+     4445.0,
+     1261.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the squatters' offering to Dibella for the castle's dead, a candle bowl on the stair seat under the ducal gate (place_note giovesse faith)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T22:10:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK009DHPLACEL",
+    "base": "Dragonborn.esm:03CF1E",
+    "kind": "light",
+    "pos": [
+     -233859.2,
+     4446.9,
+     1316.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK009DHPLACE",
+     "dz": 55.8
+    },
+    "why": "the light Journey to Baan Malur.esp:2E4CB5 carries where the game places it"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-19T22:10:48Z"
+  }
+ ]
+}
