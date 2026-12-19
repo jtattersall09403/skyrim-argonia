@@ -6450,7 +6450,7 @@
     },
     {
      "aspect": "look",
-     "text": "A raw cut in the mesa wall above Oxayo with grey spoil heaps down the slope and a timbered entrance. The ox-cart track winds down beside it.",
+     "text": "A raw cut in the mesa wall above Oxayo with grey spoil heaps down the slope and a timbered entrance. The ox-cart track winds down beside it. Through the older tunnel behind the north wall, a way goes down into the karst under the mesa, with sinkholes, shelves of glowing caps and a river under the rock.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6502,7 +6502,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The north gallery has broken through into a rough older tunnel full of webs, and the foreman's youngest hand went in after a dropped lamp and has not come out.",
+     "text": "The north gallery has broken through into a rough older tunnel full of webs, and the foreman's youngest hand went in after a dropped lamp and has not come out. The older tunnel is one of the three ways into the Chixathe Underways, the caverns and halls under the mesa that reach Vorannuhl's deep halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6528,7 +6528,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Darkstone Mine (Nyhus), is a mine of 111 cave pieces and 27 mine pieces with one interior, which serves as the timbered gallery with the rough older tunnel and the end chamber. Its Imperial and Nordic pieces are replaced and its 17 hostiles are removed. Gloombound Mine (Skyrim) is the alternate, a plain mine interior with no cave pieces. Still to add: the timbered entrance, the rockfall traps in the gallery, the webs in the older tunnel, the raw cut in the mesa wall, the spoil heaps, the cairn of chips and the ox-cart track.",
+     "text": "Its main source, Darkstone Mine (Nyhus), is a mine of 111 cave pieces and 27 mine pieces with one interior, which serves as the timbered gallery with the rough older tunnel and the end chamber. Its Imperial and Nordic pieces are replaced and its 17 hostiles are removed. Gloombound Mine (Skyrim) is the alternate, a plain mine interior with no cave pieces. Still to add: the timbered entrance, the rockfall traps in the gallery, the webs in the older tunnel, the raw cut in the mesa wall, the spoil heaps, the cairn of chips and the ox-cart track. The karst beyond the north wall is built from the Wild Deep kit when it exists (docs/design/kits-audit.md, kit 11).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

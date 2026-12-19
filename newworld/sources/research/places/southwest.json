@@ -7197,7 +7197,7 @@
     },
     {
      "aspect": "look",
-     "text": "Rusted rails run from the mine mouth past collapsed timber props to a broken sluice.",
+     "text": "Rusted rails run from the mine mouth past collapsed timber props to a broken sluice. In the lowest gallery a wall of newer Imperial brick seals off a natural cavern; the wall has been broken from the far side.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7214,7 +7214,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The lower shafts stand full of black water, rotten props have dropped stone across two galleries and predators and outlaws shelter in the workings.",
+     "text": "The lower shafts stand full of black water, rotten props have dropped stone across two galleries and predators and outlaws shelter in the workings. Beyond the broken seal lies a river cavern with crocodiles in its pools.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7231,7 +7231,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A buried payroll, a rich vein left unmined and a rescue of trapped diggers.",
+     "text": "A buried payroll, a rich vein left unmined and a rescue of trapped diggers. The diggers broke into a cavern in 3E 426 and the overseer walled it up the same week. Something has broken the wall since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7252,7 +7252,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Darklight Tower (Skyrim), gives only its spot, since it is an Imperial ruin tower; its Imperial, Nordic and Dwemer pieces are replaced with plain timbered mine pieces. The mine is built from the pool. Gloombound Mine (Skyrim), a small mine with one interior, lends that interior as the galleries, and the Flooded Mine Shaft (UWRL Underwater Skyrim Rivers and Lakes) lends its shaft interior for the flooded lower galleries. Still to add: the rusted rails, the broken sluice, the winch house as a plain ruined shed, the chief's chest and the Hist-token on its pole.",
+     "text": "Its main source, Darklight Tower (Skyrim), gives only its spot, since it is an Imperial ruin tower; its Imperial, Nordic and Dwemer pieces are replaced with plain timbered mine pieces. The mine is built from the pool. Gloombound Mine (Skyrim), a small mine with one interior, lends that interior as the galleries, and the Flooded Mine Shaft (UWRL Underwater Skyrim Rivers and Lakes) lends its shaft interior for the flooded lower galleries. Still to add: the rusted rails, the broken sluice, the winch house as a plain ruined shed, the chief's chest and the Hist-token on its pole. The sealed cavern is built from the Imperial Workings and Wild Deep kits when they exist (docs/design/kits-audit.md, kits 10 and 11).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7665,7 +7665,7 @@
     },
     {
      "aspect": "look",
-     "text": "A timber headframe stands over a wide shaft mouth, black with old fire and rotted at the base.",
+     "text": "A timber headframe stands over a wide shaft mouth, black with old fire and rotted at the base. The flooded lowest gallery opens into a sinkhole cavern, where daylight falls down a shaft onto an underground lake.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7699,7 +7699,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A smugglers' store is hidden in the lower galleries. Whoever finds it will have to deal with its owners.",
+     "text": "A smugglers' store is hidden in the lower galleries. Whoever finds it will have to deal with its owners. The smugglers reach their store by boat across the sinkhole lake.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7720,7 +7720,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ilinaltas Deep (Skyrim), gives its spot and ruined stone pieces, with its Imperial and Nordic pieces replaced. The mine itself is built from the pool. Bilegulch Mine (Skyrim), an Orc mine with one interior, lends that interior as the upper levels and the lower galleries, the lower part set under water, with its orc pieces swapped for plain timber. Still to add: the timber headframe over the shaft mouth, the cracked Imperial votive niche and the smugglers' store.",
+     "text": "Its main source, Ilinaltas Deep (Skyrim), gives its spot and ruined stone pieces, with its Imperial and Nordic pieces replaced. The mine itself is built from the pool. Bilegulch Mine (Skyrim), an Orc mine with one interior, lends that interior as the upper levels and the lower galleries, the lower part set under water, with its orc pieces swapped for plain timber. Still to add: the timber headframe over the shaft mouth, the cracked Imperial votive niche and the smugglers' store. The sinkhole cavern is built from the Wild Deep kit when it exists (docs/design/kits-audit.md, kit 11).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

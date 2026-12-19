@@ -5170,7 +5170,7 @@
     },
     {
      "aspect": "look",
-     "text": "A half-sunk pale-stone ruin on a reed island among black water; shelf-lined halls in the dry part.",
+     "text": "A half-sunk pale-stone ruin on a reed island among black water; shelf-lined halls in the dry part. Below the library, round galleries of grey Kothringi fieldstone wrap the older pale Ayleid halls, and from the deepest hall comes the sound of stone being cut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5193,7 +5193,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The Fenlord's undead slave-guardians walk the tomb halls. The library's own wards guard its shelves.",
+     "text": "The Fenlord's undead slave-guardians walk the tomb halls. The library's own wards guard its shelves. In the deepest hall the Fenlord's undead Argonian slaves still cut and carry stone for him, and turn on any living person who stops their work.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5216,7 +5216,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A book that should not exist in the library; the Fenlord's vault.",
+     "text": "A book that should not exist in the library; the Fenlord's vault. Why do the dead still work, and what are they building for a master three thousand years dead?",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5239,7 +5239,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Loreisian (King of the Murkmire), is an Ayleid ruin with one large interior of ruin and Ayleid pieces, which serves as the library halls and the Fenlord's tomb. Its few Nordic pieces are replaced. Still to add: the reed island and black water round the half-sunk ruin, the shelves of books with their reading stand and the Fenlord's sarcophagus and vault.",
+     "text": "Its main source, Loreisian (King of the Murkmire), is an Ayleid ruin with one large interior of ruin and Ayleid pieces, which serves as the library halls and the Fenlord's tomb. Its few Nordic pieces are replaced. Still to add: the reed island and black water round the half-sunk ruin, the shelves of books with their reading stand and the Fenlord's sarcophagus and vault. The Kothringi galleries are built from the Kothringi Deep kit when that kit exists (docs/design/kits-audit.md, kit 9).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8748,7 +8748,7 @@
     },
     {
      "aspect": "look",
-     "text": "Rings of stone footings stand on a hill, with cairns heaped with glass beads around a thorn tree hung with chimes at the centre. To the north rises the smoke of Hutan-Aru's fires.",
+     "text": "Rings of stone footings stand on a hill, with cairns heaped with glass beads around a thorn tree hung with chimes at the centre. To the north rises the smoke of Hutan-Aru's fires. Under the largest cairn a stair of fieldstone goes down to a cairn hall, its walls set with the glass beads of the dead, and a whole moonstone statue standing at its far end.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8771,7 +8771,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Restless dead lie among the oldest cairns, and Sul-Xan diggers work the south side by day.",
+     "text": "Restless dead lie among the oldest cairns, and Sul-Xan diggers work the south side by day. The first of the town's dead lie in the cairn hall and rise when a bead is taken from its wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8794,7 +8794,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "In one cairn lies a humming doll, which the Naka-Desh will not discuss. A Hutan-Aru elder wants a Sul-Xan trench filled.",
+     "text": "In one cairn lies a humming doll, which the Naka-Desh will not discuss. A Hutan-Aru elder wants a Sul-Xan trench filled. The moonstone statue in the cairn hall is the only whole one left in the west.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8817,7 +8817,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source is JaphetsFollyWorld -1,-1 (Skyrim). The ruined hamlet there has a ring of broken walls. The stone footings on the hill follow that ring. Its two interiors are not used, as this open town has no rooms. Argonian ruin pieces from the pool stand where its Imperial and Nordic pieces were. They come from Root Whisper Village (King of the Murkmire), whose shrine pieces also make the cairns and the centre. Pieces from Root Whisper Village also stand at Meris-Keth, Aithros and Noota Nara, but unlike those places, Meliton's layout on the hill is the hamlet's ring of walls, with a thorn tree in the middle. Still to add: the stone footings, the cairns heaped with beads, the thorn tree hung with chimes and the diggers' trench.",
+     "text": "Its main source is JaphetsFollyWorld -1,-1 (Skyrim). The ruined hamlet there has a ring of broken walls. The stone footings on the hill follow that ring. Its two interiors are not used, as this open town has no rooms. Argonian ruin pieces from the pool stand where its Imperial and Nordic pieces were. They come from Root Whisper Village (King of the Murkmire), whose shrine pieces also make the cairns and the centre. Pieces from Root Whisper Village also stand at Meris-Keth, Aithros and Noota Nara, but unlike those places, Meliton's layout on the hill is the hamlet's ring of walls, with a thorn tree in the middle. Still to add: the stone footings, the cairns heaped with beads, the thorn tree hung with chimes and the diggers' trench. The cairn hall below is built from the Kothringi Deep kit when that kit exists (docs/design/kits-audit.md, kit 9).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9026,7 +9026,7 @@
     },
     {
      "aspect": "look",
-     "text": "Stone footings in a loose ring around four coloured cairns, with a tin chime-frame and a pottery heap by the stream. The border road is a day to the north.",
+     "text": "Stone footings in a loose ring around four coloured cairns, with a tin chime-frame and a pottery heap by the stream. The border road is a day to the north. Behind the chime-frame a passage goes down into the hill, and below the town a chasm is crossed by a Kothringi bridge of metal-strand rope that has never rotted, leading to pale Ayleid halls on the far side.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9049,7 +9049,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Restless dead at the four cairns, and Sul-Xan raiders camped in a trench on the stream side.",
+     "text": "Restless dead at the four cairns, and Sul-Xan raiders camped in a trench on the stream side. The rope bridge sways over a drop into black water, and the Ayleid halls beyond hold their own guardians.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9072,7 +9072,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A pottery heap has unbroken Kothringi bowls in it, for which a buyer in Nahk-Zeel pays well. A raider left his tools in the trench.",
+     "text": "A pottery heap has unbroken Kothringi bowls in it, for which a buyer in Nahk-Zeel pays well. A raider left his tools in the trench. The rope bridge is still sound after four hundred years; a rope-maker in Gideon would pay for a length of it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9095,7 +9095,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source is Molten Depths (CavesofMorrowind), a large mine-and-cave interior. This dead town is open ground, so little of the source is used beyond its spot. Its Dunmer and Dwemer pieces stay out. The place is made of pieces from the pool. Root Whisper Village (King of the Murkmire) has the shrine pieces and Argonian ruin walls for the loose ring of footings and the cairns. There is no interior. Meris-Keth, Meliton and Noota Nara also use pieces from Root Whisper Village, but Aithros is a loose ring of footings above a stream, with four cairns hung with glass. Still to add: the footings in a loose ring, the four cairns with coloured glass, the tin chime-frame, the pottery heap and the raiders' trench.",
+     "text": "Its main source is Molten Depths (CavesofMorrowind), a large mine-and-cave interior. This dead town is open ground, so little of the source is used beyond its spot. Its Dunmer and Dwemer pieces stay out. The place is made of pieces from the pool. Root Whisper Village (King of the Murkmire) has the shrine pieces and Argonian ruin walls for the loose ring of footings and the cairns. There is no interior. Meris-Keth, Meliton and Noota Nara also use pieces from Root Whisper Village, but Aithros is a loose ring of footings above a stream, with four cairns hung with glass. Still to add: the footings in a loose ring, the four cairns with coloured glass, the tin chime-frame, the pottery heap and the raiders' trench. The passage, the chasm and the halls are built from the Kothringi Deep kit on held Ayleid pieces when that kit exists (docs/design/kits-audit.md, kit 9).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

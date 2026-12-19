@@ -75,8 +75,10 @@ the Elder Scrolls Wiki's copies of the same articles and books (marked [F], base
   the Chime-Keepers' towns, Argonian resettlements of empty Kothringi towns that still bear the old names (Korydon,
   Toklea, Tydeos, Oeneas, Nacydes, Nemeon; `newworld/sources/research/cultures.json`, oxblood). The main quest uses
   Toklea's Kothringi Greathouse and the knight-captain's tomb at Eurydike (MN08, MN09).
-- OURS, being authored: one capital in the deep interior, raised for the main quest by the owner's choice (#128,
-  2026-12-18, option B). Its place and name belong to the story lane; this file is updated when its record lands.
+- OURS, as built: one capital in the deep interior, **Orestheia**, in the heart of Murkwood south-east of Helstrom,
+  raised for the main quest by the owner's choice (#128, 2026-12-18, option B; record `orestheia` in
+  `newworld/sources/research/places/added.json`). Canon puts the capitals beside "the great forest of full-grown Hist
+  trees", so Orestheia stands at that forest's edge ([wonders](../../../docs/design/wonders.md)).
 
 ## 5. Telling a Kothringi ruin apart in our game
 
@@ -99,7 +101,81 @@ wall: round Kothringi work above, square-dressed Ayleid work below, with the lin
 The Imperial error is part of the world: an Imperial scholar in our game may still credit the Kothringi or the
 Yespest with the xanmeers (lost-peoples, Yespest; [F] Improved Guide). An Argonian corrects them.
 
-## 6. What we hold to build them
+## 6. Their world, extrapolated
+
+Canon gives the Kothringi round huts, chimes, a sky-open faith, boats, metal-strand rope, glass beads, moonstone,
+knights in Gideon's garrison and capitals in the deep interior. From those, by the rules of decision 0032, we build
+the rest. Everything in this section is **OURS**, and each line says what it rests on.
+
+**A people of sound.** Music was the centre of their lives (canon, section 3). So their buildings are instruments:
+- **Chime-towers**: tall stone columns with iron arms, each arm hung with tin and copper chimes; a town's skyline is
+  its towers, and a town is heard before it is seen (rests on the hundreds of chimes in the branches).
+- **Drum-halls**: round halls built round one great hollow-log drum the size of a wamasu, its skin replaced each year
+  at a feast for the Argonian neighbours (rests on the wamasu-sized log drums and the feasts).
+- **Chime-locks**: doors that open only to a tune, the tune cut into the beam beside them (rests on Kyrenos and
+  Orestheia's records, which already use it; a lock that a people of music would make).
+- **Horn-gates**: the gate of a town has a leviathan horn on a stand, dyed silver-blue, blown to welcome guests (rests
+  on the Kothringi leviathan horn).
+
+**A people of water.** Shallow boats with paddle and sail, fit for swamp and coast (canon). So:
+- **Round quays** of fieldstone stepping down into the water, with boat-houses on posts beside them (the Chime-Keepers'
+  towns already have round quays in their style row).
+- **Rope-ways**: bridges of metal-strand rope across rivers and chasms, which do not rot in the marsh as plain rope
+  does (rests on the rope woven with metal strands).
+
+**A people of craft.** Peerless crafters (canon). So:
+- **Bead-houses**: workshops where glass beads were made for instruments and burials, with kilns in a ring.
+- **Moonstone yards**: where moonstone was cut into statues; the statues stand in the towns, pale and smooth, worn
+  faceless by rain.
+
+**Their faith, open to the sky** (section 2): rings of standing stones or columns round a flat altar stone, carved
+with
+the triskelion and hung with chimes. A capital has a great ring, its stones as tall as a house.
+
+**Their dead.** Cairns with glass beads (canon). So: **cairn fields** outside each town, low mounds of stone glittering
+with beads in the sun; and under a capital, **cairn halls**, where the beads are set into the walls so the halls
+sparkle in torchlight.
+
+**Their knights.** Kothringi knights were a large part of Gideon's Imperial garrison (canon). So their towns near the
+Imperial roads have **knights' long halls**: a long low stone hall with a row of columns down the middle and a
+barracks wing (Eurydike's record already has one).
+
+**After the flu.** The Knahaten Flu killed them fast (canon). So a Kothringi ruin is a town stopped in the middle of
+life: tables laid, a boat half built, a drum with its skin half stretched, the dead in their houses. The silver-skinned
+dead walk where they fell.
+
+## 7. Below ground
+
+Kothringi building below ground is of three kinds, all in the **Kothringi Deep** kit
+([underground](../../../docs/design/underground.md), [kits-audit](../../../docs/design/kits-audit.md)):
+
+- **Chime-galleries**: round passages cut round a central shaft, hung with chimes that the draught from the shaft
+  plays; in a big delve, the tune changes as the player goes down, and a gallery played in the right order opens a
+  way through.
+- **Cairn halls**: low vaulted halls of fieldstone with the glass beads of the dead set into the walls.
+- **Galleries round the Ayleid halls**: where the Kothringi built on Ayleid stone (Zuuk in canon; Orestheia, Aithros
+  and Gandranen in ours), they cut their galleries round the older halls and did not break them; so the inner wall of
+  a Kothringi gallery is the pale outer wall of an Ayleid hall, with welkynd light leaking through its cracks.
+
+## 8. Orestheia, the capital
+
+The plan of Orestheia, for its record and its kit (OURS on the canon of the "vast complicated ruins of the Kothringi
+capitals"):
+
+- **The Horn Gate and the causeway**: a broken stone causeway through drowned trees to a gate of carved stone, cut all
+  over with the triskelion, with a great silver-blue horn on its stand (the record's approach).
+- **The lower town**: round stone houses with fallen domed roofs along streets that climb; bead-houses and a moonstone
+  yard; boats rotting on a round quay.
+- **The chime-tower forest**: thirty towers on the climb to the square, most fallen, a few still hung with chimes.
+- **The knights' square**: the barracks long hall (the record's) and the drum-hall, its great drum split.
+- **The great ring**: a ring of standing stones the height of a house on the terrace below the royal hall, the
+  capital's sky shrine.
+- **The royal hall**: a round hall on a stepped terrace, its domed roof whole, the great chime-locked door inside it
+  (the record's).
+- **The cairn fields** outside the walls, and the edge of the forest of full-grown Hist beyond them.
+- **The Orestheia Deep** below: the sprawling delve of [underground](../../../docs/design/underground.md), section 4.
+
+## 9. What we hold to build them
 
 - Curse of Cipactli's `kothringi/` folder (33 models), its Kothringi greathouse `CIPHTBMVillKothGreatHouse` with its
   interior (a round thatched greathouse on posts) and the huts KothHut1 to KothHut3 with interiors
@@ -108,10 +184,18 @@ Yespest with the xanmeers (lost-peoples, Yespest; [F] Improved Guide). An Argoni
   its wind-chime clutter.
 - No held interior is a Kothringi ruin dungeon (`docs/research/new-art/interiors-by-kind.md`: "ruins: Kothringi 8,
   Lilmothiit 9 ... NONE"). Below-ground Kothringi halls are made from a kit (`place-kit-rooms`) or from the Ayleid
-  halls they stand on. The owner's new building kits are the better road for the round huts and stone rings
-  (#128, 2026-12-18).
+  halls they stand on. The Kothringi Stone kit and the Kothringi Deep kit
+  ([kits-audit](../../../docs/design/kits-audit.md)) are the road for everything above and below; the held huts and
+  greathouse serve the Chime-Keepers' towns until then.
 
-## 7. The owner's research points, checked (#128, 2026-12-18)
+## 10. Concept art owed
+
+Before the Kothringi kits are made, one concept sheet each, made only as the new art phase schedules it
+([nw-art](../../../docs/phases/nw-art.md), row A28): Orestheia from the causeway; a chime-tower and a drum-hall; the
+great ring; a cairn hall; a chime-gallery round an Ayleid wall; a Kothringi knight and a Kothringi musician as they
+dressed (simple leather with bones stitched in, metal hung from rope: canon, section 1).
+
+## 11. The owner's research points, checked (#128, 2026-12-18)
 
 | His point | Verdict | Source |
 |---|---|---|

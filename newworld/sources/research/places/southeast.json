@@ -12427,7 +12427,7 @@
     },
     {
      "aspect": "look",
-     "text": "A black trench in the sea floor, with sound echoing up from below.",
+     "text": "A black trench in the sea floor, with sound echoing up from below. Down the trench's wall, a crack opens into a sea cave, and beyond it runs a chain of caves with air pockets under the rock, their walls grown with coral, lit by blind white fish that glow.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12476,7 +12476,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Dreugh, drowning when a diver's breath runs out, and the echo of a diver's own voice coming back up from below.",
+     "text": "Dreugh, drowning when a diver's breath runs out, and the echo of a diver's own voice coming back up from below. Deeper in, the dreugh have a hive in the last coral cave, and the divers' voices in the water are the hive's calls coming up the cracks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12525,7 +12525,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A diver followed the echo down and came up silent. The echoes rise from the sealed gate under Teku-Sul Spire nearby. A dreugh lair lies on the rim.",
+     "text": "A diver followed the echo down and came up silent. The echoes rise from the sealed gate under Teku-Sul Spire nearby. A dreugh lair lies on the rim. The air-pocket caves join the Undermarsh under the Seven Spires, so a diver who follows them comes out in Teku-Sul's lowest halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12574,7 +12574,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Hajsetha-Tzel (King of the Murkmire), is an Argonian grove ruin on a rise with one cave-like interior. Set under water on the trench's rim, that interior becomes the dreugh lair. The grove ruin pieces become the broken stones round the lair's mouth. The trench itself is the sea-floor relief of our own ground; no source pieces are used for it. Its Dunmer pieces are replaced with Xanmeer stone from the pool. Still to add: the dark water, the echo sounds, the drowned hoard on the lip, the glowing kelp and the lair chest.",
+     "text": "Its main source, Hajsetha-Tzel (King of the Murkmire), is an Argonian grove ruin on a rise with one cave-like interior. Set under water on the trench's rim, that interior becomes the dreugh lair. The grove ruin pieces become the broken stones round the lair's mouth. The trench itself is the sea-floor relief of our own ground; no source pieces are used for it. Its Dunmer pieces are replaced with Xanmeer stone from the pool. Still to add: the dark water, the echo sounds, the drowned hoard on the lip, the glowing kelp and the lair chest. The caves below the rim are built from the Wild Deep kit's sea caves when that kit exists (docs/design/kits-audit.md, kit 11); until then the lair interior serves as the first cave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13134,7 +13134,7 @@
     },
     {
      "aspect": "look",
-     "text": "A broken spire overgrown with weed, round windows and a stair spiralling down to halls that still have air in them, ending at a great carved gate.",
+     "text": "A broken spire overgrown with weed, round windows and a stair spiralling down to halls that still have air in them, ending at a great carved gate. Beyond the great gate the halls go on down into the Undermarsh. A roofed stone causeway under the sea floor runs from Teku-Sul to Haxtil-Meht and Thul-Kesh, with star-tables cut into the floors of its chambers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13196,7 +13196,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A salvage chest left half-opened in the mudcrab's gallery; the great gate with three empty sockets that Bell Station's divers have never forced; the ghost of a priest who stands before it.",
+     "text": "A salvage chest left half-opened in the mudcrab's gallery; the great gate with three empty sockets that Bell Station's divers have never forced; the ghost of a priest who stands before it. Teku-Sul is the main way into the Undermarsh of the Seven Spires, the widest of the drowned ways under the sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13227,7 +13227,7 @@
     },
     {
      "aspect": "source",
-     "text": "It is built from Teeth of Sithis (King of the Murkmire), whose Xanmeer pieces make the broken spire. The source's three interiors become the dry east halls where the attendants walk (the East Xanmeer), the mudcrab's gallery with the spiral stair and the great gate (the Halls), and the guardian's hall and the Root's chamber beyond the gate (the West Xanmeer). Kyrenos has only a ring of the source's columns above ground, but this spire has all three of its halls, drowned on the sea floor. Still to add: the spiral of the stair, set from Xanmeer stair pieces round a column, the weed and coral, the great gate with its three empty sockets and the old kings' marks, the half-opened salvage chest, the priest's ghost before the gate and the pearl clams on the reef.",
+     "text": "It is built from Teeth of Sithis (King of the Murkmire), whose Xanmeer pieces make the broken spire. The source's three interiors become the dry east halls where the attendants walk (the East Xanmeer), the mudcrab's gallery with the spiral stair and the great gate (the Halls), and the guardian's hall and the Root's chamber beyond the gate (the West Xanmeer). Kyrenos has only a ring of the source's columns above ground, but this spire has all three of its halls, drowned on the sea floor. Still to add: the spiral of the stair, set from Xanmeer stair pieces round a column, the weed and coral, the great gate with its three empty sockets and the old kings' marks, the half-opened salvage chest, the priest's ghost before the gate and the pearl clams on the reef. The Undermarsh under it is built from the Drowned Xanmeer kit when that kit exists (docs/design/kits-audit.md, kit 8).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15269,7 +15269,7 @@
     },
     {
      "aspect": "look",
-     "text": "A tall pale spire on the edge of the deep, bright in the water where the ghost walks.",
+     "text": "A tall pale spire on the edge of the deep, bright in the water where the ghost walks. Under the priest's chamber a stair goes down into the Undermarsh's causeway toward Teku-Sul.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15331,7 +15331,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Thul-Kesh is the outermost spire, and its temple hoard lies in the inner gallery where the ghost walks.",
+     "text": "Thul-Kesh is the outermost spire, and its temple hoard lies in the inner gallery where the ghost walks. Its lowest stair is one of the three ways into the Undermarsh of the Seven Spires.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15362,7 +15362,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Wajeem-Krona (King of the Murkmire), is an Argonian cave ruin with one interior; that interior, given a water plane, serves as the priest's chamber beneath the spire. The tall pale spire on the edge of the deep and its outer and inner galleries are built from the pool, from Xanmeer tower pieces and Xanmeer interior pieces, laid out unlike Teku-Sul's halls. Still to add: the spire's height on the sea-floor edge, the pale stone, the priest's chest, the temple hoard and the bright light about the ghost.",
+     "text": "Its main source, Wajeem-Krona (King of the Murkmire), is an Argonian cave ruin with one interior; that interior, given a water plane, serves as the priest's chamber beneath the spire. The tall pale spire on the edge of the deep and its outer and inner galleries are built from the pool, from Xanmeer tower pieces and Xanmeer interior pieces, laid out unlike Teku-Sul's halls. Still to add: the spire's height on the sea-floor edge, the pale stone, the priest's chest, the temple hoard and the bright light about the ghost. The stair down and the causeway are built from the Drowned Xanmeer kit when that kit exists (docs/design/kits-audit.md, kit 8).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
