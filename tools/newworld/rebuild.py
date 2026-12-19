@@ -1150,6 +1150,13 @@ class Tree:
             return {}
 
     def write_stamp(self, s: Stage, doc: dict) -> None:
+        # the commit the run was made from: a lane behind a world run is told to rebase on it (places refresh, world_behind)
+        if "head" not in doc and "running" not in doc:
+            try:
+                doc = {**doc, "head": subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.repo, capture_output=True,
+                                                     text=True, timeout=30).stdout.strip() or None}
+            except (OSError, subprocess.SubprocessError):
+                pass
         self.state.mkdir(parents=True, exist_ok=True)
         tmp = self.state / f"{s.name}.json.tmp"
         tmp.write_text(json.dumps(doc, indent=1))

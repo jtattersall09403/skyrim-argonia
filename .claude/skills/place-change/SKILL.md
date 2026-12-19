@@ -117,11 +117,17 @@ place's ground as it stands; every change to a place's ground is the place's own
 `paint.jsonl`, its carried ground), made here and laid by its build. Bring a place level only when
 `python3 -m tools.places worldparts <place_id>` names world records that moved under it (a world patch in its
 cells, plants placed again, a navmesh rule), in the order of skill `world-build`. `python3 -m tools.places refresh
-<place_id> ...` (under the job guard) brings each named place level itself before it builds and checks: a place
-whose ground the world moved under has its ground bundle extracted again and its `clearance` stage run. The stage
-remakes its own rows and lets go every other clear row (an agent's or another step's, never the owner's) whose plant
-the world no longer places within 64 units, naming each; the place's own carried copy of a moved plant stays where
-the hand put it. Commit the clear rows it changed. When the shared test brought the place level on main, its
+<place_id> ...` (under the job guard) brings each named place level itself before it builds and checks; on a branch
+whose base is older than the world run that wrote the world file it refuses before any build and says "rebase on
+main": rebase, then refresh again. A place whose ground the world moved under has its ground bundle extracted again
+and its `clearance` stage run. The stage remakes its own rows; a hand clear row (an agent's; the owner's are kept as
+they are) whose plant the world no longer places within 64 units keeps what it was for: a sightline row's line is
+opened again (every world thing now standing in the lines of an approach landmark finding is cleared, with the same
+reason), and any other hand row's spot is cleared of what the world now places in it; each named. Then what stood on
+or hung from a world thing the world moved (a rope or lantern in a tree, a fern on a rock), each of the place's free
+rows, follows the thing where the world placed it again near by, is set down on the ground where it stood on its top,
+or is named OWED where it hung from something no longer there: give it something to hang from or take it out by hand.
+The place's own carried copy of a moved plant stays where the hand put it. Commit the rows it changed. When the shared test brought the place level on main, its
 changed rows come to the place's agent as a patch (`~/.argonia/state/clearance-owed/<place>-<time>.patch`, the place's
 red row "the world moved under it: clearance rows changed"): apply it in the place's lane, read the checks, commit.
 The stage's rows are the only draft clear rows a place commits: a patch that drops many rows is applied all the same
@@ -134,6 +140,14 @@ walk or a doorway that the stage does not catch shows in the `clear`, `streets`,
 its clear row by hand. A built plan of a place the world moved under that the refresh did not name is left out of
 the plugin's write and named, until that place is refreshed. After edits of single placed
 things, `tools/newworld/rebuild.sh plan` names each place they reach.
+
+What a change makes again is narrow by itself; never force more. The plan's costly steps (the collision, the
+outside walking mesh, a source's parsed bundle) are kept by what they were given and what they read, the code
+counted only where it ran (`draft/rowcache`): a row's change that moves none of their inputs reuses them, and
+`plan_times.json` in the shard says when each step ended. The checks run again only where their recorded reads
+moved (`check` prints `n of 25 checks read what moved` and why); the deploy's borders, script-property and SEQ
+checks only when the records they read moved (`tools/places/plugin_parts.py`). A build or check that redoes more
+than the change reaches is a fault of its key, cured at the key (docs/design/staleness.md), never by `--force`.
 
 ## The owner's notes and edits
 

@@ -399,6 +399,29 @@ def standing(row: dict, by_base: dict[str, list]) -> bool:
     return any(math.hypot(p[0] - x, p[1] - y) <= CLEAR_TOL for p in by_base.get(row["base"], ()))
 
 
+def sightline(row: dict) -> bool:
+    """A clear row that keeps a line of sight open (its reason says so): re-opened by its line after a world run
+    (refresh.reopen_sightlines), never by its spot."""
+    why = str(row.get("why") or "").lower()
+    return why.startswith("sightline") or "in the line from" in why or "standing in the line" in why
+
+
+def refill(row: dict, world: list[dict], bases: dict, cleared: set) -> list[dict]:
+    """The rows that clear again the spot a hand clear row kept clear, its plant gone: each world thing now within the
+    old plant's reach of its place (their footprints touching), by the row's own hand and reason."""
+    from tools.places.draft.cluster import VEG
+    reach = geom.radius({"base": row["base"], "pos": row["pos"]}, bases)
+    out = []
+    for w in world:
+        if w.get("id") in cleared or "pos" not in w or (w.get("kind") not in VEG and w.get("base") != row["base"]):
+            continue
+        if math.dist(w["pos"][:2], row["pos"][:2]) <= reach + geom.radius(w, bases):
+            out.append({"base": w["base"], "pos": list(w["pos"]), "by": row.get("by"), "ref": w.get("id"),
+                        "why": f"{row.get('why') or 'a hand edit'} (its plant placed again by the world: this one now "
+                               f"stands in the spot)"})
+    return out
+
+
 def clearance(st: Standing, log=print) -> None:
     from tools.places.draft import clear as clearmod
     from tools.places.draft.cluster import VEG
@@ -441,10 +464,18 @@ def clearance(st: Standing, log=print) -> None:
         if "pos" in w:
             by_base.setdefault(w.get("base"), []).append(w["pos"])
     gone = [r for r in held if r.get("by") != "owner" and not standing(r, by_base)]
-    for r in gone:
-        log(f"draft clearance {st.place_id}: let go: the world no longer places {r['base']} at "
-            f"{r['pos'][0]:.0f},{r['pos'][1]:.0f} ({r.get('by')}: {r.get('why') or 'a hand edit'})")
     held = [r for r in held if r not in gone]
+    # a hand row keeps a spot clear (a sightline, a view, a doorway): its plant gone, it clears whatever the world now
+    # places in that spot, for the same reason; a draft row of another step is that step's to make again
+    refs = {r.get("ref") for r in held if r.get("ref")} | {r.get("ref") for r in rows}
+    for r in gone:
+        again = refill(r, world, st.bases, refs) if r.get("by") != "draft" and not sightline(r) else []
+        refs |= {a["ref"] for a in again}
+        held += again
+        log(f"draft clearance {st.place_id}: let go: the world no longer places {r['base']} at "
+            f"{r['pos'][0]:.0f},{r['pos'][1]:.0f} ({r.get('by')}: {r.get('why') or 'a hand edit'})"
+            + (f"; its spot cleared again of {len(again)} the world placed there: "
+               + ", ".join(f"{a['base']} at {a['pos'][0]:.0f},{a['pos'][1]:.0f}" for a in again) if again else ""))
     refs = {r.get("ref") for r in held if r.get("ref")}
 
     def cleared(r: dict) -> bool:

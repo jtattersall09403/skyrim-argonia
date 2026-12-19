@@ -257,9 +257,10 @@ def landmark_at(A: dict, ctx: dict, lid: str | None):
     return (sum(p[0] for p in got) / len(got), sum(p[1] for p in got) / len(got)) if got else None
 
 
-def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]:
+def faults(place: str, ctx: dict | None = None, sight: bool = True, blockers: dict | None = None) -> list[str]:
     """The findings. ctx (a test's) may give: kind, file, marker, paths, services, refs (x, y, model/edid/kind),
-    people, ways_in, place (place.json), road_share (fn of points -> share), field (a sightfield.Field), pieces."""
+    people, ways_in, place (place.json), road_share (fn of points -> share), field (a sightfield.Field), pieces.
+    `blockers`: filled, for each A4 finding, with {what stands in its lines: the way's id} (sight_blockers)."""
     ctx = ctx if ctx is not None else context(place, sight)
     kind = ctx.get("kind")
     if kind not in TOWN_KINDS:
@@ -398,13 +399,15 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
             stations = w.get("seen_from") if w.get("seen_from") is not None else STATIONS
             name = lm.get("name", lm["id"])
 
+            stood: dict = {}    # what stands in the lines looked along, for `blockers` when the look is a finding
+
             def look(x, y, floor=None):
                 eye = (x, y, max(F.ground(x, y), floor if floor is not None else -math.inf) + SF.EYE)
                 share = F.seen_share(eye, pts)
                 if share >= SEEN_SHARE:
                     return None
                 said = f"; {share:.0%} of it is in sight (a reveal needs {SEEN_SHARE:.0%})"
-                stops = {}
+                stops = stood.setdefault((x, y), {})
                 for q in pts:   # what stands in the blocked lines, most lines first: what to clear to open it
                     blk = F.first_block(eye, q)
                     if blk:
@@ -421,12 +424,16 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True) -> list[str]
             misses = [(st, xy, look(*xy)) for st, xy in far]
             if far and all(m[2] is not None for m in misses):   # the reveal: seen from at least one station out
                 st, (x, y), why = misses[0]
+                if blockers is not None:
+                    blockers.update({k: w["id"] for xy in [m[1] for m in misses] for k in stood.get(tuple(xy), {})})
                 out.append(f"A4 landmark: {name} is not in sight at eye height from any station of way {w['id']} "
                            f"({', '.join(f'{m[0]} m' for m in misses)} out); from {st} m ({round(x)},{round(y)}){why}: open "
                            "one sightline (clear or move what stands in it) or name the station it is seen from")
             run = street_runs(w, paths)
             inside = SF.along(street_from(run[0], w["threshold"]), INSIDE) if run else tuple(w["threshold"][:2])
             why = look(*inside, floor=walk_floor(run[0], inside) if run else None)
+            if why is not None and blockers is not None:
+                blockers.update({k: w["id"] for k in stood.get(tuple(inside), {})})
             if why is not None:
                 out.append(f"A4 landmark: from the first view inside way {w['id']} ({round(inside[0])},{round(inside[1])}) "
                            f"{name} is hidden at eye height{why}: the walker must see where the street leads")
@@ -516,6 +523,14 @@ def level_bundle(place: str) -> None:
             draft_bundle.build(place, placemap.PLACES, placemap.BUNDLES)
     except Exception as e:  # noqa: BLE001 - the last good draft bundle still checks
         print(f"{place}: draft bundle not rebuilt ({e})", file=sys.stderr)
+
+
+def sight_blockers(place: str) -> dict[str, str]:
+    """{a world thing's id: the way whose landmark it hides}: what stands in the lines of each A4 finding (the reveal
+    from the stations out, the first view inside), for the clearance after a world run (refresh.reopen_sightlines)."""
+    got: dict = {}
+    faults(place, blockers=got)
+    return {k: v for k, v in got.items() if k != "the land"}
 
 
 def context(place: str, sight: bool = True) -> dict:

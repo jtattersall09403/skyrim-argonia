@@ -97,6 +97,28 @@ def ground_behind(pid: str) -> bool:
     return st is None or bool(WP.changed(st))
 
 
+def world_behind(repo: Path | None = None, stamp: Path | None = None, main: str = "origin/main") -> str | None:
+    """What to say when the world file was written by a world run from a commit that is on main and that this branch
+    does not hold: the branch's place files (their clear rows, their seats on world things) are of the world before
+    it, and a build of them fails on world records that are gone ("cleared ref ... not in cell"). None when the branch
+    holds the run's commit, the run's commit is not on main yet (nothing to rebase on), or it is not recorded."""
+    import subprocess
+    repo = repo or B.PLACES.parents[1]
+    stamp = stamp or Path(B.OUT).parent / "newworld" / "rebuild" / "esm.json"
+    try:
+        st = json.loads(stamp.read_text())
+    except (OSError, ValueError):
+        return None
+    head = st.get("head")
+    g = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True).returncode
+    if not head or g("cat-file", "-e", f"{head}^{{commit}}") or g("merge-base", "--is-ancestor", head, "HEAD") == 0 \
+            or g("merge-base", "--is-ancestor", head, main):
+        return None
+    return (f"the world file was written by a world run from {head[:9]} ({st.get('at')}), which is on main and which "
+            f"this branch does not hold: its place files are of the world before that run. Rebase on main "
+            "(git pull --rebase origin main), then refresh again; nothing was built")
+
+
 def owed_mark(pid: str) -> Path:
     """Set by bring_level once a place's ground bundle is extracted, cleared when its clearance stage finishes: an
     interrupt between the two leaves the place still behind, never level with stale clear rows."""
@@ -129,6 +151,69 @@ def owe_clearance(pid: str, repo: Path | None = None, state: Path | None = None)
     return out
 
 
+def world_things(pid: str) -> list[dict] | None:
+    """The world's things of the place's ground bundle as it stands (before it is extracted again)."""
+    try:
+        from tools.places.draft.stages import Standing
+        st = Standing(pid)
+        return [dict(r) for r in (st.grd.exterior.refs if st.grd.exterior else []) if r.get("layer", "world") == "world"]
+    except Exception as e:   # noqa: BLE001  no bundle yet: nothing of ours can have stood on it
+        print(f"refresh {pid}: the world's things under it were not read before the extract ({type(e).__name__}: {e}): "
+              "what stood on or hung from a moved one is judged by the footing check alone", flush=True)
+        return None
+
+
+def follow_world(pid: str, before: list[dict] | None) -> list[str]:
+    """The place's free rows that stood on or hung from a world thing the world moved: followed, set down, or named
+    (draft/worldmoved.py); the place's files written when any moved. One line a row."""
+    if not before:
+        return []
+    from tools.places.draft import worldmoved
+    from tools.places.draft.stages import Standing
+    st = Standing(pid)
+    after = [r for r in (st.grd.exterior.refs if st.grd.exterior else []) if r.get("layer", "world") == "world"]
+    said = worldmoved.follow(st.ext, before, after, st.bases, st.G.height)
+    if any(": OWED:" not in s for s in said):
+        st.write()
+    return said
+
+
+SIGHT_ROUNDS = 6
+
+
+def reopen_sightlines(pid: str, rows_before: list[dict]) -> list[str]:
+    """When the clearance let go of a hand row that kept a line of sight open (its plant placed again elsewhere), the
+    line is opened again: every world thing that now stands in the lines of an approach's landmark finding
+    (approach.sight_blockers) is cleared, by the same hand and its reason. One line a row."""
+    from tools.places import approach
+    from tools.places.draft import stages
+    from tools.places.draft.stages import Standing
+    st = Standing(pid)
+    now = {(r.get("ref"), r.get("base")) for r in st.files["clear"]}
+    lost = [r for r in rows_before if r.get("by") not in ("draft", "owner") and stages.sightline(r)
+            and (r.get("ref"), r.get("base")) not in now]
+    if not lost:
+        return []
+    world = {r["id"]: r for r in (st.grd.exterior.refs if st.grd.exterior else []) if r.get("layer", "world") == "world"}
+    said = []
+    for _ in range(SIGHT_ROUNDS):   # a line shows only its first blocker: cleared, the one behind it shows next
+        held = {r.get("ref") for r in st.files["clear"]}
+        add = []
+        for wid, way in sorted(approach.sight_blockers(pid).items()):
+            w = world.get(wid)
+            if w is None or wid in held:
+                continue       # a piece of ours, the land, or a plant already cleared: the approach check names it
+            add.append({"base": w["base"], "pos": list(w["pos"]), "by": lost[0].get("by"), "ref": wid,
+                        "why": f"sightline: it stands in the line from way {way} to its landmark, which the world run "
+                               f"placed it in (the line was kept open before: {lost[0].get('why')})"})
+            said.append(f"sightline of way {way} opened again: {w['base']} at {w['pos'][0]:.0f},{w['pos'][1]:.0f} cleared")
+        if not add:
+            break
+        st.files["clear"] = list(st.files["clear"]) + add
+        st.write()
+    return said or [f"{len(lost)} sightline rows let go (their plants moved): no world thing stands in the lines now"]
+
+
 def bring_level(ids: list[str]) -> tuple[int, list[str]]:
     """The bring-level steps of a place the world moved under (skill place-change, After a world rebuild): its ground
     bundle extracted again, then the clearance stage, which remakes its own clear rows over the world's new plants
@@ -143,8 +228,12 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
         mark = owed_mark(pid)
         mark.parent.mkdir(parents=True, exist_ok=True)
         mark.write_text("clearance owed\n")
+        before = world_things(pid)
+        rows_before = B.jsonl(B.PLACES / pid / "clear.jsonl") if (B.PLACES / pid / "clear.jsonl").exists() else []
         rc = extract.main(["--ground", pid]) or draft.main(["clearance", pid, "--whole"])
         if not rc:
+            for line in follow_world(pid, before) + reopen_sightlines(pid, rows_before):
+                print(f"refresh {pid}: {line}", flush=True)
             mark.unlink()
             owe_clearance(pid)
         if rc:
@@ -301,6 +390,11 @@ def main(argv: list[str]) -> int:
     root = pdir.parent.parent
     every = variant.game_places(pdir)
     ids = a.places or (lane_places(every) if Path(a.places_dir) == Path(B.PLACES) else every)
+    behind_world = world_behind() if Path(a.places_dir) == Path(B.PLACES) else None
+    if behind_world:
+        print(f"refresh: {behind_world}", file=sys.stderr, flush=True)
+        if not a.dry_run:
+            return 2
     if a.dry_run:
         sha = esp_sha(out)
         for pid in ids:
