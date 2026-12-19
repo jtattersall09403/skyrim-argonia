@@ -1,0 +1,23 @@
+{
+ "current": {
+  "id": "19 December: feedback and Gideon",
+  "name": "19 December: feedback and Gideon",
+  "issue": 131,
+  "start": "2026-12-19T14:49:50Z",
+  "cards": [
+   "ask:i131-"
+  ]
+ },
+ "past": [
+  {
+   "id": "128",
+   "name": "#128",
+   "issue": 128,
+   "start": "2026-12-15T00:00:00Z",
+   "cards": [
+    "ask:i128-"
+   ],
+   "end": "2026-12-19T14:49:50Z"
+  }
+ ]
+}
