@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261219T223937",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "the pier's moon-sugar sack a step in from the deck's edge",
+ "at": "2026-12-19T22:39:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK019XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -233820.0,
+     -13975.0,
+     108.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -233840.0,
+     -14000.0,
+     108.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:39:37Z"
+  }
+ ]
+}

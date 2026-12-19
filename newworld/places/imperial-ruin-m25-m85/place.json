@@ -109,12 +109,23 @@
     "name": "South Watch Cellar",
     "why": "the smugglers' cellar under the hatch, named as main quest 6 names it (its door's placeName) and as the kit names the room; the band keeps its goods there and lives nowhere"
    }
-  }
+  },
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "imperial-ruin-m25-m85.LOOK019XCPLACE",
+     "imperial-ruin-m25-m85.Z547A60B63GZ7FTNNSDQE55QGA"
+    ],
+    "why": "The moon-sugar sack rests on the pier's tip deck, its foot on the planks (probe: no crossings, box bottom at the deck's top). The overlap rule judges the pier by its whole box, which reaches up its posts, so anything set on the deck stands inside it."
+   }
+  ]
  },
  "agent_saves_applied": [
   "agent-20261219T214047",
   "agent-20261219T220806",
   "agent-20261219T221016",
-  "agent-20261219T221220"
+  "agent-20261219T221220",
+  "agent-20261219T223937"
  ]
 }

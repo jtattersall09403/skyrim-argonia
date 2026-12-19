@@ -11,3 +11,4 @@
 {"place_id":"outpost-m13-m65","good_id":"river-fish","relation":"trades","why":"The cook sells dried fish and salted meat in the barge's hold, where she cooks and sleeps (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"outpost-m13-m65","good_id":"river-goods","relation":"makes","why":"Cut reed goes downriver to Stormhold's mat-makers by barge (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"outpost-m6-m66","good_id":"river-fish","relation":"makes","why":"Eels and gar from the traps are sold up river (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
+{"place_id":"imperial-ruin-m25-m85","good_id":"salvage","relation":"trades","why":"smugglers bring goods up the delta and keep them in the cellar (place note: present, economy)","statement_tier_id":"EXTRAPOLATED"}

@@ -1,6 +1,6 @@
 {
  "place_id": "imperial-ruin-m25-m85",
- "about": "Gideon South Watch's stock (place-stock): a smugglers' drop-point in a ruined Imperial tower, nobody's but the band's; their goods at the cellar's stair foot match the Cellar Tally, the strongroom chest is main quest 6's, the lookout's stash on the lantern floor is the owner's ruling (tower-top-loot), and the pier holds the record's moon-sugar sacks and purses.",
+ "about": "Gideon South Watch's stock (place-stock): a smugglers' drop-point in a ruined Imperial tower, nobody's but the band's; their goods at the cellar's stair foot match the Cellar Tally, the strongroom chest is main quest 6's, the lookout's stash on the lantern floor is the owner's ruling (tower-top-loot), and the pier holds the record's moon-sugar sacks and purses. The mix leans foreign (about 44% against 16%): four smugglers of a delta band carry what came up the river with them, Imperial and corsair leathers and Dawnguard crossbows, as the record makes them (smugglers with crossbows); no resident's goods stand here to weigh it back.",
  "facts": {
   "wealth": null,
   "ceiling": "T3",
@@ -31,9 +31,9 @@
    "items": [
     {
      "item": "Skyrim.esm:0B91D7",
-     "count": 6,
+     "count": 1,
      "worn": false,
-     "why": "Cyrodilic brandy drawn off for the buyers: the Cellar Tally's 'brandy, eleven casks' (MN06), the open barrel of the stack"
+     "why": "a bottle of Cyrodilic brandy drawn off for the buyers to taste: the Cellar Tally's 'brandy, eleven casks' (MN06) stand as the casks beside it; one bottle keeps the barrel within T2"
     }
    ],
    "why": "the band's brandy barrel at the cellar's stair foot, on the north side clear of the drain (the Tally: 'Stack nothing in it'): nobody's but the hostile band's, so open (S0), at the place's open tier T2",
@@ -136,37 +136,43 @@
      "item": "Dawnguard.esm:000801",
      "count": 1,
      "worn": true,
-     "why": "a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows"
+     "why": "a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Dawnguard.esm:000BB3",
      "count": 30,
      "worn": false,
-     "why": "her bolts for the crossbow"
+     "why": "her bolts for the crossbow",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "PrvtI_ArgonianWeapons.esp:00083F",
      "count": 1,
      "worn": true,
-     "why": "an Argonian fish knife at her belt: she grew up on the channels (backstory)"
+     "why": "an Argonian fish knife at her belt: she grew up on the channels (backstory)",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
-     "item": "Pirate Armor.esp:000811",
+     "item": "Skyrim.esm:03619E",
      "count": 1,
      "worn": true,
-     "why": "a corsair's leather coat off a boat, what fits a smuggler (kit pirate: corsair)"
+     "why": "a plain leather cuirass, the marsh's own make, for poling a boat (kit pirate: leather)",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
-     "item": "Pirate Armor.esp:000803",
+     "item": "Skyrim.esm:013920",
      "count": 1,
      "worn": true,
-     "why": "boots off the same boat"
+     "why": "leather boots",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
      "worn": false,
-     "why": "a torch for the channels after dark"
+     "why": "a torch for the channels after dark",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -184,37 +190,43 @@
      "item": "Dawnguard.esm:000801",
      "count": 1,
      "worn": true,
-     "why": "a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows"
+     "why": "a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Dawnguard.esm:000BB3",
      "count": 24,
      "worn": false,
-     "why": "his bolts for the crossbow"
+     "why": "his bolts for the crossbow",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Pirates Wield Cutlasses.esp:000D63",
      "count": 1,
      "worn": true,
-     "why": "a cutlass at his belt (kit pirate)"
+     "why": "a cutlass at his belt (kit pirate)",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
-     "item": "Cyrodiilic Thief.esp:000872",
+     "item": "Skyrim.esm:03619E",
      "count": 1,
      "worn": true,
-     "why": "a Cyrodiilic leather jerkin, a Nibenese town-dweller's own (leather, kit pirate)"
+     "why": "a plain leather cuirass (kit pirate: leather; the Cyrodiilic jerkin's mesh has unskinned vertices)",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Cyrodiilic Thief.esp:000873",
      "count": 1,
      "worn": true,
-     "why": "its boots"
+     "why": "its boots",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Cyrodiilic Thief.esp:000874",
      "count": 1,
      "worn": true,
-     "why": "its gloves"
+     "why": "its gloves",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -229,22 +241,25 @@
    "why": "the cellar keeper: stands the post by the brazier with a short blade (MN06 cast), kit pirate, W1",
    "items": [
     {
-     "item": "King of the Murkmire.esp:098EC2",
+     "item": "Skyrim.esm:01397E",
      "count": 1,
      "worn": true,
-     "why": "a Saxhleel dagger, the short blade MN06 gives him"
+     "why": "an iron dagger, the short blade MN06 gives him",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Skyrim.esm:03619E",
      "count": 1,
      "worn": true,
-     "why": "a plain leather cuirass for the cellar watch (kit pirate: leather)"
+     "why": "a plain leather cuirass for the cellar watch (kit pirate: leather)",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Skyrim.esm:013920",
      "count": 1,
      "worn": true,
-     "why": "leather boots"
+     "why": "leather boots",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -262,31 +277,36 @@
      "item": "Pirate Armor.esp:00081D",
      "count": 1,
      "worn": true,
-     "why": "a pirate's sword (kit pirate: corsair)"
+     "why": "a pirate's sword (kit pirate: corsair)",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Pirate Armor.esp:000801",
      "count": 1,
      "worn": true,
-     "why": "a captain's coat: he leads the band"
+     "why": "a captain's coat: he leads the band",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Pirate Armor.esp:000805",
      "count": 1,
      "worn": true,
-     "why": "its gloves"
+     "why": "its gloves",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Pirate Armor.esp:000803",
      "count": 1,
      "worn": true,
-     "why": "boots"
+     "why": "boots",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
-     "why": "modest: worn jewellery (W3)"
+     "why": "modest: worn jewellery (W3)",
+     "exception": "a hostile smugglers' band, not the place's levy: their role is the combat role 'guard', their gear the smugglers' kit 'Pirate, smuggler, corsair' (record give 0: delta smugglers with crossbows)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -303,7 +323,7 @@
    "give_seq": 0,
    "by": "record",
    "status": "delivered",
-   "why": "combat-foes 'delta smugglers with crossbows on the landing and the pier, and a guard in the cellar': the place's band, built hostile (Nuxi-Lah with a crossbow on the landing, Marus Venatus with a crossbow on the pier, the cellar keeper at the kit's sentry spot facing the strongroom), the quest's own hatch and chest beside them: quest.main.mn06/door.mn06.hatch"
+   "why": "combat-foes 'delta smugglers with crossbows on the landing and the pier, and a guard in the cellar': the place's band, built hostile (Nuxi-Lah with a crossbow on the landing, Marus Venatus with a crossbow on the pier, the cellar keeper at the kit's sentry spot facing the strongroom), the quest's own keeper among them: quest.main.mn06/npc.mn06.cellar-keeper"
   },
   {
    "give_seq": 1,
