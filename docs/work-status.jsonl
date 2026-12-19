@@ -1142,3 +1142,5 @@
 {"item": "ask:i131-land-first-time", "state": "start", "by": "deliver landfirst-131", "evidence": "deliver landfirst-131", "at": "2026-12-19T20:59:22Z"}
 {"item": "ask:i131-mq6-cellar", "state": "start", "by": "deliver mq6 successor 2 (state mq6-131.md)", "evidence": "deliver mq6 successor 2 (state mq6-131.md)", "at": "2026-12-19T21:12:09Z"}
 {"item": "ask:i131-gideon-cast", "state": "start", "by": "place-drafter abd8557d2804b9965 (Gideon)", "evidence": "place-drafter abd8557d2804b9965 (Gideon)", "at": "2026-12-19T21:16:58Z"}
+{"item": "ask:i131-16:landed", "state": "done", "evidence": "367320263: Helstrom: each rope lantern carries its maker's light; a post on a slope stands where its pole meets the ground (#131 it", "at": "2026-12-19T21:20:24Z"}
+{"item": "ask:i131-17:landed", "state": "done", "evidence": "122e299f8: Helstrom: 56 direction posts along every named way, each seen from the last; the Xanmeer's board on all 68 (#131 item 17", "at": "2026-12-19T21:20:24Z"}
