@@ -240,3 +240,13 @@ def test_the_sap_check_reads_past_a_removed_row():
     """2026-12-11: the editor's removed row ({id, src, removed}) has no base, and the sap check died on it."""
     from tools.places.draft import sap
     assert sap.faults([{"id": "p.X", "src": "M.esp:000001", "removed": True}], {}) == []
+
+
+def test_two_pieces_the_city_kit_placed_together_stand_as_built():
+    box = [-100, -100, 0, 100, 100, 300]
+    wall = {"id": "p.W", "kind": "static", "space": "exterior", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "bounds": box}
+    ivy = {**wall, "id": "p.I", "pos": [10.0, 0.0, 0.0]}
+    assert C.overlap_pairs([wall, ivy])
+    kw, ki = {**wall, "kit": {"section": "Giovesse"}}, {**ivy, "kit": {"section": "Giovesse"}}
+    assert C.overlap_pairs([kw, ki]) == []
+    assert C.overlap_pairs([kw, ivy])   # a piece of ours laid into a kit wall is still found

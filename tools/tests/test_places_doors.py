@@ -891,6 +891,9 @@ def test_a_door_of_ours_in_no_building_fails_and_a_hatch_in_a_floor_does_not(mon
     assert "no building of its maker's" in doors.seat_fault(refs[1], refs, bases)
     refs[1]["base"] = "H"
     assert doors.seat_fault(refs[1], refs, bases) is None
+    refs[1]["base"] = "D"
+    refs[1]["kit"] = {"room": "Outshut1", "slot": "entry"}   # a city kit's door, hung in its slot by the kit
+    assert doors.seat_fault(refs[1], refs, bases) is None
 
 
 def test_a_carried_door_keeps_its_source_rows_leaf_or_that_leaf_made_shut(monkeypatch):

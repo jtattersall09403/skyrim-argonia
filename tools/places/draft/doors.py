@@ -1625,6 +1625,8 @@ def seat_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = No
     if d.get("serves") and any(r.get("id") == d["serves"] and "autoloadmarker" in str(
             (bases.get(r.get("base")) or {}).get("model") or "").lower() for r in refs):
         return None   # a kit door stood beside a maker's auto-load door no one can use (rule 6), its why says so
+    if (d.get("kit") or {}).get("slot"):
+        return None   # a city-kit door: the kit hung it in its own building's slot, at its maker's pose (place-kit-intake)
     b = door_building(d, refs, bases)
     if b is not None and not b.get("src") and d.get("src"):
         b = None          # a carried door is held to its own source row, never to a piece of ours set around it

@@ -930,10 +930,13 @@ def never_together(a: dict, b: dict, states: list[dict] | None = None) -> bool:
 def _source_had(a: dict, b: dict, states: list[dict] | None = None) -> bool:
     """The pair may stand in each other: one rests on the other (`rests`), they are never shown together
     (`never_together`), or the source had them in this relative pose: both copied, and either inside one copied
-    interior (it keeps its frame) or in one exterior cluster (the fit moves a cluster as one rigid piece)."""
+    interior (it keeps its frame) or in one exterior cluster (the fit moves a cluster as one rigid piece), or the
+    owner's city kit placed both (`kit`)."""
     if rests(a, b) or sap_of(a, b) or sap_of(b, a) or door_frame(a, b) or door_frame(b, a) or in_pool(a, b) \
             or never_together(a, b, states):
         return True
+    if a.get("kit") and b.get("kit") and a["space"] == b["space"]:
+        return True   # the owner's city kit placed both so, as built (place-kit-intake)
     if not (a.get("src") and b.get("src") and a["space"] == b["space"]):
         return False
     return a["space"] != "exterior" or (a.get("cluster") is not None and a.get("cluster") == b.get("cluster"))
