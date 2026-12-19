@@ -1,0 +1,174 @@
+{
+ "save_id": "agent-20261219T223756",
+ "place_id": "giovesse",
+ "name": "the guest hut's pot taken out (no fire under it); the common's lamp pole stood on the reed court's top, its jar and light with it",
+ "at": "2026-12-19T22:37:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "giovesse.LOOK016DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK016DHPLACE",
+    "base": "King of the Murkmire.esp:1AD601",
+    "kind": "clutter",
+    "pos": [
+     -135.0,
+     -115.0,
+     10.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a small Argonian cooking pot by the guest's seat, for a meal brought down from the huts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T22:37:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK004DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234720.0,
+     3560.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -234720.0,
+     3560.0,
+     939.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "seat": {
+     "mode": "above",
+     "dz": 27.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-19T22:37:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234720.0,
+     3560.0,
+     1182.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -234720.0,
+     3560.0,
+     1209.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-19T22:37:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "giovesse.LOOK006DHPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -234719.5,
+     3559.8,
+     1197.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "after": {
+    "pos": [
+     -234719.5,
+     3559.8,
+     1224.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.LOOK006DHPLACE",
+     "dz": 15.5
+    }
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-19T22:37:56Z"
+  }
+ ]
+}
