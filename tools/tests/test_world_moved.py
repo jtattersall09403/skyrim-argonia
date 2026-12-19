@@ -62,3 +62,16 @@ def test_a_thing_at_a_trees_foot_or_seated_by_a_rule_stays():
     beside = {"id": "p.fern", "base": "S:fern", "pos": [50, 0, 0], "seat": {"mode": "free"}}
     ruled = {"id": "p.rope2", "base": "S:rope", "pos": [50, 0, 1100], "seat": {"mode": "ground"}}
     assert worldmoved.follow([beside, ruled], before, [], BASES, lambda x, y: 0.0) == []
+
+
+def test_a_kit_place_is_cleared_by_its_pieces_footprints_and_doorways():
+    """South Watch's refresh stopped at "place.json holds no clearance measure": a kit place has no source to measure."""
+    from tools.places.draft import clear
+    m = stages.measure_of({"kind": "kit"})
+    assert m and set(m) == {"tree", "low"}
+    assert stages.measure_of({"kind": "town"}) is None
+    world = [{"base": "W:tree", "pos": [10, 0, 0], "id": "in", "kind": "tree"},
+             {"base": "W:tree", "pos": [900, 0, 0], "id": "out", "kind": "tree"}]
+    piece = {"base": "W:rock", "pos": [0, 0, 0], "kind": "static"}
+    rows = clear.apply(world, m, [], BASES, [], [], [piece])
+    assert [r["ref"] for r in rows] == ["in"]

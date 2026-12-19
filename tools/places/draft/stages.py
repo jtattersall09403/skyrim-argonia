@@ -422,10 +422,20 @@ def refill(row: dict, world: list[dict], bases: dict, cleared: set) -> list[dict
     return out
 
 
+# a kit-built place has no source to measure how far its maker kept the world's plants: the kit staged its pieces on
+# its own ground, so the world's plants are cleared where they stand inside a kit piece's footprint or in a doorway
+KIT_MEASURE = {k: {"building": 0.0, "door": 0.0, "street": -1.0, "samples": 0} for k in ("tree", "low")}
+
+
+def measure_of(place: dict) -> dict | None:
+    """The place's clearance measure: its source's (place.json `clearance`), a kit place's KIT_MEASURE."""
+    return place.get("clearance") or (KIT_MEASURE if place.get("kind") == "kit" else None)
+
+
 def clearance(st: Standing, log=print) -> None:
     from tools.places.draft import clear as clearmod
     from tools.places.draft.cluster import VEG
-    measure = st.place.get("clearance")
+    measure = measure_of(st.place)
     if not measure:
         raise StageError("place.json holds no clearance measure: the whole draft measures it from the source")
     world = [r for r in (st.grd.exterior.refs if st.grd.exterior else []) if r.get("layer", "world") == "world"]
