@@ -866,6 +866,20 @@ def stage_key(m, doc=DOC_FIELDS) -> str:
     return hashlib.sha256(json.dumps(laid, sort_keys=True).encode()).hexdigest()
 
 
+def list_key(doc) -> str:
+    """The mod list's key for what reaches the play machine: every top-level field but the list's own prose (_about)
+    and each row's stage key in id order, so a row's note, reason or permission text moves nothing (#131: six of 56
+    list commits from 19 Nov to 19 Dec changed prose alone and each would have started the play machine)."""
+    top = {k: v for k, v in doc.items() if k not in ("mods", "_about")}
+    rows = sorted((m["id"], stage_key(m)) for m in doc["mods"])
+    return hashlib.sha256(json.dumps([top, rows], sort_keys=True).encode()).hexdigest()[:16]
+
+
+def cmd_list_key(a):
+    src = sys.stdin if a.file == "-" else open(a.file)
+    print(list_key(json.load(src)))
+
+
 def staged_ok(m, key, keys, mods, tools) -> bool:
     """The row is staged under `key` and its files are there: the stage leaves it alone."""
     kf = keys / f"{m['id']}.json"
@@ -1730,13 +1744,16 @@ def main():
     for name in ("prune", "evict", "animdata", "proven-pushed"):
         sub.add_parser(name)
     sub.add_parser("pscheck").add_argument("files", nargs="+", help="scripts laid in C:\\argonia\\infra to parse there")
+    sub.add_parser("list-key", help="the mod list's key: what reaches the play machine, its prose left out"
+                   ).add_argument("file", nargs="?", default="mods/dependencies.json", help="the list, or - for stdin")
     sub.add_parser("verify").add_argument("--full", action="store_true", help="rehash every file (no cache)")
     a = p.parse_args()
     if a.machine:
         os.environ["ARGONIA_PLAY"] = a.machine  # run.sh reads it
     {"fetch": cmd_fetch, "stage": cmd_stage, "plan": cmd_plan, "push": cmd_push, "install": cmd_install, "menu": cmd_menu,
      "verify": cmd_verify, "prune": cmd_prune, "evict": cmd_evict, "animdata": cmd_animdata,
-     "proven-pushed": cmd_proven_pushed, "pscheck": cmd_pscheck, "record-built": cmd_record_built, "packs-present": cmd_packs_present}[a.cmd](a)
+     "proven-pushed": cmd_proven_pushed, "pscheck": cmd_pscheck, "record-built": cmd_record_built, "packs-present": cmd_packs_present,
+     "list-key": cmd_list_key}[a.cmd](a)
 
 
 if __name__ == "__main__":

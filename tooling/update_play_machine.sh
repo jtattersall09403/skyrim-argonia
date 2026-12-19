@@ -77,7 +77,8 @@ finish() { echo; echo "Summary:"
   for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
   if [ $dry = 0 ]; then rm -f "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update ended" || true; fi
   exit "$1"; }
-mods_key() { git show "${ready:-HEAD}:mods/dependencies.json" | sha256sum | cut -c1-16; }   # the ready commit's list
+# the ready commit's list, by what reaches the play machine (stack.py list-key): a row's note or reason moves nothing
+mods_key() { git show "${ready:-HEAD}:mods/dependencies.json" | python3 "$gpu/stack.py" list-key -; }
 world_key() { [ -f out/newworld/plugin/ArgoniaNewWorld.esm ] && sha256sum < out/newworld/plugin/ArgoniaNewWorld.esm | cut -c1-16; }
 # the commit and the game files the update copies: the newest whose game files passed (ready.json is the same mark with
 # nothing owed; before the first copyable mark, it alone)

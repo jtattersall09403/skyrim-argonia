@@ -335,7 +335,7 @@ keyed skse-fetch --version packs --in mods/dependencies.json --in "$HOME/.argoni
 keyed packs-present --version packs --in mods/dependencies.json --in "$HOME/.argonia/mods" -- python3 "$(dirname "$0")/stack.py" packs-present \
   || red "packs: a pack of ours the update copies is missing (stack.py packs-present)"
 # staged again only when the pack or its row changed (the push below sends that row alone)
-stage_key=$(cat mods/dependencies.json "$HOME/.argonia/mods/built-argonia-skse-$(python3 -c 'import json; print(next(m["sha256"][:12] for m in json.load(open("mods/dependencies.json"))["mods"] if m["id"] == "argonia-skse"))').tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
+stage_key=$(cat <(python3 "$(dirname "$0")/stack.py" list-key) "$HOME/.argonia/mods/built-argonia-skse-$(python3 -c 'import json; print(next(m["sha256"][:12] for m in json.load(open("mods/dependencies.json"))["mods"] if m["id"] == "argonia-skse"))').tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
 if [ "$(cat "$HOME/.argonia/state/places-deploy-stage.key" 2>/dev/null)" != "$stage_key" ]; then
   if python3 "$(dirname "$0")/stack.py" stage >/dev/null; then
     mkdir -p "$HOME/.argonia/state"; echo "$stage_key" > "$HOME/.argonia/state/places-deploy-stage.key"
