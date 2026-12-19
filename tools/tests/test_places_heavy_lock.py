@@ -1144,3 +1144,35 @@ def test_the_state_of_03_30_a_small_job_that_fits_starts_beside_others_swap(tmp_
     assert ok, why
     monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "15")      # thrash still stops it
     assert not HL._fits(tmp_path, "places interiors helstrom check --space")[0]
+
+
+def test_a_place_step_never_measured_for_its_place_is_charged_by_the_places_size(monkeypatch):
+    """South Watch's `check --only streets,kitsigns` (40 things) was charged 3.9 GB, the median of every place's check;
+    it held 0.7. Charged now by the measured place nearest in size, scaled; a subset of a measured place by its own."""
+    from tools.places import heavy_lock as H
+    sizes = {"helstrom": 12900, "outpost-m6-m66": 300, "south-watch": 40}
+    monkeypatch.setattr(H, "known_places", lambda: set(sizes))
+    monkeypatch.setattr(H, "place_size", lambda pid: sizes.get(pid))
+    top = {"places check helstrom": 7.0, "places check outpost-m6-m66": 0.9}
+    got = H.by_place_size(top, "places check south-watch only=kitsigns,streets".split())
+    assert got == 0.9 * H.GB                     # the outpost's 0.9 scaled to 40 things, floored at the smallest seen
+    assert H.by_place_size(top, "places check helstrom only=streets".split()) is None   # its own runs decide
+    assert H.by_place_size(top, "seed forms x".split()) is None
+
+
+def test_an_only_subset_is_its_own_kind_and_its_value_is_no_place(monkeypatch):
+    from tools.places import heavy_lock as H
+    seen = []
+
+    class L:
+        def __init__(self, kind, **k):
+            seen.append(kind)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    monkeypatch.setattr(H, "heavy_lock", L)
+    H.heavy_main("check")(lambda argv: 0)(["south-watch", "--only", "streets,kitsigns", "--out", "o"])
+    assert seen == ["places check south-watch only=kitsigns,streets --out"]

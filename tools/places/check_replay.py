@@ -76,7 +76,10 @@ def main(argv: list[str]) -> int:
     log = out / "replay.jsonl"
     py = sys.executable
     bad = 0
+    done = {json.loads(ln)["commit"] for ln in log.read_text().splitlines() if ln.strip()} if log.exists() else set()
     for i, c in enumerate(cs):
+        if c[:9] in done and line.exists():
+            continue      # resumed: this commit's row is written and its whole result is the narrow line
         sh("git", "checkout", c, "--", f"newworld/places/{pid}", cwd=tree)
         talk = f"newworld/story/talk/{pid}"
         if sh("git", "ls-tree", c, talk, cwd=tree).strip():

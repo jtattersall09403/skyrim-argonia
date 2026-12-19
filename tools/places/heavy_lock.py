@@ -258,16 +258,20 @@ def current_runs(raw: dict, strict: bool = False) -> dict[str, list[float]]:
     return out
 
 
-def known_places() -> set[str]:
-    """The places a kind's words can name: from the asking checkout (its tools.places), else this file's, else the
-    main tree's. The machine's installed copy lives outside any checkout: read from its own folder it found no place,
-    so every place step took its family's largest run (an outpost's check charged 9.1 GB, 2026-12-08)."""
+def _place_roots() -> list[Path]:
     roots = []
     m = sys.modules.get("tools.places")
     if m is not None and getattr(m, "__file__", None):
         roots.append(Path(m.__file__).resolve().parents[2])
-    roots += [Path(__file__).resolve().parents[2], Path(os.environ.get("ARGONIA_MAIN") or Path.home() / "skyrim-argonia")]
-    for r in roots:
+    return roots + [Path(__file__).resolve().parents[2],
+                    Path(os.environ.get("ARGONIA_MAIN") or Path.home() / "skyrim-argonia")]
+
+
+def known_places() -> set[str]:
+    """The places a kind's words can name: from the asking checkout (its tools.places), else this file's, else the
+    main tree's. The machine's installed copy lives outside any checkout: read from its own folder it found no place,
+    so every place step took its family's largest run (an outpost's check charged 9.1 GB, 2026-12-08)."""
+    for r in _place_roots():
         d = r / "newworld" / "places"
         if d.is_dir():
             return {p.name for p in d.iterdir() if p.is_dir() and (p / "place.json").exists()}
@@ -746,6 +750,45 @@ def cpu_fits(d: Path, kind: str) -> tuple[bool, str]:
                 f"{need:.1f} busy (room up to {2 * cores})")
 
 
+def place_size(pid: str) -> int | None:
+    """A place's size for a charge: its rows of things (every space's refs) and its land cells, from the asking
+    checkout's place files (known_places' roots); None when it has no files."""
+    for root in _place_roots():
+        pd = root / "newworld" / "places" / pid
+        if (pd / "place.json").exists():
+            n = 0
+            for f in pd.glob("spaces/*/refs.jsonl"):
+                with open(f, "rb") as h:
+                    n += sum(1 for _ in h)
+            return n
+    return None
+
+
+def by_place_size(top: dict[str, float], words: list[str]) -> float | None:
+    """A place step never measured for this place (`places check <place> ...`, `--only` a subset among them): the
+    same step's measured peak for the place nearest in size, scaled by the two places' sizes, never above the largest
+    nor below the smallest of the step's measured places (2026-12-19: South Watch's `check --only streets,kitsigns`,
+    40 things, was charged 3.9 GB, every place's median check; it held 0.7). None for any other kind."""
+    if len(words) < 3 or words[0] != "places" or words[2] not in known_places():
+        return None
+    if any(k.split()[:3] == words[:3] for k in top):
+        return None       # the place's own runs of the step (its whole check for an `--only`) say it: first_charge
+    mine = place_size(words[2])
+    if mine is None:
+        return None
+    seen = []
+    for k, m in top.items():
+        w = k.split()
+        if len(w) >= 3 and w[:2] == words[:2] and w[2] != words[2] and w[2] in known_places():
+            if len(w) == 3 and (n := place_size(w[2])):
+                seen.append((n, m))
+    if not seen:
+        return None
+    n, m = min(seen, key=lambda x: abs(x[0] - mine))
+    peaks = [x[1] for x in seen]
+    return min(max(m * mine / n, min(peaks)), max(peaks)) * GB
+
+
 def first_charge(d: Path, kind: str) -> float:
     """What a never-measured kind is charged to start: the median newest peak of its family (the kinds sharing its
     first three, two, then one words), else of every kind measured; its running entry then grows with what it
@@ -755,6 +798,8 @@ def first_charge(d: Path, kind: str) -> float:
     import statistics
     top = {k: v[-1] for k, v in current_runs(estimates(d)).items() if v}
     words = kind.split()
+    if (sized := by_place_size(top, words)) is not None:
+        return sized
     for n in (3, 2, 1):
         fam = [m for k, m in top.items() if k.split()[:n] == words[:n]]
         if fam:
@@ -1182,8 +1227,13 @@ def heavy_main(verb: str):
     run, alone: a charge is only ever a measured peak of the kind."""
     def deco(f):
         def main(argv=None, *a, **k):
-            args = [x for x in (sys.argv[1:] if argv is None else argv) if not str(x).startswith("-") and "/" not in str(x)]
-            kind = " ".join(["places", verb, *map(str, args[:2]), *flags_of(sys.argv[1:] if argv is None else argv)])
+            av = [str(x) for x in (sys.argv[1:] if argv is None else argv)]
+            vals = {i + 1 for i, x in enumerate(av) if x in ("--only", "--out", "--places-dir")}   # a switch's value
+            args = [x for i, x in enumerate(av) if i not in vals and not x.startswith("-") and "/" not in x]
+            args = args[:2]
+            if "--only" in av and av.index("--only") + 1 < len(av):   # a subset is its own kind, after the place
+                args.append("only=" + ",".join(sorted(av[av.index("--only") + 1].split(","))))
+            kind = " ".join(["places", verb, *args, *flags_of(av)])
             with heavy_lock(kind, declared_gb=LIGHT_GB.get(verb)):
                 return f(argv, *a, **k)
         main.__wrapped__ = f
