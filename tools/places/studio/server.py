@@ -200,6 +200,10 @@ async def bundle_file(req: web.Request) -> web.StreamResponse:
     if bid.startswith("draft.") and req.match_info["path"] == "bundle.json":
         await served.ensure(req.app)   # a place opened: level the tree first, then serve
         await fresh_draft(req.app, bid[len("draft."):])
+    if bid.startswith("src.kit.") and req.match_info["path"] == "bundle.json":
+        # a kit-built place's source bundle is made on demand, as every reader of it does (draft/io.py `_kit`)
+        from tools.places.kit_intake import ensure_bundle
+        await asyncio.get_running_loop().run_in_executor(None, ensure_bundle, bid, cfg.out / "bundles")
     from tools.places import variant
     p = inside(cfg.out / "bundles" / variant.bundle(bid), req.match_info["path"])   # a variant: its place's ground
     if p and req.match_info["path"] == "bundle.json" and bid.split(".", 1)[0] in ("draft", "ground"):

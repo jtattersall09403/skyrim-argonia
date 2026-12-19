@@ -55,3 +55,19 @@ def test_ground_cells_go_to_one_place_and_edges_agree():
     assert not cells_a & cells_b and (1, 1) in cells_b and (0, 0) in cells_a
     r00 = next(r for r in got["a"] if r["cell"] == [0, 0])
     assert len(r00["verts"]) == 33 * 33 and {v[2] for v in r00["verts"]} == {72.0}
+
+
+def test_studio_serves_a_kit_source_bundle_made_on_demand(tmp_path, monkeypatch):
+    """The studio page asks for src.kit.<place> first; the server makes it as every other reader does."""
+    import asyncio
+    from types import SimpleNamespace
+
+    from tools.places.studio import server
+
+    made = []
+    monkeypatch.setattr(K, "ensure_bundle", lambda bid, root: made.append((bid, root)) or True)
+    cfg = SimpleNamespace(out=tmp_path)
+    req = SimpleNamespace(match_info={"bundle_id": "src.kit.giovesse", "path": "bundle.json"}, app={"cfg": cfg})
+    resp = asyncio.run(server.bundle_file(req))
+    assert made == [("src.kit.giovesse", tmp_path / "bundles")]
+    assert resp.status == 404   # nothing made in this empty folder: the usual answer, never an error
