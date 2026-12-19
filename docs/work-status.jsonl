@@ -1134,3 +1134,4 @@
 {"item": "ask:i131-7", "state": "start", "by": "lead: far hills and steep faces are walk steps (world-131.md); roads on the map done by the map lane", "evidence": "lead: far hills and steep faces are walk steps (world-131.md); roads on the map done by the map lane", "at": "2026-12-19T19:50:07Z"}
 {"item": "ask:i131-24", "state": "start", "by": "lead: grass ground trial at the walk (world-131.md stands)", "evidence": "lead: grass ground trial at the walk (world-131.md stands)", "at": "2026-12-19T19:50:25Z"}
 {"item": "ask:i131-watch-tower-loot", "state": "start", "by": "place-drafter a166962c5e9fb5283 (South Watch)", "evidence": "place-drafter a166962c5e9fb5283 (South Watch)", "at": "2026-12-19T20:13:26Z"}
+{"item": "ask:i131-40:landed", "state": "done", "evidence": "8e386d65d; page https://claude.ai/artifact/XUA1WeE9xy2A8tAeiRVwah", "at": "2026-12-19T20:49:22Z"}
