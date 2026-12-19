@@ -951,3 +951,4 @@
 {"item": "ask:i128-66:seen", "state": "done", "evidence": "province far landscape with grass at 25% made on the play machine 2026-12-19 (job lod128b-prov5 rc 0, 98b13c924); stills ~/.argonia/state/lod-128b-stills/r-ANWSpot*.jpg, d-near.jpg", "at": "2026-12-19T05:15:59Z"}
 {"item": "ask:i128-67:seen", "state": "done", "evidence": "C: grown 150 to 178 GB, 50.6 GB free after the province far landscape (lod-128b.md)", "at": "2026-12-19T05:16:07Z"}
 {"item": "ask:i128-59:landed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:10Z"}
+{"item": "ask:i128-59:deployed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:18Z"}
