@@ -25,6 +25,10 @@ How the picture is made (all distances are game units, 1/70 m; a cell is 4096 un
    leafy green against bare (leafless/leefless/dead/dry/twig/trunk) to preview an 'Ultra tree LOD'.
 Water: heightmap at or under the water level, a dark colour lit by ambient only.
 
+7. Roads: `--tex 256` samples the ground at the LOD32 texture's texel (a cell is 32 texels a side of 8, 512 units), so
+   a road narrower than a texel is averaged into the ground around it as xLODGen's bake does; `--roads` applies
+   tools/newworld/maproads.py, the pass the world-lod run puts over the LOD32 textures, at that texel size.
+
 What it cannot show: the game's tonemapping and HDR, clouds, the exact terrain and fog shader (the Community Shaders
 blend), per-texel detail of the LOD32 texture (mean colours only), the look of billboards, and any lighting of the
 game weathers. It is a way to pick values; one game still confirms them.
@@ -305,6 +309,16 @@ def load_world(per: int) -> dict:
     return {"ground": ground, "h": h, "man": man, "origin": origin, "per": per, "water": man.get("water", 0.0)}
 
 
+def with_roads(world: dict, ratio: float | None = None) -> dict:
+    """The world with our road emphasis pass (tools/newworld/maproads.py) applied at the ground's texel size."""
+    from tools.newworld import maproads
+    cov = maproads.cover_grid(world["per"], world["man"])
+    rows = min(cov.shape[0], world["ground"].shape[0])
+    g = world["ground"].copy()
+    g[:rows] = maproads.emphasise(g[:rows], cov[:rows], maproads.ROAD_RATIO if ratio is None else ratio)
+    return {**world, "ground": g}
+
+
 def preview(world: dict, params: dict, height: float, window=None, size=(1400, 900), trees=False) -> np.ndarray:
     man = world["man"]
     window = window or (man["cx0"], man["cy_bottom"], man["cx0"] + man["cells_x"], man["cy_top"] + 1)
@@ -321,12 +335,17 @@ def main(argv=None) -> int:
     ap.add_argument("--height", type=float, default=160000)
     ap.add_argument("--window", nargs=4, type=int, metavar=("X0", "Y0", "X1", "Y1"), help="cells, west south east north")
     ap.add_argument("--scale", type=int, default=4, help="samples a cell (divides 32)")
+    ap.add_argument("--tex", type=int, help="the LOD32 ground texture's side in px: the ground is sampled at that texel "
+                    "size (256 is Tamriel's: 8 samples a cell, 512 units), as the map draws it")
+    ap.add_argument("--roads", action="store_true", help="apply our road emphasis pass (maproads.py)")
     ap.add_argument("--size", nargs=2, type=int, default=[1400, 900])
     ap.add_argument("--trees", action="store_true")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     from PIL import Image
-    world = load_world(a.scale)
+    world = load_world(a.tex // 32 if a.tex else a.scale)
+    if a.roads:
+        world = with_roads(world)
     names = a.compare or [a.params]
     ims = [preview(world, load_params(n), a.height, a.window, tuple(a.size), a.trees) for n in names]
     img = np.concatenate(ims, 1) if len(ims) > 1 else ims[0]

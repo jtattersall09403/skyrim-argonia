@@ -1,0 +1,66 @@
+"""maproads: road share per texel, the emphasis and the DDS it writes (uncompressed, full mips)."""
+import struct
+
+import numpy as np
+
+from tools.newworld import maproads as mr
+
+GRID = {"cx0": 0, "cy_top": 31}
+
+
+def road_field(n=1024):
+    """One tile of vertices: a north-south major road down column 100 (distance in dm from its centre line)."""
+    cols = np.arange(n)
+    d = np.abs(cols - 100) * 18.3                       # a vertex is 128 units, 18.3 dm
+    return np.tile(d, (n, 1)).astype(np.float32), np.ones((n, n), np.uint8)
+
+
+def test_cover_marks_the_road_texel_only():
+    road, cls = road_field()
+    cov = mr.cover_for(road, cls, GRID, 0, 0, 256)       # 4 vertices a texel
+    assert cov.shape == (256, 256)
+    assert cov[:, 25].min() > 0                           # column 100 / 4 = texel 25
+    assert cov[:, 25].max() <= 1
+    assert cov[:, 60].max() == 0                          # open ground
+    assert cov[:, 25].mean() < 1                          # a 6.9 m road is under one 512-unit texel
+
+
+def test_cover_outside_the_land_is_zero():
+    road, cls = road_field()
+    cov = mr.cover_for(road, cls, GRID, 640, 0, 256)
+    assert not cov.any()
+
+
+def test_emphasis_darkens_roads_to_the_ratio_and_never_lightens():
+    rgb = np.full((12, 12, 3), 0.5, np.float32)
+    cov = np.zeros((12, 12))
+    cov[4, 4], cov[9, 9] = 1.0, 0.1
+    out = mr.emphasise(rgb, cov, ratio=0.75)
+    assert np.allclose(out[4, 4], 0.5 * 0.75)
+    assert np.allclose(out[0, 0], 0.5)                    # far from a road: untouched
+    assert 0.5 * 0.75 < out[4, 5, 0] < 0.5                # its neighbour is drawn into the line
+    assert 0.5 * 0.75 < out[9, 9, 0] < 0.5
+    assert (out <= rgb + 1e-9).all()
+
+
+def test_dds_is_uncompressed_with_the_full_mip_chain(tmp_path):
+    rng = np.random.default_rng(1)
+    rgb = rng.random((256, 256, 3)).astype(np.float32)
+    p = tmp_path / "t.dds"
+    p.write_bytes(mr.dds_bytes(rgb))
+    h, w, _, _, mip = struct.unpack_from("<5I", p.read_bytes(), 12)
+    assert (h, w, mip) == (256, 256, 8)
+    assert mr.dds_mips(p) == 8
+    back = mr.read_dds(p)
+    assert np.abs(back - rgb).max() < 1 / 255
+    assert p.stat().st_size == 128 + sum(4 * (256 >> i) ** 2 for i in range(8))
+
+
+def test_cover_grid_takes_a_land_with_one_vertex_more_than_its_cells():
+    road = np.full((1025 + 1024, 33), 9999, np.float32)     # the land's vertex rows run one past its cells'
+    cls = np.zeros(road.shape, np.uint8)
+    road[300:700, 10] = 0
+    cls[300:700, 10] = 2
+    cov = mr.cover_grid(8, {"cells_x": 1, "cells_y": 64}, road, cls)
+    assert cov.shape == (512, 8)
+    assert cov[75:170, 2].min() > 0 and cov[:, 3:].max() == 0

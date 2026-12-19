@@ -61,11 +61,17 @@ ground at LOD32, the objects at LOD16 (the game's `[MapMenu] uLockedObjectMapLOD
 texture (Tamriel's road meshes carry no LOD; its roads are painted ground baked into the far ground's texture). So the
 build that gives the map its trees, buildings and roads must hold:
 
-- the roads: the `terrain` step (xLODGen) bakes the world file's ground paint, the road paint among it, into the far
-  ground's textures, and the map draws the LOD32 ones; so the roads reach the map when `terrain` runs on a world file
-  that holds the road paint, with its textures at LOD8, LOD16 and LOD32 made with mip levels (Tamriel's: 256 px,
-  eight mips; ours of the last run, DXT1 with none). xLODGen keeps its texture options only in its window, so the
-  `terrain` step's settings must carry the mip choice and its check must read every LOD32 texture's mip count (owed);
+- the roads: the map draws the LOD32 ground textures, which are 256 px for 32 cells a side (512 units a texel) in
+  Tamriel's, uncompressed with eight mips. Tamriel's roads show in them as dark lines one to three texels wide, about
+  a quarter darker than the ground beside (0.75 of its luminance, measured from its textures). Our roads are ground
+  paint 4 to 7 m wide (280 to 480 units, under one texel), which xLODGen's bake averages into the ground around them
+  (road texels 1.24 times the luminance of the ground beside, under the ground's own noise), so they do not read.
+  After `terrain`, our own pass `python -m tools.newworld.maproads apply <the terrain output>` reads each LOD32
+  texture, takes the share of every texel a road covers from `landcover/road.npy`, takes that share to 0.6 of the
+  ground beside it (Skyrim's 0.75 is barely a line once the map's haze flattens it in the preview; 0.55 reads plainly), and writes the texture uncompressed with its eight mips; it keys on the terrain key and the road
+  field. Judge a change of its numbers off-game: `python -m tools.newworld.mappreview --tex 256 --roads --height
+  50000` and `160000` against the same without `--roads`, over a city and a road between two places. The check reads
+  every LOD32 texture's size and mip count;
 - trees: standard tree LOD is hidden on the map (dyndolod.info Help/Ultra-Tree-LOD: "By default the map shows object LOD
   from LOD level 16, so billboard trees at that level can appear"). So the `dyndolod` settings tick Ultra
   (`dyndolod.tick`, which `lod.ps1` ticks beside the unticks) and the plan writes a tree rule for each planned tree's
@@ -74,10 +80,14 @@ build that gives the map its trees, buildings and roads must hold:
   the leafy ones and both above the object rules. The mangrove bases (01MANGROVE*) are never marked bare here; their
   look is the world lane's;
 - buildings: a place's large statics (the `PLACE_MAGNITUDE` rule: a house, a tower, a temple, a hull) are drawn at LOD4,
-  LOD8 and LOD16 by their full-model rule, each block held to Tamriel's own LOD16 p90, measured from its 48 LOD16 `.bto`
-  (p50 4,301, p90 14,748, max 24,508 triangles; `lodplan.BUDGET[16]`). Largest first: a block that would pass the budget
-  drops its smallest buildings' LOD16 and LOD8 and keeps their LOD4 rule. Each place's key buildings flagged as
-  landmarks keep their own LOD16 rule. A place with nothing at LOD16 is bare on the map;
+  LOD8 and LOD16 by their full-model rule; a place's building under that floor (a hut, a small house, a wall run, a
+  gate, a watchtower: a building word in its model path, from 450 units across and 100 high; never a boat, dock,
+  tent, post, rock or plant: `lodplan.is_building`) and a large one the LOD4 budget refused are drawn at LOD16 alone,
+  by the full model when the block has room, else by a derived LOD model (`lodmodels.py`, shrunk to the room left),
+  owed until it is made. Every block is held to Tamriel's own LOD16 p90, measured from its 48 LOD16 `.bto` (p50 4,301,
+  p90 14,748, max 24,508 triangles; Whiterun's block carries 20,323, Riften's 10,827 to 15,818: `lodplan.BUDGET[16]`).
+  Largest first, so a block past the budget drops its smallest buildings first. A place's landmarks keep their own
+  LOD16 rule. A place with nothing at LOD16 is bare on the map;
 - a map session in the read-back (section 8): a still of the map over the province (buildings and green trees over Helstrom and Gideon at the highest and lowest zoom), the south coast at the camera's
   lowest pan, and a road between two places, judged against a still of Skyrim's map.
 
