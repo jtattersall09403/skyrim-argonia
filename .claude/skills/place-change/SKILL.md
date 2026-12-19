@@ -219,11 +219,20 @@ moved or raised whole), each the leaf of the frame it now stands in at that fram
 any door no maker's pair decides. A batch or a rebase never writes a door row from its own older copy: the draft
 check fails a door row set back to what main had before it changed it; take main's row and make the change on it.
 
-The order of a change's checks, cheapest first:
-1. After each hand change, the rules it reaches, in seconds: `tooling/check_my_place.sh <place> --only seat,life,doors,glaze,floating` (any of them: seat heights, people at work and shops open, every door, the rooms' plain walls, nothing floating or buried), every red at once; mend them before going on.
-2. When the batch is done, the scoped check of the rows it changed: `tooling/check_my_place.sh <place> --only <the checks those rows reach>` (minutes: Helstrom's doors and footing in about seven, which finds all but a few of a full run's faults); mend what it names.
-3. The full check once: a change to a place's people, work stops, walks or outdoor pieces is finished only when the place has been made in your own worktree and all its checks run on it: `tooling/job_guard.sh run <name> -- tooling/check_my_place.sh <place>`.
-4. Main taken in once, just before landing (`git rebase origin/main`), then `make land GATE_BASE=origin/main` and `tooling/land.sh <worktree>`; never a rebase between tries, which makes the full check run again for others' changes. Every row of the table it prints must read ok; a red row is mended before the change goes to main. The tests are listed by kind of change in docs/design/what-your-change-is-tested-on.md.
+The order of a change's checks:
+1. Before starting, take main: `git rebase origin/main`. When main holds a world run your branch lacks, the lane
+   check says so in its first second; after the rebase run `python -m tools.places refresh <place>` and commit what
+   it changed, so your rows stand on the world they will land on.
+2. After each hand change, the lane check's own place step: `tooling/check_my_place.sh <place>` (the rows your branch
+   changed since main and the rules they reach: seat, floating, lights, signs, ways, doors of the rooms whose doors
+   changed, life, glaze, promises). Each `FAIL` line is yours: mend it before the next change. A line marked main's
+   is not yours and never blocks; it is carded to the change that made it. `--only <rules>` runs rules over the
+   whole place when you want a wider look.
+3. `make land GATE_BASE=origin/main` (it runs step 2 again, with the other quick steps) and `tooling/land.sh
+   <worktree>`. Nothing is built before landing: the place's game files and every built check run after it, and a red
+   there comes back to you as a card. `tooling/check_my_place.sh <place> --whole` (under job_guard) builds and checks
+   the place in your worktree when you want the built checks first; it is never a step of landing. The tests are
+   listed by kind of change in docs/design/what-your-change-is-tested-on.md.
 
 The commit-msg hook (every worktree; `bash tooling/guards/install_hooks.sh` installs it) refuses a message with a cure line missing, and prints the line to paste, including the verbatim `Caused-by:` quote; a place check on tooling behind main's is refused with `git rebase origin/main` before it queues.
 

@@ -1,0 +1,308 @@
+"""`python -m tools.places.lanecheck <place> [--base origin/main]`: the place step of the lane check, and the look a
+place agent runs after each hand change. It judges only what this branch changed in the place:
+
+1. the place's rows changed since the merge base (every *.jsonl row by its id; any other place file reaches every
+   rule), from this branch's own commit plus the working tree;
+2. the draft check's scoped rules those rows reach (tools/places/draft/check.py `scoped`: seat, floating, lights,
+   signs, ways, doors, life, glaze, promises), in seconds;
+3. the same rules over the place's files as they stand at the merge base (exported from git, never another tree),
+   so each finding is attributed: new at this branch's commit is the lane's own and blocks; one the merge base
+   already has is main's, printed apart with the last commit on main that touched the place, written to the
+   main's-findings ledger for the owner of that change, and never blocks.
+
+The whole build and every built check of the place run after landing, in the shared test (tooling/ready_build.sh);
+`tooling/check_my_place.sh <place> --whole` runs them in a worktree when a lane wants them first.
+Exit 0 when the lane's own findings are none.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+from io import BytesIO
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state"))
+MAINS = "mains-findings.jsonl"
+ALL = ("seat", "floating", "lights", "signs", "ways", "doors", "life", "glaze", "promises")
+# the place files no rule reads (logs, notes, owed lists the built checks read, form ids): they reach nothing
+QUIET = re.compile(r"(^|/)(edits|agent-edits)/|timelog.*\.jsonl$|walk-faults\.jsonl$|formids(\.\d+)?\.json$|\.md$|"
+                   r"\.sh$|talk-seen\.jsonl$|localmap\.json$")
+# which rules a changed file reaches (the first match); a file matched by none reaches every rule
+REACH = (
+    (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "floating", "lights", "signs", "ways", "doors"}),
+    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze"}),
+    (re.compile(r"^spaces/"), {"doors", "glaze"}),
+    (re.compile(r"^land\.jsonl$"), {"seat", "floating", "signs", "ways"}),
+    (re.compile(r"^clear\.jsonl$|^paint\.jsonl$"), {"ways", "floating"}),
+    (re.compile(r"^paths\.jsonl$|^approaches\.json$"), {"ways", "doors"}),
+    (re.compile(r"^people\.jsonl$|^states\.jsonl$|^runner\.json$"), {"life", "promises"}),
+    (re.compile(r"^promises\.jsonl$|^quests\.jsonl$"), {"promises"}),
+    (re.compile(r"^rulings\.jsonl$|^glaze_owed\.jsonl$"), {"glaze"}),
+    (re.compile(r"^signs?_owed\.jsonl$|^scales_owed\.jsonl$|^edges_owed\.jsonl$"), {"signs"}),
+    (re.compile(r"^ledger\.jsonl$"), {"seat"}),
+)
+
+
+def git(*a: str, repo: Path = ROOT) -> str:
+    return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True).stdout
+
+
+def state_dir() -> Path:
+    return STATE
+
+
+def merge_base(base: str, repo: Path = ROOT) -> str:
+    return git("merge-base", "HEAD", base, repo=repo).strip()
+
+
+def changed_files(pid: str, mb: str, repo: Path = ROOT) -> list[str]:
+    """The place's files this branch changed since `mb` (its commits and its working tree), relative to the place."""
+    pre = f"newworld/places/{pid}/"
+    out = set(git("diff", "--name-only", mb, "--", pre, repo=repo).split())
+    out |= set(git("ls-files", "--others", "--exclude-standard", "--", pre, repo=repo).split())
+    files = sorted(f[len(pre):] for f in out if not QUIET.search(f[len(pre):]))
+    if "place.json" in files and place_keys(pid, mb, repo) <= QUIET_KEYS:
+        files.remove("place.json")   # only its bookkeeping moved (the agent saves it has applied)
+    return files
+
+
+QUIET_KEYS = {"agent_saves_applied"}   # place.json keys no rule reads
+
+
+def place_keys(pid: str, mb: str, repo: Path = ROOT) -> set[str]:
+    """The top-level keys of place.json this branch changed."""
+    p = repo / "newworld/places" / pid / "place.json"
+    try:
+        old = json.loads(git("show", f"{mb}:newworld/places/{pid}/place.json", repo=repo) or "{}")
+        new = json.loads(p.read_text()) if p.exists() else {}
+    except ValueError:
+        return {"?"}
+    return {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)}
+
+
+def rules_reached(files: list[str]) -> set[str]:
+    got: set[str] = set()
+    for f in files:
+        hit = next((r for pat, r in REACH if pat.search(f)), None)
+        if hit is None:
+            return set(ALL)
+        got |= hit
+    return got
+
+
+def _ids(text: str) -> dict[str, str]:
+    rows = {}
+    for ln in text.splitlines():
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("id") is not None:
+            rows[str(r["id"])] = ln
+    return rows
+
+
+def changed_ids(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> set[str]:
+    """Every row id of a changed jsonl file that this branch added, removed or rewrote."""
+    out: set[str] = set()
+    for f in files:
+        if not f.endswith(".jsonl"):
+            continue
+        p = repo / "newworld/places" / pid / f
+        old = _ids(git("show", f"{mb}:newworld/places/{pid}/{f}", repo=repo))
+        new = _ids(p.read_text()) if p.exists() else {}
+        out |= {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)}
+    return out
+
+
+def door_spaces(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> set[str]:
+    """The spaces whose doors this branch's rows reach: for each changed door row (old or new, of any space) its space
+    and the space it leads to. Empty: no door row changed, and the door rules have nothing of this branch's to judge."""
+    got: set[str] = set()
+    for f in files:
+        parts = f.split("/")
+        if parts[0] != "spaces" or len(parts) < 3 or not f.endswith("refs.jsonl"):
+            if parts[0] == "spaces" and len(parts) >= 3:
+                got.add(parts[1])    # a room's other files (its cell, its copy) reach its doors
+            continue
+        p = repo / "newworld/places" / pid / f
+        old = _ids(git("show", f"{mb}:newworld/places/{pid}/{f}", repo=repo))
+        new = _ids(p.read_text()) if p.exists() else {}
+        for k in old.keys() | new.keys():
+            if old.get(k) == new.get(k):
+                continue
+            for ln in (old.get(k), new.get(k)):
+                r = json.loads(ln) if ln else {}
+                if r.get("kind") == "door" or r.get("door"):
+                    got.add(parts[1])
+                    if (r.get("door") or {}).get("to_space"):
+                        got.add(r["door"]["to_space"])
+    return got
+
+
+def export_base(pid: str, mb: str, dest: Path, repo: Path = ROOT) -> Path:
+    """The place's files at the merge base, from git (the place folder and the shared rulings), under dest."""
+    for path in (f"newworld/places/{pid}", "newworld/places/rulings.jsonl"):
+        blob = subprocess.run(["git", "-C", str(repo), "archive", mb, "--", path], capture_output=True).stdout
+        if blob:
+            with tarfile.open(fileobj=BytesIO(blob)) as t:
+                t.extractall(dest, filter="data")
+    return dest / "newworld/places"
+
+
+def norm(f: str) -> str:
+    """A finding compared by its words: its figures (heights, distances, coordinates) moved by a few units between two
+    runs are the same finding."""
+    return re.sub(r"(?<![\w.])-?\d+(\.\d+)?(?![\w.])", "#", f)
+
+
+def attribute(head: list[str], base: list[str]) -> tuple[list[str], list[str]]:
+    """(the lane's own findings, main's): a finding the merge base already has is main's."""
+    had = {norm(f) for f in base}
+    return [f for f in head if norm(f) not in had], [f for f in head if norm(f) in had]
+
+
+def last_main_commit(pid: str, mb: str, repo: Path = ROOT) -> str:
+    return git("log", "-1", "--format=%h %an: %s", mb, "--", f"newworld/places/{pid}", repo=repo).strip()
+
+
+def record_mains(pid: str, found: list[str], commit: str, state: Path | None = None) -> int:
+    """main's findings into the ledger, one row a place and finding (a finding already there is not written again);
+    the tick readings show them as owed by the owner of that change. Returns how many were new."""
+    state = state or STATE
+    led = state / MAINS
+    seen = set()
+    if led.exists():
+        for ln in led.read_text().splitlines():
+            try:
+                r = json.loads(ln)
+                seen.add((r["place"], norm(r["finding"])))
+            except (ValueError, KeyError):
+                continue
+    new = [f for f in found if (pid, norm(f)) not in seen]
+    if new:
+        state.mkdir(parents=True, exist_ok=True)
+        with led.open("a") as fh:
+            for f in new:
+                fh.write(json.dumps({"place": pid, "finding": f, "commit": commit, "at": time.strftime("%Y-%m-%d %H:%M"),
+                                     "card": f"main-red:{pid}"}) + "\n")
+    return len(new)
+
+
+def mains_owed(state: Path | None = None) -> list[str]:
+    """The main's-findings ledger by place: one line a place with its count and the commit that last touched it, owed
+    by the owner of that change until a lane check of the place with every rule no longer finds them."""
+    state = state or STATE
+    led = state / MAINS
+    by: dict[str, list[dict]] = {}
+    for ln in led.read_text().splitlines() if led.exists() else []:
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if r.get("kind") == "close":
+            by.pop(r["place"], None)
+        else:
+            by.setdefault(r["place"], []).append(r)
+    return [f"{pid}: {len(rs)} finding(s) of main's (first: {rs[0]['finding'][:90]}; last place commit {rs[-1]['commit'][:60]}): "
+            "owed by that change's lane" for pid, rs in sorted(by.items())]
+
+
+def close_mains(pid: str, state: Path | None = None) -> None:
+    state = state or STATE
+    with (state / MAINS).open("a") as fh:
+        fh.write(json.dumps({"place": pid, "kind": "close", "at": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
+
+
+def kw(rule: str, spaces: set[str] | None, rows: set[str] | None) -> dict:
+    return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways") else {}
+
+
+def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> int:
+    t0 = time.time()
+    mb = merge_base(base, repo)
+    if not mb:
+        print(f"lanecheck {pid}: no merge base with {base}")
+        return 2
+    files = changed_files(pid, mb, repo)
+    if not files:
+        print(f"lanecheck {pid}: no place file this branch changed reaches a rule: nothing to judge")
+        return 0
+    rules = rules_reached(files)
+    ids = changed_ids(pid, mb, files, repo)
+    spaces = None if any(rules_reached([f]) == set(ALL) for f in files) else door_spaces(pid, mb, files, repo)
+    if scoped is None:
+        from tools.places.draft import check as dcheck
+        from tools.places.draft import io
+        io.READ_ONLY = True   # one parse a bundle for both runs
+        scoped = dcheck.scoped
+    head: list[str] = []
+    by_rule: dict[str, list[str]] = {}
+    took = []
+    whole = any(rules_reached([f]) == set(ALL) for f in files)
+    own = None if whole else ids    # the exterior rows floating judges (None: every row)
+    if spaces == set() and "doors" in rules:
+        rules = rules - {"doors"}   # no door row changed: the door rules judge nothing of this branch's
+    for rule in sorted(rules):   # one rule at a time: its time said, and only a rule with findings judged at the base
+        t = time.time()
+        got = scoped(pid, {rule}, **kw(rule, spaces, own))
+        took.append(f"{rule} {time.time() - t:.0f}s")
+        print(f"lanecheck {pid}: {took[-1]}, {len(got)} found", file=sys.stderr, flush=True)
+        head += got
+        by_rule[rule] = got
+    # a finding that names a row this branch changed is the branch's own; any other is judged at the merge base
+    named = re.compile(r"[\w.]+")
+    ours = [f for f in head if ids & set(named.findall(f))]
+    rest = [f for f in head if f not in ours]
+    red = {rule for rule, fs in by_rule.items() if set(fs) & set(rest)}
+    base_found: list[str] = []
+    if red:
+        with tempfile.TemporaryDirectory(prefix="lanecheck-") as tmp:
+            bplaces = export_base(pid, mb, Path(tmp), repo)
+            if (bplaces / pid / "place.json").exists():
+                t = time.time()
+                base_found = [f for rule in sorted(red) for f in scoped(pid, {rule}, places=bplaces, **kw(rule, spaces, own))]
+                took.append(f"merge base ({','.join(sorted(red))}) {time.time() - t:.0f}s")
+    mine, mains = attribute(rest, base_found)
+    mine = ours + mine
+    print(f"lanecheck {pid}: {len(files)} changed files, {len(ids)} changed rows; rules {', '.join(took)}")
+    for f in mine:
+        print(f"FAIL {f}")
+    if mains:
+        commit = last_main_commit(pid, mb, repo)
+        n = record_mains(pid, mains, commit)
+        print(f"main's, not this branch's ({len(mains)}; on main at {mb[:9]}, last place commit {commit}; "
+              f"{n} new in {state_dir() / MAINS}):")
+        for f in mains:
+            print(f"  main's: {f}")
+    if not mains and rules == set(ALL) and (state_has := (state_dir() / MAINS)).exists() and f'"place": "{pid}"' in state_has.read_text():
+        close_mains(pid)   # main's earlier findings here are gone
+    print(f"lanecheck {pid}: {'PASS' if not mine else f'{len(mine)} of this branch'} ({time.time() - t0:.0f} s)")
+    return 1 if mine else 0
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    base = "origin/main"
+    if "--base" in argv:
+        i = argv.index("--base")
+        base = argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
+    if not argv:
+        print(__doc__)
+        return 2
+    rc = 0
+    for pid in argv:
+        rc = max(rc, run(pid, base))
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

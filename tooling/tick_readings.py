@@ -230,6 +230,22 @@ def duty_reds() -> tuple[list[str], list[str], list[str]]:
     return lines or ["red lessons: nothing owed"], lines if rc else [], []
 
 
+def duty_lane_reds() -> tuple[list[str], list[str], list[str]]:
+    """A lane whose lane check went red twice or more today (tooling/lane_reds.py), with each red's cause class."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import lane_reds
+    owed = lane_reds.owed()
+    return owed or ["no lane red twice today"], owed, []
+
+
+def duty_mains_findings() -> tuple[list[str], list[str], list[str]]:
+    """Findings a lane check attributed to main (tools/places/lanecheck.py), owed by the owner of that change."""
+    sys.path.insert(0, str(REPO))
+    from tools.places import lanecheck
+    owed = lanecheck.mains_owed()
+    return owed or ["no finding of main's owed"], owed, []
+
+
 def duty_inbox() -> tuple[list[str], list[str], list[str]]:
     rc1, unread = run([PY, "tooling/owner_inbox.py", "--unread"])
     rc2, items = run([PY, "tooling/owner_inbox.py", "--items"])
@@ -294,7 +310,8 @@ def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
     prev = last_row(ledger)
     since = prev.get("t", now - TICK_S)
     duties = {"jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
-              "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "inbox": duty_inbox, "walk": duty_walk,
+              "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "lane_reds": duty_lane_reds,
+              "mains_findings": duty_mains_findings, "inbox": duty_inbox, "walk": duty_walk,
               "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since)}
     got = {}
     for name, fn in duties.items():

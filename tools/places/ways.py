@@ -505,12 +505,13 @@ def plan_box(p: dict, C0: np.ndarray):
 
 
 def blockers(files: dict, pieces: list[dict], ground, spots: list[dict] = (), mesh=None,
-             road: RoadPaint | None = None) -> list[dict]:
+             road: RoadPaint | None = None, only: set[str] | None = None) -> list[dict]:
     """Every solid thing or spot standing in a way: [{way, id, edid, kind, at: [x, y, z], from_middle, reason?}],
     one per (way, thing), at its point nearest the way's middle; `reason` set when it is allowed (and so not a
     fault). `mesh`: the built walking mesh (`NavGrid`, `WalkableMesh`): the walked level is read on it, and a thing
     counts only where the mesh runs under it (`_on_mesh`); without it (`look probe` before a build) the levels are
-    read from the pieces (`levels`) and the way's width alone bounds it."""
+    read from the pieces (`levels`) and the way's width alone bounds it. `only`: just those ids judged as blockers
+    (a lane check's changed rows); every piece still gives the ways their walked levels."""
     solid = [p for p in pieces if p.get("model") and p.get("resolved", True) and not p.get("missing")
              and (p.get("kind") or "") not in NO_SOLID_KINDS | {"door"} and not effect(p)
              and kind_of(p) not in NO_BODY_CLASSES and not has(p, NO_BODY_WORDS)]
@@ -555,6 +556,8 @@ def blockers(files: dict, pieces: list[dict], ground, spots: list[dict] = (), me
     on_road = road is not None and road.share and anchor
     # then each solid thing once: tested against the ways its box meets, and the road
     for p in solid:
+        if only is not None and p["id"] not in only:
+            continue
         a_, b_ = aabb(p)
         mine = [v for v in W if b_[0] >= v["lo"][0] and a_[0] <= v["hi"][0] and b_[1] >= v["lo"][1] and a_[1] <= v["hi"][1]]
         roadside = bool(on_road) and kind_of(p) not in LEVEL_CLASSES and \
@@ -660,13 +663,13 @@ def faults(files: dict, pieces: list[dict], ground, mesh=None, road: RoadPaint |
     return [line(b) for b in blockers(files, pieces, ground, spots(files), mesh, road) if not b.get("reason")]
 
 
-def place_faults(place_id: str, places=None, bundles=None, mesh=None) -> list[str]:
+def place_faults(place_id: str, places=None, bundles=None, mesh=None, only: set[str] | None = None) -> list[str]:
     """`faults` over the committed place files: its exterior rows (and the world's rows about it) as pieces, over
-    its ground with its land patches."""
-    return [line(b) for b in _place_blockers(place_id, places, bundles, mesh) if not b.get("reason")]
+    its ground with its land patches; `only`: just those rows judged as blockers."""
+    return [line(b) for b in _place_blockers(place_id, places, bundles, mesh, only) if not b.get("reason")]
 
 
-def _place_blockers(place_id: str, places=None, bundles=None, mesh=None) -> list[dict]:
+def _place_blockers(place_id: str, places=None, bundles=None, mesh=None, only: set[str] | None = None) -> list[dict]:
     from tools.places import edits
     from tools.places.draft import io
     from tools.places.draft.obvious import piece, _seen
@@ -695,7 +698,8 @@ def _place_blockers(place_id: str, places=None, bundles=None, mesh=None) -> list
     world = [dict(p, world=True) for p in (piece(r, bases) for r in look.world_rows(wrefs, bases)) if p.get("resolved")]
     if mesh is None:      # the place's last built walking mesh, when it has one
         mesh = NavGrid.load(Path(bundles).parents[0] / "nav" / f"{place_id}.json")
-    return blockers(files, pieces + world, G, spots(files), mesh, road_paint(place_id, bundles, places))
+    return blockers(files, pieces + world, G, [] if only is not None else spots(files), mesh,
+                    road_paint(place_id, bundles, places), only)
 
 
 def place_blockers(place_id: str, places=None, bundles=None, mesh=None) -> list[dict]:

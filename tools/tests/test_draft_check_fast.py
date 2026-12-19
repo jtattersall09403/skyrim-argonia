@@ -32,7 +32,7 @@ def test_a_seat_is_judged_to_the_grounds_own_step():
 def test_the_scoped_run_names_its_rules_and_refuses_others(capsys):
     assert C.main(["helstrom", "--only", "nonsense"]) == 2
     assert "--only" in capsys.readouterr().out
-    assert set(C.SCOPES) == {"seat", "life", "doors", "glaze", "floating"}
+    assert set(C.SCOPES) == {"seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises"}
 
 
 def test_check_my_place_passes_a_scoped_run_through():

@@ -81,10 +81,13 @@ def test_the_stamp_stands_over_the_canonical_rewrite_and_a_rebase_that_touches_n
     assert not S.stamped("outpost-m6-m66", root)
 
 
-def test_the_place_check_refusal_runs_first_in_the_lane_check():
+def test_the_lane_check_never_demands_a_whole_place_build():
+    """Owner, chat 2026-12-19: a place change joins main on its first lane check: the lane check judges the rows the
+    branch changed (tools/places/lanecheck.py); the place's whole build and built checks run after landing."""
     gate = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
     main = gate[gate.index("def main("):]
-    assert main.index("preflight(a.base)") < main.index("place's own check run") < main.index("tests (")
+    assert "\"tooling/place_stamp.py\", \"check\"" not in main and "draft_check(pid" not in main
+    assert "tools.places.lanecheck" in main
 
 
 def test_a_refusal_says_which_file_and_row_changed_since_the_check_that_passed(tmp_path, monkeypatch):

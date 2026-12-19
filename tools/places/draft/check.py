@@ -985,24 +985,53 @@ def _read_only(fn):
         io._LOADED.clear()
 
 
-SCOPES = ("seat", "life", "doors", "glaze", "floating")   # `draft check <place> --only a,b`: each in seconds
+SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises")   # `--only a,b`: seconds
 
 
-def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: Path = io.PLACES) -> list[str]:
+HOPS = 4   # a changed piece's supports followed this many touches deep (lantern, rope, limb's tree; board, arm, post)
+
+
+def holders(mine: list[dict], pool: list[dict], bases: dict) -> list[dict]:
+    """The pieces of `pool` that can hold up `mine`: those whose spheres (origin and the model's farthest corner)
+    touch one of them, followed HOPS touches deep, for `floating` over changed rows. A sphere is wider than the piece
+    in every turn, so no holder is missed; the grounding itself reads the real triangles."""
+    def sphere(r):
+        b = geom.bounds(r, bases)
+        rad = max(math.dist((0, 0, 0), (x, y, z)) for x in (b[0][0], b[1][0]) for y in (b[0][1], b[1][1])
+                  for z in (b[0][2], b[1][2])) if b else 64.0
+        return r["pos"], rad
+    sp = {id(r): sphere(r) for r in pool}
+    got, front = {id(r) for r in mine}, [sphere(r) for r in mine]
+    for _ in range(HOPS):
+        new = [r for r in pool if id(r) not in got
+               and any(math.dist(sp[id(r)][0], c) <= sp[id(r)][1] + rad + 64 for c, rad in front)]
+        if not new:
+            break
+        got |= {id(r) for r in new}
+        front = [sp[id(r)] for r in new]
+    return [r for r in pool if id(r) in got]
+
+
+def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: Path = io.PLACES,
+           spaces: set[str] | None = None, rows: set[str] | None = None) -> list[str]:
     """The rules named, alone, over the place as it stands, every red at once: seat (each exterior piece at the height
     its seat rule gives), life (people at their work, shops open, R28 to R34), doors (every door of every space),
-    glaze (the rooms' plain walls), floating (nothing floating, buried or a stand-in). The full check stays the one
-    that counts; this is the quick look after a hand change."""
+    glaze (the rooms' plain walls), floating (nothing floating, buried or a stand-in), lights (each light with its
+    fixture, a hanging lantern on its limb), signs (each sign and post fixed by its triangles, clear of a head),
+    ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list). `spaces`:
+    the doors of those spaces alone; `rows`: floating judged for those exterior rows alone, over what can hold them
+    up (`holders`). The lane
+    check (tools/places/lanecheck.py) runs those a change's rows reach; the full check runs after landing."""
     pdir = places / place_id
     place = json.loads((pdir / "place.json").read_text())
     out: list[str] = []
     refs = [r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
     G = grd = bases = None
-    if names & {"seat", "floating", "life"}:
+    if names & {"seat", "floating", "life", "lights", "signs", "ways"}:
         src = io.load(f"src.{place['source_id']}", bundles)
         grd = io.load(f"ground.{place_id}", bundles)
         bases = io.place_bases(src, grd, place)
-    if names & {"seat", "floating"}:
+    if names & {"seat", "floating", "signs", "ways"}:
         G = Ground.load(grd.path)
         G.apply_patches(io.read_jsonl(pdir / "land.jsonl"))
     if "seat" in names:
@@ -1014,9 +1043,16 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         from tools.places.draft import obvious
         from tools.places.look import piecekeep
         wrefs = grd.exterior.refs if grd.exterior else []
+        frefs, fw = refs, wrefs
+        if rows is not None:
+            mine = [r for r in refs if r["id"] in rows]
+            allb = {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}
+            held = {id(h) for h in holders(mine, refs + wrefs, allb)}
+            frefs, fw = [r for r in refs if id(r) in held], [w for w in wrefs if id(w) in held]
         with piecekeep.kept():
-            out += obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases},
-                                  G, wrefs, (place.get("draft") or {}).get("accepted_faults") or [])
+            got = obvious.faults(frefs, {**io.catalogue_bases({r["base"] for r in frefs + fw} - set(bases)), **bases},
+                                 G, fw, (place.get("draft") or {}).get("accepted_faults") or [])
+        out += got if rows is None else [f for f in got if f.split(" ", 1)[0] in rows]
     if "life" in names:
         from tools.places import life
         out += life.split_accepted([f for f in life.faults(life.load(place_id, places, bases=dict(bases)),
@@ -1024,10 +1060,24 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
                                     if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
     if "doors" in names:
         from tools.places.draft import doors
-        out += doors.place_faults(place_id, places, bundles)
+        out += doors.place_faults(place_id, places, bundles, spaces=spaces)
     if "glaze" in names:
         from tools.places import rulings
         out += rulings.check_place(place_id, places)
+    if "lights" in names:
+        out += light_checks(pdir, place, src, bases, refs)
+        from tools.places.draft import hang
+        if any(r.get("base") in hang.LANTERNS for r in refs):
+            out += hang.faults(refs, bases, *hang.measurers(bases))
+    if "signs" in names:
+        from tools.places import signhang
+        out += signhang.faults(refs, bases) + signhang.ratchet(signhang.sign_faults(refs, bases, G), pdir)
+    if "ways" in names:
+        from tools.places import ways
+        out += ways.place_faults(place_id, places, bundles, only=rows)
+    if "promises" in names:
+        from tools.places import promises as promise_list
+        out += promise_list.faults(place_id, pdir)
     return out
 
 

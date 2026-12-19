@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# Make the game files for the places your change touched, in your own tree, and run those places' checks on them:
-# the same checks, and the same table, as when the game files are made after a change reaches main.
+# The check a place agent runs after each hand change, and the lane check's place step: the rows this branch changed
+# since main and the rules they reach, a finding main already has printed apart as main's (tools/places/lanecheck.py).
 #
-#   tooling/job_guard.sh run <name> -- tooling/check_my_place.sh [<place> ...] [--keep "<reason>"]
+#   tooling/check_my_place.sh [<place> ...]                    seconds to a minute or two; what `make land` runs
+#   tooling/check_my_place.sh <place> --only seat,doors,...    those rules alone over the whole place
+#   tooling/job_guard.sh run <name> -- tooling/check_my_place.sh [<place> ...] --whole [--keep "<reason>"]
+#       the place's game files made in your own tree and every built check run on them, as the shared test runs them
+#       after landing: never a step before landing; for a lane that wants them first.
 #
 # The places are chosen by the change itself (tooling/place_set.py): those whose files changed against origin/main, plus
 # Helstrom and outpost m6 when shared build or check code changed; one named beyond them is dropped, said why.
@@ -26,8 +30,15 @@ if [ "${2:-}" = --only ]; then exec "$py" -m tools.places draft check "$1" --onl
 # the places are the ones this change owes (tooling/place_set.py: those whose files changed, plus the proving places when
 # shared build or check code changed); a place named beyond them is dropped with a line saying so, unless --keep
 # "<reason>"; with none owed, nothing is built
-keep=(); named=()
-while [ $# -gt 0 ]; do case "$1" in --keep) keep=(--keep "$2"); shift 2 ;; *) named+=("$1"); shift ;; esac; done
+keep=(); named=(); whole=""
+while [ $# -gt 0 ]; do case "$1" in --keep) keep=(--keep "$2"); shift 2 ;; --whole) whole=1; shift ;; *) named+=("$1"); shift ;; esac; done
+if [ -z "$whole" ]; then
+  if [ ${#named[@]} -eq 0 ]; then
+    mapfile -t named < <(git diff --name-only "$(git merge-base HEAD origin/main)" -- newworld/places/ | awk -F/ 'NF>3{print $3}' | sort -u)
+  fi
+  [ ${#named[@]} -gt 0 ] || { echo "check_my_place: no place's files changed on this branch: nothing to judge"; exit 0; }
+  exec "$py" -m tools.places.lanecheck "${named[@]}" --base origin/main
+fi
 mapfile -t places < <("$py" tooling/place_set.py "${named[@]}" "${keep[@]}")
 [ ${#places[@]} -gt 0 ] || { echo "check_my_place: this change owes no place's check (no place's files changed, no shared build or check code): nothing built"; exit 0; }
 set -- "${places[@]}"

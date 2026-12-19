@@ -147,17 +147,13 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     `handover` also needs the place's time log to have its phase markers (`place-system`, The time log), no blocker
     owed in a road or walk without its reason (`place-streets`), and no note the owner submitted still open past its
     answer time (`place-change`). A check stands for the files it was built from, by content: one another tree
-    built from identical files counts. Make the place and check it in your own worktree with `tooling/check_my_place.sh`
-    (under job_guard): the tool chooses the places from the change itself (those whose files changed, plus Helstrom and
-    outpost m6 when shared build or check code changed), drops any other place named with a line saying so, and prints
-    the table the game files are judged on, each place's check time and its wait for memory; every row must be ok. When the game
-    files cannot be made from your files (a failed write, as when two rows share one form id), it says so, checks
-    nothing and stamps nothing: cure the build first, then run it again. A red row of your own change ("NEW red of
-    this change") is mended before anything else, so the lane check follows only a green one: run them as
-    `tooling/check_my_place.sh <place_id> && make land GATE_BASE=origin/main`. The stamp is of the files in canonical
-    form, so the lane check's own reordering keeps it, and a rebase that brings in nothing of the place keeps it; a
-    rebase onto other lanes' landed code keeps it too while your own change to shared code is as it was checked, so
-    edit shared code before the check, never after it, or the places it reaches are owed again.
+    built from identical files counts. Before landing, the lane check judges the rows the change made
+    (`tooling/check_my_place.sh <place_id>`, the same command a place agent runs after each hand change; place-change,
+    Finishing a change): every `FAIL` it prints is mended, a finding marked main's is left to the change that made it.
+    The place's game files and its built checks run after landing, in the shared test, which cards a red back to the
+    lane that made it; `tooling/check_my_place.sh <place_id> --whole` (under job_guard) makes and checks them in the
+    worktree, the tool choosing the places (those whose files changed, plus Helstrom and outpost m6 when shared build
+    or check code changed) and printing the table the game files are judged on; every row must be ok before handover.
     The place goes to `place-people`.
 14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
     mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean; after the deploy, one whole walk.
@@ -175,8 +171,8 @@ finding is accepted after looking, as below.
 A finding that is right as built after looking is accepted with what was seen (a reason of at least a sentence),
 shown apart and never failing. An accepted entry or an owed row (`footing_owed.jsonl`, `doors_owed.jsonl`,
 `glaze_owed.jsonl`) lives only as long as its finding: a change that moves, raises, seats or removes what one names
-deletes that entry or row in the same commit, and `tooling/check_my_place.sh <place>` is run on the change before it
-lands so every entry it calls stale is deleted then (`python -m tools.places.owedlist drop …` for an owed row):
+deletes that entry or row in the same commit, and `tooling/check_my_place.sh <place> --whole` is run on the change
+before handover so every entry it calls stale is deleted then (`python -m tools.places.owedlist drop …` for an owed row):
 
 - a game files check's (`overlap`, `doors`, `clear`, `nordic`): `place.json` `draft.accepted_checks` `[{check, ids, why}]`;
 - a unit's flag: `draft.accepted` `[{unit, flag, why}]` (`place-site`);

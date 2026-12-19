@@ -606,16 +606,16 @@ stale beyond this build. The order keeps every long job on a world file that can
    run whole before landing: `pytest $(grep -rl stack.ps1 tools/tests tooling/tests)`. A marker the built map data holds
    and the world file lacks or has wrong is a fault, said first by the update: cure it with `run --patch` over the
    stage that moved it, never by hand.
-5. **Each built place the run left stale**, before any LOD is built over it. The shared test does this itself on
-   main: its next pass names each place the world moved under (`refresh --dry-run`), extracts its ground bundle
-   again, runs its `clearance` stage, then builds and checks it; a pass the run interrupted at a step runs again
-   with no verdict. Clear rows the pass's clearance changed are not its to commit: they are written as a patch under
-   `~/.argonia/state/clearance-owed/`, shown as that place's red row and woken to the lead, for the place's agent. By hand, in a lane: `python3 -m tools.places worldparts <place_id>` says whether the world
-   records under its ground bundle or its build moved, and which; a place it calls current needs nothing. With the
-   base fixed, only a world patch in the place's cells, a re-scattered plant or a changed navmesh rule moves them.
-   Refresh the stale ones together (`python3 -m tools.places refresh <place_id> ...` under the job guard): it
-   extracts each one's ground bundle again and runs its `clearance` stage, then builds and checks them on one plugin
-   (the skill `place-change`, After a world rebuild). `python3 -m tools.places ground-check <place_id>` passes once step 4 has sent the world file.
+5. **Each built place whose ground the run moved, brought level by the run**, before any LOD is built over it and
+   before any place lane meets it: whoever moves the world cures what it moves. A green run in the main tree does it
+   itself after step 1 (`rebuild.level_places`): each drafted place whose ground stamp moved (`python3 -m tools.places
+   worldparts <place_id>`: the world refs in its footprint, its cleared list, what is seated on a world thing) has its
+   ground bundle extracted again and its `clearance` stage run, and the place files that changed are committed with
+   the run (`world run: places brought level with it`). A place it names under `NOT ALL`, and every place after a run
+   outside the main tree, is brought level by the run's owner at once: `python3 -m tools.places refresh <place_id> ...`
+   under the job guard (the skill `place-change`, After a world rebuild), then commit the place files it changed.
+   A place lane never inherits this work: its lane check prints anything left as main's, and the run's owner cures
+   it. `python3 -m tools.places ground-check <place_id>` passes once step 4 has sent the world file.
    Then `streets` and the refresh again where pieces or doors moved or the `streets` check names a point off the
    network. Commit the place files a stage changed.
 6. **The LOD**, and with it the deploy of the place layer and the stack: the skill `world-lod`, sections 4 to 8.

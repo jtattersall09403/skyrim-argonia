@@ -42,15 +42,19 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 
 ## A place's people, work stops, walks or outdoor pieces
 
-A change to any of these is finished only when you have made that place's game files in your own tree and run its
-checks on them, as part of the work, like a walk: `tooling/check_my_place.sh <place>` (run it under
-tooling/job_guard.sh). It runs the very refresh the shared test runs for your change (it makes and checks again what your change made out of date) and prints the same table the game files are judged
-on after the change reaches main, one row a place, ok or its red checks. When the game files cannot be made from your
-files (a plugin write that fails, as on two rows with one form id), it fails at once with nothing checked and no stamp,
-never a table of older results. Chain it as `tooling/check_my_place.sh <place> && make land GATE_BASE=origin/main`:
-a red row of your own change stamps nothing, and the lane check refuses an unstamped place first, in a second. Your
-tree shares main's heavy caches by
-itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5 minutes to check.
+The lane check judges the rows your branch changed: `tooling/check_my_place.sh <place>` (the same command `make land`
+runs, `python -m tools.places.lanecheck`). It takes every row changed since your branch left main, runs the draft
+check's rules those rows reach (seat, floating, lights, signs, ways, doors of the changed rooms, life, glaze,
+promises) and prints each finding of your branch as `FAIL`; a finding main already has is printed apart as main's
+and never blocks. Run it after each hand change, not once at the end: a fault is cheapest the minute it is made.
+Helstrom with a change to its outdoor pieces: measured below. Nothing is built before landing; the place's game files
+and every built check (footing, streets, navmesh, people on the walking mesh) run after landing in the shared test,
+and a red there comes back to you as a card. To see them first, `tooling/job_guard.sh run <name> --
+tooling/check_my_place.sh <place> --whole` (minutes; never a condition of landing).
+
+Before a long piece of work and before `make land`, take main's world: a world run on main since your branch began
+(`newworld/sources/world_formids.json` moved) makes the lane check say "rebase first" in its first second, with the
+command (`git rebase origin/main`, then `python -m tools.places refresh <place>`, and commit what it changed).
 
 ## A person, a household or a work stop
 
@@ -65,9 +69,8 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   and a promise row refer to the record's give by its seq, never copying its words, so a reworded give changes no
   place file and owes no place check; `make land` runs `python -m tools.places.services_match` (seconds) on every
   change to a record, a people file or the gives table, and a row it finds behind is re-derived in every place by
-  `python -m tools.places.services_match --fix`. A change to a place's people file owes its built check
-  (`check_my_place.sh`) only when it changes what the build reads (tooling/place_stamp.py `as_built`): a service's
-  words never do; a person's day, a trainer's skill or a stop's destinations do.
+  `python -m tools.places.services_match --fix`. A person's day, a trainer's skill or a stop's destinations
+  are judged by the life rule at the lane check and by the built checks after landing.
 - A seller's give in a place record names goods the player can use, a general trader two beyond food and plain
   wares (**sellers' goods**): `python3 -m tools.newworld.seller_lint` (seconds), run by `make land` on every record change.
 - A building style is stored only in `newworld/sources/styles/building_styles.jsonl`, and every city, town, village,
@@ -243,7 +246,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A new heavy step (a new kind of the machine's memory admission) runs its first time alone, as its measuring run: nothing charged runs beside it and nothing else is admitted until it ends; its peak is its charge from then on. Never give a step a charge by hand.
 
-- A change to a place's doors, units, land or people rows lands only after `tooling/check_my_place.sh <place>` has passed on exactly those files (it stamps them; `make land` reads the stamp).
+- A lane whose lane check goes red twice in a day is written as owed at the lead's tick with each red's cause (own
+  work found late, main moved, tool) (`tooling/lane_reds.py`): the cure is the change to a tool or skill that stops
+  that cause, never another attempt.
 
 - A commit that cures a card (`Cures: <card>`) carries `Guard: ...` and `Skill: <skill file> - read whole and rewritten so the recipe prevents this: <what a follower now does differently>` lines (or `none - <why>`; never `Skill: none` for a red of the shared test, whose `Skill:` file is changed in the same commit); a commit whose `Skill:` names a file also carries `Caused-by: <that skill file> - <the step that produced the fault, its words quoted or its heading>` (or `Caused-by: no skill step - <why>`), and that file's diff changes or removes text, so the step that caused the fault is rewritten where it stands, never only added to; `make land` refuses one without; a `Guard:` is `<what stops a repeat>; test <path to an existing test file>` (a `tests/test_*.py` or a `check*.sh`) or `none - <why>`, the same rule the ledger applies.
 

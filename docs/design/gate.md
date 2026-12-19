@@ -24,7 +24,7 @@ folder).
 | The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, never a test marked `deploy`, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
 | A changed place's files in canonical order | A place whose files the draft check's round trip refuses. The tool reorders them, and the lane commits them. | under 1 s |
-| Each changed place's draft check (`--no-build`) | A place whose own files break its rules: only faults the lane made block; a fault the same check finds on origin/main prints as "already red on main" (the shared test's table carries it). Its place rows (pieces, ground, rooms, paths, beds, lights, plan) are kept by what they read (below), so they rerun only when the lane changed something they read; the people rows (people, promises, stations, life, voices, worn gear) run every time, each worn-gear verdict kept per person. | seconds when the place rows are kept (see the measures below); a red check runs once more on main |
+| Each changed place's changed rows (`python -m tools.places.lanecheck <place>`) | A place row this branch changed that breaks a rule. It takes the rows changed since the merge base, runs only the draft check's rules those rows reach (seat, floating, lights, signs, ways, doors of the changed spaces, life, glaze, promises), and runs any rule that found something once more on the merge base's own files (from git). A finding the merge base already has is main's: printed apart with the last commit that touched the place, written to `~/.argonia/state/mains-findings.jsonl` for the owner of that change, never blocking. | seconds to about a minute and a half for Helstrom (measured below) |
 | The world tables (`newworld/story/data/db`), when the lane changed one of their sources | A reader (a quest brief, a talk brief, the promises check, the explorer) reading tables older than their sources. The tool remakes them and the lane commits them. | 1 s for people or stock sources alone; 104 s for any other source |
 | The block-shape tally, when the lane changed a main-quest record, `planned.json` or the tally | A stale `tally.json`. The tool remakes it and the lane commits it. | 2 s |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
@@ -43,11 +43,20 @@ reruns the place rows. Every lane and every worktree share the one store: the fi
 makes its rows for every lane after it. The caches the place tools
 keep by their own content keys (meshes, shapes, footprints) are not inputs.
 
-Nothing in the lane check builds a place or a plugin. A place lane builds and checks its own place as its
-work (`python -m tools.places refresh <place_id>`). Each built check is stamped with the content of the files it
+Nothing in the lane check builds a place or a plugin, and no step before landing builds or checks a whole place. A
+place agent runs the lane check's own place step after each hand change (`tooling/check_my_place.sh <place>`), so a
+fault is seen the minute it is made; the place's game files and every built check run after landing, in the shared
+test, and a red there is carded to the lane that made it. `tooling/check_my_place.sh <place> --whole` builds and
+checks the place in the worktree for a lane that wants that first; it is never a condition of landing. Each built check is stamped with the content of the files it
 read, and each of the eighteen checks with its own code, so an edit reruns only the checks that read what changed:
 a promise row reruns the promises check, and nothing else. A file no build reads (a draft-check row's `*_owed` file,
 the time log, rulings rows, form ids) never makes a place stale.
+
+In its first seconds the lane check says "rebase first" when main has a world run the branch lacks
+(`newworld/sources/world_formids.json` moved since the merge base) and the branch changes a place, with the refresh
+command that brings the place level; every red lane check is written to `~/.argonia/state/lane-reds.jsonl` with its
+cause (own work found late, main moved, tool), and a lane's second red of a day is owed at the tick until the lead
+accepts the change that stops that cause (`tooling/lane_reds.py`).
 
 A test file the shared test recorded red on main (`state/tests-judged.json`) is not run by a lane that did not change
 it: the lane check says so and goes on; main's red is the shared test's to report and its cure a lane of its own.

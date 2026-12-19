@@ -17,3 +17,5 @@ tooling/check_my_quests.sh
 tooling/same_inputs.sh
 tooling/job_guard.sh
 tooling/worktree.sh
+tools/places/lanecheck.py
+tooling/lane_reds.py

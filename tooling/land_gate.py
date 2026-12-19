@@ -9,7 +9,8 @@
    (test_*y*.py under tools/tests and tooling/tests) and every changed test file; at most MAX_TESTS files, never the
    studio's browser tests;
 4. our SKSE plugin's C++ tests when skse/ changed (bash skse/check.sh, seconds);
-5. each changed place's own draft check without a build (`python -m tools.places draft check <id> --no-build`);
+5. each changed place's changed rows and the rules they reach (`python -m tools.places.lanecheck <id>`), a finding
+   main already has printed apart as main's and never blocking; the whole place is built and checked after landing;
 6. every changed JSON, JSONL and YAML file parses;
 7. the prose linter's mechanical bans on the place, region and culture record fields the change wrote.
 Nothing else: page state, cross-place consistency, the story stages and every built check are the deploy check's
@@ -33,6 +34,7 @@ MAX_TESTS = 12
 # a script named by more tests than this is a shared one (a deploy script), whose readers the cap ranks; below it every reader runs
 READERS_MAX = 8
 TEST_BUDGET = int(os.environ.get("LAND_GATE_TEST_BUDGET", "120"))   # seconds of tests, at most
+PLACE_BUDGET = 90   # processor seconds for the changed places' rows (tools/places/lanecheck.py)
 TEST_DIRS = ("tools/tests", "tooling/tests")
 SKIP_TESTS = ("tools/places/studio/web/test/",)
 # tests that sweep the whole repo's code or docs for a class of fault (a bare units figure, a place-folder walk that
@@ -509,6 +511,11 @@ def preflight(base: str | None) -> list[str]:
         print(f"land gate: rebase first: main changed what the checks run ({', '.join(behind[:4])}"
               f"{' ...' if len(behind) > 4 else ''}): `git rebase {base}`; a check already run keeps its result over it")
         red.append("rebase first")
+    if base and (w := world_behind(base)):
+        print(f"land gate: rebase first: main has a world run this branch lacks ({w}) and this branch changes a "
+              f"place: `git rebase {base}`, then `python -m tools.places refresh <place>` (it brings the place level "
+              "with the world) and commit what it changed")
+        red.append("rebase first (world run)")
     steps = [("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)", True),
              ("ledgers one row a key", [_py(), "tooling/ledgers.py", "check"],
@@ -528,6 +535,23 @@ def preflight(base: str | None) -> list[str]:
         if there and not step(name, cmd, cure):
             red.append(name)
     return red
+
+
+WORLD_MARKS = ("newworld/sources/world_formids.json",)   # a world run commits these (world-build, the esm stage)
+
+
+def world_behind(base: str, repo: Path = REPO) -> str:
+    """A world run on main since this branch's merge base, when the branch changes a place: its places' ground and
+    clear rows stand on the old world, so every place check would judge the wrong world. The commit, or ''."""
+    mb = subprocess.run(["git", "-C", str(repo), "merge-base", "HEAD", base], capture_output=True, text=True).stdout.strip()
+    if not mb:
+        return ""
+    mine = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", mb, "HEAD", "--", "newworld/places/"],
+                          capture_output=True, text=True).stdout.split()
+    if not mine:
+        return ""
+    return subprocess.run(["git", "-C", str(repo), "log", "-1", "--format=%h %s", f"{mb}..{base}", "--", *WORLD_MARKS],
+                          capture_output=True, text=True).stdout.strip()[:100]
 
 
 PREFLIGHT = ("no-assets guard", "ledgers one row a key", "red lesson", "skill lessons", "cards named")
@@ -565,6 +589,7 @@ def tree_cpu(pid: int) -> float:
     return sum(use.get(q, 0.0) for q in live)
 
 
+RED_STEPS: list[str] = []   # this run's red steps, for the second-red ledger (tooling/lane_reds.py)
 WALL_FACTOR = 4   # a step whose fair-share wall time passes this many budgets is hung or asleep, not slow
 
 
@@ -593,10 +618,12 @@ def step(name: str, cmd: list[str], cure: str, budget: int | None = None, share=
                 print(f"land gate: {name} RED: stopped at its {budget}s budget ({why} {now - t:.0f}s of wall time), "
                       f"unfinished; the slow test is the fault (run: {cure} --durations=5; a test must not "
                       "touch a machine, write a big file or sleep)", flush=True)
+                RED_STEPS.append(f"{name} (stopped at its budget)")
                 return False
     print(f"land gate: {name} {'ok' if p.returncode == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)
     if p.returncode:
         print(f"land gate: cure: {cure}", flush=True)
+        RED_STEPS.append(name)
     return p.returncode == 0
 
 
@@ -755,14 +782,13 @@ def main(argv=None) -> int:
     red = preflight(a.base)   # every refusal that needs no build, all at once, before anything long
     if red:
         print(f"LAND GATE RED (preflight: {', '.join(red)})")
+        if a.base and not a.paths:
+            sys.path.insert(0, str(REPO / "tooling"))
+            import lane_reds
+            lane_reds.record(_git("rev-parse", "--abbrev-ref", "HEAD"), red)
         return 1
     subprocess.run(["bash", str(REPO / "tooling/git_merge_setup.sh")], capture_output=True)   # every rebase merges by rows
     ok = True
-    if a.base and (REPO / "tooling/place_stamp.py").exists():
-        # first, in a second: a change to a place's doors, units, land or people lands only when its built check passed
-        # on these very files (by content, in canonical form), so a lane with its check owed learns it before anything long
-        ok = step("place's own check run", [_py(), "tooling/place_stamp.py", "check", a.base],
-                  "run tooling/check_my_place.sh <place> in this worktree (it stamps the files it passed on), then make land")
     # the no-assets guard, the ledgers and the commits' trailers were asked in the preflight
     py = [p for p in paths if p.endswith(".py")]
     ruff = Path.home() / ".argonia" / "venv" / "bin" / "ruff"
@@ -944,8 +970,11 @@ def main(argv=None) -> int:
             print("land gate: cure: python -m tools.places accept <place> --check <check> --ids ... --why ... --still FILE",
                   flush=True)
             ok = False
-    for pid in places_of(paths) if ok else []:   # its place rows kept by what they read (tools/places/draft/rowcache.py)
-        ok = draft_check(pid, a.base) and ok
+    if ok and places_of(paths):   # the rows this branch changed and the rules they reach; main's findings apart
+        ok = step(f"place rows changed ({', '.join(places_of(paths))})",
+                  [_py(), "-m", "tools.places.lanecheck", *places_of(paths), "--base", a.base or "origin/main"],
+                  "python -m tools.places.lanecheck <place>: mend each FAIL line (this branch's own); a line marked "
+                  "main's is not this branch's and never blocks", budget=PLACE_BUDGET)
     if ok and stands_changed(paths):   # every drafted place, about 7 s
         ok = step("goods on show at every trader's stand", [_py(), "-m", "tools.places.displays"],
                   "python -m tools.places.displays names each piece: take out what the trader does not sell, or lay "
@@ -990,6 +1019,10 @@ def main(argv=None) -> int:
         print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
         ok = False
     print("LAND GATE " + ("GREEN" if ok else "RED") + f" ({len(paths)} changed files)")
+    if not ok and a.base and not a.paths:
+        sys.path.insert(0, str(REPO / "tooling"))
+        import lane_reds
+        lane_reds.record(_git("rev-parse", "--abbrev-ref", "HEAD"), RED_STEPS)
     if ok and a.base and not a.paths:
         wrote = commit_tool_written()
         if wrote:

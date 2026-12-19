@@ -2189,18 +2189,23 @@ def release() -> None:
         kept.clear()
 
 
-def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
-    """Every door of every space of the place: the exterior with its ground, each room on its own pieces."""
+def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None,
+                 spaces: set[str] | None = None) -> list[str]:
+    """Every door of every space of the place: the exterior with its ground, each room on its own pieces. `spaces`:
+    only those spaces' doors and the arrivals into them (the lane check's rows changed, tools/places/lanecheck.py)."""
     from tools.places.heavy_lock import heavy_lock
     out = []
     with heavy_lock("door-audit"):     # the meshes of a city's pieces: admitted by its measured peak, machine-wide
         for sp in spaces_of(place_id, places):
+            if spaces is not None and sp not in spaces:
+                continue
             refs, bases, ground = place_inputs(place_id, places, bundles, sp)
             out += faults(refs, bases, ground, bundles, space=sp)
             _POSED.clear()             # each space's clouds held only while it is read
     return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
-        + pair_faults(place_id, places, bundles) + written_back(place_id, places) + buried_hatches(place_id, places) \
-        + arrivals_in_rooms(place_id, places) + arrivals_outside(place_id, places, bundles) \
+        + pair_faults(place_id, places, bundles) + written_back(place_id, places) \
+        + buried_hatches(place_id, places, spaces=spaces) + arrivals_in_rooms(place_id, places, spaces=spaces) \
+        + arrivals_outside(place_id, places, bundles) \
         + _turns(place_id, places, bundles)
 
 
@@ -2290,7 +2295,7 @@ def land_bank(ground, at, heading: float) -> float | None:
 HATCH_THIN = 30.0     # a door whose posed leaf is thinner than this in height lies flat: a hatch in a floor
 
 
-def buried_hatches(place_id: str, places: Path | None = None, scene=None) -> list[str]:
+def buried_hatches(place_id: str, places: Path | None = None, scene=None, spaces: set[str] | None = None) -> list[str]:
     """A hatch (a door whose leaf lies flat) whose top lies under the floor at its spot: the topmost upward face of
     the room's built pieces over its middle, read from their triangles, stands above the leaf, so the game draws
     floor where the hatch should be and gives no prompt."""
@@ -2301,6 +2306,8 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None) -> lis
     if scene is None and pdir.parent.resolve() != io.PLACES.resolve():
         return out      # the studio's scene draws only the project's own places (a test's fixture has none to draw)
     for sp in spaces_of(place_id, places):
+        if spaces is not None and sp not in spaces:
+            continue
         rows = io.read_jsonl(pdir / "spaces" / sp / "refs.jsonl") if (pdir / "spaces" / sp / "refs.jsonl").exists() else []
         if not any(r.get("kind") == "door" and not r.get("removed") for r in rows):
             continue
@@ -2436,7 +2443,7 @@ def makers_arrival(r: dict, room_doors: list[dict], at, bundles: Path | None = N
     return any(float(np.linalg.norm(np.subtract(p_[:2], at[:2]))) <= SEAT_POS for p_ in _SRC["arr"].get(src, []))
 
 
-def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> list[str]:
+def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None, spaces: set[str] | None = None) -> list[str]:
     """Every arrival into a room (a street door's to_pos) stands on the room's floor, read from its pieces' triangles
     (an upward face within 48 of its feet), with a body's room round it at chest height: an arrival on a
     door wall's plane stands in the wall, outside the shell, where the player is wedged and cannot walk; and what the
@@ -2448,7 +2455,8 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> 
         return []       # the studio's scene draws only the project's own places (a test's fixture has none to draw)
     ext = pdir / "spaces" / "exterior" / "refs.jsonl"
     rows = [r for r in io.read_jsonl(ext) if (r.get("door") or {}).get("to_space") not in (None, "exterior")
-            and (r.get("door") or {}).get("to_pos") and not r.get("removed")] if ext.exists() else []
+            and (r.get("door") or {}).get("to_pos") and not r.get("removed")
+            and (spaces is None or r["door"]["to_space"] in spaces)] if ext.exists() else []
     tris: dict = {}
     out = []
     for r in rows:

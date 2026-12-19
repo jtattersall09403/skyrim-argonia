@@ -2225,6 +2225,32 @@ def tracked_writes(stages=None) -> list[str]:
     return sorted(paths | {"mods/dependencies.json", "newworld/story/data/db", FORMIDS.split(":", 1)[1]})
 
 
+LEVEL_SCRIPT = ("import sys; from tools.places import refresh as R; rc, done = R.bring_level(sys.argv[1:]); "
+                "print(' '.join(done)); sys.exit(rc)")
+
+
+def level_places(tree: Tree) -> list[str]:
+    """Whoever moves the world cures what it moves: each drafted place whose ground the run changed (refresh.ground_behind:
+    the world refs in its footprint, its cleared list and what is seated on a world thing, by their own stamps) is
+    brought level (its ground bundle extracted again, its clearance stage), and the place files that changed are
+    committed with the run, so no place lane meets the world run's faults at its lane check. Nothing else is remade."""
+    places = sorted(p.parent.name for p in (tree.repo / "newworld/places").glob("*/place.json"))
+    r = subprocess.run([sys.executable, "-c", LEVEL_SCRIPT, *places], cwd=tree.repo, capture_output=True, text=True)
+    done = (r.stdout.strip().splitlines() or [""])[-1].split()
+    print(f"world run: places brought level: {', '.join(done) or 'none'}" + ("" if r.returncode == 0 else
+          f" (NOT ALL: {(r.stderr or r.stdout).strip()[-300:]}; run python -m tools.places refresh <place>)"))
+    changed = subprocess.run(["git", "-C", str(tree.repo), "status", "--porcelain", "--", *(f"newworld/places/{d}" for d in done)],
+                             capture_output=True, text=True).stdout.split("\n") if done else []
+    paths = [ln[3:] for ln in changed if ln.strip()]
+    if paths:
+        c = subprocess.run(["bash", str(tree.repo / "tooling/lane_commit.sh"), "-m",
+                            f"world run: places brought level with it ({', '.join(done)})\n\nCards: none - the world "
+                            "run's own follow-on", "--", *paths], cwd=tree.repo, capture_output=True, text=True)
+        print("world run: their changed files committed" if c.returncode == 0 else
+              f"world run: NOT COMMITTED, commit them now: {(c.stdout + c.stderr).strip()[-300:]}")
+    return done
+
+
 def world_moved(tree: Tree, doc: dict) -> None:
     """A run that wrote the world file starts the shared test at once: main's ready mark is of the checked game files,
     which hold the world file they read, so the pass sees it rewritten and checks main again, and the play machine's
@@ -2247,6 +2273,7 @@ def world_moved(tree: Tree, doc: dict) -> None:
             if r.returncode == 0:
                 print(f"the world file was written ({', '.join(wrote)}): its tracked files committed "
                       f"({', '.join(paths)}); that commit starts the shared test")
+                level_places(tree)
                 return
             print(f"NOT COMMITTED: {(r.stdout + r.stderr).strip()[-300:]}")
         print(f"the world file was written ({', '.join(wrote)}): commit the tracked files it rewrote "
