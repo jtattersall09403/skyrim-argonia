@@ -43,7 +43,17 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    a rerun skips what is current. `refresh --dry-run` says for each place what a refresh would run (a build, its
    checks again, or one check alone) and why. A place is built again only when a file the game files reads changed, or
    its form ids did (a key renumbered by `python -m tools.places.formids renumber` plans the place again by itself;
-   never clear a stored plan by hand). Promises and quest spots rerun the promises check alone. Straight after a
+   never clear a stored plan by hand). Each check runs again only when something it read moved: a full check
+   records, check by check, every part of the plan and the read-back it read (`plan/refs`, `dump/npcs`) and every
+   file it opened, with their digests, in the shard's check.json (`reads`), and the next check of the place runs
+   only the checks whose reads or code version moved, the rest keeping their findings (before the accepted rows,
+   `check_failures/<check>.raw.txt`, so the place's accepted rows are applied afresh to every check); it prints
+   `n of 25 checks read what moved` and why. `check <place_id> --whole` runs every check and is the proof
+   (`python -m tools.places.check_replay <place_id> --tree <worktree> --out <out>` replays the place's last changes
+   from git and compares the two finding by finding). A value one check leaves in the context for another (a
+   navmesh index) carries its maker's reads; a check that reads something through a cache of its own notes the files
+   it stands on (`draft/rowcache.note`). A check edited to read a new file needs nothing listed: its next run
+   records it. Straight after a
    refresh, `refresh --dry-run` reads every place it made as current. A place a refresh still calls out of date after
    checking it again is a fault of a tool, never of the place: find its own block in the run's log (each place's check
    prints whole, in the order named). A check that printed no `check <place>: n/24` row died before it ran: its

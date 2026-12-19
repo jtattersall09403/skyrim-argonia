@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -62,6 +63,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--tree", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--verify-plan", action="store_true", help="build each commit with every kept step made again and "
+                    "compared (ARGONIA_ROWCACHE_VERIFY): a kept result unlike the fresh one is a red in <out>/plan-reds.txt")
     a = ap.parse_args(argv)
     tree, out, pid = Path(a.tree), Path(a.out), a.place
     cs = commits(tree, pid, a.commits, a.before)
@@ -79,8 +82,13 @@ def main(argv: list[str]) -> int:
         if sh("git", "ls-tree", c, talk, cwd=tree).strip():
             sh("git", "checkout", c, "--", talk, cwd=tree)
         t0 = time.time()
+        env = dict(os.environ)
+        reds = out / "plan-reds.txt"
+        nred = len(reds.read_text().splitlines()) if reds.exists() else 0
+        if a.verify_plan:
+            env.update(ARGONIA_ROWCACHE_VERIFY="1", ARGONIA_ROWCACHE_REDS=str(reds))
         b = subprocess.run([HEAVY, py, "-m", "tools.places", "build", pid, "--keep-going", "--out", str(out)], cwd=tree,
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, env=env)
         tb = round(time.time() - t0, 1)
         if b.returncode:
             print(f"{c[:9]}: build failed: {b.stdout[-600:]}{b.stderr[-600:]}", flush=True)
@@ -89,6 +97,11 @@ def main(argv: list[str]) -> int:
         row = {"commit": c[:9], "build_s": tb,
                "build_said": [ln for ln in b.stdout.splitlines() + b.stderr.splitlines()
                               if ln.startswith(("build ", "write"))][:6]}
+        if a.verify_plan:
+            row["plan_reds"] = (reds.read_text().splitlines() if reds.exists() else [])[nred:]
+            bad += bool(row["plan_reds"])
+        times = shard / "plan_times.json"
+        row["plan_steps"] = json.loads(times.read_text()) if times.exists() else None
         keep = out / "replay-plans" / f"{i:02d}-{c[:9]}"
         keep.mkdir(parents=True, exist_ok=True)
         shutil.copy2(shard / "plan.json", keep / "plan.json")

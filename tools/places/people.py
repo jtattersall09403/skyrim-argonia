@@ -124,13 +124,21 @@ def sk(local: str) -> str:
     return f"Skyrim.esm:{local}"
 
 
-def stop_height(x: float, y: float, things: list[dict], bases: dict, ground_z) -> float:
+def walked_things(things: list[dict], bases: dict) -> list[dict]:
+    """Only a walked piece (a deck, walkway, pier, platform or floor plate, its deck measured from its mesh's
+    triangles: geom.walk) is stood on; a fire pit, brazier, crate or rock never, whatever its box."""
+    from tools.places.draft import geom
+    return [t for t in things if t.get("walk") is not None or geom.walk(bases.get(t.get("base")) or {}) is not None]
+
+
+def stop_height(x: float, y: float, things: list[dict], bases: dict, ground_z, walked: bool = False) -> float:
     """Where one stands at (x, y): the deck of a walked piece built there (a pier, a walkway), by the jail's own test
-    (tools/places/draft/jail.py `stand`, the pieces' whole footprints), else the land (`ground_z(x, y)`)."""
-    from tools.places.draft import geom, jail as dj
-    # only a walked piece (a deck, walkway, pier, platform or floor plate, its deck measured from its mesh's
-    # triangles: geom.walk) is stood on; a fire pit, brazier, crate or rock never, whatever its box
-    things = [t for t in things if t.get("walk") is not None or geom.walk(bases.get(t.get("base")) or {}) is not None]
+    (tools/places/draft/jail.py `stand`, the pieces' whole footprints), else the land (`ground_z(x, y)`). `walked`:
+    `things` are already walked_things (a plan's many stops sort the place's pieces once, never once a stop: 24 s of
+    Helstrom's plan, 2026-12-19)."""
+    from tools.places.draft import jail as dj
+    if not walked:
+        things = walked_things(things, bases)
     if not things:
         return ground_z(x, y)
     g = type("G", (), {"height": staticmethod(ground_z), "water": staticmethod(lambda x_, y_: None)})
@@ -260,11 +268,11 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             try:
                 from tools.places.draft.stages import Standing
                 st = Standing(pid)
-                walked["things"] = [r for r in st.ext if not r.get("removed")]
+                walked["things"] = walked_things([r for r in st.ext if not r.get("removed")], st.bases)
                 walked["bases"] = st.bases
             except Exception:  # noqa: BLE001  no draft bundle to read the pieces from: the land alone
                 walked["things"], walked["bases"] = [], {}
-        return stop_height(x, y, walked["things"], walked["bases"], ground_z)
+        return stop_height(x, y, walked["things"], walked["bases"], ground_z, walked=True)
 
     def place_at(at: dict, why: str) -> str:
         """A routine stop's target: the named ref of the place, else a persistent XMarkerHeading of ours there, turned to

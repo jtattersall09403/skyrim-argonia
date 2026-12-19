@@ -12,6 +12,7 @@ runs again with the reader."""
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -150,7 +151,9 @@ class Recorder:
             self.maker.setdefault(part[:2], self.now)
 
     def open_hook(self, path: str, kind: str) -> None:
-        if self.now is not None and not volatile(path):
+        # a listing of a made folder under out/ only finds a file kept by its content (a unit plan, a mesh): the file it
+        # then opens is the read; the listing moves whenever another place adds one
+        if self.now is not None and not volatile(path) and not (kind == "dir" and "/out/" in path):
             self.reads[self.now].files.add(f"{kind}:{path}")
 
     def run(self, name: str, fn, ctx):
@@ -174,8 +177,13 @@ VOLATILE = ("/proc/", "/sys/", "/dev/", f"{HOME}/.argonia/locks/", f"{HOME}/.arg
             "/out/places/shapes/", "/out/places/maps/", "/out/places/cache/", "__pycache__", "site-packages")
 
 
+# found once, here: gettempdir() opens files to probe the folder under a lock of its own, so called from inside the
+# audit hook it waited on itself (a check hung for good, 2026-12-19)
+TEMP = tempfile.gettempdir()
+
+
 def volatile(path: str) -> bool:
-    return any(v in path for v in VOLATILE) or path.startswith((sys.prefix, sys.base_prefix, tempfile.gettempdir(), "/tmp/"))
+    return any(v in path for v in VOLATILE) or path.startswith((sys.prefix, sys.base_prefix, TEMP, "/tmp/"))
 
 
 def note_file(path) -> None:
@@ -191,9 +199,18 @@ def _hook() -> None:
 
     main = threading.main_thread().ident
 
+    inside = [False]
+
     def hook(event: str, args: tuple) -> None:
-        if not _ACTIVE or threading.get_ident() != main:   # a watcher thread's reads (the admission's) are no check's
+        if not _ACTIVE or inside[0] or threading.get_ident() != main:   # a watcher thread's reads are no check's
             return
+        inside[0] = True     # what the hook itself does never comes back into it
+        try:
+            _note(event, args)
+        finally:
+            inside[0] = False
+
+    def _note(event: str, args: tuple) -> None:
         if event == "open":
             path, mode = args[0], args[1]
             if isinstance(path, int) or (isinstance(mode, str) and mode[:1] in "wax"):
@@ -253,9 +270,28 @@ def _feed(h, v) -> None:
         h.update(repr(v).encode())
 
 
+def _plain(v):
+    """A value json cannot write, as one it can (the C encoder digests a plan's lists of rows twenty times faster than
+    _feed walks them)."""
+    if isinstance(v, np.ndarray):
+        return {"a": str(v.dtype), "s": list(v.shape), "h": hashlib.sha256(np.ascontiguousarray(v).tobytes()).hexdigest()}
+    if isinstance(v, np.generic):
+        return v.item()
+    if isinstance(v, (set, frozenset)):
+        return {"set": sorted(map(repr, v))}
+    if isinstance(v, (Path, bytes)):
+        return repr(v)
+    raise TypeError
+
+
 def digest(v) -> str:
     h = hashlib.sha256()
-    _feed(h, v)
+    try:
+        h.update(json.dumps(v, sort_keys=True, default=_plain, separators=(",", ":")).encode())
+        h.update(b"j")
+    except (TypeError, ValueError):     # keys json cannot sort, objects: walked
+        h = hashlib.sha256()
+        _feed(h, v)
     return h.hexdigest()[:20]
 
 

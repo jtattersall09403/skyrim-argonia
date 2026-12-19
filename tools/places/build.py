@@ -2921,14 +2921,21 @@ def plan_travel(P: dict, people: dict, ids: Ids, facts: dict) -> tuple[list[dict
     return ([out] if out["boatmen"] else []), sorted(set(waiting))
 
 
+# the seconds from the plan's start at which each of its steps ended, for the last plan made in this process: kept beside
+# the plan (plan_times.json), never in it (a plan made again the same must read the same)
+STEP_TIMES: dict[str, float] = {}
+
+
 def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bool, tmp: Path) -> dict:
     t0 = time.time()
+    STEP_TIMES.clear()
     P = read_place(pdir)
     ids = Ids(pdir.parent, pid)
     notes: list[str] = []
     from tools.places import states as quest_states
     qs = quest_states.load(pdir)
     S = plan_spaces(P, ids, tmp, quest_states.named_parents(qs), (quest_states.default(qs) or {}).get("parents"))
+    STEP_TIMES['spaces'] = round(time.time() - t0, 1)
     notes += pair_doors(S)
     named_keys(S, ids)
     for r in P["paths"]:
@@ -2954,22 +2961,28 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     for c in ext_cells | land_cells | path_cells | clear_cells:
         ask |= {(c[0] + dx, c[1] + dy) for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)}
     facts = world_facts(ask, tmp)
+    STEP_TIMES['facts'] = round(time.time() - t0, 1)
     from tools.navmesh import world as navworld
     land_build = navworld.Land.load(WORLD_DIR).build_id
     if land_build not in (facts.get("description") or ""):
         raise SystemExit(f"the world ESM is not of the land build {land_build} its navmesh inputs hold: rebuild the world first")
     land, patched, land_changed = plan_land(P["land"], facts)
+    STEP_TIMES['land'] = round(time.time() - t0, 1)
     path_walked: set = set()
     from tools.places.draft import walkclear as wcl
     grassless = {t["fk"] for t in facts["ltex"] if "grass" in t and not t["grass"]}
     zero = wcl.zero_vertices(wcl.walks(pid, pdir.parent), P["paint"], lambda k: k in grassless)
     path_layers = plan_paths(P["paths"], facts, path_walked, P["paint"], zero)
+    STEP_TIMES['paths'] = round(time.time() - t0, 1)
     clear = plan_clear(P["clear"], facts)
+    STEP_TIMES['clear'] = round(time.time() - t0, 1)
     facts["patched"] = patched  # the land as built: people's stops outside are seated on it
     from tools.places import people as ppl
     people = ppl.plan(P, S, ids, facts, notes)
+    STEP_TIMES['people'] = round(time.time() - t0, 1)
     from tools.places.stock import plan as stockplan  # the place's stock (place-studio.md, Stock), before the navmesh reads the refs
     stock = stockplan.plan(P, S, people, ids, problem, notes)
+    STEP_TIMES['stock'] = round(time.time() - t0, 1)
     # land rows: heights and path layers merged per cell
     by_cell = {(r["x"], r["y"]): r for r in land}
     for c, quads in path_layers.items():
@@ -2994,6 +3007,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             # a change of the place that moves none of their inputs (a person's spot, a package) reuses them whole
             from tools.places.draft import rowcache
             objects, tally = collision_objects(S["refs"])
+            STEP_TIMES['collision'] = round(time.time() - t0, 1)
             ways = drawn_ways(P["people"])
             polylines = navworld.road_polylines() + [[(x, y, False) for x, y, *_ in p["points"]] for p in P["paths"]] + ways
             carry = (lambda mine: carried_navmesh(mine, pid, pdir.parent, ways)) if source_navmesh(P) else None
@@ -3010,6 +3024,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                 f"build-navmesh/{pid}", ext_mesh,
                 args=[sorted(touched), objects, sorted(patched.items()), polylines, str(out), cleared_at, carry is not None,
                       ways, walk_ext, file_sha(WORLD_ESM)], pickled=True)
+            STEP_TIMES['exterior navmesh'] = round(time.time() - t0, 1)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]
             navs += ext
@@ -3049,11 +3064,13 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         ask |= beyond
     world_raw = nav_fid(facts["worldspace"])
     nav_rows, n2 = finish_navmesh(navs, S, world_raw)
+    STEP_TIMES['finish navmesh'] = round(time.time() - t0, 1)
     notes += n2
     if source_navmesh(P) and not no_navmesh:
         from tools.places.carrynav import door_faults
         notes += door_faults(navs, S)
     boats, waiting = plan_travel(P, people, ids, facts)
+    STEP_TIMES['travel'] = round(time.time() - t0, 1)
     notes += [f"travel: {x}" for x in waiting]
     shrines = plan_shrines(P, S, ids)  # after the navmesh: it swaps the shrine refs' bases, which the navmesh reads
     from tools.places.own_bases import plan_own
@@ -3303,6 +3320,7 @@ def main(argv: list[str]) -> int:
         atomic_json(shard / "world.json", world)
         atomic_json(shard / "problems.json", list(PROBLEMS))
         atomic_json(shard / "files.json", built_files(pdir))   # what this plan read, by content (plan_stale)
+        atomic_json(shard / "plan_times.json", dict(STEP_TIMES))   # each step's end, seconds from the plan's start
         (shard / IDS_FILE).write_text(ids_digest(pdir))         # the form ids it was made with (ids_stand)
         atomic_json(shard / "keyparts.json", key_parts(pdir, world["key"]))   # what its key was made of (plan_why)
         kp.write_text(place_key(pdir, world["key"]) + (":nonav" if a.no_navmesh else ""))
