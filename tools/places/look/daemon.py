@@ -365,8 +365,21 @@ class Daemon:
         if inner in NO_DRAW:
             out = verbs.run(self, place, sess, verb, args)
         else:   # a render: admitted by the machine's processor room, niced batch work counted as room
-            with browser_slot(f"look {place} {verb}", interactive=True):
-                out = verbs.run(self, place, sess, verb, args)
+            import threading
+            from tools.places.look import watchdog
+            key = watchdog.key_of(verb, args)
+            with browser_slot(f"look {place} {verb}", interactive=True), \
+                    watchdog.Watch(key, watchdog.deadline(key, watchdog.history(LOG)), threading.get_ident(),
+                                   getattr(self, "page_errors", None), log=lambda m: print(m, flush=True)) as w:
+                try:
+                    out = verbs.run(self, place, sess, verb, args)
+                except Exception:
+                    if w.report is None:
+                        raise
+                    out = None
+                if w.report is not None:   # past its deadline: the page is gone, a fresh one opens on the next call
+                    self.page, self.place, self.scenes = None, None, {}
+                    raise RuntimeError(w.report)
         out["ms"] = round((time.time() - t0) * 1000)
         out["drew"] = drew_of(self, place)
         out["drew_from"] = drew_from(out["drew"], uncommitted(place))

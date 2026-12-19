@@ -30,7 +30,10 @@ export class LandTex {
     if (this.imgs.has(key)) return Promise.resolve(this.imgs.get(key));
     if (this.waiting.has(key)) return this.waiting.get(key);
     const url = this.url(key, ltex);
-    const p = !url ? Promise.resolve(null) : new Promise((res) => {
+    // a key with no image (in neither the land table nor the ground's list) is settled as none, never asked again:
+    // left unsettled, rebakeAll asked for it after every load and rebaked every cell for ever (Giovesse 2026-12-19)
+    if (!url) { this.imgs.set(key, null); return Promise.resolve(null); }
+    const p = new Promise((res) => {
       const im = new Image(); im.crossOrigin = 'use-credentials';
       im.onload = () => { this.imgs.set(key, im); res(im); }; im.onerror = () => { this.imgs.set(key, null); res(null); }; im.src = url;
     });
