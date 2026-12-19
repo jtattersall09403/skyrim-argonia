@@ -67,3 +67,37 @@ def test_one_skin_per_base():
         for base in [*skin["bodies"].values(), *skin["chunks"].values(), skin["junction"]]:
             key = (base, json.dumps([skin.get("surface"), skin.get("skirt")]))
             assert owner.setdefault(base, key) == key, base
+
+
+def test_a_run_lays_again_only_the_roads_whose_key_moved(tmp_path, monkeypatch):
+    import numpy as np
+    from tools.newworld import roadpieces as R
+    sp = {"1": np.array([[0.0, 0.0], [35.0, 0.0]]), "2": np.array([[0.0, 9.0], [35.0, 9.0]]), "10": np.array([[1.0, 1.0], [2.0, 2.0]])}
+    laid = []
+
+    def one(G, P, builders, rid, s, cut, out, faults):
+        laid.append(rid)
+        out.append({"road": rid, "kind": builders[rid]["builder"], "x": float(s[0, 0])})
+        R.BARE.append([rid, 0, 0, 1.0])
+    monkeypatch.setattr(R, "spines", lambda db: (dict(sp), {}, {}))
+    monkeypatch.setattr(R, "held_run", lambda G, s: s)
+    monkeypatch.setattr(R, "junction_pass", lambda *a: ([{"junction": 1}], {}))
+    monkeypatch.setattr(R, "common_key", lambda G, P: "c")
+    monkeypatch.setattr(R, "one", one)
+    builders = {r: {"builder": "native", "class": "main"} for r in sp}
+
+    def whole():
+        return R.lay(None, {}, builders), list(R.BARE)
+    store, n = tmp_path / "store", {}
+    first = R.lay(None, {}, builders, store=store, counts=n), list(R.BARE)
+    assert n == {"laid": 3, "kept": 0} and first == whole()
+    laid.clear()
+    again = R.lay(None, {}, builders, store=store, counts=n), list(R.BARE)
+    assert laid == [] and n == {"laid": 0, "kept": 3} and again == first
+    builders["2"] = {"builder": "imperial", "class": "main"}          # one road given to another builder
+    laid.clear()
+    narrow = R.lay(None, {}, builders, store=store, counts=n), list(R.BARE)
+    assert laid == ["2"] and narrow == whole()
+    del sp["10"]                                                      # a road gone leaves no store behind
+    R.lay(None, {}, builders, store=store)
+    assert sorted(f.stem for f in store.glob("*.json")) == ["1", "2"]

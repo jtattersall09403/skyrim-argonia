@@ -484,6 +484,7 @@ STAGES: tuple[Stage, ...] = (
                          "and wet ground; and its check: every piece against the land's own triangles, every bridge on dry banks",
           cmds=((PY, "-m", "tools.newworld.roadpieces", "run", "--out", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.roadpieces", "check", "--out", PLUGIN),),
+          redo=(PY, "-m", "tools.newworld.roadpieces", "count", "--out", PLUGIN), grain="roads",
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
                  "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py",

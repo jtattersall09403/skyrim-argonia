@@ -5,6 +5,12 @@ sections 2, 10 and 12).
     python3 -m tools.newworld.roadpieces plan               the pieces each kind would lay (no write)
     python3 -m tools.newworld.roadpieces run [--out DIR]    the pieces seated on the ground -> DIR/refs/roads/
     python3 -m tools.newworld.roadpieces check [--out DIR]  every piece measured against the land's own triangles
+    python3 -m tools.newworld.roadpieces count              the roads a run would lay again (one JSON line)
+
+A run lays again only the roads whose own key moved (`road_key`: the common key of the ground, the tables, the
+laid models and this code, with the road's spine, its builder row and the junction cut at its ends) and takes every
+other road's pieces from the store of the run before (STORE, one file a road, outside the shards the world reads):
+the same bytes a whole run writes, in the same order.
 
 Who built a road and its class is `newworld/sources/roads/builders.jsonl`; each builder's pieces and skins are
 `newworld/sources/roads/pieces.json`. A main road's dry run is a chain of road bodies centre to centre at their
@@ -34,6 +40,12 @@ BUILDERS = REPO / "newworld/sources/roads/builders.jsonl"
 PIECES = REPO / "newworld/sources/roads/pieces.json"
 PLACES = REPO / "newworld/places"
 OUT = REPO / "out/newworld/plugin"
+STORE = REPO / "out/newworld/roadpieces-roads"   # each road's pieces from the last run, under its key (road_key)
+NW = REPO / "out/newworld"
+GROUND_FILES = (NW / "plugin/land/manifest.json", NW / "plugin/patch/land/manifest.json", NW / "relief/read/done.json",
+                NW / "landcover/key.txt", NW / "landcover/legend.json")   # what the Ground stands on, by its records
+STACK_FILES = (Path.home() / ".argonia/stack/installed-NewWorld.json",
+               Path.home() / ".argonia/stack/MO2/profiles/NewWorld/modlist.txt")
 UPM = 70.0
 CELL = 4096.0
 STEP = 0.5 * UPM                  # the spine resampled every half metre
@@ -481,12 +493,32 @@ def held_run(G, s: np.ndarray) -> np.ndarray:
     return s[best[1]:best[1] + best[0]]
 
 
-def lay(G, P, builders, db: Path = DB):
-    sp, roads, nodes = spines(db)
-    sp = {rid: s for rid, s in ((rid, held_run(G, s)) for rid, s in sp.items()) if len(s) >= 2}
+def common_key(G, P) -> str:
+    """What every road's pieces stand on beside the road's own rows: the ground the Ground reads (its build, the
+    patched land, the relief's heights, the landcover, the built places' footprints), the pieces tables, the laid
+    models the pieces are read from, and the code of this stage."""
+    from tools.newworld import codekey
+    h = hashlib.sha256()
+    for f in (*GROUND_FILES, PIECES, *STACK_FILES):
+        h.update(f.name.encode() + (hashlib.sha256(f.read_bytes()).digest() if f.exists() else b"-"))
+    h.update(json.dumps([G.build_id, G.places, G.water], sort_keys=True).encode())
+    h.update(json.dumps(P, sort_keys=True).encode())
+    h.update(codekey.files_digest(codekey.closure("tools.newworld.roadpieces", REPO), REPO).encode())
+    return h.hexdigest()[:24]
+
+
+def road_key(common: str, rid: str, spine: np.ndarray, row: dict | None, cut: tuple) -> str:
+    """One road's key: the common key, its spine's bytes, its builder row and the junction cut at its two ends."""
+    h = hashlib.sha256(common.encode() + rid.encode())
+    h.update(np.ascontiguousarray(spine, dtype=np.float64).tobytes())
+    h.update(json.dumps([row, list(cut)], sort_keys=True).encode())
+    return h.hexdigest()[:24]
+
+
+def junction_pass(G, P, builders, sp: dict, roads: dict, nodes: dict) -> tuple[list, dict]:
+    """The three-way pieces where a main road's branch leaves, and how far each arm's bodies start from them."""
     main = {rid for rid, b in builders.items() if b["class"] == "main"}
-    out, faults, cut = [], [], {}
-    BARE.clear()
+    out, cut = [], {}
     for n, arms in sorted(junctions(sp, roads, nodes, main).items()):
         node = np.array([nodes[n]["world_x"], nodes[n]["world_y"]])
         if not G.held(node[0], node[1])[0] or any(a[0] not in sp for a in arms) \
@@ -512,35 +544,80 @@ def lay(G, P, builders, db: Path = DB):
         out.append(ref(skin["junction"], j["model"], origin, rot, scale, "road_junction", p[0]))
         for a in arms:
             cut[a] = int(JUNCTION_CLEAR / STEP)
+    return out, cut
+
+
+def lay(G, P, builders, db: Path = DB, store: Path | None = None, counts: dict | None = None):
+    """The pieces of every road, junctions first. With `store`, a road whose key stands takes its pieces, faults and
+    bare spots from the store and is not laid; `counts` gets {"laid", "kept"}."""
+    sp, roads, nodes = spines(db)
+    sp = {rid: s for rid, s in ((rid, held_run(G, s)) for rid, s in sp.items()) if len(s) >= 2}
+    BARE.clear()
+    out, cut = junction_pass(G, P, builders, sp, roads, nodes)
+    faults: list = []
+    common = common_key(G, P) if store is not None else ""
+    laid = kept = 0
     for rid in sorted(sp, key=lambda r: (len(r), r)):
-        b = builders.get(rid)
-        if not b:
-            faults.append(f"road {rid}: no row in builders.jsonl")
+        if store is None:
+            one(G, P, builders, rid, sp[rid], cut, out, faults)
             continue
-        if b["builder"] in P.get("elsewhere", {}):
-            continue                                         # laid by its own stage (pieces.json "elsewhere")
-        skin = P["skins"].get(b["builder"])
-        if skin is None:
-            faults.append(f"road {rid}: builder {b['builder']} has no skin in pieces.json")
+        key = road_key(common, rid, sp[rid], builders.get(rid), (cut.get((rid, 0), 0), cut.get((rid, -1), 0)))
+        f = store / f"{rid}.json"
+        try:
+            got = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+        except ValueError:
+            got = None
+        if got and got.get("key") == key:
+            out += got["refs"]
+            faults += got["faults"]
+            BARE.extend(got["bare"])
+            kept += 1
             continue
-        s = sp[rid]
-        wet, built = G.wet(s[:, 0], s[:, 1]), G.built(s[:, 0], s[:, 1])
-        for i0, i1, v in runs(wet):
-            if v and (i1 - i0) * STEP < MIN_WET:
-                wet[i0:i1] = False
-        lo, hi = cut.get((rid, 0), 0), len(s) - cut.get((rid, -1), 0)
-        for i0, i1, v in runs(wet):
-            if v:
-                if not built[i0:i1].all():
-                    lay_wet(G, P["wet"][skin["wet"]], rid, s, i0, i1, out)
-                continue
-            if b["class"] != "main":
-                continue
-            for k0, k1, inside in runs(built[i0:i1]):
-                a, c = max(i0 + k0, lo), min(i0 + k1, hi)
-                if not inside and c - a > 2:
-                    lay_dry(G, P, skin, rid, s, a, c, out, faults)
+        o, fl, b0 = [], [], len(BARE)
+        one(G, P, builders, rid, sp[rid], cut, o, fl)
+        out += o
+        faults += fl
+        store.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"key": key, "refs": o, "faults": fl, "bare": BARE[b0:]}, separators=(",", ":")),
+                     encoding="utf-8")
+        laid += 1
+    if store is not None:
+        for f in store.glob("*.json"):       # a road gone from the network leaves no store behind
+            if f.stem not in sp:
+                f.unlink()
+    if counts is not None:
+        counts.update(laid=laid, kept=kept)
     return out, faults
+
+
+def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: list) -> None:
+    """One road's pieces (its body runs, chunks and wet crossings) appended to `out`, its faults to `faults`."""
+    b = builders.get(rid)
+    if not b:
+        faults.append(f"road {rid}: no row in builders.jsonl")
+        return
+    if b["builder"] in P.get("elsewhere", {}):
+        return                                           # laid by its own stage (pieces.json "elsewhere")
+    skin = P["skins"].get(b["builder"])
+    if skin is None:
+        faults.append(f"road {rid}: builder {b['builder']} has no skin in pieces.json")
+        return
+    wet, built = G.wet(s[:, 0], s[:, 1]), G.built(s[:, 0], s[:, 1])
+    for i0, i1, v in runs(wet):
+        if v and (i1 - i0) * STEP < MIN_WET:
+            wet[i0:i1] = False
+    lo, hi = cut.get((rid, 0), 0), len(s) - cut.get((rid, -1), 0)
+    for i0, i1, v in runs(wet):
+        if v:
+            if not built[i0:i1].all():
+                lay_wet(G, P["wet"][skin["wet"]], rid, s, i0, i1, out)
+            continue
+        if b["class"] != "main":
+            continue
+        for k0, k1, inside in runs(built[i0:i1]):
+            a, c = max(i0 + k0, lo), min(i0 + k1, hi)
+            if not inside and c - a > 2:
+                lay_dry(G, P, skin, rid, s, a, c, out, faults)
 
 
 def alts(model: str, skin: dict) -> list[dict]:
@@ -593,13 +670,37 @@ def write(out: Path, refs: list[dict], P: dict, build_id: str, faults: list[str]
     return man
 
 
-def run(out: Path = OUT) -> dict:
+def run(out: Path = OUT, store: Path | None = STORE) -> dict:
+    """Lay and write. The store is the plugin folder's own (STORE beside the province's, a `--out`'s beside it)."""
     P, builders = tables()
     G = Ground()
-    refs, faults = lay(G, P, builders)
+    store = store if out == OUT or store is None else out.parent / "roadpieces-roads"
+    n: dict = {}
+    refs, faults = lay(G, P, builders, store=store, counts=n)
     man = write(out, refs, P, G.build_id, faults)
-    print("roadpieces:", ", ".join(f"{v} {k}" for k, v in man["count"].items()), f"; {len(faults)} faults")
+    print("roadpieces:", ", ".join(f"{v} {k}" for k, v in man["count"].items()), f"; {len(faults)} faults;",
+          f"{n.get('laid', 0)} roads laid, {n.get('kept', 0)} kept from the store")
     return man
+
+
+def redo_count(out: Path = OUT) -> dict:
+    """{"redo", "of", "unit"}: the roads whose key moved since the store was written (the rebuild's counter)."""
+    P, builders = tables()
+    G = Ground()
+    store = STORE if out == OUT else out.parent / "roadpieces-roads"
+    sp, roads, nodes = spines(DB)
+    sp = {rid: s for rid, s in ((rid, held_run(G, s)) for rid, s in sp.items()) if len(s) >= 2}
+    common = common_key(G, P)
+    _, cut = junction_pass(G, P, builders, sp, roads, nodes)
+    redo = 0
+    for rid in sp:
+        f = store / f"{rid}.json"
+        key = road_key(common, rid, sp[rid], builders.get(rid), (cut.get((rid, 0), 0), cut.get((rid, -1), 0)))
+        try:
+            redo += not (f.exists() and json.loads(f.read_text(encoding="utf-8")).get("key") == key)
+        except ValueError:
+            redo += 1
+    return {"redo": redo, "of": len(sp), "unit": "roads"}
 
 
 def read_refs(out: Path) -> list[dict]:
@@ -658,11 +759,15 @@ def check(out: Path = OUT) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("plan", "run", "check"))
+    ap.add_argument("cmd", choices=("plan", "run", "check", "count"))
+    ap.add_argument("--whole", action="store_true", help="lay every road, neither reading nor writing the store")
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)
     if a.cmd == "run":
-        run(a.out)
+        run(a.out, None if a.whole else STORE)
+        return 0
+    if a.cmd == "count":
+        print(json.dumps(redo_count(a.out)))
         return 0
     if a.cmd == "check":
         return check(a.out)
