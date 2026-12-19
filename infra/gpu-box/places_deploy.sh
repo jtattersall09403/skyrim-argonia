@@ -565,6 +565,7 @@ mk_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mapmarkers"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 ey_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-eye"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
+rd_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-roads"   # the Imperial roads' models (tools/newworld/roadkit.py)
 mc_dir="$repo/mcm"   # the player's settings page (MCM Helper's MCM/Config/Argonia), our own committed files
 "$hs_py" -m tools.places.hist_states build || red "Hist states: python -m tools.places.hist_states build failed (above)"
 "$hs_py" -m tools.newart.banners build || red "banners: python -m tools.newart.banners build failed (above)"
@@ -613,7 +614,7 @@ lay_key=$(input_key "$esm" "$esp" "$argonia" "$markers" "$scenes" "$scenes_seq" 
   -- infra/gpu-box tools/places/hist_states.py tools/newart mcm)
 if [ $preflight = 1 ]; then
   # the checked game files: only a green game files check writes one, of exactly the files it built and checked
-  ds=(); for d in "$fc_dir" "$hs_dir" "$bn_dir" "$mn_dir" "$sg_dir" "$st_dir" "$sw_dir" "$ey_dir"; do ds+=("derived/$(basename "$d")=$d"); done
+  ds=(); for d in "$fc_dir" "$hs_dir" "$bn_dir" "$mn_dir" "$sg_dir" "$st_dir" "$sw_dir" "$ey_dir" "$rd_dir"; do ds+=("derived/$(basename "$d")=$d"); done
   ds+=("derived/argonia-mcm=$mc_dir")
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
   # the files the game files check wrote (form ids) committed by path, so the checked game files' commit is exactly what was built
@@ -647,17 +648,18 @@ mk_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mapmarkers"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 ey_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-eye"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
+rd_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-roads"   # the Imperial roads' models (tools/newworld/roadkit.py)
 mc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mcm"; [ -d "$mc_dir" ] || mc_dir="$repo/mcm"
 # the dry run of an update: what it would do, read against what this machine last sent (no call to the play machine):
 # each machine step run or skipped for this build, and each folder's files to send and to delete, with the delete
 # share a real update refuses
 lay_plan() {
   local n plan nold ndel
-  for n in plugins hist-states banners menus mapmarkers signs still eye sway mcm faces stack bake start-proof record; do
+  for n in plugins hist-states banners menus mapmarkers signs still eye sway roads mcm faces stack bake start-proof record; do
     key_fresh "lay-$n" "$lay_key" 2>/dev/null && echo "  step $n: done for this build, skipped" || echo "  step $n: runs"
   done
   for n in "argonia-hist-states=$hs_dir" "argonia-banners=$bn_dir" "argonia-menus=$mn_dir" "argonia-mapmarkers=$mk_dir" "argonia-signs=$sg_dir" "argonia-still=$st_dir" \
-           "argonia-eye=$ey_dir" "argonia-sway=$sw_dir" "argonia-mcm=$mc_dir" "argonia-faces=$fc_dir"; do
+           "argonia-eye=$ey_dir" "argonia-sway=$sw_dir" "argonia-roads=$rd_dir" "argonia-mcm=$mc_dir" "argonia-faces=$fc_dir"; do
     local tmp; tmp=$(mktemp); [ -d "${n#*=}" ] && tree_manifest "${n#*=}" > "$tmp" || : > "$tmp"
     plan=$(sync_plan "$KEY_DIR/sent/${n%%=*}.manifest" "$tmp" 2>/dev/null || true)
     nold=$(grep -c . "$KEY_DIR/sent/${n%%=*}.manifest" 2>/dev/null || true); ndel=$(grep -c '^del ' <<<"$plan" || true)
@@ -708,6 +710,7 @@ lay_step signs "$lay_key" sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/ar
 lay_step still "$lay_key" sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes
 lay_step eye "$lay_key" sync_dir "$ey_dir" C:/argonia/ours/derived-NewWorld/argonia-eye argonia-eye meshes textures
 lay_step sway "$lay_key" sync_dir "$sw_dir" C:/argonia/ours/derived-NewWorld/argonia-sway argonia-sway meshes
+lay_step roads "$lay_key" sync_dir "$rd_dir" C:/argonia/ours/derived-NewWorld/argonia-roads argonia-roads meshes
 lay_step mcm "$lay_key" sync_dir "$mc_dir" C:/argonia/ours/derived-NewWorld/argonia-mcm argonia-mcm MCM
 send_faces() { sync_dir "$fc_dir" C:/argonia/ours/derived-NewWorld/argonia-faces argonia-faces meshes textures; }
 lay_step faces "$lay_key" send_faces

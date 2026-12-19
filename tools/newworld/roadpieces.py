@@ -427,7 +427,8 @@ def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list
             return
     mod = W["module"] * UPM
     deck = G.water + DECK_OVER
-    s0, s1 = max(0, i0 - 2), min(len(spine) - 1, i1 + 1)
+    reach = int(math.ceil(mod / STEP))                   # an end module rests a module onto its bank, meeting the road
+    s0, s1 = max(0, i0 - reach), min(len(spine) - 1, i1 + reach - 1)
     pts = spine[s0:s1 + 1]
     sc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
     n = max(2, int(math.ceil(sc[-1] / mod)))
@@ -477,7 +478,11 @@ def end_heading(s: np.ndarray, end: int) -> float:
 
 def held_run(G, s: np.ndarray) -> np.ndarray:
     """The longest stretch of a spine inside the land grid; the whole spine on the province."""
-    k = G.held(s[:, 0], s[:, 1])
+    return held_run_mask(s, G.held(s[:, 0], s[:, 1]))
+
+
+def held_run_mask(s: np.ndarray, k: np.ndarray) -> np.ndarray:
+    """The longest stretch of `s` where `k` holds."""
     if k.all():
         return s
     best, i = (0, 0), 0
@@ -596,9 +601,8 @@ def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: l
     if not b:
         faults.append(f"road {rid}: no row in builders.jsonl")
         return
-    if b["builder"] in P.get("elsewhere", {}):
-        return                                           # laid by its own stage (pieces.json "elsewhere")
-    skin = P["skins"].get(b["builder"])
+    elsewhere = b["builder"] in P.get("elsewhere", {})   # laid by its own stage (pieces.json "elsewhere") but for
+    skin = P["skins"].get("native" if elsewhere else b["builder"])   # its wet ends, which that stage trims
     if skin is None:
         faults.append(f"road {rid}: builder {b['builder']} has no skin in pieces.json")
         return
@@ -608,6 +612,8 @@ def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: l
             wet[i0:i1] = False
     lo, hi = cut.get((rid, 0), 0), len(s) - cut.get((rid, -1), 0)
     for i0, i1, v in runs(wet):
+        if elsewhere and not (v and (i0 == 0 or i1 == len(s))):
+            continue
         if v:
             if not built[i0:i1].all():
                 lay_wet(G, P["wet"][skin["wet"]], rid, s, i0, i1, out)

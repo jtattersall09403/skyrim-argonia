@@ -1040,6 +1040,9 @@ static class NewWorld
         // a bases.json row with "container" (the caches stage's rewards, tools/newworld/caches.py) is a container of ours:
         // the model and kind of its "from" container, its name, and fixed contents (decision 0035: nothing levelled)
         var conts = new Dictionary<string, JsonElement>();
+        // a bases.json row with "static" (the road-kit stage's Imperial roads, tools/newworld/roadkit.py) is a static of
+        // ours: its model (made on the machine, laid from ours/derived-NewWorld/argonia-roads) and its bounds
+        var stats = new Dictionary<string, JsonElement>();
         var swapSets = new Dictionary<(string, string), FormKey>();
         foreach (var bj in Directory.EnumerateFiles(dir, "bases.json", SearchOption.AllDirectories).Order())
         {
@@ -1048,6 +1051,7 @@ static class NewWorld
                 if (e.TryGetProperty("item", out var ui)) bases[e.GetProperty("ref").GetString()!] = UniqueItem(ui, fc, ids, mod);
                 else if (e.TryGetProperty("container", out var ct)) conts[e.GetProperty("ref").GetString()!] = ct.Clone();
                 else if (e.TryGetProperty("named", out var nm)) named[e.GetProperty("ref").GetString()!] = nm.Clone();
+                else if (e.TryGetProperty("static", out var st)) stats[e.GetProperty("ref").GetString()!] = st.Clone();
                 else if (e.TryGetProperty("alt_textures", out var at))
                     alts[e.GetProperty("ref").GetString()!] = at.EnumerateArray().Select(a => (a.GetProperty("shape").GetString()!,
                         a.GetProperty("index").GetInt32(), a.GetProperty("slots").EnumerateArray().Select(x => x.GetString() ?? "").ToArray())).ToList();
@@ -1118,6 +1122,19 @@ static class NewWorld
                             Name = nm.GetProperty("shape").GetString()!, Index = 0, NewTexture = new FormLink<ITextureSetGetter>(tsk) } };
                     mod.Activators.Add(ac);
                     bases[b] = bk = ac.FormKey;
+                }
+                if (!bases.TryGetValue(b, out bk) && stats.TryGetValue(b, out var stj))
+                {
+                    var edid = stj.GetProperty("edid").GetString()!;
+                    var bd = stj.GetProperty("bounds").EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)v.GetInt32()).ToArray();
+                    var so = new Static(new FormKey(mod.ModKey, ids.Take("base", "static:" + edid)), Rel)
+                    {
+                        EditorID = edid,
+                        Model = new Model { File = stj.GetProperty("model").GetString()! },
+                        ObjectBounds = new ObjectBounds { First = new P3Int16(bd[0], bd[1], bd[2]), Second = new P3Int16(bd[3], bd[4], bd[5]) },
+                    };
+                    mod.Statics.Add(so);
+                    bases[b] = bk = so.FormKey;
                 }
                 if (!bases.TryGetValue(b, out bk))
                 {

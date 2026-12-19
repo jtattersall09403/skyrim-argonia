@@ -1,0 +1,165 @@
+"""Run inside the city kit's own interpreter (its .venv, cwd = a staged kit `src` folder's parent): one Imperial
+route's roadway site, built by the kit's `roadway` recipe on our land, worn by our grading.
+
+    python roadkit_kit.py <route dir> <out dir>
+
+The route dir holds what `tools.newworld.roadkit sites` wrote: plan.json (the kit's new-site plan: a stub street far
+off the route and one `roadway` node), ground.npz (heights in metres over the water on a grid in the node frame) and
+wear.json (the grade field). Only numpy and the kit are imported here: our tree is not on the path.
+
+Three hooks, each on the kit's own module, none edits a kit file:
+- `roadway.ground_from` returns our land sampler (the kit's JSON ground is only a level or a centreline profile);
+- `roadway.breaks` is off: with it on, grade changes at gentle bends make degenerate triangles in `Fabric.pack`
+  (measured on the 4.9 km trial; docs/design/roads-by-builder.md);
+- each Lane chunk's faces take the kit's own worn, silt and oldstone stone by a smooth seeded field graded by the
+  distance to the nearest living Imperial place, and each Viaduct span a seeded `Loss` on its parapet caps.
+"""
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, "src")
+import base_stock  # noqa: E402
+import blocks  # noqa: E402
+import roadway  # noqa: E402
+import settlement  # noqa: E402
+from weathering import Loss, variant  # noqa: E402
+
+route, out = Path(sys.argv[1]), Path(sys.argv[2])
+g = np.load(route / "ground.npz")
+H, X0, Y0, ST = g["h"], float(g["x0"]), float(g["y0"]), float(g["step"])
+W = json.loads((route / "wear.json").read_text())
+
+
+def sampler(x, y):
+    """Bilinear heights (metres over the water) in the node frame."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    c = np.clip((x - X0) / ST, 0, H.shape[1] - 1.001)
+    r = np.clip((y - Y0) / ST, 0, H.shape[0] - 1.001)
+    c0, r0 = np.floor(c).astype(int), np.floor(r).astype(int)
+    u, v = c - c0, r - r0
+    return (H[r0, c0] * (1 - u) * (1 - v) + H[r0, c0 + 1] * u * (1 - v)
+            + H[r0 + 1, c0] * (1 - u) * v + H[r0 + 1, c0 + 1] * u * v)
+
+
+def grade(x, y):
+    """0 kept .. 1 long neglected: the distance to the nearest living Imperial place, eased between its two bounds."""
+    d = min((math.hypot(x - a, y - b) for a, b in W["living"]), default=1e9)
+    lo, hi = W["near_m"], W["far_m"]
+    t = min(1.0, max(0.0, (d - lo) / (hi - lo)))
+    return W["kept"] + (W["neglected"] - W["kept"]) * t * t * (3 - 2 * t)
+
+
+_rng = random.Random(W["seed"])
+_waves = [[(_rng.uniform(0.02, 0.09), _rng.uniform(0, 2 * math.pi), _rng.uniform(0, 2 * math.pi)) for _ in range(5)]
+          for _ in range(3)]
+_fine = [[(_rng.uniform(1.5, 4.0), _rng.uniform(0, 2 * math.pi), _rng.uniform(0, 2 * math.pi)) for _ in range(6)]
+         for _ in range(3)]
+FINE = 0.35   # the share of the 1.5-4 m mottle in the field: a patch's edge breaks up into stones, never one line
+
+
+def field(k, x, y):
+    """A seeded field in 0..1: plane waves of 70-310 m (the grade of wear) and a 1.5-4 m mottle, continuous across chunks."""
+    s = sum(math.sin(f * (x * math.cos(a) + y * math.sin(a)) + p) for f, a, p in _waves[k]) / len(_waves[k])
+    m = sum(math.sin(f * (x * math.cos(a) + y * math.sin(a)) + p) for f, a, p in _fine[k]) / len(_fine[k])
+    return 0.5 + ((1 - FINE) * s + FINE * m) / 2
+
+
+def stone(m, p):
+    """The kit's own stone for one face of a road: setts worn, muddied with silt, or gone to mossy oldstone."""
+    if m != "setts":
+        return m
+    x, y = float(np.mean(p[:, 0])), float(np.mean(p[:, 1]))
+    w = grade(x, y)
+    if field(0, x, y) < 0.55 * w:
+        return "silt"
+    if field(1, x, y) < 0.45 * w:
+        return "oldstone"
+    if field(2, x, y) < 0.8 * w:
+        return "worn"
+    return m
+
+
+PIECE = 1.2   # metres: the largest edge of a piece of road surface that takes one stone
+
+
+def pieces(tris):
+    out = []
+    while tris:
+        a = tris.pop()
+        e = [np.linalg.norm(a[(i + 1) % 3] - a[i]) for i in range(3)]
+        i = int(np.argmax(e))
+        if e[i] <= PIECE:
+            out.append(a)
+            continue
+        p0, p1, p2 = a[i], a[(i + 1) % 3], a[(i + 2) % 3]
+        mid = (p0 + p1) / 2
+        tris += [np.array([p0, mid, p2]), np.array([mid, p1, p2])]
+    return out
+
+
+def worn(build):
+    def make(f):
+        face = f.face
+
+        def our(m, q, *a, **k):
+            if m != "setts" or a or set(k) - {"uv"}:
+                return face(m, q, *a, **k)
+            o = np.asarray(getattr(f, "surface_origin", (0, 0, 0)), float)
+            q = np.asarray(q, float)
+            # the stone is chosen per small piece of the face, so the worn, silty and mossy patches follow the
+            # smooth field across chunk edges instead of turning a whole long strip at once
+            for tri in pieces([q[[0, i, i + 1]] for i in range(1, len(q) - 1)]):
+                face(stone(m, tri + o), tri, uv=(tri + o)[:, :2])
+        f.face = our
+        try:
+            build(f)
+        finally:
+            f.face = face
+    return make
+
+
+roadway.ground_from = lambda ground, line: sampler
+roadway.breaks = lambda line, width: []
+_lay = roadway.lay
+
+
+def lay(lib, *a, **k):
+    before = set(lib)
+    r = _lay(lib, *a, **k)
+    for key in set(lib) - before:
+        if key.startswith("Lane"):
+            lib[key] = worn(lib[key])
+    for key in [k for k in roadway.variants if k.startswith("Lane")]:
+        roadway.variants[key] = worn(roadway.variants[key])
+    return r
+
+
+roadway.lay = lay
+_lib = base_stock.lib.copy()
+blocks.register(_lib)
+_spans, _n = roadway.spans, [0]
+
+
+def spans(put, name, crossings, ground=None, **k):
+    def put2(key, *a):
+        if key == "Viaduct":
+            _n[0] += 1
+            new = f"ViaductW{W['tag']}{_n[0]}"
+            x, y = float(a[0]), float(a[1])
+            r = random.Random(new)
+            n = round(1 + 3 * grade(x, y))
+            stamps = [Loss("patina", (r.choice((-2.87, 2.87)), r.uniform(-2, 2), .70), (0, 0, -1), (.4, .4, .3), .05, .06,
+                           r.randrange(99)) for _ in range(n)]
+            roadway.variants[new] = variant(new, _lib["Viaduct"], stamps, budget=30000)
+            key = new
+        return put(key, *a)
+    return _spans(put2, name, crossings, ground, **k)
+
+
+roadway.spans = spans
+settlement.compile_site(route / "plan.json", out)

@@ -1,0 +1,547 @@
+"""The Imperial roads: each built by the Gideon city kit's own roadway recipe (setts, kerbs, walls, Causeway and
+Viaduct spans, abutments) on our land, worn by distance from the nearest living Imperial place
+(docs/design/roads-by-builder.md; owner, #131, 2026-12-19).
+
+    python -m tools.newworld.roadkit sites --out DIR            # one route folder per Imperial main road
+    python -m tools.newworld.roadkit build DIR --kit CLONE --writer NIFWRITE [--only ID ...]
+
+`sites` reads builders.jsonl and the road spines on the patched land (place.World, as road-pieces does) and writes,
+per route, plan.json (the kit's new-site plan), ground.npz and wear.json. `build` runs, per route and resumable by a
+done marker, the kit's interpreter on tools/newworld/roadkit_kit.py, then the kit's export.py and stage.make, giving a
+ProjectDraft that `tools.places.kit_intake statics <draft> --namespace roads` takes in. CLONE is a local copy of the
+kit kept for roads alone, never the Gideon lane's working copy and never pushed.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from tools.newworld import roadpieces as rp
+
+REPO = rp.REPO
+UPM = rp.UPM
+WIDTH = 4.6                       # the kit's Castle Road carriageway, metres (roadway: 3..5.8)
+MARGIN = 40.0                     # ground grid around a route, metres
+GRID = 2.0                        # ground grid step, metres (our heightmap samples every 128 u = 1.83 m)
+SIMPLIFY = 1.0                    # stations within this of the spine, metres
+STUB = (-400.0, -400.0)           # the kit's required stub street, far off the route: its refs are dropped
+LIVING = ("gideon", "soulrest", "fort-rustmoth", "fort-willowmoth")   # Imperial upkeep in 4E 201 (place records)
+WEAR = {"near_m": 600.0, "far_m": 9000.0, "kept": 0.12, "neglected": 0.9}
+KIT = Path("/home/ubuntu/codex-city-kit-builder")        # the owner's kit: read only, cloned from
+KIT_REV = "94ea50166057a0a8148f826eabbd2dd6a21853e4"
+KITPY = KIT / ".venv/bin/python"                         # its interpreter, used as it stands
+KITHOME = Path(os.environ.get("ARGONIA_ROADKIT", Path.home() / ".argonia" / "kit-roads"))   # our own copy, never pushed
+NIFLY = ("https://github.com/ousnius/nifly.git", "108d7d6168aae5dbbc4bd7169b70fbdc8fa5f515")   # the kit's pin
+OUTDIR = REPO / "out/newworld/roadkit"
+SHIM = Path(__file__).with_name("roadkit_kit.py")
+SKIP_NEAR = ("gideon",)           # the Gideon kit draft lays its own roads inside its site
+
+
+def simplify(p: np.ndarray, tol: float) -> np.ndarray:
+    """Douglas-Peucker, iterative."""
+    keep = np.zeros(len(p), bool)
+    keep[[0, -1]] = True
+    stack = [(0, len(p) - 1)]
+    while stack:
+        a, b = stack.pop()
+        if b <= a + 1:
+            continue
+        d = p[b] - p[a]
+        n = np.hypot(*d) or 1.0
+        q = p[a + 1:b] - p[a]
+        e = np.abs(d[0] * q[:, 1] - d[1] * q[:, 0]) / n
+        i = int(np.argmax(e))
+        if e[i] > tol:
+            keep[a + 1 + i] = True
+            stack += [(a, a + 1 + i), (a + 1 + i, b)]
+    return p[keep]
+
+
+def places() -> dict:
+    return {r["id"]: r for r in rp.jsonl(rp.DB / "place.jsonl")}
+
+
+def skip_radius(place: dict) -> float:
+    """The kit site's own roads reach past the place's footprint to its outbound ways (half as far again)."""
+    return 1.5 * float(place.get("footprint_radius_m") or 300.0) * UPM
+
+
+def routes(G, builders) -> dict:
+    """Imperial main road id -> its spine (world units) outside every site that lays its own roads."""
+    sp, _, _ = rp.spines()
+    P = places()
+    out = {}
+    for rid, b in builders.items():
+        if b["builder"] != "imperial" or b["class"] != "main" or rid not in sp:
+            continue
+        s = rp.held_run(G, sp[rid])
+        for pid in SKIP_NEAR:
+            k = np.hypot(s[:, 0] - P[pid]["world_x"], s[:, 1] - P[pid]["world_y"]) > skip_radius(P[pid])
+            s = rp.held_run_mask(s, k)
+        s = dry_ends(G, s)
+        if len(s) >= 2 * 10:
+            out[rid] = s
+    return out
+
+
+LIMIT = 0.125                     # the steepest grade the kit lays (roadway: 0 < limit <= .125); our land is not cut
+END_LIFT = 0.15                   # a route's end level over the land, metres (the kit's own lift)
+DRY = 1.2                         # the kit keeps its carriageway this far over the water; an end lower is left to it
+TRIES = 4                         # passes over the routes the kit refused
+LANDING = 4.0 * UPM               # the kit's dry landing at each end of a crossing is 3.3 m
+
+
+def dry_ends(G, s: np.ndarray) -> np.ndarray:
+    """The route from its first to its last point with LANDING of dry ground behind it (the kit spans water only
+    between two dry landings; a road's end in the water is left to road-pieces' boardwalk)."""
+    if len(s) == 0:
+        return s
+    wet = G.wet(s[:, 0], s[:, 1])
+    n = int(LANDING / rp.STEP)
+    dry = np.convolve(~wet, np.ones(n), "same") >= n
+    k = np.flatnonzero(dry)
+    return s[k[0]:k[-1] + 1] if len(k) else s[:0]
+
+
+def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
+    o = s[0]
+    m = (s - o) / UPM
+    # a route the kit refused (a sliver chunk in its export) is drawn again with coarser stations, once per refusal
+    tries = json.loads((out / "failed.json").read_text()).get("tries", 1) if (out / "failed.json").exists() else 0
+    line = simplify(m, SIMPLIFY * (1 + 0.5 * tries))
+    # a crossing is one straight chord between its dry landings (the kit refuses a bend inside one): no station
+    # stands on wet ground or within a landing of it, but the route's ends
+    wet = G.wet(s[:, 0], s[:, 1])
+    if wet.any():
+        n = int(LANDING / rp.STEP)
+        near = np.convolve(wet, np.ones(2 * n + 1), "same") > 0
+        idx = np.array([int(np.argmin(np.hypot(*(m - q).T))) for q in line])
+        keep = ~near[idx]
+        keep[[0, -1]] = True
+        line = line[keep]
+    lo, hi = m.min(0) - MARGIN, m.max(0) + MARGIN
+    xs, ys = np.arange(lo[0], hi[0] + GRID, GRID), np.arange(lo[1], hi[1] + GRID, GRID)
+    gx, gy = np.meshgrid(xs, ys)
+    h = (G.z(o[0] + gx.ravel() * UPM, o[1] + gy.ravel() * UPM) - G.water) / UPM
+    h = h.reshape(gx.shape)
+    def at(q):
+        return float(h[int(round((q[1] - lo[1]) / GRID)), int(round((q[0] - lo[0]) / GRID))])
+    start, end = at(line[0]), at(line[-1])
+    out.mkdir(parents=True, exist_ok=True)
+    np.savez(out / "ground.npz", h=h.astype(np.float32), x0=lo[0], y0=lo[1], step=GRID)
+    plan = {"name": f"Road{rid}", "datum": round(max(start, 0.5), 2),
+            "streets": [{"id": "Stub", "axis": [list(STUB), [STUB[0] + 12, STUB[1]]], "width": WIDTH}],
+            "site": [{"id": "Way", "recipe": "roadway", "pose": [0, 0, 0, 0],
+                      "parameters": {"line": [[round(a, 2), round(b, 2)] for a, b in line], "width": WIDTH,
+                                     "ground": 0, "water": 0, "limit": LIMIT, "walls": False,
+                                     # each end meets the land (and the road it joins) at its own level
+                                     **({"start": round(start + END_LIFT, 2)} if start >= DRY else {}),
+                                     **({"end": round(end + END_LIFT, 2)} if end >= DRY else {})}}]}
+    (out / "plan.json").write_text(json.dumps(plan, indent=1))
+    seed = int(hashlib.sha256(f"roadkit:{rid}".encode()).hexdigest()[:8], 16)
+    (out / "wear.json").write_text(json.dumps({
+        **WEAR, "seed": seed, "tag": rid,
+        "living": [[(x - o[0]) / UPM, (y - o[1]) / UPM] for x, y in living]}))
+    route = {"road_id": rid, "origin": [float(o[0]), float(o[1])], "water_units": G.water,
+             "length_m": float(len(s) * rp.STEP / UPM)}
+    h = hashlib.sha256()
+    for f in ("plan.json", "ground.npz", "wear.json"):
+        h.update((out / f).read_bytes())
+    h.update(SHIM.read_bytes())
+    h.update(json.dumps(route, sort_keys=True).encode())
+    route["key"] = h.hexdigest()[:16]
+    old = out / "route.json"
+    if old.exists() and json.loads(old.read_text()).get("key") != route["key"]:
+        for x in ("site", "ProjectDraft", "project"):
+            shutil.rmtree(out / x, ignore_errors=True)
+        for x in ("done.json", "site.ok", "export.ok", "site.time", "export.time"):
+            (out / x).unlink(missing_ok=True)
+    old.write_text(json.dumps(route))
+
+
+def sites(out: Path, only=()) -> dict:
+    G = rp.Ground()
+    builders = {r["road_id"]: r for r in rp.jsonl(rp.BUILDERS)}
+    P = places()
+    living = [(P[p]["world_x"], P[p]["world_y"]) for p in LIVING if p in P]
+    rs = routes(G, builders)
+    for rid, s in sorted(rs.items()):
+        if not only or rid in only:
+            site(G, rid, s, living, out / rid)
+    return rs
+
+
+def build_one(d: Path, writer: Path, stage_src: Path) -> dict:
+    """One route: the kit's site, its NIFs, the ProjectDraft; each step skipped when its marker stands."""
+    done = d / "done.json"
+    if done.exists():
+        return json.loads(done.read_text())
+    try:
+        return _build_one(d, writer, stage_src)
+    except subprocess.CalledProcessError as e:
+        f = d / "failed.json"
+        tries = json.loads(f.read_text()).get("tries", 0) + 1 if f.exists() else 1
+        res = {"road_id": d.name, "failed": " ".join(map(str, e.cmd[-3:]))[-200:], "tries": tries}
+        (d / "failed.json").write_text(json.dumps(res))
+        return res
+
+
+def _build_one(d: Path, writer: Path, stage_src: Path) -> dict:
+    done = d / "done.json"
+    r = json.loads((d / "route.json").read_text())
+    site_dir, draft = d / "site", d / "ProjectDraft"
+    t0 = time.time()
+    env = {**os.environ, "KIT_PROFILE": "game", "NIF_WRITER": str(writer)}
+    if not (d / "site.ok").exists():
+        shutil.rmtree(site_dir, ignore_errors=True)
+        subprocess.run(["/usr/bin/time", "-o", str(d / "site.time"), "-f", "%e %M", str(KITPY), "-B", str(SHIM),
+                        str(d), str(site_dir)], cwd=stage_src.parent, env=env, check=True)
+        (d / "site.ok").touch()
+    if not (site_dir / "src").exists():
+        (site_dir / "src").symlink_to(stage_src)
+    ns = f"road{r['road_id']}"
+    mesh = f"Data/meshes/Argonia/{ns.capitalize()}"
+    if not (d / "export.ok").exists():
+        shutil.rmtree(site_dir / "Data", ignore_errors=True)
+        subprocess.run(["/usr/bin/time", "-o", str(d / "export.time"), "-f", "%e %M", str(KITPY), "-B", "src/export.py",
+                        "--namespace", ns], cwd=site_dir, env={**env, "MESH_OUT": mesh, "PYTHONPATH": f"{stage_src}:{REPO}"},
+                       check=True)
+        (d / "export.ok").touch()
+    shutil.rmtree(draft, ignore_errors=True)
+    proj = d / "project/newworld/story/data/db"
+    proj.mkdir(parents=True, exist_ok=True)
+    (proj / "place.jsonl").write_text(json.dumps({"id": ns, "world_x": r["origin"][0], "world_y": r["origin"][1]}) + "\n")
+    (proj / "terrain_build.jsonl").write_text(json.dumps({"water_level_units": r["water_units"]}) + "\n")
+    code = f"import stage;from pathlib import Path;stage.make(Path({str(draft)!r}),{ns!r})"
+    subprocess.run([str(KITPY), "-B", "-c", code], cwd=site_dir, check=True,
+                   env={**env, "ARGONIA": str(d / "project"), "PYTHONPATH": f"{stage_src}:{REPO}"})
+    shutil.copytree(site_dir / "Data/meshes", draft / "Data/meshes", dirs_exist_ok=True)
+    tm = {k: (d / f"{k}.time").read_text().split() for k in ("site", "export") if (d / f"{k}.time").exists()}
+    (d / "failed.json").unlink(missing_ok=True)
+    res = {"road_id": r["road_id"], "length_m": r["length_m"], "secs": round(time.time() - t0, 1),
+           "peak_mb": max((int(v[1]) // 1024 for v in tm.values()), default=0),
+           "refs": sum(1 for f in (draft / "refs").glob("cy*.jsonl") for _ in f.open())}
+    done.write_text(json.dumps(res))
+    return res
+
+
+DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived")) / "argonia-roads"
+WALKED = ("Way/road", "Way/spans")    # their tops are navmesh floor (tools/navmesh/floors.py); walls stay solid
+STUB_SECTION = "Street surfaces"      # the kit's required stub street, dropped
+BURIED = 0.10 * UPM                   # the land over a road's top by more than this is a buried point
+BURIED_SHARE = 0.05                   # a chunk with more buried points than this is a fault
+BAND = 1.8 * UPM                      # the carriageway's middle, each side of the spine (the kit's 4.6 m road)
+SAMPLE = 1.5 * UPM                    # the seat check's sample step over each piece's plan
+
+
+def lay(routes_dir: Path, out: Path) -> dict:
+    """Every built route's refs and statics into refs/roadkit; its models into our derived folder."""
+    refs, stats = [], {}
+    for d in sorted(p for p in routes_dir.iterdir() if (p / "done.json").exists()):
+        draft = d / "ProjectDraft"
+        rid = json.loads((d / "route.json").read_text())["road_id"]
+        bases = json.loads((draft / "bases.json").read_text())
+        for f in sorted((draft / "refs").glob("cy*.jsonl")):
+            for line in f.read_text().splitlines():
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                if r.get("section", "").startswith(STUB_SECTION):
+                    continue
+                kit = r["base"].split(":", 1)[1]
+                b = bases[kit]
+                edid = f"ArgRoadKit{rid}_{kit.removeprefix('ARGGid')}"
+                ref = f"roadkit:{edid}"
+                stats[ref] = {"edid": edid, "model": b["model"], "bounds": [b["obnd"][:3], b["obnd"][3:]]}
+                src = draft / "Data/meshes" / b["model"].replace("\\", "/")
+                dst = DERIVED / "meshes" / b["model"].replace("\\", "/")
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                if not dst.exists() or dst.stat().st_size != src.stat().st_size:
+                    shutil.copyfile(src, dst)
+                x, y, z = r["pos"]
+                refs.append(rp.ref(ref, b["model"], (x, y, z), tuple(r["rot"]), float(r["scale"]),
+                                   r["section"].split("/")[-1], rid, floor=r["section"] in WALKED))
+    d = out / "refs/roadkit"
+    d.mkdir(parents=True, exist_ok=True)
+    for old in d.glob("cy*.jsonl"):
+        old.unlink()
+    rows: dict = {}
+    for r in refs:
+        rows.setdefault(r["cell"][1], []).append(json.dumps(r, separators=(",", ":")))
+    h = hashlib.sha256()
+    for cy in sorted(rows):
+        txt = "\n".join(rows[cy]) + "\n"
+        h.update(txt.encode())
+        (d / f"cy{cy:+04d}.jsonl").write_text(txt, encoding="utf-8")
+    (d / "bases.json").write_text(json.dumps({"schema": 1, "bases": [{"ref": k, "static": v} for k, v in sorted(stats.items())]},
+                                             indent=1), encoding="utf-8")
+    G = rp.Ground()
+    count: dict = {}
+    for r in refs:
+        count[r["cls"]] = count.get(r["cls"], 0) + 1
+    per: dict = {}
+    for r in sorted(refs, key=lambda r: (r["road"], r["x"], r["y"], r["base"])):
+        per.setdefault(r["road"], hashlib.sha256()).update(json.dumps(r, sort_keys=True).encode())
+    man = {"build_id": G.build_id, "count": count, "statics": len(stats), "faults": seat_faults(G, refs),
+           "hover_m": {"p50": round(float(np.median(HOVERS)) / UPM, 2) if HOVERS else 0,
+                       "max": round(max(HOVERS, default=0) / UPM, 2)},
+           "shard_sha256": h.hexdigest()[:16],
+           "roads": {k: v.hexdigest()[:16] for k, v in sorted(per.items())}}
+    (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
+    return man
+
+
+_VIS: dict = {}
+HOVERS: list = []
+
+
+def visual(model: str) -> np.ndarray:
+    """The model's drawn triangles in its own frame (the kit's road surface has no collision of its own on land)."""
+    if model not in _VIS:
+        from tools.places.assets.nifglb import dump
+        out = []
+        for s in dump(rp.resolver().read(model))["shapes"]:
+            m = np.asarray(s["m"] if s.get("m") is not None else np.eye(4)[:3], float).reshape(3, 4)   # row-major 3x4
+            p = s["P"] @ m[:3, :3].T + m[:3, 3]
+            out.append(p[s["I"]])
+        _VIS[model] = np.concatenate(out) if out else np.zeros((0, 3, 3))
+    return _VIS[model]
+
+
+def placed_tris(r: dict) -> np.ndarray:
+    from tools.navmesh.pose import rotation
+    t = visual(r["model"]) * r["scale"]
+    R = rotation(r["rx"], r["ry"], r["rz"])
+    return (t.reshape(-1, 3) @ R.T).reshape(-1, 3, 3) + np.array([r["x"], r["y"], r["z"]])
+
+
+def seat_faults(G, refs: list[dict]) -> list[str]:
+    """A walked piece whose top the land buries at more than BURIED_SHARE of its points on the carriageway (within
+    BAND of the road's spine: its verges go into the land as Skyrim's roads' skirts do)."""
+    from scipy.spatial import cKDTree
+    sp, _, _ = rp.spines()
+    trees = {rid: cKDTree(sp[rid]) for rid in {r["road"] for r in refs} if rid in sp}
+    out = []
+    for r in refs:
+        if not r.get("floor"):
+            continue
+        t = placed_tris(r)
+        lo, hi = t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)
+        gx, gy = np.meshgrid(np.arange(lo[0], hi[0], SAMPLE), np.arange(lo[1], hi[1], SAMPLE))
+        pts = np.column_stack([gx.ravel(), gy.ravel()])
+        if r["road"] in trees:
+            pts = pts[trees[r["road"]].query(pts)[0] < BAND]
+        if not len(pts):
+            continue
+        top = rp.tops(t, pts)
+        k = ~np.isnan(top)
+        if not k.any():
+            continue
+        over = top[k] - G.z(pts[k, 0], pts[k, 1]) - patch_dz(pts[k, 0], pts[k, 1])
+        HOVERS.append(float(over.max()))
+        buried = -over > BURIED
+        if buried.mean() > BURIED_SHARE:
+            out.append(f"{r['road']} {r['base']} at {r['x']:.0f},{r['y']:.0f}: {buried.mean():.0%} of its top under the land")
+    return out
+
+
+def prepare(home: Path = KITHOME) -> tuple[Path, Path]:
+    """Our copy of the kit at its pinned commit, its source set staged, and the NIF writer built: (src, writer)."""
+    clone = home / "clone"
+    if not (clone / ".git").exists():
+        subprocess.run(["git", "clone", "-q", str(KIT), str(clone)], check=True)
+    subprocess.run(["git", "-c", "advice.detachedHead=false", "checkout", "-q", KIT_REV], cwd=clone, check=True)
+    src = stage(clone, home / "stage")
+    shutil.copyfile(clone / "tools/bc3_audit.py", src / "bc3_audit.py")
+    writer = home / "scratch/nifwrite"
+    if not writer.exists():
+        code = f"import sys;sys.path.insert(0,'tools');import city;city.checkout('nifly',{NIFLY[0]!r},{NIFLY[1]!r})"
+        subprocess.run([str(KITPY), "-c", code], cwd=clone, check=True)
+        writer.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["bash", str(clone / "targets/skyrim-se/compile.sh")], cwd=home / "stage", check=True,
+                       env={**os.environ, "NIFLY": str(clone / "work/scratch/nifly")})
+    return src, writer
+
+
+PATCHES = REPO / "newworld/sources/ground_patches.jsonl"
+SEAT = 0.30 * UPM        # the land under a carriageway this far below its top (Skyrim's roads 0.10-0.36 m over the land)
+CUT_OVER = 0.10 * UPM    # land over (road top - SEAT) by more than this is cut down to it
+FILL_UNDER = 0.50 * UPM  # land under (road top - SEAT) by more than this, off a span, is banked up to it
+FILLS = 1.0              # banks are laid into the land as cuts are (the kit's walls are off: our land holds the road)
+BAND_PATCH = (WIDTH / 2 + 1.83) * UPM   # the land is brought to the road this far each side of its spine
+FEATHER = 3              # vertices (3 x 1.83 m) over which a patch eases back into the land beside it
+
+
+def ground_patches(routes_dir: Path, out: Path) -> dict:
+    """The kit's cut and fill laid into our ground: under each carriageway the land is brought to its top less SEAT
+    where it stands over it (a cutting) or well under it off a span (a bank), eased into the land beside over
+    FEATHER vertices; one patch row a cell, `roadkit.<cell>`, every earlier roadkit row replaced."""
+    import glob
+    G = rp.Ground()
+    rows = [json.loads(ln) for f in glob.glob(str(out / "refs/roadkit/cy*.jsonl")) for ln in open(f)]
+    tgt: dict = {}                                   # (vx, vy) global vertex -> (dz, route)
+    step = 128.0
+    from scipy.spatial import cKDTree
+    sp, _, _ = rp.spines()
+    by: dict = {}
+    for r in rows:
+        if r["cls"] == "road":
+            by.setdefault(r["road"], []).append(placed_tris(r))
+    for rid, ts in sorted(by.items()):
+        t = np.concatenate(ts)
+        s = sp[rid][::2]                                  # the spine every metre
+        prof = rp.tops(t, s)                              # the carriageway's middle: no kerb nor wall reaches it
+        ok = ~np.isnan(prof)
+        if not ok.any():
+            continue
+        s, prof = s[ok], prof[ok]
+        lo, hi = s.min(0) - BAND_PATCH, s.max(0) + BAND_PATCH
+        gx, gy = np.meshgrid(np.arange(math.floor(lo[0] / step), math.ceil(hi[0] / step) + 1),
+                             np.arange(math.floor(lo[1] / step), math.ceil(hi[1] / step) + 1))
+        pts = np.column_stack([gx.ravel() * step, gy.ravel() * step])
+        dist, j = cKDTree(s).query(pts)
+        k = (dist <= BAND_PATCH) & ~G.wet(pts[:, 0], pts[:, 1])
+        dz = (prof[j[k]] - SEAT) - G.z(pts[k, 0], pts[k, 1])
+        for (a_, b_), d in zip(np.column_stack([gx.ravel()[k], gy.ravel()[k]]), dz):
+            if d < -CUT_OVER or d > FILL_UNDER * FILLS:
+                key = (int(a_), int(b_))
+                if key not in tgt or abs(d) > abs(tgt[key][0]):
+                    tgt[key] = (float(d), rid)
+    # feather: each vertex near a patched one takes the nearest patched change, eased by distance
+    full: dict = {}
+    for (a, b), (d, _) in tgt.items():
+        for i in range(-FEATHER, FEATHER + 1):
+            for j in range(-FEATHER, FEATHER + 1):
+                w = max(0.0, 1 - math.hypot(i, j) / (FEATHER + 1))
+                k2 = (a + i, b + j)
+                if (i or j) and k2 in tgt:
+                    continue
+                v = d * w
+                if abs(v) > abs(full.get(k2, 0.0)):
+                    full[k2] = v
+    cells: dict = {}
+    V = 33
+    for (a, b), d in full.items():
+        if abs(d) < 1.0:
+            continue
+        for cx in {a // 32, (a - 1) // 32}:
+            for cy in {b // 32, (b - 1) // 32}:
+                col, row = a - cx * 32, b - cy * 32
+                if 0 <= col < V and 0 <= row < V:
+                    cells.setdefault((cx, cy), []).append([row, col, round(d, 1)])
+    keep = [json.loads(ln) for ln in PATCHES.read_text().splitlines() if ln.strip()] if PATCHES.exists() else []
+    keep = [x for x in keep if not x["id"].startswith("roadkit.")]
+    routes = sorted({rt for _, rt in tgt.values()})
+    new = [{"id": f"roadkit.{cx}.{cy}", "by": "agent", "cell": [cx, cy], "verts": sorted(v),
+            "why": "the Imperial road's cut and fill as the Gideon kit's roadway lays it (tools/newworld/roadkit.py)"}
+           for (cx, cy), v in sorted(cells.items())]
+    PATCHES.write_text("".join(json.dumps(x, separators=(",", ":")) + "\n" for x in keep + new))
+    ds = [d for d, _ in tgt.values()]
+    return {"routes": routes, "cells": len(new), "cut_m": round(-min(ds, default=0) / UPM, 2),
+            "fill_m": round(max(ds, default=0) / UPM, 2)}
+
+
+def patch_dz(x, y) -> np.ndarray:
+    """Our own roadkit patches' change of the ground at (x, y), bilinear between vertices."""
+    if "dz" not in _VIS:
+        d = {}
+        if PATCHES.exists():
+            for ln in PATCHES.read_text().splitlines():
+                if ln.strip() and ln.startswith('{"id":"roadkit.'):
+                    r = json.loads(ln)
+                    for row, col, v in r["verts"]:
+                        d[(r["cell"][0] * 32 + col, r["cell"][1] * 32 + row)] = v
+        _VIS["dz"] = d
+    d = _VIS["dz"]
+    if not d:
+        return np.zeros(np.shape(x))
+    fx, fy = np.asarray(x, float) / 128.0, np.asarray(y, float) / 128.0
+    a, b = np.floor(fx).astype(int), np.floor(fy).astype(int)
+    u, v = fx - a, fy - b
+    g = np.vectorize(lambda i, j: d.get((int(i), int(j)), 0.0))
+    return g(a, b) * (1 - u) * (1 - v) + g(a + 1, b) * u * (1 - v) + g(a, b + 1) * (1 - u) * v + g(a + 1, b + 1) * u * v
+
+
+def stage(kit: Path, at: Path) -> Path:
+    """The kit's portable source set staged once, as its new-site does (tools/city.py site_sources)."""
+    src = at / "src"
+    if not (src / "settlement.py").exists():
+        (at / "materials").mkdir(parents=True, exist_ok=True)
+        src.mkdir(parents=True, exist_ok=True)
+        code = ("import sys,shutil;sys.path.insert(0,'tools');import city;from pathlib import Path\n"
+                f"[shutil.copyfile(s,Path({str(src)!r})/s.name) for s in city.site_sources()]\n"
+                f"shutil.copyfile(city.ROOT/'kits/materials/scales.json',{str(at / 'materials/index.json')!r})")
+        subprocess.run([str(KITPY), "-c", code], cwd=kit, check=True)
+    return src
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("sites")
+    a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--only", nargs="*", default=())
+    b = sub.add_parser("build")
+    b.add_argument("dir", type=Path)
+    b.add_argument("--only", nargs="*", default=())
+    c = sub.add_parser("lay")
+    c.add_argument("dir", type=Path)
+    c.add_argument("--out", type=Path, default=rp.OUT)
+    g = sub.add_parser("patches")
+    g.add_argument("dir", type=Path)
+    g.add_argument("--out", type=Path, default=rp.OUT)
+    k = sub.add_parser("check")
+    k.add_argument("dir", type=Path)
+    k.add_argument("--out", type=Path, default=rp.OUT)
+    x = ap.parse_args(argv)
+    if x.cmd == "patches":
+        print("roadkit patches:", json.dumps(ground_patches(x.dir, x.out)))
+        return 0
+    if x.cmd == "check":
+        man = json.loads((x.out / "refs/roadkit/manifest.json").read_text())
+        failed = sorted(p.parent.name for p in x.dir.glob("*/failed.json"))
+        print(f"roadkit check: {sum(man['count'].values())} refs, {len(man['faults'])} seat faults, "
+              f"{len(failed)} routes the kit refused {failed}")
+        for f in man["faults"][:20]:
+            print("  fault:", f)
+        return 1 if man["faults"] or failed else 0
+    if x.cmd == "lay":
+        man = lay(x.dir, x.out)
+        print(f"roadkit: {sum(man['count'].values())} refs, {man['statics']} statics, {len(man['faults'])} faults")
+        for f in man["faults"][:20]:
+            print("  fault:", f)
+        return 0
+    if x.cmd == "sites":
+        rs = sites(x.out, x.only)
+        print(f"roadkit: {len(rs)} routes, {sum(len(s) for s in rs.values()) * rp.STEP / UPM / 1000:.1f} km")
+        return 0
+    src, writer = prepare()
+    only = set(x.only)
+    for attempt in range(TRIES):     # a refused route is drawn again with coarser stations and built again
+        failed = []
+        for d in sorted(p for p in x.dir.resolve().iterdir() if (p / "route.json").exists()):
+            if only and d.name not in only:
+                continue
+            res = build_one(d, writer, src)
+            print(json.dumps(res), flush=True)
+            if "failed" in res:
+                failed.append(d.name)
+        if not failed or attempt == TRIES - 1:
+            break
+        sites(x.dir, failed)
+        only = set(failed)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
