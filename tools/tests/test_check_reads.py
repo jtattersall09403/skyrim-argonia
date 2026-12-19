@@ -90,3 +90,15 @@ def test_a_lazy_cache_on_a_value_is_no_change(tmp_path):
 def test_the_admissions_and_the_machines_files_are_no_read():
     assert CR.volatile("/proc/1/statm") and CR.volatile(CR.HOME + "/.argonia/locks/heavy/running/x")
     assert not CR.volatile(str(CR.ROOT / "newworld" / "places" / "helstrom" / "place.json"))
+
+
+def test_no_check_to_rerun_runs_none(monkeypatch):
+    """A narrow check with nothing moved ran every check (`names or CHECKS`): outpost 3.8 CPU s now, not 20."""
+    from tools.places import check as C
+    ran = []
+    monkeypatch.setattr(C, "CHECKS", {"a": lambda ctx: ran.append("a") or [], "b": lambda ctx: ran.append("b") or []})
+    monkeypatch.setattr(C, "accepted_checks", lambda ctx: {})
+    C.run({}, [])
+    assert ran == []
+    C.run({}, None)
+    assert ran == ["a", "b"]

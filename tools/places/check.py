@@ -3180,7 +3180,7 @@ def run(ctx: dict, names=None, rec=None) -> dict[str, list[str]]:
     from tools.places import edits
     NOTES.clear()
     res, times, notes = {}, {}, {}
-    for name in (names or CHECKS):
+    for name in (CHECKS if names is None else names):
         t, n0 = time.time(), len(NOTES)
         # a check reads the place's tables only as it asks for them (a quest spot's row change reruns only the checks
         # that read quests.jsonl), each check from the files afresh so its own reads are the ones recorded
