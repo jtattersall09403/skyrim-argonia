@@ -1,0 +1,33 @@
+{
+ "save_id": "agent-20261219T204315",
+ "place_id": "helstrom",
+ "name": "Helstrom: a source fern left 1.9 m in the air when the world run moved what stood under it, set down on the ground",
+ "at": "2026-12-19T20:43:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SQJME2CGXE7DXY04G8KM2V6SAM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -98757.3,
+     82871.67,
+     471.29
+    ]
+   },
+   "after": {
+    "pos": [
+     -98757.3,
+     82871.67,
+     331.29
+    ]
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-19T20:43:15Z"
+  }
+ ]
+}
