@@ -1122,3 +1122,6 @@
 {"item": "ask:i131-28:landed", "state": "done", "evidence": "f7b8eb041: Helstrom: Keel-Raa and his two guards at the far end of the lodge's hold (#131 item 28)", "at": "2026-12-19T17:02:12Z"}
 {"item": "ask:i131-23", "state": "judge", "evidence": "trials T1-T2 in ~/.argonia/state/quests-131.md: Sesk's line on a new game and on his 13:37 save; the deployed line and scripts read right, his save shows the line's rows never ran", "at": "2026-12-19T17:02:32Z"}
 {"item": "ask:i131-28", "state": "judge", "evidence": "spots moved and reached (f7b8eb041); trials T3-T4 in ~/.argonia/state/quests-131.md for the band's law and Nesh-Deeka leaving, on his 19 Dec saves", "at": "2026-12-19T17:02:32Z"}
+{"item": "ask:i131-21:landed", "state": "done", "evidence": "369d898d5: stock: flint sold by the smiths of the regions whose lore quarries it; every recipe of ours checked for an unsourced ing", "at": "2026-12-19T17:46:49Z"}
+{"item": "ask:i131-25:landed", "state": "done", "evidence": "22f3dd4b8: place: a trunk tree is seated by its trunk's closed base, not its root arches; patch the cells of the 16 bases it moves ", "at": "2026-12-19T17:46:49Z"}
+{"item": "ask:i131-22:landed", "state": "done", "evidence": "8a4c60138: ecology: the ways' encounters are animals and minor monsters; reach is the attack radius whenever the ring is on; mihail", "at": "2026-12-19T17:46:49Z"}
