@@ -139,7 +139,11 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
   drafted place), and works through it iteratively: do, look, judge, do more. Running short of room is never a
   reason to stop: its context compacts itself, and everything a successor needs is in STATE.md and the ledgers.
 - **A short STATE.md** for the place (at most 50 lines, current truth: what the place is, the source and transform,
-  what is done, the last check verdicts, what is next, decisions made) lives beside its notes and is kept current.
+  what is done, the last check verdicts, what is next, decisions made) lives beside its notes and is kept current,
+  as is the lane's state file (Done with shas, Next) under `~/.argonia/state/`.
+- **A place lands in pieces, what others wait on first**: its people and their factions, its quest spots and its
+  map marker land before its dressing and stock, each piece as soon as it is green, and the lane's state file says
+  who waits on what (a quest lane on a spot, the map on a marker).
 - **Eyes and hands first.** Look (`look overview`, `at`, `section`), measure (`look probe`), change one thing, look
   again. Measure for truth, look for judgement.
 - **Distances are game units, written with their metres, converted by the tool.** The game measures in units,

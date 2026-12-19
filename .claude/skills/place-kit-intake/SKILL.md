@@ -130,6 +130,13 @@ and its things are given out by `place-design`, Built things first; a travel ser
 placed them (`place-signs`, A kit-built place's signs), and the draft check `kitsigns` judges them against this file.
 Make it again whenever the kit's commit changes.
 
+## 8. Findings on what the kit built
+
+A check's finding that comes from the kit as it was built (a hatch named in camel case, a hostile band's sentry with
+no bed or patrol, a place with no source of its own) is settled once by a rule in the check that knows the kit's
+case, with its test, never accepted row by row; the kit place's source bundle (`src.kit.<place>`) is made from the
+kit table and the place's ground on demand, so every tool reads a kit place as it reads a carried one.
+
 ## Tested on
 
 `python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py`; then the place's build and `draft check` (`place-check`).
