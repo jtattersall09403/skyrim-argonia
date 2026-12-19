@@ -143,7 +143,10 @@ placed while a built thing of the kind is free or held by a later class; somethi
 thing can serve, and the fact that needs it is written beside it. Measured for guards from Skyrim.esm: a hold
 capital's guards sleep in their guard house or barracks in beds owned by the guard faction, shared across the two
 12-hour shifts, fewer beds than guards (Whiterun's guard house: 4 beds, owner GuardFactionWhiterun; Riften's barracks:
-10 beds, 8 owned; docs/research/skyrim/town-life.md section 2, places-feel-owned.md). The draft check
+10 beds, 8 owned; docs/research/skyrim/town-life.md section 2, places-feel-owned.md). A built thing the kit or the source left as an empty envelope (a pitch, a market stall's frame, a cart
+stand) that the cast needs is made up by hand from that kit's or source's own pieces, in `place-kit-structures`'
+way, before any piece of another mod, and only once every finished thing of its kind is staffed (a spice stall is
+built on a pitch from the kit's own awnings, trestles and baskets). The draft check
 (`python -m tools.places built_first <place>`) fails a person in an added bed while a built bed is held by a later
 class.
 

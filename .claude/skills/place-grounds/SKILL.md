@@ -9,7 +9,20 @@ Stages: `sap`, `stations`. Part of step 9 of the place path ([place-system](../p
 
 ## Bare ground
 
-The game grows grass from the land texture, not from placed plants, so clearing plants never keeps it from growing up
+What stands on the ground meets it in two ways a player sees, and both are made here: no grass through what is
+walked or lit on, and no hard line where a built piece meets the land.
+
+**The seams.** Every seam where a built piece meets the ground (a building's foot, a wall's outer and inner foot,
+paving and road edges, stairs, piers, a bridge's landings) is dressed along its full length, so it never reads as a
+line drawn on the land: held plants, grasses, mud and dirt decals, stones or rubble chosen for the place's culture and
+ground, varied along the run (never one piece repeated at a fixed spacing), each seated by its triangles on the ground
+and the piece's foot (`place-look`), kept clear of walks, doors and gateways. This holds for kit-built and carried
+places alike: at a kit place, the outside of its curtain wall, every building's foot and every edge of its kit roads.
+`python -m tools.places seams <place> --all` walks each structure's footprint outline from its mesh, leaves out what
+is kept clear before doors and along walks, and lists each piece's seam, how much of it has nothing dressed within
+2 m, and the share; it fails a piece whose bare share is over its limit. Dress, then run it again.
+
+**No grass through it.** The game grows grass from the land texture, not from placed plants, so clearing plants never keeps it from growing up
 through a deck's planks, a stair's treads, a fire or a bedroll. `python3 -m tools.places draft bare <place>` paints
 the grassless twin of the ground the piece stands on (the same picture, no grass, as Skyrim clears its camps; the
 place's street texture only where the ground has no twin) (`paint.jsonl`, rows `stage: bare`, `under: <ref id>`; a
