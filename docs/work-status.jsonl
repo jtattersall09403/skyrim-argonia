@@ -1095,6 +1095,7 @@
 {"item": "ask:i131-32", "state": "start", "by": "gideon lane aa38076fb272255af", "evidence": "gideon lane aa38076fb272255af", "at": "2026-12-19T15:53:32Z"}
 {"item": "ask:i131-33", "state": "start", "by": "gideon lane aa38076fb272255af", "evidence": "gideon lane aa38076fb272255af", "at": "2026-12-19T15:54:04Z"}
 {"item": "ask:i131-34", "state": "start", "by": "gideon lane aa38076fb272255af", "evidence": "gideon lane aa38076fb272255af", "at": "2026-12-19T15:54:32Z"}
+{"item": "ask:i132-1", "state": "proven", "by": "the travel power's pages (tools/newworld/travel_menu.py, its existing sections) and our Precision toml row (d77e29ff3); the feel is the owner's own check, no agent walk (owner, #132, 2026-12-19)", "evidence": "the travel power's pages (tools/newworld/travel_menu.py, its existing sections) and our Precision toml row (d77e29ff3); the feel is the owner's own check, no agent walk (owner, #132, 2026-12-19)", "at": "2026-12-19T16:21:27Z"}
 {"item": "ask:i131-37", "state": "start", "by": "roads lane ad4152c263617000c", "evidence": "roads lane ad4152c263617000c", "at": "2026-12-19T16:10:16Z"}
 {"item": "ask:i131-38", "state": "start", "by": "roads lane ad4152c263617000c", "evidence": "roads lane ad4152c263617000c", "at": "2026-12-19T16:10:42Z"}
 {"item": "ask:i131-39", "state": "start", "by": "roads lane ad4152c263617000c", "evidence": "roads lane ad4152c263617000c", "at": "2026-12-19T16:10:59Z"}
