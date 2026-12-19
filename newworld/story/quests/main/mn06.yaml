@@ -57,8 +57,14 @@ foundation: 'Built from main-plot.md §5 quest 6, as passed by the owner. Kept: 
   visit to Gideon''s market that Nesh-Deeka already knows of. Fitted on 2026-12-19 to the three places as the owner''s
   city kit builds them (#131 item 35; consistency: the record gives way): the South Watch''s tower and its cellar do not
   connect, so the chest stands in the strongroom at the far end of the cellar, reached only by a hidden hatch in the
-  ground east of the tower, with the boss and the chest''s key on the tower''s lantern floor and three crossbowmen on the
-  landing and the pier;
+  ground east of the tower, with the boss and the chest''s key on the tower''s lantern floor, two crossbowmen on the
+  landing and the pier, and the third of the band on guard at the cellar''s watch post; the four bays below the ladder each give the
+  player something (the owner, 2026-12-19: "make good use of the cellar/underground bit"): at the stair foot the band''s
+  crates with their cellar tally, which tells of the post and the old drain, and the choice made there between the lit
+  aisle and the drain (the city kit''s conduit, a covered passage behind the bays'' wall from an arch at the stair foot
+  to an arch into the strongroom: southcellar.py bypass mouth, run and outlet, its routes.stealth); in the crossing the
+  aisle in the braziers'' light; at the post the guard, facing the strongroom as the kit stands its sentry, with the aisle
+  passing behind him; in the strongroom the chest, with the drain''s arch in front of the guard but far off;
   the owner asked that the quest take the player to Giovesse too, so the way to the hatch is learnt from the hamlet''s
   old keykeeper, the guide its record already gives it, who led the Collector there (stage 25), and a player who skips
   her finds the hatch by the smugglers'' crates and the trodden track beside it. Nesh-Deeka gives the way to Gideon at the
@@ -85,7 +91,8 @@ actionPlan:
   reason: the dealer carries the South Watch's note offering him the stone
 - skill: Sneak
   use: sneak-past
-  reason: the crossbowmen on the landing and the pier look out over the channel; the hatch east of the tower lies behind them
+  reason: the crossbowmen on the landing and the pier look out over the channel, and the hatch east of the tower lies behind
+    them; below, the old drain behind the cellar's wall passes the guard at the watch post out of his sight
 - skill: Lockpicking
   use: pick-a-lock
   reason: the smugglers' chest has an Apprentice lock
@@ -120,8 +127,17 @@ truth:
   - npc.mn.ennodius-vanin
   where: Gideon South Watch
   what: The Collector, Ennodius Vanin, paid Giovesse's old keykeeper to guide him to the hidden hatch east of the tower,
-    went down into the smugglers' cellar while they were out on the pier, opened the chest, found the setting of no use
-    to him and left a note for whoever came next.
+    and went down into the smugglers' cellar with her while the band was out on the pier. She led him past their guard
+    at the watch post along the old drain she knew from her scavenging there. He opened the chest, found the setting of
+    no use to him and left a note for whoever came next.
+- id: t5
+  when: this season
+  who: []
+  where: Gideon South Watch
+  what: The band sets one of its own on guard at the old watch post in the cellar, by a lit brazier, facing the
+    strongroom; the watch's old drain, dry underfoot, opens off the foot of the stair through an arch and runs behind the
+    cellar's wall to an arch into the strongroom (the city kit's conduit, southcellar.py bypass mouth to outlet); the
+    squatters of Giovesse have prised iron from the watch for scrap for years, and Neetra-Lai learnt the drain that way.
 facts:
 - id: fact.mn06.glass
   claim: The Eye of Argonia on Ovinius Calo's stall is glass.
@@ -144,6 +160,10 @@ facts:
   claim: The smugglers' cellar under the South Watch is reached only by a hidden hatch in the ground east of the tower, by
     their stacked crates; the tower's own door does not lead down to it.
   from: t4
+- id: fact.mn06.drain
+  claim: One of the smugglers stands guard at the watch post in the middle of their cellar, facing the strongroom;
+    the old drain opens off the foot of the stair, through the arch on the left, and runs behind the cellar's wall to the strongroom, out of his sight.
+  from: t5
 - id: fact.mn06.keykeeper-guided
   claim: Giovesse's old keykeeper guided the Collector to the South Watch's hatch a few days ago.
   from: t4
@@ -203,6 +223,7 @@ cast:
   fears: the smugglers learning who showed the Collector their hatch
   knowledge:
     fact.mn06.hatch: knows
+    fact.mn06.drain: knows
     fact.mn06.keykeeper-guided: knows
 - id: npc.mn.south-watch-boss
   persona:
@@ -210,7 +231,7 @@ cast:
     name: Smuggler Boss
     race: Dunmer
     sex: male
-    role: boss of the delta smugglers at the South Watch, who keeps the lantern floor at the top of the tower
+    role: boss of the delta smugglers at the South Watch, who watches from the lantern floor at the top of the tower
   wants: his cellar and its goods safe
   knowledge:
     fact.mn06.south-watch: knows
@@ -231,6 +252,12 @@ things:
   text: Calo. The Eye of Argonia, as promised, red as a tree's heart, and glass to anyone who looks hard, so sell it
     quick. The old silver setting it came in stays with us below the South Watch for the melt. Bring the rest of the
     coin to the pier. - S.
+- id: thing.mn06.cellar-tally
+  kind: item
+  name: Cellar Tally
+  source: 'new: Skyrim''s note'
+  where: on the smugglers' crates at the foot of the cellar stair
+  text: "Down this moon: brandy, eleven casks. Moon sugar, four sacks, dry. Leyawiin cloth, two bolts, wet. Silver for the melt, one setting, in the box. Whoever has the post: feed the brazier and face the box. The drain is dry to the strongroom till the rains. Stack nothing in it."
 - id: thing.mn06.chest
   kind: container
   name: Smugglers' Chest
@@ -355,12 +382,41 @@ placements:
   anchor:
     place: imperial-ruin-m25-m85
     rule: navmesh
-    need: three smugglers with crossbows on the landing and the rotted pier below the tower, looking out over the
-      channel, so a player who keeps to the bank east of the tower passes behind them to the hatch
+    need: two smugglers with crossbows on the landing and the rotted pier below the tower, looking out over the
+      channel, so a player who stays on the bank east of the tower passes behind them to the hatch
   name: Delta Smuggler
   level: 8
-  count: 3
+  count: 2
   hostile: true
+  enabled: true
+- ref: npc.mn06.cellar-keeper
+  kind: person
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM at the fixed level below, in a smuggler's kit with a short blade (place-npcs)
+  anchor:
+    place: imperial-ruin-m25-m85
+    room: South Watch Cellar
+    rule: navmesh
+    need: the band's guard at the watch post, the cellar's fourth bay (the city kit's post bay, its sentry spot), by the
+      lit brazier, facing west toward the strongroom arch as the kit stands its sentry (yaw -pi/2), so the aisle passes
+      behind him in the light and the drain's arch into the strongroom lies ahead of him but far off
+  name: Delta Smuggler
+  level: 8
+  hostile: true
+  enabled: true
+- ref: thing.mn06.cellar-tally
+  kind: thing
+  base:
+    kind: item
+    id: thing.mn06.cellar-tally
+  anchor:
+    place: imperial-ruin-m25-m85
+    room: South Watch Cellar
+    rule: surface
+    need: on the lowest tread of the cellar stair (the city kit's descent bay), beside the band's crates (a place-stock
+      promise of the South Watch), where the stair light falls on it
   enabled: true
 - ref: thing.mn06.chest
   kind: thing
@@ -459,12 +515,23 @@ clues:
   - fact.mn06.pale-harvest
   supports:
   - c1
+- id: k4
+  kind: lead
+  form: thing
+  carrier: thing.mn06.cellar-tally
+  gives:
+  - fact.mn06.drain
+  - fact.mn06.south-watch
+  supports:
+  - c1
 shapeData:
   destination: the smugglers' chest in the strongroom of the cellar under the South Watch, down a hidden hatch east of the tower
-  hazards: three smugglers with crossbows on the landing and the pier; their boss on the tower's lantern floor
+  hazards: two smugglers with crossbows on the landing and the pier; their boss on the tower's lantern floor; the band's
+    guard at the cellar's watch post, by a lit brazier facing the strongroom
   prize: the old silver setting of the Eye
   keeper: the Smuggler Boss carries the key
-  waysIn: fight, sneak past and pick the Apprentice lock, or kill the boss for the key
+  waysIn: fight, sneak past the pier and along the cellar's old drain past the post and pick the Apprentice lock, or kill
+    the boss on the tower for the key
   afterwards: the smugglers have no crime faction; Gideon does not punish their deaths
 stages:
 - id: 0
@@ -664,7 +731,7 @@ stages:
   place: imperial-ruin-m25-m85
   journal: text.journal.mn06.25
   sends: {"from": "giovesse", "to": "imperial-ruin-m25-m85", "lines": ["topic.mn06-neetra-persuade", "topic.mn06-neetra-pay"], "routes": [[{"by": "foot", "to": "gideon", "note": "back down Castle Road into Gideon"}, {"by": "foot", "to": "imperial-ruin-m25-m85", "note": "out of the Coach Gate, then the Watch Track that forks south off the East Road, over the little two-arch bridge to the leaning tower; the hatch is east of it by the crates"}]]}
-  journalText: "Neetra-Lai, the old keykeeper of Giovesse, told me how to get into the smugglers' cellar. There is no way down from the tower itself. A hatch lies in the ground east of the tower, beside a stack of the smugglers' crates, and a ladder goes down from it into a long cellar with a strongroom at the far end. She guided the Collector there a few days ago, while the smugglers were out on the pier. Their chest is in the strongroom. It is locked, and the smugglers' boss carries its key on the open lantern floor at the top of the tower. Three more smugglers with crossbows watch from the landing and the pier, and if any of them sees me, they will all come for me. To reach the tower, I should leave Gideon by the Coach Gate and take the Watch Track south off the East Road, over a little two-arch bridge."
+  journalText: "Neetra-Lai, the old keykeeper of Giovesse, told me how to get into the smugglers' cellar. There is no way down from the tower itself. A hatch lies in the ground east of the tower, beside a stack of the smugglers' crates, and a ladder goes down from it into a long cellar with a strongroom at the far end. Their chest is in the strongroom. It is locked, and the smugglers' boss carries its key on the open lantern floor at the top of the tower. Two smugglers with crossbows watch from the landing and the pier, and if one of them sees me, they will all come for me. Below, a third stands guard at the watch post halfway along the cellar, by a lit brazier, facing the strongroom. Neetra-Lai led the Collector past him a few days ago by the old drain. It opens off the foot of the stair, through the arch on the left, and runs behind the cellar's wall. It comes out in the strongroom. To reach the tower, I should leave Gideon by the Coach Gate and take the Watch Track south off the East Road, over a little two-arch bridge."
   objectives:
   - id: setting
     text: text.objective.mn06.setting
@@ -688,6 +755,7 @@ stages:
         npcAlive: npc.mn.nesh-deeka
   learns:
   - fact.mn06.hatch
+  - fact.mn06.drain
   approaches:
   - id: fight
     actions:
@@ -703,21 +771,33 @@ stages:
     - skill: Sneak
       use: sneak-past
       target: smugglers
-      note: "The three on the landing and the pier look out over the channel; the hatch lies behind them, east of the tower.
-        The boss keeps the lantern floor at the top of the tower with the chest's key; the cellar below is empty of them.
-        If the player is caught, every smuggler attacks and it becomes a fight; the key is then on the boss's body, up
+      note: "The two on the landing and the pier look out over the channel; the hatch lies behind them, east of the tower.
+        The boss stands watch on the lantern floor at the top of the tower with the chest's key. Below, the stair comes down to the
+        band's crates (a South Watch place-stock promise) and their tally; there the player chooses the long aisle, lit by the braziers, which passes behind
+        the guard at the post, or the old drain through the arch on the left, behind the wall, which comes out in the
+        strongroom in front of him but far off.
+        Caught outside, the pier's two and the boss come; caught in the cellar, the guard at the post fights alone; the key is then on the boss's body, up
         the tower. The hatch is not locked. The chest has an
         Apprentice lock."
     - skill: Lockpicking
       use: pick-a-lock
       target: the chest
       note: Apprentice
+  - id: post
+    actions:
+    - skill: One-Handed
+      use: fight
+      target: the guard at the watch post
+      note: "A player who walks the lit aisle comes up behind the guard in the light and risks being seen; one who goes by
+        the drain comes out in front of him but far off. Either way the chest still wants its key from the tower or a pick."
   information:
     going: 'The setting is in the smugglers'' chest in the strongroom of their cellar under the South Watch, reached by a
       hatch east of the tower. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree,
       at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
     next: Go to Gideon South Watch, down the hatch east of the tower, and take the setting from the chest in the strongroom.
-    ways: Fight the smugglers (their boss carries the chest's key), or get past them unseen and pick the chest's lock.
+    ways: Fight the smugglers (their boss on the tower carries the chest's key), or get past them unseen and pick the
+      chest's lock. In the cellar, walk the lit aisle behind the guard at the post, or take the old drain through the
+      arch on the left at the foot of the stair.
     carriers:
     - know: where the hatch and the chest are
       by:
@@ -729,6 +809,11 @@ stages:
       - marker:thing.mn06.chest
       - name:door.mn06.hatch
       - name:thing.mn06.chest
+    - know: the guard at the post and the drain past him
+      by:
+      - journal
+      - line:topic.mn06-neetra-persuade
+      - read:thing.mn06.cellar-tally
     - know: who guards it and the chest's lock
       by:
       - journal
@@ -1009,12 +1094,17 @@ topics:
   intent: 'Neetra-Lai. Tells: the way into the cellar under the South Watch. The tower''s door goes only up; there is no
     stair down. A hatch lies in the ground east of the tower, by the smugglers'' stacked crates, where their track runs
     from the landing; a ladder goes down to a long cellar, and their strongroom is at the far end, with the chest. Their
-    boss keeps the lantern floor at the top of the tower and carries the chest''s key; three more with crossbows watch the
-    channel from the landing and the pier, so keep to the bank east of the tower behind them. She led the Collector down
-    while they were out on the pier, a few days ago. Do not tell them who showed you. Does: sets stage 25.'
+    boss stands watch on the lantern floor at the top of the tower and carries the chest''s key; two with crossbows watch the
+    channel from the landing and the pier, so stay on the bank east of the tower behind them. Below, a third stands
+    guard at the watch post halfway along the cellar by a lit brazier, facing the strongroom, so the lit aisle passes
+    behind him; the old drain opens off the foot of the stair through the arch on the left, runs behind the cellar''s
+    wall, dry underfoot, and comes out in the strongroom in front of him but far off. She learnt the drain prising iron
+    from the watch for scrap, and led the Collector along it past the post a few days ago, while the rest were out on
+    the pier. Do not tell them who showed you. Does: sets stage 25.'
   fallback: Her way costs ten gold, the same as anyone pays her.
   uses:
   - fact.mn06.hatch
+  - fact.mn06.drain
   - fact.mn06.keykeeper-guided
   new: true
 - id: topic.mn06-neetra-pay
@@ -1030,6 +1120,7 @@ topics:
   fallback: Ten, and not a coin less.
   uses:
   - fact.mn06.hatch
+  - fact.mn06.drain
   - fact.mn06.keykeeper-guided
   new: true
 - id: topic.mn06-neetra-who
@@ -1285,3 +1376,168 @@ review:
       90 writes "100 gold" where journal 10 writes "twenty-five gold": one way throughout; B10 on "Runners'' Room" is the owner''s
       ruling of 2026-12-05 and stands.'
     answer: 'fixed: the comma; ''a hundred gold'' in journal 90 and Nesh-Deeka''s report'
+  - id: R15
+    severity: blocking
+    ids:
+    - placements.npc.mn06.cellar-keeper
+    - topics.topic.mn06-neetra-persuade
+    - stages.25.approaches.quiet
+    - stages.25.approaches.post
+    - things.thing.mn06.cellar-tally
+    - truth.t5
+    finding: '(b) The guard at the post faces the wrong way, and the way the record turns him makes the drain free. The
+      record stands him "facing back down the aisle toward the stair". The kit''s sentry spot (southcellar.py
+      reservations: "sentry marker" at X+P, -1.442, yaw -pi/2) faces west, toward the strongroom arch, with his back to
+      the stair. Measured by the kit''s own convention (docs/layout.md: yaw counterclockwise, a front faces local -Y): the
+      chest slot''s yaw pi/2 faces its lock-access slot 1.5 m to the east, so the sentry''s -pi/2 faces west. Facing the
+      stair as the record has it, he can never see the drain''s outlet in the strongroom, which lies behind him beyond a
+      solid wall and an arch, so any build walks the drain with no risk at all. That breaks the owner''s bar ("a choice of
+      ways is real only when no way is free") and leaves the post fight pointless. Facing west as the kit builds him, the
+      aisle way comes up at his back in the brazier''s light and passes 1.6 m from his shoulder (the direct route at y
+      0.18), while the drain way gives distance but comes out into the strongroom some 6 m in front of him: two ways with
+      two different costs, which is what the kit''s watchproof check was built to compare. Fix (the record gives way):
+      stand him as the kit does, facing the strongroom; reword the placement need, Neetra-Lai''s intent ("facing the
+      stair"), the sneak and post notes and t5 so the aisle passes behind him in the light and the drain comes out where he
+      is looking but far off and low; the tally''s "Do not sit with your back to it again" then needs "it" to be the
+      strongroom, or is cut.'
+    answer: 'fixed: the guard faces the strongroom as the kit''s sentry; the aisle passes behind him, the drain comes out ahead of him far off; placement, t5, her line, notes and tally agree'
+  - id: R16
+    severity: blocking
+    ids:
+    - topics.topic.mn06-neetra-persuade
+    - stages.25.journalText
+    - truth.t4
+    finding: '(c, b) What Neetra-Lai knows of the drain is impossible and is told two ways. Her line says she "knew the
+      drain from the days the watch was manned". The place record says the garrison left at the secession, and the
+      extrapolation (argonia-4e201-state.md, the 4E 5-10 row) puts the secession about 190 years before 4E 201, so no old
+      woman alive remembers the watch manned. Separately, t4 says the Collector crept along the drain "she told him of",
+      while her line ("took the Collector along it past the post") and journal 25 ("She guided the Collector past him")
+      have her go down with him. Fix: she knows the drain from her own scavenging (the place record gives the squatters
+      stone and iron work, and the South Watch''s iron "is prised away for scrap"), and one telling throughout: either she
+      led him along it or she told him of it, in t4, her intent and journal 25.'
+    answer: 'fixed: she learnt the drain prising iron for scrap; she led the Collector along it, in t4, her line and journal 25'
+  - id: R17
+    severity: high
+    ids:
+    - stages.25.journalText
+    - topics.topic.mn06-neetra-persuade
+    - stages.25.approaches.quiet
+    - stages.25.information.ways
+    - truth.t5
+    - facts.fact.mn06.drain
+    - foundation
+    finding: '(g, 7) The drain is described where it is not and hidden by what it does not have. The kit builds it as a
+      separate covered passage, 2.48 m wide, behind the solid south walls of the crossing and the post (southcellar.py
+      build: wall() on the -A side of every bay but the strongroom), entered by an arch in the south side of the stair-foot
+      bay (descent, bypass "mouth") and leaving by an arch into the strongroom (cache, "outlet"). The record says it runs
+      "behind the south piers" or "behind the south pillars". A player who follows that walks the strip between the south
+      piers and the wall, inside the lit bay, a metre from the guard at y -1.44. The record also calls it "dark" and "out
+      of his light", but the kit lights it: a cool 27 W lamp in each of its bays and a 53 W lamp at its mouth (lights()),
+      against 38 W from each brazier. What hides a player in it is the wall, not darkness. It is also not quite dry, since
+      a strip of standing water runs under a curb along its outer side. "South" means little to a player underground. And
+      the choice of ways is made at the foot of the stair, not in the crossing, as the foundation puts it. Fix (rewrite,
+      job: show the way): "the old drain that opens off the foot of the stair, through the arch on the left, and runs
+      behind the cellar''s wall to the strongroom", in journal 25, her line, the notes, t5 and the fact; drop "dark"; say
+      "dry underfoot" or drop "dry".'
+    answer: 'fixed: the drain is the old drain through the arch on the left at the foot of the stair, behind the cellar''s wall, to the strongroom; ''dark'' dropped, ''dry underfoot'''
+  - id: R18
+    severity: high
+    ids:
+    - stages.25.journalText
+    - things.thing.mn06.cellar-tally
+    - topics.topic.mn06-neetra-persuade
+    - stages.25.approaches.post
+    - placements.npc.mn06.cellar-keeper
+    finding: '(owner-bar, "Keep only for literally storing a thing"; lint B31) The new lines use keep in senses he has
+      banned. Journal 25 has "a third keeps the watch post". The tally has "keep the brazier lit". Her intent has "a third
+      keeps the watch post" and the row''s "keep to the bank east of the tower", now reopened by the change. The designer
+      text has "the cellar''s keeper" and "the band''s keeper". Fix: "a third stands guard at the post"; "Whoever has the
+      post: feed the brazier"; "stay on the bank east of the tower"; "the guard at the post" in the notes and placement.
+      Neetra-Lai''s "keykeeper" stays, since she stores the castle''s keys.'
+    answer: 'fixed: ''stands guard'', ''feed the brazier'', ''stay on the bank'', ''holds the lantern floor'', ''the guard at the post'''
+  - id: R19
+    severity: low
+    ids:
+    - stages.25.approaches.quiet
+    - stages.25.approaches.post
+    finding: '(13) What happens if the player is caught in the cellar is not said truly. The sneak note says "If the
+      player is caught, every smuggler attacks". The cellar is its own interior, so the guard at the post fights alone and
+      the pier and the tower do not hear. The post note says a player in the aisle "is seen at the post and must fight",
+      which no measurement shows. Fix: "caught in the cellar, the guard at the post attacks alone; caught outside, the
+      pier and the boss come"; "risks being seen".'
+    answer: 'fixed: caught outside the pier and the boss come, caught in the cellar the guard fights alone; ''risks being seen'''
+  - id: R20
+    severity: low
+    ids:
+    - placements.thing.mn06.cellar-tally
+    - things.thing.mn06.cellar-tally
+    finding: '(8b, g; owner-bar "every major thing a quest asks of a place says in brackets how it is made") The tally
+      lies "on top of the smugglers'' crates at the foot of the cellar stair", but no crates are in the kit''s plan (the
+      shell holds no loose objects) and none is a placement row. The drain, the quest''s second way, cites nothing either.
+      Fix: a placement row for a stack of Skyrim crates at the stair foot (the band''s goods), or anchor the tally on the
+      stair''s lowest tread; cite the kit''s conduit (southcellar.py, bypass mouth, run and outlet; its routes.stealth) in
+      t5 or the sneak note.'
+    answer: 'fixed: the tally on the stair''s lowest tread beside the band''s crates (a place-stock promise row); the kit''s conduit cited in t5 and the foundation'
+  - id: R21
+    severity: low
+    ids:
+    - clues.k4
+    - things.thing.mn06.cellar-tally
+    - stages.25.information.carriers
+    finding: '(4, b) The tally carries less than it is listed for. Its text gives a post with a brazier and a dry drain,
+      but not that the drain passes the post or reaches the strongroom. Stage 25 lists read:thing.mn06.cellar-tally as a
+      carrier of "the keeper at the post and the drain past him", and for a player who skipped Neetra-Lai it is the only
+      one. k4 gives only fact.mn06.drain but supports c1, which the drain has nothing to do with; the tally''s line
+      "Silver for the melt, one setting, in the box" does support c1. Fix: the tally''s last line becomes "The drain is dry
+      to the strongroom till the rains. Stack nothing in it."; k4 gives fact.mn06.south-watch as well, or drops c1.'
+    answer: 'fixed: the tally says ''face the box'' and ''the drain is dry to the strongroom''; k4 gives fact.mn06.south-watch too'
+  - id: R22
+    severity: low
+    ids:
+    - stages.25.journalText
+    - foundation
+    finding: '(owner-bar, writing) Journal 25 has "It is dry and dark, and it comes out in the strongroom.", a comma and
+      "and" joining two clauses, which outside dialogue is split. In it "She guided the Collector past him" follows "a third
+      keeps the watch post", so "She" first reads as the smuggler: name Neetra-Lai. The foundation says the cellar''s
+      five bays each give the player something but lists four (the ladder landing gives nothing): cut "five" or say "the
+      four bays below the ladder".'
+    answer: 'fixed: the sentence split, Neetra-Lai named, ''the four bays below the ladder'''
+  - id: R23
+    severity: high
+    ids:
+    - topics.topic.mn06-neetra-persuade
+    - stages.25.approaches.quiet
+    - placements.npc.mn06.smugglers
+    - cast.npc.mn.south-watch-boss
+    finding: '(owner-bar, "Hold only literally"; lint B32; brought in by the R18 fix) "The boss holds the lantern floor"
+      is now in her intent, which is spoken, and in the sneak note. That is the shape he gave as banned ("a crocodile holds
+      the eastern shore"). Two figurative keeps also stay in rows this change touched: the pier placement''s need ("a
+      player who keeps to the bank") and the boss''s persona role ("who keeps the lantern floor"). Fix: "the boss stands
+      watch on the lantern floor at the top of the tower" (or "is up on the lantern floor"); "a player who stays on the
+      bank"; "who watches from the lantern floor".'
+    answer: 'fixed: ''stands watch on the lantern floor'', ''stays on the bank'', ''watches from the lantern floor'''
+  - id: R24
+    severity: low
+    ids:
+    - facts.fact.mn06.drain
+    - truth.t4
+    - things.thing.mn06.cellar-tally
+    finding: '(owner-bar, writing; 2) Three rewritten rows read badly. fact.mn06.drain has no verb after its semicolon
+      ("the old drain that opens off ... to the strongroom, out of his sight."): make it "the old drain opens off the foot
+      of the stair ... and runs behind the cellar''s wall to the strongroom, out of his sight." t4 is one run-on sentence
+      whose subject changes partway, so "she ... opened the chest" reads as Neetra-Lai opening it: split it and give
+      "he" back to the Collector. The tally says "Whoever has the post:" twice and then "face the box, not the ladder", an
+      antithesis (B54): "Whoever has the post: feed the brazier and face the box."'
+    answer: 'fixed: the fact''s verb, t4 split with ''He'' for the Collector, the tally''s one ''Whoever has the post: feed the brazier and face the box.'''
+  - id: R25
+    severity: low
+    ids:
+    - placements.thing.mn06.cellar-tally
+    - stages.25.approaches.quiet
+    finding: '(8b, g; R20 answered in part) The R20 answer calls the band''s crates at the stair foot "a place-stock promise
+      row", but the South Watch''s promises (its place_give rows: the crossbowmen, the boss, the boss chest, moon-sugar
+      sacks and purses on the pier, crocodiles) have no crates in the cellar, and the kit''s shell has none. The tally now
+      lies on the lowest tread, so nothing breaks; but the sneak note still says "the stair comes down to the band''s
+      crates". Fix: add the crates to the South Watch''s promises when it is drafted (place-stock), or cut the crates from
+      the note and the placement need.'
+    answer: 'fixed: the crates are promise row 6 for the South Watch place agent (state file mq6-131.md, section B: place-stock, fixed, matching the tally); the note says so'
