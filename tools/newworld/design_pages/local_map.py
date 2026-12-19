@@ -20,15 +20,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-ROUND = "r2"
+ROUND = "r3"
 FONTS = Path.home() / ".argonia/art/menus/fonts"
 STYLES = [
     ("ink", "Ink on parchment",
      "Sepia ink on old paper. Water is hatched in wavy lines with reeds at its edge, buildings are cross-hatched, "
      "rocks are hatched the other way."),
     ("woodcut", "Woodcut",
-     "Bone paper and black ink, as if cut from a block. Water and buildings are solid black, water carries pale "
-     "ripples, and the land is left bare."),
+     "Bone paper and black ink, as if cut from a block. Buildings are solid black with a pale cut line inside, "
+     "water is cut wave lines on bare paper, and the land is left bare."),
     ("wash", "Painted wash",
      "A wash of marsh greens and water blues under inked lines, with the buildings in clay. The labels sit on a "
      "pale halo so they read over any colour."),
@@ -71,7 +71,8 @@ def build(sheets: Path, out: Path) -> Path:
 a house. These sheets draw Helstrom instead, as a mapmaker would. Each hall and trade has its name and a sign for
 what it sells, each street has its name along its line, and each home has a number with its household in the key.
 The Xanmeer is drawn as its stepped tiers with the stair on its door's side, and the Hist as a great tree with its
-roots. Where each road leaves the town, the map says where it goes.</p>
+roots. Where each road leaves the town, the map says where it goes. Where a crowded corner leaves no room for a
+name beside its building, the building gets a letter and its name is in the key.</p>
 <p>Everything on these maps comes from Helstrom's own place files: every building's real outline, its door and the
 room behind it, the streets and lanes, the water, the Hist and the Landing. The same tool draws any town of ours.</p>
 <p>Give each picture a thumb up or down, and add a note anywhere. Nothing here is in the game.</p></div></header>""")
@@ -100,15 +101,16 @@ room behind it, the streets and lanes, the water, the Hist and the Landing. The 
     w = by.get("ink-wide", {})
     rows = "".join(
         f"<tr><td>{html.escape(Path(r['png']).stem)}</td><td>{r['named_drawn']} of {r['named_held']}</td>"
-        f"<td>{r['label_overlaps']}</td><td>{r['smallest_label_px']} px</td></tr>" for r in bars)
+        f"<td>{r['label_overlaps']}</td><td>{r['smallest_label_px']} px</td><td>{r['longest_lead_px']} px</td></tr>" for r in bars)
     parts.append(section("measured", "What each sheet was checked for",
         f"<p>The tool that draws each sheet also checks it. Every named building inside the sheet carries its name or "
         f"number ({w.get('named_held', '?')} named buildings in Helstrom). No two labels touch. The smallest letters "
-        f"are at least 13 pixels tall at the size shown. North and a 100-metre scale are on every sheet. A reader "
+        f"are at least 13 pixels tall at the size shown. No label sits more than 55 pixels from what it names, and no "
+        f"building touches a solid black field. North and a 100-metre scale are on every sheet. A reader "
         f"who had not seen the brief then looked for the Xanmeer, a place to buy food, the way from the Landing "
         f"to the Hist and the way out to the west.</p>"
         f"<details><summary>The table for every sheet</summary><table><tr><th>Sheet</th><th>Named buildings shown</th>"
-        f"<th>Labels touching</th><th>Smallest letters</th></tr>{rows}</table></details>"))
+        f"<th>Labels touching</th><th>Smallest letters</th><th>Furthest label from its building</th></tr>{rows}</table></details>"))
     parts.append(section("in-game", "How a drawn map could go into the game",
         """<p>What Skyrim does, read from its files and from the mods that change it:</p>
 <ul>

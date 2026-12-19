@@ -32,6 +32,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 UNITS_PER_M = 70.0
+MAX_LEAD_PX = 55             # the bar: no label further than this from its building, at the size shown
 HIST_R = 40                  # the Hist's drawn radius in px at the size shown           # tools/places/extract.py: 1 game unit = 1.428 cm
 SS = 2                       # drawn at twice the size, then reduced
 MIN_LABEL_PX = 13            # the bar: the smallest label's cap-to-descender height at the size shown
@@ -45,7 +46,7 @@ STYLES = {
     "ink": dict(paper=(236, 222, 190), ink=(58, 40, 24), land=None, water=(236, 222, 190), building=(214, 190, 150),
                 walk=(196, 164, 118), street=(226, 206, 166), halo=(240, 228, 198), label=(48, 32, 18),
                 rock=(170, 150, 120), fog=(214, 198, 166)),
-    "woodcut": dict(paper=(232, 223, 200), ink=(20, 18, 16), land=None, water=(24, 22, 20), building=(20, 18, 16),
+    "woodcut": dict(paper=(232, 223, 200), ink=(20, 18, 16), land=None, water=(232, 223, 200), building=(232, 223, 200),
                     walk=(232, 223, 200), street=(232, 223, 200), halo=(232, 223, 200), label=(20, 18, 16),
                     rock=(120, 112, 100), fog=(205, 196, 174)),
     "wash": dict(paper=(240, 232, 212), ink=(40, 34, 30), land=(176, 184, 132), water=(112, 150, 150),
@@ -432,7 +433,42 @@ def exits(M, box, P):
                 same["to"] += f" and {dest}"
             continue
         out.append({"to": dest, "at": e, "dir": dirv, "edge": bool(cross)})
-    return out
+    # one sign per place: a place inside the frame is marked where it stands (the world's place table); a place
+    # beyond it, at the way out that points most nearly towards it
+    from tools.places import placemap
+    where = {}
+    for line in (placemap.DB / "place.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        where.setdefault(r.get("name"), (r["world_x"], r["world_y"]))
+    best: dict[str, dict] = {}
+    for o in out:
+        for nm in o["to"].split(" and "):
+            at = where.get(nm)
+            if at and inside(at):
+                best[nm] = {"to": nm, "at": list(at), "dir": (0, 0), "edge": False}
+                continue
+            if at:
+                v = (at[0] - o["at"][0], at[1] - o["at"][1])
+                cosang = (v[0] * o["dir"][0] + v[1] * o["dir"][1]) / ((math.hypot(*v) * math.hypot(*o["dir"])) or 1)
+            else:
+                cosang = 0
+            if nm not in best or (best[nm]["edge"] and cosang > best[nm].get("cos", -2)):
+                best[nm] = dict(o, to=nm, cos=cosang)
+    merged: list[dict] = []
+    for o in best.values():   # two places through one way out: one sign for both
+        same = next((m for m in merged if m["edge"] and o["edge"] and math.hypot(m["at"][0] - o["at"][0], m["at"][1] - o["at"][1]) < 1500), None)
+        if same:
+            same["to"] += f" and {o['to']}"
+        else:
+            merged.append(o)
+    return merged
+
+
+def letters_title(M, lettered) -> str:
+    hist = [n["pos"][:2] for n in M.get("notable") or [] if n["what"] == "hist" and n["space"] == "exterior"]
+    if hist and all(math.hypot(n["at"][0] - hist[0][0], n["at"][1] - hist[0][1]) < 4000 for _, n in lettered):
+        return "Round the Hist"
+    return "Lettered on the map"
 
 
 # ---------- the map ------------------------------------------------------------------------------------------------
@@ -460,7 +496,8 @@ def default_route(M, named) -> list[list[float]]:
 
 
 def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False, out: str | None = None,
-           box=None, title: str | None = None, cache: Path | None = None, homes_named: bool = False) -> dict:
+           box=None, title: str | None = None, cache: Path | None = None, homes_named: bool = False,
+           _letters_box: int = 0) -> dict:
     S = STYLES[style]
     M = load(place)
     named = named_places(M)
@@ -508,9 +545,9 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         img = tint(img, ImageChops.multiply(wet, hw), (90, 110, 120), 0.75)
         img = tint(img, wet, (205, 214, 205), 0.35)
     elif style == "woodcut":
-        img = tint(img, wet, S["water"])
-        hw = hatch(mw, mh, 11 * SS, 0.0, max(1, SS), wave=2.5 * SS, seed=9)
-        img = tint(img, ImageChops.multiply(wet.filter(ImageFilter.MinFilter(9)), hw), (150, 146, 134), 0.8)
+        # cut wave lines on bare paper: the water never a solid black field, so buildings and shore stand out
+        hw = hatch(mw, mh, 8 * SS, 0.0, max(2, int(1.5 * SS)), wave=2.5 * SS, seed=9)
+        img = tint(img, ImageChops.multiply(wet.filter(ImageFilter.MinFilter(4 * SS + 1)), hw), S["ink"], 0.9)
     else:
         n = noise(mw, mh, 60, 8)
         wl = Image.fromarray((np.asarray(wet, np.float32) * (0.75 + 0.25 * n)).astype(np.uint8))
@@ -628,17 +665,14 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     img = tint(img, edge_of(wm, SS), S["ink"], 0.9)
     # buildings
     img = tint(img, bm, S["building"])
-    if style == "ink":
-        hb_ = hatch(mw, mh, 6 * SS, 0.785, max(1, SS), seed=2)
-        img = tint(img, ImageChops.multiply(bm.filter(ImageFilter.MinFilter(5)), hb_), S["ink"], 0.55)
+    if style in ("ink", "woodcut"):
+        hb_ = hatch(mw, mh, (6 if style == "ink" else 4) * SS, 0.785, max(1, SS), seed=2)
+        img = tint(img, ImageChops.multiply(bm.filter(ImageFilter.MinFilter(5)), hb_), S["ink"], 0.55 if style == "ink" else 0.9)
     if style == "wash":
         sh_ = bm.filter(ImageFilter.GaussianBlur(3 * SS))
         sh_ = ImageChops.offset(sh_, 3 * SS, 3 * SS)
         img = tint(img, ImageChops.subtract(sh_, bm), (90, 80, 60), 0.35)
-    img = tint(img, edge_of(bm, int(1.5 * SS)), S["ink"])
-    if style == "woodcut":
-        inner = edge_of(bm.filter(ImageFilter.MinFilter(2 * SS + 1)), SS)
-        img = tint(img, inner, S["paper"], 0.8)
+    img = tint(img, edge_of(bm, int((2.5 if style == "woodcut" else 1.5) * SS)), S["ink"])
 
     d = ImageDraw.Draw(img)
     hist = [n for n in M.get("notable") or [] if n["what"] == "hist" and n["space"] == "exterior"]
@@ -675,8 +709,11 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     m100 = 100 * UNITS_PER_M * sc
     cart = (12 * SS, mh - 84 * SS * u, 12 * SS + 52 * SS * u + m100 + 30 * SS * u, mh - 12 * SS)
     placed.append(cart)
+    if _letters_box:
+        lbx = (mw - 230 * SS * u, 12 * SS, mw - 12 * SS, 12 * SS + (34 + 19 * _letters_box) * SS * u)
+        placed.append(lbx)
     for hx, hy in [P(*n["pos"][:2]) for n in hist]:
-        r_ = HIST_R * SS * 0.75
+        r_ = HIST_R * SS * 0.45
         placed.append((hx - r_, hy - r_, hx + r_, hy + r_))
     if xan_ref is not None:
         xt = xanmeer_tiers(M, xan_ref, P)
@@ -694,13 +731,18 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         bw, bh = tw + gw + 6 * SS, max(th, gs) + 6 * SS
         best = None
         g = gap * SS
-        for dist in [k * g for k in (0, 1, 2, 3.5, 5, 7, 9, 12, 15, 18, 22) if k <= reach]:
-            for ang in range(0, 360, 30 if dist else 360):
+        ks = (0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 9, 12, 15, 18, 22) if kind in ("num", "letter", "numsmall") else (0, 1, 2, 3.5, 5, 7, 9, 12, 15, 18, 22)
+        for dist in [k * g for k in ks if k <= reach]:
+            for ang in range(0, 360, (15 if kind in ("num", "letter", "numsmall") else 30) if dist else 360):
                 a = math.radians(ang)
                 cx, cy = ax + dist * math.cos(a), ay + dist * math.sin(a)
                 b = (cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2)
                 if not free(b):
                     continue
+                if kind != "big":   # never further than a short step from its building
+                    ex_, ey_ = min(max(ax, b[0]), b[2]), min(max(ay, b[1]), b[3])
+                    if math.hypot(ex_ - ax, ey_ - ay) > MAX_LEAD_PX * SS * 0.95:
+                        continue
                 cost = dist + 400 * SS * cover(b)
                 if best is None or cost < best[0]:
                     best = (cost, b)
@@ -716,6 +758,8 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
 
     big = {"The Xanmeer", "The Hist Square", "The Landing"}
     # the ways out first, at the frame's edge where each road leaves it
+    face["numsmall"] = ("Pelagiad.ttf", MIN_LABEL_PX)
+    face["letter"] = ("IMFELLDoublePica-Regular.ttf", face["num"][1] + 1)
     face["exit"] = ("IMFELLDoublePica-Regular.ttf", face["street"][1] + 1)
     ways_out = exits(M, (X0, Y0, X1, Y1), P)
     for e in ways_out:
@@ -724,8 +768,16 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         L = math.hypot(dx, dy) or 1
         e["px"], e["u"] = (min(max(ex, 20 * SS), mw - 20 * SS), min(max(ey, 20 * SS), mh - 20 * SS)), (dx / L, dy / L)
         ix, iy = e["px"][0] - e["u"][0] * 40 * SS, e["px"][1] - e["u"][1] * 40 * SS
-        e["label"] = (place_label(f"to {e['to']}", ix, iy, "exit", gap=8, reach=5) is not None
-                      or place_label(f"to {e['to']}", ix, iy, "exit", gap=8) is not None)
+        if not e["edge"]:   # the place itself, inside the frame: its ringed dot, and its name beside it
+            ix, iy = e["px"]
+            placed.append((ix - 11 * SS, iy - 11 * SS, ix + 11 * SS, iy + 11 * SS))
+        txt = f"to {e['to']}" if e["edge"] else e["to"]
+        e["label"] = place_label(txt, ix, iy, "exit", gap=8) is not None
+        for back in (80, 120, 170):   # crowded by the edge: further in along the road's line
+            if e["label"] or not e["edge"]:
+                break
+            e["px"] = (e["px"][0] - e["u"][0] * back * SS * 0.5, e["px"][1] - e["u"][1] * back * SS * 0.5)
+            e["label"] = place_label(txt, e["px"][0] - e["u"][0] * 40 * SS, e["px"][1] - e["u"][1] * 40 * SS, "exit", gap=8) is not None
     inset = 0.04 * (Y1 - Y0)
     inside = (lambda x, y: X0 + inset <= x <= X1 - inset and Y0 + inset <= y <= Y1 - inset)
     named = [n for n in named if inside(*n["at"])]
@@ -757,6 +809,33 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         mid = p["points"][len(p["points"]) // 2]
         if inside(*mid[:2]):
             street_labels.append((nm, pts))
+    # halls and trades, then homes by number
+    halls = [n for n in named if not n["home"] and n["name"] not in big]
+    homes = sorted([n for n in named if n["home"]], key=lambda n: (-n["at"][1], n["at"][0]))
+    for o in outdoor.values():
+        gl = sorted(o["glyphs"] - {"boat"})
+        if gl:
+            place_label("Rootworm Landing" if "worm" in gl else "", *P(*o["at"]), "hall", gl)
+    lettered: list = []
+    no_room = [n for n in sorted(halls, key=lambda n: -len(n["glyphs"]))
+               if place_label(short(n["name"]), *P(*n["at"]), "hall", n["glyphs"]) is None]
+    for n in no_room:
+        ax, ay = P(*n["at"])
+        if True:
+            # no room beside it: a lettered roundel by the building, named in the key
+            ch = "ABCDEFGHJKLMNPQRSTUVWXYZ"[len(lettered)]
+            if place_label(ch, ax, ay, "letter", gap=6) is not None:
+                labels[-1]["letter_of"] = n
+                lettered.append((ch, n))
+    for i, n in enumerate(homes, 1):
+        n["num"] = i
+        if homes_named:
+            if place_label(n["name"], *P(*n["at"]), "hall", gap=6) is None:
+                if place_label(str(i), *P(*n["at"]), "num", gap=6) is not None:
+                    lettered.append((str(i), n))
+        else:
+            if place_label(str(i), *P(*n["at"]), "num", gap=6) is None:
+                place_label(str(i), *P(*n["at"]), "numsmall", gap=5)
     # street names in what space is left
     rot_labels = []
     for nm, pts in street_labels:
@@ -795,24 +874,6 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         if not done:
             rot_labels.append((nm, None, None, None, f, None))
 
-    # halls and trades, then homes by number
-    halls = [n for n in named if not n["home"] and n["name"] not in big]
-    homes = sorted([n for n in named if n["home"]], key=lambda n: (-n["at"][1], n["at"][0]))
-    for o in outdoor.values():
-        gl = sorted(o["glyphs"] - {"boat"})
-        if gl:
-            place_label("Rootworm Landing" if "worm" in gl else "", *P(*o["at"]), "hall", gl)
-    for i, n in enumerate(homes, 1):
-        n["num"] = i
-        if homes_named:
-            place_label(n["name"], *P(*n["at"]), "hall", gap=6)
-        else:
-            if place_label(str(i), *P(*n["at"]), "num", gap=6, reach=5) is None:
-                place_label(str(i), *P(*n["at"]), "num", gap=6)
-    for n in sorted(halls, key=lambda n: -len(n["glyphs"])):
-        ax, ay = P(*n["at"])
-        if place_label(short(n["name"]), ax, ay, "hall", n["glyphs"], reach=3.5) is None:
-            place_label(short(n["name"]), ax, ay, "hall", n["glyphs"])
     # ---------- the fog ----------
     revealed = None
     if fog:
@@ -854,7 +915,7 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
                 d.ellipse([px_ - .9 * SS, py_ - .9 * SS, px_ + .9 * SS, py_ + .9 * SS], fill=ink)
             d.ellipse([ax - 2.5 * SS, ay - 2.5 * SS, ax + 2.5 * SS, ay + 2.5 * SS], fill=ink)
         x = b[0] + 3 * SS
-        if lb["kind"] == "num":
+        if lb["kind"] in ("num", "letter", "numsmall"):
             r = max(b[2] - b[0], b[3] - b[1]) / 2
             d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=halo, outline=ink, width=SS)
             tw = d.textlength(lb["text"], font=lb["f"])
@@ -879,13 +940,21 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
         img.paste(t, (int(cx - t.width / 2), int(cy - t.height / 2)), t)
 
     d = ImageDraw.Draw(img)
+    arrows = Image.new("L", (mw, mh), 0)
+    ad = ImageDraw.Draw(arrows)
     for e in ways_out:
         if not e.get("label") or not seen(*e["px"]):
             continue
         (x, y), (ux, uy) = e["px"], e["u"]
+        if not e["edge"]:   # the place at the road's end: a ringed dot, as a mapmaker marks a settlement
+            d.ellipse([x - 9 * SS, y - 9 * SS, x + 9 * SS, y + 9 * SS], fill=halo, outline=ink, width=2 * SS)
+            d.ellipse([x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS], fill=ink)
+            ad.ellipse([x - 30 * SS, y - 30 * SS, x + 30 * SS, y + 30 * SS], fill=255)
+            continue
         tip = (x, y)
         base = (x - ux * 22 * SS, y - uy * 22 * SS)
         d.line([base, tip], fill=ink, width=3 * SS)
+        ad.ellipse([x - 30 * SS, y - 30 * SS, x + 30 * SS, y + 30 * SS], fill=255)
         d.polygon([tip, (tip[0] - ux * 12 * SS - uy * 7 * SS, tip[1] - uy * 12 * SS + ux * 7 * SS),
                    (tip[0] - ux * 12 * SS + uy * 7 * SS, tip[1] - uy * 12 * SS - ux * 7 * SS)], fill=ink)
     # north and scale, in the map's lower left
@@ -932,8 +1001,15 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
             cy_ = y + (i % rows) * 22 * SS
             kd.text((cx_, cy_), txt, font=fK, fill=S["label"])
         y += rows * 22 * SS + 18 * SS
-        kd.text((kx, y), "On the map", font=font("Pelagiad.ttf", 19 * SS), fill=S["label"]); y += 30 * SS
-        for what in ("street", "boardwalk", "water", "rock", "tree", "sign"):
+        if lettered:
+            kd.text((kx, y), letters_title(M, lettered), font=font("Pelagiad.ttf", 19 * SS), fill=S["label"]); y += 28 * SS
+            for ch, n in lettered:
+                kd.text((kx, y), f"{ch}  {n['name']}", font=fK, fill=S["label"]); y += 22 * SS
+            y += 14 * SS
+        legend = ("street", "boardwalk", "water", "rock", "tree", "sign") if y + (30 + 6 * 26) * SS < Hd else ()
+        if legend:
+            kd.text((kx, y), "On the map", font=font("Pelagiad.ttf", 19 * SS), fill=S["label"]); y += 30 * SS
+        for what in legend:
             x0_, y0_ = kx, y
             if what == "street":
                 kd.rectangle([x0_, y0_ + 4 * SS, x0_ + 34 * SS, y0_ + 14 * SS], fill=S["street"], outline=ink, width=SS)
@@ -942,10 +1018,11 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
                 for t in range(4, 34, 5):
                     kd.line([x0_ + t * SS, y0_ + 2 * SS, x0_ + (t - 3) * SS, y0_ + 16 * SS], fill=ink, width=max(1, SS // 2))
             elif what == "water":
-                kd.rectangle([x0_, y0_, x0_ + 34 * SS, y0_ + 18 * SS], fill=S["water"] if style != "ink" else (205, 214, 205))
+                kd.rectangle([x0_, y0_, x0_ + 34 * SS, y0_ + 18 * SS], fill=S["water"] if style != "ink" else (205, 214, 205),
+                             outline=ink if style == "woodcut" else None)
                 for t in (5, 11):
                     kd.line([(x0_ + u * SS, y0_ + (t + 1.5 * math.sin(u * .5)) * SS) for u in range(0, 35, 2)],
-                            fill=(150, 146, 134) if style == "woodcut" else (90, 110, 120), width=max(1, SS))
+                            fill=ink if style == "woodcut" else (90, 110, 120), width=max(1, SS))
             elif what == "rock":
                 kd.ellipse([x0_, y0_, x0_ + 34 * SS, y0_ + 18 * SS], fill=S["rock"], outline=ink, width=SS)
             elif what == "tree":
@@ -959,6 +1036,17 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
             kd.text((x0_ + 44 * SS, y0_), words, font=fK, fill=S["label"])
             y += 26 * SS
     else:
+        if lettered and not _letters_box:   # a frame with no panel: draw again with a key box reserved
+            return render(place, style, size, fog, out, box, title, cache, homes_named, _letters_box=len(lettered))
+        if lettered:
+            kd = ImageDraw.Draw(img)
+            fK = font("Pelagiad.ttf", 13 * SS)
+            kd.rounded_rectangle(lbx, 8 * SS * u, fill=halo, outline=ink, width=SS)
+            ty = lbx[1] + 8 * SS
+            kd.text((lbx[0] + 10 * SS, ty), letters_title(M, lettered), font=font("Pelagiad.ttf", 15 * SS), fill=S["label"])
+            ty += 22 * SS
+            for ch, n in lettered:
+                kd.text((lbx[0] + 10 * SS, ty), f"{ch}  {n['name']}", font=fK, fill=S["label"]); ty += 19 * SS * u
         full = img
     final = full.resize((W, H), Image.LANCZOS)
     path = Path(out) if out else Path.home() / f".argonia/scratch/localmap/{place}-{style}{'-fog' if fog else ''}.png"
@@ -966,11 +1054,26 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     final.save(path)
 
     # ---------- bars ----------
+    def lead(lb):
+        b, (ax, ay) = lb["box"], lb["anchor"]
+        ex, ey = min(max(ax, b[0]), b[2]), min(max(ay, b[1]), b[3])
+        return math.hypot(ex - ax, ey - ay) / SS
+    longest = max((lead(lb) for lb in labels if lb["kind"] != "big"), default=0.0)
+    # a solid black field: dark in every pixel of a 9 px square, off the buildings; none may touch a building
+    g_ = np.asarray(img.convert("L"))
+    dark = Image.fromarray(((g_ < 70) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9 * SS + 1))
+    field = ImageChops.subtract(ImageChops.subtract(dark.filter(ImageFilter.MaxFilter(9 * SS + 1)), bm), arrows)
+    tmask = np.asarray(ImageChops.multiply(field.filter(ImageFilter.MaxFilter(3)), edge_of(bm, SS))) > 0
+    e_ = 16 * SS   # the frame's own line and the way-out arrows on it are not a field
+    tmask[:e_, :] = tmask[-e_:, :] = False
+    tmask[:, :e_] = tmask[:, -e_:] = False
+    touching = int(tmask.sum())
+    t_at = [round(float(v) / SS) for v in np.argwhere(tmask).mean(axis=0)[::-1]] if touching else None
     boxes = [lb["box"] for lb in labels] + [r[5] for r in rot_labels if r[5]]
     overl = sum(1 for i in range(len(boxes)) for j in range(i + 1, len(boxes))
                 if boxes[i][0] < boxes[j][2] and boxes[j][0] < boxes[i][2] and boxes[i][1] < boxes[j][3] and boxes[j][1] < boxes[i][3])
     small = min([lb["px"] for lb in labels] + [face["street"][1]]) if labels else 0
-    unplaced = [n["name"] for n in halls if not any(lb["text"] == short(n["name"]) for lb in labels)]
+    unplaced = [n["name"] for n in halls if not any(lb["text"] == short(n["name"]) or lb.get("letter_of") is n for lb in labels)]
     unplaced += [n["name"] for n in homes if not any(lb["text"] in (str(n.get("num")), n["name"]) for lb in labels)]
     for nm in ("The Xanmeer", "The Hist Square", "The Landing"):
         if nm in [n["name"] for n in named] + [q["name"] for q in M.get("squares") or [] if inside(*q["at"])] and not any(lb["text"] == nm for lb in labels):
@@ -981,7 +1084,9 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
            "streets_unnamed": streets_missing, "label_overlaps": overl, "smallest_label_px": small,
            "ways_out": [e["to"] for e in ways_out if e.get("label")],
            "ways_out_unlabelled": [e["to"] for e in ways_out if not e.get("label")],
-           "north": True, "scale_m": 100, "ok": not unplaced and not [e for e in ways_out if not e.get("label")] and overl == 0 and small >= MIN_LABEL_PX}
+           "longest_lead_px": round(longest, 1), "black_field_touching_buildings_px": touching, "black_field_at": t_at,
+           "lettered": [f"{ch} {n['name']}" for ch, n in lettered],
+           "north": True, "scale_m": 100, "ok": longest <= MAX_LEAD_PX and touching == 0 and not unplaced and not [e for e in ways_out if not e.get("label")] and overl == 0 and small >= MIN_LABEL_PX}
     return res
 
 
