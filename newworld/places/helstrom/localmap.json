@@ -1,0 +1,9 @@
+{
+  "_about": "Helstrom's local map sheets (tools/places/localmap.py --set): the quarters drawn at the game's own local-map picture size (SkyUI's local map clip, 800 by 450), each a 16:9 box in game units.",
+  "title": "Helstrom",
+  "frames": [
+    {"id": "hist", "name": "The Hist and the Landing", "box": [-82450, 46500, -57550, 60500]},
+    {"id": "market", "name": "The Market and the Causeway", "box": [-94200, 62000, -65800, 78000]},
+    {"id": "xanmeer", "name": "The Xanmeer and the Heights", "box": [-100000, 76000, -69800, 93000]}
+  ]
+}
