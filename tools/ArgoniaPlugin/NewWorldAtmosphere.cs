@@ -331,7 +331,7 @@ static class NewWorldAtmosphere
     }
 
     // Sets each "path": value of `set` on the record by reflection; a missing path or a wrong type throws.
-    static void Apply(object rec, JsonElement set)
+    internal static void Apply(object rec, JsonElement set)
     {
         foreach (var p in set.EnumerateObject())
         {

@@ -1,0 +1,589 @@
+FormKey: 0A6858:Skyrim.esm
+VersionControl: 682000
+EditorID: WorldMapWeather
+FormVersion: 40
+Version2: 13
+CloudTextures:
+- Sky\OblivionCloudCloudyUpper01.dds
+- Sky\WastelandCloudHorizon01.dds
+- Sky\Alpha.dds
+- Sky\OblivionCloudCloudyLower01.dds
+- {}
+- {}
+- {}
+- {}
+- {}
+- {}
+- {}
+- Sky\SkyrimCloudsLower01.dds
+- Sky\SkyrimCloudsLower04.dds
+- Sky\SkyrimCloudsLower04.dds
+- Sky\SkyrimCloudsLower04.dds
+- Sky\SkyrimCloudsHorizon01.dds
+- Sky\SkyrimCloudsHorizon01.dds
+- Sky\SkyrimCloudsHorizon01.dds
+- {}
+- {}
+- {}
+- Sky\SkyrimCloudsHorizon01.dds
+- Sky\SkyrimCloudsHorizon01.dds
+- {}
+- {}
+- {}
+- {}
+- Sky\SkyrimCloudsLower03.dds
+- Sky\SkyrimCloudsFill.dds
+LNAM: 0x1D000000
+Precipitation: Null
+Clouds:
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00D09864'
+    Day: '#00C8CFC8'
+    Sunset: '#00D37C63'
+    Night: '#001E333D'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#0074796C'
+    Day: '#00B2C4C7'
+    Sunset: '#005A5F6B'
+    Night: '#002A3F47'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#004E4D42'
+    Day: '#00AACCDB'
+    Sunset: '#00504637'
+    Night: '#0014252B'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00666A59'
+    Day: '#00B8C4C1'
+    Sunset: '#0054585C'
+    Night: '#0023373D'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: True
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00A7998D'
+    Day: '#00C7DFE6'
+    Sunset: '#00D3A9A0'
+    Night: '#002F4A51'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: True
+  XSpeed: 0.011811024
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00A7998D'
+    Day: '#00C7DFE6'
+    Sunset: '#00D29E93'
+    Night: '#002F4A51'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: True
+  XSpeed: 0.011811024
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00777F7A'
+    Day: '#00C7DFE6'
+    Sunset: '#00D29E93'
+    Night: '#002F4A51'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: True
+  XSpeed: 0.011811024
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00A7998D'
+    Day: '#00C7DFE6'
+    Sunset: '#005F4B4B'
+    Night: '#002F4A51'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: True
+  XSpeed: 0.01496063
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00A4968A'
+    Day: '#00B6D0D8'
+    Sunset: '#00BD8D80'
+    Night: '#0039484A'
+  Alphas:
+    Sunrise: 1
+    Day: 0.75
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00ACCCCD'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00ACCCCD'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: True
+  XSpeed: 0.01496063
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00657065'
+    Day: '#00B9D2DC'
+    Sunset: '#00DA9E8F'
+    Night: '#0023373D'
+  Alphas:
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: True
+  XSpeed: 0.01496063
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00A7998D'
+    Day: '#00B9D2DC'
+    Sunset: '#00715D66'
+    Night: '#0023373D'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00C0E5E7'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: True
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00718283'
+    Day: '#009CC3D7'
+    Sunset: '#00948681'
+    Night: '#00263F42'
+  Alphas:
+    Sunrise: 0.7
+    Day: 0.7
+    Sunset: 0.7
+    Night: 0.7
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+- Enabled: False
+  XSpeed: 0
+  YSpeed: 0
+  Colors:
+    Sunrise: '#00000000'
+    Day: '#00000000'
+    Sunset: '#00000000'
+    Night: '#00000000'
+  Alphas:
+    Sunrise: 1
+    Day: 1
+    Sunset: 1
+    Night: 1
+SkyUpperColor:
+  Sunrise: '#00070A09'
+  Day: '#00002C37'
+  Sunset: '#00000812'
+  Night: '#00000000'
+FogNearColor:
+  Sunrise: '#00367589'
+  Day: '#0005719E'
+  Sunset: '#000082BF'
+  Night: '#0011161A'
+UnknownColor:
+  Sunrise: '#004E4D42'
+  Day: '#00BFCAC6'
+  Sunset: '#00696661'
+  Night: '#0014252B'
+AmbientColor:
+  Sunrise: '#00626F73'
+  Day: '#96AA82'
+  Sunset: '#005F6D76'
+  Night: '#00234356'
+SunlightColor:
+  Sunrise: '#00A07C58'
+  Day: '#FFDEAA'
+  Sunset: '#00A46046'
+  Night: '#00324247'
+SunColor:
+  Sunrise: '#00D1A252'
+  Day: '#00000000'
+  Sunset: '#00F94400'
+  Night: '#00000000'
+StarsColor:
+  Sunrise: '#00FFFFFF'
+  Day: '#00000000'
+  Sunset: '#00FFFFFF'
+  Night: '#00FFFFFF'
+SkyLowerColor:
+  Sunrise: '#00505A55'
+  Day: '#00446068'
+  Sunset: '#004B5A5F'
+  Night: '#000B151A'
+HorizonColor:
+  Sunrise: '#0076807F'
+  Day: '#0098BFCE'
+  Sunset: '#009C877C'
+  Night: '#00203D3A'
+EffectLightingColor:
+  Sunrise: '#00A29988'
+  Day: '#00FFFFFF'
+  Sunset: '#00B58875'
+  Night: '#0044555B'
+CloudLodDiffuseColor:
+  Sunrise: '#00FF0006'
+  Day: '#00000000'
+  Sunset: '#00000000'
+  Night: '#00000000'
+CloudLodAmbientColor:
+  Sunrise: '#00668C99'
+  Day: '#00000000'
+  Sunset: '#00000000'
+  Night: '#00000000'
+FogFarColor:
+  Sunrise: '#00B1C1C2'
+  Day: '#96AF78'
+  Sunset: '#00C7B9B8'
+  Night: '#00365054'
+SkyStaticsColor:
+  Sunrise: '#00000000'
+  Day: '#00000000'
+  Sunset: '#00000000'
+  Night: '#00000000'
+WaterMultiplierColor:
+  Sunrise: '#00FFFFFF'
+  Day: '#00949494'
+  Sunset: '#00FFFFFF'
+  Night: '#00000F14'
+SunGlareColor:
+  Sunrise: '#00000000'
+  Day: '#00000000'
+  Sunset: '#00000000'
+  Night: '#00000000'
+MoonGlareColor:
+  Sunrise: '#00000000'
+  Day: '#00000000'
+  Sunset: '#00000000'
+  Night: '#00000000'
+FogDistanceDayFar: 260000
+FogDistanceNightFar: 260000
+FogDistanceDayPower: 0.5
+FogDistanceNightPower: 0.5
+FogDistanceDayMax: 1
+FogDistanceNightMax: 1
+ThunderLightningFrequency: 1
+LightningColor: '#00000000'
+Sounds:
+- Sound: 012EA2:Skyrim.esm
+ImageSpaces:
+  Sunrise: 0A6857:Skyrim.esm
+  Day: 0681F6:Skyrim.esm
+  Sunset: 0A6856:Skyrim.esm
+  Night: 0A6855:Skyrim.esm
+DirectionalAmbientLightingColors:
+  Sunrise:
+    DirectionalXPlus: '#0062736A'
+    DirectionalXMinus: '#00617474'
+    DirectionalYPlus: '#0064716A'
+    DirectionalYMinus: '#00647171'
+    DirectionalZPlus: '#00474E4E'
+    DirectionalZMinus: '#00718685'
+    Specular: '#00000000'
+    Scale: 1
+  Day:
+    DirectionalXPlus: '#00214549'
+    DirectionalXMinus: '#00214549'
+    DirectionalYPlus: '#00214349'
+    DirectionalYMinus: '#00214949'
+    DirectionalZPlus: '#00172328'
+    DirectionalZMinus: '#00D1D7D8'
+    Specular: '#00000000'
+    Scale: 1
+  Sunset:
+    DirectionalXPlus: '#00647071'
+    DirectionalXMinus: '#00647071'
+    DirectionalYPlus: '#00617374'
+    DirectionalYMinus: '#00647071'
+    DirectionalZPlus: '#00424D53'
+    DirectionalZMinus: '#00717D86'
+    Specular: '#00000000'
+    Scale: 1
+  Night:
+    DirectionalXPlus: '#00414E54'
+    DirectionalXMinus: '#00415454'
+    DirectionalYPlus: '#00415154'
+    DirectionalYMinus: '#00414E54'
+    DirectionalZPlus: '#002F383C'
+    DirectionalZMinus: '#005C7378'
+    Specular: '#00000000'
+    Scale: 1

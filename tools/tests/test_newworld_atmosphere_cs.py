@@ -230,7 +230,8 @@ def test_the_map_has_a_warm_haze_the_ground_shows_through():
     s = json.loads(f["text"])["featureSettings"]["ExponentialHeightFog"]
     assert all(C.in_range(k, v) for k, v in s.items()), s
     r, g, b, _ = s["Fog Inscattering Color"]
-    assert r > b and g > b                     # warm, not Skyrim's cool blue
+    assert g > r > b                           # green, never white or Skyrim's cool blue
+    assert s["Original Fog Color Amount"] == 0.0 and C.MAP_SEEN == 0.85 and C.MAP_HAZE == [0.52, 0.64, 0.46, 1.0]
     lo, hi, pitch = C.MAP_CAMERA
     seen = lambda h: 2 ** (-s["Fog Density"] * 1e-3 * h / math.sin(math.radians(pitch)))  # noqa: E731
-    assert seen(hi) == pytest.approx(C.MAP_SEEN, abs=0.01) and seen(lo) > 0.85
+    assert seen(hi) == pytest.approx(C.MAP_SEEN, abs=0.01) and seen(lo) > 0.9

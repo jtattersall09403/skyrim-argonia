@@ -82,14 +82,16 @@ SKY_MIN = {"zenith": 0.95, "fair_15deg": 0.8}   # looks.FOG_ZENITH_MIN and FOG_L
 
 # The world map's one weather (Skyrim.esm DOBJ WMWE -> WTHR WorldMapWeather 0A6858, read 2026-12-15): with the vanilla
 # fog replaced, the map camera (50,000 to 160,000 units up, ArgoniaBlackMarsh MNAM) looks down through almost none of
-# the global fog, so the map draws bare (owner, #128: "hazy but warm and tropical"). Its own file gives it a warm marsh
-# haze: a near-level layer (the least falloff) whose floor is the highest the feature takes, thin enough that the
-# ground shows through at the highest camera (MAP_SEEN of it, the ray at the 50 degree pitch), coloured a warm green
-# gold in place of the weather's cool blue. The map only: no weather of the game world reads this file.
+# the global fog, so the map draws bare. Its own file gives it a thin marsh haze (owner, #131: the map too hazy, its
+# haze very white): a near-level layer (the least falloff) whose floor is the highest the feature takes, so thin that
+# MAP_SEEN of the ground shows through at the highest camera (the ray at the 50 degree pitch), coloured a green of its
+# own (the haze takes no part of the weather's fog colour: Original Fog Color Amount 0, so it never greys or whitens).
+# The map's light and grade are the weather's day colours and image space (newworld/sources/map/map_look.json, written
+# by tools/ArgoniaPlugin/MapLook.cs). The map only: no weather of the game world reads this file.
 MAP_WEATHER = (0x0A6858, "Skyrim.esm", "WorldMapWeather")
 MAP_CAMERA = (50000.0, 160000.0, 50.0)       # min and max height, pitch (mapdata.camera)
-MAP_SEEN = 0.65                              # the ground's share left through the haze at the highest camera
-MAP_HAZE = [0.80, 0.74, 0.50, 1.0]           # warm green gold, the marsh's air in sun
+MAP_SEEN = 0.85                              # the ground's share left through the haze at the highest camera
+MAP_HAZE = [0.52, 0.64, 0.46, 1.0]           # a soft marsh green
 
 
 def map_weather_file() -> str:
@@ -106,7 +108,7 @@ def map_settings() -> dict:
     return {"__enabled": True, "Fog Density": density, "Fog Height": RANGES["Fog Height"][1],
             "Fog Height Falloff": RANGES["Fog Height Falloff"][0], "Start Distance": 0.0,
             "disableVanillaFog": True, "volumetricFogEnabled": False, "Directional Inscattering Multiplier": 0.6,
-            "Original Fog Color Amount": 0.25, "Fog Inscattering Color": MAP_HAZE,
+            "Original Fog Color Amount": 0.0, "Fog Inscattering Color": MAP_HAZE,
             "Inscattering Cubemap Tint": [1.0, 1.0, 1.0, 0.0], "Volumetric Albedo": MAP_HAZE}
 
 
