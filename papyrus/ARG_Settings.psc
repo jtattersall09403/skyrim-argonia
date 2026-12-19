@@ -9,6 +9,9 @@ ARG_CitiesOnMap (the major cities' markers) and ARG_MapMarkersRetired (markers a
 again by ArgoniaLocalMap.HideIfUnfound unless the player found them; the lists come from
 newworld/sources/map/cities_on_map.json).}
 
+ObjectReference[] Property Cities Auto
+{kept only so a save that holds it loads without a missing-property warning; never read (see above)}
+
 Event OnConfigInit()
 	Apply()
 EndEvent
@@ -35,14 +38,14 @@ Function Apply()
 	; the map never offers fast travel (owner, #128), as Bethesda's survival mode turns it off; a boatman's passage turns
 	; it on for its trip (TIF_ARG_BoatTravel)
 	Game.EnableFastTravel(false)
-	; the cities: shown on the map without fast travel until found (AddToMap(false)), or hidden as the civil war hides
+	; the cityList: shown on the map without fast travel until found (AddToMap(false)), or hidden as the civil war hides
 	; a marker (Disable)
-	FormList cities = Game.GetFormFromFile(0x910001, "Argonia.esp") as FormList
+	FormList cityList = Game.GetFormFromFile(0x910001, "Argonia.esp") as FormList
 	FormList retired = Game.GetFormFromFile(0x910002, "Argonia.esp") as FormList
 	bool shown = GetModSettingBool("bCitiesOnMap:Main")
 	int i = 0
-	While i < cities.GetSize()
-		ObjectReference city = cities.GetAt(i) as ObjectReference
+	While i < cityList.GetSize()
+		ObjectReference city = cityList.GetAt(i) as ObjectReference
 		If shown
 			city.Enable()
 			city.AddToMap(false)
@@ -55,7 +58,7 @@ Function Apply()
 	i = 0
 	While i < retired.GetSize()
 		ObjectReference old = retired.GetAt(i) as ObjectReference
-		If cities.Find(old) < 0
+		If cityList.Find(old) < 0
 			ArgoniaLocalMap.HideIfUnfound(old)
 		EndIf
 		i += 1
