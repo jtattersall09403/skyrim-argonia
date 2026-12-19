@@ -305,7 +305,10 @@ def main() -> int:
     # The record's rules are the quest form's (the compiler the gate runs) and quest-review's; a brief is refused only
     # for what the form refuses or what a brief cannot be written without (a speaker who is not in the cast, a cast
     # member with no npc row and no persona). The rest is said to the quest writer and the briefs are written.
-    hard = [m for m in missing if m.startswith(("quest form:", "cast ")) or (m.startswith("topic ") and ": person " in m)]
+    # A spot not yet set at its place (check:not-placed) waits on the place's agent, not on the lines: the briefs are
+    # written and the build refuses it until the spot is set.
+    hard = [m for m in missing if (m.startswith(("quest form:", "cast ")) and "check:not-placed" not in m)
+            or (m.startswith("topic ") and ": person " in m)]
     for m in missing:
         if m not in hard:
             print(f"for the quest writer: {m}")
@@ -355,7 +358,7 @@ def main() -> int:
         if p.get("backstory"):
             L.append(f"- Backstory: {p['backstory']}")
         if p.get("invented"):
-            L.append(f"- Invented, for 2.4 to write back to the registry: {', '.join(p['invented'])}")
+            L.append(f"- Invented, for 2.4 to write back to the registry: {'the whole persona' if p['invented'] is True else ', '.join(p['invented'])}")
         L += ["", *personality.brief_section(personality.by_cast(c["id"]) or personality.of_persona(c))]
         L += ["## Voice", f"- {p['race']}: {voice_row(p['race'] or '')} (dialogue-write/voices.md)"]
         if v:

@@ -290,11 +290,7 @@ things:
 placements:
 - ref: door.mn06.hatch
   kind: door
-  anchor:
-    place: imperial-ruin-m25-m85
-    rule: surface
-    need: the hidden hatch in the ground east of the tower (the city kit's Watch trap), beside the smugglers' stacked
-      crates, that leads down to the cellar; unlocked
+  formKey: imperial-ruin-m25-m85:door:WatchCellar
   placeName: South Watch Cellar
 - ref: marker.mn06.place
   kind: marker
