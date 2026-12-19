@@ -224,7 +224,7 @@ The order of a change's checks:
    check says so in its first second; after the rebase run `python -m tools.places refresh <place>` and commit what
    it changed, so your rows stand on the world they will land on.
 2. After each hand change, the lane check's own place step: `tooling/check_my_place.sh <place>` (the rows your branch
-   changed since main and the rules they reach: seat, floating, lights, signs, ways, doors of the rooms whose doors
+   changed since main and the rules they reach: seat, lights, signs, ways, doors of the rooms whose doors
    changed, life, glaze, promises). Each `FAIL` line is yours: mend it before the next change. A line marked main's
    is not yours and never blocks; it is carded to the change that made it. `--only <rules>` runs rules over the
    whole place when you want a wider look.

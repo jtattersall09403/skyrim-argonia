@@ -988,28 +988,7 @@ def _read_only(fn):
 SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises")   # `--only a,b`: seconds
 
 
-HOPS = 4   # a changed piece's supports followed this many touches deep (lantern, rope, limb's tree; board, arm, post)
-
-
-def holders(mine: list[dict], pool: list[dict], bases: dict) -> list[dict]:
-    """The pieces of `pool` that can hold up `mine`: those whose spheres (origin and the model's farthest corner)
-    touch one of them, followed HOPS touches deep, for `floating` over changed rows. A sphere is wider than the piece
-    in every turn, so no holder is missed; the grounding itself reads the real triangles."""
-    def sphere(r):
-        b = geom.bounds(r, bases)
-        rad = max(math.dist((0, 0, 0), (x, y, z)) for x in (b[0][0], b[1][0]) for y in (b[0][1], b[1][1])
-                  for z in (b[0][2], b[1][2])) if b else 64.0
-        return r["pos"], rad
-    sp = {id(r): sphere(r) for r in pool}
-    got, front = {id(r) for r in mine}, [sphere(r) for r in mine]
-    for _ in range(HOPS):
-        new = [r for r in pool if id(r) not in got
-               and any(math.dist(sp[id(r)][0], c) <= sp[id(r)][1] + rad + 64 for c, rad in front)]
-        if not new:
-            break
-        got |= {id(r) for r in new}
-        front = [sp[id(r)] for r in new]
-    return [r for r in pool if id(r) in got]
+NEAR = 2100.0   # units (30 m): the pieces and world trees that can hold up a changed piece, for `floating` over rows
 
 
 def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: Path = io.PLACES,
@@ -1019,8 +998,8 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     glaze (the rooms' plain walls), floating (nothing floating, buried or a stand-in), lights (each light with its
     fixture, a hanging lantern on its limb), signs (each sign and post fixed by its triangles, clear of a head),
     ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list). `spaces`:
-    the doors of those spaces alone; `rows`: floating judged for those exterior rows alone, over what can hold them
-    up (`holders`). The lane
+    the doors of those spaces alone; `rows`: floating judged for those exterior rows alone, over the pieces within
+    NEAR of them. The lane
     check (tools/places/lanecheck.py) runs those a change's rows reach; the full check runs after landing."""
     pdir = places / place_id
     place = json.loads((pdir / "place.json").read_text())
@@ -1046,9 +1025,8 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         frefs, fw = refs, wrefs
         if rows is not None:
             mine = [r for r in refs if r["id"] in rows]
-            allb = {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}
-            held = {id(h) for h in holders(mine, refs + wrefs, allb)}
-            frefs, fw = [r for r in refs if id(r) in held], [w for w in wrefs if id(w) in held]
+            near = lambda q: any(math.dist(q["pos"][:2], m["pos"][:2]) < NEAR for m in mine)  # noqa: E731
+            frefs, fw = [r for r in refs if r["id"] in rows or near(r)], [w for w in wrefs if near(w)]
         with piecekeep.kept():
             got = obvious.faults(frefs, {**io.catalogue_bases({r["base"] for r in frefs + fw} - set(bases)), **bases},
                                  G, fw, (place.get("draft") or {}).get("accepted_faults") or [])

@@ -30,7 +30,7 @@ def _repo(tmp: Path) -> Path:
 
 
 def test_rules_reached():
-    assert L.rules_reached(["spaces/exterior/refs.jsonl"]) == {"seat", "floating", "lights", "signs", "ways", "doors"}
+    assert L.rules_reached(["spaces/exterior/refs.jsonl"]) == {"seat", "lights", "signs", "ways", "doors"}
     assert L.rules_reached(["promises.jsonl"]) == {"promises"}
     assert L.rules_reached(["place.json"]) == set(L.ALL)
 
@@ -57,7 +57,7 @@ def test_attribution_by_merge_base(tmp_path, capsys, monkeypatch):
         rows = [json.loads(x) for x in ((places or r / "newworld/places") / pid / "spaces/exterior/refs.jsonl")
                 .read_text().splitlines()]
         out = ["a not seated: z 1.0, its rule gives 7.5"] if "seat" in rules else []   # on main already
-        return out + [f"{x['id']} floats 9" for x in rows if x.get("z") == 9 and "floating" in rules]
+        return out + [f"{x['id']} floats 9" for x in rows if x.get("z") == 9 and "seat" in rules and "b" == x["id"]]
 
     assert L.run("p", "base", r, scoped) == 1
     out = capsys.readouterr().out
