@@ -138,3 +138,12 @@ def test_a_regeneration_keeps_the_row_of_a_base_a_place_sets():
     kept = LP.keep_placed(fresh, committed, placed={"forge", "gone"})
     assert fresh == {"forge": {"light": "fire512"}, "lamp": {"light": "l2"}, "gone": {"light": "g"}}
     assert set(kept) == {"forge", "gone"} and kept["gone"][1] is None
+
+
+def test_an_unlit_variant_carries_no_light(monkeypatch):
+    from tools.places import light_pairs as lp
+    monkeypatch.setattr(lp, "_cache", {"X:1": {"light": "S:2", "offset": [0, 0, 0], "class": "unlit"},
+                                       "X:3": {"light": "S:2", "offset": [0, 0, 5], "class": "flame"}})
+    fix = {"id": "p.a", "base": "X:1", "pos": [0, 0, 0], "rot": [0, 0, 0]}
+    assert lp.light_row(fix, "p.aL") is None
+    assert lp.light_row(dict(fix, base="X:3"), "p.aL")["pos"] == [0, 0, 5]

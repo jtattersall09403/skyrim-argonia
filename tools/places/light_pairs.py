@@ -168,8 +168,8 @@ def light_row(fix: dict, light_id: str, exterior: bool = True) -> dict | None:
     (turned and tilted with it, scaled with it), seated `on` it outside; None when the table holds no light for it."""
     from tools.places import xform
     t = pairs().get(fix.get("base"))
-    if not t or fix.get("kind") == "light":
-        return None
+    if not t or fix.get("kind") == "light" or t.get("class") in ("unlit", "not a source"):
+        return None   # an unlit variant (ImpWallSconceCandleOff01, lit 3 times in 95 by Bethesda) carries no light
     s = float(fix.get("scale", 1.0))
     R = xform.rotation(fix.get("rot") or [0, 0, 0])
     o = [sum(R[i][j] * t["offset"][j] * s for j in range(3)) for i in range(3)]
