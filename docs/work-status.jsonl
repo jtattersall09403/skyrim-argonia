@@ -953,6 +953,12 @@
 {"item": "ask:i128-59:landed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:10Z"}
 {"item": "ask:i128-59:deployed", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:18Z"}
 {"item": "ask:i128-59:seen", "state": "done", "evidence": "session carried from the handover to the close; confirmation https://github.com/jtattersall09403/skyrim-argonia/issues/128#issuecomment-7861484265", "at": "2026-12-19T05:20:26Z"}
+{"item": "ask:i131-18", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:22Z", "lane": "worktree-agent-a990e1dc51708dafe"}
+{"item": "ask:i131-23", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:22Z", "lane": "worktree-agent-a990e1dc51708dafe"}
+{"item": "ask:i131-26", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:23Z", "lane": "worktree-agent-a990e1dc51708dafe"}
+{"item": "ask:i131-27", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:24Z", "lane": "worktree-agent-a990e1dc51708dafe"}
+{"item": "ask:i131-28", "state": "start", "by": "quests", "evidence": "quests", "at": "2026-12-19T14:54:24Z", "lane": "worktree-agent-a990e1dc51708dafe"}
+{"item": "ask:i131-27", "state": "proven", "by": "text change of built quest lines (dialogue-write)", "evidence": "text change of built quest lines (dialogue-write)", "at": "2026-12-19T15:03:29Z"}
 {"item": "ask:i128-1:landed", "state": "done", "evidence": "owner, #131, 2026-12-19: #128 closed and done unless re-commented (carried items live on ask:i131-*)", "at": "2026-12-19T14:55:50Z"}
 {"item": "ask:i128-1:deployed", "state": "done", "evidence": "owner, #131, 2026-12-19: #128 closed and done unless re-commented (carried items live on ask:i131-*)", "at": "2026-12-19T14:55:50Z"}
 {"item": "ask:i128-1:seen", "state": "done", "evidence": "owner, #131, 2026-12-19: #128 closed and done unless re-commented (carried items live on ask:i131-*)", "at": "2026-12-19T14:55:50Z"}
