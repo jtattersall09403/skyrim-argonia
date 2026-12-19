@@ -1106,3 +1106,6 @@
 {"item": "ask:i132-1", "state": "start", "by": "precision lane a5b27cbf4ad77372d", "evidence": "precision lane a5b27cbf4ad77372d", "at": "2026-12-19T16:11:32Z"}
 {"item": "ask:i132-1:landed", "state": "done", "evidence": "7fda6d829: Precision for every creature body type of our ecology, and the travel power's Creatures page (#132 item 1)", "at": "2026-12-19T16:21:50Z"}
 {"item": "ask:i131-40", "state": "start", "by": "localmap", "evidence": "localmap", "at": "2026-12-19T16:33:11Z", "lane": "worktree-agent-af36334c6908ea321"}
+{"item": "ask:i131-18:landed", "state": "done", "evidence": "adaa6b2db: Helstrom: MN05 stage 12's journal and objective said by the quest's promise row (#131 item 18 red)", "at": "2026-12-19T17:02:12Z"}
+{"item": "ask:i131-26:landed", "state": "done", "evidence": "94055829e: quests: What the Herald Sent (MS01) built; designed_built guard (#131 item 26)", "at": "2026-12-19T17:02:12Z"}
+{"item": "ask:i131-28:landed", "state": "done", "evidence": "f7b8eb041: Helstrom: Keel-Raa and his two guards at the far end of the lodge's hold (#131 item 28)", "at": "2026-12-19T17:02:12Z"}
