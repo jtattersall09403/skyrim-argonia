@@ -239,7 +239,7 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A tool the game files check runs imports only what the build VM's Python holds (`~/.argonia/venv`, its extra packages pinned in `infra/build-vm/studio-install.sh`): a new import adds its pin there in the same change, and is tried with `~/.argonia/venv/bin/python -m <tool>` before it joins main.
 
-- A change from a branch that started cards names each in a commit message: `Cures: <card>` when this change fixes it (the landing marks it), `Open: <card> - <why>` when it does not (the board then reads it fixed, unproven, until it is reopened or a lane marks it started again); `make land` refuses one that names neither; a change that works on no card says `Cards: none - <why>` (`python3 tooling/card_marks.py check origin/main` before it).
+- A change from a branch that started cards names each in a commit message: `Cures: <card>` when this change fixes it (the landing marks it), `Open: <card> - <why>` when it does not (the board then reads it fixed, unproven, until it is reopened or a lane marks it started again); `make land` refuses one that names neither; a change that works on no card says `Cards: none - <why>` (`python3 tooling/card_marks.py check origin/main` before it). The card a `Cures:` line names is one that exists (an ask, quest, talk or station card of the board, a fault row of the place's walk): `make land` refuses a card no ledger holds; never invent one for a commit.
 
 - A new heavy step (a new kind of the machine's memory admission) runs its first time alone, as its measuring run: nothing charged runs beside it and nothing else is admitted until it ends; its peak is its charge from then on. Never give a step a charge by hand.
 

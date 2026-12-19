@@ -202,6 +202,16 @@ def paint_rows(intent: dict, textures: dict[str, str], pins: dict[str, tuple[flo
     return out
 
 
+def make_ground(place_id: str, root: Path) -> Path | None:
+    """A kit place's ground bundle (`ground.<place_id>`), extracted from our world file round the place when no tool
+    has made it yet: the kit place has no source drafting stage that would (a carried place's comes at place-site).
+    Only under the bundles root the extractor writes to; elsewhere (a test's root) None."""
+    from tools.places import extract
+    if Path(root).resolve() != extract.BUNDLES.resolve():
+        return None
+    return extract.run(extract.ground_job(extract.load_place(place_id), None))
+
+
 def ensure_bundle(bundle_id: str, root: Path) -> bool:
     """The source bundle of a kit-built place (`src.kit.<place_id>`), made on demand and never committed: the kit's
     statics as its bases, no refs (the place's refs are its own files), and the place's ground as the source's ground,
@@ -212,7 +222,9 @@ def ensure_bundle(bundle_id: str, root: Path) -> bool:
     place_id = bundle_id[len("src.kit."):]
     ground = root / f"ground.{place_id}"
     if not (ground / "bundle.json").exists():
-        return False
+        ground = make_ground(place_id, root)
+        if ground is None:
+            return False
     bdir = root / bundle_id
     table = load()
     stamp = {"kit_statics": __import__("hashlib").sha256(KIT_FILE.read_bytes()).hexdigest()[:16] if KIT_FILE.exists() else None,

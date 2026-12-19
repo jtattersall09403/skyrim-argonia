@@ -62,25 +62,36 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    old families, the waterside), so a player learns it as a few places and not as a list of doors.
 3. **Functions where a walker needs them.** An inn and a guard inside the main way in; shops round the market or the
    heart; the poor and the secret at the edges; the seat of power at the far end of the main street.
-4. **The cast.** Design who lives here, person by person, before any is placed; the record's number of people is an
-   early estimate and never a figure to reach. Go building by building and room by room through what is built: each
-   bed, seat, workstation, counter and stall pitch, and who would use it. Add the people the quests and story lines
-   stand here (each `placements` person row anchored at the place in `newworld/story/quests/`, and what the story
-   database says of them); the presence of every faction the plan puts here, each in the building made for it (a
-   company's headquarters, the Xeech-Leel's and the Toh-Reel-Ka's people by the record's `the_state` entries), found
-   by the thorough search (`tooling/plan_find.py`, the story database, the lore, the rulings); the people who give
-   the services; and the households the lore and the culture of 4E 201 put here, each cited (`story/lore/`, the
-   record's `people` note). The services of a kit-built place are what its kit built (`place-kit-intake`, What the
-   kit built for its services): every service building, stall, pitch, moored boat and travel stop of that table is
-   staffed, and no service is added that the kit gave no place, but where a quest needs one, said why. A carried
-   place gives the services a place of its standing gives a player (by `place-npcs`, Services, and the kind's
-   yardsticks above). Every person has a reason to be here, a home and a day's work
-   or keep; none is added to reach a number, none kept only because a number allowed it. The record's race shares
-   are an approximate target: cast near them, never recast a person to hit one, and record why where the cast
-   differs (`demographics.strays`). Skyrim's people for the kind (`python -m tools.places populations <place>`) is
-   a ceiling, never a goal. The cast is written as the people rows (`place-people`); then
-   `python -m tools.places demographics recount <place>` sets the record's count and race split to it, and every
-   sentence of the record, design and story lines that counts the people says the same
+4. **The cast.** Design who lives and works here, person by person, before any is placed. The record's number of
+   people is an early estimate, never a figure to reach, and a plan written beside it is suspect: design from what is
+   built. In this order:
+   1. **Who runs it and the state here first.** Make the call of who runs the place and write its two `the_state`
+      entries (the two sections below, Who runs it and The state here), case by case from the records. The cast is
+      not final until `python -m tools.places runner <place>` and `python -m tools.places state --check <place>` pass
+      and every person they name is in it.
+   2. **Who the story and the factions put here.** The people the quests and story lines stand here (each
+      `placements` person row anchored at the place in `newworld/story/quests/`, and what the story database says
+      of them), and the planned presence of every faction at the place (a company's headquarters, a guild's hall, a
+      temple's priests), found by the thorough search (`tooling/plan_find.py` with the place's and the factions'
+      names, the story database, the lore, the rulings), each in the building made for it.
+   3. **The services.** A kit-built place's services are what its kit built (`place-kit-intake`, What the kit built
+      for its services): every service building, stall, pitch, moored boat and travel stop of that table is staffed.
+      A carried place gives the services a place of its standing gives a player (`place-npcs`, A service-giver, step
+      by step, and the kind's yardsticks above). No service is added that the place gives no spot, but where a quest
+      needs one, said why.
+   4. **Guards and the other people play needs** (the watch by `place-law`; a ferryman, a gate keeper).
+   5. **Local and cultural colour**: people who give the place its own identity (a tribe's elder, a pilgrim, a
+      street singer), each from the lore and culture of 4E 201, cited (`story/lore/`, the record's `people` note).
+   6. **Plain householders** last, low priority, in what beds are left; a few, never none where homes stand.
+   Each person carries their class as `cast` on their people row (`quest`, `faction`, `service`, `guard`,
+   `gameplay`, `colour`, `householder`), and each is given a built bed, spot and room by Built things first (below).
+   Every person has a reason to be here, a home and a day's work or keep; none is added to reach a number. Show the
+   result as a table per quarter: rooms, built bed places, built work spots, people living and working there, beds
+   added and for whom. The record's race shares are an approximate target: cast near them, never recast a person to
+   hit one, and record why where the cast differs (`demographics.strays`). Skyrim's people for the kind
+   (`python -m tools.places populations <place>`) is a ceiling, never a goal. The cast is written as the people rows
+   (`place-people`); then `python -m tools.places demographics recount <place>` sets the record's count and race
+   split to it, and every sentence of the record, design and story lines that counts the people says the same
    ([consistency](../../../docs/design/consistency.md)).
 5. **A building for every trade.** Every trade of the place's people gets a building to work in, staffed by day by
    people of the cast (step 4) (`place-npcs`, Indoors by kind of place); nobody is renamed.
@@ -120,6 +131,21 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
 
    Count it against the yardsticks: the share of homes, of doors open by day, of buildings holding nothing. A
    difference from Skyrim is a choice the design names, with its reason.
+
+## Built things first
+
+Everything a quest, a story line, a faction or a service needs of the place is given a thing the place already has
+(the source carried, or the kit built) before anything new is placed: beds; service spots (stalls, pitches, counters,
+stations, travel stops, moored boats); rooms; seats and idle spots; containers and chests; doors and markers. The
+built things are given out in the cast's order, first class first (The cast, step 4): quest, story and faction
+people; then services; then guards and the people play needs; then colour; plain householders last. Nothing new is
+placed while a built thing of the kind is free or held by a later class; something new is placed only when no built
+thing can serve, and the fact that needs it is written beside it. Measured for guards from Skyrim.esm: a hold
+capital's guards sleep in their guard house or barracks in beds owned by the guard faction, shared across the two
+12-hour shifts, fewer beds than guards (Whiterun's guard house: 4 beds, owner GuardFactionWhiterun; Riften's barracks:
+10 beds, 8 owned; docs/research/skyrim/town-life.md section 2, places-feel-owned.md). The draft check
+(`python -m tools.places built_first <place>`) fails a person in an added bed while a built bed is held by a later
+class.
 
 ## Who runs it, and how a player can tell
 

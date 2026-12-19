@@ -120,8 +120,9 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 
 ## Beds decide the people
 
-1. Every promised service person works; residents fill the homes' remaining beds, then the open beds (a camp's tents
-   and bedrolls), until every person of the designed cast is housed, each with a routine. A place short of beds is given
+1. The built beds are given out in the cast's order, first class first, and a bed is added only for whoever is left
+   (`place-design`, Built things first; each person's class is their `cast`); every person of the designed cast is
+   housed, each with a routine. A place short of beds is given
    them (`place-adapt`, then `draft add` and `draft people`).
 2. One household per house: a family headed by the working person who lives there, then a partner, then kin;
    never strangers together. A couple shares a double bed owned by their household's faction. A spare bed nobody
@@ -129,8 +130,9 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    `owns_beds` names it, so it reads as owned until the quest hands it over.
 3. An inn that rents a room keeps one bed unowned (`stations.rent_bed`); the innkeeper keeps the inn day and night
    and owns no bed.
-4. Guards keep two 12-hour shifts on the streets and sleep in a barracks or their camp's beds, one to a bed, never in
-   the inn. A guard whose camp bed the network does not reach sleeps in a home's free bed as its lodger.
+4. Guards keep two 12-hour shifts on the streets and sleep in a barracks or their camp's beds, owned by the guard
+   faction, a day guard and a night guard sharing one as their sleeps never overlap (Skyrim's measure:
+   `place-design`, Built things first), never in the inn. A guard whose camp bed the network does not reach sleeps in a home's free bed as its lodger.
    A guard's dress is its place's issue (place-stock, the scale's `guard_issue` row): every guard of a place wears
    and carries that place's kit, and the kit's pieces are those the worn-mesh audit passes.
 5. A place with no watch sets `draft.guards` (0); a free bed the record promises is named in `draft.free_beds`.

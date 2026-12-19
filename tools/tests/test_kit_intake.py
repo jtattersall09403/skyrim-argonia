@@ -124,3 +124,25 @@ def test_a_kit_door_pair_leads_into_the_room_and_a_step_out_of_the_leaf():
     assert room["door"]["to_pos"] == [900.0, 2000.0, 960.0]      # the hut stands east of a leaf turned a quarter
     assert ext["door"]["arrival"] == room["door"]["to_pos"] and "arrival" not in room["door"]
     assert abs(room["door"]["to_rot"][2] - 3 * math.pi / 2) < 1e-4
+def test_a_real_kit_place_gets_its_ground_made_when_no_tool_made_it(monkeypatch, tmp_path):
+    """South Watch as landed (source_id kit.imperial-ruin-m25-m85, no ground bundle made by any stage): loading its
+    source bundle extracts its ground first (the streets check crashed on a missing bundle, 2026-12-19)."""
+    import json as _j
+    from tools.places import extract, kit_intake as KI
+    place = _j.loads((KI.ROOT / "newworld/places/imperial-ruin-m25-m85/place.json").read_text())
+    assert place["source_id"] == "kit.imperial-ruin-m25-m85" and place["kind"] == "kit"
+    jobs = []
+
+    def fake_run(job, force=False):
+        jobs.append(job)
+        g = tmp_path / job["bundle_id"]
+        (g / "spaces" / "exterior").mkdir(parents=True)
+        for f in ("space.json", "terrain.json", "terrain.f32"):
+            (g / "spaces" / "exterior" / f).write_text("{}")
+        (g / "bundle.json").write_text(_j.dumps({"stamp": {"k": 1}, "cells": []}))
+        return g
+    monkeypatch.setattr(extract, "BUNDLES", tmp_path)
+    monkeypatch.setattr(extract, "run", fake_run)
+    assert KI.ensure_bundle(place["source_id"].replace("kit.", "src.kit.", 1), tmp_path)
+    assert [j["bundle_id"] for j in jobs] == ["ground.imperial-ruin-m25-m85"]
+    assert (tmp_path / "src.kit.imperial-ruin-m25-m85" / "bundle.json").exists()

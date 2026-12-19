@@ -56,6 +56,9 @@ change what the facts say otherwise. A trader's list comes from the trade's kind
 seller is said to sell (the place record's give, the person's trade and talk) and make the list hold each thing
 named there and nothing a reader of those words would not expect.
 
+A container a story, faction or service needs is one the place already has, given out by `place-design`, Built
+things first; a climb's end (a tower top, a crow's nest) holds a reward worth the climb.
+
 ## 4. Materials: who holds what
 
 Everything of gear is made of a material of ours, and the material decides where it may be held and how often

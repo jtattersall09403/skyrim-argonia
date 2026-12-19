@@ -16,7 +16,10 @@ Every quest placement at the place gets a first spot without being asked: the `q
 (`python3 -m tools.places draft quests <place_id>`, or `quest-draft <place_id>`) drafts a row in
 `quests.jsonl` from the placement's words on the place's rows and walking mesh. The owner's rows (no `drafted`) are
 never changed. Read its `unresolved` list and look at each spot (`look at <spot id>`); move a first spot by hand onto
-the thing the words name (a guard at the fire, the key holder at the door) and commit it.
+the thing the words name (a guard at the fire, the key holder at the door) and commit it. A quest person or thing is
+given a thing the place already has (a built stall, counter, bed, chest, room) before anything is added, by
+`place-design`, Built things first; a place's striking spaces (a cellar, an undercroft, a tower top) are the first
+offered to its quests.
 
 A spot is chosen on open floor:
 
@@ -114,7 +117,8 @@ deed says, off the place's own ground. A place in `communion_rules.no_communion`
 
 ## A thing a story needs, placed by hand
 
-A `draft.add` row: `space` (a room) or none (outside), `need` (the need's seq), `name` where the player must read
+Only when no built thing can serve (`place-design`, Built things first), and the `why` says which fact needs it. A
+`draft.add` row: `space` (a room) or none (outside), `need` (the need's seq), `name` where the player must read
 it (a container), `tier`, `why`; owner, lock, key and contents are a stock row (`place-stock`). Choose a base the source or the marsh's mods contain that reads as the thing. A thing shown by several pieces (moss hung from a walk, a
 heap of offal stones) stands at the spot its words name, laid as `place-adapt` lays loose things.
 Point the need's `rests` at it. Outside, it stands on ground that carries its whole footprint; the tools move one

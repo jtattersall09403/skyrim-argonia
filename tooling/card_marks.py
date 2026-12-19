@@ -320,7 +320,28 @@ def check(base: str, cwd: Path = ROOT) -> list[str]:
     if not mine and not cures and not opens and not none_said(base, cwd):
         bad.append("no card named: add to a commit message the card this change works on, `Cures: <card>` or "
                    "`Open: <card> - <why>`, or `Cards: none - <why>` when it works on no card of the board")
-    return bad + guard_faults(base, cwd)
+    return bad + unknown(cures, cwd) + guard_faults(base, cwd)
+
+
+def unknown(cards, cwd: Path = ROOT) -> list[str]:
+    """Each card a `Cures:` line names that no ledger holds: an ask, quest, talk or station card not on the board
+    (tooling/work_pile.json), a place's fault not among its walk's rows. A card is never invented for a commit."""
+    sys.path.insert(0, str(cwd / "tooling"))
+    import projection as P
+    board = {i.get("card") for i in P.load_pile(cwd)["items"]}
+    bad = []
+    for c in sorted(set(cards)):
+        kind = c.split(":", 1)[0]
+        if kind in ("ask", "quest", "talk", "station") and c not in board:
+            bad.append(f"{c}: named in a Cures line and not a card of the board: name the card the work is on "
+                       f"(python3 tooling/work_status.py list), or add the ask first (work_status.py add)")
+        elif kind == "fault":
+            _, place, fid = c.split(":")
+            f = cwd / "newworld" / "places" / place / "walk-faults.jsonl"
+            ids = {json.loads(x).get("id") for x in (f.read_text().splitlines() if f.exists() else []) if x.strip()}
+            if fid not in ids:
+                bad.append(f"{c}: named in a Cures line and not a fault row of {place}'s walk")
+    return bad
 
 
 def none_said(base: str, cwd: Path = ROOT) -> bool:

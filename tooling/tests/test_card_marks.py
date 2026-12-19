@@ -285,3 +285,10 @@ def test_the_installed_hook_refuses_a_bad_message_and_lets_a_good_one_through(tm
 def test_a_rebase_reword_is_judged_as_an_amend():
     assert CM.rewrites_head("rebase (reword)") and CM.rewrites_head("commit (amend)")
     assert not CM.rewrites_head("commit") and not CM.rewrites_head("rebase (pick)")
+
+
+def test_a_cures_card_not_on_the_board_or_in_the_walk_is_refused():
+    root = Path(__file__).resolve().parents[2]
+    assert CM.unknown(["ask:i131-gideon-cast", "fault:jal-veesa:F001"], root) == []
+    bad = CM.unknown(["ask:i131-no-such-card", "fault:jal-veesa:F999"], root)
+    assert len(bad) == 2 and "not a card of the board" in bad[0]

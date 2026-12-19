@@ -68,7 +68,8 @@ a caged prisoner, a quest person, is Unaggressive and Cowardly, helps nobody and
 
 A person a quest record places at the place is that place's person in that role: one person, never two. Before
 anything else, match each to the drafted person the record describes: the role the record gives them (the cook, the
-gang-master, the tree-minder) and where its `need` stands them. That person's row takes from the record:
+gang-master, the tree-minder) and where its `need` stands them. That person's row takes from the record (and their `cast` class, given out its built bed and spot by `place-design`,
+Built things first):
 
 - `cast`: the placement's `ref`;
 - `name`: the record's name, as it is (it is no clash: the check accepts the name on the row that casts it, and on

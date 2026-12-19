@@ -124,8 +124,9 @@ stand on what is built, by its measured distance, with its reason.
 and prints it: one row per kit building or outdoor piece with its door slots, its reserved spots by role (a smith's,
 a weaver's, a seat, a strongbox), its outdoor stations (moored boats, rafts and canoes for boat travel, stalls,
 pitches, carts and coach stops) and the signs and banners the kit hung on it; then every kit sign with its pose.
-Read it with the building names before the cast is designed (`place-design`, The cast): it is the place's list of
-services, each staffed; a travel server stands at the boat or stop the kit built. The kit's signs are kept as it
+Read it with the building names before the cast is designed (`place-design`, The cast, which also needs the
+place's call of who runs it and its `the_state` entries first): it is the place's list of services, each staffed,
+and its things are given out by `place-design`, Built things first; a travel server stands at the boat or stop the kit built. The kit's signs are kept as it
 placed them (`place-signs`, A kit-built place's signs), and the draft check `kitsigns` judges them against this file.
 Make it again whenever the kit's commit changes.
 
