@@ -47,7 +47,7 @@ so a place's open items are kept current in `STATE.md` and the fault rows for an
 A kit-built place (Gideon, Castle Giovesse, Gideon South Watch) is walked by its fewest shapes: list first, in the
 route, the smallest set of shapes (one of each kind of building, gate, wall, street, door pair and room) whose check
 leaves you reasonably sure the rest of their kind is right, with the reason each shape stands for its kind; walk
-those and not every instance. The walk is filmed whole with captions, and the film is handed to the lead for the
+those and not every instance, each shape still seen from two directions about 90 degrees apart. The walk is filmed whole with captions, and the film is handed to the lead for the
 artifact.
 
 ## One session, one list, one film
