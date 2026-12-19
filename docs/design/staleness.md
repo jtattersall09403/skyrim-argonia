@@ -4,6 +4,8 @@ Every mechanism outside the world rebuild's own stages that judges a step stale,
 and the trial that measured it. The world rebuild's stages (tools/newworld/rebuild.*) are in world-build and
 `~/.argonia/state/rewards-128b.md`. A new key is designed by [shared-test](shared-test.md), "Adding a step".
 
+The rule (owner, #131, 2026-12-19): every build, test, check and CI/CD step reruns only what the specific bits that changed make stale; class A and B rows are faults to cure.
+
 Classes: **A** stale for an input that cannot change its output; **B** stale rightly but redoes all where part changed;
 **C** narrow.
 

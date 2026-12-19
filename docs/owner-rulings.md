@@ -2249,3 +2249,19 @@ The main menu's selector is the talon (`newworld/sources/art/menus.json` `select
 
 The main menu's lettering and the talon are the heading's cream (233,227,208), with the unchosen entries dimmed as Skyrim dims them. The list's entries are written in Proper case: Continue, New, Load, Add-Ons, Creations, Credits, Quit, Help, Transfer Data.
 
+
+## 2026-12-19: #131 rulings
+
+Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
+
+- Builds, tests, checks and CI/CD are scoped as narrowly as possible: only what genuinely needs to rerun, for the specific bits that changed ("automated builds, tests and checks and CI/CD must always be as narrowly scoped as possible").
+- Issue #128 is closed and done unless he re-commented; the closing re-check is dropped ("Not needed, get rid").
+- Game sessions with agent hand-driving are allowed for shapes not proven in the game: fix everything off game, walk what needs the game, fix what the walk finds, re-walk only those.
+- Hostile encounters between early places are animals and minor monsters; raiders and skeletons only for a good local reason.
+- Every Helstrom sign carries an arm to the Xanmeer; signposts stand at regular intervals along all its roads and streets (this overrules the junction-only wording of 2026-12-18).
+- Directions to key quest places are kept in the journal.
+- Marsh trade names come from the lore or UESP; otherwise the classic TES class names return.
+- Gideon, Castle Giovesse and Gideon South Watch are put into the world from the kit builder's draft, not adapted from a source place; the place skills are rewritten, and the old source-adapt skills are kept as a copy in case of a return (his exception to delete-never-archive).
+- The Eye of Argonia art is made by the Fal and Tripo approach as nw-art schedules, with no review by him.
+- Map markers: our new designs, the 'between' edge thickness, a narrower glow, fewer interior lines so the fill colour reads when zoomed out.
+- Kits are far more ambitious (the Gideon kit's variety and detail or beyond): dungeons, Kothringi ruins, their underground places and capital, and Argonia's own otherworldly architecture; the Tsonac Xanmeer stone kit is reused and expanded.
