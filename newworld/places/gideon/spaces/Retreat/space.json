@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/SolitudeTempleoftheDivines",
+ "cut": {
+  "empty": true
+ },
+ "name": "Cloister -1",
+ "kit": {
+  "room": "Retreat"
+ }
+}

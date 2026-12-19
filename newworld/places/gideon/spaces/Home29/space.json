@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+ "cut": {
+  "empty": true
+ },
+ "name": "Tenement 29",
+ "kit": {
+  "room": "Home29"
+ }
+}

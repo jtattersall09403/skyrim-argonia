@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunArcadiasCauldron",
+ "cut": {
+  "empty": true
+ },
+ "name": "Herbalist",
+ "kit": {
+  "room": "HomeHerbalist"
+ }
+}

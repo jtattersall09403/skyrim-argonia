@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/SolitudeBardsCollege",
+ "cut": {
+  "empty": true
+ },
+ "name": "Records",
+ "kit": {
+  "room": "Archive"
+ }
+}

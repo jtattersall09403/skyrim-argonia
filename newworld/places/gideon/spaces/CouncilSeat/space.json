@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WindhelmPalaceoftheKings",
+ "cut": {
+  "empty": true
+ },
+ "name": "Governor",
+ "kit": {
+  "room": "CouncilSeat"
+ }
+}

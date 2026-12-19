@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/RiftenRatway01",
+ "cut": {
+  "empty": true
+ },
+ "name": "Salt hold",
+ "kit": {
+  "room": "SaltHold"
+ }
+}

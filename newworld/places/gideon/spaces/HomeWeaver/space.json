@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/SolitudeRadiantRaiment",
+ "cut": {
+  "empty": true
+ },
+ "name": "Weaver",
+ "kit": {
+  "room": "HomeWeaver"
+ }
+}

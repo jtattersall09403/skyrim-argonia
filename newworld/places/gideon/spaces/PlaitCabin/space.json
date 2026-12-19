@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+ "cut": {
+  "empty": true
+ },
+ "name": "Tide-Born cabin",
+ "kit": {
+  "room": "PlaitCabin"
+ }
+}
