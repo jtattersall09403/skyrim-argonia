@@ -1047,11 +1047,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 29,
-   "band": "P1",
+   "wealth_score": 32,
+   "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "score 29 = velothi-ruin 4 + importance 3 15 + population 5 8 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
+   "why": "score 32 = velothi-ruin 4 + importance 3 15 + population 5 8 + trade 2 (1 roads, 0 traders) + economy +3 (+trade) -> P2 Modest; ceiling T5 (hostile: the higher of wealth T2 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {

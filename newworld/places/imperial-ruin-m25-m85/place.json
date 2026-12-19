@@ -13,5 +13,102 @@
   "why": "built whole by the owner's city kit with Gideon and Castle Giovesse (owner, #131); taken in by place-kit-intake"
  },
  "similar": [],
- "draft": {}
+ "draft": {
+  "people_from": [
+   "candidate.bs-bruma",
+   "blackmarsh.cluster.murkmire.-23.20"
+  ],
+  "plan": {
+   "source": "Built whole by the owner's city kit (codex-city-kit-builder, branch claude/peaceful-feynman-lbjgmr, commit 94ea501, section Watch) and taken in as built by place-kit-intake: the leaning Imperial signal tower with its 44-riser spiral and open lantern floor, the landing's two flights and the pier of four standing bays with the wreck of two more, the hidden hatch 23 m east of the tower, and the five-bay cellar below it (room WatchCellar). No source place is carried; nothing of the kit's build is adapted, only the place's people, stock, light and dressing are added.",
+   "look": [
+    {
+     "line": "a round Imperial signal tower, 8.4 m across, leaning about nine degrees on a dry terrace above the channel, green weed round its base",
+     "by": "the kit's WatchDrum and WatchApron on the patched terrace (refs 7RYJGMB11B, 385BMMJ336)"
+    },
+    {
+     "line": "a spiral stair of 44 steps to an open lantern floor and a broken lookout",
+     "by": "the kit's WatchDrum: its spiral and lantern floor, where the Smuggler Boss keeps watch beside the lookout's stash"
+    },
+    {
+     "line": "the bank falls in two flights to a rotted pier of four standing bays, two more fallen into the water beyond",
+     "by": "the kit's DeltaGrade and DeltaSeat flights, three DeltaPier bays and the DeltaTip, the DeltaWreck beyond; the two crossbowmen on the landing and the pier"
+    },
+    {
+     "line": "a hidden hatch 23 m east of the tower leads down to a cellar that does not reach the tower",
+     "by": "the kit's Hatch (Watch/trap.1) with its frame, paired with the South Watch Cellar both ways; the band's crate stack beside it and the trodden track from the landing"
+    },
+    {
+     "line": "the cellar: landing, descent, crossing, watch post and strongroom; the Akatosh candle-niche below the broken flight",
+     "by": "the kit's five cellar pieces as room WatchCellar, lit from the kit's own light list; the crates at the stair foot, the keeper at the post's brazier, the chest in the strongroom; the niche left with an unlit stub of candle"
+    },
+    {
+     "line": "whose the place is, at every scale",
+     "by": "no banner or sign: a smugglers' drop-point hides whose it is (runner.json); the band shows it by its crates, its chest and its people"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "combat-foes",
+     "by": "the band: two crossbowmen on the landing and the pier, the cellar keeper at the watch post (people.jsonl, aggressive)"
+    },
+    {
+     "kind": "combat-boss",
+     "by": "the Smuggler Boss on the open lantern floor, with the strongroom chest's key (people.jsonl, cast as main quest 6's boss)"
+    },
+    {
+     "kind": "boss-chest",
+     "by": "the smugglers' chest at the kit's chest spot in the strongroom, Apprentice lock, the boss's key (main quest 6's placement on the place's spot; its fixed contents are stock rows)"
+    },
+    {
+     "kind": "treasure",
+     "by": "moon-sugar sacks and a purse on the pier among the band's goods, and the lookout's stash on the lantern floor (stock rows)"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "tower",
+     "what": "the kit's leaning WatchDrum with its apron, spiral and lantern floor",
+     "verdict": "kept",
+     "why": "the place itself, as built"
+    },
+    {
+     "structure": "pier",
+     "what": "the kit's landing flights (DeltaGrade, DeltaSeat), three DeltaPier bays, the DeltaTip and the DeltaWreck",
+     "verdict": "kept",
+     "why": "the landing on the channel and the rotted pier the record names, as built"
+    },
+    {
+     "structure": "hatch",
+     "what": "the kit's DeltaCellar frame and Hatch door at Watch/trap.1",
+     "verdict": "kept",
+     "why": "the hidden way down, its door kept in its frame as the kit seated it"
+    },
+    {
+     "structure": "track bridge",
+     "what": "the kit's two viaduct spans of the Watch Track north of the tower",
+     "verdict": "kept",
+     "why": "the little two-arch bridge on the way in from Gideon"
+    },
+    {
+     "structure": "cellar",
+     "what": "the kit's WatchCellar, Descent, Crossing, Toll and Strongroom as room WatchCellar",
+     "verdict": "kept",
+     "why": "the five bays main quest 6 sends the player through"
+    }
+   ],
+   "indoors": {
+    "kind": "imperial-ruin",
+    "services": "none",
+    "day": "nobody lives here; the cellar keeper stands his post below all day, the boss and the two crossbowmen keep watch outdoors",
+    "buildings": "one room, the cellar, entered by the hatch"
+   },
+   "hostiles": []
+  },
+  "room_names": {
+   "WatchCellar": {
+    "name": "South Watch Cellar",
+    "why": "the smugglers' cellar under the hatch, named as main quest 6 names it (its door's placeName) and as the kit names the room; the band keeps its goods there and lives nowhere"
+   }
+  }
+ }
 }

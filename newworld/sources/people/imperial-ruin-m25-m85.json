@@ -1,0 +1,159 @@
+{
+ "place_id": "imperial-ruin-m25-m85",
+ "about": "Gideon South Watch's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement stays in newworld/places/imperial-ruin-m25-m85/people.jsonl under the same ids. Nobody lives at the ruin: a band of delta smugglers works it as a drop-point and keeps its goods in the cellar below the hatch (place_note present). Main quest 6's boss is cast on the band's leader on the lantern floor and its cellar keeper on the guard at the watch post; the two crossbowmen on the landing and pier are the quest's to place (one placement of two). They are always hostile, so none of them has a talk sheet.",
+ "guard_name": "Delta Smuggler",
+ "guard_body": "warband",
+ "households": [
+  {
+   "id": "imperial-ruin-m25-m85.household.WatchCellar",
+   "home_space": "WatchCellar",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6",
+   "name": "Smuggler Boss",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "imperial-ruin-m25-m85.household.WatchCellar",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "leads the delta smugglers who use the South Watch as their drop-point; watches the channel from the tower's lantern floor and carries the key to the strongroom chest",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Dunmer who came up the delta with moon sugar from the coast and found the old Imperial watch empty. He keeps the lantern floor for himself, where he can see a boat or Gideon's watch a long way off, and he never lets the chest's key out of his belt.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m25-m85/present",
+      "place_note:imperial-ruin-m25-m85/hooks",
+      "newworld/story/quests/main/mn06.yaml"
+     ]
+    }
+   ],
+   "relations": [],
+   "cast": "npc.mn.south-watch-boss",
+   "age_band": "grown",
+   "age_band_why": "leads the band"
+  },
+  {
+   "id": "imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29",
+   "name": "Delta Smuggler",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "imperial-ruin-m25-m85.household.WatchCellar",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "the band's guard at the watch post in the cellar, by the lit brazier, facing the strongroom",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He rows the cargo in from the boats with the others and then stands the cellar watch, because he does not mind the dark and the drip. He keeps his eyes on the strongroom arch, where the money is.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m25-m85/present",
+      "place_note:imperial-ruin-m25-m85/hooks",
+      "newworld/story/quests/main/mn06.yaml"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6",
+     "kind": "works-for"
+    }
+   ],
+   "cast": "npc.mn06.cellar-keeper",
+   "age_band": "grown",
+   "age_band_why": "a hand of the band"
+  },
+  {
+   "id": "imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG",
+   "name": "Nuxi-Lah",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "imperial-ruin-m25-m85.household.WatchCellar",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "poles the band's flat-boat up the delta channels and keeps watch on the landing with a crossbow",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She grew up on the channels below Gideon and knows every cut through the mangroves a boat can pass at low water. The band pays her for that, and she earns it again on the landing with her crossbow.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m25-m85/dangers",
+      "place_note:imperial-ruin-m25-m85/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a hand of the band"
+  },
+  {
+   "id": "imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF",
+   "name": "Marus Venatus",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "imperial-ruin-m25-m85.household.WatchCellar",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "meets the band's buyers from Gideon and keeps watch from the pier's tip with a crossbow",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He is of one of Gideon's old Nibenese families, fallen on hard times, and still knows which of the town's merchants will buy moon sugar without asking where it came from. He watches the channel from the end of the pier for the buyers' boats and for the watch's.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m25-m85/dangers",
+      "place_note:imperial-ruin-m25-m85/present",
+      "place_note:imperial-ruin-m25-m85/hooks"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a hand of the band"
+  }
+ ]
+}

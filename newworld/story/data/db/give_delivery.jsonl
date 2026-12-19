@@ -464,11 +464,10 @@
 {"place_id":"imperial-ruin-m23-m103","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: treasure: the outlaws' stash in the yard)"}
 {"place_id":"imperial-ruin-m23-m103","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the Legion forge in the yard with its anvil)"}
 {"place_id":"imperial-ruin-m23-m103","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: grindstone by the Legion forge)"}
-{"place_id":"imperial-ruin-m25-m85","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: delta smugglers with crossbows on the pier)"}
-{"place_id":"imperial-ruin-m25-m85","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smugglers' boss at the watch post in the cellar)"}
-{"place_id":"imperial-ruin-m25-m85","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the smugglers' cache in the hidden cellar)"}
+{"place_id":"imperial-ruin-m25-m85","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: delta smugglers with crossbows on the landing and the pier, and a guard in the cellar)"}
+{"place_id":"imperial-ruin-m25-m85","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smugglers' boss on the open lantern floor at the top of the tower)"}
+{"place_id":"imperial-ruin-m25-m85","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the smugglers' strongroom chest in the cellar under the hatch)"}
 {"place_id":"imperial-ruin-m25-m85","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: moon-sugar sacks and purses on the pier)"}
-{"place_id":"imperial-ruin-m25-m85","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles under the pier)"}
 {"place_id":"imperial-ruin-m34-m96","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Brethren lookouts on the stair and the top)"}
 {"place_id":"imperial-ruin-m34-m96","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the lookouts' mate in the lamp-room)"}
 {"place_id":"imperial-ruin-m34-m96","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the lookouts' chest in the tower base)"}

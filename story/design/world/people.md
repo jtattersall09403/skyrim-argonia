@@ -1,6 +1,6 @@
 # Who the new world already names
 
-The person table holds 132 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
+The person table holds 136 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
 
 ## Ashgate Landing (Barsaebica)
 
@@ -10,6 +10,15 @@ The person table holds 132 people. They are the people of the drafted places, gi
 | Okeeh | female Argonian, merchant | Hara-Jeel's (lodger) | the gang's cook; sells food at her stall in the hold: cooked fish and stew, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and her cooking herbs | Poor | She cooks for the reed gang at her table in the barge's hold and sleeps there. To whoever comes aboard she sells cooked fish and stew, dried fish and salted meat for the road, a few healing potions she buys in Jal-Veesa, and her cooking herbs. Each new gang meets her first, at that table, before the gang-master takes their names. The barge is back and its hold is locked again. There is a new one asleep down there, and I have the pot on for them. | <!-- person:outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S -->
 | Dralin Uveran | male Dark Elf, resident | Dralin Uveran's (head) | gang-master of the reed gang; keeps the hut and its strongbox | Modest | He is a Dunmer who cuts no reed and lives in the old post's stone hut with the strongbox key on his belt. He runs the gang's days and takes each new gang's names onto his roll. | <!-- person:outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA -->
 | Naa-wulm | male Argonian, resident | Naa-wulm's (head) | reed-cutter, the gang's longest-serving | Poor | He has worked more months than any other cutter at Ashgate, and newcomers ask him which bank to cut. He has been at Ashgate through two barges' coming and going. Dralin Uveran marked two bundles short on the roll last month, and the two who cut them owe seven more days for it. | <!-- person:outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q -->
+
+## Gideon South Watch (Kotherra Mangroves)
+
+| Name | Who | Household | Trade | Means | What the data says of them |
+|---|---|---|---|---|---|
+| Smuggler Boss | male Dark Elf, leader | Smuggler Boss's (head) | leads the delta smugglers who use the South Watch as their drop-point; watches the channel from the tower's lantern floor and carries the key to the strongroom chest | Modest | A Dunmer who came up the delta with moon sugar from the coast and found the old Imperial watch empty. He keeps the lantern floor for himself, where he can see a boat or Gideon's watch a long way off, and he never lets the chest's key out of his belt. | <!-- person:imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6 -->
+| Delta Smuggler | male Argonian, guard | Smuggler Boss's (levy) | the band's guard at the watch post in the cellar, by the lit brazier, facing the strongroom | Poor | He rows the cargo in from the boats with the others and then stands the cellar watch, because he does not mind the dark and the drip. He keeps his eyes on the strongroom arch, where the money is. | <!-- person:imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29 -->
+| Marus Venatus | male Imperial, guard | Smuggler Boss's (levy) | meets the band's buyers from Gideon and keeps watch from the pier's tip with a crossbow | Poor | He is of one of Gideon's old Nibenese families, fallen on hard times, and still knows which of the town's merchants will buy moon sugar without asking where it came from. He watches the channel from the end of the pier for the buyers' boats and for the watch's. | <!-- person:imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF -->
+| Nuxi-Lah | female Argonian, guard | Smuggler Boss's (levy) | poles the band's flat-boat up the delta channels and keeps watch on the landing with a crossbow | Poor | She grew up on the channels below Gideon and knows every cut through the mangroves a boat can pass at low water. The band pays her for that, and she earns it again on the landing with her crossbow. | <!-- person:imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG -->
 
 ## Helstrom (Murkwood)
 

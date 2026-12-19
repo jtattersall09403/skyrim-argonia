@@ -3654,7 +3654,7 @@
     },
     {
      "aspect": "present",
-     "text": "The tower has no master and is half sunk in mud. Smugglers who bring goods up through the delta channels moor beneath it. A few bandits use its top room to watch for guard patrols.",
+     "text": "The tower has no master. Smugglers who bring goods up through the delta channels moor at the tip of its pier and keep their goods in the cellar below the hatch. A few bandits use the lantern floor at the top to watch for guard patrols.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3710,7 +3710,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The soldiers of the watch tended a small Akatosh candle-niche in the tower stair for those on night watch. No candle is lit in it now. The garrison's Imperial altar is long gone.",
+     "text": "The soldiers of the watch tended a small Akatosh candle-niche for those on night watch, below the broken flight of stair in the cellar's strongroom. No candle is lit in it now. The garrison's Imperial altar is long gone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3732,7 +3732,7 @@
     },
     {
      "aspect": "look",
-     "text": "A round Imperial signal tower that leans about nine degrees on a mud bank south-east of Gideon, with an open spiral stair, a broken lookout on top and green weed round its base. A rotted pier runs from its landing into the channel, and a hidden hatch to the east leads down to a cellar.",
+     "text": "A round Imperial signal tower, 8.4 m across, that leans about nine degrees on a dry terrace above the channel south-east of Gideon, with green weed round its base. A spiral stair of 44 steps climbs to an open lantern floor and a broken lookout. The bank falls in two flights to a rotted pier of four standing bays, with two more fallen into the water beyond, and a hidden hatch 23 m east of the tower leads down to a cellar that does not reach the tower.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3754,7 +3754,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Smugglers armed with crossbows watch the pier, and the tower's lean makes its stair dangerous. Crocodiles wait in the dark water under the pier.",
+     "text": "Smugglers armed with crossbows watch the landing and the pier, and the tower's lean makes its stair dangerous. Below the hatch a guard keeps the cellar by a lit brazier.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3783,7 +3783,7 @@
     },
     {
      "aspect": "source",
-     "text": "Gideon South Watch is built from the owner's city kit, codex-city-kit-builder (github.com/jtattersall09403/codex-city-kit-builder, commit 8906367), which sets the leaning tower, its landing on the channel, the unlit shrine on the stair and a hidden hatch to the east that leads down to the South Watch cellar: five bays, the last of them the smugglers' strongroom, where their chest stands. It takes no source place; Old Laboratory (King of the Murkmire) is no longer used here.",
+     "text": "Gideon South Watch is built from the owner's city kit, codex-city-kit-builder (github.com/jtattersall09403/codex-city-kit-builder, commit 94ea501), which sets the leaning tower, its landing on the channel, the unlit shrine on the stair and a hidden hatch to the east that leads down to the South Watch cellar: five bays, the last of them the smugglers' strongroom, where their chest stands. It takes no source place; Old Laboratory (King of the Murkmire) is no longer used here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3804,33 +3804,40 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "delta smugglers with crossbows on the pier",
+     "detail": "delta smugglers with crossbows on the landing and the pier, and a guard in the cellar",
      "count": 1,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the smugglers' boss in the tower's top room",
+     "detail": "the smugglers' boss on the open lantern floor at the top of the tower",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the smugglers' cache in the hidden cellar",
+     "detail": "the smugglers' strongroom chest in the cellar under the hatch",
      "count": 1
     },
     {
      "kind": "treasure",
      "detail": "moon-sugar sacks and purses on the pier",
      "count": 2
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "crocodiles under the pier",
-     "count": 1,
-     "reward": "treasure"
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Nobody lives at Gideon South Watch. A band of four delta smugglers works it as a drop-point: two Argonians from the delta channels, an Imperial of Gideon's Nibenese families who knows the town's buyers, and the Dunmer who brings the moon sugar up from the coast and leads them.",
+    "counts": {
+     "ArgonianRace": 2,
+     "DarkElfRace": 1,
+     "ImperialRace": 1
+    },
+    "why": {
+     "DarkElfRace": "the Smuggler Boss, a Dunmer who brings moon sugar up the delta from the coast (main quest 6's cast)",
+     "ImperialRace": "Marus Venatus, of Gideon's Nibenese-descended families, who knows the town's buyers"
+    }
+   }
   },
   {
    "id": "imperial-ruin-m34-m96",

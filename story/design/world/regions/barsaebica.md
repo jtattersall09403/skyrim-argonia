@@ -44,13 +44,13 @@ A Barsaebic Ayleid ruin, about 200 m across, sited on swamp, whose culture the d
 
 Gandranen is a Barsaebic Ayleid ruin in Shadowfen. Its magical halls form a library with books from any age. In a Fenlord's tomb within it crawl undead slave-guardians. <!-- place_note:gandranen/overview --> Its shelves still hold their volumes; the Fenlord's undead guards still walk the tomb. <!-- place_note:gandranen/present --> The ruin has no residents. A scholar comes to the library now and then, while the Fenlord's undead guard the tomb. <!-- place_note:gandranen/people --> A sorceress of Hermaeus Mora built it to attract books. Among the books that her magic brought into the halls are The Lusty Argonian Maid and Ruminations on the Elder Scrolls. Zahra went in about 2E 582 to find the Crown of Ascension. <!-- place_note:gandranen/history -->
 
-A half-sunk pale-stone ruin on a reed island among black water; shelf-lined halls in the dry part. <!-- place_note:gandranen/look --> Once a library and tomb; now a treasure for scholars and thieves. <!-- place_note:gandranen/economy --> Hermaeus Mora and the Fenlord's death-cult; the Veesa-Teeleel avoid it. <!-- place_note:gandranen/faith -->
+A half-sunk pale-stone ruin on a reed island among black water; shelf-lined halls in the dry part. Below the library, round galleries of grey Kothringi fieldstone wrap the older pale Ayleid halls, and from the deepest hall comes the sound of stone being cut. <!-- place_note:gandranen/look --> Once a library and tomb; now a treasure for scholars and thieves. <!-- place_note:gandranen/economy --> Hermaeus Mora and the Fenlord's death-cult; the Veesa-Teeleel avoid it. <!-- place_note:gandranen/faith -->
 
-Built from: Its main source, Loreisian (King of the Murkmire), is an Ayleid ruin with one large interior of ruin and Ayleid pieces, which serves as the library halls and the Fenlord's tomb. Its few Nordic pieces are replaced. Still to add: the reed island and black water round the half-sunk ruin, the shelves of books with their reading stand and the Fenlord's sarcophagus and vault. <!-- place_note:gandranen/source -->
+Built from: Its main source, Loreisian (King of the Murkmire), is an Ayleid ruin with one large interior of ruin and Ayleid pieces, which serves as the library halls and the Fenlord's tomb. Its few Nordic pieces are replaced. Still to add: the reed island and black water round the half-sunk ruin, the shelves of books with their reading stand and the Fenlord's sarcophagus and vault. The Kothringi galleries are built from the Kothringi Deep kit when that kit exists (docs/design/kits-audit.md, kit 9). <!-- place_note:gandranen/source -->
 
 It promises the player: Skill book: the library's shelves: Alteration, Enchanting and Illusion books (x3); Spell tome found: an Adept Alteration tome on a reading stand; Hostile occupants: the Fenlord's undead slave-guardians (x6); Boss fight: the Fenlord in his tomb; Boss chest: the Fenlord's sarcophagus. <!-- place_give:gandranen/0; place_give:gandranen/1; place_give:gandranen/2; place_give:gandranen/3; place_give:gandranen/4 -->
 
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. The Fenlord's undead slave-guardians walk the tomb halls. The library's own wards guard its shelves. <!-- place_note:gandranen/dangers --> <!-- place_law:gandranen; place_danger:gandranen -->
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. The Fenlord's undead slave-guardians walk the tomb halls. The library's own wards guard its shelves. In the deepest hall the Fenlord's undead Argonian slaves still cut and carry stone for him, and turn on any living person who stops their work. <!-- place_note:gandranen/dangers --> <!-- place_law:gandranen; place_danger:gandranen -->
 
 The nearest stop is the coach stop at Slough Point, 370 m away over water. <!-- travel_approach:gandranen -->
 
@@ -309,6 +309,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Gandranen.**
 
 - A book that should not exist in the library; the Fenlord's vault. <!-- place_note:gandranen/hooks -->
+- Why do the dead still work, and what are they building for a master three thousand years dead? <!-- place_note:gandranen/hooks -->
 - In a Fenlord's tomb within it crawl undead slave-guardians. <!-- place_note:gandranen/overview -->
 
 **Loriasel.**
