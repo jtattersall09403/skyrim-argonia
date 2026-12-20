@@ -45,6 +45,21 @@ Grouped as the people who use it would, at the heights they use, nothing in the 
 and light as the image. No people."""
 
 
+CARRIED = """Edit this image: it is a furnished space of a game, {room_what}. Keep the camera and everything in it \
+exactly as it is: every wall, opening, stair and every thing that stands, lies or hangs there now stays where it is. \
+Change only this:
+{changes}
+
+What this place is and whose: {what}
+What happens here: {happens}
+
+Anything added comes ONLY from this list (nothing else):
+{pieces}
+
+Grouped as the people who use this place would; every way through, opening and stair kept clear. Same game-render \
+look and light as the image. No people."""
+
+
 def _section(text: str, *names: str) -> str:
     """The lines under the first heading of the plan that starts with one of names, up to the next heading."""
     out, on = [], False
@@ -57,7 +72,7 @@ def _section(text: str, *names: str) -> str:
     return " ".join(out)
 
 
-def prompts(plan: str, pieces: str, room_what: str) -> dict[str, str]:
+def prompts(plan: str, pieces: str, room_what: str, carried: bool = False) -> dict[str, str]:
     """The whole-space and the walls-only prompt for one view, from the plan's own answers (its sections "What it is
     and whose" and "What happens here", as room-programme asks them of any place: a bakery, a wreck's hold, a Xanmeer
     chamber) and its held pieces (one line each; the wall ones under a heading starting "Wall"). Nothing is assumed
@@ -73,19 +88,24 @@ def prompts(plan: str, pieces: str, room_what: str) -> dict[str, str]:
             on = ln.lstrip("# ").lower().startswith("wall")
         elif on and ln.strip().startswith(("-", "|", "*")):
             walls.append(ln.strip())
+    if carried:   # a carried room studied as it stands: the plan's "What changes" is all that may change
+        changes = _section(plan, "what changes", "changes") or "nothing is taken away; add only what the plan needs"
+        return {"full": CARRIED.format(room_what=room_what, changes=changes, what=what, happens=happens,
+                                       pieces="\n".join(lines))}
     return {"full": FULL.format(room_what=room_what, what=what, happens=happens, pieces="\n".join(lines)),
             "walls": WALLS.format(room_what=room_what, what=what, pieces="\n".join(walls or lines))}
 
 
-def key(place: str, room: str, view: str, plan: str, pieces: str) -> str:
+def key(place: str, room: str, view: str, plan: str, pieces: str, carried: bool = False) -> str:
     f = Path(__file__).resolve().parents[2] / "newworld" / "places" / place / "spaces" / room / "refs.jsonl"
     rows = [json.loads(ln) for ln in f.read_text().splitlines() if ln.strip()] if f.exists() else []
-    shell = sorted(json.dumps([r.get("base"), r.get("pos"), r.get("rot")]) for r in rows if r.get("kit") or r.get("kind") == "door")
-    return hashlib.sha256(json.dumps([place, room, view, shell, plan, pieces]).encode()).hexdigest()[:16]
+    shell = sorted(json.dumps([r.get("base"), r.get("pos"), r.get("rot")]) for r in rows if carried or r.get("kit") or r.get("kind") == "door")
+    return hashlib.sha256(json.dumps([place, room, view, shell, plan, pieces, carried]).encode()).hexdigest()[:16]
 
 
-def render(place: str, room: str, view: str) -> Path:
-    r = subprocess.run([sys.executable, "-m", "tools.places", "look", place, "in", room, "view", view, "--empty", "--plain"],
+def render(place: str, room: str, view: str, carried: bool = False) -> Path:
+    cmd = [sys.executable, "-m", "tools.places", "look", place, "in", room, "view", view, "--plain"]
+    r = subprocess.run(cmd if carried else cmd + ["--empty"],
                        capture_output=True, text=True, timeout=900)
     try:   # the look prints its answer as one indented JSON object, after any start-up lines
         got = json.loads(r.stdout[r.stdout.index("{"):])
@@ -107,6 +127,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--view", action="append", default=[])
     ap.add_argument("--what", default="", help="the room in a few words (a poor baker's house and bakery)")
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--as-carried", action="store_true", help="a carried room as it stands, not emptied; the plan's "
+                    "section 'What changes' is all the study may change (one prompt, <view>.full.prompt.txt)")
     a = ap.parse_args(argv)
     from tools.places import kit_intake
     views = a.view or sorted(kit_intake.views(kit_intake.room_dir(a.place, a.room)) if kit_intake.room_dir(a.place, a.room) else [])
@@ -115,20 +137,21 @@ def main(argv: list[str]) -> int:
     plan, pieces = a.plan.read_text(), a.pieces.read_text()
     out = (a.out or OUT / a.place / a.room)
     out.mkdir(parents=True, exist_ok=True)
-    pr = prompts(plan, pieces, a.what or f"the room {a.room}")
+    c = a.as_carried
+    pr = prompts(plan, pieces, a.what or f"the room {a.room}", c)
     for v in views:
         name = v if ":" not in v else "view" + hashlib.sha256(v.encode()).hexdigest()[:6]
-        k = key(a.place, a.room, v, plan, pieces)
-        img = out / f"{name}.empty.png"
+        k = key(a.place, a.room, v, plan, pieces, c)
+        img = out / f"{name}.{'carried' if c else 'empty'}.png"
         stamp = out / f"{name}.key"
         made = stamp.exists() and stamp.read_text() == k and img.exists()
         if not made:
-            shutil.copyfile(render(a.place, a.room, v), img)
-            (out / f"{name}.full.prompt.txt").write_text(pr["full"])
-            (out / f"{name}.walls.prompt.txt").write_text(pr["walls"])
+            shutil.copyfile(render(a.place, a.room, v, c), img)
+            for which, text in pr.items():
+                (out / f"{name}.{which}.prompt.txt").write_text(text)
             stamp.write_text(k)
-        print(json.dumps({"view": v, "empty": str(img), "full_prompt": str(out / f"{name}.full.prompt.txt"),
-                          "walls_prompt": str(out / f"{name}.walls.prompt.txt"),
+        print(json.dumps({"view": v, "render": str(img), "full_prompt": str(out / f"{name}.full.prompt.txt"),
+                          "walls_prompt": str(out / f"{name}.walls.prompt.txt") if "walls" in pr else None,
                           "study_full": str(out / f"{name}.study-full.png"), "study_walls": str(out / f"{name}.study-walls.png"),
                           "remade": not made}))
     return 0
