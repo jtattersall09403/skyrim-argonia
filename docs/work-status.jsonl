@@ -1171,3 +1171,4 @@
 {"item": "ask:i131-narrow-rebuilds:landed", "state": "done", "evidence": "50fa35591: studio: a painted texture with no image settles as none (the rebake loop that hung Giovesse's renders); look daemon fail", "at": "2026-12-19T23:55:10Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "9fc0b9550: jal-veesa: time log of the rooms-rule pass", "at": "2026-12-20T00:20:49Z"}
 {"item": "ask:i131-jalveesa-rooms:landed", "state": "done", "evidence": "0d539f189: 7 cured, rooms rule 0 found", "at": "2026-12-20T00:21:25Z"}
+{"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "eb86c7653: placing: what rests on a piece is its rider, never an obstacle to settle; a wall-hung thing never rides a piece it touch", "at": "2026-12-20T00:30:04Z"}
