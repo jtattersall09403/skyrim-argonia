@@ -115,9 +115,13 @@ def _support(a, b, margin: float):
     """The height of a's surface that b rests on, when it does: a's surface points under b's plan within margin of b's
     lowest point, facing up and above a's own foot (the board of a shelf, a table's top). None when b rests on nothing of a."""
     import numpy as np
+    from tools.places import shape
     S = a.P
     low = b.low()
-    m = ((S[:, 0] > b.lo[0]) & (S[:, 0] < b.hi[0]) & (S[:, 1] > b.lo[1]) & (S[:, 1] < b.hi[1])
+    # a's cloud is sampled about a cell apart, so a thing smaller than a few cells (a chisel on a shelf's board) has
+    # too few of a's points inside its own plan: look half a cell past its edge, as the hull's true edge lies
+    pad = shape.CELL / 2 if min(b.hi[0] - b.lo[0], b.hi[1] - b.lo[1]) < 3 * shape.CELL else 0.0
+    m = ((S[:, 0] > b.lo[0] - pad) & (S[:, 0] < b.hi[0] + pad) & (S[:, 1] > b.lo[1] - pad) & (S[:, 1] < b.hi[1] + pad)
          & (np.abs(S[:, 2] - low) <= margin) & (S[:, 2] > a.low() + margin) & (a.N[:, 2] > 0.5))
     return float(S[m, 2].max()) if int(m.sum()) >= 3 else None
 

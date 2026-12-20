@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261220T000158",
+ "place_id": "jal-veesa",
+ "name": "rooms rule: carpenter's chisel dropped 1.9 onto the shelf's middle board by settle (the 31 cut was the check's: too few of the board's points under so small a thing)",
+ "at": "2026-12-20T00:01:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SeekhatCarpenterHut",
+   "id": "King of the Murkmire.esp:1A31CF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8211.474,
+     -2929.7295,
+     6880.356
+    ],
+    "rot": [
+     -0.00023068536,
+     -0.0001719485,
+     5.4678264
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8211.474,
+     -2929.729,
+     6878.426
+    ],
+    "rot": [
+     -0.00023068536,
+     -0.0001719485,
+     5.4678264
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T00:01:58Z"
+  }
+ ]
+}

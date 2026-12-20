@@ -219,6 +219,23 @@ def test_a_candle_on_a_shelfs_middle_board_is_no_bleeder_and_one_cut_into_a_boar
     assert [b["id"] for b in interiors.bleeders([shelf, cut])] == ["c"]
 
 
+def test_a_small_thing_rests_on_a_board_sampled_sparser_than_its_plan():
+    # a big shelf's cloud thins past its spacing (Jal-Veesa's log shelf: two of its board's points under a 15 by 14
+    # chisel): the board under a thing smaller than a few cells is read half a cell past its edge, as the hull is
+    from types import SimpleNamespace
+    import numpy as np
+    g = np.arange(-64, 65, shape.CELL)
+    top = np.array([[x, y, 54.0] for x in g for y in g], float)
+    foot = np.array([[0, 0, 0.0], [10, 0, 0.0], [0, 10, 0.0]])
+    board = SimpleNamespace(P=np.vstack([top, foot]), N=np.array([[0, 0, 1.0]] * (len(top) + 3)), low=lambda: 0.0)
+    chisel = SimpleNamespace(lo=np.array([2.0, 2.0, 54.0]), hi=np.array([14.0, 10.0, 57.0]), low=lambda: 54.0)
+    assert interiors._support(board, chisel, interiors.BLEED) == 54.0
+    big = SimpleNamespace(lo=np.array([2.0, 2.0, 54.0]), hi=np.array([60.0, 60.0, 57.0]), low=lambda: 54.0)
+    assert interiors._support(board, big, interiors.BLEED) == 54.0
+    above = SimpleNamespace(lo=np.array([2.0, 2.0, 80.0]), hi=np.array([14.0, 10.0, 83.0]), low=lambda: 80.0)
+    assert interiors._support(board, above, interiors.BLEED) is None
+
+
 def test_the_scale_hand_takes_a_rug_and_refuses_an_apple():
     from types import SimpleNamespace
     from tools.places.look import verbs
