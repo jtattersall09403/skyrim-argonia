@@ -1,0 +1,86 @@
+# GG01 The Gaol's Dead: the quest record's YAML view (new world; a place's dangers at Castle Giovesse, no giver).
+id: quest.local.gg01
+code: GG01
+title: The Gaol's Dead
+line: quest.line.local
+group: local
+tier: 0
+status: concept
+shapes:
+- DELVE
+region: kotherra-mangroves
+settlement: giovesse
+anchorPlaces:
+- giovesse
+premise: The dead of the closed castle's undercroft gaol still walk its cells, away from the squatters' huts.
+costTier: S
+milestone: 1
+touches: []
+sources:
+- newworld/places/giovesse/promises.jsonl p04 ("Ghosts and restless dead haunt the ruin itself.")
+- ~/.argonia/state/giovesse-131.md (the unlevelled ghost base, measured)
+start: 0
+recordStatus: design
+foundation: 'The place promises ghosts in the ruin (p04, the gaol, away from the huts). A place does not hold a hostile
+  person in a friendly place, so the quest form places them, as MN02 places its crocodiles: a template_person on
+  Skyrim''s dunWaywardPassGhost (Skyrim.esm:0F6768, a fixed level 9, its template chain ending at EncBandit00Template, no
+  levelled list), hostile and enabled from the game''s start, at a fixed level (decision 0035: nothing levelled against
+  the player). The quest runs hidden from the start (a quest found at its site) and ends unseen when the remand cell''s shade is dead.'
+centrepiece: DELVE
+truth:
+- id: t1
+  when: since the castle was closed
+  who: []
+  what: Two prisoners died in the undercroft gaol when the castle was shut up, and their shades still keep to the cells.
+placements:
+- ref: npc.gg01.ghost-1
+  kind: person
+  base:
+    kind: template_person
+    id: 0F6768:Skyrim.esm
+    about: dunWaywardPassGhost, unlevelled (fixed level 9), Skyrim's ghost ability and look through its template
+  name: Restless Shade
+  level: 9
+  hostile: true
+  anchor:
+    place: giovesse
+    room: Gaol
+    rule: navmesh
+    need: in the remand cell of the undercroft gaol, by its rusted gate, away from the huts
+  enabled: true
+- ref: npc.gg01.ghost-2
+  kind: person
+  base:
+    kind: template_person
+    id: 0F6768:Skyrim.esm
+    about: dunWaywardPassGhost, unlevelled (fixed level 9)
+  name: Restless Shade
+  level: 9
+  hostile: true
+  anchor:
+    place: giovesse
+    room: Gaol
+    rule: navmesh
+    need: in the records vault at the far end of the gaol, among the shelves
+  enabled: true
+stages:
+- id: 0
+  place: giovesse
+  hidden: 1
+  successors:
+  - to: 100
+    when:
+      not:
+        npcAlive: npc.gg01.ghost-1
+- id: 100
+  place: giovesse
+  hidden: 1
+  ending: complete
+  endingId: e-laid
+endings:
+- id: e-laid
+  when: the remand cell's shade is dead (the vault's shade keeps no stage, since a ref carries one death trigger, and the quest is unseen)
+  seen: nothing; the shades stay dead
+hooks: []
+terms: []
+topics: []
