@@ -1185,3 +1185,4 @@
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "e1b817fd3: tests: real models switched off per module, restored after (test_places_swap_interiors, _truth, _look set shape.REAL at ", "at": "2026-12-20T03:42:42Z"}
 {"item": "ask:i131-mq6-cellar:landed", "state": "done", "evidence": "5f2ef7ad3", "at": "2026-12-20T03:51:26Z"}
 {"item": "ask:i131-mq6-cellar:landed", "state": "done", "evidence": "100b4c92b: quest seat: a model the surface reader cannot read refuses the seed with its name, never its bounds", "at": "2026-12-20T04:29:35Z"}
+{"item": "ask:i131-mq6-cellar:landed", "state": "done", "evidence": "5f2ef7ad3 built; 23266af40 reseed: questcheck 0, placecheck 0, models 0, reach 0 (Gideon: Ovinius and the glass Eye reached)", "at": "2026-12-20T04:29:46Z"}
