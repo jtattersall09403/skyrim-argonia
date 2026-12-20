@@ -1,7 +1,7 @@
 """What a capture shows: the id buffer drawn with each image (agent.js idPass) read into a score. Every view says how
 much of its subject is seen (of the subject's own projected pixels, the share visible and inside the frame), how much
 of the frame the subject fills, what covers the rest, and whether the camera stands inside or under something or the
-ground is not drawn. A capture that fails says why, in its JSON and in a red banner across the image.
+ground is not drawn. A still comes back clean: nothing is drawn over it.
 
 Pure functions over arrays and dicts (tested in tools/tests/test_places_look.py); the page draws, this judges."""
 from __future__ import annotations
@@ -381,31 +381,6 @@ def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict 
     if why:
         res["why"] = "; ".join(why)
     return res
-
-
-def banner(img, text: str):
-    """A red banner along the image's foot saying why a capture failed: the subject is framed at the centre, so the
-    banner never covers it and the failed picture can still be read."""
-    from PIL import ImageDraw
-    from tools.places.look import draw
-    img = img.convert("RGBA")
-    d = ImageDraw.Draw(img)
-    k = draw.unit(img.width)
-    f = draw.font(round(13 * k), True)
-    words, lines, cur = f"CAPTURE FAILED: {text}".split(), [], ""
-    for wd in words:
-        if d.textlength(cur + " " + wd, font=f) > img.width - 16 * k and cur:
-            lines.append(cur)
-            cur = wd
-        else:
-            cur = (cur + " " + wd).strip()
-    lines.append(cur)
-    lh = 20 * k
-    y0 = img.height - lh * len(lines) - 6 * k
-    d.rectangle([0, y0 - 6 * k, img.width, y0 + lh * len(lines) + 4 * k], fill=(200, 20, 20, 235))
-    for i, ln in enumerate(lines):
-        d.text((8 * k, y0 + lh * i), ln, fill=(255, 255, 255, 255), font=f)
-    return img
 
 
 def strike(img):

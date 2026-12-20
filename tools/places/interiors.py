@@ -96,22 +96,45 @@ def _xy(p) -> tuple[float, float]:
     return float(p["m"][0][3]), float(p["m"][1][3])
 
 
-def _in_solid(P, S, N):
+_TREES: list = []   # (cloud, its plan tree): a shell's cloud is asked of again and again by one settle
+
+
+def _plan_tree(S, owner=None):
+    """The plan tree of cloud S, kept for its owner (a Posed: its cloud is made anew each time it is asked)."""
+    from scipy.spatial import cKDTree
+    if owner is None:
+        return cKDTree(S[:, :2])
+    for c, t in _TREES:
+        if c is owner:
+            return t
+    t = cKDTree(S[:, :2])
+    _TREES.insert(0, (owner, t))
+    del _TREES[8:]
+    return t
+
+
+def _in_solid(P, S, N, owner=None):
     """Which points P lie inside the closed surface sampled by S (normals N): the nearest of S's points above each
     point, within half a cell of its column, faces up (the point is under a top face, in the solid) rather than down
     (under a board's underside, in the air of a bay)."""
     import numpy as np
     from scipy.spatial import cKDTree
     from tools.places import shape
-    tree = cKDTree(S[:, :2])
     out = np.zeros(len(P), bool)
-    for i, nb in enumerate(tree.query_ball_point(P[:, :2], shape.CELL / 2)):
-        nb = np.asarray(nb, int)
-        if not len(nb):
-            continue
-        up = nb[S[nb, 2] > P[i, 2]]
-        if len(up):
-            out[i] = N[up[np.argmin(S[up, 2])], 2] > 0
+    if not len(P) or not len(S):
+        return out
+    pairs = cKDTree(P[:, :2]).sparse_distance_matrix(_plan_tree(S, owner), shape.CELL / 2, output_type="ndarray")
+    if not len(pairs):
+        return out
+    own, idx = pairs["i"].astype(int), pairs["j"].astype(int)
+    ok = S[idx, 2] > P[own, 2]
+    idx, own = idx[ok], own[ok]
+    if not len(idx):
+        return out
+    order = np.lexsort((S[idx, 2], own))     # per point, its neighbours above from the lowest up
+    idx, own = idx[order], own[order]
+    first = np.r_[True, own[1:] != own[:-1]]
+    out[own[first]] = N[idx[first], 2] > 0
     return out
 
 
@@ -162,7 +185,7 @@ def cut_depth(a, b, margin: float = BLEED, min_points: int = 3) -> float:
     # table's knee room hold air between them (a candle on the middle shelf). A point is in a's solid only when an odd
     # nearest surface of a above it faces up.
     if len(a.P) and (depth > margin).any():
-        depth = np.where(_in_solid(P, a.P, a.N), depth, -1.0)
+        depth = np.where(_in_solid(P, a.P, a.N, a), depth, -1.0)
         sup = _support(a, b, margin)
         if sup is not None:   # b rests on a board of a (a candle on a shelf): only what sinks under that board cuts
             depth = np.minimum(depth, sup - P[:, 2])
@@ -191,20 +214,7 @@ def shell_cut_depth(s, b, margin: float = BLEED) -> float:
     BP, BN = b.P, b.N
     lvl = np.abs(BN[:, 2]) > 0.5
     BP, nz = BP[lvl], BN[lvl, 2]
-    key = lambda x, y: (int(np.floor(x / shape.CELL)), int(np.floor(y / shape.CELL)))   # noqa: E731
-    cols: dict = {}
-    for (x, y, z), n in zip(BP.tolist(), nz.tolist()):
-        cols.setdefault(key(x, y), []).append((z, n))
-    keep = []
-    for p in P:
-        c = cols.get(key(p[0], p[1]))
-        if not c:
-            continue
-        c = np.asarray(c)
-        over, under = c[c[:, 0] > p[2]], c[c[:, 0] < p[2]]
-        if (len(over) and over[np.argmin(over[:, 0]), 1] > 0 and len(under)
-                and under[np.argmax(under[:, 0]), 1] < 0):
-            keep.append(p)
+    keep = P[_between_skins(P, BP, nz)] if len(P) and len(BP) else P[:0]
     if len(keep) < 3:
         return wall   # no shell point inside b's solid: a standing face through b's plan still cuts it
     keep = np.asarray(keep)
@@ -222,6 +232,39 @@ def shell_cut_depth(s, b, margin: float = BLEED) -> float:
     depth = np.where(np.isnan(depth), -1.0, depth)
     deep = depth > margin
     return max(wall, float(depth[deep].max()) if int(deep.sum()) >= 3 else 0.0)
+
+
+def _between_skins(P, BP, nz):
+    """Which points P lie between a skin of b's turned up over them and one turned down under them, in their cell
+    column of b's level faces (BP, their normals' z nz): the nearest face over each point faces up and the nearest
+    under it faces down."""
+    import numpy as np
+    from tools.places import shape
+    kb = np.floor(BP[:, :2] / shape.CELL).astype(np.int64)
+    kp = np.floor(P[:, :2] / shape.CELL).astype(np.int64)
+    uk, rb = np.unique(kb, axis=0, return_inverse=True)
+    rb = rb.ravel()
+    z0 = min(float(BP[:, 2].min()), float(P[:, 2].min())) - 1.0
+    W = max(float(BP[:, 2].max()), float(P[:, 2].max())) - z0 + 2.0
+    cb = rb * W + (BP[:, 2] - z0)
+    o = np.argsort(cb, kind="stable")
+    cb, rbs, nzs = cb[o], rb[o], nz[o]
+    # each point's column rank, or -1 when b has no level face in its column
+    flat = uk[:, 0] * (1 << 32) + uk[:, 1]
+    fp = kp[:, 0] * (1 << 32) + kp[:, 1]
+    j = np.clip(np.searchsorted(flat, fp), 0, len(flat) - 1)
+    rp = np.where(flat[j] == fp, j, -1)
+    cp = rp * W + (P[:, 2] - z0)
+    over = np.searchsorted(cb, cp, "right")
+    under = np.searchsorted(cb, cp, "left") - 1
+    n = len(cb)
+    ov = (rp >= 0) & (over < n)
+    ov[ov] &= rbs[over[ov]] == rp[ov]
+    un = (rp >= 0) & (under >= 0)
+    un[un] &= rbs[under[un]] == rp[un]
+    res = ov & un
+    res[res] &= (nzs[over[res]] > 0) & (nzs[under[res]] < 0)
+    return res
 
 
 def _plan_depth(hull, P):
@@ -991,7 +1034,7 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
     furniture-like statics; clutter is walked over) within BLOCK_NEAR of a stair's head or foot (the two ends of its
     walk line), of a door's walk-through point (DOOR_STEP out of it into the room) or of a door's arrival point
     (`arrivals`: [(to_pos, label)]); a bed (BED_WORDS) with no wall within BED_WALL of its mesh. With `mine`, furniture of
-    the hand's own and every bed. [{id, edid, rule, blocks, dist}]."""
+    the hand's own and every bed in a way; a bed's wall only for the hand's own beds. [{id, edid, rule, blocks, dist}]."""
     import numpy as np
     tris = tris or _solid_tris
     cache: dict = {}
@@ -1040,6 +1083,12 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
     for h, label in hearths:   # a hearth's mouth: where its fire is tended, kept as clear as a doorway
         a = np.asarray(h[:2], float)
         ways.append((f"the mouth of {label}", a, a, float(h[2]) if len(h) > 2 else 0.0))
+    # the clear ways a walker takes through the room: from each doorway to each hearth's mouth and each stair's foot
+    doors_ = [(lb, a, z) for lb, a, b, z in ways if lb.startswith("the doorway of")]
+    goals = [(lb, a, z) for lb, a, b, z in ways if lb.startswith("the mouth of") or (lb.startswith("the foot of"))]
+    for dl, a, z in doors_:
+        for gl, g, _gz in goals:
+            ways.append((f"the way from {dl[4:]} to {gl[4:]}", a, g, z))
     out = []
     for f in fs:
         if mine is not None and f["id"] not in mine and not bed(f):
@@ -1062,8 +1111,11 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
             d = float(_seg_dist(S[:, :2], a[None], b[None]).min())
             if d <= BLOCK_NEAR:
                 out.append({"id": f["id"], "edid": f.get("edid"), "rule": "way", "blocks": label, "dist": round(d, 1), "say": _say(d)})
+    # a bed's wall is judged for the beds the stroke moved (with `mine`) or every bed (without): a cupboard put
+    # down leaves another bed's wall where it was, and reading every wall for it cost 21 s a judge (2026-12-20)
+    beds = [p for p in pieces if bed(p) and (mine is None or p["id"] in mine)]
     walls = []
-    for p in solid:
+    for p in solid if beds else ():
         if WALL_NOT.search(name(p)) or bed(p) or furn(p) or p["id"] in {x["id"] for x in fs}:
             continue
         t = T(p)
@@ -1076,9 +1128,7 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
         if len(v):
             walls.append(v)
     W = np.concatenate(walls) if walls else None
-    for p in pieces:
-        if not bed(p):
-            continue
+    for p in beds:
         t = T(p)
         if t is None or W is None:
             continue

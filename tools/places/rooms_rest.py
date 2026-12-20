@@ -21,11 +21,14 @@ import copy
 from pathlib import Path
 
 
-def judge(sc, also: set | None = None) -> list[dict]:
-    """The room's findings on the things of ours: [{id, rule, into, text}]. `also`: ids a stroke or settle touched."""
+def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
+    """The room's findings on the things of ours: [{id, rule, into, text}]. `also`: ids a stroke or settle touched;
+    `only`: judge those alone (a stroke's own things: what they cut into is still named, by the cut's other side)."""
     from tools.places import interiors, use_space
     kit = {r["id"] for r in sc.refs.values() if r.get("kit")}
     mine = interiors.hand_made(sc, also) - kit
+    if only is not None:
+        mine &= set(only)
     if not mine:
         return []
     place, space = getattr(sc, "place_id", "<place>"), sc.space
@@ -90,8 +93,8 @@ def added(sc, ops: list[dict]) -> list[dict]:
     """The findings a stroke's ops would add to the room: the judge over the room after them, less its findings
     before. Empty: the rule accepts what the stroke leaves."""
     ids = {op.get("id") or (op.get("ref") or {}).get("id") for op in ops} - {None}
-    before = {_key(f) for f in judge(sc, ids & set(sc.refs))}
-    return [f for f in judge(after(sc, ops), ids) if _key(f) not in before]
+    before = {_key(f) for f in judge(sc, ids & set(sc.refs), only=ids)}
+    return [f for f in judge(after(sc, ops), ids, only=ids) if _key(f) not in before]
 
 
 def room_faults(place_id: str, space: str, places: Path | None = None) -> list[str]:

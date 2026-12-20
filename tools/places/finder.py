@@ -103,6 +103,21 @@ def _floor_z(sc, x: float, y: float, z: float) -> float | None:
     return float(h)
 
 
+def _floor_free(sc, x: float, y: float, f: float, r: float, wall: bool, yaw: float) -> bool:
+    """Free floor under a thing's footprint before it is judged: the walked floor (cut round what stands, shy of
+    walls) at height f under its middle."""
+    if getattr(sc, "ground", None) is None or r <= 0:
+        return True
+    pts = [(0.0, 0.0)]   # its middle: the walked floor stops shy of walls and furniture, the free space says the rest
+    c, s_ = math.cos(yaw), math.sin(yaw)
+    for dx, dy in pts:
+        px, py = x + dx * c - dy * s_, y + dx * s_ + dy * c
+        h = _floor_z(sc, px, py, f)
+        if h is None or abs(h - f) > 8.0:
+            return False
+    return True
+
+
 def surface_spots(q: dict, cell: float = 6.0) -> list[tuple[float, float, float]]:
     """The spots a thing may stand on a piece: its real upward faces (a table top, each shelf board, a chest's lid, a
     sill), one spot per `cell` of each face's plan at that face's height; never its bounds' top."""
@@ -119,8 +134,20 @@ def surface_spots(q: dict, cell: float = 6.0) -> list[tuple[float, float, float]
     return out
 
 
-def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str | None = None) -> dict:
-    """{"pose": {pos, rot} or None, "tried", "why": the commonest reasons spots failed, "from": what found it}."""
+def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str | None = None, free=None) -> dict:
+    """{"pose": {pos, rot} or None, "tried", "why": the commonest reasons spots failed, "from": what found it}.
+    The trial poses' shapes are let go when it returns: each was cached by its pose (shape.posed), and a daemon's
+    searches kept every one (a room's daemon grew 1.5 to 4.2 GB, 2026-12-20)."""
+    from tools.places import shape
+    had = set(shape._POSED)
+    try:
+        return _find(sc, row, near=near, wall=wall, spot=spot, within=within, free=free)
+    finally:
+        for k in set(shape._POSED) - had:
+            del shape._POSED[k]
+
+
+def _find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str | None = None, free=None) -> dict:
     from tools.places import interiors, rooms_rest, settle, shape
     plan = interiors.shell_plan(sc.pieces)
     base_yaw = float((row.get("rot") or [0, 0, 0])[2])
@@ -155,12 +182,28 @@ def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str
         nz = float(near[2]) if near is not None and len(near) > 2 else z0
         cands.sort(key=lambda c: math.dist((c[0], c[1], c[2] - lift), (nx, ny, nz)))
     elif wall:
-        for x, y, yaw in _wall_spots(plan, half_d + 2.0):
-            f = _floor_z(sc, x, y, z0 - lift)
-            if f is None:
-                continue
+        # the thing's plan about its own origin, unturned: its long side goes along the wall and its back 2 units off
+        # it, wherever its maker put its origin (a shelf's at its back, a chest's at its middle)
+        L0 = shape.posed(_posed(sc, {**row, "pos": [0, 0, 0], "rot": [0, 0, 0]})) if S is not None else None
+        lo0, hi0 = (L0.lo[:2], L0.hi[:2]) if L0 is not None else (np.array([-16.0, -16.0]), np.array([16.0, 16.0]))
+        box = np.array([[lo0[0], lo0[1]], [hi0[0], lo0[1]], [hi0[0], hi0[1]], [lo0[0], hi0[1]]])
+        along = 0.0 if hi0[0] - lo0[0] >= hi0[1] - lo0[1] else 90.0
+        for x, y, yaw in _wall_spots(plan, 0.0):
+            wx, wy = x, y   # on the wall line
+            n = np.asarray(plan.points.mean(0)) - np.array([x, y])
             for flip in (0.0, 180.0):
-                cands.append((x, y, f + lift, math.radians(yaw + flip), "along a wall"))
+                a = math.radians(yaw + along + flip)
+                R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+                # the room's inward normal at this edge point: the hull edge's own, by _wall_spots' turn
+                e = np.array([math.cos(math.radians(yaw)), math.sin(math.radians(yaw))])
+                nn = np.array([-e[1], e[0]])
+                if np.dot(nn, n) < 0:
+                    nn = -nn
+                back = float((box @ R.T @ nn).min())
+                px, py = wx + nn[0] * (2.0 - back), wy + nn[1] * (2.0 - back)
+                f = _floor_z(sc, px, py, z0 - lift)
+                if f is not None:
+                    cands.append((float(px), float(py), f + lift, a, "along a wall"))
         cands.sort(key=lambda c: math.hypot(c[0] - nx, c[1] - ny))
     if not within:
         far = float(np.max(np.linalg.norm(plan.points - np.array([nx, ny]), axis=1))) if plan is not None else 20 * STEP
@@ -174,6 +217,16 @@ def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str
                                   "free floor near the hand's point" + ("" if t == 0 else f", turned {t} from the turn asked")))
     why: Counter = Counter()
     tried = 0
+    from tools.places import freespace
+    thing = room = None
+    if not within and p0 is not None and cands:   # the room's free space read once: each spot judged on it first
+        thing = freespace.Thing(p0)
+        # the level asked: the walked floor under the hand's point at the height it gave (a loft's at 239, the room's
+        # floor under it at 0); spots on another level are not this search's
+        level = _floor_z(sc, nx, ny, z0 - lift)
+        level = level if level is not None else min(c[2] - lift for c in cands)
+        cands = [c for c in cands if abs(c[2] - lift - level) <= 8.0]
+        room = free if free is not None else freespace.Room(sc.pieces, level, skip_ids={row["id"]})
     for x, y, z, yaw, src in cands:
         if tried >= LIMIT:
             break
@@ -185,7 +238,28 @@ def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str
             raise ValueError(f"{row.get('base')}: no mesh to place by")
         if plan is not None and not within and not settle._inside_room(q, plan):
             continue
+        if not within and spot is None and not _floor_free(sc, x, y, z - lift, 0.6 * half_d, wall, yaw):
+            why["no walked floor under it"] += 1   # the walked floor is cut round what stands: free space first
+            continue
+        if room is not None and len(thing.P) and room.blocked(thing.at(x, y, z, yaw)):
+            why["something solid there"] += 1
+            continue
+        if room is not None and wall and not freespace.backed(room, thing, x, y, yaw):
+            why["no wall at its back"] += 1
+            continue
         tried += 1
+        if room is not None and len(thing.P):
+            # free and level on the real floor: its underside set on the floor's own top there, judged by the room's
+            # one judge; nothing is pushed (settle is for a thing on a surface)
+            top = room.ground_under(thing.at(x, y, z, yaw))
+            if top is not None:
+                r["pos"][2] = round(top + lift, 2)
+            op = {"op": "ref.add", "ref": r} if row["id"] not in sc.refs else {"op": "ref.move", "id": row["id"], "after": {"pos": r["pos"], "rot": r["rot"]}}
+            bad = rooms_rest.added(sc, [op])
+            if bad:
+                why[bad[0]["rule"]] += 1
+                continue
+            return {"pose": {"pos": r["pos"], "rot": r["rot"]}, "tried": tried, "from": src, "why": dict(why), "free": True}
         pieces = [p for p in sc.pieces if p["id"] != row["id"]] + [q]
         g = settle.settle(pieces, [row["id"]], {})[0]
         if g.get("left") and not str(g.get("did", "")).startswith("left alone"):

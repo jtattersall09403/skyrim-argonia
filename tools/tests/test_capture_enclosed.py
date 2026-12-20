@@ -41,15 +41,6 @@ def test_no_mesh_read_keeps_the_box(monkeypatch):
     assert capture.camera_inside((-200, 300, 160), [_house()], 0.0) is not None
 
 
-def test_failed_banner_leaves_the_frame_centre_clear():
-    """A failed capture's banner sits at the foot of the image, so the subject framed at the centre stays readable."""
-    from PIL import Image
-    from tools.places.look import capture
-    img = capture.banner(Image.new("RGB", (900, 600), (0, 0, 255)), "the subject fills 0.5% of the frame " * 3)
-    assert img.getpixel((450, 300))[:3] == (0, 0, 255)
-    assert img.getpixel((450, 595))[:3] != (0, 0, 255)
-
-
 def test_scale_figure_stands_beside_a_small_subject():
     """The 1.8 m figure stands off a small subject's box, so the subject at the frame's centre is not hidden by it."""
     from tools.places.look import draw, geom

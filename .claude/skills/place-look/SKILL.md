@@ -24,14 +24,10 @@ tool is `python -m tools.places look <place> <verb> [args]`; its contract is `do
 ## Reading a capture
 
 Every view answers, per image, what it shows: `subject_seen` (the share of the subject's own pixels visible and in
-the frame), `subject_fills` (its share of the frame), `occluders` (the three biggest things over the rest), and
-`capture: good` or `failed` with `why`. A capture fails when under 35% of its subject is seen, the subject is small both ways
-in view while something else fills more (a thin pole or chain tall in view is not small), the camera stands on its subject, inside or under something, no ground is drawn,
-one piece covers half the lens, or a near thing covers the lens; its image then carries the reason
-in a red banner and `at` tries again by itself (other sides, further, higher, the canopy cut) until one is good, or
-says no good capture is to be had and why. The banner is the tool's guess, never a
-verdict: look at the picture and decide by eye whether it shows its subject well enough to judge, say so in a
-line, and take another angle only when by your own eye it does not. A camera fault is never a fault of the place. A room is drawn in its cell's own
+the frame), `subject_fills` (its share of the frame), `occluders` (the three biggest things over the rest). `at` frames by those numbers by itself (other sides,
+further, higher, the canopy cut) and the still comes back clean, nothing drawn over it: look at the picture and decide
+by eye whether it shows its subject well enough to judge, say so in a line, and take another angle only when by your
+own eye it does not. A camera fault is never a fault of the place. A room is drawn in its cell's own
 ambient and lights as the game mixes them (no shadows, no flicker), its walls with their relief, lit fires with a
 simple flame and glazes with a sheen; a still shows each light's effect, never its mark (`--helpers` shows the
 marks). Outside, the view is lit by day. How light or dark a room or a thing in it is gets judged in the game, never

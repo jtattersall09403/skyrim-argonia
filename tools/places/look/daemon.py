@@ -158,6 +158,17 @@ def own_stale_servers(procs, root: str, port: int) -> list[int]:
     return [pid for pid, argv, cwd in procs if cwd == root and pid != os.getpid()
             and any(argv[i:i + len(want)] == want for i in range(len(argv)))]
 
+def _rss_mb() -> int:
+    """This daemon's resident memory now, in MB (its log's line after each call shows any growth)."""
+    try:
+        for ln in Path("/proc/self/status").read_text().splitlines():
+            if ln.startswith("VmRSS:"):
+                return int(ln.split()[1]) // 1024
+    except OSError:
+        pass
+    return -1
+
+
 def wait_until_up(answer, alive, limit_s: float = 1800.0, step_s: float = 0.2, clock=time.monotonic, nap=time.sleep) -> bool:
     """True once `answer()` stops raising; False as soon as `alive()` is false or `limit_s` has passed."""
     end = clock() + limit_s
@@ -395,7 +406,8 @@ class Daemon:
         LOG.parent.mkdir(parents=True, exist_ok=True)
         with LOG.open("a") as f:
             f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "place": place, "verb": verb, "args": args,
-                                "png": out.get("png"), "ms": out["ms"]}) + "\n")
+                                "png": out.get("png"), "ms": out["ms"], "rss_mb": _rss_mb(),
+                                "posed": len(__import__("tools.places.shape", fromlist=["_POSED"])._POSED)}) + "\n")
         return out
 
 

@@ -150,6 +150,11 @@ def learnt(sc, thing: dict, kind: str | None = None, step: float = 16.0) -> list
     def near(P, pts):
         return min(float(np.hypot(*(P - q))) for q in pts)
 
+    stairs = []   # a stair's plan: no learnt spot on its steps
+    for q in sc.pieces:
+        if q.get("model") and q.get("m") is not None and interiors.STAIR_WORDS.search(f"{q.get('edid') or ''} {q.get('model')}"):
+            S = shape.posed(q)
+            stairs.append((S.lo[:2], S.hi[:2]))
     gap = 2.0   # against its wall: the census's wall gap is read from each cell's whole hull and runs wide
     #             (docs/design/where-makers-stand-pieces.md), so the spot stands at contact and the finder seats it
     pts = plan.points
@@ -170,6 +175,8 @@ def learnt(sc, thing: dict, kind: str | None = None, step: float = 16.0) -> list
         for t in np.arange(step, L - step + 0.1, step):
             P = A + u * t + n * (half + gap)
             if doors and near(P, doors) < 100:   # a door's swing and its way through
+                continue
+            if any((P >= lo - half).all() and (P <= hi + half).all() for lo, hi in stairs):
                 continue
             score, why = 0.0, []
             for name, pts_, key in (("the hearth", hearths, st.get("hearth_dist")), ("a door", doors, st.get("door_dist")),
@@ -192,4 +199,7 @@ def learnt(sc, thing: dict, kind: str | None = None, step: float = 16.0) -> list
                 out.append({"role": role, "by": "learnt from makers' rooms", "underside": [round(float(P[0]), 1),
                             round(float(P[1]), 1), round(float(fz), 1)], "yaw": round(y, 4), "score": round(score, 2),
                             "why": ", ".join(why)})
+    if out:   # the room's own floor: a spot raised over it stands on a step, a ledge or a loft's edge
+        floor = min(s["underside"][2] for s in out)
+        out = [s for s in out if s["underside"][2] <= floor + 16.0]
     return sorted(out, key=lambda s: s["score"])

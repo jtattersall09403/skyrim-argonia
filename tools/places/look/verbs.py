@@ -369,13 +369,35 @@ def moved_cam(cam: dict | None, d) -> dict | None:
     return out
 
 
+class _LazyFaults:
+    """The scene's fault ids, read the first time a label asks whether a piece is one."""
+    def __init__(self, sc):
+        self.sc, self.ids = sc, None
+
+    def _get(self) -> set:
+        if self.ids is None:
+            self.ids = {x["id"] for x in self.sc.faults()}
+        return self.ids
+
+    def __contains__(self, k):
+        return k in self._get()
+
+    def __iter__(self):
+        return iter(self._get())
+
+    def __len__(self):
+        return len(self._get())
+
+
 def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") -> dict:
     t0 = time.time()
     d.open(place, space)
     d.sync(strokes)
     d.go(space)
     d.page_state()
+    t_open = time.time()
     sc = d.scene(place, strokes, space)
+    t_scene = time.time()
     inside = space != "exterior"
     pos, o = _opts(args, {"from": True, "eye": False, "high": False, "top": False, "plain": False, "size": True,
                           "slab": True, "axis": False, "grass": False, "n": True, "helpers": False,
@@ -386,11 +408,12 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
     d.helpers = bool(o.get("helpers"))
     d.fill = lit_fill(inside, o)
     w, h = (int(v) for v in o.get("size", f"{draw_w()}x{draw_h()}").split("x"))
-    faults = {x["id"] for x in sc.faults()}
+    faults = _LazyFaults(sc)   # judged only when a label asks (a --plain still never does: 42 s of a town's first view)
     plain = bool(o.get("plain"))
     height = "eye" if o.get("eye") else "high" if o.get("high") else "top" if o.get("top") else "oblique"
     side = o.get("from", "se")
-    timing = {"scene_s": round(time.time() - t0, 2)}
+    timing = {"scene_s": round(time.time() - t0, 2), "open_s": round(t_open - t0, 2),
+              "build_s": round(t_scene - t_open, 2), "faults_s": round(time.time() - t_scene, 2)}
     mesh_facts: dict = {}
     M = marks = None
     if o.get("mesh"):
@@ -508,7 +531,6 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
                     cap += f" (STAND MOVED from {','.join(f'{v:.0f}' for v in moved['from'])}: {moved['why']})"
                 img, _ = draw.annotate(img, c, sc, th, faults, cap,
                                        grid=bool(o.get("grid")))
-                img = mark(img, sco)   # --plain: the stood view as the eye sees it; its verdict is in the JSON
             res = {"cam": c, "img": img, "street": street}
             if not keep:
                 res = {"thing": th["name"], "kind": th["kind"], "stand": c["pos"], "stood_on": c["stood"]["on"], **sco}
@@ -542,7 +564,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             rms.append(r["ms"])
             if not plain:
                 img, _ = draw.annotate(img, c, sc, th, faults, f"from {s.upper()}", grid=bool(o.get("grid")))
-            tiles.append(mark(img, r.get("score")))
+            tiles.append(img)
             caps.append({"side": s} | (r.get("score") or {}))
         timing |= {"shot_ms": rms}
         res = {"cam": None, "img": draw.sheet(tiles, 2) if keep else None}
@@ -625,7 +647,6 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
             c = {"pos": eye, "target": [p[0] + dv[0] * 800, p[1] + dv[1] * 800, eye[2] - geom.EYE * 0.3],
                  "up": [0, 0, 1], "fov": 70, "w": tw, "h": thh, "near": 8, "far": 7000}
             img, r = shot(c)
-            img = mark(img, r.get("score"))
             caps.append({"station": i + 1} | {k: v for k, v in (r.get("score") or {}).items() if k in ("capture", "why", "occluders")})
             rms.append(r["ms"])
             heading = (math.degrees(math.atan2(dv[0], dv[1])) + 360) % 360
@@ -916,13 +937,6 @@ def helper_label(sc):
     return label
 
 
-def mark(img, score: dict | None):
-    """A failed capture carries its reason in a red banner across it."""
-    if score and score.get("capture") == "failed":
-        return capture.banner(img, score.get("why", ""))
-    return img
-
-
 def save_ids(png: str, got: dict | None) -> None:
     """The id buffer beside the image, for pick: what is drawn at each pixel."""
     if not got:
@@ -1021,7 +1035,7 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
             got = (img, r, c, att)
             if sco["capture"] == "good":
                 return got
-            att["png"] = _save(mark(img, sco), _out(place, f"at-failed-{_slug(th['name'])}-{s}-{hh}"), c)
+            att["png"] = _save(img, _out(place, f"at-failed-{_slug(th['name'])}-{s}-{hh}"), c)
             attempts.append(att)
             if best is None or sco.get("subject_seen", 0) > best[3].get("subject_seen", 0):
                 best = got
@@ -1035,7 +1049,7 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
         if best is None:
             return None
         img, r, c, att = best
-        return mark(img, att), r, c, att | {"none_good": True}
+        return img, r, c, att | {"none_good": True}
 
     views = [(th, "oblique" if tall else height, " whole" if tall else "", False)]
     if tall:
@@ -1059,12 +1073,9 @@ def framed(sc, place, th, side, height, w, h, o, inside, space, faults, plain, s
     out = {"thing": th["name"], "kind": th["kind"], "side": final[0].get("side", side), "views": final, "img": img,
            "cam": metas[0], "meta": meta, "ids": [x for x in idl if x] or None,
            "timing": {"tries": len(attempts) + len(final), "framed_s": round(time.time() - t0, 2)}}
-    out["capture"] = "failed" if any(v.get("capture") == "failed" for v in final) else "good"
     if attempts:
         out["failed_tries"] = [{k: a[k] for k in ("view", "side", "height", "distance", "canopy_cut", "why", "png") if k in a}
                                for a in attempts]
-    if out["capture"] == "failed":
-        out["why"] = "no good capture to be had: " + "; ".join(sorted({a.get('why', '') for a in attempts}))[:600]
     return out
 
 
@@ -1141,18 +1152,15 @@ def room_framed(sc, place, th, side, w, h, o, space, faults, plain, shot, t0) ->
         if c.get("lum"):
             cap += f"; fill light added (the room's own light left it at {c['lum']['own_light']:.0f}/255)"
         img, _ = draw.annotate(img, c, sc, th, faults, cap, grid=bool(o.get("grid")))
-        img = mark(img, sco)
     att = {"view": view_, **sco}
     out = {"thing": th["name"], "kind": th["kind"], "side": side or "room", "views": [att], "img": img, "cam": c, "meta": c,
            "ids": [{"ids": r["ids_arr"], "table": r["table"], "id0": r["id0"]}] if "ids_arr" in r else None,
            "timing": {"tries": len(tries) + 1, "rays_s": rays_s, "rays": dict(roomstand.SPENT), "framed_s": round(time.time() - t0, 2)},
-           "capture": sco.get("capture", "good"), "stand": c["pos"], "room_tries": tries}
+           "stand": c["pos"], "room_tries": tries}
     if finding:
         out["finding"] = finding
     if c.get("lum"):
         out["light"] = c["lum"]
-    if sco.get("capture") == "failed":
-        out["why"] = sco.get("why")
     return out
 
 
@@ -2095,8 +2103,14 @@ def found(sc, ops: list[dict], args) -> list[dict]:
                              f"clear the room first)")
         tgt = op[key]
         tgt["pos"], tgt["rot"] = got["pose"]["pos"], got["pose"]["rot"]
+        if key == "after":   # a move names the same fields before and after: the row's own pose filled in before
+            was = sc.refs[op["id"]]
+            for f in ("pos", "rot"):
+                op.setdefault("before", {}).setdefault(f, copy.deepcopy(was.get(f) or [0, 0, 0]))
         asked = float((row.get("rot") or [0, 0, 0])[2])
         turned = round(math.degrees(float(got["pose"]["rot"][2]) - asked)) % 360
+        if got.get("free"):   # found free and level on the real floor and judged: settle has nothing to add
+            op["_free"] = True
         op["_seated"] = (f"put by the finder ({got['from']}, {got['tried']} spots judged)"
                          + (f"; TURNED {turned} degrees from the turn asked: none free at it" if turned else ""))
         rest_ops.append(op)
@@ -2119,6 +2133,8 @@ def seat_and_clear(sc, ops: list[dict]) -> list[dict]:
     from tools.places import settle
     new = {}
     for op in ops:
+        if op.pop("_free", False):
+            continue
         if op.get("op") == "ref.add" and op.get("ref", {}).get("pos"):
             new[op["ref"]["id"]] = (op, op["ref"])
         elif op.get("op") == "ref.move" and op.get("id") in sc.refs:
