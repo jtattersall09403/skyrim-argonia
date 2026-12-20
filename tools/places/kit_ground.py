@@ -22,6 +22,12 @@ CELL, STEP, UNITS = 4096, 128, 70.0
 WHY = "the ground the kit-built place stands on: the kit's terrain patch over our live ground, blended by its skirt"
 
 
+def nearest(pins: dict[str, tuple[float, float]], x: float, y: float) -> str:
+    """The place whose pin is nearest (x, y), ties to the first by name: who holds a cell's land, and who carries its
+    walking mesh in a group of neighbouring places (navgroup.owners)."""
+    return min(sorted(pins), key=lambda p: (pins[p][0] - x) ** 2 + (pins[p][1] - y) ** 2)
+
+
 def rows_by_place(X, Y, applied_m, pins: dict[str, tuple[float, float]], why: str = WHY) -> dict[str, list[dict]]:
     """{place: land rows}. dz in units rounded to the 8-unit height step; zero changes left out."""
     dz = np.round(np.asarray(applied_m) * UNITS / 8.0) * 8.0
@@ -38,7 +44,7 @@ def rows_by_place(X, Y, applied_m, pins: dict[str, tuple[float, float]], why: st
     out: dict[str, list[dict]] = {p: [] for p in pins}
     for (cx, cy), verts in sorted(cells.items()):
         mx, my = (cx + 0.5) * CELL, (cy + 0.5) * CELL
-        owner = min(pins, key=lambda p: (pins[p][0] - mx) ** 2 + (pins[p][1] - my) ** 2)
+        owner = nearest(pins, mx, my)
         out[owner].append({"cell": [cx, cy], "verts": [[r, c, v] for (r, c), v in sorted(verts.items())],
                            "why": why, "by": "kit"})
     return out

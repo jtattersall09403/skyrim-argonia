@@ -30,6 +30,7 @@ import hashlib
 import json
 import math
 import os
+import pickle
 import re
 import subprocess
 import sys
@@ -2530,8 +2531,85 @@ def join_seams(navs: list[dict], tol_z: float = 32.0) -> int:
     return joined
 
 
-def finish_navmesh(navs: list[dict], S: dict, world_fid: int) -> tuple[list[dict], list[str]]:
-    """Door triangles both sides; then each NAVM record and its NVMI."""
+NAV_INPUTS: list = [None]      # the plan's own navmesh inputs (navgroup), saved beside its plan
+INPUTS_ONLY: list = [False]     # plan only as far as the navmesh inputs (a group neighbour's, navgroup)
+
+
+def exterior_doors(S: dict) -> list[dict]:
+    """The place's exterior load doors with the point one arrives at by each (its partner's teleport): what a group's
+    exterior meshes need of a member to cut their door triangles."""
+    by_fk = {r["fk"]: r for r in S["refs"]}
+    out = []
+    for r in S["refs"]:
+        t = r.get("teleport")
+        if not t or r.get("kind") == "marker" or r["space"] != "exterior" or t["to"] not in by_fk:
+            continue
+        out.append({"id": r["id"], "fk": r["fk"], "to": t["to"], "at": by_fk[t["to"]]["teleport"]["pos"]})
+    return out
+
+
+def neighbour_inputs(q: str, places: Path, out: Path) -> dict:
+    """A group neighbour's navmesh inputs: stored ones made from its present place files, else planned here alone."""
+    from tools.places import navgroup
+    files = built_files(places / q)
+    got, where = navgroup.find_inputs(q, files, [out, navgroup.MAIN_OUT, navgroup.READY_OUT])
+    if got is not None:
+        log(f"navmesh group: {q}'s inputs from {where}")
+        return got
+    log(f"navmesh group: NO STORED INPUTS of {q} for its present place files: planning its navmesh inputs here")
+    was = list(PROBLEMS), dict(STEP_TIMES), INPUTS_ONLY[0]
+    INPUTS_ONLY[0] = True
+    try:
+        got = plan_place(q, places / q, out, False, plan_only=True).get("inputs") or {
+            "touched": [], "objects": [], "patched": {}, "polylines": [], "cleared": [], "walk": [], "doors": []}
+    finally:
+        PROBLEMS[:], INPUTS_ONLY[0] = was[0], was[2]
+        STEP_TIMES.clear()
+        STEP_TIMES.update(was[1])
+    navgroup.save_inputs(out / "navinputs" / q, got, files)
+    return got
+
+
+def group_navmesh(pid: str, members: list[str], mine_in: dict, places: Path, out: Path, world_raw: int):
+    """The group's one exterior mesh (navgroup): made over the union of the members' inputs, the generator reusing
+    every cell whose own inputs held, finished with every member's exterior doors, each cell's row kept once in the
+    group's store with the member that carries it. Returns (the store's rows file, nav info, notes)."""
+    from tools.places import navgroup
+    from tools.places.draft import rowcache
+    parts = {pid: mine_in}
+    for q in members:
+        if q != pid:
+            parts[q] = neighbour_inputs(q, places, out)
+    land_cells = {(math.floor(g[0] / 32), math.floor(g[1] / 32)) for d in parts.values() for g in d["patched"]}
+    U = navgroup.union(parts, navgroup.owners(land_cells, members, places))
+    gdir = navgroup.store_dir(out, members)
+    args = [sorted(U["touched"]), U["objects"], sorted(U["patched"].items()), U["polylines"], str(out), U["cleared"],
+            U["walk"], file_sha(WORLD_ESM)]
+
+    def make():
+        from tools.places import edits
+        edits.PEOPLE_LAZY = True
+        try:
+            return exterior_navmesh(set(U["touched"]), U["objects"], U["patched"], U["polylines"], gdir, U["cleared"],
+                                    None, U["walk"])
+        finally:
+            edits.PEOPLE_LAZY = False
+    ext, info = rowcache.cached(f"build-navmesh/group.{'+'.join(members)}", make, args=args, pickled=True)
+    refs = []
+    for d in U["doors"]:   # each exterior door and the point one arrives at by it (finish_navmesh's lookup)
+        refs.append({"id": d["id"], "fk": d["fk"], "space": "exterior", "teleport": {"to": d["to"]}})
+        refs.append({"id": d["id"] + ":to", "fk": d["to"], "space": "partner", "kind": "marker", "teleport": {"pos": d["at"]}})
+    rows, notes = finish_navmesh(ext, {"refs": refs}, world_raw)
+    own = navgroup.owners({tuple(r["cell"]) for r in rows}, members, places)
+    key = hashlib.sha256(pickle.dumps(args, protocol=5)).hexdigest()
+    store = navgroup.save_rows(out, members, rows, own, key)
+    info["group"] = {"members": members, "cells": len(rows), "carried": sum(1 for c in own.values() if c == pid)}
+    return store, info, notes
+
+
+def finish_navmesh(navs: list[dict], S: dict, world_fid: int, doors_in: str | None = None) -> tuple[list[dict], list[str]]:
+    """Door triangles both sides; then each NAVM record and its NVMI. `doors_in` "interior": only the doors inside
+    rooms (a group's exterior meshes take their doors in group_navmesh)."""
     from tools.navmesh import nvnm
     doors_of: dict[int, list[int]] = {}
     by_space: dict[str, list[dict]] = {}
@@ -2546,6 +2624,8 @@ def finish_navmesh(navs: list[dict], S: dict, world_fid: int) -> tuple[list[dict
         t = r.get("teleport")
         if not t or r.get("kind") == "marker":
             continue  # a prison marker's teleport is an arrest's, never a way people walk: no door triangle
+        if doors_in == "interior" and r["space"] == "exterior":
+            continue
         at = by_fk[t["to"]]["teleport"]["pos"]  # one arrives by r through the partner: the partner's marker stands by r
         if r["space"] == "exterior":  # the arrival's own cell first, then the cells round it (an arrival by a cell line)
             cx, cy = cell_of(at[0], at[1])
@@ -2997,6 +3077,8 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     # navmesh
     nav_info = {}
     navs: list[dict] = []
+    group_store = None
+    NAV_INPUTS[0] = None
     if not no_navmesh:
         solid = [r for r in S["refs"] if r["space"] == "exterior" and (r.get("kind") in SOLID_KINDS or collision_box(r))]
         touched = {tuple(r["cell"]) for r in solid} | land_changed | path_walked
@@ -3014,6 +3096,13 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             polylines = navworld.road_polylines() + [[(x, y, False) for x, y, *_ in p["points"]] for p in P["paths"]] + ways
             carry = (lambda mine: carried_navmesh(mine, pid, pdir.parent, ways)) if source_navmesh(P) else None
             cleared_at = [r["pos"] for r in clear if not r.get("actor")]
+            from tools.places import navgroup
+            mine_in = {"touched": sorted(touched), "objects": objects, "patched": dict(patched), "polylines": polylines,
+                       "cleared": cleared_at, "walk": walk_ext, "doors": exterior_doors(S)}
+            NAV_INPUTS[0] = mine_in
+            if INPUTS_ONLY[0]:   # a neighbour's navmesh inputs alone, for its group's mesh (navgroup)
+                return {"inputs": mine_in}
+            members = [] if carry is not None else navgroup.group(pid, pdir.parent, NAV_RING)
             def ext_mesh():
                 from tools.places import edits   # the place's people are read only where the mesh asks for them
                 edits.PEOPLE_LAZY = True
@@ -3022,10 +3111,16 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                                             walk_ext)
                 finally:
                     edits.PEOPLE_LAZY = False
-            ext, nav_info = rowcache.cached(
-                f"build-navmesh/{pid}", ext_mesh,
-                args=[sorted(touched), objects, sorted(patched.items()), polylines, str(out), cleared_at, carry is not None,
-                      ways, walk_ext, file_sha(WORLD_ESM)], pickled=True)
+            if members:   # one mesh over the group's union, each cell carried by one member (navgroup)
+                group_store, nav_info, gnotes = group_navmesh(pid, members, mine_in, pdir.parent, out,
+                                                              nav_fid(facts["worldspace"]))
+                notes += gnotes
+                ext = []
+            else:
+                ext, nav_info = rowcache.cached(
+                    f"build-navmesh/{pid}", ext_mesh,
+                    args=[sorted(touched), objects, sorted(patched.items()), polylines, str(out), cleared_at, carry is not None,
+                          ways, walk_ext, file_sha(WORLD_ESM)], pickled=True)
             STEP_TIMES['exterior navmesh'] = round(time.time() - t0, 1)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]
@@ -3058,14 +3153,17 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             navs += got
     # a shipped mesh may lie past the cells asked of the world (an inner ring that came out unlike the world's, when
     # the window grew): its cell is asked too, so the plugin holds the cell its navmesh is written into
-    beyond = {tuple(n["cell"]) for n in navs if n["space"] == "exterior"} - ask
+    from tools.places import navgroup
+    carried = navgroup.rows_of(group_store, pid) if group_store else []
+    beyond = ({tuple(n["cell"]) for n in navs if n["space"] == "exterior"} | {tuple(r["cell"]) for r in carried}) - ask
     if beyond:
         more = world_facts(beyond, tmp)
         facts["cells"] += more["cells"]
         facts["by_cell"].update(more["by_cell"])
         ask |= beyond
     world_raw = nav_fid(facts["worldspace"])
-    nav_rows, n2 = finish_navmesh(navs, S, world_raw)
+    nav_rows, n2 = finish_navmesh(navs, S, world_raw, doors_in="interior" if group_store else None)
+    nav_rows += carried
     STEP_TIMES['finish navmesh'] = round(time.time() - t0, 1)
     notes += n2
     if source_navmesh(P) and not no_navmesh:
@@ -3089,7 +3187,9 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         # each land texture the world file holds: its editor id and whether it grows grass (walkclear reads the
         # ground the build wrote by it)
         "ltex": {t["fk"]: {"edid": t.get("edid"), "grass": bool(t["grass"])} for t in facts["ltex"] if "grass" in t},
-        "navmesh": {"masters": NAV_MASTERS, "self": PLUGIN, "navi": key_of("Skyrim.esm", NAVI_FID), "navm": nav_rows},
+        "navmesh": {"masters": NAV_MASTERS, "self": PLUGIN, "navi": key_of("Skyrim.esm", NAVI_FID), "navm": nav_rows,
+                    **({"group": {"store": str(group_store)}} if group_store else {})},
+        "_navinputs": NAV_INPUTS[0],
         "people": people, "boats": boats, "travel_waiting": waiting, "shrines": shrines, "own": own, "stock": stock, "notes": notes,
         "stats": {"plan_s": round(time.time() - t0, 1), "nav": nav_info},
     }
@@ -3201,6 +3301,48 @@ def alone_here(a) -> bool:
     if getattr(a, "whole_plugin", False) or os.environ.get("ARGONIA_PLACES_WHOLE") == "1":
         return False
     return os.environ.get("ARGONIA_PLACES_ALONE") == "1" or "/.claude/worktrees/" in str(ROOT.resolve())
+
+
+def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
+    """Every member of a named place's navmesh group is written with it (its cells are carried by one member each),
+    and each member's plan takes its exterior rows from the group's store as it stands now. A member with no plan
+    here takes main's or the shared test's plan when that was made from the same place files; with none, the write
+    refuses, naming the build to run."""
+    import shutil
+    from tools.places import navgroup
+    need = set()
+    for pid in named:
+        need |= set(navgroup.group(pid, root, NAV_RING))
+    for q in sorted(need):
+        sh = out / "shards" / q
+        if (sh / "plan.json").exists():
+            continue
+        files = built_files(root / q)
+        got = next((o / "shards" / q for o in (navgroup.MAIN_OUT, navgroup.READY_OUT)
+                    if o.resolve() != out.resolve() and (o / "shards" / q / "plan.json").exists()
+                    and _read_json(o / "shards" / q / "files.json") == files), None)
+        if got is None:
+            raise SystemExit(f"write: {q} is in the navmesh group of {', '.join(sorted(named))} and has no plan here, nor one "
+                             f"of its present files on main: run `python -m tools.places build {q}` first")
+        log(f"write: {q}'s plan taken from {got} (made from the same place files): NOT planned again here")
+        shutil.copytree(got, sh, dirs_exist_ok=True)
+    games = sorted(set(games) | need) if need else games
+    for q in games:
+        f = out / "shards" / q / "plan.json"
+        if not f.exists():
+            continue
+        plan = json.loads(f.read_text())
+        if navgroup.refresh_plan(plan):
+            atomic_json(f, plan)
+            log(f"write: {q}'s exterior navmesh rows taken from its group's store as it stands now")
+    return games
+
+
+def _read_json(f: Path):
+    try:
+        return json.loads(f.read_text())
+    except (OSError, ValueError):
+        return None
 
 
 def with_neighbours(out: Path, named, places) -> list[str]:
@@ -3348,7 +3490,11 @@ def main(argv: list[str]) -> int:
             if a.plan:
                 continue
         world = world_stamp(pid, plan["world"]["asked"])
+        nav_in = plan.pop("_navinputs", None)
         atomic_json(shard / "plan.json", plan)
+        if nav_in is not None:
+            from tools.places import navgroup
+            navgroup.save_inputs(shard, nav_in, built_files(pdir))
         atomic_json(shard / "world.json", world)
         atomic_json(shard / "problems.json", list(PROBLEMS))
         atomic_json(shard / "files.json", built_files(pdir))   # what this plan read, by content (plan_stale)
@@ -3370,6 +3516,7 @@ def main(argv: list[str]) -> int:
         games = with_neighbours(out, ids, games)
         log(f"write: {', '.join(sorted(games))} alone (a lane's plugin: the named places and those whose cells reach "
             "theirs; the merged plugin is main's)")
+    games = group_shards(out, root, ids, games)
     for pid in games:
         unnamed_from_elsewhere(pid, root, out, ids)
     shards = written_shards(out, games, stands=lambda pid, sh: pid in ids or world_stands(pid, sh))

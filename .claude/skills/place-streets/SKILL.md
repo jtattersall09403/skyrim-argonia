@@ -197,6 +197,19 @@ ground has a plant, rock or piece within 4 m of its edge at least every 30 m, an
 or more within 6 m. What a place owed when the row came in is listed in its `edges_owed.jsonl`: cure those
 by hand and delete each row as it is cured; any other finding fails.
 
+## Neighbouring kit places share one mesh
+
+Kit-built places within three cells of each other (Gideon, Giovesse, South Watch) are one navmesh group
+(`tools/places/navgroup.py`). The build makes the group's exterior mesh once, over every member's cells, collision,
+land, paths, cleared world refs, walking zones and outside doors. Each cell is carried by one member: the place whose
+land rows hold it, else the nearest pin (`kit_ground.nearest`, the rule that gave out the land). The finished rows live
+in `out/places/navmesh/group.<members>/rows.json`, and every write takes them from there, so each cell has one set of
+bytes. A build in your lane reads a neighbour's inputs from its stored plan when that plan was made from the same place
+files: yours in the lane, main's, or the shared test's. Only where none stands does the build plan that neighbour's
+inputs itself, and it says so in capitals. The write refuses a group member with no plan, and gives the build to run.
+A hand change re-makes only the generator cells whose inputs it moved, and their stitch ring. Give no place's ground a
+"stop short" of a neighbour's to get a write through.
+
 ## The source's mesh is the place's
 
 With `place.json` `wholesale.navmesh: "source"` (`place-site`), the build writes the source's own walking mesh
