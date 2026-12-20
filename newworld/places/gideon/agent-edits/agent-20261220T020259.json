@@ -1,0 +1,1128 @@
+{
+ "save_id": "agent-20261220T020259",
+ "place_id": "gideon",
+ "name": "24 beds moved clear of the shell they cut, by the settle step's own measure",
+ "at": "2026-12-20T02:02:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "BathInn",
+   "id": "gideon.LOOK053BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -316.43,
+     132.02,
+     235.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -317.23,
+     135.92,
+     235.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Custody",
+   "id": "gideon.LOOK002BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     15.31,
+     -121.44,
+     238.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     19.71,
+     -114.74,
+     238.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Custody",
+   "id": "gideon.LOOK003BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     17.78,
+     131.79,
+     238.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     21.48,
+     133.29,
+     238.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home14",
+   "id": "gideon.LOOK006BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -326.67,
+     171.93,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -338.47,
+     169.63,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home17",
+   "id": "gideon.LOOK009BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -209.75,
+     -164.66,
+     238.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -205.75,
+     -164.66,
+     238.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home18",
+   "id": "gideon.LOOK010BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -322.74,
+     -163.44,
+     237.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -319.44,
+     -161.24,
+     237.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home19",
+   "id": "gideon.LOOK011BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -209.75,
+     -164.66,
+     238.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -205.75,
+     -164.66,
+     238.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home20",
+   "id": "gideon.LOOK012BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     0.28,
+     -274.43,
+     239.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4.18,
+     -273.63,
+     237.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home21",
+   "id": "gideon.LOOK013BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -210.74,
+     -163.44,
+     238.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -207.44,
+     -161.24,
+     238.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home23",
+   "id": "gideon.LOOK015BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -211.96,
+     -50.45,
+     237.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -219.66,
+     -68.95,
+     237.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home25",
+   "id": "gideon.LOOK017BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -215.62,
+     -165.18,
+     476.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -213.42,
+     -161.88,
+     476.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home26",
+   "id": "gideon.LOOK018BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -216.4,
+     -165.1,
+     237.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -212.5,
+     -164.3,
+     237.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home27",
+   "id": "gideon.LOOK019BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -216.4,
+     -165.1,
+     238.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -212.5,
+     -164.3,
+     238.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home28",
+   "id": "gideon.LOOK020BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -328.4,
+     -165.1,
+     238.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -324.5,
+     -164.3,
+     238.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home30",
+   "id": "gideon.LOOK022BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     103.08,
+     -165.18,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     106.98,
+     -164.38,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home34",
+   "id": "gideon.LOOK026BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -4.04,
+     -163.44,
+     238.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -0.74,
+     -161.24,
+     239.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home35",
+   "id": "gideon.LOOK027BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -104.34,
+     -163.44,
+     237.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -101.04,
+     -161.24,
+     237.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home37",
+   "id": "gideon.LOOK029BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -216.4,
+     -33.1,
+     238.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -225.6,
+     -10.9,
+     238.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home38",
+   "id": "gideon.LOOK030BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -218.74,
+     -68.87,
+     238.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -214.34,
+     -75.57,
+     238.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeCastleBankFactors",
+   "id": "gideon.LOOK033BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -256.3,
+     165.5,
+     238.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -248.3,
+     165.5,
+     238.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeCastleBankTallyHouse",
+   "id": "gideon.LOOK034BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     256.3,
+     176.0,
+     237.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     260.3,
+     176.0,
+     237.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeCastleGateTollHouse",
+   "id": "gideon.LOOK035BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     256.3,
+     176.0,
+     237.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     250.6,
+     181.7,
+     237.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeCompany",
+   "id": "gideon.LOOK036BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -210.74,
+     -163.44,
+     238.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -204.21,
+     -159.11,
+     238.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK038BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -121.7,
+     -165.1,
+     238.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -117.8,
+     -164.3,
+     238.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeUpperGateEelSeller",
+   "id": "gideon.LOOK039BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -256.3,
+     165.5,
+     238.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -260.98,
+     182.79,
+     237.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-20T02:02:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Lodge9",
+   "id": "gideon.LOOK050BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     122.72,
+     32.52,
+     2.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     115.32,
+     35.62,
+     2.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-20T02:02:59Z"
+  }
+ ]
+}
