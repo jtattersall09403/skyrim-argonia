@@ -1393,12 +1393,12 @@ def write(out: Path, refs: list[dict], P: dict, build_id: str, faults: list[str]
 
 
 FLOOR_CLS = ("road_body", "road_chunk", "road_junction", "road_boardwalk", "road_bridge")
-PLANT_CLS = {"understorey", "canopy_tree", "herb", "reed", "fern", "mushroom", "palm", "water_plant"}
 
 
 def plants_on(out: Path, refs: list[dict]) -> dict:
-    """The plants of the world's plant patch (patch/flora, flora-patch's output) standing on a laid piece: a plant
-    whose foot lies under a walked piece's own top triangles in plan. Bethesda's roads keep their surface clear and
+    """The things of the world's plant patch (patch/flora, flora-patch's output: plants and the painted roads' verge
+    shrubs, flowers, rocks and cairns alike) standing on a laid piece: a thing whose foot lies under a walked piece's
+    own top triangles in plan. Bethesda's roads keep their surface clear and
     set their densest shrubs, ferns and flowers right at its edge (docs/research/skyrim/roads.md section 4: 2.8 shrubs
     and ferns per 100 m2 at 0-1 m outside the edge, 12.8 times the open ground), so the margin off the edge is none.
     {"roads": {road: [ids]}, "rows": {id: shard row}}; the edits stage drops them from the placed refs."""
@@ -1408,8 +1408,7 @@ def plants_on(out: Path, refs: list[dict]) -> dict:
     for cy in rows_:
         f = out / "patch/flora" / f"cy{cy:+04d}.jsonl"
         if f.exists():
-            pl += [o for o in (json.loads(ln) for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip())
-                   if o.get("cls") in PLANT_CLS]
+            pl += [json.loads(ln) for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()]
     res: dict = {"roads": {}, "rows": {}}
     for i, rid in plants_on_refs(pl, floor).items():
         res["roads"].setdefault(rid, []).append(i)

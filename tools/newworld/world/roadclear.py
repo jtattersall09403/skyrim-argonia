@@ -87,12 +87,12 @@ def ref_faults(refs: list[dict], db: Path = DB, laid: list[dict] | None = None) 
     road is laid in pieces (refs/roads), under a piece's own top triangles in plan (roadpieces.plants_on, the rule
     the road-pieces stage clears by); where it is only painted, within its painted half width of its spine."""
     from tools.newworld import roadpieces as rpc
-    pl = [r for r in refs if r.get("cls") in PLANTS]
-    if not pl:
-        return []
     laid = laid or []
     pieced = {r["road"].split(".")[0] for r in laid if r["cls"] in rpc.FLOOR_CLS}
-    on = rpc.plants_on_refs(pl, laid)
+    on = rpc.plants_on_refs([r for r in refs if "id" in r], laid)     # on a piece: anything of the plant layer
+    pl = [r for r in refs if r.get("cls") in PLANTS or r.get("id") in on]
+    if not pl:
+        return []
     hit = on_world_road(np.array([[r["x"], r["y"]] for r in pl]), db=db)
     out = []
     for r, h in zip(pl, hit):
