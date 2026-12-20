@@ -622,6 +622,8 @@ def merge_usage(parts: list[dict]) -> dict:
             row["floor"] = t["floor"]
             row["free"] = round(t["free"] / t["floor"], 2)
             side, n = (t["sides"].most_common(1) or [(None, 0)])[0]
+            if side and t["floor"] >= 5:
+                row["walled"] = {"side": side, "share": round(n / t["floor"], 2), "n": t["floor"]}
             if t["floor"] >= 5 and n / t["floor"] >= 0.6:
                 g = sorted(t["gaps"][side])
                 row["back"] = {"side": side, "conf": round(n / t["floor"], 2), "n": t["floor"], "gap": g[len(g) // 2]}

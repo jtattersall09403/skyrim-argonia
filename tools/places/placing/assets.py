@@ -41,12 +41,12 @@ from pathlib import Path
 
 import numpy as np
 
-ASSETS_VERSION = 1
+ASSETS_VERSION = 2
 UNITS = 70.0
 BAND = 0.02          # what of the mesh lies this near its lowest point touches the ground
 GROW = 0.003         # faces laid on the plan are joined across seams this wide
 LEVEL = 0.96         # a face whose normal's z is past this (16 degrees) is a surface a thing rests on
-TOP_BAND = 0.03      # faces within this of one height are one surface
+TOP_BAND = 0.03      # a joined run of faces that climbs is cut into surfaces this high
 TOP_MIN = 0.008      # a surface smaller than this (m2), or narrower than TOP_WIDE, holds nothing
 TOP_WIDE = 0.05
 HEAD_MIN = 0.10      # a surface with less than this clear above it holds nothing a hand lays (a bed's slats)
@@ -260,20 +260,14 @@ def tops_of(T: np.ndarray, rays: Rays, lo, hi, marks: list[dict]) -> list[dict]:
     if not len(idx):
         return []
     zc = T[idx, :, 2].mean(1)
-    order = np.argsort(zc, kind="stable")
-    idx, zc = idx[order], zc[order]
     area = ln[idx] / 2
-    groups, start = [], 0
-    for k in range(1, len(idx) + 1):
-        if k == len(idx) or zc[k] > zc[start] + TOP_BAND:
-            groups.append((start, k))
-            start = k
+    groups = _surfaces(T[idx], zc)
     out = []
-    for a, b in groups:
-        if area[a:b].sum() < TOP_MIN:
+    for sel in groups:
+        if area[sel].sum() < TOP_MIN:
             continue
-        own = idx[a:b]
-        zs = float(np.average(zc[a:b], weights=area[a:b]))
+        own = idx[sel]
+        zs = float(np.average(zc[sel], weights=area[sel]))
         ztop = float(T[own, :, 2].max())
         g = _joined([t for t in T[own]], grow=0.001)
         others = np.ones(len(T), bool)
@@ -306,6 +300,41 @@ def tops_of(T: np.ndarray, rays: Rays, lo, hi, marks: list[dict]) -> list[dict]:
     out.sort(key=lambda t: (t["z"], -t["area"]))
     for i, t in enumerate(out):
         t["id"] = f"t{i}"
+    return out
+
+
+def _surfaces(U: np.ndarray, zc: np.ndarray) -> list[np.ndarray]:
+    """The level faces grouped into surfaces: faces that share a corner are one surface (a top that rises a little
+    to its middle is one top, never cut at a height), and surfaces within 5 mm of one height are one (a board drawn
+    in two parts). A joined run that climbs more than 10 cm (a spiral of steps) is cut into TOP_BAND heights."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    n = len(U)
+    _, vid = np.unique(np.round(U.reshape(-1, 3), 3), axis=0, return_inverse=True)
+    vid = np.asarray(vid).reshape(-1)
+    tri = np.repeat(np.arange(n), 3)
+    B = coo_matrix((np.ones(len(vid), np.int8), (tri, vid)), shape=(n, int(vid.max()) + 1)).tocsr()
+    _, lab = connected_components(B @ B.T, directed=False)
+    comps = []
+    for c in np.unique(lab):
+        sel = np.nonzero(lab == c)[0]
+        z = zc[sel]
+        if z.max() - z.min() <= 0.10:
+            comps.append(sel)
+            continue
+        o = sel[np.argsort(z, kind="stable")]
+        start = 0
+        for k in range(1, len(o) + 1):
+            if k == len(o) or zc[o[k]] > zc[o[start]] + TOP_BAND:
+                comps.append(o[start:k])
+                start = k
+    comps.sort(key=lambda sel: float(zc[sel].mean()))
+    out = []
+    for sel in comps:
+        if out and abs(float(zc[sel].mean()) - float(zc[out[-1]].mean())) <= 0.005:
+            out[-1] = np.concatenate([out[-1], sel])
+        else:
+            out.append(sel)
     return out
 
 
@@ -940,6 +969,11 @@ def asset(base: str) -> Asset | None:
             b = u["back"]
             sides["back"] = {"side": b["side"], "conf": b["conf"], "from": f"makers {b['n']}"}
             sides["front"] = {"side": OPPOSITE[b["side"]], "conf": b["conf"], "from": f"makers {b['n']}"}
+        w = u.get("walled")
+        if w and sides.get("back", {}).get("from") == "mesh" and sides["back"]["side"] == w["side"]:
+            conf = round(min(0.95, max(sides["back"]["conf"], 0.5 + 0.5 * w["share"])), 2)     # makers bear the mesh out
+            for name in ("back", "front"):
+                sides[name] = {**sides[name], "conf": conf, "from": f"mesh, makers {w['n']}"}
         for name, v in (o.get("sides") or {}).items():
             sides[name] = {**v, "from": "override"}
         rests = tuple(rec.rests) + tuple({**r, "from": f"makers {r['n']}"} for r in u.get("rests") or ())

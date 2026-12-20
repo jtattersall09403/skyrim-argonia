@@ -92,6 +92,16 @@ class Measures(unittest.TestCase):
         self.assertEqual(len(top[0]["outline"]), 2)                      # the outline and the jug's hole
         self.assertAlmostEqual(top[0]["area"], 0.6 - 0.04, delta=0.01)
 
+    def test_a_top_that_rises_to_its_middle_is_one_top(self):
+        c, k = [0.0, 0.0, 0.84], [[-0.5, -0.5, 0.8], [0.5, -0.5, 0.8], [0.5, 0.5, 0.8], [-0.5, 0.5, 0.8]]
+        crown = np.array([[k[i], k[(i + 1) % 4], c] for i in range(4)], float)
+        tops = self.A.measure(np.concatenate([box((-0.5, -0.5, 0.0), (0.5, 0.5, 0.8))[:-2][:10], crown]))["tops"]
+        self.assertEqual(len(tops), 1)
+        self.assertAlmostEqual(tops[0]["area"], 1.0, delta=0.01)
+        # two boards drawn apart at one height are one surface; a flight of steps is cut into its steps
+        two = np.concatenate([box((-0.5, -0.2, 0.0), (0.0, 0.2, 0.5)), box((0.0, -0.2, 0.0), (0.5, 0.2, 0.5))])
+        self.assertEqual([round(t["area"], 2) for t in self.A.measure(two)["tops"]], [0.4])
+
     def test_a_tray_has_a_lip_and_a_shut_box_inside_is_no_surface(self):
         tray = np.concatenate([box((-0.3, -0.2, 0.0), (0.3, 0.2, 0.02)), box((-0.3, -0.2, 0.02), (-0.28, 0.2, 0.12)),
                                box((0.28, -0.2, 0.02), (0.3, 0.2, 0.12)), box((-0.3, -0.2, 0.02), (0.3, -0.18, 0.12)),
