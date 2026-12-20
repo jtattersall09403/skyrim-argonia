@@ -236,7 +236,7 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
         if not rc:
             for line in follow_world(pid, before) + reopen_sightlines(pid, rows_before):
                 print(f"refresh {pid}: {line}", flush=True)
-            mark.unlink()
+            mark.unlink(missing_ok=True)
             owe_clearance(pid)
         if rc:
             print(f"refresh {pid}: bringing it level failed (rc {rc}); nothing built", file=sys.stderr)

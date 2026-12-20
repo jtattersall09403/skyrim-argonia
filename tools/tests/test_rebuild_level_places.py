@@ -1,26 +1,29 @@
-"""A world run brings level the places whose ground it moved and commits their changed files with the run."""
+"""The world run's levelling: never a variant, the places read from LEVEL_SCRIPT's own tagged line (never a line of
+an error), and a place left unlevelled fails the run."""
 import subprocess
-from types import SimpleNamespace
+from pathlib import Path
 
-from tools.newworld import rebuild as R
+from tools.newworld import rebuild as rb
 
 
-def test_world_run_levels_and_commits_the_places_it_moved(tmp_path, monkeypatch):
-    for p in ("a", "b"):
-        (tmp_path / "newworld/places" / p).mkdir(parents=True)
-        (tmp_path / "newworld/places" / p / "place.json").write_text("{}")
-    calls = []
+def test_levelled_reads_only_the_tagged_line():
+    out = "refresh helstrom: the world under its ground moved\nLEVELLED: a b\nTraceback ... helstrom@clustered"
+    assert rb.levelled(out) == ["a", "b"]
+    assert rb.levelled("refresh x: followed world thing\nKeyError: no place") == []
 
-    def run(cmd, **kw):
-        calls.append(cmd)
-        if cmd[:2] == [R.sys.executable, "-c"]:
-            assert cmd[3:] == ["a", "b"]           # every drafted place is asked; bring_level keeps the moved ones
-            return SimpleNamespace(returncode=0, stdout="refresh a: ...\na\n", stderr="")
-        if "status" in cmd:
-            return SimpleNamespace(returncode=0, stdout=" M newworld/places/a/clear.jsonl\n", stderr="")
-        return SimpleNamespace(returncode=0, stdout="", stderr="")
 
-    monkeypatch.setattr(subprocess, "run", run)
-    assert R.level_places(SimpleNamespace(repo=tmp_path)) == ["a"]
-    commit = calls[-1]
-    assert commit[1].endswith("lane_commit.sh") and commit[-1] == "newworld/places/a/clear.jsonl"
+def test_variants_are_never_levelled_and_a_failure_fails(tmp_path, monkeypatch):
+    for d in ("a", "b@trial"):
+        (tmp_path / "newworld/places" / d).mkdir(parents=True)
+        (tmp_path / "newworld/places" / d / "place.json").write_text("{}")
+    seen = {}
+
+    def run(cmd, **k):
+        seen["args"] = cmd[3:]
+        return subprocess.CompletedProcess(cmd, 1, "LEVELLED: \n", "boom")
+    monkeypatch.setattr(rb.subprocess, "run", run)
+
+    class T:
+        repo = Path(tmp_path)
+    rc, done = rb.level_places(T())
+    assert seen["args"] == ["a"] and rc == 1 and done == []

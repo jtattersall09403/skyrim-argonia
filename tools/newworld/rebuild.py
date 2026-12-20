@@ -2237,10 +2237,10 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
         tree.save_cache()
     doc = summary(tree, rows, done)
     print_summary(doc)
-    world_moved(tree, doc)
+    unlevelled = world_moved(tree, doc)
     if tree.regenerate_base and not doc["red"] and not doc["not_run"]:
         print(f"the owner asked for the province's ground to be made again: the new base is pinned ({pin_base(tree)})")
-    return 1 if doc["red"] else 0
+    return 1 if doc["red"] or unlevelled else 0
 
 
 def record_adds(tree: Tree, s, say=print) -> None:
@@ -2268,19 +2268,27 @@ def tracked_writes(stages=None) -> list[str]:
 
 
 LEVEL_SCRIPT = ("import sys; from tools.places import refresh as R; rc, done = R.bring_level(sys.argv[1:]); "
-                "print(' '.join(done)); sys.exit(rc)")
+                "print('LEVELLED:', ' '.join(done), flush=True); sys.exit(rc)")
 
 
-def level_places(tree: Tree) -> list[str]:
+def levelled(stdout: str) -> list[str]:
+    """The places LEVEL_SCRIPT brought level: its own tagged line, never another line of the refresh's output."""
+    got = [ln for ln in stdout.splitlines() if ln.startswith("LEVELLED:")]
+    return got[-1].split()[1:] if got else []
+
+
+def level_places(tree: Tree, skip=()) -> tuple[int, list[str]]:
     """Whoever moves the world cures what it moves: each drafted place whose ground the run changed (refresh.ground_behind:
     the world refs in its footprint, its cleared list and what is seated on a world thing, by their own stamps) is
     brought level (its ground bundle extracted again, its clearance stage), and the place files that changed are
     committed with the run, so no place lane meets the world run's faults at its lane check. Nothing else is remade."""
-    places = sorted(p.parent.name for p in (tree.repo / "newworld/places").glob("*/place.json"))
+    from tools.places import variant
+    places = [p for p in variant.game_places(tree.repo / "newworld/places") if p not in skip]   # never a variant
+    print(f"world run: bringing level the places its ground moved, of {len(places)}", flush=True)
     r = subprocess.run([sys.executable, "-c", LEVEL_SCRIPT, *places], cwd=tree.repo, capture_output=True, text=True)
-    done = (r.stdout.strip().splitlines() or [""])[-1].split()
+    done = levelled(r.stdout)
     print(f"world run: places brought level: {', '.join(done) or 'none'}" + ("" if r.returncode == 0 else
-          f" (NOT ALL: {(r.stderr or r.stdout).strip()[-300:]}; run python -m tools.places refresh <place>)"))
+          f" (NOT ALL: {(r.stderr or r.stdout).strip()[-300:]}; run python -m tools.places refresh <place>)"), flush=True)
     changed = subprocess.run(["git", "-C", str(tree.repo), "status", "--porcelain", "--", *(f"newworld/places/{d}" for d in done)],
                              capture_output=True, text=True).stdout.split("\n") if done else []
     paths = [ln[3:] for ln in changed if ln.strip()]
@@ -2289,18 +2297,20 @@ def level_places(tree: Tree) -> list[str]:
                             f"world run: places brought level with it ({', '.join(done)})\n\nCards: none - the world "
                             "run's own follow-on", "--", *paths], cwd=tree.repo, capture_output=True, text=True)
         print("world run: their changed files committed" if c.returncode == 0 else
-              f"world run: NOT COMMITTED, commit them now: {(c.stdout + c.stderr).strip()[-300:]}")
-    return done
+              f"world run: NOT COMMITTED, commit them now: {(c.stdout + c.stderr).strip()[-300:]}", flush=True)
+        if c.returncode:
+            return 1, done
+    return r.returncode, done
 
 
-def world_moved(tree: Tree, doc: dict) -> None:
+def world_moved(tree: Tree, doc: dict) -> int:
     """A run that wrote the world file starts the shared test at once: main's ready mark is of the checked game files,
     which hold the world file they read, so the pass sees it rewritten and checks main again, and the play machine's
     update never first learns it at the copy (2026-12-10: a patch run rewrote it while main read ready, and the update
     sent it, then refused the places)."""
     wrote = [n for n in (*doc["ran"], *doc["red"]) if ESM in tree.by_name[n].writes]
     if not wrote or tree.stages is not STAGES:
-        return
+        return 0
     if doc.get("tracked_changes"):
         # the game files hold tracked outputs not yet on main (the marker plugin over the new world file): a pass now
         # judges main's old copies against the new file and goes red (2026-12-12, ready-build-1459466bb); their
@@ -2315,15 +2325,15 @@ def world_moved(tree: Tree, doc: dict) -> None:
             if r.returncode == 0:
                 print(f"the world file was written ({', '.join(wrote)}): its tracked files committed "
                       f"({', '.join(paths)}); that commit starts the shared test")
-                level_places(tree)
-                return
+                return level_places(tree)[0]   # a place left unlevelled fails the run
             print(f"NOT COMMITTED: {(r.stdout + r.stderr).strip()[-300:]}")
         print(f"the world file was written ({', '.join(wrote)}): commit the tracked files it rewrote "
               f"({', '.join(doc['tracked_changes'])}) with tooling/lane_commit.sh, which starts the shared test")
-        return
+        return 0
     print(f"the world file was written ({', '.join(wrote)}): the shared test checks main against it (tooling/ready_build.sh --start)")
     subprocess.Popen(["bash", str(tree.repo / "tooling/ready_build.sh"), "--start"], cwd=tree.repo,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return 0
 
 
 TURN_POLL_S = 10.0
