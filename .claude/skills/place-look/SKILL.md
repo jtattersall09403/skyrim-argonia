@@ -300,15 +300,18 @@ the daemon holds the whole place. The room is drawn in its own light, as the gam
 adds a neutral fill for judging shape; the plan from above always has it); its shell (walls, a cave dome round it) is the backdrop, never a
 blocker, and its plan view is framed on its furnishing with what roofs it left out.
 
-1. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
+1. `in <room> view <Name>`: a kit room's own judging views by use (its room.json: Entry, Hearth, Work, Craft, Rise,
+   Loft), each from the kit's own eye; a wrong name lists the room's views. `at --stand x,y` with no height stands
+   on the lowest floor there (under a loft, the room's floor).
+2. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
    facing as the arrival turns the player (what the game shows first). `overview --walls` is the room's sheet: those
    two and each wall at eye height from the furnished middle, six tiles in one call; it is the look a room's work is
    judged by (`place-dressing`, Working a room in a few calls).
-2. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
+3. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
    floor under it): floating and unresolved pieces, a door with no floor, and every **opening onto the
    void** (a cut room's edge left open, a hole in the shell), each with the side it lies to and where. An opening
    seen only from floor behind a closed door is one the player meets only by opening it: say which.
-3. `in <room> at <thing>` for what a player sees: the camera stands on the room's floor at eye height (or a tall
+4. `in <room> at <thing>` for what a player sees: the camera stands on the room's floor at eye height (or a tall
    person's, over a rail or bars) round the thing, at the stand from which rays to the thing's own triangles meet
    least of the shell, partitions and bars and the eye is closed in by the room, judged by the still's id buffer;
    `--from <side>` keeps the stands to that side. Where no stand sees 80% of it, the answer's `finding` says so
@@ -316,8 +319,8 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
    shows more. A thing left near black by the room's own light is drawn again with the neutral fill, said in the
    caption and the answer's `light`: the fill is for seeing the thing's shape, never for judging how dark the room
    is. `--high` and `--top` look down on it with the ceiling cut. `in <room> walk door <thing>` from the way in.
-4. The hands work there as outside; a copy keeps its height.
-5. `python -m tools.places interiors <place> check --space <room> --session` (it loads that room alone): floaters, hard things cut into
+5. The hands work there as outside; a copy keeps its height.
+6. `python -m tools.places interiors <place> check --space <room> --session` (it loads that room alone): floaters, hard things cut into
    another or into a wall, loose things alone, ruled rows, scale against the rule, picked-up things sunk into a
    table, shelf or wall's collision (thrown: the game pushes them out to the floor at cell load, though the studio
    draws them in place; lift them clear), furniture half on a rug, books

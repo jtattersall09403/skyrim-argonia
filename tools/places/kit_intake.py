@@ -179,6 +179,28 @@ def ways(ext: dict, room_door: dict) -> None:
     ext["door"]["arrival"] = list(out)
 
 
+KIT_REPO = Path(os.environ.get("ARGONIA_KIT", Path.home() / "codex-city-kit-builder"))
+
+
+def room_dir(place_id: str, space: str) -> Path | None:
+    """The kit's own folder of a kit-built place's room (its room.json: views, reserves), or None (not a kit room, or
+    the kit is not staged on this machine)."""
+    meta = json.loads((ROOT / "newworld" / "places" / place_id / "place.json").read_text())
+    kit = meta.get("kit") or {}
+    if not kit:
+        return None
+    d = KIT_REPO / "work" / str(kit.get("namespace") or place_id).capitalize() / "atlas" / "rooms" / space
+    return d if (d / "room.json").exists() else None
+
+
+def views(room: Path) -> dict[str, dict]:
+    """A kit room's own judging views by use (room.json `views`: Entry, Hearth, Work, Craft, Rise, Loft): each its eye
+    and the point it looks at in game units, and its lens (mm)."""
+    rec = json.loads((room / "room.json").read_text())
+    return {k: {"eye": [round(c * UNITS, 1) for c in v[0]], "target": [round(c * UNITS, 1) for c in v[1]], "lens": v[2]}
+            for k, v in (rec.get("views") or {}).items()}
+
+
 def spots(room: Path) -> list[dict]:
     """A kit room's reserved spots (`room.json` `reserves`), read only: each its role, where the thing's underside
     stands in the room's frame in game units (the kit's reserve height is the underside, never an origin), its turn

@@ -58,3 +58,18 @@ def test_the_owners_two_chests_are_rejected_where_they_stood_and_put_free_by_the
         assert c["pose"] is not None, c
         assert c["after"] == [], c
         assert c["pose"]["pos"][:2] != c["typed"][:2], c
+
+
+def test_a_stand_with_no_height_stands_on_the_lowest_floor_under_a_loft():
+    from tools.places.look.room import Floor
+    lower = [[-100, -100, 0], [100, -100, 0], [0, 100, 0]]
+    loft = [[-100, -100, 300], [100, -100, 300], [0, 100, 300]]
+    f = Floor(lower + loft, [0, 1, 2, 3, 4, 5])
+    assert f.height(0, 0) == 300 and f.lowest(0, 0) == 0
+
+
+def test_a_kit_rooms_views_are_read_by_name(tmp_path):
+    from tools.places import kit_intake
+    (tmp_path / "room.json").write_text(json.dumps({"views": {"Hearth": [[1, 2, 1.5], [0, 0, 1], 17]}}))
+    v = kit_intake.views(tmp_path)["Hearth"]
+    assert v["eye"] == [70.0, 140.0, 105.0] and v["lens"] == 17

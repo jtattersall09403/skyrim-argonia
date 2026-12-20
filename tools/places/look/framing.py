@@ -219,8 +219,8 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
             eye, on = [x, y, f + STAND_EYE], fid or "ground"
         else:
             eye, on = [x, y, float(point[2]) + (STAND_EYE if eye_over else 0.0)], "asked"
-    elif walk is not None and walk.height(x, y) is not None:   # a room: the floor its walking mesh lies on there
-        fh = float(walk.height(x, y))
+    elif walk is not None and walk.height(x, y) is not None:   # a room: the lowest floor its walking mesh lies on there
+        fh = float(walk.lowest(x, y) if hasattr(walk, "lowest") else walk.height(x, y))
         f, fid = floor_under(pieces, None, x, y, fh)
         eye, on = [x, y, (f if f is not None and abs(f - fh) <= 16.0 else fh) + STAND_EYE], fid or "the walking floor"
     else:

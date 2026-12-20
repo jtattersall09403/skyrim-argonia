@@ -133,6 +133,15 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
             raise ValueError("in <room id or the name its door shows> <verb> ...")
         space = room.space_id(d.scene(place, sess["strokes"]).files["spaces"], args[0])
         verb, args = args[1], args[2:]
+    if verb == "view":   # in <room> view <Name>: the kit room's own judging view by use (Entry, Hearth, Work, ...)
+        from tools.places import kit_intake
+        rd = kit_intake.room_dir(place, space) if space != "exterior" else None
+        vs = kit_intake.views(rd) if rd else {}
+        if not args or args[0] not in vs:
+            raise ValueError(f"in <room> view <name>: this room's views are {sorted(vs) or 'none (not a kit room here)'}")
+        v = vs[args[0]]
+        return view(d, place, sess["strokes"], "at", [",".join(f"{c:.0f}" for c in v["target"]), "--stand",
+                                                       ",".join(f"{c:.0f}" for c in v["eye"]), *args[1:]], space=space)
     if verb in VIEWS:
         return view(d, place, sess["strokes"], verb, args, space=space)
     if verb == "fits":   # which of a few bases fit here, and where: tools/places/finder.py (proposes, writes nothing)

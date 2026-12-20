@@ -60,6 +60,15 @@ class Floor:
                 best = h
         return best
 
+    def lowest(self, x: float, y: float):
+        """The lowest walked floor at (x, y): where a loft stands over the room, the room's own floor under it (a stand
+        given no height stands a person there, never on the loft)."""
+        if not len(self.T):
+            return None
+        m = np.nonzero((self.lo[:, 0] <= x) & (x <= self.hi[:, 0]) & (self.lo[:, 1] <= y) & (y <= self.hi[:, 1]))[0]
+        hs = [h for h in (_height_in(self.a[i], self.b[i], self.c[i], x, y) for i in m) if h is not None]
+        return min(hs) if hs else None
+
     def height_below(self, x: float, y: float, z: float, tol: float = 64.0):
         """Where floors stack (a ship's hold under its deck): the floor a thing at height z stands over, the highest
         surface no more than `tol` over z; a thing under the room's lowest walked floor is measured against the lowest
