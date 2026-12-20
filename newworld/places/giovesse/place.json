@@ -174,6 +174,41 @@
      "giovesse.QMASEEBT00HJMJBH0ZQ1X8PFJY"
     ],
     "why": "the city kit's own gaol hatch, a trapdoor set in a stone slab in the ruined castle's yard where the kit built it, leading down to the gaol; a hatch in the ground stands apart from any building by design (still 024338981-0003 from the south)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "giovesse.658GBDVEW0SR2C6P7W7TYVTCJB"
+    ],
+    "why": "the owner's city kit built this piece of the ruined castle's courtyard here, kept as built (decision 0041); the world road's paint reaches into the yard under it and the yard is walked round it (still 024234622-0002, from the south, high)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "giovesse.6TSPF87TNXYRZHCA7DV9EHWV94"
+    ],
+    "why": "the owner's city kit built this piece of the ruined castle's courtyard here, kept as built (decision 0041); the world road's paint reaches into the yard under it and the yard is walked round it (still 024234622-0002, from the south, high)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "giovesse.AEN9RJ64KPFFBK4RVDMZS1VQF1"
+    ],
+    "why": "the owner's city kit built this piece of the ruined castle's courtyard here, kept as built (decision 0041); the world road's paint reaches into the yard under it and the yard is walked round it (still 024234622-0002, from the south, high)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "giovesse.R1HSW717PJYYAN9YNTDM1WMC5D"
+    ],
+    "why": "the owner's city kit built this piece of the ruined castle's courtyard here, kept as built (decision 0041); the world road's paint reaches into the yard under it and the yard is walked round it (still 024234622-0002, from the south, high)"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "giovesse.TTYJV01B4KKFSBZPHCBP9W399C"
+    ],
+    "why": "the owner's city kit built this piece of the ruined castle's courtyard here, kept as built (decision 0041); the world road's paint reaches into the yard under it and the yard is walked round it (still 024234622-0002, from the south, high)"
    }
   ],
   "accepted_faults": [

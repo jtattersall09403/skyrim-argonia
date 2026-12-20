@@ -141,6 +141,10 @@
 {"place_id":"helstrom","space_id":"exterior","ref_id":"helstrom.4BT72PN2KW23D2FN72FPPS8FMG","source_id":"cite-story-design-quests-lines-main-plot-md"}
 {"place_id":"helstrom","space_id":"exterior","ref_id":"helstrom.86CBE7ZFHVE5RE15Q94RB2FF14","source_id":"cite-person-helstrom-87wth0ew4wj6aq9ctrc7gxazts"}
 {"place_id":"helstrom","space_id":"exterior","ref_id":"helstrom.86CBE7ZFHVE5RE15Q94RB2FF14","source_id":"cite-place-wealth-helstrom"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK006XCPLACE","source_id":"cite-newworld-story-quests-main-mn06-yaml"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK007XCPLACE","source_id":"cite-newworld-story-quests-main-mn06-yaml"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK018XCPLACE","source_id":"cite-place-give-imperial-ruin-m25-m85-1"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK019XCPLACE","source_id":"cite-place-give-imperial-ruin-m25-m85-3"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F278B","source_id":"cite-place-wealth-jal-veesa"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F7B07","source_id":"cite-person-jal-veesa-1zd5fp21nh5g9gmn9pejnwe58e"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F7B07","source_id":"cite-place-wealth-jal-veesa"}
@@ -188,7 +192,3 @@
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:097E90","source_id":"cite-place-wealth-tribal-camp-m2-m68"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:09E12A","source_id":"cite-place-wealth-tribal-camp-m2-m68"}
 {"place_id":"tribal-camp-m2-m68","space_id":"exterior","ref_id":"tribal-camp-m2-m68.V59Z1SMNMX5M2Z46VTSTTTWK5Y","source_id":"cite-place-wealth-tribal-camp-m2-m68"}
-{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK006XCPLACE","source_id":"cite-newworld-story-quests-main-mn06-yaml"}
-{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK007XCPLACE","source_id":"cite-newworld-story-quests-main-mn06-yaml"}
-{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK018XCPLACE","source_id":"cite-place-give-imperial-ruin-m25-m85-1"}
-{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK019XCPLACE","source_id":"cite-place-give-imperial-ruin-m25-m85-3"}
