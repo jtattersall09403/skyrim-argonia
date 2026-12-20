@@ -91,8 +91,12 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    round sent in one `submit_jobs` call, read with one `wait_for_jobs`, and each result fetched by `curl` to
    `<view>.study-full.png` or `<view>.study-walls.png` beside its prompt. Never one `run_model` per image: each
    call's answer costs about 20k tokens of context.
-5. **Design.** Revise the room plan from the studies: what they group that the plan scattered, what fills a wall or
-   a corner the plan left bare, how full the room reads; every piece still a held one with a user and a reason; in a carried room, the maker's well-placed
+5. **Design.** Read each study in enlarged tiles and write down what it shows as relations, never as places (a
+   generated image bends the room; its coordinates are not ours): which group stands on which surveyed wall face,
+   what stands beside what and on what, what hangs where, what faces the door or the fire. Where two views
+   disagree, the plan's users decide. Revise the room plan from that list: what the studies group that the plan
+   scattered, what fills a wall or a corner the plan left bare, how full the room reads; every piece still a held
+   one with a user and a reason; the list becomes step 6's layout file, relation for relation; in a carried room, the maker's well-placed
    things stay as they are.
 6. **Place, the whole room as one layout.** As the owner's city kit places its own parts: never a position
    typed, tried or searched for; every thing stands by a relation to something already there, its place computed
@@ -154,8 +158,14 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    (starting point). Then
    `python -m tools.places interiors <place> check --space <room> --session`.
 8. **Loop** steps 5 to 7 until the inspector, the check and the study comparison are all clean. Each round's fault
-   list is written down; a round that does not shrink it changes the method (another piece, another spot, another
-   part of the plan, or the tool fault named to the agent that owns the tool), never the same stroke again.
+   list is written down, each fault against the level that made it, and cured there: a piece that faces the wrong
+   way or sits off its wall everywhere is the furniture kit's measure of that piece; chairs too far from every
+   table, or a member that never fits, is the arrangement or how the tool lays it; this table in the wrong corner
+   is this room's layout. A fault of the first two kinds goes to the agent that owns the tool, with the layout
+   line and the output line, and its cure is checked in a second, different room before it counts. A round that
+   does not shrink the list changes the method (another arrangement, another face, another part of the plan),
+   never the same line again; a composition that reads poorly is laid out again from the plan, not mended thing by
+   thing.
 9. **Pictures to the lead** at the end of every round: a batch of the round's stills, each beside the study of its
    view, captioned (place, room, view, round, what changed), by absolute path, as many as the lead can read in one
    look; the lead shows them to the owner.
