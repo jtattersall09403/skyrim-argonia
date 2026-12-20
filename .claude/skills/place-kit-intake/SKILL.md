@@ -126,8 +126,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    nearest foot, rounded to the 8-unit step; `ours` is our live ground
    (`tools.newworld.world.relief_read.path(out, "heightmap")`, never the base heightmap). Measured at South Watch:
    steps over 64 units between neighbours fall from 343 to 126, and every foot stands as before.
-5. `python -m tools.places.kit_ground` gives each cell to the one place whose pin is nearest its middle and writes
-   its `land.jsonl` rows `by: "kit"`. A vertex on the edge of two cells is written in both with its one value; no
+5. `python -m tools.places.kit_ground` gives each cell to the one place whose kit rows already hold it, else to the
+   place whose pin is nearest its middle, and writes its `land.jsonl` rows `by: "kit"`. A vertex on the edge of two cells is written in both with its one value; no
    other place writes in a cell it does not hold. The province's base is never touched.
 6. Test the ground before writing it: at the feet of every kit piece the ground meets the foot or stands over it.
 7. The kit's ground paint (`ProjectDraft/ground-intent.json`, textures by editor id) goes to each place's

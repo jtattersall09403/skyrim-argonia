@@ -28,8 +28,11 @@ def nearest(pins: dict[str, tuple[float, float]], x: float, y: float) -> str:
     return min(sorted(pins), key=lambda p: (pins[p][0] - x) ** 2 + (pins[p][1] - y) ** 2)
 
 
-def rows_by_place(X, Y, applied_m, pins: dict[str, tuple[float, float]], why: str = WHY) -> dict[str, list[dict]]:
-    """{place: land rows}. dz in units rounded to the 8-unit height step; zero changes left out."""
+def rows_by_place(X, Y, applied_m, pins: dict[str, tuple[float, float]], why: str = WHY,
+                  held: dict | None = None) -> dict[str, list[dict]]:
+    """{place: land rows}. dz in units rounded to the 8-unit height step; zero changes left out. A cell one place's
+    kit rows already hold stays that place's (`held`: {cell: place}), as navgroup.owners gives it, so a rerun for one
+    place never hands a cell to a neighbour whose rows are not rewritten; only an unheld cell goes to the nearest pin."""
     dz = np.round(np.asarray(applied_m) * UNITS / 8.0) * 8.0
     cells: dict[tuple[int, int], dict[tuple[int, int], float]] = {}
     for gx_f, gy_f, d in zip(np.ravel(X), np.ravel(Y), np.ravel(dz)):
@@ -44,10 +47,22 @@ def rows_by_place(X, Y, applied_m, pins: dict[str, tuple[float, float]], why: st
     out: dict[str, list[dict]] = {p: [] for p in pins}
     for (cx, cy), verts in sorted(cells.items()):
         mx, my = (cx + 0.5) * CELL, (cy + 0.5) * CELL
-        owner = nearest(pins, mx, my)
+        owner = (held or {}).get((cx, cy)) or nearest(pins, mx, my)
         out[owner].append({"cell": [cx, cy], "verts": [[r, c, v] for (r, c), v in sorted(verts.items())],
                            "why": why, "by": "kit"})
     return out
+
+
+def held_cells(pins: dict, places: Path | None = None) -> dict[tuple[int, int], str]:
+    """{cell: place} for each cell exactly one of the pinned places' land.jsonl holds by kit rows."""
+    seen: dict[tuple[int, int], set] = {}
+    for p in pins:
+        f = (places or ROOT / "newworld" / "places") / p / "land.jsonl"
+        for line in (f.read_text().splitlines() if f.exists() else []):
+            r = json.loads(line) if line.strip() else {}
+            if r.get("by") == "kit":
+                seen.setdefault(tuple(r["cell"]), set()).add(p)
+    return {c: next(iter(h)) for c, h in seen.items() if len(h) == 1}
 
 
 BAND = 8   # vertices over which the kit's height falls to our untouched ground, from the nearest grounded foot
@@ -144,9 +159,10 @@ def _run(a) -> int:
         ours = lambda gx, gy: float(H[g.cy_top * 32 + 32 - gy, gx - g.cx0 * 32])   # noqa: E731 - units
         ch = land_change(land, region, ours, feet, a.band)
         keys = sorted(ch)
-        got = rows_by_place([k[0] * STEP for k in keys], [k[1] * STEP for k in keys], [ch[k] / UNITS for k in keys], pins)
+        got = rows_by_place([k[0] * STEP for k in keys], [k[1] * STEP for k in keys], [ch[k] / UNITS for k in keys], pins,
+                            held=held_cells(pins))
     else:
-        got = rows_by_place(z["X"], z["Y"], z["applied"], pins)
+        got = rows_by_place(z["X"], z["Y"], z["applied"], pins, held=held_cells(pins))
     for place, rows in got.items():
         n = sum(len(r["verts"]) for r in rows)
         print(f"{place}: {len(rows)} cells, {n} vertices changed")

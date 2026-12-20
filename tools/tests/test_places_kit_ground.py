@@ -12,3 +12,11 @@ def test_the_kit_height_holds_under_the_feet_and_falls_to_ours_inside_the_region
     assert 0 < got[(9, 5)] < got[(7, 5)] < 800.0      # falling away from it
     assert (5 + 9, 5) not in got                      # past the band: ours untouched
     assert all(gx < 30 for gx, _ in got)              # never outside the region
+
+
+def test_a_cell_a_place_already_holds_stays_its_own_whatever_the_pins():
+    from tools.places.kit_ground import rows_by_place
+    pins = {"a": (0.0, 0.0), "b": (100000.0, 0.0)}
+    far = 90000.0   # nearest b's pin, but a holds the cell
+    got = rows_by_place([far], [0.0], [1.0], pins, held={(21, 0): "a", (21, -1): "a"})
+    assert [r["cell"] for r in got["a"]] and not got["b"]
