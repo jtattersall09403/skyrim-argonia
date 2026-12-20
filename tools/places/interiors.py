@@ -202,7 +202,7 @@ def shell_cut_depth(s, b, margin: float = BLEED) -> float:
                 and under[np.argmax(under[:, 0]), 1] < 0):
             keep.append(p)
     if len(keep) < 3:
-        return 0.0
+        return wall   # no shell point inside b's solid: a standing face through b's plan still cuts it
     keep = np.asarray(keep)
     under, top = b.at_many(keep[:, :2], "under"), b.at_many(keep[:, :2], "top")
     depth = np.minimum(keep[:, 2] - under, top - keep[:, 2])
