@@ -2229,8 +2229,9 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
         if c in ship:
             continue
         rec = base64.b64decode(e["navm"])
-        kept.append({"fid": struct.unpack_from("<I", rec, 12)[0], "space": "exterior",
+        kept.append({"fid": struct.unpack_from("<I", rec, 12)[0], "space": "exterior", "cell": list(c),
                      "nv": nvnm.decode(next(p for s, p in subrecords(rec[24:]) if s == b"NVNM"))})
+    seam["relinked_neighbours"] = relink_neighbours(mine, kept, nvmis)
     if carry is not None:   # a wholesale place's own mesh in its footprint (carried_navmesh); its links are made below
         seam["carried"] = carry(mine)
     if walk:                # the owner's walking zones (walk.jsonl), after the hand-change rules
@@ -2362,6 +2363,46 @@ def shipped_differ(ship: set, differ: set) -> set:
                 got.add(c)
                 grow = True
     return got
+
+
+def relink_neighbours(mine: list[dict], kept: list[dict], nvmis: dict) -> list[list[int]]:
+    """A world mesh beside a shipped one whose edge links name the shipped mesh's triangles as the world had them (a
+    triangle the new mesh does not have, or one that does not link back) is shipped too, as an override of that world
+    mesh: unlink_one_way then opens its stale links and join_seams pairs its edges with the new triangles. Only the
+    world meshes that link into a shipped one are taken; every other stays as the world has it. Returns their cells.
+    2026-12-20: Gideon's check failed 134 links of 604DEE and 604D19 into the re-meshed 604DEF and 604D1A."""
+    from tools.navmesh import nvnm
+    shipped = {n["fid"] & 0xFFFFFF: n for n in mine if n["space"] == "exterior"}
+    took = []
+    for o in kept:
+        nv = o["nv"]
+        stale = False
+        for t in nv.tris:
+            for q in range(3):
+                if not t["flags"] & nvnm.EDGE_LINK[q]:
+                    continue
+                L = nv.links[t["e"][q]]
+                n = shipped.get(int(L["navm"]) & 0xFFFFFF)
+                if n is None:
+                    continue
+                tt, me = int(L["tri"]), o["fid"] & 0xFFFFFF
+                if not 0 <= tt < len(n["nv"].tris):
+                    stale = True
+                else:
+                    u = n["nv"].tris[tt]
+                    stale = not any(u["flags"] & nvnm.EDGE_LINK[r] and int(n["nv"].links[u["e"][r]]["navm"]) & 0xFFFFFF == me
+                                    for r in range(3))
+                if stale:
+                    break
+            if stale:
+                break
+        if stale:
+            mine.append({"fid": o["fid"], "nv": nv, "space": "exterior", "cell": o["cell"], "nvmi": nvmis.get(o["fid"])})
+            took.append(o["cell"])
+    if took:
+        ids = {id(m) for m in mine}
+        kept[:] = [o for o in kept if id(o) not in ids and o["cell"] not in took]
+    return took
 
 
 def unlink_one_way(navs: list[dict], kept: list[dict] = ()) -> int:

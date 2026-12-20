@@ -126,3 +126,30 @@ def test_a_far_cell_unlike_the_worlds_is_shipped_only_when_it_touches_the_shippe
     ship = {(0, 0), (0, 1)}
     differ = {(0, 2), (0, 3), (0, 5), (1, 1)}
     assert B.shipped_differ(ship, differ) == {(0, 2), (0, 3), (1, 1)}   # (0, 5) keeps the world's mesh
+
+
+def test_a_world_mesh_linking_into_a_remeshed_cell_is_shipped_and_linked_again():
+    """2026-12-20: Gideon's check failed 134 links of world meshes beside re-meshed cells into triangles the new mesh
+    does not have. The world mesh is shipped as an override, its stale links opened and its edges joined again."""
+    a = {"fid": 0x10, "space": "exterior", "cell": [0, 0], "nv": cell_mesh(0, 100)}      # ours, re-meshed
+    w = {"fid": 0x11, "space": "exterior", "cell": [1, 0], "nv": cell_mesh(4096, 100)}   # the world's, beside it
+    far = {"fid": 0x12, "space": "exterior", "cell": [5, 0], "nv": cell_mesh(5 * 4096, 100)}
+    w["nv"].links = np.array([(nvnm.PORTAL, 0x10, 7)], nvnm.LINK)    # a triangle the new mesh does not have
+    w["nv"].tris["e"][1][2] = 0
+    w["nv"].tris["flags"][1] |= nvnm.EDGE_LINK[2]
+    mine, kept = [a], [w, far]
+    assert B.relink_neighbours(mine, kept, {0x11: b"nvmi"}) == [[1, 0]]
+    assert [m["fid"] for m in mine] == [0x10, 0x11] and kept == [far] and mine[1]["nvmi"] == b"nvmi"
+    assert B.unlink_one_way(mine, kept) == 1
+    assert B.join_seams(mine) == 1
+    tw = w["nv"].tris[1]
+    assert tw["flags"] & nvnm.EDGE_LINK[2] and w["nv"].links[tw["e"][2]]["navm"] == 0x10
+    assert w["nv"].links[tw["e"][2]]["tri"] == 0
+
+
+def test_a_world_mesh_whose_links_answer_stays_the_worlds():
+    a = {"fid": 0x10, "space": "exterior", "cell": [0, 0], "nv": cell_mesh(0, 100)}
+    w = {"fid": 0x11, "space": "exterior", "cell": [1, 0], "nv": cell_mesh(4096, 100)}
+    assert B.join_seams([a, w]) == 1                  # both sides linked edge for edge
+    kept = [w]
+    assert B.relink_neighbours([a], kept, {}) == [] and kept == [w]
