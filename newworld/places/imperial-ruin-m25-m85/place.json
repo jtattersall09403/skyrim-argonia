@@ -147,7 +147,7 @@
   "accepted_faults": [
    {
     "id": "imperial-ruin-m25-m85.LOOK018XCPLACE",
-    "fault": "floats over what is under it",
+    "fault": "floats",
     "why": "The lookout's sack stands on the tower's open lantern floor (the kit's drum, its floor at z about 1003, where the boss stands at 1004); its foot is at 1003. The float test measures from the land 515 below and does not take the drum's lantern floor as support. Seen sitting on the floor's flags in the still from the east."
    }
   ]

@@ -782,3 +782,11 @@ def test_the_fast_phase_leaves_a_stale_acceptance_to_the_built_check():
     from tools.places.draft.check import fast_overlap_fails
     fails = ["a stands inside b", "stale accepted entry overlap ['x', 'y']: no finding names them now; delete it"]
     assert fast_overlap_fails(fails) == ["a stands inside b"]
+
+
+def test_a_viaduct_is_a_walkway_over_water():
+    """The city kit's viaducts (arggidviaduct_*.nif) carry the Watch Track over the delta channel: a street over them
+    crosses water on a walkway."""
+    from tools.places.draft import paths
+    assert paths.walked({"model": "argonia/gideon/arggidviaduct_cfbd28806.nif"})
+    assert not paths.walked({"model": "argonia/gideon/arggidwatchdrum.nif"})

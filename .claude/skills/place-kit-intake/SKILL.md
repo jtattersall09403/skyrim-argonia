@@ -126,6 +126,17 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
    own grassed ground either side.
 5. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
    cross the waterline, since the kit lays its quays and canals by design.
+6. Read the patch's edges with the neighbour places' land rows loaded (each place's studio shows only its own rows,
+   so a neighbour's kit cell looks unpatched there: a false cliff). Every vertex has one value in every cell and
+   every place that writes it; the draft check (`tools.places.draft.landshare`) refuses two. Where two kit places
+   disagree, the kit's own after-ground wins and is written in both places' rows.
+7. Where the patch still ends in a dry cliff against the world's ground, feather it in rows of the place's own,
+   marked `feather_of: "kit-edge"` and `by: "agent"`. Write them only in cells no other place holds, within 12
+   vertices of the kit's edge, and never across the waterline. Each vertex takes, at most, an edge vertex's own change
+   falling linearly to nothing 13 vertices away, in the same direction. A kit vertex copied into a cell of the place
+   takes the kit's value exactly. The draft check holds feather rows to exactly this and every other row to the
+   plain patch bound. A cliff that remains is the world's own (the ground round it is as steep) or a bank at the
+   water's edge; report it with its measure.
 
 ## 6. Records to what is built
 

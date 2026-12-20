@@ -317,7 +317,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         bound = land_bound(p, place)
         for row, col, dz in p["verts"]:
             points += 1
-            if abs(dz) > bound + 0.5:
+            if p.get("feather_of") is None and abs(dz) > bound + 0.5:   # a feather is judged by landshare
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) changes the ground by {dz:.0f} (bound {bound:.0f})")
             gx, gy = cx * 32 + col, cy * 32 + row
             h0 = G0.vertex(gx, gy)
@@ -325,6 +325,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             if p.get("by") != "kit" and h0 is not None and w is not None and (h0 < w) != (h0 + dz < w):
                 # the kit's delta lays land and water by design (its quays, canals and moats)
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) moves the ground across the waterline")
+    from tools.places.draft import landshare                # one value per vertex across places; the kit edge's feather
+    others = landshare.neighbours(place_id, places, land)
+    bad += landshare.clashes(place_id, land, others) + landshare.feather_faults(land, others)
     summary["patch_cells"], summary["patch_points"] = len(land), points
     summary["patch_largest"] = max((abs(v[2]) for p in land for v in p["verts"]), default=0.0)
 
