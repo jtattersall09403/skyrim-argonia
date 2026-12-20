@@ -27,7 +27,8 @@ static class C
         var assets = Path.Combine(Path.GetDirectoryName(Data)!, "newworld-assets");
         return (Directory.Exists(mods) ? Directory.EnumerateDirectories(mods).Order(StringComparer.Ordinal).Select(d => Path.Combine(d, file)).FirstOrDefault(File.Exists) : null)
             ?? (Directory.Exists(assets) ? Directory.EnumerateDirectories(assets).Order(StringComparer.Ordinal).Select(d => Path.Combine(d, file)).FirstOrDefault(File.Exists) : null)
-            ?? throw new FileNotFoundException($"{file} not in {Data}, the staged mods nor the asset mods");
+            ?? (File.Exists(Path.Combine(Path.GetFullPath("out"), file)) ? Path.Combine(Path.GetFullPath("out"), file) : null)   // our own built plugins
+            ?? throw new FileNotFoundException($"{file} not in {Data}, the staged mods, the asset mods nor out/");
     }
 
     static readonly Dictionary<string, ISkyrimModDisposableGetter> open = new(StringComparer.OrdinalIgnoreCase);

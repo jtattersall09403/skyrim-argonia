@@ -141,6 +141,7 @@ static class NewWorld
         "pluginpath" => PrintPath(ForeignCopy.PluginPath(a[1], a[2])),
         "addon-selftest" => ForeignCopy.AddonSelfTest(),
         "copyname-selftest" => ForeignCopy.CopyNameSelfTest(a[1], a[2], a[3..]),
+        "ownplugin-selftest" => ForeignCopy.OwnPluginSelfTest(a[1], a[2]),
         _ => throw new ArgumentException("newworld write|check"),
     };
 

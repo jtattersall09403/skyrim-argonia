@@ -61,7 +61,7 @@ sealed class ForeignCopy : IDisposable
         return plugins[file] = SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE, Survey.Localized(path));  // a copy keeps its name
     }
 
-    /// Where a plugin a record names lies: Data, the staged mods, the asset mods, the catalogue's unpacked plugins;
+    /// Where a plugin a record names lies: Data, the staged mods, the asset mods, the catalogue's unpacked plugins, out/;
     /// by its name as written, then in any case. `newworld pluginpath <data> <file>` prints it.
     public static string PluginPath(string data, string file)
     {
@@ -78,12 +78,16 @@ sealed class ForeignCopy : IDisposable
             var unpacked = Path.GetFullPath("out/places/catalogue/plugins");
             if (path == "" && Directory.Exists(unpacked))
                 path = Directory.EnumerateDirectories(unpacked).Order(StringComparer.Ordinal).Select(d => Path.Combine(d, file)).FirstOrDefault(File.Exists) ?? "";
+            // then our own built plugins (out/: Argonia.esp's spell tomes on a court mage's list), as extract.search_dirs
+            var ours = Path.Combine(Path.GetFullPath("out"), file);
+            if (path == "" && File.Exists(ours))
+                path = ours;
             // a record names its plugin in any case ("journey to baan malur.esp"); the disk's file is in its own
             if (path == "")
                 path = new[] { data, mods, assets, unpacked }.Where(Directory.Exists)
                     .SelectMany(d => d == data ? (IEnumerable<string>)new[] { d } : Directory.EnumerateDirectories(d).Order(StringComparer.Ordinal))
                     .SelectMany(d => Directory.EnumerateFiles(d)).FirstOrDefault(f => string.Equals(Path.GetFileName(f), file, StringComparison.OrdinalIgnoreCase)) ?? "";
-            if (path == "") throw new FileNotFoundException($"{file} not in {data}, the staged mods, the asset mods nor the catalogue's unpacked plugins ({unpacked}; a worktree needs the main tree's out/places/catalogue linked into its own out/places/)");
+            if (path == "") throw new FileNotFoundException($"{file} not in {data}, the staged mods, the asset mods, out/ nor the catalogue's unpacked plugins ({unpacked}; a worktree needs the main tree's out/places/catalogue linked into its own out/places/)");
         }
         return path;
     }
@@ -294,8 +298,36 @@ sealed class ForeignCopy : IDisposable
     {
         if (fk.ModKey == mod.ModKey) return true;
         if (!masterKeys.TryGetValue(fk.ModKey, out var ks))
-            masterKeys[fk.ModKey] = ks = Plugin(fk.ModKey.FileName).EnumerateMajorRecords().Select(r => r.FormKey).ToHashSet();
+        {
+            try { ks = Plugin(fk.ModKey.FileName).EnumerateMajorRecords().Select(r => r.FormKey).ToHashSet(); }
+            catch (FileNotFoundException e)
+            {   // refused with the record and why, never a crash deep in a copy
+                throw new InvalidDataException($"foreign copy refused: {fk} names {fk.ModKey.FileName}, a master of this "
+                    + $"plugin that cannot be read ({e.Message}); a record of our own plugins is linked by mastering it, never copied");
+            }
+            masterKeys[fk.ModKey] = ks;
+        }
         return ks.Contains(fk);
+    }
+
+    /// `newworld ownplugin-selftest <dir holding Argonia.esp> <form key>`: a record of our own plugin, its plugin an
+    /// allowed master, is linked as it is (never copied); the same key with its plugin missing is refused with why.
+    public static int OwnPluginSelfTest(string data, string key)
+    {
+        var fk = FormKey.Factory(key);
+        var mod = new SkyrimMod(ModKey.FromNameAndExtension("ArgoniaOwnTest.esp"), SkyrimRelease.SkyrimSE);
+        using var fc = new ForeignCopy(mod, [fk.ModKey], data, 0x800);
+        var linked = fc.Get(fk, fk.ModKey.FileName) == fk && !mod.EnumerateMajorRecords().Any();
+        var gone = FormKey.Factory($"{fk.IDString()}:ArgoniaMissing.esp");
+        var empty = Directory.CreateTempSubdirectory("ownplugin-selftest").FullName;
+        using var fc2 = new ForeignCopy(mod, [gone.ModKey], empty, 0x800);
+        string refused = "";
+        try { fc2.Exists(gone); } catch (InvalidDataException e) { refused = e.Message; }
+        Directory.Delete(empty);
+        Console.WriteLine($"linked: {linked}; refused: {refused}");
+        var ok = linked && refused.Contains("foreign copy refused");
+        Console.WriteLine($"ownplugin selftest: {(ok ? "PASS" : "FAIL")}");
+        return ok ? 0 : 1;
     }
 
     void DropDangling(IMajorRecord dup)

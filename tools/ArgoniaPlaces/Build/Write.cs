@@ -29,7 +29,13 @@ using Noggog;
 
 static class Write
 {
-    public static readonly string[] Masters = { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Black Marsh.esm" };
+    public static readonly string[] BaseMasters = { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Black Marsh.esm" };
+    /// Our own plugin that loads before this one on the play machine (infra/gpu-box/stack.ps1 $OursPlugins: Argonia.esp
+    /// first, ArgoniaNWPlaces.esp after the world file): a record of it a plan names (a spell tome on a court mage's
+    /// list) is linked by mastering it, never copied.
+    public const string OwnPlugin = "Argonia.esp";
+    /// The masters this write reads: BaseMasters, and OwnPlugin when a plan names one of its records (Run sets it).
+    public static string[] Masters = BaseMasters;
     public const uint CopyFirst = 0x001000;  // ForeignCopy's range: below every place block (0x10000 on)
     public const uint FixedLast = 0x00FFFF;  // records made to hold nothing levelled: from the top of that range down
 
@@ -130,6 +136,8 @@ static class Write
 
     public static int Run(string esp, string worldEsm, string[] shards)
     {
+        if (shards.Any(f => File.Exists(f) && File.ReadAllText(f).Contains($"\"{OwnPlugin}:", StringComparison.OrdinalIgnoreCase)))
+            Masters = [.. BaseMasters, OwnPlugin];
         var sw = Stopwatch.StartNew();
         var lap = 0.0;
         void Phase(string what) { var t = sw.Elapsed.TotalSeconds; Console.WriteLine($"write: phase {what} {t - lap:F1} s, working set {Process.GetCurrentProcess().WorkingSet64 / 1048576} MB, peak {Process.GetCurrentProcess().PeakWorkingSet64 / 1048576} MB"); lap = t; }
