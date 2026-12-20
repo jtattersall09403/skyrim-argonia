@@ -125,8 +125,10 @@ def key(place: str, room: str, view: str, plan: str, pieces: str, carried: bool 
     return hashlib.sha256(json.dumps([place, room, view, shell, plan, pieces, carried]).encode()).hexdigest()[:16]
 
 
-def render(place: str, room: str, view: str, carried: bool = False) -> Path:
-    cmd = [sys.executable, "-m", "tools.places", "look", place, "in", room, "view", view, "--plain"]
+def render(place: str, room: str, view: str, carried: bool = False, lit: bool = True) -> Path:
+    """The view drawn with the neutral fill light (`--lit`) so shape and placing can be read; lit=False draws the
+    room's own light only."""
+    cmd = [sys.executable, "-m", "tools.places", "look", place, "in", room, "view", view, "--plain"] + (["--lit"] if lit else [])
     r = subprocess.run(cmd if carried else cmd + ["--empty"],
                        capture_output=True, text=True, timeout=900)
     try:   # the look prints its answer as one indented JSON object, after any start-up lines

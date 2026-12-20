@@ -68,7 +68,8 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    [what goes in a room](../../../docs/design/room-programme.md), The plan, says; the list is saved as `held.md`.
    The plan's pieces come only from it; a thing nobody holds is a lack, written down, never stood in for.
 4. **Studies.** `python -m tools.places study <place> in <room> --plan <plan.md> --pieces <held.md> --view <view>`
-   for each view that judges the room (the family reference says which): one generated image per view of the real
+   for each view that judges the room (the family reference says which), drawn lit (`--lit`, the tool's default) so
+   shape reads: one generated image per view of the real
    empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only; a carried room is studied as carried, not empty (starting point). A study is
    inspiration for composition, grouping, fullness and what hangs on the walls, never a list of what must be there:
    a thing in it we do not hold, or the plan does not give a user, stays out. Studies are working files outside the
@@ -88,8 +89,9 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    piece gets a still from the way in, and its fault is mended before the next. A bare shell fills reserves and learnt spots first; a carried room
    uses the maker's own spots first and never moves what the maker placed well (starting point). The rules of
    [setting things](references/setting-things.md) hold throughout.
-7. **Inspect.** Same views as the studies. First cold: an `inspector` agent, given only the room's kind of place in
-   one line, opens every still cut into enlarged tiles (a dark room's stills drawn lit for shape, `--lit`; its darkness is judged in the game) and lists what is placed badly (clipping, hovering, sunk,
+7. **Inspect.** Same views as the studies, drawn lit (`--lit`) so every thing's shape and seat read, plus one still
+   per view in the room's own light to show how it is truly lit. First cold: an `inspector` agent, given only the room's kind of place in
+   one line, opens every still cut into enlarged tiles (a dark room's darkness is judged in the game) and lists what is placed badly (clipping, hovering, sunk,
    floating, nonsensical, alone, blocking a way), ranked by how fast a player sees it. Then beside the studies, by the
    placing agent: composition, grouping, fullness for the family, the walls; a carried room also before against after
    (starting point). Then
