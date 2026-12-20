@@ -26,4 +26,8 @@ seams PASS, probe --all 0, lanecheck PASS. The draft check's build phase needs g
   moving the piece.
 - The ground stays as on main until South Watch's agent settles the shared ground.
 
-**Next.** Rooms wait on the placing tool's second-room proof; meanwhile the whole-place plan and each room's layout file as relations (place-interiors 1-5, haunted ruin), no placing. p08 (the Gaol's inner gate leaves), and the GG01 ghost trial in the game.
+**Room plans (place-interiors 1-5, no placing).** In ~/.argonia/state/giovesse-room-plans/: _whole.md (haunted
+ruin), Outshut1-3.md and Gaol.md, each with its study-read Design section, and their layout files as relations
+(13, 14, 15 and 25 things). Lacks held nowhere: shackles, bone piles, cobwebs, broken furniture, a Murkmire fish basket.
+
+**Next.** Furnish the four rooms from the layout files once the placing tool has proved its second room.
