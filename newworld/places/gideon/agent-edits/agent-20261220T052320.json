@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T052320",
+ "place_id": "gideon",
+ "name": "Lodge6 roll to floor",
+ "at": "2026-12-20T05:23:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Lodge6",
+   "id": "gideon.LOOK047BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     129.1,
+     6.7,
+     24.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     49.1,
+     6.7,
+     2.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T05:23:20Z"
+  }
+ ]
+}

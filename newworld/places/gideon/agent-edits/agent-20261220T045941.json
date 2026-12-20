@@ -1,0 +1,569 @@
+{
+ "save_id": "agent-20261220T045941",
+ "place_id": "gideon",
+ "name": "beds by use-space rule, part 1",
+ "at": "2026-12-20T04:59:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "BathInn",
+   "id": "gideon.LOOK001BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -163.31,
+     138.5,
+     237.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -163.31,
+     138.5,
+     237.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Custody",
+   "id": "gideon.LOOK003BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     21.48,
+     133.29,
+     238.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     14.81,
+     107.31,
+     238.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Custody",
+   "id": "gideon.LOOK004BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -107.35,
+     135.64,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -107.35,
+     135.64,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Custody",
+   "id": "gideon.LOOK005BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     217.4,
+     128.2,
+     0.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     197.48,
+     143.42,
+     0.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home14",
+   "id": "gideon.LOOK006BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -338.47,
+     169.63,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -338.47,
+     153.63,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home31",
+   "id": "gideon.LOOK023BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     267.98,
+     -4.48,
+     238.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     251.98,
+     -4.48,
+     238.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeDyer",
+   "id": "gideon.LOOK037BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     428.29,
+     4.8,
+     237.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     412.29,
+     4.8,
+     237.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeWeaver",
+   "id": "gideon.LOOK041BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -264.4,
+     -49.1,
+     237.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -264.4,
+     -49.1,
+     237.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Lodge1",
+   "id": "gideon.LOOK043BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     80.9,
+     140.4,
+     0.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     80.9,
+     108.4,
+     0.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Lodge2",
+   "id": "gideon.LOOK044BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -140.2,
+     6.0,
+     0.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -124.2,
+     6.0,
+     0.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Lodge6",
+   "id": "gideon.LOOK047BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     129.1,
+     6.7,
+     24.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     129.1,
+     6.7,
+     24.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Lodge8",
+   "id": "gideon.LOOK049BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     137.8,
+     -5.0,
+     0.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     137.8,
+     -5.0,
+     0.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-20T04:59:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Retreat",
+   "id": "gideon.LOOK051BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77.07,
+     16.73,
+     1.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77.07,
+     -15.27,
+     1.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-20T04:59:41Z"
+  }
+ ]
+}

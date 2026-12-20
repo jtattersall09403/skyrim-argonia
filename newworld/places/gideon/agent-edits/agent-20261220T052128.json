@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261220T052128",
+ "place_id": "gideon",
+ "name": "beds by use-space rule, part 2",
+ "at": "2026-12-20T05:21:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "BathInn",
+   "id": "gideon.LOOK001BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -163.31,
+     138.5,
+     237.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -115.31,
+     122.5,
+     237.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T05:21:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home36",
+   "id": "gideon.LOOK028BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -220.99,
+     -46.01,
+     237.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     51.01,
+     49.99,
+     236.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T05:21:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeWeaver",
+   "id": "gideon.LOOK041BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -264.4,
+     -49.1,
+     237.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -264.4,
+     -49.1,
+     237.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T05:21:28Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeWeaver",
+   "id": "gideon.LOOK041BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -264.4,
+     -49.1,
+     237.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     39.6,
+     46.9,
+     236.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T05:21:28Z"
+  }
+ ]
+}

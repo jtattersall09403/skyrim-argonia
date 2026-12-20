@@ -1,0 +1,330 @@
+{
+ "save_id": "agent-20261220T052256",
+ "place_id": "gideon",
+ "name": "four bedrolls",
+ "at": "2026-12-20T05:22:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home23",
+   "id": "gideon.LOOK015BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B430",
+    "pos": [
+     -216.83,
+     -35.12,
+     238.09
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a single bed at the kit's bed spot of Home23 (kit_intake spots), for Faendir",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03B3CC",
+    "pos": [
+     -216.83,
+     -35.12,
+     238.09
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "no clear floor in this room takes the single bed by the use-space rule; a bedroll does, as Skyrim's poor homes sleep on them",
+    "swapped_from": "Skyrim.esm:03B430"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T05:22:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home23",
+   "id": "gideon.LOOK015BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -216.83,
+     -35.12,
+     238.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -216.83,
+     -51.12,
+     238.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T05:22:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home37",
+   "id": "gideon.LOOK029BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DD",
+    "pos": [
+     -243.38,
+     -34.29,
+     237.95
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home37 (kit_intake spots), for Uta-Meeh",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03B3CC",
+    "pos": [
+     -243.38,
+     -34.29,
+     237.95
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "no clear floor in this room takes the single bed by the use-space rule; a bedroll does, as Skyrim's poor homes sleep on them",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T05:22:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home37",
+   "id": "gideon.LOOK029BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -243.38,
+     -34.29,
+     237.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -243.38,
+     -34.29,
+     237.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T05:22:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home38",
+   "id": "gideon.LOOK030BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DD",
+    "pos": [
+     -194.34,
+     -39.57,
+     237.89
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's bed spot of Home38 (kit_intake spots), for Tavius Sharp-Tooth",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03B3CC",
+    "pos": [
+     -194.34,
+     -39.57,
+     237.89
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "no clear floor in this room takes the single bed by the use-space rule; a bedroll does, as Skyrim's poor homes sleep on them",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T05:22:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home38",
+   "id": "gideon.LOOK030BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -194.34,
+     -39.57,
+     237.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -194.34,
+     -55.57,
+     237.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T05:22:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home41",
+   "id": "gideon.LOOK032BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03B430",
+    "pos": [
+     -298.92,
+     6.91,
+     237.91
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a single bed at the kit's beds spot of Home41 (kit_intake spots), for Khajiit-Who-Strikes",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03B3CC",
+    "pos": [
+     -298.92,
+     6.91,
+     237.91
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "no clear floor in this room takes the single bed by the use-space rule; a bedroll does, as Skyrim's poor homes sleep on them",
+    "swapped_from": "Skyrim.esm:03B430"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T05:22:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home41",
+   "id": "gideon.LOOK032BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -298.92,
+     6.91,
+     237.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -282.92,
+     6.91,
+     237.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T05:22:56Z"
+  }
+ ]
+}
