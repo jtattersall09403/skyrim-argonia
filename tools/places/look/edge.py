@@ -158,10 +158,12 @@ def run(sc, pos, o, sess, place_one, clear) -> list[dict]:
 
 
 def half(q) -> float:
-    """A dressing piece's half-width in plan, as the seams check reads it from its footprint (sqrt of its area, halved)."""
-    from tools.places import shape
-    S = shape.posed(q)
-    return math.sqrt(max(float((S.hi[0] - S.lo[0]) * (S.hi[1] - S.lo[1])), 0.0)) / 2
+    """A dressing piece's half-width in plan exactly as the seams check reads it (seams.half_width): its mesh
+    footprint's area (placemap.footprint), never its box, at its scale."""
+    from tools.places import placemap
+    m = q.get("m") or [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]
+    scale = math.hypot(m[0][0], m[1][0], m[2][0]) or 1.0
+    return seams.half_width(placemap.footprint(q.get("model") or ""), {"scale": scale})
 
 
 def small(q) -> bool:
