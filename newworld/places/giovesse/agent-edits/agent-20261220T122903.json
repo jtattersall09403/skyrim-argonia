@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261220T122903",
+ "place_id": "giovesse",
+ "name": "the keykeeper's bench out of the hidden nook",
+ "at": "2026-12-20T12:29:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK023FTPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK023FTPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -234140.0,
+     4076.0,
+     934.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bench by the keykeeper's door where Neetra-Lai meets the visitors she guides into the ruin",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T12:29:03Z"
+  }
+ ]
+}

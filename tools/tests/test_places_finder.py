@@ -103,3 +103,23 @@ def test_a_seat_pushed_under_its_table_is_no_cut_and_one_over_it_is():
     over = dict(under, m=xform.matrix([0, 0, 40], [0, 0, 0], 1))   # through the table top
     assert interiors.tucks(under, table)
     assert not interiors.tucks(over, table)
+
+
+def test_an_outdoor_thing_is_kept_out_of_a_walks_corridor():
+    """Giovesse's common: the outdoor finder put a bench, baskets, a sack and a chopping block in the walks from the
+    hut doors, which the ways check then failed. The corridor is half the walk's width plus a walker's shoulder."""
+    from tools.places import finder, shape
+    shape.register("test/fw_crate.nif", *shape_box(20))
+    walks = [("w1", [(0.0, 0.0), (1000.0, 0.0)], 70 / 2 + 32)]
+    crate = {"id": "c", "kind": "static", "model": "test/fw_crate.nif", "lo": [-20, -20, 0], "hi": [20, 20, 40],
+             "m": [[1, 0, 0, 500], [0, 1, 0, 60], [0, 0, 1, 0], [0, 0, 0, 1]]}
+    assert finder.in_a_walk(crate, walks) == "w1"            # its near side 40 from the line, inside 67
+    crate["m"] = [[1, 0, 0, 500], [0, 1, 0, 120], [0, 0, 1, 0], [0, 0, 0, 1]]
+    assert finder.in_a_walk(crate, walks) is None             # 100 from the line
+
+
+def shape_box(h):
+    import numpy as np
+    from tools.places import shape
+    T = shape.box_tris([-h, -h, 0], [h, h, 2 * h]).reshape(-1, 3, 3)
+    return T.reshape(-1, 3), np.arange(len(T) * 3).reshape(-1, 3)

@@ -230,6 +230,35 @@ def fits(sc, bases: list[str], *, near, wall=False, spot=None, within=None, rot:
     return sorted(out, key=lambda r: (not r["fits"], r.get("from_point", 0)))
 
 
+NO_BODY = ("tree", "groundcover", "grass", "light", "marker")   # nothing a walker bumps into (the ways check's own rule)
+
+
+def walk_corridors(files: dict) -> list[tuple]:
+    """Each of the place's walks as (id, its line's points in plan, half its width plus a walker's shoulder): the
+    corridor the ways check keeps clear (tools/places/ways.py)."""
+    from tools.places import ways
+    return [(w["id"], [tuple(q[:2]) for q in w["points"]], w["width"] / 2 + ways.SHOULDER) for w in ways.ways(files)]
+
+
+def in_a_walk(q: dict, walks: list[tuple]) -> str | None:
+    """The walk whose corridor the posed piece's real triangles reach into, in plan; None when clear of every one."""
+    if not walks:
+        return None
+    from tools.places.look import rays
+    V = rays.world_tris(q).reshape(-1, 3)[:, :2]
+    if not len(V):
+        return None
+    for wid, pts, half in walks:
+        for a, b in zip(pts, pts[1:]):
+            a_, b_ = np.asarray(a, float), np.asarray(b, float)
+            d = b_ - a_
+            L = float(d @ d) or 1.0
+            t = np.clip(((V - a_) @ d) / L, 0.0, 1.0)
+            if float(np.min(np.linalg.norm(V - (a_ + t[:, None] * d), axis=1))) < half:
+                return wid
+    return None
+
+
 def find_out(sc, row: dict, *, near=None, rings: int = 12, within: str | None = None) -> dict:
     """Outdoors, the kit's ground_dress way: spots in rings STEP apart out from the hand's point (the hand's own turn,
     then each quarter turn), its height kept as its seat rule gave it, each dropped unless it cuts no hard neighbour
@@ -255,6 +284,7 @@ def find_out(sc, row: dict, *, near=None, rings: int = 12, within: str | None = 
         on = rays.world_tris(base)
         under = _posed(sc, row)
         sole = float((under or {}).get("lo", [0, 0, 0])[2]) * float(row.get("scale") or 1.0)
+    walks = walk_corridors(getattr(sc, "files", None) or {}) if row.get("kind") not in NO_BODY else []
     why: Counter = Counter()
     tried = 0
     spots = list(_ring_spots(nx, ny, rings * STEP))
@@ -278,6 +308,10 @@ def find_out(sc, row: dict, *, near=None, rings: int = 12, within: str | None = 
             if q is None or not q.get("model"):
                 return {"pose": {"pos": row["pos"], "rot": row.get("rot")}, "tried": 0, "from": "no mesh to judge", "why": {}}
             tried += 1
+            way = in_a_walk(q, walks)
+            if way:
+                why[f"in the walk {way}"] += 1
+                continue
             depth, into = settle.cut(q, hard, getattr(sc, "ground", None))
             if depth > settle.CLEAR:
                 why[f"cuts {into}"] += 1

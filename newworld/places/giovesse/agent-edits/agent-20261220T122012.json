@@ -1,0 +1,365 @@
+{
+ "save_id": "agent-20261220T122012",
+ "place_id": "giovesse",
+ "name": "the common dressed for its users by the finder: the keykeeper's bench, Meeka-Sul's yam basket, sack, tool barrel and hand cart, a bucket at the cistern, firewood and chopping block by the guest hut",
+ "at": "2026-12-20T12:20:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK012FTPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -234439.0,
+     4019.0,
+     933.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.FVF15Z10MJAVK0F0A7F2257JPD",
+     "dz": 9.41
+    },
+    "why": "a bench by the keykeeper's door where Neetra-Lai meets the visitors she guides into the ruin",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK013FTPLACE",
+    "base": "King of the Murkmire.esp:0D8B62",
+    "kind": "clutter",
+    "pos": [
+     -234468.0,
+     3444.0,
+     930.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "Meeka-Sul's barrel of digging tools, for stone and iron out of the walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK013FTPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK013FTPLACE",
+    "base": "King of the Murkmire.esp:0D8B62",
+    "kind": "clutter",
+    "pos": [
+     -234468.0,
+     3444.0,
+     930.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "Meeka-Sul's barrel of digging tools, for stone and iron out of the walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK014FTPLACE",
+    "base": "ArgonianLakeHouse.esl:000005",
+    "kind": "container",
+    "pos": [
+     -234292.0,
+     3905.0,
+     1014.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "giovesse.GD3S4SDX62068T4AETHGRH4MKV",
+     "dz": 90.66
+    },
+    "why": "Meeka-Sul's yam basket by her door, the morning's lift from the beds for Gideon's gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK016FTPLACE",
+    "base": "ArgonianLakeHouse.esl:000005",
+    "kind": "container",
+    "pos": [
+     -234324.0,
+     3953.0,
+     935.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeka-Sul's yam basket by her door, the morning's lift from the beds for Gideon's gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK017FTPLACE",
+    "base": "King of the Murkmire.esp:0D8B62",
+    "kind": "clutter",
+    "pos": [
+     -234300.0,
+     3604.0,
+     936.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeka-Sul's barrel of digging tools, for stone and iron out of the walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK018FTPLACE",
+    "base": "Dawn of Skyrim.esp:0F2082",
+    "kind": "clutter",
+    "pos": [
+     -234886.0,
+     4090.0,
+     935.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the squatters' bucket at the cistern, for drawing water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK019FTPLACE",
+    "base": "King of the Murkmire.esp:0FCD36",
+    "kind": "furniture",
+    "pos": [
+     -234752.0,
+     4302.0,
+     937.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "firewood stacked by the guest hut, against the wall corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK020FTPLACE",
+    "base": "Skyrim.esm:02F590",
+    "kind": "clutter",
+    "pos": [
+     -234776.0,
+     3990.0,
+     937.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the chopping block for the firewood",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK021FTPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:7A0499",
+    "kind": "container",
+    "pos": [
+     -234332.0,
+     3880.0,
+     966.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of yams Meeka-Sul fills for the walk to Gideon",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T12:20:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK022FTPLACE",
+    "base": "Skyrim.esm:01C0C0",
+    "kind": "clutter",
+    "pos": [
+     -234880.0,
+     3540.0,
+     966.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeka-Sul's hand cart for carrying yams and scrap to Gideon's gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T12:20:12Z"
+  }
+ ]
+}
