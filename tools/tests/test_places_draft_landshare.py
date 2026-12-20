@@ -24,20 +24,14 @@ def test_one_vertex_two_values_in_ones_own_cells_is_refused():
     assert L.clashes("us", rows, {})[0]
 
 
-def test_a_feather_eases_from_the_kit_edge_and_falls_away():
-    good = {"cell": [0, 0], "feather_of": "kit-edge", "by": "agent",
-            "verts": [[5, 10 + d, round(-400 * (1 - d / 13) / 8) * 8] for d in range(1, 13)]}
-    assert L.feather_faults([KIT, good]) == []
+def test_a_feather_row_is_refused():
+    rows = [KIT, {"cell": [0, 0], "feather_of": "kit-edge", "by": "agent", "verts": [[5, 14, -8.0]]}]
+    assert L.feather_faults(rows) and not L.feather_faults([KIT])
 
 
-def test_a_feather_steeper_than_the_kit_or_past_the_band_or_the_other_way_fails():
-    rows = [KIT, {"cell": [0, 0], "feather_of": "kit-edge", "by": "agent",
-                  "verts": [[5, 14, -400.0], [5, 30, -8.0], [6, 12, 48.0]]}]
-    bad = L.feather_faults(rows)
-    assert len(bad) == 3
-
-
-def test_a_feather_copy_of_a_kit_vertex_must_equal_it():
-    rows = [KIT, {"cell": [0, 0], "feather_of": "kit-edge", "verts": [[3, 3, -392.0]]}]
-    assert L.feather_faults(rows) and not L.feather_faults([KIT, {"cell": [0, 0], "feather_of": "kit-edge",
-                                                                   "verts": [[3, 3, -400.0]]}])
+def test_a_cell_two_places_write_is_refused(tmp_path):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / "land.jsonl").write_text(json.dumps({"cell": [0, 0], "by": "agent", "verts": [[5, 5, 8.0]]}))
+    ours = [{"cell": [0, 0], "by": "agent", "verts": [[6, 6, 8.0]]}]
+    bad, _ = L.clashes("us", ours, L.neighbours("us", tmp_path, ours))
+    assert any("land cell [0, 0] is written by us and by a" in b for b in bad)

@@ -317,7 +317,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         bound = land_bound(p, place)
         for row, col, dz in p["verts"]:
             points += 1
-            if p.get("feather_of") is None and abs(dz) > bound + 0.5:   # a feather is judged by landshare
+            if abs(dz) > bound + 0.5:
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) changes the ground by {dz:.0f} (bound {bound:.0f})")
             gx, gy = cx * 32 + col, cy * 32 + row
             h0 = G0.vertex(gx, gy)
