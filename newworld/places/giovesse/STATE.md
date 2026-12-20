@@ -31,9 +31,14 @@ Outshut1-3.md and Gaol.md with study-read Design sections; layout files as relat
 base in the catalogue. No lacks: the catalogue holds shackles, bones, broken furniture, cobwebs (generic FX, not
 Nordic), ImpBrazier01, a satchel and the Murkmire fish basket.
 
-**Gaol furnishing (the placing tool's second room).** In the look session, uncommitted until the lead reads it:
-12 things clear (vault, remand cell with the shackled skeleton, hall bench, sluice crate); stills in rounds/.
-The rest waits on tool faults sent to af021cacfb6fa10fe: no floor on the lower faces, hung refused "wall not flat",
-flat scatter crash, shackle axis, plan drawing clipped, op silently applying a non-session ops.json.
+**Gaol furnishing: stopped by the owner's order** ("sort the approach out then use it"); resumed once the rebuilt
+placing tool is proved. Nothing is committed from the tool. Uncommitted: the look session holds round 1-2 strokes
+(12 things: vault, remand cell with the shackled skeleton, hall bench, sluice crate); stills in
+~/.argonia/state/giovesse-room-plans/rounds/. The layouts are the tool's fixtures: Gaol.layout.json (31 things, on
+the new face names of a5de1793a) and Outshut1-3.layout.json (old face names, not re-pointed).
+Last run on a5de1793a (Gaol): 22 clear. Refusals judged wrong, for the rebuilt tool: postdesk on w38 "no floor at 195"
+where a crate stands clear on the same run; gallerystraw on w66 "no floor at 160" where the broken bench stands
+clear; webs "wall not flat" on plain walls; the shackle lying flat; hallbench refused only when courturn is placed
+`at` it (clear without it).
 
-**Next.** Gaol round 2 on the tool's word; then Outshut1-3 from their layout files.
+**Next.** On the proved tool: one run of Gaol.layout.json, then Outshut1-3 (re-point their face names first).
