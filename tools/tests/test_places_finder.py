@@ -143,3 +143,16 @@ def test_free_space_reads_the_room_once_and_each_thing_put_becomes_an_obstacle()
     assert not freespace.backed(R, th, 0, 0, 0)
     R.add(dict(box, m=xform.matrix([0, 0, 0], [0, 0, 0], 1)))
     assert R.blocked(th.at(10, 0, 0, 0)) > 0                  # the first thing put stands in the second's way
+
+
+def test_a_fitting_swapped_to_its_own_base_to_light_it_keeps_its_makers_pose(monkeypatch):
+    """`swap <lamp> <its own base> --same` adds the paired light; the finder never re-poses the kit's own lamp."""
+    from types import SimpleNamespace
+    from tools.places.look import verbs
+    monkeypatch.setattr(verbs, "seat_and_clear", lambda sc, ops: ops)
+    row = {"id": "p.L", "base": "A:1", "pos": [10.0, 20.0, 30.0]}
+    sc = SimpleNamespace(refs={"p.L": row}, space="exterior")
+    op = {"op": "ref.move", "id": "p.L", "before": {"base": "A:1", "pos": [10.0, 20.0, 30.0]},
+          "after": {"base": "A:1", "pos": [10.0, 20.0, 30.0]}}
+    out = verbs.found(sc, [op], [])
+    assert out[0]["after"]["pos"] == [10.0, 20.0, 30.0] and "_seated" not in out[0]

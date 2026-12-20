@@ -2096,9 +2096,15 @@ def found(sc, ops: list[dict], args) -> list[dict]:
         else:
             rest_ops.append(op)
             continue
+        b4 = op.get("before") or {}
+        relit_only = key == "after" and b4.get("base") == op["after"].get("base") and b4.get("pos") is not None \
+            and list(b4["pos"])[:2] == list(op["after"].get("pos") or [])[:2]   # a fitting swapped to its own base to light it keeps its maker's pose
+        if relit_only:
+            rest_ops.append(op)
+            continue
         p = finder._posed(sc, row)
-        if p is None or p.get("kind") in ("light", "marker", "other", "actor", "sound") or settle.fixed_why(p) \
-                or settle.on_wall(p):
+        if p is None or p.get("kind") in ("light", "marker", "other", "actor", "sound") \
+                or settle.fixed_why(p) or settle.on_wall(p):
             rest_ops.append(op)
             continue
         within, near = o.get("within"), row["pos"][:2]
