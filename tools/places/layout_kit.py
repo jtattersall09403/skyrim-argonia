@@ -66,10 +66,10 @@ B = {m: (t.min(1), t.max(1)) for m, t in T.items()}
 SHAPES = np.load(job["shapes"]) if job.get("shapes") else {}
 
 
-def cloud(tri, step=0.03):
-    """Points over the triangles' faces, about a step apart."""
+def cloud(tri, step=0.03, most=60):
+    """Points over the triangles' faces, about a step apart (a side is cut into `most` parts at most)."""
     e = np.maximum(np.linalg.norm(tri[:, 1] - tri[:, 0], axis=1), np.linalg.norm(tri[:, 2] - tri[:, 0], axis=1))
-    n = np.clip(np.ceil(e / step).astype(int), 1, 60)
+    n = np.clip(np.ceil(e / step).astype(int), 1, most)
     out = []
     for k in np.unique(n):
         G = tri[n == k]
@@ -356,6 +356,61 @@ def own_walls(it):
 
 
 FACES: dict = {}
+LEVELS: list = []   # the room's floor levels, from where its people stand
+CELL = 0.05
+OPEN: dict = {}
+
+
+def open_space(lv):
+    """The room's free space at one floor level, found first, from the shell's real triangles: a 5 cm plan grid of
+    where there is floor within 0.3 m of the level and nothing of the shell from the shin (0.25 m) to 1.7 m, kept
+    where it joins a spot a person stands at on that level (the arrival, a check point, a route). Returns the grid
+    and its corner."""
+    if lv in OPEN:
+        return OPEN[lv]
+    from scipy import ndimage
+    t = T["render"][:N_ROOM]
+    lo, hi = RLO[:2] - 0.5, RHI[:2] + 0.5
+    shape = tuple(np.ceil((hi - lo) / CELL).astype(int) + 1)
+
+    def grid(P):
+        g = np.zeros(shape, bool)
+        if len(P):
+            ij = np.floor((P[:, :2] - lo) / CELL).astype(int)
+            g[ij[:, 0], ij[:, 1]] = True
+        return g
+    z0, z1 = t[:, :, 2].min(1), t[:, :, 2].max(1)
+    P = cloud(t[(z1 > lv + 0.25) & (z0 < lv + 1.7)], 0.03, most=4000)
+    solid = grid(P[(P[:, 2] > lv + 0.25) & (P[:, 2] < lv + 1.7)])
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    up = (np.abs(n[:, 2]) > 0.7 * np.linalg.norm(n, axis=1).clip(1e-12)) & (z1 > lv - 0.3) & (z0 < lv + 0.3)
+    P = cloud(t[up], 0.03, most=4000)
+    floor = grid(P[np.abs(P[:, 2] - lv) <= 0.3])
+    lab, _ = ndimage.label(floor & ~solid)
+    marks = [room["arrival"]] + list((room.get("checks") or {}).values()) \
+        + [q for line in (room.get("routes") or {}).values() for q in line]
+    ids = set()
+    for m in marks:
+        if abs(float(m[2]) - lv) > 0.75:
+            continue
+        i, j = np.floor((np.asarray(m[:2], float) - lo) / CELL).astype(int)
+        near = lab[max(i - 4, 0):i + 5, max(j - 4, 0):j + 5]
+        ids |= set(np.unique(near[near > 0]).tolist())
+    # and any other free space a person could stand in (a cell behind its gate, a vault past a shut door): 0.6 m
+    # clear across somewhere in it, which the inside of a wall's solid never is
+    wide = ndimage.distance_transform_edt(lab > 0) * CELL >= 0.3
+    ids |= set(np.unique(lab[wide]).tolist())
+    OPEN[lv] = (np.isin(lab, sorted(ids - {0})), lo)
+    return OPEN[lv]
+
+
+def open_at(lv, x, y, r=1):
+    """Whether a spot (and the cells round it) is the room's free space at that level."""
+    g, lo = open_space(lv)
+    i, j = np.floor((np.array([x, y]) - lo) / CELL).astype(int)
+    if i - r < 0 or j - r < 0 or i + r >= g.shape[0] or j + r >= g.shape[1]:
+        return False
+    return bool(g[i - r:i + r + 1, j - r:j + r + 1].all())
 SITE = None    # the kit's own survey of the place's outdoors (layout_site.py), set below once the room is measured
 KEPT = "the kit keeps it free: a reserved pitch (`fills`), a yard's or court's open paving, or open ground; " \
        "`on_ways` where the plan truly has it there"
@@ -414,6 +469,7 @@ def wall_faces():
     for z in zs:
         if not levels or z - levels[-1] > 1.5:
             levels.append(z)
+    LEVELS[:] = levels
     found = []
     for lv in levels:
         m = (ln > 1e-5) & (np.abs(n[:, 2]) < 0.25 * ln) & (t[:, :, 2].max(1) > lv + 0.3) & (t[:, :, 2].min(1) < lv + 1.7)
@@ -445,25 +501,44 @@ def wall_faces():
                     if s1 - s0 < 0.6 or zb - za < 0.9:
                         continue
                     for sg in (1, -1):   # the side that looks into the room, read every quarter metre along it:
-                        runs, cur = [], []   # floor before it and the face itself behind, or the run ends there
-                        for q in np.arange(s0 + 0.12, s1 - 0.1, 0.25):
+                        def read(q, sg=sg):   # floor before it and the face's own front behind, or None
                             fx = tx * q + nx * d_off + sg * 0.35 * nx
                             fy = ty * q + ny * d_off + sg * 0.35 * ny
                             sup = [v for v in surface(floor, fx, fy, lv + 0.3, 0.2, 0.2, 0.0, floor_b)
                                    if v is not None]
-                            rr = sight(BARE, np.array([[fx, fy, lv + h] for h in (0.3, 1.0, 1.6)]),
-                                       (-sg * nx, -sg * ny, 0.0), 1.0)   # a wall from the shin to the chest, not
-                            r = float(rr[1])                             # a rail, a stringer or a ledge
-                            if sup and abs(max(sup) - lv) <= 0.3 and np.isfinite(rr[:2]).all() \
+                            o = np.ascontiguousarray([[fx, fy, lv + h] for h in (0.3, 1.0, 1.6)], "f")
+                            dv = np.ascontiguousarray(np.tile((-sg * nx, -sg * ny, 0.0), (3, 1)), "f")
+                            h = BARE.run(o, dv, output=1)
+                            rr = np.where((h["geomID"] >= 0) & (h["tfar"] <= 1.0), h["tfar"], np.inf)
+                            r = float(rr[1])   # a wall from the shin to the chest, not a rail, a stringer or a ledge
+                            # and its front, seen from the room: never a face looked at from inside the wall's solid
+                            # the spot before it is the room's free space, joined to where people stand: never a
+                            # face looked at from inside a wall's solid, a breast or the wall it runs into
+                            front = np.isfinite(r) and open_at(lv, fx, fy)
+                            if sup and abs(max(sup) - lv) <= 0.3 and np.isfinite(rr[:2]).all() and front \
                                     and abs(r - 0.35) <= 0.12 and abs(float(rr[0]) - r) <= 0.2:
-                                cur.append((float(q), r, bool(np.isfinite(rr[2]) and abs(float(rr[2]) - r) <= 0.2)))
+                                return (float(q), r, bool(np.isfinite(rr[2]) and abs(float(rr[2]) - r) <= 0.2))
+                            return None
+
+                        def end(good, bad):   # where the run truly ends, to a centimetre
+                            while abs(bad - good) > 0.01:
+                                m = (good + bad) / 2
+                                good, bad = (m, bad) if read(m) else (good, m)
+                            return good
+                        runs, cur = [], []
+                        for q in np.arange(s0 + 0.12, s1 - 0.1, 0.25):
+                            got = read(q)
+                            if got:
+                                cur.append(got)
                             elif cur:
                                 runs.append(cur)
                                 cur = []
                         if cur:
                             runs.append(cur)
                         for run in runs:
-                            q0, q1 = run[0][0] - 0.12, run[-1][0] + 0.12
+                            q0 = end(run[0][0], max(run[0][0] - 0.25, s0 - 0.02)) - 0.1   # a sample reads 0.2 wide
+                            q1 = end(run[-1][0], min(run[-1][0] + 0.25, s1 + 0.02)) + 0.1
+                            q0, q1 = max(q0, s0), min(q1, s1)
                             if q1 - q0 < 0.6:
                                 continue
                             off = d_off + sg * (0.35 - float(np.median([r for _, r, _ in run])))
@@ -645,7 +720,8 @@ def points(s):
     x, y, z, a = s["position"]
     c, sn = math.cos(a), math.sin(a)
     P = s["cloud"] @ np.array([[c, -sn, 0], [sn, c, 0], [0, 0, 1]]).T + [x, y, z]
-    return P[P[:, 2] > z + 0.02]
+    up = P[P[:, 2] > z + 0.02]
+    return up if len(up) else P   # a thing under 2 cm tall (scattered hay, a rug, a flat tray) is all of its points
 
 
 def travel(s, d, things=True, only=None, reach=8.0):
@@ -764,13 +840,15 @@ def group_ok(it, c):
 
 
 def on_face(c, f):
-    """Whether the thing, pushed to its wall, stands on this surveyed face: within the face's own length, its back at
-    the face's plane."""
+    """Why the thing, pushed to its wall, does not stand on this surveyed face (within the face's own length, its back
+    at the face's plane), or nothing where it does."""
     P = world(c).reshape(-1, 3)
     tx, ty = f["tan"]
     al = (P[:, 0] - f["mid"][0]) * tx + (P[:, 1] - f["mid"][1]) * ty
     deep = ((P[:, 0] - f["mid"][0]) * f["into"][0] + (P[:, 1] - f["mid"][1]) * f["into"][1]).max()
-    return bool(al.min() >= -f["length"] / 2 - 0.05 and al.max() <= f["length"] / 2 + 0.05 and abs(deep) <= 0.25)
+    if al.min() < -f["length"] / 2 - 0.05 or al.max() > f["length"] / 2 + 0.05:
+        return "past this face's end"
+    return "" if abs(deep) <= 0.25 else "something stands before the face"
 
 
 def yaw_to(d, front):
@@ -980,8 +1058,12 @@ def place(it, s):
         face0 = FACES.get(walls[0][0])
         if face0 is not None and it.get("near") in FACES:   # from a face's middle: it starts before the face
             p = [p[0] - d0[0] * 0.6, p[1] - d0[1] * 0.6, p[2]]
+        if face0 is not None:   # a wall thing stands on its face's own floor, whatever height its datum is at (a
+            p = [p[0], p[1], face0["level"]]   # reserve's top, a view's eye, a thing on a table)
+        elif LEVELS:
+            p = [p[0], p[1], max([v for v in LEVELS if v <= p[2] + 0.5] or [min(LEVELS)])]
         s["position"][:3] = [p[0], p[1], p[2]]
-        notes += seat(s)
+        notes += [n for n in seat(s) if len(walls) == 2]   # one wall: each spot of the run is seated on its own floor
         if len(walls) == 2:   # a corner: to one wall, to the other, and to the first again
             (w1, g1), (w2, g2) = walls
             aim = (DIRS[w1][0] + DIRS[w2][0], DIRS[w1][1] + DIRS[w2][1])
@@ -1019,8 +1101,7 @@ def place(it, s):
         def at_t(t):
             c = dict(s, position=[base[0] + tx * t, base[1] + ty * t, base[2], base[3]])
             why = None
-            if job.get("outdoors"):   # ground falls along a wall: each spot is seated on its own bed
-                seat(c)
+            seat(c)   # each spot is seated on its own floor: a floor steps and falls along a wall
             if not stands(c):
                 why = "no floor"
             elif (kf := kept_free(it, c)):
@@ -1028,8 +1109,8 @@ def place(it, s):
                     "it stands in the clear ground of ", "")
             elif push(c, d0, things=False) is None:
                 why = "no wall"
-            elif face0 is not None and not on_face(c, face0):
-                why = "past this face's end"
+            elif face0 is not None and (off := on_face(c, face0)):
+                why = off
             elif not any_back and not backing(c, d0):
                 why = "wall not flat"
             elif not any_back and before_window(c, d0):
@@ -1172,7 +1253,16 @@ while todo:
     GROUP_WHY.clear()
     t0 = time.time()
     gone = [n for n in needs(it) if n in BY and n not in WT]
-    notes = [f"NO FREE place: {gone[0]}, which it is placed by, was not placed"] if gone else place(it, s)
+    if gone:
+        notes = [f"NO FREE place: {gone[0]}, which it is placed by, was not placed"]
+    else:
+        try:
+            notes = place(it, s)
+        except Exception as e:   # one thing the tool fails on is said with its cause; the rest of the room is placed
+            import traceback
+            at = traceback.extract_tb(e.__traceback__)[-1]
+            notes = [f"NO FREE place: the tool failed on this thing ({type(e).__name__}: {e}, layout_kit.py:"
+                     f"{at.lineno} {at.name}): tell the placing-tool agent this line and the thing's layout row"]
     k = 0
     while not it.get("on") and not any(n.startswith("NO FREE") for n in notes) and hits_room(s) and k < 8:
         k += 1   # rays are 3 cm apart: a thin edge between them is cleared a centimetre at a time, off its wall
@@ -1295,7 +1385,9 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
     P = cloud(PT)
     # the room is what joins the way in: a stray piece far off (a view prop outside a window) is not drawn
     cell = np.floor(P[:, :2]).astype(int)
-    band = (P[:, 2] > az + 0.3) & (P[:, 2] < az + 1.9)   # walls and furniture at a person's height, not a far plane
+    band = np.zeros(len(P), bool)   # each floor with what stands on it to a person's height, not a far plane: a
+    for _lv in (LEVELS or [az]):   # wide hall's open floor joins its walls
+        band |= (P[:, 2] > _lv - 0.3) & (P[:, 2] < _lv + 1.9)
     occ = {tuple(c) for c in np.unique(cell[band], axis=0)}
     start = tuple(np.floor(np.asarray(room["arrival"][:2], float)).astype(int))
     seen, stack = set(), [min(occ, key=lambda c: (c[0] - start[0]) ** 2 + (c[1] - start[1]) ** 2)]
