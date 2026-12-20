@@ -137,8 +137,10 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
    disagree, LAND.npz's value (step 1) wins. Each place's own agent writes it in that place's rows.
 7. Where the patch still ends in a dry cliff against the world's ground, feather it in rows of the place's own,
    marked `feather_of: "kit-edge"` and `by: "agent"`. Write them only in cells no other place holds, within 12
-   vertices of the kit's edge, and never across the waterline. Each vertex takes, at most, an edge vertex's own change
-   falling linearly to nothing 13 vertices away, in the same direction. A kit vertex copied into a cell of the place
+   vertices of the kit's edge, and never across the waterline (a vertex that would cross stops a step short of the
+   water on its own side). Each vertex takes, at most, its nearest edge vertex's own change falling linearly to
+   nothing 13 vertices away, in the same direction. No step between neighbours may exceed 1,000 units, the most a
+   LAND record's 127 height steps hold; a feather vertex that would make one is moved toward zero until it fits. A kit vertex copied into a cell of the place
    takes the kit's value exactly. The draft check holds feather rows to exactly this and every other row to the
    plain patch bound. A cliff that remains is the world's own (the ground round it is as steep) or a bank at the
    water's edge; report it with its measure.

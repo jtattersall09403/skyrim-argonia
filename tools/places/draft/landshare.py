@@ -4,8 +4,8 @@ Each place writes its land rows into its own LAND records, so a vertex on the li
 patched by two places, is written by each; two different values there are a crack in the game and a cliff in the
 studio. `clashes` refuses them. A place's own rows that ease the kit's terrain delta into the world's ground past its
 edge are marked `feather_of: "kit-edge"` and judged by `feather_faults` instead of the plain patch bound: only inside
-the feather band, the same way as and never more than some edge vertex's own change falling linearly to nothing
-BAND+1 vertices from it, and a vertex the kit itself patches copied exactly."""
+the feather band, the same way as and never more than the nearest edge vertex's own change falling linearly to
+nothing BAND+1 vertices from it, and a vertex the kit itself patches copied exactly."""
 from __future__ import annotations
 
 import json
@@ -105,8 +105,10 @@ def feather_faults(rows: list[dict], others: dict[str, list[dict]] | None = None
             if not near:
                 bad.append(f"{where} stands more than {BAND} vertices from the kit delta's edge")
                 continue
-            if not any(dz * edge[e] > 0 and abs(dz) <= abs(edge[e]) * (1 - d / (BAND + 1)) + STEP / 2 for e, d in near):
+            dmin = min(d for _, d in near)      # the nearest edge vertex (any of those tied for nearest)
+            if not any(dz * edge[e] > 0 and abs(dz) <= abs(edge[e]) * (1 - d / (BAND + 1)) + STEP / 2
+                       for e, d in near if d <= dmin + 1e-6):
                 e, d = min(near, key=lambda t: t[1])
-                bad.append(f"{where} changes the ground by {dz:.0f}: past the feather of every edge vertex within "
-                           f"{BAND} (the nearest, {e[0]},{e[1]}, {d:.1f} away, is the kit's {edge[e]:.0f})")
+                bad.append(f"{where} changes the ground by {dz:.0f}: past the feather of its nearest edge vertex "
+                           f"{e[0]},{e[1]}, {d:.1f} away (the kit's {edge[e]:.0f})")
     return bad
