@@ -72,7 +72,12 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only; a carried room is studied as carried, not empty (starting point). A study is
    inspiration for composition, grouping, fullness and what hangs on the walls, never a list of what must be there:
    a thing in it we do not hold, or the plan does not give a user, stays out. Studies are working files outside the
-   repo and the game, never committed.
+   repo and the game, never committed. The tool writes each view's image and prompts; the image model is
+   `google/nano-banana-3/edit` (about 6 to 7 cents an image), reached by the fal tools: each image put up once
+   (`upload_file` with `prepare_upload`, then `curl --upload-file` to the signed url), every view's prompt of the
+   round sent in one `submit_jobs` call, read with one `wait_for_jobs`, and each result fetched by `curl` to
+   `<view>.study-full.png` or `<view>.study-walls.png` beside its prompt. Never one `run_model` per image: each
+   call's answer costs about 20k tokens of context.
 5. **Design.** Revise the room plan from the studies: what they group that the plan scattered, what fills a wall or
    a corner the plan left bare, how full the room reads; every piece still a held one with a user and a reason; in a carried room, the maker's well-placed
    things stay as they are.
