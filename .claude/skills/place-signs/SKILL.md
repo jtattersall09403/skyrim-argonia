@@ -83,9 +83,8 @@ pole's ground plus 190.7 and seated `free`, the boards still `on` it, and `draft
 pole in the ground. Design them with the place's lights (`place-light`, A fork by night), from a
 plan of the place's forks, and look at each from every way in.
 
-**Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows;
-`search query "<plain words>"` finds one ("smith sign", "inn sign", "Dunmer shop banner", "Argonian sign", "woven
-hanging", "faction banner"), and `--kind sign` keeps a query to signs and banners. The palette's records are
+**Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows,
+read whole to choose one (the list is short; no word search). The palette's records are
 `newworld/sources/art/sign-palette.json` and `faction-banners.json`.
 
 **What the crosshair shows.** Every banner and sign hung in a place names what it stands for when the player looks

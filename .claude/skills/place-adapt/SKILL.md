@@ -26,7 +26,8 @@ Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is 
 The first thing done to a carried source, outside and in every room, before any other verdict: pieces that plainly
 belong to another culture than this place's (Nordic, Imperial, Orcish, Dwemer: fur beds and fur-covered bedrolls,
 Nordic furniture, banners, some torches, lanterns and lamp posts, a fair's striped pavilions, bunting and shields,
-wire and picket fences and rails) are swapped by hand for pieces we already hold that fit who lives here; a market
+wire and picket fences and rails) are swapped by hand for pieces we already hold that fit who lives here (read from the catalogue for the room or spot, never found by a word search:
+[what goes in a room](../../../docs/design/room-programme.md), The plan; each candidate looked at with `pieces thumb`); a market
 stall or stand we keep or lay is the place's own culture's. A source's banner or sign that says the wrong thing for our place (another power's banner,
 a Nordic shop board) is swapped for the piece of the sign palette that says the right thing at its scale (the
 banner of the faction that runs that spot, a trade's mark or banner where that trade is plied, a household's

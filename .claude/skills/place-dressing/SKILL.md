@@ -21,7 +21,7 @@ Every room of every interior, carried or made, is dressed by hand for what it is
 - **Analyse and plan on paper**: what the room holds is [what goes in a room](../../../docs/design/room-programme.md),
   the one owner of it: read what the room already is (a kit room's views and reserved roles, a carried room's
   fittings) and who lives there, write its parts with each piece there because a named person uses it, hold the plan
-  against Skyrim's homes, choose each piece from what we hold, and have the plan read as that page says before the
+  against Skyrim's homes, choose each piece from what we hold (the held list: that page, The plan), and have the plan read as that page says before the
   hands start. Each thing to add is written as what it is and roughly where (a kit spot, a wall, a surface, the floor
   near a point), never a pose; where more than one held piece would serve, list them (`place-look`, Placing a thing, 1).
 - **Implement**: large pieces first, then what stands with them, then what lies on them, each placed by hand as

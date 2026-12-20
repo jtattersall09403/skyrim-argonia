@@ -140,7 +140,13 @@ Written per room before a hand is laid on it, level by level: each part with whe
 and what stands with it; each surface with its groups; what is in each group; for each line whose it is and why;
 the held pieces by editor id, with the sizes that would serve where a spot may take one of several; then the plan
 held against the census for its kind, each use that is missing or under the barest room either filled or given its
-reason in a clause. One small arrangement in each room says something of its people that a stranger could read.
+reason in a clause. The held pieces are read from the catalogue, never found by a word search: write the room's
+paragraph (the building, who lives there and what the lore says of their people in this place, the wealth, what the
+room wants and what it must not have) to a file, run `python -m tools.places pieces read-briefs --room @<file> --out
+<dir>`, launch one `tally` child per brief it prints, all in one turn, then `python -m tools.places pieces
+read-gather <dir>` for the held list (one line a model, by where it goes, with its size); `pieces thumb <editor id>`
+shows a piece to judge by eye. The list is a choice to judge by look, never a list of permitted spots, and a wanted
+thing it lacks is a lack in the plan. One small arrangement in each room says something of its people that a stranger could read.
 
 The place's agent sends the plan of the first room of each kind in a place to the lead, who reads it before any
 placing; the other rooms of that kind are planned the same way, each from its own people, no plan copied.
