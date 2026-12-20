@@ -210,7 +210,62 @@ def keep_placed(t: dict, committed: dict | None = None, placed: set | None = Non
     return kept
 
 
+def add_by_class(bases: list[dict], heights: dict, shapes=None) -> dict:
+    """Rows for bases of our own (a city kit's lamps) that no measured plugin places: each takes the light of the
+    measured base of its class nearest its size, at the offset its own mesh gives, as `table` gives a never-lit base.
+    `bases` [{base, edid, model}]; `heights` {measured base key: its height}, from the catalogue's bounds; `shapes`
+    as `table`'s. A base already in the table, of no class, an unlit variant or not a source gets no row."""
+    shapes = shapes or (lambda model: mesh_offset(kind_of("", model) or "glow", model))
+    have, out = pairs(), {}
+    pool: dict = {}
+    for k, r in have.items():
+        if r.get("how") == "measured" and k in heights and r.get("class") not in (None, "unlit", "not a source"):
+            pool.setdefault(r["class"], []).append((heights[k], r["light"], k))
+    for b in bases:
+        cls = kind_of(b.get("edid") or "", b.get("model") or "")
+        if b["base"] in have or cls in (None, "unlit", "not a source") or not pool.get(cls):
+            continue
+        got = shapes(b.get("model")) if b.get("model") else None
+        if got is None:
+            continue
+        off, h = got
+        same = [m for m in pool[cls] if size_of(m[0]) == size_of(h)] or pool[cls]
+        hh, light, near = min(same, key=lambda m: abs(m[0] - h))
+        out[b["base"]] = {"light": light, "offset": [round(v, 1) for v in off], "how": "by class", "lit": 0, "placed": 0,
+                          "edid": b.get("edid") or "", "class": cls, "like": near}
+    return out
+
+
+def add_main(argv: list[str]) -> int:
+    """`python -m tools.places.light_pairs add <place>`: rows by class for the place's own light-looking bases the
+    table lacks (fittings with no light pair), written into the table beside the measured ones; nothing else moves."""
+    from tools.places import fittings, life
+    P = life.load(argv[0])
+    want = {f["base"] for f in fittings.rows(P)} - set(pairs())
+    bases = [{"base": k, "edid": (P["bases"].get(k) or {}).get("edid"), "model": (P["bases"].get(k) or {}).get("model")}
+             for k in sorted(want)]
+    from tools.places import pieces
+    heights = {}
+    for r in pieces.read_jsonl(pieces.CATALOGUE):
+        if r.get("key") in pairs():
+            (lo, hi) = r.get("bounds") or [[0, 0, 0], [0, 0, 0]]
+            heights[r["key"]] = float(hi[2] - lo[2])
+    got = add_by_class(bases, heights)
+    if got:
+        doc = json.loads(TABLE.read_text())
+        doc["pairs"] = dict(sorted({**doc["pairs"], **got}.items()))
+        TABLE.write_text(json.dumps(doc, indent=0, ensure_ascii=False) + "\n")
+        global _cache
+        _cache = None
+    for k, r in got.items():
+        print(f"{k} {r['edid']}: {r['class']}, {r['light']} at {r['offset']} (like {r['like']})")
+    print(f"added {len(got)} of {len(bases)} bases lacking a pair")
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == "add":
+        return add_main(argv[1:])
     ev = json.loads(Path(argv[0]).read_text())
     memo: dict = {}
 

@@ -24,6 +24,62 @@
 "min_lit": 3,
 "min_share": 0.1,
 "pairs": {
+"ArgoniaOwn.esp:0E0211": {
+"light": "Skyrim.esm:02EDFC",
+"offset": [
+0.3,
+13.9,
+85.0
+],
+"how": "by class",
+"lit": 0,
+"placed": 0,
+"edid": "ArgoniaKitGideon_ARGGidPileLight",
+"class": "glow",
+"like": "Skyrim.esm:01643A"
+},
+"ArgoniaOwn.esp:0E021B": {
+"light": "Skyrim.esm:0B6466",
+"offset": [
+0.1,
+0.2,
+101.1
+],
+"how": "by class",
+"lit": 0,
+"placed": 0,
+"edid": "ArgoniaKitGideon_ARGGidProcessionLamp",
+"class": "lamp",
+"like": "Skyrim.esm:0B7A0E"
+},
+"ArgoniaOwn.esp:0E02F0": {
+"light": "Skyrim.esm:0576E5",
+"offset": [
+0.1,
+-59.5,
+-25.5
+],
+"how": "by class",
+"lit": 0,
+"placed": 0,
+"edid": "ArgoniaKitGideon_ARGGidWallLamp",
+"class": "lamp",
+"like": "Grey_Quarter_Overhaul.esp:01820A"
+},
+"ArgoniaOwn.esp:0E0371": {
+"light": "Skyrim.esm:088237",
+"offset": [
+0.1,
+-0.1,
+-4.4
+],
+"how": "by class",
+"lit": 0,
+"placed": 0,
+"edid": "ArgoniaKitGideon_ARGGidTribunalLamp",
+"class": "lamp",
+"like": "Dragonborn.esm:039BBD"
+},
 "ArgonianLakeHouse.esl:00000D": {
 "light": "Dragonborn.esm:0336E8",
 "offset": [
@@ -3245,6 +3301,20 @@
 "placed": 23,
 "edid": "HistRootHall4way",
 "class": null
+},
+"King of the Murkmire.esp:0C1EC5": {
+"light": "Skyrim.esm:088238",
+"offset": [
+0.5,
+-0.2,
+15.5
+],
+"how": "by class",
+"lit": 0,
+"placed": 1,
+"edid": "TorchbugLantern01",
+"class": "flame",
+"like": "Skyrim.esm:0368C2"
 },
 "King of the Murkmire.esp:0C2B1E": {
 "light": "Skyrim.esm:08799C",
@@ -10249,20 +10319,6 @@
 "placed": 2,
 "edid": "EVGSirenVarlaSapphire",
 "class": "crystal"
-},
-"King of the Murkmire.esp:0C1EC5": {
-"light": "Skyrim.esm:088238",
-"offset": [
-0.5,
--0.2,
-15.5
-],
-"how": "by class",
-"lit": 0,
-"placed": 1,
-"edid": "TorchbugLantern01",
-"class": "flame",
-"like": "Skyrim.esm:0368C2"
 }
 }
 }

@@ -147,3 +147,16 @@ def test_an_unlit_variant_carries_no_light(monkeypatch):
     fix = {"id": "p.a", "base": "X:1", "pos": [0, 0, 0], "rot": [0, 0, 0]}
     assert lp.light_row(fix, "p.aL") is None
     assert lp.light_row(dict(fix, base="X:3"), "p.aL")["pos"] == [0, 0, 5]
+
+
+def test_a_kit_lamp_takes_the_light_of_the_measured_lamp_nearest_its_size(monkeypatch):
+    monkeypatch.setattr(lp, "pairs", lambda: {
+        "S:1": {"light": "S:L1", "offset": [0, 0, 10], "how": "measured", "class": "lamp", "edid": "LanternSmall"},
+        "S:2": {"light": "S:L2", "offset": [0, 0, 90], "how": "measured", "class": "lamp", "edid": "LampPostTall"},
+        "S:3": {"light": "S:L3", "offset": [0, 0, 5], "how": "measured, rarely", "class": "lamp", "edid": "LampOnce"}})
+    bases = [{"base": "K:1", "edid": "Kit_WallLamp", "model": "kit/walllamp.nif"},
+             {"base": "K:2", "edid": "Kit_ochrelight", "model": "kit/ochrelight.nif"},
+             {"base": "S:1", "edid": "LanternSmall", "model": "x.nif"}]
+    got = lp.add_by_class(bases, {"S:1": 40.0, "S:2": 300.0, "S:3": 45.0}, shapes=lambda m: ([1.0, 2.0, 30.0], 50.0))
+    assert set(got) == {"K:1"}
+    assert got["K:1"]["light"] == "S:L1" and got["K:1"]["offset"] == [1.0, 2.0, 30.0] and got["K:1"]["how"] == "by class"
