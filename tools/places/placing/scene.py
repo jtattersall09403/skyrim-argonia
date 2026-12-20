@@ -61,6 +61,7 @@ class Scene:
     ways: list = field(default_factory=list)   # where a walker must go, as the room's judge reads it
     #                                            (interiors.ways): [(label, [x, y], [x, y], z)]
     doors: list = field(default_factory=list)  # [{id, at: [x, y, z], step: [x, y] its walk-through point, width}]
+    look: list = field(default_factory=list)   # the look scene's own pieces still standing, as the judge reads them
 
     def piece(self, name: str) -> Piece | None:
         """A standing piece by its ref id, whole or its last part, or by its name."""
@@ -190,7 +191,7 @@ def gather(place: str, room: str, ops=None, without=()) -> Scene:
         marks = {k: [float(x) for x in v[:3]] for k, v in marks.items()}
         return Scene(place, room, drawn, solid if len(solid) else None, d_own, names, pieces, marks,
                      {k: [[float(x) for x in q[:3]] for q in v] for k, v in lines.items()}, rec, city, work,
-                     unread=unread, said=said, ways=ways, doors=doors)
+                     unread=unread, said=said, ways=ways, doors=doors, look=live)
     built = [layout.architecture({"kind": p_.get("kind"), "edid": p_.get("edid")}, pc.render)
              for pc in pieces for p_ in [next(q for q in sc.pieces if q["id"] == pc.id)]]
     if not any(built):
@@ -203,4 +204,4 @@ def gather(place: str, room: str, ops=None, without=()) -> Scene:
         else np.zeros(0, np.int32)
     marks = {("arrival" if n == 0 else f"arrival {n + 1}"): a for n, a in enumerate(arrivals)}
     return Scene(place, room, fabric, None, owner, [pc.id for pc in fab], [pc for pc, b in zip(pieces, built) if not b],
-                 marks, unread=unread, said=said, ways=ways, doors=doors)
+                 marks, unread=unread, said=said, ways=ways, doors=doors, look=live)

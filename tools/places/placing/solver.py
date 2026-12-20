@@ -44,7 +44,7 @@ def order_roots(things: dict, roots: list) -> list:
     return out
 
 
-def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
+def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | None = None, use=None) -> dict:
     """Place a layout's things. `bodies` {thing id: Body}. Returns {things: [row], search: {...}}: each row the
     thing's id, its result, its reasons and, where placed, its Posed."""
     t0 = time.time()
@@ -55,6 +55,8 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
         t.body = bodies[t.id]
     roots = order_roots(things, roots)
     placer = Placer(space, things)
+    placer.banned = banned or {}
+    placer.use = use
     def root_of(tid):
         while things[tid].parent in things:
             tid = things[tid].parent
@@ -158,5 +160,5 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
             res = INTERNAL_ERROR
         out.append(dict(id=tid, result=res, reasons=row["whys"], pose=row["pose"], on=row.get("on"),
                         notes=row.get("notes") or []))
-    return dict(things=out, ctx=final, walls=walls, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
+    return dict(things=out, ctx=final, walls=walls, compiled=things, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
                                                   seconds=round(time.time() - t0, 2), order=order))
