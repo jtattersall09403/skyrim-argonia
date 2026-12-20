@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261220T100452",
+ "place_id": "gideon",
+ "name": "Home21: the baker's work table (ALPAFurnTable01, the Lilmoth baker's own) by the finder, north of his prep spot",
+ "at": "2026-12-20T10:04:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK224BQPLACE",
+    "base": "King of the Murkmire.esp:0259F5",
+    "kind": "static",
+    "pos": [
+     -100.0,
+     -50.0,
+     0.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the baker's work table, the Lilmoth baker's own, north of his prep spot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T10:04:52Z"
+  }
+ ]
+}
