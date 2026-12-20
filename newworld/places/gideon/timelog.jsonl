@@ -287,3 +287,4 @@
 {"t": "cmd", "place": "gideon", "verb": "look", "sub": "undo", "kind": "editing", "start": 1797775603.29, "end": 1797775603.84, "secs": 0.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797768819", "args": "gideon undo", "counts": {}}
 {"t": "cmd", "place": "gideon", "verb": "look", "sub": "undo", "kind": "editing", "start": 1797775604.05, "end": 1797775604.67, "secs": 0.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797768819", "args": "gideon undo", "counts": {}}
 {"t": "phase", "at": 1797775694.61, "name": "waiting on lead", "note": "", "pass": "p1797768819"}
+{"t": "pass", "at": 1797775707.03, "edge": "end", "what": "whole-place plan, outdoor plans and studies, stalls, containers, seams, LOD rows, 259 findings, next proof rooms' plans", "pass": "p1797768819"}
