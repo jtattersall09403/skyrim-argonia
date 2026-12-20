@@ -2717,6 +2717,21 @@ def check_parity(ctx) -> list[str]:
     return bad
 
 
+def others_refs(pdir: Path) -> set[str]:
+    """The plugin's form keys every other place's `formids.json` holds: rows of a neighbour the lane's plugin builds
+    beside the place (a kit place's navmesh group), never this place's to show."""
+    out = set()
+    for f in pdir.parent.glob("*/formids.json"):
+        if f.parent == pdir or "@" in f.parent.name:
+            continue
+        try:
+            ids = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        out |= {f"{B.PLUGIN}:{v:06X}" for v in ids.values() if isinstance(v, int)}
+    return out
+
+
 CULLERS = re.compile(r"roommarker|portalmarker|occlusion|multibound", re.I)   # what hides other things by where one stands
 
 
@@ -2729,9 +2744,11 @@ def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
     known = set(rows) | {m["fk"] for m in (plan.get("people") or {}).get("markers", [])} \
         | {a["fk"] for a in (plan.get("people") or {}).get("actors", [])}
     own = B.PLUGIN + ":"
+    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", "-"))
+    others = others_refs(pdir)   # a neighbour built beside it (a kit place group) owns its rows in shared cells
     bad = []
     for fk, r in every.items():
-        if not fk.startswith(own) or fk in known:
+        if not fk.startswith(own) or fk in known or fk in others:
             continue
         here = r.get("space") in rooms or (r.get("space") == "exterior" and r.get("pos") is not None
                                            and (int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)) in cells)
@@ -2939,7 +2956,9 @@ CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "populatio
                       "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
                       "parity", "faces", "wildlife")
 ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets", "footing", "doorfit", "scales")   # the checks a drafter may accept a finding of, after looking (doorfit: the draft check's door findings, 14d)
-ACCEPT_ONLY = {"streets": re.compile(r"A\d ")}   # of these checks, only the findings this matches: the approach rows (approach.py)
+# of these checks, only the findings this matches: the approach rows (approach.py), and a building on the world road's
+# painted bed (townplan.py), accepted where the owner's city kit built it there and it is kept as built
+ACCEPT_ONLY = {"streets": re.compile(r"A\d |\S+ \([^)]*\) stands on the world road's painted bed")}
 WITH_STILL = ("footing", "doorfit", "scales")   # of these checks, an accepted row names the still it was judged from (`still`: a file)
 OWN_READER = ("spacing", "life", "doorfit", "scales")   # accepted rows another tool reads itself (spacing.py, life.py, draft/doors.py, draft/scales.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
