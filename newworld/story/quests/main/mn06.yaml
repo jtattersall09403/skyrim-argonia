@@ -323,6 +323,7 @@ placements:
     place: helstrom
     rule: surface
     need: the east door behind the throne in Helstrom's Xanmeer, named "Runners' Room"
+  enabled: true
   placeName: Runners' Room
 - ref: npc.mn.ovinius-calo
   kind: person
