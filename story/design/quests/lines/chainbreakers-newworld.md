@@ -425,7 +425,7 @@ check of 55 frightens him into opening the hold. If it fails, the master and his
 is to swim out past the slaughterfish below the kilns by night (Skyrim's slaughterfish; the record's danger), climb
 aboard at the stern and pick the hold's Expert lock while the crew sleep forward. The five fade and are gone. One,
 Weeta-Lan, says the barge's next stop is Julo, where House Ulvarys posts its fighters, and that their catch-captain has
-camped at the old Calvian Waystation on the northern road, hunting Mere-Halu. *Skills:* any combat skill, Sneak,
+camped at the old Calvian Waystation behind the rise north of Jal-Veesa, hunting Mere-Halu. *Skills:* any combat skill, Sneak,
 Lockpicking, Speech to intimidate. *Reward:* 350 gold and the master's sword. *Leads on:* Mere-Halu says that before
 they go for Julo they need to know what House Ulvarys knows of them. Their letters are in their counting-house in Thorn.
 The journal marks it.
@@ -446,10 +446,10 @@ Watch. The great roll is kept at Julo. The Vicecanon Speaks-at-the-Falls has ref
 journal marks Llaros's door. He admits it when shown the letter, and says he did it for gold and is ashamed. He lies
 again. He says he was never House Ulvarys' assessor, only a clerk. Mere-Halu keeps him on, because the band needs his
 house in Thorn. She sends the player to break the catch-captain, by the boats round to Helstrom, then the rootworm to
-Jal-Veesa, 91 m from the waystation.
+Jal-Veesa, 270 m south of the waystation.
 
 **12. The Catch-Captain** (Calvian Waystation, a ruined Imperial road station north of Jal-Veesa). Ah-Kesh has made
-camp in the roofless ruin with hired scavengers (the source place is the Imperial ruin of Black Marsh North, which has an arch, a plinth and a shrine piece but no roof or interior; the low wall, the sleeping corners for the scavengers and the chest in the plinth's hollow are added by the record). He carries the key to the
+camp in the roofless ruin with hired scavengers (built from the Gideon city kits' Imperial ruin pieces: a low broken wall, a gate arch, a roofless stub tower and the plinth, with the scavengers' sleeping corners and the chest in the plinth's hollow; no roof or interior). He carries the key to the
 cellar at Julo. He and his men start calm, and he speaks first, by his fire. A hard Speech check (70) makes him give up
 the key and leave the province. If it fails, he and the scavengers fight, and he takes the key to his grave, where the
 player finds it on him. A quiet player waits for him to sleep and takes the key from his strongbox in the plinth's

@@ -3386,14 +3386,14 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "A ruined Imperial road waystation north of Jal-Veesa, roofless and half sunk in mud.",
+   "summary": "A ruined Imperial road waystation behind the rise north of Jal-Veesa, roofless and half sunk in mud.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Calvian Waystation is a Third Empire staging post on the northern road toward Morrowind. The Empire ran its roads with posts like it until the Legion left at the secession; its builders gave it a Cyrodiilic name.",
+     "text": "Calvian Waystation is a Third Empire staging post on the old way north toward Morrowind. The Empire ran its roads with posts like it until the Legion left at the secession; its builders gave it a Cyrodiilic name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3552,7 +3552,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ruins (Black Marsh North), is a tiny Imperial ruin of an arch, a plinth and a shrine piece, a good fit for a roofless waystation. Nightcaller Temple (Skyrim) and Old Laboratory (King of the Murkmire) both have large interiors, but this open ruin needs neither of them. Still to add: the low stone wall, the worn eagle on the plinth with a chest set in its hollow and the sleeping corners for the scavengers.",
+     "text": "It has no source place: by the owner's choice (#131, 2026-12-20) it is built custom from the Imperial ruin pieces of the Gideon city kits, as Gideon South Watch and Castle Giovesse were: a low broken wall round the yard, a standing gate arch, a roofless stub tower, the plinth with the worn eagle and a chest set in its hollow, and the scavengers' sleeping corners.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3587,7 +3587,18 @@
      "detail": "in the plinth's hollow",
      "count": 1
     }
-   ]
+   ],
+   "at": {
+    "px": 1381.9,
+    "py": 448.4,
+    "cell_x": -11,
+    "cell_y": 23,
+    "world_x": -85626.9,
+    "world_y": 194887.7,
+    "symbol_id": "icon.imperial-ruin",
+    "place_kind_id": "imperial-ruin",
+    "why": "moved from the map's mark, 91 m north of Jal-Veesa's centre and 59 m from its nearest placed object, to 270 m north of it behind the rise that hides it from the village: seen from none of Jal-Veesa's 185 placed objects at eye height (a line of sight over the world's heights to a point 4 m above the ground), the site check clean but for the world's missing walking mesh, 3% of the footprint steeper than 25 degrees; the owner agreed the move (#131, 2026-12-20), from his rule on hostiles beside a friendly place (no-hostiles-in-friendly-places)"
+   }
   },
   {
    "id": "tribal-camp-m2-m68",

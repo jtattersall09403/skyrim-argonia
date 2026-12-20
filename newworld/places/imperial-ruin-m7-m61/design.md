@@ -10,7 +10,7 @@ skills as part of the skills network". Room contents are planned by
 
 ## What it is in our world
 
-A Third Empire staging post on the northern road toward Morrowind, north of Jal-Veesa, roofless and half sunk in mud:
+A Third Empire staging post on the old way north toward Morrowind, behind the rise north of Jal-Veesa, roofless and half sunk in mud:
 a low stone wall and a standing gate arch in a field of reeds, and a plinth with a worn Imperial eagle. Built for the
 Legion's couriers; empty since the Legion marched out at the secession, its metal stripped (the record's `overview`,
 `history`, `economy` and `look` notes). The Empire's forty years of road-building in Black Marsh, and its failure, are
@@ -40,7 +40,8 @@ Custom, from the owner's city kits, by his choice (place-source, section 0), tak
 **The brief for the kit build.**
 1. A walled yard about 40 m across (the record's footprint), its low wall from `RuinFall`, `RuinRake` and `RuinTooth`
    runs, broken in two places by `RuinBreach`; `RuinScree` and `RuinHaunch` where it fell.
-2. The standing gate arch, `RuinGate`, facing the northern road, the arch whole: the landmark seen from the road.
+2. The standing gate arch, `RuinGate`, facing south toward Jal-Veesa over the rise, the arch whole: the landmark a
+   player sees on cresting the rise.
 3. One corner a `KeepStub` tower, roofless, where the scavengers' leader sleeps; the opposite corner a lean-to of the
    scavengers' own (their bedrolls and fire in the wall's lee), dressed from held pieces by `place-dressing`.
 4. The plinth with the worn Imperial eagle in the yard's middle, with a hollow under it: the boss chest (record give
@@ -53,21 +54,22 @@ Custom, from the owner's city kits, by his choice (place-source, section 0), tak
 ## Its part in a playthrough
 
 Measured 2026-12-20 from the records: danger band D4; strength D4 (its boss), reach D3 (from the rootworm stop at
-Jal-Veesa), reward D4; hostile. Its record point is 91 m from Jal-Veesa's, 506 m from Reed-Sill Weir, 541 m from
-Stormhold, 1.6 km from Helstrom. No main quest sends the player there.
+Jal-Veesa), reward D4; hostile. Its record point is 270 m north of Jal-Veesa's (moved there 2026-12-20, below), 270 m
+across the marsh on foot from the rootworm stop. No main quest sends the player there; quest 12 of the Chainbreakers'
+line, The Catch-Captain, does.
 
-Role: **early warning**. It stands by the first village's northern road in a deadly band: seen in the first hours,
-fought later. Its scavengers are fixed at the band (D4, foes about level 35: four in the corners and their leader) and
+Role: **early warning**. It stands just over the rise north of the first village in a deadly band: found in the
+first hours by a player who wanders north, fought later. Its scavengers are fixed at the band (D4, foes about level 35: four in the corners and their leader) and
 its reward is the band's in full (tier T4; the boss chest worth at least 700); nothing is softened because it is near
 the start (0035).
 
 What it gives, and when:
-1. **Seen first**: the gate arch from the road north of Jal-Veesa.
-2. **Warned of**: Jal-Veesa's wardens or a trader on the road tell the player that the scavengers at the old Legion
+1. **Warned of**: Jal-Veesa's wardens or a trader on the road tell the player that the scavengers at the old Legion
    post kill travellers, by name and direction (a line for `talk-write` at Jal-Veesa, from the existing record, no new
    person).
-3. **Its danger plain before it hurts**: the scavengers' fire smoke and a stripped body by the road before the arch.
-4. **The return**: the four scavengers and their leader, the boss chest in the plinth's hollow (gives 0 to 2), and the
+2. **Its danger plain before it hurts**: the scavengers' fire smoke over the rise, and a stripped body on the slope
+   before the arch.
+3. **The return**: the four scavengers and their leader, the boss chest in the plinth's hollow (gives 0 to 2), and the
    courier's hoard: Legion pay and a courier's sealed dispatch, a hook for a later quest.
 
 Not a second copy: Nenria, its neighbour to the south, is an Ayleid ruin of the dead; Calvian is a ruin held by the
@@ -81,18 +83,26 @@ Their names and gear come from `place-people` and `place-stock` at the build.
 
 ## Ties
 
-None in the records; none is invented here. Hooks, for minor local quests not written until the owner asks: the hoard
+- The Chainbreakers' line, quest 12, The Catch-Captain (`story/design/quests/lines/chainbreakers-newworld.md`):
+  Ah-Kesh camps here with hired scavengers, his strongbox (Expert lock) in the plinth's hollow, holding the key to the
+  cellar at Julo. The boss and the chest of the record are his when the quest runs; the build gives the spots.
+- The landmark find `cache.fit.imperial-ruin-m7-m61` (`newworld/sources/caches.jsonl`): a Legion courier who fled the
+  waystation lies dead on the tower beside it; its spot is set again by the caches stage at the next world run.
+
+No tie is invented here. Hooks, for minor local quests not written until the owner asks: the hoard
 a Legion courier hid in the plinth; a scavenger who wants a witness (the record's `hooks`).
 
-## Calls for the owner
+## Where it stands
 
-1. **Too close to Jal-Veesa.** Its record point is 59 m from the nearest of Jal-Veesa's drafted references and 45 of
-   them stand within 100 m (measured from `newworld/places/jal-veesa/spaces/exterior/refs.jsonl`); its 40 m footprint
-   reaches to about 19 m from them. A hostile band there breaks his ruling that hostiles are never placed in or right
-   beside a friendly place (`no-hostiles-in-friendly-places`). Recommended: move the record north along the northern
-   road, out of sight of the village, by `place-research` (`python -m tools.places site imperial-ruin-m7-m61 --at x,y`
-   to try a position), before the kit build is placed. The other choice, keeping the spot and making the waystation an
-   empty ruin with its scavengers gone, would drop the record's fight and chest.
+Moved 2026-12-20 from the map's mark, which stood 91 m from Jal-Veesa's centre and 59 m from its nearest placed
+object, to 270 m north of the centre (world -85627, 194888; cell -11, 23), behind the rise that hides it from the
+village. Measured: seen from none of Jal-Veesa's 185 placed objects at eye height (a line over the world's heights to a
+point 4 m above its ground); the site check clean but for the world's walking mesh, which this part of the province
+lacks and which the kit build brings; 3% of its footprint steeper than 25 degrees; 249 m from the nearest road, so the
+way is across the marsh. The owner agreed the move (#131, 2026-12-20: "Calvian way station: agree with the move."), from his rule that hostiles
+are never placed in or right beside a friendly place (`no-hostiles-in-friendly-places`). What gave way: the record's "on the northern
+road" (no road runs north of Jal-Veesa), now "behind the rise north of Jal-Veesa", in the record and the Chainbreakers'
+line.
 
 ## Designed and not yet built
 

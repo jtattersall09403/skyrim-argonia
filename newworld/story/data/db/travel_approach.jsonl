@@ -59,7 +59,7 @@
 {"place_id":"imperial-ruin-m23-m103","stop_place_id":"soulrest","travel_mode_id":"boat","foot_m":467,"way":"marsh","remote":0,"why":"467 m across the marsh on foot from the boat stop at Soulrest"}
 {"place_id":"imperial-ruin-m25-m85","stop_place_id":"gideon","travel_mode_id":"boat","foot_m":251,"way":"marsh","remote":0,"why":"251 m across the marsh on foot from the boat stop at Gideon"}
 {"place_id":"imperial-ruin-m34-m96","stop_place_id":"aphon-belvedere","travel_mode_id":"boat","foot_m":485,"way":"marsh","remote":0,"why":"485 m across the marsh on foot from the boat stop at Bramman's Watch"}
-{"place_id":"imperial-ruin-m7-m61","stop_place_id":"jal-veesa","travel_mode_id":"rootworm","foot_m":91,"way":"marsh","remote":0,"why":"91 m across the marsh on foot from the rootworm stop at Jal-Veesa"}
+{"place_id":"imperial-ruin-m7-m61","stop_place_id":"jal-veesa","travel_mode_id":"rootworm","foot_m":270,"way":"marsh","remote":0,"why":"270 m across the marsh on foot from the rootworm stop at Jal-Veesa"}
 {"place_id":"inoio","stop_place_id":"truowa","travel_mode_id":"boat","foot_m":929,"way":"marsh","remote":0,"why":"929 m across the marsh on foot from the boat stop at Truowa"}
 {"place_id":"joxhi","stop_place_id":"inoja","travel_mode_id":"boat","foot_m":396,"way":"water","remote":0,"why":"396 m over the water from the boat stop at Inoja"}
 {"place_id":"ka-asei","stop_place_id":"blackrose","travel_mode_id":"boat","foot_m":579,"way":"marsh","remote":0,"why":"579 m across the marsh on foot from the boat stop at Blackrose"}

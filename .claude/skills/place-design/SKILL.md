@@ -50,7 +50,10 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    **later goal**. Write where the player is in the main quest on arrival, what they carry and lack.
 3. **What it holds and gives**, chosen for that role: one sharp give the player needs then (a bed that is theirs, food,
    a sale for handwork, a one-step upgrade, a teaching fight at the band's foes, a reward waiting behind a danger), a
-   person who points on, a sight, a hook, a reason to come back. Its worth is its reward band's tier on the fixed
+   person who points on, a hook, a reason to come back. Each give is a thing the player gets, a service used, or
+   knowledge the player acts on; scenery is never listed as a give. A high point counts only as a job done: from it
+   someone or something shows the player, so they can pick it out, the place a quest sends them to next, and it is
+   built so that place is in plain sight from that spot. Its worth is its reward band's tier on the fixed
    scale (`newworld/sources/stock/scale.json`; floors in `docs/design/landmark-rewards.md`); nothing is levelled
    against the player ([0035](../../../docs/decisions/0035-nothing-is-levelled-against-the-player.md)), so a hard place
    near the start keeps its full band and its full reward.

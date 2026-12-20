@@ -32,7 +32,7 @@ places as Tropical Skyrim leaves them (none of the index's Skyrim.esm or DLC row
 | Rank | Candidate | Above ground | Below ground | Base of another place? | Verdict |
 |---|---|---|---|---|---|
 | 1 | **Ranmora** (Nyhus.esp, `nyhus.cluster.ranmora.55.-43`), 46 by 41 m | an Ayleid ruin with Imperial, ship and camp pieces | two interior cells, The Lower Sanctum (577 references, 244 of them Ayleid pieces: halls, end caps, raised floors, Welkynd holders, crystals) and The Crown Sanctum (483, 151 Ayleid: halls, narrow exits, banners, benches, columns) | no: ranked only for Nenria; no `place.json` or `JUDGED` pin uses it | **chosen** |
-| 2 | Loreisian (King of the Murkmire.esp, `kingofthemurkmire.loreisianlocation`) | an entrance 6 by 6 m: mossy stairs, arches and walls | one interior, wet Ayleid halls with Welkynd planters, crystals and duckweed (846 Ayleid pieces of 1738) | not pinned, but it is Gandranen's best match by score; taking it leaves Gandranen, the Fenlord's library and a larger D4 ruin in the same region, without it | the best look underground, but the better fit for Gandranen |
+| 2 | Loreisian (King of the Murkmire.esp, `kingofthemurkmire.loreisianlocation`) | an entrance 6 by 6 m: mossy stairs, arches and walls | one interior, wet Ayleid halls with Welkynd planters, crystals and duckweed (846 Ayleid pieces of 1738) | not pinned, but it is Gandranen's best match by score; taking it leaves Gandranen, the Fenlord's library and a larger D4 ruin in the same region, without it; its arches and drowned hall are also the planned donors of `ayleid-ruin-m18-m71` (its record's `source` note) | the best look underground, but the better fit for Gandranen |
 | 3 | Feren Tarn (King of the Murkmire.esp, `kingofthemurkmire.ferentarnlocation`) | Ayleid ring walls, arches and towers in a rainforest cliff | one interior, Ayleid brick in a mud cave with vine traps and spriggans | yes: Gemin's pinned base (`JUDGED`, `tools/places/sources_match.py:99`) | ruled out |
 
 Also seen and set aside: Black Marsh 5,0 (Black Marsh.esm), an Ayleid and Nordic ruin with one interior, Loriasel's
@@ -66,13 +66,13 @@ and its reward is the band's in full (tier T4: glass weapons, ebony armour, 300 
 What it gives, and when:
 1. **Heard of first**: at Jal-Veesa, Jeshun-Tal's lights among the ruins at night and the youth seen at the mound at
    dusk (ties `jal-veesa.lights-at-nenria`, `jal-veesa.youth-at-nenria`); the wardens who guard it.
-2. **Seen from the road**: white arches on the mound, passed on main quest 4's way back.
-3. **Its danger plain before it hurts**: the pulled ward-stakes on the mound, and the Ayleid dead standing at the
-   broken arch, seen from the open mound top before the player is in reach.
-4. **Something for a first visit**: the mound top is open ground and its dry way in is from the Urvyn Farm side (the
+2. **Its danger plain before it hurts**: the pulled ward-stakes on the mound, and the Ayleid dead standing at the
+   broken arch, seen from the open mound top before the player is in reach, so a player passing on main quest 4's
+   way back knows to come back stronger.
+3. **Something for a first visit**: the mound top is open ground and its dry way in is from the Urvyn Farm side (the
    record's `dangers` note). At its edge, out of the dead's sight, a find of the reach band's worth (D2, at least 80):
    a looter's pack beside a pulled stake, holding the looter's pick and a Welkynd shard.
-5. **The return**: the skeletons and the ghost at the arch (4), the giant snakes in the drowned cellar (2), the
+4. **The return**: the skeletons and the ghost at the arch (4), the giant snakes in the drowned cellar (2), the
    ghost-knight of the hall (the boss), and the boss chest at the undercroft altar (record gives 0 to 3); the Welkynd
    stone that lights by itself in the undercroft.
 

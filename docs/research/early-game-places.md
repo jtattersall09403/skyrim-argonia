@@ -122,8 +122,8 @@ few markers and places found by sight. Sources:
 - **A service sits where the first need is.** Seyda Neen has a strider, Riverwood a smith and trader, White Orchard an
   inn and a notice board.
 - **A place teaches by asking for one act.** A shrine teaches one ability, a hunt teaches the witcher senses.
-- **Rewards come in kinds:** a tool or ability, gear, money, a person or faction to join, knowledge (a map, a rumour, a
-  recipe), and a view.
+- **Rewards come in kinds:** a tool or ability, gear, money, a person or faction to join, and knowledge the player acts
+  on (a map, a rumour, a recipe, the way to the next place pointed out). A view alone is scenery, not a reward.
 - **A landmark is seen before it is reached:** the Imperial City tower, Stormveil, the plateau's towers.
 
 ## 3. Measured: Skyrim's roadside farms and the Sleeping Giant Inn
@@ -162,7 +162,7 @@ to: Ashgate Landing, Reed-Sill Weir, Jal-Veesa, Teel-Fen Weir, Karsh-Naal Camp, 
 
 | Band | Near the early main quest places | Far from them |
 |---|---|---|
-| D0 to D2 | **The early help.** Found in the first hours. Gives what a new player lacks that hour: a bed that is theirs to use, food, a sale for handwork, a first upgrade of one step (iron to steel, a first potion), a person who points on, a sight of the next goal. One teaching fight at most, at the band's foes. | **The waypost.** Found on a journey. Gives the road's needs: a bed, a cook, a trader of road goods, news of the next stretch. |
+| D0 to D2 | **The early help.** Found in the first hours. Gives what a new player lacks that hour: a bed that is theirs to use, food, a sale for handwork, a first upgrade of one step (iron to steel, a first potion), a person who points on and shows the way to the next goal. One teaching fight at most, at the band's foes. | **The waypost.** Found on a journey. Gives the road's needs: a bed, a cook, a trader of road goods, news of the next stretch. |
 | D3 to D5 | **The early warning.** Seen or heard of in the first hours (a light at night, a story at the inn, a tower on the skyline) and entered later. Its danger is plain from outside before a player is hurt (the dead at the arch, a warning from a warden), and its reward is its band's in full, so the return pays. A safe edge (a mound top, a view, a find at the door) gives a first visit something. | **The later goal.** Found deep in a playthrough. Its band's foes and reward, a boss and its chest, a thing that changes how the player plays. |
 
 ### What each give looks like, from the games
@@ -210,7 +210,8 @@ The designer applies this to each small place, at the point of the main quest wh
 5. **A skilled act, not a chore.** Any work is done with the hands and a skill: reap, mine, hunt, mend, heal, sail. No
    counting, ledgers or forms.
 6. **A person who points on.** Someone names the next place, person or danger, by name and direction.
-7. **A sight.** From the place, the next landmark or the main-quest goal; from the road, the place itself.
+7. **The way shown.** Where the place stands high, someone there shows the player the next place a quest sends them
+   to, in plain sight, so they can pick it out; a view with no such job is scenery and is not a give.
 8. **A hook.** One small thing to wonder about: a locked chest, a fresh grave, a quarrel, a book, a vein in the rock.
 9. **A reason to come back.** A sale that keeps paying, a person whose story moves on, a reward waiting behind a
    danger.

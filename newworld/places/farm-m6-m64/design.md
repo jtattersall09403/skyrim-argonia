@@ -63,15 +63,16 @@ What it gives then:
 3. **A sale for work done by hand**: she buys fresh fish, which a player catches in the field ditches (give 3), as
    Skyrim's farmers buy wheat. It keeps paying on every return.
 4. **Saltrice and greens to pick** (give 2), owned by the family: taking them is theft unless bought.
-5. **A person who points on**: the family has watched strangers carrying jars pass south at dusk; told this, the
-   player looks toward the hide.
-6. **A sight**: from the mound, Jal-Veesa's grey Hist to the north and Teel-Fen's young tree to the south, the two
-   trees of quests 2 and 3 in one view.
-7. **One small find of its own**, as each Skyrim farm has one: an Alchemy skill book on the wife's kitchen shelf, worth a
+5. **The way to the fight, pointed out**: the hired hand, at the eel racks on the mound top, tells a player who asks
+   about the road south that the strangers carrying jars pass at dusk toward Teel-Fen Weir's young tree, and points it
+   out from the mound, with the reed bank where they turn off; the player walks on knowing where main quest 3's hide
+   lies. The mound top is built to do this job: the tree must be in plain sight from where the hand stands (checked by
+   `look <place> at <spot> --stand` at the build).
+6. **One small find of its own**, as each Skyrim farm has one: an Alchemy skill book on the wife's kitchen shelf, worth a
    skill level at any band.
 
 Not a second copy: Jal-Veesa has the market, the inn stall and the trainers; Teel-Fen Weir has the apothecary; Urvyn's
-gives are the bed between them, the fish sale and the view.
+gives are the bed between them, the fish sale and the way to the hide.
 
 ## Its people and their days
 
