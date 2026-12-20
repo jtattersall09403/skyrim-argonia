@@ -1170,3 +1170,4 @@
 {"item": "ask:i131-narrow-rebuilds:landed", "state": "done", "evidence": "643c960d2: browser slots: waiters admitted in arrival order by flock'd tickets; interactive renders queue only behind interactive; ", "at": "2026-12-19T23:49:17Z"}
 {"item": "ask:i131-narrow-rebuilds:landed", "state": "done", "evidence": "50fa35591: studio: a painted texture with no image settles as none (the rebake loop that hung Giovesse's renders); look daemon fail", "at": "2026-12-19T23:55:10Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "9fc0b9550: jal-veesa: time log of the rooms-rule pass", "at": "2026-12-20T00:20:49Z"}
+{"item": "ask:i131-jalveesa-rooms:landed", "state": "done", "evidence": "0d539f189: 7 cured, rooms rule 0 found", "at": "2026-12-20T00:21:25Z"}
