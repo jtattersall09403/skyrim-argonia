@@ -1,0 +1,38 @@
+{
+ "idea": "A ruined ducal castle on its rise above three reed huts: Castle Road from Gideon comes along the marsh to the huts' common with its yam beds, and the Giovesse stair climbs past them to the ducal gate.",
+ "heart": [
+  -234517,
+  3795
+ ],
+ "landmarks": [
+  {
+   "id": "gate",
+   "name": "the ducal gate at the head of the stair",
+   "refs": [
+    "giovesse.G67NVB1EJPRGAW7H502VQE7QVW"
+   ]
+  },
+  {
+   "id": "yams",
+   "name": "the yam beds",
+   "refs": [
+    "giovesse.RST3SRFGZZA45W3XJWV3EMWXJD",
+    "giovesse.HZZHBJ42QBRKVV7TPK2KVAXG73"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "road",
+   "name": "Castle Road from Gideon's Castle Gate",
+   "kind": "road",
+   "threshold": [
+    -235308,
+    3278
+   ],
+   "why": "Castle Road (path QBHE36XA, the owner's city kit's road) is the one road from Gideon's Castle Gate; it reaches the hamlet at the foot of the Giovesse road. Measured on foot (tools.places reach): from (-235865,3573) to the threshold 14.5 m, steepest step 0.26 m; from the threshold to the keykeeper's shelter door 21.1 m, steepest step 0.39 m.",
+   "landmark": "gate",
+   "road": "Gideon"
+  }
+ ]
+}
