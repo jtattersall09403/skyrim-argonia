@@ -56,9 +56,12 @@ a way in seconds, so it is run after placing and before landing.
 - After any move or turn of a unit, check its ends and members followed it: a way's end, a door's spur, a walking
   zone or a person's spot left where the unit stood (or carried off with it when it belongs elsewhere) is put back
   on what it serves; `look <place> probe --all` and the build's `doors` and `streets` checks say which.
-- A way over a ship's rail, a jetty's end or a stair keeps the walk the source gives it (a jetty laid level with a
-  ship's rail as the source moors it); where a source's own pieces stand at a way's edge (posts either side of a
-  jetty), they are allowed on the path with that reason.
+- A way over a stair, a deck, a paved court, a jetty or a ship's rail is laid on the walk its pieces give it: each
+  point carries the walked height there, read from the pieces' triangles (a kit stair's treads, a court's top),
+  about a pace apart where the level changes, so the `ways` check reads the pieces as its floor. Its width fits
+  between the pieces' own edges (a stair's cheeks, a jetty's posts, two huts' corners) by the check's measure
+  (half the width plus its shoulder short of the nearest edge), never by excusing those pieces; and it meets a stair
+  square at its foot.
 
 ## A town's plan: ways in, streets, lanes and squares
 
