@@ -222,7 +222,7 @@ def place_faults(place: str, places=None) -> list[str]:
     owed = {json.loads(x)["id"] for x in (pdir / OWED).read_text().splitlines() if x.strip()} \
         if (pdir / OWED).exists() else set()
     named = {g.split()[1] for g in got}
-    return [f"rest: {g}: turn it onto a face it rests on (place-dressing, Furnishing a room; python -m "
+    return [f"rest: {g}: turn it onto a face it rests on (place-interiors, Furnishing a room; python -m "
             f"tools.places.rest {place})" for g in got if g.split()[1] not in owed] + \
         [f"rest: {OWED} row {i} names no laid thing that misrests now: delete it" for i in sorted(owed - named)]
 

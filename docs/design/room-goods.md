@@ -1,8 +1,8 @@
 # Room goods by culture and wealth
 
 What a household's tableware and soft goods are, by its culture (the eighteen of
-`newworld/sources/research/cultures.json`) and its wealth band (`place-people`, W1 to W5). The one table `place-dressing`
-(Furnishing a room) and `place-stock` (Food, drink and books) read. Pieces are the ones we hold (the piece index,
+`newworld/sources/research/cultures.json`) and its wealth band (`place-people`, W1 to W5). The one table `place-interiors`
+(The loop) and `place-stock` (Food, drink and books) read. Pieces are the ones we hold (the piece index,
 `look find`); a lower band may hold one piece of the band above.
 
 Each cell is marked: **CANON** (the lore says it, cited), **EXTRAPOLATED** (reasoned from the lore, the reason in a

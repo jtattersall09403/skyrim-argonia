@@ -148,7 +148,7 @@ SIGN_RE = re.compile(r"banner|sign", re.I)
 
 
 def hung_sign(r: dict, b: dict) -> bool:
-    """A sign or banner, with its rod and ties, that says whose a building is (place-dressing): its rows are laid as one
+    """A sign or banner, with its rod and ties, that says whose a building is (place-interiors): its rows are laid as one
     set (ids SIGN..., a banner's own pole POLE...), or its base is a banner or a sign."""
     rid = str(r.get("id") or "").rsplit(".", 1)[-1]
     return rid.startswith(("SIGN", "POLE")) or bool(SIGN_RE.search(f"{b.get('edid') or ''} {b.get('model') or ''}"))

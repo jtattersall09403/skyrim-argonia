@@ -52,7 +52,7 @@ In the order of the place path; a layer that cannot say the idea says why in its
    households in a town or city (friend, rival, owes, works for), each with a note saying why, and `news` to at least
    two people of a place of eight or more; then `place-plan` rewrites the conflict and the arrival to name them.
 4. **place-npcs** builds the arrival moment: its two people stand at their spot at its hours, in sight of the way in.
-5. **place-rooms** gives each household its own room, and **place-dressing** puts in it the one thing that is
+5. **place-rooms** gives each household its own room, and **place-interiors** puts in it the one thing that is
    theirs (from their people row), and lays the point sounds and the lights.
 6. **place-stock** sells what the place makes and keeps what each household's trade needs.
 7. **place-story** builds each quest state.
@@ -139,7 +139,7 @@ the loser speaks of), told after by the hall's guard, by each party in their own
 
 1. **Work for coin** at a place's trade: a generic favour block (a station, an hour, a pay), as Skyrim's
    `FavorJobs...` quests; one to two lane-days once.
-2. **Notes and books** that tell local stories: book records built from text files and placed by place-dressing;
+2. **Notes and books** that tell local stories: book records built from text files and placed by place-interiors;
    one lane-day once, an hour a place.
 3. **Going indoors in rain**: a package kind with a weather condition in `People.cs`; half a lane-day.
 4. **Greetings by the player's race**: a `GetIsRace` condition on the talk builder's greetings; half a lane-day, then

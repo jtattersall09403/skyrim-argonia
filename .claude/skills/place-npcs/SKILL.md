@@ -176,7 +176,7 @@ A place's people are as complete as King of the Murkmire's own places, by type o
      to one, never gains one for this rule, and its people are at home (about two thirds) or outdoors
      (`people.EVENING_NO_VENUE`). The stage prints the guests beside the kind's share and the venue's room, and it
      and `draft check` fail a venue with more people at any hour than its seats and standing spots. A busier venue
-     is made by giving it more seats (`place-dressing`), never by raising the share.
+     is made by giving it more seats (`place-interiors`), never by raising the share.
    - Home is the person's own room, or for a tent's or camp's sleeper their own bed. Outdoors is a spot of the place
      itself: the person's own outdoor work stop when it stands in the place's footprint (`radius_m` round the middle
      of its pieces), else one of its public outdoor spots (its stations standing outdoors and its map marker),
@@ -221,9 +221,9 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   it is cured here, by the pair's stops, or by giving the scene another pair.
 - No more than three people share one outdoor wander spot. The rest go to the place's other spots: its idle markers
   (each with the thing it plays at), seats, stations and fires, inside the footprint; with none free, to their own
-  pitch. More spots are made by `place-dressing`, never by raising the cap.
+  pitch. More spots are made by `place-interiors`, never by raising the cap.
 - `python -m tools.places.life check <place>` reports every rule's faults; `draft check` fails on all but the floors of idle
-  markers and seats, which `place-dressing` meets by hand before hand-over (`place-check` runs `life check`). A
+  markers and seats, which `place-interiors` meets by hand before hand-over (`place-check` runs `life check`). A
   finding seen to be right as built (a guest mat the record promises in a house) is accepted by a `life` row of
   place.json `draft.accepted_checks`, naming the room or ids the finding names and saying what was seen.
 

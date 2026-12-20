@@ -135,7 +135,7 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    the place's arrival, its `approaches.json` ways and their routes, its walks and what it built; it keeps them off
    every walk, road and built thing and keeps hostiles away from the ways in. The place gives it true ways and an
    arrival and places no wildlife of its own there. A place's own critters are its dressing: a Hist's torchbugs, a
-   sap pool's, insects over a garden or a pond inside it (`place-dressing`); the patch counts every critter the place
+   sap pool's, insects over a garden or a pond inside it (`place-interiors`); the patch counts every critter the place
    set among its outdoor things and adds only what they leave short. The stage reads the place's arrival, ways,
    walks, ground and built things, so a place drafted, moved or given a new way in makes it stale when it lands, and
    the place's `wildlife` check fails every way in with no calm animal within Skyrim's 78 m until the lead runs

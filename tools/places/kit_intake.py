@@ -204,7 +204,7 @@ def views(room: Path) -> dict[str, dict]:
 def spots(room: Path) -> list[dict]:
     """A kit room's reserved spots (`room.json` `reserves`), read only: each its role, where the thing's underside
     stands in the room's frame in game units (the kit's reserve height is the underside, never an origin), its turn
-    and its extent in game units. A spot is where a hand places a thing of ours by looking (place-dressing); nothing
+    and its extent in game units. A spot is where a hand places a thing of ours by looking (place-interiors); nothing
     is written from it."""
     rec = json.loads((room / "room.json").read_text())
     out = []

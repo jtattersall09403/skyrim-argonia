@@ -33,7 +33,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    `place-plan` for the notes, `place-people` for news and ties). `python -m tools.places runner <place_id>`: ok (the
    design's call on who runs it is recorded and each thing it shows is there; a failure goes to `place-design` for
    the call, `place-research` for the influences, `place-people` for members, `talk-write` for lines), and the
-   banners by `python -m tools.places owners <place_id>` (`place-dressing`).
+   banners by `python -m tools.places owners <place_id>` (`place-interiors`).
 3. Correct the record's radius to what was built: `place.json` `radius_m` into the research record's
    `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
    what changed (commit it by path); the story explorer and the Atlas are republished by the lead after the landing, never here.
@@ -91,7 +91,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    other way round: every reference built in the place's cells and rooms is a row the studio draws, at the studio's
    position, rotation and scale, and no room marker, portal, occlusion plane or multibound stands in the open world.
    `draft check` reports overlaps by the game files' own overlap rule and the same `draft.accepted_checks` rows. Mend the row by the skill that owns
-   it (`place-site` footing, `place-doors` doors, `place-dressing` textures and scale), or accept a finding after
+   it (`place-site` footing, `place-doors` doors, `place-interiors` textures and scale), or accept a finding after
    looking.
    Then `python3 -m tools.places spacing <place_id>` (from the place files, in seconds): `hostile` (a hostile or
    a hidden thing nearer a friendly stop than the rule, or in sight of one), `depth` (a thing, stop or marker more
@@ -101,7 +101,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    Then `python3 -m tools.places.life check <place_id>`: how its people live (town-life.md rules 28 to 34): the
    count for the kind, own days, shops open with their keepers in, no more than three on a spot, beds in houses,
    bedrolls by shelter, every idle marker with the thing it plays at, and the floors of idle markers and seats. Mend
-   by `place-npcs` (A day of one's own) and `place-dressing` (Where people spend the day).
+   by `place-npcs` (A day of one's own) and `place-interiors` (Where people spend the day).
 6. `python3 -m tools.places navexport <place_id>`: the walking mesh the studio draws. Then the place's map:
    `python3 -m tools.places placemap <place_id>` (it is made by itself with the draft bundle; this brings it level
    and prints what it holds). Open Map in the studio and read it: every house labelled with whose it is and its
@@ -204,7 +204,7 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | `people`, `services`, `spacing` indoors | `place-npcs` |
 | `jail` | `place-law` |
 | `spacing` hostile, depth of a quest thing | `place-story` |
-| lights, lanterns, sap, stations, `primitives`; `interiors check` faults of furnishing | `place-dressing` |
+| lights, lanterns, sap, stations, `primitives`; `interiors check` faults of furnishing | `place-interiors` |
 | `interiors check` `off_grid`, a kit room's joints | `place-kit-rooms` |
 | a room that does not fit its building, its cell's light, water or public flag | `place-rooms` |
 | `promises`, needs | `place-story`, or `place-stock` for a promise of what the place holds |

@@ -182,7 +182,7 @@ Eye", she lifts it from the roots in the scene. Only what the player sees change
 
 Your note: an Argonian room kit, used from now, because sharing 13 interiors among 500 buildings will not feel
 interesting; and Project Tamriel's interior guides folded into the same work. This section is the recipe the place
-skills follow (`place-rooms`, Each household its own room; `place-kit-rooms`; `place-dressing`, Furnishing a room).
+skills follow (`place-rooms`, Each household its own room; `place-kit-rooms`; `place-interiors`, The loop).
 
 **Reuse first: the kit is held pieces.** Argonian houses in the mods we hold are one-piece shells, each made to fit an
 exterior: King of the Murkmire's mud huts, pods, round huts, houses and manor, Curse of Cipactli's bamboo huts and

@@ -1,0 +1,32 @@
+# Ships and wrecks
+
+Boats and ships afloat (ferries, houseboats, a pirate's ship) and wrecks, sunk, beached or broken in a bone field.
+Kinds and places: [interior kinds](../../../../docs/design/interior-kinds.md), Ships and wrecks.
+
+**What the whole-place questions usually turn up.** Decks and the hold, each with its use: the master's cabin aft,
+the crew's berths, the stores, the cargo in the hold; how each is reached (hatches, ladders); what is lashed down.
+A wreck adds what happened: which way it lies, what the water reached, what was taken, who comes now (divers,
+scavengers, beasts, the drowned).
+
+**Layers.** Afloat: one, the crew now. A wreck: the crew's ship as it sailed; the wreck (tilt, water line, broken
+and spilled things, silt, weed); the present users' things (a scavenger's lamp, a beast's nest).
+
+**Fire.** Aboard a ship or a barge nothing burns, so nothing cooks: no hearth, pot or spit below or on deck; the
+cook stands behind a table of cold food; only an open-deck brazier is allowed.
+
+**Measure from.** Census kind `ship` (12 rooms; its middle is a great hold of 1,572 things, so read the rooms,
+not only the counts).
+
+**Views that judge it.** Down the hold from the hatch; the master's cabin from its door; a wreck from where the
+player comes in, and along its tilt; a flooded hold from above and below the water line.
+
+**Full enough.** Afloat: the hold full, cabins tight. A wreck: emptier than it sailed, the heavy things where they
+slid, the light things gone or floated.
+
+**Light.** Lanterns hung below, no open flame; a wreck dark but for what comes through the hull or what the
+present users bring.
+
+**What tells its story.** The cargo it carried, the master's log, what broke first.
+
+**Study prompt lines.** "The <deck or hold> of a <culture> <ship>, <afloat, or wrecked and how>; everything lashed,
+or slid by the tilt; no fire below."

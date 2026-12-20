@@ -203,13 +203,13 @@ def glaze_faults(place: str, row: dict, places: Path = PLACES, open_of=None) -> 
             where = ", ".join(f"{k} {v[0]} to {v[1]}" for k, v in p.items() if k in "xyz" and isinstance(v, list))
             bad.append(f"room {d.name}: breaks ruling {row['id']} ({row.get('source')}): plain glaze round door "
                        f"{p['door']}, {p['m2']} m2 facing {p['faces']} at {p['at']} ({where}): board the wall up to "
-                       f"the frame at both sides and over its head (place-dressing, Walls of one colour)")
+                       f"the frame at both sides and over its head (place-interiors, Walls of one colour)")
         if big:
             p = big[0]
             where = ", ".join(f"{k} {v[0]} to {v[1]}" for k, v in p.items() if k in "xyz" and isinstance(v, list))
             bad.append(f"room {d.name}: breaks ruling {row['id']} ({row.get('source')}): {len(big)} patch(es) of plain "
                        f"glaze a player sees, {tot} m2 open; the largest {p['m2']} m2 facing {p['faces']} at {p['at']} "
-                       f"({where}); face it (place-dressing, Walls of one colour)")
+                       f"({where}); face it (place-interiors, Walls of one colour)")
     return bad
 
 

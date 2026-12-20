@@ -4,7 +4,7 @@
  "short": "Emblems",
  "order": 3,
  "kind": "Painted banner texture on a held model",
- "status": "Approved and final (#94, 2026-12-01). In the game: each is a banner of ours (ArgoniaBanner<Faction>) over Incaendo's model with our painted cloth, made on the machine by tools/newart/banners.py from newworld/sources/art/faction-banners.json and hung by place-dressing where a faction of ours holds the ground.",
+ "status": "Approved and final (#94, 2026-12-01). In the game: each is a banner of ours (ArgoniaBanner<Faction>) over Incaendo's model with our painted cloth, made on the machine by tools/newart/banners.py from newworld/sources/art/faction-banners.json and hung by place-interiors where a faction of ours holds the ground.",
  "summary": "The seven factions' emblems and the two secret orders' scratched marks, each painted onto one of Incaendo's held banners, every one shown beside the game's own banner.",
  "need": {
   "verdict": "make (approved, #94)",

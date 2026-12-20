@@ -123,7 +123,7 @@ furniture on the same spots).
    --plan <source_id>/<cell> ... [--planes]` gives each plan's share of stone and of plain glaze (the ceramic
    plaster, one flat colour) from its real triangles, and with `--planes` every glazed wall plane. A stone shell
    is no Argonian home (only the Xanmeer is stone); prefer the plan with no glaze, and a glazed plan once carried
-   has every glazed field faced (`place-dressing`, Walls of one colour), its planes read from `surfaces --space
+   has every glazed field faced (`place-interiors`, [setting things](../place-interiors/references/setting-things.md), Walls of one colour), its planes read from `surfaces --space
    <room> --planes`; `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the
    choice out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes
    an agent's own furnishing out with the old plan, never an owner's; a room added by hand is re-housed behind its door outside, once that door is laid; every other room's files and every row outside stay exactly as they were). A room a quest stands in keeps its plan. Choose a
@@ -140,7 +140,7 @@ furniture on the same spots).
    which is the workplace. A smith's house keeps tongs and a quench by the hearth and sleeps in the back; a trader's
    holds her stock nearest the door; a large household sleeps three to a room on mats; a poor one cooks where it
    sleeps.
-3. **The furnishing.** Then furnish it by hand, inside the room, looking: `place-dressing`, Furnishing a room.
+3. **The furnishing.** Then furnish it by hand, inside the room, looking: `place-interiors`, The loop.
 
 The shell stays as carried: its walls, doors and arrivals, its floor (the navmesh rests on it) and every ref a
 person, a quest or a promise names (a swapped piece keeps its id; a moved one is re-pointed). A room that cannot be made to fit its

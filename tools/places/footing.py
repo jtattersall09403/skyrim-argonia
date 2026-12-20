@@ -4,7 +4,7 @@ ground touching it. The one seating measure: the build's `footing` check (tools/
 own ground (the built land), `python -m tools.places footing <place> [...]` lists what it finds on the place files.
 
 A structure is any piece the one classifier (classify.py) does not call a plant, tree, rock, ground piece, water,
-light, effect, marker, boat, door or loose clutter (place-dressing's), whatever its name says (an "overhang" is a lean-to, not a hanging thing). Its
+light, effect, marker, boat, door or loose clutter (place-interiors's), whatever its name says (an "overhang" is a lean-to, not a hanging thing). Its
 feet are the mesh's lowest places (look/geom.legs: the local lows within FOOT_BAND of its lowest point, so a deck's
 underside over its posts is no foot); a foot a step or more below the body of its underside is a leg.
 

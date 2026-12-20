@@ -53,7 +53,7 @@ end. The rebuild is now running, as the last part of this reply explains.
   appearance bake is run.
 - Place maps are in the studio, with a minimap in the editor (`tools/places/placemap.py`, the Map sheet), and from a
   drafted place's panel on the Atlas. Maps are made again automatically when a place's draft changes.
-- Varied interiors: place-rooms and place-dressing now require each household its own room and furnishing by hand,
+- Varied interiors: place-rooms and place-interiors now require each household its own room and furnishing by hand,
   and an `interiors check` fails near copies.
 - Helstrom's unit selection is fixed (944 pieces down to 60). The sick Hist's look is new art made from its own
   textures, with sick, healed and dead states at Jal-Veesa and one outpost. The studio has notes and skill lessons as

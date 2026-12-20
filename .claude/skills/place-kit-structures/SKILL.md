@@ -142,7 +142,7 @@ or a plant laid first stops the next:
    150 to 200) from each flight's or step's foot out along the way in, so grass stops at the path.
 
 Mix the mossy and clean variants of a piece where both exist. A house shows that someone lives there: two or three
-pots and baskets by its door and in its room (`place-dressing` owns the room). No piece flagged Nordic in
+pots and baskets by its door and in its room (`place-interiors` owns the room). No piece flagged Nordic in
 the bases (`TreeReachFern`, the farmhouse ivy, Windhelm's loose blocks).
 
 ## 6. Look, part by part, until nothing is wrong

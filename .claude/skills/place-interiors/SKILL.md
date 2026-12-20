@@ -1,0 +1,87 @@
+---
+name: place-interiors
+description: A place's insides furnished and dressed, for every kind of interior the game holds (a home, a shop, a court, a temple, a ship, a wreck, a ruin, a Xanmeer, a mine, a lair, a cavern nobody built) - the whole place planned first, then each room, the held pieces that fit it found, image studies made as inspiration, the room designed from held pieces, every thing placed by the finder verbs, the stills read tile by tile and beside the studies, looped until clean. Routes to one reference per family of kinds for what differs. Use when any interior is furnished, refurnished or dressed, a wall reads as one colour, a seat or idle spot is wanted, or an invisible wall is judged.
+---
+
+# Furnishing and dressing an interior
+
+Step 9b of the place path ([place-system](../place-system/SKILL.md)). This skill owns the loop that furnishes any
+interior and the rules for how a thing is set. It relies on, and never repeats:
+
+- [what goes in a room](../../../docs/design/room-programme.md): the whole-place questions, the census, the
+  hierarchy, whose culture a room is, the plan's form;
+- `place-rooms` and `place-kit-rooms`: the rooms' shells, doors and which cells make one place;
+- `place-look`, Placing a thing: every placing verb and its exact syntax;
+- `place-light` for light and fire, `place-stock` for what containers and traders hold, `place-signs` for banners
+  and signs, `place-people` for who uses each room, `place-story` for quest things.
+
+## The families
+
+Every kind of interior the records hold is in [interior kinds](../../../docs/design/interior-kinds.md)
+(`python -m tools.places.interior_kinds --write` keeps it true), each in one family. Read the family's reference
+before the whole-place plan; it says only what differs for that family. Nothing in this page assumes a hearth, a
+bed, a table or a household.
+
+| Family | Reference |
+|---|---|
+| Lived in: homes from a hovel to a great house, shelters | [lived-in](references/lived-in.md) |
+| Trade and service: shops, inns, smithies, works, offices, sick houses, bath houses, stations | [trade-and-service](references/trade-and-service.md) |
+| Rule, law and faith: halls of rule, courts, jails, guild and faction houses, temples, Hist sanctums, forts held and posts | [rule-law-and-faith](references/rule-law-and-faith.md) |
+| Ships and wrecks | [ships-and-wrecks](references/ships-and-wrecks.md) |
+| Ruins and delves: Xanmeer, Ayleid, Kothringi, Imperial forts, plantations, tombs, mines, sunken villages | [ruins-and-delves](references/ruins-and-delves.md) |
+| Hostile lairs: dens, pirates' nests, raiders' and cult hideouts | [hostile-lairs](references/hostile-lairs.md) |
+| Natural caverns: root caverns, flooded caves, warrens, beast lairs | [natural-caverns](references/natural-caverns.md) |
+
+How each thing is set once it is chosen (one set and band, things by something, gravity, soft and hard, scale,
+walkable, the check), walls of one colour, where people spend the day, point sounds and collision boxes:
+[setting things](references/setting-things.md).
+
+A kind that fits no family is added to `interior_kinds.py` with its family, or a new family is made with its own
+reference and a row here, in the same commit; it is never furnished by the nearest family's recipe unread.
+
+## The loop
+
+Each step's output is a file in the lane's scratch, so an interrupted loop resumes at the step it reached.
+
+1. **The whole place.** `python -m tools.places building <place> <room>` lists the cells and floors that make the
+   one place this room belongs to; the source's or kit's records say how they join. Write the whole-place plan by
+   [what goes in a room](../../../docs/design/room-programme.md), The whole place first, with the family
+   reference's lines on what the questions usually turn up there: who made it and who uses it now (each layer's
+   culture and wealth, with its source in the lore), every activity given to one part, who may go where, how people
+   and things move through it, what differs by level, what is shared. A place of one room still gets its few lines. A yard, a porch, a stall or a mooring of the place is planned here and placed by `place-grounds`. A present user the record does not name is taken from its creatures and hostility owner (a quest that names it wins), and the choice is written in the plan with its source.
+2. **Each room's plan.** From the whole plan, by the hierarchy (parts, large pieces, surfaces, groups, things), with
+   the census for its kind read first and two or three makers' rooms of that kind looked at. The first room of each
+   kind in a place goes to the lead before any placing.
+3. **The held pieces for the room**, read from the catalogue by `tally` children as
+   [what goes in a room](../../../docs/design/room-programme.md), The plan, says; the list is saved as `held.md`.
+   The plan's pieces come only from it; a thing nobody holds is a lack, written down, never stood in for.
+4. **Studies.** `python -m tools.places study <place> in <room> --plan <plan.md> --pieces <held.md> --view <view>`
+   for each view that judges the room (the family reference says which): one generated image per view of the real
+   empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only. A study is
+   inspiration for composition, grouping, fullness and what hangs on the walls, never a list of what must be there:
+   a thing in it we do not hold, or the plan does not give a user, stays out. Studies are working files outside the
+   repo and the game, never committed.
+5. **Design.** Revise the room plan from the studies: what they group that the plan scattered, what fills a wall or
+   a corner the plan left bare, how full the room reads; every piece still a held one with a user and a reason.
+6. **Place.** By the finder verbs (`place-look`, Placing a thing), top of the hierarchy down: the large pieces of
+   each part (`spots`, `fits`, `put ... near`), then what stands with them, then each surface's groups (`on`), then
+   each group's things (`--beside`). The hand names what and the spot; the verb finds free space from the real
+   triangles or refuses; a refusal is answered with another spot or piece, never a forced pose. Each placed large
+   piece gets a still from the way in, and its fault is mended before the next. The rules of
+   [setting things](references/setting-things.md) hold throughout.
+7. **Inspect.** Same views as the studies. First cold: an `inspector` agent, given only the room's kind of place in
+   one line, opens every still cut into enlarged tiles (a dark room's stills drawn lit for shape, `--lit`; its darkness is judged in the game) and lists what is placed badly (clipping, hovering, sunk,
+   floating, nonsensical, alone, blocking a way), ranked by how fast a player sees it. Then beside the studies, by the
+   placing agent: composition, grouping, fullness for the family, the walls. Then
+   `python -m tools.places interiors <place> check --space <room> --session`.
+8. **Loop** steps 5 to 7 until the inspector, the check and the study comparison are all clean. Each round's fault
+   list is written down; a round that does not shrink it changes the method (another piece, another spot, another
+   part of the plan, or the tool fault named to the agent that owns the tool), never the same stroke again.
+9. **Pictures to the lead** at the end of every round: a batch of the round's stills, each beside the study of its
+   view, captioned (place, room, view, round, what changed), by absolute path, as many as the lead can read in one
+   look; the lead shows them to the owner.
+10. **Commit** the session room by room (`look commit`), then the hand-over look for a room (`place-look`).
+
+**Cost.** A stroke of the finder is the dear step (30 to 60 s); every placing of one level is batched in one
+session, and stills are taken at the end of each level, not after each small thing. Studies are made once per view
+per plan; the study tool caches them by shell, doors, plan and pieces.

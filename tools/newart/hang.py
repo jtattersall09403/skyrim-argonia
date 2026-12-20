@@ -1,8 +1,8 @@
-"""The woven Argonian trade disc as place-dressing hangs it: a short held beam out from the wall or post (King of the
+"""The woven Argonian trade disc as place-interiors hangs it: a short held beam out from the wall or post (King of the
 Murkmire's stockadewoodbeamshort01 at 0.6 scale, 1.2 m), two painted discs (Mud Mother Grove's WallHanging01) back to back, its
 back being bare, hung edge-on to the wall under its outer end, tied by two short lengths of the game's hanging rope, and Mud Mother Grove's bone chimes under its inner end, as the lore puts chimes at
 every threshold. One GLB in the hanging's own frame: wall at z = 0, beam out along +z, the disc's face across x, ground
-at y = 0 for a beam at `height`. Its numbers are what place-dressing places (docs/research/new-art/signs-how-skyrim-does-it.md).
+at y = 0 for a beam at `height`. Its numbers are what place-interiors places (docs/research/new-art/signs-how-skyrim-does-it.md).
 The beam's inner end is let into the post or wall it hangs from, never stood off it: `seat` measures the post's real
 surface where the beam's end face (the beam's own vertices, not its box) meets it, by rays along the beam's line, and
 gives the hanging's origin so every point of that end face reaches the surface and goes SET_IN beyond it.

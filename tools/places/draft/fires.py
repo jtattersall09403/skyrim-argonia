@@ -1,4 +1,4 @@
-"""A camp fire, as one recipe (place-dressing, "A camp fire"), laid by the stations stage for a cook fire and checked
+"""A camp fire, as one recipe (place-interiors, "A camp fire"), laid by the stations stage for a cook fire and checked
 on every place by the draft check.
 
 A fire is a base that reads as a hearth (a ring of stones, the burner ALPAFurnWoodBurner01, or Bethesda's

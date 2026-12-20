@@ -6,7 +6,7 @@ blocked or not opened); [OWN] my inference. Local numbers are from my measuremen
 
 ## 0. Live docs, and the one to edit
 
-- Cover hand dressing of rooms today: **none**. `.claude/skills/place-dressing/SKILL.md` is lights, hung lanterns, Hist sap,
+- Cover hand dressing of rooms today: **none**. `.claude/skills/place-interiors/SKILL.md` is lights, hung lanterns, Hist sap,
   stations and collision boxes only. `place-stock` says "Set dressing (food, crockery, cheap clutter, furniture) stays as the
   source has it". `place-rooms` carries the source's room whole. `docs/design/dressing.md` is ground colour and signature
   things outdoors. `docs/research/new-art/interiors.md` is shells and kits. `docs/design/agent-view.md` and `place-look`
@@ -14,7 +14,7 @@ blocked or not opened); [OWN] my inference. Local numbers are from my measuremen
   ground/above/stilts/on/free in `tools/places/seat.py:7-14`) but no rule for where a loose thing may stand.
 - Confirmed: the tools can already place one piece on another (`place ... --within <id>`, seat `on`), find floats (`probe`)
   and look into a room. Contradicted: nothing. Superseded: nothing.
-- **The one doc to edit: `.claude/skills/place-dressing/SKILL.md`** (add a section "Furnishing a room" and widen its
+- **The one doc to edit: `.claude/skills/place-interiors/SKILL.md`** (add a section "Furnishing a room" and widen its
   description), with a pointer line in `place-rooms` and the trade-kit link in `place-stock`. A separate `place-interiors`
   sub-skill is optional (only if the section outgrows ~60 lines).
 - **Finding that changes the question:** in our six places the agents have hardly hand-placed any small clutter. Our rooms are
@@ -287,7 +287,7 @@ versus stand, taste of the vignettes, whether the chair-facing and light numbers
 
 ### C6. Where it goes
 
-- `place-dressing`: "Furnishing a room": C1 order, the C2 verb table (existing and new), the C3 check list with numbers and
+- `place-interiors`: "Furnishing a room": C1 order, the C2 verb table (existing and new), the C3 check list with numbers and
   the allow and never lists, the C4 views and questions, the C5 variety rule. Widen the description to "furnishing a room".
 - `place-stock` section 5 (loose things): point to the kit's `home` entries as the source of room contents and to
   `dress --why` as the way a row is traced. `place-rooms` "Look inside": run `probe --dress` after each carried room.

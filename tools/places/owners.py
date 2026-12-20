@@ -280,7 +280,7 @@ def faults(place: str, places: Path = PLACES, **kw) -> list[str]:
             near = ", ".join(t["near"]) or "no door within 10 m"
             bad.append(f"owners: {t['id']} ({t['key']}, made for {t['made_for']}) hangs where no record names its "
                        f"owner (near: {near}); hang it on what its owner runs, or take it down "
-                       f"(place-dressing, Banners and signs)")
+                       f"(place-interiors, Banners and signs)")
     return bad
 
 
@@ -324,7 +324,7 @@ def unnamed(place: str, places: Path = PLACES) -> list[str]:
                 seen[k] = why
             if seen[k]:
                 bad.append(f"owners: {r['id']} ({k}) {seen[k]}: the crosshair must show its name alone "
-                           f"(place-dressing, What the crosshair shows)")
+                           f"(place-interiors, What the crosshair shows)")
     return bad
 
 

@@ -1,5 +1,5 @@
 """Which bases carry a light, measured on how the plugins themselves place them (docs/design/place-studio.md, A light
-source comes with its light; the skill place-dressing).
+source comes with its light; the skill place-interiors).
 
 `ArgoniaPlacesBuild lightpairs <out.json> <plugin...>` reads every interior cell and worldspace of Skyrim.esm, its
 DLCs and the mods our places draw from, binds each placed light to the nearest other placed ref within 128 units (the

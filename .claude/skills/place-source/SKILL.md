@@ -199,7 +199,7 @@ Every answer carries the option of the place **designed and placed by hand from 
   section 3.2, and built by hand by [place-kit-structures](../place-kit-structures/SKILL.md).
 - **What it owes**, each with its skill: layout and functions (`place-design`), placing on our ground
   (`place-site`, `place-look`), rooms with their door pairs (`place-rooms`, `place-doors`), streets, ways in and the
-  walking mesh (`place-streets`), routines and furniture (`place-npcs`, `place-dressing`), light (`place-light`).
+  walking mesh (`place-streets`), routines and furniture (`place-npcs`, `place-interiors`), light (`place-light`).
 
 Weigh it against the best carried option: it wins when the best carried base keeps under half, reads as another
 culture, or its site is poor, while the components exist. A carried base gives free what this option must make (the

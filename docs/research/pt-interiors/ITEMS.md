@@ -41,7 +41,7 @@ Sources (Project Tamriel Wiki, read 2026-11-29):
 Skyrim form, said and measured), NO (does not transfer, why).
 
 **Where things landed** (file and line, as of this commit):
-PD = `.claude/skills/place-dressing/SKILL.md` (Furnishing a room, line 87; steps 1 to 9 at lines 95, 103, 111, 118,
+PD = `.claude/skills/place-interiors/SKILL.md` (Furnishing a room, line 87; steps 1 to 9 at lines 95, 103, 111, 118,
 126, 134, 142, 151, 154; no copying and no cobbling, line 164). PR = `.claude/skills/place-rooms/SKILL.md` (Fitting the
 building outside, line 76; Cell settings, line 96; private rooms and locks, line 43). KR =
 `.claude/skills/place-kit-rooms/SKILL.md` (Kit craft 43, Caves 58, Ruins and tombs 73, Wrecks and flooded rooms 81).

@@ -1,0 +1,33 @@
+# Natural caverns
+
+Root caverns, flooded caves and submerged ways, burrow warrens, beast lairs, and the strange underground caverns
+the kits will grow (Wild Deep, Spore Tree). Kinds and places:
+[interior kinds](../../../../docs/design/interior-kinds.md), Natural caverns.
+
+**What the whole-place questions usually turn up.** No maker: water, root, rock or beasts made it. The questions
+become: what lives here and how it uses the place (a beast's den, its kills, its young; roots that draw sap; fish
+and glow in the water); what the water does (air pockets, the dive, the flood line); who came before (a lost
+diver's things, a hunter's cache); the player's way (where it opens, where it rests, where it rewards). A part
+people use (a rootworm stop, a diggers' camp) is planned by the family of that use.
+
+**Layers.** Nature's own; a beast's (bones, nest, droppings, the kill); any visitors' few things.
+
+**Furnishing** is mostly not furniture: rock, root, plant, water, bones, the den, the glow. Every held piece is
+still placed by the finder verbs and judged by the inspector; a crate or a table appears only where a person
+brought it.
+
+**Measure from.** Census kind `cave` (13 rooms); the cave and root pieces of the kits (`place-kit-rooms`) and of
+the mods we hold.
+
+**Views that judge it.** Each chamber from its mouth; the den from where the beast is met; the water from above and
+below its surface.
+
+**Full enough.** By what lives there, never by a room's count: a den full near its heart, bare passage between.
+
+**Light.** As the record's `interior_light` says (dark, bioluminescent, torchlit, mixed); shafts of day where the
+roof is open.
+
+**What tells its story.** What the beast eats, what the water has carried in, who did not come back.
+
+**Study prompt lines.** "A <kind> made by <water, root or rock>, lit only by <light>; <what lives here>; no
+furniture but what someone carried in."

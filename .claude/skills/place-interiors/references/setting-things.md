@@ -1,59 +1,23 @@
----
-name: place-dressing
-description: A place's rooms dressed - each room furnished by hand for its household (furniture, clutter, tableware, things seated on real surfaces, no floaters, bleeders or lone things), no wall a player sees one plain colour, where people spend the day (seats and idle markers), point sounds, and the source's collision boxes and triggers. Use when a room is furnished or refurnished, a wall reads as one colour, a seat or idle spot is wanted, or an invisible wall is judged.
----
+# Setting things
 
-# Furnishing the rooms
+How each thing is set once the plan has chosen it, for every family ([place-interiors](../SKILL.md)); the walls,
+the day's spots, point sounds and collision boxes of any interior.
 
-Stages: `primitives`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)): light and fire are `place-light`, signs and banners `place-signs`, sap, stations and things outdoors `place-grounds`. What the baseline carried from the source (its collision boxes) stays as it came.
-
-Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
-
-## Furnishing a room
+Every thing is put in position by `place-look`, Placing a thing: the hand says what and roughly where, the verb
+finds the free pose from the real triangles of everything there, or refuses. What the baseline carried from the
+source (its collision boxes) stays as it came; a carried room is never stripped to start again.
 
 Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece.
 
-Every room of every interior, carried or made, is dressed by hand for what it is in the game, for the household
-`place-rooms` gave it; a carried room is never stripped to start again. Each room goes round one loop:
+A trader's stall or counter is dressed with the trader's own goods (`place-stock`, Goods on show), never with the
+source's display pieces.
 
-- **Inventory**: `look <place> in <room> overview --walls` (the room's sheet: plan, door view, each wall) and
-  `interiors <place> check --space <room>`.
-- **Analyse and plan on paper**: what the room holds is [what goes in a room](../../../docs/design/room-programme.md),
-  the one owner of it: read what the room already is (a kit room's views and reserved roles, a carried room's
-  fittings) and who lives there, write its parts with each piece there because a named person uses it, hold the plan
-  against Skyrim's homes, choose each piece from what we hold (the held list: that page, The plan), and have the plan read as that page says before the
-  hands start. Each thing to add is written as what it is and roughly where (a kit spot, a wall, a surface, the floor
-  near a point), never a pose; where more than one held piece would serve, list them (`place-look`, Placing a thing, 1).
-- **Implement**: large pieces first, then what stands with them, then what lies on them, each placed by hand as
-  `place-look`, Placing a thing, says (the verb finds its free pose or refuses); after each large piece, a still of
-  it from the room's way in at eye height (`at <thing> --eye`), and its fault mended before the next.
-- **Check and look**: `interiors <place> check --space <room> --session`, then every view the room has (a kit room's
-  own views by use: Entry, Hearth, Work, Craft, Rise, Loft; a carried room's sheet, `overview --walls`), mended until
-  both are clean; the hand-over look last.
-
-**Looking is part of the work.** A number is cheap and a still is dear, and both are taken: the verbs and the check
-judge the triangles, the stills judge how the room reads. A still of each large piece after it is placed and every
-view of the room at the end are the recipe; speed is never bought by not looking. Keep calling: the viewer stays up
-while calls come within a minute of each other and leaves after five idle minutes.
-
-The room is judged looking from the way in at eye
-level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands
-(`move`, `turn`, `tilt`, `roll`, `sink`, `scale`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.
-The shell is right first (`place-rooms`, Fitting the building outside), and the large pieces are settled before
-anything goes on them. What rests on a piece moves with it (`place-look`, Placing a thing). A trader's stall or counter is dressed with the
-trader's own goods (`place-stock`, Goods on show), never with the source's display pieces.
-
-1. **What the room holds** is [what goes in a room](../../../docs/design/room-programme.md) (above); the rules below
-   are how its pieces are set.
-2. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason (a
+## The rules
+1. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason (a
    trader's one foreign piece, a border family, a servant's cot in a rich house); a poor home may hold one or two
-   better pieces, a gift or an heirloom, never a rich man's set. Sleeping follows the dwelling: a hut, a raft or a
-   stilt deck over water sleeps on hammocks, mats, hay and bedrolls; over water, hammocks and mats only; a bed is a
-   richer house's. Floor covers in a marsh house are reed and grass mats, reeds and woven rugs where we hold
-   them, never fur: the swap pass (`place-adapt`) judges floor pelts as it judges fur bedding, with the candidates
-   tool. Tableware and soft goods by culture and band: [room goods](../../../docs/design/room-goods.md), one row per culture, each
+   better pieces, a gift or an heirloom, never a rich man's set. What a family sleeps on and walks on is in its reference. Tableware and soft goods by culture and band: [room goods](../../../../docs/design/room-goods.md), one row per culture, each
    piece marked canon, extrapolated or chosen from what we hold; take the row, and what tells that culture apart.
-3. **Things stand by something.** Floor-standing things stand against a wall or furniture (within about a metre, as
+2. **Things stand by something.** Floor-standing things stand against a wall or furniture (within about a metre, as
    96% do in Skyrim's houses); small things go in groups of three or more on a surface or a shelf; nothing stands
    alone in the middle of the floor or in a way. Stacks lean and vary: a heap of baskets each turned its own way.
    Shelved books look read: leaning on each other, at different depths, some laid flat, broken by a bookend, a pot
@@ -65,9 +29,9 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    a static of it (Skyrim keeps one for most clutter pots: `RuinsPot02` has `RuinsPot02Static`), or take it out. A
    pot hung on a cook fire's spit (`SpitPotOpen01`) is hinged to its hook in its model and swings as a lantern does:
    it stays. The build's `takeable` check fails one, and a thing to take or open whose record carries no name.
-4. **Each thing rests as it lies under gravity, on a clear stretch of the real surface** (`place-look`, Placing a
+3. **Each thing rests as it lies under gravity, on a clear stretch of the real surface** (`place-look`, Placing a
    thing, Laying a thing on a surface).
-5. **Soft things give, hard things never.** A sack or a pillow sinks a little into what it leans on or lies on, as a
+4. **Soft things give, hard things never.** A sack or a pillow sinks a little into what it leans on or lies on, as a
    filled sack would, but never along its sewn seam and never into the floor so its seam vanishes; a cushion sinks
    into nothing and nothing sinks into it but a sack or a pillow. Clothing laid on a chest or a bed may sink a little,
    and its underside (seldom textured) never shows from any angle: look from below eye height. A thick rug sinks
@@ -75,7 +39,7 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    stands wholly on or wholly off a rug. A round-bottomed bowl or pot is first set level by its own base, then sunk
    the same small depth everywhere in the room, never so deep the surface shows through its bottom. A thing that
    lies on another for real (a pelt over a chair, a net over a rail) is placed lying, never left to fall.
-6. **Scale.** A thing a player can pick up keeps scale 1 (dropped again, it comes back at 1); crates, barrels,
+5. **Scale.** A thing a player can pick up keeps scale 1 (dropped again, it comes back at 1); crates, barrels,
    chests and strongboxes are never scaled; furniture not under 0.9; baskets, urns and jars 0.9 to 1.1; sacks not
    under 0.75 (a small sack is its own piece); plants and rocks freely. To fit a rug or floor cover to its room,
    move it first, then swap it for a held one of the right size (`look swap`, the candidates tool); only a cover
@@ -83,11 +47,11 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    containers and what a player picks up), and within Skyrim's own range so the weave does not stretch: 0.9 to
    1.5 (nine in ten of the 295 rugs in Skyrim's interiors we hold; never past 2.1, its largest). A source's cover
    already scaled past that is drawn back toward it, never further out.
-7. **Lights in a room.** A room is lit by its fixtures as `place-light` (A room's light) lays it: its template, the
+6. **Lights in a room.** A room is lit by its fixtures as `place-light` (A room's light) lays it: its template, the
    strength of each light, how many reach one spot. Dressing keeps a thing a hand's breadth off a flame or a lamp's
    glass (a pot pressed to a candle reads as burning), and a hearth with its fuel and flame: logs or peat under a
    lit fire, the pot on a hook or an arm over it, never a pot over a glow disc or kindling stacked above the flame.
-8. **Keep it walkable.** The way from the door to every bed, seat and work spot stays open (`in <room> walk door
+7. **Keep it walkable.** The way from the door to every bed, seat and work spot stays open (`in <room> walk door
    <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again (`place-streets`,
    A room's walking mesh). In a carried room, set every bed, seat and work piece where the maker's own walking mesh
    reaches (beside the floor it meshed, never under a gallery or in a corner it left out): one piece off it and the
@@ -96,10 +60,10 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. Stair heads and feet,
    doorways, arrivals, a door's swing, a bed's or seat's use and a chest's lid and opening side are kept clear by the
    placing verbs themselves (`place-look`, Placing a thing).
-9. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
+8. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
    floater, every hard thing cut into another or into a wall, every piece of ours whose real triangles pass through
    another's (`crosses`: a blade through a candle), every loose thing alone, every ruled row, every
-   piece scaled against the rule of 6, every furniture piece half on a rug, two copies of one book or more than
+   piece scaled against the rule of 5, every furniture piece half on a rug, two copies of one book or more than
    three books in a home, more than two tapestry designs, a kit's shell piece off its grid, and a light whose spot too many lights reach;
    mend each. It also
    says whether the room holds more pieces than nine in ten of Skyrim's own interiors (`over_refs`: then thin it, or
@@ -169,7 +133,7 @@ worse, and its row goes the day it is faced; a room a player can see is never le
 
 People do what the place lets them do: a sandbox uses the idle markers, seats and work furniture within its radius,
 and with none there a person stands. Each place carries, per resident (guards apart), at least 1.5 idle markers, 3
-seats and 0.7 to 2 pieces of work furniture ([town-life rule 33](../../../docs/research/skyrim/town-life.md)); a third
+seats and 0.7 to 2 pieces of work furniture ([town-life rule 33](../../../../docs/research/skyrim/town-life.md)); a third
 of a village's or camp's outdoors.
 
 1. `python -m tools.places.life handwork <place>` lists the faults and proposes spots: a warm-hands marker and a seat
@@ -210,3 +174,4 @@ The baseline carries the source's collision boxes; `draft primitives` keeps one 
 balcony wall, a doorway plug) and drops one that met only the source's ground or a pruned piece (look with
 `--helpers`). A wall for a ledge people would fall from is added with its own reason. A trigger whose script reaches no kept piece is dropped; a trap's trigger
 stays with its trap. The build's `primitives` check enforces both.
+

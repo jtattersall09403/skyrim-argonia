@@ -2,7 +2,8 @@
 
 How the contents of any interior are chosen, before anything is placed: a home, a shop, an inn, a smithy, a temple,
 a ruler's hall, a jail, a barracks, a warehouse, an office, a works, a bath house, a ship, a tower, a mine, a tomb, a
-cave, and every kind a place brings that is not on that list. `place-dressing` (Furnishing a room) reads this page
+cave, and every kind a place brings that is not on that list ([every kind of interior](interior-kinds.md), counted from
+the place records). `place-interiors` (The loop) reads this page
 for what a room holds; `place-look` (Placing a thing) says how each thing is put in; [room goods](room-goods.md) says
 which ware and soft goods a culture and wealth band use; `place-stock` says what a container and a trader hold.
 
@@ -158,4 +159,4 @@ and our own study of dressing by hand ([interior dressing](../research/new-art/i
 order and the same care: decide the household first; large furniture first to set the layout; seat a table before
 anything goes on it; choose the flat face before the thing; clothing in chests and closets tells who lives here;
 give the people character through their things; no room a copy of another; at the end take out what is too much.
-`place-dressing` holds each as a step.
+`place-interiors` holds each as a step.

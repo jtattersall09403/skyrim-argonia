@@ -13,14 +13,14 @@ the skill for each step.
 
 - Work through the place iteratively: do, look, judge, do more. A passing check is not a look.
 - Right after the baseline is carried, before any other adaptation, do the like-for-like swap pass by hand
-  (`place-adapt`, First: the swap pass); furnish every room for its own household (`place-rooms`, `place-dressing`).
+  (`place-adapt`, First: the swap pass); furnish every room for its own household (`place-rooms`, `place-interiors`).
 - Every door, outside and in, by `place-doors`: a building keeps the leaves that ship with it in their own frames; a
   door given a room is re-pointed, never replaced; frames and leaves move and scale only with their unit.
 - Signs and banners are yours to use: the faction banners, the Argonian trade marks and trade banners, the Dunmer
   shop banners, the boards and the Argonian hangings (`python -m tools.places search palette`). Think about the place
   as a whole and at every scale (the place, its locales, its single things) and decide what it needs, as swaps of the
   source's pieces and as pieces placed fresh, each only for what it was made for: a faction's banner on what that
-  faction runs, a trade's sign at that trade (`place-dressing`, Banners and signs; `python -m tools.places owners
+  faction runs, a trade's sign at that trade (`place-interiors`, Banners and signs; `python -m tools.places owners
   <place>`).
 - You are continued while your stored context is warm and succeeded by a new drafter once it goes cold or at a
   clean point (CLAUDE.md, Agents). Running short of room is never a reason to stop or hand over. Keep the place's `STATE.md` (at most 50 lines, current truth: what

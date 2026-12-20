@@ -3,7 +3,7 @@ and clear of its post through its swing (rehang_place).
 
 `python -m tools.places signhang <place> <sign key> [--kind disc|banner|flat|walldisc] [--rod] --on <ref id>
 --at x,y,z --facing deg --why "<why>" [--tag T] [--space S] [--scale s] [--out ops.json]`: a sign or banner hung as
-place-dressing hangs it, by the real triangles of what it hangs from, as the studio's own ref.add ops for
+place-interiors hangs it, by the real triangles of what it hangs from, as the studio's own ref.add ops for
 `look <place> op <ops.json>`.
 
 disc: the woven trade disc on a beam. banner: a trade banner as a blade sign, on a rod tied under the same beam.

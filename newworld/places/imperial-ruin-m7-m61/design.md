@@ -43,7 +43,7 @@ Custom, from the owner's city kits, by his choice (place-source, section 0), tak
 2. The standing gate arch, `RuinGate`, facing south toward Jal-Veesa over the rise, the arch whole: the landmark a
    player sees on cresting the rise.
 3. One corner a `KeepStub` tower, roofless, where the scavengers' leader sleeps; the opposite corner a lean-to of the
-   scavengers' own (their bedrolls and fire in the wall's lee), dressed from held pieces by `place-dressing`.
+   scavengers' own (their bedrolls and fire in the wall's lee), dressed from held pieces by `place-interiors`.
 4. The plinth with the worn Imperial eagle in the yard's middle, with a hollow under it: the boss chest (record give
    2) and the courier's hoard (hook).
 5. Half sunk: the kit's ground patch lowers the yard into mud on the side away from the road; reeds round it.

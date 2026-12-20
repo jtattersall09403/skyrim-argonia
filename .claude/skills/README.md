@@ -45,7 +45,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-story`: What the stories need of a place.
 - `place-light`: A place's light and fire.
 - `place-grounds`: A place's outdoors beyond its buildings: bare ground, sap pools, stations, things outdoors.
-- `place-dressing`: A place's rooms dressed.
+- `place-interiors`: A place's insides furnished and dressed, every kind of interior, with one reference per family of kinds.
 - `place-signs`: The signs and banners that say whose a place, a locale or a thing is.
 - `place-look`: The drafter's eyes and hands in the studio's own 3D scene, outside and inside a room.
 - `place-check`: Verify a drafted place once at the end.

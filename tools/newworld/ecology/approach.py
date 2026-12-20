@@ -657,7 +657,7 @@ def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vi
         return []
     return [f"{len(far)} of {len(walks)} points of its walks have no calm animal or day critter within "
             f"{m['nearest_calm_m']:g} m (Skyrim's median round its villages), first at {far[0][0]:.0f},{far[0][1]:.0f}: "
-            f"set the region's calm kinds beside those walks (place-dressing)"]
+            f"set the region's calm kinds beside those walks (place-interiors)"]
 
 
 CRITTERS_OWED = "critters_owed.jsonl"
@@ -712,6 +712,6 @@ def critter_way_faults(name: str, places: Path = PLACES, plugin: Path | None = N
                 continue
             what = "its arrival" if i == 0 else f"its way in at {key}"
             out.append(f"no day critter spawner within {m['nearest_critter_m']:g} m of {what} (Skyrim's median round its "
-                       f"villages; night torchbugs do not count): set one of the region's day kinds there (place-dressing)")
+                       f"villages; night torchbugs do not count): set one of the region's day kinds there (place-interiors)")
     from tools.places import owedlist
     return out + owedlist.stale(name, CRITTERS_OWED, sorted(owed - bare))

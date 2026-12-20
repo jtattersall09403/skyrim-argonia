@@ -86,7 +86,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, stations and a promised shrine, things outdoors | `place-grounds` |
-| 9b | Each room furnished by hand for its household, no wall one plain colour, where people spend the day, point sounds, collision boxes | `place-dressing` |
+| 9b | Every interior furnished and dressed, of any kind (the whole place planned first, studies as inspiration, placed by the finder, inspected tile by tile, looped), no wall one plain colour, where people spend the day, point sounds, collision boxes | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
@@ -121,7 +121,7 @@ Which skill for a common job:
 | An outdoor stone structure no source holds whole (a plaza, terrace, shrine platform, quay edge, stone house) | `place-kit-structures` |
 | A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |
 | A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
-| Furnishing a room, its tableware, soft goods, books and hangings | `place-dressing` (Furnishing a room); what it holds, `place-stock` |
+| Furnishing any interior, its tableware, soft goods, books and hangings | `place-interiors` (The loop, and its family's reference); what containers hold, `place-stock` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-signs` (Banners and signs) |
 | A light, lantern or fire: a glow with no fixture, a dark room, a lantern in the air | `place-light` |
 | A sap pool, a station, a shrine, bare ground or a thing outdoors | `place-grounds` |

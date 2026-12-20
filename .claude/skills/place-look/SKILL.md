@@ -304,7 +304,7 @@ Faults with a known cause:
 
 - **Missing bases** across many pieces: the draft bundle is older than the catalogue. Rebuild it with
   `python -m tools.places draft-bundle <place_id> --force` and probe again.
-- **A lantern in the air**: its tree moved; `draft hang` (`place-dressing`).
+- **A lantern in the air**: its tree moved; `draft hang` (`place-interiors`).
 - **A piece floating over a pruned floor or a moved deck**: sink or move its whole structure, never the piece alone.
 
 A stage run rewrites the rows it owns: commit the look session first.
@@ -325,7 +325,7 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 2. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
    facing as the arrival turns the player (what the game shows first). `overview --walls` is the room's sheet: those
    two and each wall at eye height from the furnished middle, six tiles in one call; it is the look a room's work is
-   judged by (`place-dressing`, Furnishing a room: Looking is part of the work).
+   judged by (`place-interiors`, The loop, step 6).
 3. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
    floor under it): floating and unresolved pieces, a door with no floor, and every **opening onto the
    void** (a cut room's edge left open, a hole in the shell), each with the side it lies to and where. An opening

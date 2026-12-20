@@ -1,9 +1,9 @@
 """`python -m tools.places study <place> in <room> --plan <plan.md> --pieces <pieces.md> [--view NAME ...] [--out DIR]`:
-the furnishing study's inputs for one room (place-dressing, Furnishing a room): for each view, the room as built with
+the furnishing study's inputs for one room (place-interiors, The loop, step 4): for each view, the room as built with
 nothing of ours in it (its shell, doors and lights; `look ... in <room> view <NAME> --empty --plain`), one image per
 view (a many-view sheet comes back inconsistent between panels, so never a sheet), and two prompts beside it, the
 whole room and the walls alone, written from the room's plan and its held pieces. The agent sends each image and
-prompt to the image model (place-dressing gives the endpoint and the calls) and saves the answer beside them.
+prompt to the image model (place-interiors gives the endpoint and the calls) and saves the answer beside them.
 
 A study is a working reference only: generated, kept outside the repo, never committed, never shipped. It is made
 once per room and view, keyed on the room's shell and doors, the plan and the pieces: a piece moved in the room does

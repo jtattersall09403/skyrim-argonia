@@ -80,7 +80,7 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 - A kit piece is used as what it is: never a pile of rocks for a stair, a floor piece stood up as a wall, or a
   chair bled through a wall to make a shelf. A shape the kit lacks is taken from a kit that has it, met at a glue
   piece, or named to the lead as a gap.
-- One culture's kit and one wealth's furniture in a room (`place-dressing`, Furnishing a room); a second kit only
+- One culture's kit and one wealth's furniture in a room (`place-interiors`, The loop); a second kit only
   where the place's story joins two (a cave dug into a ruin), at a doorway or a glue piece.
 - No surface shows an open field of one plain colour, of any colour, a backing seen through a gap included: a kit
   with glazed or plastered panels has each faced as the place's builders would (planks, reed or mat panels, hides,
@@ -133,7 +133,7 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   (King of the Murkmire's Ayleid door `AYLDLDoor02` at the top of `AYLDIntSmHallStairsEntrance01`, 208 units behind
   its origin and 268 up, turned to face down the stair), exactly as the kit's cells pair them
   ([place-doors](../place-doors/SKILL.md)).
-- **Light**: the kit's own fixtures with their lights (`place-dressing`: welkynd clusters `AYLDIntWelkyndClusterFX01`
+- **Light**: the kit's own fixtures with their lights (`place-interiors`: welkynd clusters `AYLDIntWelkyndClusterFX01`
   with the blue light Skyrim pairs with them, candle plates), set by hand in each room where its people would have
   set them (at the walls, by the dead, before the altar); the `lights` stage gives each its paired light, and the
   header's lighting template does the rest.
@@ -146,7 +146,7 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   `python -m tools.places.kit walk <place> <room> -- x,y,z ...` meshes the room the same way and says whether one
   island holds every point given (the way in's arrival and a point in each room of the plan). Furnishing that
   splits it is moved or swapped for a smaller piece; a room is built only when it says "walkable end to end".
-- **Furnishing** for its purpose, by hand inside each room (`place-dressing`, Furnishing a room): urns and
+- **Furnishing** for its purpose, by hand inside each room (`place-interiors`, The loop): urns and
   sarcophagi in a burial room, an altar and offerings in a shrine; and along the passages what the ruin holds (the
   kit's fallen stone, tiles and silt, its mossy rubble in a sunken one, a dragged-out jar), enough that no stretch
   of a walk is bare wall and floor, and no more. Choose interior pieces by their size (the catalogue's `bounds`):

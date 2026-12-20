@@ -32,7 +32,7 @@
      "on": "King of the Murkmire.esp:84061E",
      "dz": 77.2
     },
-    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-dressing: a light on what we add)",
+    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-interiors: a light on what we add)",
     "tier": "AGENT_INVENTED"
    },
    "n": 1,
@@ -95,7 +95,7 @@
      "on": "King of the Murkmire.esp:840617",
      "dz": 185.91
     },
-    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-dressing: a light on what we add)",
+    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-interiors: a light on what we add)",
     "tier": "AGENT_INVENTED"
    },
    "n": 3,
@@ -158,7 +158,7 @@
      "on": "King of the Murkmire.esp:84061D",
      "dz": 77.24
     },
-    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-dressing: a light on what we add)",
+    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-interiors: a light on what we add)",
     "tier": "AGENT_INVENTED"
    },
    "n": 5,
@@ -221,7 +221,7 @@
      "on": "King of the Murkmire.esp:840619",
      "dz": 185.92
     },
-    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-dressing: a light on what we add)",
+    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-interiors: a light on what we add)",
     "tier": "AGENT_INVENTED"
    },
    "n": 7,

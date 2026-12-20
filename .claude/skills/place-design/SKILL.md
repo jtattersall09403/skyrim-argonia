@@ -292,5 +292,5 @@ with a person the people source does not give the trade and household it names.
 
 The table is the brief for every later step: `place-adapt` removes or changes the shells, `place-rooms` gives each
 building its room and name, `place-npcs` sets who works where and the hours, `place-stock` fills what rewards
-going in, `place-dressing` hangs the signs. Record the design in `draft.plan.indoors` (`place-plan`) and every
+going in, `place-interiors` hangs the signs. Record the design in `draft.plan.indoors` (`place-plan`) and every
 place record, person row or quest line it changes, in the same pass.

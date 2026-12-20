@@ -191,7 +191,7 @@ woodpile (42).
   by sleep. No shop locks by day with its keeper at his counter.
 - Services indoors: 75% in cities, 73% in towns (town-life section 7); outdoors only the forge, stall, tanning rack and
   carriage driver.
-- Signs: not re-measured; the recipe already has trader signs (Ashgate's disc, `place-dressing`).
+- Signs: not re-measured; the recipe already has trader signs (Ashgate's disc, `place-interiors`).
 - Trespass: the hold's CrimeFaction trespass fine 5; homes and shops are owned, so entering while locked needs a key,
   lockpick or the owner's arrival.
 
@@ -370,7 +370,7 @@ Modders use the Skeleton Key and "open all locks" spells; the chest is the cheap
    package, a record. Pick an Eat package with Unlock True.
 2. People count by kind (R28) and `named: false` with a `generic_name` per role in `lookups.json` (R36); `identities`
    accepts it.
-3. A `place-dressing` step laying idle markers and seats at each person's stops to the floors of R33 (placed refs, no
+3. A `place-interiors` step laying idle markers and seats at each person's stops to the floors of R33 (placed refs, no
    script).
 4. `stock/doors.py`: unlocked share by kind; bed for bedroll swap by building; bedroll position check (R29, R30, R34).
 5. The key chest in the proving ground (R38): a form list and a chest, records.

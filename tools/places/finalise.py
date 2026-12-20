@@ -351,7 +351,7 @@ def write_notes(run: Run, save: dict) -> None:
 
 
 DRAFT_SKILLS = ("place-plan", "place-site", "place-adapt", "place-rooms", "place-doors", "place-streets", "place-npcs", "place-law", "place-light", "place-grounds", "place-signs",
-                "place-story", "place-dressing", "place-look", "place-check", "place-change")
+                "place-story", "place-interiors", "place-look", "place-check", "place-change")
 
 
 def draft_skills(run: Run) -> list[tuple[str, Path, Path]]:

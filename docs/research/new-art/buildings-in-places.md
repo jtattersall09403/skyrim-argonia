@@ -274,7 +274,7 @@ Interiors are not a lay concern (the lay carries rooms by `--rooms`); they attac
 - Verdict: interiors go in at `--rooms` (step 3's third command), which is before every person and stock row exists, hence the cheapest moment.
 
 ### (F) Props with no source counterpart, and gear
-Standards, grave-stakes, sap gear, tribal marks: nothing to substitute, so they are additions by culture rules at step 9 (dressing: `draft stations`, `sap`, `hang`, `primitives`), the existing place-dressing path; their bases come from our catalogue like any other. Gear and clothing are not in the draft at all: step 13 stocks from the items ladder (the source's actors and loose items are dropped or replaced: `levelled`, `actor` drops at `wholesale.py:60-65`), so no source gear ever needs substituting. Costless; nothing to change except catalogue rows and rules by culture.
+Standards, grave-stakes, sap gear, tribal marks: nothing to substitute, so they are additions by culture rules at step 9 (dressing: `draft stations`, `sap`, `hang`, `primitives`), the existing place-interiors path; their bases come from our catalogue like any other. Gear and clothing are not in the draft at all: step 13 stocks from the items ladder (the source's actors and loose items are dropped or replaced: `levelled`, `actor` drops at `wholesale.py:60-65`), so no source gear ever needs substituting. Costless; nothing to change except catalogue rows and rules by culture.
 
 ## 11.4 Recommended flow
 

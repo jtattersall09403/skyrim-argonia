@@ -56,12 +56,12 @@ A door or a way is moved for reachability only with `python -m tools.places reac
 | `names` | who lives or works in a room changed; `draft.room_names` changed | `place-rooms` |
 | `people` | the people source or the promises changed; a person has no fit base | `place-npcs` |
 | `jail` | the law, the jail room or its door changed | `place-law` |
-| `lights` | a station was added; a room's lights changed | `place-dressing` |
-| `stations` | the record promises a station the files lack | `place-dressing` |
-| `hang` | trees round a Hist moved, turned or were swapped | `place-dressing` |
-| `sap` | a Hist was added, moved, swapped or died | `place-dressing` |
-| `bare` | a deck, stair, fire set, bedroll or sap pool was added, moved or swapped on the ground | `place-dressing` |
-| `primitives` | kept or pruned pieces changed what a collision box touches | `place-dressing` |
+| `lights` | a station was added; a room's lights changed | `place-interiors` |
+| `stations` | the record promises a station the files lack | `place-interiors` |
+| `hang` | trees round a Hist moved, turned or were swapped | `place-interiors` |
+| `sap` | a Hist was added, moved, swapped or died | `place-interiors` |
+| `bare` | a deck, stair, fire set, bedroll or sap pool was added, moved or swapped on the ground | `place-interiors` |
+| `primitives` | kept or pruned pieces changed what a collision box touches | `place-interiors` |
 | `quests` | a quest placement at the place was added or changed | `place-story` |
 
 A place drafted before the carried method has further stages of its own until it is redrafted

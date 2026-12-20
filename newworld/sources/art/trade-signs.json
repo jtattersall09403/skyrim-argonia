@@ -10,7 +10,7 @@
   "verdict": "make",
   "why": "The sign table's cells with no held sign (docs/research/new-art/signs-how-skyrim-does-it.md, section 7).",
   "lore": "docs/research/new-art/sign-design-brief.md",
-  "use": "Hung by place-dressing at shop doors."
+  "use": "Hung by place-interiors at shop doors."
  },
  "brief": {
   "text": "Marks in the held disc's own hand; trade banners in held materials; the Company's ship on a blank board."

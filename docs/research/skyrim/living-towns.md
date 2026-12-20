@@ -225,7 +225,7 @@ each region with towns one town piece (`docs/design/music.md`, "City and town mu
 region (`docs/research/world/nw-118-lighting.md`, branch). What is missing is the point sound: water at the landing and the weir, the
 inn's bed heard from its door, embers at a fire, which Skyrim places as sound markers (vanilla `SOUN` records, no
 art; the kinds in finding 7). The forge and the market are heard when their people work, which is the people lane's
-stations and hours. They are placed refs, so they are the place agents' hand work (place-dressing), and a count checks
+stations and hours. They are placed refs, so they are the place agents' hand work (place-interiors), and a count checks
 them. The owner heard "really creepy music" in houses: the room music is the sound lane's.
 
 ## 10. Law, danger and the edge

@@ -134,7 +134,7 @@ hands its share to the next (`country_target`):
    spawners start torchbugs (401 `critterSpawnInsects_Many`, 58 `_Few`, 24 `DragonfliesFireflies24x7`, 15
    `Firefly24x7`, 9 night-only); 436 per km2 of inland still water within 60 m of it (marsh, pools, hot springs),
    245 at rivers, none at sea; a median 1 m from a tree and 115 m from a door. A place's Hists and sap pools take
-   theirs by hand (place-dressing, Hist sap). A torchbug, moth, bee or flesh fly flies to a reference of Skyrim's
+   theirs by hand (place-interiors, Hist sap). A torchbug, moth, bee or flesh fly flies to a reference of Skyrim's
    moth plant list (`AAAMothPlantTypes` 0006F3F7: Skyrim's flowers and shrubs and its critter landing marker
    00022201) within 1000 units of its spawner and deletes itself ten seconds after finding none (`FireFly.psc`,
    `critterMoth.psc`). Our plants are not on the list, so every insect spawner has four of Skyrim's landing markers
