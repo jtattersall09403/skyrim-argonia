@@ -182,7 +182,8 @@ real triangles at the moment it is placed, never by a typed or copied height.
 `look <place> edge <structure> --side n|e|s|w --palette <groups or form keys> --every <m> --why "<why>"` (or
 `--from x,y --to x,y` for a stretch between two points) lays one run of dressing along one stretch of the structure's
 seam: the line the `seams` tool walks, where the mesh's triangles come out of the land. A piece goes every `--every`
-metres (never under 1 m), half a metre out from the seam, the bases drawn from the palette in a seeded shuffled order
+metres (never under 1 m), half a metre out from the seam (a wide plant that cuts there is stepped out to a metre,
+the seams check's reach), the bases drawn from the palette in a seeded shuffled order
 (`--seed k` for another), turned and sized at random. A point with dressing within a metre is skipped, doors and walks
 are left clear, and each piece is laid on the ground and cleared from the triangles above the land (its roots in a
 kit piece's buried skirt cut nothing); one that cuts a neighbour above the land is tried as the next base, then

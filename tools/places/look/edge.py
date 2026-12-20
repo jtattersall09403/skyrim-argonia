@@ -17,6 +17,7 @@ import random
 from tools.places import seams
 
 OFFSET = 35.0          # half a metre out from the foot
+OUTS = (OFFSET, 52.0, 70.0)   # out from the seam a piece is tried at, the last at the seams check's reach
 SPACING = 70.0         # no two pieces nearer than a metre; a point with dressing this near is dressed already
 MAX_RUN = 140          # pieces one call lays at most: a stretch, never a place
 TRIES = 3              # bases tried at a point before it is refused
@@ -91,7 +92,7 @@ def foot_points(sc, rid: str, step: float, walks) -> list:
     doors = [d["pos"][:2] for d in sc.refs.values() if d.get("kind") == "door"]
     if p is not None and p.get("model") and getattr(sc, "ground", None) is not None:   # where its mesh meets the land
         from tools.places.look import rays
-        got = seams.clear_of(seams.thin(seams.ground_line(rays.world_tris(p), sc.ground.height), step), doors, walks)
+        got = seams.clear_of(seams.thin(seams.ground_line(rays.world_tris(p), sc.ground.height, step), 0.9 * step), doors, walks)
         if got:
             return got
     out = []
@@ -126,17 +127,23 @@ def run(sc, pos, o, sess, place_one, clear) -> list[dict]:
         if any(math.dist((x, y), q) < SPACING for q in near):
             skipped += 1
             continue
-        why = ""
+        why, done = "", False
         for _ in range(TRIES):
             base = bag.draw()
-            got = place_one(base, x, y, rng.uniform(0, 360), round(rng.uniform(0.8, 1.2), 2))
-            why = clear(got)
-            if not why:
-                ops += got
-                near.append((x, y))
-                laid.append(f"{got[0]['ref']['id']} {base} at {x:.0f},{y:.0f}")
+            rot, scale = rng.uniform(0, 360), round(rng.uniform(0.8, 1.2), 2)
+            for out in OUTS:   # a wide plant stepped out from the seam until clear, never past the seam's reach
+                x, y = p[0] + n[0] * out, p[1] + n[1] * out
+                got = place_one(base, x, y, rot, scale)
+                why = clear(got)
+                if not why:
+                    ops += got
+                    near.append((x, y))
+                    laid.append(f"{got[0]['ref']['id']} {base} at {x:.0f},{y:.0f}")
+                    done = True
+                    break
+            if done:
                 break
-        else:
+        if not done:
             refused.append(f"{x:.0f},{y:.0f}: {why}")
     if ops:
         ops[0]["_edge"] = {"structure": rid, "points": len(pts), "laid": laid, "already_dressed": skipped,

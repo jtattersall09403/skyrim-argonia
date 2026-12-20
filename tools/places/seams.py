@@ -64,6 +64,8 @@ def walk(W, doors, walks, step: float = STEP):
 
 
 GROUND_TOL = 2.0      # a mesh point within this of the land is on it
+SHOWS = 8.0           # a mesh face less than this over the land does not show as a step out of it (a buried top
+                      # lying at the land's level is no seam)
 OUT_PROBE = 35.0      # half a metre out from a seam point the land must lie open (nothing of the piece over it)
 
 
@@ -97,13 +99,13 @@ def _top_over(T: np.ndarray, Q: np.ndarray) -> np.ndarray:
 def ground_line(T: np.ndarray, ground, step: float = STEP) -> list:
     """Where a piece's mesh (world triangles T) meets the land (ground: x, y -> height or None), as Bethesda's and
     the kit's slabs, stairs and aprons carry on under the ground past it: the line each triangle crosses the land on,
-    kept where the land half a metre out from it lies open, cut in lengths of at most `step`, ordered round the
+    kept where the land lies open half a metre and a metre and a half out from it, cut in lengths of at most `step`, ordered round the
     piece. Rows (point, its length, the outward normal in plan), as `walk` gives for an outline."""
     T = np.asarray(T, float).reshape(-1, 3, 3)
     if not len(T):
         return []
     V, inv = np.unique(np.round(T.reshape(-1, 3), 2), axis=0, return_inverse=True)
-    H = (V[:, 2] - _ground_z(ground, V[:, :2]))[inv.ravel()].reshape(-1, 3)
+    H = (V[:, 2] - _ground_z(ground, V[:, :2]))[inv.ravel()].reshape(-1, 3) - SHOWS   # over the land by more than SHOWS
     mixed = np.nonzero((np.nanmax(H, 1) > 0) & (np.nanmin(H, 1) < 0))[0]
     centre = T.reshape(-1, 3)[:, :2].mean(0)
     segs = []
@@ -130,10 +132,13 @@ def ground_line(T: np.ndarray, ground, step: float = STEP) -> list:
     P = np.array([r[0] for r in rows])
     N = np.array([r[2] for r in rows])
     outs = []
-    for sgn in (1.0, -1.0):   # the land open on one side of the line: that side is out
-        Q = P + sgn * N * OUT_PROBE
-        top, g = _top_over(T, Q), _ground_z(ground, Q)
-        outs.append(np.isnan(top) | (top <= g + GROUND_TOL))
+    for sgn in (1.0, -1.0):   # the land open on one side of the line, near and on past it: that side is out
+        ok = np.ones(len(P), bool)
+        for k in (1, 3):   # a patch of land showing through the piece is closed again a little way on
+            Q = P + sgn * N * OUT_PROBE * k
+            top, g = _top_over(T, Q), _ground_z(ground, Q)
+            ok &= np.isnan(top) | (top <= g + SHOWS)
+        outs.append(ok)
     keep = outs[0] ^ outs[1]
     out = [((float(P[k, 0]), float(P[k, 1])), rows[k][1], tuple(float(v) for v in (N[k] if outs[0][k] else -N[k])))
            for k in np.nonzero(keep)[0]]
