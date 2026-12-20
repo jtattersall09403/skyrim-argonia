@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T075148",
+ "place_id": "gideon",
+ "name": "Lodge3 chest off the brace",
+ "at": "2026-12-20T07:51:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Lodge3",
+   "id": "gideon.LOOK088BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     126.0,
+     106.0,
+     19.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     165.0,
+     0.0,
+     19.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T07:51:48Z"
+  }
+ ]
+}
