@@ -88,7 +88,8 @@ def lower_decks(st, cr, lift, limit, clear):
                 if float(sampler(*qv.T)[0]) >= deck - lift:
                     break
                 v += sgn * 0.25
-            k[end] = float(v)
+            # and one bay further: a boardwalk's end module sits on the bank
+            k[end] = float(np.clip(v + sgn * roadway.STOCK[k["kind"]]["pitch"], 0.0, c[-1]))
         (qa, qb), _ = roadway.along(st[:, :2], np.array([k["from"], k["to"]]))
         pitch = roadway.STOCK[k["kind"]]["pitch"]
         k["count"] = max(1, round((k["to"] - k["from"]) / pitch))
@@ -99,6 +100,20 @@ def lower_decks(st, cr, lift, limit, clear):
         d = np.where(c < k["from"], k["from"] - roadway.LANDING - c, c - k["to"] - roadway.LANDING).clip(0)
         z = np.where(held, deck, np.clip(z, deck - limit * d, deck + limit * d))
         k["a"][2] = k["b"][2] = deck
+    # the finished line kept to the limit station to station, the decks held: first cut down (a cutting into the
+    # higher land), then made up where a held deck still stands over its approach by more than the limit allows
+    fixed = np.zeros(len(c), bool)
+    for k in cr:
+        fixed |= (c >= k["from"] - roadway.LANDING - 1e-6) & (c <= k["to"] + roadway.LANDING + 1e-6)
+    dc = np.diff(c)
+    for op, sgn in ((np.minimum, 1.0), (np.maximum, -1.0)):
+        for _ in range(2):
+            for i in range(1, len(z)):
+                if not fixed[i]:
+                    z[i] = op(z[i], z[i - 1] + sgn * limit * dc[i - 1])
+            for i in range(len(z) - 2, -1, -1):
+                if not fixed[i]:
+                    z[i] = op(z[i], z[i + 1] + sgn * limit * dc[i])
     st[:, 2] = z
     return st.round(4).tolist(), cr
 

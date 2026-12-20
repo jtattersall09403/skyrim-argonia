@@ -50,12 +50,28 @@ One new patch stage, `road-pieces` (`tools/newworld/roadpieces.py`), after `sign
 Pieces carry no form id of their own (the counted range, as signs and mist). It reads the road vertices, the
 builders file, the patched land, the water and wetness, the places' footprints and the signposts and fences.
 
-- **Native and other main roads**: Skyrim's Road* pieces by section 2's rules, their surface slot swapped to
-  `Road01MarshMud02` and the skirt to the marsh dirt (alternate textures in `bases.json`, Tropical Skyrim's version
-  where it has one).
-- **Wet runs** (a vertex `on_water`, or ground the landcover calls marsh or shallows): King of the Murkmire walkways
-  and docks, a plank (stockade) bridge for a gap the longest span covers with a footing on dry land at each end, the
-  mud-hut jetties for a run of four or less.
+- **Native, other and Dunmer main roads, levelled by the kit**: each route's level line is the kit's own
+  `roadway.settle` run whole on the route (`tools/newworld/roadpieces_kit.py` in the kit's venv, through
+  `roadpieces.kit_level`), with our own stock put into `roadway.STOCK` first, every fact measured from the meshes'
+  real triangles (`roadpieces.stock`): the dock module's pitch (0.9 of its 3.66 m, so bays lap), its deck top, its
+  legs' foot and the piling under them. Settle's grade limit is the kit's own, 8%, held station to station on the
+  finished line. A crossing is scheduled across the body's whole width (nine samples across 6.9 m): where any is
+  under the water or the land falls more than 1 m under the centre, the road crosses. Each deck stands at its lower
+  bank's land plus the lift; each landing moves out to the bank's lip (where the land reaches the deck less the lift)
+  and one bay further, so the end module lies on the bank, and the span takes the bays. A route the kit refuses is
+  listed, never forced.
+- **The pieces on the settled line**: Skyrim's Road* bodies (marsh-mud skin; Dragonborn's ash skin for Dunmer)
+  centre to centre on the settled line, lifted by any sag over a crest; a body is laid only where its whole rim,
+  skirt included, has land under it: beside a landing it moves onto the bank up to one bay; a body no length fits is
+  listed in `owed`. Edge chunks in slots along each side, a slot the land cannot take listed in `unmet`.
+- **Crossings**: a plank (stockade) bridge where one spans the chord with a footing on each bank; otherwise a dock
+  module a bay at the deck level, and under each leg whose foot stands over the bed a piling (MurkmirePlatformPillar02,
+  8.4 m, never scaled) lapping the leg 0.15 m and sunk into the bed's triangles, never ending in water; Dunmer
+  crossings take the Dagon Fel docks and, over a long gap, the Velothi bulwark bridge.
+- **The land under them** (`roadkit.route_asks`, the generated ground-patch layer): under the carriageway the land is
+  cut to the level less 0.2 m; beside a road of held pieces it comes up 0.05 m past the skirt's rim, cut to the
+  highest level within a ground vertex, so no rim stands over the land; no vertex under the water is raised, so a
+  crossing's water line never moves. Every patch is a row of the layer, listed per route.
 - **Imperial**: the Gideon kit's own roadway (its `lanes`/`roadway` generator and export), run in a local copy of the
   kit's clone apart from the gideon lane's, with a road site made by our script from `builders.jsonl` and the road
   vertices on the patched land, one route at a time, resumable; the made statics enter by the gideon lane's route
@@ -78,8 +94,13 @@ footprint: no corner more than 0.6 m in the air, none of its surface under the l
 
 ## 4. What goes stale
 
-The new stage, then `navmesh` (it reads the new shards' collision), `esm`, `border`, `markers`, `readback`, `upload`.
-No base stage, no flora placement, no paint. The plan `rebuild.sh` prints goes to the lead before any run.
+- A change of a route's settle input (its line, the land, our STOCK rows, `roadpieces_kit.py`): that route's level
+  line (`newworld/sources/roads/levels/p<id>.json`), then `ground-patch` only in the cells that route's patches touch
+  (asks keyed per route by its level line and the code of `route_asks`), then `road-pieces` for that route.
+- A change of the kit's `settle` or `spans` code: only the routes whose builds run it (the road-kit shim key per
+  route: an edit inside settle redoes 0 of the 61 kit routes, one inside the spans hook 11).
+- After `road-pieces`: `road-paint` (quadrants by laid chunks), `navmesh` (road cells), `esm`, `border`, `markers`,
+  `readback`, `upload`. No base stage, no flora placement.
 
 ## 5. Calls, as ruled by the lead (2026-12-19)
 
@@ -87,8 +108,7 @@ No base stage, no flora placement, no paint. The plan `rebuild.sh` prints goes t
 2. Dunmer ground roads: Skyrim's pieces in Dragonborn's ash skin (no Dunmer ground road piece exists).
 3. Imperial roads: the kit's own roadway, never a stand-in; proved on one short route end to end before the rest.
 
-## 6. As built (non-Imperial)
+## 6. As built
 
-`road-pieces` lays 112 bodies (1.9 km), 572 chunks, 195 boardwalk modules and 11 plank or bulwark bridges; 37
-chunk spots on banks too steep for any piece stay painted; its check finds 0 faults (2026-12-19, the patched land of
-main).
+See the roads ledger (`~/.argonia/state/roads-131.md`) for each route's crossings, steepest grade, hanging rim points
+(0 is the check) and owed and unmet spots.

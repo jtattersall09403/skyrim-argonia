@@ -547,6 +547,7 @@ KITDIR = REPO / "out/newworld/roadpieces-kit"   # each road's settle input and t
 KIT_WIDTH = 5.8          # settle samples the land across this (the kit's widest road); the body's own 6.9 m edges are
                          # measured apart (cross_faults)
 KIT_GRID = 1.0           # the land grid handed to settle, metres
+KIT_LIMIT = 0.08              # the kit settle's own steepest grade (roadway.settle limit=.08)
 KIT_DRY = 0.3            # a made reach's least height over the water (settle `dry`), the boardwalk's own deck
 
 
@@ -594,7 +595,7 @@ def kit_level(G, P: dict, b: dict, rid: str, s: np.ndarray) -> dict | None:
         keep[[0, -1]] = True
         line = line[keep]
     (d / "route.json").write_text(json.dumps({"road_id": rid, "line": line.round(3).tolist(), "width": KIT_WIDTH,
-                                              "lift": LIFT / UPM, "limit": LIMIT, "dry": KIT_DRY, "body": skirt(P), "seat": overhang(P),
+                                              "lift": LIFT / UPM, "limit": KIT_LIMIT, "dry": KIT_DRY, "body": skirt(P), "seat": overhang(P),
                                               "foot": min(b["length"] for b in P["bodies"]) + overhang(P),
                                               "stock": stock(W)}))
     subprocess.run([str(rk.KITPY), "-B", str(Path(__file__).with_name("roadpieces_kit.py")), str(d),
@@ -706,6 +707,7 @@ def levels(out_dir: Path = LEVELS) -> list:
     return wrote
 
 
+LANDING_SHIFT = int(3.7 * UPM / STEP)   # a body moves onto the land this far past a landing at most: one dock bay
 OWED: list = []    # (road, x, y, hover, sunk) a body no stock length fits across its width: a patch the land owes
 UNMET: list = []   # (road, x, y, what): a slot the land or a laid piece left no room in, returned, never forced
 
@@ -717,8 +719,11 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
     land takes it, an unmet slot returned."""
     bodies = sorted(P["bodies"], key=lambda b: -b["length"])
     i = i0
+    pull = 0                 # steps the run's last body is pulled back from a landing to find land under its rim
     while i < i1 - 1:
+        i_ = i
         for b in bodies:
+            i = i_
             last = b is bodies[-1]
             scale = float(rng(rid, i, b["key"]).uniform(*P["scale"]))
             j = i + max(2, int(round(b["length"] * UPM * scale / STEP)))
@@ -727,7 +732,7 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
                     continue
                 # the run's last body ends on the run's last station (a landing or the road's end), lapping back
                 # over the body before it, so no piece runs past a landing
-                j = i1 - 1
+                j = i1 - 1 - pull
                 i = max(i0, j - max(2, int(round(b["length"] * UPM * scale / STEP))))
             if not last and not chord_ok(spine, i, j):
                 continue
@@ -741,6 +746,11 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             mid = (a + c) / 2
             sfc = surface_world(b, np.array([mid[0], mid[1], 0.0]), rot, scale)
             origin = np.array([mid[0], mid[1], (za + zc) / 2 - float(np.median(sfc[:, 2]))])
+            # over a crest the straight body sags under the line between its ends: it is lifted by the sag, so its
+            # surface never lies under the line the land is cut to
+            f_ = np.linspace(0.0, 1.0, 9)
+            zl = level_z(L, a[None, :] + f_[:, None] * (c - a)[None, :])
+            origin[2] += max(0.0, float(np.max(zl - (za + (zc - za) * f_))))
             # the whole body against the finished land across its own width (the level line is set across the kit's
             # narrower carriageway): a body an edge of which hangs or is buried past its skirt gives way to a shorter
             # one, and the shortest that still cannot is laid and its spot listed as a patch the land owes
@@ -749,10 +759,19 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             if misfit(G, b, origin, rot, scale, s_) > HOVER + 1 or float((hi_ - s_[:, 2]).max()) > SINK + 1:
                 if not last:
                     continue
+                # next to a landing the deck's last bay lies on the bank: the body starts (or ends) further onto the
+                # land, up to one bay, until its whole rim has land under it
+                if j == i1 - 1 - pull and pull < LANDING_SHIFT:
+                    pull += 2
+                    i = i_
+                    break
+                if i - i0 < LANDING_SHIFT and j != i1 - 1 - pull:
+                    i += 2
+                    break
                 OWED.append([rid, round(float(mid[0])), round(float(mid[1])),
                              round(misfit(G, b, origin, rot, scale, s_) / UPM, 2), round(float((hi_ - s_[:, 2]).max()) / UPM, 2)])
             out.append(ref(skin["bodies"][b["key"]], b["model"], origin, rot, scale, "road_body", rid))
-            i = j
+            i = i1 - 1 if j == i1 - 1 - pull else j    # the run's end body closes the run
             break
     keys = sorted(skin["chunks"])
     seg = spine[i0:i1]

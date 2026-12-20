@@ -73,18 +73,17 @@ bounded area:
   class are rows of `newworld/sources/roads/builders.jsonl` (each with its lore line), each builder's pieces and
   skins `newworld/sources/roads/pieces.json` (a skin is put on its own copy of a base, so two skins never share a base;
   a builder another stage lays is named under `elsewhere`). Main roads take Skyrim's road bodies centre to centre at
-  their length, pitched and rolled to the land's plane under them, the surface 0.2 m over the land, the skirt's rim
-  into the land; where no body lies on the land the stretch is paved with the large chunks, overlapping, each along
-  the road's line (turned at most 15 degrees, or end for end), in three rows 1.9 m apart, one variant for four in a row, so the paving changes
-  in stretches and no land shows between chunks; the edge chunks lie along the road the same way; where no chunk lies
-  either it stays painted (`bare` in the manifest); a road crosses water and wet ground only where some of the ground
-  under the stretch lies under the water (a wet stretch standing all over the water is walked on the ground), on dock
-  modules at one deck height laid only where the land lies under the deck, so each end module meets its bank at the
-  deck's height, or on one plank bridge whose two ends rest on dry banks and whose span crosses open water, its deck judged over its whole collision end to end and across (never only between its resting points), tilted by
-  its own rise as well as the land's (a span that ramps at one end lands both ends), lifted where a bank reaches it so
-  the top stands 0.2 m over the land, and given its wet kit's short steps (`steps` in pieces.json), sunk in the bank
-  with their high edge at the deck's end, wherever an end still stands more than 0.6 m over its bank; the ground is
-  never regraded for a deck end. A main road's end that meets a kit road paves 4 m on over the kit road's end, and a
+  the line the kit's own `roadway.settle` gives the route (`roadpieces.kit_level`, our measured stock in
+  `roadway.STOCK`, the kit's 8% grade held station to station; docs/design/roads-by-builder.md section 3): a crossing
+  wherever any of nine samples across the body's 6.9 m lies under the water or 1 m under the centre; each deck at its
+  lower bank's land plus the lift, each landing at the bank's lip and one bay on, so the end module lies on the bank;
+  a dock module a bay, a sunk piling under each leg over the bed (never ending in water), a plank bridge where one
+  spans the chord. The bodies go centre to centre on the settled line, laid only where the whole rim, skirt included,
+  has land under it (beside a landing moved onto the bank up to one bay; zero hanging rim points is the check); the
+  land is cut to the level under the carriageway and brought 0.05 m past the skirt beside it, never raised under the
+  water. Where no body lies the stretch is paved with the large chunks along the road's line; where none lies either
+  it stays painted (`bare`). Long sections per route (each crossing zoomed 25 m past its landings) are read before
+  a route is called laid. A main road's end that meets a kit road paves 4 m on over the kit road's end, and a
   lone body between chunk-paved stretches is paved too. The check refuses a deck the land stands over, a deck end
   standing over 0.6 m sheer with no steps, a bridge over dry land, a torn end (a main road's end outside a place
   whose last piece lies over 8 m from the meeting road's nearest piece or kit spine) and an island (a chunk touching

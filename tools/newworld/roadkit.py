@@ -274,6 +274,8 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
 ENDFILL = 12.0                                       # roadkit_kit.ENDFILL: a route end's made ground, metres
 MADE_HIGH = 2.5 * UPM   # the highest a road over the water at its end is carried on made ground
 MADE_DEEP = 1.0 * UPM                                # made ground is raised from shallows no deeper than this
+RIM_STEP = 5.0          # units: a road of held pieces asks the land up wherever its pieces' skirt would stand over it
+                        # more than this (roadpieces.RIM_GAP's body gap): its skirt goes into the land, never over it
 LEVELS = REPO / "newworld/sources/roads/levels"     # each kit route's level line, committed: the settle's result
 LAYER = OUTDIR / "ground_patches.jsonl"              # the roads' ground cut, generated from LEVELS (never committed)
 LAID = Path(os.environ.get("NW_ROADS_LAID") or LAYER)  # the layer the world file holds (a look before the run: older)
@@ -674,8 +676,18 @@ def route_asks(G, L: dict) -> dict:
     wetv = (land < G.water) & ~made
     # under the carriageway the land stands SEAT below the road; from its edge out it comes up to EDGE_SEAT below,
     # so the road's edge meets the land with no flank showing (Skyrim's road skirts go into the land)
-    seat = np.where(dist[k] <= width / 2 * UPM, SEAT, EDGE_SEAT)
-    dz = (prof[j[k]] - seat) - land
+    # beside a road of held pieces the land comes up past its pieces' skirt (EDGE_SEAT above the level), so between
+    # two ground vertices no rim stands over the land
+    seat = np.where(dist[k] <= width / 2 * UPM, SEAT, -EDGE_SEAT if L.get("settled") else EDGE_SEAT)
+    top = prof[j[k]]
+    if L.get("settled"):
+        # a vertex beside a road of held pieces is cut to the highest level within a vertex of its nearest station,
+        # never to a lower one beyond (a deck's level beside a rising approach): a piece's skirt there would hang
+        dn, jn = cKDTree(s).query(pts[k], k=24)            # level_spine samples a metre apart: 24 reach past a vertex
+        jn = np.minimum(jn, len(prof) - 1)
+        pn = np.where(dn <= dist[k][:, None] + 1.83 * UPM, prof[jn], -np.inf)
+        top = np.where(span[jn].any(1), pn.max(1), top)   # only beside a crossing's end (a deck's level)
+    dz = (top - seat) - land
     ij = np.column_stack([gx.ravel()[k], gy.ravel()[k]])
     for (a_, b_), c_ in zip(ij, dz + CUT_OVER):     # every vertex a road reaches is held under that road's level
         out["caps"].append([int(a_), int(b_), float(c_)])
@@ -688,7 +700,7 @@ def route_asks(G, L: dict) -> dict:
     # the road follows the land (roadkit_kit settle); the land is raised only where a stretch cannot come down to
     # within a step of it, never over water
     for (a_, b_), d, w_, se in zip(ij, dz, wetv, seat):
-        if d < -CUT_OVER or (d > BANK_STEP / 2 - se and not w_):   # half a step: the land between vertices sags
+        if d < -CUT_OVER or (d > (RIM_STEP if L.get("settled") else BANK_STEP / 2) - se and not w_):
             out["asks"].append([int(a_), int(b_), float(d)])
     return out
 
