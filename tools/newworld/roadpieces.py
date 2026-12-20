@@ -313,6 +313,7 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
     whose surface the land lets lie within HOVER; chunks along the sides."""
     bodies = sorted(P["bodies"], key=lambda b: -b["length"])
     i = i0
+    segs: list = []
     while i < i1 - 1:
         for b in bodies:
             last = b is bodies[-1]
@@ -333,13 +334,23 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             if hover > HOVER and not last:
                 continue
             if hover > HOVER:
-                # land too broken for a body: the stretch is paved with the large chunks, each seated on its own
-                # land, as Skyrim paves a road's ragged edge
-                patch(G, P, skin, rid, spine, i, j, out, faults)
+                segs.append(("patch", i, j, None))
             else:
-                out.append(ref(skin["bodies"][b["key"]], b["model"], origin, rot, scale, "road_body", rid))
+                segs.append(("body", i, j, ref(skin["bodies"][b["key"]], b["model"], origin, rot, scale, "road_body", rid)))
             i = j
             break
+    # land too broken for a body: the stretch is paved with the large chunks, each seated on its own land, as Skyrim
+    # paves a road's ragged edge; a lone body between paved stretches (or a paved stretch and the road's end) is
+    # paved too, so no single flat plate lies among the chunks
+    for k, (kind, a_, b_, r_) in enumerate(segs):
+        prev = segs[k - 1][0] if k > 0 else "end"
+        nxt = segs[k + 1][0] if k + 1 < len(segs) else "end"
+        if kind == "body" and prev != "body" and nxt != "body" and "patch" in (prev, nxt):
+            kind = "patch"
+        if kind == "patch":
+            patch(G, P, skin, rid, spine, a_, b_, out, faults)
+        else:
+            out.append(r_)
     R = rng(rid, i0, "chunks")
     n = int(round((i1 - i0) * STEP / UPM / 100 * R.uniform(*CHUNKS_PER_100M)))
     for _ in range(n):
@@ -624,14 +635,15 @@ def lay(G, P, builders, db: Path = DB, store: Path | None = None, counts: dict |
             out += got["refs"]
             faults += got["faults"]
             BARE.extend(got["bare"])
+            JOINS.extend(got.get("joins", []))
             kept += 1
             continue
-        o, fl, b0 = [], [], len(BARE)
+        o, fl, b0, j0 = [], [], len(BARE), len(JOINS)
         one(G, P, builders, rid, sp[rid], cut, o, fl)
         out += o
         faults += fl
         store.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps({"key": key, "refs": o, "faults": fl, "bare": BARE[b0:]}, separators=(",", ":")),
+        f.write_text(json.dumps({"key": key, "refs": o, "faults": fl, "bare": BARE[b0:], "joins": JOINS[j0:]}, separators=(",", ":")),
                      encoding="utf-8")
         laid += 1
     if store is not None:
@@ -641,6 +653,35 @@ def lay(G, P, builders, db: Path = DB, store: Path | None = None, counts: dict |
     if counts is not None:
         counts.update(laid=laid, kept=kept)
     return out, faults
+
+
+JOIN_KIT_R = 6.0 * UPM   # a road end this near a kit route's spine meets the kit road
+JOIN_RUN = 4.0           # metres: the meeting end's paving runs this far on over the kit road's end
+_KIT: dict = {}
+
+
+def join_kit(G, P, skin, builders, rid: str, s: np.ndarray, out: list, faults: list) -> None:
+    """Where this road's end meets a kit-laid road, its chunk paving runs JOIN_RUN on along its heading over the kit
+    road's end, so the kit's last slabs fade under the first chunks and no torn edge shows between them."""
+    from scipy.spatial import cKDTree
+    if "tree" not in _KIT:
+        sp, _, _ = spines()
+        kit = [p for k, v in sp.items() if builders.get(k, {}).get("builder") in P.get("elsewhere", {}) for p in v]
+        _KIT["tree"] = cKDTree(kit) if kit else None
+    if _KIT["tree"] is None or len(s) < 4:
+        return
+    for end, nxt in ((0, 3), (-1, -4)):
+        q = s[end]
+        if not _KIT["tree"].query_ball_point(q, JOIN_KIT_R):
+            continue
+        d = q - s[nxt]
+        u = d / max(float(np.hypot(*d)), 1e-6)
+        ext = np.array([q + u * k * STEP for k in range(-2, int(JOIN_RUN * UPM / STEP) + 1)])
+        patch(G, P, skin, rid + ".join", ext, 0, len(ext) - 1, out, faults)
+        JOINS.append([rid, round(float(q[0])), round(float(q[1]))])
+
+
+JOINS: list = []   # (road, x, y): each road end that runs on over a kit road's end
 
 
 def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: list) -> None:
@@ -674,6 +715,8 @@ def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: l
             a, c = max(i0 + k0, lo), min(i0 + k1, hi)
             if not inside and c - a > 2:
                 lay_dry(G, P, skin, rid, s, a, c, out, faults)
+    if not elsewhere and b["class"] == "main":
+        join_kit(G, P, skin, builders, rid, s, out, faults)
 
 
 def alts(model: str, skin: dict) -> list[dict]:
@@ -720,7 +763,7 @@ def write(out: Path, refs: list[dict], P: dict, build_id: str, faults: list[str]
     count: dict = defaultdict(int)
     for r in refs:
         count[r["cls"]] += 1
-    man = {"build_id": build_id, "count": dict(sorted(count.items())), "faults": faults, "bare": BARE,
+    man = {"build_id": build_id, "count": dict(sorted(count.items())), "faults": faults, "bare": BARE, "joins": JOINS,
            "shard_sha256": h.hexdigest()[:16]}
     (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
     return man
