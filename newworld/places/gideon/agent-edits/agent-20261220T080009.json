@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261220T080009",
+ "place_id": "gideon",
+ "name": "h31",
+ "at": "2026-12-20T08:00:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home31",
+   "id": "gideon.LOOK023BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     251.98,
+     -4.48,
+     238.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     245.31,
+     3.54,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:00:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home31",
+   "id": "gideon.LOOK119BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -236.0,
+     -25.0,
+     0.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -236.0,
+     -37.0,
+     -6.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:00:09Z"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "save_id": "agent-20261220T080231",
+ "place_id": "gideon",
+ "name": "h31",
+ "at": "2026-12-20T08:02:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home31",
+   "id": "gideon.LOOK023BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     245.31,
+     3.54,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     245.31,
+     3.54,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:02:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home31",
+   "id": "gideon.LOOK023BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     245.31,
+     3.54,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     245.31,
+     3.54,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:02:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home31",
+   "id": "gideon.LOOK023BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DD",
+    "pos": [
+     245.31,
+     3.54,
+     237.93
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home31 (kit_intake spots), for Lucan Severinus",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03B3CC",
+    "pos": [
+     245.31,
+     3.54,
+     237.93
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the single bed stood across the upstairs door's way in the east room and is too long for either upstairs room; a sleeping roll fits the west room, as in the same shell's other houses",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T08:02:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home31",
+   "id": "gideon.LOOK023BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     245.31,
+     3.54,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -289.69,
+     14.54,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T08:02:31Z"
+  }
+ ]
+}

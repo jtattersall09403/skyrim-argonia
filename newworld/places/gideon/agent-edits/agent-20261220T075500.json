@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261220T075500",
+ "place_id": "gideon",
+ "name": "h31",
+ "at": "2026-12-20T07:55:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Home31",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK118BQPLACE",
+    "base": "Skyrim.esm:02136C",
+    "kind": "furniture",
+    "pos": [
+     -240.0,
+     40.0,
+     0.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his writing table, Lucan Severinus, copyist and scholar of old inscriptions (design row), at the kit's writing seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T07:55:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home31",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK119BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -236.0,
+     -25.0,
+     -2.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his writing chair, Lucan Severinus, copyist and scholar of old inscriptions (design row), at the kit's writing seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T07:55:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home31",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK120BQPLACE",
+    "base": "Black Marsh.esm:2076F5",
+    "kind": "furniture",
+    "pos": [
+     300.0,
+     40.0,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his books on the shelf by the east wall, Lucan Severinus, copyist and scholar of old inscriptions (design row), at the kit's writing seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T07:55:00Z"
+  }
+ ]
+}

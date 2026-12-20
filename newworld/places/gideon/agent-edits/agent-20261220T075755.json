@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261220T075755",
+ "place_id": "gideon",
+ "name": "h31",
+ "at": "2026-12-20T07:57:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Home31",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK121BQPLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     -262.0,
+     55.0,
+     62.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his inkwell on the writing table, Lucan Severinus, copyist (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T07:57:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home31",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK122BQPLACE",
+    "base": "Skyrim.esm:0153F1",
+    "kind": "clutter",
+    "pos": [
+     -222.0,
+     55.0,
+     65.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the book he is copying, Lucan Severinus, copyist (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T07:57:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home31",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK123BQPLACE",
+    "base": "Skyrim.esm:0153F1",
+    "kind": "clutter",
+    "pos": [
+     -215.0,
+     25.0,
+     65.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his copy, half made, Lucan Severinus, copyist (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T07:57:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home31",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK124BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     170.0,
+     60.0,
+     252.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest upstairs by the bed, Lucan Severinus, copyist (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T07:57:55Z"
+  }
+ ]
+}
