@@ -400,6 +400,36 @@ def at_len(pts: np.ndarray, sc: np.ndarray, t: float) -> np.ndarray:
     return np.array([np.interp(t, sc, pts[:, 0]), np.interp(t, sc, pts[:, 1])])
 
 
+DECK_SAMPLES = 41
+DECK_BURY = 0.05 * UPM   # the most the land may stand over any point of a bridge's deck
+
+
+def deck_line(br: dict, origin, rot) -> tuple[np.ndarray, np.ndarray]:
+    """World points over the bridge model's whole deck (its collision's extent along and across its long axis, a grid
+    of DECK_SAMPLES by three) and the deck's top there."""
+    ax = 0 if br.get("axis") == "x" else 1
+    c = collision(br["model"]).reshape(-1, 3)
+    lo, hi = c.min(0), c.max(0)
+    a = np.linspace(lo[ax], hi[ax], DECK_SAMPLES)
+    b = np.array([0.8 * lo[1 - ax], 0.0, 0.8 * hi[1 - ax]])
+    A, B = np.meshgrid(a, b)
+    lp = np.zeros((A.size, 2))
+    lp[:, ax], lp[:, 1 - ax] = A.ravel(), B.ravel()
+    top = tops(collision(br["model"]), lp)
+    m = rotation(*rot)
+    w = np.asarray(origin, float) + (m @ np.c_[lp, np.nan_to_num(top)].T).T
+    return w, np.where(np.isfinite(top), w[:, 2], np.nan)
+
+
+def deck_under(G, br: dict, origin, rot) -> float:
+    """How far the land stands over the deck at its worst point along the whole deck (units; negative: clear)."""
+    w, z = deck_line(br, origin, rot)
+    ok = np.isfinite(z)
+    if not ok.any():
+        return 0.0
+    return float((G.z(w[ok, 0], w[ok, 1]) - z[ok]).max())
+
+
 def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list):
     """A wet stretch spine[i0:i1]: one plank bridge resting on both banks where both are dry and a span covers the
     gap; else a boardwalk of dock modules one module apart at one deck height, an end module on each bank."""
@@ -431,6 +461,9 @@ def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list
             m = rotation(*rot)
             off = m @ np.array([br.get("cx", 0.0) if ax == 0 else 0.0, br.get("cx", 0.0) if ax == 1 else 0.0, 0.0])
             origin = np.array([c[0] - off[0], c[1] - off[1], (za + zb) / 2 - float(np.nanmean(dz)) - off[2]])
+            # the deck over its whole length stands on or over the land: a bank rising past a resting point lifts the
+            # span, never buries its end planks
+            origin[2] += max(0.0, deck_under(G, br, origin, rot))
             out.append(ref(br["base"], br["model"], origin, rot, 1.0, "road_bridge", rid, span=br["span"], floor=True))
             return
     mod = W["module"] * UPM
@@ -769,6 +802,8 @@ def check_faults(G, P, refs: list[dict]) -> list[str]:
             mid = o + (m @ lp.T).T
             if float(G.z(mid[:, 0], mid[:, 1]).min()) >= G.water:
                 out.append(f"{at}: crosses no open water (the land under it all stands over the water)")
+            if deck_under(G, br, o, rot) > DECK_BURY:
+                out.append(f"{at}: the land stands over its deck by {deck_under(G, br, o, rot) / UPM:.2f} m")
     return out
 
 
