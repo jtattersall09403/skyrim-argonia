@@ -1189,3 +1189,4 @@
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "57f52a631: use_space: furniture a person uses keeps its sleeping room, a way in and its feet held; run by settle (the stroke) and t", "at": "2026-12-20T04:49:00Z"}
 {"item": "ask:i131-narrow-rebuilds:landed", "state": "done", "evidence": "92b7ef47c: rebuild keys narrowed for the roads' patch: road paint per row of cells, navmesh and road paint counters, place files wi", "at": "2026-12-20T05:52:58Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "b127fa3a9: use_space: floor under the whole footprint at the piece's own height, from the flat triangles; look fit proposes the nea", "at": "2026-12-20T06:24:29Z"}
+{"item": "ask:i131-watch-tower-loot:landed", "state": "done", "evidence": "2157a8ab3 stash on the lantern floor; reach 52 m; still 045352915-0005", "at": "2026-12-20T06:48:10Z"}
