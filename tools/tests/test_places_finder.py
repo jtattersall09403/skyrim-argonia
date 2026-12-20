@@ -84,3 +84,22 @@ def test_a_pieces_role_is_read_from_its_name_with_the_kit_roles():
                    "BarrelFood01": "store"}
     spots = [{"role": "bed"}, {"role": "chest"}, {"role": "access"}]
     assert m.matching(spots, {"edid": "BarrelFood01"}) == [{"role": "chest"}]
+
+
+def test_a_seat_pushed_under_its_table_is_no_cut_and_one_over_it_is():
+    import numpy as np
+    from tools.places import shape, xform
+
+    def reg(model, boxes):
+        T = np.concatenate([shape.box_tris(lo, hi) for lo, hi in boxes])
+        shape.register(model, T.reshape(-1, 3), np.arange(len(T) * 3))
+
+    reg("test/finder/table.nif", [([-60, -40, 70], [60, 40, 76]), ([-58, -38, 0], [-52, -32, 70]), ([52, 32, 0], [58, 38, 70])])
+    reg("test/finder/chair.nif", [([-20, -20, 40], [20, 20, 44]), ([-20, -20, 44], [20, -16, 100])])
+    table = {"id": "t", "kind": "furniture", "edid": "CommonTableSquare01", "model": "test/finder/table.nif",
+             "m": xform.matrix([0, 0, 0], [0, 0, 0], 1)}
+    under = {"id": "c", "kind": "furniture", "edid": "CommonChair01", "model": "test/finder/chair.nif",
+             "m": xform.matrix([0, -45, 0], [0, 0, 0], 1)}   # seat under the top's edge, its back outside
+    over = dict(under, m=xform.matrix([0, 0, 40], [0, 0, 0], 1))   # through the table top
+    assert interiors.tucks(under, table)
+    assert not interiors.tucks(over, table)

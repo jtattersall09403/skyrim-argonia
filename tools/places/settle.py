@@ -419,7 +419,7 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
         from tools.places.look import capture
         rides = riders(p, near)   # what rests on it is carried by it, never what it is pushed out of
         blockers = [b for b in near if not interiors.soft(b) and (b.get("kind") in interiors.HARD_KINDS
-                    or b.get("kind") in ("building", "door", "rock")) and b["id"] not in rides
+                    or b.get("kind") in ("building", "door", "rock")) and b["id"] not in rides and not interiors.tucks(p, b)
                     and not (b["id"] == on and not capture.shell(b) and b.get("kind") not in ("building", "rock"))]
         # the table it stands on is what bears it, never what it is pushed out of
         depth, by = (0.0, None) if interiors.soft(p) else cut(q, blockers)

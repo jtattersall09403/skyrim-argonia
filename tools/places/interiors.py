@@ -260,6 +260,23 @@ def _wall_through(s, b, margin: float) -> float:
     return float(depth[deep].max()) if int(deep.sum()) >= 3 else 0.0
 
 
+def tucks(a: dict, b: dict) -> bool:
+    """A seat pushed in under its table, as every Skyrim dining chair stands: one is a seat and the other a table, and
+    none of the seat's surface over the table's plan reaches the table's top (its seat and legs under it, its back
+    clear of it). Such a pair is no cut."""
+    from tools.places import maker_spots, shape
+    ra, rb = maker_spots.role_of(a), maker_spots.role_of(b)
+    if {ra, rb} != {"seat", "table"}:
+        return False
+    seat, table = (a, b) if ra == "seat" else (b, a)
+    S, T = shape.posed(seat), shape.posed(table)
+    P = S.P
+    if not len(P):
+        return False
+    over = (P[:, 0] >= T.lo[0]) & (P[:, 0] <= T.hi[0]) & (P[:, 1] >= T.lo[1]) & (P[:, 1] <= T.hi[1])
+    return int((over & (P[:, 2] > T.hi[2] - 4.0)).sum()) < 3
+
+
 def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
     """Hard things another hard thing or a wall cuts into by more than margin, measured both ways (each one's surface
     inside the other's mesh): [{id, edid, into, into_edid, depth}], the smaller of the two named as the bleeder. A
@@ -289,6 +306,8 @@ def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
             if b["id"] == a["id"] or frozenset((a["id"], b["id"])) in seen or in_its_frame(a, b):
                 continue
             seen.add(frozenset((a["id"], b["id"])))
+            if tucks(a, b):
+                continue
             pb = shape.posed(b)
             if shape.boxes_apart(pa, pb):
                 continue
@@ -966,7 +985,7 @@ def _stair_ends(T):
     return out
 
 
-def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None) -> list[dict]:
+def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None, hearths=()) -> list[dict]:
     """Furniture that stands where a walker must go, and a bed standing free of every wall, from the pieces' real
     triangles (a box of bounds only decides what is worth reading). Furniture (furniture, containers and the
     furniture-like statics; clutter is walked over) within BLOCK_NEAR of a stair's head or foot (the two ends of its
@@ -1018,6 +1037,9 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
     for to_pos, label in arrivals:
         a = np.asarray(to_pos[:2], float)
         ways.append((f"the arrival from {label}", a, a, float(to_pos[2]) if len(to_pos) > 2 else 0.0))
+    for h, label in hearths:   # a hearth's mouth: where its fire is tended, kept as clear as a doorway
+        a = np.asarray(h[:2], float)
+        ways.append((f"the mouth of {label}", a, a, float(h[2]) if len(h) > 2 else 0.0))
     out = []
     for f in fs:
         if mine is not None and f["id"] not in mine and not bed(f):
@@ -1085,6 +1107,27 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
 def _say(u: float) -> str:
     from tools.game_units import say
     return say(u)
+
+
+HEARTH_WORDS = re.compile(r"hearth|fireplace|firepit|campfire|cookfire", re.I)
+
+
+def _hearths(sc) -> list:
+    """Each hearth's mouth in this room: a hearth piece's own origin, or a kit room's Hearth view's target (the kit
+    builds its hearth into the shell: Gideon's homes)."""
+    import numpy as np
+    out = [(list(np.asarray(p["m"], float)[:3, 3]), f"hearth {p['id']}") for p in sc.pieces
+           if p.get("m") is not None and HEARTH_WORDS.search(f"{p.get('edid') or ''} {p.get('model') or ''}")]
+    try:
+        from tools.places import kit_intake
+        rd = kit_intake.room_dir(getattr(sc, "place_id", None) or "", sc.space)
+        v = kit_intake.views(rd).get("Hearth") if rd else None
+    except Exception:  # noqa: BLE001 - no kit here: the hearth pieces alone
+        v = None
+    if v:
+        t = v["target"]
+        out.append(([t[0], t[1], 0.0], "the kit's hearth"))
+    return out
 
 
 def _arrivals(sc) -> list:

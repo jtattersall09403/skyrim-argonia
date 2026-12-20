@@ -1,0 +1,10787 @@
+{
+ "chest": {
+  "all": {
+   "n": 3030,
+   "wall_gap": {
+    "n": 3030,
+    "p10": 42.2,
+    "median": 287.6,
+    "p90": 1506.6
+   },
+   "against_wall_share": 0.198,
+   "parallel_share": {
+    "n": 600,
+    "share": 0.395
+   },
+   "faces_in_share": {
+    "n": 600,
+    "share": 0.493
+   },
+   "hearth_dist": {
+    "n": 2645,
+    "p10": 136.5,
+    "median": 506.8,
+    "p90": 1664.9
+   },
+   "door_dist": {
+    "n": 3030,
+    "p10": 148.8,
+    "median": 387.6,
+    "p90": 1256.9
+   },
+   "in_door_swing_share": {
+    "n": 3030,
+    "share": 0.048
+   },
+   "corner_share": {
+    "n": 3030,
+    "share": 0.007
+   },
+   "near_hearth_share": {
+    "n": 2645,
+    "share": 0.118
+   },
+   "under_stair_share": {
+    "n": 3030,
+    "share": 0.047
+   },
+   "bed_rel": {
+    "n": 1151,
+    "dist": {
+     "n": 1151,
+     "p10": 96.0,
+     "median": 189.5,
+     "p90": 347.7
+    },
+    "foot": 0.201,
+    "side": 0.235,
+    "elsewhere": 0.565
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.blackmarsh-5-0.5.0/01LilmothDungeon",
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn"
+   ]
+  },
+  "home": {
+   "n": 721,
+   "wall_gap": {
+    "n": 721,
+    "p10": 23.6,
+    "median": 194.0,
+    "p90": 1042.5
+   },
+   "against_wall_share": 0.331,
+   "parallel_share": {
+    "n": 239,
+    "share": 0.351
+   },
+   "faces_in_share": {
+    "n": 239,
+    "share": 0.548
+   },
+   "hearth_dist": {
+    "n": 709,
+    "p10": 116.4,
+    "median": 381.5,
+    "p90": 822.3
+   },
+   "door_dist": {
+    "n": 721,
+    "p10": 146.3,
+    "median": 336.4,
+    "p90": 681.8
+   },
+   "in_door_swing_share": {
+    "n": 721,
+    "share": 0.044
+   },
+   "corner_share": {
+    "n": 721,
+    "share": 0.022
+   },
+   "near_hearth_share": {
+    "n": 709,
+    "share": 0.158
+   },
+   "under_stair_share": {
+    "n": 721,
+    "share": 0.047
+   },
+   "bed_rel": {
+    "n": 329,
+    "dist": {
+     "n": 329,
+     "p10": 109.5,
+     "median": 210.8,
+     "p90": 355.6
+    },
+    "foot": 0.176,
+    "side": 0.24,
+    "elsewhere": 0.584
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/HouseInt",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/HouseInt",
+    "src.bmv.helstrom/01ArgonianHouseinside"
+   ]
+  },
+  "other": {
+   "n": 606,
+   "wall_gap": {
+    "n": 606,
+    "p10": 113.4,
+    "median": 428.6,
+    "p90": 3462.5
+   },
+   "against_wall_share": 0.084,
+   "parallel_share": {
+    "n": 51,
+    "share": 0.451
+   },
+   "faces_in_share": {
+    "n": 51,
+    "share": 0.392
+   },
+   "hearth_dist": {
+    "n": 520,
+    "p10": 151.2,
+    "median": 686.8,
+    "p90": 2657.9
+   },
+   "door_dist": {
+    "n": 606,
+    "p10": 170.2,
+    "median": 493.2,
+    "p90": 3185.2
+   },
+   "in_door_swing_share": {
+    "n": 606,
+    "share": 0.045
+   },
+   "corner_share": {
+    "n": 606,
+    "share": 0.003
+   },
+   "near_hearth_share": {
+    "n": 520,
+    "share": 0.096
+   },
+   "under_stair_share": {
+    "n": 606,
+    "share": 0.064
+   },
+   "bed_rel": {
+    "n": 130,
+    "dist": {
+     "n": 130,
+     "p10": 103.6,
+     "median": 185.0,
+     "p90": 352.8
+    },
+    "foot": 0.185,
+    "side": 0.308,
+    "elsewhere": 0.508
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.blackmarsh-5-0.5.0/01LilmothDungeon",
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/01dock3to4",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/01dock3to4"
+   ]
+  },
+  "ship": {
+   "n": 318,
+   "wall_gap": {
+    "n": 318,
+    "p10": 238.7,
+    "median": 509.2,
+    "p90": 1420.9
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 312,
+    "p10": 285.9,
+    "median": 705.1,
+    "p90": 1673.4
+   },
+   "door_dist": {
+    "n": 318,
+    "p10": 105.7,
+    "median": 321.8,
+    "p90": 860.7
+   },
+   "in_door_swing_share": {
+    "n": 318,
+    "share": 0.094
+   },
+   "corner_share": {
+    "n": 318,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 312,
+    "share": 0.032
+   },
+   "under_stair_share": {
+    "n": 318,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 146,
+    "dist": {
+     "n": 146,
+     "p10": 89.0,
+     "median": 176.7,
+     "p90": 329.8
+    },
+    "foot": 0.137,
+    "side": 0.377,
+    "elsewhere": 0.486
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship",
+    "src.blackmarshnorth.cluster.thorn.2.16/01Ship"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 252,
+   "wall_gap": {
+    "n": 252,
+    "p10": 38.8,
+    "median": 248.8,
+    "p90": 649.9
+   },
+   "against_wall_share": 0.214,
+   "parallel_share": {
+    "n": 54,
+    "share": 0.426
+   },
+   "faces_in_share": {
+    "n": 54,
+    "share": 0.481
+   },
+   "hearth_dist": {
+    "n": 182,
+    "p10": 150.4,
+    "median": 832.4,
+    "p90": 1595.1
+   },
+   "door_dist": {
+    "n": 252,
+    "p10": 188.6,
+    "median": 388.7,
+    "p90": 1050.1
+   },
+   "in_door_swing_share": {
+    "n": 252,
+    "share": 0.012
+   },
+   "corner_share": {
+    "n": 252,
+    "share": 0.008
+   },
+   "near_hearth_share": {
+    "n": 182,
+    "share": 0.099
+   },
+   "under_stair_share": {
+    "n": 252,
+    "share": 0.016
+   },
+   "bed_rel": {
+    "n": 114,
+    "dist": {
+     "n": 114,
+     "p10": 110.3,
+     "median": 209.2,
+     "p90": 343.5
+    },
+    "foot": 0.219,
+    "side": 0.272,
+    "elsewhere": 0.509
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaCastleBarracks",
+    "src.candidate.bs-bruma/CYRBrumaCastleDungeon",
+    "src.candidate.bs-bruma/CYRBrumaCastleGreatHall"
+   ]
+  },
+  "fort interior": {
+   "n": 167,
+   "wall_gap": {
+    "n": 167,
+    "p10": 138.5,
+    "median": 723.3,
+    "p90": 1823.2
+   },
+   "against_wall_share": 0.09,
+   "parallel_share": {
+    "n": 15,
+    "share": 0.467
+   },
+   "faces_in_share": {
+    "n": 15,
+    "share": 0.6
+   },
+   "hearth_dist": {
+    "n": 153,
+    "p10": 206.6,
+    "median": 1026.1,
+    "p90": 3172.2
+   },
+   "door_dist": {
+    "n": 167,
+    "p10": 182.8,
+    "median": 458.9,
+    "p90": 861.5
+   },
+   "in_door_swing_share": {
+    "n": 167,
+    "share": 0.03
+   },
+   "corner_share": {
+    "n": 167,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 153,
+    "share": 0.046
+   },
+   "under_stair_share": {
+    "n": 167,
+    "share": 0.072
+   },
+   "bed_rel": {
+    "n": 56,
+    "dist": {
+     "n": 56,
+     "p10": 67.5,
+     "median": 147.4,
+     "p90": 327.4
+    },
+    "foot": 0.214,
+    "side": 0.196,
+    "elsewhere": 0.589
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bloodmoondungeonsrestoredfortfrostmothexpansion.cluster.dlc2fortfrostmoth.13.5/BloodmoonFortFrostmothExpansion",
+    "src.candidate.bs-bruma/CYRFortCutpurseTower",
+    "src.dragonborn.marker.dlc2frostmothmapmarkerref/DLC2FortFrostmoth01"
+   ]
+  },
+  "warehouse or store": {
+   "n": 153,
+   "wall_gap": {
+    "n": 153,
+    "p10": 32.5,
+    "median": 279.2,
+    "p90": 994.3
+   },
+   "against_wall_share": 0.235,
+   "parallel_share": {
+    "n": 36,
+    "share": 0.306
+   },
+   "faces_in_share": {
+    "n": 36,
+    "share": 0.389
+   },
+   "hearth_dist": {
+    "n": 85,
+    "p10": 95.2,
+    "median": 378.5,
+    "p90": 1074.2
+   },
+   "door_dist": {
+    "n": 153,
+    "p10": 123.7,
+    "median": 396.5,
+    "p90": 1195.4
+   },
+   "in_door_swing_share": {
+    "n": 153,
+    "share": 0.052
+   },
+   "corner_share": {
+    "n": 153,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 85,
+    "share": 0.153
+   },
+   "under_stair_share": {
+    "n": 153,
+    "share": 0.007
+   },
+   "bed_rel": {
+    "n": 36,
+    "dist": {
+     "n": 36,
+     "p10": 54.3,
+     "median": 244.4,
+     "p90": 388.2
+    },
+    "foot": 0.056,
+    "side": 0.194,
+    "elsewhere": 0.75
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaJucaniBasement",
+    "src.candidate.bs-bruma/CYRBrumaSellusPreliusBasement",
+    "src.candidate.bs-bruma/CYRBrumaSynodBasement"
+   ]
+  },
+  "works (meadery, mill, fishery, camp)": {
+   "n": 131,
+   "wall_gap": {
+    "n": 131,
+    "p10": 27.0,
+    "median": 203.7,
+    "p90": 688.2
+   },
+   "against_wall_share": 0.328,
+   "parallel_share": {
+    "n": 43,
+    "share": 0.395
+   },
+   "faces_in_share": {
+    "n": 43,
+    "share": 0.465
+   },
+   "hearth_dist": {
+    "n": 92,
+    "p10": 162.3,
+    "median": 395.3,
+    "p90": 886.9
+   },
+   "door_dist": {
+    "n": 131,
+    "p10": 90.8,
+    "median": 311.6,
+    "p90": 887.5
+   },
+   "in_door_swing_share": {
+    "n": 131,
+    "share": 0.115
+   },
+   "corner_share": {
+    "n": 131,
+    "share": 0.008
+   },
+   "near_hearth_share": {
+    "n": 92,
+    "share": 0.098
+   },
+   "under_stair_share": {
+    "n": 131,
+    "share": 0.107
+   },
+   "bed_rel": {
+    "n": 40,
+    "dist": {
+     "n": 40,
+     "p10": 56.8,
+     "median": 224.0,
+     "p90": 361.7
+    },
+    "foot": 0.025,
+    "side": 0.15,
+    "elsewhere": 0.825
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarfishery",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstaroldbrewery",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/SkoomaDistillery01"
+   ]
+  },
+  "inn or tavern": {
+   "n": 124,
+   "wall_gap": {
+    "n": 124,
+    "p10": 50.5,
+    "median": 227.2,
+    "p90": 416.7
+   },
+   "against_wall_share": 0.21,
+   "parallel_share": {
+    "n": 26,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 26,
+    "share": 0.577
+   },
+   "hearth_dist": {
+    "n": 121,
+    "p10": 128.7,
+    "median": 541.8,
+    "p90": 939.2
+   },
+   "door_dist": {
+    "n": 124,
+    "p10": 241.9,
+    "median": 714.7,
+    "p90": 1254.3
+   },
+   "in_door_swing_share": {
+    "n": 124,
+    "share": 0.024
+   },
+   "corner_share": {
+    "n": 124,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 121,
+    "share": 0.116
+   },
+   "under_stair_share": {
+    "n": 124,
+    "share": 0.056
+   },
+   "bed_rel": {
+    "n": 58,
+    "dist": {
+     "n": 58,
+     "p10": 95.6,
+     "median": 134.1,
+     "p90": 292.2
+    },
+    "foot": 0.328,
+    "side": 0.103,
+    "elsewhere": 0.569
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInnBasement"
+   ]
+  },
+  "shop or trader": {
+   "n": 107,
+   "wall_gap": {
+    "n": 107,
+    "p10": 40.6,
+    "median": 164.4,
+    "p90": 363.8
+   },
+   "against_wall_share": 0.29,
+   "parallel_share": {
+    "n": 31,
+    "share": 0.258
+   },
+   "faces_in_share": {
+    "n": 31,
+    "share": 0.355
+   },
+   "hearth_dist": {
+    "n": 105,
+    "p10": 64.2,
+    "median": 163.9,
+    "p90": 562.2
+   },
+   "door_dist": {
+    "n": 107,
+    "p10": 127.1,
+    "median": 309.9,
+    "p90": 574.8
+   },
+   "in_door_swing_share": {
+    "n": 107,
+    "share": 0.056
+   },
+   "corner_share": {
+    "n": 107,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 105,
+    "share": 0.419
+   },
+   "under_stair_share": {
+    "n": 107,
+    "share": 0.084
+   },
+   "bed_rel": {
+    "n": 53,
+    "dist": {
+     "n": 53,
+     "p10": 81.6,
+     "median": 143.2,
+     "p90": 314.8
+    },
+    "foot": 0.264,
+    "side": 0.189,
+    "elsewhere": 0.547
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaIceWindTraders",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeAlchemyShop",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeArtWorkshop"
+   ]
+  },
+  "temple or shrine": {
+   "n": 85,
+   "wall_gap": {
+    "n": 85,
+    "p10": 44.7,
+    "median": 536.6,
+    "p90": 1088.9
+   },
+   "against_wall_share": 0.129,
+   "parallel_share": {
+    "n": 11,
+    "share": 0.636
+   },
+   "faces_in_share": {
+    "n": 11,
+    "share": 0.455
+   },
+   "hearth_dist": {
+    "n": 82,
+    "p10": 340.5,
+    "median": 1742.6,
+    "p90": 2247.8
+   },
+   "door_dist": {
+    "n": 85,
+    "p10": 287.8,
+    "median": 946.1,
+    "p90": 2763.8
+   },
+   "in_door_swing_share": {
+    "n": 85,
+    "share": 0.024
+   },
+   "corner_share": {
+    "n": 85,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 82,
+    "share": 0.037
+   },
+   "under_stair_share": {
+    "n": 85,
+    "share": 0.035
+   },
+   "bed_rel": {
+    "n": 43,
+    "dist": {
+     "n": 43,
+     "p10": 117.1,
+     "median": 126.2,
+     "p90": 232.9
+    },
+    "foot": 0.628,
+    "side": 0.14,
+    "elsewhere": 0.233
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaChapel",
+    "src.candidate.bs-bruma/CYRBrumaChapelHall",
+    "src.candidate.pale-capital-dawnstar/DawnstarSanctuary"
+   ]
+  },
+  "cave": {
+   "n": 67,
+   "wall_gap": {
+    "n": 67,
+    "p10": 151.3,
+    "median": 389.1,
+    "p90": 2724.4
+   },
+   "against_wall_share": 0.075,
+   "parallel_share": {
+    "n": 5,
+    "share": 0.2
+   },
+   "faces_in_share": {
+    "n": 5,
+    "share": 0.4
+   },
+   "hearth_dist": {
+    "n": 66,
+    "p10": 160.6,
+    "median": 386.0,
+    "p90": 6361.2
+   },
+   "door_dist": {
+    "n": 67,
+    "p10": 153.5,
+    "median": 630.2,
+    "p90": 5749.7
+   },
+   "in_door_swing_share": {
+    "n": 67,
+    "share": 0.045
+   },
+   "corner_share": {
+    "n": 67,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 66,
+    "share": 0.076
+   },
+   "under_stair_share": {
+    "n": 67,
+    "share": 0.045
+   },
+   "bed_rel": {
+    "n": 21,
+    "dist": {
+     "n": 21,
+     "p10": 181.3,
+     "median": 278.3,
+     "p90": 364.4
+    },
+    "foot": 0.143,
+    "side": 0.048,
+    "elsewhere": 0.81
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave05",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave06",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave07"
+   ]
+  },
+  "jail": {
+   "n": 60,
+   "wall_gap": {
+    "n": 60,
+    "p10": 64.4,
+    "median": 257.5,
+    "p90": 878.1
+   },
+   "against_wall_share": 0.133,
+   "parallel_share": {
+    "n": 8,
+    "share": 0.375
+   },
+   "faces_in_share": {
+    "n": 8,
+    "share": 0.75
+   },
+   "hearth_dist": {
+    "n": 24,
+    "p10": 59.5,
+    "median": 296.4,
+    "p90": 1512.2
+   },
+   "door_dist": {
+    "n": 60,
+    "p10": 140.8,
+    "median": 419.2,
+    "p90": 1036.1
+   },
+   "in_door_swing_share": {
+    "n": 60,
+    "share": 0.017
+   },
+   "corner_share": {
+    "n": 60,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 24,
+    "share": 0.25
+   },
+   "under_stair_share": {
+    "n": 60,
+    "share": 0.083
+   },
+   "bed_rel": {
+    "n": 19,
+    "dist": {
+     "n": 19,
+     "p10": 42.4,
+     "median": 95.2,
+     "p90": 296.7
+    },
+    "foot": 0.105,
+    "side": 0.105,
+    "elsewhere": 0.789
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracksJail",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkPrison",
+    "src.journeytobaanmalur.cormarislocation/FortTulisPrison01OLD"
+   ]
+  },
+  "barracks or guard post": {
+   "n": 56,
+   "wall_gap": {
+    "n": 56,
+    "p10": 22.4,
+    "median": 130.5,
+    "p90": 485.4
+   },
+   "against_wall_share": 0.375,
+   "parallel_share": {
+    "n": 21,
+    "share": 0.571
+   },
+   "faces_in_share": {
+    "n": 21,
+    "share": 0.429
+   },
+   "hearth_dist": {
+    "n": 42,
+    "p10": 147.9,
+    "median": 420.3,
+    "p90": 586.7
+   },
+   "door_dist": {
+    "n": 56,
+    "p10": 119.6,
+    "median": 319.1,
+    "p90": 757.9
+   },
+   "in_door_swing_share": {
+    "n": 56,
+    "share": 0.036
+   },
+   "corner_share": {
+    "n": 56,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 42,
+    "share": 0.119
+   },
+   "under_stair_share": {
+    "n": 56,
+    "share": 0.071
+   },
+   "bed_rel": {
+    "n": 39,
+    "dist": {
+     "n": 39,
+     "p10": 111.9,
+     "median": 212.6,
+     "p90": 309.3
+    },
+    "foot": 0.333,
+    "side": 0.256,
+    "elsewhere": 0.41
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaTheRestfulWatchman",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracks",
+    "src.journeytobaanmalur.baanmalurlocation/BaanGuardhouse01"
+   ]
+  },
+  "office or company house": {
+   "n": 45,
+   "wall_gap": {
+    "n": 45,
+    "p10": 38.8,
+    "median": 96.4,
+    "p90": 438.4
+   },
+   "against_wall_share": 0.511,
+   "parallel_share": {
+    "n": 23,
+    "share": 0.391
+   },
+   "faces_in_share": {
+    "n": 23,
+    "share": 0.391
+   },
+   "hearth_dist": {
+    "n": 21,
+    "p10": 314.1,
+    "median": 958.5,
+    "p90": 1237.4
+   },
+   "door_dist": {
+    "n": 45,
+    "p10": 170.3,
+    "median": 601.1,
+    "p90": 1394.6
+   },
+   "in_door_swing_share": {
+    "n": 45,
+    "share": 0.067
+   },
+   "corner_share": {
+    "n": 45,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 21,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 45,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 15,
+    "dist": {
+     "n": 15,
+     "p10": 119.0,
+     "median": 219.6,
+     "p90": 322.3
+    },
+    "foot": 0.133,
+    "side": 0.2,
+    "elsewhere": 0.667
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild01",
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild02",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarminingoffice"
+   ]
+  },
+  "stable or farm building": {
+   "n": 33,
+   "wall_gap": {
+    "n": 33,
+    "p10": 27.8,
+    "median": 95.6,
+    "p90": 326.2
+   },
+   "against_wall_share": 0.515,
+   "parallel_share": {
+    "n": 17,
+    "share": 0.588
+   },
+   "faces_in_share": {
+    "n": 17,
+    "share": 0.588
+   },
+   "hearth_dist": {
+    "n": 33,
+    "p10": 99.1,
+    "median": 424.1,
+    "p90": 919.7
+   },
+   "door_dist": {
+    "n": 33,
+    "p10": 125.0,
+    "median": 471.9,
+    "p90": 1274.1
+   },
+   "in_door_swing_share": {
+    "n": 33,
+    "share": 0.091
+   },
+   "corner_share": {
+    "n": 33,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 33,
+    "share": 0.212
+   },
+   "under_stair_share": {
+    "n": 33,
+    "share": 0.061
+   },
+   "bed_rel": {
+    "n": 15,
+    "dist": {
+     "n": 15,
+     "p10": 116.4,
+     "median": 262.5,
+     "p90": 379.5
+    },
+    "foot": 0.333,
+    "side": 0.0,
+    "elsewhere": 0.667
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaWildeyeStables",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarstable",
+    "src.kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt"
+   ]
+  },
+  "tower or wizard's house": {
+   "n": 29,
+   "wall_gap": {
+    "n": 29,
+    "p10": 35.8,
+    "median": 187.5,
+    "p90": 1123.3
+   },
+   "against_wall_share": 0.241,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.429
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.429
+   },
+   "hearth_dist": {
+    "n": 24,
+    "p10": 355.6,
+    "median": 635.0,
+    "p90": 1297.0
+   },
+   "door_dist": {
+    "n": 29,
+    "p10": 117.0,
+    "median": 303.0,
+    "p90": 1137.0
+   },
+   "in_door_swing_share": {
+    "n": 29,
+    "share": 0.034
+   },
+   "corner_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 24,
+    "share": 0.083
+   },
+   "under_stair_share": {
+    "n": 29,
+    "share": 0.103
+   },
+   "bed_rel": {
+    "n": 14,
+    "dist": {
+     "n": 14,
+     "p10": 103.1,
+     "median": 152.5,
+     "p90": 362.5
+    },
+    "foot": 0.143,
+    "side": 0.0,
+    "elsewhere": 0.857
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/TelvanniMushroom01",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/TelvanniMushroom02",
+    "src.journeytobaanmalur.baanmalurlocation/BaanEDTelvannisPride"
+   ]
+  },
+  "tomb or barrow": {
+   "n": 24,
+   "wall_gap": {
+    "n": 24,
+    "p10": 799.8,
+    "median": 1381.4,
+    "p90": 2174.0
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 24,
+    "p10": 362.0,
+    "median": 1004.0,
+    "p90": 4427.8
+   },
+   "door_dist": {
+    "n": 24,
+    "p10": 383.9,
+    "median": 1109.1,
+    "p90": 2869.7
+   },
+   "in_door_swing_share": {
+    "n": 24,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 24,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 24,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 24,
+    "share": 0.083
+   },
+   "bed_rel": {
+    "n": 1,
+    "dist": {
+     "n": 1,
+     "p10": 94.4,
+     "median": 94.4,
+     "p90": 94.4
+    },
+    "foot": 0.0,
+    "side": 1.0,
+    "elsewhere": 0.0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiTomb01",
+    "src.dragonborn.dlc2ravenrocklocation/DLC2BloodskalBarrow01",
+    "src.journeytobaanmalur.baanmalurlocation/BaanTDUrvisTomb"
+   ]
+  },
+  "apothecary or healer": {
+   "n": 23,
+   "wall_gap": {
+    "n": 23,
+    "p10": 33.1,
+    "median": 138.0,
+    "p90": 347.4
+   },
+   "against_wall_share": 0.304,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.286
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.286
+   },
+   "hearth_dist": {
+    "n": 22,
+    "p10": 108.1,
+    "median": 243.9,
+    "p90": 457.2
+   },
+   "door_dist": {
+    "n": 23,
+    "p10": 208.4,
+    "median": 350.1,
+    "p90": 721.4
+   },
+   "in_door_swing_share": {
+    "n": 23,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 23,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 22,
+    "share": 0.227
+   },
+   "under_stair_share": {
+    "n": 23,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 11,
+    "dist": {
+     "n": 11,
+     "p10": 53.4,
+     "median": 97.3,
+     "p90": 219.9
+    },
+    "foot": 0.0,
+    "side": 0.182,
+    "elsewhere": 0.818
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarMortarandPestle",
+    "src.journeytobaanmalur.baanmalurlocation/BaanHSAlchemists",
+    "src.kingofthemurkmire.lilmothlocation/LilmothHealerHutInt"
+   ]
+  },
+  "smithy": {
+   "n": 17,
+   "wall_gap": {
+    "n": 17,
+    "p10": 16.7,
+    "median": 163.7,
+    "p90": 470.6
+   },
+   "against_wall_share": 0.353,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.667
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.667
+   },
+   "hearth_dist": {
+    "n": 16,
+    "p10": 139.8,
+    "median": 283.3,
+    "p90": 554.4
+   },
+   "door_dist": {
+    "n": 17,
+    "p10": 123.1,
+    "median": 265.8,
+    "p90": 818.8
+   },
+   "in_door_swing_share": {
+    "n": 17,
+    "share": 0.059
+   },
+   "corner_share": {
+    "n": 17,
+    "share": 0.059
+   },
+   "near_hearth_share": {
+    "n": 16,
+    "share": 0.125
+   },
+   "under_stair_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 11,
+    "dist": {
+     "n": 11,
+     "p10": 130.4,
+     "median": 343.5,
+     "p90": 389.4
+    },
+    "foot": 0.182,
+    "side": 0.0,
+    "elsewhere": 0.818
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeBlacksmithHouse",
+    "src.journeytobaanmalur.baanmalurlocation/BaanRPSmithy",
+    "src.journeytobaanmalur.cormarislocation/CormarisBlacksmithHouse"
+   ]
+  },
+  "mine": {
+   "n": 12,
+   "wall_gap": {
+    "n": 12,
+    "p10": 519.0,
+    "median": 647.8,
+    "p90": 808.8
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 12,
+    "p10": 487.1,
+    "median": 860.5,
+    "p90": 1057.9
+   },
+   "door_dist": {
+    "n": 12,
+    "p10": 1860.7,
+    "median": 2670.9,
+    "p90": 3498.6
+   },
+   "in_door_swing_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.skyrim.dushnikhyallocation/DushnikhYalMine"
+   ]
+  }
+ },
+ "store": {
+  "all": {
+   "n": 14975,
+   "wall_gap": {
+    "n": 14975,
+    "p10": 51.5,
+    "median": 316.3,
+    "p90": 1796.3
+   },
+   "against_wall_share": 0.179,
+   "parallel_share": {
+    "n": 2676,
+    "share": 0.372
+   },
+   "faces_in_share": {
+    "n": 2676,
+    "share": 0.625
+   },
+   "hearth_dist": {
+    "n": 12489,
+    "p10": 120.7,
+    "median": 602.6,
+    "p90": 3842.0
+   },
+   "door_dist": {
+    "n": 14975,
+    "p10": 181.4,
+    "median": 464.6,
+    "p90": 1442.5
+   },
+   "in_door_swing_share": {
+    "n": 14975,
+    "share": 0.023
+   },
+   "corner_share": {
+    "n": 14975,
+    "share": 0.004
+   },
+   "near_hearth_share": {
+    "n": 12489,
+    "share": 0.128
+   },
+   "under_stair_share": {
+    "n": 14975,
+    "share": 0.038
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.blackmarsh-5-0.5.0/01LilmothDungeon",
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn"
+   ]
+  },
+  "other": {
+   "n": 3095,
+   "wall_gap": {
+    "n": 3095,
+    "p10": 84.3,
+    "median": 328.4,
+    "p90": 5034.5
+   },
+   "against_wall_share": 0.123,
+   "parallel_share": {
+    "n": 380,
+    "share": 0.418
+   },
+   "faces_in_share": {
+    "n": 380,
+    "share": 0.558
+   },
+   "hearth_dist": {
+    "n": 2448,
+    "p10": 125.8,
+    "median": 530.1,
+    "p90": 1929.3
+   },
+   "door_dist": {
+    "n": 3095,
+    "p10": 176.5,
+    "median": 509.3,
+    "p90": 2224.2
+   },
+   "in_door_swing_share": {
+    "n": 3095,
+    "share": 0.028
+   },
+   "corner_share": {
+    "n": 3095,
+    "share": 0.002
+   },
+   "near_hearth_share": {
+    "n": 2448,
+    "share": 0.118
+   },
+   "under_stair_share": {
+    "n": 3095,
+    "share": 0.05
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.blackmarsh-5-0.5.0/01LilmothDungeon",
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/01dock3to4",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/01dock3to4"
+   ]
+  },
+  "ship": {
+   "n": 2984,
+   "wall_gap": {
+    "n": 2984,
+    "p10": 194.4,
+    "median": 608.2,
+    "p90": 2006.7
+   },
+   "against_wall_share": 0.018,
+   "parallel_share": {
+    "n": 55,
+    "share": 0.455
+   },
+   "faces_in_share": {
+    "n": 55,
+    "share": 0.4
+   },
+   "hearth_dist": {
+    "n": 2747,
+    "p10": 386.0,
+    "median": 1828.3,
+    "p90": 4782.0
+   },
+   "door_dist": {
+    "n": 2984,
+    "p10": 191.8,
+    "median": 404.8,
+    "p90": 1216.8
+   },
+   "in_door_swing_share": {
+    "n": 2984,
+    "share": 0.017
+   },
+   "corner_share": {
+    "n": 2984,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 2747,
+    "share": 0.023
+   },
+   "under_stair_share": {
+    "n": 2984,
+    "share": 0.005
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship",
+    "src.blackmarshnorth.cluster.thorn.2.16/01Ship"
+   ]
+  },
+  "home": {
+   "n": 2770,
+   "wall_gap": {
+    "n": 2770,
+    "p10": 33.9,
+    "median": 150.1,
+    "p90": 556.2
+   },
+   "against_wall_share": 0.369,
+   "parallel_share": {
+    "n": 1022,
+    "share": 0.355
+   },
+   "faces_in_share": {
+    "n": 1022,
+    "share": 0.643
+   },
+   "hearth_dist": {
+    "n": 2656,
+    "p10": 48.5,
+    "median": 355.3,
+    "p90": 887.7
+   },
+   "door_dist": {
+    "n": 2770,
+    "p10": 155.1,
+    "median": 380.6,
+    "p90": 726.3
+   },
+   "in_door_swing_share": {
+    "n": 2770,
+    "share": 0.022
+   },
+   "corner_share": {
+    "n": 2770,
+    "share": 0.011
+   },
+   "near_hearth_share": {
+    "n": 2656,
+    "share": 0.207
+   },
+   "under_stair_share": {
+    "n": 2770,
+    "share": 0.037
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/HouseInt",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/HouseInt",
+    "src.bmv.helstrom/01ArgonianHouseinside"
+   ]
+  },
+  "works (meadery, mill, fishery, camp)": {
+   "n": 1039,
+   "wall_gap": {
+    "n": 1039,
+    "p10": 27.2,
+    "median": 206.4,
+    "p90": 930.3
+   },
+   "against_wall_share": 0.302,
+   "parallel_share": {
+    "n": 314,
+    "share": 0.357
+   },
+   "faces_in_share": {
+    "n": 314,
+    "share": 0.551
+   },
+   "hearth_dist": {
+    "n": 551,
+    "p10": 95.8,
+    "median": 409.7,
+    "p90": 907.4
+   },
+   "door_dist": {
+    "n": 1039,
+    "p10": 157.2,
+    "median": 491.4,
+    "p90": 1244.6
+   },
+   "in_door_swing_share": {
+    "n": 1039,
+    "share": 0.039
+   },
+   "corner_share": {
+    "n": 1039,
+    "share": 0.001
+   },
+   "near_hearth_share": {
+    "n": 551,
+    "share": 0.174
+   },
+   "under_stair_share": {
+    "n": 1039,
+    "share": 0.033
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarfishery",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstaroldbrewery",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/SkoomaDistillery01"
+   ]
+  },
+  "temple or shrine": {
+   "n": 675,
+   "wall_gap": {
+    "n": 675,
+    "p10": 257.0,
+    "median": 916.3,
+    "p90": 1847.1
+   },
+   "against_wall_share": 0.024,
+   "parallel_share": {
+    "n": 16,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 16,
+    "share": 0.812
+   },
+   "hearth_dist": {
+    "n": 675,
+    "p10": 118.4,
+    "median": 881.8,
+    "p90": 1749.9
+   },
+   "door_dist": {
+    "n": 675,
+    "p10": 405.8,
+    "median": 1048.4,
+    "p90": 2477.1
+   },
+   "in_door_swing_share": {
+    "n": 675,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 675,
+    "share": 0.001
+   },
+   "near_hearth_share": {
+    "n": 675,
+    "share": 0.124
+   },
+   "under_stair_share": {
+    "n": 675,
+    "share": 0.053
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaChapel",
+    "src.candidate.bs-bruma/CYRBrumaChapelHall",
+    "src.candidate.pale-capital-dawnstar/DawnstarSanctuary"
+   ]
+  },
+  "inn or tavern": {
+   "n": 647,
+   "wall_gap": {
+    "n": 647,
+    "p10": 81.0,
+    "median": 218.6,
+    "p90": 651.7
+   },
+   "against_wall_share": 0.179,
+   "parallel_share": {
+    "n": 116,
+    "share": 0.241
+   },
+   "faces_in_share": {
+    "n": 116,
+    "share": 0.716
+   },
+   "hearth_dist": {
+    "n": 647,
+    "p10": 71.1,
+    "median": 457.7,
+    "p90": 1410.3
+   },
+   "door_dist": {
+    "n": 647,
+    "p10": 228.3,
+    "median": 623.7,
+    "p90": 1297.5
+   },
+   "in_door_swing_share": {
+    "n": 647,
+    "share": 0.009
+   },
+   "corner_share": {
+    "n": 647,
+    "share": 0.005
+   },
+   "near_hearth_share": {
+    "n": 647,
+    "share": 0.178
+   },
+   "under_stair_share": {
+    "n": 647,
+    "share": 0.023
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInn",
+    "src.candidate.pale-capital-dawnstar/DawnstarWindpeakInn"
+   ]
+  },
+  "fort interior": {
+   "n": 598,
+   "wall_gap": {
+    "n": 598,
+    "p10": 104.8,
+    "median": 637.9,
+    "p90": 1561.5
+   },
+   "against_wall_share": 0.094,
+   "parallel_share": {
+    "n": 56,
+    "share": 0.321
+   },
+   "faces_in_share": {
+    "n": 56,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 573,
+    "p10": 227.6,
+    "median": 855.0,
+    "p90": 2143.5
+   },
+   "door_dist": {
+    "n": 598,
+    "p10": 162.5,
+    "median": 467.1,
+    "p90": 1207.6
+   },
+   "in_door_swing_share": {
+    "n": 598,
+    "share": 0.035
+   },
+   "corner_share": {
+    "n": 598,
+    "share": 0.007
+   },
+   "near_hearth_share": {
+    "n": 573,
+    "share": 0.068
+   },
+   "under_stair_share": {
+    "n": 598,
+    "share": 0.134
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bloodmoondungeonsrestoredfortfrostmothexpansion.cluster.dlc2fortfrostmoth.13.5/BloodmoonFortFrostmothExpansion",
+    "src.candidate.bs-bruma/CYRFortCutpurseTower",
+    "src.dragonborn.marker.dlc2frostmothmapmarkerref/DLC2FortFrostmoth01"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 594,
+   "wall_gap": {
+    "n": 594,
+    "p10": 48.4,
+    "median": 270.0,
+    "p90": 944.6
+   },
+   "against_wall_share": 0.192,
+   "parallel_share": {
+    "n": 114,
+    "share": 0.377
+   },
+   "faces_in_share": {
+    "n": 114,
+    "share": 0.596
+   },
+   "hearth_dist": {
+    "n": 458,
+    "p10": 139.4,
+    "median": 637.5,
+    "p90": 1780.4
+   },
+   "door_dist": {
+    "n": 594,
+    "p10": 183.6,
+    "median": 436.3,
+    "p90": 1461.6
+   },
+   "in_door_swing_share": {
+    "n": 594,
+    "share": 0.024
+   },
+   "corner_share": {
+    "n": 594,
+    "share": 0.005
+   },
+   "near_hearth_share": {
+    "n": 458,
+    "share": 0.103
+   },
+   "under_stair_share": {
+    "n": 594,
+    "share": 0.012
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaCastleBarracks",
+    "src.candidate.bs-bruma/CYRBrumaCastleDungeon",
+    "src.candidate.bs-bruma/CYRBrumaCastleGreatHall"
+   ]
+  },
+  "warehouse or store": {
+   "n": 529,
+   "wall_gap": {
+    "n": 529,
+    "p10": 29.4,
+    "median": 287.5,
+    "p90": 1024.8
+   },
+   "against_wall_share": 0.268,
+   "parallel_share": {
+    "n": 142,
+    "share": 0.324
+   },
+   "faces_in_share": {
+    "n": 142,
+    "share": 0.704
+   },
+   "hearth_dist": {
+    "n": 176,
+    "p10": 157.3,
+    "median": 698.9,
+    "p90": 1366.6
+   },
+   "door_dist": {
+    "n": 529,
+    "p10": 182.6,
+    "median": 723.9,
+    "p90": 1373.0
+   },
+   "in_door_swing_share": {
+    "n": 529,
+    "share": 0.032
+   },
+   "corner_share": {
+    "n": 529,
+    "share": 0.004
+   },
+   "near_hearth_share": {
+    "n": 176,
+    "share": 0.097
+   },
+   "under_stair_share": {
+    "n": 529,
+    "share": 0.011
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaJucaniBasement",
+    "src.candidate.bs-bruma/CYRBrumaRenodsBasement",
+    "src.candidate.bs-bruma/CYRBrumaSellusPreliusBasement"
+   ]
+  },
+  "shop or trader": {
+   "n": 416,
+   "wall_gap": {
+    "n": 416,
+    "p10": 39.0,
+    "median": 150.3,
+    "p90": 328.0
+   },
+   "against_wall_share": 0.332,
+   "parallel_share": {
+    "n": 138,
+    "share": 0.42
+   },
+   "faces_in_share": {
+    "n": 138,
+    "share": 0.638
+   },
+   "hearth_dist": {
+    "n": 339,
+    "p10": 30.7,
+    "median": 186.2,
+    "p90": 566.4
+   },
+   "door_dist": {
+    "n": 416,
+    "p10": 136.0,
+    "median": 365.0,
+    "p90": 626.8
+   },
+   "in_door_swing_share": {
+    "n": 416,
+    "share": 0.048
+   },
+   "corner_share": {
+    "n": 416,
+    "share": 0.007
+   },
+   "near_hearth_share": {
+    "n": 339,
+    "share": 0.381
+   },
+   "under_stair_share": {
+    "n": 416,
+    "share": 0.058
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaIceWindTraders",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeAlchemyShop",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeArtWorkshop"
+   ]
+  },
+  "cave": {
+   "n": 324,
+   "wall_gap": {
+    "n": 324,
+    "p10": 48.9,
+    "median": 643.6,
+    "p90": 3201.8
+   },
+   "against_wall_share": 0.127,
+   "parallel_share": {
+    "n": 41,
+    "share": 0.463
+   },
+   "faces_in_share": {
+    "n": 41,
+    "share": 0.878
+   },
+   "hearth_dist": {
+    "n": 306,
+    "p10": 147.0,
+    "median": 1498.4,
+    "p90": 6243.5
+   },
+   "door_dist": {
+    "n": 324,
+    "p10": 295.4,
+    "median": 2127.3,
+    "p90": 5638.6
+   },
+   "in_door_swing_share": {
+    "n": 324,
+    "share": 0.003
+   },
+   "corner_share": {
+    "n": 324,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 306,
+    "share": 0.105
+   },
+   "under_stair_share": {
+    "n": 324,
+    "share": 0.117
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave05",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave06",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave07"
+   ]
+  },
+  "office or company house": {
+   "n": 277,
+   "wall_gap": {
+    "n": 277,
+    "p10": 31.0,
+    "median": 140.3,
+    "p90": 457.8
+   },
+   "against_wall_share": 0.365,
+   "parallel_share": {
+    "n": 101,
+    "share": 0.376
+   },
+   "faces_in_share": {
+    "n": 101,
+    "share": 0.772
+   },
+   "hearth_dist": {
+    "n": 69,
+    "p10": 137.6,
+    "median": 469.4,
+    "p90": 1233.9
+   },
+   "door_dist": {
+    "n": 277,
+    "p10": 208.7,
+    "median": 529.5,
+    "p90": 1168.8
+   },
+   "in_door_swing_share": {
+    "n": 277,
+    "share": 0.004
+   },
+   "corner_share": {
+    "n": 277,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 69,
+    "share": 0.101
+   },
+   "under_stair_share": {
+    "n": 277,
+    "share": 0.022
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild01",
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild02",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarminingoffice"
+   ]
+  },
+  "tomb or barrow": {
+   "n": 224,
+   "wall_gap": {
+    "n": 224,
+    "p10": 258.0,
+    "median": 1263.0,
+    "p90": 2227.4
+   },
+   "against_wall_share": 0.027,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.333
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.667
+   },
+   "hearth_dist": {
+    "n": 224,
+    "p10": 145.1,
+    "median": 656.3,
+    "p90": 4510.9
+   },
+   "door_dist": {
+    "n": 224,
+    "p10": 473.6,
+    "median": 1145.3,
+    "p90": 1864.8
+   },
+   "in_door_swing_share": {
+    "n": 224,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 224,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 224,
+    "share": 0.107
+   },
+   "under_stair_share": {
+    "n": 224,
+    "share": 0.121
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiTomb01",
+    "src.dragonborn.dlc2ravenrocklocation/DLC2BloodskalBarrow01",
+    "src.dragonborn.dlc2ravenrocklocation/DLC2BloodskalBarrow01a"
+   ]
+  },
+  "barracks or guard post": {
+   "n": 165,
+   "wall_gap": {
+    "n": 165,
+    "p10": 12.9,
+    "median": 140.9,
+    "p90": 382.7
+   },
+   "against_wall_share": 0.327,
+   "parallel_share": {
+    "n": 54,
+    "share": 0.389
+   },
+   "faces_in_share": {
+    "n": 54,
+    "share": 0.63
+   },
+   "hearth_dist": {
+    "n": 127,
+    "p10": 67.5,
+    "median": 319.2,
+    "p90": 1044.0
+   },
+   "door_dist": {
+    "n": 165,
+    "p10": 155.6,
+    "median": 386.2,
+    "p90": 825.0
+   },
+   "in_door_swing_share": {
+    "n": 165,
+    "share": 0.036
+   },
+   "corner_share": {
+    "n": 165,
+    "share": 0.061
+   },
+   "near_hearth_share": {
+    "n": 127,
+    "share": 0.205
+   },
+   "under_stair_share": {
+    "n": 165,
+    "share": 0.018
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaTheRestfulWatchman",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracks",
+    "src.journeytobaanmalur.baanmalurlocation/BaanGuardhouse01"
+   ]
+  },
+  "jail": {
+   "n": 140,
+   "wall_gap": {
+    "n": 140,
+    "p10": 114.0,
+    "median": 306.9,
+    "p90": 1326.7
+   },
+   "against_wall_share": 0.043,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.667
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.833
+   },
+   "hearth_dist": {
+    "n": 59,
+    "p10": 212.1,
+    "median": 640.3,
+    "p90": 2062.3
+   },
+   "door_dist": {
+    "n": 140,
+    "p10": 208.0,
+    "median": 473.6,
+    "p90": 1651.4
+   },
+   "in_door_swing_share": {
+    "n": 140,
+    "share": 0.007
+   },
+   "corner_share": {
+    "n": 140,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 59,
+    "share": 0.034
+   },
+   "under_stair_share": {
+    "n": 140,
+    "share": 0.071
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bmv.helstrom/01BlackRoseJail",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracksJail",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkPrison"
+   ]
+  },
+  "tower or wizard's house": {
+   "n": 139,
+   "wall_gap": {
+    "n": 139,
+    "p10": 84.6,
+    "median": 334.5,
+    "p90": 1079.0
+   },
+   "against_wall_share": 0.173,
+   "parallel_share": {
+    "n": 24,
+    "share": 0.25
+   },
+   "faces_in_share": {
+    "n": 24,
+    "share": 0.542
+   },
+   "hearth_dist": {
+    "n": 105,
+    "p10": 133.9,
+    "median": 455.7,
+    "p90": 1204.5
+   },
+   "door_dist": {
+    "n": 139,
+    "p10": 125.8,
+    "median": 306.6,
+    "p90": 717.2
+   },
+   "in_door_swing_share": {
+    "n": 139,
+    "share": 0.043
+   },
+   "corner_share": {
+    "n": 139,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 105,
+    "share": 0.114
+   },
+   "under_stair_share": {
+    "n": 139,
+    "share": 0.065
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/TelvanniMushroom01",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/TelvanniMushroom02",
+    "src.journeytobaanmalur.baanmalurlocation/BaanEDTelvannisPride"
+   ]
+  },
+  "apothecary or healer": {
+   "n": 118,
+   "wall_gap": {
+    "n": 118,
+    "p10": 21.7,
+    "median": 167.7,
+    "p90": 348.7
+   },
+   "against_wall_share": 0.246,
+   "parallel_share": {
+    "n": 29,
+    "share": 0.448
+   },
+   "faces_in_share": {
+    "n": 29,
+    "share": 0.724
+   },
+   "hearth_dist": {
+    "n": 105,
+    "p10": 30.8,
+    "median": 237.5,
+    "p90": 493.4
+   },
+   "door_dist": {
+    "n": 118,
+    "p10": 145.8,
+    "median": 308.1,
+    "p90": 583.3
+   },
+   "in_door_swing_share": {
+    "n": 118,
+    "share": 0.068
+   },
+   "corner_share": {
+    "n": 118,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 105,
+    "share": 0.305
+   },
+   "under_stair_share": {
+    "n": 118,
+    "share": 0.017
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarMortarandPestle",
+    "src.journeytobaanmalur.baanmalurlocation/BaanHSAlchemists",
+    "src.kingofthemurkmire.lilmothlocation/LilmothApothecary01"
+   ]
+  },
+  "mine": {
+   "n": 95,
+   "wall_gap": {
+    "n": 95,
+    "p10": 238.6,
+    "median": 974.2,
+    "p90": 1500.1
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 95,
+    "p10": 354.8,
+    "median": 715.1,
+    "p90": 1972.0
+   },
+   "door_dist": {
+    "n": 95,
+    "p10": 1698.7,
+    "median": 2753.6,
+    "p90": 3724.6
+   },
+   "in_door_swing_share": {
+    "n": 95,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 95,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 95,
+    "share": 0.032
+   },
+   "under_stair_share": {
+    "n": 95,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarIronBreakerMine",
+    "src.candidate.pale-capital-dawnstar/DawnstarQuicksilverMine",
+    "src.skyrim.dawnstarlocation/DawnstarIronBreakerMine"
+   ]
+  },
+  "stable or farm building": {
+   "n": 77,
+   "wall_gap": {
+    "n": 77,
+    "p10": 14.3,
+    "median": 105.1,
+    "p90": 323.3
+   },
+   "against_wall_share": 0.468,
+   "parallel_share": {
+    "n": 36,
+    "share": 0.611
+   },
+   "faces_in_share": {
+    "n": 36,
+    "share": 0.611
+   },
+   "hearth_dist": {
+    "n": 77,
+    "p10": 27.0,
+    "median": 332.7,
+    "p90": 772.4
+   },
+   "door_dist": {
+    "n": 77,
+    "p10": 200.5,
+    "median": 492.7,
+    "p90": 1686.8
+   },
+   "in_door_swing_share": {
+    "n": 77,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 77,
+    "share": 0.026
+   },
+   "near_hearth_share": {
+    "n": 77,
+    "share": 0.273
+   },
+   "under_stair_share": {
+    "n": 77,
+    "share": 0.039
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaWildeyeStables",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarstable",
+    "src.kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt"
+   ]
+  },
+  "smithy": {
+   "n": 63,
+   "wall_gap": {
+    "n": 63,
+    "p10": 22.8,
+    "median": 152.3,
+    "p90": 311.3
+   },
+   "against_wall_share": 0.381,
+   "parallel_share": {
+    "n": 24,
+    "share": 0.375
+   },
+   "faces_in_share": {
+    "n": 24,
+    "share": 0.542
+   },
+   "hearth_dist": {
+    "n": 50,
+    "p10": 36.4,
+    "median": 434.1,
+    "p90": 830.6
+   },
+   "door_dist": {
+    "n": 63,
+    "p10": 181.8,
+    "median": 419.0,
+    "p90": 1221.1
+   },
+   "in_door_swing_share": {
+    "n": 63,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 63,
+    "share": 0.016
+   },
+   "near_hearth_share": {
+    "n": 50,
+    "share": 0.26
+   },
+   "under_stair_share": {
+    "n": 63,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeBlacksmithHouse",
+    "src.journeytobaanmalur.baanmalurlocation/BaanRPSmithy",
+    "src.journeytobaanmalur.cormarislocation/CormarisBlacksmithHouse"
+   ]
+  }
+ },
+ "table": {
+  "all": {
+   "n": 2450,
+   "wall_gap": {
+    "n": 2450,
+    "p10": 46.7,
+    "median": 299.5,
+    "p90": 1543.8
+   },
+   "against_wall_share": 0.222,
+   "parallel_share": {
+    "n": 545,
+    "share": 0.437
+   },
+   "faces_in_share": {
+    "n": 545,
+    "share": 0.67
+   },
+   "hearth_dist": {
+    "n": 2186,
+    "p10": 105.6,
+    "median": 463.0,
+    "p90": 1559.5
+   },
+   "door_dist": {
+    "n": 2450,
+    "p10": 172.7,
+    "median": 422.1,
+    "p90": 1148.0
+   },
+   "in_door_swing_share": {
+    "n": 2450,
+    "share": 0.035
+   },
+   "corner_share": {
+    "n": 2450,
+    "share": 0.009
+   },
+   "near_hearth_share": {
+    "n": 2186,
+    "share": 0.145
+   },
+   "under_stair_share": {
+    "n": 2450,
+    "share": 0.028
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship"
+   ]
+  },
+  "home": {
+   "n": 504,
+   "wall_gap": {
+    "n": 504,
+    "p10": 25.7,
+    "median": 139.1,
+    "p90": 447.5
+   },
+   "against_wall_share": 0.399,
+   "parallel_share": {
+    "n": 201,
+    "share": 0.403
+   },
+   "faces_in_share": {
+    "n": 201,
+    "share": 0.706
+   },
+   "hearth_dist": {
+    "n": 488,
+    "p10": 100.9,
+    "median": 312.2,
+    "p90": 813.5
+   },
+   "door_dist": {
+    "n": 504,
+    "p10": 165.0,
+    "median": 354.1,
+    "p90": 675.1
+   },
+   "in_door_swing_share": {
+    "n": 504,
+    "share": 0.032
+   },
+   "corner_share": {
+    "n": 504,
+    "share": 0.022
+   },
+   "near_hearth_share": {
+    "n": 488,
+    "share": 0.199
+   },
+   "under_stair_share": {
+    "n": 504,
+    "share": 0.02
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bmv.helstrom/01ArgonianHouseinside",
+    "src.candidate.bs-bruma/CYRBrumaAnanrilsHouse",
+    "src.candidate.bs-bruma/CYRBrumaBotramtheHammersHouse"
+   ]
+  },
+  "other": {
+   "n": 488,
+   "wall_gap": {
+    "n": 488,
+    "p10": 72.5,
+    "median": 461.7,
+    "p90": 3365.8
+   },
+   "against_wall_share": 0.152,
+   "parallel_share": {
+    "n": 74,
+    "share": 0.419
+   },
+   "faces_in_share": {
+    "n": 74,
+    "share": 0.568
+   },
+   "hearth_dist": {
+    "n": 415,
+    "p10": 161.5,
+    "median": 558.4,
+    "p90": 2223.7
+   },
+   "door_dist": {
+    "n": 488,
+    "p10": 168.5,
+    "median": 486.2,
+    "p90": 2826.2
+   },
+   "in_door_swing_share": {
+    "n": 488,
+    "share": 0.045
+   },
+   "corner_share": {
+    "n": 488,
+    "share": 0.004
+   },
+   "near_hearth_share": {
+    "n": 415,
+    "share": 0.092
+   },
+   "under_stair_share": {
+    "n": 488,
+    "share": 0.043
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/01dock3to4",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/01dock3to4",
+    "src.bmv.imperial-barge/01dock3to4"
+   ]
+  },
+  "inn or tavern": {
+   "n": 251,
+   "wall_gap": {
+    "n": 251,
+    "p10": 85.8,
+    "median": 288.8,
+    "p90": 594.5
+   },
+   "against_wall_share": 0.131,
+   "parallel_share": {
+    "n": 33,
+    "share": 0.273
+   },
+   "faces_in_share": {
+    "n": 33,
+    "share": 0.788
+   },
+   "hearth_dist": {
+    "n": 242,
+    "p10": 151.2,
+    "median": 417.7,
+    "p90": 962.9
+   },
+   "door_dist": {
+    "n": 251,
+    "p10": 208.6,
+    "median": 604.3,
+    "p90": 856.9
+   },
+   "in_door_swing_share": {
+    "n": 251,
+    "share": 0.008
+   },
+   "corner_share": {
+    "n": 251,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 242,
+    "share": 0.099
+   },
+   "under_stair_share": {
+    "n": 251,
+    "share": 0.012
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInnBasement"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 231,
+   "wall_gap": {
+    "n": 231,
+    "p10": 31.5,
+    "median": 287.2,
+    "p90": 794.4
+   },
+   "against_wall_share": 0.242,
+   "parallel_share": {
+    "n": 56,
+    "share": 0.536
+   },
+   "faces_in_share": {
+    "n": 56,
+    "share": 0.768
+   },
+   "hearth_dist": {
+    "n": 180,
+    "p10": 148.1,
+    "median": 614.5,
+    "p90": 1953.1
+   },
+   "door_dist": {
+    "n": 231,
+    "p10": 196.8,
+    "median": 497.5,
+    "p90": 927.4
+   },
+   "in_door_swing_share": {
+    "n": 231,
+    "share": 0.022
+   },
+   "corner_share": {
+    "n": 231,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 180,
+    "share": 0.106
+   },
+   "under_stair_share": {
+    "n": 231,
+    "share": 0.022
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaCastleBarracks",
+    "src.candidate.bs-bruma/CYRBrumaCastleDungeon",
+    "src.candidate.bs-bruma/CYRBrumaCastleGreatHall"
+   ]
+  },
+  "ship": {
+   "n": 177,
+   "wall_gap": {
+    "n": 177,
+    "p10": 232.7,
+    "median": 648.7,
+    "p90": 2067.3
+   },
+   "against_wall_share": 0.04,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.571
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.857
+   },
+   "hearth_dist": {
+    "n": 165,
+    "p10": 247.1,
+    "median": 755.9,
+    "p90": 1715.7
+   },
+   "door_dist": {
+    "n": 177,
+    "p10": 95.0,
+    "median": 327.5,
+    "p90": 860.4
+   },
+   "in_door_swing_share": {
+    "n": 177,
+    "share": 0.113
+   },
+   "corner_share": {
+    "n": 177,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 165,
+    "share": 0.036
+   },
+   "under_stair_share": {
+    "n": 177,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship",
+    "src.blackmarshnorth.cluster.thorn.2.16/01Ship"
+   ]
+  },
+  "fort interior": {
+   "n": 168,
+   "wall_gap": {
+    "n": 168,
+    "p10": 127.2,
+    "median": 754.0,
+    "p90": 1789.7
+   },
+   "against_wall_share": 0.095,
+   "parallel_share": {
+    "n": 16,
+    "share": 0.625
+   },
+   "faces_in_share": {
+    "n": 16,
+    "share": 0.625
+   },
+   "hearth_dist": {
+    "n": 163,
+    "p10": 278.8,
+    "median": 867.0,
+    "p90": 2536.3
+   },
+   "door_dist": {
+    "n": 168,
+    "p10": 176.1,
+    "median": 435.8,
+    "p90": 1226.2
+   },
+   "in_door_swing_share": {
+    "n": 168,
+    "share": 0.042
+   },
+   "corner_share": {
+    "n": 168,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 163,
+    "share": 0.031
+   },
+   "under_stair_share": {
+    "n": 168,
+    "share": 0.089
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bloodmoondungeonsrestoredfortfrostmothexpansion.cluster.dlc2fortfrostmoth.13.5/BloodmoonFortFrostmothExpansion",
+    "src.candidate.bs-bruma/CYRFortCutpurseTower",
+    "src.dragonborn.marker.dlc2frostmothmapmarkerref/DLC2FortFrostmoth01"
+   ]
+  },
+  "temple or shrine": {
+   "n": 143,
+   "wall_gap": {
+    "n": 143,
+    "p10": 84.4,
+    "median": 531.8,
+    "p90": 2058.7
+   },
+   "against_wall_share": 0.161,
+   "parallel_share": {
+    "n": 23,
+    "share": 0.391
+   },
+   "faces_in_share": {
+    "n": 23,
+    "share": 0.391
+   },
+   "hearth_dist": {
+    "n": 136,
+    "p10": 100.8,
+    "median": 578.4,
+    "p90": 1400.5
+   },
+   "door_dist": {
+    "n": 143,
+    "p10": 253.6,
+    "median": 605.9,
+    "p90": 1557.6
+   },
+   "in_door_swing_share": {
+    "n": 143,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 143,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 136,
+    "share": 0.132
+   },
+   "under_stair_share": {
+    "n": 143,
+    "share": 0.028
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaChapel",
+    "src.candidate.bs-bruma/CYRBrumaChapelHall",
+    "src.candidate.bs-bruma/CYRBrumaChapelUndercroft"
+   ]
+  },
+  "works (meadery, mill, fishery, camp)": {
+   "n": 100,
+   "wall_gap": {
+    "n": 100,
+    "p10": 32.4,
+    "median": 153.7,
+    "p90": 763.8
+   },
+   "against_wall_share": 0.37,
+   "parallel_share": {
+    "n": 37,
+    "share": 0.405
+   },
+   "faces_in_share": {
+    "n": 37,
+    "share": 0.486
+   },
+   "hearth_dist": {
+    "n": 63,
+    "p10": 17.4,
+    "median": 349.6,
+    "p90": 1016.2
+   },
+   "door_dist": {
+    "n": 100,
+    "p10": 124.6,
+    "median": 327.6,
+    "p90": 831.7
+   },
+   "in_door_swing_share": {
+    "n": 100,
+    "share": 0.04
+   },
+   "corner_share": {
+    "n": 100,
+    "share": 0.03
+   },
+   "near_hearth_share": {
+    "n": 63,
+    "share": 0.429
+   },
+   "under_stair_share": {
+    "n": 100,
+    "share": 0.01
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarfishery",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstaroldbrewery",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/SkoomaDistillery01"
+   ]
+  },
+  "shop or trader": {
+   "n": 73,
+   "wall_gap": {
+    "n": 73,
+    "p10": 30.1,
+    "median": 169.9,
+    "p90": 365.2
+   },
+   "against_wall_share": 0.384,
+   "parallel_share": {
+    "n": 28,
+    "share": 0.536
+   },
+   "faces_in_share": {
+    "n": 28,
+    "share": 0.75
+   },
+   "hearth_dist": {
+    "n": 69,
+    "p10": 40.6,
+    "median": 138.3,
+    "p90": 458.1
+   },
+   "door_dist": {
+    "n": 73,
+    "p10": 178.6,
+    "median": 356.4,
+    "p90": 628.9
+   },
+   "in_door_swing_share": {
+    "n": 73,
+    "share": 0.041
+   },
+   "corner_share": {
+    "n": 73,
+    "share": 0.014
+   },
+   "near_hearth_share": {
+    "n": 69,
+    "share": 0.551
+   },
+   "under_stair_share": {
+    "n": 73,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaIceWindTraders",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeAlchemyShop",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeArtWorkshop"
+   ]
+  },
+  "warehouse or store": {
+   "n": 58,
+   "wall_gap": {
+    "n": 58,
+    "p10": 29.4,
+    "median": 347.4,
+    "p90": 935.9
+   },
+   "against_wall_share": 0.31,
+   "parallel_share": {
+    "n": 18,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 18,
+    "share": 0.667
+   },
+   "hearth_dist": {
+    "n": 45,
+    "p10": 173.1,
+    "median": 842.6,
+    "p90": 1257.4
+   },
+   "door_dist": {
+    "n": 58,
+    "p10": 182.5,
+    "median": 313.5,
+    "p90": 722.8
+   },
+   "in_door_swing_share": {
+    "n": 58,
+    "share": 0.034
+   },
+   "corner_share": {
+    "n": 58,
+    "share": 0.034
+   },
+   "near_hearth_share": {
+    "n": 45,
+    "share": 0.089
+   },
+   "under_stair_share": {
+    "n": 58,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaSynodBasement",
+    "src.candidate.bs-bruma/CYRBrumaWhitePineLodgeBasement",
+    "src.candidate.pale-capital-dawnstar/tesfiendawnstarbittervault"
+   ]
+  },
+  "tower or wizard's house": {
+   "n": 47,
+   "wall_gap": {
+    "n": 47,
+    "p10": 102.3,
+    "median": 460.9,
+    "p90": 1183.6
+   },
+   "against_wall_share": 0.085,
+   "parallel_share": {
+    "n": 4,
+    "share": 0.25
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 47,
+    "p10": 50.0,
+    "median": 453.1,
+    "p90": 1472.2
+   },
+   "door_dist": {
+    "n": 47,
+    "p10": 259.5,
+    "median": 504.4,
+    "p90": 1161.4
+   },
+   "in_door_swing_share": {
+    "n": 47,
+    "share": 0.021
+   },
+   "corner_share": {
+    "n": 47,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 47,
+    "share": 0.149
+   },
+   "under_stair_share": {
+    "n": 47,
+    "share": 0.085
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/TelvanniMushroom01",
+    "src.journeytobaanmalur.baanmalurlocation/BaanSDTelvanniTearoom",
+    "src.journeytobaanmalur.marker.fort-dulan/DulanTower"
+   ]
+  },
+  "office or company house": {
+   "n": 36,
+   "wall_gap": {
+    "n": 36,
+    "p10": 43.8,
+    "median": 226.1,
+    "p90": 503.0
+   },
+   "against_wall_share": 0.333,
+   "parallel_share": {
+    "n": 12,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 12,
+    "share": 0.75
+   },
+   "hearth_dist": {
+    "n": 20,
+    "p10": 68.9,
+    "median": 405.9,
+    "p90": 1180.6
+   },
+   "door_dist": {
+    "n": 36,
+    "p10": 191.0,
+    "median": 506.0,
+    "p90": 1328.0
+   },
+   "in_door_swing_share": {
+    "n": 36,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 36,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 20,
+    "share": 0.15
+   },
+   "under_stair_share": {
+    "n": 36,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild02",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarminingoffice",
+    "src.journeytobaanmalur.baanmalurlocation/BaanABDresEmbassy"
+   ]
+  },
+  "barracks or guard post": {
+   "n": 33,
+   "wall_gap": {
+    "n": 33,
+    "p10": 85.0,
+    "median": 257.2,
+    "p90": 566.4
+   },
+   "against_wall_share": 0.212,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.429
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.571
+   },
+   "hearth_dist": {
+    "n": 25,
+    "p10": 33.9,
+    "median": 312.8,
+    "p90": 779.6
+   },
+   "door_dist": {
+    "n": 33,
+    "p10": 151.6,
+    "median": 314.7,
+    "p90": 675.1
+   },
+   "in_door_swing_share": {
+    "n": 33,
+    "share": 0.03
+   },
+   "corner_share": {
+    "n": 33,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 25,
+    "share": 0.2
+   },
+   "under_stair_share": {
+    "n": 33,
+    "share": 0.03
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaTheRestfulWatchman",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracks",
+    "src.journeytobaanmalur.baanmalurlocation/BaanGuardhouse01"
+   ]
+  },
+  "jail": {
+   "n": 31,
+   "wall_gap": {
+    "n": 31,
+    "p10": 45.5,
+    "median": 315.5,
+    "p90": 1509.2
+   },
+   "against_wall_share": 0.226,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.571
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.571
+   },
+   "hearth_dist": {
+    "n": 19,
+    "p10": 196.9,
+    "median": 569.4,
+    "p90": 2591.6
+   },
+   "door_dist": {
+    "n": 31,
+    "p10": 241.8,
+    "median": 582.3,
+    "p90": 1665.6
+   },
+   "in_door_swing_share": {
+    "n": 31,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 31,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 19,
+    "share": 0.053
+   },
+   "under_stair_share": {
+    "n": 31,
+    "share": 0.032
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bmv.helstrom/01BlackRoseJail",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracksJail",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkPrison"
+   ]
+  },
+  "stable or farm building": {
+   "n": 29,
+   "wall_gap": {
+    "n": 29,
+    "p10": 18.6,
+    "median": 157.7,
+    "p90": 268.1
+   },
+   "against_wall_share": 0.241,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.429
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.714
+   },
+   "hearth_dist": {
+    "n": 29,
+    "p10": 67.1,
+    "median": 247.5,
+    "p90": 541.1
+   },
+   "door_dist": {
+    "n": 29,
+    "p10": 197.3,
+    "median": 438.8,
+    "p90": 1562.6
+   },
+   "in_door_swing_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 29,
+    "share": 0.069
+   },
+   "near_hearth_share": {
+    "n": 29,
+    "share": 0.172
+   },
+   "under_stair_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaWildeyeStables",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarstable",
+    "src.kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt"
+   ]
+  },
+  "apothecary or healer": {
+   "n": 22,
+   "wall_gap": {
+    "n": 22,
+    "p10": 56.6,
+    "median": 168.5,
+    "p90": 359.9
+   },
+   "against_wall_share": 0.182,
+   "parallel_share": {
+    "n": 4,
+    "share": 0.25
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.75
+   },
+   "hearth_dist": {
+    "n": 22,
+    "p10": 58.8,
+    "median": 148.6,
+    "p90": 378.0
+   },
+   "door_dist": {
+    "n": 22,
+    "p10": 197.1,
+    "median": 370.3,
+    "p90": 473.1
+   },
+   "in_door_swing_share": {
+    "n": 22,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 22,
+    "share": 0.045
+   },
+   "near_hearth_share": {
+    "n": 22,
+    "share": 0.5
+   },
+   "under_stair_share": {
+    "n": 22,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarMortarandPestle",
+    "src.kingofthemurkmire.lilmothlocation/LilmothApothecary01",
+    "src.kingofthemurkmire.lilmothlocation/LilmothApothecaryHouse"
+   ]
+  },
+  "cave": {
+   "n": 22,
+   "wall_gap": {
+    "n": 22,
+    "p10": 42.7,
+    "median": 262.6,
+    "p90": 695.3
+   },
+   "against_wall_share": 0.318,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.714
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.857
+   },
+   "hearth_dist": {
+    "n": 22,
+    "p10": 63.1,
+    "median": 249.2,
+    "p90": 684.5
+   },
+   "door_dist": {
+    "n": 22,
+    "p10": 220.5,
+    "median": 436.7,
+    "p90": 915.4
+   },
+   "in_door_swing_share": {
+    "n": 22,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 22,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 22,
+    "share": 0.364
+   },
+   "under_stair_share": {
+    "n": 22,
+    "share": 0.045
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave07",
+    "src.greyquarteroverhaul.cluster.windhelmorigin.33.9/WindhelmAretinoResidence",
+    "src.greyquarteroverhaul.cluster.windhelmorigin.33.9/WindhelmAtheronResidence"
+   ]
+  },
+  "tomb or barrow": {
+   "n": 13,
+   "wall_gap": {
+    "n": 13,
+    "p10": 448.1,
+    "median": 1414.2,
+    "p90": 2205.3
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 13,
+    "p10": 377.7,
+    "median": 4277.3,
+    "p90": 5108.8
+   },
+   "door_dist": {
+    "n": 13,
+    "p10": 92.6,
+    "median": 741.3,
+    "p90": 1545.4
+   },
+   "in_door_swing_share": {
+    "n": 13,
+    "share": 0.154
+   },
+   "corner_share": {
+    "n": 13,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 13,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 13,
+    "share": 0.154
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiTomb01",
+    "src.dragonborn.dlc2ravenrocklocation/DLC2BloodskalBarrow01"
+   ]
+  },
+  "mine": {
+   "n": 12,
+   "wall_gap": {
+    "n": 12,
+    "p10": 508.4,
+    "median": 1230.9,
+    "p90": 1710.0
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 12,
+    "p10": 455.1,
+    "median": 549.9,
+    "p90": 923.9
+   },
+   "door_dist": {
+    "n": 12,
+    "p10": 2560.9,
+    "median": 2730.9,
+    "p90": 3447.5
+   },
+   "in_door_swing_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 12,
+    "share": 0.083
+   },
+   "under_stair_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarQuicksilverMine",
+    "src.skyrim.dawnstarlocation/DawnstarQuicksilverMine",
+    "src.skyrim.dushnikhyallocation/DushnikhYalMine"
+   ]
+  },
+  "smithy": {
+   "n": 12,
+   "wall_gap": {
+    "n": 12,
+    "p10": 72.9,
+    "median": 167.7,
+    "p90": 360.2
+   },
+   "against_wall_share": 0.333,
+   "parallel_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.75
+   },
+   "hearth_dist": {
+    "n": 11,
+    "p10": 213.5,
+    "median": 361.2,
+    "p90": 916.2
+   },
+   "door_dist": {
+    "n": 12,
+    "p10": 231.1,
+    "median": 463.1,
+    "p90": 824.9
+   },
+   "in_door_swing_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 11,
+    "share": 0.091
+   },
+   "under_stair_share": {
+    "n": 12,
+    "share": 0.083
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeBlacksmithHouse",
+    "src.journeytobaanmalur.baanmalurlocation/BaanRPSmithy",
+    "src.journeytobaanmalur.cormarislocation/CormarisBlacksmithHouse"
+   ]
+  }
+ },
+ "shelf": {
+  "all": {
+   "n": 4116,
+   "wall_gap": {
+    "n": 4116,
+    "p10": 47.0,
+    "median": 420.1,
+    "p90": 2157.9
+   },
+   "against_wall_share": 0.181,
+   "parallel_share": {
+    "n": 746,
+    "share": 0.605
+   },
+   "faces_in_share": {
+    "n": 746,
+    "share": 0.697
+   },
+   "hearth_dist": {
+    "n": 3726,
+    "p10": 147.8,
+    "median": 638.4,
+    "p90": 2995.1
+   },
+   "door_dist": {
+    "n": 4116,
+    "p10": 160.8,
+    "median": 488.7,
+    "p90": 3496.5
+   },
+   "in_door_swing_share": {
+    "n": 4116,
+    "share": 0.044
+   },
+   "corner_share": {
+    "n": 4116,
+    "share": 0.005
+   },
+   "near_hearth_share": {
+    "n": 3726,
+    "share": 0.102
+   },
+   "under_stair_share": {
+    "n": 4116,
+    "share": 0.024
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship"
+   ]
+  },
+  "other": {
+   "n": 1262,
+   "wall_gap": {
+    "n": 1262,
+    "p10": 126.0,
+    "median": 975.1,
+    "p90": 3030.3
+   },
+   "against_wall_share": 0.072,
+   "parallel_share": {
+    "n": 91,
+    "share": 0.648
+   },
+   "faces_in_share": {
+    "n": 91,
+    "share": 0.824
+   },
+   "hearth_dist": {
+    "n": 1188,
+    "p10": 183.1,
+    "median": 853.9,
+    "p90": 4782.3
+   },
+   "door_dist": {
+    "n": 1262,
+    "p10": 246.0,
+    "median": 1300.7,
+    "p90": 5201.7
+   },
+   "in_door_swing_share": {
+    "n": 1262,
+    "share": 0.022
+   },
+   "corner_share": {
+    "n": 1262,
+    "share": 0.001
+   },
+   "near_hearth_share": {
+    "n": 1188,
+    "share": 0.072
+   },
+   "under_stair_share": {
+    "n": 1262,
+    "share": 0.025
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/01dock3to4",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/01dock3to4",
+    "src.bmv.helstrom/01cellDUPLICATE002"
+   ]
+  },
+  "home": {
+   "n": 782,
+   "wall_gap": {
+    "n": 782,
+    "p10": 28.2,
+    "median": 199.7,
+    "p90": 911.3
+   },
+   "against_wall_share": 0.327,
+   "parallel_share": {
+    "n": 256,
+    "share": 0.492
+   },
+   "faces_in_share": {
+    "n": 256,
+    "share": 0.785
+   },
+   "hearth_dist": {
+    "n": 751,
+    "p10": 132.7,
+    "median": 422.1,
+    "p90": 970.1
+   },
+   "door_dist": {
+    "n": 782,
+    "p10": 145.3,
+    "median": 376.4,
+    "p90": 959.4
+   },
+   "in_door_swing_share": {
+    "n": 782,
+    "share": 0.045
+   },
+   "corner_share": {
+    "n": 782,
+    "share": 0.017
+   },
+   "near_hearth_share": {
+    "n": 751,
+    "share": 0.119
+   },
+   "under_stair_share": {
+    "n": 782,
+    "share": 0.013
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bmv.helstrom/01ArgonianHouseinside",
+    "src.candidate.bs-bruma/CYRBrumaAnanrilsHouse",
+    "src.candidate.bs-bruma/CYRBrumaBotramtheHammersHouse"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 362,
+   "wall_gap": {
+    "n": 362,
+    "p10": 16.7,
+    "median": 333.5,
+    "p90": 774.9
+   },
+   "against_wall_share": 0.282,
+   "parallel_share": {
+    "n": 102,
+    "share": 0.755
+   },
+   "faces_in_share": {
+    "n": 102,
+    "share": 0.451
+   },
+   "hearth_dist": {
+    "n": 272,
+    "p10": 192.1,
+    "median": 728.0,
+    "p90": 1984.0
+   },
+   "door_dist": {
+    "n": 362,
+    "p10": 117.9,
+    "median": 387.7,
+    "p90": 829.7
+   },
+   "in_door_swing_share": {
+    "n": 362,
+    "share": 0.088
+   },
+   "corner_share": {
+    "n": 362,
+    "share": 0.003
+   },
+   "near_hearth_share": {
+    "n": 272,
+    "share": 0.081
+   },
+   "under_stair_share": {
+    "n": 362,
+    "share": 0.036
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaCastleBarracks",
+    "src.candidate.bs-bruma/CYRBrumaCastleDungeon",
+    "src.candidate.bs-bruma/CYRBrumaCastleGreatHall"
+   ]
+  },
+  "ship": {
+   "n": 274,
+   "wall_gap": {
+    "n": 274,
+    "p10": 145.1,
+    "median": 393.8,
+    "p90": 1570.9
+   },
+   "against_wall_share": 0.015,
+   "parallel_share": {
+    "n": 4,
+    "share": 0.75
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 260,
+    "p10": 292.1,
+    "median": 687.9,
+    "p90": 1819.8
+   },
+   "door_dist": {
+    "n": 274,
+    "p10": 93.8,
+    "median": 282.9,
+    "p90": 500.4
+   },
+   "in_door_swing_share": {
+    "n": 274,
+    "share": 0.109
+   },
+   "corner_share": {
+    "n": 274,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 260,
+    "share": 0.069
+   },
+   "under_stair_share": {
+    "n": 274,
+    "share": 0.015
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship",
+    "src.blackmarshnorth.cluster.thorn.2.16/01Ship"
+   ]
+  },
+  "fort interior": {
+   "n": 266,
+   "wall_gap": {
+    "n": 266,
+    "p10": 108.0,
+    "median": 679.7,
+    "p90": 2785.1
+   },
+   "against_wall_share": 0.079,
+   "parallel_share": {
+    "n": 21,
+    "share": 0.524
+   },
+   "faces_in_share": {
+    "n": 21,
+    "share": 0.619
+   },
+   "hearth_dist": {
+    "n": 262,
+    "p10": 296.5,
+    "median": 878.9,
+    "p90": 4393.1
+   },
+   "door_dist": {
+    "n": 266,
+    "p10": 256.4,
+    "median": 484.6,
+    "p90": 1157.6
+   },
+   "in_door_swing_share": {
+    "n": 266,
+    "share": 0.023
+   },
+   "corner_share": {
+    "n": 266,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 262,
+    "share": 0.05
+   },
+   "under_stair_share": {
+    "n": 266,
+    "share": 0.015
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bloodmoondungeonsrestoredfortfrostmothexpansion.cluster.dlc2fortfrostmoth.13.5/BloodmoonFortFrostmothExpansion",
+    "src.candidate.bs-bruma/CYRFortCutpurseTower",
+    "src.dragonborn.marker.dlc2frostmothmapmarkerref/DLC2FortFrostmoth01"
+   ]
+  },
+  "temple or shrine": {
+   "n": 244,
+   "wall_gap": {
+    "n": 244,
+    "p10": 170.8,
+    "median": 802.4,
+    "p90": 1970.9
+   },
+   "against_wall_share": 0.029,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.857
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 243,
+    "p10": 276.6,
+    "median": 1232.5,
+    "p90": 1886.0
+   },
+   "door_dist": {
+    "n": 244,
+    "p10": 265.7,
+    "median": 892.9,
+    "p90": 1809.5
+   },
+   "in_door_swing_share": {
+    "n": 244,
+    "share": 0.025
+   },
+   "corner_share": {
+    "n": 244,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 243,
+    "share": 0.037
+   },
+   "under_stair_share": {
+    "n": 244,
+    "share": 0.033
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaChapel",
+    "src.candidate.bs-bruma/CYRBrumaChapelHall",
+    "src.candidate.pale-capital-dawnstar/DawnstarSanctuary"
+   ]
+  },
+  "works (meadery, mill, fishery, camp)": {
+   "n": 168,
+   "wall_gap": {
+    "n": 168,
+    "p10": 75.4,
+    "median": 601.8,
+    "p90": 1079.4
+   },
+   "against_wall_share": 0.155,
+   "parallel_share": {
+    "n": 26,
+    "share": 0.692
+   },
+   "faces_in_share": {
+    "n": 26,
+    "share": 0.846
+   },
+   "hearth_dist": {
+    "n": 151,
+    "p10": 45.5,
+    "median": 572.6,
+    "p90": 898.7
+   },
+   "door_dist": {
+    "n": 168,
+    "p10": 98.2,
+    "median": 336.2,
+    "p90": 592.7
+   },
+   "in_door_swing_share": {
+    "n": 168,
+    "share": 0.107
+   },
+   "corner_share": {
+    "n": 168,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 151,
+    "share": 0.199
+   },
+   "under_stair_share": {
+    "n": 168,
+    "share": 0.018
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstaroldbrewery",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/SkoomaDistillery01",
+    "src.greyquarteroverhaul.cluster.windhelmorigin.33.9/WindhelmBloodworks"
+   ]
+  },
+  "inn or tavern": {
+   "n": 162,
+   "wall_gap": {
+    "n": 162,
+    "p10": 66.9,
+    "median": 218.1,
+    "p90": 520.4
+   },
+   "against_wall_share": 0.179,
+   "parallel_share": {
+    "n": 29,
+    "share": 0.586
+   },
+   "faces_in_share": {
+    "n": 29,
+    "share": 0.793
+   },
+   "hearth_dist": {
+    "n": 154,
+    "p10": 97.2,
+    "median": 369.8,
+    "p90": 859.2
+   },
+   "door_dist": {
+    "n": 162,
+    "p10": 221.6,
+    "median": 577.8,
+    "p90": 1114.1
+   },
+   "in_door_swing_share": {
+    "n": 162,
+    "share": 0.006
+   },
+   "corner_share": {
+    "n": 162,
+    "share": 0.025
+   },
+   "near_hearth_share": {
+    "n": 154,
+    "share": 0.169
+   },
+   "under_stair_share": {
+    "n": 162,
+    "share": 0.025
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInnBasement"
+   ]
+  },
+  "shop or trader": {
+   "n": 112,
+   "wall_gap": {
+    "n": 112,
+    "p10": 39.6,
+    "median": 134.5,
+    "p90": 305.8
+   },
+   "against_wall_share": 0.429,
+   "parallel_share": {
+    "n": 48,
+    "share": 0.604
+   },
+   "faces_in_share": {
+    "n": 48,
+    "share": 0.917
+   },
+   "hearth_dist": {
+    "n": 104,
+    "p10": 70.5,
+    "median": 180.9,
+    "p90": 535.7
+   },
+   "door_dist": {
+    "n": 112,
+    "p10": 112.1,
+    "median": 403.7,
+    "p90": 668.3
+   },
+   "in_door_swing_share": {
+    "n": 112,
+    "share": 0.089
+   },
+   "corner_share": {
+    "n": 112,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 104,
+    "share": 0.404
+   },
+   "under_stair_share": {
+    "n": 112,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaIceWindTraders",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeAlchemyShop",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeArtWorkshop"
+   ]
+  },
+  "warehouse or store": {
+   "n": 87,
+   "wall_gap": {
+    "n": 87,
+    "p10": 18.3,
+    "median": 164.5,
+    "p90": 601.2
+   },
+   "against_wall_share": 0.448,
+   "parallel_share": {
+    "n": 39,
+    "share": 0.667
+   },
+   "faces_in_share": {
+    "n": 39,
+    "share": 0.564
+   },
+   "hearth_dist": {
+    "n": 36,
+    "p10": 167.0,
+    "median": 885.0,
+    "p90": 1259.4
+   },
+   "door_dist": {
+    "n": 87,
+    "p10": 159.1,
+    "median": 462.3,
+    "p90": 1333.5
+   },
+   "in_door_swing_share": {
+    "n": 87,
+    "share": 0.011
+   },
+   "corner_share": {
+    "n": 87,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 36,
+    "share": 0.083
+   },
+   "under_stair_share": {
+    "n": 87,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaJucaniBasement",
+    "src.candidate.bs-bruma/CYRBrumaRenodsBasement",
+    "src.candidate.bs-bruma/CYRBrumaSellusPreliusBasement"
+   ]
+  },
+  "office or company house": {
+   "n": 70,
+   "wall_gap": {
+    "n": 70,
+    "p10": 23.3,
+    "median": 43.3,
+    "p90": 311.2
+   },
+   "against_wall_share": 0.6,
+   "parallel_share": {
+    "n": 42,
+    "share": 0.786
+   },
+   "faces_in_share": {
+    "n": 42,
+    "share": 0.214
+   },
+   "hearth_dist": {
+    "n": 15,
+    "p10": 135.0,
+    "median": 471.7,
+    "p90": 1035.4
+   },
+   "door_dist": {
+    "n": 70,
+    "p10": 256.5,
+    "median": 889.9,
+    "p90": 1162.3
+   },
+   "in_door_swing_share": {
+    "n": 70,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 70,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 15,
+    "share": 0.133
+   },
+   "under_stair_share": {
+    "n": 70,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild01",
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild02",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarminingoffice"
+   ]
+  },
+  "cave": {
+   "n": 61,
+   "wall_gap": {
+    "n": 61,
+    "p10": 79.8,
+    "median": 333.0,
+    "p90": 573.9
+   },
+   "against_wall_share": 0.148,
+   "parallel_share": {
+    "n": 9,
+    "share": 0.667
+   },
+   "faces_in_share": {
+    "n": 9,
+    "share": 0.111
+   },
+   "hearth_dist": {
+    "n": 58,
+    "p10": 121.9,
+    "median": 284.6,
+    "p90": 630.3
+   },
+   "door_dist": {
+    "n": 61,
+    "p10": 101.5,
+    "median": 344.6,
+    "p90": 730.7
+   },
+   "in_door_swing_share": {
+    "n": 61,
+    "share": 0.098
+   },
+   "corner_share": {
+    "n": 61,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 58,
+    "share": 0.121
+   },
+   "under_stair_share": {
+    "n": 61,
+    "share": 0.049
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave05",
+    "src.dragonborn.dlc2ravenrocklocation/DLC2RRBulwarkCave",
+    "src.greyquarteroverhaul.cluster.windhelmorigin.33.9/WindhelmAretinoResidence"
+   ]
+  },
+  "barracks or guard post": {
+   "n": 52,
+   "wall_gap": {
+    "n": 52,
+    "p10": 58.3,
+    "median": 216.5,
+    "p90": 659.0
+   },
+   "against_wall_share": 0.269,
+   "parallel_share": {
+    "n": 14,
+    "share": 0.643
+   },
+   "faces_in_share": {
+    "n": 14,
+    "share": 0.643
+   },
+   "hearth_dist": {
+    "n": 41,
+    "p10": 129.3,
+    "median": 510.4,
+    "p90": 1587.9
+   },
+   "door_dist": {
+    "n": 52,
+    "p10": 199.0,
+    "median": 400.4,
+    "p90": 792.4
+   },
+   "in_door_swing_share": {
+    "n": 52,
+    "share": 0.019
+   },
+   "corner_share": {
+    "n": 52,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 41,
+    "share": 0.146
+   },
+   "under_stair_share": {
+    "n": 52,
+    "share": 0.115
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaTheRestfulWatchman",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracks",
+    "src.journeytobaanmalur.baanmalurlocation/BaanGuardhouse01"
+   ]
+  },
+  "tower or wizard's house": {
+   "n": 52,
+   "wall_gap": {
+    "n": 52,
+    "p10": 64.1,
+    "median": 296.8,
+    "p90": 1092.9
+   },
+   "against_wall_share": 0.25,
+   "parallel_share": {
+    "n": 13,
+    "share": 0.462
+   },
+   "faces_in_share": {
+    "n": 13,
+    "share": 0.692
+   },
+   "hearth_dist": {
+    "n": 47,
+    "p10": 117.7,
+    "median": 485.7,
+    "p90": 1405.3
+   },
+   "door_dist": {
+    "n": 52,
+    "p10": 164.0,
+    "median": 384.7,
+    "p90": 777.0
+   },
+   "in_door_swing_share": {
+    "n": 52,
+    "share": 0.038
+   },
+   "corner_share": {
+    "n": 52,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 47,
+    "share": 0.149
+   },
+   "under_stair_share": {
+    "n": 52,
+    "share": 0.192
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/TelvanniMushroom01",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkTower01",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkTower02"
+   ]
+  },
+  "tomb or barrow": {
+   "n": 44,
+   "wall_gap": {
+    "n": 44,
+    "p10": 1128.7,
+    "median": 1524.2,
+    "p90": 2719.1
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 44,
+    "p10": 589.7,
+    "median": 4292.0,
+    "p90": 4461.7
+   },
+   "door_dist": {
+    "n": 44,
+    "p10": 404.0,
+    "median": 943.0,
+    "p90": 1268.8
+   },
+   "in_door_swing_share": {
+    "n": 44,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 44,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 44,
+    "share": 0.023
+   },
+   "under_stair_share": {
+    "n": 44,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.dragonborn.dlc2ravenrocklocation/DLC2BloodskalBarrow01"
+   ]
+  },
+  "jail": {
+   "n": 38,
+   "wall_gap": {
+    "n": 38,
+    "p10": 39.7,
+    "median": 222.0,
+    "p90": 4027.3
+   },
+   "against_wall_share": 0.237,
+   "parallel_share": {
+    "n": 9,
+    "share": 0.111
+   },
+   "faces_in_share": {
+    "n": 9,
+    "share": 0.333
+   },
+   "hearth_dist": {
+    "n": 27,
+    "p10": 271.2,
+    "median": 533.9,
+    "p90": 2911.8
+   },
+   "door_dist": {
+    "n": 38,
+    "p10": 137.3,
+    "median": 378.9,
+    "p90": 1294.0
+   },
+   "in_door_swing_share": {
+    "n": 38,
+    "share": 0.026
+   },
+   "corner_share": {
+    "n": 38,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 27,
+    "share": 0.037
+   },
+   "under_stair_share": {
+    "n": 38,
+    "share": 0.026
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bmv.helstrom/01BlackRoseJail",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkPrison",
+    "src.journeytobaanmalur.forttulislocation/FortTulisPrisonBlock"
+   ]
+  },
+  "apothecary or healer": {
+   "n": 31,
+   "wall_gap": {
+    "n": 31,
+    "p10": 28.2,
+    "median": 106.3,
+    "p90": 213.1
+   },
+   "against_wall_share": 0.419,
+   "parallel_share": {
+    "n": 13,
+    "share": 0.538
+   },
+   "faces_in_share": {
+    "n": 13,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 28,
+    "p10": 22.5,
+    "median": 210.8,
+    "p90": 737.7
+   },
+   "door_dist": {
+    "n": 31,
+    "p10": 202.6,
+    "median": 338.7,
+    "p90": 678.6
+   },
+   "in_door_swing_share": {
+    "n": 31,
+    "share": 0.032
+   },
+   "corner_share": {
+    "n": 31,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 28,
+    "share": 0.321
+   },
+   "under_stair_share": {
+    "n": 31,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarMortarandPestle",
+    "src.journeytobaanmalur.baanmalurlocation/BaanHSAlchemists",
+    "src.kingofthemurkmire.lilmothlocation/LilmothApothecary01"
+   ]
+  },
+  "stable or farm building": {
+   "n": 25,
+   "wall_gap": {
+    "n": 25,
+    "p10": 16.4,
+    "median": 35.7,
+    "p90": 242.0
+   },
+   "against_wall_share": 0.68,
+   "parallel_share": {
+    "n": 17,
+    "share": 0.765
+   },
+   "faces_in_share": {
+    "n": 17,
+    "share": 0.882
+   },
+   "hearth_dist": {
+    "n": 25,
+    "p10": 66.9,
+    "median": 258.9,
+    "p90": 663.9
+   },
+   "door_dist": {
+    "n": 25,
+    "p10": 162.6,
+    "median": 459.3,
+    "p90": 655.0
+   },
+   "in_door_swing_share": {
+    "n": 25,
+    "share": 0.04
+   },
+   "corner_share": {
+    "n": 25,
+    "share": 0.04
+   },
+   "near_hearth_share": {
+    "n": 25,
+    "share": 0.28
+   },
+   "under_stair_share": {
+    "n": 25,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaWildeyeStables",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarstable",
+    "src.kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt"
+   ]
+  },
+  "smithy": {
+   "n": 20,
+   "wall_gap": {
+    "n": 20,
+    "p10": 24.0,
+    "median": 207.6,
+    "p90": 460.7
+   },
+   "against_wall_share": 0.3,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.667
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 16,
+    "p10": 114.7,
+    "median": 351.3,
+    "p90": 775.3
+   },
+   "door_dist": {
+    "n": 20,
+    "p10": 202.7,
+    "median": 396.3,
+    "p90": 1111.5
+   },
+   "in_door_swing_share": {
+    "n": 20,
+    "share": 0.05
+   },
+   "corner_share": {
+    "n": 20,
+    "share": 0.05
+   },
+   "near_hearth_share": {
+    "n": 16,
+    "share": 0.125
+   },
+   "under_stair_share": {
+    "n": 20,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.journeytobaanmalur.baanmalurlocation/BaanRPSmithy",
+    "src.journeytobaanmalur.cormarislocation/CormarisBlacksmithHouse",
+    "src.kingofthemurkmire.marker.seekhat-yol/SeekhatSmithyHut"
+   ]
+  }
+ },
+ "seat": {
+  "all": {
+   "n": 3246,
+   "wall_gap": {
+    "n": 3246,
+    "p10": 76.3,
+    "median": 406.6,
+    "p90": 2013.8
+   },
+   "against_wall_share": 0.136,
+   "parallel_share": {
+    "n": 442,
+    "share": 0.285
+   },
+   "faces_in_share": {
+    "n": 442,
+    "share": 0.6
+   },
+   "hearth_dist": {
+    "n": 2927,
+    "p10": 117.2,
+    "median": 455.6,
+    "p90": 1478.5
+   },
+   "door_dist": {
+    "n": 3246,
+    "p10": 188.6,
+    "median": 442.2,
+    "p90": 1524.9
+   },
+   "in_door_swing_share": {
+    "n": 3246,
+    "share": 0.022
+   },
+   "corner_share": {
+    "n": 3246,
+    "share": 0.004
+   },
+   "near_hearth_share": {
+    "n": 2927,
+    "share": 0.146
+   },
+   "under_stair_share": {
+    "n": 3246,
+    "share": 0.03
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 3092,
+    "p10": 53.0,
+    "median": 115.7,
+    "p90": 1025.3
+   },
+   "faces_table_share": {
+    "n": 1833,
+    "share": 0.578
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship"
+   ]
+  },
+  "other": {
+   "n": 776,
+   "wall_gap": {
+    "n": 776,
+    "p10": 107.3,
+    "median": 572.2,
+    "p90": 3477.3
+   },
+   "against_wall_share": 0.091,
+   "parallel_share": {
+    "n": 71,
+    "share": 0.282
+   },
+   "faces_in_share": {
+    "n": 71,
+    "share": 0.465
+   },
+   "hearth_dist": {
+    "n": 713,
+    "p10": 136.7,
+    "median": 497.8,
+    "p90": 1958.2
+   },
+   "door_dist": {
+    "n": 776,
+    "p10": 216.6,
+    "median": 663.4,
+    "p90": 4085.5
+   },
+   "in_door_swing_share": {
+    "n": 776,
+    "share": 0.013
+   },
+   "corner_share": {
+    "n": 776,
+    "share": 0.001
+   },
+   "near_hearth_share": {
+    "n": 713,
+    "share": 0.114
+   },
+   "under_stair_share": {
+    "n": 776,
+    "share": 0.036
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 725,
+    "p10": 56.2,
+    "median": 166.5,
+    "p90": 1933.6
+   },
+   "faces_table_share": {
+    "n": 387,
+    "share": 0.654
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/01dock3to4",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/01dock3to4",
+    "src.bmv.helstrom/01cellDUPLICATE002"
+   ]
+  },
+  "home": {
+   "n": 612,
+   "wall_gap": {
+    "n": 612,
+    "p10": 41.7,
+    "median": 226.5,
+    "p90": 2162.5
+   },
+   "against_wall_share": 0.261,
+   "parallel_share": {
+    "n": 160,
+    "share": 0.281
+   },
+   "faces_in_share": {
+    "n": 160,
+    "share": 0.613
+   },
+   "hearth_dist": {
+    "n": 583,
+    "p10": 103.5,
+    "median": 305.2,
+    "p90": 807.2
+   },
+   "door_dist": {
+    "n": 612,
+    "p10": 189.0,
+    "median": 363.3,
+    "p90": 1269.2
+   },
+   "in_door_swing_share": {
+    "n": 612,
+    "share": 0.016
+   },
+   "corner_share": {
+    "n": 612,
+    "share": 0.016
+   },
+   "near_hearth_share": {
+    "n": 583,
+    "share": 0.226
+   },
+   "under_stair_share": {
+    "n": 612,
+    "share": 0.02
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 568,
+    "p10": 56.1,
+    "median": 115.6,
+    "p90": 19052.5
+   },
+   "faces_table_share": {
+    "n": 330,
+    "share": 0.442
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/HouseInt",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/HouseInt",
+    "src.bmv.helstrom/01ArgonianHouseinside"
+   ]
+  },
+  "ship": {
+   "n": 305,
+   "wall_gap": {
+    "n": 305,
+    "p10": 195.3,
+    "median": 661.5,
+    "p90": 1614.1
+   },
+   "against_wall_share": 0.013,
+   "parallel_share": {
+    "n": 4,
+    "share": 0.25
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 291,
+    "p10": 203.1,
+    "median": 761.5,
+    "p90": 1628.4
+   },
+   "door_dist": {
+    "n": 305,
+    "p10": 114.8,
+    "median": 294.4,
+    "p90": 663.4
+   },
+   "in_door_swing_share": {
+    "n": 305,
+    "share": 0.069
+   },
+   "corner_share": {
+    "n": 305,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 291,
+    "share": 0.041
+   },
+   "under_stair_share": {
+    "n": 305,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 305,
+    "p10": 51.3,
+    "median": 124.3,
+    "p90": 476.2
+   },
+   "faces_table_share": {
+    "n": 181,
+    "share": 0.674
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship",
+    "src.blackmarshnorth.cluster.thorn.2.16/01Ship"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 277,
+   "wall_gap": {
+    "n": 277,
+    "p10": 87.0,
+    "median": 393.0,
+    "p90": 831.6
+   },
+   "against_wall_share": 0.112,
+   "parallel_share": {
+    "n": 31,
+    "share": 0.29
+   },
+   "faces_in_share": {
+    "n": 31,
+    "share": 0.71
+   },
+   "hearth_dist": {
+    "n": 201,
+    "p10": 167.0,
+    "median": 713.6,
+    "p90": 2056.7
+   },
+   "door_dist": {
+    "n": 277,
+    "p10": 160.2,
+    "median": 429.4,
+    "p90": 938.8
+   },
+   "in_door_swing_share": {
+    "n": 277,
+    "share": 0.014
+   },
+   "corner_share": {
+    "n": 277,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 201,
+    "share": 0.095
+   },
+   "under_stair_share": {
+    "n": 277,
+    "share": 0.014
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 277,
+    "p10": 57.9,
+    "median": 103.6,
+    "p90": 534.8
+   },
+   "faces_table_share": {
+    "n": 189,
+    "share": 0.476
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaCastleBarracks",
+    "src.candidate.bs-bruma/CYRBrumaCastleDungeon",
+    "src.candidate.bs-bruma/CYRBrumaCastleGreatHall"
+   ]
+  },
+  "inn or tavern": {
+   "n": 239,
+   "wall_gap": {
+    "n": 239,
+    "p10": 108.7,
+    "median": 272.9,
+    "p90": 567.0
+   },
+   "against_wall_share": 0.075,
+   "parallel_share": {
+    "n": 18,
+    "share": 0.333
+   },
+   "faces_in_share": {
+    "n": 18,
+    "share": 0.722
+   },
+   "hearth_dist": {
+    "n": 233,
+    "p10": 87.8,
+    "median": 306.0,
+    "p90": 767.9
+   },
+   "door_dist": {
+    "n": 239,
+    "p10": 216.7,
+    "median": 517.6,
+    "p90": 901.7
+   },
+   "in_door_swing_share": {
+    "n": 239,
+    "share": 0.008
+   },
+   "corner_share": {
+    "n": 239,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 233,
+    "share": 0.227
+   },
+   "under_stair_share": {
+    "n": 239,
+    "share": 0.013
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 236,
+    "p10": 49.5,
+    "median": 70.0,
+    "p90": 357.7
+   },
+   "faces_table_share": {
+    "n": 185,
+    "share": 0.557
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInnBasement"
+   ]
+  },
+  "fort interior": {
+   "n": 235,
+   "wall_gap": {
+    "n": 235,
+    "p10": 267.9,
+    "median": 827.2,
+    "p90": 1780.2
+   },
+   "against_wall_share": 0.026,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.167
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 232,
+    "p10": 355.0,
+    "median": 908.7,
+    "p90": 1943.5
+   },
+   "door_dist": {
+    "n": 235,
+    "p10": 169.1,
+    "median": 391.2,
+    "p90": 1048.9
+   },
+   "in_door_swing_share": {
+    "n": 235,
+    "share": 0.043
+   },
+   "corner_share": {
+    "n": 235,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 232,
+    "share": 0.017
+   },
+   "under_stair_share": {
+    "n": 235,
+    "share": 0.068
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 234,
+    "p10": 46.0,
+    "median": 104.9,
+    "p90": 574.5
+   },
+   "faces_table_share": {
+    "n": 150,
+    "share": 0.533
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bloodmoondungeonsrestoredfortfrostmothexpansion.cluster.dlc2fortfrostmoth.13.5/BloodmoonFortFrostmothExpansion",
+    "src.candidate.bs-bruma/CYRFortCutpurseTower",
+    "src.dragonborn.marker.dlc2frostmothmapmarkerref/DLC2FortFrostmoth01"
+   ]
+  },
+  "temple or shrine": {
+   "n": 164,
+   "wall_gap": {
+    "n": 164,
+    "p10": 123.5,
+    "median": 792.1,
+    "p90": 2190.5
+   },
+   "against_wall_share": 0.079,
+   "parallel_share": {
+    "n": 13,
+    "share": 0.231
+   },
+   "faces_in_share": {
+    "n": 13,
+    "share": 0.462
+   },
+   "hearth_dist": {
+    "n": 156,
+    "p10": 275.8,
+    "median": 617.9,
+    "p90": 1823.5
+   },
+   "door_dist": {
+    "n": 164,
+    "p10": 348.1,
+    "median": 675.9,
+    "p90": 1441.8
+   },
+   "in_door_swing_share": {
+    "n": 164,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 164,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 156,
+    "share": 0.013
+   },
+   "under_stair_share": {
+    "n": 164,
+    "share": 0.049
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 164,
+    "p10": 54.1,
+    "median": 281.8,
+    "p90": 844.2
+   },
+   "faces_table_share": {
+    "n": 72,
+    "share": 0.708
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaChapel",
+    "src.candidate.bs-bruma/CYRBrumaChapelHall",
+    "src.candidate.bs-bruma/CYRBrumaChapelUndercroft"
+   ]
+  },
+  "warehouse or store": {
+   "n": 122,
+   "wall_gap": {
+    "n": 122,
+    "p10": 36.3,
+    "median": 314.1,
+    "p90": 849.0
+   },
+   "against_wall_share": 0.246,
+   "parallel_share": {
+    "n": 30,
+    "share": 0.367
+   },
+   "faces_in_share": {
+    "n": 30,
+    "share": 0.767
+   },
+   "hearth_dist": {
+    "n": 85,
+    "p10": 158.8,
+    "median": 535.5,
+    "p90": 1131.5
+   },
+   "door_dist": {
+    "n": 122,
+    "p10": 172.2,
+    "median": 334.5,
+    "p90": 1078.3
+   },
+   "in_door_swing_share": {
+    "n": 122,
+    "share": 0.033
+   },
+   "corner_share": {
+    "n": 122,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 85,
+    "share": 0.082
+   },
+   "under_stair_share": {
+    "n": 122,
+    "share": 0.008
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 102,
+    "p10": 68.1,
+    "median": 220.2,
+    "p90": 472.3
+   },
+   "faces_table_share": {
+    "n": 46,
+    "share": 0.457
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaJucaniBasement",
+    "src.candidate.bs-bruma/CYRBrumaRenodsBasement",
+    "src.candidate.bs-bruma/CYRBrumaSellusPreliusBasement"
+   ]
+  },
+  "works (meadery, mill, fishery, camp)": {
+   "n": 89,
+   "wall_gap": {
+    "n": 89,
+    "p10": 30.5,
+    "median": 179.7,
+    "p90": 859.7
+   },
+   "against_wall_share": 0.225,
+   "parallel_share": {
+    "n": 20,
+    "share": 0.25
+   },
+   "faces_in_share": {
+    "n": 20,
+    "share": 0.7
+   },
+   "hearth_dist": {
+    "n": 72,
+    "p10": 64.4,
+    "median": 161.9,
+    "p90": 780.1
+   },
+   "door_dist": {
+    "n": 89,
+    "p10": 149.7,
+    "median": 395.5,
+    "p90": 1135.1
+   },
+   "in_door_swing_share": {
+    "n": 89,
+    "share": 0.022
+   },
+   "corner_share": {
+    "n": 89,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 72,
+    "share": 0.458
+   },
+   "under_stair_share": {
+    "n": 89,
+    "share": 0.011
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 85,
+    "p10": 55.4,
+    "median": 82.5,
+    "p90": 405.2
+   },
+   "faces_table_share": {
+    "n": 61,
+    "share": 0.623
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarfishery",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstaroldbrewery",
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/SkoomaDistillery01"
+   ]
+  },
+  "barracks or guard post": {
+   "n": 70,
+   "wall_gap": {
+    "n": 70,
+    "p10": 58.7,
+    "median": 221.0,
+    "p90": 519.8
+   },
+   "against_wall_share": 0.2,
+   "parallel_share": {
+    "n": 14,
+    "share": 0.643
+   },
+   "faces_in_share": {
+    "n": 14,
+    "share": 0.286
+   },
+   "hearth_dist": {
+    "n": 58,
+    "p10": 95.1,
+    "median": 305.4,
+    "p90": 818.5
+   },
+   "door_dist": {
+    "n": 70,
+    "p10": 128.1,
+    "median": 303.8,
+    "p90": 624.3
+   },
+   "in_door_swing_share": {
+    "n": 70,
+    "share": 0.043
+   },
+   "corner_share": {
+    "n": 70,
+    "share": 0.014
+   },
+   "near_hearth_share": {
+    "n": 58,
+    "share": 0.172
+   },
+   "under_stair_share": {
+    "n": 70,
+    "share": 0.071
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 69,
+    "p10": 56.8,
+    "median": 74.6,
+    "p90": 638.7
+   },
+   "faces_table_share": {
+    "n": 52,
+    "share": 0.846
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaTheRestfulWatchman",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracks",
+    "src.journeytobaanmalur.baanmalurlocation/BaanGuardhouse01"
+   ]
+  },
+  "shop or trader": {
+   "n": 65,
+   "wall_gap": {
+    "n": 65,
+    "p10": 54.9,
+    "median": 130.1,
+    "p90": 330.0
+   },
+   "against_wall_share": 0.415,
+   "parallel_share": {
+    "n": 27,
+    "share": 0.074
+   },
+   "faces_in_share": {
+    "n": 27,
+    "share": 0.704
+   },
+   "hearth_dist": {
+    "n": 54,
+    "p10": 49.5,
+    "median": 117.2,
+    "p90": 594.5
+   },
+   "door_dist": {
+    "n": 65,
+    "p10": 177.3,
+    "median": 365.1,
+    "p90": 777.0
+   },
+   "in_door_swing_share": {
+    "n": 65,
+    "share": 0.031
+   },
+   "corner_share": {
+    "n": 65,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 54,
+    "share": 0.611
+   },
+   "under_stair_share": {
+    "n": 65,
+    "share": 0.031
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 65,
+    "p10": 53.6,
+    "median": 93.0,
+    "p90": 534.9
+   },
+   "faces_table_share": {
+    "n": 41,
+    "share": 0.488
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaIceWindTraders",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeAlchemyShop",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeArtWorkshop"
+   ]
+  },
+  "tower or wizard's house": {
+   "n": 55,
+   "wall_gap": {
+    "n": 55,
+    "p10": 193.5,
+    "median": 794.9,
+    "p90": 1395.5
+   },
+   "against_wall_share": 0.073,
+   "parallel_share": {
+    "n": 4,
+    "share": 0.25
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 53,
+    "p10": 149.2,
+    "median": 480.5,
+    "p90": 1088.7
+   },
+   "door_dist": {
+    "n": 55,
+    "p10": 246.3,
+    "median": 454.1,
+    "p90": 1148.3
+   },
+   "in_door_swing_share": {
+    "n": 55,
+    "share": 0.018
+   },
+   "corner_share": {
+    "n": 55,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 53,
+    "share": 0.113
+   },
+   "under_stair_share": {
+    "n": 55,
+    "share": 0.2
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 53,
+    "p10": 71.6,
+    "median": 249.0,
+    "p90": 561.5
+   },
+   "faces_table_share": {
+    "n": 22,
+    "share": 0.5
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/TelvanniMushroom01",
+    "src.journeytobaanmalur.baanmalurlocation/BaanEDTelvannisPride",
+    "src.journeytobaanmalur.baanmalurlocation/BaanSDTelvanniTearoom"
+   ]
+  },
+  "jail": {
+   "n": 46,
+   "wall_gap": {
+    "n": 46,
+    "p10": 41.4,
+    "median": 357.5,
+    "p90": 2343.4
+   },
+   "against_wall_share": 0.239,
+   "parallel_share": {
+    "n": 11,
+    "share": 0.364
+   },
+   "faces_in_share": {
+    "n": 11,
+    "share": 0.545
+   },
+   "hearth_dist": {
+    "n": 32,
+    "p10": 302.8,
+    "median": 1025.2,
+    "p90": 3589.1
+   },
+   "door_dist": {
+    "n": 46,
+    "p10": 261.2,
+    "median": 456.3,
+    "p90": 3038.8
+   },
+   "in_door_swing_share": {
+    "n": 46,
+    "share": 0.022
+   },
+   "corner_share": {
+    "n": 46,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 32,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 46,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 45,
+    "p10": 53.0,
+    "median": 357.1,
+    "p90": 1734.1
+   },
+   "faces_table_share": {
+    "n": 22,
+    "share": 0.682
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bmv.helstrom/01BlackRoseJail",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracksJail",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkPrison"
+   ]
+  },
+  "cave": {
+   "n": 43,
+   "wall_gap": {
+    "n": 43,
+    "p10": 104.4,
+    "median": 393.9,
+    "p90": 1098.7
+   },
+   "against_wall_share": 0.093,
+   "parallel_share": {
+    "n": 4,
+    "share": 0.25
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 40,
+    "p10": 51.5,
+    "median": 224.8,
+    "p90": 998.4
+   },
+   "door_dist": {
+    "n": 43,
+    "p10": 225.8,
+    "median": 540.4,
+    "p90": 1618.5
+   },
+   "in_door_swing_share": {
+    "n": 43,
+    "share": 0.047
+   },
+   "corner_share": {
+    "n": 43,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 40,
+    "share": 0.4
+   },
+   "under_stair_share": {
+    "n": 43,
+    "share": 0.116
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 36,
+    "p10": 49.5,
+    "median": 63.7,
+    "p90": 421.5
+   },
+   "faces_table_share": {
+    "n": 25,
+    "share": 0.8
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiCave05",
+    "src.dragonborn.dlc2ravenrocklocation/DLC2RRBulwarkCave",
+    "src.greyquarteroverhaul.cluster.windhelmorigin.33.9/WindhelmAretinoResidence"
+   ]
+  },
+  "office or company house": {
+   "n": 34,
+   "wall_gap": {
+    "n": 34,
+    "p10": 38.1,
+    "median": 293.1,
+    "p90": 532.2
+   },
+   "against_wall_share": 0.206,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.286
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.571
+   },
+   "hearth_dist": {
+    "n": 15,
+    "p10": 131.9,
+    "median": 553.3,
+    "p90": 2593.9
+   },
+   "door_dist": {
+    "n": 34,
+    "p10": 305.7,
+    "median": 665.7,
+    "p90": 1365.6
+   },
+   "in_door_swing_share": {
+    "n": 34,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 34,
+    "share": 0.029
+   },
+   "near_hearth_share": {
+    "n": 15,
+    "share": 0.2
+   },
+   "under_stair_share": {
+    "n": 34,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 29,
+    "p10": 48.7,
+    "median": 95.9,
+    "p90": 987.5
+   },
+   "faces_table_share": {
+    "n": 17,
+    "share": 0.588
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild01",
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild02",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarminingoffice"
+   ]
+  },
+  "tomb or barrow": {
+   "n": 29,
+   "wall_gap": {
+    "n": 29,
+    "p10": 481.0,
+    "median": 1844.4,
+    "p90": 3368.7
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 29,
+    "p10": 356.9,
+    "median": 729.4,
+    "p90": 4379.5
+   },
+   "door_dist": {
+    "n": 29,
+    "p10": 370.3,
+    "median": 744.6,
+    "p90": 1788.8
+   },
+   "in_door_swing_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 29,
+    "p10": 386.0,
+    "median": 3574.3,
+    "p90": 7528.7
+   },
+   "faces_table_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/VelothiTomb01",
+    "src.dragonborn.dlc2ravenrocklocation/DLC2BloodskalBarrow01"
+   ]
+  },
+  "stable or farm building": {
+   "n": 26,
+   "wall_gap": {
+    "n": 26,
+    "p10": 32.6,
+    "median": 148.9,
+    "p90": 349.5
+   },
+   "against_wall_share": 0.385,
+   "parallel_share": {
+    "n": 10,
+    "share": 0.2
+   },
+   "faces_in_share": {
+    "n": 10,
+    "share": 0.9
+   },
+   "hearth_dist": {
+    "n": 26,
+    "p10": 91.4,
+    "median": 242.7,
+    "p90": 463.1
+   },
+   "door_dist": {
+    "n": 26,
+    "p10": 225.6,
+    "median": 381.7,
+    "p90": 1355.5
+   },
+   "in_door_swing_share": {
+    "n": 26,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 26,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 26,
+    "share": 0.346
+   },
+   "under_stair_share": {
+    "n": 26,
+    "share": 0.038
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 25,
+    "p10": 49.5,
+    "median": 72.2,
+    "p90": 209.1
+   },
+   "faces_table_share": {
+    "n": 22,
+    "share": 0.682
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaWildeyeStables",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarstable",
+    "src.kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt"
+   ]
+  },
+  "apothecary or healer": {
+   "n": 24,
+   "wall_gap": {
+    "n": 24,
+    "p10": 34.6,
+    "median": 129.6,
+    "p90": 313.3
+   },
+   "against_wall_share": 0.292,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.286
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.714
+   },
+   "hearth_dist": {
+    "n": 21,
+    "p10": 70.6,
+    "median": 177.1,
+    "p90": 436.8
+   },
+   "door_dist": {
+    "n": 24,
+    "p10": 121.8,
+    "median": 246.6,
+    "p90": 537.5
+   },
+   "in_door_swing_share": {
+    "n": 24,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 24,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 21,
+    "share": 0.286
+   },
+   "under_stair_share": {
+    "n": 24,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 21,
+    "p10": 41.8,
+    "median": 112.0,
+    "p90": 530.9
+   },
+   "faces_table_share": {
+    "n": 12,
+    "share": 0.5
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarMortarandPestle",
+    "src.journeytobaanmalur.baanmalurlocation/BaanHSAlchemists",
+    "src.kingofthemurkmire.lilmothlocation/LilmothApothecary01"
+   ]
+  },
+  "mine": {
+   "n": 18,
+   "wall_gap": {
+    "n": 18,
+    "p10": 565.7,
+    "median": 762.8,
+    "p90": 987.7
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 18,
+    "p10": 435.4,
+    "median": 702.6,
+    "p90": 1988.8
+   },
+   "door_dist": {
+    "n": 18,
+    "p10": 2690.4,
+    "median": 2900.5,
+    "p90": 3462.7
+   },
+   "in_door_swing_share": {
+    "n": 18,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 18,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 18,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 18,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 10,
+    "p10": 48.9,
+    "median": 89.8,
+    "p90": 294.2
+   },
+   "faces_table_share": {
+    "n": 9,
+    "share": 0.556
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarIronBreakerMine",
+    "src.candidate.pale-capital-dawnstar/DawnstarQuicksilverMine",
+    "src.skyrim.dawnstarlocation/DawnstarIronBreakerMine"
+   ]
+  },
+  "smithy": {
+   "n": 14,
+   "wall_gap": {
+    "n": 14,
+    "p10": 99.2,
+    "median": 223.2,
+    "p90": 409.1
+   },
+   "against_wall_share": 0.143,
+   "parallel_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 2,
+    "share": 0.0
+   },
+   "hearth_dist": {
+    "n": 12,
+    "p10": 155.7,
+    "median": 212.0,
+    "p90": 444.9
+   },
+   "door_dist": {
+    "n": 14,
+    "p10": 163.4,
+    "median": 260.1,
+    "p90": 454.8
+   },
+   "in_door_swing_share": {
+    "n": 14,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 14,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 14,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 14,
+    "p10": 50.7,
+    "median": 71.1,
+    "p90": 381.1
+   },
+   "faces_table_share": {
+    "n": 8,
+    "share": 1.0
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeBlacksmithHouse",
+    "src.journeytobaanmalur.baanmalurlocation/BaanRPSmithy",
+    "src.journeytobaanmalur.cormarislocation/CormarisBlacksmithHouse"
+   ]
+  }
+ },
+ "work": {
+  "all": {
+   "n": 390,
+   "wall_gap": {
+    "n": 390,
+    "p10": 38.9,
+    "median": 245.7,
+    "p90": 1249.7
+   },
+   "against_wall_share": 0.221,
+   "parallel_share": {
+    "n": 86,
+    "share": 0.57
+   },
+   "faces_in_share": {
+    "n": 86,
+    "share": 0.744
+   },
+   "hearth_dist": {
+    "n": 369,
+    "p10": 0.0,
+    "median": 53.8,
+    "p90": 565.9
+   },
+   "door_dist": {
+    "n": 390,
+    "p10": 222.1,
+    "median": 542.6,
+    "p90": 1829.7
+   },
+   "in_door_swing_share": {
+    "n": 390,
+    "share": 0.028
+   },
+   "corner_share": {
+    "n": 390,
+    "share": 0.005
+   },
+   "near_hearth_share": {
+    "n": 369,
+    "share": 0.593
+   },
+   "under_stair_share": {
+    "n": 390,
+    "share": 0.028
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship",
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/01dock3to4"
+   ]
+  },
+  "other": {
+   "n": 95,
+   "wall_gap": {
+    "n": 95,
+    "p10": 75.6,
+    "median": 366.5,
+    "p90": 7172.1
+   },
+   "against_wall_share": 0.137,
+   "parallel_share": {
+    "n": 13,
+    "share": 0.231
+   },
+   "faces_in_share": {
+    "n": 13,
+    "share": 0.692
+   },
+   "hearth_dist": {
+    "n": 95,
+    "p10": 0.5,
+    "median": 169.3,
+    "p90": 1376.2
+   },
+   "door_dist": {
+    "n": 95,
+    "p10": 288.2,
+    "median": 835.1,
+    "p90": 7211.2
+   },
+   "in_door_swing_share": {
+    "n": 95,
+    "share": 0.011
+   },
+   "corner_share": {
+    "n": 95,
+    "share": 0.011
+   },
+   "near_hearth_share": {
+    "n": 95,
+    "share": 0.484
+   },
+   "under_stair_share": {
+    "n": 95,
+    "share": 0.011
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/01dock3to4",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/01dock3to4",
+    "src.bmv.imperial-barge/01dock3to4"
+   ]
+  },
+  "home": {
+   "n": 93,
+   "wall_gap": {
+    "n": 93,
+    "p10": 27.3,
+    "median": 120.9,
+    "p90": 563.8
+   },
+   "against_wall_share": 0.419,
+   "parallel_share": {
+    "n": 39,
+    "share": 0.692
+   },
+   "faces_in_share": {
+    "n": 39,
+    "share": 0.846
+   },
+   "hearth_dist": {
+    "n": 93,
+    "p10": 0.5,
+    "median": 17.8,
+    "p90": 219.4
+   },
+   "door_dist": {
+    "n": 93,
+    "p10": 257.4,
+    "median": 429.7,
+    "p90": 624.6
+   },
+   "in_door_swing_share": {
+    "n": 93,
+    "share": 0.054
+   },
+   "corner_share": {
+    "n": 93,
+    "share": 0.011
+   },
+   "near_hearth_share": {
+    "n": 93,
+    "share": 0.871
+   },
+   "under_stair_share": {
+    "n": 93,
+    "share": 0.043
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaAnanrilsHouse",
+    "src.candidate.bs-bruma/CYRBrumaBotramtheHammersHouse",
+    "src.candidate.bs-bruma/CYRBrumaGalarynnsHouse"
+   ]
+  },
+  "works (meadery, mill, fishery, camp)": {
+   "n": 62,
+   "wall_gap": {
+    "n": 62,
+    "p10": 69.0,
+    "median": 368.1,
+    "p90": 671.6
+   },
+   "against_wall_share": 0.226,
+   "parallel_share": {
+    "n": 14,
+    "share": 0.429
+   },
+   "faces_in_share": {
+    "n": 14,
+    "share": 0.571
+   },
+   "hearth_dist": {
+    "n": 61,
+    "p10": 144.9,
+    "median": 375.9,
+    "p90": 540.8
+   },
+   "door_dist": {
+    "n": 62,
+    "p10": 257.9,
+    "median": 774.4,
+    "p90": 1088.8
+   },
+   "in_door_swing_share": {
+    "n": 62,
+    "share": 0.016
+   },
+   "corner_share": {
+    "n": 62,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 61,
+    "share": 0.131
+   },
+   "under_stair_share": {
+    "n": 62,
+    "share": 0.032
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/SkoomaDistillery01",
+    "src.kingofthemurkmire.lilmothlocation/LilmothIronworks",
+    "src.kingofthemurkmire.lilmothlocation/LilmothLumberworks"
+   ]
+  },
+  "shop or trader": {
+   "n": 29,
+   "wall_gap": {
+    "n": 29,
+    "p10": 37.2,
+    "median": 245.6,
+    "p90": 434.1
+   },
+   "against_wall_share": 0.276,
+   "parallel_share": {
+    "n": 8,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 8,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 28,
+    "p10": 0.3,
+    "median": 117.7,
+    "p90": 852.0
+   },
+   "door_dist": {
+    "n": 29,
+    "p10": 194.2,
+    "median": 264.2,
+    "p90": 652.2
+   },
+   "in_door_swing_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 28,
+    "share": 0.571
+   },
+   "under_stair_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaIceWindTraders",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeAlchemyShop",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeArtWorkshop"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 18,
+   "wall_gap": {
+    "n": 18,
+    "p10": 50.9,
+    "median": 274.1,
+    "p90": 876.5
+   },
+   "against_wall_share": 0.222,
+   "parallel_share": {
+    "n": 4,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 17,
+    "p10": 0.0,
+    "median": 3.6,
+    "p90": 459.1
+   },
+   "door_dist": {
+    "n": 18,
+    "p10": 148.2,
+    "median": 273.4,
+    "p90": 708.8
+   },
+   "in_door_swing_share": {
+    "n": 18,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 18,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 17,
+    "share": 0.706
+   },
+   "under_stair_share": {
+    "n": 18,
+    "share": 0.056
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaCastleGreatHall",
+    "src.candidate.bs-bruma/CYRBrumaCastleLordsManor",
+    "src.candidate.pale-capital-dawnstar/DawnstarTheWhiteHall"
+   ]
+  },
+  "fort interior": {
+   "n": 17,
+   "wall_gap": {
+    "n": 17,
+    "p10": 60.8,
+    "median": 305.8,
+    "p90": 1604.5
+   },
+   "against_wall_share": 0.118,
+   "parallel_share": {
+    "n": 2,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 17,
+    "p10": 0.0,
+    "median": 0.4,
+    "p90": 207.7
+   },
+   "door_dist": {
+    "n": 17,
+    "p10": 347.3,
+    "median": 823.4,
+    "p90": 2539.1
+   },
+   "in_door_swing_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 17,
+    "share": 0.824
+   },
+   "under_stair_share": {
+    "n": 17,
+    "share": 0.059
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bloodmoondungeonsrestoredfortfrostmothexpansion.cluster.dlc2fortfrostmoth.13.5/BloodmoonFortFrostmothExpansion",
+    "src.candidate.bs-bruma/CYRFortCutpurseTower",
+    "src.dragonborn.marker.dlc2frostmothmapmarkerref/DLC2FortFrostmoth01"
+   ]
+  },
+  "smithy": {
+   "n": 16,
+   "wall_gap": {
+    "n": 16,
+    "p10": 95.0,
+    "median": 210.5,
+    "p90": 445.5
+   },
+   "against_wall_share": 0.125,
+   "parallel_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 2,
+    "p10": 127.0,
+    "median": 127.0,
+    "p90": 127.0
+   },
+   "door_dist": {
+    "n": 16,
+    "p10": 217.1,
+    "median": 785.6,
+    "p90": 944.8
+   },
+   "in_door_swing_share": {
+    "n": 16,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 16,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "under_stair_share": {
+    "n": 16,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.kingofthemurkmire.marker.seekhat-yol/SeekhatSmithyHut",
+    "src.kingofthemurkmire.seekhatyollocation/SeekhatSmithyHut",
+    "src.scratch.whiterunworld/WhiterunUnderforge"
+   ]
+  },
+  "ship": {
+   "n": 11,
+   "wall_gap": {
+    "n": 11,
+    "p10": 366.5,
+    "median": 366.5,
+    "p90": 1370.8
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 11,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "door_dist": {
+    "n": 11,
+    "p10": 167.4,
+    "median": 281.9,
+    "p90": 287.6
+   },
+   "in_door_swing_share": {
+    "n": 11,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 11,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 11,
+    "share": 1.0
+   },
+   "under_stair_share": {
+    "n": 11,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship",
+    "src.blackmarshnorth.cluster.thorn.2.16/01Ship"
+   ]
+  },
+  "inn or tavern": {
+   "n": 10,
+   "wall_gap": {
+    "n": 10,
+    "p10": 116.9,
+    "median": 294.1,
+    "p90": 788.3
+   },
+   "against_wall_share": 0.1,
+   "parallel_share": {
+    "n": 1,
+    "share": 0.0
+   },
+   "faces_in_share": {
+    "n": 1,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 9,
+    "p10": 0.5,
+    "median": 355.9,
+    "p90": 668.7
+   },
+   "door_dist": {
+    "n": 10,
+    "p10": 434.2,
+    "median": 826.3,
+    "p90": 1395.9
+   },
+   "in_door_swing_share": {
+    "n": 10,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 10,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 9,
+    "share": 0.333
+   },
+   "under_stair_share": {
+    "n": 10,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInnBasement",
+    "src.dragonborn.dlc2ravenrocklocation/DLC2RRTheRetchingNetch",
+    "src.greyquarteroverhaul.cluster.windhelmorigin.33.9/WindhelmNewGnisisCornerclub"
+   ]
+  }
+ },
+ "bed": {
+  "all": {
+   "n": 1125,
+   "wall_gap": {
+    "n": 1125,
+    "p10": 33.6,
+    "median": 170.6,
+    "p90": 1416.8
+   },
+   "against_wall_share": 0.336,
+   "parallel_share": {
+    "n": 378,
+    "share": 0.492
+   },
+   "faces_in_share": {
+    "n": 378,
+    "share": 0.72
+   },
+   "hearth_dist": {
+    "n": 993,
+    "p10": 139.7,
+    "median": 506.6,
+    "p90": 2095.3
+   },
+   "door_dist": {
+    "n": 1125,
+    "p10": 200.9,
+    "median": 427.4,
+    "p90": 1407.5
+   },
+   "in_door_swing_share": {
+    "n": 1125,
+    "share": 0.015
+   },
+   "corner_share": {
+    "n": 1125,
+    "share": 0.019
+   },
+   "near_hearth_share": {
+    "n": 993,
+    "share": 0.129
+   },
+   "under_stair_share": {
+    "n": 1125,
+    "share": 0.027
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship"
+   ]
+  },
+  "home": {
+   "n": 343,
+   "wall_gap": {
+    "n": 343,
+    "p10": 26.0,
+    "median": 112.1,
+    "p90": 1936.3
+   },
+   "against_wall_share": 0.487,
+   "parallel_share": {
+    "n": 167,
+    "share": 0.485
+   },
+   "faces_in_share": {
+    "n": 167,
+    "share": 0.671
+   },
+   "hearth_dist": {
+    "n": 334,
+    "p10": 148.4,
+    "median": 329.7,
+    "p90": 720.0
+   },
+   "door_dist": {
+    "n": 343,
+    "p10": 195.8,
+    "median": 345.0,
+    "p90": 1283.9
+   },
+   "in_door_swing_share": {
+    "n": 343,
+    "share": 0.029
+   },
+   "corner_share": {
+    "n": 343,
+    "share": 0.017
+   },
+   "near_hearth_share": {
+    "n": 334,
+    "share": 0.117
+   },
+   "under_stair_share": {
+    "n": 343,
+    "share": 0.009
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/HouseInt",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/HouseInt",
+    "src.bmv.helstrom/01ArgonianHouseinside"
+   ]
+  },
+  "other": {
+   "n": 218,
+   "wall_gap": {
+    "n": 218,
+    "p10": 41.5,
+    "median": 277.9,
+    "p90": 2759.4
+   },
+   "against_wall_share": 0.234,
+   "parallel_share": {
+    "n": 51,
+    "share": 0.471
+   },
+   "faces_in_share": {
+    "n": 51,
+    "share": 0.725
+   },
+   "hearth_dist": {
+    "n": 175,
+    "p10": 176.6,
+    "median": 861.2,
+    "p90": 6099.6
+   },
+   "door_dist": {
+    "n": 218,
+    "p10": 205.3,
+    "median": 742.5,
+    "p90": 2989.8
+   },
+   "in_door_swing_share": {
+    "n": 218,
+    "share": 0.014
+   },
+   "corner_share": {
+    "n": 218,
+    "share": 0.005
+   },
+   "near_hearth_share": {
+    "n": 175,
+    "share": 0.074
+   },
+   "under_stair_share": {
+    "n": 218,
+    "share": 0.041
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarshnorth.cluster.black-rose-jail.30.-17/01dock3to4",
+    "src.blackmarshnorth.cluster.black-rose.31.-17/01dock3to4",
+    "src.bmv.imperial-barge/01dock3to4"
+   ]
+  },
+  "inn or tavern": {
+   "n": 91,
+   "wall_gap": {
+    "n": 91,
+    "p10": 39.7,
+    "median": 118.6,
+    "p90": 292.2
+   },
+   "against_wall_share": 0.22,
+   "parallel_share": {
+    "n": 20,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 20,
+    "share": 0.85
+   },
+   "hearth_dist": {
+    "n": 87,
+    "p10": 51.7,
+    "median": 403.7,
+    "p90": 1280.2
+   },
+   "door_dist": {
+    "n": 91,
+    "p10": 171.2,
+    "median": 560.8,
+    "p90": 941.4
+   },
+   "in_door_swing_share": {
+    "n": 91,
+    "share": 0.011
+   },
+   "corner_share": {
+    "n": 91,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 87,
+    "share": 0.299
+   },
+   "under_stair_share": {
+    "n": 91,
+    "share": 0.011
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInnBasement",
+    "src.candidate.pale-capital-dawnstar/DawnstarWindpeakInn"
+   ]
+  },
+  "ship": {
+   "n": 77,
+   "wall_gap": {
+    "n": 77,
+    "p10": 99.9,
+    "median": 391.3,
+    "p90": 1239.8
+   },
+   "against_wall_share": 0.104,
+   "parallel_share": {
+    "n": 8,
+    "share": 0.25
+   },
+   "faces_in_share": {
+    "n": 8,
+    "share": 0.875
+   },
+   "hearth_dist": {
+    "n": 68,
+    "p10": 219.9,
+    "median": 624.3,
+    "p90": 1353.4
+   },
+   "door_dist": {
+    "n": 77,
+    "p10": 191.3,
+    "median": 267.9,
+    "p90": 688.1
+   },
+   "in_door_swing_share": {
+    "n": 77,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 77,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 68,
+    "share": 0.044
+   },
+   "under_stair_share": {
+    "n": 77,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/01ShipDUPLICATE001",
+    "src.blackmarsh.cluster.murkmire.-23.20/01Ship",
+    "src.blackmarshnorth.cluster.thorn.2.16/01Ship"
+   ]
+  },
+  "fort interior": {
+   "n": 67,
+   "wall_gap": {
+    "n": 67,
+    "p10": 100.7,
+    "median": 516.5,
+    "p90": 2023.2
+   },
+   "against_wall_share": 0.09,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.333
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.833
+   },
+   "hearth_dist": {
+    "n": 64,
+    "p10": 258.4,
+    "median": 1405.4,
+    "p90": 2587.2
+   },
+   "door_dist": {
+    "n": 67,
+    "p10": 208.0,
+    "median": 539.4,
+    "p90": 1146.5
+   },
+   "in_door_swing_share": {
+    "n": 67,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 67,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 64,
+    "share": 0.031
+   },
+   "under_stair_share": {
+    "n": 67,
+    "share": 0.015
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.bloodmoondungeonsrestoredfortfrostmothexpansion.cluster.dlc2fortfrostmoth.13.5/BloodmoonFortFrostmothExpansion",
+    "src.candidate.bs-bruma/CYRFortCutpurseTower",
+    "src.dragonborn.marker.dlc2frostmothmapmarkerref/DLC2FortFrostmoth01"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 62,
+   "wall_gap": {
+    "n": 62,
+    "p10": 33.2,
+    "median": 105.0,
+    "p90": 489.8
+   },
+   "against_wall_share": 0.5,
+   "parallel_share": {
+    "n": 31,
+    "share": 0.419
+   },
+   "faces_in_share": {
+    "n": 31,
+    "share": 0.871
+   },
+   "hearth_dist": {
+    "n": 43,
+    "p10": 214.8,
+    "median": 743.0,
+    "p90": 1528.8
+   },
+   "door_dist": {
+    "n": 62,
+    "p10": 193.2,
+    "median": 478.6,
+    "p90": 834.4
+   },
+   "in_door_swing_share": {
+    "n": 62,
+    "share": 0.016
+   },
+   "corner_share": {
+    "n": 62,
+    "share": 0.048
+   },
+   "near_hearth_share": {
+    "n": 43,
+    "share": 0.047
+   },
+   "under_stair_share": {
+    "n": 62,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaCastleBarracks",
+    "src.candidate.bs-bruma/CYRBrumaCastleGuestWing",
+    "src.candidate.bs-bruma/CYRBrumaCastleLordsManor"
+   ]
+  },
+  "temple or shrine": {
+   "n": 45,
+   "wall_gap": {
+    "n": 45,
+    "p10": 33.6,
+    "median": 222.8,
+    "p90": 779.1
+   },
+   "against_wall_share": 0.289,
+   "parallel_share": {
+    "n": 13,
+    "share": 0.615
+   },
+   "faces_in_share": {
+    "n": 13,
+    "share": 0.692
+   },
+   "hearth_dist": {
+    "n": 43,
+    "p10": 877.0,
+    "median": 2280.0,
+    "p90": 2667.0
+   },
+   "door_dist": {
+    "n": 45,
+    "p10": 475.0,
+    "median": 1031.3,
+    "p90": 1345.8
+   },
+   "in_door_swing_share": {
+    "n": 45,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 45,
+    "share": 0.044
+   },
+   "near_hearth_share": {
+    "n": 43,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 45,
+    "share": 0.044
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaChapelHall",
+    "src.candidate.pale-capital-dawnstar/DawnstarSanctuary",
+    "src.candidate.pale-capital-dawnstar/NightcallerTemple01"
+   ]
+  },
+  "shop or trader": {
+   "n": 39,
+   "wall_gap": {
+    "n": 39,
+    "p10": 39.1,
+    "median": 107.1,
+    "p90": 218.9
+   },
+   "against_wall_share": 0.436,
+   "parallel_share": {
+    "n": 17,
+    "share": 0.706
+   },
+   "faces_in_share": {
+    "n": 17,
+    "share": 0.765
+   },
+   "hearth_dist": {
+    "n": 38,
+    "p10": 30.3,
+    "median": 135.6,
+    "p90": 378.4
+   },
+   "door_dist": {
+    "n": 39,
+    "p10": 166.7,
+    "median": 331.7,
+    "p90": 746.8
+   },
+   "in_door_swing_share": {
+    "n": 39,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 39,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 38,
+    "share": 0.526
+   },
+   "under_stair_share": {
+    "n": 39,
+    "share": 0.154
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaIceWindTraders",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeAlchemyShop",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeArtWorkshop"
+   ]
+  },
+  "barracks or guard post": {
+   "n": 36,
+   "wall_gap": {
+    "n": 36,
+    "p10": 23.1,
+    "median": 138.9,
+    "p90": 484.3
+   },
+   "against_wall_share": 0.278,
+   "parallel_share": {
+    "n": 10,
+    "share": 0.7
+   },
+   "faces_in_share": {
+    "n": 10,
+    "share": 0.9
+   },
+   "hearth_dist": {
+    "n": 23,
+    "p10": 72.6,
+    "median": 235.8,
+    "p90": 840.0
+   },
+   "door_dist": {
+    "n": 36,
+    "p10": 231.2,
+    "median": 445.8,
+    "p90": 799.1
+   },
+   "in_door_swing_share": {
+    "n": 36,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 36,
+    "share": 0.111
+   },
+   "near_hearth_share": {
+    "n": 23,
+    "share": 0.217
+   },
+   "under_stair_share": {
+    "n": 36,
+    "share": 0.056
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaTheRestfulWatchman",
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracks",
+    "src.journeytobaanmalur.baanmalurlocation/BaanGuardhouse01"
+   ]
+  },
+  "works (meadery, mill, fishery, camp)": {
+   "n": 29,
+   "wall_gap": {
+    "n": 29,
+    "p10": 88.3,
+    "median": 195.0,
+    "p90": 751.5
+   },
+   "against_wall_share": 0.103,
+   "parallel_share": {
+    "n": 3,
+    "share": 0.667
+   },
+   "faces_in_share": {
+    "n": 3,
+    "share": 0.667
+   },
+   "hearth_dist": {
+    "n": 24,
+    "p10": 108.9,
+    "median": 431.8,
+    "p90": 1505.0
+   },
+   "door_dist": {
+    "n": 29,
+    "p10": 111.2,
+    "median": 338.5,
+    "p90": 3332.0
+   },
+   "in_door_swing_share": {
+    "n": 29,
+    "share": 0.034
+   },
+   "corner_share": {
+    "n": 29,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 24,
+    "share": 0.333
+   },
+   "under_stair_share": {
+    "n": 29,
+    "share": 0.069
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/SkoomaDistillery01",
+    "src.greyquarteroverhaul.cluster.windhelmorigin.33.9/WindhelmBloodworks",
+    "src.kingofthemurkmire.lilmothlocation/LilmothGlassworksOverseerHouse"
+   ]
+  },
+  "tower or wizard's house": {
+   "n": 24,
+   "wall_gap": {
+    "n": 24,
+    "p10": 47.9,
+    "median": 577.1,
+    "p90": 996.0
+   },
+   "against_wall_share": 0.167,
+   "parallel_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.75
+   },
+   "hearth_dist": {
+    "n": 23,
+    "p10": 140.4,
+    "median": 833.1,
+    "p90": 1201.8
+   },
+   "door_dist": {
+    "n": 24,
+    "p10": 129.0,
+    "median": 471.7,
+    "p90": 1014.4
+   },
+   "in_door_swing_share": {
+    "n": 24,
+    "share": 0.042
+   },
+   "corner_share": {
+    "n": 24,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 23,
+    "share": 0.13
+   },
+   "under_stair_share": {
+    "n": 24,
+    "share": 0.125
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.cavesofmorrowind.cluster.the-perilous-pass.-3.-1/TelvanniMushroom01",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkTower01",
+    "src.journeytobaanmalur.marker.fort-dulan/DulanTower"
+   ]
+  },
+  "warehouse or store": {
+   "n": 21,
+   "wall_gap": {
+    "n": 21,
+    "p10": 9.7,
+    "median": 94.9,
+    "p90": 537.3
+   },
+   "against_wall_share": 0.524,
+   "parallel_share": {
+    "n": 11,
+    "share": 0.364
+   },
+   "faces_in_share": {
+    "n": 11,
+    "share": 0.727
+   },
+   "hearth_dist": {
+    "n": 17,
+    "p10": 538.4,
+    "median": 999.2,
+    "p90": 1368.8
+   },
+   "door_dist": {
+    "n": 21,
+    "p10": 263.7,
+    "median": 491.6,
+    "p90": 680.3
+   },
+   "in_door_swing_share": {
+    "n": 21,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 21,
+    "share": 0.095
+   },
+   "near_hearth_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 21,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaSynodBasement",
+    "src.candidate.pale-capital-dawnstar/tesfiendawnstarbittervault",
+    "src.scratch.whiterunworld/WhiterunDragonsreachBasement"
+   ]
+  },
+  "office or company house": {
+   "n": 19,
+   "wall_gap": {
+    "n": 19,
+    "p10": 16.6,
+    "median": 36.5,
+    "p90": 534.4
+   },
+   "against_wall_share": 0.632,
+   "parallel_share": {
+    "n": 12,
+    "share": 0.583
+   },
+   "faces_in_share": {
+    "n": 12,
+    "share": 0.667
+   },
+   "hearth_dist": {
+    "n": 11,
+    "p10": 175.1,
+    "median": 452.9,
+    "p90": 1173.2
+   },
+   "door_dist": {
+    "n": 19,
+    "p10": 254.0,
+    "median": 481.8,
+    "p90": 1067.5
+   },
+   "in_door_swing_share": {
+    "n": 19,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 19,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 11,
+    "share": 0.091
+   },
+   "under_stair_share": {
+    "n": 19,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild01",
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild02",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarminingoffice"
+   ]
+  },
+  "jail": {
+   "n": 16,
+   "wall_gap": {
+    "n": 16,
+    "p10": 0.0,
+    "median": 60.9,
+    "p90": 543.1
+   },
+   "against_wall_share": 0.562,
+   "parallel_share": {
+    "n": 9,
+    "share": 0.778
+   },
+   "faces_in_share": {
+    "n": 9,
+    "share": 0.333
+   },
+   "hearth_dist": {
+    "n": 7,
+    "p10": 124.6,
+    "median": 199.5,
+    "p90": 899.1
+   },
+   "door_dist": {
+    "n": 16,
+    "p10": 254.9,
+    "median": 587.1,
+    "p90": 1275.3
+   },
+   "in_door_swing_share": {
+    "n": 16,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 16,
+    "share": 0.125
+   },
+   "near_hearth_share": {
+    "n": 7,
+    "share": 0.143
+   },
+   "under_stair_share": {
+    "n": 16,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.journeytobaanmalur.cormarislocation/FortTulisPrison01OLD",
+    "src.journeytobaanmalur.forttulislocation/FortTulisPrisonBlock",
+    "src.nyhus.cluster.pryai-village.59.-42/PryaiPrison"
+   ]
+  },
+  "stable or farm building": {
+   "n": 12,
+   "wall_gap": {
+    "n": 12,
+    "p10": 35.4,
+    "median": 73.9,
+    "p90": 251.3
+   },
+   "against_wall_share": 0.5,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.5
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.833
+   },
+   "hearth_dist": {
+    "n": 12,
+    "p10": 121.5,
+    "median": 387.5,
+    "p90": 795.3
+   },
+   "door_dist": {
+    "n": 12,
+    "p10": 334.5,
+    "median": 586.1,
+    "p90": 1645.4
+   },
+   "in_door_swing_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 12,
+    "share": 0.083
+   },
+   "near_hearth_share": {
+    "n": 12,
+    "share": 0.167
+   },
+   "under_stair_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaWildeyeStables",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarstable",
+    "src.kingofthemurkmire.lilmothlocation/LilmothStablemasterHouseInt"
+   ]
+  },
+  "smithy": {
+   "n": 11,
+   "wall_gap": {
+    "n": 11,
+    "p10": 28.8,
+    "median": 93.7,
+    "p90": 141.2
+   },
+   "against_wall_share": 0.636,
+   "parallel_share": {
+    "n": 7,
+    "share": 0.143
+   },
+   "faces_in_share": {
+    "n": 7,
+    "share": 0.571
+   },
+   "hearth_dist": {
+    "n": 10,
+    "p10": 458.0,
+    "median": 525.4,
+    "p90": 838.6
+   },
+   "door_dist": {
+    "n": 11,
+    "p10": 182.4,
+    "median": 383.5,
+    "p90": 1024.4
+   },
+   "in_door_swing_share": {
+    "n": 11,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 11,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 10,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 11,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeBlacksmithHouse",
+    "src.journeytobaanmalur.baanmalurlocation/BaanRPSmithy",
+    "src.journeytobaanmalur.cormarislocation/CormarisBlacksmithHouse"
+   ]
+  }
+ },
+ "bedroll": {
+  "all": {
+   "n": 221,
+   "wall_gap": {
+    "n": 221,
+    "p10": 49.8,
+    "median": 305.7,
+    "p90": 5003.9
+   },
+   "against_wall_share": 0.204,
+   "parallel_share": {
+    "n": 45,
+    "share": 0.289
+   },
+   "faces_in_share": {
+    "n": 45,
+    "share": 0.667
+   },
+   "hearth_dist": {
+    "n": 170,
+    "p10": 157.3,
+    "median": 701.5,
+    "p90": 4347.3
+   },
+   "door_dist": {
+    "n": 221,
+    "p10": 136.9,
+    "median": 406.0,
+    "p90": 6435.6
+   },
+   "in_door_swing_share": {
+    "n": 221,
+    "share": 0.036
+   },
+   "corner_share": {
+    "n": 221,
+    "share": 0.023
+   },
+   "near_hearth_share": {
+    "n": 170,
+    "share": 0.094
+   },
+   "under_stair_share": {
+    "n": 221,
+    "share": 0.041
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.candidate.bs-bruma/CYRBrumaCastleBarracks",
+    "src.candidate.bs-bruma/CYRBrumaCastleDungeon"
+   ]
+  },
+  "other": {
+   "n": 82,
+   "wall_gap": {
+    "n": 82,
+    "p10": 108.0,
+    "median": 962.8,
+    "p90": 6122.0
+   },
+   "against_wall_share": 0.073,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.0
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.833
+   },
+   "hearth_dist": {
+    "n": 65,
+    "p10": 208.3,
+    "median": 720.2,
+    "p90": 13125.1
+   },
+   "door_dist": {
+    "n": 82,
+    "p10": 438.0,
+    "median": 3661.9,
+    "p90": 13085.0
+   },
+   "in_door_swing_share": {
+    "n": 82,
+    "share": 0.012
+   },
+   "corner_share": {
+    "n": 82,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 65,
+    "share": 0.062
+   },
+   "under_stair_share": {
+    "n": 82,
+    "share": 0.049
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/TESFIENDDAWNSTARdelfalienage",
+    "src.candidate.pale-capital-dawnstar/TesfiendKonin",
+    "src.candidate.pale-capital-dawnstar/Tesfienddawnstarbittertideco"
+   ]
+  },
+  "jail": {
+   "n": 27,
+   "wall_gap": {
+    "n": 27,
+    "p10": 88.4,
+    "median": 217.3,
+    "p90": 1289.1
+   },
+   "against_wall_share": 0.222,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.0
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.833
+   },
+   "hearth_dist": {
+    "n": 13,
+    "p10": 264.0,
+    "median": 671.3,
+    "p90": 768.8
+   },
+   "door_dist": {
+    "n": 27,
+    "p10": 132.7,
+    "median": 172.3,
+    "p90": 396.6
+   },
+   "in_door_swing_share": {
+    "n": 27,
+    "share": 0.037
+   },
+   "corner_share": {
+    "n": 27,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 13,
+    "share": 0.077
+   },
+   "under_stair_share": {
+    "n": 27,
+    "share": 0.074
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarBarracksJail",
+    "src.journeytobaanmalur.baanmalurlocation/BaanMalurBulwarkPrison",
+    "src.journeytobaanmalur.cormarislocation/FortTulisPrison01OLD"
+   ]
+  },
+  "home": {
+   "n": 18,
+   "wall_gap": {
+    "n": 18,
+    "p10": 0.0,
+    "median": 116.2,
+    "p90": 390.5
+   },
+   "against_wall_share": 0.5,
+   "parallel_share": {
+    "n": 9,
+    "share": 0.111
+   },
+   "faces_in_share": {
+    "n": 9,
+    "share": 0.333
+   },
+   "hearth_dist": {
+    "n": 14,
+    "p10": 170.4,
+    "median": 371.9,
+    "p90": 879.6
+   },
+   "door_dist": {
+    "n": 18,
+    "p10": 100.4,
+    "median": 318.3,
+    "p90": 392.2
+   },
+   "in_door_swing_share": {
+    "n": 18,
+    "share": 0.056
+   },
+   "corner_share": {
+    "n": 18,
+    "share": 0.167
+   },
+   "near_hearth_share": {
+    "n": 14,
+    "share": 0.071
+   },
+   "under_stair_share": {
+    "n": 18,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaShack02TedralsHouse",
+    "src.candidate.bs-bruma/CYRBrumaShack03",
+    "src.candidate.bs-bruma/CYRBrumaShack07EdwarinsHouse"
+   ]
+  },
+  "inn or tavern": {
+   "n": 15,
+   "wall_gap": {
+    "n": 15,
+    "p10": 77.0,
+    "median": 190.2,
+    "p90": 588.3
+   },
+   "against_wall_share": 0.4,
+   "parallel_share": {
+    "n": 6,
+    "share": 0.333
+   },
+   "faces_in_share": {
+    "n": 6,
+    "share": 0.667
+   },
+   "hearth_dist": {
+    "n": 15,
+    "p10": 155.0,
+    "median": 482.6,
+    "p90": 1059.9
+   },
+   "door_dist": {
+    "n": 15,
+    "p10": 184.3,
+    "median": 520.7,
+    "p90": 1046.0
+   },
+   "in_door_swing_share": {
+    "n": 15,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 15,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 15,
+    "share": 0.067
+   },
+   "under_stair_share": {
+    "n": 15,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.blackmarsh.cluster.hereguard-plantation.-1.-1/DawnstarWindpeakInn",
+    "src.candidate.pale-capital-dawnstar/DawnstarWindpeakInn",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeTavern"
+   ]
+  },
+  "barracks or guard post": {
+   "n": 15,
+   "wall_gap": {
+    "n": 15,
+    "p10": 43.7,
+    "median": 164.6,
+    "p90": 739.3
+   },
+   "against_wall_share": 0.2,
+   "parallel_share": {
+    "n": 3,
+    "share": 0.333
+   },
+   "faces_in_share": {
+    "n": 3,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 15,
+    "p10": 75.3,
+    "median": 225.4,
+    "p90": 1605.3
+   },
+   "door_dist": {
+    "n": 15,
+    "p10": 105.7,
+    "median": 336.0,
+    "p90": 762.9
+   },
+   "in_door_swing_share": {
+    "n": 15,
+    "share": 0.067
+   },
+   "corner_share": {
+    "n": 15,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 15,
+    "share": 0.467
+   },
+   "under_stair_share": {
+    "n": 15,
+    "share": 0.2
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaTheRestfulWatchman",
+    "src.kingofthemurkmire.lilmothlocation/LilmothIronworkersBarracksInt",
+    "src.skyrim.mistwatchlocation/Mistwatch01"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 12,
+   "wall_gap": {
+    "n": 12,
+    "p10": 13.3,
+    "median": 511.6,
+    "p90": 722.4
+   },
+   "against_wall_share": 0.333,
+   "parallel_share": {
+    "n": 4,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.75
+   },
+   "hearth_dist": {
+    "n": 8,
+    "p10": 1713.1,
+    "median": 1895.3,
+    "p90": 2710.6
+   },
+   "door_dist": {
+    "n": 12,
+    "p10": 79.3,
+    "median": 412.9,
+    "p90": 627.7
+   },
+   "in_door_swing_share": {
+    "n": 12,
+    "share": 0.167
+   },
+   "corner_share": {
+    "n": 12,
+    "share": 0.167
+   },
+   "near_hearth_share": {
+    "n": 8,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaCastleBarracks",
+    "src.candidate.bs-bruma/CYRBrumaCastleDungeon",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeCouncilHall"
+   ]
+  },
+  "fort interior": {
+   "n": 12,
+   "wall_gap": {
+    "n": 12,
+    "p10": 48.8,
+    "median": 567.6,
+    "p90": 1161.8
+   },
+   "against_wall_share": 0.25,
+   "parallel_share": {
+    "n": 3,
+    "share": 0.667
+   },
+   "faces_in_share": {
+    "n": 3,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 12,
+    "p10": 358.7,
+    "median": 805.0,
+    "p90": 984.8
+   },
+   "door_dist": {
+    "n": 12,
+    "p10": 205.1,
+    "median": 255.7,
+    "p90": 343.4
+   },
+   "in_door_swing_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 12,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.journeytobaanmalur.cluster.forth-isle.33.20/ForthIsleHut",
+    "src.skyrim.fortneugradlocation/FortNeugrad02",
+    "src.skyrim.fortsungardlocation/FortSungard01"
+   ]
+  },
+  "ship": {
+   "n": 11,
+   "wall_gap": {
+    "n": 11,
+    "p10": 27.6,
+    "median": 210.7,
+    "p90": 356.1
+   },
+   "against_wall_share": 0.182,
+   "parallel_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 2,
+    "share": 0.0
+   },
+   "hearth_dist": {
+    "n": 6,
+    "p10": 966.8,
+    "median": 1177.4,
+    "p90": 1214.7
+   },
+   "door_dist": {
+    "n": 11,
+    "p10": 181.6,
+    "median": 230.2,
+    "p90": 331.8
+   },
+   "in_door_swing_share": {
+    "n": 11,
+    "share": 0.091
+   },
+   "corner_share": {
+    "n": 11,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 6,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 11,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "examples": [
+    "src.journeytobaanmalur.baanmalurlocation/BaanRPWarship",
+    "src.skyrim.katariahlocation/Katariah01",
+    "src.skyrim.solitudelocation/Katariah01"
+   ]
+  }
+ },
+ "counter": {
+  "all": {
+   "n": 548,
+   "wall_gap": {
+    "n": 548,
+    "p10": 161.2,
+    "median": 683.0,
+    "p90": 2698.0
+   },
+   "against_wall_share": 0.044,
+   "parallel_share": {
+    "n": 24,
+    "share": 0.542
+   },
+   "faces_in_share": {
+    "n": 24,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 524,
+    "p10": 99.2,
+    "median": 498.0,
+    "p90": 2099.2
+   },
+   "door_dist": {
+    "n": 548,
+    "p10": 211.0,
+    "median": 565.4,
+    "p90": 4849.4
+   },
+   "in_door_swing_share": {
+    "n": 548,
+    "share": 0.005
+   },
+   "corner_share": {
+    "n": 548,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 524,
+    "share": 0.153
+   },
+   "under_stair_share": {
+    "n": 548,
+    "share": 0.004
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 548,
+    "p10": 25.0,
+    "median": 95.0,
+    "p90": 161.0
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaACutAbove",
+    "src.candidate.bs-bruma/CYRBrumaFightersGuild01",
+    "src.candidate.bs-bruma/CYRBrumaHaraldBurdssonsHouse"
+   ]
+  },
+  "other": {
+   "n": 238,
+   "wall_gap": {
+    "n": 238,
+    "p10": 229.3,
+    "median": 1758.5,
+    "p90": 3477.9
+   },
+   "against_wall_share": 0.013,
+   "parallel_share": {
+    "n": 3,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 3,
+    "share": 0.0
+   },
+   "hearth_dist": {
+    "n": 233,
+    "p10": 99.2,
+    "median": 493.5,
+    "p90": 3469.4
+   },
+   "door_dist": {
+    "n": 238,
+    "p10": 403.8,
+    "median": 2934.9,
+    "p90": 5551.9
+   },
+   "in_door_swing_share": {
+    "n": 238,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 238,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 233,
+    "share": 0.24
+   },
+   "under_stair_share": {
+    "n": 238,
+    "share": 0.004
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 238,
+    "p10": 26.0,
+    "median": 94.0,
+    "p90": 166.0
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaACutAbove",
+    "src.candidate.pale-capital-dawnstar/TesfiendBloatedFloat",
+    "src.candidate.pale-capital-dawnstar/TesfiendKonin"
+   ]
+  },
+  "ship": {
+   "n": 82,
+   "wall_gap": {
+    "n": 82,
+    "p10": 454.7,
+    "median": 687.6,
+    "p90": 847.9
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 72,
+    "p10": 191.4,
+    "median": 460.8,
+    "p90": 1259.0
+   },
+   "door_dist": {
+    "n": 82,
+    "p10": 170.8,
+    "median": 272.1,
+    "p90": 373.0
+   },
+   "in_door_swing_share": {
+    "n": 82,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 82,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 72,
+    "share": 0.056
+   },
+   "under_stair_share": {
+    "n": 82,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 82,
+    "p10": 36.0,
+    "median": 110.0,
+    "p90": 148.0
+   },
+   "examples": [
+    "src.skyrim.katariahlocation/Katariah01",
+    "src.skyrim.solitudedockslocation/SolitudeRedWave",
+    "src.skyrim.solitudelocation/Katariah01"
+   ]
+  },
+  "fort interior": {
+   "n": 47,
+   "wall_gap": {
+    "n": 47,
+    "p10": 196.5,
+    "median": 401.3,
+    "p90": 954.3
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 47,
+    "p10": 339.0,
+    "median": 743.6,
+    "p90": 1242.6
+   },
+   "door_dist": {
+    "n": 47,
+    "p10": 213.1,
+    "median": 494.4,
+    "p90": 710.7
+   },
+   "in_door_swing_share": {
+    "n": 47,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 47,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 47,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 47,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 47,
+    "p10": 29.0,
+    "median": 102.0,
+    "p90": 155.0
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRFortCutpurseTower",
+    "src.skyrim.fortneugradlocation/FortNeugrad01",
+    "src.skyrim.fortsungardlocation/FortSungard05"
+   ]
+  },
+  "ruler's hall or palace": {
+   "n": 34,
+   "wall_gap": {
+    "n": 34,
+    "p10": 133.3,
+    "median": 375.0,
+    "p90": 1905.7
+   },
+   "against_wall_share": 0.088,
+   "parallel_share": {
+    "n": 3,
+    "share": 0.0
+   },
+   "faces_in_share": {
+    "n": 3,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 31,
+    "p10": 45.1,
+    "median": 777.8,
+    "p90": 2075.9
+   },
+   "door_dist": {
+    "n": 34,
+    "p10": 135.8,
+    "median": 284.2,
+    "p90": 1195.7
+   },
+   "in_door_swing_share": {
+    "n": 34,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 34,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 31,
+    "share": 0.161
+   },
+   "under_stair_share": {
+    "n": 34,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 34,
+    "p10": 7.0,
+    "median": 82.0,
+    "p90": 144.0
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaNorthernArms",
+    "src.candidate.pale-capital-dawnstar/DawnstarTheWhiteHall",
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeCouncilHall"
+   ]
+  },
+  "home": {
+   "n": 33,
+   "wall_gap": {
+    "n": 33,
+    "p10": 92.1,
+    "median": 255.4,
+    "p90": 493.3
+   },
+   "against_wall_share": 0.121,
+   "parallel_share": {
+    "n": 4,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 4,
+    "share": 0.5
+   },
+   "hearth_dist": {
+    "n": 33,
+    "p10": 79.6,
+    "median": 351.4,
+    "p90": 914.5
+   },
+   "door_dist": {
+    "n": 33,
+    "p10": 125.1,
+    "median": 294.3,
+    "p90": 512.2
+   },
+   "in_door_swing_share": {
+    "n": 33,
+    "share": 0.091
+   },
+   "corner_share": {
+    "n": 33,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 33,
+    "share": 0.182
+   },
+   "under_stair_share": {
+    "n": 33,
+    "share": 0.03
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 33,
+    "p10": 9.0,
+    "median": 88.0,
+    "p90": 157.0
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaHaraldBurdssonsHouse",
+    "src.candidate.pale-capital-dawnstar/tesfienddawnstarboardinghouse",
+    "src.greyquarteroverhaul.cluster.windhelmorigin.33.9/WindhelmBelynHlaalusHouseDUPLICATE004"
+   ]
+  },
+  "temple or shrine": {
+   "n": 32,
+   "wall_gap": {
+    "n": 32,
+    "p10": 382.5,
+    "median": 948.8,
+    "p90": 2166.4
+   },
+   "against_wall_share": 0.0,
+   "parallel_share": {
+    "n": 0,
+    "share": null
+   },
+   "faces_in_share": {
+    "n": 0,
+    "share": null
+   },
+   "hearth_dist": {
+    "n": 32,
+    "p10": 183.4,
+    "median": 679.8,
+    "p90": 1007.9
+   },
+   "door_dist": {
+    "n": 32,
+    "p10": 734.9,
+    "median": 1089.2,
+    "p90": 3734.0
+   },
+   "in_door_swing_share": {
+    "n": 32,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 32,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 32,
+    "share": 0.094
+   },
+   "under_stair_share": {
+    "n": 32,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 32,
+    "p10": 44.0,
+    "median": 74.0,
+    "p90": 160.0
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/NightcallerTemple01"
+   ]
+  },
+  "inn or tavern": {
+   "n": 20,
+   "wall_gap": {
+    "n": 20,
+    "p10": 92.7,
+    "median": 219.7,
+    "p90": 348.5
+   },
+   "against_wall_share": 0.15,
+   "parallel_share": {
+    "n": 3,
+    "share": 0.0
+   },
+   "faces_in_share": {
+    "n": 3,
+    "share": 0.333
+   },
+   "hearth_dist": {
+    "n": 20,
+    "p10": 225.8,
+    "median": 540.3,
+    "p90": 3123.3
+   },
+   "door_dist": {
+    "n": 20,
+    "p10": 334.3,
+    "median": 383.4,
+    "p90": 699.8
+   },
+   "in_door_swing_share": {
+    "n": 20,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 20,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 20,
+    "share": 0.0
+   },
+   "under_stair_share": {
+    "n": 20,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 20,
+    "p10": 18.0,
+    "median": 76.0,
+    "p90": 154.0
+   },
+   "examples": [
+    "src.candidate.bs-bruma/CYRBrumaJerallViewInn",
+    "src.journeytobaanmalur.baanmalurlocation/BaanEDInnerMarket",
+    "src.nyhus.cluster.nyhus.51.-39/NyhusBlackRavenInn"
+   ]
+  },
+  "apothecary or healer": {
+   "n": 17,
+   "wall_gap": {
+    "n": 17,
+    "p10": 74.1,
+    "median": 160.0,
+    "p90": 347.2
+   },
+   "against_wall_share": 0.118,
+   "parallel_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 2,
+    "share": 0.0
+   },
+   "hearth_dist": {
+    "n": 17,
+    "p10": 48.7,
+    "median": 163.1,
+    "p90": 253.4
+   },
+   "door_dist": {
+    "n": 17,
+    "p10": 321.6,
+    "median": 393.5,
+    "p90": 493.9
+   },
+   "in_door_swing_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 17,
+    "share": 0.235
+   },
+   "under_stair_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 17,
+    "p10": 27.0,
+    "median": 84.0,
+    "p90": 161.0
+   },
+   "examples": [
+    "src.candidate.pale-capital-dawnstar/DawnstarMortarandPestle",
+    "src.scratch.whiterunworld/WhiterunArcadiasCauldron",
+    "src.skyrim.dawnstarlocation/DawnstarMortarandPestle"
+   ]
+  },
+  "shop or trader": {
+   "n": 17,
+   "wall_gap": {
+    "n": 17,
+    "p10": 80.0,
+    "median": 272.0,
+    "p90": 417.5
+   },
+   "against_wall_share": 0.118,
+   "parallel_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "faces_in_share": {
+    "n": 2,
+    "share": 1.0
+   },
+   "hearth_dist": {
+    "n": 17,
+    "p10": 163.1,
+    "median": 446.5,
+    "p90": 1053.1
+   },
+   "door_dist": {
+    "n": 17,
+    "p10": 235.7,
+    "median": 362.2,
+    "p90": 538.6
+   },
+   "in_door_swing_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "corner_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "near_hearth_share": {
+    "n": 17,
+    "share": 0.059
+   },
+   "under_stair_share": {
+    "n": 17,
+    "share": 0.0
+   },
+   "bed_rel": {
+    "n": 0
+   },
+   "table_dist": {
+    "n": 0,
+    "p10": null,
+    "median": null,
+    "p90": null
+   },
+   "faces_table_share": {
+    "n": 0,
+    "share": null
+   },
+   "counter_door_angle": {
+    "n": 17,
+    "p10": 18.0,
+    "median": 45.0,
+    "p90": 159.0
+   },
+   "examples": [
+    "src.dwarfsphere.dwaspsadrithkegranloc/DwaSpSaKeArtWorkshop",
+    "src.scratch.whiterunworld/WhiterunBelethorsGeneralGoods",
+    "src.skyrim.riverwood/RiverwoodRiverwoodTrader"
+   ]
+  }
+ },
+ "_meta": {
+  "cells_with_hull": 559,
+  "cells_no_hull": 30,
+  "pieces": 30101,
+  "front_axis": {
+   "chest": "+Y",
+   "store": "-Y",
+   "table": "-Y",
+   "shelf": "-Y",
+   "seat": "+Y",
+   "work": "-Y",
+   "bed": "+Y",
+   "bedroll": "-Y",
+   "counter": "+Y"
+  },
+  "calibration": {
+   "chest": {
+    "basis": "pieces within 60 of a wall: front into room",
+    "n": 423,
+    "plus_y": 220,
+    "minus_y": 203
+   },
+   "store": {
+    "basis": "pieces within 60 of a wall: front into room",
+    "n": 1744,
+    "plus_y": 651,
+    "minus_y": 1093
+   },
+   "table": {
+    "basis": "pieces within 60 of a wall: front into room",
+    "n": 336,
+    "plus_y": 117,
+    "minus_y": 219
+   },
+   "shelf": {
+    "basis": "pieces within 60 of a wall: front into room",
+    "n": 515,
+    "plus_y": 176,
+    "minus_y": 339
+   },
+   "seat": {
+    "basis": "seats within 200 of a table facing it",
+    "n": 1833,
+    "plus_y": 1060,
+    "minus_y": 164
+   },
+   "work": {
+    "basis": "pieces within 60 of a wall: front into room",
+    "n": 60,
+    "plus_y": 19,
+    "minus_y": 41
+   },
+   "bed": {
+    "basis": "pieces within 60 of a wall: front into room",
+    "n": 251,
+    "plus_y": 188,
+    "minus_y": 63
+   },
+   "bedroll": {
+    "basis": "pieces within 60 of a wall: front into room",
+    "n": 30,
+    "plus_y": 11,
+    "minus_y": 19
+   },
+   "counter": {
+    "basis": "pieces within 60 of a wall: front into room",
+    "n": 13,
+    "plus_y": 8,
+    "minus_y": 5
+   }
+  },
+  "rooms_per_kind": {
+   "home": 170,
+   "other": 132,
+   "works (meadery, mill, fishery, camp)": 25,
+   "inn or tavern": 27,
+   "tower or wizard's house": 11,
+   "mine": 5,
+   "apothecary or healer": 7,
+   "barracks or guard post": 14,
+   "tomb or barrow": 8,
+   "fort interior": 16,
+   "ruler's hall or palace": 23,
+   "shop or trader": 23,
+   "cave": 13,
+   "stable or farm building": 9,
+   "warehouse or store": 16,
+   "jail": 9,
+   "office or company house": 11,
+   "temple or shrine": 12,
+   "ship": 12,
+   "smithy": 8,
+   "bath house": 2
+  }
+ }
+}

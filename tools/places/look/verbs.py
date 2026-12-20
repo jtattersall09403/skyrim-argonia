@@ -136,16 +136,40 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
     if verb == "spots":   # in <room> spots: the room's authored spots, the kit's reserves or its maker's pieces
         sc = d.scene(place, sess["strokes"], space)
         from tools.places import maker_spots
-        return {"place": place, "space": space, "spots": maker_spots.spots(sc, place)}
-    if verb == "view":   # in <room> view <Name>: the kit room's own judging view by use (Entry, Hearth, Work, ...)
+        got = maker_spots.spots(sc, place)
+        if not args:
+            return {"place": place, "space": space, "spots": got}
+        thing = sc.piece({"id": "spots.TRY", "base": args[0], "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0})
+        own = maker_spots.matching(got, thing or {})
+        return {"place": place, "space": space, "role": maker_spots.role_of(thing or {}),
+                "spots": own or maker_spots.learnt(sc, thing or {})[:12]}
+    if verb == "view":   # in <room> view <Name> | <eye x,y,z>:<target x,y,z> [--empty]: a room's judging view
         from tools.places import kit_intake
         rd = kit_intake.room_dir(place, space) if space != "exterior" else None
         vs = kit_intake.views(rd) if rd else {}
+        if args and ":" in args[0] and args[0] not in vs:   # a carried room's view, chosen by the hand: eye:target
+            e_, t_ = (([float(c) for c in part.split(",")]) for part in args[0].split(":"))
+            vs[args[0]] = {"eye": e_, "target": t_, "lens": 20}
+        empty = "--empty" in args
+        args = [a for a in args if a != "--empty"]
         if not args or args[0] not in vs:
             raise ValueError(f"in <room> view <name>: this room's views are {sorted(vs) or 'none (not a kit room here)'}")
         v = vs[args[0]]
-        return view(d, place, sess["strokes"], "at", [",".join(f"{c:.0f}" for c in v["target"]), "--stand",
-                                                       ",".join(f"{c:.0f}" for c in v["eye"]), *args[1:]], space=space)
+        # the kit's own camera exactly: its eye where the kit stood it (never re-seated on a floor, a stair or a loft),
+        # its lens as the kit's (a 35 mm frame's width over the focal length)
+        fov = round(math.degrees(2 * math.atan(36.0 / (2 * float(v["lens"])))), 1)
+        cam = {"pos": v["eye"], "target": v["target"], "up": [0, 0, 1], "fov": fov, "w": draw_w(), "h": draw_h(),
+               "near": 8, "far": 6000, "stood": {"on": f"the kit's {args[0]} view"}}
+        if empty:   # the room as built, nothing of ours in it: its shell, its doors and its lights (a study's base)
+            from tools.places.look import capture
+            sc_ = d.scene(place, sess["strokes"], space)
+            cam["hide"] = sorted({p["base"] for p in sc_.pieces if p.get("base") and not capture.shell(p)
+                                  and p.get("kind") not in ("door", "light")})
+        res = view(d, place, sess["strokes"], "at", [",".join(f"{c:.0f}" for c in v["target"]), *args[1:]],
+                   space=space, cam=cam)
+        if res.get("img") is not None and not res.get("png"):   # the kit's camera given: the still saved as any view's
+            res["png"] = _save(res.pop("img"), _out(place, f"{space}-view-{args[0][:24].replace(':', '_').replace(',', '_')}"))
+        return res
     if verb in VIEWS:
         return view(d, place, sess["strokes"], verb, args, space=space)
     if verb == "fits":   # which of a few bases fit here, and where: tools/places/finder.py (proposes, writes nothing)
@@ -248,6 +272,10 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
                     res.setdefault("seated", {})[op.get("id") or op.get("ref", {}).get("id")] = op.pop(k)
                 else:
                     res[k[1:]] = op.pop(k)
+        put = {(op.get("ref") or {}).get("id") or op.get("id"): {k: (op.get("ref") or op.get("after") or {}).get(k)
+               for k in ("pos", "rot")} for op in ops if op.get("op") in ("ref.add", "ref.move")}
+        if put:   # where each thing went, as the finder put it
+            res["put"] = put
         if verb == "sink":
             res["dz"] = ops[0].get("_dz") if ops else 0
             for op in ops:
@@ -2019,7 +2047,10 @@ def found(sc, ops: list[dict], args) -> list[dict]:
                              f"clear the room first)")
         tgt = op[key]
         tgt["pos"], tgt["rot"] = got["pose"]["pos"], got["pose"]["rot"]
-        op["_seated"] = f"put by the finder ({got['from']}, {got['tried']} spots judged)"
+        asked = float((row.get("rot") or [0, 0, 0])[2])
+        turned = round(math.degrees(float(got["pose"]["rot"][2]) - asked)) % 360
+        op["_seated"] = (f"put by the finder ({got['from']}, {got['tried']} spots judged)"
+                         + (f"; TURNED {turned} degrees from the turn asked: none free at it" if turned else ""))
         rest_ops.append(op)
     return seat_and_clear(sc, rest_ops)
 

@@ -132,7 +132,11 @@ writes that, or writes nothing. A pose is never typed and then tested, and never
    - a spot its maker authored: `in <room> spots` lists them, a kit room's reserves by role (`place-kit-intake`)
      or, in a carried room, each piece its maker stood (a bed, a table, a shelf, a chest, a seat) with what the maker
      set on it; with no other where given, the verb tries the spots of the thing's own role first, nearest the
-     point; `--spot x,y,z,yaw` names one (its underside and turn);
+     point; `--spot x,y,z,yaw` names one (its underside and turn). A role with no authored spot in the room (a
+     table, a cupboard, a chest in a kit home that reserves only the bed) gets spots learnt from where makers stand
+     that role in rooms of this kind ([where makers stand pieces](../../../docs/design/where-makers-stand-pieces.md):
+     against a wall, its distance from the hearth, a door, a bed for a chest, a table for a seat), best first;
+     `in <room> spots <base>` shows them, and the finder still tests each clear;
    - a wall: `--wall` (spots along the room's walls, the long side to the wall), starting from the point given;
    - a surface: `--within <the table, shelf or chest's id>` (spots on its real upward faces: the top, each shelf
      board, a lid, a sill; the board nearest the point's height first);
@@ -321,7 +325,7 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 2. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
    facing as the arrival turns the player (what the game shows first). `overview --walls` is the room's sheet: those
    two and each wall at eye height from the furnished middle, six tiles in one call; it is the look a room's work is
-   judged by (`place-dressing`, Working a room in a few calls).
+   judged by (`place-dressing`, Furnishing a room: Looking is part of the work).
 3. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
    floor under it): floating and unresolved pieces, a door with no floor, and every **opening onto the
    void** (a cut room's edge left open, a hole in the shell), each with the side it lies to and where. An opening

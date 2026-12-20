@@ -88,6 +88,21 @@ def beside(sc, nid: str) -> tuple[str, list[float]]:
     return r[1], [float(M[0][3]), float(M[1][3]), float(M[2][3])]
 
 
+def _floor_z(sc, x: float, y: float, z: float) -> float | None:
+    """The walked floor at (x, y) on the level of z (the floor under a loft when z is low, the loft when z is on it)."""
+    g = getattr(sc, "ground", None)
+    if g is None:
+        return None
+    if hasattr(g, "height_below"):
+        h = g.height_below(x, y, z)
+        if h is not None:
+            return float(h)
+    h = g.lowest(x, y) if hasattr(g, "lowest") else g.height(x, y)
+    if h is None or float(h) > z + 64.0:   # only a loft over the point: the floor here is taken (a table's place)
+        return None
+    return float(h)
+
+
 def surface_spots(q: dict, cell: float = 6.0) -> list[tuple[float, float, float]]:
     """The spots a thing may stand on a piece: its real upward faces (a table top, each shelf board, a chest's lid, a
     sill), one spot per `cell` of each face's plan at that face's height; never its bounds' top."""
@@ -122,8 +137,10 @@ def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str
     elif not within and not wall and p0 is not None:
         from tools.places import maker_spots
         ref = near if near is not None else row["pos"][:2]
-        for sp in sorted(maker_spots.matching(maker_spots.spots(sc), p0),
-                         key=lambda t: math.hypot(t["underside"][0] - ref[0], t["underside"][1] - ref[1])):
+        authored = sorted(maker_spots.matching(maker_spots.spots(sc), p0),
+                          key=lambda t: math.hypot(t["underside"][0] - ref[0], t["underside"][1] - ref[1]))
+        # no authored spot of its role: the makers' learnt spots in this room, the best first
+        for sp in authored or maker_spots.learnt(sc, p0)[:40]:
             x, y, z = sp["underside"]
             cands.append((x, y, z + lift, float(sp["yaw"]), f"{sp['by']} ({sp.get('kit_role') or sp['role']})"))
     nx, ny = (near if near is not None else row["pos"])[:2]
@@ -139,14 +156,22 @@ def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str
         cands.sort(key=lambda c: math.dist((c[0], c[1], c[2] - lift), (nx, ny, nz)))
     elif wall:
         for x, y, yaw in _wall_spots(plan, half_d + 2.0):
+            f = _floor_z(sc, x, y, z0 - lift)
+            if f is None:
+                continue
             for flip in (0.0, 180.0):
-                cands.append((x, y, z0, math.radians(yaw + flip), "along a wall"))
+                cands.append((x, y, f + lift, math.radians(yaw + flip), "along a wall"))
         cands.sort(key=lambda c: math.hypot(c[0] - nx, c[1] - ny))
     if not within:
         far = float(np.max(np.linalg.norm(plan.points - np.array([nx, ny]), axis=1))) if plan is not None else 20 * STEP
-        for x, y in _ring_spots(nx, ny, far):
-            for t in TURNS:
-                cands.append((x, y, z0, base_yaw + math.radians(t), "free floor near the hand's point"))
+        # the hand's own turn through the whole room first, then the other quarter turns: a turn the hand chose is
+        # never swapped for another while a spot holds it
+        ring = [(x, y, _floor_z(sc, x, y, z0 - lift)) for x, y in _ring_spots(nx, ny, far)]
+        for t in TURNS:
+            for x, y, f in ring:
+                if f is not None:
+                    cands.append((x, y, f + lift, base_yaw + math.radians(t),
+                                  "free floor near the hand's point" + ("" if t == 0 else f", turned {t} from the turn asked")))
     why: Counter = Counter()
     tried = 0
     for x, y, z, yaw, src in cands:
