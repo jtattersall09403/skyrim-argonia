@@ -267,6 +267,24 @@ def test_a_door_out_of_a_room_names_its_city_only_when_it_lands_in_the_citys_loc
     assert "outside Helstrom's location" in " ".join(doors.name_faults("p", tmp_path, loc))
 
 
+def test_a_door_out_of_a_room_whose_partner_leads_back_is_built_persistent(tmp_path):
+    """The build makes both doors of a load pair persistent (build.py), so a partner that leads back needs no flag in
+    its row; one that does not lead back does (Giovesse's four kit doors, 2026-12-20)."""
+    pdir = tmp_path / "p"
+    (pdir / "spaces" / "exterior").mkdir(parents=True)
+    (pdir / "spaces" / "Room").mkdir(parents=True)
+    out = {"id": "out1", "kind": "door", "flags": [], "door": {"to_space": "Room", "to_ref": "in1"}}
+    (pdir / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps(out) + "\n")
+    room = {"id": "in1", "kind": "door", "door": {"to_space": "exterior", "to_ref": "out1", "to_pos": [100.0, 100.0, 0.0]}}
+    (pdir / "spaces" / "Room" / "refs.jsonl").write_text(json.dumps(room) + "\n")
+    loc = tmp_path / "locations.json"
+    loc.write_text(json.dumps({"locations": [{"place": "p", "name": "Helstrom", "cells": [[0, 0]]}]}))
+    assert doors.name_faults("p", tmp_path, loc) == []
+    out["door"]["to_ref"] = "elsewhere"
+    (pdir / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps(out) + "\n")
+    assert "is not persistent" in " ".join(doors.name_faults("p", tmp_path, loc))
+
+
 def test_a_leaf_shipped_at_its_frames_origin_fits_by_construction():
     """Karsh-Naal: Skyrim's cage door (MetalCageDoor01) stands at its cage's origin and turn, as Bethesda pairs them
     (125 of the sources' 1,907 doors share their frame's origin: jail doors, Redoran frames, cages); its outline

@@ -2591,7 +2591,10 @@ def name_faults(place_id: str, places: Path | None = None, locations: Path | Non
                 out.append(f"door {r['id']} (in {sp} to exterior): its name out reads the world's, not "
                            f"{loc.get('name')}: it lands in cell {c}, outside {loc.get('name')}'s location")
             partner = ext.get(d.get("to_ref"))
-            if partner is not None and "persistent" not in (partner.get("flags") or []):
+            # a pair of load doors is built persistent both sides (build.py, the door pairs); a partner that does not
+            # lead back is built as a plain door and must carry the flag itself
+            paired = (partner or {}).get("door", {}).get("to_ref") == r["id"] if partner is not None else False
+            if partner is not None and "persistent" not in (partner.get("flags") or []) and not paired:
                 out.append(f"door {r['id']} (in {sp} to exterior): its partner {partner['id']} outside is not "
                            f"persistent, so the game cannot read the city it stands in for its name")
     return out
