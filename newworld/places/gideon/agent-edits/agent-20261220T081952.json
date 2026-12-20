@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261220T081952",
+ "place_id": "gideon",
+ "name": "lute",
+ "at": "2026-12-20T08:19:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home19",
+   "id": "gideon.LOOK156BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK156BQPLACE",
+    "base": "Skyrim.esm:0DABAB",
+    "kind": "misc",
+    "pos": [
+     -190.0,
+     70.0,
+     36.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her lute, Ysolde Marrec, the temple's bard and singer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:19:52Z"
+  }
+ ]
+}
