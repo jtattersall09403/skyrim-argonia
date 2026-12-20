@@ -1,0 +1,1546 @@
+{
+ "save_id": "agent-20261220T031503",
+ "place_id": "giovesse",
+ "name": "Giovesse: the common, the three huts and the ducal gate's foot dressed by the edge verb",
+ "at": "2026-12-20T03:15:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK384DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -235041.9,
+     4031.78,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.489
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's west foot, dressed where the reed court meets the marsh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK386DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -235042.9,
+     3938.78,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82758
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's west foot, dressed where the reed court meets the marsh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK399DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -235042.9,
+     3938.78,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.87364
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's west foot, marsh grass where the reed court's edge overhangs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK400DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -235043.9,
+     3845.78,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.80685
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's west foot, marsh grass where the reed court's edge overhangs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK412DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -233993.9,
+     3465.53,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35122
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot where the reed court meets the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK419DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234790.05,
+     3390.08,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10852
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot where the reed court meets the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK422DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234700.59,
+     3389.36,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.3287
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot where the reed court meets the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK424DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234432.23,
+     3387.17,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.61064
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot where the reed court meets the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 4,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK431DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234074.41,
+     3384.26,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.53254
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot where the reed court meets the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 4,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK436DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234784.24,
+     4165.94,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.40396
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 5,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK438DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234539.89,
+     4149.64,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.14301
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 5,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK446DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234522.14,
+     4257.16,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.16328
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 5,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK447DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234475.14,
+     4191.39,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49008
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 5,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK450DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234591.54,
+     4213.94,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.87664
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 5,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK453DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234719.89,
+     4237.64,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.95287
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 5,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK458DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234444.89,
+     4042.64,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.96823
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 6,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK459DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234436.89,
+     4242.64,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.12117
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 6,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK460DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234764.59,
+     4106.99,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.9999
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 6,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK461DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234795.14,
+     4223.39,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.92831
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 6,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK462DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234516.89,
+     4230.64,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78248
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 6,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK465DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234468.59,
+     4138.99,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.33009
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 6,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK466DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234764.59,
+     4298.29,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71728
+    ],
+    "scale": 1.19,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 6,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK468DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234867.89,
+     4039.64,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.59037
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 7,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK469DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234806.89,
+     3970.14,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.02809
+    ],
+    "scale": 1.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 7,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK471DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234528.38,
+     4052.69,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.83828
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 7,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK481DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234898.89,
+     4062.64,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.84717
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 8,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK482DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234562.89,
+     4006.64,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12752
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 8,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK503DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234333.35,
+     4385.21,
+     999.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.38563
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 9,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK512DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234400.6,
+     4274.96,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37311
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 9,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK546DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234162.05,
+     4134.56,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96252
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 10,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK547DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234539.3,
+     4061.72,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79269
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 11,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK558DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234071.56,
+     4039.96,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.27832
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 12,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK562DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234142.81,
+     3969.71,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79389
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 12,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK564DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234115.21,
+     3888.26,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.47101
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 12,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK578DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234270.81,
+     3608.21,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39535
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 13,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK587DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234160.56,
+     3960.96,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.39819
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 13,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK596DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234174.81,
+     3624.21,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.48812
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 13,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK608DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234328.31,
+     3608.21,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.33937
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 14,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK612DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -234071.56,
+     3585.96,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79323
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 14,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK616DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234123.91,
+     3897.66,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.63621
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 14,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK620DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234147.56,
+     3617.96,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.26235
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 14,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK621DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234227.21,
+     3617.66,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87333
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 14,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK628DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234099.21,
+     3753.66,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.90769
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 14,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK629DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234286.56,
+     4000.96,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.79969
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 15,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK632DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234338.39,
+     3945.48,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.60477
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 15,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK633DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234328.31,
+     3608.21,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57069
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 15,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK634DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234142.56,
+     3796.96,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.43457
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a hut's foot on the common, marsh grass and ferns against its reed walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 15,
+   "at": "2026-12-20T03:15:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK638DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -233660.7,
+     4406.0,
+     1078.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.64321
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the ducal gate's foot on the approach, grass, ferns and fallen stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 16,
+   "at": "2026-12-20T03:15:03Z"
+  }
+ ]
+}
