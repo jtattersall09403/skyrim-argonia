@@ -1,0 +1,657 @@
+"""A thing put by its relation, and a whole group proposed at once.
+
+For each kind of relation the pose is computed from the room's survey and the real shapes (never tried and
+tested blind): a wall thing has a list of places along its face in the order the layout prefers them; every
+other thing has the one place its relation gives. A group (a root and everything placed on it and at it) is
+proposed whole: every required member must stand for the proposal to stand, and the poses a proposal is accepted
+with are the poses that are written.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from . import clash
+from .body import SIDES, Posed
+from .geom import tris_in_box
+from .relations import COMPASS, Thing
+from .result import Why, no, un
+from .space import RADIUS, Kept, Space, person
+
+STEP = 0.05          # how far apart the places along a wall face are tried
+BESIDE = 0.3         # how far from its neighbour a thing set `at` it may end up
+
+
+@dataclass
+class Ctx:
+    """What stands so far in one line of the search."""
+    placed: dict = field(default_factory=dict)     # id -> Posed
+    on: dict = field(default_factory=dict)         # id -> the id it rests on (None: the floor)
+    users: list = field(default_factory=list)      # Kept boxes where the placed things' users stand
+    filled: set = field(default_factory=set)       # reserves taken, by their own key
+
+    def copy(self) -> "Ctx":
+        return Ctx(dict(self.placed), dict(self.on), list(self.users), set(self.filled))
+
+
+def yaw_to(d, front: str = "-y") -> float:
+    """The turn that points a thing's own `front` side along the plan direction d."""
+    f = SIDES[front]
+    return math.degrees(math.atan2(d[1], d[0]) - math.atan2(f[1], f[0])) % 360
+
+
+def reach(p: Posed, d) -> float:
+    """How far the thing reaches from its own origin along a plan direction."""
+    q = p.tris().reshape(-1, 3)[:, :2] - p.at[:2]
+    return float((q @ np.asarray(d, float)).max())
+
+
+class Placer:
+    def __init__(self, space: Space, things: dict):
+        self.space, self.things = space, things
+        self.tried: dict = {}   # thing id -> {reason words: how many places}, for what a refusal says
+        self.blockers: dict = {}   # thing id -> ids of placed things that stood in its way
+        self.last: dict = {}       # thing id -> the Why its own words could not be met by
+        self.partial: dict = {}    # root id -> (context, rows) with the root at its first place and the members
+        #                            that can stand there, when no place lets every required member stand
+
+    # ------------------------------------------------------------------ helpers
+    def _why(self, t: Thing, words: str, by: str | None = None):
+        d = self.tried.setdefault(t.id, {})
+        d[words] = d.get(words, 0) + 1
+        if by:
+            self.blockers.setdefault(t.id, set()).add(by)
+
+    def _datum(self, name, ctx: Ctx):
+        p = self.space.datum(name, ctx.placed)
+        if p is None:
+            raise Unplaced(Why("NO_DATUM", f"no datum '{name}' here: {', '.join(self.space.datums())}, a wall face "
+                               "(w1 ...), a piece standing in the room or a thing placed before this one", "input"))
+        return p
+
+    def _parent(self, name: str, ctx: Ctx) -> Posed:
+        if name in ctx.placed:
+            return ctx.placed[name]
+        st = self.space.scene.piece(name)
+        if st is not None:
+            return self.space.standing[st.id]
+        raise Unplaced(no("DATUM_NOT_PLACED", f"{name}, which it is placed by, was not placed"))
+
+    def _face(self, name: str, near, z=None):
+        """A wall face by its label or id, by a side of the room (n, e, s, w: the wall on that side of the datum)
+        or `wall` (the nearest to the datum)."""
+        sv = self.space.survey
+        f = next((f for f in sv.faces if name in (f.label, f.id)), None)
+        if f is not None:
+            return f
+        p = np.asarray(near[:2], float)
+        zz = near[2] if z is None else z
+        faces = [f for f in sv.faces if abs(f.floor - zz) <= 0.6] or list(sv.faces)
+
+        def along(f):
+            return float((p - np.asarray(f.a)) @ np.asarray(f.tan))
+
+        def dist(f):
+            u = min(max(along(f), 0.0), f.length)
+            return float(np.linalg.norm(np.asarray(f.a) + np.asarray(f.tan) * u - p))
+        if name == "wall":
+            got = [f for f in faces if not f.low and f.length >= 0.6] or faces
+            return min(got, key=dist) if got else None
+        if name in COMPASS:
+            d = np.asarray(COMPASS[name])
+            got = [f for f in faces if -(np.asarray(f.into) @ d) > 0.8 and not f.low]
+            front = [f for f in got if (np.asarray(f.mid[:2]) - p) @ d > -0.15 and -0.4 <= along(f) <= f.length + 0.4]
+            if front:
+                return min(front, key=lambda f: (np.asarray(f.mid[:2]) - p) @ d)
+            return min(got, key=dist) if got else None
+        raise Unplaced(Why("NO_FACE", f"no wall face '{name}': a face of the plan (w1 ...), n, e, s, w or `wall`", "input"))
+
+    def _posed(self, t: Thing, at, yaw) -> Posed:
+        return Posed(t.body, at, yaw, t.id)
+
+    def _yaw(self, t: Thing, ctx: Ctx, at, default):
+        """The thing's turn: what the layout gives (yaw, a thing or side it faces), else the relation's own."""
+        r = t.raw
+        if r.get("yaw") is not None:
+            return float(r["yaw"])
+        face = r.get("facing")
+        front = r.get("front") or "-y"
+        if face in COMPASS:
+            return yaw_to(COMPASS[face], front)
+        if face in ctx.placed:
+            o = ctx.placed[face].at
+            return yaw_to((o[0] - at[0], o[1] - at[1]), front)
+        return default
+
+    def _allow(self, t: Thing, ctx: Ctx, parent_id=None) -> set:
+        """The kept boxes a thing may share space with: its own users', the reserve it stands for and what the
+        kit drew over that reserve."""
+        ok = set()
+        roles = ([t.raw["fills"]] if t.raw.get("fills") else []) + list(t.takes)
+        for role in roles:
+            for q in self.space.reserves:
+                if q["role"] in (role, role + "Access", role + " access"):
+                    ok.add(q["kept"].id)
+            base = next((q for q in self.space.reserves if q["role"] == role), None)
+            if base is not None:   # the people's boxes the kit itself drew over the reserve
+                kb = base["kept"]
+                g = np.array([[a, b, c] for a in np.linspace(-1, 1, 7) for b in np.linspace(-1, 1, 7) for c in (-1, 0, 1)])
+                a = math.radians(kb.yaw)
+                R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+                P = kb.centre + (g * kb.half) @ R.T
+                for o in self.space.kept:
+                    if o is not kb and o.kind in ("person", "access"):
+                        ao = math.radians(o.yaw)
+                        Ro = np.array([[math.cos(ao), -math.sin(ao), 0], [math.sin(ao), math.cos(ao), 0], [0, 0, 1]])
+                        if (np.abs((P - o.centre) @ Ro) <= o.half).all(1).any():
+                            ok.add(o.id)
+        return ok
+
+    # ------------------------------------------------------------------ the tests a pose is put to
+    def check(self, t: Thing, p: Posed, ctx: Ctx, on: str | None = None, floor=True, against=(), allow=()):
+        """What stops the thing standing here, or None: the room's fabric, a piece standing in the room, a thing
+        placed before it, a box kept clear."""
+        sp = self.space
+        if (c := sp.cuts(p, floor, against)):
+            return no("CUTS_ROOM", c)
+        if (m := sp.meets_standing(p)):
+            return no("TAKEN", f"{m[0]} stands there", by=m[0], how=m[1])
+        lo, hi = p.box()
+        for oid, o in ctx.placed.items():
+            if oid == t.id:
+                continue
+            olo, ohi = o.box()
+            if (olo > hi + 0.02).any() or (ohi < lo - 0.02).any():
+                continue
+            rest = on == oid or ctx.on.get(oid) == t.id
+            got = clash.meets(p, o, resting=rest)
+            if got and got[0] == "inside" and (rest or t.parent == oid or self.things[oid].parent == t.id):
+                continue   # under its table's top, in its basket: where its own relation puts it
+            if got:
+                return no("MEETS", f"it meets {oid}", by=oid, how=got[0])
+        allow = set(allow) | {k.id for k in ctx.users if k.of == t.id}
+        k = sp.kept_hit(p, allow)
+        if k is None:
+            for u in ctx.users:
+                if u.id not in allow and u.near(lo, hi) and u.holds(p.tris()):
+                    k = u
+                    break
+        if k is not None:
+            words = {"person": "where a person stands", "way": "on a way its people walk", "view": "in a view's eye",
+                     "reserve": "in a place the kit reserved (`fills` or `takes` it)", "access": "where a person "
+                     "stands to use a reserve", "user": f"where {k.of}'s user stands"}[k.kind]
+            return no("KEPT_FREE", f"it stands {words}: {k.id}", by=k.of or k.id)
+        return None
+
+    def user_spots(self, t: Thing, p: Posed, ctx: Ctx):
+        """Where the thing's users stand, each a box kept clear; a Why where one has no room to stand."""
+        out = []
+        for n, name in enumerate(t.users):
+            spots = self._user_spot(t, p, name)
+            good = None
+            for q in spots:
+                k = person(f"{t.id} user {n + 1}", q, "user", t.id)
+                if self._box_free(k, ctx, skip=t.id):
+                    good = k
+                    break
+            if good is None:
+                return no("NO_ROOM_TO_USE", f"no room for a person to stand at its {name}")
+            out.append(good)
+        return out
+
+    def _user_spot(self, t: Thing, p: Posed, name) -> list:
+        if isinstance(name, (list, tuple)):
+            return [[float(name[0]), float(name[1]), p.at[2]]]
+        front = t.raw.get("front") or "-y"
+        if name == "side":   # a seat is entered from its left or its right: either side free serves
+            fr = SIDES[front]
+            sides = [k for k, v in SIDES.items() if abs(v[0] * fr[0] + v[1] * fr[1]) < 0.5]
+            dirs = [p.side(k) for k in sides]
+        elif name in ("front", "back"):
+            f = p.side(front)
+            dirs = [f if name == "front" else (-f[0], -f[1])]
+        else:
+            dirs = [COMPASS[name]]
+        lo, hi = p.box()
+        c = ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2)
+        out = []
+        for f in dirs:
+            half = (hi[0] - lo[0]) / 2 if abs(f[0]) > abs(f[1]) else (hi[1] - lo[1]) / 2
+            r = half + RADIUS + 0.06
+            out.append([c[0] + f[0] * r, c[1] + f[1] * r, float(p.at[2])])
+        return out
+
+    def _box_free(self, k: Kept, ctx: Ctx, skip=None) -> bool:
+        """Whether a person's standing room is clear of the room's fabric over the floor and of what stands."""
+        sp = self.space
+        lo, hi = k.centre - k.half, k.centre + k.half
+        m = ((sp.fab_hi >= lo) & (sp.fab_lo <= hi)).all(1)
+        up = np.array([0.0, 0.0, 0.03])
+        if m.any() and tris_in_box(sp.fab[m], k.centre + up, k.half - up - 1e-4):
+            return False
+        for st in sp.standing.values():
+            slo, shi = st.box()
+            if not ((slo > hi).any() or (shi < lo).any()) and k.holds(st.tris()):
+                return False
+        for oid, o in ctx.placed.items():
+            olo, ohi = o.box()
+            if oid != skip and not ((olo > hi).any() or (ohi < lo).any()) and k.holds(o.tris()):
+                return False
+        return True
+
+    # ------------------------------------------------------------------ each relation's places
+    def places(self, t: Thing, ctx: Ctx):
+        """The places the thing's relation gives, best first: (Posed, what it rests on, notes, allow). A thing
+        with one place gives one. Raises Unplaced when its own words cannot be met."""
+        yield from getattr(self, "_" + t.kind)(t, ctx)
+
+    def _rest(self, t: Thing, p: Posed, z: float, on: Posed | None = None, **kw) -> Posed:
+        zz, why = self.space.rest(p, z, on, **kw)
+        if zz is None:
+            raise Unplaced(un("NO_SUPPORT", why))
+        return p.moved((p.at[0], p.at[1], zz))
+
+    def _from(self, t: Thing, ctx: Ctx):
+        r = t.raw["from"]
+        d = self._datum(r["of"], ctx)
+        dx, dy = r.get("d") or [0, 0]
+        at = [d[0] + dx, d[1] + dy, d[2]]
+        p = self._posed(t, at, self._yaw(t, ctx, at, 0.0))
+        yield self._rest(t, p, d[2], down=4.0), None, [], self._allow(t, ctx)
+
+    def _fills(self, t: Thing, ctx: Ctx):
+        role = t.raw["fills"]
+        rows = [q for q in self.space.reserves if q["role"] == role]
+        if not rows:
+            raise Unplaced(Why("NO_RESERVE", f"it fills '{role}', and the kit reserved no such role here "
+                               f"({sorted(q['role'] for q in self.space.reserves)})", "input"))
+        if rows[0]["kind"] != "object":
+            raise Unplaced(Why("RESERVE_FOR_A_PERSON", f"'{role}' is where a person stands, never a place for a "
+                               "thing", "input"))
+        q = next((q for q in rows if q["id"] not in ctx.filled), None)
+        if q is None:
+            raise Unplaced(no("RESERVE_TAKEN", f"the reserve '{role}' is filled already: one thing fills a reserve"))
+        w, d, _h = t.body.size
+        ew, ed = q["extent"][:2]
+        if min(w, d) > min(ew, ed) + 0.12 or max(w, d) > max(ew, ed) + 0.2:
+            raise Unplaced(no("RESERVE_TOO_SMALL", f"it is {max(w, d):.2f} x {min(w, d):.2f} m and the reserve "
+                              f"{max(ew, ed):.2f} x {min(ew, ed):.2f} m: a piece that size, or this one on a wall "
+                              f"face near it with `takes: {role}`", thing=[w, d], reserve=[ew, ed]))
+        quarter = 90.0 if (w > d) != (ew > ed) else 0.0
+        yaw = math.degrees(q["position"][3]) + quarter + float(t.raw.get("turn") or 0.0)
+        p = self._posed(t, q["position"][:3], yaw)
+        p = self._rest(t, p, q["position"][2])
+        allow = self._allow(t, ctx) | {f"kit: check {k}" for k in self.space.checks}
+        yield p, None, [("slot", q["id"])], allow
+
+    def _on_room(self, t: Thing, ctx: Ctx):
+        r = t.raw
+        d = self._datum(r.get("near") or "centre", ctx)
+        dx, dy = r.get("d") or [0, 0]
+        at = [d[0] + dx, d[1] + dy, d[2]]
+        yaw = self._yaw(t, ctx, at, float(r.get("turn") or 0.0))
+        p = self._posed(t, at, yaw)
+        h = float(r.get("height") or 1.0)
+        zz, why = self.space.rest(p, d[2] + h, up=0.05, down=h - 0.1)
+        if zz is None:
+            raise Unplaced(no("NO_TOP", f"the room has no top under this whole spot below {h:.2f} m ({why})"))
+        yield p.moved((at[0], at[1], zz)), None, [], self._allow(t, ctx)
+
+    def _on(self, t: Thing, ctx: Ctx):
+        r = t.raw
+        o = self._parent(r["on"], ctx)
+        lo, hi = o.box()
+        b = o.body
+        yaw = None
+        if r.get("before"):   # at the top's edge before a seat: a place laid for its sitter, in the top's own frame
+            seat = self._parent(r["before"], ctx)
+            bl = o.local(seat.at)[:2]
+            cl = (b.lo[:2] + b.hi[:2]) / 2
+            out = np.array([max(b.lo[0] - bl[0], bl[0] - b.hi[0], 0.0), max(b.lo[1] - bl[1], bl[1] - b.hi[1], 0.0)])
+            ax = int(out[1] > out[0]) if out.any() else int(abs(bl[1] - cl[1]) > abs(bl[0] - cl[0]))
+            w, d, _ = t.body.size
+            own = (w, d)
+            quarter = r.get("yaw") is None and own[ax] > own[1 - ax]   # its long side along that edge
+            yaw = o.yaw + (90.0 if quarter else 0.0)
+            e = (own[1], own[0]) if quarter else own
+            half = (b.hi[ax] - b.lo[ax]) / 2 - e[ax] / 2 - float(r.get("inset") or 0.12)
+            c = cl.copy()
+            c[ax] += math.copysign(half, bl[ax] - cl[ax])
+            c[1 - ax] = min(max(bl[1 - ax], b.lo[1 - ax] + 0.2), b.hi[1 - ax] - 0.2) + float(r.get("along") or 0.0)
+            x, y = o.world([c[0], c[1], 0.0])[:2]
+        elif r.get("where_own"):   # across the supporter's own top, as a maker laid it
+            u, v = r["where_own"]
+            x, y = o.world([b.lo[0] + u * (b.hi[0] - b.lo[0]), b.lo[1] + v * (b.hi[1] - b.lo[1]), 0.0])[:2]
+        else:
+            u, v = r.get("where") or [0.5, 0.5]
+            x, y = float(lo[0] + u * (hi[0] - lo[0])), float(lo[1] + v * (hi[1] - lo[1]))
+        if r.get("turn_own") is not None:
+            yaw = o.yaw + float(r["turn_own"])
+        yaw = self._yaw(t, ctx, (x, y), 0.0 if yaw is None else yaw)
+        p = self._posed(t, (x, y, hi[2]), yaw)
+        if r.get("up") is not None:      # the board the maker laid it on
+            z, up, down = float(o.at[2]) + float(r["up"]), 0.12, 0.3
+        elif r.get("z") is not None:     # the face of it nearest this height
+            z, up, down = float(r["z"]), 0.3, 0.3
+        else:                            # the highest face of it under each point: its top, a basket's floor
+            z, up, down = float(hi[2]), 0.05, float(hi[2] - lo[2]) + 0.05
+        zz, why = self.space.rest(p, z, o, up, down)
+        if zz is None:
+            raise Unplaced(un("NO_SUPPORT" if "nothing" in why else "PART_SUPPORT",
+                              f"{why} on {r['on']}" + (": it overhangs the edge" if "nothing" not in why else "")))
+        yield p.moved((x, y, zz)), r["on"], [], self._allow(t, ctx)
+
+    def _at(self, t: Thing, ctx: Ctx):
+        r, at = t.raw, t.raw["at"]
+        o = self._parent(at["of"], ctx)
+        side = at["side"]
+        own_side = side in SIDES
+        if not own_side and side not in COMPASS:
+            raise Unplaced(Why("BAD_SIDE", f"a side '{side}': n, e, s, w of the room, or the neighbour's own -y, +y, "
+                               "-x, +x", "input"))
+        d = np.asarray(o.side(side) if own_side else COMPASS[side])
+        # `along` runs the way makers' arrangements are measured: for a thing's own side, its own +y (sides +x, -x)
+        # or its own +x (sides +y, -y) from its middle; for a side of the room, to the left of the way out from it
+        al = np.asarray(o.side("+y" if side in ("+x", "-x") else "+x") if own_side else (-d[1], d[0]))
+        off_along = float(at.get("along") or 0.0)
+        front = r.get("front") or "-y"
+        walls = list((r.get("walls") or {}).items())
+        if r.get("turn_own") is not None:
+            yaw = o.yaw + float(r["turn_own"])
+        elif walls:      # beside its neighbour on their wall: its back to that wall
+            f = self._face(walls[0][0], o.at)
+            yaw = yaw_to(f.into, front) if f is not None else 0.0
+        elif t.users:    # what a person uses faces its neighbour; a crate or a barrel beside one does not turn
+            yaw = yaw_to(-d, front)
+        else:
+            yaw = 0.0
+        yaw = self._yaw(t, ctx, o.at, yaw)
+        base_on = ctx.on.get(at["of"]) if at["of"] in ctx.placed else None
+        sup = ctx.placed.get(base_on) if base_on else None
+        olo, ohi = o.box()
+        oc = np.array([(olo[0] + ohi[0]) / 2, (olo[1] + ohi[1]) / 2])
+        p = self._posed(t, (0, 0, 0), yaw)
+        mine = reach(p, -d)
+        notes = []
+        if at.get("off") is not None:    # as its maker stood it: that far out from the anchor's own side
+            half = ((o.body.hi[0] - o.body.lo[0]) if side in ("+x", "-x") else (o.body.hi[1] - o.body.lo[1])) / 2 \
+                if own_side else reach(o, d)
+            xy = o.at[:2] + d * (half + float(at["off"])) + al * off_along
+            p = p.moved((xy[0], xy[1], o.at[2]))
+            k = 0
+            while clash.crossing(p.tris(), o.tris()) and k < 50:   # then clear of it
+                k += 1
+                p = p.moved(p.at + np.array([d[0], d[1], 0.0]) * 0.01)
+            if k >= 50:
+                raise Unplaced(no("NOT_CLEAR", "it could not be drawn clear of its neighbour"))
+        else:                            # drawn in to its neighbour's real shape, then its gap
+            gap = float(at.get("gap") or 0.0)
+            start = reach(o, d) + mine + 0.3
+            xy = o.at[:2] + d * start + al * off_along
+            p = p.moved((xy[0], xy[1], o.at[2]))
+            pts = p.points()
+            tt, _, _ = o.rays().cast(pts, (-d[0], -d[1], 0.0), start + 1.0)
+            if np.isfinite(tt).any():
+                xy = xy - d * (float(tt.min()) - 0.003 - gap)
+                p = p.moved((xy[0], xy[1], o.at[2]))
+            else:   # its rays passed its neighbour (under a top, between legs): set at the neighbour's own edge
+                xy = oc + d * (reach(o, d) - float((o.at[:2] - oc) @ d) + mine + 0.02 + gap) + al * off_along
+                p = p.moved((xy[0], xy[1], o.at[2]))
+                k = 0
+                while clash.crossing(p.tris(), o.tris()) and k < 40:
+                    k += 1
+                    p = p.moved(p.at + np.array([d[0], d[1], 0.0]) * 0.01)
+                if k >= 40:
+                    raise Unplaced(no("NO_PLACE_BESIDE", "no place beside its neighbour on this side"))
+            against = []
+            for w, dist in walls:        # and set to the wall they share
+                f = self._face(w, o.at)
+                if f is None:
+                    continue
+                into = np.asarray(f.into)
+                # from where it stands along the wall, out to before the face's own line, then in to the fabric
+                out = float((np.asarray(f.a) - p.at[:2]) @ into) + reach(p, -into) + 0.3
+                q = p.moved((p.at[0] + into[0] * out, p.at[1] + into[1] * out, p.at[2]))
+                tt, _, _ = self.space.fab_rays.cast(q.points(), (-into[0], -into[1], 0.0), 2.0)
+                if np.isfinite(tt).any():
+                    xy = q.at[:2] - into * (float(tt.min()) - 0.003 - float(dist))
+                    p = p.moved((xy[0], xy[1], p.at[2]))
+                against.append((f.a, f.into))
+            plo, phi = p.box()
+            away = max(plo[0] - ohi[0], olo[0] - phi[0], plo[1] - ohi[1], olo[1] - phi[1])
+            tol = float(r.get("tolerance") or BESIDE)
+            if away > gap + tol:
+                raise Unplaced(no("NOT_BESIDE", f"the nearest it stands to its neighbour is {away:.2f} m off",
+                                  away=round(away, 3), allowed=gap + tol))
+            notes += [("against", against)] if against else []
+        z_ref = float(o.at[2]) if sup is None else float(p.at[2])
+        if sup is not None:
+            p = self._rest(t, p, float(o.at[2]) + 0.02, sup, up=0.1, down=0.3)
+        else:
+            p = self._rest(t, p, z_ref)
+        yield p, base_on, notes, self._allow(t, ctx)
+
+    def _wall_thing(self, t: Thing, ctx: Ctx, f, near, hung: float | None):
+        """The places along one wall face for the thing, its back to the wall, nearest the datum first."""
+        r = t.raw
+        front = r.get("front") or "-y"
+        into, tan = np.asarray(f.into), np.asarray(f.tan)
+        a = np.asarray(f.a)
+        z0 = f.floor if hung is None else float(near[2]) + hung
+        yaw = self._yaw(t, ctx, near, yaw_to(into, front))
+        p0 = self._posed(t, (0, 0, 0), yaw)
+        back, fore = reach(p0, -into), reach(p0, into)
+        half = max(reach(p0, tan), reach(p0, -tan))
+        height = t.body.size[2]
+        if 2 * half > f.length + 0.02:
+            raise Unplaced(no("FACE_TOO_SHORT", f"it is {2 * half:.2f} m along the wall and the face {f.label} is "
+                              f"{f.length:.2f} m", thing=round(2 * half, 3), face=round(f.length, 3)))
+        gap = float(next(iter(r.get("walls", {"": 0}).values())) or 0.0) if hung is None else 0.0
+        dxy = r.get("d") or [0, 0]
+        q = np.asarray(near[:2], float) + np.asarray(dxy, float)
+        want = float((q - a) @ tan) if r.get("run") != "centre" else f.length / 2
+        lo_u, hi_u = half, f.length - half
+        want = min(max(want, lo_u), hi_u)
+        us = [want]
+        k = 1
+        while want - k * STEP >= lo_u - 1e-9 or want + k * STEP <= hi_u + 1e-9:
+            us += [u for u in (want + k * STEP, want - k * STEP) if lo_u - 1e-9 <= u <= hi_u + 1e-9]
+            k += 1
+        any_back = r.get("backing") == "any"
+        allow = self._allow(t, ctx)
+        for u in us:
+            # set off the wall by what is proud of it over the thing's own height here, then drawn in to the real
+            # fabric: its back meets what is truly there (the plinth, the skirting, the wall)
+            proud = max([b["depth"] for b in f.proud if b["z"][0] < z0 - f.floor + height and b["z"][1] > z0 - f.floor
+                         and b["along"][0] < u + half and b["along"][1] > u - half], default=0.0)
+            if hung is None and f.floor_depth is not None and len(f.us):
+                j = np.flatnonzero(np.abs(f.us - u) <= half + 0.05)
+                if len(j) and float(f.floor_depth[j].min()) < back + fore + gap - 0.1:
+                    self._why(t, f"the floor before the wall is {float(f.floor_depth[j].min()):.2f} m deep and it "
+                              f"is {back + fore:.2f} m")
+                    continue
+            xy = a + tan * u + into * (back + proud + 0.25)
+            p = p0.moved((xy[0], xy[1], z0))
+            pts = p.points()
+            tt, _, _ = self.space.fab_rays.cast(pts, (-into[0], -into[1], 0.0), 1.5)
+            if not np.isfinite(tt).any():
+                self._why(t, "no wall behind it")
+                continue
+            xy = xy - into * (float(tt.min()) - 0.003 - gap)
+            stand_off = float((xy - a) @ into) - back
+            if stand_off > 0.3 + proud:
+                self._why(t, "the room itself stands before the face")
+                continue
+            if not any_back:   # the wall is behind most of its back, not a window or a doorway
+                near_wall = np.isfinite(tt) & (tt <= float(tt.min()) + 0.12 + f.relief)
+                rear = (pts[:, :2] - (a + tan * u + into * (back + proud + 0.25))) @ into < -back + 0.06
+                if rear.any() and near_wall[rear].mean() < 0.4:
+                    self._why(t, "the wall is not behind it here (an opening, a window, a post)")
+                    continue
+            p = p.moved((xy[0], xy[1], z0))
+            if hung is None:
+                zz, why = self.space.rest(p, f.floor)
+                if zz is None:
+                    self._why(t, why)
+                    continue
+                p = p.moved((xy[0], xy[1], zz))
+            why = self.check(t, p, ctx, floor=hung is None, against=[(f.a, f.into)], allow=allow)
+            if why is not None:
+                self._why(t, why.text, why.measure.get("by"))
+                continue
+            notes = [("against", [(f.a, f.into)]), ("face", f.label)]
+            if abs(u - want) > STEP:
+                notes.append(("moved", round(abs(u - want), 2)))
+            yield p, None, notes, allow
+
+    def _walls(self, t: Thing, ctx: Ctx):
+        r = t.raw
+        walls = list(r["walls"].items())
+        near = self._datum(r.get("near") or "centre", ctx)
+        f = self._face(walls[0][0], near)
+        if f is None:
+            raise Unplaced(no("NO_WALL", "no standing wall face on that side"))
+        if len(walls) == 1:
+            yield from self._wall_thing(t, ctx, f, near, None)
+            return
+        # a corner: against the first wall at the end where the second wall is, drawn in to it
+        g = self._face(walls[1][0], near)
+        if g is None:
+            raise Unplaced(no("NO_WALL", "no standing wall face on the second side"))
+        g_into = np.asarray(g.into)
+        end = f.length if (np.asarray(f.tan) @ -g_into) > 0 else 0.0
+        corner = np.asarray(f.a) + np.asarray(f.tan) * end
+        for p, on, notes, allow in self._wall_thing(Thing(t.id, dict(r, near=None, d=None, run=None), t.kind, body=t.body,
+                                                          users=t.users, takes=t.takes), ctx, f,
+                                                    [corner[0], corner[1], near[2]], None):
+            tt, _, _ = self.space.fab_rays.cast(p.points(), (-g_into[0], -g_into[1], 0.0), 1.2)
+            if not np.isfinite(tt).any():
+                self._why(t, "the second wall is not beside it here")
+                continue
+            xy = p.at[:2] - g_into * (float(tt.min()) - 0.003 - float(walls[1][1] or 0.0))
+            q = p.moved((xy[0], xy[1], p.at[2]))
+            zz, why = self.space.rest(q, f.floor)
+            if zz is None:
+                self._why(t, why)
+                continue
+            q = q.moved((xy[0], xy[1], zz))
+            against = [(f.a, f.into), (g.a, g.into)]
+            why = self.check(t, q, ctx, against=against, allow=allow)
+            if why is not None:
+                self._why(t, why.text, why.measure.get("by"))
+                continue
+            yield q, on, [("against", against), ("face", f.label)], allow
+            return
+        return
+
+    def _hung(self, t: Thing, ctx: Ctx):
+        r = t.raw
+        near = self._datum(r.get("near") or "centre", ctx)
+        f = self._face(r["hung"]["wall"], near)
+        if f is None:
+            raise Unplaced(no("NO_WALL", "no standing wall face on that side"))
+        yield from self._wall_thing(t, ctx, f, [near[0], near[1], f.floor], float(r["hung"].get("height") or 1.5))
+
+    # ------------------------------------------------------------------ a whole group
+    def propose(self, root: str, ctx: Ctx):
+        """Each way the root and everything placed by it can stand together, best first: (the context with them
+        in it, {id: (result words)}). A required member that cannot stand fails the root's place, and the next
+        is tried; an optional one is left out and said."""
+        t = self.things[root]
+        self.tried.pop(root, None)
+        self.blockers.pop(root, None)
+        self.last.pop(root, None)
+        self.partial.pop(root, None)
+        try:
+            for p, on, notes, allow in self.places(t, ctx):
+                c = ctx.copy()
+                got = self._accept(t, p, on, notes, allow, c)
+                if isinstance(got, Why):
+                    self._why(t, got.text, got.measure.get("by"))
+                    continue
+                res = {root: dict(pose=p, on=on, notes=notes, whys=[])}
+                fail = self._members(t, c, res)
+                if fail is not None:
+                    self._why(t, f"of its group, {fail[0]}: {fail[1].text}", fail[1].measure.get("by"))
+                    if root not in self.partial:   # said as it is: the root stands, the member is told why not
+                        c2 = ctx.copy()
+                        self._accept(t, p, on, notes, allow, c2)
+                        res2 = {root: dict(pose=p, on=on, notes=notes, whys=[])}
+                        self._members(t, c2, res2, strict=False)
+                        self.partial[root] = (c2, res2)
+                    continue
+                yield c, res
+        except Unplaced as e:
+            self.tried.setdefault(root, {})[e.why.text] = 1
+            self.last[root] = e.why
+            if e.why.measure.get("by"):
+                self.blockers.setdefault(root, set()).add(e.why.measure["by"])
+
+    def _accept(self, t: Thing, p: Posed, on, notes, allow, c: Ctx):
+        """The thing checked where its relation put it and taken into the context, or the Why that stops it."""
+        hung = t.kind == "hung"
+        against = next((v for k, v in notes if k == "against"), ())
+        if t.kind not in ("walls", "hung"):   # a wall thing's places are checked as they are found
+            why = self.check(t, p, c, on=on, floor=not hung, against=against, allow=allow)
+            if why is not None:
+                return why
+        users = self.user_spots(t, p, c)
+        if isinstance(users, Why):
+            return users
+        c.placed[t.id] = p
+        c.on[t.id] = on
+        c.users += users
+        for k, v in notes:
+            if k == "slot":
+                c.filled.add(v)
+        for role in t.takes:
+            q = next((q for q in self.space.reserves if q["role"] == role and q["id"] not in c.filled), None)
+            if q is not None:
+                c.filled.add(q["id"])
+        return None
+
+    def _members(self, t: Thing, c: Ctx, res: dict, strict: bool = True):
+        """Every thing placed by t, and by those, put in the context; (id, Why) of the first required one that
+        cannot stand (`strict`), or each such one given its own row and the rest gone on with."""
+        for mid in t.members:
+            m = self.things[mid]
+            why = None
+            try:
+                p, on, notes, allow = next(self.places(m, c))
+                why = self._accept(m, p, on, notes, allow, c)
+            except Unplaced as e:
+                why = e.why
+            except StopIteration:
+                why = no("NO_PLACE", "no place for it")
+            if why is None:
+                res[mid] = dict(pose=p, on=on, notes=notes, whys=[])
+                fail = self._members(m, c, res, strict)
+                if fail is not None:
+                    return fail
+            elif m.optional or not strict:
+                res[mid] = dict(pose=None, whys=[why])
+                self._drop(m, res)
+            else:
+                return mid, why
+        return None
+
+    def _drop(self, t: Thing, res: dict):
+        for mid in t.members:
+            res[mid] = dict(pose=None, whys=[no("DATUM_NOT_PLACED", f"{t.id}, which it is placed by, was not placed")])
+            self._drop(self.things[mid], res)
+
+    def said(self, tid: str) -> str:
+        """Why no place was found for a thing, in words: each reason and at how many places."""
+        d = self.tried.get(tid) or {}
+        return ", ".join(f"{k} (at {n} place{'s' if n > 1 else ''})" if n > 1 else k
+                         for k, n in sorted(d.items(), key=lambda kv: -kv[1])[:4])
+
+
+class Unplaced(Exception):
+    def __init__(self, why: Why):
+        super().__init__(why.text)
+        self.why = why
+
+

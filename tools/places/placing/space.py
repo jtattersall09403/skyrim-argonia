@@ -1,0 +1,240 @@
+"""A room as a place to put things: its scene, its survey, what stands in it, and the tests every proposal is
+put to (does it rest, does it cut the room, does it share space with what stands there or with a box kept clear).
+
+Lengths in metres, turns in degrees.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import clash
+from .body import Body, Posed
+from .geom import Rays, tris_in_box
+from .survey import CELL, Survey
+
+RADIUS, HEIGHT = 32 / 70, 128 / 70   # a person, as the kit measures one (review/headroom.py)
+SEAT = 0.035      # a foot this near the height the thing rests at is seated
+DIP = 0.085       # the floor may fall this far under a part of a thing's bed (a gutter, a joint): the kit's band
+REACH_UP, REACH_DOWN = 0.35, 0.6
+
+
+@dataclass
+class Kept:
+    """A box of the room kept clear: where a person stands, a reserve nothing has filled, a view's eye."""
+    id: str
+    kind: str            # "person", "reserve", "access", "view", "way", "user"
+    centre: np.ndarray
+    half: np.ndarray
+    yaw: float = 0.0
+    role: str | None = None
+    key: str | None = None      # a reserve's own key (a role may be reserved more than once)
+    of: str | None = None       # the thing whose user stands here
+
+    def holds(self, tris) -> int:
+        return tris_in_box(tris, self.centre, self.half - 1e-4, self.yaw)
+
+    def near(self, lo, hi) -> bool:
+        r = float(np.hypot(self.half[0], self.half[1]))
+        return not (self.centre[0] - r > hi[0] or self.centre[0] + r < lo[0] or self.centre[1] - r > hi[1]
+                    or self.centre[1] + r < lo[1] or self.centre[2] - self.half[2] > hi[2]
+                    or self.centre[2] + self.half[2] < lo[2])
+
+
+def person(name: str, p, kind: str = "person", of=None) -> Kept:
+    return Kept(name, kind, np.array([p[0], p[1], p[2] + 0.03 + (HEIGHT - 0.06) / 2]),
+                np.array([RADIUS, RADIUS, (HEIGHT - 0.06) / 2]), of=of)
+
+
+class Space:
+    def __init__(self, scene, survey: Survey | None = None):
+        self.scene = scene
+        self.survey = survey or Survey(scene.fabric, scene.fabric_solid, scene.marks)
+        fab = scene.fabric if scene.fabric_solid is None else np.concatenate((scene.fabric, scene.fabric_solid))
+        self.fab = np.asarray(fab, float)
+        self.fab_lo, self.fab_hi = (self.fab.min(1), self.fab.max(1)) if len(self.fab) else (np.zeros((0, 3)),) * 2
+        self.fab_rays: Rays = self.survey.rays if len(self.fab) else Rays(self.fab)
+        self.standing = {p.id: Posed(Body.measure(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
+        self.kept: list[Kept] = []
+        self.reserves: list[dict] = []
+        self._people()
+
+    # ---- the boxes kept clear ----
+    def _people(self):
+        sc = self.scene
+        checks = sc.programme.get("checks")
+        spots = {"arrival": sc.marks["arrival"]} if "arrival" in sc.marks else {}
+        spots.update({k: v for k, v in (checks.items() if checks is not None else sc.marks.items()) if k != "arrival"})
+        self.checks = {k: [float(x) for x in v[:3]] for k, v in spots.items()}
+        for name, p in self.checks.items():
+            self.kept.append(person("kit: arrival" if name == "arrival" else f"kit: check {name}", p))
+        for name, line in (sc.programme.get("routes") or {}).items():   # the ways its people walk
+            for n, q in enumerate(line):
+                self.kept.append(person(f"kit: route {name} {n}", q, "way"))
+        for row in _reservations(sc):
+            c = np.array([row["position"][0], row["position"][1], row["position"][2] + row["extent"][2] / 2])
+            k = Kept("kit:" + row["role"], "reserve" if row["kind"] == "object" else "access", c,
+                     np.array(row["extent"]) / 2, math.degrees(row["position"][3]), row["role"], row["id"])
+            self.kept.append(k)
+            self.reserves.append(dict(row, kept=k))
+        for name, v in (sc.programme.get("views") or {}).items():   # the kit judges the room from these eyes
+            eye = v[0]
+            h = self.heights(np.array([[eye[0], eye[1]]]), eye[2] - 1.3)[0]
+            if np.isfinite(h):
+                top = eye[2] + 0.15
+                self.kept.append(Kept(f"kit: view {name}", "view", np.array([eye[0], eye[1], (h + top) / 2]),
+                                      np.array([0.15, 0.15, (top - h) / 2])))
+
+    # ---- named points ----
+    def datum(self, name: str, placed: dict | None = None):
+        """A named point of the room, of a piece standing in it or of a thing already placed: [x, y, z]."""
+        name = str(name)
+        if placed and name in placed:
+            return [float(v) for v in placed[name].at]
+        st = self.scene.piece(name)
+        if st is not None:
+            lo, hi = self.standing[st.id].box()
+            return [float((lo[0] + hi[0]) / 2), float((lo[1] + hi[1]) / 2), float(lo[2])]
+        sv = self.survey
+        f = next((f for f in sv.faces if name in (f.label, f.id)), None)
+        if f is not None:
+            return [f.mid[0], f.mid[1], f.floor]
+        marks = self.checks
+        if name in ("arrival", "door") and "arrival" in marks:
+            return list(marks["arrival"])
+        if name == "centre":
+            fl = [s for s in sv.surfaces if s.kind == "floor"]
+            if fl:
+                big = max(fl, key=lambda s: s.area)
+                c = sv.centre(big.ij.mean(0))
+                return [float(c[0]), float(c[1]), big.z]
+        kind, _, key = name.partition(":")
+        if kind == "check" and key in marks:
+            return list(marks[key])
+        if kind == "kit":
+            q = next((q for q in self.reserves if q["role"] == key), None)
+            if q:
+                return [float(v) for v in q["position"][:3]]
+        if kind == "view" and key in (self.scene.programme.get("views") or {}):
+            v = self.scene.programme["views"][key][0]
+            return [float(v[0]), float(v[1]), float(v[2]) - 1.5]
+        return None
+
+    def datums(self) -> dict:
+        out = {"arrival": 1, "centre": 1}
+        out.update({f"check:{k}": 1 for k in self.checks if k != "arrival"})
+        out.update({f"kit:{q['role']}": 1 for q in self.reserves})
+        out.update({f"view:{k}": 1 for k in (self.scene.programme.get("views") or {})})
+        return sorted(out)
+
+    # ---- support ----
+    def heights(self, xy, z, up: float = REACH_UP, down: float = REACH_DOWN, on: Posed | None = None) -> np.ndarray:
+        """The height of what is under each plan point, looked for from `up` over z to `down` under it: the room's
+        fabric, or one thing's own triangles when `on` gives it. nan where nothing is."""
+        xy = np.asarray(xy, float).reshape(-1, 2)
+        zz = np.broadcast_to(np.asarray(z, float), (len(xy),))
+        o = np.column_stack((xy, zz + up))
+        t, _, _ = (on.rays() if on is not None else self.fab_rays).cast(o, (0.0, 0.0, -1.0), up + down)
+        return np.where(np.isfinite(t), zz + up - t, np.nan)
+
+    def rest(self, p: Posed, z: float, on: Posed | None = None, up: float = REACH_UP, down: float = REACH_DOWN):
+        """Where the thing rests when set down about height z: (the height its own origin takes, None) or
+        (None, why). Its feet are read one by one, a flat underside by its quarters, as the kit's bearing test
+        reads a reserve (review/bearing.py), on the thing's own contact patches."""
+        b = p.body
+        feet = p.feet()
+        h = self.heights(feet[:, :2], z, up, down, on)
+        got = np.isfinite(h)
+        if not got.any():
+            return None, "nothing under it"
+        top = float(np.nanmax(h))
+        if b.flat:   # a rug, scattered hay: it lies on the floor as the floor lies
+            if got.mean() < 0.6:
+                return None, f"floor under {got.mean():.0%} of it"
+            return float(np.nanmedian(h)) - b.bed_z + 0.004, None
+        present = got & (h >= top - DIP)
+        seated = got & (h >= top - SEAT)
+        if b.slab:
+            if present.mean() < 0.79:
+                return None, f"floor under {present.mean():.0%} of its underside"
+            loc = b.feet - (b.lo[:2] + b.hi[:2]) / 2
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    q = (loc[:, 0] * sx >= 0) & (loc[:, 1] * sy >= 0)
+                    if q.any() and (present[q].mean() < 0.58 or seated[q].mean() < 0.3):
+                        return None, "one corner of it is over nothing" if present[q].mean() < 0.58 \
+                            else f"the floor under it is not level (it varies {top - float(np.nanmin(h[got])):.2f} m)"
+        else:
+            for k in np.unique(b.foot):
+                q = b.foot == k
+                if seated[q].mean() < 0.5:
+                    return None, "a foot of it is over nothing" if not present[q].any() \
+                        else f"a foot of it hangs {top - float(np.nanmax(h[q])):.2f} m over the floor"
+        return top - b.bed_z + 0.003, None
+
+    # ---- clear of the room ----
+    def cuts(self, p: Posed, floor: bool = True, against=()) -> str | None:
+        """What of the room's own fabric the thing shares space with, in words, or None. `floor`: it stands on
+        what is under it, which is not counted. `against`: [(point, into)] wall planes it is set to, whose own
+        surface is not counted."""
+        lo, hi = p.box()
+        m = ((self.fab_hi >= lo - 0.05) & (self.fab_lo <= hi + 0.05)).all(1)
+        if m.any() and clash.crossing(p.tris(), self.fab[m], floor=lo[2] + 0.02 if floor else None):
+            return "the room's own fabric crosses it"
+        pts = p.points()
+        c0, half = (lo + hi) / 2, ((hi - lo) / 2).clip(1e-6)
+        core = c0 + (pts - c0) * ((half - 0.07).clip(0.0) / half)
+        if floor:
+            core = core[core[:, 2] > lo[2] + 0.05]
+        for q, into in against:
+            core = core[(core[:, :2] - np.asarray(q)[:2]) @ np.asarray(into) > 0.06]
+        sv = self.survey
+        c = np.floor((core - sv.lo) / CELL).astype(int)
+        ok = ((c >= 0) & (c < np.array(sv.shape))).all(1)
+        if ok.any() and sv.fab[c[ok, 0], c[ok, 1], c[ok, 2]].any():
+            return "the room itself stands there"
+        return None
+
+    def meets_standing(self, p: Posed, skip=()):
+        """A piece that already stands in the room and shares space with the thing: (its name, how), or None."""
+        lo, hi = p.box()
+        for sid, st in self.standing.items():
+            if sid in skip:
+                continue
+            slo, shi = st.box()
+            if (slo > hi).any() or (shi < lo).any():
+                continue
+            got = clash.meets(p, st)
+            if got:
+                return f"{sid.split('.')[-1]} ({st.body.name})", got[0]
+        return None
+
+    def kept_hit(self, p: Posed, allow=()):
+        """A box kept clear that the thing reaches into, or None. `allow`: ids it may share space with."""
+        lo, hi = p.box()
+        t = p.tris()
+        for k in self.kept:
+            if k.id in allow or (k.key and k.key in allow) or not k.near(lo, hi):
+                continue
+            if k.holds(t):
+                return k
+        return None
+
+
+def _reservations(sc) -> list:
+    """Every reserve the room's programme holds, whichever way the kit writes it (reserves with their access,
+    reserve, objects), each with the kit's own id, its kind and its sill lift (review/clearance.reservations)."""
+    prog = sc.programme or {}
+    if not any(prog.get(k) for k in ("reserves", "reserve", "objects")):
+        return []
+    from . import scene as scene_mod
+    work = sc.work
+    if work is None:
+        from tools.places import layout
+        work, _ = layout.kit_python()
+    here = __import__("os").getcwd()
+    C, _ = scene_mod.kit(work)
+    __import__("os").chdir(here)
+    return C.reservations(prog)
