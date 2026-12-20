@@ -1355,6 +1355,8 @@ def closed_buildings(refs: list[dict], bases: dict, space: str = "exterior", bun
     """Every carried building whose source placement hung a door in it and has nothing at that door's seat: closed
     and unenterable. A door whose room was not carried stays shut: its maker's non-load twin, or the maker's static of
     the leaf, at its seat, never taken out."""
+    if not any(r.get("kind") in BUILT and r.get("src") and not r.get("removed") for r in refs):
+        return []          # no carried building here (a kit's room): no maker's placement to read
     withdoor = {p["frame"]: p for v in maker_placements(bundles).values() for p in v}
     held = {id(b) for b in (door_building(d, refs, bases) for d in doors_of(refs)) if b is not None}
     out = []
@@ -1383,9 +1385,16 @@ SEAT_SCALE = 0.02   # at this near its source scale ratio
 def maker_placements(bundles: Path | None = None) -> dict:
     """{building model path: [placement]} for every source placement of a building with its door: the door's base and
     its place, turn and scale ratio in the building's own axes, the source refs named (`frame`, `leaf`)."""
-    from tools.places import xform
     if _PLACEMENTS.get(bundles) is not None:
         return _PLACEMENTS[bundles]
+    from tools.places.draft import rowcache   # every source bundle read: kept on disk by what it read, shared by lanes
+    _PLACEMENTS[bundles] = rowcache.cached("doors-maker-placements", lambda: _maker_placements(bundles),
+                                           args=str(bundles or ""))
+    return _PLACEMENTS[bundles]
+
+
+def _maker_placements(bundles: Path | None) -> dict:
+    from tools.places import xform
     out: dict = {}
     for _, lst in pairs(bundles).items():
         for p in lst:
@@ -1406,7 +1415,6 @@ def maker_placements(bundles: Path | None = None) -> dict:
                     "rel": (R.T @ np.subtract(d["pos"], f["pos"]) / sc).tolist(),
                     "turn": float((d.get("rot") or [0, 0, 0])[2]) - float((f.get("rot") or [0, 0, 0])[2]),
                     "ratio": float(d.get("scale") or 1.0) / sc})
-    _PLACEMENTS[bundles] = out
     return out
 
 

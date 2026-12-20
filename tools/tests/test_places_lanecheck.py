@@ -113,3 +113,14 @@ def test_a_rule_newer_than_the_place_owes_its_findings_as_a_levelling(tmp_path):
     assert kind == "levelling" and "new rule" in c
     L.record_mains("p", ["x"], c, tmp_path / "s", kind=kind)
     assert "a levelling" in L.mains_owed(tmp_path / "s")[0]
+
+
+def test_a_finding_of_mains_the_lane_check_no_longer_finds_is_cured(tmp_path):
+    st = tmp_path / "s"
+    L.record_mains("p", ["way p.W: p.X stands in the walk", "sign p.S: hangs in the air"], "c1", st, rule="ways")
+    # ways judged again over the changed row p.W, which it no longer finds; the sign's rule did not run
+    assert L.cure_mains("p", {"ways"}, {"p.W"}, [], st) == 1
+    owed = L.mains_owed(st)
+    assert len(owed) == 1 and "1 finding" in owed[0]
+    # found again later: recorded again
+    assert L.record_mains("p", ["way p.W: p.X stands in the walk"], "c2", st, rule="ways") == 1

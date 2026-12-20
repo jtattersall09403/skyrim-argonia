@@ -438,7 +438,9 @@ def _gap(A: np.ndarray, B: np.ndarray, step: float = 2.0) -> float:
     pa = pa[((pa >= lo) & (pa <= hi)).all(axis=1)]
     if not len(pa):
         return math.inf
-    return float(cKDTree(pb).query(pa)[0].min())
+    # a nearest point farther than the reach is never needed (the overlap box is cut by FLOAT): the search stops there
+    tree = cKDTree(pb, balanced_tree=False, compact_nodes=False)
+    return float(tree.query(pa, distance_upper_bound=2 * FLOAT)[0].min())
 
 
 _BOX: dict[int, tuple] = {}

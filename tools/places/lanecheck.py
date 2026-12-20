@@ -196,7 +196,8 @@ def owner_of(rule: str, pid: str, mb: str, repo: Path = ROOT) -> tuple[str, str]
     return (place.split(" ", 1)[1] if place else ""), "place"
 
 
-def record_mains(pid: str, found: list[str], commit: str, state: Path | None = None, kind: str = "place") -> int:
+def record_mains(pid: str, found: list[str], commit: str, state: Path | None = None, kind: str = "place",
+                 rule: str = "") -> int:
     """main's findings into the ledger, one row a place and finding (a finding already there is not written again);
     the tick readings show them as owed by the owner of that change. Returns how many were new."""
     state = state or STATE
@@ -206,7 +207,13 @@ def record_mains(pid: str, found: list[str], commit: str, state: Path | None = N
         for ln in led.read_text().splitlines():
             try:
                 r = json.loads(ln)
-                seen.add((r["place"], norm(r["finding"])))
+                key = (r["place"], norm(r.get("finding", "")))
+                if r.get("kind") == "close":
+                    seen = {k for k in seen if k[0] != r["place"]}
+                elif r.get("kind") == "cured":
+                    seen.discard(key)
+                else:
+                    seen.add(key)
             except (ValueError, KeyError):
                 continue
     new = [f for f in found if (pid, norm(f)) not in seen]
@@ -215,7 +222,7 @@ def record_mains(pid: str, found: list[str], commit: str, state: Path | None = N
         with led.open("a") as fh:
             for f in new:
                 fh.write(json.dumps({"place": pid, "finding": f, "commit": commit, "at": time.strftime("%Y-%m-%d %H:%M"),
-                                     "card": f"main-red:{pid}", "owed": kind}) + "\n")
+                                     "card": f"main-red:{pid}", "owed": kind, "rule": rule}) + "\n")
     return len(new)
 
 
@@ -232,6 +239,10 @@ def mains_owed(state: Path | None = None) -> list[str]:
             continue
         if r.get("kind") == "close":
             by.pop(r["place"], None)
+        elif r.get("kind") == "cured":
+            by[r["place"]] = [x for x in by.get(r["place"], []) if norm(x["finding"]) != norm(r["finding"])]
+            if not by[r["place"]]:
+                by.pop(r["place"])
         else:
             by.setdefault(r["place"], []).append(r)
     out = []
@@ -251,6 +262,44 @@ def close_mains(pid: str, state: Path | None = None) -> None:
     state = state or STATE
     with (state / MAINS).open("a") as fh:
         fh.write(json.dumps({"place": pid, "kind": "close", "at": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
+
+
+def cure_mains(pid: str, judged: set[str], ids: set[str], found: list[str], state: Path | None = None) -> int:
+    """main's findings of the place that this lane check judged again and no longer finds are cured: a finding naming
+    a row the branch changed, of a rule that ran, absent from what it found now. Returns how many."""
+    state = state or STATE
+    led = state / MAINS
+    if not led.exists():
+        return 0
+    now = {norm(f) for f in found}
+    named = re.compile(r"[\w.]+")
+    open_ = {}
+    for ln in led.read_text().splitlines():
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if r.get("place") != pid:
+            continue
+        if r.get("kind") == "close":
+            open_ = {}
+        elif r.get("kind") == "cured":
+            open_.pop(norm(r["finding"]), None)
+        else:
+            open_[norm(r["finding"])] = r
+    gone = [r for k, r in open_.items() if k not in now and ids & set(named.findall(r["finding"]))
+            and r.get("rule", rule_of(r["finding"])) in judged]
+    with led.open("a") as fh:
+        for r in gone:
+            fh.write(json.dumps({"place": pid, "kind": "cured", "finding": r["finding"],
+                                 "at": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
+    return len(gone)
+
+
+def rule_of(finding: str) -> str:
+    """The rule a finding written before rows carried their rule came from, by its first word."""
+    w = finding.split(" ", 1)[0]
+    return {"way": "ways", "sign": "signs", "banner": "signs", "door": "doors", "building": "doors"}.get(w, "")
 
 
 def room_spaces(files: list[str]) -> set[str]:
@@ -281,6 +330,8 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
         from tools.places.draft import check as dcheck
         from tools.places.draft import io
         io.READ_ONLY = True   # one parse a bundle for both runs
+        from tools.places import edits
+        edits.PEOPLE_LAZY = True   # read-only: every scene shares the run's one read of the place files
         scoped = dcheck.scoped
     head: list[str] = []
     by_rule: dict[str, list[str]] = {}
@@ -320,11 +371,12 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
             mine_r = [f for f in mains if f in fs]
             if mine_r:
                 commit, kind = owner_of(rule, pid, mb, repo)
-                n += record_mains(pid, mine_r, commit, kind=kind)
+                n += record_mains(pid, mine_r, commit, kind=kind, rule=rule)
                 print(f"main's ({rule}): owed by {commit[:70]} ({kind})")
         print(f"main's, not this branch's ({len(mains)}; on main at {mb[:9]}; {n} new in {state_dir() / MAINS}):")
         for f in mains:
             print(f"  main's: {f}")
+    cure_mains(pid, set(by_rule), ids, head)
     if not mains and rules == set(ALL) and (state_has := (state_dir() / MAINS)).exists() and f'"place": "{pid}"' in state_has.read_text():
         close_mains(pid)   # main's earlier findings here are gone
     print(f"lanecheck {pid}: {'PASS' if not mine else f'{len(mine)} of this branch'} ({time.time() - t0:.0f} s)")
