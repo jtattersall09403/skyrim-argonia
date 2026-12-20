@@ -30,6 +30,8 @@ import re
 RISE = 24.0       # a piece sunk this far into the surface under it comes up onto it
 MAX_DROP = 256.0  # a piece this far over anything under it is left: something else should hold it (look at it)
 SURF_TOL = 4.0    # a pushed piece is still on its surface when the surface under it is within this of where it was
+LOOSE_KINDS = ("ingredient", "misc", "ammo", "book", "food", "potion", "ingestible", "weapon", "armor", "key", "scroll",
+               "soulgem")   # a loose thing a person can take: always seated, never read as part of the room
 CLEAR = 3.0       # a cut this shallow is contact (a barrel against a wall), not a bleed
 STEP = 4.0        # the push's rings
 MAX_PUSH = 64.0   # no clean spot within this: the piece is left and reported
@@ -59,6 +61,8 @@ def fixed_why(p: dict) -> str | None:
         return "the room's shell"
     if any(f in w for f in classify.FRAME_WORDS) or interiors.FRAME.search(w):
         return "a frame: let into its wall by design"
+    if p.get("kind") in LOOSE_KINDS:
+        return None
     if not interiors.furnishing([p]):
         return "a wall, beam, post or other part of the room: let in by design"
     return None

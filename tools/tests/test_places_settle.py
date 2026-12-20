@@ -277,3 +277,10 @@ def test_a_partition_through_a_beds_hollow_frame_cuts_the_bed():
     assert by == "part" and d > 30
     beside = piece("bed", "frame", "furniture", 100, 0, 0, (90, 50), 60)
     assert settle.cut(beside, [hall(), part])[0] <= settle.CLEAR
+
+
+def test_a_loose_takeable_thing_is_seated_never_left_as_part_of_the_room():
+    """A placed ingredient or misc item (kind from its record type) is settled like clutter: never 'let in by design'."""
+    for kind in ("ingredient", "misc"):
+        p = {"id": "x", "kind": kind, "edid": "SwampFungalPod01", "model": "test/st_bowl.nif", "m": np.eye(4).tolist()}
+        assert settle.fixed_why(p) is None

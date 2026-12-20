@@ -1,0 +1,149 @@
+{
+ "save_id": "agent-20261220T062436",
+ "place_id": "gideon",
+ "name": "Home17 herbs",
+ "at": "2026-12-20T06:24:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home17",
+   "id": "gideon.LOOK061BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -203.0,
+     -130.0,
+     65.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -203.0,
+     -130.0,
+     56.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:24:36Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK067BQPLACE",
+    "base": "Skyrim.esm:07E8B7",
+    "kind": "ingredient",
+    "pos": [
+     -170.0,
+     -190.0,
+     110.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "swamp fungal pods laid out on her bench for sorting",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T06:24:36Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK068BQPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "ingredient",
+    "pos": [
+     -200.0,
+     -195.0,
+     110.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hackle-lo leaves set apart, the dearest of her sorting",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T06:24:36Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK069BQPLACE",
+    "base": "ccBGSSSE037-Curios.esl:000814",
+    "kind": "ingredient",
+    "pos": [
+     -140.0,
+     -192.0,
+     110.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marshmerrow cut from the bank, waiting for the basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T06:24:36Z"
+  }
+ ]
+}

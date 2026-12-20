@@ -1,0 +1,150 @@
+{
+ "save_id": "agent-20261220T062216",
+ "place_id": "gideon",
+ "name": "Home17 table",
+ "at": "2026-12-20T06:22:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK065BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -236.67,
+     -129.98,
+     76.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a small basket of the leaves she is picking over, on the sorting table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:22:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK066BQPLACE",
+    "base": "King of the Murkmire.esp:0A3266",
+    "kind": "clutter",
+    "pos": [
+     296.1,
+     -90.38,
+     96.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a vase of sorted seed on the shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T06:22:16Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK060BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK060BQPLACE",
+    "base": "King of the Murkmire.esp:01AA5B",
+    "kind": "container",
+    "pos": [
+     -236.0,
+     -128.0,
+     92.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the basket of herbs she is sorting, on her table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T06:22:16Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home17",
+   "id": "gideon.LOOK061BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -203.0,
+     -112.0,
+     80.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -203.0,
+     -130.0,
+     65.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T06:22:16Z"
+  }
+ ]
+}

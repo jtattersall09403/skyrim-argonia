@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T062957",
+ "place_id": "gideon",
+ "name": "marshmerrow",
+ "at": "2026-12-20T06:29:57Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home17",
+   "id": "gideon.LOOK069BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -140.0,
+     -192.0,
+     58.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -195.0,
+     -187.0,
+     72.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:29:57Z"
+  }
+ ]
+}

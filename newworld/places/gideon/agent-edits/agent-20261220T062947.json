@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261220T062947",
+ "place_id": "gideon",
+ "name": "leaf removed",
+ "at": "2026-12-20T06:29:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK068BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK068BQPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00082E",
+    "kind": "ingredient",
+    "pos": [
+     -200.0,
+     -195.0,
+     110.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hackle-lo leaves set apart, the dearest of her sorting",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:29:47Z"
+  }
+ ]
+}

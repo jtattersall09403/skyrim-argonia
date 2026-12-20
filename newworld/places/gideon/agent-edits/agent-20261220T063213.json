@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261220T063213",
+ "place_id": "gideon",
+ "name": "vase removed",
+ "at": "2026-12-20T06:32:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK066BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK066BQPLACE",
+    "base": "King of the Murkmire.esp:0A3266",
+    "kind": "clutter",
+    "pos": [
+     296.1,
+     -90.38,
+     96.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a vase of sorted seed on the shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:32:13Z"
+  }
+ ]
+}

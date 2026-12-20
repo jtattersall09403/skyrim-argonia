@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261220T062831",
+ "place_id": "gideon",
+ "name": "loose herbs and the mortar seated on what is under them",
+ "at": "2026-12-20T06:28:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home17",
+   "id": "gideon.LOOK061BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -203.0,
+     -130.0,
+     56.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -203.0,
+     -130.0,
+     60.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:28:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home17",
+   "id": "gideon.LOOK067BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -170.0,
+     -190.0,
+     110.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -170.0,
+     -190.0,
+     75.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T06:28:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home17",
+   "id": "gideon.LOOK069BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -140.0,
+     -192.0,
+     110.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -140.0,
+     -192.0,
+     58.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-20T06:28:31Z"
+  }
+ ]
+}

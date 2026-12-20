@@ -1,0 +1,362 @@
+{
+ "save_id": "agent-20261220T055753",
+ "place_id": "gideon",
+ "name": "Home17 first batch",
+ "at": "2026-12-20T05:57:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK054BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD5",
+    "kind": "furniture",
+    "pos": [
+     -221.0,
+     -62.0,
+     -1.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her stool at the sorting table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK055BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "container",
+    "pos": [
+     -300.0,
+     -180.0,
+     17.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of unsorted herbs come in from the bank-side pickers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK056BQPLACE",
+    "base": "King of the Murkmire.esp:08EAE1",
+    "kind": "clutter",
+    "pos": [
+     250.0,
+     -180.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an open crate of cut reed and roots waiting to be sorted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK057BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     60.8,
+     -171.8,
+     257.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her clothes chest at the kit's storage spot upstairs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK058BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -221.0,
+     -124.0,
+     28.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Oleen-Ta's sorting table at the kit's work spot: herbs are picked over here before the market",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK059BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "static",
+    "pos": [
+     300.0,
+     -110.0,
+     58.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a rough shelf on the east wall for the sorted herbs in jars and baskets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK060BQPLACE",
+    "base": "King of the Murkmire.esp:01AA5B",
+    "kind": "container",
+    "pos": [
+     -236.0,
+     -128.0,
+     92.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the basket of herbs she is sorting, on her table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK061BQPLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "misc",
+    "pos": [
+     -203.0,
+     -112.0,
+     80.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her mortar for the roots she grinds",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK062BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     -110.0,
+     117.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of sorted leaves on the shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK063BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     296.0,
+     -30.0,
+     0.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a clay urn of dried root beside the shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T05:57:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK064BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     120.0,
+     -180.0,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of her own things by her chest upstairs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T05:57:53Z"
+  }
+ ]
+}
