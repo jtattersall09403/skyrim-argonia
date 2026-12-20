@@ -298,8 +298,10 @@ class World:
             raise LoadError(errs)
         self.con.commit()
         d.mkdir(parents=True, exist_ok=True)
-        for name in names:
-            write_table(self, name, d / f"{name}.jsonl")
+        # every table written beside its file first, then all moved in: a death part-way leaves the old set whole
+        done = [write_table(self, name, d / f"{name}.jsonl", move=False) for name in names]
+        for tmp, path in done:
+            os.replace(tmp, path)
         if self.signature is not None:
             self.signature.update({k: v for k, v in signature(self.root).items() if k[:-6] in names})
         self.dirty -= set(names)     # a table left out of `tables` stays dirty for the next save
@@ -325,7 +327,7 @@ class World:
         return out
 
 
-def write_table(w: World, name: str, path: Path) -> None:
+def write_table(w: World, name: str, path: Path, move: bool = True) -> tuple[Path, Path] | None:
     t = w.table(name)
     cols = t.columns
     order = ", ".join(f'"{k}"' for k in (t.pk or t.names))
@@ -335,7 +337,10 @@ def write_table(w: World, name: str, path: Path) -> None:
         lines.append(json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
     tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     tmp.write_text("".join(x + "\n" for x in lines), encoding="utf-8")
+    if not move:
+        return tmp, path
     os.replace(tmp, path)
+    return None
 
 
 def fk_errors(w: World) -> list[str]:
