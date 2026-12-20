@@ -1175,5 +1175,9 @@
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "56d911310: look: a room session keeps its scene across strokes; an unmeasured room is charged as rooms are", "at": "2026-12-20T00:54:07Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "dab6adfa2: jal-veesa: the elders' banner's rod let into the hut's wall it stood 6 off (signs)", "at": "2026-12-20T01:00:03Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "cb86fe84f: placing verbs: a tree is judged by its collision, a partition through a hollow bed cuts it, a refusal says what and how ", "at": "2026-12-20T01:22:55Z"}
+{"item": "talk:giovesse:sheets", "state": "done", "evidence": "8878c7a1b; scenes build read-back 0, talkreach 0; reader and talk_check 0", "at": "2026-12-20T03:08:58Z"}
+{"item": "talk:giovesse:rewrite", "state": "done", "evidence": "8878c7a1b; scenes build read-back 0, talkreach 0; reader and talk_check 0", "at": "2026-12-20T03:08:58Z"}
+{"item": "talk:giovesse:built", "state": "done", "evidence": "8878c7a1b; scenes build read-back 0, talkreach 0; reader and talk_check 0", "at": "2026-12-20T03:08:58Z"}
+{"item": "talk:giovesse:seen", "state": "done", "evidence": "8878c7a1b; scenes build read-back 0, talkreach 0; reader and talk_check 0", "at": "2026-12-20T03:08:58Z"}
 {"item": "ask:i131-place-pictures:landed", "state": "done", "evidence": "5b21b1e5c: studio and look draw the neighbouring places' land rows, read only, the build's way", "at": "2026-12-20T02:07:43Z"}
 {"item": "ask:i131-giovesse-ghosts", "state": "start", "by": "quest agent af5ba6461fe0353b0, after MN06 is built", "evidence": "quest agent af5ba6461fe0353b0, after MN06 is built", "at": "2026-12-20T02:30:43Z"}
