@@ -1,0 +1,335 @@
+{
+ "save_id": "agent-20261220T035225",
+ "place_id": "giovesse",
+ "name": "Giovesse: the court-face stones that stood in the walks are ferns",
+ "at": "2026-12-20T03:52:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK661DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK661DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -234950.0,
+     3365.0,
+     893.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "against the reed court's south face, where the kit's slab stands 0.3 m over the marsh: a fern or a mossy stone pile so the face meets the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK684DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234950.0,
+     3365.0,
+     893.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     11.53663
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern against the reed court's face in place of a stone pile that stood in the walk along the court",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK663DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK663DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -234765.0,
+     3365.0,
+     897.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "against the reed court's south face, where the kit's slab stands 0.3 m over the marsh: a fern or a mossy stone pile so the face meets the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK685DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234765.0,
+     3365.0,
+     897.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     11.57153
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern against the reed court's face in place of a stone pile that stood in the walk along the court",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK672DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK672DHPLACE",
+    "base": "King of the Murkmire.esp:03A8A9",
+    "kind": "rock",
+    "pos": [
+     -235110.0,
+     3445.0,
+     895.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     60.12659
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a mossy stone pile against the reed court's west face near its south corner, where the slab stands 0.3 to 0.6 m over the marsh and the ferns sit below its lip",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK686DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -235110.0,
+     3445.0,
+     895.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     11.72861
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern against the reed court's face in place of a stone pile that stood in the walk along the court",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK677DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK677DHPLACE",
+    "base": "King of the Murkmire.esp:03A8A9",
+    "kind": "rock",
+    "pos": [
+     -234610.0,
+     3375.0,
+     899.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.1293
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "against the reed court's south face in its middle, where the slab stands 0.3 m over the marsh: fern, mossy stones and grass in turn",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK687DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234610.0,
+     3375.0,
+     899.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     11.81588
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern against the reed court's face in place of a stone pile that stood in the walk along the court",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK680DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK680DHPLACE",
+    "base": "King of the Murkmire.esp:03A8A9",
+    "kind": "rock",
+    "pos": [
+     -234370.0,
+     3375.0,
+     906.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.32325
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "against the reed court's south face in its middle, where the slab stands 0.3 m over the marsh: fern, mossy stones and grass in turn",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T03:52:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK688DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234370.0,
+     3375.0,
+     906.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     11.86824
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern against the reed court's face in place of a stone pile that stood in the walk along the court",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T03:52:25Z"
+  }
+ ]
+}
