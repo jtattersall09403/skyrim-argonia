@@ -1173,3 +1173,4 @@
 {"item": "ask:i131-jalveesa-rooms:landed", "state": "done", "evidence": "0d539f189: 7 cured, rooms rule 0 found", "at": "2026-12-20T00:21:25Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "eb86c7653: placing: what rests on a piece is its rider, never an obstacle to settle; a wall-hung thing never rides a piece it touch", "at": "2026-12-20T00:30:04Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "56d911310: look: a room session keeps its scene across strokes; an unmeasured room is charged as rooms are", "at": "2026-12-20T00:54:07Z"}
+{"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "dab6adfa2: jal-veesa: the elders' banner's rod let into the hut's wall it stood 6 off (signs)", "at": "2026-12-20T01:00:03Z"}
