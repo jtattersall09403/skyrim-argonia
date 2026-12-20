@@ -35,6 +35,27 @@ def test_architecture_and_gear_are_not_candidates():
     assert P.is_candidate(base("BasketFlour01"))
 
 
+def test_webs_are_room_dressing_and_other_effects_are_not():
+    assert P.is_candidate(base("FXcobwebCorner01", model="effects/fxcobwebcorner01.nif"))
+    assert P.is_candidate(base("FXcobwebDangle01", type_="MSTT", model="effects/fxcobwebdangle01.nif"))
+    assert not P.is_candidate(base("FXspiderWebKitDestructible", type_="ACTI", model="furniture/fxspiderwebkitdoorspecial.nif"))
+    assert not P.is_candidate(base("FXFireSmall", model="effects/fxfiresmall.nif"))
+
+
+def test_rows_newly_admitted_go_in_chunks_of_their_own(tmp_path, monkeypatch):
+    rows = [base("A1"), base("B2")]
+    monkeypatch.setattr(P, "read_dir", lambda: tmp_path)
+    monkeypatch.setattr(P, "catalogue_hash", lambda c=None: "h")
+    monkeypatch.setattr(P, "candidates", lambda c=None: rows)
+    assert len(P.read_prep()) == 1
+    rows.append(base("C3"))
+    chunks = P.read_prep()
+    assert [c.name for c in chunks] == ["chunk00.tsv", "chunk01.tsv"]
+    assert chunks[1].read_text().splitlines()[1].startswith("2\tC3")
+    assert (tmp_path / "h/rooms/rows.tsv").read_text().splitlines()[2] == "2\tSkyrim.esm:C3"
+    assert len(P.read_prep()) == 2
+
+
 def test_judged_rows_keep_to_the_vocabularies():
     text = ("key\tnoun\tuse\twhere\tculture\twhy\twealth\tset\n"
             "A:1\tflour basket\tbake\tfloor\tcommon\tplain wicker\tpoor,modest\tyes\n"
@@ -59,6 +80,10 @@ BAKER_WANTED = ["CIPHTBMImperialBanner1", "CIPHTBMImperialBanner2", "CIPHTBMImpe
                 "HangingFrostMirriam", "HangingAnimalsRing01", "HangingAnimalsRing02",
                 "BYOHHouseInteriorPart093HangingRack01", "BYOHHouseInteriorPart069MountedSlaughterfish01",
                 "bp2dough", "bp2breadround1", "bp2hook", "BarrelFlour", "BasketFlour01", "WTPaintinglc0101"]
+# The watch cellar's: held small webs (the trimming once dropped effects) and rope coils and a plate a judge had
+# excluded with no why.
+CELLAR_WANTED = ["FXcobwebCorner01", "FXcobwebDangle01", "ArgoniaPackShipshipbreticropecoil01",
+                 "ArgoniaPackShipshipbreticropecoil02", "stacplate"]
 
 
 def test_read_briefs_carry_the_room_and_every_chunk(tmp_path, monkeypatch):
@@ -74,7 +99,15 @@ def test_read_briefs_carry_the_room_and_every_chunk(tmp_path, monkeypatch):
 @pytest.mark.skipif(not P.CATALOGUE.exists(), reason="the catalogue is derived; not on this machine")
 def test_the_bakers_pieces_reach_the_readers():
     edids = {line.split("\t")[1] for c in P.read_prep() for line in c.read_text().splitlines()[1:]}
-    assert not [e for e in BAKER_WANTED if e not in edids]
+    assert not [e for e in BAKER_WANTED + CELLAR_WANTED if e not in edids]
+
+
+def test_a_kept_row_a_judge_excluded_takes_the_rules_use(tmp_path, monkeypatch):
+    rows = [{"key": "a", "edid": "RopeCoil", "use": "exclude", "where": "floor", "culture": "common", "model": "m"}]
+    monkeypatch.setattr(P, "facts", lambda: rows)
+    monkeypatch.setattr(P, "rule_rows", lambda: [{"key": "a", "use": "store"}])
+    monkeypatch.setattr(P, "read_picks", lambda d, s="rooms": {"a": ("keep", "")})
+    assert [r["use"] for r in P.read_gather(tmp_path)] == ["store"]
 
 
 def test_gather_takes_a_where_family_and_turns_away_cultures(tmp_path, monkeypatch):

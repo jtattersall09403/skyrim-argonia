@@ -171,10 +171,16 @@ def words_of(r: dict) -> str:
     return " ".join(filter(None, (r.get("edid"), r.get("name"), r.get("model"))))
 
 
+# Webs are dressing a room holds (a cellar's corner, a ruin's beam), though the game keeps them among its effects.
+WEB_DRESSING = re.compile(r"cobweb|spiderweb", re.I)
+
+
 def is_candidate(r: dict) -> bool:
     if not r.get("has_model") or r.get("type") not in TYPES or r.get("kind") in EXCLUDE_KIND:
         return False
     model = (r.get("model") or "").replace("\\", "/").lower()
+    if r.get("type") in ("STAT", "MSTT") and WEB_DRESSING.search(f"{r.get('edid')} {model}"):
+        return True
     return not (EXCLUDE_PATH.search(model) or EXCLUDE_EDID.search(r.get("edid") or ""))
 
 
@@ -432,23 +438,31 @@ def compact_row(n: int, r: dict) -> str:
 
 
 def read_prep(catalogue: Path = CATALOGUE, set_: str = "rooms") -> list[Path]:
-    """The trimmed catalogue of a set in chunks, made once per catalogue and judged table (keyed by their hash):
-    `rooms`, what can stand in a room (the judges' excludes out); `buildings`, whole buildings, their parts and
+    """The trimmed catalogue of a set in chunks, kept per catalogue and judged table (keyed by their hash):
+    `rooms`, what can stand in a room; `buildings`, whole buildings, their parts and
     doors. Rows are numbered; `rows.tsv` maps a number to its key."""
     d = read_dir() / catalogue_hash(catalogue) / set_
-    if not (d / "done").exists():
-        if set_ == "buildings":
-            rows = sorted(building_rows(catalogue), key=lambda r: r["key"])
-        else:
-            excluded = {j["key"] for j in read_jsonl(JUDGED) if j.get("use") == "exclude"}
-            rows = [r for r in sorted(candidates(catalogue), key=lambda r: r["key"]) if r["key"] not in excluded]
+    if set_ == "buildings":
+        rows = sorted(building_rows(catalogue), key=lambda r: r["key"])
+    else:
+        # every candidate, the judges' excludes among them: an exclude carries no why, and some were held room
+        # things (rope coils, plates, baskets); the reader, who reads for the room, turns away what is not
+        rows = sorted(candidates(catalogue), key=lambda r: r["key"])
+    have = [ln.split("\t")[1] for ln in (d / "rows.tsv").read_text().splitlines()] if (d / "rows.tsv").exists() else []
+    known = set(have)
+    new = [r for r in rows if r["key"] not in known]
+    if new:
+        # rows the trimming now admits go on after the numbered ones, in chunks of their own: a profile already read
+        # reads only those chunks (read_briefs skips a chunk whose keys file is there)
         d.mkdir(parents=True, exist_ok=True)
-        (d / "rows.tsv").write_text("".join(f"{n}\t{r['key']}\n" for n, r in enumerate(rows)))
+        first = len(sorted(d.glob("chunk*.tsv")))
+        with (d / "rows.tsv").open("a") as f:
+            f.write("".join(f"{len(have) + n}\t{r['key']}\n" for n, r in enumerate(new)))
         head = "n\tedid\tname\tmodel\tplugin\tsize"
-        for i in range(0, len(rows), READ_CHUNK):
-            body = [compact_row(i + j, r) for j, r in enumerate(rows[i:i + READ_CHUNK])]
-            (d / f"chunk{i // READ_CHUNK:02d}.tsv").write_text("\n".join([head, *body]) + "\n")
-        (d / "done").write_text(str(len(rows)))
+        for i in range(0, len(new), READ_CHUNK):
+            body = [compact_row(len(have) + i + j, r) for j, r in enumerate(new[i:i + READ_CHUNK])]
+            (d / f"chunk{first + i // READ_CHUNK:02d}.tsv").write_text("\n".join([head, *body]) + "\n")
+        (d / "done").write_text(str(len(have) + len(new)))
     return sorted(d.glob("chunk*.tsv"))
 
 
@@ -493,11 +507,15 @@ def read_gather(d: Path, use=None, where=None, set_: str = "rooms", not_culture=
     if bad:
         raise SystemExit(f"no use {bad}; uses: {', '.join(x[0] for x in USES)}")
     picked = read_picks(d, set_)
+    rule_use = {}
     if set_ == "buildings":
         return [{**rule_facts(r), "pick": picked[r["key"]][0], "pick_why": picked[r["key"]][1]}
                 for r in building_rows() if r["key"] in picked]
     rows = []
     for r in facts():
+        if r["key"] in picked and r.get("use") == "exclude":   # a reader kept what a judge had excluded: the rules say its use
+            rule_use = rule_use or {x["key"]: x["use"] for x in rule_rows()}
+            r = {**r, "use": rule_use.get(r["key"], OTHER_USE)}
         if r["key"] in picked and (not use or r["use"] in use) and (not where or any((r.get("where") or "").startswith(w) for w in where)) \
                 and not (not_culture and r.get("culture") in not_culture):
             rows.append({**r, "pick": picked[r["key"]][0], "pick_why": picked[r["key"]][1]})
