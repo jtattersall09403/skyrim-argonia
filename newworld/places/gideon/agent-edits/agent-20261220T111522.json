@@ -1,0 +1,418 @@
+{
+ "save_id": "agent-20261220T111522",
+ "place_id": "gideon",
+ "name": "Home21 round 1: the work table (CommonTable01) on the south wall by the oven, his table (CommonTableSquare01) with two chairs facing it, the cupboard (Cupboard01), by the finder; the KotM table taken out (the house is Imperial)",
+ "at": "2026-12-20T11:15:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK224BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK224BQPLACE",
+    "base": "King of the Murkmire.esp:0259F5",
+    "kind": "static",
+    "pos": [
+     -100.0,
+     -50.0,
+     0.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the baker's work table, the Lilmoth baker's own, north of his prep spot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK225BQPLACE",
+    "base": "Skyrim.esm:024CB9",
+    "kind": "clutter",
+    "pos": [
+     -95.0,
+     -50.0,
+     0.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the baker's work table, the kitchen table of Bethesda's poor Solitude homes, north of his prep spot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK226BQPLACE",
+    "base": "Skyrim.esm:02F239",
+    "kind": "clutter",
+    "pos": [
+     -260.0,
+     120.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his own table in the alcove beside the hearth, where he eats",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK227BQPLACE",
+    "base": "Skyrim.esm:02EC1C",
+    "kind": "furniture",
+    "pos": [
+     -260.0,
+     52.0,
+     4.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his chair at his table, facing it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK228BQPLACE",
+    "base": "Skyrim.esm:02EC1C",
+    "kind": "furniture",
+    "pos": [
+     -190.0,
+     120.0,
+     6.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the visitor's chair at the table's open side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home21",
+   "id": "gideon.LOOK227BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -260.0,
+     52.0,
+     4.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -260.0,
+     52.0,
+     4.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home21",
+   "id": "gideon.LOOK228BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -190.0,
+     120.0,
+     6.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -190.0,
+     120.0,
+     6.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK229BQPLACE",
+    "base": "Skyrim.esm:024CA4",
+    "kind": "container",
+    "pos": [
+     82.0,
+     9.0,
+     -2.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his cupboard on the stair block's south face, east of the work table: flour, salt, his plates and bowls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home21",
+   "id": "gideon.LOOK227BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -260.0,
+     52.0,
+     4.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -244.0,
+     52.0,
+     -0.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home21",
+   "id": "gideon.LOOK228BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -190.0,
+     120.0,
+     6.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28319
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -206.0,
+     168.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T11:15:22Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home21",
+   "id": "gideon.LOOK225BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -95.0,
+     -50.0,
+     0.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -166.0,
+     -109.0,
+     0.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T11:15:22Z"
+  }
+ ]
+}
