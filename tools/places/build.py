@@ -3457,6 +3457,36 @@ def with_neighbours(out: Path, named, places) -> list[str]:
     return [p for p in places if p in keep]
 
 
+NAVONLY_KEEP = ("place_id", "world", "cells", "ltex", "land", "stats")
+
+
+def navmesh_only_shard(out: Path, plan_path: Path) -> str:
+    """A navmesh group member a lane's write did not name, as the lane's checks need it and no more: its exterior
+    navmesh rows (the named place's seam triangles link into them), its land (the seams of the ground), the exterior
+    load doors those meshes' door triangles name (their teleports left out: the rooms behind them are not written) and
+    those doors' own bases; never its other refs, rooms or people. Kept at out/navonly/<place>/plan.json, keyed by the
+    member's plan by content, so an unchanged member is cut once and reused (South Watch's group: the write's peak 2.05
+    to 1.46 GB, measured 2026-12-20)."""
+    src = sha256(plan_path)
+    d = out / "navonly" / plan_path.parent.name
+    f, k = d / "plan.json", d / "source.sha"
+    if f.exists() and k.exists() and k.read_text() == src:
+        return str(f)
+    plan = json.loads(plan_path.read_text())
+    cut = {key: plan[key] for key in NAVONLY_KEEP if key in plan}
+    cut["navmesh"] = dict(plan["navmesh"], navm=[n for n in plan["navmesh"]["navm"] if n["space"] == "exterior"])
+    cut["refs"] = [{key: v for key, v in r.items() if key != "teleport"} for r in plan.get("refs") or []
+                   if r["space"] == "exterior" and r.get("kind") == "door" and r.get("teleport")]
+    bases = {r["base"] for r in cut["refs"]}
+    cut["own"] = [o for o in plan.get("own") or [] if o.get("fk") in bases]
+    cut.update(interiors=[], clear=[], travel_waiting=[], notes=[])
+    d.mkdir(parents=True, exist_ok=True)
+    atomic_json(f, cut)
+    k.write_text(src)
+    log(f"write: {plan_path.parent.name} carried as its exterior navmesh, land and load doors alone (not named here)")
+    return str(f)
+
+
 def written_shards(out: Path, places: list[str], stands=None) -> list[str]:
     """The plans the plugin is written from: each place of this tree's places that has one. The shards folder is
     shared by every checkout, so a shard of a place this tree does not hold (another lane's test place) is left out.
@@ -3615,6 +3645,10 @@ def main(argv: list[str]) -> int:
     for pid in games:
         unnamed_from_elsewhere(pid, root, out, ids)
     shards = written_shards(out, games, stands=lambda pid, sh: pid in ids or world_stands(pid, sh))
+    if ids and alone_here(a):   # a lane's plugin: a group member it did not name carries only what the seams need
+        from tools.places import navgroup
+        members = set().union(*(navgroup.group(pid, root, NAV_RING) for pid in ids)) - set(ids)
+        shards = [navmesh_only_shard(out, Path(s)) if Path(s).parent.name in members else s for s in shards]
     esp = out / "plugin" / PLUGIN
     esp.parent.mkdir(parents=True, exist_ok=True)
     t2 = time.time()
