@@ -27,3 +27,15 @@ def test_fires_and_lamps_said_lit_and_exempt():
 def test_a_dark_place_says_dark():
     plan = "# Hold\n## In plain words\nA wreck's hold.\n## Light\nDark: nobody tends a flame here.\n"
     assert "Light: dark" in study.prompts(plan, HELD, "a hold")["full"]
+
+
+def test_every_prompt_carries_the_place_its_users_and_mood():
+    plan = ("# Gate\n## In plain words\nThe grand stair up to the ducal gate.\n"
+            "## The whole place\nA ruined Imperial castle, haunted; its ward belongs to the dead.\n"
+            "## Who comes\nA ghost-hunter by day; nobody after dark.\n"
+            "## Since its makers\nAbandoned a century; walls broken, ivy in every joint.\n"
+            "## Mood\nForsaken, watchful.\n")
+    full = study.prompts(plan, HELD, "a stair")["full"]
+    for said in ("haunted", "nobody after dark", "ivy in every joint", "Forsaken, watchful", "grand stair"):
+        assert said in full
+    assert "Only what the people named above would bring today looks fresh" in full

@@ -59,20 +59,27 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    [what goes in a room](../../../docs/design/room-programme.md), The whole place first, with the family
    reference's lines on what the questions usually turn up there: who made it and who uses it now (each layer's
    culture and wealth, with its source in the lore), every activity given to one part, who may go where, how people
-   and things move through it, what differs by level, what is shared. A carried room is first read as its maker left it (starting point). A place of one room still gets its few lines. A yard, a porch, a stall or a mooring of the place is planned here and placed by `place-grounds`. A present user the record does not name is taken from its creatures and hostility owner (a quest that names it wins), and the choice is written in the plan with its source.
+   and things move through it, what differs by level, what is shared. The plan opens with four short sections in plain words, which every study
+   prompt of the place carries: "The whole place" (what it is and its state now: lived in, ruined, haunted,
+   shunned, and by whom), "Who comes" (who uses each space today and who never would), "Since its makers" (what has
+   happened to it: the layers) and "Mood" (a few words: forsaken, watchful, busy, homely). A carried room is first read as its maker left it (starting point). A place of one room still gets its few lines. A yard, a porch, a stall or a mooring of the place is planned here and placed by `place-grounds`. A present user the record does not name is taken from its creatures and hostility owner (a quest that names it wins), and the choice is written in the plan with its source.
 2. **Each room's plan.** From the whole plan, by the hierarchy (parts, large pieces, surfaces, groups, things), with
    the census for its kind read first and two or three makers' rooms of that kind looked at. A bare shell's parts come from the kit's views and reserves; a carried
    room's plan is a decision per maker's piece and group (starting point). The first room of each kind in a place
-   goes to the lead before any placing.
+   goes to the lead before any placing. Every thing has a living user named in the plan and a reason, or is what time, the
+   dead or the last users left; a space nobody tends gets decay, growth and wreckage, never fresh things.
 3. **The held pieces for the room**, read from the catalogue by `tally` children as
    [what goes in a room](../../../docs/design/room-programme.md), The plan, says; the list is saved as `held.md`.
+   Each room or outdoor space is read from its own profile (its kind, its users' culture, their wealth), never a
+   neighbour's: a castle stair is not dressed from the hamlet's list.
    The plan's pieces come only from it; a thing nobody holds is a lack, written down, never stood in for.
 4. **Studies.** `python -m tools.places study <place> in <room> --plan <plan.md> --pieces <held.md> --view <view>`
    for each view that judges the room (the family reference says which), drawn lit (`--lit`, the tool's default) so
    shape reads: one generated image per view of the real
-   empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only. The tool writes each prompt from the plan's section "In plain words" (two or three
-   sentences: what the room is, whose, what happens there; no rules, sources or ids: the generator reads only that),
-   the held pieces in plain words, and the light: every fire and lamp its users would have burning said lit (fire
+   empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only. The tool writes each prompt from the plan's sections in plain words, never our notes (no rules,
+   sources or ids): the whole place's four (passed as `--whole <whole-plan.md>`) and the space's own "In plain words"
+   (two or three sentences: this space, whose, what happens there), with the rule that only what today's users would
+   bring looks fresh; then the held pieces in plain words, and the light: every fire and lamp its users would have burning said lit (fire
    and flame always allowed), or dark and why from the plan's "Light" section; a carried room is studied as carried, not empty (starting point). A study is
    inspiration for composition, grouping, fullness and what hangs on the walls, never a list of what must be there:
    a thing in it we do not hold, or the plan does not give a user, stays out. Studies are working files outside the

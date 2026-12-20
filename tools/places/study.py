@@ -26,7 +26,7 @@ OUT = Path.home() / ".argonia" / "studies"
 FULL = """Edit this image: it is an empty space of a game, {room_what}. Keep the camera and everything built exactly \
 as it is (walls, floor, ceiling, openings, stairs and every fixed fitting); add only what stands, lies and hangs in it.
 
-What this place is, whose, and what happens here: {what}
+{context}
 
 Dress it with ONLY things from this list (nothing else; fire, flame and the light they give are not things and are \
 always allowed):
@@ -42,7 +42,7 @@ WALLS = """Edit this image: it is an empty space of a game, {room_what}. Keep th
 as it is. Add ONLY what hangs on or stands against its walls, from this list and nothing else:
 {pieces}
 
-What this place is and whose: {what}
+{context}
 
 Light: {light}
 
@@ -55,7 +55,7 @@ exactly as it is: every wall, opening, stair and every thing that stands, lies o
 Change only this:
 {changes}
 
-What this place is, whose, and what happens here: {what}
+{context}
 
 Anything added comes ONLY from this list (nothing else; fire, flame and their light are always allowed):
 {pieces}
@@ -128,6 +128,29 @@ def light_of(plan: str, lines: list[str], fittings: list[str] = ()) -> str:
     return "; ".join(out) + ". Wood, pots and tools that belong to a fire stand beside it or hang over it, never in its mouth."
 
 
+CONTEXT = [("The whole place, and its state now", ("the whole place", "whole place", "state now")),
+           ("This space, whose, and what happens here", ("in plain words",)),
+           ("Who comes here today, and who never would", ("who comes", "who uses")),
+           ("What has happened here since its makers", ("since its makers", "layers", "what time did")),
+           ("The mood a player should feel", ("mood", "vibe"))]
+FRESH = ("Only what the people named above would bring today looks fresh or tended; everything else is as time left "
+         "it: weathered, overgrown, broken, fallen, or what the last users or the dead left behind.")
+
+
+def context_of(plan: str, room_what: str) -> str:
+    """What the generator must know of the place, from the plan's own sections in plain words (place-interiors, step
+    4): the whole place and its state now, this space, who comes and who never would, what happened since its makers,
+    the mood. A section the plan lacks is left out; the space falls back to the room in a few words."""
+    out = []
+    for label, names in CONTEXT:
+        said = notes_out(_section(plan, *names))
+        if not said and names == ("in plain words",):
+            said = room_what
+        if said:
+            out.append(f"{label}: {said}")
+    return "\n".join(out + [FRESH])
+
+
 def prompts(plan: str, pieces: str, room_what: str, carried: bool = False,
             fittings: list[str] = ()) -> dict[str, str]:
     """The whole-space and the walls-only prompt for one view, from the plan's section "In plain words" (what the
@@ -137,7 +160,7 @@ def prompts(plan: str, pieces: str, room_what: str, carried: bool = False,
     first = plan.strip().splitlines()[0].lstrip("# ") if plan.strip() else ""
     # the plan's own words for the generator: its section "In plain words" (what the room is, whose, what happens
     # there, two or three sentences, no working notes); without it, only the room in a few words
-    what = _section(plan, "in plain words", "the room in plain words") or room_what or first
+    what = context_of(plan, room_what or first)
     lines, walls = [], []
     on = lacks = False
     for ln in pieces.splitlines():
@@ -148,14 +171,13 @@ def prompts(plan: str, pieces: str, room_what: str, carried: bool = False,
             lines.append(plain(ln))
             if on:
                 walls.append(plain(ln))
-    what = notes_out(what) or room_what
     light = light_of(plan, lines, fittings)
     if carried:   # a carried room studied as it stands: the plan's "What changes" is all that may change
         changes = _section(plan, "what changes", "changes") or "nothing is taken away; add only what the plan needs"
-        return {"full": CARRIED.format(room_what=room_what, changes=changes, what=what, light=light,
+        return {"full": CARRIED.format(room_what=room_what, changes=changes, context=what, light=light,
                                        pieces="\n".join(lines))}
-    return {"full": FULL.format(room_what=room_what, what=what, light=light, pieces="\n".join(lines)),
-            "walls": WALLS.format(room_what=room_what, what=what, light=light, pieces="\n".join(walls or lines))}
+    return {"full": FULL.format(room_what=room_what, context=what, light=light, pieces="\n".join(lines)),
+            "walls": WALLS.format(room_what=room_what, context=what, light=light, pieces="\n".join(walls or lines))}
 
 
 def key(place: str, room: str, view: str, plan: str, pieces: str, carried: bool = False) -> str:
@@ -196,6 +218,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("room")
     ap.add_argument("--plan", required=True, type=Path)
     ap.add_argument("--pieces", required=True, type=Path)
+    ap.add_argument("--whole", type=Path, default=None, help="the whole-place plan: its sections 'The whole place', "
+                    "'Who comes', 'Since its makers' and 'Mood' reach every space's prompt unless the space's plan "
+                    "says its own")
     ap.add_argument("--view", action="append", default=[])
     ap.add_argument("--what", default="", help="the room in a few words (a poor baker's house and bakery)")
     ap.add_argument("--out", type=Path, default=None)
@@ -207,6 +232,8 @@ def main(argv: list[str]) -> int:
     if not views:
         raise SystemExit("study: no views: a carried room names each as --view 'eye x,y,z:target x,y,z'")
     plan, pieces = a.plan.read_text(), a.pieces.read_text()
+    if a.whole:   # the space's own sections first: _section takes the first heading that matches
+        plan = plan + "\n" + a.whole.read_text()
     out = (a.out or OUT / a.place / a.room)
     out.mkdir(parents=True, exist_ok=True)
     c = a.as_carried
