@@ -1,0 +1,682 @@
+{
+ "save_id": "agent-20261220T004948",
+ "place_id": "giovesse",
+ "name": "seam dressing: the keep ward's foot (trial)",
+ "at": "2026-12-20T00:49:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK021DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -235201.0,
+     6358.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: marsh grass at the keep ward's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK022DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -235314.0,
+     5910.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.2237
+    ],
+    "scale": 0.54,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK023DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -235308.0,
+     5887.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.75246
+    ],
+    "scale": 0.72,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK024DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -235142.0,
+     5934.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.35103
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK025DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -235164.0,
+     5899.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.3058
+    ],
+    "scale": 0.64,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK026DHPLACE",
+    "base": "ArgoniaOwn.esp:00B069",
+    "kind": "rock",
+    "pos": [
+     -234970.0,
+     5919.0,
+     1248.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22173
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK027DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -235015.0,
+     5905.0,
+     1229.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.2586
+    ],
+    "scale": 0.59,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK028DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -234791.0,
+     5909.0,
+     1248.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53786
+    ],
+    "scale": 0.63,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK029DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -234826.0,
+     5898.0,
+     1248.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.08407
+    ],
+    "scale": 0.73,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK030DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AC",
+    "kind": "rock",
+    "pos": [
+     -234767.0,
+     6135.0,
+     1248.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK031DHPLACE",
+    "base": "ArgoniaOwn.esp:00B069",
+    "kind": "rock",
+    "pos": [
+     -234761.0,
+     5989.0,
+     1248.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.98968
+    ],
+    "scale": 0.64,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK032DHPLACE",
+    "base": "ArgoniaOwn.esp:00B06D",
+    "kind": "rock",
+    "pos": [
+     -234762.0,
+     6356.0,
+     972.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71755
+    ],
+    "scale": 0.79,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK033DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AB",
+    "kind": "rock",
+    "pos": [
+     -234763.0,
+     6310.0,
+     1035.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62316
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK034DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -234946.0,
+     6606.0,
+     928.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.93732
+    ],
+    "scale": 0.71,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK035DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234969.0,
+     6605.0,
+     928.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92699
+    ],
+    "scale": 0.73,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: fern at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK036DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -235414.0,
+     6069.0,
+     913.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76991
+    ],
+    "scale": 0.75,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK037DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -235435.0,
+     6201.0,
+     914.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 0.78,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK038DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -235122.0,
+     6403.0,
+     912.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.13963
+    ],
+    "scale": 0.71,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: fern at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK039DHPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -234974.0,
+     6372.0,
+     950.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.45059
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: fern at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK040DHPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -234968.0,
+     6226.0,
+     1145.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.8675
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: fern at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-20T00:49:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK041DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AB",
+    "kind": "rock",
+    "pos": [
+     -235000.0,
+     6242.0,
+     1125.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.67035
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidkeepward (80VCER8Q)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-20T00:49:48Z"
+  }
+ ]
+}

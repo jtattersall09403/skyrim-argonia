@@ -1,0 +1,109 @@
+{
+ "save_id": "agent-20261220T005954",
+ "place_id": "giovesse",
+ "name": "seam dressing: three stones taken out of the ways",
+ "at": "2026-12-20T00:59:54Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK080DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK080DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AC",
+    "kind": "rock",
+    "pos": [
+     -233844.0,
+     3817.0,
+     957.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28835
+    ],
+    "scale": 0.72,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidruinbreach_dbf35e3fd (8S7HWP3K)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T00:59:54Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK150DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK150DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -234877.0,
+     3375.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.40339
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidreedcourt (FVF15Z10)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T00:59:54Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK154DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK154DHPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -234247.0,
+     3367.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86947
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: rock at the foot of arggidreedcourt (FVF15Z10)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T00:59:54Z"
+  }
+ ]
+}
