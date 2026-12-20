@@ -139,9 +139,13 @@ real triangles at the moment it is placed, never by a typed or copied height.
      furniture markers in its own mesh): its **use space**, a bed's plan inset 12 along its length from the mattress
      top (the sleep marker's height) to 40 above it, holds nothing of the room or another piece deeper than 12 inside
      the plan (a wall face against its side or head is contact); at least one entry side its markers allow has
-     standing room and no door's leaf sweeps it; and its feet stand on something over 95% of their plan. A piece that
-     fails is left and named (`cannot be used: ...`): give it another spot in the room, turned to the spot's long
-     side, never forced; chairs and benches get the way in and the feet, since a chair stands pushed under its table;
+     standing room and no door's leaf sweeps it; and floor at its own height under its whole footprint (a flat
+     triangle within 8 units of its underside under every point of a 5 by 9 grid, or 14 from it across a seam: a
+     stair's treads stand lower, so a bed across a stair head fails). A piece that fails is left and named
+     (`cannot be used: ...`): ask `in <room> fit <id>` for the nearest good spots (each quarter turn, in rings one
+     shape cell, 16 units, apart out to the far wall, each passed through these tests and settle; it places nothing),
+     look at the ones it gives from inside (`in <room> at`) and `move` / `turn` it to the one you choose, never forced;
+     chairs and benches get the way in and the floor, since a chair stands pushed under its table;
    - outdoors, its seat rule sets its height on the ground or deck under it (`place-site`, `--above`, `--on`), and a
      piece of furniture, a container or clutter that cuts a hard neighbour deeper than contact is refused;
    - `--force` writes a stroke as typed, only for a thing let in or hung by design that the tests cannot tell (a

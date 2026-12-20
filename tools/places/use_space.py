@@ -10,9 +10,9 @@ piece of ours in a room:
   mattress 14 to 50.
 - entry: at least one of the marker's entry sides has standing room (STAND deep beyond the piece's edge, clear from
   knee to head) and no door's leaf sweeps it (its width about its hinge, on the same floor).
-- seat: the piece's feet (its lowest columns, within FOOT of its lowest point) are held up by something under them (within CONTACT, in the column or the next)
-  over at least HELD of their plan; settle's own rest() seats a piece on its one best-held column, so a bed hung half
-  off a platform's edge seated there.
+- seat: floor under its whole footprint at its own height (held: a GRID of points, each covered, or a point REACH
+  from it covered, by a flat triangle within LEVEL of its underside); settle's own rest() seats a piece on its one best-held column,
+  so a bed hung half off a platform's edge or laid across a stair head seated there.
 
 Sit markers (chairs, benches, stools) get entry and seat; their use space is not tested, since a chair is pushed in
 under its table as Skyrim's own rooms set it, and the table's top over the seat is how it is used.
@@ -34,9 +34,12 @@ STAND = 24.0      # standing room beyond an entry side: this deep and twice WIDE
 WIDE = 15.0
 KNEE, HEAD = 20.0, 120.0
 DOOR_LEVEL = 100.0  # a door this far above or below the piece is on another floor
-FOOT = 6.0        # the feet: underside columns within this of the lowest point
-CONTACT = 8.0     # a foot column is held by a surface within this of it
-HELD = 0.95       # share of the feet that must be held
+GRID = (5, 9)     # the footprint's points the floor must hold (across, along the piece's length)
+GRID_IN = 6.0     # inset from the footprint's edge
+FLAT = 0.85       # a surface whose normal's z is past this faces the floor's way
+LEVEL = 8.0       # floor this near the piece's underside in height is the floor it stands on
+REACH = 14.0      # a footprint point with such floor this near in plan is held (a seam between two floor pieces)
+HELD = 1.0        # every point held
 SLEEP, SIT = 2, 1
 SIDES = {1: (0.0, 1.0), 2: (0.0, -1.0), 4: (1.0, 0.0), 8: (-1.0, 0.0)}   # entry bit -> way out in the marker's frame
 
@@ -177,29 +180,61 @@ def _swings_over(q: dict, Q, p: dict, spot, half) -> bool:
     return math.hypot(dx, dy) < w
 
 
+_FLOOR: dict = {}
+
+
+def _floor_tris(q: dict) -> np.ndarray:
+    """The piece's drawn triangles that lie flat (their normal's z past FLAT, either winding), in the world; kept per
+    piece and pose, as the fit search asks of the same room many times. Its triangles, never its surface cloud: a
+    room shell's cloud is sampled 60 to 90 units apart, too sparse to say what lies under a bed."""
+    from tools.places import interiors
+    key = (q["id"], str(q.get("model")), np.asarray(q["m"], float).tobytes())
+    got = _FLOOR.get(key)
+    if got is None:
+        T = interiors._solid_tris(q)
+        if T is None:
+            got = np.zeros((0, 3, 3))
+        else:
+            n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+            got = T[np.abs(n[:, 2]) > FLAT * np.maximum(np.linalg.norm(n, axis=1), 1e-9)]
+        if len(_FLOOR) > 5000:
+            _FLOOR.clear()
+        _FLOOR[key] = got
+    return got
+
+
 def held(p: dict, pieces: list[dict]) -> float:
-    """The share of the piece's feet held up by something under them (1.0 with no feet to judge)."""
-    from tools.places import shape
+    """The share of a GRID over the piece's footprint (inset GRID_IN) that has floor under it: a flat triangle of the
+    room or another piece whose plan covers the point (or a point REACH from it, across a seam) at a height within
+    LEVEL of the piece's underside. A stair's treads lie flat too, but at their own heights, so a bed laid across a
+    stair head is held only where the landing is (2026-12-20: Home36's and the weaver's beds over their stair tops
+    read held when any geometry near a foot counted)."""
+    from tools.places import interiors, shape
     S = shape.posed(p)
-    cells = S.cells("under")
-    if not len(cells):
+    if not len(S.P):
         return 1.0
-    feet = cells[cells[:, 2] <= S.low() + FOOT]
-    if not len(feet):
-        return 1.0
-    got = np.zeros(len(feet), bool)
-    fi = np.floor(feet[:, :2] / shape.CELL).astype(np.int64)
-    for q, Q in _others(p, pieces):
-        U = Q.P[np.abs(Q.P[:, 2] - S.low()) <= FOOT + CONTACT] if len(Q.P) else Q.P
-        if not len(U):
-            continue
-        at: dict = {}
-        for (i, j), z in zip(map(tuple, np.floor(U[:, :2] / shape.CELL).astype(np.int64).tolist()), U[:, 2].tolist()):
-            at.setdefault((i, j), []).append(z)
-        for n, ((i, j), z) in enumerate(zip(map(tuple, fi.tolist()), feet[:, 2].tolist())):
-            if not got[n] and any(abs(t - z) <= CONTACT for a in (-1, 0, 1) for b in (-1, 0, 1)
-                                    for t in at.get((i + a, j + b), ())):
+    P = np.asarray(shape.model(p["model"]).P, float)
+    lo, hi = P.min(0), P.max(0)
+    us, vs = GRID
+    g = np.array([[u, v, lo[2]] for u in np.linspace(lo[0] + GRID_IN, hi[0] - GRID_IN, us)
+                  for v in np.linspace(lo[1] + GRID_IN, hi[1] - GRID_IN, vs)])
+    M = np.asarray(p["m"], float)
+    w = g @ M[:3, :3].T + M[:3, 3]
+    z0 = S.low()
+    T = [_floor_tris(q) for q, _ in _others(p, pieces)]
+    T = np.concatenate([t for t in T if len(t)]) if any(len(t) for t in T) else np.zeros((0, 3, 3))
+    if len(T):
+        T = T[(T[:, :, 2].min(1) <= z0 + LEVEL) & (T[:, :, 2].max(1) >= z0 - LEVEL)
+              & (T[:, :, 0].max(1) >= S.lo[0] - REACH) & (T[:, :, 0].min(1) <= S.hi[0] + REACH)
+              & (T[:, :, 1].max(1) >= S.lo[1] - REACH) & (T[:, :, 1].min(1) <= S.hi[1] + REACH)]
+    got = np.zeros(len(w), bool)
+    offs = [(0.0, 0.0)] + [(REACH * math.cos(t), REACH * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 8, endpoint=False)]
+    for n, (x, y, _) in enumerate(w):
+        for ox, oy in offs:
+            z = interiors._tri_z(T, x + ox, y + oy) if len(T) else ()
+            if any(abs(v - z0) <= LEVEL for v in z):
                 got[n] = True
+                break
     return float(got.mean())
 
 
@@ -216,5 +251,6 @@ def faults(p: dict, pieces: list[dict]) -> list[str]:
         out.append("no way in: every entry side is taken (" + ", ".join(f"{e['way']} by {e['by']}" for e in es) + ")")
     h = held(p, pieces)
     if h < HELD:
-        out.append(f"only {h:.0%} of its feet stand on anything (under {HELD:.0%}: it hangs off an edge)")
+        out.append(f"only {h:.0%} of its footprint has floor under it at its own height (it hangs off an edge or "
+                   f"lies over a stair)")
     return out

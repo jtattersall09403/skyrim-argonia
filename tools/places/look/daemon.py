@@ -82,7 +82,7 @@ def held_gb(pid: int | None = None) -> float:
 
 # verbs that read numbers or move pieces and draw nothing: they never wait for processor room to render
 NO_DRAW = {"probe", "move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "place", "commit",
-           "undo", "status", "op", "restoredoor", "doors", "land", "settle", "surfaces"}
+           "undo", "status", "op", "restoredoor", "doors", "land", "settle", "surfaces", "fit"}
 SOCK = LOOK_OUT / "daemon.sock"
 PIDF = LOOK_OUT / "daemon.pid"
 LOG = LOOK_OUT / "session.log"

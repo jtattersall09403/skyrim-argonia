@@ -135,6 +135,12 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
         verb, args = args[1], args[2:]
     if verb in VIEWS:
         return view(d, place, sess["strokes"], verb, args, space=space)
+    if verb == "fit":   # the nearest good spots for a piece a person uses (tools/places/fit.py): proposed, never placed
+        if not args:
+            raise ValueError("in <room> fit <piece id>")
+        sc = d.scene(place, sess["strokes"], space)
+        from tools.places import fit
+        return {"place": place, "space": space, **fit.spots(sc.pieces, sc.resolve(args[0])["pieces"][0]["id"])}
     if verb == "probe":
         sc = d.scene(place, sess["strokes"], space)
         pos, o = _opts(args, {"all": False, "mesh": False, "no-void": False})

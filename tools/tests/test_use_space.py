@@ -40,6 +40,24 @@ def test_home23_bed_with_a_timber_through_it_is_caught(real):
     assert any("sleeping place" in f for f in use_space.faults(bed, [shell]))
 
 
+def test_home36_bed_over_its_stair_head_is_not_held(real):
+    # b32dc76d4^: the bed lay across the stair top and passed; b32dc76d4 put it on the landing floor
+    shell_m, bed_m = "Argonia/Gideon/ARGGidHome36.nif", "argonia/furniture/bedsingle01.nif"
+    try:
+        ok = len(shape.model(shell_m).P) and len(shape.model(bed_m).P)
+    except Exception:  # noqa: BLE001 - no local game data on this machine
+        ok = False
+    if not ok:
+        pytest.skip("the game's meshes are not on this machine")
+    shell = _box({"id": "shell", "model": shell_m, "kind": "static", "m": np.eye(4).tolist()})
+    on_stair = _box({"id": "bed", "model": bed_m, "kind": "furniture",
+                     "m": [[0, 1, 0, 51.01], [-1, 0, 0, 49.99], [0, 0, 1, 236.71], [0, 0, 0, 1]]})
+    on_landing = _box({"id": "bed", "model": bed_m, "kind": "furniture",
+                       "m": [[-1, 0, 0, 211.01], [0, -1, 0, 1.99], [0, 0, 1, 237.99], [0, 0, 0, 1]]})
+    assert use_space.held(on_stair, [shell]) < use_space.HELD
+    assert use_space.held(on_landing, [shell]) >= use_space.HELD
+
+
 def _reg(name, boxes, kind="static"):
     t = np.concatenate([np.asarray(shape.box_tris(lo, hi), float).reshape(-1, 3, 3) for lo, hi in boxes])
     shape.register(name, t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
@@ -81,4 +99,28 @@ def test_a_bed_hung_half_off_a_platform_is_not_held():
     bed = _bed("test/use/bed4.nif")
     room = _reg("test/use/room4.nif", [([-400, -400, -10], [400, 0, 0])])       # the platform ends under its middle
     assert use_space.held(bed, [room]) < use_space.HELD
-    assert any("feet" in f for f in use_space.faults(bed, [room]))
+    assert any("floor under it" in f for f in use_space.faults(bed, [room]))
+
+
+def test_a_bed_across_a_stair_head_is_not_held_by_the_treads():
+    bed = _bed("test/use/bed5.nif")
+    # the landing under the bed's head half; under its foot half, treads stepping down 20 a tread
+    room = _reg("test/use/room5.nif", [([-400, 0, -10], [400, 400, 0])]
+                + [([-60, -30 * (k + 1), -20 * (k + 1) - 10], [60, -30 * k, -20 * (k + 1)]) for k in range(5)])
+    assert use_space.held(bed, [room]) < use_space.HELD
+    whole = _reg("test/use/room6.nif", [FLOOR])
+    assert use_space.held(bed, [whole]) == 1.0
+
+
+def test_fit_proposes_the_nearest_spot_with_floor_and_places_nothing():
+    from tools.places import fit
+    bed = _bed("test/use/bed7.nif")
+    bed["m"] = xform.matrix([0, -60, 0], [0, 0, 0], 1.0)      # its foot half over the stair's well
+    room = _reg("test/use/room7.nif", [([-400, -40, -10], [400, 400, 0]), ([-400, -400, -10], [400, -300, 0])])
+    room["kind"] = "building"
+    before = [list(r) for r in bed["m"]]
+    got = fit.spots([room, bed], bed["id"])
+    assert got["now"] and got["spots"]
+    s = got["spots"][0]
+    assert s["dy"] > 0 and s["distance"] <= 5 * 16       # onto the landing, the nearest ring that holds one
+    assert bed["m"] == before
