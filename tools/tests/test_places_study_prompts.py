@@ -46,3 +46,15 @@ def test_piece_names_read_as_words():
                        ("- CandleLanternwithCandle01", "candle lantern with candle"),
                        ("- flour sack (Skyrim.esm food)", "flour sack")]:
         assert study.plain(line) == "- " + said
+
+
+def test_plan_prose_kept_whole_and_the_spaces_own_sections_first():
+    space = ("# Market\n## In plain words\nA paved court. Two traders keep stalls here by day: Oleen-Ta sells herbs; "
+             "Ri'shana sells pots.\n## The mood a player should feel\nBusy and fragrant.\n")
+    whole = ("# Town\n## In plain words\nA walled harbour town.\n## The mood a player should feel\nCivil and warm.\n"
+             "## Who comes here today, and who never would\nTownsfolk; no squatters: the watch keeps the streets.\n")
+    full = study.prompts(space + "\n" + whole, HELD, "a market court")["full"]
+    for said in ("A paved court.", "Two traders keep stalls here by day: Oleen-Ta sells herbs; Ri'shana sells pots.",
+                 "Busy and fragrant.", "Townsfolk; no squatters: the watch keeps the streets."):
+        assert said in full
+    assert "A walled harbour town" not in full and "Civil and warm" not in full

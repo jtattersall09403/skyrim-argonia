@@ -67,11 +67,15 @@ look as the image, lit by its own fires and lamps, clearly readable. No people."
 
 
 def _section(text: str, *names: str) -> str:
-    """The lines under the first heading of the plan that starts with one of names, up to the next heading."""
-    out, on = [], False
+    """The lines under the first heading of the plan that starts with one of names (a leading "the" aside), up to the
+    next heading; a later heading of the same name (the whole-place plan's, after the space's own) is not read."""
+    out, on, done = [], False, False
     for line in text.splitlines():
         if line.startswith("#"):
-            on = any(line.lstrip("# ").lower().startswith(n) for n in names)
+            if on:
+                done = True
+            head = re.sub(r"^the\s+", "", line.lstrip("# ").lower())
+            on = not done and any(head.startswith(re.sub(r"^the\s+", "", n)) for n in names)
             continue
         if on and line.strip():
             out.append(line.strip())
@@ -119,7 +123,17 @@ def notes_out(text: str) -> str:
                      sent, re.I):
             continue
         keep.append(sent.strip(" -"))
-    return plain(" ".join(k for k in keep if k)).lstrip("- ")
+    return prose(" ".join(k for k in keep if k))
+
+
+def prose(text: str) -> str:
+    """A plan's sentences in plain words: form ids and bracketed plugins out, editor ids split into words; never cut at
+    a colon or a semicolon, as a held-list line is (plain)."""
+    text = re.sub(r"\([^)]*\.es[mpl][^)]*\)", "", text)
+    text = re.sub(r"\b[0-9A-F]{6}\b", "", text)
+    text = re.sub(r"\b[A-Z][a-z]+[A-Z][A-Za-z0-9]*\b",
+                  lambda m: re.sub(r"(?<=[a-z])(?=[A-Z])|\d+", " ", m.group()).lower().strip(), text)
+    return re.sub(r"\s+", " ", text).replace(" ,", ",").strip(" -")
 
 
 def light_of(plan: str, lines: list[str], fittings: list[str] = ()) -> str:
