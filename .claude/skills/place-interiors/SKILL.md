@@ -112,10 +112,15 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    3. **The layout file** (`<room>.layout.json` in the lane's state folder): the whole room in one list, each thing a
       held piece (`base`), its role, `why` (its user and reason from the plan) and one relation:
       - `fills`: the kit's own reserve of that role (the bed in the berth);
-      - `walls`: backed to a wall (n, e, s, w; the number is its gap), in the free run for its own shape nearest
-        the datum `near` (`run: centre` for the run's middle); two walls is a corner;
+      - `walls`: backed to a wall (n, e, s, w, or `wall` for the standing wall nearest the datum at whatever
+        angle it runs; the number is its gap), in the free run for its own shape nearest the datum `near`
+        (`run: centre` for the run's middle); two walls is a corner;
+      - `hung`: on a wall at a height over the datum's floor (a braid of garlic, a rack, pegs, a sconce);
       - `at`: at a side of another thing, drawn in to its real shape (with `walls`, both on the wall they share);
-      - `on`: resting on another thing's real top, `before` a seat (a place laid for its sitter) or `where` across it;
+        one that cannot stand within `tolerance` (0.3 m) of its neighbour is refused;
+      - `on`: resting on another thing's real top, `before` a seat (a place laid for its sitter), `where` across it
+        as it stands or `where_own` across its own top (the frame makers' members are given in); `on: room` is a
+        top the room itself has (a built counter, a hearth kerb, a sill) under a datum;
       - `from`: free-standing, a distance from a datum;
       - `like`: a maker's arrangement by its id: this thing is its anchor, placed by its own relation above, and
         every member follows as its maker set it (`swap` gives our held piece for a maker's by editor id, `drop`
@@ -124,14 +129,16 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
       `users` says where a person using it stands (`front` for a cupboard, `side` for a seat). Fronts and backs come
       measured from the furniture kit; `front` is written only for a piece it has not measured.
    4. **Check.** `layout check <place> <room> <layout.json> --session` places every thing and judges the room
-      whole: each real shape against the room's fabric, what stands there and every other thing; every user's
+      whole (`layout plan` first prints every datum a relation may take, with its place): each real shape against the room's fabric, what stands there and every other thing; every user's
       standing room; the kit's reserves, arrival, check points, routes and view spots; the kit's walking check with
       every floor thing solid. Read `plan.png`. A refusal says which test refused how many spots (no floor, wall
       not flat, window, something there, its group does not fit, and which member): mend the list (another wall or
       datum, a smaller arrangement or piece, a member dropped, or the group left out) and check again until the
-      verdict is clear. A maker's small member that cannot stand clean is left out by the tool and said.
-   5. **Apply.** `look <place> in <room> op <out>/ops.json`: the checked list as one stroke (a later run replaces
-      the earlier run's pieces). Every later change is a change to the layout file, checked whole and applied again;
+      verdict is clear. A cut way is reported with the thing that cuts it (`CUT BY`). A maker's small member that
+      cannot stand clean is left out by the tool and said.
+   5. **Apply.** `look <place> in <room> op <out>/ops.json`: the checked list as one stroke. A later run writes
+      only what changed: a thing standing where the last run stood it keeps its row untouched, so one thing
+      changed in the file is one thing changed in the room. Every later change is a change to the layout file, checked whole and applied again;
       the single hand verbs are for a maker's piece in a carried room.
    A bare shell's list starts from the kit's reserves; a carried room's list holds only what is added or moved, every
    maker's piece counted as standing and as something to be placed by (starting point). The rules of

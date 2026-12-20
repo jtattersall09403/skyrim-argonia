@@ -278,6 +278,67 @@ def box_mesh(w, d, h):
 
 # ---- the room's fixed volumes: the kit's reserves, where people stand and walk, where the kit looks from
 kit = [dict(q, id="kit:" + q["role"]) for q in C.reservations(room)] if room.get("reserves") else []
+if not job.get("shell"):   # our own stations stand on the surface truly under them (paving over land, a deck)
+    def _snap(p):
+        top = None   # the highest surface within a step of the point: paving over the land it lies on
+        for h in np.arange(0.0, 0.95, 0.15):
+            sup = [v for v in under(p[0], p[1], p[2] + float(h), 0.3, 0.3, 0.0) if v is not None]
+            if sup and (top is None or max(sup) > top):
+                top = max(sup)
+        return [p[0], p[1], p[2] if top is None else top]
+    room["arrival"] = _snap(room["arrival"])
+    room["checks"] = {k: _snap(v) for k, v in room["checks"].items()}
+LEVEL = 0.12 if job.get("outdoors") else 0.03   # how far a footprint's bed may vary: paving and earth, or a floor
+WALL_OF: dict = {}
+
+
+def nearest_wall(p):
+    """The direction into the nearest standing wall from a point, square to its face: outdoors a wall runs at any
+    angle, so it is found by rays all round at two heights and its face's own direction measured."""
+    best = None
+    for k in range(72):
+        a = k * math.pi / 36
+        d = (math.cos(a), math.sin(a), 0.0)
+        r = sight(ROOM, np.array([[p[0], p[1], p[2] + 0.5], [p[0], p[1], p[2] + 1.1]]), d, 14.0)
+        if np.isfinite(r).all() and abs(r[0] - r[1]) < 0.12 and (best is None or r.mean() < best[0]):
+            best = (float(r.mean()), a)
+    if best is None:
+        if job.get("timing"):
+            for k in range(0, 72, 6):
+                a = k * math.pi / 36
+                r = sight(ROOM, np.array([[p[0], p[1], p[2] + 0.5], [p[0], p[1], p[2] + 1.1]]),
+                          (math.cos(a), math.sin(a), 0.0), 14.0)
+                print(f"  wall rays from {[round(v, 2) for v in p]} at {k * 5} deg: {r}", file=sys.stderr)
+        return None
+    hits = []
+    for a in (best[1] - 0.07, best[1] + 0.07):
+        r = float(sight(ROOM, np.array([[p[0], p[1], p[2] + 0.8]]), (math.cos(a), math.sin(a), 0.0), 14.0)[0])
+        if not np.isfinite(r):
+            return (math.cos(best[1]), math.sin(best[1]))
+        hits.append((p[0] + math.cos(a) * r, p[1] + math.sin(a) * r))
+    tx, ty = hits[1][0] - hits[0][0], hits[1][1] - hits[0][1]
+    n = math.hypot(tx, ty) or 1.0
+    d = (ty / n, -tx / n)
+    return d if d[0] * math.cos(best[1]) + d[1] * math.sin(best[1]) > 0 else (-d[0], -d[1])
+
+
+def own_walls(it):
+    """`wall` in a thing's walls is the nearest standing wall to its datum (its neighbour's wall for a thing placed
+    at another): given its own direction under a key of its own."""
+    if "wall" not in (it.get("walls") or {}):
+        return
+    of = (it.get("at") or {}).get("of")
+    key = WALL_OF.get(of)
+    if key is None:
+        d = nearest_wall(datum(it.get("near") or of or "centre"))
+        if d is None:
+            raise SystemExit(f"layout: {it['id']}: no standing wall within 14 m of its datum")
+        key = f"wall:{it['id']}"
+        DIRS[key] = d
+    WALL_OF[it["id"]] = key
+    it["walls"] = {(key if w == "wall" else w): g for w, g in it["walls"].items()}
+
+
 stations = [person("kit: arrival", room["arrival"])] + [person("kit: check " + k, v)
                                                          for k, v in room.get("checks", {}).items()]
 for k, line in room.get("routes", {}).items():
@@ -391,11 +452,11 @@ def own_size(s):
 def seat(s):
     """The thing's underside set on the floor under its footprint; notes on what it stands over."""
     x, y, z, a = s["position"]
-    sup = under(x, y, z + 0.1, *own_size(s), a)
+    sup = under(x, y, z + (0.5 if job.get("outdoors") else 0.1), *own_size(s), a)   # outdoors the ground rises
     ok = [v for v in sup if v is not None]
     if not ok:
         return ["nothing under it"]
-    s["position"][2] = max(v for v in ok if v <= min(ok) + 0.03) + 0.004
+    s["position"][2] = max(v for v in ok if v <= min(ok) + LEVEL) + 0.004
     if len(ok) < 5:
         return ["part of it stands over nothing"]
     return ["stands by a step"] if max(ok) - min(ok) > 0.03 else []
@@ -404,7 +465,7 @@ def seat(s):
 def stands(s):
     x, y, z, a = s["position"]
     sup = under(x, y, z + 0.1, *own_size(s), a)
-    return all(v is not None and abs(v - (z - 0.004)) <= 0.03 for v in sup)
+    return all(v is not None and abs(v - (z - 0.004)) <= LEVEL for v in sup)
 
 
 def points(s):
@@ -542,6 +603,9 @@ def yaw_to(d, front):
 def place(it, s):
     """The thing put by its relation. Returns notes; s['position'] is set."""
     notes = []
+    if it.get("hung"):
+        it["walls"] = {it["hung"]["wall"]: 0}
+    own_walls(it)
     front = it.get("front") or "-y"
     face = it.get("facing")
 
@@ -566,6 +630,40 @@ def place(it, s):
         notes += seat(s)
         if min(s["extent"][:2]) > min(q["extent"][:2]) + 0.12 or max(s["extent"][:2]) > max(q["extent"][:2]) + 0.2:
             notes.append(f"could not fit the reserve ({q['extent'][0]:.2f} x {q['extent'][1]:.2f} m): a smaller piece")
+        return notes
+    if it.get("hung"):   # on a wall at a height: its back to the wall's real face, clear of the room and of things
+        w = next(iter(it["walls"]))
+        d0 = DIRS[w]
+        if face is None:
+            turn((-d0[0], -d0[1]))
+        p = datum(it.get("near") or "centre")
+        dx, dy = it.get("d") or [0, 0]
+        s["position"][:3] = [p[0] + dx, p[1] + dy, p[2] + float(it["hung"]["height"])]
+        s["hung"] = True
+        if push(s, d0, things=False) is None:
+            return ["NO FREE place: no wall behind it here"]
+        if not backing(s, d0, reach=0.3):
+            return ["NO FREE place: the wall is not flat behind it here (a window, a post, an opening)"]
+        if not off_wall(s, [w]):
+            return ["NO FREE place: it cuts the room here"]
+        if clashes(s, world(s), first=True):
+            return ["NO FREE place: something is there"]
+        return notes
+    if it.get("on") == "room":   # on a top the room itself has (a built counter, a hearth kerb, a sill, a ledge)
+        p = datum(it.get("near") or "centre")
+        dx, dy = it.get("d") or [0, 0]
+        x, y = p[0] + dx, p[1] + dy
+        if face in BY:
+            turn((BY[face]["position"][0] - x, BY[face]["position"][1] - y))
+        sup = [h for h in under(x, y, p[2] + float(it.get("height") or 1.0) + 0.05, *own_size(s), s["position"][3])
+               if h is not None]
+        s["position"][:3] = [x, y, max(sup) + 0.003 if sup else p[2]]
+        if len(sup) < 5 or max(sup) < p[2] + 0.15:
+            return ["NO FREE place: the room has no top under this whole spot below that height"]
+        if max(sup) - min(sup) > 0.03:
+            return ["NO FREE place: the top is not level under it here"]
+        if clashes(s, world(s), first=True):
+            return ["NO FREE place: something is there"]
         return notes
     if it.get("on"):
         o = BY[it["on"]]
@@ -658,8 +756,23 @@ def place(it, s):
             push(s, DIRS[w], things=False)
             s["position"][0] -= DIRS[w][0] * float(dist)
             s["position"][1] -= DIRS[w][1] * float(dist)
-        if k is None:
-            notes.append("could not be drawn clear of its neighbour")
+        if k is None:   # its rays passed its neighbour (under a top, between legs): set at the neighbour's own edge
+            half = ((hi[0] - lo[0]) if abs(d[0]) > abs(d[1]) else (hi[1] - lo[1])) / 2
+            mine = (s["extent"][0] if abs(d[0]) > abs(d[1]) else s["extent"][1]) / 2
+            cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
+            s["position"][0] = cx + d[0] * (half + mine + 0.02 + gap) + (-d[1]) * off
+            s["position"][1] = cy + d[1] * (half + mine + 0.02 + gap) + d[0] * off
+            n = 0
+            while cross(world(s), WT[o["id"]]) and n < 40:
+                n += 1
+                s["position"][0] += d[0] * 0.01
+                s["position"][1] += d[1] * 0.01
+            if n >= 40:
+                notes.append("NO FREE place beside its neighbour on this side")
+        P1 = world(s).reshape(-1, 3)   # beside means beside: refused where it ends up away from its neighbour
+        away = max(P1[:, 0].min() - hi[0], lo[0] - P1[:, 0].max(), P1[:, 1].min() - hi[1], lo[1] - P1[:, 1].max())
+        if away > gap + float(it.get("tolerance") or 0.3):
+            notes.append(f"NO FREE place beside its neighbour: the nearest it stands is {away:.2f} m off")
         return notes
     if it.get("walls"):
         walls = list(it["walls"].items())
@@ -706,6 +819,8 @@ def place(it, s):
         def at_t(t):
             c = dict(s, position=[base[0] + tx * t, base[1] + ty * t, base[2], base[3]])
             why = None
+            if job.get("outdoors"):   # ground falls along a wall: each spot is seated on its own bed
+                seat(c)
             if not stands(c):
                 why = "no floor"
             elif push(c, d0, things=False) is None:
@@ -883,6 +998,11 @@ res = dict(shell=shell, things=report, pairs=pairs, users=[dict(id=q["id"], posi
 
 # the kit's own walking validator (Recast) with every floor-standing thing's real triangles solid
 solid = [WT[s["id"]] for s in slots if not s.get("on")]
+res["datums"] = dict(arrival=[round(float(v), 2) for v in room["arrival"][:3]],
+                     checks={k: [round(float(x), 2) for x in v[:3]] for k, v in (room.get("checks") or {}).items()},
+                     reserves={q["role"]: dict(at=[round(float(x), 2) for x in q["position"][:3]],
+                                               size=[round(float(x), 2) for x in q["extent"][:3]]) for q in kit},
+                     views={k: [round(float(x), 2) for x in v[0][:3]] for k, v in (room.get("views") or {}).items()})
 mesh = np.ascontiguousarray(np.concatenate([T["render"]] + solid), dtype="f")
 if city is not None:
     marks, lines = nav.programme(room, city)
@@ -899,7 +1019,21 @@ try:
     _, driver = nav.recast(Path(job["work"]))
     scan = nav.validate(mesh, driver, 4, marks, lines, shell)
     res["walking"] = dict(status="every station reached" if not scan["issues"] else "review", issues=scan["issues"],
-                          stations=len(marks))
+                          stations=len(marks),
+                          detail={k: v for k, v in scan.items() if k not in ("routes", "issues", "swept")},
+                          routes={k: dict(error=r.get("error"), connected=r.get("connected"), at=r.get("at"))
+                                  for k, r in (scan.get("routes") or {}).items()},
+                          marks={k: [round(float(x), 2) for x in v] for k, v in marks.items()})
+    if scan["issues"] and not job.get("outdoors"):   # what cuts a way: the check run again without each floor thing
+        cut, base = {}, set(scan["issues"])
+        floor_things = [s for s in slots if not s.get("on")]
+        for s in floor_things:
+            rest = [WT[q["id"]] for q in floor_things if q is not s]
+            m = np.ascontiguousarray(np.concatenate([T["render"]] + rest), dtype="f")
+            freed = base - set(nav.validate(m, driver, 4, marks, lines, shell)["issues"])
+            if freed:
+                cut[s["id"]] = sorted(freed)
+        res["walking"]["cut_by"] = cut
 except Exception as e:   # said, never passed over
     res["walking"] = dict(status="not run", why=f"{type(e).__name__}: {e}"[:400])
 Path(job["out"]).write_text(json.dumps(res, indent=1))
@@ -926,7 +1060,8 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
         & (cell[:, 1] <= max(ys) + 1)
     P = P[keep]
     lo, hi = P.min(0), P.max(0)
-    levels = sorted({round(float(q["position"][2]) * 2) / 2 for q in kit + [s for s in slots if not s.get("on")]}
+    levels = sorted({round(float(q["position"][2]) * 2) / 2
+                     for q in kit + [s for s in slots if not s.get("on") and not s.get("hung")]}
                     | {round((float(q["position"][2]) - 0.03) * 2) / 2 for q in stations
                        if "route" not in q["id"]})
     floors = []
