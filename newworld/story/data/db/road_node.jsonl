@@ -27,7 +27,7 @@
 {"id":"121","kind":"end","px":2165.5,"py":1373.5,"world_x":74854.4,"world_y":5427.2}
 {"id":"122","kind":"place","place_id":"outpost-m3-m83","px":1537.6,"py":1380.2,"world_x":-53739.5,"world_y":4055.0}
 {"id":"123","kind":"junction","px":751.5,"py":1384.0,"world_x":-214732.8,"world_y":3276.8}
-{"id":"124","kind":"place","place_id":"giovesse","px":651.45,"py":1390.58,"world_x":-235223.7,"world_y":1929.4}
+{"id":"124","kind":"place","place_id":"giovesse","px":656.6,"py":1390.1,"world_x":-234168.3,"world_y":2027.5}
 {"id":"125","kind":"junction","px":766.83,"py":1393.83,"world_x":-211593.2,"world_y":1263.6}
 {"id":"126","kind":"junction","px":927.5,"py":1395.5,"world_x":-178688.0,"world_y":921.6}
 {"id":"127","kind":"place","place_id":"gideon","px":615.9,"py":1402.2,"world_x":-242503.7,"world_y":-450.6}

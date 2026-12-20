@@ -597,3 +597,6 @@
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tzel-haar","kind":"uesp","title":"Lore:Tzel-Haar (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tzel-Haar","url":"https://en.uesp.net/w/index.php?search=Tzel-Haar"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-uzu-tegh","kind":"uesp","title":"Lore:Uzu-Tegh (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Uzu-Tegh","url":"https://en.uesp.net/w/index.php?search=Uzu-Tegh"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-yalugo","kind":"uesp","title":"Lore:Yalugo (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Yalugo","url":"https://en.uesp.net/w/index.php?search=Yalugo"}
+{"id":"cite-place-note-gideon-conflict","kind":"reasoning","title":"place_note:gideon/conflict","locator":"place_note:gideon/conflict"}
+{"id":"cite-place-note-gideon-economy","kind":"reasoning","title":"place_note:gideon/economy","locator":"place_note:gideon/economy"}
+{"id":"cite-place-note-gideon-people","kind":"reasoning","title":"place_note:gideon/people","locator":"place_note:gideon/people"}

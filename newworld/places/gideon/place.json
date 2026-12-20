@@ -161,6 +161,48 @@
     "tier": "AGENT_INVENTED",
     "key": "4",
     "why": "the map marker of the rootworm's stop in the Hist garden, at the kit's arriving traveller's spot beside the tunnel mouth (where MN06's rider comes up from Helstrom)"
+   },
+   {
+    "base": "ArgoniaOwn.esp:0E0265",
+    "kind": "static",
+    "pos": [
+     -240753.6,
+     -2164.4
+    ],
+    "rot_z": 2.191,
+    "on": "gideon.HATAPFCRXS9FVVRN6YQ6Z2TXDB",
+    "dz": 174.5,
+    "key": "5",
+    "tier": "AGENT_INVENTED",
+    "why": "the herb seller's stall at the Spice market's pitch 1, built from the kit's own pieces (the owner, 2026-12-19: 'You should be able to build spice market stalls from pieces in the kit'): the kit's RimStall (counter between stone piers under its timber canopy), as the kit sets it in its arena yards, the keeper behind it facing the square; on the Spice market's paving, its origin 2 units under the paving's top as the kit seats it"
+   },
+   {
+    "base": "ArgoniaOwn.esp:0E0262",
+    "kind": "static",
+    "pos": [
+     -240753.6,
+     -2164.4
+    ],
+    "rot_z": 2.191,
+    "on": "gideon.HATAPFCRXS9FVVRN6YQ6Z2TXDB",
+    "dz": 174.5,
+    "key": "6",
+    "tier": "AGENT_INVENTED",
+    "why": "the herb seller's stall at the Spice market's pitch 1, built from the kit's own pieces (the owner, 2026-12-19: 'You should be able to build spice market stalls from pieces in the kit'): the kit's RimRack (shelves and hooks) behind the counter, at the RimStall's own origin as the kit pairs them"
+   },
+   {
+    "base": "ArgoniaOwn.esp:0E0262",
+    "kind": "static",
+    "pos": [
+     -240971.4,
+     -1967.1
+    ],
+    "rot_z": 3.975,
+    "on": "gideon.HATAPFCRXS9FVVRN6YQ6Z2TXDB",
+    "dz": 174.3,
+    "key": "7",
+    "tier": "AGENT_INVENTED",
+    "why": "the potter's stall at the Spice market's pitch 2, built from the kit's own pieces (the owner, 2026-12-19): the kit's RimRack alone, its shelves of pots facing the square with the potter in front of it; the pitch is 1.78 m wide with its margin, too narrow for the 2.16 m RimStall"
    }
   ]
  }

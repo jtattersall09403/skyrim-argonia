@@ -319,25 +319,6 @@
 {"place_id":"gemin","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the lowest hall)"}
 {"place_id":"gemin","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the Conclave's vault store)"}
 {"place_id":"gemin","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: a fragment of the Murkwood tablet)"}
-{"place_id":"gideon","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (rootworm-stop: the rootworm's red-clay stop by the Hist garden)"}
-{"place_id":"gideon","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: a boatman at the quay)"}
-{"place_id":"gideon","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a Nibenese general store on Blackwood Way: Leyawiin's goods (lockpicks, torches, iron tools, Imperial potions) and Onkobra red-clay pottery)"}
-{"place_id":"gideon","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the town smith by the arena: steel and Imperial weapons, light and heavy armour, ingots)"}
-{"place_id":"gideon","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the town smith's forge and anvil)"}
-{"place_id":"gideon","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: beside the smith's forge)"}
-{"place_id":"gideon","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: beside the smith's forge)"}
-{"place_id":"gideon","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: a Lukiul herbalist selling swamp herbs and potions)"}
-{"place_id":"gideon","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: in the herbalist's shop)"}
-{"place_id":"gideon","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the bathhouse inn on Blackwood Way: swamp food a foreign stomach can manage, wine and ale)"}
-{"place_id":"gideon","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a room at the bathhouse inn)"}
-{"place_id":"gideon","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the Temple of Dibella's priestess: Restoration and Illusion tomes up to Adept, Courage and Calm among them)"}
-{"place_id":"gideon","give_seq":12,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: the altar of Dibella in the temple)"}
-{"place_id":"gideon","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Expert Speech trainer, a council merchant)"}
-{"place_id":"gideon","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Restoration trainer, the Dibella priestess)"}
-{"place_id":"gideon","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a Ruction Ring fixer who buys stolen goods)"}
-{"place_id":"gideon","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the inn's hearth)"}
-{"place_id":"gideon","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (coach-stop: carters at the east gate, with lizard-drawn carts on the old roads)"}
-{"place_id":"gideon","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the Topal Bay Company's mage: classic Destruction and Conjuration to Adept)"}
 {"place_id":"giovesse","give_seq":0,"seq":0,"by":"container","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","status":"delivered","why":"the gaoler's chest stands in Tavia's old cell in the Gaol under the castle, behind her Expert-locked rusted door, stocked at T2 with twice its gold"}
 {"place_id":"giovesse","give_seq":1,"seq":0,"by":"ref","ref_id":"giovesse.CA5006CTEERFRBB44ZQ46YYS5J","status":"delivered","why":"the free bedroll in the guest hut (Outshut1), owned by nobody: the kit's own 'freeBedroll'"}
 {"place_id":"giovesse","give_seq":2,"seq":0,"by":"ref","ref_id":"giovesse.LOOK010DHPLACE","status":"delivered","why":"ash yams to pick in both yam beds (LOOK010, LOOK011, LOOK012) and swamp fungus at the castle wall's foot (LOOK013, LOOK014)"}
@@ -1564,3 +1545,22 @@
 {"place_id":"yuva-goli","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crabs and hackwings on the shore)"}
 {"place_id":"yuva-goli","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: cove chest)"}
 {"place_id":"yuva-goli","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Skeith outlaw captain whose boat sits in the cove)"}
+{"place_id":"gideon","give_seq":0,"seq":0,"by":"person","person_id":"gideon.G1C2JF83N7X3MP6Z37EJJQH84N","status":"delivered","why":"Heem-Tolu (boatman) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":1,"seq":0,"by":"person","person_id":"gideon.QYAS53JGQG7SHYKSVRMXE96744","status":"delivered","why":"Seeks-Kesh (boatman) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":2,"seq":0,"by":"person","person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","status":"delivered","why":"Titus Faenius (merchant) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":3,"seq":0,"by":"person","person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","status":"delivered","why":"Gaxeel Ironhand (smith) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":4,"seq":0,"by":"person","person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","status":"delivered","why":"Gaxeel Ironhand (smith) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":5,"seq":0,"by":"person","person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","status":"delivered","why":"Gaxeel Ironhand (smith) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":6,"seq":0,"by":"person","person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","status":"delivered","why":"Gaxeel Ironhand (smith) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":7,"seq":0,"by":"person","person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","status":"delivered","why":"Meeh-Sei (apothecary) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":8,"seq":0,"by":"person","person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","status":"delivered","why":"Meeh-Sei (apothecary) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":9,"seq":0,"by":"person","person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","status":"delivered","why":"Junia Seeleesh (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":10,"seq":0,"by":"person","person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","status":"delivered","why":"Junia Seeleesh (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":11,"seq":0,"by":"person","person_id":"gideon.NEYG65TF7A2V17NN1P76N6YTYZ","status":"delivered","why":"Calvia Ennodius (priest) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":12,"seq":0,"by":"person","person_id":"gideon.NEYG65TF7A2V17NN1P76N6YTYZ","status":"delivered","why":"Calvia Ennodius (priest) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":13,"seq":0,"by":"person","person_id":"gideon.VCZM2NTTST2TNH3F2DQTTVKBM6","status":"delivered","why":"Cassius Nerva (trainer) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":14,"seq":0,"by":"person","person_id":"gideon.NEYG65TF7A2V17NN1P76N6YTYZ","status":"delivered","why":"Calvia Ennodius (priest) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":15,"seq":0,"by":"person","person_id":"gideon.X5BPK79DAEMN4M2JMP2YVS58ZH","status":"delivered","why":"Drusus Faleria (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":16,"seq":0,"by":"person","person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","status":"delivered","why":"Junia Seeleesh (innkeeper) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":17,"seq":0,"by":"person","person_id":"gideon.GX4BJ43XNGV3XQ75AB346G7ZHP","status":"delivered","why":"Ma'zahra (carter) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":18,"seq":0,"by":"person","person_id":"gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW","status":"delivered","why":"Earanwe (spell-trader) gives it (people.jsonl services)"}

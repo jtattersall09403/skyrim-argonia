@@ -709,11 +709,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
-   "wealth_score": 29,
+   "wealth_score": 28,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T1",
-   "why": "score 29 = outpost 6 + importance 2 10 + population 4 7 + trade 6 (1 roads, major, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D2 T2)",
+   "why": "score 28 = outpost 6 + importance 2 10 + population 3 6 + trade 6 (1 roads, major, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D2 T2)",
    "owner": null
   },
   {
@@ -3062,11 +3062,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 22,
+   "wealth_score": 21,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 22 = tribal-camp 4 + importance 2 10 + population 6 8 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T3 (hostile: the higher of wealth T1 and reward tier T3; reward band D3 T3)",
+   "why": "score 21 = tribal-camp 4 + importance 2 10 + population 4 7 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T3 (hostile: the higher of wealth T1 and reward tier T3; reward band D3 T3)",
    "owner": null
   },
   {
