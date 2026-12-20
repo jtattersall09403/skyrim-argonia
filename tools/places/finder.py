@@ -339,7 +339,9 @@ def find_out(sc, row: dict, *, near=None, rings: int = 12, within: str | None = 
     (a wall, a post, a tree by its collision, a stall, a chest) deeper than contact; none within `rings` rings is
     refused. A light, a marker, an effect and what the row rests in (`--within`) are no obstacle. `within`: the
     piece it stands on (a jar on a pole's top, a pot on a stall): its underside on that piece's real upward faces
-    under each spot, a spot with none under it dropped."""
+    under each spot, a spot with none under it dropped. At most LIMIT poses are judged, the nearest first: a cut
+    against a large kit piece costs about a tenth of a second, and the whole of 12 rings at four turns (2,500 poses)
+    held a look call over four minutes (South Watch, 2026-12-20)."""
     from tools.places import settle
     from tools.places.check import rests
     nx, ny = (near if near is not None else row["pos"])[:2]
@@ -372,9 +374,13 @@ def find_out(sc, row: dict, *, near=None, rings: int = 12, within: str | None = 
         spots = [(x, y) for x, y, _ in fine]
         tops = {(x, y): t for x, y, t in fine}
     for x, y in spots:
+        if tried >= LIMIT:
+            break
         if on is not None:
             z = tops[(x, y)] - sole
         for t in TURNS:
+            if tried >= LIMIT:
+                break
             zz = z if on is not None else float(row["pos"][2]) + _ground_dz(sc, row, x, y)
             r = {**row, "pos": [round(x, 2), round(y, 2), round(zz, 2)],
                  "rot": [*(row.get("rot") or [0, 0, 0])[:2], round(base_yaw + math.radians(t), 5)]}

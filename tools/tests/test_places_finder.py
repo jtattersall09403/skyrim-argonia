@@ -165,3 +165,17 @@ def test_a_relit_fitting_changes_no_surround_so_no_door_is_reseated():
     moved = {"op": "ref.move", "id": "p.M", "before": {"base": "A:1", "pos": [1, 2, 3]}, "after": {"base": "A:1", "pos": [5, 2, 3]}}
     light = {"op": "ref.add", "ref": {"id": "p.LSWAPL"}}
     assert verbs.touched_ids([[same, moved, light]]) == {"p.M", "p.LSWAPL"}
+
+
+def test_the_outdoor_finder_judges_at_most_limit_poses(monkeypatch):
+    """South Watch, 2026-12-20: a rock moved beside a kit wall found no free pose, and 12 rings at four turns (2,500
+    poses, a tenth of a second each against the wall) held the look call over four minutes."""
+    from types import SimpleNamespace
+
+    from tools.places import finder, settle
+    calls = []
+    monkeypatch.setattr(finder, "_posed", lambda sc, r: {"id": r["id"], "model": "m"})
+    monkeypatch.setattr(settle, "cut", lambda q, hard, g=None: (calls.append(1), (99.0, "wall"))[1])
+    sc = SimpleNamespace(pieces=[{"id": "wall", "model": "w", "kind": "static"}], refs={}, files={}, ground=None)
+    got = finder.find_out(sc, {"id": "rock", "kind": "groundcover", "pos": [0.0, 0.0, 0.0]})
+    assert got["pose"] is None and got["tried"] == finder.LIMIT == len(calls)

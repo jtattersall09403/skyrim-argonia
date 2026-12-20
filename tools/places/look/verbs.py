@@ -2242,9 +2242,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     if verb == "op":
         return _raw_ops(pos)
     if verb == "land":
-        if o.get("grade"):
-            return land_grade_ops(sc.files, sc.ground, pos, o)
-        return land_ops(sc.files, sc.ground, pos, o)
+        ops = land_grade_ops(sc.files, sc.ground, pos, o) if o.get("grade") else land_ops(sc.files, sc.ground, pos, o)
+        return ops + land_riders(sc.files, sc.ground, ops)
     if verb == "paint":
         from tools.places.look import paintverb
         from tools.places.look.scene import data_out
@@ -2932,6 +2931,44 @@ def land_ops(files: dict, ground, pos, o) -> list[dict]:
                     per.setdefault((cx, cy), []).append([row, col, b, round(b + a, 3)])
     return [{"op": "land.patch", "cell": [cx, cy], "verts": sorted(v), "call": "fault", "note": why}
             for (cx, cy), v in sorted(per.items())]
+
+
+def land_riders(files: dict, ground, ops: list[dict]) -> list[dict]:
+    """What stands on the land a stroke moves goes with it in the same stroke: every outdoor ref seated on the ground
+    (a seat mode other than free or `on`) whose seated height the patched ground changes is written at its new
+    height by its own seat rule (seat.seat_z), and what rides `on` one of them rises or falls with it. Only those
+    refs: a ref the stroke's land does not reach keeps its row (Giovesse, 2026-12-20: 39 plants left at their old
+    height inside a graded strip, found by the draft check)."""
+    import copy as _copy
+
+    from tools.places import seat
+    rows = [{"cell": op["cell"], "verts": [[v[0], v[1], round(float(v[3]) - float(v[2]), 3)] for v in op["verts"]]}
+            for op in ops if op.get("op") == "land.patch"]
+    if ground is None or not rows:
+        return []
+    after = seat.Ground({k: list(v) for k, v in ground.cells.items()}, ground.water_by_cell, ground.default_water, ground.sha)
+    after.apply_patches(rows)
+    touched = {(int(r["cell"][0]), int(r["cell"][1])) for r in rows}
+    refs = [r for r in ((files.get("spaces") or {}).get("exterior") or {}).get("refs") or [] if not r.get("removed")]
+    out, moved = [], {}
+    for r in refs:
+        mode = (r.get("seat") or {}).get("mode", "free")
+        cx, cy = math.floor(r["pos"][0] / 4096.0), math.floor(r["pos"][1] / 4096.0)
+        if mode in ("free", "on") or not any((cx + i, cy + j) in touched for i in (-1, 0, 1) for j in (-1, 0, 1)):
+            continue
+        z0, z1 = seat.seat_z(r, ground), seat.seat_z(r, after)
+        if abs(z1 - z0) > 1e-3:   # the land under it moved: it stands where its own rule puts it on the new land
+            moved[r["id"]] = z1 - float(r["pos"][2])
+            out.append({"op": "ref.move", "space": "exterior", "id": r["id"], "call": "fault",
+                        "before": {"pos": _copy.deepcopy(r["pos"])},
+                        "after": {"pos": [r["pos"][0], r["pos"][1], z1]}})
+    for r in refs:   # riders: a lantern on a post the land lifted
+        dz = moved.get((r.get("seat") or {}).get("on")) if (r.get("seat") or {}).get("mode") == "on" else None
+        if dz and r["id"] not in moved:
+            out.append({"op": "ref.move", "space": "exterior", "id": r["id"], "call": "fault",
+                        "before": {"pos": _copy.deepcopy(r["pos"])},
+                        "after": {"pos": [r["pos"][0], r["pos"][1], round(r["pos"][2] + dz, 3)]}})
+    return out
 
 
 def grade_heights(points, width: float, shoulder: float, ends, natural):
