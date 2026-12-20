@@ -189,3 +189,13 @@ def test_a_wall_thing_starts_before_its_face_wherever_its_datum_lies_and_says_wh
     assert bed["result"] == "PLACED" and abs(bed["position"][1] - 0.69) < 0.03 and bed["position"][0] < -1.0, bed
     res = _run(tmp_path, OLD, [{"id": "press", "extent": [1.0, 0.4, 1.2], "walls": {"w6": 0.0}}], pieces=["old cupboard"])
     assert "standing there: old cupboard" in res["things"][0]["reasons"][0]["text"], res["things"]
+
+
+def test_a_thing_put_in_an_open_basket_rests_on_the_baskets_floor(tmp_path):
+    basket = np.concatenate([_box(-0.25, -0.25, 0.0, 0.25, 0.25, 0.02), _box(-0.25, -0.25, 0.0, -0.23, 0.25, 0.44),
+                             _box(0.23, -0.25, 0.0, 0.25, 0.25, 0.44), _box(-0.25, -0.25, 0.0, 0.25, -0.23, 0.44),
+                             _box(-0.25, 0.23, 0.0, 0.25, 0.25, 0.44)])
+    things = [{"id": "basket", "extent": [0.5, 0.5, 0.44], "from": {"of": "arrival", "d": [0.0, 1.8]}},
+              {"id": "loaf", "extent": [0.17, 0.18, 0.07], "on": "basket", "where": [0.5, 0.5]}]
+    loaf = _run(tmp_path, None, things, shapes={"basket": basket})["things"][1]
+    assert loaf["result"] == "PLACED" and abs(loaf["position"][2] - 0.027) < 0.006, loaf

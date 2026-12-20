@@ -1,17 +1,26 @@
 """`python -m tools.places layout`: a room's things placed the way the owner's city kit places its own parts.
 
-The kit never types a position and never searches for one: every part is put by its relation to something already
-there, in that thing's frame, from the measured sizes of both (a bay on its wall, the stair at its datum), and its
-checks afterwards confirm the whole room at once. This verb is that for furniture and every other thing, in a room
-the kit built or any other room: each thing is given a relation, the tool computes the position where the real
-triangles of the two meet, and then the whole room is judged at once with the kit's own code.
+The kit gets a part right the first time because it knows its space before it puts anything there. Each part has
+measured coordinates in a local frame under its parent's (a bay on its wall, the stair at its datum), sockets where
+others join it, and reserves with their access for what is not yet chosen; the makers wrote down what each part is
+for and what it stands beside. Where stock is chosen for a slot, the candidates are listed, filtered by the measured
+room, and the best margin is taken, within a bounded adjustment. The whole assembly is then checked at once, and a
+correction is written back into the generator, never onto the built room. This verb does the same for furniture and
+every other thing, in a room the kit built or any other room: the room's free space is measured first from its real
+triangles, each thing is given a relation to a face, a reserve or another thing, its place is found in that free
+space where the real triangles of the two meet, and the whole room is judged at once with the kit's own code. Each
+thing comes back with one result (PLACED, UNSATISFIED, OPTIONAL_OMITTED, UNSUPPORTED, INVALID_INPUT,
+INTERNAL_ERROR) and the reasons for it by code; only a placed thing is written.
 
     layout plan  <place> <room> [--out DIR]                 the room measured: DIR/plan.png, the kit's reserves
     layout check <place> <room> <layout.json> [--out DIR]   every thing placed and the room judged; DIR gets
                                                             solved.json, plan.png and ops.json (one studio stroke)
 
-A layout is {"things": [...], "keep_free": [{"name", "at": [x, y, z]}]}. A thing is a held piece (`base`), its role,
-why it is there, and exactly one relation; it never carries a position:
+A layout is {"things": [...], "keep_free": [{"name", "at": [x, y, z]}], "name": its own name where a room has more
+than one, "replaces": [ids of standing pieces it takes out of the room, a bedroll where its bed goes]}. A layout owns
+the pieces it wrote, marked with its name, and no others; it is checked against this checkout's look session as it
+stands, and its strokes are for that session. A plan writes nothing. A thing is a held piece (`base`), its role, why
+it is there, and exactly one relation; it never carries a position:
 
     {"id": "cupboard", "base": "Skyrim.esm:024CA4", "walls": {"e": 0}, "near": "arrival", "users": ["front"]}
     {"id": "barrel",   "base": "...", "walls": {"n": 0, "w": 0}}                       a corner
@@ -20,6 +29,8 @@ why it is there, and exactly one relation; it never carries a position:
     {"id": "plate",    "base": "...", "on": "table", "before": "chair"}               laid before its sitter
     {"id": "bowl",     "base": "...", "on": "table", "where": [0.7, 0.6]}             across its top
     {"id": "bed",      "base": "...", "fills": "berth"}                               the kit's own reserve
+    {"id": "bed",      "base": "...", "walls": {"w6": 0}, "near": "kit:bedroll", "takes": "bedroll"}   that reserve's
+                                                        use taken to a wall: the reserve is no longer kept empty
     {"id": "stool",    "base": "...", "from": {"of": "kit:baking station", "d": [0.6, 0]}}
     {"id": "braid",    "base": "...", "hung": {"wall": "n", "height": 1.6}, "near": "kit:baking station"}
     {"id": "pot",      "base": "...", "on": "room", "near": "kit:hearth", "d": [0.3, 0], "height": 0.5}   a built top

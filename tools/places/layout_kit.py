@@ -2,12 +2,17 @@
 imported by us. It places a whole room's things the way the owner's city kit places its own parts, and then judges
 the room the way the kit's agents judge theirs, with the kit's own code (`clearance`, `roomcheck`, Recast).
 
-The kit never types a position and never searches for one: each part is put by its relation to something already
-there, in that thing's frame, from the measured sizes of both (kits/blackwood/homestead.py: a bay on its wall, the
-stair at its datum, a check point half a tread in). Here a thing is placed the same way: by a relation to the room's
-real faces or to another thing, and the position is computed where the real triangles of the two meet. The kit
-reserves a box for a thing it has not chosen; we have the chosen piece, so every thing is placed, judged, walked
-round and drawn as its real triangles, never the box round it.
+The kit knows its space before it puts a part there: measured coordinates in local frames under their parents'
+(kits/blackwood/homestead.py: a bay on its wall, the stair at its datum, a check point half a tread in), sockets,
+reserves with their access, what each part is for; candidates for a slot are filtered by the measured room and the
+best margin taken within a bounded adjustment (kits/core/ground_dress.py, furnish); the whole assembly is checked at
+once and a correction goes back into the generator (House.fit_occupancy). Here a thing is placed the same way: the
+room's free space is measured first (the wall faces against a free-space grid, the room's taken space in three
+dimensions), the thing is given a relation to the room's real faces or to another thing, and its place is found in
+that free space where the real triangles of the two meet. The kit reserves a box for a thing it has not chosen; we
+have the chosen piece, so every thing is placed, judged, walked round and drawn as its real triangles, never the box
+round it. Every word said of a thing has a kind and a code (Said); a thing's result is read from those, never from
+the wording.
 
 stdin: {"shell" (a kit room) or "name" + "tris" + "arrival" (any other room), "things": [...], "shapes": npz of each
 thing's own triangles in metres about its footprint's middle and underside (by id), "extra": npz of what already
@@ -354,7 +359,7 @@ def box_hits(slot, base=BASE):
 def surface(t, x, y, z, w, d, a, bounds=None, nearest=False):
     """The face of t under the footprint's centre and four inner corners: the highest not over 0.3 m above z, or
     with `nearest` the resting face nearest z (within 0.3 m of it): a board's top, never its underside or the board
-    above. A resting face is one with nothing of t in the 8 cm over it, whichever way its triangle is wound."""
+    above; with nearest="top" the highest resting face under each point (a basket's floor under what is put in it). A resting face is one with nothing of t in the 8 cm over it, whichever way its triangle is wound."""
     lo, hi = bounds if bounds is not None else (t.min(1), t.max(1))
     c, s = math.cos(a), math.sin(a)
     r = math.hypot(w, d) / 2
@@ -374,8 +379,9 @@ def surface(t, x, y, z, w, d, a, bounds=None, nearest=False):
         hs = h[ok & (u >= 0) & (v >= 0) & (u + v <= 1)]
         if nearest:
             hs = np.unique(np.round(hs, 4))
-            tops = [float(q) for q in hs if abs(q - z) <= 0.3 and not ((hs > q + 0.001) & (hs <= q + 0.08)).any()]
-            out.append(min(tops, key=lambda q: abs(q - z)) if tops else None)
+            tops = [float(q) for q in hs if (abs(q - z) <= 0.3 if nearest is True else q <= z + 0.3)
+                    and not ((hs > q + 0.001) & (hs <= q + 0.08)).any()]
+            out.append((min(tops, key=lambda q: abs(q - z)) if nearest is True else max(tops)) if tops else None)
             continue
         zs = hs[hs <= z + 0.3]
         out.append(float(zs.max()) if len(zs) else None)
@@ -599,8 +605,8 @@ def wall_faces():
     floor_b = (floor.min(1), floor.max(1))
     zs = sorted([float(room["arrival"][2])] + [float(v[2]) for v in (room.get("checks") or {}).values()])
     levels = []
-    for z in zs:
-        if not levels or z - levels[-1] > 1.5:
+    for z in zs:   # a face is read with its floor within 0.3 m of a level: a floor half a metre up or down (a cell's
+        if not levels or z - levels[-1] > 0.25:   # raised slab, a ladder's head) is a level of its own
             levels.append(z)
     LEVELS[:] = levels
     found = []
@@ -717,7 +723,7 @@ def wall_faces():
     kept = []
     for f in found:   # one face once: the same face read at a neighbouring offset is dropped
         def same(k, f=f):   # looking the same way, in the same plane, over the same stretch
-            if k["level"] != f["level"] or k["into"][0] * f["into"][0] + k["into"][1] * f["into"][1] < 0.98:
+            if abs(k["level"] - f["level"]) > 0.6 or k["into"][0] * f["into"][0] + k["into"][1] * f["into"][1] < 0.98:
                 return False
             rel = (f["mid"][0] - k["mid"][0], f["mid"][1] - k["mid"][1])
             if abs(rel[0] * k["into"][0] + rel[1] * k["into"][1]) > 0.15:
@@ -1205,7 +1211,8 @@ def place(it, s):
         elif it.get("yaw") is not None:
             s["position"][3] = math.radians(float(it["yaw"]))
         top = it.get("z", float(hi[2]))   # the face of it nearest this height: a shelf board, or the top
-        sup = [h for h in surface(ot, x, y, top, *own_size(s), s["position"][3], nearest=True) if h is not None]
+        sup = [h for h in surface(ot, x, y, top, *own_size(s), s["position"][3],
+                                  nearest=True if it.get("z") is not None else "top") if h is not None]
         if not sup:
             s["position"][:3] = [x, y, float(hi[2])]
             return [un("NO_SUPPORT", "nothing of it under this spot")]

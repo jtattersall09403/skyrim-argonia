@@ -98,10 +98,11 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    scattered, what fills a wall or a corner the plan left bare, how full the room reads; every piece still a held
    one with a user and a reason; the list becomes step 6's layout file, relation for relation; in a carried room, the maker's well-placed
    things stay as they are.
-6. **Place, the whole room as one layout.** As the owner's city kit places its own parts: never a position
-   typed, tried or searched for; every thing stands by a relation to something already there, its place computed
-   where the real triangles of the two meet, and the room is judged whole (`python -m tools.places layout`, which
-   runs the kit's own rays, clearance and walking code).
+6. **Place, the whole room as one layout.** As the owner's city kit places its own parts: the room's free space
+   is measured first, every thing stands by a relation to something already there (a wall face, a reserve, another
+   thing), its place is found in that free space where the real triangles of the two meet, and the room is judged
+   whole (`python -m tools.places layout`, which runs the kit's own rays, clearance and walking code). A position
+   is never typed.
    1. **The room measured.** `layout plan <place> <room>` draws each floor: what is solid at knee and at chest
       height, a square a metre, what already stands there in its real shape, the kit's reserves, check points and
       ways it keeps free. It lists the room's datums: walls and corners, the door (`arrival`), each
@@ -115,7 +116,9 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
       maker built is written thing by thing.
    3. **The layout file** (`<room>.layout.json` in the lane's state folder): the whole room in one list, each thing a
       held piece (`base`), its role, `why` (its user and reason from the plan) and one relation:
-      - `fills`: the kit's own reserve of that role (the bed in the berth);
+      - `fills`: the kit's own reserve of that role (the bed in the berth); `takes: <role>` on a thing placed by
+        another relation gives it that reserve's use somewhere else in the room (a real bed on a wall for the
+        kit's bedroll spot): the reserve is then no longer kept empty and its check point is no longer a station;
       - `walls`: backed to a wall face by its name from the room's survey (`layout plan` lists and draws every
         face a thing can be backed to: w1, w2, ... with its ends, length and the way it looks; an alcove's back and
         returns, a chimney breast's cheeks, a partition's two sides and a stair's enclosure are each a face), or n,
@@ -135,16 +138,23 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
         its chairs and their sitters is no run.
       `users` says where a person using it stands (`front` for a cupboard, `side` for a seat). Fronts and backs come
       measured from the furniture kit; `front` is written only for a piece it has not measured.
-   4. **Check.** `layout check <place> <room> <layout.json> --session` places every thing and judges the room
-      whole (`layout plan` first prints every datum a relation may take, with its place): each real shape against the room's fabric, what stands there and every other thing; every user's
-      standing room; the kit's reserves, arrival, check points, routes and view spots; the kit's walking check with
-      every floor thing solid. Read `plan.png`. A refusal says which test refused how many spots (no floor, wall
-      not flat, window, something there, its group does not fit, and which member): mend the list (another wall or
-      datum, a smaller arrangement or piece, a member dropped, or the group left out) and check again until the
-      verdict is clear. A cut way is reported with the thing that cuts it (`CUT BY`). A maker's small member that
-      cannot stand clean is left out by the tool and said.
-   5. **Apply.** `look <place> in <room> op <out>/ops.json`: the checked list as one stroke. A later run writes
-      only what changed: a thing standing where the last run stood it keeps its row untouched, so one thing
+      The file's own `replaces` lists the ids of standing pieces this layout takes out of the room (an old bedroll
+      where its bed goes); a room with more than one layout gives each a `name`. A layout owns the pieces it wrote
+      and no others.
+   4. **Check.** `layout check <place> <room> <layout.json>` places every thing against the scene as this
+      checkout's look session has it and judges the room whole (`layout plan`, which writes nothing, first prints
+      every datum a relation may take, with its place): each real shape against the room's fabric, what stands
+      there and every other thing; every user's standing room; the kit's reserves, arrival, check points, routes
+      and view spots; the kit's walking check with every floor thing solid. Read `plan.png`. Each thing has one
+      result: `clear` (placed), `left out` (a maker's optional member that cannot stand clean) or `NOT PLACED`
+      with its reason codes; only a placed thing is written, and one that cuts the room or meets another is not
+      placed. A refusal says which test refused how many spots and names the standing piece or reserve in the way
+      (no floor, the room itself or a named piece before the face, wall not flat, window, meets a named thing, its
+      group does not fit and which member): mend the list (another wall or datum, a smaller arrangement or piece,
+      `replaces` for a piece that must go, a member dropped, or the group left out) and check again until the
+      verdict is clear. A cut way is reported with the thing that cuts it (`CUT BY`).
+   5. **Apply.** `look <place> in <room> op <out>/ops.json`: the checked list as one stroke, on the session it
+      was checked against. A later run writes only what changed: a thing standing where the last run stood it keeps its row untouched, so one thing
       changed in the file is one thing changed in the room. Every later change is a change to the layout file, checked whole and applied again;
       the single hand verbs are for a maker's piece in a carried room.
    A bare shell's list starts from the kit's reserves; a carried room's list holds only what is added or moved, every
