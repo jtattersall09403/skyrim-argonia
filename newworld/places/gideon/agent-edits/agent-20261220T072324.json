@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261220T072324",
+ "place_id": "gideon",
+ "name": "pots against the counter",
+ "at": "2026-12-20T07:23:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK077BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -63.54,
+     104.68,
+     -2.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -103.54,
+     74.68,
+     -2.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T07:23:24Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK078BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -25.62,
+     106.1,
+     -1.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65.62,
+     106.1,
+     -1.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T07:23:24Z"
+  }
+ ]
+}

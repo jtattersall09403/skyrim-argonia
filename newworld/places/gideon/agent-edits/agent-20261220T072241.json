@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261220T072241",
+ "place_id": "gideon",
+ "name": "one pot on the counter",
+ "at": "2026-12-20T07:22:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK076BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK076BQPLACE",
+    "base": "Skyrim.esm:0B9BD2",
+    "kind": "clutter",
+    "pos": [
+     -132.0,
+     8.0,
+     73.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "red-clay pots from Onkobra for sale (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T07:22:41Z"
+  }
+ ]
+}
