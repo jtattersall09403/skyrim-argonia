@@ -2728,12 +2728,24 @@ def _batch(sc, pos, sess) -> list[dict]:
         done = None
         last = None
         for b in ([w["base"]] if w.get("base") else list(w.get("bases") or [])):
-            row = _place(sc, [b, ",".join(str(v) for v in (at + [0.0] * 3)[:3])],
-                         {"why": why, "rot": w.get("rot") or 0.0}, sess)[0]["ref"]
+            out_ = sc.space == "exterior"   # outdoors a thing stands on the ground (seat above 0), as place --above 0
+            row = _place(sc, [b, ",".join(str(v) for v in (at + [0.0] * 3)[:2 if out_ else 3])],
+                         {"why": why, "rot": w.get("rot") or 0.0} | ({"above": 0.0} if out_ else {}), sess)[0]["ref"]
             p0 = finder._posed(sc, row)
             if p0 is None or not p0.get("model"):
                 last = f"{b}: no mesh"
                 continue
+            if sc.space == "exterior":   # outdoors: the nearest spot that cuts no hard neighbour (finder.find_out)
+                got = finder.find_out(sc, row, near=at[:2])
+                if got["pose"] is None:
+                    last = f"{b}: {got.get('tried')} spots judged, failing on {got.get('why')}"
+                    continue
+                row["pos"], row["rot"] = got["pose"]["pos"], got["pose"].get("rot", row["rot"])
+                ops.append({"op": "ref.add", "space": sc.space, "call": "fault", "ref": row,
+                            "_seated": f"put by the finder ({got.get('from')})"})
+                done = {"want": i, "id": row["id"], "base": b, "pos": row["pos"],
+                        "rot_deg": round(math.degrees(row["rot"][2])), "from": got.get("from")}
+                break
             lvl = None
             if not w.get("on"):   # one free-space read per floor level of the room (within 16 units is one level)
                 f = finder._floor_z(sc, at[0], at[1], at[2])
