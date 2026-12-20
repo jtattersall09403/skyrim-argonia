@@ -1914,7 +1914,10 @@ def seat_and_clear(sc, ops: list[dict]) -> list[dict]:
                 continue
             depth, into = settle.cut(p, [q for q in hard if q["id"] != i and not check_rests(r, sc.refs.get(q["id"]) or q)])
             if depth > settle.CLEAR:
-                bad.append(f"{i}: cuts {depth:.0f} units into {into}")
+                q = by_id[into]
+                far = float(np.hypot(*(np.asarray(p["m"])[:2, 3] - np.asarray(q["m"])[:2, 3])))
+                bad.append(f"{i}: cuts {depth:.0f} units into {into} ({q.get('kind')}, "
+                           f"{(q.get('model') or q.get('base'))}, its origin {far:.0f} units away in plan)")
     if bad:
         raise ValueError("not written: " + "; ".join(bad) + " (move it by hand, choose another spot or base, or "
                          "--force where it is let in or hung by design)")

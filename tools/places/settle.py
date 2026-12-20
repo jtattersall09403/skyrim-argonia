@@ -266,13 +266,42 @@ def _over(xy, ups, z: float, reach: float) -> bool:
     return all(bool(((sx * d[:, 0] >= 0) & (sy * d[:, 1] >= 0)).any()) for sx in (1, -1) for sy in (1, -1))
 
 
+GROWN = ("tree", "plant")
+_SOLID: dict[str, str | None] = {}
+
+
+def solid_of(q: dict) -> dict | None:
+    """A grown thing as the game makes it solid: its collision mesh, never its drawn leaves (2026-12-20: Jal-Veesa's
+    banner, 455 from a jungle tree, read 914 deep in its canopy's cards; against the tree's collision it cuts 0).
+    None when it has no solid collision: nothing of it stands in the way."""
+    if q.get("kind") not in GROWN or not q.get("model"):
+        return q
+    m = str(q["model"]).lower()
+    if m not in _SOLID:
+        from tools.places import shape
+        from tools.places.seat import _collision_tris
+        try:   # a registered collision (a test's made-up tree) first, else the model's own
+            t = shape._REG.get(f"solid/{m}")
+            t = t if t is not None else _collision_tris(q["model"]) if shape.REAL else None
+        except Exception:  # noqa: BLE001 - an unreadable model has no collision to judge
+            t = None
+        if t is None or not len(t):
+            _SOLID[m] = None
+        else:
+            import numpy as np
+            t = np.asarray(t, float)
+            shape.register(f"solid/{m}", t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
+            _SOLID[m] = f"solid/{m}"
+    return None if _SOLID[m] is None else {**q, "model": _SOLID[m]}
+
+
 def cut(p: dict, others: list[dict]) -> tuple[float, str | None]:
     """The deepest cut between p and a wall or hard neighbour, as the interiors check measures a bleeder."""
     from tools.places import interiors, shape
     from tools.places.look import capture
     S = shape.posed(p)
     worst, by = 0.0, None
-    for q in others:
+    for q in filter(None, map(solid_of, others)):
         Q = shape.posed(q)
         if shape.boxes_apart(S, Q) or interiors.in_its_frame(p, q) or cooks_on(p, q) or cooks_on(q, p):
             continue

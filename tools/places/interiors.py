@@ -175,8 +175,11 @@ def shell_cut_depth(s, b, margin: float = BLEED) -> float:
     air under a bed's frame, between its legs, is not the bed."""
     import numpy as np
     from tools.places import shape
-    if shape.boxes_apart(s, b) or cut_depth(b, s, margin) <= margin:
+    if shape.boxes_apart(s, b):
         return 0.0
+    wall = _wall_through(s, b, margin)
+    if cut_depth(b, s, margin) <= margin:
+        return wall
     P = s.P
     m = ((P[:, 0] > b.lo[0]) & (P[:, 0] < b.hi[0]) & (P[:, 1] > b.lo[1]) & (P[:, 1] < b.hi[1])
          & (P[:, 2] > b.lo[2] + margin) & (P[:, 2] < b.hi[2] - margin))
@@ -212,6 +215,42 @@ def shell_cut_depth(s, b, margin: float = BLEED) -> float:
         plan = (sgn * ((keep[:, None, 0] - e0[None, :, 0]) * d[None, :, 1] * -1
                        + (keep[:, None, 1] - e0[None, :, 1]) * d[None, :, 0]) / ln).min(1) + shape.CELL / 2
         depth = np.minimum(depth, plan)
+    depth = np.where(np.isnan(depth), -1.0, depth)
+    deep = depth > margin
+    return max(wall, float(depth[deep].max()) if int(deep.sum()) >= 3 else 0.0)
+
+
+def _plan_depth(hull, P):
+    """How far inside the convex plan outline `hull` (cell middles) each point lies: its least distance to an edge,
+    the hull's true edge half a cell out."""
+    import numpy as np
+    from tools.places import shape
+    e0, e1 = hull, np.roll(hull, -1, 0)
+    d = e1 - e0
+    ln = np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)
+    sgn = 1.0 if float(np.sum(e0[:, 0] * e1[:, 1] - e1[:, 0] * e0[:, 1])) > 0 else -1.0
+    return (sgn * ((P[:, None, 0] - e0[None, :, 0]) * d[None, :, 1] * -1
+                   + (P[:, None, 1] - e0[None, :, 1]) * d[None, :, 0]) / ln).min(1) + shape.CELL / 2
+
+
+def _wall_through(s, b, margin: float) -> float:
+    """How deep a standing face of the shell (a wall, a partition: its face near upright) runs inside b's plan, from
+    over b's underside to under b's top in its column: a partition through a bed's middle cuts the bed wherever the
+    bed is hollow (2026-12-20: Gideon's BathInn bed seated across a timber partition; its frame's air hid the wall
+    from the solid test). The depth is the plan distance to b's outline; a thing standing against a wall leaves the
+    wall at its edge: no cut."""
+    import numpy as np
+    P, N = s.P, s.N
+    if not len(P) or not len(N):
+        return 0.0
+    m = ((np.abs(N[:, 2]) < 0.5) & (P[:, 0] > b.lo[0]) & (P[:, 0] < b.hi[0]) & (P[:, 1] > b.lo[1])
+         & (P[:, 1] < b.hi[1]) & (P[:, 2] > b.lo[2] + margin) & (P[:, 2] < b.hi[2] - margin))
+    W = P[m]
+    hull = np.asarray(b.outline(), float)
+    if len(W) < 3 or len(hull) < 3:
+        return 0.0
+    top = b.at_many(W[:, :2], "top")
+    depth = np.where(W[:, 2] < top - margin, _plan_depth(hull, W[:, :2]), -1.0)
     depth = np.where(np.isnan(depth), -1.0, depth)
     deep = depth > margin
     return float(depth[deep].max()) if int(deep.sum()) >= 3 else 0.0

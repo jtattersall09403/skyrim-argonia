@@ -201,7 +201,7 @@ def test_what_rests_on_a_shelf_is_its_rider_never_an_obstacle_to_it():
             piece("bowl", "bowl", "clutter", S - 50, 0, 70, (10, 10), 8), piece("stool", "stool", "furniture", S - 50, 60, 0, (15, 15), 45)]
     assert settle.riders(room[1], room) == {"bowl"}
     s = one(settle.settle(room, ["shelf"]), "shelf")
-    assert not s["left"] and (s["dx"] ** 2 + s["dy"] ** 2) ** 0.5 <= 8, s   # out of the wall, not 32 out of its bowl
+    assert not s["left"] and (s["dx"] ** 2 + s["dy"] ** 2) ** 0.5 <= 16, s   # out of the wall's 10, not 32 out of its bowl
 
 
 def _fake_scene(pieces, rows):
@@ -244,3 +244,36 @@ def test_a_net_hung_on_the_wall_over_a_bed_belongs_to_the_wall_never_rides_the_b
     bed = sc.refs["bed"]
     assert verbs.hung_elsewhere(sc, sc.refs["net"], [bed])
     assert not verbs.hung_elsewhere(sc, sc.refs["bowl"], [bed])
+
+
+def _lifted(hx, hy, h, z):
+    V, T = _solid(hx, hy, h)
+    return V + [0, 0, z], T
+
+
+def test_a_cloth_under_a_trees_canopy_is_judged_by_the_trees_collision_never_its_leaves():
+    """Jal-Veesa's banner, 455 from a jungle tree, read 914 deep in the leaf cards over it; the tree's collision (its
+    trunk here) is all the game makes solid, and the cloth cuts none of it. A cloth through the trunk still cuts."""
+    tv, tt = _solid(20, 20, 400)
+    cv, ct = _quads([[(-400, -400, 380), (400, -400, 380), (400, 400, 380), (-400, 400, 380)],
+                     [(-400, -400, 30), (400, -400, 30), (400, 400, 30), (-400, 400, 30)]])
+    shape.register("test/st_tree.nif", np.vstack([tv, cv]), np.vstack([tt, ct + len(tv)]))
+    shape.register("solid/test/st_tree.nif", tv, tt)
+    tree = piece("tree", "tree", "tree", 0, 0, 0, (400, 400), 400)
+    cloth = piece("cloth", "net", "clutter", 250, 0, 150, (1, 40), 40)
+    assert settle.cut(cloth, [tree]) == (0.0, None)
+    through = piece("cloth2", "net", "clutter", 0, 0, 150, (1, 40), 40)
+    assert settle.cut(through, [tree])[1] == "tree"
+
+
+def test_a_partition_through_a_beds_hollow_frame_cuts_the_bed():
+    """Gideon's BathInn bed was seated across a timber partition: the wall ran through the air under its mattress, so
+    the solid test never saw it. A standing face of the shell inside the bed's plan, under its top, cuts it."""
+    shape.register("test/st_frame.nif", *_lifted(90, 50, 15, 45))
+    shape.register("test/st_part.nif", *_solid(4, 300, H))
+    part = piece("part", "part", "static", 0, 0, 0, (4, 300), H, "XanmeerIntHall")
+    bed = piece("bed", "frame", "furniture", 0, 0, 0, (90, 50), 60)
+    d, by = settle.cut(bed, [hall(), part])
+    assert by == "part" and d > 30
+    beside = piece("bed", "frame", "furniture", 100, 0, 0, (90, 50), 60)
+    assert settle.cut(beside, [hall(), part])[0] <= settle.CLEAR
