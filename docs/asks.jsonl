@@ -281,3 +281,4 @@
 {"slug": "refresh-memory-7gb", "title": "refresh-memory-7gb", "steps": ["landed"], "evidence": "/home/ubuntu/.argonia/state/refresh-memory-131.md", "at": "2026-12-20T12:14:20Z"}
 {"slug": "refresh-16-refs", "title": "refresh-16-refs", "steps": ["landed"], "evidence": "/home/ubuntu/.argonia/state/refresh-memory-131.md", "at": "2026-12-20T12:14:20Z"}
 {"slug": "gideon-navmesh-134", "title": "Gideon navmesh 134 unanswered links", "steps": ["landed"], "evidence": "/home/ubuntu/.argonia/state/refresh-memory-131.md", "at": "2026-12-20T13:57:40Z"}
+{"slug": "i131-roads-kit-method", "title": "Roads: the kit's road method for every road type (settle the route whole, spans scheduled, pieces as one run)", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-20", "at": "2026-12-20T15:07:45Z"}
