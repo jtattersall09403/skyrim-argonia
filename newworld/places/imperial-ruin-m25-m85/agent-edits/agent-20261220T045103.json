@@ -1,0 +1,94 @@
+{
+ "save_id": "agent-20261220T045103",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "the cellar's brazier settled out of the toll's shell wall (rooms rule)",
+ "at": "2026-12-20T04:51:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK015XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -1231.67,
+     -147.78,
+     -71.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -1227.77,
+     -128.16,
+     -71.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T04:51:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK015XCPLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -1241.0,
+     -63.1,
+     -66.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -1237.1,
+     -43.48,
+     -66.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T04:51:03Z"
+  }
+ ]
+}
