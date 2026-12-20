@@ -238,8 +238,62 @@ def held(p: dict, pieces: list[dict]) -> float:
     return float(got.mean())
 
 
+LID_WORDS = r"chest|trunk|coffer|strongbox|footlocker|lockbox"
+
+
+def container_faults(p: dict, pieces: list[dict]) -> list[str]:
+    """What stops a person opening a container: a chest's lid has no room to swing (anything of the room standing over
+    its top, within its own depth above it), or no long side has standing room (STAND deep, KNEE to HEAD) to open it
+    from. Its front is not assumed: either long side will do, as either is where a person may kneel at it."""
+    import re
+    from tools.places import interiors, shape
+    if p.get("kind") != "container" or not p.get("model") or interiors.soft(p):
+        return []
+    P = np.asarray(shape.model(p["model"]).P, float)
+    if not len(P):
+        return []
+    lo, hi = P.min(0), P.max(0)
+    near = list(_others(p, pieces))
+    out = []
+    if re.search(LID_WORDS, (p.get("edid") or "") + " " + str(p["model"]), re.I):
+        lift = float(min(hi[0] - lo[0], hi[1] - lo[1]))
+        for q, Q in near:
+            L = _local(Q.P, p)
+            k = ((L[:, 0] > lo[0] + 4) & (L[:, 0] < hi[0] - 4) & (L[:, 1] > lo[1] + 4) & (L[:, 1] < hi[1] - 4)
+                 & (L[:, 2] > hi[2] + 2) & (L[:, 2] < hi[2] + lift))
+            if k.sum() >= 3:
+                out.append(f"its lid cannot open: {q['id']} stands over it")
+                break
+    long_x = (hi[0] - lo[0]) >= (hi[1] - lo[1])
+    clear = []
+    for sgn in (1, -1):
+        if long_x:
+            edge = hi[1] if sgn > 0 else lo[1]
+            spot, half = np.array([(lo[0] + hi[0]) / 2, edge + sgn * (2 + STAND / 2)]), (WIDE, STAND / 2)
+        else:
+            edge = hi[0] if sgn > 0 else lo[0]
+            spot, half = np.array([edge + sgn * (2 + STAND / 2), (lo[1] + hi[1]) / 2]), (STAND / 2, WIDE)
+        by = None
+        for q, Q in near:
+            if q.get("kind") == "door" and _swings_over(q, Q, p, spot, half):
+                by = q["id"]
+                break
+            L = _local(Q.P, p)
+            k = ((np.abs(L[:, 0] - spot[0]) < half[0]) & (np.abs(L[:, 1] - spot[1]) < half[1])
+                 & (L[:, 2] > lo[2] + KNEE) & (L[:, 2] < lo[2] + HEAD))
+            if k.sum() >= 3:
+                by = q["id"]
+                break
+        clear.append(by)
+    if all(clear):
+        out.append(f"no side to open it from: {clear[0]} and {clear[1]} stand at its two long sides")
+    return out
+
+
 def faults(p: dict, pieces: list[dict]) -> list[str]:
     """What stops a person using p, in words; [] when it can be used (or has no markers to judge by)."""
+    if p.get("kind") == "container":
+        return container_faults(p, pieces)
     if not any(m[4] in (SLEEP, SIT) for m in markers(p.get("model"))):
         return []
     out = []

@@ -77,6 +77,10 @@ def _edid(p) -> str:
 
 
 def soft(p: dict) -> bool:
+    """A cloth or a heap a thing may rest in. Never a container or furniture, whatever its name says: a chest named
+    "...Clothes" is a hard chest (Gideon's Home23 and Home38 chests were exempt from every cut by the word)."""
+    if p.get("kind") in ("container", "furniture"):
+        return False
     return bool(SOFT.search(_edid(p)))
 
 

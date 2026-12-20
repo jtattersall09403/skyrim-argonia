@@ -110,17 +110,3 @@ def test_a_bed_across_a_stair_head_is_not_held_by_the_treads():
     assert use_space.held(bed, [room]) < use_space.HELD
     whole = _reg("test/use/room6.nif", [FLOOR])
     assert use_space.held(bed, [whole]) == 1.0
-
-
-def test_fit_proposes_the_nearest_spot_with_floor_and_places_nothing():
-    from tools.places import fit
-    bed = _bed("test/use/bed7.nif")
-    bed["m"] = xform.matrix([0, -60, 0], [0, 0, 0], 1.0)      # its foot half over the stair's well
-    room = _reg("test/use/room7.nif", [([-400, -40, -10], [400, 400, 0]), ([-400, -400, -10], [400, -300, 0])])
-    room["kind"] = "building"
-    before = [list(r) for r in bed["m"]]
-    got = fit.spots([room, bed], bed["id"])
-    assert got["now"] and got["spots"]
-    s = got["spots"][0]
-    assert s["dy"] > 0 and s["distance"] <= 5 * 16       # onto the landing, the nearest ring that holds one
-    assert bed["m"] == before

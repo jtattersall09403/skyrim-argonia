@@ -39,8 +39,12 @@ def judge(sc, also: set | None = None) -> list[dict]:
             for b in interiors.bleeders(sc.pieces) if b["id"] in mine or b["into"] in mine]
     out += [{"id": p["id"], "rule": "use", "into": u,
              "text": f"{p['id']} ({p.get('edid')}) in room {space} cannot be used: {u}: place it again " + fix.format(p["id"])}
-            for p in sc.pieces if p["id"] in mine and p.get("kind") == "furniture"
+            for p in sc.pieces if p["id"] in mine and p.get("kind") in ("furniture", "container")
             for u in use_space.faults(p, sc.pieces)]
+    out += [{"id": b["id"], "rule": "blocks", "into": b.get("blocks"),
+             "text": f"{b['id']} ({b.get('edid')}) in room {space} is in the way: "
+                     f"{b.get('blocks')}: place it again " + fix.format(b["id"])}
+            for b in interiors.blocking(sc.pieces, interiors._arrivals(sc), mine) if b["id"] in mine]
     return out
 
 

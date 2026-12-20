@@ -1,0 +1,164 @@
+"""The free pose for a thing in a room, found before it is put: every hand verb that places or moves a thing in a room
+writes the pose this gives, never a pose typed and tested afterwards.
+
+As the owner's city kit places: a spot its maker authored first (a kit room's reserve, `kit_intake spots`), then free
+space found near where the hand points (the kit's ground_dress.furnish: candidates anchored to walls and to the room's
+plan, each dropped unless it clears everything there, never forced). The hand names what and roughly where:
+
+- `near`: the point the hand typed; the search walks out from it in rings STEP apart over the room's own plan (its
+  shell's hull), each spot in each quarter turn from the hand's own turn, to the room's far wall;
+- `wall`: spots along the room's walls, the thing's long side to the wall, both facings;
+- `spot`: the kit's reserve (underside x, y, z and turn), tried exactly, then the search near it;
+- `within`: a surface it rests on (a table, a shelf): spots over that surface's plan.
+
+A spot is good when settle seats it there without pushing it sideways (onto the real surface under it) and the rooms
+rule's one judge (rooms_rest.judge) adds no finding: no floater, nothing cut into anything (the kit's own shell and
+pieces, hearth kerbs and benches included, by their triangles), a bed or seat usable, a chest's lid free and a side to
+open it from, nothing of ours on a stair head, a doorway or an arrival. None within the room: refused, with the count
+tried and the commonest reason, as the kit returns an unmet item rather than force it.
+"""
+from __future__ import annotations
+
+import math
+from collections import Counter
+
+import numpy as np
+
+STEP = 16.0        # the rings' spacing (shape.CELL, the cell the shapes are read on)
+TURNS = (0, 90, 180, 270)
+MOVE_TOL = 0.5     # settle may raise or drop it; a sideways push means the spot itself was not free
+LIMIT = 600        # spots judged at most; the nearest come first
+
+
+def _posed(sc, row: dict):
+    from tools.places import xform
+    have = {p["id"]: p for p in sc.pieces}
+    p = have.get(row["id"])
+    if p is None or not p.get("model"):
+        return sc.piece(row)
+    return dict(p, m=xform.matrix(row["pos"], row.get("rot") or [0, 0, 0], row.get("scale", 1)))
+
+
+def _ring_spots(cx: float, cy: float, far: float):
+    for k in range(int(far // STEP) + 1):
+        ring = [(i * STEP, j * STEP) for i in range(-k, k + 1) for j in range(-k, k + 1) if max(abs(i), abs(j)) == k]
+        ring.sort(key=lambda d: math.hypot(*d))
+        for dx, dy in ring:
+            yield cx + dx, cy + dy
+
+
+def _wall_spots(plan, depth: float):
+    """Points along each edge of the room's hull, `depth` in from it, with the turn that sets the long side to it."""
+    if plan is None:
+        return
+    pts = plan.points
+    for a, b in plan.convex_hull:
+        A, B = pts[a], pts[b]
+        e = B - A
+        L = float(np.hypot(*e))
+        if L < STEP:
+            continue
+        u = e / L
+        n = np.array([-u[1], u[0]])
+        mid = (A + B) / 2
+        c = plan.points.mean(0)
+        if np.dot(c - mid, n) < 0:
+            n = -n
+        yaw = math.degrees(math.atan2(u[1], u[0]))
+        for t in np.arange(STEP, L - STEP + 0.1, STEP):
+            x, y = A + u * t + n * depth
+            yield float(x), float(y), yaw
+
+
+def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str | None = None) -> dict:
+    """{"pose": {pos, rot} or None, "tried", "why": the commonest reasons spots failed, "from": what found it}."""
+    from tools.places import interiors, rooms_rest, settle, shape
+    plan = interiors.shell_plan(sc.pieces)
+    base_yaw = float((row.get("rot") or [0, 0, 0])[2])
+    z0 = float(row["pos"][2])
+    p0 = _posed(sc, row)
+    S = shape.posed(p0) if p0 and p0.get("model") else None
+    half_d = float(min(S.hi[:2] - S.lo[:2]) / 2) if S is not None else 16.0
+    cands: list[tuple[float, float, float, float, str]] = []   # x, y, z, yaw (rad), from
+    if spot is not None:
+        sx, sy, sz, syaw = spot
+        cands.append((sx, sy, sz, syaw, "the kit's spot"))
+        near = near or (sx, sy)
+    nx, ny = near if near is not None else row["pos"][:2]
+    if within:
+        q = next((p for p in sc.pieces if p["id"] == within), None)
+        if q is None:
+            raise ValueError(f"no piece {within} in this room to put it on")
+        Q = shape.posed(q)
+        top = float(Q.hi[2])
+        for x in np.arange(Q.lo[0] + 4, Q.hi[0] - 3, 6.0):
+            for y in np.arange(Q.lo[1] + 4, Q.hi[1] - 3, 6.0):
+                for t in TURNS:
+                    cands.append((float(x), float(y), top + 1.0, base_yaw + math.radians(t), f"on {within}"))
+        cands.sort(key=lambda c: math.hypot(c[0] - nx, c[1] - ny))
+    elif wall:
+        for x, y, yaw in _wall_spots(plan, half_d + 2.0):
+            for flip in (0.0, 180.0):
+                cands.append((x, y, z0, math.radians(yaw + flip), "along a wall"))
+        cands.sort(key=lambda c: math.hypot(c[0] - nx, c[1] - ny))
+    if not within:
+        far = float(np.max(np.linalg.norm(plan.points - np.array([nx, ny]), axis=1))) if plan is not None else 20 * STEP
+        for x, y in _ring_spots(nx, ny, far):
+            for t in TURNS:
+                cands.append((x, y, z0, base_yaw + math.radians(t), "free floor near the hand's point"))
+    why: Counter = Counter()
+    tried = 0
+    for x, y, z, yaw, src in cands:
+        if tried >= LIMIT:
+            break
+        r = {**row, "pos": [round(x, 2), round(y, 2), round(z, 2)], "rot": [*(row.get("rot") or [0, 0, 0])[:2], round(yaw, 5)]}
+        if within:
+            r["seat"] = {**(row.get("seat") or {}), "carrier": within}
+        q = _posed(sc, r)
+        if q is None:
+            raise ValueError(f"{row.get('base')}: no mesh to place by")
+        if plan is not None and not within and not settle._inside_room(q, plan):
+            continue
+        tried += 1
+        pieces = [p for p in sc.pieces if p["id"] != row["id"]] + [q]
+        g = settle.settle(pieces, [row["id"]], {})[0]
+        if g.get("left") and not str(g.get("did", "")).startswith("left alone"):
+            why[g["did"].split(":")[0]] += 1
+            continue
+        if abs(g.get("dx", 0)) > MOVE_TOL or abs(g.get("dy", 0)) > MOVE_TOL:
+            why["cuts something there"] += 1
+            continue
+        r["pos"][2] = round(r["pos"][2] + g.get("dz", 0.0), 2)
+        op = {"op": "ref.add", "ref": r} if row["id"] not in sc.refs else {"op": "ref.move", "id": row["id"], "after": {"pos": r["pos"], "rot": r["rot"]}}
+        bad = rooms_rest.added(sc, [op])
+        if bad:
+            why[bad[0]["rule"]] += 1
+            continue
+        return {"pose": {"pos": r["pos"], "rot": r["rot"]}, "tried": tried, "from": src, "why": dict(why)}
+    return {"pose": None, "tried": tried, "from": None, "why": dict(why)}
+
+
+def fits(sc, bases: list[str], *, near, wall=False, spot=None, within=None, rot: float = 0.0) -> list[dict]:
+    """For each of a few bases that would serve (chests of two sizes, a lockbox), the pose the finder gives near the
+    point, how far from it, its footprint and what it was put by; or why none. The hand chooses the one that suits the
+    spot and places it; nothing is written."""
+    from tools.places import shape
+    out = []
+    for b in bases:
+        row = {"id": "finder.TRY", "base": b, "pos": [near[0], near[1], float(spot[2]) if spot else 0.0],
+               "rot": [0.0, 0.0, math.radians(rot)], "scale": 1.0, "seat": {"mode": "free", "dz": 0.0}}
+        p = sc.piece(row)
+        if p is None or not p.get("model"):
+            out.append({"base": b, "fits": False, "why": "no mesh held for this base"})
+            continue
+        row["kind"] = p.get("kind")
+        S = shape.posed(p)
+        size = [round(float(v)) for v in (S.hi - S.lo)]
+        got = find(sc, row, near=near, wall=wall, spot=spot, within=within)
+        if got["pose"] is None:
+            out.append({"base": b, "edid": p.get("edid"), "size": size, "fits": False, "tried": got["tried"], "why": got["why"]})
+            continue
+        x, y = got["pose"]["pos"][:2]
+        out.append({"base": b, "edid": p.get("edid"), "size": size, "fits": True, "pose": got["pose"],
+                    "from_point": round(math.hypot(x - near[0], y - near[1]), 1), "by": got["from"]})
+    return sorted(out, key=lambda r: (not r["fits"], r.get("from_point", 0)))

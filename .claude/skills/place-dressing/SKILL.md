@@ -20,21 +20,20 @@ Every room of every interior, carried or made, is dressed by hand for what it is
   `interiors <place> check --space <room>`.
 - **Analyse**: hold each thing against the room's use and household (the rules below): what serves it, what belongs to
   another use or culture, what is missing, what is out of place.
-- **Plan on paper**: from the sheet's plan (its coordinates) and the check, write every removal, move and addition with its spot
-  (x,y,z on a named surface) before touching the room, by the rules below and the interior guidance (`place-rooms`,
-  [room goods](../../../docs/design/room-goods.md)). In a kit-built room the kit's spots come first
-  (`place-kit-intake`, Interiors: `kit_intake spots`): each bed, chest or seat goes at its spot's underside and turn,
-  a held piece chosen by looking that fits the spot's extent; nothing is ever written into the place files by a
-  tool from a role. A height is never typed or copied as a finished seat: every placed thing is seated by `settle`.
-- **Implement in one batch**: every hand of the plan in a scratch session, `probe` after each placing (numbers,
-  seconds; never a still), then `settle` the room once.
+- **Plan on paper**: from the sheet and the check, write every removal and every thing to add with what it is and
+  roughly where (a kit spot, a wall, a surface, the floor near a point) by the rules below and the interior guidance
+  (`place-rooms`, [room goods](../../../docs/design/room-goods.md)); never a pose. In a kit-built room the kit's spots
+  come first (`place-kit-intake`, Interiors: `kit_intake spots`). Where more than one held piece would serve, list them
+  (`place-look`, Placing a thing, 1).
+- **Implement**: each thing placed by hand as `place-look`, Placing a thing, says: the verb finds its free pose or
+  refuses; look at it from inside before the next.
 - **One look, mend, one look**: `interiors <place> check --space <room> --session`, then the room's sheet again;
   mend what both show, then `at <thing> --eye` only for the few things the sheet cannot settle (a thing seated on a
   rough top, a vignette); the hand-over look last.
 
 **Working a room in a few calls.** A still is the dear call (a render, seconds to minutes when the machine is busy); a number is cheap. A room is done
 in about four looks: the sheet to inventory it, the sheet after the batch, `at` for the one or two close questions,
-and the hand-over sheet. Placing is judged by `probe`, `settle` and the check (real triangles, numbers); a still is
+and the hand-over sheet. Placing is found and judged by the placing verbs and the check (real triangles, numbers); a still is
 taken to judge what numbers cannot (how the room reads, a thing's seat by eye), never once per piece. Keep calling:
 the viewer stays up while calls come within a minute of each other and leaves after five idle minutes, so a room is
 worked through without long pauses between its calls.

@@ -212,18 +212,12 @@ check fails it. A thing set as it is used (a rope, a stake, a woven panel, a boo
 thing only to set it as the thing rests, never to make the studio's drawing of it look right: where a model's own
 bounds (OBND, in the catalogue) and its drawn box disagree by a turn, the drawing is at fault; report it to the
 process lane and leave the row as the thing rests in the game.
-**Seat each thing on the real surface.** Choose the spot first, from above, against everything that already
-stands on the surface or reaches over it: `look in <room> at <surface> --top` shows the surface's real faces and
-every piece there (candles and their holders, a floor lamp's top at the counter's edge, the goods already laid,
-the source's own clutter); under a roof or an awning, `at <surface> --stand x,y,z` from where a buyer stands
-looks down on it instead. The spot is a stretch flat enough that the thing's whole base rests on one face, with
-its whole length and width clear of every one of those pieces and of the surface's edge; a long thing (a blade, a
-staff) needs the longest clear stretch, measured before it is laid (the uneven tops of rough marsh furniture
-have few such spots). What stood there first stays as it stood: a thing with no clear stretch goes to another
-surface. `look place <base> <x,y,z> --within <what it rests on>`, then `probe` it: its feet meet the surface with
-neither gap nor cut, and its `crosses` is empty (every piece its real triangles pass through, however thin, a
-lit candle among them). On a sloped or uneven top, `tilt` and
-`roll` in small steps (a degree, then a tenth), dropping it again (`sink` to contact) whenever it floats, until it
+**Put it on the surface by the finder.** `look place <base> <x,y,z> --within <what it rests on>` with the point
+roughly where on the surface it belongs: the verb finds the nearest stretch of that surface where the thing's whole
+base rests and it cuts nothing there (goods already laid, candles and their holders, a lamp's top, the surface's
+edge), or refuses; a long thing (a blade, a staff) given no stretch goes to another surface. `at <surface> --top`
+shows what stands there before choosing the point. On a sloped or uneven top, `tilt` and `roll` in small steps (a
+degree, then a tenth), each judged by the verb, until it
 rests flat; then `at <thing> --eye` from close by on two sides: the thing's lower edge meets the surface's edge,
 with no light under it and nothing of it hidden in the surface. Turn it about the vertical last, freely. Practise
 on round and square things before bones and skulls, which need the turn first and all three axes.
@@ -231,27 +225,17 @@ on round and square things before bones and skulls, which need the turn first an
 
 ### Settling a room
 
-Place each piece by hand where it belongs, near enough; then `python -m tools.places
-interiors <place> settle --space <room> [--ids <id> ...]` finishes every seat at once from the meshes' real
-triangles: each piece drops (or comes up out of a sink) onto the surface truly under it (floor, table top, shelf
-board) and moves the least distance out of a wall or a neighbour, keeping its heading, never through a wall and
-never off its surface. A light (a candle, a lamp) is no neighbour to it: a thing set across one stays across it,
-so the spot is chosen clear of every light by hand (Laying a thing on a surface). Only a surface meant to bear the piece holds it: the
-room's floor bears anything; a table, shelf, counter, desk, cupboard, chest, crate, barrel or bench bears small
-things on it, and an open
-basket, bowl, tub, trough or nest bears small things in it, never furniture (no
-chair on a table, no bed on a bed); a thing merely underneath bears nothing. It never chooses a spot: a piece it
-cannot clear stays exactly where you put it and is reported with what it still cuts, and is yours to move. A piece
-whose foot is on the floor stays on the floor unless its seat names its surface (`--within`). Settle proposes and
-the rooms rule decides: when the room as settle would leave it is still rejected (a cut, a crate the game drops),
-nothing is written and each refused piece is listed with the rule's words. A pot, cauldron or spit over its fire or stand is left as you set it, and
-the fire is never an obstacle to it; a thing standing on a table rides on it. It leaves alone the room's shell,
-walls, frames, beams and doors, a wall thing by its base's record (`settle.on_wall`, the studio wall snap's own
-test: a sconce, torch holder, wall shelf, sign, banner, plaque, tapestry or trophy, its origin on the wall's face;
-never told by its shape, so a loom or a mat stood against a wall is no wall thing), a lantern or rope with no surface under its foot (a lantern on a table is seated), a piece whose
-fault is accepted (`draft.accepted_faults`) and a row the owner placed. With no `--ids` it settles the hand's own
-furnishing of the room. Its moves are one stroke in the look session: look, `look undo` what you do not keep,
-then `look commit`; `--dry` only reports, `--commit "<why>"` writes it as your draft edit at once.
+A thing the placing verbs put is seated already. `python -m tools.places interiors <place> settle --space <room>
+[--ids <id> ...]` is for rows written another way (a carried room, the owner's studio edits, rows from before the
+finder): each drops (or comes up out of a sink) onto the surface truly under it and moves the least way out of a wall
+or a neighbour, its heading kept, never off its surface; the rooms rule decides, and a piece it cannot clear is listed
+with what it still cuts and is placed again by the verbs. Only a surface meant to bear a piece holds it: the floor
+bears anything; a table, shelf, counter, desk, cupboard, chest, crate, barrel or bench bears small things on it; an
+open basket, bowl, tub, trough or nest bears small things in it, never furniture. It leaves alone the room's shell,
+walls, frames, beams and doors, a wall thing by its base's record (`settle.on_wall`), a pot over its fire, a lantern
+or rope with no surface under its foot, an accepted fault (`draft.accepted_faults`) and a row the owner placed. Its
+moves are one stroke in the look session (`look undo`, `look commit`); `--dry` only reports, `--commit "<why>"`
+writes it as your draft edit.
 
 ## Working a fault
 
