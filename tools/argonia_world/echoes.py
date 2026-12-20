@@ -37,6 +37,8 @@ import sys
 
 import yaml
 
+from tools.argonia_world.old_lines import is_old   # lines on main before 2026-12-20 are never judged
+
 from tools.argonia_world import db, quest_record, records
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -314,6 +316,9 @@ def clusters(items: list[Speech], allow: list[dict] | None = None) -> list[Clust
                 if a.topic in OPENED and a.topic == b.topic and same_opening(a.texts, b.texts):
                     found.append(("opening", a.texts[0].split(".")[0], [a, b]))
         for kind, what, ss in found:
+            said = [t for s in ss for t in s.texts]
+            if said and all(is_old(t) for t in said):
+                continue    # lines on main before the 2026-12-20 ruling are never judged (old_lines)
             names = sorted({s.name for s in ss})
             tag = (kind, what if kind == "fact" else "", tuple(names), tuple(sorted({s.key for s in ss})))
             if tag in seen:

@@ -34,6 +34,22 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import butting  # noqa: E402
 
 BANS = pathlib.Path(__file__).with_name("bans.yaml")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]))
+from tools.argonia_world.old_lines import BASELINE, is_old, line_key  # noqa: E402  lines on main before 2026-12-20 are never judged
+
+
+def write_baseline(root: pathlib.Path) -> int:
+    """The keys of every line the stores hold now (talk, quest lines and prompts, scenes): run once, on 2026-12-20."""
+    keys = {line_key(t) for _w, _k, t in store_lines(root)}
+    # the checks that read a topic's rows joined (personality gimmicks, lengths) look a joined answer up too
+    from tools.argonia_world import personality
+    for f in sorted(root.glob("newworld/story/talk/*/*.tsv")):
+        keys |= {line_key(x) for x in personality.replies(f).values()}
+    for f in sorted(root.glob("story/data/quest_lines/*.json")):
+        keys |= {line_key(" ".join(xs)) for rs in personality.quest_rows(f).values() for xs in rs.values()}
+    keys = sorted(keys)
+    BASELINE.write_text("\n".join(keys) + "\n")
+    return len(keys)
 RACES = ["argonian", "breton", "dunmer", "altmer", "imperial", "khajiit", "nord", "orc", "redguard", "bosmer"]
 
 
@@ -80,12 +96,16 @@ def main() -> int:
     ap.add_argument("lines", nargs="?")
     ap.add_argument("--set", metavar="TREE", help="run the set rules (scope: set bans) over every store under TREE")
     ap.add_argument("--phrases", metavar="TREE", help="fail a distinctive four-word run said by three or more speakers of --group")
+    ap.add_argument("--write-baseline", metavar="TREE", help="list every line the stores hold now as old (run once)")
     ap.add_argument("--group", help="with --phrases: the place id or quest-lines file stem")
     ap.add_argument("--owner-facing", action="store_true", help="also apply the bans with scope: owner-facing (B28)")
     ap.add_argument("--record", action="store_true", help="also apply the bans with scope: record (B39 to B41)")
     ap.add_argument("--kind", default="spoken", choices=KINDS, help="kind of text in LINES: spoken, a player prompt or a journal text")
     ap.add_argument("--race", type=str.lower, choices=RACES, help="speaker race, for bans with appliesTo")
     args = ap.parse_args()
+    if args.write_baseline:
+        print(f"{write_baseline(pathlib.Path(args.write_baseline))} line keys written to {BASELINE.name}")
+        return 0
     if args.set:
         return set_main(pathlib.Path(args.set))
     if args.phrases:
@@ -110,6 +130,8 @@ def main() -> int:
         # a lines file's row is `<topic>\t<text>`: only the text is a line, never the topic's id
         if "\t" in row and " " not in row.split("\t", 1)[0].strip():
             row = row.split("\t", 1)[1]
+        if is_old(row):
+            continue
         for b in bans:
             if b["detect"] == "review":
                 continue
@@ -222,6 +244,8 @@ def set_findings(root: pathlib.Path) -> tuple[dict, list[str], list[str]]:
     speakers: set[str] = set()
     fails, warns = [], []
     for group, speaker, topic, text in speaker_rows(root):
+        if is_old(text):
+            continue
         groups.setdefault(group, {}).setdefault(speaker, set())
         speakers.add(speaker)
         for b in bans:
@@ -326,13 +350,17 @@ def phrase_report(root: pathlib.Path, group: str) -> list[str]:
     """B70 as far as code can count it: each distinctive four-word run said by PHRASE_SPEAKERS or more speakers of the
     group (a place's talk files, a quest's lines, a place's scenes), with who says it."""
     who: dict[tuple, set] = {}
+    new: set[tuple] = set()   # runs a line written after the 2026-12-20 ruling says: only these are judged
     for g, speaker, topic, text in _phrase_lines(root):
         if g != group or topic.startswith(PHRASE_SKIP):
             continue
+        old = is_old(text)
         for run in _runs(text):
             who.setdefault(run, set()).add(speaker)
+            if not old:
+                new.add(run)
     return [f"B70-distinct-phrases: '{' '.join(r)}' said by {len(s)} speakers: {', '.join(sorted(s))}"
-            for r, s in sorted(who.items()) if len(s) >= PHRASE_SPEAKERS]
+            for r, s in sorted(who.items()) if len(s) >= PHRASE_SPEAKERS and r in new]
 
 
 def phrase_main(root: pathlib.Path, group: str) -> int:

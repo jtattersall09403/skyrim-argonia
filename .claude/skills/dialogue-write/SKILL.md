@@ -322,7 +322,10 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 
 ## 5. Process
 
-1. Read the brief, `voices.md`, the whole of `bans.yaml` (each ban is the machine form of one of the owner's writing
+1. Read the brief, `voices.md`, the style core and the style guide whole (`story/design/text/style-core.md`,
+   `story/design/text/style-guide.md`), the speech registers (`story/design/text/culture-registers.md`: the
+   composition rule, the layers the speaker's race, upbringing, region and faction give, and the convergence test),
+   the whole of `bans.yaml` (each ban is the machine form of one of the owner's writing
    rules) and the owner's writing rules themselves (`story/design/owner-bar.md`, "People and talk" whole; for journal
    text and quest lines also its "Shape of a quest and a line of quests", whose journal and directions rules bind
    them). Nothing reads the lines after you but code, so each rule there is applied as you write.

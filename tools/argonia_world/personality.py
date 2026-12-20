@@ -38,6 +38,8 @@ import re
 import statistics
 import sys
 
+from tools.argonia_world.old_lines import is_old   # lines on main before 2026-12-20 are never judged
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PEOPLE = ROOT / "newworld" / "sources" / "people"
 TALK = ROOT / "newworld" / "story" / "talk"
@@ -238,10 +240,10 @@ def lengths(place: str, talk: pathlib.Path = TALK) -> tuple[dict[str, list[int]]
     by: dict[str, list[int]] = {}
     for f in files(place, talk):
         for t, x in replies(f).items():
-            if t in TOPIC_KIND:
+            if t in TOPIC_KIND and not is_old(x):
                 by.setdefault(TOPIC_KIND[t], []).append(len(words(x)))
     flags = [f"{place}: {k} replies run {statistics.median(v):.0f} words (Skyrim {SKYRIM[k]}, Morrowind {KIND[k][0]})"
-             for k, v in by.items() if statistics.median(v) < UNDER * SKYRIM[k]]
+             for k, v in by.items() if v and statistics.median(v) < UNDER * SKYRIM[k]]
     return by, flags
 
 
@@ -261,6 +263,8 @@ def frames(name: str, rows: dict[str, list[str]], names: frozenset = frozenset()
     """One answer built of one shape: two sentences of a topic's responses with the same frame."""
     out = []
     for t, xs in rows.items():
+        if all(is_old(x) for x in xs):
+            continue
         seen: dict[str, int] = {}
         for x in xs:
             for sen in re.split(r"(?<=[.!?])\s+", x):
@@ -292,8 +296,9 @@ def gimmicks(name: str, by: dict[str, str]) -> list[str]:
                     and not any(y[0].isupper() and y != "I" for y in r if kind == "closing"):
                 seen.setdefault(f"{kind}: {' '.join(g)}", set()).add(t)
     seen.update({k: ts for k, ts in phrases.items() if len(ts) > 2})
+    new = {t for t, x in by.items() if not is_old(x)}
     for k, ts in sorted(seen.items()):
-        if len(ts) > 1:
+        if len(ts) > 1 and ts & new:
             out.append(f"{name}: '{k}' in {len(ts)} replies ({', '.join(sorted(ts))})")
     return out
 
@@ -306,7 +311,7 @@ def referrals(place: str, by: dict[str, dict[str, str]]) -> list[str]:
     """An "ask X" closing across a place: a reply (beyond the greetings) whose last sentence sends the player to
     someone. A place may close at most two replies so, where a player would otherwise be stuck."""
     hits = [f"{who} {t} (ask {m.group(1)})" for who, rs in sorted(by.items()) for t, x in rs.items()
-            if t not in GREETS and (m := ASK_CLOSE.search(x))]
+            if t not in GREETS and not is_old(x) and (m := ASK_CLOSE.search(x))]
     return [f"{place}: {len(hits)} replies close by sending the player to ask someone: {'; '.join(hits)}"] \
         if len(hits) > ASK_MOST else []
 

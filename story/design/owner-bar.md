@@ -518,6 +518,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   and listener reads before it returns (dialogue-write sections 5 and 6). Record prose (place, region, culture,
   people) is still reviewed by cheap `reader` agents, never the writer, the linter only for the very basic things
   (owner, chat, 2026-12-07); dialogue goes to a reader only when he asks for a review of it. [not a line rule]
+- **Old lines stay; rules apply to new dialogue** (owner, chat, 2026-12-20): "leave all the previous lines as they are, they're not too bad. I don't ever want to rewrite them. Rulings apply to new dialogue going forward." Lines on main before 2026-12-20 are never rewritten for a rule, and no check sends them back (their keys are in `.claude/skills/dialogue-write/baseline.txt`); every rule here, in the style core, the style guide and the speech registers binds every line written from today. [not a line rule]
 - **Say it in full; vary what is distinctive** (owner, chat, 2026-12-11): "There is quite a lot of the classic rule of
   agents trying to be too concise and squeeze too much in ... cover too much meaning in too few words, which just
   makes it hard to understand and leaves the player confused. ... 'I carry for them'. That makes no sense." And:
