@@ -36,13 +36,17 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
         roles = {r.get("role") for r in people if r.get("id") in members}
         best = max((persons[m].get("wealth") or "W2" for m in members), key=lambda w: WEALTH_RANK.get(w, 2))
         out[space] = {"kind": "public" if roles and roles <= {"guard"} else "home", "household": hid,
-                      "holders": sorted(members), "wealth": best}
+                      "holders": sorted(members), "wealth": best, "hall": "leader" in roles}
     for r in people:
         space = (r.get("work") or {}).get("space")
         if not space or space == "exterior":
             continue
         role = r.get("role")
-        if role == "innkeeper" or (role in PUBLIC_WORK and out.get(space, {}).get("kind") != "home"):  # a spell-trader's own home stays private (Falion's)
+        # a spell-trader's own home stays private (Falion's); a leader's hall where the court's spell-trader works is
+        # open to all, as Dragonsreach is (Skyrim.esm WhiterunDragonsreach: flags 161, PublicArea, beds in it, its
+        # court wizard's post there; measured 2026-12-20 with ArgoniaPlacesBuild source)
+        if role == "innkeeper" or (role in PUBLIC_WORK and (out.get(space, {}).get("kind") != "home"
+                                                            or out[space].get("hall"))):
             room = out.setdefault(space, {"household": None, "holders": [], "wealth": None})
             room["kind"] = "public"
         elif role in TRADERS:
@@ -61,6 +65,15 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
         if room.get("kind") == "shop" and len(sellers) >= 2:
             room["kind"] = "public"
             room["market"] = True   # the hall's own faction owns it, every seller in it; each owns their stall's goods
+    # a home its own household works in is also a place of work (a counting house with its master upstairs): the hands
+    # of other households who work there by day carry its key, as a shop's hands do, so its lock opens for them
+    for space, room in out.items():
+        if room.get("kind") == "home" and any((r.get("work") or {}).get("space") == space
+                                              for r in people if r.get("id") in room["holders"]):
+            for r in people:
+                if (r.get("work") or {}).get("space") == space and r.get("role") != "guard" \
+                        and r["id"] not in room["holders"]:
+                    room["holders"] = sorted(room["holders"] + [r["id"]])
     for r in people:   # a shop's key is with every person who works it (Skyrim's), its trader's hands as well as its own
         room = out.get((r.get("work") or {}).get("space") or "")
         if room and room["kind"] == "shop" and r.get("role") != "guard" and r["id"] not in room["holders"]:

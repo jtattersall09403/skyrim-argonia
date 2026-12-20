@@ -359,3 +359,22 @@ def test_a_hatch_is_known_by_its_name_camel_case_and_all():
         assert ddoors.HATCH_RE.search(name), name
     for name in ("ThatchHut01", "THATCHROOF", "thatched", "Hatchet01", "WoodenDoor"):
         assert not ddoors.HATCH_RE.search(name), name
+
+
+def test_a_leaders_hall_where_a_spell_trader_works_is_public_as_dragonsreach():
+    people = [{"id": "p.l", "role": "leader", "home": "Hall", "work": {"space": "Hall"}},
+              {"id": "p.m", "role": "spell-trader", "home": "Hut", "work": {"space": "Hall"}},
+              {"id": "p.c", "role": "resident", "home": "Hut2", "work": {"space": "Hall"}}]
+    rooms = doors.kinds(people, {"h.l": {"home_space": "Hall"}, "h.m": {"home_space": "Hut"}, "h.c": {"home_space": "Hut2"}},
+                        {"p.l": {"household_id": "h.l"}, "p.m": {"household_id": "h.m"}, "p.c": {"household_id": "h.c"}})
+    assert rooms["Hall"]["kind"] == "public"
+    assert doors.strangers(people, rooms) == []
+
+
+def test_hands_working_in_a_home_its_household_works_in_carry_its_key():
+    people = [{"id": "p.m", "role": "resident", "home": "House", "work": {"space": "House"}},
+              {"id": "p.c", "name": "C", "role": "resident", "home": "Hut", "work": {"space": "House"}}]
+    rooms = doors.kinds(people, {"h.m": {"home_space": "House"}, "h.c": {"home_space": "Hut"}},
+                        {"p.m": {"household_id": "h.m"}, "p.c": {"household_id": "h.c"}})
+    assert rooms["House"]["kind"] == "home" and "p.c" in rooms["House"]["holders"]
+    assert doors.strangers(people, rooms) == []
