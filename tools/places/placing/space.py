@@ -16,6 +16,7 @@ from .geom import Rays, tris_in_box
 from .survey import CELL, Survey
 
 RADIUS, HEIGHT = 32 / 70, 128 / 70   # a person, as the kit measures one (review/headroom.py)
+WAY = 40 / 70 + 0.04   # a walker's half-width and a margin, as the room's judge has it (interiors.BLOCK_NEAR)
 SEAT = 0.035      # a foot this near the height the thing rests at is seated
 DIP = 0.085       # the floor may fall this far under a part of a thing's bed (a gutter, a joint): the kit's band
 REACH_UP, REACH_DOWN = 0.35, 0.6
@@ -25,7 +26,7 @@ REACH_UP, REACH_DOWN = 0.35, 0.6
 class Kept:
     """A box of the room kept clear: where a person stands, a reserve nothing has filled, a view's eye."""
     id: str
-    kind: str            # "person", "reserve", "access", "view", "way", "user"
+    kind: str            # "person", "reserve", "access", "view", "way", "user", "door"
     centre: np.ndarray
     half: np.ndarray
     yaw: float = 0.0
@@ -59,6 +60,12 @@ class Space:
         self.standing = {p.id: Posed(Body.measure(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
         self.kept: list[Kept] = []
         self.reserves: list[dict] = []
+        self.alias: dict = {}   # a face by a name a layout gives it: {name: Face}
+        from scipy.spatial import cKDTree
+        fl = [s for s in self.survey.surfaces if s.kind != "ledge"]
+        self._floor_xyz = np.concatenate([np.column_stack((self.survey.centre(s.ij), s.zs)) for s in fl]) \
+            if fl else np.zeros((0, 3))
+        self._floor_tree = cKDTree(self._floor_xyz[:, :2]) if len(self._floor_xyz) else None
         self._people()
 
     # ---- the boxes kept clear ----
@@ -79,6 +86,14 @@ class Space:
                      np.array(row["extent"]) / 2, math.degrees(row["position"][3]), row["role"], row["id"])
             self.kept.append(k)
             self.reserves.append(dict(row, kept=k))
+        for d in sc.doors:   # a doorway, from the door to its walk-through point: nothing of ours stands in it
+            o, s = np.asarray(d["at"][:2]), np.asarray(d["step"])
+            deep = float(np.linalg.norm(s - o))
+            if deep > 0.05:
+                yaw = math.degrees(math.atan2(s[1] - o[1], s[0] - o[0]))
+                self.kept.append(Kept(f"the doorway of door {d['id'].split('.')[-1]}", "door",
+                                      np.array([(o[0] + s[0]) / 2, (o[1] + s[1]) / 2, d["at"][2] + 1.0]),
+                                      np.array([deep / 2, max(d["width"], 0.8) / 2, 0.95]), yaw))
         for name, v in (sc.programme.get("views") or {}).items():   # the kit judges the room from these eyes
             eye = v[0]
             h = self.heights(np.array([[eye[0], eye[1]]]), eye[2] - 1.3)[0]
@@ -86,6 +101,28 @@ class Space:
                 top = eye[2] + 0.15
                 self.kept.append(Kept(f"kit: view {name}", "view", np.array([eye[0], eye[1], (h + top) / 2]),
                                       np.array([0.15, 0.15, (top - h) / 2])))
+
+    def name_faces(self, faces: dict) -> list:
+        """A layout's own names for walls, each given where it runs (a, b, the bearing it looks): the wall along
+        that line as it stands now, whatever faces the survey reads it as. Returns the names with no floor of the
+        room before them."""
+        from .survey import Face
+        lost = []
+        for name, o in (faces or {}).items():
+            a, b = np.asarray(o["a"][:2], float), np.asarray(o["b"][:2], float)
+            look = math.radians(float(o["looks"]))
+            into = np.array([math.sin(look), math.cos(look)])
+            if float((b - a) @ np.array([-into[1], into[0]])) > 0:   # a to b runs clockwise seen from the room
+                a, b = b, a
+            mid = (a + b) / 2 + into * 0.3
+            _sid, z = self.survey.floor_at(float(mid[0]), float(mid[1]), o.get("floor"), 0.6)
+            if z is None:
+                lost.append(name)
+                continue
+            self.alias[name] = Face(id=name, label=name, surface="", a=(float(a[0]), float(a[1])),
+                                    b=(float(b[0]), float(b[1])), into=(float(into[0]), float(into[1])), floor=z,
+                                    length=float(np.linalg.norm(b - a)), height=0.0, tall=True, low=False, relief=0.0)
+        return lost
 
     # ---- named points ----
     def datum(self, name: str, placed: dict | None = None):
@@ -98,7 +135,7 @@ class Space:
             lo, hi = self.standing[st.id].box()
             return [float((lo[0] + hi[0]) / 2), float((lo[1] + hi[1]) / 2), float(lo[2])]
         sv = self.survey
-        f = next((f for f in sv.faces if name in (f.label, f.id)), None)
+        f = self.alias.get(name) or next((f for f in sv.faces if name in (f.label, f.id)), None)
         if f is not None:
             return [f.mid[0], f.mid[1], f.floor]
         marks = self.checks
@@ -149,11 +186,26 @@ class Space:
         got = np.isfinite(h)
         if not got.any():
             return None, "nothing under it"
-        top = float(np.nanmax(h))
         if b.flat:   # a rug, scattered hay: it lies on the floor as the floor lies
             if got.mean() < 0.6:
                 return None, f"floor under {got.mean():.0%} of it"
             return float(np.nanmedian(h)) - b.bed_z + 0.004, None
+        # the highest level that bears it: a loaf in a basket rests on the basket's floor, not on the rim a few of
+        # its points are over (whether the rim then cuts it is the clash test's to say)
+        first = None
+        top = float(np.nanmax(h))
+        for _ in range(4):
+            z, why = self._bears(b, h, got, top)
+            if z is not None:
+                return z, None
+            first = first or why
+            under = h[got & (h < top - DIP)]
+            if not len(under):
+                break
+            top = float(under.max())
+        return None, first
+
+    def _bears(self, b, h, got, top):
         present = got & (h >= top - DIP)
         seated = got & (h >= top - SEAT)
         if b.slab:
@@ -180,9 +232,16 @@ class Space:
         what is under it, which is not counted. `against`: [(point, into)] wall planes it is set to, whose own
         surface is not counted."""
         lo, hi = p.box()
-        m = ((self.fab_hi >= lo - 0.05) & (self.fab_lo <= hi + 0.05)).all(1)
-        if m.any() and clash.crossing(p.tris(), self.fab[m], floor=lo[2] + 0.02 if floor else None):
+        fl = lo[2] + 0.02 if floor else None
+        if clash.through(p.tris(), self.fab_rays, floor=fl):
             return "the room's own fabric crosses it"
+        m = ((self.fab_hi >= lo) & (self.fab_lo <= hi)).all(1)
+        if fl is not None:
+            m &= self.fab_hi[:, 2] > fl
+        if m.any() and clash.through(self.fab[m], p.rays(), floor=fl):
+            return "the room's own fabric crosses it"
+        if not self.in_room(p):
+            return "it would stand within the room's own fabric (no floor of the room is seen from it)"
         pts = p.points()
         c0, half = (lo + hi) / 2, ((hi - lo) / 2).clip(1e-6)
         core = c0 + (pts - c0) * ((half - 0.07).clip(0.0) / half)
@@ -195,6 +254,46 @@ class Space:
         ok = ((c >= 0) & (c < np.array(sv.shape))).all(1)
         if ok.any() and sv.fab[c[ok, 0], c[ok, 1], c[ok, 2]].any():
             return "the room itself stands there"
+        return None
+
+    def in_room(self, p: Posed) -> bool:
+        """Whether the thing stands in the room's own air: from its middle, the air over a floor cell near it is
+        seen with none of the room's fabric between (a spot inside a pier or behind a wall sees none)."""
+        if self._floor_tree is None:
+            return True
+        lo, hi = p.box()
+        c = (lo + hi) / 2
+        _d, idx = self._floor_tree.query(c[:2], k=min(24, len(self._floor_xyz)))
+        cells = self._floor_xyz[np.atleast_1d(idx)]
+        cells = cells[np.abs(cells[:, 2] - lo[2]) <= max(2.5, hi[2] - lo[2])][:6]
+        if not len(cells):
+            return True
+        to = np.column_stack((cells[:, :2], np.maximum(cells[:, 2] + 0.3, c[2])))
+        d = to - c
+        ln = np.linalg.norm(d, axis=1)
+        if (ln < 0.03).any():
+            return True
+        t, _, _ = self.fab_rays.cast(np.tile(c, (len(to), 1)), d / ln[:, None], 1e9)
+        return bool((t >= ln - 0.01).any())
+
+    def in_way(self, p: Posed) -> str | None:
+        """The way a walker must go that the thing stands in, as the room's judge reads it (interiors.blocking:
+        its real triangles within a walker's half-width of the way), or None."""
+        ways = self.scene.ways
+        if not ways:
+            return None
+        pts = p.points()
+        for label, a, b, z in ways:
+            q = pts[(pts[:, 2] > z - 24 / 70) & (pts[:, 2] < z + 180 / 70)]
+            if not len(q):
+                continue
+            a, b = np.asarray(a, float), np.asarray(b, float)
+            ab = b - a
+            den = float(ab @ ab)
+            u = np.clip(((q[:, :2] - a) @ ab) / den, 0.0, 1.0) if den > 1e-9 else np.zeros(len(q))
+            d = np.linalg.norm(q[:, :2] - (a + u[:, None] * ab), axis=1)
+            if float(d.min()) <= WAY:
+                return label
         return None
 
     def meets_standing(self, p: Posed, skip=()):

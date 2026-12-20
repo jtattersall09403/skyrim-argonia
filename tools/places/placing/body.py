@@ -49,6 +49,9 @@ class Body:
     wall_made: bool = False
     hangs: bool = False
     flat: bool = False                     # no height to speak of: a rug, scattered hay
+    furniture: bool = False                # it stands in a walker's way where it is put (the room's judge's test)
+    _rays: object = field(default=None, repr=False)
+    _pts: object = field(default=None, repr=False)
 
     @staticmethod
     def measure(name: str, tris, solid=None, front=None, back=None) -> "Body":
@@ -65,6 +68,17 @@ class Body:
     def box(name: str, w: float, d: float, h: float, **kw) -> "Body":
         from .geom import box
         return Body.measure(name, box(-w / 2, -d / 2, 0.0, w / 2, d / 2, h), **kw)
+
+    def rays(self) -> Rays:
+        if self._rays is None:
+            self._rays = Rays(self.tris)
+        return self._rays
+
+    def points(self) -> np.ndarray:
+        if self._pts is None:
+            p = np.concatenate([q.reshape(-1, 3) for _, q in in_parts(self.tris, step=0.04)])
+            self._pts = p if len(p) <= 4000 else p[np.linspace(0, len(p) - 1, 4000).astype(int)]
+        return self._pts
 
     @property
     def size(self):
@@ -142,6 +156,18 @@ class Body:
         return max(big, key=lambda t: t.z) if big else None
 
 
+class PosedRays:
+    def __init__(self, posed: "Posed"):
+        self.p = posed
+
+    def cast(self, origins, directions, limit: float = 1e9):
+        p = self.p
+        o = p.local(np.asarray(origins, float).reshape(-1, 3))
+        d = np.asarray(directions, float) @ p.R
+        t, prim, n = p.body.rays().cast(o, d, limit)
+        return t, prim, n @ p.R.T
+
+
 def rot(turn) -> np.ndarray:
     """The turn as a matrix: a number is a turn about the upright axis; [rx, ry, rz] turns about x, then y, then z."""
     rx, ry, rz = (0.0, 0.0, float(turn)) if np.isscalar(turn) else [float(v) for v in turn]
@@ -180,16 +206,16 @@ class Posed:
             self._tris = self.world(self.body.tris.reshape(-1, 3)).reshape(-1, 3, 3)
         return self._tris
 
-    def rays(self) -> Rays:
+    def rays(self) -> "PosedRays":
+        """Rays cast at it where it stands (the shape's own rays, made once, asked in its own frame)."""
         if self._rays is None:
-            self._rays = Rays(self.tris())
+            self._rays = PosedRays(self)
         return self._rays
 
     def points(self) -> np.ndarray:
         """Points over its surface, about 4 cm apart, at most a few thousand."""
         if self._pts is None:
-            p = np.concatenate([q.reshape(-1, 3) for _, q in in_parts(self.tris(), step=0.04)])
-            self._pts = p if len(p) <= 4000 else p[np.linspace(0, len(p) - 1, 4000).astype(int)]
+            self._pts = self.world(self.body.points())
         return self._pts
 
     def box(self):

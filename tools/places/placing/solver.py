@@ -2,13 +2,15 @@
 
 Groups are taken in an order that puts the least free first (a reserve filled, a spot given from a datum, a
 corner, then a run of wall), each after what it is placed by. A group takes its best place that stands with what
-is already accepted. When a group finds no place and a thing accepted earlier stood in its way, the search goes
-back to that earlier group and tries its next place (the hall bench moves along its wall so the urn has room
-beside it); when nothing accepted stood in its way, no other arrangement can help and it is said at once.
+is already accepted, its members with it: the root's places are gone through until every required member stands
+(the hall bench moves along its wall so the urn has room beside it). When a group finds no place and a group
+accepted earlier stood in its way, that group is moved through its other places until both stand, and the search
+goes on from there. When nothing accepted stood in its way, no other arrangement can help and it is said at once.
 The poses a group is accepted with are the poses written: nothing is computed again afterwards.
 """
 from __future__ import annotations
 
+import itertools
 import time
 
 from .proposal import Ctx, Placer
@@ -17,6 +19,8 @@ from .result import INTERNAL_ERROR, PLACED, Why, no, result_of
 
 FREEDOM = {"fills": 0, "from": 1, "on_room": 1, "on": 1, "at": 1, "walls": 2, "hung": 3}
 BUDGET = 4000        # proposals one room may weigh before the search says it is not resolved
+SECONDS = 240.0      # and how long it may go on moving accepted groups to make room
+PAIR = 80            # the places of an accepted group gone through to make room for one that has none
 
 
 def order_roots(things: dict, roots: list) -> list:
@@ -51,81 +55,90 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
         t.body = bodies[t.id]
     roots = order_roots(things, roots)
     placer = Placer(space, things)
-    n = len(roots)
-    gens, ctxs, got = [None] * n, [Ctx()] + [None] * n, [None] * n
-    had, no_jump, jumped = [False] * n, set(), {}
-    failed: dict = {}
+    def root_of(tid):
+        while things[tid].parent in things:
+            tid = things[tid].parent
+        return tid
+    needs = {r: set() for r in roots}
+    for t in things.values():
+        needs[root_of(t.id)] |= {root_of(x) for x in t.needs} - {root_of(t.id)}
+    order = list(roots)
+    ctxs, got, failed = [Ctx()], {}, {}
+    paired: set = set()
     spent = jumps = 0
-    owner = {}   # thing id -> the index of its root
-    for i, r in enumerate(roots):
-        stack = [r]
-        while stack:
-            x = stack.pop()
-            owner[x] = i
-            stack += things[x].members
     i = 0
-    while i < n:
-        r = roots[i]
-        if gens[i] is None:
-            gens[i] = placer.propose(r, ctxs[i])
-            had[i] = False
+    while i < len(order):
+        r = order[i]
+        del ctxs[i + 1:]
         try:
-            nxt = next(gens[i])
+            nxt = next(placer.propose(r, ctxs[i]), None)
             spent += 1
-        except StopIteration:
-            nxt = None
         except Exception as e:   # said, never passed over: the thing is not placed and the rest go on
             failed[r] = Why("INTERNAL_ERROR", f"{type(e).__name__}: {e}"[:300], "error")
-            nxt, gens[i] = None, iter(())
-            had[i] = True   # nothing to go back for
-            no_jump.add(i)
+            got.pop(r, None)
+            ctxs.append(ctxs[i])
+            i += 1
+            continue
+        failed.pop(r, None)
         if nxt is not None:
-            had[i] = True
-            ctxs[i + 1], got[i] = nxt
-            failed.pop(r, None)
+            ctxs.append(nxt[0])
+            got[r] = nxt[1]
             i += 1
             continue
-        if had[i] and r not in failed:
-            # it had a place and every other place of it left a later group with none: its first place stands,
-            # and the groups that sent the search back here are said as they are
-            no_jump |= jumped.pop(i, set())
-            gens[i] = placer.propose(r, ctxs[i])
-            ctxs[i + 1], got[i] = next(gens[i])
-            i += 1
+        # no place, and groups accepted before it stood in its way: the nearest of them is moved through its
+        # other places until this one has a place too, and the two are accepted together (once for each pair)
+        back = sorted({order.index(root_of(b)) for b in placer.blockers.get(r, ()) if b in things}
+                      - set(range(i, len(order))), reverse=True)
+        found = False
+        for j in back:
+            pair = (r, order[j])
+            if pair in paired or needs[r] & set(order[j + 1:i]) or spent >= budget or time.time() - t0 > SECONDS:
+                continue
+            paired.add(pair)
+            for cj, resj in itertools.islice(placer.propose(order[j], ctxs[j]), 1, PAIR):
+                spent += 1
+                both = next(placer.propose(r, cj), None)
+                if both is not None:
+                    got[order[j]], got[r] = resj, both[1]
+                    order.insert(j + 1, order.pop(i))
+                    del ctxs[j + 1:]
+                    ctxs += [cj, both[0]]
+                    jumps += 1
+                    i = j + 2
+                    found = True
+                    break
+            if found:
+                break
+        if found:
             continue
-        back = sorted({owner[b] for b in placer.blockers.get(r, ()) if b in owner and owner[b] < i})
-        if back and i not in no_jump and spent < budget:
-            j = back[-1]
-            jumped.setdefault(j, set()).add(i)
-            jumps += 1
-            for k in range(j + 1, i + 1):
-                gens[k] = None
-            i = j
-            continue
-        if r in placer.partial and r not in failed:
+        if back:   # said as it stands with every group at its accepted place
+            next(placer.propose(r, ctxs[i]), None)
+        if r in placer.partial:
             # the root stands at its first place; the members that cannot stand there are each told why
-            ctxs[i + 1], got[i] = placer.partial[r]
+            c, res = placer.partial[r]
+            ctxs.append(c)
+            got[r] = res
             i += 1
             continue
-        if r not in failed:
-            last = placer.last.get(r)
-            words = placer.said(r)
-            failed[r] = last if last is not None and len(placer.tried.get(r, {})) <= 1 else \
-                no("NO_PLACE", f"no place for it: {words}" if words else "no place for it",
-                   by=sorted(placer.blockers.get(r, ())))
-        ctxs[i + 1], got[i] = ctxs[i], None
+        last = placer.last.get(r)
+        words = placer.said(r)
+        failed[r] = last if last is not None and (last.code == "FACE_TOO_SHORT" or len(placer.tried.get(r, {})) <= 1) \
+            else no("NO_PLACE", f"no place for it: {words}" if words else "no place for it",
+                    by=sorted(placer.blockers.get(r, ())))
+        got.pop(r, None)
+        ctxs.append(ctxs[i])
         i += 1
     rows = {}
-    for i, r in enumerate(roots):
-        if got[i] is None:
+    for r in order:
+        if r in failed:
             rows[r] = dict(pose=None, whys=[failed[r]])
             placer._drop(things[r], rows)
         else:
-            rows.update(got[i])
+            rows.update(got[r])
     for tid, why in wrong.items():
         rows[tid] = dict(pose=None, whys=[why])
     out = []
-    final = ctxs[n]
+    final = ctxs[-1]
     for raw in raws:
         tid = raw.get("id")
         row = rows.get(tid) or dict(pose=None, whys=[Why("INTERNAL_ERROR", "it was not weighed", "error")])
@@ -135,5 +148,5 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
             res = INTERNAL_ERROR
         out.append(dict(id=tid, result=res, reasons=row["whys"], pose=row["pose"], on=row.get("on"),
                         notes=row.get("notes") or []))
-    return dict(things=out, ctx=final, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget,
-                                                  seconds=round(time.time() - t0, 2), order=roots))
+    return dict(things=out, ctx=final, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
+                                                  seconds=round(time.time() - t0, 2), order=order))
