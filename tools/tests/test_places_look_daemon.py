@@ -429,3 +429,29 @@ def test_studio_start_waits_while_queued_and_fails_when_it_exits():
     t[0] = 0.0
     assert not daemon.wait_until_up(answer_after(10**9), lambda: t[0] < 1.0, clock=lambda: t[0], nap=nap)
     assert t[0] < 2.0
+
+
+def test_a_daemon_started_inside_an_admitted_job_books_its_own_entry():
+    from tools.places import look
+    env = look.daemon_env({"ARGONIA_HEAVY_HELD": "1", "ARGONIA_WORLD_GRANT": "read", "PATH": "/bin"},
+                          {"place": "giovesse", "kind": "look daemon giovesse"}, 5.0)
+    assert "ARGONIA_HEAVY_HELD" not in env and "ARGONIA_WORLD_GRANT" not in env
+    assert env["PATH"] == "/bin" and env["ARGONIA_LOOK_KIND"] == "look daemon giovesse"
+
+
+def test_the_daemons_studio_is_held_by_the_daemons_entry(monkeypatch, tmp_path):
+    from tools.places.look import daemon as D
+    seen = {}
+
+    class P:
+        def __init__(self, argv, **kw):
+            seen.update(kw["env"])
+
+        def poll(self):
+            return None
+    monkeypatch.setattr(D.subprocess, "Popen", P)
+    monkeypatch.setattr(D, "wait_until_up", lambda *a, **k: True)
+    monkeypatch.setattr(D, "own_stale_servers", lambda *a: [])
+    monkeypatch.setattr(D, "LOOK_OUT", tmp_path)
+    D.Daemon.start_server(object.__new__(D.Daemon))
+    assert seen["ARGONIA_HEAVY_HELD"] == "1"

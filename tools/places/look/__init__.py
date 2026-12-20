@@ -166,6 +166,16 @@ def own_scope(systemd_up=None) -> list[str]:
             f"--unit=look-daemon-{LOOK_OUT.name}-{os.getpid()}"]
 
 
+def daemon_env(environ, first: dict, t0: float) -> dict:
+    """The daemon's environment: the caller's, charged as the first place it opens, with no admission of the caller's.
+    The daemon outlives its caller in a session of its own, so an admitted caller's ARGONIA_HEAVY_HELD (or world grant)
+    would leave it and its studio and browser unbooked for their whole life (2026-12-20: a 1.6 GB daemon started from a
+    `heavy` job read as outside the admission at every tick); it books its own entry instead."""
+    env = {k: v for k, v in environ.items() if k not in ("ARGONIA_HEAVY_HELD", "ARGONIA_WORLD_GRANT")}
+    return {**env, "ARGONIA_LOOK_PLACE": first.get("place", ""), "ARGONIA_LOOK_KIND": first.get("kind", ""),
+            "ARGONIA_LOOK_ASKED_AT": str(t0)}
+
+
 def ensure() -> float:
     """The daemon up; returns the seconds it took to start (0 when it was warm)."""
     try:
@@ -193,8 +203,7 @@ def ensure() -> float:
     log = open(LOOK_OUT / "daemon.log", "a")
     proc = subprocess.Popen(own_scope() + [sys.executable, "-m", "tools.places.look.daemon"], stdout=log, stderr=subprocess.STDOUT,
                             start_new_session=True, cwd=os.getcwd(),
-                            env={**os.environ, "ARGONIA_LOOK_PLACE": FIRST_PLACE.get("place", ""),
-                                 "ARGONIA_LOOK_KIND": FIRST_PLACE.get("kind", ""), "ARGONIA_LOOK_ASKED_AT": str(t0)})   # its charge: that place's
+                            env=daemon_env(os.environ, FIRST_PLACE, t0))
     # a daemon waiting its turn for memory (tools/places/heavy_lock.py) is waited for in the foreground as long as it
     # lives; only one that has died, or that never opens its socket in START_S once admitted, is a failure
     # the caller stopped while the daemon still waits for memory (a job_guard stop): the daemon, in a scope of its own,

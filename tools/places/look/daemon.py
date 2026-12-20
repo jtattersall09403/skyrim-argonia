@@ -212,12 +212,14 @@ class Daemon:
                    # the studio sees no request while the daemon probes, moves or settles: it leaves with the daemon,
                    # never on its own idle clock first (2026-12-15: it left after 320 s mid-room and took the daemon)
                    STUDIO_IDLE_S=str(WORKING_IDLE_S + 300),
-                   PLACES_DRAFT_FROM="worktree")
+                   PLACES_DRAFT_FROM="worktree",
+                   # the daemon's own admission entry holds its studio and browser as one holder, measured over its
+                   # whole tree: the studio never books (or queues for) a second entry of its own
+                   ARGONIA_HEAVY_HELD="1")
         log = open(LOOK_OUT / "studio.log", "a")
         self.server = subprocess.Popen([sys.executable, "-m", "tools.places", "studio", "--port", str(PORT)], cwd=ROOT,
                                        env=env, stdout=log, stderr=subprocess.STDOUT)
-        # the studio runs under the build machine's admission and may wait its turn there for minutes: it is waited for
-        # while its process lives, and only its exit (or the far limit) is a failure (2026-12-15: a 43 s queue failed it)
+        # it is waited for while its process lives, and only its exit (or the far limit) is a failure
         if not wait_until_up(lambda: urllib.request.urlopen(f"http://127.0.0.1:{PORT}/", timeout=1).read(1),
                              lambda: self.server.poll() is None):
             raise RuntimeError("the look studio server did not start (out/places/look/studio.log)")
@@ -381,8 +383,18 @@ class Daemon:
         from tools.browser_slots import browser_slot
         from tools.places.look import verbs
         inner = args[1] if verb == "in" and len(args) > 1 else verb
-        if inner in NO_DRAW:
-            out = verbs.run(self, place, sess, verb, args)
+        if inner in NO_DRAW:   # a call of numbers or hands: past its deadline it fails with its report, the daemon serves on
+            import threading
+            from tools.places.look import watchdog
+            key = watchdog.key_of(verb, args)
+            with watchdog.Watch(key, watchdog.deadline(key, watchdog.history(LOG)), threading.get_ident(),
+                                log=lambda m: print(m, flush=True), kill=False, interrupt=True) as w:
+                try:
+                    out = verbs.run(self, place, sess, verb, args)
+                except TimeoutError:
+                    if w.report is None:
+                        raise
+                    raise RuntimeError(w.report) from None
         else:   # a render: admitted by the machine's processor room, niced batch work counted as room
             import threading
             from tools.places.look import watchdog

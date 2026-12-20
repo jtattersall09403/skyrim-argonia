@@ -28,3 +28,17 @@ def test_a_hung_render_is_failed_with_its_state_and_its_renderer_killed():
     assert time.time() - t0 < 10
     assert w.report and "past its deadline" in w.report and "studio: mesh x" in w.report and "fake.wait" in w.report
     assert said and said[0].startswith("look daemon: ")
+
+
+def test_a_hung_call_of_hands_is_interrupted_with_its_report():
+    import time as _t
+    said = []
+    t0 = _t.time()
+    try:
+        with W.Watch("move", 0.3, threading.get_ident(), log=said.append, kill=False, interrupt=True) as w:
+            while _t.time() - t0 < 30:   # a loop that never finishes by itself
+                pass
+        raise AssertionError("not interrupted")
+    except TimeoutError:
+        pass
+    assert _t.time() - t0 < 5 and w.report and "`move`" in w.report and said

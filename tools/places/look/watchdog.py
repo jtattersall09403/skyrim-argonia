@@ -1,4 +1,4 @@
-"""A look render is never silent past what its verb has ever taken: the daemon times each render against its own
+"""A look call is never silent past what its verb has ever taken: the daemon times each render against its own
 history and, past the deadline, fails it with what it was doing, so the agent retries or reports a cause.
 
     deadline(key, rows)  MULT times the longest that verb has taken in this checkout's session log (`at`, or `in at`
@@ -6,7 +6,10 @@ history and, past the deadline, fails it with what it was doing, so the agent re
                          Measured over every checkout's session logs on 2026-12-19: `at` 506 calls, median 44 s, p99
                          448 s, max 875 s; `in at` 408, p99 342 s, max 675 s; `in overview` max 364 s. The longest is
                          about twice the p99, so twice the longest is a render no load seen yet explains.
-    Watch(key, ...)      a timer around one render: at the deadline it writes the report (the daemon's own stack, the
+    Watch(key, ...)      a timer around one call (a call of numbers or hands, interrupt=True: a TimeoutError is
+                         raised in its thread, so a move that cannot finish fails with the report and the daemon
+                         serves on; 2026-12-20: a move blocked every later verb past ten minutes until a reset);
+                         around one render: at the deadline it writes the report (the daemon's own stack, the
                          page's last errors and console lines, its renderer processes and their processor use) to the
                          daemon log, then kills the page's renderer processes, so the blocked page call raises and the
                          browser slot is freed; `report` is then the render's error, and the daemon opens a fresh page
@@ -88,8 +91,9 @@ def cpu_s(pid: int) -> float:
 
 class Watch:
     def __init__(self, key: str, limit_s: float, thread_id: int, page_errors: list | None = None,
-                 root: int | None = None, log=print, kill=True):
+                 root: int | None = None, log=print, kill=True, interrupt=False):
         self.key, self.limit, self.tid, self.errors = key, limit_s, thread_id, page_errors
+        self.interrupt = interrupt
         self.root, self.log, self.kill = root or os.getpid(), log, kill
         self.report: str | None = None
         self.t0 = time.time()
@@ -109,11 +113,14 @@ class Watch:
         stack = "".join(traceback.format_stack(frame)[-8:]) if frame else "(no stack)"
         rs = renderers(self.root)
         procs = ", ".join(f"pid {p} {cpu_s(p):.0f} s of processor" for p in rs) or "none"
-        self.report = (f"the look render `{self.key}` ran {time.time() - self.t0:.0f} s, past its deadline of "
+        self.report = (f"the look call `{self.key}` ran {time.time() - self.t0:.0f} s, past its deadline of "
                        f"{self.limit:.0f} s (twice the longest it has taken here); its renderer processes: {procs}; "
                        f"the page's last errors and console lines: {(self.errors or [])[-8:] or 'none'}; "
                        f"the daemon was at:\n{stack}")
         self.log(f"look daemon: {self.report}")
+        if self.interrupt:   # a call of numbers or hands (no page): a TimeoutError raised in its thread at its next
+            import ctypes     # Python step ends it, so the daemon answers with this report and serves the next call
+            ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(self.tid), ctypes.py_object(TimeoutError))
         if self.kill:   # the blocked page call raises once its renderer is gone, and the browser slot is freed
             for p in rs:
                 try:
