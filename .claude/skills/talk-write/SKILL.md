@@ -137,10 +137,16 @@ person who is also in a quest's cast says nothing in their own talk that the que
    sheet (situation, attitude, cares, register) and their voice card, the place, the facts they tell and those they leave to an owner, where they stand, the directions they can give, the story here and their
    part in it, the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
    (both greetings and `talk.self`; the place, their work and directions where they have their own to say; the news where they have some; a rumour where they carry one, for the quest record), and **Already said near you**. The
-   shared answer, `_place.tsv`, is written once by the lead writer of the place from the record, after the people.
+   shared answer, `_place.tsv`, is written by its own writer from the record (step 4).
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
-   `dialogue-writer` agent per person, started as dialogue-write section 3 says, all in parallel (they run inside the one Claude process, which held every running agent in 0.6 GB on 2026-12-07, so the only limit is the memory free then, `free -g`), each given its brief and an output path
-   (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race` (the very
+   `dialogue-writer` agent per person, started as dialogue-write section 3 says, all in parallel (they run inside the one Claude process, which held every running agent in 0.6 GB on 2026-12-07, so the only limit is the memory free then, `free -g`), each given its brief and the exact output file
+   `newworld/story/talk/P/<person id>.tsv`, the person id whole with its place prefix (`giovesse.BVSN….tsv`: the
+   store check fails a file named otherwise); TSV `<topic>\t<text>`. In the same batch one more writer writes the
+   place's shared answers, `newworld/story/talk/P/_place.tsv` (`talk.place`, `talk.directions`, and `talk.name:<id>`
+   for every person of the place: who they are in a clause and where they are through the day by the names the doors
+   show), and appends to each person's file their own `talk.name:<own id>` and, for a teller with a tie (kin, partner,
+   lodger, rival), their answer about the other (rule 11); its brief is the people's briefs with the routines from
+   `people.jsonl`. Each runs its own find step (dialogue-write section 3) and lint with `--race` (the very
    basic faults only; the reader in step 6 judges the rest).
 5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening, and no one
    says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters;
