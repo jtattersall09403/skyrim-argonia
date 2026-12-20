@@ -17,8 +17,9 @@ def is_verb(m) -> bool:
 
 
 # verbs that load a whole place and ran outside the heavy lock (2026-12-07: `draft check helstrom` at 3.4 GB while the
-# machine swapped): they take it themselves; build, check and refresh take it for their own heavy steps
-HEAVY_VERBS = ("draft", "rulings", "rest", "layout")
+# machine swapped): they take it themselves; a build plans a whole place in this process (Gideon 1.8 GB, Giovesse 1.1 GB
+# measured 2026-12-20, outside the admission), so it runs inside it whole; check and refresh take it for their heavy steps
+HEAVY_VERBS = ("draft", "rulings", "rest", "layout", "build")
 
 
 VENV = Path.home() / ".argonia/venv"

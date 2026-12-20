@@ -202,6 +202,7 @@ def test_admission_is_memory_alone_swap_traffic_never_holds_work(tmp_path, monke
 def test_a_draft_runs_inside_the_lock():
     from tools.places import __main__ as M
     assert "draft" in M.HEAVY_VERBS
+    assert "build" in M.HEAVY_VERBS   # a build plans a whole place in its own process (Gideon 1.8 GB, 2026-12-20)
 
 
 def test_the_lowest_class_never_runs_while_what_the_play_machine_waits_on_waits_or_runs(tmp_path, monkeypatch):
