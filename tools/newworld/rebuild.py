@@ -2285,7 +2285,9 @@ def level_places(tree: Tree, skip=()) -> tuple[int, list[str]]:
     from tools.places import variant
     places = [p for p in variant.game_places(tree.repo / "newworld/places") if p not in skip]   # never a variant
     print(f"world run: bringing level the places its ground moved, of {len(places)}", flush=True)
-    r = subprocess.run([sys.executable, "-c", LEVEL_SCRIPT, *places], cwd=tree.repo, capture_output=True, text=True)
+    heavy = Path.home() / ".argonia/bin/heavy"     # through the admission: it reads each place's ground bundle
+    pre = [str(heavy)] if heavy.exists() else []
+    r = subprocess.run([*pre, sys.executable, "-c", LEVEL_SCRIPT, *places], cwd=tree.repo, capture_output=True, text=True)
     done = levelled(r.stdout)
     print(f"world run: places brought level: {', '.join(done) or 'none'}" + ("" if r.returncode == 0 else
           f" (NOT ALL: {(r.stderr or r.stdout).strip()[-300:]}; run python -m tools.places refresh <place>)"), flush=True)

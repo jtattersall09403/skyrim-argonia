@@ -19,7 +19,7 @@ def test_variants_are_never_levelled_and_a_failure_fails(tmp_path, monkeypatch):
     seen = {}
 
     def run(cmd, **k):
-        seen["args"] = cmd[3:]
+        seen["args"] = cmd[cmd.index("-c") + 2:]
         return subprocess.CompletedProcess(cmd, 1, "LEVELLED: \n", "boom")
     monkeypatch.setattr(rb.subprocess, "run", run)
 
