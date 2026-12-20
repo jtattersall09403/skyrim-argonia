@@ -6,8 +6,8 @@ the machine's admission tool.
         free, what stands; plan.json and a picture a floor
     python -m tools.places.placing sizes <base> [<base> ...]
         each thing as it will stand: metres of wall, depth, height, front, tops
-    python -m tools.places.placing fit   <place> <room> <base> [--wall W ...] [--hung HEIGHT]
-        where along which walls that real thing stands
+    python -m tools.places.placing fit   <place> <room> <base> [--wall W ...] [--hung HEIGHT] [--takes RESERVE]
+        where along which walls that real thing stands, and where it stands on none, why
     python -m tools.places.placing check <place> <room> <layout.json> [--out DIR]
         the layout placed whole and proved; ops.json only when every required thing stands
 """
@@ -67,16 +67,19 @@ def main(argv: list[str]) -> int:
         print(d / "plan.json")
         return 0
     from .run import bodies_of
-    t = dict(id="it", base=rest[2])
+    t = dict(id="it", base=rest[2], **({"takes": _opt(rest, "--takes")} if "--takes" in rest else {}))
     bodies, _, wrong = bodies_of([t])
     if "it" not in bodies:
         print(f"{rest[2]}: {wrong.get('it') or 'no shape read'}")
         return 1
     hung = _opt(rest, "--hung")
     rows = queries.fit(sp, bodies["it"], t, _opt(rest, "--wall", many=True), None if hung is None else float(hung))
+    asked = bool(_opt(rest, "--wall", many=True))
     for r in rows:
         if r["runs"]:
             print(f"  {r['face']:<5} {r['side']} wall {r['length']:>5.2f} m: stands over {r['runs']}")
+        elif asked or r["length"] >= 1.0:
+            print(f"  {r['face']:<5} {r['side']} wall {r['length']:>5.2f} m: nowhere: {r.get('why')}")
     print(f"{bodies['it'].name}: fits on {sum(bool(r['runs']) for r in rows)} of {len(rows)} faces")
     return 0
 
