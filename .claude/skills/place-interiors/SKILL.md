@@ -78,8 +78,9 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    shape reads: one generated image per view of the real
    empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only. The tool writes each prompt from the plan's sections in plain words, never our notes (no rules,
    sources or ids): the whole place's four (passed as `--whole <whole-plan.md>`) and the space's own "In plain words"
-   (two or three sentences: this space, whose, what happens there), with the rule that only what today's users would
-   bring looks fresh; then the held pieces in plain words, and the light: every fire and lamp its users would have burning said lit (fire
+   (two or three sentences: this space, whose, what happens there), with the rule that every thing shows the life of
+   the people named there (worn by their use, or as time and the last users left it), and the room's name, never its
+   id; then the held pieces in plain words, and the light: every fire and lamp its users would have burning said lit (fire
    and flame always allowed), or dark and why from the plan's "Light" section; a carried room is studied as carried, not empty (starting point). A study is
    inspiration for composition, grouping, fullness and what hangs on the walls, never a list of what must be there:
    a thing in it we do not hold, or the plan does not give a user, stays out. Studies are working files outside the

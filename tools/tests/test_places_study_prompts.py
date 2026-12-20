@@ -38,4 +38,11 @@ def test_every_prompt_carries_the_place_its_users_and_mood():
     full = study.prompts(plan, HELD, "a stair")["full"]
     for said in ("haunted", "nobody after dark", "ivy in every joint", "Forsaken, watchful", "grand stair"):
         assert said in full
-    assert "Only what the people named above would bring today looks fresh" in full
+    assert "Every thing shows the life of the people named above" in full
+
+
+def test_piece_names_read_as_words():
+    for line, said in [("- CookingSpitSm01, CraftingCookingPotSmNoHandle", "cooking spit small, cooking pot small no handle"),
+                       ("- CandleLanternwithCandle01", "candle lantern with candle"),
+                       ("- flour sack (Skyrim.esm food)", "flour sack")]:
+        assert study.plain(line) == "- " + said

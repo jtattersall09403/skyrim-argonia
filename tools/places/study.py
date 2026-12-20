@@ -78,16 +78,25 @@ def _section(text: str, *names: str) -> str:
     return " ".join(out)
 
 
+# Editor-id words an image model cannot read, put plainly or dropped (a DLC's or a role's name is no part of a thing).
+EDID_WORDS = {"sm": "small", "md": "medium", "lg": "large", "med": "medium", "crafting": "", "static": "",
+              "hearth": "hearth", "fires": "", "imp": "Imperial", "misc": "", "clutter": "", "furn": "",
+              "alpa": "", "dlc2": "", "cc": "", "nohandle": "", "no": "no", "handle": "handle"}
+
+
 def plain(line: str) -> str:
     """A held-list line in plain words an image model can read: each 'EditorId 0ABC12: what it is, size' part becomes
     'what it is'; editor ids, form ids and sizes go."""
     out = []
     for part in line.lstrip("-|* ").split(";"):
         words = part.split(":", 1)[1] if ":" in part else part
+        words = re.sub(r"\([^)]*\.es[mpl][^)]*\)", "", words)   # a plugin named in brackets
         words = re.sub(r"\b[0-9A-F]{6}\b", "", words)   # form ids
         words = re.sub(r"\b[A-Z][A-Za-z]*[a-z][A-Za-z0-9/]*\b",   # editor ids, split into words
                        lambda m: re.sub(r"(?<=[a-z])(?=[A-Z])|\d+(/\w+)?", " ", m.group()).lower().strip()
                        if re.search(r"[a-z][A-Z]", m.group()) else m.group(), words)
+        words = re.sub(r"(?<=[a-z])with\b", " with", words)
+        words = re.sub(r"[A-Za-z0-9]+", lambda m: EDID_WORDS.get(m.group().lower(), m.group()), words)
         words = re.sub(r"\s+", " ", words).replace(" ,", ",")
         words = re.sub(r"\b\d+x\d+(x\d+)?\b", "", words)
         words = re.sub(r"\([^)]*\.es[mpl]\)", "", words).strip(" ,")
@@ -133,8 +142,8 @@ CONTEXT = [("The whole place, and its state now", ("the whole place", "whole pla
            ("Who comes here today, and who never would", ("who comes", "who uses")),
            ("What has happened here since its makers", ("since its makers", "layers", "what time did")),
            ("The mood a player should feel", ("mood", "vibe"))]
-FRESH = ("Only what the people named above would bring today looks fresh or tended; everything else is as time left "
-         "it: weathered, overgrown, broken, fallen, or what the last users or the dead left behind.")
+FRESH = ("Every thing shows the life of the people named above: what they use is worn by their use and kept as they keep "
+         "it; whatever nobody uses any more is as time and the last users left it. Nothing is new or staged.")
 
 
 def context_of(plan: str, room_what: str) -> str:
@@ -237,7 +246,8 @@ def main(argv: list[str]) -> int:
     out = (a.out or OUT / a.place / a.room)
     out.mkdir(parents=True, exist_ok=True)
     c = a.as_carried
-    pr = prompts(plan, pieces, a.what or f"the room {a.room}", c, fittings(a.place, a.room))
+    first = plan.strip().splitlines()[0].lstrip("# ") if plan.strip() else ""
+    pr = prompts(plan, pieces, a.what or first or "a room", c, fittings(a.place, a.room))
     for v in views:
         name = v if ":" not in v else "view" + hashlib.sha256(v.encode()).hexdigest()[:6]
         k = key(a.place, a.room, v, plan, pieces, c)
