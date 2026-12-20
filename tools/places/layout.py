@@ -167,6 +167,7 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         ops = flat(load_session(place)["strokes"])
     sc = Scene(place, ops, space=room)
     out, named = [], []   # named: for each run of triangles, what it is where a thing may not bed on it
+    built = []            # for each run, whether it is the room's architecture (its wall faces are surveyed from that)
     refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
     # an earlier layout's pieces in the room: a layout owns its whole output, and a new run replaces it
     old = [r for i, r in refs.items() if OURS.search(i.split(".")[-1]) and not r.get("removed")]
@@ -195,6 +196,7 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         out.append((((np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) - origin) / UNITS)
                    .reshape(-1, 3, 3))
         named.append(bed_name(p, site) if box is not None else None)
+        built.append(architecture(p, out[-1]))
     arrivals = [[(v - o) / UNITS for v, o in zip(pos[:3], origin)] for pos, _ in interiors._arrivals(sc)
                 if box is None or (box[0] <= pos[0] <= box[2] and box[1] <= pos[1] <= box[3])]
     if box is not None:
@@ -202,10 +204,26 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
             if not (box[0] <= r["pos"][0] <= box[2] and box[1] <= r["pos"][1] <= box[3]):
                 old.remove(r)
     ground = (lambda x, y: sc.ground.height(x, y)) if box is not None else None
+    n_shell = None
+    if box is None and out:   # indoors the architecture is handed over first, then what stands in it
+        order = sorted(range(len(out)), key=lambda i: not built[i])
+        out, named = [out[i] for i in order], [named[i] for i in order]
+        n_shell = sum(len(out[k]) for k, i in enumerate(order) if built[i])
     names = sorted({n for n in named if n})
     label = np.concatenate([np.full(len(t), names.index(n) + 1 if n else 0, np.int32) for t, n in zip(out, named)]) \
         if out else np.zeros(0, np.int32)
-    return (np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old, origin, ground, (label, names)
+    return (np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old, origin, ground, (label, names, n_shell)
+
+
+def architecture(p: dict, tris) -> bool:
+    """Whether a piece is the room itself (a wall, a floor, a stair, a pillar) and not a thing standing in it: the
+    one rule the furniture kit reads makers' rooms by (its SHELL names and sizes), on the piece's real reach."""
+    from tools.places import furniture_kit
+    P = tris.reshape(-1, 3)
+    e = P.max(0) - P.min(0)
+    if max(e[0], e[1]) > 4.5 or e[2] > 3.4:
+        return True
+    return p.get("kind") in ("static", "building", "other") and bool(furniture_kit.SHELL.search(p.get("edid") or ""))
 
 
 def measure(base: str) -> dict:
@@ -372,7 +390,7 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
                          "layout file)")
     tag = room if box is None else f"exterior@{int(box[0])},{int(box[1])}"
     site = kit_site(place) if box is not None else None
-    there, arrivals, old, origin, ground, (label, names) = standing(
+    there, arrivals, old, origin, ground, (label, names, n_shell) = standing(
         place, room, {ref_id(tag, t["id"]) for t in things}, kwork is not None, session, box, site)
     if site and site["dir"]:
         work = Path(site["dir"])
@@ -396,7 +414,8 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
                 points = {**points, "from": [0.0, 0.0, 0.0]}   # an outdoor space measured before its way in is said
             if not arrivals and not job["keep_free"] and "from" not in points:
                 raise SystemExit(f"layout: {room} has no door landing in it; give keep_free its way in")
-            np.savez(tmp / "room.npz", tris=there.astype("f"), label=label)
+            np.savez(tmp / "room.npz", tris=there.astype("f"), label=label,
+                     **({"n_shell": n_shell} if n_shell is not None else {}))
             if box is not None:
                 job.update(kept_names=names, box_m=[(box[0] - origin[0]) / UNITS, (box[1] - origin[1]) / UNITS,
                                                     (box[2] - origin[0]) / UNITS, (box[3] - origin[1]) / UNITS])

@@ -52,10 +52,12 @@ else:   # any other room: its real triangles as our scene holds them, its doors'
     _room = np.load(job["tris"])
     T = {"render": _room["tris"].astype("f")}
     LABEL = _room["label"] if "label" in _room else None   # per triangle: 0 a bed, else a kept piece's number
+    N_SHELL = int(_room["n_shell"]) if "n_shell" in _room else None   # its architecture comes first, then what stands
     room = dict(arrival=job["arrival"], checks=job.get("checks") or {}, routes={}, reserves=[])
 if job.get("shell"):
-    LABEL = None
-N_ROOM = len(T["render"])   # the room's own fabric, before what already stands in it
+    LABEL = N_SHELL = None
+# the room's own fabric, before what stands in it: a kit room's baked shell; any other room's architecture
+N_ROOM = len(T["render"]) if N_SHELL is None else N_SHELL
 if job.get("extra"):
     got = np.load(job["extra"])["tris"].astype("f")
     if len(got):
@@ -97,6 +99,9 @@ def sight(sc, origins, d, limit):
 
 
 ROOM = rays_of(np.concatenate(list(T.values())))
+# the shell alone, for surveying its wall faces: a face is the same face whatever stands before it
+BARE = ROOM if N_ROOM == len(T["render"]) else rays_of(np.concatenate(
+    [T["render"][:N_ROOM]] + [t for m, t in T.items() if m != "render"]))
 SEEN: dict = {}   # each placed thing's own triangles, for rays
 BASE = 0.003   # the kit's own allowance for an uneven floor under a volume
 TOL = 0.012    # an edge this far through a face on both sides crosses it; a thing resting on a face does not
@@ -402,6 +407,8 @@ def wall_faces():
     t = T["render"][:N_ROOM].astype(float)
     n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
     ln = np.linalg.norm(n, axis=1)
+    floor = T["render"][:N_ROOM][np.abs(n[:, 2]) > 0.7 * ln.clip(1e-12)]   # the shell's own floors, bare
+    floor_b = (floor.min(1), floor.max(1))
     zs = sorted([float(room["arrival"][2])] + [float(v[2]) for v in (room.get("checks") or {}).values()])
     levels = []
     for z in zs:
@@ -442,8 +449,9 @@ def wall_faces():
                         for q in np.arange(s0 + 0.12, s1 - 0.1, 0.25):
                             fx = tx * q + nx * d_off + sg * 0.35 * nx
                             fy = ty * q + ny * d_off + sg * 0.35 * ny
-                            sup = [v for v in under(fx, fy, lv + 0.3, 0.2, 0.2, 0.0) if v is not None]
-                            rr = sight(ROOM, np.array([[fx, fy, lv + h] for h in (0.3, 1.0, 1.6)]),
+                            sup = [v for v in surface(floor, fx, fy, lv + 0.3, 0.2, 0.2, 0.0, floor_b)
+                                   if v is not None]
+                            rr = sight(BARE, np.array([[fx, fy, lv + h] for h in (0.3, 1.0, 1.6)]),
                                        (-sg * nx, -sg * ny, 0.0), 1.0)   # a wall from the shin to the chest, not
                             r = float(rr[1])                             # a rail, a stringer or a ledge
                             if sup and abs(max(sup) - lv) <= 0.3 and np.isfinite(rr[:2]).all() \
@@ -499,7 +507,7 @@ for k, v in (room.get("views") or {}).items():   # the kit judges the room from 
         stations.append(q)
 for p in job.get("keep_free") or []:
     stations.append(person("way: " + str(p.get("name") or "way"), p["at"]))
-RLO, RHI = T["render"].reshape(-1, 3).min(0), T["render"].reshape(-1, 3).max(0)
+RLO, RHI = T["render"][:N_ROOM].reshape(-1, 3).min(0), T["render"][:N_ROOM].reshape(-1, 3).max(0)
 if not job.get("outdoors"):
     wall_faces()
 ZONES: dict = {}
