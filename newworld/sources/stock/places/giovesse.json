@@ -31,7 +31,7 @@
    "ref": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
    "space": "Gaol",
    "kind": "chest",
-   "lock": null,
+   "lock": "Adept",
    "security": "S3",
    "tier": "T2",
    "gold": 160,
@@ -57,7 +57,7 @@
      "why": "a restore-health potion, the last of the gaol's stores"
     }
    ],
-   "why": "the gaoler's chest in Tavia's old cell (place give 0, boss-chest; economy note: 'a rotted strongbox'): nobody's (the castle is a ruin), behind the cell's Expert-locked rusted door, which is the step of security; the reward band's tier T2 (D2) and twice its gold (T2 gold 40-120, middle 80); its things 228 of T2's 250",
+   "why": "the gaoler's chest in Tavia's old cell (place give 0, boss-chest; economy note: 'a rotted strongbox'): nobody's (the castle is a ruin), its own Adept lock the step of security (S3; the cell's rusted door waits on the kit's gate leaves, promise p08); the reward band's tier T2 (D2) and twice its gold (T2 gold 40-120, middle 80); its things 228 of T2's 250",
    "cites": [
     "place_give:giovesse/0",
     "place_note:giovesse/economy",
@@ -209,7 +209,7 @@
    "by": "container",
    "ref": "giovesse.342J0SYVE1DH3HAF8EGCZWM242",
    "status": "delivered",
-   "why": "the gaoler's chest stands in Tavia's old cell in the Gaol under the castle, behind her Expert-locked rusted door, stocked at T2 with twice its gold"
+   "why": "the gaoler's chest stands in Tavia's old cell in the Gaol under the castle, under its own Adept lock, stocked at T2 with twice its gold"
   },
   {
    "give_seq": 1,
