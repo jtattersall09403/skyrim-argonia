@@ -2,14 +2,14 @@
  "why": "owner #131 item 41: hostile encounters more often in every danger band, on roads, paths and open land; targets and their reasons in docs/design/ecology.md, Encounter spacing",
  "lay_gap_m": {
   "road": {
-   "D1": 110,
+   "D1": 90,
    "D2": 95,
    "D3": 80,
    "D4": 75,
    "D5": 70
   },
   "path": {
-   "D1": 110,
+   "D1": 90,
    "D2": 95,
    "D3": 80,
    "D4": 75,
@@ -19,8 +19,12 @@
  "open_groups_per_km2": {
   "D1": 45,
   "D2": 70,
-  "D3": 100,
+  "D3": 125,
   "D4": 160,
   "D5": 170
+ },
+ "worst_5x5_actors": {
+  "skyrim": 33,
+  "how": "Skyrim.esm: the most placed aggressive actors (guards, soldiers, corpses, tame beasts left out) in any 5x5 window of Tamriel's exterior cells, at cells (40..44, -21..-17); spacing.worst_windows"
  }
 }

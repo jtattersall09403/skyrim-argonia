@@ -35,7 +35,7 @@ everything after it reads. A row is one of:
   quest's routes through bands D1 and D2, at Skyrim's number a km along its roads, never near a built place
   (tools/newworld/ecology/foes.py; docs/design/ecology.md, Encounters on the ways).
 - {"op": "foes", "mode": "spacing"}: hostile groups on every road and path of the world, one every `lay_gap_m` of
-  wild way, and over the open land at `open_groups_per_km2`, by band D1 to D5 (newworld/sources/ecology/
+  wild way, and over the open land at `open_groups_per_km2`, by band D1 to D5 (newworld/sources/
   encounter_spacing.json; tools/newworld/ecology/foes.py; docs/design/ecology.md, Encounter spacing).
 
 `swap` and `remove` may name "cells" to act there only. Every row names "why" and "by". With no rows the patched
@@ -193,8 +193,10 @@ def world_ground():
     return World().ground
 
 
-def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
-    """The patched shards ({relative path: [line]}), actors and per-row tallies; nothing written."""
+def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str | None = None) -> dict:
+    """The patched shards ({relative path: [line]}), actors and per-row tallies; nothing written. With `prefix_key`
+    (prefix_key_of), the state after the rows before the first `foes` row is read from the prefix cache when that key
+    holds it, else made and stored there, so a change to the foes rows or their numbers reruns only those rows."""
     from tools.newworld.ecology.place import edid_suffix
     shards = {str(f.relative_to(base)): f.read_text().splitlines() for f in _shard_files(base)}
     actors = {a["name"]: a for a in json.loads((base / "actors.json").read_text())["actors"]}
@@ -265,10 +267,11 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
             n["relooked"] = looks.relook(shards, actors, json.loads((_PL.SRC / "bindings.json").read_text()), src_of,
                                          edid_suffix, say)
         elif r["op"] == "foes":
-            from tools.newworld.ecology import foes
+            from tools.newworld.ecology import waylay
+
             def sunk(o, g=ground):
                 return bool(g) and "z" in o and o["z"] < float(g(o["x"], o["y"])) - BODY
-            n.update({f"{k}:added": v for k, v in foes.lay(shards, actors, taken, Path(base).parents[1], say,
+            n.update({f"{k}:added": v for k, v in waylay.lay(shards, actors, taken, Path(base).parents[1], say,
                                                                       r.get("mode", "main"), sunk).items()})
         elif r["op"] == "landing":
             n["added"] = _landing(shards, r, taken, ground)
@@ -345,17 +348,82 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
 
     done: list[dict] = []
     import time
-    for r in pats:
+    first = next((i for i, r in enumerate(pats) if r["op"] == "foes"), len(pats))
+    key = prefix_key and hashlib.sha256(json.dumps([prefix_key, pats[:first], ground is not None],
+                                                   sort_keys=True).encode()).hexdigest()[:20]
+    got = prefix_load(key) if key else None
+    if got:
+        shards.clear()
+        shards.update(got["shards"])
+        state["actors"] = got["actors"]
+        taken.clear()               # the rows before may have freed ids of the base: the cache's set, exactly
+        taken |= set(got["taken"])
+        tally += got["tally"]
+        done += pats[:first]
+        log(f"ecology patch: rows 1-{first} as the prefix cache holds them ({key}); rows {first + 1}-{len(pats)} run")
+    for r in (pats[first:] if got else pats):
         n, t0 = Counter(), time.time()
         one(r, n)
         done.append(r)
         n["seconds"] = round(time.time() - t0, 1)
         tally.append(dict(n))
+        if key and not got and len(done) == first:
+            prefix_store(key, {"shards": shards, "actors": state["actors"], "tally": tally,
+                                "taken": sorted(taken)})
     actors = state["actors"]
     used = {json.loads(ln)["actor"] for lines in shards.values() for ln in lines if ln and '"actor"' in ln}
     actors = {k: v for k, v in actors.items() if k in used}
     behave(actors)
     return {"shards": shards, "actors": actors, "tally": tally}
+
+
+PREFIX = PLUGIN.parent / "ecology-prefix"   # the state after the rows before the first foes row, by key: one file
+
+
+def prefix_key_of() -> str | None:
+    """The key of everything the rows before the first foes row read: the ecology-patch stage's reads (rebuild.py),
+    less the rows file (the rows themselves go into the key) and what only the foes rows read (waylay.py, spacing.py,
+    newworld/sources/encounter_spacing.json): a foes row comes after every other row, so they never read it. None when the stage's reads cannot be read (no cache then)."""
+    try:
+        from tools.newworld import rebuild as RB
+        tree = RB.Tree()
+        stage = next(s for s in tree.stages if s.name == "ecology-patch")
+        skip = {f"src:{RB.ECOLOGY_PATCHES}", "src:newworld/sources/encounter_spacing.json", "checks",
+                "src:tools/newworld/ecology/waylay.py", "src:tools/newworld/ecology/spacing.py"}
+        return tree.key_of({k: v for k, v in tree.inputs(stage).items() if k not in skip})
+    except Exception as e:      # noqa: BLE001 - a key we cannot take only costs the cache
+        print(f"ecology patch: no prefix cache ({type(e).__name__}: {e})")
+        return None
+
+
+def prefix_load(key: str) -> dict | None:
+    import gzip
+    f = PREFIX / f"{key}.json.gz"
+    return json.loads(gzip.decompress(f.read_bytes())) if f.exists() else None
+
+
+def prefix_store(key: str, state: dict) -> None:
+    """The one prefix state kept: an older key's file is deleted."""
+    import gzip
+    PREFIX.mkdir(parents=True, exist_ok=True)
+    for old in PREFIX.glob("*.json.gz"):
+        old.unlink()
+    tmp = PREFIX / f"{key}.tmp"
+    tmp.write_bytes(gzip.compress(json.dumps(state).encode(), 3))
+    tmp.rename(PREFIX / f"{key}.json.gz")
+
+
+def count() -> dict:
+    """What a run would redo: every row, or, when the prefix cache holds the state its rows before the first foes
+    row leave, only the rows from there on."""
+    pats = rows()
+    first = next((i for i, r in enumerate(pats) if r["op"] == "foes"), len(pats))
+    k = prefix_key_of()
+    land = any(r["op"] in ("landing", "swarm") for r in pats)
+    key = k and hashlib.sha256(json.dumps([k, pats[:first], land], sort_keys=True).encode()).hexdigest()[:20]
+    hit = bool(key) and (PREFIX / f"{key}.json.gz").exists()
+    return {"redo": len(pats) - first if hit else len(pats), "of": len(pats), "unit": "rows",
+            "why": f"rows 1-{first} from the prefix cache, the foes rows run" if hit else "no prefix cache for these rows"}
 
 
 def behave(actors: dict) -> None:
@@ -450,7 +518,7 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     from tools.newworld.ecology import place as _PL
     _PL.ONLY, _PL.ONLY_PLACES = (win["cells"], win["places"]) if win else (None, None)
     try:
-        got = patch(base, pats, log, ground)
+        got = patch(base, pats, log, ground, None if win else prefix_key_of())
     finally:
         _PL.ONLY, _PL.ONLY_PLACES = None, None
     places_rec = Path(out).parent / "ecology-places.json" if Path(out) != OUT else PLUGIN.parent / "ecology-places.json"
@@ -717,13 +785,16 @@ def lane(scratch: Path, log=print) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools.newworld.ecology.patch")
-    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane"))
+    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane", "count"))
     ap.add_argument("--scratch", help="lane: the folder the patched plugin is written to (default ~/.argonia/scratch/eco-lane)")
     a = ap.parse_args(argv)
     if a.step == "lane":
         return lane(Path(a.scratch or Path.home() / ".argonia/scratch/eco-lane"))
     if a.step == "adopt":
         adopt()
+        return 0
+    if a.step == "count":      # rebuild.py's counter: the rows a run would run
+        print(json.dumps(count()))
         return 0
     if a.step == "plan":
         pats = rows()

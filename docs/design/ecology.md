@@ -464,12 +464,22 @@ The targets, by band (D0 is inside a town and stays empty; D1 is the safest open
 
 The patch row `{"op": "foes", "mode": "spacing"}` lays them as the main quest's ways are laid (rules 2 to 5 above,
 the same kinds: animals and minor monsters only, never the dead or a giant, at the cell's own band), from
-newworld/sources/ecology/encounter_spacing.json: on every road and path of the world one encounter every `lay_gap_m`
+newworld/sources/encounter_spacing.json: on every road and path of the world one encounter every `lay_gap_m`
 of wild way less those already in reach; on open land, in squares of four game cells, groups until the square holds
 `open_groups_per_km2` of its wild area, each at a random wild spot of the square. A spot more than a body under the
-ground, within 69 m of what a place built, on a road surface or over the cell's cap is refused. Laying numbers sit
-under the targets, since a laid group merges with a neighbour and some spots find no habitat; the measure is the
-judge.
+ground, within 69 m of what a place built, on a road surface or over the cell's cap is refused, and so is one that
+would put any 5x5 window of game cells over Skyrim's most hostiles in one window (33, `worst_5x5_actors`: Skyrim.esm's
+placed aggressive actors, its worst window at cells 40 to 44, -21 to -17), so the game never loads more hostiles round
+a player than Skyrim's own worst stretch. Laying numbers sit under the targets, since a laid group merges with a
+neighbour and some spots find no habitat; the measure is the judge, and it also gives each band's worst window and,
+for the added groups within 60 m of a road, the share standing within 25 m of its line (in the traveller's way) against
+those set back.
+
+The foes rows come after every other row of ecology_patches.jsonl, and their laying lives apart from the rest in
+tools/newworld/ecology/waylay.py: the patch stage keeps the state the rows before them leave in a prefix cache
+(`out/newworld/ecology-prefix/`, keyed on every read of the stage but waylay.py, spacing.py, encounter_spacing.json
+and the rows themselves), so a change to the foes rows, their numbers or their laying reruns only the foes rows
+(`python -m tools.newworld.ecology.patch count` says which).
 
 ### The looks of the hostile people
 

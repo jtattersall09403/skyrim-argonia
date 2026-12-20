@@ -36,3 +36,11 @@ def test_stats_minutes_from_skyrim_speeds():
     assert st["median_walk_min"] == round(200 / (80.1 / 70) / 60, 1)
     assert st["median_run_min"] == round(200 / (370.0 / 70) / 60, 1)
     assert S.stats([]) == {"n": 0}
+
+
+def test_worst_windows_by_middle_band():
+    C = S.CELL
+    pts = [((0.5) * C, 0.5 * C)] * 3 + [(2.5 * C, 2.5 * C)] * 2 + [(40.5 * C, 0.5 * C)]
+    got = S.worst_windows(pts, lambda cx, cy: "D1" if cx < 20 else "D2")
+    assert got["D1"]["actors"] == 5          # both clusters fit one 5x5 window
+    assert got["D2"]["actors"] == 1

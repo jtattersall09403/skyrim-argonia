@@ -38,6 +38,7 @@ WALK_MS = 80.1 / U       # Skyrim.esm NPC_Default_MT, forward walk
 RUN_MS = 370.0 / U       # forward run
 PLACE_CLEAR_M = 69.0     # Skyrim's median nearest hostile to a village edge (docs/design/ecology.md)
 GROUP_M = 30.0
+ROAD_LINE_M = 25.0       # an added group this near a road's line stands in the traveller's way; beyond it, beside it
 NEIGHBOURS = 2           # each place's nearest places a route is drawn to
 CROSS_MAX_M = 1500.0     # a cross-country line no longer than this
 
@@ -136,8 +137,30 @@ def load_foes(eco: Path = ECO) -> list[dict]:
                 reach[src] = F.reach_m(src)
             if reach[src] is None:
                 continue
-            out.append({"x": o["x"], "y": o["y"], "reach_m": reach[src], "band": o.get("band")})
+            out.append({"x": o["x"], "y": o["y"], "reach_m": reach[src], "band": o.get("band"),
+                        "added": str(o.get("id", "")).startswith("foes/")})
     return out
+
+
+def worst_windows(pts: list[tuple[float, float]], band_of, side: int = 5) -> dict:
+    """The most actors in any side x side window of game cells, by the band of the window's middle cell:
+    {band: {"actors": n, "at": [cx, cy]}} (the window's middle cell)."""
+    if not pts:
+        return {}
+    c = np.array([(math.floor(x / CELL), math.floor(y / CELL)) for x, y in pts])
+    x0, y0 = c.min(axis=0) - side
+    grid = np.zeros(tuple(c.max(axis=0) - (x0, y0) + side + 1), int)
+    np.add.at(grid, (c[:, 0] - x0, c[:, 1] - y0), 1)
+    cs = np.pad(grid.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    win = cs[side:, side:] - cs[:-side, side:] - cs[side:, :-side] + cs[:-side, :-side]   # window starting at (i, j)
+    best: dict = {}
+    h = side // 2
+    for i, j in zip(*np.nonzero(win)):
+        mx, my = int(i + x0 + h), int(j + y0 + h)
+        b = band_of(mx, my)
+        if b and win[i, j] > best.get(b, {}).get("actors", -1):
+            best[b] = {"actors": int(win[i, j]), "at": [mx, my]}
+    return dict(sorted(best.items()))
 
 
 def world():
@@ -247,10 +270,24 @@ def measure(eco: Path = ECO) -> dict:
                 k = max(set(kk), key=list(kk).count)
                 by[f"{band}|{k}"].append(m)
     spacing = {k: stats(v) for k, v in sorted(by.items())}
+    # the most hostiles in any 5x5 window of game cells, by band
+    windows = worst_windows([(o["x"], o["y"]) for o in foes],
+                            lambda cx, cy: (cells.get((cx // 2, cy // 2)) or {}).get("danger_band_id"))
+    # the added groups (foes/ ids) a traveller meets on the road line itself (within ROAD_LINE_M) or can pass by
+    added = groups_of([o for o in foes if o["added"]])
+    side = defaultdict(lambda: {"on_road": 0, "set_back": 0})
+    if added:
+        d, _ = rtree.query(np.array([(g["x"], g["y"]) for g in added]))
+        for g, dd in zip(added, d / U):
+            if dd <= CORRIDOR_M:
+                b = band_at(cells, g["x"], g["y"]) or "-"
+                side[b]["on_road" if dd <= ROAD_LINE_M else "set_back"] += 1
+    roadside = {b: dict(v, on_road_share=round(v["on_road"] / max(1, v["on_road"] + v["set_back"]), 2))
+                for b, v in sorted(side.items())}
     return {"how": __doc__.split("\n\n")[1].strip(), "hostiles": len(foes), "groups": len(groups),
             "routes": {"road": len(road_routes), "cross": len(cross)},
             "speeds_ms": {"walk": round(WALK_MS, 2), "run": round(RUN_MS, 2)},
-            "density": density, "spacing": spacing}
+            "density": density, "spacing": spacing, "worst_5x5": windows, "added_by_road": roadside}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -268,6 +305,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"density {k}: {v}")
     for k, v in got["spacing"].items():
         print(f"spacing {k}: {v}")
+    print(f"worst 5x5 windows: {got['worst_5x5']}")
+    print(f"added groups by roads (within {CORRIDOR_M:g} m): {got['added_by_road']}")
     return 0
 
 

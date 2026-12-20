@@ -120,6 +120,10 @@ NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() 
                                                     "tools/places/outlink.py")},
             ("ecology", "tools/newworld/place/place.py"): "the base stage runs patch.py's adopt alone; the ground reader is the ecology-patch stage's landing",
             ("terrain", "tools/newworld/rebuild.py"): "the terrain takes from it the list of what its stage reads, each digested itself",
+            ("ecology-patch", "tools/newworld/rebuild.py"): "the patch's prefix cache takes from it the list of what its stage "
+            "reads, each digested itself (patch.prefix_key_of)",
+            **{("ecology", f): "the base stage runs patch.py's adopt alone; the prefix cache and the foes rows are the "
+               "ecology-patch stage's" for f in ("tools/newworld/rebuild.py", "tools/newworld/ecology/waylay.py")},
             **{("readback", f): "the read-back's places group alone calls it, and the stage's read-back leaves that group out"
                for f in ("tools/places/__init__.py", "tools/places/worldparts.py")},
             **{(n, "tools/newworld/looks.py"): "the stage calls atmosphere.py's classes and database rows; the looks are built by its "
