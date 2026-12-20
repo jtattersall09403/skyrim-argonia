@@ -15,7 +15,7 @@ Configuration:
   StaminaOffset: 50
   Level:
     MutagenObjectType: NpcLevel
-    Level: 4
+    Level: 1
   CalcMinLevel: 4
   CalcMaxLevel: 6
   SpeedMultiplier: 120
