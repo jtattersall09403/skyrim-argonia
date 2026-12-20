@@ -51,8 +51,9 @@ traded with or walked up to, and no walk checks talk there. The test `test_hosti
 guards are not set, the `people` check fails a hostile person built otherwise, and `talk_check --place` fails a
 person of the place who serves, greets or does not fight, and any talk check recorded there.
 
-A person's base carries only its looks and voice from the source actor: the build gives every person our factions,
-packages and scripts, their own AI data (no template's), and everyone not set `"aggressive"` is Unaggressive with no
+A person's base carries only its looks and voice from the source actor: the build gives every person our factions
+(each person of a place is in its town faction, `{"faction": "<place>.town"}` in `faction_ranks`, the faction the
+place's shared talk answers are said by; talk_check's store check fails a place without it), packages and scripts, their own AI data (no template's), and everyone not set `"aggressive"` is Unaggressive with no
 aggro radius, as every resident and guard of Skyrim.esm is; a monster mod's soldier taken for a farmer stays calm.
 The `people` check fails a person the record does not make hostile who is built otherwise, or who keeps a faction
 of the mod their base came from. Nobody is essential or protected: the build drops the source base's flags and its
