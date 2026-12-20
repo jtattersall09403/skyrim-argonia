@@ -15,15 +15,15 @@ lodger Gratian Muro, and Meeka-Sul, who sells at Gideon's Castle Gate in the mor
   scenes built, read-back 0, talkreach 0. Everyone is in the town faction (fact:town).
 - GG01's two Restless Shades have spots in the Gaol (remand cell, records vault), on the mesh by reach; p04 built.
 
-**Last checks (2026-12-20 16:10).** After the kit_ground reseat (b8aa76018, 250 refs moved down): 38 dressing
-pieces it left hidden (under 40% of each one's surface above the ground and outside every kit piece) removed; seams:
-no bare-share fault (two tool fixes: a row the map lacks covers by its own footprint; a piece on a paved court has no
-seam). Three edge-height faults stand on kit_ground's land: the reed court 24, 0BSBCM 23, the hut packing 23 units
-over the land. rooms 0 (Outshut3's produce sack laid on its side before the bench). lanecheck PASS.
+**Last checks (2026-12-20 17:20).** Draft check fast phase 0 problems, from 65: GRAS reeds swapped to the held
+cattail (00GV_TreeCattail at 0.5); 10 clashing pieces removed; lamp posts at scale 1 accepted (at 1.86 they cut the
+huts' eaves); the scree's back foot met by a land patch; the land graded up along the reed court's, 0BSBCM's and the
+hut packing's walked edges only (48 bed, 96 shoulder, clear of the gate stair's foot); 4 ferns off the way road.
+seams PASS, probe --all 0, lanecheck PASS. The draft check's build phase needs gideon's plan in the worktree.
 
 **Decisions.**
 - The kit's pieces stay where the kit built them. A finding about one is answered with a reason and a still, never by
   moving the piece.
 - The ground stays as on main until South Watch's agent settles the shared ground.
 
-**Next.** No room furnishing or outdoor dressing until the lead says (one Gideon room is proven first). p08 (the Gaol's inner gate leaves), and the GG01 ghost trial in the game.
+**Next.** Rooms wait on the placing tool's second-room proof; meanwhile the whole-place plan and each room's layout file as relations (place-interiors 1-5, haunted ruin), no placing. p08 (the Gaol's inner gate leaves), and the GG01 ghost trial in the game.
