@@ -324,7 +324,32 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
         files = built_files(pdir, legacy)
     for rel, sha in files.items():
         h.update(f"{rel}:{sha}".encode())
+    near = neighbour_land_key(pdir)
+    if near:   # the other places' land rows its LAND overrides carry (plan_land): only those near its own rows
+        h.update(near.encode())
     return h.hexdigest()
+
+
+def land_reach(cells) -> set:
+    """The cells a place's LAND overrides can be written for: its land rows' cells and the ring round them that the
+    normals reach (plan_land); rows_for then takes every other place's row on them or beside them."""
+    return {(int(c[0]) + i, int(c[1]) + j) for c in cells for i in (-1, 0, 1) for j in (-1, 0, 1)}
+
+
+def neighbour_land_key(pdir: Path) -> str:
+    """The key of the other places' land rows beside this place's own (plan_land writes them into its cells); empty
+    when there are none, so a place with no neighbour on its land keeps the key it had."""
+    from tools.places import neighbour_land
+    from tools.places import paint as pt
+    own = {tuple(r["cell"]) for r in jsonl(pdir / "land.jsonl")}
+    own |= {cell_of(p[0], p[1]) for r in jsonl(pdir / "paths.jsonl") for p in r.get("points") or []}
+    try:
+        own |= set(pt.cells_of(jsonl(pdir / "paint.jsonl")))
+    except Exception:   # a bad paint row is the build's to refuse; the key still stands on the rest
+        pass
+    cells = land_reach(own)
+    rows = neighbour_land.rows_for(pdir.name, cells, pdir.parent) if cells else []
+    return neighbour_land.key(rows) if rows else ""
 
 
 def key_parts(pdir: Path, world_key: str) -> dict:
@@ -583,11 +608,19 @@ def summed_land(rows: list[dict]) -> dict[tuple[int, int], dict[tuple[int, int],
     return out
 
 
-def plan_land(rows: list[dict], facts: dict) -> tuple[list[dict], dict, set]:
+def plan_land(rows: list[dict], facts: dict, others: list[dict] | None = None,
+              also=()) -> tuple[list[dict], dict, set]:
     """Land patches -> LAND overrides: heights (VHGT) and normals (VNML) of every cell whose heights or normals the
-    patches change. Returns (overrides, patched global vertex steps {(gx, gy): steps}, changed cells)."""
+    patches change. Returns (overrides, patched global vertex steps {(gx, gy): steps}, changed cells).
+
+    `others`: the other places' land rows near these (neighbour_land.rows_for). A LAND override is a whole cell, and
+    the plugin holds one per cell, the last place written winning; so every place that writes a cell writes the
+    heights of every place's rows in it, and the cells agree whichever is written last. A vertex both patch keeps
+    this place's height. `also`: cells this place overrides for another reason (its paths repaint them): each comes
+    back with the heights every place's rows give it where those differ from the world's."""
     from tools.newworld.world import land as nwland, quantize
-    if not rows:
+    also = {(int(c[0]), int(c[1])) for c in also}
+    if not rows and not (also and others):
         return [], {}, set()
     target: dict[tuple[int, int], int] = {}
     for (cx, cy), d in summed_land(rows).items():
@@ -599,8 +632,8 @@ def plan_land(rows: list[dict], facts: dict) -> tuple[list[dict], dict, set]:
                 problem(f"land.jsonl: vertex {gx},{gy} patched to two heights")
                 continue
             target[(gx, gy)] = v
-    xs = [k[0] for k in target]
-    ys = [k[1] for k in target]
+    xs = [k[0] for k in target] + [c[0] * 32 + e for c in also for e in (0, 32)]
+    ys = [k[1] for k in target] + [c[1] * 32 + e for c in also for e in (0, 32)]
     # window: the cells the patched vertices touch, plus a ring for the normals
     c0x, c1x = (min(xs) - 1) // 32 - 1, max(xs) // 32 + 1
     c0y, c1y = (min(ys) - 1) // 32 - 1, max(ys) // 32 + 1
@@ -613,11 +646,23 @@ def plan_land(rows: list[dict], facts: dict) -> tuple[list[dict], dict, set]:
                 continue
             ox, oy = (cx - c0x) * 32, (cy - c0y) * 32
             win[oy:oy + VERTS, ox:ox + VERTS] = cell_steps(c)
-    before = np.nan_to_num(win, nan=0.0)
+    world = np.nan_to_num(win, nan=0.0)
+    before = world.copy()
+    for (cx, cy), d in summed_land(others or []).items():
+        c = facts["by_cell"].get((cx, cy))
+        if c is None or c.get("deltas") is None:
+            continue
+        base = cell_steps(c)
+        for (row, col), dz in d.items():
+            gx, gy = cx * 32 + col, cy * 32 + row
+            wy, wx = gy - c0y * 32, gx - c0x * 32
+            if (gx, gy) not in target and 0 <= wy < ny and 0 <= wx < nx:
+                before[wy, wx] = int(round(base[row, col] + dz / 8.0))
     after = before.copy()
     for (gx, gy), v in target.items():
         after[gy - c0y * 32, gx - c0x * 32] = v
     # normals as the world computes them (land.normals: row 0 north)
+    nw = nwland.normals(world[::-1].astype(np.int64))[::-1]
     nb = nwland.normals(before[::-1].astype(np.int64))[::-1]
     na = nwland.normals(after[::-1].astype(np.int64))[::-1]
     out, changed = [], set()
@@ -625,17 +670,21 @@ def plan_land(rows: list[dict], facts: dict) -> tuple[list[dict], dict, set]:
         for cy in range(c0y + 1, c1y):
             ox, oy = (cx - c0x) * 32, (cy - c0y) * 32
             sl = (slice(oy, oy + VERTS), slice(ox, ox + VERTS))
-            if np.array_equal(before[sl], after[sl]) and np.array_equal(nb[sl], na[sl]):
+            ours = not (np.array_equal(before[sl], after[sl]) and np.array_equal(nb[sl], na[sl]))
+            theirs = (cx, cy) in also and not (np.array_equal(world[sl], after[sl]) and np.array_equal(nw[sl], na[sl]))
+            if not ours and not theirs:
                 continue
             c = facts["by_cell"].get((cx, cy))
             if c is None or c.get("land") is None:
-                problem(f"land patch reaches cell {cx},{cy}, which has no LAND in the world")
+                if ours:
+                    problem(f"land patch reaches cell {cx},{cy}, which has no LAND in the world")
                 continue
             offset, d = quantize.encode(after[sl].astype(np.int64))
             out.append({"x": cx, "y": cy, "land": c["land"], "heights": {
                 "offset": offset, "deltas": base64.b64encode(d.tobytes()).decode(),
                 "normals": base64.b64encode(np.ascontiguousarray(na[sl]).astype(np.int8).tobytes()).decode()}})
-            changed.add((cx, cy))
+            if ours:
+                changed.add((cx, cy))
     return out, target, changed
 
 
@@ -3067,7 +3116,8 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     land_build = navworld.Land.load(WORLD_DIR).build_id
     if land_build not in (facts.get("description") or ""):
         raise SystemExit(f"the world ESM is not of the land build {land_build} its navmesh inputs hold: rebuild the world first")
-    land, patched, land_changed = plan_land(P["land"], facts)
+    from tools.places import neighbour_land
+    land, patched, land_changed = plan_land(P["land"], facts, neighbour_land.rows_for(pid, land_reach(land_cells), pdir.parent))
     STEP_TIMES['land'] = round(time.time() - t0, 1)
     path_walked: set = set()
     from tools.places.draft import walkclear as wcl
@@ -3093,6 +3143,12 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             continue
         row = by_cell.setdefault(c, {"x": c[0], "y": c[1], "land": f["land"]})
         row["quads"] = quads
+    bare = {c for c, r in by_cell.items() if "heights" not in r}
+    near = neighbour_land.rows_for(pid, land_reach(bare), pdir.parent) if bare else []
+    if near:   # a cell only our paths repaint is a whole LAND too: it carries the heights the other places' rows give it
+        for r in plan_land(P["land"], facts, near, also=bare)[0]:
+            if (r["x"], r["y"]) in bare:
+                by_cell[(r["x"], r["y"])]["heights"] = r["heights"]
     # navmesh
     nav_info = {}
     navs: list[dict] = []
