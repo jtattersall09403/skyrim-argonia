@@ -1186,3 +1186,4 @@
 {"item": "ask:i131-mq6-cellar:landed", "state": "done", "evidence": "5f2ef7ad3", "at": "2026-12-20T03:51:26Z"}
 {"item": "ask:i131-mq6-cellar:landed", "state": "done", "evidence": "100b4c92b: quest seat: a model the surface reader cannot read refuses the seed with its name, never its bounds", "at": "2026-12-20T04:29:35Z"}
 {"item": "ask:i131-mq6-cellar:landed", "state": "done", "evidence": "5f2ef7ad3 built; 23266af40 reseed: questcheck 0, placecheck 0, models 0, reach 0 (Gideon: Ovinius and the glass Eye reached)", "at": "2026-12-20T04:29:46Z"}
+{"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "57f52a631: use_space: furniture a person uses keeps its sleeping room, a way in and its feet held; run by settle (the stroke) and t", "at": "2026-12-20T04:49:00Z"}
