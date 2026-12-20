@@ -52,3 +52,13 @@ def test_a_root_in_the_buried_skirt_is_clear_and_a_cut_above_the_land_still_refu
     into = _piece("rock", _box([10, 190, 0], [60, 210, 60]), "static")   # through the slab's top, above the land
     assert settle.cut(into, [slab], ground=land)[0] > settle.CLEAR
     assert math.isfinite(g)
+
+
+def test_a_stretch_butting_on_another_built_piece_is_left_out():
+    slab = _slab()
+    alone = seams.ground_line(slab, land, step=70)
+    east = _box([405, 0, -30], [700, 400, 40])   # a second piece 5 out from the slab's east side, standing over the land
+    got = seams.ground_line(slab, land, step=70, others=east)
+    assert any(p[0] > 395 for p, _, _ in alone)
+    assert not any(p[0] > 395 for p, _, _ in got)                  # the east side butts on it: no land to dress
+    assert sum(1 for p, _, _ in got if p[0] < 5) == sum(1 for p, _, _ in alone if p[0] < 5)   # the west side kept

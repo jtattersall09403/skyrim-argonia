@@ -96,11 +96,13 @@ def _top_over(T: np.ndarray, Q: np.ndarray) -> np.ndarray:
     return out
 
 
-def ground_line(T: np.ndarray, ground, step: float = STEP) -> list:
+def ground_line(T: np.ndarray, ground, step: float = STEP, others: np.ndarray | None = None) -> list:
     """Where a piece's mesh (world triangles T) meets the land (ground: x, y -> height or None), as Bethesda's and
     the kit's slabs, stairs and aprons carry on under the ground past it: the line each triangle crosses the land on,
     kept where the land lies open half a metre and a metre and a half out from it, cut in lengths of at most `step`, ordered round the
-    piece. Rows (point, its length, the outward normal in plan), as `walk` gives for an outline."""
+    piece. `others`: the world triangles of the built pieces round it; a stretch where one of them shows over the land
+    within REACH out of the line butts on that piece, with no land to dress, and is left out. Rows (point, its length,
+    the outward normal in plan), as `walk` gives for an outline."""
     T = np.asarray(T, float).reshape(-1, 3, 3)
     if not len(T):
         return []
@@ -140,6 +142,13 @@ def ground_line(T: np.ndarray, ground, step: float = STEP) -> list:
             ok &= np.isnan(top) | (top <= g + SHOWS)
         outs.append(ok)
     keep = outs[0] ^ outs[1]
+    if others is not None and len(others):   # a stretch butting on another built piece has no land to dress
+        O = np.asarray(others, float).reshape(-1, 3, 3)
+        No = np.where(outs[0][:, None], N, -N)
+        for d in (OUT_PROBE, REACH):   # within the reach the dressing uses
+            Q = P + No * d
+            top, g = _top_over(O, Q), _ground_z(ground, Q)
+            keep &= np.isnan(top) | (top <= g + SHOWS)
     out = [((float(P[k, 0]), float(P[k, 1])), rows[k][1], tuple(float(v) for v in (N[k] if outs[0][k] else -N[k])))
            for k in np.nonzero(keep)[0]]
     out.sort(key=lambda r: math.atan2(r[0][1] - centre[1], r[0][0] - centre[0]))
@@ -224,7 +233,25 @@ def land_lines(pid: str, M: dict) -> dict:
     big = {r["id"] for r in M.get("refs") or [] if r.get("kind") not in ("marker", "light", "door")
            and float((models.get(bm.get(r.get("base")) or "") or {}).get("area") or 0) >= STRUCT_AREA}
     sc = Scene(pid)
-    return {p["id"]: ground_line(rays.world_tris(p), sc.ground.height) for p in sc.pieces if p["id"] in big and p.get("model")}
+    built = [p for p in sc.pieces if p["id"] in big and p.get("model")]
+    walls = [p for p in built if p.get("kind") in ("static", "building")]
+    return {p["id"]: ground_line(rays.world_tris(p), sc.ground.height, others=neighbours(p, walls)) for p in built}
+
+
+def neighbours(p: dict, built: list[dict], pad: float = 2 * REACH) -> np.ndarray:
+    """The world triangles of the other built pieces whose box comes within pad of p's (in plan)."""
+    from tools.places.look import geom, rays
+    lo, hi = geom.aabb(p)
+    out = []
+    for q in built:
+        if q["id"] == p["id"]:
+            continue
+        a, b = geom.aabb(q)
+        if a[0] <= hi[0] + pad and b[0] >= lo[0] - pad and a[1] <= hi[1] + pad and b[1] >= lo[1] - pad:
+            T = rays.world_tris(q)
+            if len(T):
+                out.append(T)
+    return np.concatenate(out) if out else np.zeros((0, 3, 3))
 
 
 def main(argv: list[str]) -> int:

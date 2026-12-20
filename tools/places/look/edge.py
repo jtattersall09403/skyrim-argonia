@@ -92,7 +92,9 @@ def foot_points(sc, rid: str, step: float, walks) -> list:
     doors = [d["pos"][:2] for d in sc.refs.values() if d.get("kind") == "door"]
     if p is not None and p.get("model") and getattr(sc, "ground", None) is not None:   # where its mesh meets the land
         from tools.places.look import rays
-        got = seams.clear_of(seams.thin(seams.ground_line(rays.world_tris(p), sc.ground.height, step), 0.9 * step), doors, walks)
+        built = [q for q in sc.pieces if q.get("model") and q.get("kind") in ("static", "building") and not small(q)]
+        got = seams.clear_of(seams.thin(seams.ground_line(rays.world_tris(p), sc.ground.height, step,
+                                                          others=seams.neighbours(p, built)), 0.9 * step), doors, walks)
         if got:
             return got
     out = []
