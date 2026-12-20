@@ -15,10 +15,10 @@ lodger Gratian Muro, and Meeka-Sul, who sells at Gideon's Castle Gate in the mor
   scenes built, read-back 0, talkreach 0. Everyone is in the town faction (fact:town).
 - GG01's two Restless Shades have spots in the Gaol (remand cell, records vault), on the mesh by reach; p04 built.
 
-**Last checks (refresh giov-refresh6, through heavy, on the 03:55 kit ground rows).** 25 of 26 green. land 2,073,
-all in cell -58,-2: built from Gideon's rows on main until South Watch lands Gideon's rewritten rows; landshare
-against the rewritten neighbour rows reads 0 (56 against main's Gideon rows). Reed court edge: slab 906 to 936,
-ground 912 (the kit's own), the face dressed with ferns and stones off the walks.
+**Last checks (2026-12-20 06:30).** seams PASS (every kit piece's seam on the check's line, after three tool fixes:
+rock piles are dressing, narrow faces keep both sides' points, a piece covers by its edge). rooms 0 findings (30
+things in the Gaol and three outshuts). landshare 0 against Gideon's rows on main. refresh: the build stops on the
+world's navmesh, 6 rings out (-55,6 .. -51,-9), stale against the world refs the roads work rebuilt at 06:17.
 
 **Decisions.**
 - The kit's pieces stay where the kit built them. A finding about one is answered with a reason and a still, never by
