@@ -1,0 +1,176 @@
+{
+ "save_id": "agent-20261220T040153",
+ "place_id": "gideon",
+ "name": "four hard beds",
+ "at": "2026-12-20T04:01:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home31",
+   "id": "gideon.LOOK023BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -295.19,
+     -3.66,
+     239.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -248.02,
+     5.52,
+     237.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T04:01:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home37",
+   "id": "gideon.LOOK029BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -225.6,
+     -10.9,
+     238.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -243.38,
+     -34.29,
+     237.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T04:01:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Retreat",
+   "id": "gideon.LOOK051BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -119.07,
+     16.73,
+     -0.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77.07,
+     16.73,
+     1.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T04:01:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HomeDyer",
+   "id": "gideon.LOOK037BQPLACE",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259DD",
+    "pos": [
+     -259.71,
+     -33.2,
+     237.83
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of HomeDyer (kit_intake spots), for Dyes-Her-Hands",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03B3CC",
+    "pos": [
+     -259.71,
+     -33.2,
+     237.83
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll for the dyer's berth: a chimney and beam stand over the whole frame of a held bed there",
+    "swapped_from": "King of the Murkmire.esp:0259DD"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T04:01:53Z"
+  }
+ ]
+}
