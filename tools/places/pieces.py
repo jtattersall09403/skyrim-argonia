@@ -486,14 +486,20 @@ def read_picks(d: Path, set_: str = "rooms") -> dict[str, tuple[str, str]]:
     return picked
 
 
-def read_gather(d: Path, use=None, where=None, set_: str = "rooms") -> list[dict]:
+def read_gather(d: Path, use=None, where=None, set_: str = "rooms", not_culture=None) -> list[dict]:
+    """A where matches its family (`wall` is wall-hung and wall-standing); `not_culture` turns away the cultures a
+    profile must not hold, since readers keep a doubtful piece as unsure."""
+    bad = [u for u in (use or []) if u not in [x[0] for x in USES] + ["other"]]
+    if bad:
+        raise SystemExit(f"no use {bad}; uses: {', '.join(x[0] for x in USES)}")
     picked = read_picks(d, set_)
     if set_ == "buildings":
         return [{**rule_facts(r), "pick": picked[r["key"]][0], "pick_why": picked[r["key"]][1]}
                 for r in building_rows() if r["key"] in picked]
     rows = []
     for r in facts():
-        if r["key"] in picked and (not use or r["use"] in use) and (not where or r.get("where") in where):
+        if r["key"] in picked and (not use or r["use"] in use) and (not where or any((r.get("where") or "").startswith(w) for w in where)) \
+                and not (not_culture and r.get("culture") in not_culture):
             rows.append({**r, "pick": picked[r["key"]][0], "pick_why": picked[r["key"]][1]})
     return sorted(rows, key=lambda r: (WHERES.index(r["where"]) if r.get("where") in WHERES else 9, r["use"],
                                        r.get("model") or "", r["edid"]))
@@ -529,7 +535,8 @@ def main(argv: list[str] | None = None) -> int:
             rp.add_argument("--about", required=True, help="@file: the profile's paragraph from the lore")
         else:
             rp.add_argument("--use")
-            rp.add_argument("--where")
+            rp.add_argument("--where", help="wall, floor, surface, ceiling, hearth (a family: wall is hung and standing)")
+            rp.add_argument("--not-culture", help="cultures the profile must not hold, e.g. nord,argonian,bosmer")
     sub.add_parser("rules")
     t = sub.add_parser("todo")
     t.add_argument("dir", type=Path)
@@ -568,7 +575,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "read-gather":
         models: dict[str, list] = {}
-        for r in read_gather(profile_dir(a.kind, a.culture, a.wealth, a.set_), _list(a.use), _list(a.where), a.set_):
+        for r in read_gather(profile_dir(a.kind, a.culture, a.wealth, a.set_), _list(a.use), _list(a.where), a.set_,
+                             _list(a.not_culture)):
             models.setdefault(r.get("model") or r["key"], []).append(r)
         for same in models.values():
             r = same[0]

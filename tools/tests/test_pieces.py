@@ -75,3 +75,14 @@ def test_read_briefs_carry_the_room_and_every_chunk(tmp_path, monkeypatch):
 def test_the_bakers_pieces_reach_the_readers():
     edids = {line.split("\t")[1] for c in P.read_prep() for line in c.read_text().splitlines()[1:]}
     assert not [e for e in BAKER_WANTED if e not in edids]
+
+
+def test_gather_takes_a_where_family_and_turns_away_cultures(tmp_path, monkeypatch):
+    rows = [{"key": "a", "edid": "Shelf", "use": "cupboard", "where": "wall-standing", "culture": "common", "model": "m1"},
+            {"key": "b", "edid": "Chest", "use": "store", "where": "floor", "culture": "nord", "model": "m2"}]
+    monkeypatch.setattr(P, "facts", lambda: rows)
+    monkeypatch.setattr(P, "read_picks", lambda d, s="rooms": {"a": ("keep", ""), "b": ("keep", "")})
+    assert [r["key"] for r in P.read_gather(tmp_path, where=["wall"])] == ["a"]
+    assert [r["key"] for r in P.read_gather(tmp_path, not_culture=["nord"])] == ["a"]
+    with pytest.raises(SystemExit):
+        P.read_gather(tmp_path, use=["eat"])
