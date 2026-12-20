@@ -283,6 +283,25 @@ VOX: list = []
 VCELL = 0.05
 
 
+def in_parts(t, step=0.03):
+    """The triangles' points about a step apart, a part at a time (which triangles, their points): a big room's
+    points are never all held at once."""
+    for a in range(0, len(t), 4000):
+        part = t[a:a + 4000]
+        e = np.maximum(np.linalg.norm(part[:, 1] - part[:, 0], axis=1), np.linalg.norm(part[:, 2] - part[:, 0], axis=1))
+        n = np.clip(np.ceil(e / step).astype(int), 1, 2000)
+        for k in np.unique(n):
+            sel = np.flatnonzero(n == k)
+            most = max(1, 400000 // ((k + 1) * (k + 2) // 2))
+            ij = [(i / k, j / k) for i in range(k + 1) for j in range(k + 1 - i)]
+            u = np.array([q for q, _ in ij], "f")[None, :, None]
+            v = np.array([q for _, q in ij], "f")[None, :, None]
+            for b in range(0, len(sel), most):
+                idx = sel[b:b + most]
+                G = part[idx]
+                yield a + idx, G[:, None, 0] * (1 - u - v) + G[:, None, 1] * u + G[:, None, 2] * v
+
+
 def vox():
     """The room's taken space, found once from every real triangle of its fabric and of what stands in it: a 5 cm
     grid in three dimensions, each cell empty (0), the room's fabric (1) or a standing piece (its number + 1). The
@@ -293,29 +312,20 @@ def vox():
     lo = t.reshape(-1, 3).min(0) - 0.1
     shape = tuple(np.ceil((t.reshape(-1, 3).max(0) + 0.1 - lo) / VCELL).astype(int) + 1)
     g = np.zeros(shape, np.uint16)
-    for a in range(0, len(t), 4000):   # in parts: a big room's points are never all held at once
-        part = t[a:a + 4000]
-        e = np.maximum(np.linalg.norm(part[:, 1] - part[:, 0], axis=1), np.linalg.norm(part[:, 2] - part[:, 0], axis=1))
-        n = np.clip(np.ceil(e / 0.03).astype(int), 1, 2000)
-        for k in np.unique(n):
-            sel = np.flatnonzero(n == k)
-            for b in range(0, len(sel), max(1, 400000 // ((k + 1) * (k + 2) // 2))):
-                idx = sel[b:b + max(1, 400000 // ((k + 1) * (k + 2) // 2))]
-                G = part[idx]
-                ij = [(i / k, j / k) for i in range(k + 1) for j in range(k + 1 - i)]
-                u = np.array([q for q, _ in ij], "f")[None, :, None]
-                v = np.array([q for _, q in ij], "f")[None, :, None]
-                P = (G[:, None, 0] * (1 - u - v) + G[:, None, 1] * u + G[:, None, 2] * v)
-                c = np.floor((P - lo) / VCELL).astype(int)
-                g[c[..., 0], c[..., 1], c[..., 2]] = np.broadcast_to((OBJ[a + idx] + 1)[:, None], c.shape[:2])
-    VOX.append((g, lo))
+    fab = np.zeros(shape, bool)
+    for idx, P in in_parts(t):
+        c = np.floor((P - lo) / VCELL).astype(int)
+        g[c[..., 0], c[..., 1], c[..., 2]] = np.broadcast_to((OBJ[idx] + 1)[:, None], c.shape[:2])
+        own_ = OBJ[idx] == 0   # the fabric apart: a cell a cupboard shares with its wall is still wall
+        fab[c[own_][..., 0], c[own_][..., 1], c[own_][..., 2]] = True
+    VOX.append((g, lo, fab))
     return VOX[0]
 
 
 def taken(s):
     """What the thing's own shape, drawn in 7 cm from its outside (so a face it stands flush to is not counted),
     would share space with here: the numbers of the grid's cells its points fall in, most first."""
-    g, lo = vox()
+    g, lo, _ = vox()
     P = points(s)
     c0 = (P.min(0) + P.max(0)) / 2
     half = ((P.max(0) - P.min(0)) / 2).clip(1e-6)
@@ -515,22 +525,19 @@ def open_space(lv):
         return OPEN[lv]
     from scipy import ndimage
     t = T["render"][:N_ROOM]
-    lo, hi = RLO[:2] - 0.5, RHI[:2] + 0.5
-    shape = tuple(np.ceil((hi - lo) / CELL).astype(int) + 1)
-
-    def grid(P):
-        g = np.zeros(shape, bool)
-        if len(P):
-            ij = np.floor((P[:, :2] - lo) / CELL).astype(int)
-            g[ij[:, 0], ij[:, 1]] = True
-        return g
-    z0, z1 = t[:, :, 2].min(1), t[:, :, 2].max(1)
-    P = cloud(t[(z1 > lv + 0.25) & (z0 < lv + 0.9)], 0.03, most=4000)
-    solid = grid(P[(P[:, 2] > lv + 0.25) & (P[:, 2] < lv + 0.9)])
+    g, vlo, fab = vox()   # the room's taken space: the fabric's cells in the band are the solid
+    lo, shape = vlo[:2], g.shape[:2]
+    k0, k1 = (np.floor((np.array([lv + 0.25, lv + 0.9]) - vlo[2]) / VCELL).astype(int)).clip(0, g.shape[2] - 1)
+    solid = fab[:, :, k0 + 1:k1 + 1].any(2)
     n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    z0, z1 = t[:, :, 2].min(1), t[:, :, 2].max(1)
     up = (np.abs(n[:, 2]) > 0.7 * np.linalg.norm(n, axis=1).clip(1e-12)) & (z1 > lv - 0.3) & (z0 < lv + 0.3)
-    P = cloud(t[up], 0.03, most=4000)
-    floor = grid(P[np.abs(P[:, 2] - lv) <= 0.3])
+    floor = np.zeros(shape, bool)
+    for _, P in in_parts(t[up]):
+        P = P.reshape(-1, 3)
+        P = P[np.abs(P[:, 2] - lv) <= 0.3]
+        ij = np.floor((P[:, :2] - lo) / CELL).astype(int)
+        floor[ij[:, 0], ij[:, 1]] = True
     lab, _ = ndimage.label(floor & ~solid)
     marks = [room["arrival"]] + list((room.get("checks") or {}).values()) \
         + [q for line in (room.get("routes") or {}).values() for q in line]
@@ -935,6 +942,16 @@ def own_size(s):
     return float(e[0]), float(e[1])
 
 
+DIP = 0.06   # how far under a thing's bed a part of the floor may fall: a gutter, a joint, a worn flag
+
+
+def rest_on(ok):
+    """The height a footprint rests at: its highest floor, where the rest of the floor under it falls no more than a
+    gutter's depth below (it bridges the gutter, never sinks into it); at a real step, the lower floor (and the
+    step above it then refuses the spot)."""
+    return max(ok) if max(ok) - min(ok) <= DIP else max(v for v in ok if v <= min(ok) + LEVEL)
+
+
 def seat(s):
     """The thing's underside set on the floor under its footprint; notes on what it stands over."""
     x, y, z, a = s["position"]
@@ -944,7 +961,7 @@ def seat(s):
         print(f"  seat {s['id']} at {[round(v, 2) for v in s['position'][:3]]}: under it {sup}", file=sys.stderr)
     if not ok:
         return [un("NO_SUPPORT", "nothing under it")]
-    s["position"][2] = max(v for v in ok if v <= min(ok) + LEVEL) + 0.004
+    s["position"][2] = rest_on(ok) + 0.004
     if len(ok) < 5:
         return [un("PART_SUPPORT", "part of it stands over nothing")]
     return ["stands by a step"] if max(ok) - min(ok) > 0.03 else []
@@ -953,7 +970,7 @@ def seat(s):
 def stands(s):
     x, y, z, a = s["position"]
     sup = under(x, y, z + 0.1, *own_size(s), a)
-    return all(v is not None and abs(v - (z - 0.004)) <= LEVEL for v in sup)
+    return all(v is not None and -DIP <= v - (z - 0.004) <= LEVEL for v in sup)
 
 
 def points(s):
@@ -1202,21 +1219,27 @@ def place(it, s):
         ot = WT[o["id"]]
         P = ot.reshape(-1, 3)
         lo, hi = P.min(0), P.max(0)
-        if it.get("before"):   # at the top's edge before a seat: a place laid for its sitter
-            b = BY[it["before"]]["position"]
-            d = np.array([b[0] - o["position"][0], b[1] - o["position"][1]])
-            d = d / max(np.linalg.norm(d), 1e-9)
-            ax = int(abs(d[1]) > abs(d[0]))
-            e0 = s["extent"]
-            if it.get("yaw") is None and (e0[ax] > e0[1 - ax]):   # its long side along the edge it is laid at
-                s["position"][3] += math.pi / 2
-                Pq = world(dict(s, position=[0, 0, 0, s["position"][3]])).reshape(-1, 3)
-                s["extent"] = (Pq.max(0) - Pq.min(0)).tolist()
-            half = (hi[ax] - lo[ax]) / 2 - s["extent"][ax] / 2 - float(it.get("inset") or 0.12)
-            c = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2])
-            c[ax] += math.copysign(half, d[ax])
-            c[1 - ax] = min(max(b[1 - ax], lo[1 - ax] + 0.2), hi[1 - ax] - 0.2) + float(it.get("along") or 0.0)
-            x, y = float(c[0]), float(c[1])
+        if it.get("before"):   # at the top's edge before a seat: a place laid for its sitter, in the top's own frame
+            oa = o["position"][3]
+            L = o["local"].reshape(-1, 3)
+            llo, lhi = L.min(0), L.max(0)
+            bw = BY[it["before"]]["position"]
+            bl = np.array(turned((bw[0] - o["position"][0], bw[1] - o["position"][1]), -oa))   # the seat, in it
+            cl = np.array([(llo[0] + lhi[0]) / 2, (llo[1] + lhi[1]) / 2])
+            out_ = np.array([max(llo[0] - bl[0], bl[0] - lhi[0], 0.0), max(llo[1] - bl[1], bl[1] - lhi[1], 0.0)])
+            ax = int(out_[1] > out_[0]) if out_.any() else int(abs(bl[1] - cl[1]) > abs(bl[0] - cl[0]))
+            own_e = own_size(s)
+            quarter = it.get("yaw") is None and (own_e[ax] > own_e[1 - ax])   # its long side along that edge
+            s["position"][3] = oa + (math.pi / 2 if quarter else 0.0)
+            e_l = (own_e[1], own_e[0]) if quarter else own_e   # its size along the top's own axes
+            half = (lhi[ax] - llo[ax]) / 2 - e_l[ax] / 2 - float(it.get("inset") or 0.12)
+            c = cl.copy()
+            c[ax] += math.copysign(half, bl[ax] - cl[ax])
+            c[1 - ax] = min(max(bl[1 - ax], llo[1 - ax] + 0.2), lhi[1 - ax] - 0.2) + float(it.get("along") or 0.0)
+            wx, wy = turned((float(c[0]), float(c[1])), oa)
+            x, y = o["position"][0] + wx, o["position"][1] + wy
+            Pq = world(dict(s, position=[0, 0, 0, s["position"][3]])).reshape(-1, 3)
+            s["extent"] = (Pq.max(0) - Pq.min(0)).tolist()
         elif it.get("where_own"):   # across the supporter's own top, as a maker laid it (furniture_kit)
             L = o["local"].reshape(-1, 3)
             e = L.max(0) - L.min(0)
@@ -1472,8 +1495,11 @@ def user_spot(it, s, name):
     if name in ("front", "back"):   # before a cupboard's doors; behind a chair drawn up to a table
         f = turned(OWN.get(it.get("front")) or OWN["-y"], a)
         f = f if name == "front" else (-f[0], -f[1])
-    else:
+    elif name in DIRS:
         f = DIRS[name]
+    else:
+        raise SystemExit(f"layout: {it['id']} has a user at '{name}': front, back, side, n, e, s, w, a wall face's "
+                         "name or a point [x, y]")
     P = WT[s["id"]].reshape(-1, 3)
     lo, hi = P.min(0), P.max(0)
     half = (hi[0] - lo[0]) / 2 if abs(f[0]) > abs(f[1]) else (hi[1] - lo[1]) / 2
@@ -1499,6 +1525,9 @@ if job.get("site"):
 
 # ---- every thing placed, each after what it is placed by
 todo = list(job["things"])
+for _t in todo:   # one user written as a word is a list of one
+    if isinstance(_t.get("users"), str):
+        _t["users"] = [_t["users"]]
 ids = {t["id"] for t in todo}
 
 
@@ -1560,7 +1589,11 @@ while todo:
     GROUP_WHY.clear()
     t0 = time.time()
     gone = [n for n in needs(it) if n in BY and n not in WT]
-    if gone:
+    odd = [u for u in it.get("users") or [] if isinstance(u, str) and u not in ("front", "back", "side") and u not in DIRS]
+    if odd:
+        notes = [Said("input", "INVALID_INPUT", f"a user at '{odd[0]}': front, back, side, n, e, s, w, a wall face's "
+                      "name or a point [x, y]")]
+    elif gone:
         notes = [no("DATUM_NOT_PLACED", f"NO FREE place: {gone[0]}, which it is placed by, was not placed")]
     else:
         try:

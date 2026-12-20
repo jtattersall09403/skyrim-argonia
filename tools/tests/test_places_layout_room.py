@@ -239,3 +239,43 @@ def test_a_thing_is_placed_by_a_piece_that_already_stands_in_the_room(tmp_path):
     assert by["stool"]["result"] == by["bowl"]["result"] == "PLACED", by
     assert abs(by["bowl"]["position"][2] - 0.757) < 0.006 and abs(by["bowl"]["position"][1] - 0.6) < 0.02
     assert -1.2 < by["stool"]["position"][0] < -0.85 and abs(by["stool"]["position"][1] - 0.6) < 0.05, by["stool"]
+
+
+@pytest.mark.parametrize("yaw", [0, 45, 120])
+def test_a_place_is_laid_before_its_sitter_in_the_tables_own_frame_however_the_table_is_turned(tmp_path, yaw):
+    things = [{"id": "table", "extent": [1.6, 0.8, 0.75], "from": {"of": "arrival", "d": [0.0, 1.8]}, "yaw": yaw},
+              {"id": "chair", "extent": [0.4, 0.4, 0.45], "at": {"of": "table", "side": "-y", "along": 0.4, "off": 0.3},
+               "turn_own": 0.0, "loose": True},
+              {"id": "plate", "extent": [0.24, 0.24, 0.02], "on": "table", "before": "chair"}]
+    res = _run(tmp_path, None, things)
+    got = _local(res, "table", "plate")   # 0.12 m in from the table's own edge on the chair's side, before the chair
+    assert abs(got[0] - 0.4) <= 0.03 and abs(got[1] - (-0.4 + 0.12 + 0.12)) <= 0.03, got
+
+
+def test_a_flat_thing_is_placed_and_never_stops_the_room(tmp_path):
+    # scattered hay: two triangles with no height at all (the Gaol's first run stopped on this)
+    hay = np.array([[[-0.7, -0.5, 0.0], [0.7, -0.5, 0.0], [0.7, 0.5, 0.0]],
+                    [[-0.7, -0.5, 0.0], [0.7, 0.5, 0.0], [-0.7, 0.5, 0.0]]])
+    things = [{"id": "hay", "extent": [1.4, 1.0, 0.0], "walls": {"w3": 0.0}},
+              {"id": "hay2", "extent": [1.4, 1.0, 0.0], "from": {"of": "arrival", "d": [0.0, 1.6]}},
+              {"id": "stool", "extent": [0.4, 0.4, 0.45], "from": {"of": "arrival", "d": [1.5, 0.5]}}]
+    res = _run(tmp_path, None, things, shapes={"hay": hay, "hay2": hay})
+    assert [r["result"] for r in res["things"]] == ["PLACED"] * 3, res["things"]
+
+
+def test_a_thing_bridges_a_shallow_gutter_and_never_a_kerb(tmp_path):
+    # a 3.5 cm gutter along the north wall (flagstones with a drain): a crate stands over it on the floor's own level
+    gutter = np.concatenate([_box(-3.2, -2.7, -0.2, 3.2, 2.0, 0.0), _box(-3.2, 2.0, -0.2, 3.2, 2.7, -0.035),
+                             SHELL[12:]])
+    res = _run(tmp_path, None, [{"id": "crate", "extent": [1.2, 0.8, 0.5], "walls": {"w2": 0.0}, "users": "front"}],
+               gutter)
+    crate = res["things"][0]
+    assert crate["result"] == "PLACED" and abs(crate["position"][2] - 0.004) < 0.004, crate
+    # a 0.2 m kerb along the whole wall is a step: the crate never stands half on it
+    kerb = np.concatenate([SHELL, _box(-3.2, 2.2, 0.0, 3.2, 2.7, 0.2)])
+    res = _run(tmp_path, None, [{"id": "crate", "extent": [1.2, 0.8, 0.5], "walls": {"w2": 0.0}}], kerb)
+    crate = res["things"][0]
+    assert crate["result"] != "PLACED" or (crate["position"][1] + 0.4 <= 2.21 and crate["position"][2] < 0.01), crate
+    res = _run(tmp_path, None, [{"id": "crate", "extent": [1.2, 0.8, 0.5], "walls": {"w2": 0.0}, "users": ["up"]}])
+    assert res["things"][0]["result"] == "INVALID_INPUT", res["things"]
+
