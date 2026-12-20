@@ -2136,6 +2136,7 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
     own NAVM (the join is then edge for edge). The owner's walking zones outside (`walk`, walk.jsonl rows) are applied
     after the carried mesh and before the seams are linked (walknav.apply_exterior)."""
     from tools.navmesh import __main__ as nav, meshes, nvnm, stitch, world
+    from tools.navmesh import placed as placed_mod
     land = world.Land.load(WORLD_DIR)
     xs = [c[0] for c in touched]
     ys = [c[1] for c in touched]
@@ -2168,8 +2169,13 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
         finally:
             stitch.STACKED, meshes.PROFILE = was
         pl = res.get("placed") or {}
-        if pl.get("cleared") != len(cleared) or pl.get("unresolved"):
-            problem(f"navmesh: the world's refs shards hold {pl.get('cleared')} of the {len(cleared)} world refs the place clears, and "
+        # a clear row on a ref the writer places from its own folders (an ecology harvest pod, a critter spawner) is
+        # in no shard and never in the navmesh: counted apart, never a mismatch (2026-12-20: 16 harvest pods of the
+        # gideon group failed every member's refresh as "not of one build")
+        n_clear = len({tuple(float(v) for v in q) for q in cleared})   # a group's members may clear one ref each
+        elsewhere = len(placed_mod.unsharded(WORLD_DIR, cleared)) if pl.get("cleared") != n_clear else 0
+        if (pl.get("cleared") or 0) + elsewhere < n_clear or pl.get("unresolved"):
+            problem(f"navmesh: the world's refs shards hold {pl.get('cleared')} of the {n_clear - elsewhere} world refs the place clears, and "
                     f"{pl.get('unresolved')} of their meshes are not read: the world file and out/newworld/plugin/refs are not of one build")
         built, world_rows = {}, {}
         for p in sorted((out / "navm").glob("cy*.jsonl.gz")):

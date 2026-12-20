@@ -123,11 +123,25 @@ def tree_swap(pid: int) -> float:
     return float(total)
 
 
+def proc_pss(p: int) -> int:
+    """A process's proportional set size in bytes (smaps_rollup's Pss), its resident size where that is not readable."""
+    try:
+        with open(f"/proc/{p}/smaps_rollup") as f:
+            for ln in f:
+                if ln.startswith("Pss:"):
+                    return int(ln.split()[1]) * 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    with open(f"/proc/{p}/statm") as f:
+        return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
+
+
 def tree_rss(pid: int) -> float:
     """Resident bytes of a process and all its descendants: the tree walked by each thread's children list, never every
     process on the machine (the sampler read /proc whole every two seconds: 26 to 42 s of a Helstrom check's time,
-    2026-12-08)."""
-    page = os.sysconf("SC_PAGE_SIZE")
+    2026-12-08). Each process counts its proportional share (Pss): a page a forked worker shares with its parent is
+    counted once over the tree, never once per process (2026-12-20: a place refresh's four forked row workers read
+    10.6 GB as resident sums while the tree held 4.2 GB)."""
     total, todo, seen = 0, [pid], set()
     while todo:
         p = todo.pop()
@@ -135,8 +149,7 @@ def tree_rss(pid: int) -> float:
             continue
         seen.add(p)
         try:
-            with open(f"/proc/{p}/statm") as f:
-                total += int(f.read().split()[1]) * page
+            total += proc_pss(p)
             tasks = os.listdir(f"/proc/{p}/task")
         except (OSError, ValueError, IndexError):
             continue

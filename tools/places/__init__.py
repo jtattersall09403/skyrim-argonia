@@ -8,7 +8,10 @@ import os as _os
 # source by type, or through the plugin's light index, never through every record of every master (a write 3.6 to 2.1 GB).
 # 5: the quest tool's load-order readers read refs, editor ids and topics without whole-load-order indexes (questcheck
 # 6.9 to 1.5 GB, placecheck 3.6 to 2.7 GB), and a seed runs under its measured floor of GC heap (seed-forms 4.1 to 3.3 GB).
-MEMORY_VERSION = 5
+# 6: a job's tree is measured by proportional share (Pss), a forked worker's shared pages counted once, and a place
+# build's row workers fork with the parent's objects frozen out of the collector (giovesse refresh 10.6 GB resident sum,
+# 4.2 GB real, to 2.5 GB).
+MEMORY_VERSION = 6
 from pathlib import Path as _Path
 
 if "PLACES_OUT" not in _os.environ:  # a lane's worktree shares the main tree's out/ (outlink.py)

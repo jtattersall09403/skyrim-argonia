@@ -134,6 +134,31 @@ class Cleared:
         return False
 
 
+# what the world writer places from folders of its own, never from the refs shards (NewWorld.cs: Dressing, Critters,
+# the ecology harvest): none of it is read by the navmesh, so a place's clear row on one of them is never in a shard
+UNSHARDED = ("dressing", "ecology/harvest", "ecology/critters", "ecology/landing")
+
+
+def unsharded(plugin_dir: Path, positions) -> set:
+    """The positions of `positions` (a place's clear rows) where the world writer places a reference of one of its own
+    folders (UNSHARDED) and not from the refs shards: the cleared ones the shards cannot hold. Only the cell rows the
+    positions stand in are read."""
+    want = Cleared(positions)
+    rows = {int(float(q[1]) // CELL) for q in positions}
+    for sub in UNSHARDED:
+        for r in sorted(rows):
+            f = plugin_dir / sub / f"cy{r:+04d}.jsonl"
+            if not f.exists():
+                continue
+            for ln in f.read_text(encoding="utf-8").splitlines():
+                if ln.strip():
+                    x = json.loads(ln)
+                    pos = x.get("pos") or [x.get("x"), x.get("y"), x.get("z")]
+                    if None not in pos:
+                        pos in want   # noqa: B015 - marks the clear row met (Cleared.found)
+    return want.found
+
+
 @functools.cache
 def shard_bases(d: Path) -> dict[str, str]:
     """A producer's own bases (its bases.json, as the signposts write it): each shard name's model, for references
@@ -442,8 +467,17 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
     n_proc = workers if workers is not None else min(4, os.cpu_count() or 1)
     try:
         if n_proc > 1 and len(stale) > 2:
-            with mp.get_context("fork").Pool(n_proc) as pool:
-                done = list(pool.imap_unordered(_row_job, stale))
+            # the parent's objects frozen out of the collector before the fork: a child's collection would otherwise
+            # write every tracked object's header and copy the parent's whole heap into each worker (2026-12-20: four
+            # workers of a place refresh each grew 400 MB past the pages they shared)
+            import gc
+            gc.collect()
+            gc.freeze()
+            try:
+                with mp.get_context("fork").Pool(n_proc) as pool:
+                    done = list(pool.imap_unordered(_row_job, stale))
+            finally:
+                gc.unfreeze()
         else:
             done = [_row_job(s) for s in stale]
     finally:

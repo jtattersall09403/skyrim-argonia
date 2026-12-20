@@ -552,9 +552,7 @@ def test_tree_rss_walks_only_the_tree_and_counts_the_children():
     from tools.places import heavy_lock as HL
     kid = sp.Popen(["cat"], stdin=sp.PIPE)
     try:
-        page = os.sysconf("SC_PAGE_SIZE")
-        own = int(open(f"/proc/{os.getpid()}/statm").read().split()[1]) * page
-        kids = int(open(f"/proc/{kid.pid}/statm").read().split()[1]) * page
+        own, kids = HL.proc_pss(os.getpid()), HL.proc_pss(kid.pid)
         got = HL.tree_rss(os.getpid())
         assert got >= own + kids - 2 ** 20
     finally:
@@ -1218,3 +1216,23 @@ def test_a_room_check_asks_for_no_world_so_a_world_rebuild_never_holds_it(monkey
     assert HL.heavy_main("interiors", world="none")(lambda argv: 0)(["gideon", "check", "--space", "Lodge1"]) == 0
     assert seen["world"] == "none"
     assert 'heavy_main("interiors", world="none")' in inspect.getsource(interiors)
+
+def test_tree_counts_a_forked_childs_shared_pages_once():
+    """A forked child shares its parent's pages: the tree's measure (Pss) grows by far less than the parent's size."""
+    import os
+    import time
+    import numpy as np
+    from tools.places import heavy_lock
+    big = np.ones(200 * 1024 * 1024 // 8)   # 200 MB held by the parent
+    before = heavy_lock.tree_rss(os.getpid())
+    pid = os.fork()
+    if pid == 0:
+        time.sleep(3)
+        os._exit(0)
+    try:
+        time.sleep(0.5)
+        after = heavy_lock.tree_rss(os.getpid())
+    finally:
+        os.waitpid(pid, 0)
+    assert big.sum() > 0
+    assert after - before < 100 * 1024 * 1024, (before, after)
