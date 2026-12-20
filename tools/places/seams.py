@@ -255,6 +255,12 @@ def neighbours(p: dict, built: list[dict], pad: float = 2 * REACH) -> np.ndarray
 
 
 def main(argv: list[str]) -> int:
+    from tools.places.heavy_lock import heavy_lock
+    with heavy_lock(f"places seams {argv[0] if argv else ''}", world="none"):   # the place's map and meshes
+        return _run(argv)
+
+
+def _run(argv: list[str]) -> int:
     from tools.places import placemap
     from tools.places.draft import io
     pid = argv[0]

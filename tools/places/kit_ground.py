@@ -120,6 +120,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--feet-of", nargs="*", default=[], help="places of this tree whose kit pieces' feet to read")
     ap.add_argument("--band", type=int, default=BAND)
     a = ap.parse_args(argv)
+    from tools.places.heavy_lock import heavy_lock
+    with heavy_lock(f"places kit_ground {','.join(p for p, _, _ in a.pin)}", world="none"):   # the world's land read whole
+        return _run(a)
+
+
+def _run(a) -> int:
     z = np.load(a.npz)
     pins = {p: (float(x), float(y)) for p, x, y in a.pin}
     if a.land:
