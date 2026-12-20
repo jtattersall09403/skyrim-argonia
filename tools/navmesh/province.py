@@ -287,7 +287,7 @@ def run(out, cells: set, ras) -> dict:
                        "cut_off_share": round(sum(r["m2"] for r in cut) / total, 5) if total else None,
                        "cut_off_by_size": by_size, "largest_cut_off": cut[:10]},
         "reach": {"places_in_a_cut_off_piece": len(shut_places), "places": shut_places[:20], "road_vertices": road_seen,
-                  "road_vertices_in_a_cut_off_piece": len(shut_road), "road": shut_road[:20]},
+                  "road_vertices_in_a_cut_off_piece": len(shut_road), "road": shut_road},
         "paths": {"pairs": len(pr), "ok": sum(1 for r in pr if r.get("ok")), "list": pr},
     }
 

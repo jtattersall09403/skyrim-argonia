@@ -1,0 +1,14 @@
+{
+ "why": "cut-off pieces judged and accepted, each with its reason; anything else in a cut-off piece fails the navmesh stage",
+ "places": {
+  "shipwreck-25-m95": "the wreck lies on a dry sea-stack islet of 1,363 m2 with cliff sides of 53-61 degrees and water all round: reached by swimming and climbing, as the coast is (measured 2026-12-20)"
+ },
+ "road": {
+  "185196,-131688": "route 78 (a painted trail) crosses a 3,313 m2 shelf the land itself cuts off: no placed thing within 1.5 km, ground slopes to 69 degrees round it (measured 2026-12-20); cut off in every run since 2026-12-18",
+  "184758,-132127": "route 78 (a painted trail) crosses a 3,313 m2 shelf the land itself cuts off: no placed thing within 1.5 km, ground slopes to 69 degrees round it (measured 2026-12-20); cut off in every run since 2026-12-18",
+  "184351,-132594": "route 78 (a painted trail) crosses a 3,313 m2 shelf the land itself cuts off: no placed thing within 1.5 km, ground slopes to 69 degrees round it (measured 2026-12-20); cut off in every run since 2026-12-18",
+  "183968,-133085": "route 78 (a painted trail) crosses a 3,313 m2 shelf the land itself cuts off: no placed thing within 1.5 km, ground slopes to 69 degrees round it (measured 2026-12-20); cut off in every run since 2026-12-18",
+  "183525,-133511": "route 78 (a painted trail) crosses a 3,313 m2 shelf the land itself cuts off: no placed thing within 1.5 km, ground slopes to 69 degrees round it (measured 2026-12-20); cut off in every run since 2026-12-18",
+  "182991,-133820": "route 78 (a painted trail) crosses a 3,313 m2 shelf the land itself cuts off: no placed thing within 1.5 km, ground slopes to 69 degrees round it (measured 2026-12-20); cut off in every run since 2026-12-18"
+ }
+}

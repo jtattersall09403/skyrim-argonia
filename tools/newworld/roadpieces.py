@@ -536,7 +536,7 @@ def bridge_steps(G, W: dict, br: dict, origin, rot, rid: str, out: list) -> None
         h = math.atan2(plus[1], plus[0])
         r = pose_x(h, np.array([0.0, 0.0, 1.0])) if ax == 0 else pose_for(h, np.array([0.0, 0.0, 1.0]))
         o = np.array([p[0] - plus[0] * edge, p[1] - plus[1] * edge, zt - top])
-        out.append(ref(st["base"], st["model"], o, r, 1.0, "road_steps", rid,
+        out.append(ref(st["base"], st["model"], o, r, 1.0, "road_steps", rid, floor=True,   # walked on, as its deck is
                        end=[round(float(p[0]), 1), round(float(p[1]), 1)]))
 
 

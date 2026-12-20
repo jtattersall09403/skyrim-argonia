@@ -376,12 +376,27 @@ def main(argv=None) -> int:
     if "check" in res:
         ck = res["check"]
         print(json.dumps({k: ck[k] for k in ("green", "heights", "degenerate", "links", "islands", "navi", "road", "placed", "province")}, sort_keys=True))
-        shut = ck["province"]["reach"]  # measured, not judged: the ground's own cut-off pieces are the terrain's to mend
+        shut = ck["province"]["reach"]
+        bad = cut_off_faults(shut)
         if shut["places_in_a_cut_off_piece"] or shut["road_vertices_in_a_cut_off_piece"]:
-            print(f"navmesh: {shut['places_in_a_cut_off_piece']} places and {shut['road_vertices_in_a_cut_off_piece']} road vertices lie in a cut-off piece: "
-                  f"{[p['id'] for p in shut['places']]} {shut['road'][:3]}")
-        return 0 if ck["green"] else 1
+            print(f"navmesh: {shut['places_in_a_cut_off_piece']} places and {shut['road_vertices_in_a_cut_off_piece']} road vertices lie in a cut-off piece, "
+                  f"{len(bad)} not in the accepted list ({ACCEPTED.name}): {bad[:10]}")
+        return 0 if ck["green"] and not bad else 1
     return 0
+
+
+ACCEPTED = Path(__file__).with_name("cutoff_accepted.json")
+
+
+def cut_off_faults(shut: dict, accepted: Path = ACCEPTED) -> list:
+    """Each place or road vertex in a cut-off piece that the accepted list (with its reason) does not hold: a road
+    or a place a walker cannot reach is red, found by the build, never by a walk."""
+    acc = json.loads(accepted.read_text()) if accepted.exists() else {"places": {}, "road": {}}
+    out = [p["id"] for p in shut.get("places", []) if p["id"] not in acc["places"]]
+    for v in shut.get("road", []):
+        if f"{round(v[0])},{round(v[1])}" not in acc["road"]:
+            out.append([round(v[0]), round(v[1])])
+    return out
 
 
 if __name__ == "__main__":

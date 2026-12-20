@@ -16,7 +16,21 @@ import numpy as np
 from tools.navmesh.placed import CELL, Models
 
 FLOOR_UP = 0.7   # a deck face is walked on where its normal is within 45 degrees of up
-FLOOR_BAND = 120.0   # units under the mesh's highest up-facing face that still count as its deck
+FLOOR_BAND = 120.0   # units under the highest up-facing face over the same plan spot that still count as its deck
+FLOOR_BIN = 64.0     # units: the plan spot the band is judged over (an arched deck's ends stand far under its crown)
+
+
+def _top_band(t: np.ndarray, up: np.ndarray) -> np.ndarray:
+    """The faces within FLOOR_BAND of the highest up-facing face over their own plan spot (FLOOR_BIN): an arched
+    deck keeps its low ends, and a pile's foot under the deck is left out."""
+    c = t.mean(axis=1)
+    key = [tuple(k) for k in np.floor(c[:, :2] / FLOOR_BIN).astype(int)]
+    top: dict = {}
+    for k, z, u in zip(key, t[:, :, 2].max(axis=1), up):
+        if u:
+            top[k] = max(top.get(k, -np.inf), z)
+    lo = t[:, :, 2].min(axis=1)
+    return np.array([lo[i] >= top.get(k, -np.inf) - FLOOR_BAND for i, k in enumerate(key)], bool)
 
 
 def floors(refs_dir: Path, data: Path, box=None, resolver=None) -> np.ndarray:
@@ -51,8 +65,7 @@ def floors(refs_dir: Path, data: Path, box=None, resolver=None) -> np.ndarray:
         upl = nl[:, 2] / np.maximum(np.linalg.norm(nl, axis=1), 1e-9)
         if not (np.abs(upl) >= FLOOR_UP).any():
             continue
-        deck = t[np.abs(upl) >= FLOOR_UP][:, :, 2].max()
-        t = t[t[:, :, 2].min(axis=1) >= deck - FLOOR_BAND]     # the deck, never a pile's foot under the water
+        t = t[_top_band(t, np.abs(upl) >= FLOOR_UP)]   # the deck over each spot, never a pile's foot under it
         w = world_tris(t, r)
         n = np.cross(w[:, 1] - w[:, 0], w[:, 2] - w[:, 0])
         ln_ = np.linalg.norm(n, axis=1)

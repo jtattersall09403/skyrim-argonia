@@ -94,8 +94,10 @@ bounded area:
   (the world file's ground and plants, less its own road pieces, with the stages' rows and the road-kit's patches drawn
   over it; the ground is read again whenever the world file, the job or the extractor changes). An eye still stood on a
   kit piece does not draw that piece: judge a kit road's surface and its joins from `--high`, its edges at eye height
-  from beside it. Decks are marked `floor`: the
-  navmesh walks on their up-facing faces (`tools/navmesh/floors.py`) and never cuts round them. A deck or span
+  from beside it. Decks and a bridge's steps are marked `floor`: the
+  navmesh walks on their up-facing faces (`tools/navmesh/floors.py`, each judged against the highest face over its own
+  plan spot, so an arched deck keeps its low ends) and never cuts round them. A place or road point in a cut-off piece
+  fails the navmesh stage unless `tools/navmesh/cutoff_accepted.json` holds it with its measured reason. A deck or span
   crosses cell lines at any slant: the stitch splits and links seam edges by height as well as plan (`stitch.STACKED`,
   on for the world and the places), so a deck joins only the deck across the line, and the seam check counts an
   overlap as a fault only on the same surface (within SEAM_DZ); an edge that climbs from the land to a deck takes the
