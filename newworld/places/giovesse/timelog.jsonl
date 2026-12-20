@@ -841,3 +841,4 @@
 {"t": "cmd", "place": "giovesse", "verb": "look", "sub": "at", "kind": "looking", "start": 1797782765.72, "end": 1797782814.58, "secs": 48.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797779269", "args": "giovesse at giovesse.LOOK2515DHPLACE --distance 2 --size 960x600 --noon", "counts": {}}
 {"t": "cmd", "place": "giovesse", "verb": "look", "sub": "at", "kind": "looking", "start": 1797782814.93, "end": 1797782871.51, "secs": 56.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797779269", "args": "giovesse at giovesse.LOOK116DHPLACE --distance 2 --size 960x600 --noon", "counts": {}}
 {"t": "phase", "at": 1797782900.44, "name": "land", "note": "", "pass": "p1797779269"}
+{"t": "pass", "at": 1797782927.12, "edge": "end", "what": "successor: cure main finding; reseated refs cutting walls/sunk/air after kit_ground b8aa76018", "pass": "p1797779269"}
