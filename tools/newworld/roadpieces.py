@@ -652,7 +652,28 @@ def kit_crossing(G, W: dict, rid: str, made: dict, out: list) -> None:
             top = float(tops(collision(br["model"]), lp)[0])
             rot = pose_x(heading, np.array([0.0, 0.0, 1.0])) if ax == 0 else pose_for(heading, np.array([0.0, 0.0, 1.0]))
             off = rotation(*rot) @ np.array([br.get("cx", 0.0) if ax == 0 else 0.0, 0.0, 0.0])
-            out.append(ref(br["base"], br["model"], (c[0] - off[0], c[1] - off[1], deck - top), rot, 1.0, "road_bridge",
+            # an arched span (its top falls toward its ends) sits with each end's walked top at its landing's level
+            # on the bank, never its crown: the crown then stands over the level line, the ends meet the approaches
+            t_ = collision(br["model"]).reshape(-1, 3)
+            alls = np.linspace(t_[:, ax].min(), t_[:, ax].max(), 65)
+            lps = np.zeros((65, 2)); lps[:, ax] = alls
+            tp = tops(collision(br["model"]), lps)
+            ok = np.flatnonzero(~np.isnan(tp))
+            R_ = rotation(*rot)
+            tz, xs, ws = [], [], []
+            for e in (ok[0], ok[-1]):
+                le = np.zeros(3); le[ax] = alls[e]
+                w = R_ @ le + np.array([c[0] - off[0], c[1] - off[1], 0.0])
+                land = float(G.z(w[:1], w[1:2])[0])
+                tz.append(max(land, deck - LIFT) + LIFT - float(tp[e])); xs.append(float(alls[e])); ws.append(w[:2])
+            # tilted by the banks' own difference, each end on its bank (the far end never sheer over its land)
+            run_ = float(np.hypot(*(ws[1] - ws[0])))
+            pitch = math.atan2(tz[1] - tz[0], run_)
+            d_ = (ws[1] - ws[0]) / max(run_, 1e-6)
+            rot = pose_x(math.atan2(d_[1], d_[0]) - (0.0 if ax == 0 else 0.0),
+                         np.array([-math.sin(pitch) * d_[0], -math.sin(pitch) * d_[1], math.cos(pitch)])) if ax == 0 else rot
+            z0 = tz[0] + (tz[1] - tz[0]) * (0.0 - xs[0]) / (xs[1] - xs[0])
+            out.append(ref(br["base"], br["model"], (c[0] - off[0], c[1] - off[1], z0), rot, 1.0, "road_bridge",
                            rid, span=br["span"], floor=True))
             return
     bays = made["bays"]
@@ -707,6 +728,7 @@ def levels(out_dir: Path = LEVELS) -> list:
     return wrote
 
 
+FIN: dict = {}     # the finished land (base and the roads' bed) a lay judges its bodies on, one per Ground
 LANDING_SHIFT = int(3.7 * UPM / STEP)   # a body moves onto the land this far past a landing at most: one dock bay
 OWED: list = []    # (road, x, y, hover, sunk) a body no stock length fits across its width: a patch the land owes
 UNMET: list = []   # (road, x, y, what): a slot the land or a laid piece left no room in, returned, never forced
@@ -755,8 +777,9 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             # narrower carriageway): a body an edge of which hangs or is buried past its skirt gives way to a shorter
             # one, and the shortest that still cannot is laid and its spot listed as a patch the land owes
             s_ = surface_world(b, origin, rot, scale)
-            hi_, _ = G.tri(s_[:, 0], s_[:, 1])
-            if misfit(G, b, origin, rot, scale, s_) > HOVER + 1 or float((hi_ - s_[:, 2]).max()) > SINK + 1:
+            Fin = FIN.setdefault(id(G), finished(G))       # judged on the land the bed leaves, as the check judges it
+            hi_, _ = Fin.tri(s_[:, 0], s_[:, 1])
+            if misfit(Fin, b, origin, rot, scale, s_) > HOVER + 1 or float((hi_ - s_[:, 2]).max()) > SINK + 1:
                 if not last:
                     continue
                 # next to a landing the deck's last bay lies on the bank: the body starts (or ends) further onto the
@@ -769,7 +792,7 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
                     i += 2
                     break
                 OWED.append([rid, round(float(mid[0])), round(float(mid[1])),
-                             round(misfit(G, b, origin, rot, scale, s_) / UPM, 2), round(float((hi_ - s_[:, 2]).max()) / UPM, 2)])
+                             round(misfit(Fin, b, origin, rot, scale, s_) / UPM, 2), round(float((hi_ - s_[:, 2]).max()) / UPM, 2)])
             out.append(ref(skin["bodies"][b["key"]], b["model"], origin, rot, scale, "road_body", rid))
             i = i1 - 1 if j == i1 - 1 - pull else j    # the run's end body closes the run
             break

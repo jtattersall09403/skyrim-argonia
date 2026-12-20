@@ -718,7 +718,7 @@ def ground_patches(redo=()) -> dict:
     tgt: dict = {}                                   # (vx, vy) global vertex -> (dz, route)
     caps: dict = {}                                  # a vertex a road covers: the most it may rise
     worked: list = []
-    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH, ENDFILL, MADE_DEEP, MADE_HIGH]) +
+    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH, ENDFILL, MADE_DEEP, MADE_HIGH, RIM_STEP]) +
                            codekey.defs_code("tools.newworld.roadkit", ("route_asks", "level_spine"))).encode()).hexdigest()[:12]
     cache_dir = OUTDIR / "asks"
     cache_dir.mkdir(parents=True, exist_ok=True)
