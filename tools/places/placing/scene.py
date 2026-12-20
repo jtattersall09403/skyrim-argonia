@@ -1,0 +1,189 @@
+"""A room as the placing tool reads it: its fabric and every piece standing in it, each with its identity, its real
+triangles and where it came from, in metres about the room's own origin.
+
+One reading for every kind of room:
+    a room the owner's city kit built   its fabric from the kit's own bake (drawn and solid triangles, each with the
+                                        kit piece it belongs to), its programme (stations, routes, reserves) from
+                                        the kit; what we have stood in it since from our scene
+    any other room                      its pieces from our scene; the pieces known as architecture are its fabric
+    a place's outdoors                  the land and what stands in and about the box (outdoors.py)
+
+The kit's files are read, never written.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+UNITS = 70.0
+SCENE_VERSION = 1
+
+
+@dataclass
+class Piece:
+    id: str                    # its ref id in our scene
+    name: str                  # what a person calls it: its editor id or base
+    base: str | None
+    model: str | None
+    m: np.ndarray              # 4 x 4, its model's frame to the room's metres
+    render: np.ndarray         # (n, 3, 3) its drawn triangles in the room's metres
+    collision: np.ndarray | None = None
+    source: str = "ref"        # "ref", "world", "land"
+    layout: str | None = None  # the layout that wrote it, where one did
+
+    def short(self) -> str:
+        return self.id.split(".")[-1]
+
+
+@dataclass
+class Scene:
+    place: str
+    room: str
+    fabric: np.ndarray                         # the room itself, drawn
+    fabric_solid: np.ndarray | None            # the room itself, solid (None where the fabric has no solid apart)
+    owner: np.ndarray                          # for each drawn fabric triangle, which of `owners` it is part of
+    owners: list                               # the fabric's pieces by name
+    pieces: list                               # what stands in it
+    marks: dict                                # where its people stand: {name: [x, y, z]}
+    lines: dict = field(default_factory=dict)  # the ways they walk: {name: [[x, y, z], ...]}
+    programme: dict = field(default_factory=dict)   # the kit's room record, or a room's own reserves
+    city: dict | None = None                   # the kit's bake record of the room
+    work: Path | None = None                   # the kit's work folder
+    origin: np.ndarray = field(default_factory=lambda: np.zeros(3))   # the room's metres in the world's units
+    unread: list = field(default_factory=list)
+    said: list = field(default_factory=list)
+
+    def piece(self, name: str) -> Piece | None:
+        """A standing piece by its ref id, whole or its last part, or by its name."""
+        return next((p for p in self.pieces if name in (p.id, p.short(), p.name)), None)
+
+    def standing(self) -> np.ndarray:
+        return np.concatenate([p.render for p in self.pieces]) if self.pieces else np.zeros((0, 3, 3), "f")
+
+    def fingerprint(self) -> dict:
+        """What the survey and every result rest on: a change to any of it is a new snapshot."""
+        def h(*parts):
+            d = hashlib.sha1()
+            for p in parts:
+                d.update(p if isinstance(p, bytes) else str(p).encode())
+            return d.hexdigest()[:16]
+        fab = h(np.ascontiguousarray(self.fabric, "f").tobytes(),
+                b"" if self.fabric_solid is None else np.ascontiguousarray(self.fabric_solid, "f").tobytes(),
+                json.dumps(self.marks, sort_keys=True), SCENE_VERSION)
+        standing = h(*[f"{p.id}|{p.base}|{np.round(p.m, 4).tolist()}" for p in sorted(self.pieces, key=lambda p: p.id)])
+        return dict(fabric=fab, standing=standing, scene_version=SCENE_VERSION)
+
+
+def synthetic(fabric, pieces=None, marks=None, programme=None, solid=None) -> Scene:
+    """A made-up room (tests): fabric triangles, {name: triangles} standing in it, its stations."""
+    fabric = np.asarray(fabric, "f").reshape(-1, 3, 3)
+    ps = [Piece(k, k, None, None, np.eye(4), np.asarray(v, "f").reshape(-1, 3, 3)) for k, v in (pieces or {}).items()]
+    return Scene("test", "room", fabric, None if solid is None else np.asarray(solid, "f").reshape(-1, 3, 3),
+                 np.zeros(len(fabric), np.int32), ["the room"], ps, dict(marks or {"arrival": [0.0, 0.0, 0.0]}),
+                 programme=dict(programme or {}))
+
+
+# ---- the owner's city kit, read only ----
+def kit(work: Path):
+    """The kit's own modules from a staged work folder (its src), with the folder as the working directory the
+    kit's code expects. Returns (clearance, roomcheck)."""
+    src = str(work / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    os.chdir(work)
+    import clearance  # noqa: PLC0415 - the kit's own
+    import roomcheck  # noqa: PLC0415
+    return clearance, roomcheck
+
+
+def kit_fabric(nav, atlas: Path, city: dict):
+    """A kit room's baked triangles as roomcheck.geometry reads them, each with the kit piece it is part of:
+    (drawn, its owners, solid, its owners, the pieces' names)."""
+    from itertools import product
+    v = np.memmap(atlas / "city0.bin", mode="r", dtype="<f4").reshape(-1, 8)
+    cube = np.array(list(product([-.5, .5], repeat=3)))
+    faces = np.array([[a, b, c] for a, b, c, d in [(0, 2, 6, 4), (1, 5, 7, 3), (2, 3, 7, 6), (0, 4, 5, 1), (0, 1, 3, 2),
+                                                   (4, 6, 7, 5)] for a, b, c in [(a, b, c), (c, d, a)]])
+    drawn, d_own, solid, s_own, names = [], [], [], [], []
+    for n, (key, x, y, z, a, _g, u, t, w) in enumerate(city["layout"]):
+        m = city["pieces"][key]
+        M = (np.diag([u, t, w]) @ nav.frame(a).T).astype("f")
+        p = np.array([x, y, z], "f")
+        names.append(f"{key}#{n}")
+        for _, i, k in m["0"]:
+            tri = (v[i // 32:i // 32 + k, :3] @ M + p).reshape(-1, 3, 3)
+            drawn.append(tri)
+            d_own.append(np.full(len(tri), n, np.int32))
+        if m["hulls"]:
+            boxes = [(cube * h[3:6] @ np.reshape(h[6:], (3, 3)).T + h[:3])[faces] for h in m["hulls"]]
+            tri = (np.concatenate(boxes).astype("f") @ M + p).reshape(-1, 3, 3)
+            solid.append(tri)
+            s_own.append(np.full(len(tri), n, np.int32))
+
+    def cat(parts, shape, kind):
+        return np.concatenate(parts) if parts else np.zeros(shape, kind)
+    return (cat(drawn, (0, 3, 3), "f"), cat(d_own, (0,), np.int32), cat(solid, (0, 3, 3), "f"),
+            cat(s_own, (0,), np.int32), names)
+
+
+def gather(place: str, room: str, ops=None, without=()) -> Scene:
+    """A room of a place of ours, as it stands (with the look session's strokes where `ops` gives them), less the
+    pieces named in `without` (a layout's own earlier pieces, and what it replaces)."""
+    from tools.places import interiors, kit_intake, layout
+    from tools.places.look import outline
+    from tools.places.look.scene import Scene as Look
+    rd = kit_intake.room_dir(place, room)
+    here = Path.cwd()
+    sc = Look(place, ops or None, space=room)
+    refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
+    gone = set(without)
+    pieces, unread, said = [], [], []
+    for p in sc.pieces:
+        if p["id"] in gone or p["id"].split(".")[-1] in gone or not p.get("model") or interiors.soft(p):
+            continue
+        ref = refs.get(p["id"]) or {}
+        if rd is not None and (p.get("kit") or ref.get("kit")):   # the kit's own: read from its bake below
+            continue
+        t = outline.model_tris(p["model"])
+        if t is None or not len(t):
+            unread.append(f"{p['id']} ({p['model']})")
+            continue
+        M = np.asarray(p["m"], float).copy()
+        tri = ((np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS).reshape(-1, 3, 3).astype("f")
+        M[:3, :] /= UNITS
+        pieces.append(Piece(p["id"], str(p.get("edid") or p.get("base") or p["id"]), p.get("base"), p["model"], M, tri,
+                            layout=ref.get("layout")))
+    arrivals = [[float(v) / UNITS for v in pos[:3]] for pos, _ in interiors._arrivals(sc)]
+    if rd is not None:
+        work = rd.parents[2]
+        C, nav = kit(work)
+        os.chdir(here)
+        root = work / "atlas" / "rooms"
+        rec = next(r for r in nav.read(root / "index.json").values() if r["shell"] == room)
+        atlas = root / room / "atlas"
+        city = nav.read(atlas / "city.json")
+        drawn, d_own, solid, _s_own, names = kit_fabric(nav, atlas, city)
+        marks, lines = nav.programme(rec, city)
+        marks = {k: [float(x) for x in v[:3]] for k, v in marks.items()}
+        return Scene(place, room, drawn, solid if len(solid) else None, d_own, names, pieces, marks,
+                     {k: [[float(x) for x in q[:3]] for q in v] for k, v in lines.items()}, rec, city, work,
+                     unread=unread, said=said)
+    built = [layout.architecture({"kind": p_.get("kind"), "edid": p_.get("edid")}, pc.render)
+             for pc in pieces for p_ in [next(q for q in sc.pieces if q["id"] == pc.id)]]
+    if not any(built):
+        said.append("no piece of this room is known as its architecture: every piece standing in it is read as "
+                    "its fabric, so a face may be a cupboard's side and no standing piece can be placed by")
+        built = [True] * len(pieces)
+    fab = [pc for pc, b in zip(pieces, built) if b]
+    fabric = np.concatenate([pc.render for pc in fab]) if fab else np.zeros((0, 3, 3), "f")
+    owner = np.concatenate([np.full(len(pc.render), n, np.int32) for n, pc in enumerate(fab)]) if fab \
+        else np.zeros(0, np.int32)
+    marks = {("arrival" if n == 0 else f"arrival {n + 1}"): a for n, a in enumerate(arrivals)}
+    return Scene(place, room, fabric, None, owner, [pc.id for pc in fab], [pc for pc, b in zip(pieces, built) if not b],
+                 marks, unread=unread, said=said)

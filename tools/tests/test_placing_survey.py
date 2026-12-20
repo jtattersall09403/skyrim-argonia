@@ -1,0 +1,68 @@
+"""The bare room's survey (tools/places/placing/survey.py): surfaces and wall faces from the fabric's triangles."""
+import numpy as np
+
+from tools.tests.placing_kit import box, kit_eval, needs_kit, room, turn
+
+SURVEY = """
+from tools.places.placing.survey import Survey
+sv = Survey(A['shell'], None, {'arrival': A['arrival'].tolist()})
+out = sv.to_json()
+"""
+
+
+def _survey(tmp_path, shell, arrival=(0.0, -1.5, 0.0)):
+    return kit_eval(tmp_path, SURVEY, shell=shell, arrival=np.array(arrival, float))
+
+
+@needs_kit
+def test_a_plain_room_is_one_floor_and_four_faces_with_their_true_ends(tmp_path):
+    res = _survey(tmp_path, room(6.0, 5.0))
+    floors = [s for s in res["surfaces"] if s["kind"] == "floor"]
+    assert len(floors) == 1 and abs(floors[0]["area"] - 30.0) < 1.2 and abs(floors[0]["z"]) < 0.01, res["surfaces"]
+    faces = res["faces"]
+    assert sorted(round(f["length"], 1) for f in faces) == [5.0, 5.0, 6.0, 6.0], faces
+    assert all(f["tall"] and not f["low"] and f["relief"] < 0.01 and not f["openings"] and not f["proud"] for f in faces)
+    north = next(f for f in faces if abs(f["looks"] - 180) < 1)
+    assert abs(north["a"][1] - 2.5) < 0.011 and abs(abs(north["a"][0]) - 3.0) < 0.011, north
+    assert abs(north["room_before"] - 5.0) < 0.05 and north["floor_before"] > 4.8, north
+
+
+@needs_kit
+def test_a_wall_two_and_a_half_degrees_off_square_is_one_face_a_side(tmp_path):
+    # the review's fixture: an 8 m wall at 2.4 degrees read as four overlapping faces by five-degree bins
+    res = _survey(tmp_path, turn(room(8.0, 5.0), 2.4))
+    long_ = [f for f in res["faces"] if f["length"] > 7.5]
+    assert len(res["faces"]) == 4 and len(long_) == 2, [(f["label"], f["length"], f["looks"]) for f in res["faces"]]
+    assert sorted(round(f["looks"], 0) for f in long_) == [178.0, 358.0], long_
+
+
+@needs_kit
+def test_a_gallery_over_a_hall_is_its_own_floor_with_its_own_faces(tmp_path):
+    shell = np.concatenate([room(6.0, 5.0, h=5.4), box(-3.0, 0.5, 2.5, 3.0, 2.5, 2.7),          # a gallery deck
+                            *[box(-3.0 + 0.3 * k, -2.5, 0.0, -2.7 + 0.3 * k, -1.5, 0.27 * (k + 1)) for k in range(10)],
+                            box(0.0, -2.5, 2.5, 3.0, 0.5, 2.7)])                               # the stair's landing
+    res = _survey(tmp_path, shell, (1.5, -0.5, 0.0))
+    floors = sorted((s for s in res["surfaces"] if s["kind"] == "floor" and s["area"] > 3), key=lambda s: s["z"])
+    assert [round(s["z"], 1) for s in floors] == [0.0, 2.7], [(s["id"], s["z"], s["area"]) for s in res["surfaces"]]
+    upper = [f for f in res["faces"] if f["surface"] == floors[1]["id"] and not f["low"]]
+    assert any(abs(f["looks"] - 180) < 1 and f["length"] > 5.5 and abs(f["floor"] - 2.7) < 0.02 for f in upper), upper
+
+
+@needs_kit
+def test_a_post_a_skirting_and_a_window_are_read_on_their_face(tmp_path):
+    shell = np.concatenate([room(6.0, 5.0), box(-3.0, 2.44, 0.0, 3.0, 2.5, 0.15),   # a skirting 6 cm proud
+                            box(1.0, 2.3, 0.0, 1.2, 2.5, 2.6)])                     # a post 0.2 m proud
+    res = _survey(tmp_path, shell)
+    north = sorted((f for f in res["faces"] if abs(f["looks"] - 180) < 1), key=lambda f: f["a"][0])
+    assert len(north) == 3, [(f["label"], f["a"], f["b"], f["length"]) for f in north]   # the wall, the post, the wall
+    assert abs(sum(f["length"] for f in north) - 6.0) < 0.05 and any(abs(f["length"] - 0.2) < 0.03 for f in north)
+    wall = max(north, key=lambda f: f["length"])
+    assert wall["proud"] and abs(wall["proud"][0]["depth"] - 0.06) < 0.015 and wall["proud"][0]["z"][1] <= 0.21, wall
+
+
+@needs_kit
+def test_the_ground_outside_the_walls_is_no_part_of_the_room(tmp_path):
+    shell = np.concatenate([room(6.0, 5.0), box(-8.0, -7.0, -0.25, 8.0, 7.0, -0.2)])   # a yard all round
+    res = _survey(tmp_path, shell)
+    assert [s["kind"] for s in res["surfaces"] if s["area"] > 1] == ["floor"], res["surfaces"]
+    assert res["counts"]["outside"] >= 1 and len(res["faces"]) == 4
