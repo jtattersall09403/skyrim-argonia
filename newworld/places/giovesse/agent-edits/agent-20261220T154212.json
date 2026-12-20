@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261220T154212",
+ "place_id": "giovesse",
+ "name": "the terrace foot's north seam re-dressed by one edge run (grass, fern, stone) where hidden rock piles were removed",
+ "at": "2026-12-20T15:42:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "giovesse.LOOK003JKPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234986.86,
+     4722.48,
+     967.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.40775
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace foot's seam, bared where hidden rock piles were removed after the kit_ground reseat (owner: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T15:42:12Z"
+  }
+ ]
+}
