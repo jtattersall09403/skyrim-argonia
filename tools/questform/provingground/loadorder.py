@@ -1,5 +1,7 @@
 """The new world's load order for a forms-only quest seed, one path a line: the game's masters, every master of the
-places plugin and of Argonia.esp (the magic station's tomes) found where the place build finds it, then ArgoniaNewWorld.esm, ArgoniaNWPlaces.esp and Argonia.esp.
+places plugin and of Argonia.esp (the magic station's tomes) found where the place build finds it, then Argonia.esp,
+ArgoniaNewWorld.esm and ArgoniaNWPlaces.esp, as the play machine loads them (infra/gpu-box/stack.ps1): the places
+plugin masters Argonia.esp when a place sells one of its records (a court mage's spell tomes).
 
     python3 -m tools.questform.provingground.loadorder [--world <dir>] [--places <dir>]
 """
@@ -35,12 +37,12 @@ def order(world: Path, places: Path) -> list[Path]:
     # the rest of the stack it is built over) come with it, in its own order
     masters = (esm.masters(arg) if arg.exists() else [MAGIC_PLUGIN]) + (esm.masters(pl) if pl.exists() else [])
     for m in masters:
-        if m == "ArgoniaNewWorld.esm":
+        if m in ("ArgoniaNewWorld.esm", arg.name):
             continue
         p = build._plugin_path(m)
         if p not in out:
             out.append(p)
-    return out + [nw] + ([pl] if pl.exists() else []) + ([arg] if arg.exists() else [])
+    return out + ([arg] if arg.exists() else []) + [nw] + ([pl] if pl.exists() else [])
 
 
 def main(argv=None) -> int:
