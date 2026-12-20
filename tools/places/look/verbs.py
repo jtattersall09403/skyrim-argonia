@@ -1988,7 +1988,7 @@ def found(sc, ops: list[dict], args) -> list[dict]:
     left to settle's own rules (seat_and_clear). Outdoors the same: the nearest spot to the hand's point that cuts no
     hard neighbour (finder.find_out). No free pose: refused, with what was tried. `--force` writes nothing."""
     from tools.places import finder, settle
-    _, o = _opts(list(args), {"wall": False, "spot": True, "within": True, "force": False, "why": True, "rot": True,
+    _, o = _opts(list(args), {"wall": False, "spot": True, "within": True, "beside": True, "force": False, "why": True, "rot": True,
                               "scale": True, "above": True, "on": True, "kind": True, "shown": True, "radius": True,
                               "piece": False, "same": False, "with-touching": False})
     spot = [float(v) for v in str(o["spot"]).split(",")] if o.get("spot") else None
@@ -2006,11 +2006,13 @@ def found(sc, ops: list[dict], args) -> list[dict]:
                 or settle.on_wall(p):
             rest_ops.append(op)
             continue
+        within, near = o.get("within"), row["pos"][:2]
+        if o.get("beside"):   # a thing in a group: on the surface its neighbour rests on, nearest it first
+            within, near = finder.beside(sc, str(o["beside"]))
         if sc.space == "exterior":
             got = finder.find_out(sc, row, near=row["pos"][:2])
         else:
-            got = finder.find(sc, row, near=row["pos"][:2], wall=bool(o.get("wall")), spot=spot,
-                              within=o.get("within"))
+            got = finder.find(sc, row, near=near, wall=bool(o.get("wall")), spot=spot, within=within)
         if got["pose"] is None:
             raise ValueError(f"not written: no free pose for {row['id']} ({row.get('base')}) in room {sc.space}: "
                              f"{got['tried']} spots tried, failing on {got['why']} (another base, another room, or "

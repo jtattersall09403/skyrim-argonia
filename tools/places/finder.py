@@ -73,6 +73,21 @@ def _wall_spots(plan, depth: float):
             yield float(x), float(y), yaw
 
 
+def beside(sc, nid: str) -> tuple[str, list[float]]:
+    """A thing set beside another in a group (a cup by a plate, the next pot along a shelf board): the surface the
+    neighbour rests on and the neighbour's point, so the search starts touching it and walks out."""
+    from tools.places import settle
+    n = next((p for p in sc.pieces if p["id"] == nid), None)
+    if n is None:
+        raise ValueError(f"--beside: no piece {nid} in this room")
+    stands = [q for q in sc.pieces if q["id"] != nid and q.get("model") and settle.bears(q, n)]
+    r = settle.rest(n, stands)
+    if r is None:
+        raise ValueError(f"--beside: {nid} rests on nothing that bears it")
+    M = n["m"]
+    return r[1], [float(M[0][3]), float(M[1][3]), float(M[2][3])]
+
+
 def surface_spots(q: dict, cell: float = 6.0) -> list[tuple[float, float, float]]:
     """The spots a thing may stand on a piece: its real upward faces (a table top, each shelf board, a chest's lid, a
     sill), one spot per `cell` of each face's plan at that face's height; never its bounds' top."""
@@ -111,7 +126,7 @@ def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str
                          key=lambda t: math.hypot(t["underside"][0] - ref[0], t["underside"][1] - ref[1])):
             x, y, z = sp["underside"]
             cands.append((x, y, z + lift, float(sp["yaw"]), f"{sp['by']} ({sp.get('kit_role') or sp['role']})"))
-    nx, ny = near if near is not None else row["pos"][:2]
+    nx, ny = (near if near is not None else row["pos"])[:2]
     if within:
         q = next((p for p in sc.pieces if p["id"] == within), None)
         if q is None:
@@ -120,7 +135,8 @@ def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str
             for t in TURNS:
                 cands.append((x, y, z + lift + 0.5, base_yaw + math.radians(t), f"on {within}"))
         # nearest the hand's point in height too: the shelf board it pointed at before the one below
-        cands.sort(key=lambda c: math.dist((c[0], c[1], c[2] - lift), (nx, ny, z0)))
+        nz = float(near[2]) if near is not None and len(near) > 2 else z0
+        cands.sort(key=lambda c: math.dist((c[0], c[1], c[2] - lift), (nx, ny, nz)))
     elif wall:
         for x, y, yaw in _wall_spots(plan, half_d + 2.0):
             for flip in (0.0, 180.0):
@@ -196,7 +212,7 @@ def find_out(sc, row: dict, *, near=None, rings: int = 12) -> dict:
     refused. A light, a marker, an effect and what the row rests in (`--within`) are no obstacle."""
     from tools.places import settle
     from tools.places.check import rests
-    nx, ny = near if near is not None else row["pos"][:2]
+    nx, ny = (near if near is not None else row["pos"])[:2]
     base_yaw = float((row.get("rot") or [0, 0, 0])[2])
     hard = [p for p in sc.pieces if p.get("model") and p["id"] != row["id"]
             and p.get("kind") not in ("light", "marker", "other", "actor", "sound")]

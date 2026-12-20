@@ -215,12 +215,24 @@ check fails it. A thing set as it is used (a rope, a stake, a woven panel, a boo
 thing only to set it as the thing rests, never to make the studio's drawing of it look right: where a model's own
 bounds (OBND, in the catalogue) and its drawn box disagree by a turn, the drawing is at fault; report it to the
 process lane and leave the row as the thing rests in the game.
-**Put it on the surface by the finder.** `look place <base> <x,y,z> --within <what it rests on>` with the point
-roughly where on the surface it belongs: the verb finds the nearest stretch of that surface where the thing's whole
-base rests and it cuts nothing there (goods already laid, candles and their holders, a lamp's top, the surface's
-edge), or refuses; a long thing (a blade, a staff) given no stretch goes to another surface. `at <surface> --top`
-shows what stands there before choosing the point. On a sloped or uneven top, `tilt` and `roll` in small steps (a
-degree, then a tenth), each judged by the verb, until it
+**Put it on the surface by the finder, level by level.** A room is placed down one hierarchy, each level found on
+the real faces of the level above and clear of what is already there: the room's parts; the large pieces of a part;
+the surfaces of a piece (its top, each shelf board, a lid, a sill, a mantel); the groups on a surface; the things in a
+group. `look place <base> <x,y,z> --within <the piece or thing it rests on>` puts it on that piece's real upward
+faces nearest the point (a plate's top for its food, a board for a pot); `--beside <a thing of the group>` puts it on
+the surface that thing rests on, touching it first and walking out. A group is laid as the makers of Skyrim's rooms
+lay one, measured over 589 interiors ([how makers group small things](../../../docs/design/how-makers-group-small-things.md)),
+never to a template:
+- a place setting is sparse and mixed: about two things by a plate; cooked food on the plate (one or two, within
+  about 6 of its middle, turned freely) on about a quarter of plates; a cup about 29 from the plate on any side; a
+  jug or bowl about 33; a knife or fork, on fewer than one plate in fourteen, about 23 away at any turn; spare plates
+  stacked about 4 up per plate, about 1 off its axis, a third turned;
+- a shelf run is about four things to a board, packed: neighbours touching or nearly (a gap of 15 or more on one
+  pair in ten), on the board's middle front to back within about 12, half squared to the shelf and the rest turned;
+- a stack nests: bowls about 5 up per bowl, plates about 4; a food heap lies loose, about 6 off its axis and turned;
+  baskets and sacks stand side by side on the floor, almost never stacked.
+`at <surface> --top` shows what stands there before choosing the point. On a sloped or uneven top, `tilt` and `roll`
+in small steps (a degree, then a tenth), each judged by the verb, until it
 rests flat; then `at <thing> --eye` from close by on two sides: the thing's lower edge meets the surface's edge,
 with no light under it and nothing of it hidden in the surface. Turn it about the vertical last, freely. Practise
 on round and square things before bones and skulls, which need the turn first and all three axes.
