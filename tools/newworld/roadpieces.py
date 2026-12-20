@@ -647,9 +647,6 @@ def kit_crossing(G, W: dict, rid: str, made: dict, out: list) -> None:
         if chord + 2 * BANK_FOOT <= br["span"] * UPM <= chord + 2 * BANK_FOOT + 2 * W["module"] * UPM:
             c = (pa + pb) / 2
             ax = 0 if br.get("axis") == "x" else 1
-            lp = np.zeros((1, 2))
-            lp[0, ax] = br.get("cx", 0.0)
-            top = float(tops(collision(br["model"]), lp)[0])
             rot = pose_x(heading, np.array([0.0, 0.0, 1.0])) if ax == 0 else pose_for(heading, np.array([0.0, 0.0, 1.0]))
             off = rotation(*rot) @ np.array([br.get("cx", 0.0) if ax == 0 else 0.0, 0.0, 0.0])
             # an arched span (its top falls toward its ends) sits with each end's walked top at its landing's level
