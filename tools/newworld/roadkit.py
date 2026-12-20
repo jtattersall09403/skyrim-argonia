@@ -122,6 +122,9 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
     # a crossing is one straight chord between its dry landings (the kit refuses a bend inside one): no station
     # stands on wet ground or within a landing of it, but the route's ends
     wet = G.wet(s[:, 0], s[:, 1])
+    # the kit's walls stay where they hold something our land cannot: a causeway or bridge approach over wet
+    # ground; on dry ground the cut and fill are laid into the land (ground patches) and a wall would stand idle
+    walls = bool(wet.any())
     if wet.any():
         n = int(LANDING / rp.STEP)
         near = np.convolve(wet, np.ones(2 * n + 1), "same") > 0
@@ -143,14 +146,14 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
             "streets": [{"id": "Stub", "axis": [list(STUB), [STUB[0] + 12, STUB[1]]], "width": WIDTH}],
             "site": [{"id": "Way", "recipe": "roadway", "pose": [0, 0, 0, 0],
                       "parameters": {"line": [[round(a, 2), round(b, 2)] for a, b in line], "width": WIDTH,
-                                     "ground": 0, "water": 0, "limit": LIMIT, "walls": False,
+                                     "ground": 0, "water": 0, "limit": LIMIT, "walls": walls,
                                      # each end meets the land (and the road it joins) at its own level
-                                     **({"start": round(start + END_LIFT, 2)} if start >= DRY else {}),
-                                     **({"end": round(end + END_LIFT, 2)} if end >= DRY else {})}}]}
+                                     **({"start": round(start + END_LIFT, 2)} if start >= DRY and not tries else {}),
+                                     **({"end": round(end + END_LIFT, 2)} if end >= DRY and not tries else {})}}]}
     (out / "plan.json").write_text(json.dumps(plan, indent=1))
     seed = int(hashlib.sha256(f"roadkit:{rid}".encode()).hexdigest()[:8], 16)
     (out / "wear.json").write_text(json.dumps({
-        **WEAR, "seed": seed, "tag": rid,
+        **WEAR, "seed": seed, "tag": rid, "piece": 1.2 * (1 + tries),
         "living": [[(x - o[0]) / UPM, (y - o[1]) / UPM] for x, y in living]}))
     route = {"road_id": rid, "origin": [float(o[0]), float(o[1])], "water_units": G.water,
              "length_m": float(len(s) * rp.STEP / UPM)}
@@ -374,15 +377,87 @@ def prepare(home: Path = KITHOME) -> tuple[Path, Path]:
 
 
 PATCHES = REPO / "newworld/sources/ground_patches.jsonl"
-SEAT = 0.30 * UPM        # the land under a carriageway this far below its top (Skyrim's roads 0.10-0.36 m over the land)
+SEAT = 0.20 * UPM        # the land under a carriageway this far below its top (Skyrim's roads 0.10-0.36 m over the land)
 CUT_OVER = 0.10 * UPM    # land over (road top - SEAT) by more than this is cut down to it
-FILL_UNDER = 0.50 * UPM  # land under (road top - SEAT) by more than this, off a span, is banked up to it
+EDGE_SEAT = 0.05 * UPM   # the land at and past a carriageway's edge this far below its level
+FILL_UNDER = 0.10 * UPM  # land under (road top - SEAT) by more than this, on a dry walled-off route, is banked up to it
 FILLS = 1.0              # banks are laid into the land as cuts are (the kit's walls are off: our land holds the road)
-BAND_PATCH = (WIDTH / 2 + 1.83) * UPM   # the land is brought to the road this far each side of its spine
+BAND_PATCH = (WIDTH / 2 + 2 * 1.83) * UPM   # the land is brought to the road this far each side of its spine
 FEATHER = 3              # vertices (3 x 1.83 m) over which a patch eases back into the land beside it
 
 
-def ground_patches(routes_dir: Path, out: Path) -> dict:
+def fast_tops(tris: np.ndarray, pts: np.ndarray, cell: float = 4.0 * UPM) -> np.ndarray:
+    """rp.tops, the triangles first sorted into a plan grid so each point tests only those over its cell."""
+    out = np.full(len(pts), np.nan)
+    if not len(tris) or not len(pts):
+        return out
+    lo = tris[:, :, :2].min(1)
+    hi = tris[:, :, :2].max(1)
+    buckets: dict = {}
+    for i, (a, b) in enumerate(zip(np.floor(lo / cell).astype(int), np.floor(hi / cell).astype(int))):
+        for cx in range(a[0], b[0] + 1):
+            for cy in range(a[1], b[1] + 1):
+                buckets.setdefault((cx, cy), []).append(i)
+    keys = np.floor(pts / cell).astype(int)
+    groups: dict = {}
+    for n, kk in enumerate(map(tuple, keys)):
+        groups.setdefault(kk, []).append(n)
+    for kk, idx in groups.items():
+        ti = buckets.get(kk)
+        if ti:
+            out[idx] = rp.tops(tris[ti], pts[idx])
+    return out
+
+
+def route_asks(G, rid: str, ts: list, sp: dict, routes_dir: Path) -> dict:
+    """One route's asks of the land: each vertex it would cut or bank, and how far a vertex it covers may rise."""
+    from scipy.spatial import cKDTree
+    step = 128.0
+    out: dict = {"asks": [], "caps": []}
+    if not ts:
+        return out
+    plan = routes_dir / rid / "plan.json"
+    walled = plan.exists() and json.loads(plan.read_text())["site"][0]["parameters"].get("walls", True)
+    t = np.concatenate(ts)
+    s = sp[rid][::2]                                  # the spine every metre
+    # the carriageway's level along the spine: the lowest top at the spine and a metre to each side of it, so a
+    # kerb or coping the kit's line brings over the spine on a bend never sets it
+    h = np.gradient(s, axis=0)
+    n = np.column_stack([-h[:, 1], h[:, 0]]) / np.maximum(np.hypot(h[:, 0], h[:, 1]), 1e-6)[:, None]
+    with np.errstate(all="ignore"):
+        import warnings
+        warnings.simplefilter("ignore", RuntimeWarning)
+        prof = np.nanmin(np.stack([fast_tops(t, s + o * n * UPM) for o in (-1.0, 0.0, 1.0)]), axis=0)
+    ok = ~np.isnan(prof)
+    if not ok.any():
+        return out
+    s, prof = s[ok], prof[ok]
+    lo, hi = s.min(0) - BAND_PATCH, s.max(0) + BAND_PATCH
+    gx, gy = np.meshgrid(np.arange(math.floor(lo[0] / step), math.ceil(hi[0] / step) + 1),
+                         np.arange(math.floor(lo[1] / step), math.ceil(hi[1] / step) + 1))
+    pts = np.column_stack([gx.ravel() * step, gy.ravel() * step])
+    dist, j = cKDTree(s).query(pts)
+    k = dist <= BAND_PATCH
+    wetv = G.wet(pts[k, 0], pts[k, 1])                # wet ground is cut under a road, never banked
+    # under the carriageway's middle the land stands SEAT below the road; from its edge out it comes up to EDGE_SEAT
+    # below, so the road's edge meets the land with no flank showing (Skyrim's road skirts go into the land)
+    seat = np.where(dist[k] <= BAND, SEAT, EDGE_SEAT)
+    dz = (prof[j[k]] - seat) - G.z(pts[k, 0], pts[k, 1])
+    # a vertex the road itself covers is never raised past its own top there less SEAT (the spine's level can
+    # stand over the road where the kit's line leaves it on a bend)
+    here = fast_tops(t, pts[k])
+    cap = here - SEAT - G.z(pts[k, 0], pts[k, 1])
+    dz = np.where(np.isnan(here), dz, np.minimum(dz, cap))
+    # every vertex a road reaches is held under that road's own level there: no other road's bank buries it
+    for (a_, b_), c_ in zip(np.column_stack([gx.ravel()[k], gy.ravel()[k]]), dz + CUT_OVER):
+        out["caps"].append([int(a_), int(b_), float(c_)])
+    for (a_, b_), d, w_ in zip(np.column_stack([gx.ravel()[k], gy.ravel()[k]]), dz, wetv):
+        if d < -CUT_OVER or (d > FILL_UNDER * FILLS and not walled and not w_):   # a walled route's fill is its walls'
+            out["asks"].append([int(a_), int(b_), float(d)])
+    return out
+
+
+def ground_patches(routes_dir: Path, out: Path, redo=()) -> dict:
     """The kit's cut and fill laid into our ground: under each carriageway the land is brought to its top less SEAT
     where it stands over it (a cutting) or well under it off a span (a bank), eased into the land beside over
     FEATHER vertices; one patch row a cell, `roadkit.<cell>`, every earlier roadkit row replaced."""
@@ -390,33 +465,33 @@ def ground_patches(routes_dir: Path, out: Path) -> dict:
     G = rp.Ground()
     rows = [json.loads(ln) for f in glob.glob(str(out / "refs/roadkit/cy*.jsonl")) for ln in open(f)]
     tgt: dict = {}                                   # (vx, vy) global vertex -> (dz, route)
-    step = 128.0
-    from scipy.spatial import cKDTree
     sp, _, _ = rp.spines()
+    caps: dict = {}                                  # a vertex a road covers: the most it may rise
+    worked: list = []
     by: dict = {}
     for r in rows:
         if r["cls"] == "road":
             by.setdefault(r["road"], []).append(placed_tris(r))
-    for rid, ts in sorted(by.items()):
-        t = np.concatenate(ts)
-        s = sp[rid][::2]                                  # the spine every metre
-        prof = rp.tops(t, s)                              # the carriageway's middle: no kerb nor wall reaches it
-        ok = ~np.isnan(prof)
-        if not ok.any():
-            continue
-        s, prof = s[ok], prof[ok]
-        lo, hi = s.min(0) - BAND_PATCH, s.max(0) + BAND_PATCH
-        gx, gy = np.meshgrid(np.arange(math.floor(lo[0] / step), math.ceil(hi[0] / step) + 1),
-                             np.arange(math.floor(lo[1] / step), math.ceil(hi[1] / step) + 1))
-        pts = np.column_stack([gx.ravel() * step, gy.ravel() * step])
-        dist, j = cKDTree(s).query(pts)
-        k = (dist <= BAND_PATCH) & ~G.wet(pts[:, 0], pts[:, 1])
-        dz = (prof[j[k]] - SEAT) - G.z(pts[k, 0], pts[k, 1])
-        for (a_, b_), d in zip(np.column_stack([gx.ravel()[k], gy.ravel()[k]]), dz):
-            if d < -CUT_OVER or d > FILL_UNDER * FILLS:
-                key = (int(a_), int(b_))
-                if key not in tgt or abs(d) > abs(tgt[key][0]):
-                    tgt[key] = (float(d), rid)
+    # each route's asks are kept in its folder (patch.json), keyed by its laid rows, the rule constants and this
+    # tool's source: a round works out again only the routes whose key moved (or those --routes names)
+    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, FILL_UNDER, FILLS, BAND_PATCH, BAND]) +
+                           Path(__file__).read_text()).encode()).hexdigest()[:12]
+    for rid in sorted({r["road"] for r in rows}):
+        mine = sorted(json.dumps(r, sort_keys=True) for r in rows if r["road"] == rid)
+        key = rule + hashlib.sha256("".join(mine).encode()).hexdigest()[:12]
+        cache = routes_dir / rid / "patch.json"
+        got = json.loads(cache.read_text()) if cache.exists() else {}
+        if got.get("key") != key or rid in redo:
+            got = {"key": key, **route_asks(G, rid, by.get(rid, []), sp, routes_dir)}
+            if cache.parent.exists():
+                cache.write_text(json.dumps(got))
+            worked.append(rid)
+        for a_, b_, c_ in got["caps"]:
+            caps[(a_, b_)] = min(caps.get((a_, b_), np.inf), c_)
+        for a_, b_, d in got["asks"]:
+            if (a_, b_) not in tgt or d < tgt[(a_, b_)][0]:      # where two roads ask, the lower land: no road is buried
+                tgt[(a_, b_)] = (d, rid)
+    tgt = {key: (min(d, caps.get(key, np.inf)), rid) for key, (d, rid) in tgt.items()}
     # feather: each vertex near a patched one takes the nearest patched change, eased by distance
     full: dict = {}
     for (a, b), (d, _) in tgt.items():
@@ -427,18 +502,20 @@ def ground_patches(routes_dir: Path, out: Path) -> dict:
                 if (i or j) and k2 in tgt:
                     continue
                 v = d * w
-                if abs(v) > abs(full.get(k2, 0.0)):
+                v = min(v, caps.get(k2, np.inf))           # an eased bank never rises over a road it reaches
+                old = full.get(k2, 0.0)
+                if (min(v, old) < 0 and v < old) or (min(v, old) >= 0 and v > old):   # a cut beats a bank
                     full[k2] = v
     cells: dict = {}
     V = 33
     for (a, b), d in full.items():
-        if abs(d) < 1.0:
+        if abs(d) < 3.0:                     # under 4 cm: no change a player sees, and the file stays small
             continue
         for cx in {a // 32, (a - 1) // 32}:
             for cy in {b // 32, (b - 1) // 32}:
                 col, row = a - cx * 32, b - cy * 32
                 if 0 <= col < V and 0 <= row < V:
-                    cells.setdefault((cx, cy), []).append([row, col, round(d, 1)])
+                    cells.setdefault((cx, cy), []).append([row, col, round(d)])
     keep = [json.loads(ln) for ln in PATCHES.read_text().splitlines() if ln.strip()] if PATCHES.exists() else []
     keep = [x for x in keep if not x["id"].startswith("roadkit.")]
     routes = sorted({rt for _, rt in tgt.values()})
@@ -447,7 +524,7 @@ def ground_patches(routes_dir: Path, out: Path) -> dict:
            for (cx, cy), v in sorted(cells.items())]
     PATCHES.write_text("".join(json.dumps(x, separators=(",", ":")) + "\n" for x in keep + new))
     ds = [d for d, _ in tgt.values()]
-    return {"routes": routes, "cells": len(new), "cut_m": round(-min(ds, default=0) / UPM, 2),
+    return {"worked": worked, "routes": routes, "cells": len(new), "cut_m": round(-min(ds, default=0) / UPM, 2),
             "fill_m": round(max(ds, default=0) / UPM, 2)}
 
 
@@ -499,13 +576,14 @@ def main(argv=None) -> int:
     c.add_argument("--out", type=Path, default=rp.OUT)
     g = sub.add_parser("patches")
     g.add_argument("dir", type=Path)
+    g.add_argument("--routes", nargs="*", default=(), help="work these routes out again even if their key stands")
     g.add_argument("--out", type=Path, default=rp.OUT)
     k = sub.add_parser("check")
     k.add_argument("dir", type=Path)
     k.add_argument("--out", type=Path, default=rp.OUT)
     x = ap.parse_args(argv)
     if x.cmd == "patches":
-        print("roadkit patches:", json.dumps(ground_patches(x.dir, x.out)))
+        print("roadkit patches:", json.dumps(ground_patches(x.dir, x.out, set(x.routes))))
         return 0
     if x.cmd == "check":
         man = json.loads((x.out / "refs/roadkit/manifest.json").read_text())

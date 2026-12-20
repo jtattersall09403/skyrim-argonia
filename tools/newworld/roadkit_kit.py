@@ -84,7 +84,7 @@ def stone(m, p):
     return m
 
 
-PIECE = 1.2   # metres: the largest edge of a piece of road surface that takes one stone
+PIECE = W.get("piece", 1.2)   # metres: the largest edge of a piece of road surface that takes one stone
 
 
 def pieces(tris):

@@ -22,7 +22,7 @@ def test_pieces_split_to_the_edge_limit():
     src = roadkit.SHIM.read_text()
     a = src.index("PIECE = ")
     b = src.index("def worn(")
-    ns = {"np": np}
+    ns = {"np": np, "W": {}}
     exec(src[a:b], ns)
     tris = ns["pieces"]([np.array([[0, 0, 0], [5, 0, 0], [0, 5, 0]], float)])
     assert all(max(np.linalg.norm(t[(i + 1) % 3] - t[i]) for i in range(3)) <= ns["PIECE"] for t in tris)
