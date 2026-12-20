@@ -81,7 +81,8 @@ def _shim_key(leave: tuple, _mtime: int) -> str:
              and not (isinstance(n, ast.Assign) and all(isinstance(t, (ast.Name, ast.Tuple)) for t in n.targets))
              and not (isinstance(n, ast.Assign) and any(isinstance(v, ast.Name) and v.id in leave
                                                         for v in [n.value]))]
-    return codekey.names_code(SHIM, roots, leave=leave)[:12]
+    repo = REPO if SHIM.resolve().is_relative_to(REPO.resolve()) else SHIM.parent
+    return codekey.names_code(SHIM, roots, repo=repo, leave=leave)[:12]
 
 
 def _fresh(marker: Path) -> bool:
@@ -273,7 +274,6 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
 ENDFILL = 12.0                                       # roadkit_kit.ENDFILL: a route end's made ground, metres
 MADE_HIGH = 2.5 * UPM   # the highest a road over the water at its end is carried on made ground
 MADE_DEEP = 1.0 * UPM                                # made ground is raised from shallows no deeper than this
-LIP = 4.0                                            # metres inside a settled road's landing its bank is held to it: a body skirt's overhang (2.1 m) and a ground vertex (1.83 m)
 LEVELS = REPO / "newworld/sources/roads/levels"     # each kit route's level line, committed: the settle's result
 LAYER = OUTDIR / "ground_patches.jsonl"              # the roads' ground cut, generated from LEVELS (never committed)
 LAID = Path(os.environ.get("NW_ROADS_LAID") or LAYER)  # the layer the world file holds (a look before the run: older)
@@ -662,15 +662,6 @@ def route_asks(G, L: dict) -> dict:
     land = G.z(pts[k, 0], pts[k, 1])
     # a span is never banked under, but the bank its end bay runs into is cut to it like any carriageway
     under = ~span[j[k]] | (land > prof[j[k]] - SEAT)
-    if L.get("settled"):
-        # a road of held pieces the kit settled: its first piece past a landing reaches back over the bank's lip (its
-        # skirt), so the bank is brought to the road for LIP metres inside each landing, as the kit's wing walls hold
-        # its abutment's bank
-        t_ = np.arange(len(s), dtype=float)
-        lip = np.zeros(len(s), bool)
-        for sp_ in L["spans"]:
-            lip |= ((t_ >= sp_["from"]) & (t_ <= sp_["from"] + LIP)) | ((t_ <= sp_["to"]) & (t_ >= sp_["to"] - LIP))
-        under |= lip[j[k]]
     k[np.flatnonzero(k)[~under]] = False
     land = land[under]
     # land under the water is crossed by the kit's spans, never banked; but the last ENDFILL metres of a route are
@@ -688,6 +679,12 @@ def route_asks(G, L: dict) -> dict:
     ij = np.column_stack([gx.ravel()[k], gy.ravel()[k]])
     for (a_, b_), c_ in zip(ij, dz + CUT_OVER):     # every vertex a road reaches is held under that road's level
         out["caps"].append([int(a_), int(b_), float(c_)])
+    if L.get("settled"):
+        # a road of held pieces the kit settled never raises land out of its water (no bank eased into a crossing):
+        # every vertex under the water within its reach may rise by nothing
+        allp = np.column_stack([gx.ravel(), gy.ravel()])[dist <= band]
+        wl = G.z(allp[:, 0] * step, allp[:, 1] * step) < G.water
+        out["caps"] += [[int(a_), int(b_), 0.0] for a_, b_ in allp[wl]]
     # the road follows the land (roadkit_kit settle); the land is raised only where a stretch cannot come down to
     # within a step of it, never over water
     for (a_, b_), d, w_, se in zip(ij, dz, wetv, seat):

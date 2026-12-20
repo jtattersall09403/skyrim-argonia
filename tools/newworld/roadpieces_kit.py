@@ -67,11 +67,48 @@ def schedule(line, body, freeboard=0.3, seat=1.2, ends=12.0, rest=1.0, foot=12.4
     return found
 
 
+def lower_decks(st, cr, lift, limit, clear):
+    """Each crossing's deck at its lower bank's land (the firm centre land 3 m past each landing, settle's own bank
+    sample) plus the lift, not the higher: the lower bank's approach then meets its land with no fill beside a landing,
+    and the higher bank's approach comes down to the deck in a cutting, its skirt in the land. The stations either
+    side are graded to it at the kit's limit, as settle grades to a held deck."""
+    st = np.asarray(st, float)
+    c = roadway.chain(st)
+    z = st[:, 2].copy()
+    for k in cr:
+        q, _ = roadway.along(st[:, :2], np.array([k["from"] - 3.0, k["to"] + 3.0]))
+        banks = sampler(*q.T)
+        deck = max(float(banks.min()) + lift, clear)
+        # each landing moved out along the road to the bank's lip, where the land comes up to the deck less the lift:
+        # the span takes the difference in bays, so no approach is carried on fill beside a landing
+        for end, sgn in (("from", -1.0), ("to", 1.0)):
+            v = k[end]
+            while 0.0 < v + sgn * 0.25 < c[-1] and v - k[end] * 1.0 < 15.0 and abs(v - k[end]) < 15.0:
+                qv, _ = roadway.along(st[:, :2], np.array([v]))
+                if float(sampler(*qv.T)[0]) >= deck - lift:
+                    break
+                v += sgn * 0.25
+            k[end] = float(v)
+        (qa, qb), _ = roadway.along(st[:, :2], np.array([k["from"], k["to"]]))
+        pitch = roadway.STOCK[k["kind"]]["pitch"]
+        k["count"] = max(1, round((k["to"] - k["from"]) / pitch))
+        k["stretch"] = (k["to"] - k["from"]) / (k["count"] * pitch)
+        k["a"], k["b"] = [float(qa[0]), float(qa[1]), 0.0], [float(qb[0]), float(qb[1]), 0.0]
+        held = (c >= k["from"] - roadway.LANDING - 1e-6) & (c <= k["to"] + roadway.LANDING + 1e-6)
+        z[held] = deck
+        d = np.where(c < k["from"], k["from"] - roadway.LANDING - c, c - k["to"] - roadway.LANDING).clip(0)
+        z = np.where(held, deck, np.clip(z, deck - limit * d, deck + limit * d))
+        k["a"][2] = k["b"][2] = deck
+    st[:, 2] = z
+    return st.round(4).tolist(), cr
+
+
 roadway.STOCK.update({k: dict(v) for k, v in R["stock"].items()})
 out = {"road_id": R["road_id"]}
 try:
     st, cr = roadway.settle(R["line"], R["width"], sampler, water=0.0, lift=R["lift"], limit=R["limit"],
                             dry=R["dry"], spans=schedule(R["line"], R["body"], seat=R.get("seat", 1.2), foot=R.get("foot", 12.4)))
+    st, cr = lower_decks(st, cr, R["lift"], R["limit"], R["stock"]["deck"]["clear"])
     bays = []
 
     def put(key, x, y, z, yaw, label, *scale):
