@@ -271,7 +271,12 @@ def split_seams(m: Mesh, neighbour_points: dict[str, list]) -> int:
             z = va[2] + s * (vb[2] - va[2])
             if STACKED:
                 if abs(p[2] - z) > params.SEAM_DZ:
-                    continue  # the neighbour's point is on another surface
+                    # an edge that climbs from one surface to another (land up to a deck, a fold of steep ground)
+                    # takes the point at the neighbour's own height when that lies within its ends' heights, so both
+                    # sides share it; a point outside them is on another surface
+                    if not min(va[2], vb[2]) - params.SEAM_DZ <= p[2] <= max(va[2], vb[2]) + params.SEAM_DZ:
+                        continue
+                    z = p[2]
                 at = [i for i in stacked[key] if abs(mm.verts[i][2] - z) <= params.SEAM_DZ]
                 if not at:
                     at = [len(mm.verts)]
