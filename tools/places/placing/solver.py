@@ -142,7 +142,7 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
     final = ctxs[-1]
     walls = placer.capacity(final.placed)
     for w in walls:   # a wall given more than its length: said on each thing of it that has no place
-        if w["over"] > 0:
+        if w["over"] > 0 and len(w["things"]) > 1:
             said = ", ".join(f"{x['id']} {x['along']:.2f}" for x in w["things"])
             for x in w["things"]:
                 row = rows.get(x["id"])

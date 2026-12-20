@@ -36,8 +36,10 @@ def run(tmp_path, things, shell=None, pieces=None, shapes=None, checks=None):
     return res, {t["id"]: t for t in res["things"]}
 
 
-def north(res):
-    return next(k for k, f in res["faces"].items() if abs(f["looks"] - 180) < 1 and f["length"] > 5)
+def north(res, longer=2.0):
+    """The label of the room's north wall face (it looks south)."""
+    return max((k for k, f in res["faces"].items() if abs(f["looks"] - 180) < 1 and f["length"] > longer
+                and f["a"][1] > 2.4), key=lambda k: res["faces"][k]["length"])
 
 
 @needs_kit
@@ -82,8 +84,10 @@ def test_a_bench_moves_along_its_wall_so_the_urn_set_at_it_has_room(tmp_path):
 def test_a_later_group_sends_the_search_back_to_the_group_in_its_way(tmp_path):
     # the review's case: a table free to slide on a wall takes the one stretch a cupboard needs; both are placed
     shell = np.concatenate([room(6.0, 5.0), box(-3.0, 1.5, 0.0, -1.0, 2.5, 2.6), box(1.5, 1.5, 0.0, 3.0, 2.5, 2.6)])
-    things = [{"id": "table", "extent": [1.2, 0.7, 0.75], "walls": {"n": 0}, "near": "arrival"},   # wall 2.5 m
-              {"id": "cupboard", "extent": [1.1, 0.5, 1.8], "walls": {"n": 0}, "near": "arrival"}]
+    faces, _ = run(tmp_path, [], shell)
+    w = north(faces)   # the 2.5 m of north wall between the two piers
+    things = [{"id": "table", "extent": [1.2, 0.7, 0.75], "walls": {w: 0}, "near": "arrival"},
+              {"id": "cupboard", "extent": [1.1, 0.5, 1.8], "walls": {w: 0}, "near": "arrival"}]
     res, by = run(tmp_path, things, shell)
     assert by["table"]["result"] == by["cupboard"]["result"] == "PLACED", res["things"]
     assert res["search"]["went_back"] >= 1 and not res["search"]["unresolved"], res["search"]
@@ -93,7 +97,8 @@ def test_a_later_group_sends_the_search_back_to_the_group_in_its_way(tmp_path):
 
 @needs_kit
 def test_what_cannot_stand_is_told_with_its_measure_and_the_rest_is_placed(tmp_path):
-    res, by = run(tmp_path, [{"id": "bed", "extent": [7.0, 1.4, 0.5], "walls": {"n": 0}},
+    faces, _ = run(tmp_path, [])
+    res, by = run(tmp_path, [{"id": "bed", "extent": [7.0, 1.4, 0.5], "walls": {north(faces): 0}},
                              {"id": "rug", "extent": [1.0, 1.0, 0.0], "from": {"of": "arrival", "d": [0, 1.5]}},
                              {"id": "loose", "extent": [0.3, 0.3, 0.3], "on": "bed", "optional": True},
                              {"id": "ghost", "extent": [0.3, 0.3, 0.3], "on": "nothing"},

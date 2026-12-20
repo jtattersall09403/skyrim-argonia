@@ -21,6 +21,7 @@ from .result import Why, no, un
 from .space import RADIUS, UNDER, Kept, Space, person
 
 STEP = 0.05          # how far apart the places along a wall face are tried
+FAR, NEAREST = 9.0, 10   # a side of the room, or `wall`: its faces within this of the datum, at most this many
 BESIDE = 0.3         # how far from its neighbour a thing set `at` it may end up
 
 
@@ -81,34 +82,32 @@ class Placer:
             return self.space.standing[st.id]
         raise Unplaced(no("DATUM_NOT_PLACED", f"{name}, which it is placed by, was not placed"))
 
-    def _face(self, name: str, near, z=None):
-        """A wall face by its label or id, by a side of the room (n, e, s, w: the wall on that side of the datum)
-        or `wall` (the nearest to the datum)."""
+    def _faces(self, name: str, near, z=None) -> list:
+        """The wall faces a name gives, nearest the datum first: one face by its label, its id or the layout's own
+        name for it; for a side of the room (n, e, s, w) the faces of the wall on that side of the datum; for
+        `wall` the faces nearest the datum whichever way they look."""
         sv = self.space.survey
         f = self.space.alias.get(name) or next((f for f in sv.faces if name in (f.label, f.id)), None)
         if f is not None:
-            return f
+            return [f]
+        if name != "wall" and name not in COMPASS:
+            raise Unplaced(Why("NO_FACE", f"no wall face '{name}': a face of the plan (w1 ...), n, e, s, w or `wall`",
+                               "input"))
         p = np.asarray(near[:2], float)
         zz = near[2] if z is None else z
-        faces = [f for f in sv.faces if abs(f.floor - zz) <= 0.6] or list(sv.faces)
-
-        def along(f):
-            return float((p - np.asarray(f.a)) @ np.asarray(f.tan))
+        faces = [f for f in sv.faces if abs(f.floor - zz) <= 0.6 and not f.low] or [f for f in sv.faces if not f.low]
 
         def dist(f):
-            u = min(max(along(f), 0.0), f.length)
+            u = min(max(float((p - np.asarray(f.a)) @ np.asarray(f.tan)), 0.0), f.length)
             return float(np.linalg.norm(np.asarray(f.a) + np.asarray(f.tan) * u - p))
-        if name == "wall":
-            got = [f for f in faces if not f.low and f.length >= 0.6] or faces
-            return min(got, key=dist) if got else None
         if name in COMPASS:
             d = np.asarray(COMPASS[name])
-            got = [f for f in faces if -(np.asarray(f.into) @ d) > 0.8 and not f.low]
-            front = [f for f in got if (np.asarray(f.mid[:2]) - p) @ d > -0.15 and -0.4 <= along(f) <= f.length + 0.4]
-            if front:
-                return min(front, key=lambda f: (np.asarray(f.mid[:2]) - p) @ d)
-            return min(got, key=dist) if got else None
-        raise Unplaced(Why("NO_FACE", f"no wall face '{name}': a face of the plan (w1 ...), n, e, s, w or `wall`", "input"))
+            faces = [f for f in faces if -(np.asarray(f.into) @ d) > 0.8 and (np.asarray(f.mid[:2]) - p) @ d > -0.15]
+        return sorted((f for f in faces if dist(f) <= FAR), key=dist)[:NEAREST]
+
+    def _face(self, name: str, near, z=None):
+        got = self._faces(name, near, z)
+        return got[0] if got else None
 
     def _posed(self, t: Thing, at, yaw) -> Posed:
         return Posed(t.body, at, yaw, t.id)
@@ -132,6 +131,8 @@ class Placer:
         kit drew over that reserve."""
         ok = set()
         roles = ([t.raw["fills"]] if t.raw.get("fills") else []) + list(t.takes)
+        if roles:   # a check point by a reserve: whether a person still stands there is the walk's test to make
+            ok |= {k.id for k in self.space.kept if k.id.startswith("kit: check ")}
         for role in roles:
             for q in self.space.reserves:
                 if q["role"] in (role, role + "Access", role + " access"):
@@ -308,8 +309,7 @@ class Placer:
         yaw = math.degrees(q["position"][3]) + quarter + float(t.raw.get("turn") or 0.0)
         p = self._posed(t, q["position"][:3], yaw)
         p = self._rest(t, p, q["position"][2])
-        allow = self._allow(t, ctx) | {f"kit: check {k}" for k in self.space.checks}
-        yield p, None, [("slot", q["id"])], allow
+        yield p, None, [("slot", q["id"])], self._allow(t, ctx)
 
     def _on_room(self, t: Thing, ctx: Ctx):
         r = t.raw
@@ -511,9 +511,10 @@ class Placer:
         want = float((q - a) @ tan)
         if side:
             lo_u, hi_u = want - 6.5, want + 6.5
-        else:
-            lo_u, hi_u = min(half, f.length / 2), max(f.length - half, f.length / 2)
-            want = min(max(want if r.get("near") or r.get("d") else f.length / 2, lo_u), hi_u)
+        else:   # its middle on the face; within the face's own ends first where it is no longer than the face
+            lo_u, hi_u = 0.0, f.length
+            a_u, b_u = min(half, f.length / 2), max(f.length - half, f.length / 2)
+            want = min(max(want if r.get("near") or r.get("d") else f.length / 2, a_u), b_u)
         us = [want]
         k = 1
         while want - k * STEP >= lo_u - 1e-9 or want + k * STEP <= hi_u + 1e-9:
@@ -587,13 +588,14 @@ class Placer:
                 if first:
                     notes.append(("at_datum", first))
             yield p, None, notes, allow
-        if not found and hung is None:
+        named = bool({f.label, f.id} & (set(r.get("walls") or {}) | {(r.get("hung") or {}).get("wall")}))
+        if not found and hung is None and named:
             deep = self.space.floor_before(a + tan * want, into, f.floor)
             mine = back + reach(p0, into)
             if deep < mine - 0.1:
                 self.last[t.id] = no("FLOOR_TOO_SHALLOW", f"the floor before the wall there (face {f.label}) is "
                                      f"{deep:.2f} m deep and it is {mine:.2f} m", thing=round(mine, 3), floor=round(deep, 3))
-        if not found and 2 * half > f.length + 0.02:
+        if not found and named and 2 * half > f.length + 0.02:
             self.last[t.id] = no("FACE_TOO_SHORT", f"it is {2 * half:.2f} m along the wall and the wall there (face "
                                  f"{f.label}) is {f.length:.2f} m, with no wall behind the rest of it",
                                  thing=round(2 * half, 3), face=round(f.length, 3))
@@ -602,12 +604,13 @@ class Placer:
         r = t.raw
         walls = list(r["walls"].items())
         near = self._datum(r.get("near") or "centre", ctx)
-        f = self._face(walls[0][0], near)
-        if f is None:
+        fs = self._faces(walls[0][0], near)
+        if not fs:
             raise Unplaced(no("NO_WALL", "no standing wall face on that side"))
-        side = walls[0][0] in COMPASS or walls[0][0] == "wall"
+        f = fs[0]
         if len(walls) == 1:
-            yield from self._wall_thing(t, ctx, f, near, None, side)
+            for f in fs:   # the wall's faces, nearest the datum first: on each, its middle on the face
+                yield from self._wall_thing(t, ctx, f, near, None)
             return
         # a corner: against the first wall at the end where the second wall is, drawn in to it
         g = self._face(walls[1][0], near)
@@ -648,11 +651,11 @@ class Placer:
     def _hung(self, t: Thing, ctx: Ctx):
         r = t.raw
         near = self._datum(r.get("near") or "centre", ctx)
-        f = self._face(r["hung"]["wall"], near)
-        if f is None:
+        fs = self._faces(r["hung"]["wall"], near)
+        if not fs:
             raise Unplaced(no("NO_WALL", "no standing wall face on that side"))
-        yield from self._wall_thing(t, ctx, f, [near[0], near[1], f.floor], float(r["hung"].get("height") or 1.5),
-                                    r["hung"]["wall"] in COMPASS or r["hung"]["wall"] == "wall")
+        for f in fs:
+            yield from self._wall_thing(t, ctx, f, [near[0], near[1], f.floor], float(r["hung"].get("height") or 1.5))
 
     # ------------------------------------------------------------------ a whole group
     def propose(self, root: str, ctx: Ctx):
