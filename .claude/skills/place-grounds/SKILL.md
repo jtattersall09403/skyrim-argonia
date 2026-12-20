@@ -55,6 +55,15 @@ butting on a grade, an apron on its drum: no land there to dress), and lists eac
 bare share is over its limit. The bar is a reach of 1 m: a seam passes when no more than a quarter of it has nothing
 dressed within a metre.
 
+**A walked edge meets the land.** Dressing hides a seam's line, never a step: an edge a player walks onto (a paved
+court, a deck, an apron) meets the land at its own height. The same `seams` run measures how high each low walked
+piece's top stands over the land just outside its seam (median and worst, `--all` lists them) and fails one whose
+median is over a step (16, the kit stair's tread rises 12); a flight of steps (its treads at three levels or more,
+whatever its name), a scarp, a scree or a bank is meant to stand proud and is left out, as is anything taller than a
+person (a wall, a hut). Cure a failure before dressing it: bring the land up to the edge with a local grade along each
+open side (`place-site`, the land brush, `--grade` level at the edge's top less a few units, its shoulder easing back),
+re-seat what stood on the land there, and measure again.
+
 **No grass through it.** The game grows grass from the land texture, not from placed plants, so clearing plants never keeps it from growing up
 through a deck's planks, a stair's treads, a fire or a bedroll. `python3 -m tools.places draft bare <place>` paints
 the grassless twin of the ground the piece stands on (the same picture, no grass, as Skyrim clears its camps; the

@@ -62,3 +62,27 @@ def test_a_stretch_butting_on_another_built_piece_is_left_out():
     assert any(p[0] > 395 for p, _, _ in alone)
     assert not any(p[0] > 395 for p, _, _ in got)                  # the east side butts on it: no land to dress
     assert sum(1 for p, _, _ in got if p[0] < 5) == sum(1 for p, _, _ in alone if p[0] < 5)   # the west side kept
+
+
+def test_a_walked_edge_standing_proud_of_the_land_is_a_fault_and_a_flush_one_is_not():
+    """Giovesse's paved court stood 24 over the land on every side and the seams measure, which counts only dressing,
+    passed it: the edge's height over the land is measured too, a stair's own risers left out."""
+    flat = lambda x, y: 0.0   # noqa: E731
+    M = {"refs": [{"id": i, "base": b, "pos": [0, 0, 0]} for i, b in
+                  (("court", "b:court"), ("flush", "b:flush"), ("stair", "b:st"), ("wall", "b:wall"))],
+         "base_models": {"b:court": "kit/court.nif", "b:flush": "kit/flush.nif", "b:st": "kit/stairwide.nif",
+                         "b:wall": "kit/wall.nif"}}
+    heights = {}
+    for i, top in (("court", 24.0), ("flush", 6.0), ("stair", 24.0), ("wall", 600.0)):
+        T = _box([0, 0, -20], [400, 400, top])
+        heights[i] = seams.edge_heights(T, seams.ground_line(T, flat, step=70), flat)   # under SHOWS: no seam
+    got = {x["ref"]: x for x in seams.proud(heights, M)}
+    assert round(got["court"]["median"]) == 24 and "flush" not in got and "stair" not in got and "wall" not in got
+    bad = seams.faults(M, {}, heights)
+    assert len(bad) == 1 and bad[0].startswith("seams: court") and "stands 24 over the land" in bad[0]
+
+
+def test_a_flight_of_steps_is_known_by_its_treads_not_its_name():
+    """Gideon's kit names its stair flights by a hash (ARGGidFixed2fdce...): a stair is told by its treads' levels."""
+    flight = np.concatenate([_box([0, i * 30, 0], [200, i * 30 + 30, 12 * (i + 1)]) for i in range(6)])
+    assert seams.stepped(flight) and not seams.stepped(_box([0, 0, -20], [400, 400, 24]))

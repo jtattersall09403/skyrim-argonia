@@ -1,7 +1,8 @@
 """Where a built piece meets the ground, is the seam dressed along its length (skill place-grounds, Bare ground)?
 
     python -m tools.places seams <place> [--all] [--outline]   each structure's seam: its length, how much has nothing
-                                                      dressed near it, the share; the faults over MAX_BARE (--all every piece)
+                                                      dressed near it, the share; the faults over MAX_BARE (--all every piece);
+                                                      and how high its walked edge stands over the land (median, worst)
 
 A seam is the line where a structure's mesh meets the land (`ground_line`: the crossing of its real triangles with
 the ground, kept where the land half a metre out lies open), cut every STEP units: a kit slab, stair or apron runs on
@@ -172,6 +173,65 @@ def ground_line(T: np.ndarray, ground, step: float = STEP, others: np.ndarray | 
     return out
 
 
+PROUD = 16.0          # a walked edge standing more than this over the land is a step nobody built: the kit's own stair
+                      # rises 12.4 a tread (Giovesse's treads at 1100.5 and 1112.9), and its court stood 24 proud
+WALL_FACE = 120.0     # a top higher than this over the land is a wall or a plinth, not a walked edge
+INSET = 6.0           # the piece's top read this far inside its seam, the land this far outside it
+STAIRS = ("stair", "step", "tread", "ramp", "scarp", "scree", "bank", "rubble", "mound")   # risers and banks are meant
+
+
+def edge_heights(T: np.ndarray, rows: list, ground) -> list[float]:
+    """How high the piece's walked top stands over the land at each seam point (rows as `ground_line` gives them): its
+    highest upward face just inside the seam less the land just outside. Only a low piece is walked on (a court, a
+    deck, an apron: nothing of it higher than WALL_FACE over the land at its middle); a wall, a tower, a hut is left out."""
+    from tools.places.seat import top_at
+    V = np.asarray(T, float).reshape(-1, 3)
+    if not len(V) or not rows:
+        return []
+    mid = ground(*(float(v) for v in V[:, :2].mean(0)))
+    if mid is None or V[:, 2].max() - mid > WALL_FACE or stepped(T):
+        return []
+    out = []
+    for p, _L, n in rows:
+        x, y = p[0] - n[0] * INSET, p[1] - n[1] * INSET
+        t, g = top_at(T, x, y), ground(p[0] + n[0] * 2 * INSET, p[1] + n[1] * 2 * INSET)
+        if t is not None and g is not None and 0.0 <= t - g <= WALL_FACE:
+            out.append(round(float(t - g), 1))
+    return out
+
+
+def stepped(T: np.ndarray) -> bool:
+    """A flight of steps, whatever its name: its upward faces stand at three or more levels, each a twentieth of its
+    upward area or more (a court or a deck has one; a stair's treads rise in many)."""
+    T = np.asarray(T, float).reshape(-1, 3, 3)
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    a = np.linalg.norm(n, axis=1)
+    up = (a > 0) & (n[:, 2] >= 0.9 * a)
+    if not up.any():
+        return False
+    lv = np.round(T[up][:, :, 2].mean(1) / 4.0)
+    area = {}
+    for k, w in zip(lv.tolist(), (a[up] / 2).tolist()):
+        area[k] = area.get(k, 0.0) + w
+    tot = sum(area.values())
+    return sum(1 for w in area.values() if w >= tot / 20) >= 3
+
+
+def proud(heights: dict, M: dict) -> list[dict]:
+    """One row per structure whose walked edge stands over the land: {ref, model, median, worst, points}; a stair's own
+    pieces are left out (their risers were meant)."""
+    bm = M.get("base_models") or {}
+    out = []
+    for r in M.get("refs") or []:
+        hs = heights.get(r["id"]) or []
+        model = (bm.get(r.get("base")) or "").lower()
+        if len(hs) < 3 or any(w in model for w in STAIRS):
+            continue
+        out.append({"ref": r["id"], "model": bm.get(r.get("base")), "median": float(np.median(hs)),
+                    "worst": max(hs), "points": len(hs)})
+    return out
+
+
 def thin(rows: list, step: float) -> list:
     """The rows at least `step` apart in plan along each face (a run lays one piece a point): a row facing another way
     (the far face of a narrow wall, a stair's other cheek) is never thinned away by its neighbour across the piece."""
@@ -226,8 +286,11 @@ def measure(M: dict, lines: dict | None = None) -> list[dict]:
     return out
 
 
-def faults(M: dict, lines: dict | None = None) -> list[str]:
-    return [f"seams: {x['ref']} ({(x['model'] or '').rsplit('/', 1)[-1]}) meets the ground along {x['seam_m']} m, "
+def faults(M: dict, lines: dict | None = None, heights: dict | None = None) -> list[str]:
+    return [f"seams: {x['ref']} ({(x['model'] or '').rsplit('/', 1)[-1]}) stands {x['median']:.0f} over the land along "
+            f"its edge (median of {x['points']} points, worst {x['worst']:.0f}), more than a step ({PROUD:g}): bring the "
+            f"land up to it with a local patch, or sink it (place-site, A unit too high or too low)"
+            for x in proud(heights or {}, M) if x["median"] > PROUD] + [f"seams: {x['ref']} ({(x['model'] or '').rsplit('/', 1)[-1]}) meets the ground along {x['seam_m']} m, "
             f"{x['bare_m']} m of it ({x['share']:.0%}) with nothing dressed within {REACH / 70:g} m: dress the seam's full length "
             f"(place-grounds, Bare ground)" for x in measure(M, lines) if x["share"] > MAX_BARE]
 
@@ -251,13 +314,23 @@ def with_place_rows(M: dict, rows: list[dict]) -> dict:
 
 def land_lines(pid: str, M: dict) -> dict:
     """{structure ref id: its ground_line} from the look tool's scene of the place (its posed meshes and its land)."""
+    return lines_and_heights(pid, M)[0]
+
+
+def lines_and_heights(pid: str, M: dict) -> tuple[dict, dict]:
+    """({structure ref id: its ground_line}, {id: its edge_heights}) from the look tool's scene of the place."""
     from tools.places.look import rays
     from tools.places.look.scene import Scene
     big = structures(M)
     sc = Scene(pid)
     built = [p for p in sc.pieces if p["id"] in big and p.get("model")]
     walls = [p for p in built if p.get("kind") in ("static", "building")]
-    return {p["id"]: ground_line(rays.world_tris(p), sc.ground.height, others=neighbours(p, walls)) for p in built}
+    lines, heights = {}, {}
+    for p in built:
+        T = rays.world_tris(p)
+        lines[p["id"]] = ground_line(T, sc.ground.height, others=neighbours(p, walls))
+        heights[p["id"]] = edge_heights(T, lines[p["id"]], sc.ground.height)
+    return lines, heights
 
 
 def neighbours(p: dict, built: list[dict], pad: float = 2 * REACH) -> np.ndarray:
@@ -289,11 +362,13 @@ def _run(argv: list[str]) -> int:
     placemap.ensure(pid)
     M = json.loads((placemap.MAPS / f"{pid}.json").read_text())
     M = with_place_rows(M, io.read_jsonl(io.PLACES / pid / "spaces" / "exterior" / "refs.jsonl"))
-    lines = None if "--outline" in argv else land_lines(pid, M)
+    lines, heights = (None, {}) if "--outline" in argv else lines_and_heights(pid, M)
     if "--all" in argv:
         for x in measure(M, lines):
             print(f"{x['share']:>5.0%}  {x['bare_m']:>6} of {x['seam_m']:>6} m  {x['ref']}  {x['model']}")
-    bad = faults(M, lines)
+        for x in proud(heights, M):
+            print(f"edge {x['median']:>5.0f} median, {x['worst']:>5.0f} worst over the land  {x['ref']}  {x['model']}")
+    bad = faults(M, lines, heights)
     print("\n".join(bad) or "seams: PASS")
     return 1 if bad else 0
 
