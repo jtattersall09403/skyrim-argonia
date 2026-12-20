@@ -156,3 +156,12 @@ def test_a_fitting_swapped_to_its_own_base_to_light_it_keeps_its_makers_pose(mon
           "after": {"base": "A:1", "pos": [10.0, 20.0, 30.0]}}
     out = verbs.found(sc, [op], [])
     assert out[0]["after"]["pos"] == [10.0, 20.0, 30.0] and "_seated" not in out[0]
+
+
+def test_a_relit_fitting_changes_no_surround_so_no_door_is_reseated():
+    from tools.places.look import verbs
+    same = {"op": "ref.move", "id": "p.L", "before": {"base": "A:1", "pos": [1, 2, 3], "why": "a"},
+            "after": {"base": "A:1", "pos": [1, 2, 3], "why": "lit"}}
+    moved = {"op": "ref.move", "id": "p.M", "before": {"base": "A:1", "pos": [1, 2, 3]}, "after": {"base": "A:1", "pos": [5, 2, 3]}}
+    light = {"op": "ref.add", "ref": {"id": "p.LSWAPL"}}
+    assert verbs.touched_ids([[same, moved, light]]) == {"p.M", "p.LSWAPL"}

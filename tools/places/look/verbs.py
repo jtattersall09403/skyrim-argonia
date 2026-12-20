@@ -1727,6 +1727,9 @@ def touched_ids(strokes: list[list[dict]]) -> set:
     out = set()
     for stroke in strokes:
         for op in stroke:
+            if op.get("op") == "ref.move" and all(   # a fitting swapped to its own base to light it changed nothing built
+                    (op.get("before") or {}).get(k) == (op.get("after") or {}).get(k) for k in ("base", "pos", "rot", "scale")):
+                continue
             for k in ("id",):
                 if op.get(k):
                     out.add(op[k])

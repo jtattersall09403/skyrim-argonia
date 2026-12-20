@@ -857,7 +857,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia.",
+     "text": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia. He goes out by flat boat with the Gideon diggers to the slip at Pelaxis and the shrine at Calyphe, and buys the leaf-carved stone they carry back.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1029,7 +1029,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Lukiul factor of the Company who handles its newcomers and wants her own share of its trade.",
+     "text": "A Lukiul factor of the Company who handles its newcomers and wants her own share of its trade. She goes down to Gideon South Watch to meet the boats that put in at the ruin and buys their cargo for the Company.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1211,7 +1211,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith.",
+     "text": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith. His brother, a trader who would not pay the Xeech-Leel's toll, is held at Slough Point, and Titus sends him food by the carters.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1331,7 +1331,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold.",
+     "text": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Teth-Kasa Station for the coasters he pilots.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1408,7 +1408,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and lost a whole cargo on the Pale Harvest.",
+     "text": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and lost a whole cargo on the Pale Harvest. He keeps up the merchants' old quarrel with Soulrest's merchant council over which town ships the bay's trade, and airs it at the quay.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1641,7 +1641,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She serves the arcade's workers swamp stew and Leyawiin bread at shared tables.",
+     "text": "She serves the arcade's workers swamp stew and Leyawiin bread at shared tables. Her house is still waiting for the wine she paid for, which went down in the Grey Heron's hold.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1713,7 +1713,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She makes boots for the watch and the carters.",
+     "text": "She makes boots for the watch and the carters. She buys hides from the Paatru of Nul-Sakeesh Camp when their boats come in.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -2396,7 +2396,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen.",
+     "text": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen. Now and then he paddles out to the old Kothringi slip at Pelaxis to study the hull design.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",

@@ -1,0 +1,4666 @@
+{
+ "save_id": "agent-20261220T133341",
+ "place_id": "gideon",
+ "name": "Gideon: the kit's 69 street lamps lit (62 wall lamps, 5 harbour pile lights, 2 procession lamps each carry their paired light); Home21's misplaced cupboard out",
+ "at": "2026-12-20T13:33:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK229BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK229BQPLACE",
+    "base": "Skyrim.esm:024CA4",
+    "kind": "container",
+    "pos": [
+     245.0,
+     16.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his cupboard on the stair block's south face, east of the work table: flour, salt, his plates and bowls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.0H04EAAXFVZ807K4XGHYST8Q71",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238692.299,
+     -1862.657,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238692.299,
+     -1862.657,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.0H04EAAXFVZ807K4XGHYST8Q71SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -238634.94,
+     -1878.46,
+     398.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.0H04EAAXFVZ807K4XGHYST8Q71",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.1BHKJH6SGXP76M45MH27RWJK4P",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -237807.509,
+     814.994,
+     389.69
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -237807.509,
+     814.994,
+     389.69
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.1BHKJH6SGXP76M45MH27RWJK4PSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -237865.21,
+     800.47,
+     364.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.1BHKJH6SGXP76M45MH27RWJK4P",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.1K7W33DT79S6GEQY4STEXTQPPG",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -237893.924,
+     -688.615,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -237893.924,
+     -688.615,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.1K7W33DT79S6GEQY4STEXTQPPGSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -237951.68,
+     -674.32,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.1K7W33DT79S6GEQY4STEXTQPPG",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.1PXGRWVQA7SRMGW1KREV9Y9SM6",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -239613.324,
+     -3993.853,
+     378.037
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -239613.324,
+     -3993.853,
+     378.037
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.1PXGRWVQA7SRMGW1KREV9Y9SM6SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -239646.11,
+     -3944.2,
+     352.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.1PXGRWVQA7SRMGW1KREV9Y9SM6",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.2J0E3X8306V3Z1SMC7DKVCK8FJ",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245771.377,
+     154.815,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245771.377,
+     154.815,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.2J0E3X8306V3Z1SMC7DKVCK8FJSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245830.13,
+     145.41,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.2J0E3X8306V3Z1SMC7DKVCK8FJ",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.2VJF71E0WA3Y4VT5W1KMJB6ECB",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238501.963,
+     230.053,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238501.963,
+     230.053,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.2VJF71E0WA3Y4VT5W1KMJB6ECBSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -238445.32,
+     248.28,
+     398.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.2VJF71E0WA3Y4VT5W1KMJB6ECB",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.3SJPVGXBEBGGMNBT1N7DZNCTJ7",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -241811.4,
+     2787.32,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -241811.4,
+     2787.32,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.3SJPVGXBEBGGMNBT1N7DZNCTJ7SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -241811.3,
+     2727.82,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.3SJPVGXBEBGGMNBT1N7DZNCTJ7",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.48QHCDVYJC41QC71WTKQKG743H",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244236.13,
+     417.96,
+     1005.41
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244236.13,
+     417.96,
+     1005.41
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.48QHCDVYJC41QC71WTKQKG743HSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -244295.63,
+     417.86,
+     979.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.48QHCDVYJC41QC71WTKQKG743H",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.4MZHRX2EZEW5AJP1VPPM4DFG50",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245585.29,
+     -947.362,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245585.29,
+     -947.362,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.4MZHRX2EZEW5AJP1VPPM4DFG50SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245638.52,
+     -973.94,
+     398.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.4MZHRX2EZEW5AJP1VPPM4DFG50",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.4QSNNBM90RD3VTW0KPVJJSH82H",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246614.237,
+     -2386.106,
+     389.274
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246614.237,
+     -2386.106,
+     389.274
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.4QSNNBM90RD3VTW0KPVJJSH82HSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246667.67,
+     -2412.28,
+     363.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.4QSNNBM90RD3VTW0KPVJJSH82H",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.51JNQ5S2N7VKW1T52Y6WFE7KPM",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245498.281,
+     1489.382,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245498.281,
+     1489.382,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.51JNQ5S2N7VKW1T52Y6WFE7KPMSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245534.17,
+     1536.84,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.51JNQ5S2N7VKW1T52Y6WFE7KPM",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.5D2NE6ZPWNEV3DV1HE16XBJ2TQ",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248366.41,
+     -1381.6,
+     395.57
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248366.41,
+     -1381.6,
+     395.57
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.5D2NE6ZPWNEV3DV1HE16XBJ2TQSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -248425.91,
+     -1381.7,
+     370.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.5D2NE6ZPWNEV3DV1HE16XBJ2TQ",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.6SBFZVAK5XTR35C0PK7J8QG5QR",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238056.495,
+     -1340.653,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238056.495,
+     -1340.653,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.6SBFZVAK5XTR35C0PK7J8QG5QRSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -238114.25,
+     -1326.36,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.6SBFZVAK5XTR35C0PK7J8QG5QR",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 27,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.6YTF6BN15Q9EEQSRJ529RDG338",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -241506.9,
+     2361.58,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -241506.9,
+     2361.58,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 28,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.6YTF6BN15Q9EEQSRJ529RDG338SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -241507.0,
+     2421.08,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.6YTF6BN15Q9EEQSRJ529RDG338",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 29,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.70A4HDRHHB9SJWZTAR45PAH8QH",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242874.0,
+     2787.32,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242874.0,
+     2787.32,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 30,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.70A4HDRHHB9SJWZTAR45PAH8QHSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -242873.9,
+     2727.82,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.70A4HDRHHB9SJWZTAR45PAH8QH",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 31,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.7BB1T366MF9PRMJ5RS98NG8KAR",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248366.41,
+     -485.6,
+     395.57
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248366.41,
+     -485.6,
+     395.57
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 32,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.7BB1T366MF9PRMJ5RS98NG8KARSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -248425.91,
+     -485.7,
+     370.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.7BB1T366MF9PRMJ5RS98NG8KAR",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 33,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.7HYWD3YH357E71TCDHQK58W6DR",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243873.758,
+     -3883.286,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243873.758,
+     -3883.286,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 34,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.7HYWD3YH357E71TCDHQK58W6DRSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -243814.85,
+     -3874.93,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.7HYWD3YH357E71TCDHQK58W6DR",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 35,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.8DR2Y96RC5XNZZVQSKBP77BTE5",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -247529.096,
+     1386.883,
+     378.893
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -247529.096,
+     1386.883,
+     378.893
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 36,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.8DR2Y96RC5XNZZVQSKBP77BTE5SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -247481.73,
+     1350.87,
+     353.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.8DR2Y96RC5XNZZVQSKBP77BTE5",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 37,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.8G68V1YAZGNJCW6921BR56PFFY",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246535.91,
+     -1265.89,
+     393.75
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246535.91,
+     -1265.89,
+     393.75
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 38,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.8G68V1YAZGNJCW6921BR56PFFYSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246536.01,
+     -1206.39,
+     368.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.8G68V1YAZGNJCW6921BR56PFFY",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 39,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.8Y1E7J211M60TVX0NYRH8DEJW7",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245518.954,
+     2380.486,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245518.954,
+     2380.486,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 40,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.8Y1E7J211M60TVX0NYRH8DEJW7SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245495.61,
+     2325.76,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.8Y1E7J211M60TVX0NYRH8DEJW7",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 41,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.98QJH870M1SHZH0E4RQASN4WGW",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244236.13,
+     865.96,
+     1005.41
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244236.13,
+     865.96,
+     1005.41
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 42,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.98QJH870M1SHZH0E4RQASN4WGWSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -244295.63,
+     865.86,
+     979.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.98QJH870M1SHZH0E4RQASN4WGW",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 43,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.9AM77AR3TX33W9RTVC7S5F2T2X",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246535.91,
+     -615.31,
+     393.75
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246535.91,
+     -615.31,
+     393.75
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 44,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.9AM77AR3TX33W9RTVC7S5F2T2XSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246535.81,
+     -674.81,
+     368.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.9AM77AR3TX33W9RTVC7S5F2T2X",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 45,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.A77CMHKCWEA3BEYFH4Q7X6CVPW",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243952.786,
+     -2993.17,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243952.786,
+     -2993.17,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 46,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.A77CMHKCWEA3BEYFH4Q7X6CVPWSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -243919.88,
+     -2943.59,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.A77CMHKCWEA3BEYFH4Q7X6CVPW",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 47,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.B762HJ7SGXRYEEBGKDCCZ293YK",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243546.0,
+     2787.32,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243546.0,
+     2787.32,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 48,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.B762HJ7SGXRYEEBGKDCCZ293YKSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -243545.9,
+     2727.82,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.B762HJ7SGXRYEEBGKDCCZ293YK",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 49,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.B9PW4PSWMJQ75ZQWKJ7RXET473",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -240884.6,
+     -3222.32,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -240884.6,
+     -3222.32,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 50,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.B9PW4PSWMJQ75ZQWKJ7RXET473SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -240884.7,
+     -3162.82,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.B9PW4PSWMJQ75ZQWKJ7RXET473",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 51,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.CQJJ0ADV8Q6X102VF3QPC5NYTW",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246497.305,
+     -2797.693,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246497.305,
+     -2797.693,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 52,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.CQJJ0ADV8Q6X102VF3QPC5NYTWSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246517.56,
+     -2853.64,
+     340.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.CQJJ0ADV8Q6X102VF3QPC5NYTW",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 53,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.D3PRFB5WXHYY6BMRVFC9Q9Q1HB",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -241084.318,
+     3243.093,
+     388.73
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -241084.318,
+     3243.093,
+     388.73
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 54,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.D3PRFB5WXHYY6BMRVFC9Q9Q1HBSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -241142.27,
+     3256.58,
+     363.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.D3PRFB5WXHYY6BMRVFC9Q9Q1HB",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 55,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.DDFGEEXW1YVC9EV3SHCBWW47ST",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244205.4,
+     2316.78,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244205.4,
+     2316.78,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 56,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.DDFGEEXW1YVC9EV3SHCBWW47STSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -244205.5,
+     2376.28,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.DDFGEEXW1YVC9EV3SHCBWW47ST",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 57,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.E782QZP91ZNST8SXBBV0BYMCJT",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245666.253,
+     -508.912,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245666.253,
+     -508.912,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 58,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.E782QZP91ZNST8SXBBV0BYMCJTSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245725.0,
+     -518.32,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.E782QZP91ZNST8SXBBV0BYMCJT",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 59,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.E8RT44A0G20PBVYQ029K5GWDN1",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243533.4,
+     2316.78,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243533.4,
+     2316.78,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 60,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.E8RT44A0G20PBVYQ029K5GWDN1SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -243533.5,
+     2376.28,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.E8RT44A0G20PBVYQ029K5GWDN1",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 61,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.ER3TC0QSK8Z3SKQJXRMAQGDZ8J",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243200.017,
+     -4374.921,
+     390.1
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243200.017,
+     -4374.921,
+     390.1
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 62,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.ER3TC0QSK8Z3SKQJXRMAQGDZ8JSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -243186.54,
+     -4432.87,
+     364.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.ER3TC0QSK8Z3SKQJXRMAQGDZ8J",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 63,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.G7054WD7K3HMX9N8KX261J7K47",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246244.777,
+     1805.473,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246244.777,
+     1805.473,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 64,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.G7054WD7K3HMX9N8KX261J7K47SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246203.19,
+     1762.91,
+     398.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.G7054WD7K3HMX9N8KX261J7K47",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 65,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.HX8HYB0MCKFPH2PWCHNDXSXDP2",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248366.41,
+     -933.6,
+     395.57
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248366.41,
+     -933.6,
+     395.57
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 66,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.HX8HYB0MCKFPH2PWCHNDXSXDP2SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -248425.91,
+     -933.7,
+     370.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.HX8HYB0MCKFPH2PWCHNDXSXDP2",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 67,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.HXNSHJ0V8TW1E3V0TE0Z6KG1DS",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238367.464,
+     1583.616,
+     389.69
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238367.464,
+     1583.616,
+     389.69
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 68,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.HXNSHJ0V8TW1E3V0TE0Z6KG1DSSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -238408.1,
+     1540.15,
+     364.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.HXNSHJ0V8TW1E3V0TE0Z6KG1DS",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 69,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.K06VK7V4M9AC1N903RCXBK5ARM",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245064.546,
+     -1707.735,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245064.546,
+     -1707.735,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 70,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.K06VK7V4M9AC1N903RCXBK5ARMSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245096.43,
+     -1757.97,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.K06VK7V4M9AC1N903RCXBK5ARM",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 71,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.KMTYV8T7MZ2BKE6HGXRJ8EQFN5",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246963.343,
+     774.557,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246963.343,
+     774.557,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 72,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.KMTYV8T7MZ2BKE6HGXRJ8EQFN5SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246932.61,
+     723.61,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.KMTYV8T7MZ2BKE6HGXRJ8EQFN5",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 73,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.MAHAQ39MM8EBRHGNQV41XACYAJ",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246604.715,
+     -2967.669,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246604.715,
+     -2967.669,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 74,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.MAHAQ39MM8EBRHGNQV41XACYAJSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246614.95,
+     -3026.28,
+     340.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.MAHAQ39MM8EBRHGNQV41XACYAJ",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 75,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.MJ7NNZR5P6HH06CBC7XF73DFJE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242531.652,
+     -4145.181,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242531.652,
+     -4145.181,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 76,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.MJ7NNZR5P6HH06CBC7XF73DFJESWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -242590.4,
+     -4154.62,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.MJ7NNZR5P6HH06CBC7XF73DFJE",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 77,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.Q74PG3AX4030KHT121HGBGD3MY",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248366.41,
+     -1605.6,
+     395.57
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248366.41,
+     -1605.6,
+     395.57
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 78,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.Q74PG3AX4030KHT121HGBGD3MYSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -248425.91,
+     -1605.7,
+     370.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.Q74PG3AX4030KHT121HGBGD3MY",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 79,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.R6YTS9Y412B9JZ7416HH0T9A3C",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238489.62,
+     -218.2,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238489.62,
+     -218.2,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 80,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.R6YTS9Y412B9JZ7416HH0T9A3CSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -238430.12,
+     -218.1,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.R6YTS9Y412B9JZ7416HH0T9A3C",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 81,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.R7BXBKMFVMBFKHCQXJR754G66B",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242126.707,
+     -2837.444,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242126.707,
+     -2837.444,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 82,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.R7BXBKMFVMBFKHCQXJR754G66BSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -242112.62,
+     -2895.25,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.R7BXBKMFVMBFKHCQXJR754G66B",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 83,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.RHCRYFWYEKM62W9HYE0PAZ85A6",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244466.391,
+     -3525.825,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244466.391,
+     -3525.825,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 84,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.RHCRYFWYEKM62W9HYE0PAZ85A6SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -244456.16,
+     -3467.21,
+     340.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.RHCRYFWYEKM62W9HYE0PAZ85A6",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 85,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.RSYP5A1CCM5FVPG2PBSDY8RPYZ",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242012.3,
+     2361.58,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242012.3,
+     2361.58,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 86,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.RSYP5A1CCM5FVPG2PBSDY8RPYZSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -242012.4,
+     2421.08,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.RSYP5A1CCM5FVPG2PBSDY8RPYZ",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 87,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.RTA1S31N88QZ04E6CXC885ZGED",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -239733.624,
+     -3389.9,
+     389.124
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -239733.624,
+     -3389.9,
+     389.124
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 88,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.RTA1S31N88QZ04E6CXC885ZGEDSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -239674.12,
+     -3389.8,
+     363.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.RTA1S31N88QZ04E6CXC885ZGED",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 89,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.TS4TYYYHPF7E04NG5QQ1DZJGG2",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243931.028,
+     -2429.866,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -243931.028,
+     -2429.866,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 90,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.TS4TYYYHPF7E04NG5QQ1DZJGG2SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -243962.91,
+     -2480.1,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.TS4TYYYHPF7E04NG5QQ1DZJGG2",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 91,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.TX94RD33ZEAAYSX2WX7PVB2R4Y",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248023.875,
+     540.635,
+     403.428
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -248023.875,
+     540.635,
+     403.428
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 92,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.TX94RD33ZEAAYSX2WX7PVB2R4YSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -247964.38,
+     540.74,
+     377.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.TX94RD33ZEAAYSX2WX7PVB2R4Y",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 93,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.TZX98AFDB9FQCEFMV5YTJ3H0VT",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244643.522,
+     2293.004,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244643.522,
+     2293.004,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 94,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.TZX98AFDB9FQCEFMV5YTJ3H0VTSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -244687.61,
+     2332.96,
+     398.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.TZX98AFDB9FQCEFMV5YTJ3H0VT",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 95,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.VE3B4Y3M0K4P4ZKF6ZY2GBVTEQ",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -240142.312,
+     2957.333,
+     389.69
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -240142.312,
+     2957.333,
+     389.69
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 96,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.VE3B4Y3M0K4P4ZKF6ZY2GBVTEQSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -240155.8,
+     2899.38,
+     364.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.VE3B4Y3M0K4P4ZKF6ZY2GBVTEQ",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 97,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.VTTW6JEWB1NNHZCPC8R6NNPQN4",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242667.964,
+     2087.572,
+     388.538
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -242667.964,
+     2087.572,
+     388.538
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 98,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.VTTW6JEWB1NNHZCPC8R6NNPQN4SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -242667.86,
+     2028.07,
+     363.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.VTTW6JEWB1NNHZCPC8R6NNPQN4",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 99,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.W8Y2CBT5YTT8M2J9K245N776KX",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238833.438,
+     882.377,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238833.438,
+     882.377,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 100,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.W8Y2CBT5YTT8M2J9K245N776KXSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -238792.18,
+     925.25,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.W8Y2CBT5YTT8M2J9K245N776KX",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 101,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.WASGF18R1H4VSJB15P63H28C12",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246604.715,
+     -3533.531,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246604.715,
+     -3533.531,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 102,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.WASGF18R1H4VSJB15P63H28C12SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246615.15,
+     -3474.95,
+     340.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.WASGF18R1H4VSJB15P63H28C12",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 103,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.WE51Q3NVXF71VR5F5EH45HKDQY",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244686.707,
+     -1948.445,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244686.707,
+     -1948.445,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 104,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.WE51Q3NVXF71VR5F5EH45HKDQYSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -244718.59,
+     -1998.68,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.WE51Q3NVXF71VR5F5EH45HKDQY",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 105,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.WVV4D154DNPD2G1PAWMKVWAQ5C",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245458.343,
+     462.756,
+     388.135
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245458.343,
+     462.756,
+     388.135
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 106,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.WVV4D154DNPD2G1PAWMKVWAQ5CSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245467.75,
+     521.51,
+     362.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.WVV4D154DNPD2G1PAWMKVWAQ5C",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 107,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.X0F2X5436TJYH0B6R3HJ9P80A5",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -239316.834,
+     1349.188,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -239316.834,
+     1349.188,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 108,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.X0F2X5436TJYH0B6R3HJ9P80A5SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -239275.57,
+     1392.06,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.X0F2X5436TJYH0B6R3HJ9P80A5",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 109,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.XGDBV6503YHYFTXBKCDAPGQ3BC",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246256.68,
+     -568.41,
+     390.39
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -246256.68,
+     -568.41,
+     390.39
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 110,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.XGDBV6503YHYFTXBKCDAPGQ3BCSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -246197.18,
+     -568.31,
+     364.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.XGDBV6503YHYFTXBKCDAPGQ3BC",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 111,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.XKE4WMYKZ8NZF4YPX092T08F48",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245830.622,
+     1210.727,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245830.622,
+     1210.727,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 112,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.XKE4WMYKZ8NZF4YPX092T08F48SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245890.1,
+     1208.95,
+     398.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.XKE4WMYKZ8NZF4YPX092T08F48",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 113,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.XMR9HSK4YP480T0MDN7HN08PZ2",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244580.556,
+     2769.324,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244580.556,
+     2769.324,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 114,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.XMR9HSK4YP480T0MDN7HN08PZ2SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -244578.85,
+     2709.85,
+     398.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.XMR9HSK4YP480T0MDN7HN08PZ2",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 115,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.XTQJN9M8H0M6FVRFERV7WRMYA9",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -239827.809,
+     2946.766,
+     388.652
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -239827.809,
+     2946.766,
+     388.652
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 116,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.XTQJN9M8H0M6FVRFERV7WRMYA9SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -239769.86,
+     2933.28,
+     363.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.XTQJN9M8H0M6FVRFERV7WRMYA9",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 117,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.XYZ3HS85FKTMXVSA1YANM3MQRX",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -247500.32,
+     -2022.579,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -247500.32,
+     -2022.579,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 118,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.XYZ3HS85FKTMXVSA1YANM3MQRXSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -247489.28,
+     -2081.05,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.XYZ3HS85FKTMXVSA1YANM3MQRX",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 119,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.Y60FFQP661BMDR8DX066KD5ACH",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244744.316,
+     -4012.606,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -244744.316,
+     -4012.606,
+     365.61
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 120,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.Y60FFQP661BMDR8DX066KD5ACHSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -244706.15,
+     -3966.96,
+     340.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.Y60FFQP661BMDR8DX066KD5ACH",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 121,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.Y7R8GCGA34XZKADYKAJFJ0NAMG",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245319.204,
+     2468.516,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -245319.204,
+     2468.516,
+     424.34
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 122,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.Y7R8GCGA34XZKADYKAJFJ0NAMGSWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -245296.09,
+     2413.69,
+     398.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.Y7R8GCGA34XZKADYKAJFJ0NAMG",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 123,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.ZN5Q9V63ZJMP1090HQX3KNMP43",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238994.241,
+     -2190.336,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E02F0",
+    "pos": [
+     -238994.241,
+     -2190.336,
+     429.17
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's wall lamps burn by night as the town's own street lights: each carries the light Skyrim pairs with its lamp",
+    "swapped_from": "ArgoniaOwn.esp:0E02F0"
+   },
+   "n": 124,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.ZN5Q9V63ZJMP1090HQX3KNMP43SWAPL",
+    "base": "Skyrim.esm:0576E5",
+    "kind": "light",
+    "pos": [
+     -238952.05,
+     -2232.29,
+     403.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.ZN5Q9V63ZJMP1090HQX3KNMP43",
+     "dz": -25.5
+    },
+    "why": "the light ArgoniaOwn.esp:0E02F0 carries where the game places it"
+   },
+   "n": 125,
+   "stroke": 2,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.0KGPJH57WJ8BBYEK8ED3FDVXHR",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -250229.88,
+     -2424.32,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -250229.88,
+     -2424.32,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's harbour pile lights and procession lamps burn by night: each carries the light Skyrim pairs with it",
+    "swapped_from": "ArgoniaOwn.esp:0E0211"
+   },
+   "n": 126,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.0KGPJH57WJ8BBYEK8ED3FDVXHRSWAPL",
+    "base": "Skyrim.esm:02EDFC",
+    "kind": "light",
+    "pos": [
+     -250229.58,
+     -2410.42,
+     85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.0KGPJH57WJ8BBYEK8ED3FDVXHR",
+     "dz": 85.0
+    },
+    "why": "the light ArgoniaOwn.esp:0E0211 carries where the game places it"
+   },
+   "n": 127,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.2AN16M4M7V3X5AZ2RHF40KSMH4",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -250161.7,
+     1008.83,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -250161.7,
+     1008.83,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's harbour pile lights and procession lamps burn by night: each carries the light Skyrim pairs with it",
+    "swapped_from": "ArgoniaOwn.esp:0E0211"
+   },
+   "n": 128,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.2AN16M4M7V3X5AZ2RHF40KSMH4SWAPL",
+    "base": "Skyrim.esm:02EDFC",
+    "kind": "light",
+    "pos": [
+     -250161.4,
+     1022.73,
+     85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.2AN16M4M7V3X5AZ2RHF40KSMH4",
+     "dz": 85.0
+    },
+    "why": "the light ArgoniaOwn.esp:0E0211 carries where the game places it"
+   },
+   "n": 129,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.4M9Y0WXDMRGSEV5D4ZTJSGPJX9",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -250508.97,
+     -827.06,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -250508.97,
+     -827.06,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's harbour pile lights and procession lamps burn by night: each carries the light Skyrim pairs with it",
+    "swapped_from": "ArgoniaOwn.esp:0E0211"
+   },
+   "n": 130,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.4M9Y0WXDMRGSEV5D4ZTJSGPJX9SWAPL",
+    "base": "Skyrim.esm:02EDFC",
+    "kind": "light",
+    "pos": [
+     -250509.27,
+     -840.96,
+     85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.4M9Y0WXDMRGSEV5D4ZTJSGPJX9",
+     "dz": 85.0
+    },
+    "why": "the light ArgoniaOwn.esp:0E0211 carries where the game places it"
+   },
+   "n": 131,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.8GMCZBHND5GWZF5E559XPN7KQK",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -250508.97,
+     -145.96,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -250508.97,
+     -145.96,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's harbour pile lights and procession lamps burn by night: each carries the light Skyrim pairs with it",
+    "swapped_from": "ArgoniaOwn.esp:0E0211"
+   },
+   "n": 132,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.8GMCZBHND5GWZF5E559XPN7KQKSWAPL",
+    "base": "Skyrim.esm:02EDFC",
+    "kind": "light",
+    "pos": [
+     -250508.67,
+     -132.06,
+     85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.8GMCZBHND5GWZF5E559XPN7KQK",
+     "dz": 85.0
+    },
+    "why": "the light ArgoniaOwn.esp:0E0211 carries where the game places it"
+   },
+   "n": 133,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.RWHE7RB1BNVS1NQTZBYCPFEQ88",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -249865.18,
+     -1519.15,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E0211",
+    "pos": [
+     -249865.18,
+     -1519.15,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's harbour pile lights and procession lamps burn by night: each carries the light Skyrim pairs with it",
+    "swapped_from": "ArgoniaOwn.esp:0E0211"
+   },
+   "n": 134,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.RWHE7RB1BNVS1NQTZBYCPFEQ88SWAPL",
+    "base": "Skyrim.esm:02EDFC",
+    "kind": "light",
+    "pos": [
+     -249864.88,
+     -1505.25,
+     85.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.RWHE7RB1BNVS1NQTZBYCPFEQ88",
+     "dz": 85.0
+    },
+    "why": "the light ArgoniaOwn.esp:0E0211 carries where the game places it"
+   },
+   "n": 135,
+   "stroke": 3,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.328D3V8KZKN0Z85BN5V9QRE1HR",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E021B",
+    "pos": [
+     -242772.613,
+     -3201.094,
+     183.68
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E021B",
+    "pos": [
+     -242772.613,
+     -3201.094,
+     183.68
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's harbour pile lights and procession lamps burn by night: each carries the light Skyrim pairs with it",
+    "swapped_from": "ArgoniaOwn.esp:0E021B"
+   },
+   "n": 136,
+   "stroke": 4,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.328D3V8KZKN0Z85BN5V9QRE1HRSWAPL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -242772.48,
+     -3200.91,
+     284.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.328D3V8KZKN0Z85BN5V9QRE1HR",
+     "dz": 101.1
+    },
+    "why": "the light ArgoniaOwn.esp:0E021B carries where the game places it"
+   },
+   "n": 137,
+   "stroke": 4,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "gideon.FMS87GDBNFDBYQ57WZ7A75C5X5",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0E021B",
+    "pos": [
+     -243147.602,
+     -3143.404,
+     183.68
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0E021B",
+    "pos": [
+     -243147.602,
+     -3143.404,
+     183.68
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the kit's harbour pile lights and procession lamps burn by night: each carries the light Skyrim pairs with it",
+    "swapped_from": "ArgoniaOwn.esp:0E021B"
+   },
+   "n": 138,
+   "stroke": 4,
+   "at": "2026-12-20T13:33:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.FMS87GDBNFDBYQ57WZ7A75C5X5SWAPL",
+    "base": "Skyrim.esm:0B6466",
+    "kind": "light",
+    "pos": [
+     -243147.47,
+     -3143.22,
+     284.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "gideon.FMS87GDBNFDBYQ57WZ7A75C5X5",
+     "dz": 101.1
+    },
+    "why": "the light ArgoniaOwn.esp:0E021B carries where the game places it"
+   },
+   "n": 139,
+   "stroke": 4,
+   "at": "2026-12-20T13:33:41Z"
+  }
+ ]
+}
