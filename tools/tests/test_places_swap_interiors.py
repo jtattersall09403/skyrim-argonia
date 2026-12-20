@@ -9,7 +9,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tools.places import interiors, shape, swap, xform  # noqa: E402
 
-shape.REAL = False
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _box_stand_ins():
+    """Real models off for this module only: the flag is shared by every test in the run."""
+    was = shape.REAL
+    shape.REAL = False
+    yield
+    shape.REAL = was
 
 
 def row(key, edid, typ="FURN", name=None, kw=(), size=(140, 200, 70), plugin="Skyrim.esm", model=None):

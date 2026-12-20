@@ -13,7 +13,15 @@ import pytest
 
 from tools.places import shape, xform
 
-shape.REAL = False   # measure the fixtures by their boxes (registered meshes only): no converted model is read
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _box_stand_ins():
+    """Real models off for this module only: the flag is shared by every test in the run."""
+    was = shape.REAL
+    shape.REAL = False
+    yield
+    shape.REAL = was
 from tools.places.look import framing, geom
 
 

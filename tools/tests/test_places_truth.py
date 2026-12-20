@@ -12,7 +12,15 @@ from tools.places.look import geom
 from tools.places.seat import Ground
 from tools.places import shape
 
-shape.REAL = False   # the golden place is measured by its own meshes and boxes, never a converted game model
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _box_stand_ins():
+    """Real models off for this module only: the flag is shared by every test in the run."""
+    was = shape.REAL
+    shape.REAL = False
+    yield
+    shape.REAL = was
 
 FIX = json.loads((Path(__file__).parent / "fixtures" / "truth_place.json").read_text())
 GROUND_TOL, LOW_TOL = 1.0, 1.0

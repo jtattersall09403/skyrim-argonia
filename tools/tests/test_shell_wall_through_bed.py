@@ -14,15 +14,13 @@ def _reg(name, boxes):
             "hi": v.max(0).tolist(), "kind": "static"}
 
 
-BED = [([-300, -121, 40], [-120, -20, 42]),                                   # a thin frame top over air
-       ([-300, -121, 0], [-290, -111, 40]), ([-130, -30, 0], [-120, -20, 40])]  # two legs
+BED = [([-300, -98, 40], [-120, -20, 44]),                                    # the frame, its rail at y -98
+       ([-300, -121, 0], [-290, -111, 80]), ([-130, -121, 0], [-120, -111, 80])]  # posts past the rail (Home23)
 
 
-def test_a_timber_through_a_thin_bed_cuts_it(monkeypatch):
-    real = interiors.cut_depth
-    # the bed's own skin dips into the timber (Home23's frame did): the solid test runs, and finds no shell point
-    # inside the bed's thin frame; the timber's standing face through the bed's plan must still be the cut
-    monkeypatch.setattr(interiors, "cut_depth", lambda a, b, m=4.0, **k: max(real(a, b, m, **k), 10.0))
+def test_a_timber_through_a_thin_bed_cuts_it():
+    # Home23's shape: the bed's posts stand in the timber, its frame stops at the timber's face, so no shell point lies
+    # inside the bed's solid; the timber's standing face through the bed's plan is the cut
     shell = _reg("test/wallbed/room.nif", [([-400, -400, -10], [400, 400, 0]),     # the floor
                                          ([-400, -110, 0], [400, -95, 300])])    # a wall timber, y -110..-95
     bed = _reg("test/wallbed/bed.nif", BED)
