@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T150916",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "the moon-sugar sack out of the cellar pier onto the open floor at the stair foot",
+ "at": "2026-12-20T15:09:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK007XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -590.0,
+     115.0,
+     -42.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -590.0,
+     50.0,
+     -42.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T15:09:16Z"
+  }
+ ]
+}

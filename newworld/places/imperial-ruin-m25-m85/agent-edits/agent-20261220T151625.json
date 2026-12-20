@@ -1,0 +1,505 @@
+{
+ "save_id": "agent-20261220T151625",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "14 seam dressings the kit ground's lowering left under the channel's water removed; the cattail before the cellar's way out removed",
+ "at": "2026-12-20T15:16:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1155XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1155XCPLACE",
+    "base": "King of the Murkmire.esp:03A8A9",
+    "kind": "rock",
+    "pos": [
+     -232195.0,
+     -9100.0,
+     -87.812
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -20.0
+    },
+    "why": "a stone half sunk in the bank at the viaduct's south end (owner #131: seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1167XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1167XCPLACE",
+    "base": "King of the Murkmire.esp:03A8A9",
+    "kind": "rock",
+    "pos": [
+     -231730.0,
+     -8965.0,
+     -111.812
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -25.0
+    },
+    "why": "a stone half sunk: the bank at the viaduct's south landing, dressed along the parapet's foot (owner #131: seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1168XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1168XCPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -231725.0,
+     -8925.0,
+     -104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern: the bank at the viaduct's south landing, dressed along the parapet's foot (owner #131: seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1169XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1169XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE247",
+    "kind": "groundcover",
+    "pos": [
+     -232235.0,
+     -9070.0,
+     -101.312
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds at the waterline: the bank at the viaduct's south landing, dressed along the parapet's foot (owner #131: seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1170XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1170XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "groundcover",
+    "pos": [
+     -232250.0,
+     -9020.0,
+     -100.375
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "marsh grass: the bank at the viaduct's south landing, dressed along the parapet's foot (owner #131: seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1187XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1187XCPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -231793.0,
+     -11408.0,
+     -96.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fern: the bank at the viaduct's landing south of the channel, dressed along the parapet's foot (owner #131: seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1188XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1188XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231748.0,
+     -11393.0,
+     -30.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "cattail grass: the bank at the viaduct's landing south of the channel, dressed along the parapet's foot (owner #131: seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1191XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1191XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE247",
+    "kind": "groundcover",
+    "pos": [
+     -231300.0,
+     -11225.0,
+     -65.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds: the bank at the viaduct's landing south of the channel, dressed along the parapet's foot (owner #131: seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK151XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK151XCPLACE",
+    "base": "Skyrim.esm:0B8A6C",
+    "kind": "tree",
+    "pos": [
+     -231278.9,
+     -11191.9,
+     -31.937
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05433
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at a viaduct's bank (owner, chat 2026-12-19: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK156XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK156XCPLACE",
+    "base": "Skyrim.esm:0B8A6C",
+    "kind": "tree",
+    "pos": [
+     -231932.5,
+     -8335.5,
+     -103.781
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.30383
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at a viaduct's bank (owner, chat 2026-12-19: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK160XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK160XCPLACE",
+    "base": "Black Marsh North.esp:0377FB",
+    "kind": "plant",
+    "pos": [
+     -231865.1,
+     -10671.3,
+     -108.431
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.64577
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at a viaduct's bank (owner, chat 2026-12-19: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK161XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK161XCPLACE",
+    "base": "Skyrim.esm:0B8A6C",
+    "kind": "tree",
+    "pos": [
+     -231453.1,
+     -10552.4,
+     -99.269
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35619
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing at a viaduct's bank (owner, chat 2026-12-19: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK851XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK851XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -231869.5,
+     -8352.02,
+     -99.844
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.24173
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK852XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK852XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231709.35,
+     -11295.25,
+     -63.409
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29284
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-20T15:16:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1057XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1057XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -229941.3,
+     -14044.16,
+     361.584
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11453
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-20T15:16:25Z"
+  }
+ ]
+}
