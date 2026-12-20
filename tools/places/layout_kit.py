@@ -529,7 +529,10 @@ def open_space(lv):
     # and any other free space a person could stand in (a cell behind its gate, a vault past a shut door): 0.6 m
     # clear across somewhere in it, which the inside of a wall's solid never is
     wide = ndimage.distance_transform_edt(lab > 0) * CELL >= 0.3
-    ids |= set(np.unique(lab[wide]).tolist())
+    air, _ = ndimage.label(~solid)   # but never the ground outside the walls: what the grid's rim reaches round
+    rim = set(np.unique(np.concatenate([air[0], air[-1], air[:, 0], air[:, -1]])).tolist()) - {0}   # the solid
+    outside = np.isin(air, sorted(rim))
+    ids |= set(np.unique(lab[wide]).tolist()) - set(np.unique(lab[outside & (lab > 0)]).tolist())
     OPEN[lv] = (np.isin(lab, sorted(ids - {0})), lo)
     return OPEN[lv]
 
@@ -812,6 +815,9 @@ def own(s, o):
     for role in roles_of(s):
         if o["id"] in ("kit:" + role, f"kit: attendant of {role}") or o["id"] in shared(role):
             return True   # who attends a filled pitch stands at the thing's own front
+    if roles_of(s) and o["id"].startswith("kit: check "):
+        return True   # a check point by a reserve: whether a person still stands there is the walk's body test
+
     return False
 
 
@@ -1476,7 +1482,7 @@ def new_slot(it):
     P = local.reshape(-1, 3)
     s = dict(id=it["id"], role=it.get("role") or it["id"], position=[0.0, 0.0, 0.0, 0.0],
              extent=(P.max(0) - P.min(0)).tolist(), local=local, kind="object", advisory=False, sillLift=0,
-             on=it.get("on"), fills=it.get("fills"))
+             on=it.get("on"), fills=it.get("fills"), takes=it.get("takes"))
     if it.get("yaw") is not None:
         s["position"][3] = math.radians(float(it["yaw"]))
         it["yaw_set"] = True
@@ -1604,6 +1610,14 @@ if city is not None:
 else:
     marks, lines = {"arrival": [float(v) for v in room["arrival"][:3]]}, {}
     marks.update({k: [float(x) for x in v[:3]] for k, v in room.get("checks", {}).items()})
+# a reserve taken to another place in the room (a real bed on a wall for the kit's bedroll) has no station where the
+# reserve was: its user stands at the thing's own side, declared with the thing
+moved = {r for sl in slots for r in ([sl["takes"]] if isinstance(sl.get("takes"), str) else sl.get("takes") or [])}
+for role in moved:
+    for k in (role, role + "Access", "kit:" + role, "kit:" + role + "Access"):
+        marks.pop(k, None)
+        lines.pop(k, None)
+res["reserves_taken"] = sorted(moved)
 marks.update({q["id"]: [q["position"][0], q["position"][1], q["position"][2] - 0.03] for q in users})
 marks.update({"way: " + str(p.get("name") or n): [float(x) for x in p["at"][:3]]
               for n, p in enumerate(job.get("keep_free") or [])})
