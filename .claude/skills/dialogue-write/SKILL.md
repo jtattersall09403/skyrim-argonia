@@ -316,6 +316,13 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   from the one before: a claim, its answer, what is at stake, then the ruling, the agreement or where it is left. A
   hearing's elder is addressed as elder and rules in words a stranger follows, with the reason. Afterwards a stranger
   could say what the exchange was about and who wanted what. The writer's listener read (section 6) checks it.
+- **Magic as the people know it.** Argonians speak of magic as folk practice (a tree is heard, a healer mends, the
+  Naga spit sludge); only a foreigner says "school" or "Mysticism" (`story/lore/topics/magic-practice.md`), and the
+  speaker's culture's row of `newworld/sources/magic/magic.json` says what its people cast, sell and teach.
+- **Urgency is in the words.** Where a task cannot wait, the giver says why it matters now and what changes if the
+  player waits; where it can wait, nothing pretends otherwise.
+- **A lie or a shortcut is plain in its prompt.** A player line that lies, threatens or skips a step reads as one
+  ("Tell him the jar was empty." "Pay the toll and skip the search."), so it is never taken by accident.
 - **A thing that was there from the start may already be taken**: "it was left there", never "it still lies there".
 - **A giver's briefing of the task is four short paragraphs at most**; the rest is told by the people on the spot.
 - **One topic per speaker**: a line several people share is one topic each.

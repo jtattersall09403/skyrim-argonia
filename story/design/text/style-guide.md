@@ -152,8 +152,11 @@ Rule of thumb: **if a hundred of them exist, it is lowercase.**
 
 ### 1.4 Numbers, dates, currency
 
-- Spell out one to ten in prose; numerals above, and always for coin, distance,
-  counts of things the player must track.
+- Spoken lines (talk, quest lines, scenes, a book read aloud) say every number
+  in words, round numbers and simple combinations too; digits only for an
+  exact awkward figure, a ledger total or a date (owner, 2026-12-11; B74).
+  Prompts may use numerals for an exact amount handed over; journal text uses
+  numerals for exact counts, gold and dates, words under ten for the flow.
 - Currency: **"drakes" colloquially in a mouth, "gold" mechanically in system
   text** — Morrowind's own split ("Here's 200 drakes." — **Morrowind:Caius
   Cosades**).
@@ -676,6 +679,8 @@ voice rules deliberately stop.
    different **race** or a different **region**, they belong to none
    ([culture-registers.md](culture-registers.md) §0 — voice = race +
    upbringing + region + faction).
-3. Run the review pass ([review-process.md](review-process.md)) — a *different*
-   agent, via the `text-review` skill (`.claude/skills/text-review/SKILL.md`).
-   A writer will not catch its own register.
+3. Dialogue, journal text and quest lines are written once and read by no
+   other agent (owner, 2026-12-20): read your own lines back against this guide,
+   the style core and the registers, and run the linter, before returning
+   (dialogue-write sections 5 and 6). Record prose goes to the `text-review`
+   skill.

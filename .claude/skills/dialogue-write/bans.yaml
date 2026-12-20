@@ -556,7 +556,7 @@
   detect: review
 - id: B46-numerals
   rule: >-
-    One to ten in words, numerals above and for coin; a lone digit 1 to 9 in speech is a fault.
+    A lone digit 1 to 9 in speech is a fault; every spoken number is in words (B74 judges the rest).
   bad:
     - It is 3 days to the weir.
   good:
@@ -841,3 +841,13 @@
     - The elders keep away from it.
   scope: set
   detect: '(?i)\b(?:nobody|no one)\b'
+
+- id: B78-no-jarl
+  rule: >-
+    No line of ours names a Jarl, a Thane, a hold of Skyrim or Skyrim itself: our guards and people speak the place's
+    own law and rulers (owner, 2026-12-06: "I noticed guards saying 'by order of the Jarl, stop right there'").
+  bad:
+    - Stop right there, by order of the Jarl.
+  good:
+    - Stop there. The elders will judge what you owe.
+  detect: '\b(?:Jarls?|Thanes?|Skyrim)\b'

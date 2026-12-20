@@ -73,9 +73,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    A quest's ask-around topic (blocks.md "Ask around") is the quest's too: a newly drafted place within reach of a
    place a quest sends the player to gets the topic for the people the rule picks (`python3 -m
    tools.questform.askaround pick <record> <stage>`), written as that quest's lines.
-7. **Magic as the people know it.** The brief carries the culture's row of `newworld/sources/magic/magic.json`
-   (what its people cast, sell and teach, its hostiles' magic) and the place's `communion` row. People speak of it as folk practice: a tree is heard, a healer mends, the Naga spit sludge. Only foreigners say
-   "school" or "Mysticism" (`story/lore/topics/magic-practice.md`). The minder alone tells the deed.
+7. **Magic as the people know it** (dialogue-write section 4). The writer reads the culture's row of `newworld/sources/magic/magic.json`
+   and the place's `communion` row; the minder alone tells the deed.
 8. **The place's idea is the frame.** Every person's lines sit inside the record's `idea` and `conflict` notes
    (the brief quotes them). Each person's `news` notes are theirs alone, told under `talk.news` (menu "Local news")
    in their own voice, from what they saw or were told; news never starts a quest (that is a rumour, rule 6). A person

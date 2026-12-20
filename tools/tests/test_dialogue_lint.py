@@ -152,3 +152,9 @@ def test_b75_days_on_a_thing():
     assert hits("B75-days-on-a-thing", "He spent forty days on the nets.")
     assert not hits("B75-days-on-a-thing", "You owe twenty days of labour on the estate.")
     assert not hits("B75-days-on-a-thing", "She works on the estate.")
+
+
+@pytest.mark.parametrize("row,hit", [("Stop right there, by order of the Jarl.", True), ("You came up from Skyrim?", True),
+                                     ("Stop there. The elders will judge what you owe.", False)])
+def test_b78_no_jarl(row, hit):
+    assert bool(hits("B78-no-jarl", row)) == hit

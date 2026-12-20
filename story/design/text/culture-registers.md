@@ -51,7 +51,7 @@ below is syntax, address terms, or subject matter.
 **Formality is a layer of its own: contractions follow the person.** Each
 layer pushes formality up or down, and the voice sheet settles it. Up: an
 institution on duty (§4), a devout or priestly speaker, a cold disposition,
-the race rate below for Argonians and Khajiit. Down: a chatty or rambling
+a highbrow speaker (`register: formal`). Down: a chatty or rambling
 `chatter`, manual or trade work, a warm disposition, the coast and fringe
 idiom (§3.1). A chatty beach buyer says "I'm", "doesn't", "it's"; a temple
 clerk may say "I am". "Does not" and "I am" in an informal mouth is the
@@ -68,7 +68,7 @@ short clauses. How much a person says is the voice sheet's `chatter`
 |---|---|
 | topic answer, median per place | local and role 22 words or more; rumour 25; newcomer and faction 28 |
 | terse speakers | at most a quarter of a place |
-| contractions | Argonian and Khajiit: at most 4 percent of answers contract (Morrowind's rate for both; the writer plan shares a place's allowance, so most of them contract in none); everyone else 6 or more per 100 words |
+| contractions | almost everyone contracts; full forms only for a formal setting or a highbrow speaker (`register: formal`); Argonian and Khajiit contract less often than others, never not at all (B06) |
 | answers that ask or aside to the listener | 1 in 12 or more |
 | sentence length | varied, standard deviation 5 words or more per place |
 
@@ -164,11 +164,10 @@ in the table above. Fault: an Imperial ferryman says "Walker, the ford is
 up." Fix: "Citizen, the ford is up." Ceiling: no *walker* outside those
 sheets.
 
-Contraction rate is set by the people layer, not by the region. Argonians
-and Khajiit almost never contract in any zone: Morrowind contracts about
-4 percent of their lines, so a place's Argonian answers, and its Khajiit
-answers, each contract in at most 4 percent of them, rounded up. Other peoples contract 6 or more times per
-100 words, as speech does (§0 table). Fault: a Riverwalk Argonian with
+Almost everyone contracts; only a very formal setting or a highbrow speaker
+(a daedra, a god, a person whose row is `register: formal`) speaks without
+(owner, 2026-12-11; B06). Race sets how often within that, never whether: an
+Argonian or Khajiit speaker contracts less than a chatty Imperial, but contracts. Fault: a Riverwalk Argonian with
 "Ford's high, I don't cross, it's not mine to cross" because the zone
 is Dunmer. Fix: "The ford is high this week. I do not cross it. I would
 not send you over either." Fault the other way: an Imperial clerk
