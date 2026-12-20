@@ -327,7 +327,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) moves the ground across the waterline")
     from tools.places.draft import landshare                # one value per vertex across places; the kit edge's feather
     others = landshare.neighbours(place_id, places, land)
-    bad += landshare.clashes(place_id, land, others) + landshare.feather_faults(land, others)
+    mine, intake = landshare.clashes(place_id, land, others)
+    bad += mine + landshare.feather_faults(land, others)
+    summary["land_kit_clashes"] = intake      # two places' kit rows disagree: the intake's finding, each place's agent cures it
     summary["patch_cells"], summary["patch_points"] = len(land), points
     summary["patch_largest"] = max((abs(v[2]) for p in land for v in p["verts"]), default=0.0)
 

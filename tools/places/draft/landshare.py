@@ -47,22 +47,27 @@ def neighbours(place_id: str, places: Path, rows: list[dict]) -> dict[str, list[
     return out
 
 
-def clashes(place_id: str, rows: list[dict], others: dict[str, list[dict]]) -> list[str]:
-    """One line per vertex written with two values: within this place (two cells' copies differ) or between this
-    place and a neighbour (each writes its own copy)."""
-    bad = []
+def clashes(place_id: str, rows: list[dict], others: dict[str, list[dict]]) -> tuple[list[str], list[str]]:
+    """(this place's faults, the intake's findings): one line per vertex written with two values. Two cells' copies
+    within this place that differ, and a row of this place's own hand (not `by: "kit"`) that differs from a neighbour,
+    are this place's to cure. Two places' kit rows that disagree are the kit intake's finding on main, cured in each
+    place's rows by its own agent, so they never block one place's work."""
+    bad, found = [], []
     ours = summed(rows)
+    kit_ours = summed([r for r in rows if r.get("by") == "kit"])
     for g, cells in sorted(ours.items()):
         if len(set(cells.values())) > 1:
             bad.append(f"land vertex {g[0]},{g[1]} is written with two values in {place_id}'s own cells: "
                        f"{sorted(cells.items())}: write the one value in every cell that holds it")
     for other, theirs in sorted(others.items()):
+        kit_theirs = summed([r for r in theirs if r.get("by") == "kit"])
         for g, cells in sorted(summed(theirs).items()):
             if g in ours and set(ours[g].values()) != set(cells.values()):
-                bad.append(f"land vertex {g[0]},{g[1]} is {sorted(set(ours[g].values()))} in {place_id} and "
-                           f"{sorted(set(cells.values()))} in {other}: agree one value (the kit's LAND.npz where "
-                           f"both hold the kit's ground, skill place-kit-intake) and write it in both")
-    return bad
+                line = (f"land vertex {g[0]},{g[1]} is {sorted(set(ours[g].values()))} in {place_id} and "
+                        f"{sorted(set(cells.values()))} in {other}: agree one value (the kit's LAND.npz where "
+                        f"both hold the kit's ground, skill place-kit-intake) and write it in both")
+                (found if g in kit_ours and g in kit_theirs else bad).append(line)
+    return bad, found
 
 
 def kit_edge(rows: list[dict], others: dict[str, list[dict]] | None = None) -> tuple[dict, dict]:

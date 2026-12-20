@@ -12,13 +12,16 @@ def test_one_vertex_two_values_across_places_is_refused(tmp_path):
         (tmp_path / name).mkdir()
         (tmp_path / name / "land.jsonl").write_text(json.dumps({"cell": [-1, 0], "by": "kit", "verts": [[11, 32, dz]]}))
     others = L.neighbours("us", tmp_path, ours)
-    bad = L.clashes("us", ours, others)
-    assert len(bad) == 1 and "in b" in bad[0]
+    bad, found = L.clashes("us", ours, others)
+    assert not bad and len(found) == 1 and "in b" in found[0]     # two kit rows: the intake's finding
+    hand = [{"cell": [0, 0], "by": "agent", "verts": [[11, 0, 96.0]]}]
+    bad, found = L.clashes("us", hand, others)
+    assert len(bad) == 1 and "in b" in bad[0]                     # a row of our hand: ours to cure
 
 
 def test_one_vertex_two_values_in_ones_own_cells_is_refused():
     rows = [{"cell": [0, 0], "verts": [[0, 0, 8.0]]}, {"cell": [-1, 0], "verts": [[0, 32, 16.0]]}]
-    assert L.clashes("us", rows, {})
+    assert L.clashes("us", rows, {})[0]
 
 
 def test_a_feather_eases_from_the_kit_edge_and_falls_away():
