@@ -9,7 +9,23 @@
   "why": "score 112 = metropolis 40 + importance 5 25 + population 55 17 + trade 24 (3 roads, major, boat stop, 5 traders) + economy +6 (+trade +market) -> P5 Rich; ceiling T5 (friendly: its people's own goods, its wealth's T5; reward band D0 T1)"
  },
  "goods": [],
- "containers": [],
+ "containers": [
+  {
+   "ref": "gideon.LOOK232BQPLACE",
+   "space": "Home21",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 15,
+   "items": [],
+   "why": "the household store of Pullus Deeh (W2 Poor, head of 1), the arcade baker, the small chest in his loft by his bed: gold 15; best tier T1; owned and unlocked. The food barrel and the flour sacks keep their set dressing only (one store a household)",
+   "cites": [
+    "place_wealth:gideon",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ],
+   "owner_household": "gideon.household.Home21"
+  }
+ ],
  "loose": [],
  "possessions": [
   {
