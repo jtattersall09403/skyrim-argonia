@@ -274,6 +274,10 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
 ENDFILL = 12.0                                       # roadkit_kit.ENDFILL: a route end's made ground, metres
 MADE_HIGH = 2.5 * UPM   # the highest a road over the water at its end is carried on made ground
 MADE_DEEP = 1.0 * UPM                                # made ground is raised from shallows no deeper than this
+SURF_HALF = 248.0       # units, measured on the Road* bodies' real triangles (rp.surface_world): the surface's half-width
+RIM_DROP = 45.0         # units: how far the skirt's rim (rp.rim, 480 u out) lies under the surface
+BEND_OFF = 2.0 * UPM    # how far a held straight body stands off its road's spine on a bend, at most
+SEAT_HELD = 0.25 * UPM  # the land under a road of held pieces this far below its level (Skyrim's 0.10-0.36 m)
 RIM_STEP = 5.0          # units: a road of held pieces asks the land up wherever its pieces' skirt would stand over it
                         # more than this (roadpieces.RIM_GAP's body gap): its skirt goes into the land, never over it
 LEVELS = REPO / "newworld/sources/roads/levels"     # each kit route's level line, committed: the settle's result
@@ -679,7 +683,12 @@ def route_asks(G, L: dict) -> dict:
     # beside a road of held pieces the land comes up past its pieces' skirt (EDGE_SEAT above the level), so between
     # two ground vertices no rim stands over the land
     if L.get("settled"):    # the body's surface keeps its seat a vertex past its edge; the skirt beyond goes in
-        seat = np.where(dist[k] <= (width / 2 + 1.83) * UPM, SEAT, -EDGE_SEAT)
+        # the land is a 128-unit grid: every vertex of a triangle that reaches the body's surface (its half-width
+        # SURF_HALF and a cell's diagonal) is cut to the level less the bed; past them the land comes up to the
+        # skirt's rim (RIM_DROP under the surface) and EDGE_SEAT over it, so the rim goes into the land
+        # a straight body on a bend stands up to BEND_OFF off the spine, and on a slope its surface up to SEAT_HELD
+        # under the spine's level there (measured, route 78: 1.8 m off, 0.2 m under)
+        seat = np.where(dist[k] <= SURF_HALF + 128.0 * math.sqrt(2.0) + BEND_OFF, SEAT_HELD, RIM_DROP - EDGE_SEAT)
     else:
         seat = np.where(dist[k] <= width / 2 * UPM, SEAT, EDGE_SEAT)
     top = prof[j[k]]
@@ -689,7 +698,9 @@ def route_asks(G, L: dict) -> dict:
         dn, jn = cKDTree(s).query(pts[k], k=24)            # level_spine samples a metre apart: 24 reach past a vertex
         jn = np.minimum(jn, len(prof) - 1)
         pn = np.where(dn <= dist[k][:, None] + 1.83 * UPM, prof[jn], -np.inf)
-        top = np.where(span[jn].any(1), pn.max(1), top)   # only beside a crossing's end (a deck's level)
+        # beside a crossing's end, and only past the body's surface (where the land meets the skirt's rim)
+        outer = dist[k] > SURF_HALF + 128.0 * math.sqrt(2.0) + BEND_OFF
+        top = np.where(span[jn].any(1) & outer, pn.max(1), top)
     dz = (top - seat) - land
     ij = np.column_stack([gx.ravel()[k], gy.ravel()[k]])
     for (a_, b_), c_ in zip(ij, dz + CUT_OVER):     # every vertex a road reaches is held under that road's level
@@ -718,7 +729,7 @@ def ground_patches(redo=()) -> dict:
     tgt: dict = {}                                   # (vx, vy) global vertex -> (dz, route)
     caps: dict = {}                                  # a vertex a road covers: the most it may rise
     worked: list = []
-    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH, ENDFILL, MADE_DEEP, MADE_HIGH, RIM_STEP]) +
+    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH, ENDFILL, MADE_DEEP, MADE_HIGH, RIM_STEP, SURF_HALF, RIM_DROP, BEND_OFF, SEAT_HELD]) +
                            codekey.defs_code("tools.newworld.roadkit", ("route_asks", "level_spine"))).encode()).hexdigest()[:12]
     cache_dir = OUTDIR / "asks"
     cache_dir.mkdir(parents=True, exist_ok=True)
