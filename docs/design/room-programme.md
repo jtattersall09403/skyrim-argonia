@@ -6,6 +6,34 @@ cave, and every kind a place brings that is not on that list. `place-dressing` (
 for what a room holds; `place-look` (Placing a thing) says how each thing is put in; [room goods](room-goods.md) says
 which ware and soft goods a culture and wealth band use; `place-stock` says what a container and a trader hold.
 
+## The whole building first
+
+A room is part of a building, and the building is planned before any room of it. One building plan covers every
+floor and every interior cell that belongs to it (the ground floor, lofts and upper floors, a cellar, a back room,
+a dungeon or vault beneath, a yard or stall outside that the household works), read from the kit's or the source's
+own records of which cells share a building and how they join (stairs, hatches, load doors).
+
+The building plan says:
+
+- who lives and works in the building, all of them, and the building's culture and wealth, decided once for all
+  its rooms (below);
+- what the building does, and each activity given to one place: where the trade is worked, where goods come in
+  and are stored, where they are sold, where the household cooks, eats, sleeps, washes and keeps its own things,
+  where a guest or a customer may go and where they may not. Nothing is planned twice (one kitchen, one store of
+  flour, each sleeper one bed) and nothing the household needs is missing because each room assumed another held
+  it;
+- how the parts connect: the way a person walks through a day (bed, hearth, work, door), the way goods move
+  (door, store, work, counter), which doors and stairs must stay clear for those ways, and what a visitor sees
+  first on entering each cell;
+- what differs by level: public below and private above, stores and anything hidden in the cellar, the best
+  things where the household lives and not where strangers stand;
+- what is shared across cells: the same ware and the same hand throughout, light and fuel, keys and locks, and
+  the story's or a quest's things placed where the building's logic would put them.
+
+Each room's plan then takes its share from the building plan. A building of one room has a building plan of a few
+lines; it is still written, because it names what the household does elsewhere (works at a stall, eats at the
+lodge) and so what this room does not hold.
+
 ## Measure the kind of room first
 
 Nobody furnishes a kind of room from memory. Before a room of a kind is planned, read what people have put in
