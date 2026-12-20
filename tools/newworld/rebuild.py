@@ -512,7 +512,7 @@ STAGES: tuple[Stage, ...] = (
           checks=((PY, "-m", "tools.newworld.roadkit", "check", "out/newworld/roadkit", "--out", PLUGIN),),
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
-                 "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py",
+                 "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py",
                  "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/nif.py",
