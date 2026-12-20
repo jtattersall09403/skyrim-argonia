@@ -36,3 +36,15 @@ def test_lint_b13_matches_the_check():
                       ("two houses south", False), ("a short way north", False)]:
         assert bool(re.search(ban["detect"], line)) is hit, line
         assert bool(tr.COUNT.search(line)) is hit, line
+
+
+def test_renames_need_no_retired_bmv_mapfix_file():
+    """The BM&V plugin content is retired (58f7a55ca) and MapFix.cs with it; a route's names come from our world's
+    name_place edits alone, so renames() never reads that file."""
+    class W:
+        def rows(self, kind):
+            class E:
+                kind = "name_place"
+                description = "BM&V's 'Docks' named Soulrest"
+            return [E()]
+    assert tr.renames(W()) == {"Docks": "Soulrest"}
