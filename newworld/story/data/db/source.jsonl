@@ -62,6 +62,8 @@
 {"id":"cite-place-give-helstrom-6","kind":"reasoning","title":"place_give:helstrom/6","locator":"place_give:helstrom/6"}
 {"id":"cite-place-give-helstrom-7","kind":"reasoning","title":"place_give:helstrom/7","locator":"place_give:helstrom/7"}
 {"id":"cite-place-give-helstrom-8","kind":"reasoning","title":"place_give:helstrom/8","locator":"place_give:helstrom/8"}
+{"id":"cite-place-give-imperial-ruin-m25-m85-1","kind":"reasoning","title":"place_give:imperial-ruin-m25-m85/1","locator":"place_give:imperial-ruin-m25-m85/1"}
+{"id":"cite-place-give-imperial-ruin-m25-m85-3","kind":"reasoning","title":"place_give:imperial-ruin-m25-m85/3","locator":"place_give:imperial-ruin-m25-m85/3"}
 {"id":"cite-place-give-jal-veesa-0","kind":"reasoning","title":"place_give:jal-veesa/0","locator":"place_give:jal-veesa/0"}
 {"id":"cite-place-give-jal-veesa-1","kind":"reasoning","title":"place_give:jal-veesa/1","locator":"place_give:jal-veesa/1"}
 {"id":"cite-place-give-jal-veesa-10","kind":"reasoning","title":"place_give:jal-veesa/10","locator":"place_give:jal-veesa/10"}
@@ -82,6 +84,9 @@
 {"id":"cite-place-give-outpost-m6-m66-4","kind":"reasoning","title":"place_give:outpost-m6-m66/4","locator":"place_give:outpost-m6-m66/4"}
 {"id":"cite-place-give-outpost-m6-m66-6","kind":"reasoning","title":"place_give:outpost-m6-m66/6","locator":"place_give:outpost-m6-m66/6"}
 {"id":"cite-place-give-tribal-camp-m2-m68-1","kind":"reasoning","title":"place_give:tribal-camp-m2-m68/1","locator":"place_give:tribal-camp-m2-m68/1"}
+{"id":"cite-place-note-gideon-conflict","kind":"reasoning","title":"place_note:gideon/conflict","locator":"place_note:gideon/conflict"}
+{"id":"cite-place-note-gideon-economy","kind":"reasoning","title":"place_note:gideon/economy","locator":"place_note:gideon/economy"}
+{"id":"cite-place-note-gideon-people","kind":"reasoning","title":"place_note:gideon/people","locator":"place_note:gideon/people"}
 {"id":"cite-place-note-giovesse-dangers","kind":"reasoning","title":"place_note:giovesse/dangers","locator":"place_note:giovesse/dangers"}
 {"id":"cite-place-note-giovesse-economy","kind":"reasoning","title":"place_note:giovesse/economy","locator":"place_note:giovesse/economy"}
 {"id":"cite-place-note-giovesse-hooks","kind":"reasoning","title":"place_note:giovesse/hooks","locator":"place_note:giovesse/hooks"}
@@ -96,8 +101,6 @@
 {"id":"cite-place-note-helstrom-look","kind":"reasoning","title":"place_note:helstrom/look","locator":"place_note:helstrom/look"}
 {"id":"cite-place-note-helstrom-people","kind":"reasoning","title":"place_note:helstrom/people","locator":"place_note:helstrom/people"}
 {"id":"cite-place-note-helstrom-present","kind":"reasoning","title":"place_note:helstrom/present","locator":"place_note:helstrom/present"}
-{"id":"cite-place-give-imperial-ruin-m25-m85-1","kind":"reasoning","title":"place_give:imperial-ruin-m25-m85/1","locator":"place_give:imperial-ruin-m25-m85/1"}
-{"id":"cite-place-give-imperial-ruin-m25-m85-3","kind":"reasoning","title":"place_give:imperial-ruin-m25-m85/3","locator":"place_give:imperial-ruin-m25-m85/3"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-dangers","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/dangers","locator":"place_note:imperial-ruin-m25-m85/dangers"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-hooks","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/hooks","locator":"place_note:imperial-ruin-m25-m85/hooks"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-present","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/present","locator":"place_note:imperial-ruin-m25-m85/present"}
@@ -599,6 +602,3 @@
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-tzel-haar","kind":"uesp","title":"Lore:Tzel-Haar (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Tzel-Haar","url":"https://en.uesp.net/w/index.php?search=Tzel-Haar"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-uzu-tegh","kind":"uesp","title":"Lore:Uzu-Tegh (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Uzu-Tegh","url":"https://en.uesp.net/w/index.php?search=Uzu-Tegh"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-yalugo","kind":"uesp","title":"Lore:Yalugo (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Yalugo","url":"https://en.uesp.net/w/index.php?search=Yalugo"}
-{"id":"cite-place-note-gideon-conflict","kind":"reasoning","title":"place_note:gideon/conflict","locator":"place_note:gideon/conflict"}
-{"id":"cite-place-note-gideon-economy","kind":"reasoning","title":"place_note:gideon/economy","locator":"place_note:gideon/economy"}
-{"id":"cite-place-note-gideon-people","kind":"reasoning","title":"place_note:gideon/people","locator":"place_note:gideon/people"}

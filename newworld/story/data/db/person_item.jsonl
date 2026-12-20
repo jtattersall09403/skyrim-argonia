@@ -432,6 +432,30 @@
 {"person_id":"helstrom.YZJDRDTCVBY1H416H6H5M1WW9T","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F67","count":1,"worn":true,"why":"reed-sorter: fibre boots for the wet ground of the work (each person of the city dressed as their own, not a copy of a neighbour's)"}
 {"person_id":"helstrom.YZJDRDTCVBY1H416H6H5M1WW9T","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F69","count":1,"worn":true,"why":"reed-sorter: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"}
 {"person_id":"helstrom.YZJDRDTCVBY1H416H6H5M1WW9T","item_id":"Skyrim.esm:00000F","count":7,"worn":false,"why":"carried gold, 2-10 for W2 Poor"}
+{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Cyrodiilic Thief.esp:000873","count":1,"worn":true,"why":"its boots"}
+{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Cyrodiilic Thief.esp:000874","count":1,"worn":true,"why":"its gloves"}
+{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Dawnguard.esm:000801","count":1,"worn":true,"why":"a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows"}
+{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Dawnguard.esm:000BB3","count":24,"worn":false,"why":"his bolts for the crossbow"}
+{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Pirates Wield Cutlasses.esp:000D63","count":1,"worn":true,"why":"a cutlass at his belt (kit pirate)"}
+{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Skyrim.esm:00000F","count":6,"worn":false,"why":"his share, carried"}
+{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Skyrim.esm:03619E","count":1,"worn":true,"why":"a plain leather cuirass (kit pirate: leather; the Cyrodiilic jerkin's mesh has unskinned vertices)"}
+{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Dawnguard.esm:000801","count":1,"worn":true,"why":"a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows"}
+{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Dawnguard.esm:000BB3","count":30,"worn":false,"why":"her bolts for the crossbow"}
+{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"PrvtI_ArgonianWeapons.esp:00083F","count":1,"worn":true,"why":"an Argonian fish knife at her belt: she grew up on the channels (backstory)"}
+{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Skyrim.esm:00000F","count":7,"worn":false,"why":"her share, carried"}
+{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Skyrim.esm:013920","count":1,"worn":true,"why":"leather boots"}
+{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Skyrim.esm:01D4EC","count":1,"worn":false,"why":"a torch for the channels after dark"}
+{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Skyrim.esm:03619E","count":1,"worn":true,"why":"a plain leather cuirass, the marsh's own make, for poling a boat (kit pirate: leather)"}
+{"person_id":"imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29","item_id":"Skyrim.esm:00000F","count":2,"worn":false,"why":"his share, carried"}
+{"person_id":"imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29","item_id":"Skyrim.esm:013920","count":1,"worn":true,"why":"leather boots"}
+{"person_id":"imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29","item_id":"Skyrim.esm:01397E","count":1,"worn":true,"why":"an iron dagger, the short blade MN06 gives him"}
+{"person_id":"imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29","item_id":"Skyrim.esm:03619E","count":1,"worn":true,"why":"a plain leather cuirass for the cellar watch (kit pirate: leather)"}
+{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Pirate Armor.esp:000801","count":1,"worn":true,"why":"a captain's coat: he leads the band"}
+{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Pirate Armor.esp:000803","count":1,"worn":true,"why":"boots"}
+{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Pirate Armor.esp:000805","count":1,"worn":true,"why":"its gloves"}
+{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Pirate Armor.esp:00081D","count":1,"worn":true,"why":"a pirate's sword (kit pirate: corsair)"}
+{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Skyrim.esm:00000F","count":19,"worn":false,"why":"carried gold, 8-25 for W3 Modest"}
+{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Skyrim.esm:03B97C","count":1,"worn":true,"why":"modest: worn jewellery (W3)"}
 {"person_id":"jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E","item_id":"King of the Murkmire.esp:00ADB1","count":1,"worn":true,"why":"the levy's cuirass at T2, light for the marsh: the Saxhleel leather cuirass the weir's wardens of the same levy wear, of the same Wamasu-hide set as the boots and hood (the set's robe is withdrawn: the game drew slabs from its wearer and crashed equipping it, #118; Naga leathers are the Naga's dress, never the town levy's)"}
 {"person_id":"jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E","item_id":"King of the Murkmire.esp:00ADB4","count":1,"worn":true,"why":"the levy's boots at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))"}
 {"person_id":"jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E","item_id":"King of the Murkmire.esp:00ADB8","count":1,"worn":true,"why":"the levy's helmet at T2, light for the marsh (from a neighbour (an import gate or maker, 7 km by road))"}
@@ -554,27 +578,3 @@
 {"person_id":"tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1","item_id":"King of the Murkmire.esp:27F428","count":1,"worn":true,"why":"Saxhleel Tribal Bracers (hide, T1): the hide wraps of the same set"}
 {"person_id":"tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1","item_id":"Skyrim.esm:00000F","count":6,"worn":false,"why":"carried gold, 2-10 for W2 Poor"}
 {"person_id":"tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1","item_id":"Skyrim.esm:01D4EC","count":1,"worn":false,"why":"the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."}
-{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Cyrodiilic Thief.esp:000873","count":1,"worn":true,"why":"its boots"}
-{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Cyrodiilic Thief.esp:000874","count":1,"worn":true,"why":"its gloves"}
-{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Dawnguard.esm:000801","count":1,"worn":true,"why":"a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows"}
-{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Dawnguard.esm:000BB3","count":24,"worn":false,"why":"his bolts for the crossbow"}
-{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Pirates Wield Cutlasses.esp:000D63","count":1,"worn":true,"why":"a cutlass at his belt (kit pirate)"}
-{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Skyrim.esm:00000F","count":6,"worn":false,"why":"his share, carried"}
-{"person_id":"imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF","item_id":"Skyrim.esm:03619E","count":1,"worn":true,"why":"a plain leather cuirass (kit pirate: leather; the Cyrodiilic jerkin's mesh has unskinned vertices)"}
-{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Dawnguard.esm:000801","count":1,"worn":true,"why":"a crossbow, a foreign weapon in the marsh that the Gideon frontier reaches (materials.json crossbow: pale-green), and the record says smugglers with crossbows"}
-{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Dawnguard.esm:000BB3","count":30,"worn":false,"why":"her bolts for the crossbow"}
-{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"PrvtI_ArgonianWeapons.esp:00083F","count":1,"worn":true,"why":"an Argonian fish knife at her belt: she grew up on the channels (backstory)"}
-{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Skyrim.esm:00000F","count":7,"worn":false,"why":"her share, carried"}
-{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Skyrim.esm:013920","count":1,"worn":true,"why":"leather boots"}
-{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Skyrim.esm:01D4EC","count":1,"worn":false,"why":"a torch for the channels after dark"}
-{"person_id":"imperial-ruin-m25-m85.919KQ7WC3YYTJ9CAEKC85NDFMG","item_id":"Skyrim.esm:03619E","count":1,"worn":true,"why":"a plain leather cuirass, the marsh's own make, for poling a boat (kit pirate: leather)"}
-{"person_id":"imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29","item_id":"Skyrim.esm:00000F","count":2,"worn":false,"why":"his share, carried"}
-{"person_id":"imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29","item_id":"Skyrim.esm:013920","count":1,"worn":true,"why":"leather boots"}
-{"person_id":"imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29","item_id":"Skyrim.esm:01397E","count":1,"worn":true,"why":"an iron dagger, the short blade MN06 gives him"}
-{"person_id":"imperial-ruin-m25-m85.R0RNSA32AAW05JSYQXYG4R5M29","item_id":"Skyrim.esm:03619E","count":1,"worn":true,"why":"a plain leather cuirass for the cellar watch (kit pirate: leather)"}
-{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Pirate Armor.esp:000801","count":1,"worn":true,"why":"a captain's coat: he leads the band"}
-{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Pirate Armor.esp:000803","count":1,"worn":true,"why":"boots"}
-{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Pirate Armor.esp:000805","count":1,"worn":true,"why":"its gloves"}
-{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Pirate Armor.esp:00081D","count":1,"worn":true,"why":"a pirate's sword (kit pirate: corsair)"}
-{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Skyrim.esm:00000F","count":19,"worn":false,"why":"carried gold, 8-25 for W3 Modest"}
-{"person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","item_id":"Skyrim.esm:03B97C","count":1,"worn":true,"why":"modest: worn jewellery (W3)"}
