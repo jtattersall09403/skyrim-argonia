@@ -45,7 +45,7 @@ def _faces(res):
     assert sorted(got) == sorted(FACES) and all(abs(got[k] - FACES[k]) <= 0.06 for k in FACES), got
 
 
-def _run(tmp_path, extra=None, things=THINGS, shell=None, shapes=None):
+def _run(tmp_path, extra=None, things=THINGS, shell=None, shapes=None, checks=None, pieces=None):
     try:
         work, py = layout.kit_python()
     except SystemExit:
@@ -55,7 +55,7 @@ def _run(tmp_path, extra=None, things=THINGS, shell=None, shapes=None):
     np.savez(tmp_path / "room.npz", tris=tris.astype("f"), label=np.zeros(len(tris), np.int32), n_shell=len(shell))
     job = {"things": things, "keep_free": [], "work": str(tmp_path), "out": str(tmp_path / "out.json"),
            "on_ways": [], "name": "fixture", "tris": str(tmp_path / "room.npz"), "outdoors": False,
-           "arrival": [0.0, -1.8, 0.0], "checks": {}}
+           "arrival": [0.0, -1.8, 0.0], "checks": checks or {}, "pieces": pieces or []}
     if shapes:   # a thing's own triangles, about its footprint's middle and underside
         np.savez(tmp_path / "shapes.npz", **{k: v.astype("f") for k, v in shapes.items()})
         job["shapes"] = str(tmp_path / "shapes.npz")
@@ -180,3 +180,12 @@ def test_a_face_under_a_low_soffit_is_kept_whole_and_one_broken_by_a_post_ends_a
     assert len(east) == 2, east
     ends = sorted(v for f in east for v in (f["a"][1], f["b"][1]))
     assert abs(ends[1] + 0.06) <= 0.05 and abs(ends[2] - 0.06) <= 0.05, ends   # each stops at the post's own side
+
+
+def test_a_wall_thing_starts_before_its_face_wherever_its_datum_lies_and_says_what_stands_in_its_way(tmp_path):
+    # the datum is across the room, farther from the face than the room is deep past the bed
+    things = [{"id": "bed", "extent": [1.0, 3.6, 0.6], "walls": {"w2": 0.0}, "near": "arrival"}]
+    bed = _run(tmp_path, None, things)["things"][0]
+    assert bed["result"] == "PLACED" and abs(bed["position"][1] - 0.69) < 0.03 and bed["position"][0] < -1.0, bed
+    res = _run(tmp_path, OLD, [{"id": "press", "extent": [1.0, 0.4, 1.2], "walls": {"w6": 0.0}}], pieces=["old cupboard"])
+    assert "standing there: old cupboard" in res["things"][0]["reasons"][0]["text"], res["things"]

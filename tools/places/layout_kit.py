@@ -64,10 +64,10 @@ if job.get("extra"):
     got = _extra["tris"].astype("f")
     if len(got):
         OBJ = np.concatenate((np.zeros(len(T["render"]), np.int32),
-                              (_extra["obj"] + 1) if "obj" in _extra else np.ones(len(got), np.int32)))
+                              _extra["obj"] if "obj" in _extra else np.zeros(len(got), np.int32)))
         T["render"] = np.concatenate((T["render"], got))
 if OBJ is None or len(OBJ) != len(T["render"]):   # no piece told apart: all that stands is one
-    OBJ = np.ones(len(T["render"]), np.int32)
+    OBJ = np.zeros(len(T["render"]), np.int32)
 OBJ = np.where(np.arange(len(T["render"])) < N_ROOM, 0, OBJ + 1)   # 0: the room's own fabric
 B = {m: (t.min(1), t.max(1)) for m, t in T.items()}
 SHAPES = np.load(job["shapes"]) if job.get("shapes") else {}
@@ -265,6 +265,59 @@ def inside(s):
         ids, counts = np.unique(row[row > 0], return_counts=True)
         n += bool(len(counts) and counts.max() >= 5)
     return n if n > 0.5 * len(P) else 0
+
+
+VOX: list = []
+VCELL = 0.05
+
+
+def vox():
+    """The room's taken space, found once from every real triangle of its fabric and of what stands in it: a 5 cm
+    grid in three dimensions, each cell empty (0), the room's fabric (1) or a standing piece (its number + 1). The
+    quick first answer to `is this place free`; the exact answer is the triangles' own (hits_room)."""
+    if VOX:
+        return VOX[0]
+    t = T["render"]
+    lo = t.reshape(-1, 3).min(0) - 0.1
+    shape = tuple(np.ceil((t.reshape(-1, 3).max(0) + 0.1 - lo) / VCELL).astype(int) + 1)
+    g = np.zeros(shape, np.uint16)
+    for a in range(0, len(t), 4000):   # in parts: a big room's points are never all held at once
+        part = t[a:a + 4000]
+        e = np.maximum(np.linalg.norm(part[:, 1] - part[:, 0], axis=1), np.linalg.norm(part[:, 2] - part[:, 0], axis=1))
+        n = np.clip(np.ceil(e / 0.03).astype(int), 1, 2000)
+        for k in np.unique(n):
+            sel = np.flatnonzero(n == k)
+            for b in range(0, len(sel), max(1, 400000 // ((k + 1) * (k + 2) // 2))):
+                idx = sel[b:b + max(1, 400000 // ((k + 1) * (k + 2) // 2))]
+                G = part[idx]
+                ij = [(i / k, j / k) for i in range(k + 1) for j in range(k + 1 - i)]
+                u = np.array([q for q, _ in ij], "f")[None, :, None]
+                v = np.array([q for _, q in ij], "f")[None, :, None]
+                P = (G[:, None, 0] * (1 - u - v) + G[:, None, 1] * u + G[:, None, 2] * v)
+                c = np.floor((P - lo) / VCELL).astype(int)
+                g[c[..., 0], c[..., 1], c[..., 2]] = np.broadcast_to((OBJ[a + idx] + 1)[:, None], c.shape[:2])
+    VOX.append((g, lo))
+    return VOX[0]
+
+
+def taken(s):
+    """What the thing's own shape, drawn in 7 cm from its outside (so a face it stands flush to is not counted),
+    would share space with here: the numbers of the grid's cells its points fall in, most first."""
+    g, lo = vox()
+    P = points(s)
+    c0 = (P.min(0) + P.max(0)) / 2
+    half = ((P.max(0) - P.min(0)) / 2).clip(1e-6)
+    core = c0 + (P - c0) * ((half - 0.07).clip(0.0) / half)
+    core = core[core[:, 2] > s["position"][2] + 0.05]
+    c = np.floor((core - lo) / VCELL).astype(int)
+    ok = ((c >= 0) & (c < np.array(g.shape))).all(1)
+    ids, counts = np.unique(g[c[ok, 0], c[ok, 1], c[ok, 2]], return_counts=True)
+    return [int(i) for i, n in sorted(zip(ids, counts), key=lambda q: -q[1]) if i > 0]
+
+
+def piece_name(i):
+    names = job.get("pieces") or []
+    return "the room itself" if i == 1 else names[i - 2] if 0 <= i - 2 < len(names) else "a piece standing in the room"
 
 
 def hits_room(s, near=None):
@@ -723,10 +776,43 @@ WT: dict[str, np.ndarray] = {}
 BY: dict[str, dict] = {}
 
 
+def roles_of(s):
+    """The reserves a thing stands for: the one it fills where the kit set it, and any it takes from another place
+    in the room (a real bed on a wall takes the kit's `bed`: that reserve is then no longer kept empty)."""
+    t = s.get("takes") or []
+    return ([str(s["fills"])] if s.get("fills") else []) + ([t] if isinstance(t, str) else list(t))
+
+
+SHARED: dict = {}
+
+
+def shared(role):
+    """The people's boxes the kit itself drew over a reserve (its own access, a check point beside it): what stands
+    for the reserve may share space with them as the reserve does."""
+    if role not in SHARED:
+        q = next((k for k in kit if k["id"] == "kit:" + role), None)
+        got = {"kit:" + role + "Access"}
+        if q is not None:
+            c, r, R = C.box(q)
+            g = np.array([[a, b, d] for a in np.linspace(-1, 1, 7) for b in np.linspace(-1, 1, 7) for d in (-1, 0, 1)])
+            P = c + (g * r) @ np.asarray(R).T
+            for o in kit + stations:
+                co, ro, Ro = C.box(o)
+                if o["id"] != q["id"] and (np.abs((P - co) @ Ro) <= ro).all(1).any():
+                    got.add(o["id"])
+        SHARED[role] = got
+    return SHARED[role]
+
+
 def own(s, o):
-    """Volumes a thing may share space with: what it stands on, what stands on it, the reserve it fills."""
-    return s.get("on") == o["id"] or o.get("on") == s["id"] or "kit:" + str(s.get("fills")) == o["id"] \
-        or o["id"] == f"kit: attendant of {s.get('fills')}"   # who attends a filled pitch stands at the thing's own front
+    """Volumes a thing may share space with: what it stands on, what stands on it, the reserve it stands for and
+    what the kit drew over that reserve."""
+    if s.get("on") == o["id"] or o.get("on") == s["id"]:
+        return True
+    for role in roles_of(s):
+        if o["id"] in ("kit:" + role, f"kit: attendant of {role}") or o["id"] in shared(role):
+            return True   # who attends a filled pitch stands at the thing's own front
+    return False
 
 
 def nested(s, o):
@@ -1247,13 +1333,20 @@ def place(it, s):
         any_back = it.get("backing") == "any"
 
         def at_t(t):
-            c = dict(s, position=[base[0] + tx * t, base[1] + ty * t, base[2], base[3]])
             why = None
-            seat(c)   # each spot is seated on its own floor: a floor steps and falls along a wall
-            if not stands(c):
-                why = "no floor"
-            elif face0 is not None and hits_room(c):   # it starts before the face's own plane: that place is free
-                why = "something stands before the face"
+            for g in (0.0, 0.1, 0.2, 0.35, 0.5, 0.8):   # a free place to start from, found before the face: under a
+                c = dict(s, position=[base[0] + tx * t - d0[0] * g, base[1] + ty * t - d0[1] * g, base[2], base[3]])
+                seat(c)   # roof's slope it is farther out; each spot is seated on its own floor
+                there = taken(c) if face0 is not None and stands(c) else []
+                free = stands(c) and not there
+                if free or not there or there[0] != 1:   # only the room's own slope or pier is stepped back from
+                    break
+            if not free:
+                for i in there:
+                    if i > 1:
+                        in_way[piece_name(i)] = in_way.get(piece_name(i), 0) + 1
+                why = "no floor" if not stands(c) else "something stands before the face" if there[0] > 1 \
+                    else "the room itself stands before the face"
             elif (kf := kept_free(it, c)):
                 why = "kept free: " + kf.split(" (")[0].replace("it would stand on ", "").replace(
                     "it stands in the clear ground of ", "")
@@ -1270,8 +1363,8 @@ def place(it, s):
                 c["position"][1] -= d0[1] * dist
                 if not stands(c):
                     why = "no floor at wall"
-                elif clashes(c, world(c), first=True):
-                    why = "something there"
+                elif (hit := clashes(c, world(c), first=True)):
+                    why = f"meets {hit[0][0]}"
                 elif not off_wall(c, [walls[0][0]]):
                     why = "in the wall"
                 elif not group_ok(it, c):
@@ -1279,6 +1372,7 @@ def place(it, s):
             tried[why] = tried.get(why, 0) + 1
             return c if why is None else None
         tried: dict = {}
+        in_way: dict = {}
         got, t_at = None, 0.0
         for k in range(0, 131):
             for t in ((0.0,) if k == 0 else (k * 0.05, -k * 0.05)):
@@ -1291,6 +1385,8 @@ def place(it, s):
         if got is None:
             push(s, d0, things=False)
             said = ", ".join(f"{k} at {n} spots" for k, n in sorted(tried.items(), key=lambda kv: -kv[1]))
+            if in_way:   # what a layout would have to replace or move to use this face
+                said += "; standing there: " + ", ".join(sorted(in_way, key=lambda k: -in_way[k])[:4])
             if GROUP_WHY:
                 said += "; of its group: " + ", ".join(f"{k} x{n}" for k, n in GROUP_WHY.items())
                 GROUP_WHY.clear()
@@ -1447,6 +1543,8 @@ while todo:
     SEEN[s["id"]] = rays_of(WT[s["id"]])
     if it.get("fills"):
         FILLED.add("kit:" + it["fills"])
+    for role in roles_of(it):
+        FILLED.add("kit:" + role)
     for n, name in enumerate(it.get("users") or []):
         q = person(f"{s['id']} user {n + 1}", user_spot(it, s, name))
         sup = [v for v in under(q["position"][0], q["position"][1], q["position"][2], 0.9, 0.9, 0) if v is not None]

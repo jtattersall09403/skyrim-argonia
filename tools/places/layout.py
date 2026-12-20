@@ -189,7 +189,7 @@ def height_at(ground, origin, p) -> float:
 
 
 def standing(place: str, room: str, own: set[str], kit: bool, ops=None, box=None, site=None, owner=None,
-             named: bool = False):
+             named: bool = False, replaces=()):
     """What already stands in the room, as triangles in metres: every piece of our scene but the layout's own from an
     earlier run, soft things (a rug is walked on) and, in a kit room, the pieces the kit's intake wrote (the kit's
     baked triangles are read for those). Also where the room's doors land a person, in metres, and every piece whose
@@ -205,8 +205,16 @@ def standing(place: str, room: str, own: set[str], kit: bool, ops=None, box=None
     refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
     # this layout's earlier pieces: a layout owns its own output and a new run replaces it; every other piece stands
     old = owned(list(refs.values()), owner or room, named, own, box)
+    # and the pieces the layout says it replaces (a bedroll where its bed goes), by their ids
+    want = set(replaces)
+    more = [r for r in refs.values() if (r["id"] in want or r["id"].split(".")[-1] in want) and not r.get("removed")
+            and r not in old]
+    if len(more) < len(want - {r["id"] for r in old} - {r["id"].split(".")[-1] for r in old}):
+        have = {r["id"] for r in more} | {r["id"].split(".")[-1] for r in more}
+        raise SystemExit(f"layout: replaces {sorted(want - have)}: no such piece stands in {room}")
+    old = old + more
     gone = {r["id"] for r in old}
-    unread = []
+    unread, said = [], []
     origin = np.zeros(3)
     if box is not None:   # outdoors: what stands in and about the box, and the land under it, about the box's middle
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
@@ -215,6 +223,7 @@ def standing(place: str, room: str, own: set[str], kit: bool, ops=None, box=None
         wide = (box[0] - 600, box[1] - 600, box[2] + 600, box[3] + 600)
         out.append((ground_tris(sc.ground, wide) - origin) / UNITS)
         named.append(None)
+        said.append("the land")
     for p in sc.pieces + (list(sc.world) if box is not None else []):   # outdoors the world's trees and rocks too
         if box is not None:
             M0 = np.asarray(p["m"], float) if p.get("m") is not None else None
@@ -234,20 +243,21 @@ def standing(place: str, room: str, own: set[str], kit: bool, ops=None, box=None
                    .reshape(-1, 3, 3))
         named.append(bed_name(p, site) if box is not None else None)
         built.append(architecture(p, out[-1]))
+        said.append(f"{p['id']} ({p.get('edid') or p.get('base')})")
     arrivals = [[(v - o) / UNITS for v, o in zip(pos[:3], origin)] for pos, _ in interiors._arrivals(sc)
                 if box is None or (box[0] <= pos[0] <= box[2] and box[1] <= pos[1] <= box[3])]
     ground = (lambda x, y: sc.ground.height(x, y)) if box is not None else None
     n_shell = None
     if box is None and out:   # indoors the architecture is handed over first, then what stands in it
         order = sorted(range(len(out)), key=lambda i: not built[i])
-        out, named = [out[i] for i in order], [named[i] for i in order]
+        out, named, said = [out[i] for i in order], [named[i] for i in order], [said[i] for i in order]
         n_shell = sum(len(out[k]) for k, i in enumerate(order) if built[i])
     names = sorted({n for n in named if n})
     label = np.concatenate([np.full(len(t), names.index(n) + 1 if n else 0, np.int32) for t, n in zip(out, named)]) \
         if out else np.zeros(0, np.int32)
     obj = np.concatenate([np.full(len(t), k, np.int32) for k, t in enumerate(out)]) if out else np.zeros(0, np.int32)
     return ((np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old, origin, ground,
-            (label, names, n_shell, obj), unread)
+            (label, names, n_shell, obj, said), unread)
 
 
 def architecture(p: dict, tris) -> bool:
@@ -287,7 +297,7 @@ def to_thing(t: dict) -> dict:
         raise SystemExit(f"layout: {t.get('id')} has no relation ({', '.join(RELATIONS)})")
     if not t.get("base") and not t.get("extent"):
         raise SystemExit(f"layout: {t.get('id')} needs a base (or an extent [w, d, h] while no piece is chosen)")
-    keep = ("id", "role", "fills", "turn", "walls", "near", "run", "at", "on", "where", "before", "inset", "along",
+    keep = ("id", "role", "fills", "takes", "turn", "walls", "near", "run", "at", "on", "where", "before", "inset", "along",
             "from", "facing", "front", "yaw", "users", "extent", "z", "where_own", "turn_own", "up", "loose", "backing", "optional", "hung", "d", "height", "tolerance")
     return {k: t[k] for k in keep if t.get(k) is not None}
 
@@ -430,9 +440,9 @@ def check(place: str, room: str, layout: dict, out: Path, box=None, plan: bool =
         owner = str(layout["name"])
         tag = f"{room}#{owner}"
     site = kit_site(place) if box is not None else None
-    there, arrivals, old, origin, ground, (label, names, n_shell, obj), unread = standing(
+    there, arrivals, old, origin, ground, (label, names, n_shell, obj, said), unread = standing(
         place, room, {ref_id(tag, t["id"]) for t in things}, kwork is not None, session_ops(place), box, site,
-        owner, bool(layout.get("name")))
+        owner, bool(layout.get("name")), layout.get("replaces") or ())
     if site and site["dir"]:
         work = Path(site["dir"])
 
@@ -446,7 +456,7 @@ def check(place: str, room: str, layout: dict, out: Path, box=None, plan: bool =
         job = {"things": [to_thing(t) for t in things], "shapes": str(tmp / "shapes.npz"),
                "keep_free": layout.get("keep_free") or [], "work": str(tmp), "out": str(tmp / "out.json"),
                "plan": str(out / "plan.png"), "timing": bool(layout.get("timing")),
-               "on_ways": layout.get("on_ways") or [], "profile": layout.get("profile")}
+               "on_ways": layout.get("on_ways") or [], "profile": layout.get("profile"), "pieces": said}
         if kwork is not None:
             np.savez(tmp / "there.npz", tris=there.astype("f"), obj=obj)
             job.update(shell=room, extra=str(tmp / "there.npz"))

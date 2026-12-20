@@ -196,9 +196,9 @@ def test_a_height_of_nought_is_a_height():
 def _stub(monkeypatch, tmp_path, old):
     seen = {}
 
-    def standing(place, room, own, kit, ops=None, box=None, site=None, owner=None, named=False):
+    def standing(place, room, own, kit, ops=None, box=None, site=None, owner=None, named=False, replaces=()):
         seen.update(ops=ops, owner=owner)
-        return np.zeros((0, 3, 3)), [[0.0, 0.0, 0.0]], old, np.zeros(3), None, (np.zeros(0, np.int32), [], None, np.zeros(0, np.int32)), []
+        return np.zeros((0, 3, 3)), [[0.0, 0.0, 0.0]], old, np.zeros(3), None, (np.zeros(0, np.int32), [], None, np.zeros(0, np.int32), []), []
     monkeypatch.setattr(layout, "kit_work", lambda place, room: (None, tmp_path))
     monkeypatch.setattr(layout, "kit_python", lambda: (tmp_path, tmp_path))
     monkeypatch.setattr(layout, "standing", standing)
