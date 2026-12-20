@@ -36,10 +36,21 @@ How each thing is set once it is chosen (one set and band, things by something, 
 walkable, the check), walls of one colour, where people spend the day, point sounds and collision boxes:
 [setting things](references/setting-things.md).
 
+Every room also has one **starting point**, and its reference says where the loop's steps differ:
+[from a bare shell](references/from-a-bare-shell.md) (a kit-built room or one made new: nothing but the shell, the
+kit's reserves and views) or [from a carried room](references/from-a-carried-room.md) (a source room carried
+furnished: read as its maker left it, then each piece kept, relabelled, swapped, moved, removed, or added to). A
+room is always one family and one starting point.
+
+The same loop dresses a place's outdoors, entered from `place-grounds`, which says only what differs outside.
+
 A kind that fits no family is added to `interior_kinds.py` with its family, or a new family is made with its own
 reference and a row here, in the same commit; it is never furnished by the nearest family's recipe unread.
 
 ## The loop
+
+Light comes before furnishing: every fitting already in the room or the space is lit first, then new light only where
+the plan needs it (`place-light`, The fittings already there).
 
 Each step's output is a file in the lane's scratch, so an interrupted loop resumes at the step it reached.
 
@@ -48,31 +59,35 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    [what goes in a room](../../../docs/design/room-programme.md), The whole place first, with the family
    reference's lines on what the questions usually turn up there: who made it and who uses it now (each layer's
    culture and wealth, with its source in the lore), every activity given to one part, who may go where, how people
-   and things move through it, what differs by level, what is shared. A place of one room still gets its few lines. A yard, a porch, a stall or a mooring of the place is planned here and placed by `place-grounds`. A present user the record does not name is taken from its creatures and hostility owner (a quest that names it wins), and the choice is written in the plan with its source.
+   and things move through it, what differs by level, what is shared. A carried room is first read as its maker left it (starting point). A place of one room still gets its few lines. A yard, a porch, a stall or a mooring of the place is planned here and placed by `place-grounds`. A present user the record does not name is taken from its creatures and hostility owner (a quest that names it wins), and the choice is written in the plan with its source.
 2. **Each room's plan.** From the whole plan, by the hierarchy (parts, large pieces, surfaces, groups, things), with
-   the census for its kind read first and two or three makers' rooms of that kind looked at. The first room of each
-   kind in a place goes to the lead before any placing.
+   the census for its kind read first and two or three makers' rooms of that kind looked at. A bare shell's parts come from the kit's views and reserves; a carried
+   room's plan is a decision per maker's piece and group (starting point). The first room of each kind in a place
+   goes to the lead before any placing.
 3. **The held pieces for the room**, read from the catalogue by `tally` children as
    [what goes in a room](../../../docs/design/room-programme.md), The plan, says; the list is saved as `held.md`.
    The plan's pieces come only from it; a thing nobody holds is a lack, written down, never stood in for.
 4. **Studies.** `python -m tools.places study <place> in <room> --plan <plan.md> --pieces <held.md> --view <view>`
    for each view that judges the room (the family reference says which): one generated image per view of the real
-   empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only. A study is
+   empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only; a carried room is studied as carried, not empty (starting point). A study is
    inspiration for composition, grouping, fullness and what hangs on the walls, never a list of what must be there:
    a thing in it we do not hold, or the plan does not give a user, stays out. Studies are working files outside the
    repo and the game, never committed.
 5. **Design.** Revise the room plan from the studies: what they group that the plan scattered, what fills a wall or
-   a corner the plan left bare, how full the room reads; every piece still a held one with a user and a reason.
+   a corner the plan left bare, how full the room reads; every piece still a held one with a user and a reason; in a carried room, the maker's well-placed
+   things stay as they are.
 6. **Place.** By the finder verbs (`place-look`, Placing a thing), top of the hierarchy down: the large pieces of
    each part (`spots`, `fits`, `put ... near`), then what stands with them, then each surface's groups (`on`), then
    each group's things (`--beside`). The hand names what and the spot; the verb finds free space from the real
    triangles or refuses; a refusal is answered with another spot or piece, never a forced pose. Each placed large
-   piece gets a still from the way in, and its fault is mended before the next. The rules of
+   piece gets a still from the way in, and its fault is mended before the next. A bare shell fills reserves and learnt spots first; a carried room
+   uses the maker's own spots first and never moves what the maker placed well (starting point). The rules of
    [setting things](references/setting-things.md) hold throughout.
 7. **Inspect.** Same views as the studies. First cold: an `inspector` agent, given only the room's kind of place in
    one line, opens every still cut into enlarged tiles (a dark room's stills drawn lit for shape, `--lit`; its darkness is judged in the game) and lists what is placed badly (clipping, hovering, sunk,
    floating, nonsensical, alone, blocking a way), ranked by how fast a player sees it. Then beside the studies, by the
-   placing agent: composition, grouping, fullness for the family, the walls. Then
+   placing agent: composition, grouping, fullness for the family, the walls; a carried room also before against after
+   (starting point). Then
    `python -m tools.places interiors <place> check --space <room> --session`.
 8. **Loop** steps 5 to 7 until the inspector, the check and the study comparison are all clean. Each round's fault
    list is written down; a round that does not shrink it changes the method (another piece, another spot, another

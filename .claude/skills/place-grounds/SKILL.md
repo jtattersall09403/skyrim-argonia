@@ -1,6 +1,6 @@
 ---
 name: place-grounds
-description: A place's outdoors beyond its buildings - bare ground at the feet of what stands on it, each living Hist's sap pool and its torchbugs, the stations a trade works at and a promised shrine's Hist, and the things that stand outdoors. Use when a sap pool, a station, a shrine, bare ground or an outdoor thing is placed, judged or missing.
+description: A place's outdoors beyond its buildings - each outdoor space planned for its use and dressed by place-interiors' loop, bare ground at the feet of what stands on it, each living Hist's sap pool and its torchbugs, the stations a trade works at and a promised shrine's Hist, and the things that stand outdoors. Use when an outdoor space is dressed, or a sap pool, a station, a shrine, bare ground or an outdoor thing is placed, judged or missing.
 ---
 
 # The grounds: sap, stations and things outdoors
@@ -8,6 +8,30 @@ description: A place's outdoors beyond its buildings - bare ground at the feet o
 Stages: `sap`, `stations`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands and is then looked at.
 
 Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
+
+## Dressing the outdoors
+
+A place's outdoors is dressed by the loop of `place-interiors` (whole place, each space's plan, held pieces, studies
+where they serve, design, place by the finder, inspect, loop, pictures to the lead), with the same rules for how a
+thing is set (its setting-things reference). What differs outside:
+
+- **The spaces.** The whole-place plan splits the outdoors into its spaces (a square, a market, a court, a yard, a
+  lane, a landing, a gate's mouth, the ground before each door) and asks of each what it is for, who uses it and
+  when, what stands there for that (stalls, benches, a well, crates of a trade, a cart, a boat), and what frames it
+  (walls, trees, the seams of what is built). A kit-built place's spaces and their uses are the kit's (its zones,
+  `spaces`, arrivals and reserves); its signs, doors and lights stay exactly as the kit built them.
+- **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
+  its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
+- **Placing.** The outdoor finder verbs (`place-look`, Placing a thing): `put ... near` on the ground, `on` a deck
+  or a wall top, `edge` along a seam; every walk, road, door's swing and arrival kept clear by the verb.
+- **Inspecting** adds the outdoor measures: `seams <place> --all` (below) and `draft bare` for grass through what
+  is built.
+- **Light** first: every outdoor fitting already there lit (`place-light`, The fittings already there).
+- **Studies** outdoors: `study <place> in exterior --view "eye x,y,z:target x,y,z"` from one eye-height stand on a
+  way into the space (the first exterior render of a session takes about ten minutes); the still must frame the
+  space with what is built filling most of it: from a still of mostly bare ground or sky the edit invents the whole
+  place (huts, stairs, trees) and is no study. A good one serves for grouping (what stands by a door, along a path,
+  at a seam), never for what is built.
 
 ## Bare ground
 

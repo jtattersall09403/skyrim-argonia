@@ -9,6 +9,23 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
 
 Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
 
+## The fittings already there
+
+The first step of lighting any place, indoors and out, kit-built or carried, before a light is added:
+
+1. **List every fitting already there**: the kit's own lamps, lanterns, sconces, braziers, hearths and candles, a
+   carried room's maker's, a source's street lights; `python -m tools.places fittings <place> [<space>...]` lists each (its base, where, `lit_form`, and `light`: the
+   placed light within 128 units, or null), with a tally; `--unlit` lists only those lacking either.
+2. **Light each one its users would have burning, in both senses.** It looks lit: the lit form of its base (the
+   flame, glow or lit-candle piece its maker uses, never the unlit mesh). It gives light: the light Skyrim pairs
+   with that fixture, at its measured offset (`light_pairs.json`, below).
+3. **Leave one unlit only for a reason the plan gives** (an abandoned place, a wreck, a store by day), written on its
+   row.
+4. **Then add** new lights where the plan still needs them (Lights, A room's light, A fork by night).
+
+The check is `fittings` again: it exits 1 while a fitting lacks its lit form or its light; each one left so for the
+plan's reason is written in the plan, none unaccounted.
+
 ## Lights
 
 - A light belongs to its fixture: the nearest lantern, sconce, window or fire within 128 units in the source. It
