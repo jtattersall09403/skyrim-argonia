@@ -23,7 +23,8 @@ thing is set (its setting-things reference). What differs outside:
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
   its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
 - **Placing.** One batch per level, as indoors: `look <place> in exterior batch @wants.jsonl`, each want `at` a
-  spot of its space or `on` a deck or wall top; `edge` along a seam (Bare ground); every walk, road, door's swing and
+  spot of its space or `on` a deck or wall top; `edge` along a seam (Bare ground); outdoors the things of one batch do not yet block each other, so wants in a
+  batch stand at least a thing's width apart; every walk, road, door's swing and
   arrival kept clear by the verb.
 - **Inspecting** adds the outdoor measures: `seams <place> --all` (below) and `draft bare` for grass through what
   is built.

@@ -95,7 +95,8 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    things stay as they are.
 6. **Place, one batch per level.** Each level of the hierarchy is one call: `python -m tools.places look <place> in
    <room> batch @wants.jsonl` (`place-look`, Placing a thing), one line a want: the piece (`base`, or `bases`, the
-   first that fits winning), roughly where (`at`), `wall` for a thing backed on a wall, `on` a placed piece's id for
+   first that fits winning), roughly where (`at`), `wall` for a thing backed on a wall (the free wall runs from
+   `look <place> in <room> walls`), `on` a placed piece's id for
    what rests on it, `rot`, and `why` (its user and reason, from the plan). The room's free space is read once from
    the real triangles, the largest things go first, and each thing put is an obstacle for the next. The levels in
    order: the large pieces of every part (from `spots` and `fits` where the room gives them), then what stands with
