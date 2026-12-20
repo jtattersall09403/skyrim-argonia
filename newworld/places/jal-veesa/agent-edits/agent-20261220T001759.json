@@ -1,0 +1,92 @@
+{
+ "save_id": "agent-20261220T001759",
+ "place_id": "jal-veesa",
+ "name": "rooms rule: fisher's double bed pulled 16 from the east wall so its headboard stands before the hanging net it cut (13), not through it; lifted 4.9 onto the floor by settle",
+ "at": "2026-12-20T00:17:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SeekhatFishersHut",
+   "id": "King of the Murkmire.esp:1BCAE8",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8735.996,
+     -3312.276,
+     6783.451
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8719.996,
+     -3312.276,
+     6783.451
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T00:17:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatFishersHut",
+   "id": "King of the Murkmire.esp:1BCAE8",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8719.996,
+     -3312.276,
+     6783.451
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8719.996,
+     -3312.276,
+     6788.371
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T00:17:59Z"
+  }
+ ]
+}
