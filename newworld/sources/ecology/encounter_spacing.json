@@ -1,0 +1,26 @@
+{
+ "why": "owner #131 item 41: hostile encounters more often in every danger band, on roads, paths and open land; targets and their reasons in docs/design/ecology.md, Encounter spacing",
+ "lay_gap_m": {
+  "road": {
+   "D1": 110,
+   "D2": 95,
+   "D3": 80,
+   "D4": 75,
+   "D5": 70
+  },
+  "path": {
+   "D1": 110,
+   "D2": 95,
+   "D3": 80,
+   "D4": 75,
+   "D5": 70
+  }
+ },
+ "open_groups_per_km2": {
+  "D1": 45,
+  "D2": 70,
+  "D3": 100,
+  "D4": 160,
+  "D5": 170
+ }
+}

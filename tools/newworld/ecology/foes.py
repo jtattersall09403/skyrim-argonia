@@ -359,6 +359,35 @@ def encounters_of(leg: dict, foes: list, actors: dict) -> list[list[dict]]:
 
 
 GROUP_M = 30.0            # hostiles this near one another are one encounter (encounters_of)
+BANDS = ("D1", "D2", "D3", "D4", "D5")   # the bands the spacing row reaches (D0 is inside a town: guards keep it)
+BLOCK = 4                 # the open land is filled in squares of this many game cells a side
+SPACING = P.SRC / "encounter_spacing.json"
+
+
+@functools.cache
+def spacing() -> dict:
+    """The spacing row's numbers: on a way one encounter every lay_gap_m of wild way, by way and band; on open land
+    open_groups_per_km2 hostile groups (owner #131 item 41; docs/design/ecology.md, Encounter spacing)."""
+    return json.loads(SPACING.read_text())
+
+
+def world_legs() -> list[dict]:
+    """Every road of the world as a leg: {a: road:<id>, way: road|path (a major road is a road, a minor one a path), pts}."""
+    from tools.questform import routes as R
+    roads, poly = R.D.world()[6]
+    out = []
+    for rid, r in sorted(roads.items()):
+        pts = [tuple(map(float, q)) for q in poly[rid]]
+        if len(pts) > 1:
+            out.append({"a": f"road:{rid}", "b": "", "way": "road" if r["road_class_id"] == "major" else "path",
+                        "pts": pts, "km": r["length_m"] / 1000, "mn": None})
+    return out
+
+
+def free_m(leg: dict, friends: "Near", bands: tuple = LOW) -> float:
+    """Metres of the leg in those bands beyond Skyrim's 69 m of anything a place built."""
+    return 5.0 * sum(1 for x, y in along(leg["pts"]) if not friends.within(x, y, clear_m() * U)
+                     and _cells().get((math.floor(x / CELL) // 2, math.floor(y / CELL) // 2), {}).get("danger_band_id") in bands)
 APART_M = 60.0            # two encounters of a leg stand at least this far apart, so each is met on its own
 
 
@@ -371,15 +400,17 @@ def want(leg: dict, friends: "Near") -> int:
     """Skyrim's hostiles a km within 100 m of its roads over the leg, in groups of two, at least two; never more than
     fit, APART_M apart, on the stretch of the way in D1 and D2 beyond Skyrim's 69 m of anything a place built; none on
     a swim."""
-    free_m = 5.0 * sum(1 for x, y in along(leg["pts"]) if not friends.within(x, y, clear_m() * U)
-                       and _cells().get((math.floor(x / CELL) // 2, math.floor(y / CELL) // 2), {}).get("danger_band_id") in LOW)
-    if leg["way"] == "water" or free_m < APART_M:   # a swim (Skyrim's measure is of roads), or no room off the places
+    free = free_m(leg, friends)
+    if leg["way"] == "water" or free < APART_M:   # a swim (Skyrim's measure is of roads), or no room off the places
         return 0
-    return max(1, min(max(2, round(roads()["per_km_100m"]["median"] * leg["km"] / 2)), int(free_m // APART_M) + 1))
+    return max(1, min(max(2, round(roads()["per_km_100m"]["median"] * leg["km"] / 2)), int(free // APART_M) + 1))
 
 
-def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
-    """Encounters on every low-band leg short of its number. -> {leg: added heads}."""
+def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, mode: str = "main",
+        sunk=None) -> dict:
+    """Encounters on every low-band leg of the main quest short of its number (mode "main"), or, mode "spacing", on
+    every road and path of the world and over its open land at the band's spacing (`spacing()`); `sunk(row)` refuses a spot more than a body under the world's ground (the
+    patch check's rule). -> {leg: added heads}."""
     from tools.newworld import frame as _frame
     from tools.newworld.ecology import approach as A
     rows, bind, _, enc = P.load_sources()
@@ -397,6 +428,13 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
     groups = way_groups(enc, bind)
     added: dict = {}
     jj, ii = np.mgrid[0:32, 0:32]
+    bands_ok = LOW if mode == "main" else BANDS
+    fb: dict = defaultdict(list)          # the hostiles by game cell, for the spacing checks
+
+    def fb_add(o: dict) -> None:
+        fb[(math.floor(o["x"] / CELL), math.floor(o["y"] / CELL))].append(o)
+    for o in foes:
+        fb_add(o)
 
     def actor_line(p: dict, band: str, reg: str, cl: str, c: tuple, ident: str) -> str:
         rec = p.pop("rec")
@@ -471,7 +509,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
         for c in sorted({(cx0 + dx, cy0 + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)},
                         key=lambda c: math.hypot((c[0] + .5) * CELL - at[0], (c[1] + .5) * CELL - at[1])):
             info = cells.get((c[0] // 2, c[1] // 2))
-            if not info or info.get("margin") or info.get("danger_band_id") not in LOW:
+            if not info or info.get("margin") or info.get("danger_band_id") not in bands_ok:
                 continue
             if every[c] + len(recs) > P.CAP[info["danger_band_id"]]:   # the cell's own cap
                 continue
@@ -485,7 +523,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
             ok &= v.road[:32, :32] >= WAY_OFF_M
             for x, y in [q for dx in (-1, 0, 1) for dy in (-1, 0, 1) for q in calm.get((c[0] + dx, c[1] + dy), [])]:
                 ok &= np.hypot(wx - x, wy - y) > P.PREY_GAP_M * U
-            for o in foes:
+            for o in (q for dx in range(-3, 4) for dy in range(-3, 4) for q in fb.get((cx0 + dx, cy0 + dy), ())):
                 if abs(o["x"] - at[0]) < 3 * CELL and abs(o["y"] - at[1]) < 3 * CELL:   # another encounter APART_M off,
                     gap = APART_M if str(o.get("id", "")).startswith("foes/") else GROUP_M   # a base hostile out of its group
                     ok &= np.hypot(wx - o["x"], wy - o["y"]) > gap * U
@@ -514,7 +552,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
                 ident = f"foes/{_frame.source_key(*c)}/{what}/{kind}/{seed % 100000}/{i}"
                 ln = actor_line(p, band, info["region_id"], v.cls(), c, ident)
                 o = json.loads(ln)
-                if judge(o, actors) or friends.within(o["x"], o["y"], keep_u):
+                if judge(o, actors) or friends.within(o["x"], o["y"], keep_u) or (sunk and sunk(o)):
                     given.discard(int(o["fid"], 16))
                     continue
                 lines.append(ln)
@@ -525,10 +563,109 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print) -> dict:
                 taken.add(o["fid"])
                 shards.setdefault(f"cy{c[1]:+04d}.jsonl", []).append(ln)
                 foes.append(o)
+                fb_add(o)
                 every[c] += 1
             return len(lines)
         return 0
 
+    def near_foes(pts: list, pad_u: float = 2 * CELL) -> list[dict]:
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        x0, x1 = math.floor((min(xs) - pad_u) / CELL), math.floor((max(xs) + pad_u) / CELL)
+        y0, y1 = math.floor((min(ys) - pad_u) / CELL), math.floor((max(ys) + pad_u) / CELL)
+        return [o for cx in range(x0, x1 + 1) for cy in range(y0, y1 + 1) for o in fb.get((cx, cy), ())]
+
+    def lay_along(leg: dict, need: int, band: str, reg: str, name: str) -> tuple[int, int]:
+        """`need` encounters spread along a leg, the least used kind first. -> (encounters, heads)."""
+        options = kinds_for(reg, band)
+        heads, made = 0, 0
+        stops = [k / (need + 1) for k in range(1, need + 1)]
+        path = along(leg["pts"])
+        uses = Counter()
+        for f in stops:
+            for what, r in sorted(options, key=lambda w: uses[w[1]["npc"]["key"] if "npc" in w[1] else w[1]["kind"]]):
+                key = r["npc"]["key"] if "npc" in r else r["kind"]
+                done = False
+                for shift in sorted({round(k * 0.04, 2) for k in range(-25, 26)}, key=abs):   # its stop first, then along
+                    at = path[int(min(max(f + shift, 0.02), 0.98) * (len(path) - 1))]
+                    if friends.within(*at, keep_u * 0.5):
+                        continue
+                    seed = int(hashlib.sha256(f"{name}/{what}/{key}/{f:.2f}/{shift}".encode()).hexdigest()[:8], 16)
+                    got = try_lay(leg, what, r, at, band, reg, seed)
+                    if got:
+                        heads += got
+                        made += 1
+                        uses[key] += 1
+                        done = True
+                        break
+                if done:
+                    break
+        return made, heads
+
+    if mode == "spacing":
+        sp = spacing()
+        for leg in world_legs():
+            band, reg = leg_band(leg, cells)
+            if band not in BANDS or not reg:
+                continue
+            if P.ONLY is not None and not {(math.floor(x / CELL), math.floor(y / CELL)) for x, y in leg["pts"]} & P.ONLY:
+                continue        # a window run: only the ways through its cells
+            have = encounters_of(leg, near_foes(leg["pts"]), actors)
+            need = int(free_m(leg, friends, BANDS) // sp["lay_gap_m"][leg["way"]][band]) - len(have)
+            if need <= 0:
+                continue
+            made, heads = lay_along(leg, need, band, reg, leg["a"])
+            added[leg["a"]] = heads
+        log(f"ecology patch: foes spacing: ways: {sum(added.values())} hostiles added on {len(added)} ways")
+        from tools.newworld.ecology import spacing as S
+        side = BLOCK * CELL
+        blocks = defaultdict(list)
+        for (x, y), info in cells.items():
+            if info.get("margin") or info.get("danger_band_id") not in BANDS:
+                continue
+            for gx in (2 * x, 2 * x + 1):
+                for gy in (2 * y, 2 * y + 1):
+                    blocks[(gx // BLOCK, gy // BLOCK)].append((gx, gy))
+        open_heads = 0
+        for (bx, by), gcs in sorted(blocks.items()):
+            if P.ONLY is not None and not set(gcs) & P.ONLY:
+                continue
+            pts = [((bx * BLOCK) * CELL + (i + .5) * side / 8, (by * BLOCK) * CELL + (j + .5) * side / 8)
+                   for i in range(8) for j in range(8)]
+            wild = []
+            for x, y in pts:
+                info = cells.get((math.floor(x / CELL) // 2, math.floor(y / CELL) // 2))
+                if info and not info.get("margin") and info.get("danger_band_id") in BANDS \
+                        and not friends.within(x, y, keep_u):
+                    wild.append((x, y, info["danger_band_id"], info["region_id"]))
+            if not wild:
+                continue
+            band = Counter(w[2] for w in wild).most_common(1)[0][0]
+            km2 = (side / U / 1000) ** 2 * len(wild) / len(pts)
+            inside = [o for cx in range(bx * BLOCK, (bx + 1) * BLOCK) for cy in range(by * BLOCK, (by + 1) * BLOCK)
+                      for o in fb.get((cx, cy), ())]
+            have = len(S.groups_of([{"x": o["x"], "y": o["y"], "reach_m": 0} for o in inside])) if inside else 0
+            need = int(sp["open_groups_per_km2"][band] * km2 + 0.5) - have
+            rng = np.random.default_rng((0x0BE7, bx & 0xFFFF, by & 0xFFFF))
+            order = rng.permutation(len(wild))
+            k = 0
+            for i in order:
+                if need <= 0:
+                    break
+                x, y, b, reg = wild[int(i)]
+                leg = {"pts": [(x - U, y), (x + U, y)], "a": f"open/{bx},{by}", "way": "open"}
+                options = kinds_for(reg, b)
+                if not options:
+                    continue
+                what, r = options[(k + int(i)) % len(options)]
+                seed = int(hashlib.sha256(f"open/{bx},{by}/{i}".encode()).hexdigest()[:8], 16)
+                got = try_lay(leg, what, r, (x, y), b, reg, seed)
+                k += 1
+                if got:
+                    open_heads += got
+                    need -= 1
+        added["open"] = open_heads
+        log(f"ecology patch: foes spacing: open land: {open_heads} hostiles added")
+        return added
     for leg in legs():
         if P.ONLY_PLACES is not None and not {leg["a"], leg["b"]} & P.ONLY_PLACES:
             continue        # a window run: only the legs of the places it redoes

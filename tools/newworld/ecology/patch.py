@@ -34,6 +34,9 @@ everything after it reads. A row is one of:
 - {"op": "foes"}: hostile encounters (a ford, a pair crossing, the dead, a nest) within reach of every way of the main
   quest's routes through bands D1 and D2, at Skyrim's number a km along its roads, never near a built place
   (tools/newworld/ecology/foes.py; docs/design/ecology.md, Encounters on the ways).
+- {"op": "foes", "mode": "spacing"}: hostile groups on every road and path of the world, one every `lay_gap_m` of
+  wild way, and over the open land at `open_groups_per_km2`, by band D1 to D5 (newworld/sources/ecology/
+  encounter_spacing.json; tools/newworld/ecology/foes.py; docs/design/ecology.md, Encounter spacing).
 
 `swap` and `remove` may name "cells" to act there only. Every row names "why" and "by". With no rows the patched
 ecology is the base, byte for byte.
@@ -263,7 +266,10 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
                                          edid_suffix, say)
         elif r["op"] == "foes":
             from tools.newworld.ecology import foes
-            n.update({f"{k}:added": v for k, v in foes.lay(shards, actors, taken, Path(base).parents[1], say).items()})
+            def sunk(o, g=ground):
+                return bool(g) and "z" in o and o["z"] < float(g(o["x"], o["y"])) - BODY
+            n.update({f"{k}:added": v for k, v in foes.lay(shards, actors, taken, Path(base).parents[1], say,
+                                                                      r.get("mode", "main"), sunk).items()})
         elif r["op"] == "landing":
             n["added"] = _landing(shards, r, taken, ground)
             say(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")

@@ -438,6 +438,39 @@ a median 51 m off the line (lower quartile 36 m), its creatures 51 m (19 m).
 5. The patch check fails a leg under its number in reach, naming the nearest hostiles, and an encounter within 69 m of
    a place.
 
+### Encounter spacing
+
+Every band's traveller meets hostiles more often than Skyrim's (owner #131 item 41: "increase the frequency of hostile
+creature encounters in all danger bands, including along roads and paths and in general"). The measure is
+`python -m tools.newworld.ecology.spacing measure [--eco DIR]`: per band, hostile groups a km2 on the road corridors
+(60 m of a major road, of a minor road, which is a path) and on open land; and, along the road between each place and
+its two nearest and along straight lines between them, the metres and minutes (Skyrim.esm NPC_Default_MT: walk 1.14
+m/s, run 5.29 m/s) between one group's reach and the next, wild ground only (69 m clear of a place's footprint).
+
+Skyrim.esm, measured the same way (reach 36 m, groups at 30 m): 42 hostiles and 21 groups a km2 of Tamriel; along
+its town-to-town lines a median 140 m between encounters, the longest 515 m. Breath of the Wild holds about 58 to 78
+enemies a km2 (some 4,850 enemies over 62 to 84 km2; derived from players' counts, no designer figure published); its
+designers' "smallest triangles serve the tempo" (CEDEC 2017) gives no distance.
+
+The targets, by band (D0 is inside a town and stays empty; D1 is the safest open band, with half D3's groups):
+
+| band | road and path: median, longest | open land: groups a km2 |
+|---|---|---|
+| D1 | 110 m, 450 m | 40 |
+| D2 | 100 m, 400 m | 60 |
+| D3 | 90 m, 350 m | 85 |
+| D4 | 80 m, 300 m | 140 |
+| D5 | 70 m, 250 m | 150 |
+
+The patch row `{"op": "foes", "mode": "spacing"}` lays them as the main quest's ways are laid (rules 2 to 5 above,
+the same kinds: animals and minor monsters only, never the dead or a giant, at the cell's own band), from
+newworld/sources/ecology/encounter_spacing.json: on every road and path of the world one encounter every `lay_gap_m`
+of wild way less those already in reach; on open land, in squares of four game cells, groups until the square holds
+`open_groups_per_km2` of its wild area, each at a random wild spot of the square. A spot more than a body under the
+ground, within 69 m of what a place built, on a road surface or over the cell's cap is refused. Laying numbers sit
+under the targets, since a laid group merges with a neighbour and some spots find no habitat; the measure is the
+judge.
+
 ### The looks of the hostile people
 
 A hostile people group's looks are records that attack, as their authors made them: the winning record of each look
