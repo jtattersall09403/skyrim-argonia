@@ -1175,3 +1175,4 @@
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "56d911310: look: a room session keeps its scene across strokes; an unmeasured room is charged as rooms are", "at": "2026-12-20T00:54:07Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "dab6adfa2: jal-veesa: the elders' banner's rod let into the hut's wall it stood 6 off (signs)", "at": "2026-12-20T01:00:03Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "cb86fe84f: placing verbs: a tree is judged by its collision, a partition through a hollow bed cuts it, a refusal says what and how ", "at": "2026-12-20T01:22:55Z"}
+{"item": "ask:i131-place-pictures:landed", "state": "done", "evidence": "5b21b1e5c: studio and look draw the neighbouring places' land rows, read only, the build's way", "at": "2026-12-20T02:07:43Z"}
