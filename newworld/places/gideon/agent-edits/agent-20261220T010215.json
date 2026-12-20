@@ -1,0 +1,1674 @@
+{
+ "save_id": "agent-20261220T010215",
+ "place_id": "gideon",
+ "name": "a bed at every kit bed spot, by hand per spot",
+ "at": "2026-12-20T01:02:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Custody",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK002BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     15.31,
+     -121.44,
+     238.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's warder bunk -1 spot of Custody (kit_intake spots), for Gaius Torquis, Seeka-Neth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Custody",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK003BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     17.78,
+     131.79,
+     238.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's warder bunk 1 spot of Custody (kit_intake spots), for Gaius Torquis, Seeka-Neth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Custody",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK004BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -107.35,
+     135.64,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's left prison bed spot of Custody (kit_intake spots), for Gaius Torquis, Seeka-Neth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Custody",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK005BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     217.4,
+     128.2,
+     0.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's right prison bed spot of Custody (kit_intake spots), for Gaius Torquis, Seeka-Neth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home14",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK006BQPLACE",
+    "base": "Skyrim.esm:03B430",
+    "kind": "furniture",
+    "pos": [
+     -326.67,
+     171.93,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a single bed at the kit's single bed spot of Home14 (kit_intake spots), for Ma'zahra",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home15",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK007BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -104.4,
+     -165.1,
+     237.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's bed spot of Home15 (kit_intake spots), for Dips-the-Wick",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home16",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK008BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     331.44,
+     -49.25,
+     238.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home16 (kit_intake spots), for Ovinius Calo",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home17",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK009BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -209.75,
+     -164.66,
+     238.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's beds spot of Home17 (kit_intake spots), for Oleen-Ta",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home18",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK010BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -322.74,
+     -163.44,
+     237.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home18 (kit_intake spots), for Cassius Nerva",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home19",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK011BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -209.75,
+     -164.66,
+     238.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home19 (kit_intake spots), for Ysolde Marrec",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home20",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK012BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     0.28,
+     -274.43,
+     239.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's beds spot of Home20 (kit_intake spots), for Heem-Tolu",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK013BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -210.74,
+     -163.44,
+     238.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home21 (kit_intake spots), for Pullus Deeh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home22",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK014BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     210.4,
+     57.1,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's bedroll spot of Home22 (kit_intake spots), for Ri'shana",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK015BQPLACE",
+    "base": "Skyrim.esm:03B430",
+    "kind": "furniture",
+    "pos": [
+     -211.96,
+     -50.45,
+     237.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a single bed at the kit's bed spot of Home23 (kit_intake spots), for Faendir",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home24",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK016BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     -103.0,
+     -57.1,
+     237.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's bedroll spot of Home24 (kit_intake spots), for Smokes-the-Eel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home25",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK017BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -215.62,
+     -165.18,
+     476.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home25 (kit_intake spots), for Flavia Castellan",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home26",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK018BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -216.4,
+     -165.1,
+     237.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home26 (kit_intake spots), for Vibius Tsaxi",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home27",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK019BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -216.4,
+     -165.1,
+     238.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home27 (kit_intake spots), for Earanwe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home28",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK020BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -328.4,
+     -165.1,
+     238.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home28 (kit_intake spots), for Sabina Hissel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home29",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK021BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     -103.0,
+     -57.1,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's bedroll spot of Home29 (kit_intake spots), for Faustina Ree",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home30",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK022BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     103.08,
+     -165.18,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's bed spot of Home30 (kit_intake spots), for Gaxeel Ironhand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home31",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK023BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -216.4,
+     -33.1,
+     237.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home31 (kit_intake spots), for Lucan Severinus",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home32",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK024BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -215.62,
+     -165.18,
+     238.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's bunks spot of Home32 (kit_intake spots), for Captain Severus Arrius",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home33",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK025BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -209.75,
+     -164.66,
+     238.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home33 (kit_intake spots), for Hortensia Vel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home34",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK026BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -4.04,
+     -163.44,
+     238.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home34 (kit_intake spots), for Neeta Kur",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home35",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK027BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -104.34,
+     -163.44,
+     237.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home35 (kit_intake spots), for Hamid al-Tarik",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK028BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -220.99,
+     -46.01,
+     237.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home36 (kit_intake spots), for Aurelia Hul-Keeth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home37",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK029BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -216.4,
+     -33.1,
+     238.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of Home37 (kit_intake spots), for Uta-Meeh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home38",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK030BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -218.74,
+     -68.87,
+     238.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's bed spot of Home38 (kit_intake spots), for Tavius Sharp-Tooth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home40",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK031BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     218.0,
+     57.1,
+     1.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's bedroll spot of Home40 (kit_intake spots), for Drusus Faleria",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home41",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK032BQPLACE",
+    "base": "Skyrim.esm:03B430",
+    "kind": "furniture",
+    "pos": [
+     -220.84,
+     -50.45,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a single bed at the kit's beds spot of Home41 (kit_intake spots), for Khajiit-Who-Strikes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 31,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeCastleBankFactors",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK033BQPLACE",
+    "base": "ArgoniaOwn.esp:000A4D",
+    "kind": "furniture",
+    "pos": [
+     -256.3,
+     165.5,
+     238.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a double bed at the kit's family bed spot of HomeCastleBankFactors (kit_intake spots), for Nuxal-Tei, Varro Hixeet",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 32,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeCastleBankTallyHouse",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK034BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     256.3,
+     176.0,
+     237.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's paired bunks spot of HomeCastleBankTallyHouse (kit_intake spots), for Yusra at-Hadri, Wets-the-Ink",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 33,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeCastleGateTollHouse",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK035BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     256.3,
+     176.0,
+     237.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's paired bunks spot of HomeCastleGateTollHouse (kit_intake spots), for Marcia Tullus, Teeka-Vel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 34,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeCompany",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK036BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -210.74,
+     -163.44,
+     238.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of HomeCompany (kit_intake spots), for Opilia Cassena",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 35,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeDyer",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK037BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -224.98,
+     -100.25,
+     237.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of HomeDyer (kit_intake spots), for Dyes-Her-Hands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 36,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK038BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -121.7,
+     -165.1,
+     238.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's single bed spot of HomeHerbalist (kit_intake spots), for Meeh-Sei",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 37,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateEelSeller",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK039BQPLACE",
+    "base": "ArgoniaOwn.esp:000A4D",
+    "kind": "furniture",
+    "pos": [
+     -256.3,
+     165.5,
+     238.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a double bed at the kit's family bed spot of HomeUpperGateEelSeller (kit_intake spots), for Neetra-Ussa, Okeel-Wan",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 38,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeUpperGateHerbDryer",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK040BQPLACE",
+    "base": "ArgoniaOwn.esp:000A4D",
+    "kind": "furniture",
+    "pos": [
+     256.3,
+     165.5,
+     238.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a double bed at the kit's family bed spot of HomeUpperGateHerbDryer (kit_intake spots), for Tsalla-Mei, Hul-Xeeth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 39,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeWeaver",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK041BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -216.4,
+     -33.1,
+     238.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's berth spot of HomeWeaver (kit_intake spots), for Gemma Ruso",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 40,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge1",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK042BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     134.8,
+     3.3,
+     0.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's firstMat spot of Lodge1 (kit_intake spots), for Jeela-Ruus, Paxa",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 41,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge1",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK043BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     80.9,
+     140.4,
+     0.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's secondMat spot of Lodge1 (kit_intake spots), for Jeela-Ruus, Paxa",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 42,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge2",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK044BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     -140.2,
+     6.0,
+     0.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's bedroll spot of Lodge2 (kit_intake spots), for Hixal",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 43,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge3",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK045BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     2.8,
+     159.7,
+     0.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.69494
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's foldingCot spot of Lodge3 (kit_intake spots), for Weesha-Tel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 44,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge4",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK046BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     32.7,
+     142.7,
+     0.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's nightMat spot of Lodge4 (kit_intake spots), for Seeks-Kesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 45,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge6",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK047BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     129.1,
+     6.7,
+     24.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's sleepingMat spot of Lodge6 (kit_intake spots), for Tsux-Nei",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 46,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge7",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK048BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     -122.0,
+     -16.4,
+     0.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's bedroll spot of Lodge7 (kit_intake spots), for Ree-Sheeh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 47,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge8",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK049BQPLACE",
+    "base": "Skyrim.esm:03B3CC",
+    "kind": "furniture",
+    "pos": [
+     137.8,
+     -5.0,
+     0.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bedroll at the kit's sleepingMat spot of Lodge8 (kit_intake spots), for Moon-Shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 48,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge9",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK050BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     122.72,
+     32.52,
+     2.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's nightBerth spot of Lodge9 (kit_intake spots), for Uxith-Tal",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 49,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Retreat",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK051BQPLACE",
+    "base": "Skyrim.esm:03B430",
+    "kind": "furniture",
+    "pos": [
+     -119.07,
+     16.73,
+     -0.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a single bed at the kit's singleBed spot of Retreat (kit_intake spots), for Calvia Ennodius",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 50,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK052BQPLACE",
+    "base": "Skyrim.esm:03B430",
+    "kind": "furniture",
+    "pos": [
+     -223.0,
+     -137.4,
+     236.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a single bed at the kit's bed spot of Shopfloor (kit_intake spots), for Titus Faenius",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 51,
+   "at": "2026-12-20T01:02:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BathInn",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK053BQPLACE",
+    "base": "King of the Murkmire.esp:0259DD",
+    "kind": "furniture",
+    "pos": [
+     -316.43,
+     132.02,
+     235.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a narrow single bed at the kit's host-bed spot of BathInn, the innkeeper Junia Seeleesh's own",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 52,
+   "at": "2026-12-20T01:02:15Z"
+  }
+ ]
+}
