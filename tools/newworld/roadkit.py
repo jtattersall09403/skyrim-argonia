@@ -678,7 +678,10 @@ def route_asks(G, L: dict) -> dict:
     # so the road's edge meets the land with no flank showing (Skyrim's road skirts go into the land)
     # beside a road of held pieces the land comes up past its pieces' skirt (EDGE_SEAT above the level), so between
     # two ground vertices no rim stands over the land
-    seat = np.where(dist[k] <= width / 2 * UPM, SEAT, -EDGE_SEAT if L.get("settled") else EDGE_SEAT)
+    if L.get("settled"):    # the body's surface keeps its seat a vertex past its edge; the skirt beyond goes in
+        seat = np.where(dist[k] <= (width / 2 + 1.83) * UPM, SEAT, -EDGE_SEAT)
+    else:
+        seat = np.where(dist[k] <= width / 2 * UPM, SEAT, EDGE_SEAT)
     top = prof[j[k]]
     if L.get("settled"):
         # a vertex beside a road of held pieces is cut to the highest level within a vertex of its nearest station,
