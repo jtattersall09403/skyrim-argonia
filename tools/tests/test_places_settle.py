@@ -303,3 +303,16 @@ def test_a_loose_takeable_thing_is_seated_never_left_as_part_of_the_room():
     for kind in ("ingredient", "misc"):
         p = {"id": "x", "kind": kind, "edid": "SwampFungalPod01", "model": "test/st_bowl.nif", "m": np.eye(4).tolist()}
         assert settle.fixed_why(p) is None
+
+
+def test_a_scenes_ground_object_serves_the_outdoor_cut_as_its_height():
+    """The outdoor finder passed the scene's Ground (not a function) and every placing near a neighbour failed
+    'Ground object is not callable' (Giovesse's torchbug jars on their poles). Either form gives one answer."""
+    shape.register("test/st_post.nif", *_solid(10, 10, 300))
+    post = piece("post", "post", "static", 0, 0, 0, (10, 10), 300)
+    jar = piece("jar", "post", "clutter", 5, 0, 100, (10, 10), 300)
+
+    class Ground:
+        def height(self, x, y):
+            return 0.0
+    assert settle.cut(jar, [post], Ground()) == settle.cut(jar, [post], lambda x, y: 0.0)

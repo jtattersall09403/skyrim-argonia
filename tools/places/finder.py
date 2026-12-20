@@ -230,11 +230,13 @@ def fits(sc, bases: list[str], *, near, wall=False, spot=None, within=None, rot:
     return sorted(out, key=lambda r: (not r["fits"], r.get("from_point", 0)))
 
 
-def find_out(sc, row: dict, *, near=None, rings: int = 12) -> dict:
+def find_out(sc, row: dict, *, near=None, rings: int = 12, within: str | None = None) -> dict:
     """Outdoors, the kit's ground_dress way: spots in rings STEP apart out from the hand's point (the hand's own turn,
     then each quarter turn), its height kept as its seat rule gave it, each dropped unless it cuts no hard neighbour
     (a wall, a post, a tree by its collision, a stall, a chest) deeper than contact; none within `rings` rings is
-    refused. A light, a marker, an effect and what the row rests in (`--within`) are no obstacle."""
+    refused. A light, a marker, an effect and what the row rests in (`--within`) are no obstacle. `within`: the
+    piece it stands on (a jar on a pole's top, a pot on a stall): its underside on that piece's real upward faces
+    under each spot, a spot with none under it dropped."""
     from tools.places import settle
     from tools.places.check import rests
     nx, ny = (near if near is not None else row["pos"])[:2]
@@ -242,11 +244,35 @@ def find_out(sc, row: dict, *, near=None, rings: int = 12) -> dict:
     hard = [p for p in sc.pieces if p.get("model") and p["id"] != row["id"]
             and p.get("kind") not in ("light", "marker", "other", "actor", "sound")]
     hard = [q for q in hard if not rests(row, (getattr(sc, "refs", {}) or {}).get(q["id"]) or q)]
+    on = None
+    if within:
+        from tools.places.look import rays
+        from tools.places.seat import top_at
+        base = next((p for p in sc.pieces if p["id"] == within), None)
+        if base is None:
+            raise ValueError(f"--within {within}: no such piece here")
+        hard = [q for q in hard if q["id"] != within]
+        on = rays.world_tris(base)
+        under = _posed(sc, row)
+        sole = float((under or {}).get("lo", [0, 0, 0])[2]) * float(row.get("scale") or 1.0)
     why: Counter = Counter()
     tried = 0
-    for x, y in _ring_spots(nx, ny, rings * STEP):
+    spots = list(_ring_spots(nx, ny, rings * STEP))
+    if on is not None:   # the face nearest the height the hand gave first (a pole's top, not a peg on its side)
+        near_in = [(nx + i * 4.0, ny + j * 4.0) for i in range(-8, 9) for j in range(-8, 9)]   # a pole's top is small
+        fine = [(x, y, top_at(on, x, y)) for x, y in [*near_in, *spots]]
+        fine = [(x, y, t) for x, y, t in fine if t is not None]
+        why["nothing of the piece under it"] += len(spots) + len(near_in) - len(fine)
+        want = float(row["pos"][2]) + sole
+        fine.sort(key=lambda s: (round(abs(s[2] - want) / 8), math.hypot(s[0] - nx, s[1] - ny)))
+        spots = [(x, y) for x, y, _ in fine]
+        tops = {(x, y): t for x, y, t in fine}
+    for x, y in spots:
+        if on is not None:
+            z = tops[(x, y)] - sole
         for t in TURNS:
-            r = {**row, "pos": [round(x, 2), round(y, 2), round(float(row["pos"][2]) + _ground_dz(sc, row, x, y), 2)],
+            zz = z if on is not None else float(row["pos"][2]) + _ground_dz(sc, row, x, y)
+            r = {**row, "pos": [round(x, 2), round(y, 2), round(zz, 2)],
                  "rot": [*(row.get("rot") or [0, 0, 0])[:2], round(base_yaw + math.radians(t), 5)]}
             q = _posed(sc, r)
             if q is None or not q.get("model"):

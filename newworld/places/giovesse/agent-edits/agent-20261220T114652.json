@@ -1,0 +1,655 @@
+{
+ "save_id": "agent-20261220T114652",
+ "place_id": "giovesse",
+ "name": "the court's edge met by the land; grass tufts off the stair treads",
+ "at": "2026-12-20T11:46:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK050DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK050DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -233789.0,
+     3975.0,
+     1035.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7001
+    ],
+    "scale": 0.68,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidfixed2fdce2bd84718c5b (2ZP3TC93)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T11:46:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK081DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK081DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -233820.0,
+     3775.0,
+     939.562
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.46288
+    ],
+    "scale": 0.46,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidruinbreach_dbf35e3fd (8S7HWP3K)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T11:46:52Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -58,
+    0
+   ],
+   "verts": [
+    [
+     25,
+     20,
+     40.0,
+     42.4
+    ],
+    [
+     26,
+     19,
+     48.0,
+     50.4
+    ],
+    [
+     26,
+     20,
+     48.0,
+     66.0
+    ],
+    [
+     26,
+     21,
+     48.0,
+     50.4
+    ],
+    [
+     27,
+     19,
+     48.0,
+     50.4
+    ],
+    [
+     27,
+     20,
+     48.0,
+     66.0
+    ],
+    [
+     27,
+     21,
+     48.0,
+     50.4
+    ],
+    [
+     28,
+     19,
+     40.0,
+     42.4
+    ],
+    [
+     28,
+     20,
+     48.0,
+     66.0
+    ],
+    [
+     28,
+     21,
+     48.0,
+     50.4
+    ],
+    [
+     29,
+     19,
+     48.0,
+     49.3
+    ],
+    [
+     29,
+     20,
+     40.0,
+     58.0
+    ],
+    [
+     29,
+     21,
+     40.0,
+     42.4
+    ],
+    [
+     30,
+     19,
+     40.0,
+     42.4
+    ],
+    [
+     30,
+     20,
+     40.0,
+     58.0
+    ],
+    [
+     30,
+     21,
+     40.0,
+     42.4
+    ],
+    [
+     31,
+     19,
+     40.0,
+     42.4
+    ],
+    [
+     31,
+     20,
+     40.0,
+     58.0
+    ],
+    [
+     31,
+     21,
+     40.0,
+     42.4
+    ],
+    [
+     32,
+     19,
+     40.0,
+     42.4
+    ],
+    [
+     32,
+     20,
+     40.0,
+     58.0
+    ],
+    [
+     32,
+     21,
+     40.0,
+     42.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the common's paved court stood 24 units (35 cm) proud of the land on its open sides (measured at the edge, 36 points): the land brought up to its edge (west)",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T11:46:52Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -58,
+    1
+   ],
+   "verts": [
+    [
+     0,
+     19,
+     40.0,
+     42.4
+    ],
+    [
+     0,
+     20,
+     40.0,
+     58.0
+    ],
+    [
+     0,
+     21,
+     40.0,
+     42.4
+    ],
+    [
+     1,
+     19,
+     40.0,
+     42.4
+    ],
+    [
+     1,
+     20,
+     40.0,
+     58.0
+    ],
+    [
+     1,
+     21,
+     40.0,
+     42.4
+    ],
+    [
+     2,
+     20,
+     40.0,
+     42.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the common's paved court stood 24 units (35 cm) proud of the land on its open sides (measured at the edge, 36 points): the land brought up to its edge (west)",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-20T11:46:52Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -58,
+    0
+   ],
+   "verts": [
+    [
+     25,
+     19,
+     40.0,
+     42.6
+    ],
+    [
+     25,
+     20,
+     42.4,
+     44.6
+    ],
+    [
+     25,
+     21,
+     40.0,
+     42.6
+    ],
+    [
+     25,
+     22,
+     40.0,
+     42.6
+    ],
+    [
+     25,
+     23,
+     40.0,
+     42.6
+    ],
+    [
+     25,
+     24,
+     40.0,
+     42.6
+    ],
+    [
+     25,
+     25,
+     32.0,
+     34.6
+    ],
+    [
+     25,
+     26,
+     40.0,
+     42.6
+    ],
+    [
+     25,
+     27,
+     40.0,
+     42.6
+    ],
+    [
+     25,
+     28,
+     40.0,
+     41.4
+    ],
+    [
+     26,
+     18,
+     40.0,
+     50.2
+    ],
+    [
+     26,
+     19,
+     50.4,
+     66.0
+    ],
+    [
+     26,
+     21,
+     50.4,
+     66.0
+    ],
+    [
+     26,
+     22,
+     48.0,
+     66.0
+    ],
+    [
+     26,
+     23,
+     48.0,
+     66.0
+    ],
+    [
+     26,
+     24,
+     48.0,
+     66.0
+    ],
+    [
+     26,
+     25,
+     32.0,
+     50.0
+    ],
+    [
+     26,
+     26,
+     40.0,
+     58.0
+    ],
+    [
+     26,
+     27,
+     40.0,
+     58.0
+    ],
+    [
+     26,
+     28,
+     40.0,
+     57.2
+    ],
+    [
+     26,
+     29,
+     32.0,
+     33.4
+    ],
+    [
+     27,
+     18,
+     32.0,
+     46.7
+    ],
+    [
+     27,
+     19,
+     50.4,
+     66.0
+    ],
+    [
+     27,
+     21,
+     50.4,
+     66.0
+    ],
+    [
+     27,
+     22,
+     48.0,
+     66.0
+    ],
+    [
+     27,
+     23,
+     48.0,
+     66.0
+    ],
+    [
+     27,
+     24,
+     48.0,
+     66.0
+    ],
+    [
+     27,
+     25,
+     32.0,
+     50.0
+    ],
+    [
+     27,
+     26,
+     40.0,
+     58.0
+    ],
+    [
+     27,
+     27,
+     40.0,
+     58.0
+    ],
+    [
+     27,
+     28,
+     40.0,
+     57.2
+    ],
+    [
+     27,
+     29,
+     40.0,
+     41.4
+    ],
+    [
+     28,
+     19,
+     42.4,
+     44.6
+    ],
+    [
+     28,
+     21,
+     50.4,
+     52.6
+    ],
+    [
+     28,
+     22,
+     48.0,
+     50.6
+    ],
+    [
+     28,
+     23,
+     48.0,
+     50.6
+    ],
+    [
+     28,
+     24,
+     48.0,
+     50.6
+    ],
+    [
+     28,
+     25,
+     40.0,
+     42.6
+    ],
+    [
+     28,
+     26,
+     32.0,
+     34.6
+    ],
+    [
+     28,
+     27,
+     40.0,
+     42.6
+    ],
+    [
+     28,
+     28,
+     40.0,
+     41.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the common's paved court stood 24 units (35 cm) proud of the land on its open sides (measured at the edge, 36 points): the land brought up to its edge (south)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-20T11:46:52Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -58,
+    0
+   ],
+   "verts": [
+    [
+     26,
+     28,
+     57.2,
+     57.6
+    ],
+    [
+     27,
+     28,
+     57.2,
+     57.6
+    ],
+    [
+     28,
+     27,
+     42.6,
+     50.6
+    ],
+    [
+     28,
+     28,
+     41.4,
+     50.0
+    ],
+    [
+     29,
+     27,
+     40.0,
+     49.3
+    ],
+    [
+     29,
+     28,
+     40.0,
+     49.3
+    ],
+    [
+     30,
+     27,
+     40.0,
+     49.3
+    ],
+    [
+     30,
+     28,
+     40.0,
+     49.3
+    ],
+    [
+     31,
+     27,
+     32.0,
+     41.3
+    ],
+    [
+     31,
+     28,
+     40.0,
+     49.3
+    ],
+    [
+     32,
+     27,
+     32.0,
+     41.3
+    ],
+    [
+     32,
+     28,
+     40.0,
+     49.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the common's paved court stood 24 units (35 cm) proud of the land on its open sides (measured at the edge, 36 points): the land brought up to its edge (east)",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-20T11:46:52Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -58,
+    1
+   ],
+   "verts": [
+    [
+     0,
+     27,
+     32.0,
+     41.3
+    ],
+    [
+     0,
+     28,
+     40.0,
+     49.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the common's paved court stood 24 units (35 cm) proud of the land on its open sides (measured at the edge, 36 points): the land brought up to its edge (east)",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-20T11:46:52Z"
+  }
+ ]
+}

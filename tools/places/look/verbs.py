@@ -24,6 +24,20 @@ HANDS = ("edge", "move", "turn", "tilt", "roll", "sink", "scale", "delete", "dup
 
 
 
+def ours_outdoors(place: str, pieces: list[dict], places: Path | None = None) -> list[str]:
+    """The bases an outdoor space's empty view leaves out: what we added (a row of ours, tier AGENT_INVENTED, or a
+    piece placed this session), never the built place's own pieces, small ones (a stair's treads, a post) included.
+    A base the built place also uses stays drawn (the view draws by base), as do doors and lights."""
+    from tools.places.seat import PLACES
+    f = (places or PLACES) / place / "spaces" / "exterior" / "refs.jsonl"
+    rows = {r["id"]: r for r in (json.loads(x) for x in f.read_text().splitlines() if x.strip())} if f.exists() else {}
+    built = {r.get("base") for r in rows.values() if r.get("tier") != "AGENT_INVENTED"}
+    added = {p["base"] for p in pieces if p.get("base") and p.get("kind") not in ("door", "light")
+             and str(p.get("id") or "").startswith(f"{place}.")
+             and (p["id"] not in rows or rows[p["id"]].get("tier") == "AGENT_INVENTED")}
+    return sorted(added - built)
+
+
 def view_spec(spec: str) -> tuple[list[float], list[float]]:
     """A hand-chosen view, `x,y,z:x,y,z` or as the skills write it, `eye x,y,z:target x,y,z`: (eye, target)."""
     e, t = (part.strip().removeprefix("eye").removeprefix("target").strip() for part in spec.split(":"))
@@ -169,8 +183,11 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
         if empty:   # the room as built, nothing of ours in it: its shell, its doors and its lights (a study's base)
             from tools.places.look import capture
             sc_ = d.scene(place, sess["strokes"], space)
-            cam["hide"] = sorted({p["base"] for p in sc_.pieces if p.get("base") and not capture.shell(p)
-                                  and p.get("kind") not in ("door", "light")})
+            if space == "exterior":
+                cam["hide"] = ours_outdoors(place, sc_.pieces)
+            else:
+                cam["hide"] = sorted({p["base"] for p in sc_.pieces if p.get("base") and not capture.shell(p)
+                                      and p.get("kind") not in ("door", "light")})
         res = view(d, place, sess["strokes"], "at", [",".join(f"{c:.0f}" for c in v["target"]), *args[1:]],
                    space=space, cam=cam)
         if res.get("img") is not None and not res.get("png"):   # the kit's camera given: the still saved as any view's
@@ -775,6 +792,8 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
         blk = _blocker(sc, inside, bool(c.get("noplants")))
         ins = blk(c["pos"], (c.get("canopy") or {}).get("z"), (c.get("stood") or {}).get("on"))
     floor = (blk.floor_of((c.get("stood") or {}).get("on")) if not c.get("ortho") else None) or set()
+    if th and th.get("point") and not c.get("ortho"):   # a paved court, a deck: the ground of a point it covers
+        floor = floor | floor_under(sc.pieces, th["point"])
     subj = {p["id"] for p in (th or {}).get("pieces", [])}
     near, on = {}, None
     if not c.get("ortho"):
@@ -796,6 +815,29 @@ def judge(sc, c, r, th, inside) -> tuple[dict, np.ndarray]:
                       eye_in_room=bool(inside and not c.get("ortho") and not c.get("clip")),   # a cut-away looks in from outside
                       floor=floor)
     return s, ids
+
+
+FLOOR_RISE = 60.0   # a built surface this little over the land at a point is that point's ground (a court's paving)
+
+
+def floor_under(pieces: list[dict], point) -> set[str]:
+    """The built pieces that are the ground at a point: a static or building whose real triangles face up over it
+    within FLOOR_RISE of the point's land (a paved court, a deck at the land), so a view of a paved space has ground."""
+    from tools.places.look import rays
+    from tools.places.seat import top_at
+    x, y, z = (float(v) for v in point[:3])
+    out = set()
+    for p in pieces:
+        if p.get("kind") not in ("static", "building") or not p.get("model") or not p.get("m") or not p.get("lo"):
+            continue
+        m = np.asarray(p["m"], float)
+        loc = np.linalg.solve(m, np.array([x, y, z, 1.0]))[:2]
+        if np.any(loc < np.asarray(p["lo"][:2], float)) or np.any(loc > np.asarray(p["hi"][:2], float)):
+            continue
+        t = top_at(rays.world_tris(p), x, y)
+        if t is not None and abs(t - z) <= FLOOR_RISE:
+            out.add(p["id"])
+    return out
 
 
 def lens_distance(p: dict, pos) -> float:
@@ -2026,7 +2068,7 @@ def found(sc, ops: list[dict], args) -> list[dict]:
                               "scale": True, "above": True, "on": True, "kind": True, "shown": True, "radius": True,
                               "piece": False, "same": False, "with-touching": False})
     spot = [float(v) for v in str(o["spot"]).split(",")] if o.get("spot") else None
-    rest_ops = []
+    rest_ops, moved = [], {}
     for op in ops:
         if op.get("op") == "ref.add" and (op.get("ref") or {}).get("pos"):
             row, key = op["ref"], "ref"
@@ -2044,7 +2086,7 @@ def found(sc, ops: list[dict], args) -> list[dict]:
         if o.get("beside"):   # a thing in a group: on the surface its neighbour rests on, nearest it first
             within, near = finder.beside(sc, str(o["beside"]))
         if sc.space == "exterior":
-            got = finder.find_out(sc, row, near=row["pos"][:2])
+            got = finder.find_out(sc, row, near=near, within=within)
         else:
             got = finder.find(sc, row, near=near, wall=bool(o.get("wall")), spot=spot, within=within)
         if got["pose"] is None:
@@ -2058,6 +2100,12 @@ def found(sc, ops: list[dict], args) -> list[dict]:
         op["_seated"] = (f"put by the finder ({got['from']}, {got['tried']} spots judged)"
                          + (f"; TURNED {turned} degrees from the turn asked: none free at it" if turned else ""))
         rest_ops.append(op)
+        moved[row["id"]] = [a - b for a, b in zip(got["pose"]["pos"], row["pos"])]
+    for op in rest_ops:   # a light added with its fixture goes where the finder put the fixture
+        r = op.get("ref") if op.get("op") == "ref.add" else None
+        d = moved.get(((r or {}).get("seat") or {}).get("on"))
+        if r and d and r.get("pos") and r["id"] not in moved:
+            r["pos"] = [round(a + b, 2) for a, b in zip(r["pos"], d)]
     return seat_and_clear(sc, rest_ops)
 
 

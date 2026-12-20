@@ -340,6 +340,8 @@ def cut(p: dict, others: list[dict], ground=None) -> tuple[float, str | None]:
     `ground` (x, y -> height or None), outdoors, only what of each stands above the ground there is counted."""
     from tools.places import interiors, shape
     from tools.places.look import capture
+    if ground is not None and not callable(ground):   # a scene's Ground: its height at x, y
+        ground = ground.height
     S0 = shape.posed(p)
     worst, by = 0.0, None
     for q in filter(None, map(solid_of, others)):
