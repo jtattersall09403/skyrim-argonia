@@ -1,0 +1,134 @@
+{
+ "save_id": "agent-20261220T090340",
+ "place_id": "gideon",
+ "name": "h23light",
+ "at": "2026-12-20T09:03:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK218BQFLUSH",
+    "base": "Skyrim.esm:05D6EA",
+    "kind": "building",
+    "pos": [
+     -178.23,
+     -111.89,
+     160.0
+    ],
+    "rot": [
+     0.00063,
+     6.28318,
+     4.71659
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lit wall sconce at the kit's light spot on the south wall (place-light: the kit's light spot filled by its fixture), Faendir the courier's house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T09:03:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK218BQFLUSHL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -175.91,
+     -179.02,
+     121.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6EA carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T09:03:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK219BQFLUSH",
+    "base": "Skyrim.esm:05D6EA",
+    "kind": "building",
+    "pos": [
+     180.18,
+     -112.11,
+     160.0
+    ],
+    "rot": [
+     0.0053,
+     6.28319,
+     4.71243
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lit wall sconce at the kit's light spot on the south wall (place-light: the kit's light spot filled by its fixture), Faendir the courier's house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-20T09:03:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK219BQFLUSHL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     182.78,
+     -179.41,
+     121.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6EA carries where the game places it"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-20T09:03:40Z"
+  }
+ ]
+}

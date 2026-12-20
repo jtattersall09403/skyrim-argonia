@@ -1,0 +1,342 @@
+{
+ "save_id": "agent-20261220T085447",
+ "place_id": "gideon",
+ "name": "h23redo",
+ "at": "2026-12-20T08:54:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Home18",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK213BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -333.0,
+     20.0,
+     0.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a client's chair across the table, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:54:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home18",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK214BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     365.0,
+     -172.0,
+     20.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sample chest at the kit's sample container spot, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:54:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home18",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK215BQPLACE",
+    "base": "Black Marsh.esm:2076F5",
+    "kind": "furniture",
+    "pos": [
+     -120.0,
+     -195.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ledgers on a bookshelf, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T08:54:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home18",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK216BQPLACE",
+    "base": "Skyrim.esm:0153F1",
+    "kind": "clutter",
+    "pos": [
+     -315.0,
+     -40.0,
+     2.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ledger on the trading table, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T08:54:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home18",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK217BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     300.0,
+     -100.0,
+     0.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a barrel of trade samples, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T08:54:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home23",
+   "id": "gideon.LOOK129BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -300.0,
+     -60.0,
+     20.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     300.0,
+     -10.0,
+     20.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T08:54:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home23",
+   "id": "gideon.LOOK127BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     300.0,
+     -50.0,
+     26.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     230.0,
+     -60.0,
+     41.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T08:54:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home23",
+   "id": "gideon.LOOK188BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -245.46,
+     12.54,
+     0.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     224.03,
+     12.41,
+     0.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T08:54:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home23",
+   "id": "gideon.LOOK188BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     224.03,
+     12.41,
+     0.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     224.03,
+     12.41,
+     0.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T08:54:47Z"
+  }
+ ]
+}

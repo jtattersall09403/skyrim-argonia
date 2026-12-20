@@ -1,0 +1,4999 @@
+{
+ "save_id": "agent-20261220T092225",
+ "place_id": "gideon",
+ "name": "strip",
+ "at": "2026-12-20T09:22:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK054BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK054BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD5",
+    "kind": "furniture",
+    "pos": [
+     -221.0,
+     -62.0,
+     -1.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her stool at the sorting table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK055BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK055BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "container",
+    "pos": [
+     -300.0,
+     -180.0,
+     17.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of unsorted herbs come in from the bank-side pickers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK056BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK056BQPLACE",
+    "base": "King of the Murkmire.esp:08EAE1",
+    "kind": "clutter",
+    "pos": [
+     250.0,
+     -180.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an open crate of cut reed and roots waiting to be sorted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK057BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK057BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     60.8,
+     -171.8,
+     257.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her clothes chest at the kit's storage spot upstairs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK058BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK058BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -221.0,
+     -124.0,
+     28.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Oleen-Ta's sorting table at the kit's work spot: herbs are picked over here before the market",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK059BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK059BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "static",
+    "pos": [
+     300.0,
+     -110.0,
+     58.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a rough shelf on the east wall for the sorted herbs in jars and baskets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK061BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK061BQPLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "misc",
+    "pos": [
+     -203.0,
+     -130.0,
+     60.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her mortar for the roots she grinds",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK062BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK062BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     -110.0,
+     117.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of sorted leaves on the shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK063BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK063BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     296.0,
+     -30.0,
+     0.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a clay urn of dried root beside the shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK064BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK064BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     120.0,
+     -180.0,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of her own things by her chest upstairs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK065BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK065BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -236.67,
+     -129.98,
+     76.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a small basket of the leaves she is picking over, on the sorting table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK067BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK067BQPLACE",
+    "base": "Skyrim.esm:07E8B7",
+    "kind": "ingredient",
+    "pos": [
+     -170.0,
+     -190.0,
+     75.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "swamp fungal pods laid out on her bench for sorting",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "gideon.LOOK069BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK069BQPLACE",
+    "base": "ccBGSSSE037-Curios.esl:000814",
+    "kind": "ingredient",
+    "pos": [
+     -195.0,
+     -187.0,
+     72.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marshmerrow cut from the bank, waiting for the basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home18",
+   "id": "gideon.LOOK213BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK213BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -333.0,
+     20.0,
+     0.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a client's chair across the table, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home18",
+   "id": "gideon.LOOK214BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK214BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     365.0,
+     -172.0,
+     20.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sample chest at the kit's sample container spot, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home18",
+   "id": "gideon.LOOK215BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK215BQPLACE",
+    "base": "Black Marsh.esm:2076F5",
+    "kind": "furniture",
+    "pos": [
+     -120.0,
+     -195.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his ledgers on a bookshelf, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home18",
+   "id": "gideon.LOOK216BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK216BQPLACE",
+    "base": "Skyrim.esm:0153F1",
+    "kind": "clutter",
+    "pos": [
+     -315.0,
+     -40.0,
+     2.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ledger on the trading table, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home18",
+   "id": "gideon.LOOK217BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK217BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     300.0,
+     -100.0,
+     0.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a barrel of trade samples, Cassius Nerva, broker and speechcraft trainer of the council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home19",
+   "id": "gideon.LOOK157BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK157BQPLACE",
+    "base": "Skyrim.esm:0DABA9",
+    "kind": "misc",
+    "pos": [
+     300.0,
+     150.0,
+     -0.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hand drum, Ysolde Marrec, the temple's bard and singer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home19",
+   "id": "gideon.LOOK158BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK158BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -300.0,
+     150.0,
+     20.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her clothes chest, Ysolde Marrec, the temple's bard and singer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home19",
+   "id": "gideon.LOOK159BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK159BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     -150.0,
+     17.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of her things, Ysolde Marrec, the temple's bard and singer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home19",
+   "id": "gideon.LOOK189BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK189BQPLACE",
+    "base": "Skyrim.esm:021374",
+    "kind": "furniture",
+    "pos": [
+     -212.0,
+     62.0,
+     0.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bard keeps no table: a bench to sit and play",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK160BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK160BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -211.77,
+     62.34,
+     28.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a baker's rough kneading table",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK161BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK161BQPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "food",
+    "pos": [
+     -190.0,
+     70.0,
+     62.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a loaf cooling, Pullus Deeh, arcade baker, at the kit's baking station (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK162BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK162BQPLACE",
+    "base": "HearthFires.esm:003538",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     150.0,
+     -0.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of flour, Pullus Deeh, arcade baker, at the kit's baking station (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK163BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK163BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     290.82,
+     -127.83,
+     0.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a barrel of meal, Pullus Deeh, arcade baker, at the kit's baking station (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK164BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK164BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -300.0,
+     150.0,
+     26.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest, Pullus Deeh, arcade baker, at the kit's baking station (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK165BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK165BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -300.0,
+     -150.0,
+     17.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bread basket for the stand, Pullus Deeh, arcade baker, at the kit's baking station (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK127BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK127BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     190.0,
+     -30.0,
+     27.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a courier's sack of letters, Faendir, road courier (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK129BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK129BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     291.0,
+     -35.0,
+     20.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest, Faendir, road courier (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK153BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK153BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     152.0,
+     -80.0,
+     18.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of parcels for the road, Faendir, road courier (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 31,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK188BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK188BQPLACE",
+    "base": "Skyrim.esm:021374",
+    "kind": "furniture",
+    "pos": [
+     215.03,
+     70.41,
+     0.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a courier keeps no writing table: he packs on the floor and sits on a bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 32,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK223BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK223BQPLACE",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     290.0,
+     -50.0,
+     41.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle lantern on the chest by the bench, Faendir the courier's house: its light (place-light; the kit gave the room window light only)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 33,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home26",
+   "id": "gideon.LOOK166BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK166BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -211.77,
+     62.34,
+     27.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a seed sorter's rough table and stool",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 34,
+   "stroke": 34,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home26",
+   "id": "gideon.LOOK167BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK167BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD5",
+    "kind": "furniture",
+    "pos": [
+     -193.33,
+     -24.96,
+     -0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a seed sorter's rough table and stool",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:021375"
+   },
+   "n": 35,
+   "stroke": 35,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home26",
+   "id": "gideon.LOOK168BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK168BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     150.0,
+     15.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of unsorted seed, Vibius Tsaxi, seed sorter of the garden ward (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 36,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home26",
+   "id": "gideon.LOOK169BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK169BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     -150.0,
+     14.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of sorted seed, Vibius Tsaxi, seed sorter of the garden ward (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 37,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home26",
+   "id": "gideon.LOOK170BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK170BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     -293.33,
+     -140.02,
+     0.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a grain barrel at the kit's grain spot, Vibius Tsaxi, seed sorter of the garden ward (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 38,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home26",
+   "id": "gideon.LOOK171BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK171BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -300.0,
+     150.0,
+     19.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest, Vibius Tsaxi, seed sorter of the garden ward (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 39,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK199BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK199BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     380.0,
+     150.0,
+     0.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "barrel:ale, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 40,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK200BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK200BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     380.0,
+     90.0,
+     0.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "barrel:meal, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 41,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK201BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK201BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     380.0,
+     30.0,
+     27.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sack:roots, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 42,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK202BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK202BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -290.0,
+     -110.0,
+     28.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dining table at the kit's dining seats, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 43,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK203BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK203BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD5",
+    "kind": "furniture",
+    "pos": [
+     -290.0,
+     -55.0,
+     0.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stool, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 44,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK204BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK204BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -60.0,
+     -60.0,
+     28.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second table, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 45,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK205BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK205BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD5",
+    "kind": "furniture",
+    "pos": [
+     -60.0,
+     -5.0,
+     0.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stool, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 46,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK206BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK206BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     250.0,
+     100.0,
+     28.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a third table, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 47,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK207BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK207BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD5",
+    "kind": "furniture",
+    "pos": [
+     190.0,
+     100.0,
+     0.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stool, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 48,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK208BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK208BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD5",
+    "kind": "furniture",
+    "pos": [
+     310.0,
+     100.0,
+     -0.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stool, Sabina Hissel's arcade eating house (design row; the kit's dining seats and meal idles)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 49,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK209BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK209BQPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "food",
+    "pos": [
+     -300.0,
+     -110.0,
+     59.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a loaf on the dining table, Sabina Hissel's arcade eating house (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 50,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK211BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK211BQPLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "food",
+    "pos": [
+     250.0,
+     90.0,
+     57.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bread on the third table, Sabina Hissel's arcade eating house (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 51,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK212BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK212BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -60.0,
+     -60.0,
+     75.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of flatbread on the second table, Sabina Hissel's arcade eating house (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 52,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home31",
+   "id": "gideon.LOOK118BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK118BQPLACE",
+    "base": "Skyrim.esm:02136C",
+    "kind": "furniture",
+    "pos": [
+     -240.0,
+     40.0,
+     0.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his writing table, Lucan Severinus, copyist and scholar of old inscriptions (design row), at the kit's writing seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 53,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home31",
+   "id": "gideon.LOOK119BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK119BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -236.0,
+     -37.0,
+     -6.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his writing chair, Lucan Severinus, copyist and scholar of old inscriptions (design row), at the kit's writing seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 54,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home31",
+   "id": "gideon.LOOK120BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK120BQPLACE",
+    "base": "Black Marsh.esm:2076F5",
+    "kind": "furniture",
+    "pos": [
+     300.0,
+     40.0,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his books on the shelf by the east wall, Lucan Severinus, copyist and scholar of old inscriptions (design row), at the kit's writing seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 55,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home31",
+   "id": "gideon.LOOK121BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK121BQPLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     -262.0,
+     55.0,
+     62.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his inkwell on the writing table, Lucan Severinus, copyist (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 56,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home31",
+   "id": "gideon.LOOK122BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK122BQPLACE",
+    "base": "Skyrim.esm:0153F1",
+    "kind": "clutter",
+    "pos": [
+     -222.0,
+     55.0,
+     65.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the book he is copying, Lucan Severinus, copyist (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 57,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home31",
+   "id": "gideon.LOOK123BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK123BQPLACE",
+    "base": "Skyrim.esm:0153F1",
+    "kind": "clutter",
+    "pos": [
+     -215.0,
+     25.0,
+     65.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39626
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his copy, half made, Lucan Severinus, copyist (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 58,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home31",
+   "id": "gideon.LOOK124BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK124BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     170.0,
+     60.0,
+     252.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest upstairs by the bed, Lucan Severinus, copyist (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 59,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home32",
+   "id": "gideon.LOOK172BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK172BQPLACE",
+    "base": "Skyrim.esm:02136C",
+    "kind": "furniture",
+    "pos": [
+     -211.77,
+     62.34,
+     0.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his table of rosters, Captain Severus Arrius, captain of the Gideon watch (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 60,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home32",
+   "id": "gideon.LOOK173BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK173BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -200.0,
+     -5.0,
+     1.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his chair, Captain Severus Arrius, captain of the Gideon watch (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 61,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home32",
+   "id": "gideon.LOOK174BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK174BQPLACE",
+    "base": "Skyrim.esm:0153F1",
+    "kind": "clutter",
+    "pos": [
+     -190.0,
+     70.0,
+     65.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the watch roster, Captain Severus Arrius, captain of the Gideon watch (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 62,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home32",
+   "id": "gideon.LOOK175BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK175BQPLACE",
+    "base": "Black Marsh.esm:2076F5",
+    "kind": "furniture",
+    "pos": [
+     300.0,
+     150.0,
+     0.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his books, Captain Severus Arrius, captain of the Gideon watch (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 63,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home32",
+   "id": "gideon.LOOK176BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK176BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -300.0,
+     150.0,
+     20.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest, Captain Severus Arrius, captain of the Gideon watch (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 64,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home33",
+   "id": "gideon.LOOK177BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK177BQPLACE",
+    "base": "Skyrim.esm:02136C",
+    "kind": "furniture",
+    "pos": [
+     -223.28,
+     44.44,
+     0.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her table, Hortensia Vel, judge of the civic court (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 65,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home33",
+   "id": "gideon.LOOK178BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK178BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -203.03,
+     -21.97,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her chair, Hortensia Vel, judge of the civic court (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 66,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home33",
+   "id": "gideon.LOOK179BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK179BQPLACE",
+    "base": "Skyrim.esm:0153F1",
+    "kind": "clutter",
+    "pos": [
+     -190.0,
+     70.0,
+     65.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a case record, Hortensia Vel, judge of the civic court (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 67,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home33",
+   "id": "gideon.LOOK180BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK180BQPLACE",
+    "base": "Black Marsh.esm:2076F5",
+    "kind": "furniture",
+    "pos": [
+     300.0,
+     150.0,
+     0.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her law books, Hortensia Vel, judge of the civic court (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 68,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home33",
+   "id": "gideon.LOOK181BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK181BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -300.0,
+     150.0,
+     20.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her clothes chest, Hortensia Vel, judge of the civic court (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 69,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home33",
+   "id": "gideon.LOOK182BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK182BQPLACE",
+    "base": "King of the Murkmire.esp:08EAE1",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     -150.0,
+     7.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate at the kit's cargo spot, Hortensia Vel, judge of the civic court (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 70,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home34",
+   "id": "gideon.LOOK183BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK183BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -211.77,
+     62.34,
+     28.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket weaver's rough work table",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 71,
+   "stroke": 71,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home34",
+   "id": "gideon.LOOK184BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK184BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     150.0,
+     17.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a finished herb basket, Neeta Kur, herb-basket weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 72,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home34",
+   "id": "gideon.LOOK185BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK185BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     -300.0,
+     150.0,
+     26.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of reed for weaving, Neeta Kur, herb-basket weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 73,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home34",
+   "id": "gideon.LOOK186BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK186BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     300.0,
+     -150.0,
+     20.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her clothes chest, Neeta Kur, herb-basket weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 74,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home34",
+   "id": "gideon.LOOK187BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK187BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -300.0,
+     -150.0,
+     1.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, Neeta Kur, herb-basket weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 75,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "gideon.LOOK130BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK130BQPLACE",
+    "base": "Skyrim.esm:02136C",
+    "kind": "furniture",
+    "pos": [
+     -240.0,
+     40.0,
+     4.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her table for callers, Aurelia Hul-Keeth, Speaker of the civic council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 76,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "gideon.LOOK131BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK131BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -220.0,
+     -25.0,
+     -13.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her chair, Aurelia Hul-Keeth, Speaker of the civic council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 77,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "gideon.LOOK132BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK132BQPLACE",
+    "base": "Black Marsh.esm:2076F5",
+    "kind": "furniture",
+    "pos": [
+     300.0,
+     40.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council's books and her own, Aurelia Hul-Keeth, Speaker of the civic council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 78,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "gideon.LOOK133BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK133BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     300.0,
+     -50.0,
+     23.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her clothes chest, Aurelia Hul-Keeth, Speaker of the civic council (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 79,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home37",
+   "id": "gideon.LOOK134BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK134BQPLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "furniture",
+    "pos": [
+     -208.0,
+     40.0,
+     27.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cobbler's rough work table",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02136C"
+   },
+   "n": 80,
+   "stroke": 80,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home37",
+   "id": "gideon.LOOK135BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK135BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     -300.0,
+     -60.0,
+     26.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of hide offcuts, Uta-Meeh, cobbler of the east wall (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 81,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home37",
+   "id": "gideon.LOOK136BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK136BQPLACE",
+    "base": "King of the Murkmire.esp:08EAE1",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     40.0,
+     7.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate of lasts and soles, Uta-Meeh, cobbler of the east wall (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 82,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home37",
+   "id": "gideon.LOOK137BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK137BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     300.0,
+     -50.0,
+     26.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest, Uta-Meeh, cobbler of the east wall (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 83,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home38",
+   "id": "gideon.LOOK140BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK140BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD5",
+    "kind": "furniture",
+    "pos": [
+     230.0,
+     10.0,
+     -0.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an eel dealer's rough Argonian tally table and stool, not an Imperial table",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:021375"
+   },
+   "n": 84,
+   "stroke": 84,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home38",
+   "id": "gideon.LOOK141BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK141BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     300.0,
+     40.0,
+     14.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a barrel of salted eel, Tavius Sharp-Tooth, quay eel dealer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 85,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home38",
+   "id": "gideon.LOOK142BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK142BQPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     300.0,
+     -50.0,
+     10.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an eel trap basket, Tavius Sharp-Tooth, quay eel dealer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 86,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home38",
+   "id": "gideon.LOOK143BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK143BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     180.0,
+     70.0,
+     19.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest, Tavius Sharp-Tooth, quay eel dealer (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 87,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home41",
+   "id": "gideon.LOOK144BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK144BQPLACE",
+    "base": "Skyrim.esm:021374",
+    "kind": "furniture",
+    "pos": [
+     300.0,
+     12.0,
+     0.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bench to sit and bind his hands, Khajiit-Who-Strikes, the Ruction Ring's novice fighter (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 88,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home41",
+   "id": "gideon.LOOK145BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK145BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -300.0,
+     40.0,
+     20.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his clothes chest, Khajiit-Who-Strikes, the Ruction Ring's novice fighter (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 89,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home41",
+   "id": "gideon.LOOK146BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK146BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     -156.94,
+     -67.61,
+     -1.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a water barrel, Khajiit-Who-Strikes, the Ruction Ring's novice fighter (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 90,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home41",
+   "id": "gideon.LOOK147BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK147BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     -300.0,
+     -60.0,
+     26.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of his few things, Khajiit-Who-Strikes, the Ruction Ring's novice fighter (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 91,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK190BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK190BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -266.0,
+     -168.0,
+     20.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her stock chest at the kit's vendor inventory spot, Meeh-Sei, herbalist of Marsh Physic, at the kit's vendor, buyer and alchemy spots (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 92,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK191BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK191BQPLACE",
+    "base": "Skyrim.esm:0BAD0C",
+    "kind": "furniture",
+    "pos": [
+     371.0,
+     -84.0,
+     0.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her alchemy lab at the kit's laboratory spot, Meeh-Sei, herbalist of Marsh Physic, at the kit's vendor, buyer and alchemy spots (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 93,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK192BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK192BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     7.0,
+     -175.0,
+     258.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her own chest upstairs at the kit's private spot, Meeh-Sei, herbalist of Marsh Physic, at the kit's vendor, buyer and alchemy spots (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 94,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK193BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK193BQPLACE",
+    "base": "ccBGSSSE037-Curios.esl:000814",
+    "kind": "ingredient",
+    "pos": [
+     -200.0,
+     -96.0,
+     101.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marshmerrow on the kit's counter for sale, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 95,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK194BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK194BQPLACE",
+    "base": "Skyrim.esm:07E8B7",
+    "kind": "ingredient",
+    "pos": [
+     -175.0,
+     -98.0,
+     107.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a fungal pod on the counter, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 96,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK195BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK195BQPLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -150.0,
+     -95.0,
+     73.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her mortar on the counter, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 97,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK196BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK196BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -120.0,
+     -96.0,
+     91.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of cut herbs on the counter, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 98,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK197BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK197BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     150.0,
+     -150.0,
+     261.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of herbs in the drying loft, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 99,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeHerbalist",
+   "id": "gideon.LOOK198BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK198BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     200.0,
+     -120.0,
+     254.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of drying herbs in the loft, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 100,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeWeaver",
+   "id": "gideon.LOOK148BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK148BQPLACE",
+    "base": "Valenwood.esp:03287A",
+    "kind": "furniture",
+    "pos": [
+     275.0,
+     40.0,
+     -0.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her loom, Gemma Ruso, linen weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 101,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeWeaver",
+   "id": "gideon.LOOK149BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK149BQPLACE",
+    "base": "Skyrim.esm:02136C",
+    "kind": "furniture",
+    "pos": [
+     -240.0,
+     40.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her cutting table, Gemma Ruso, linen weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 102,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeWeaver",
+   "id": "gideon.LOOK150BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK150BQPLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     -220.0,
+     -25.0,
+     -13.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her chair, Gemma Ruso, linen weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 103,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeWeaver",
+   "id": "gideon.LOOK151BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK151BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -300.0,
+     -60.0,
+     18.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of spun linen, Gemma Ruso, linen weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 104,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeWeaver",
+   "id": "gideon.LOOK152BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK152BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     160.0,
+     -80.0,
+     19.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her clothes chest, Gemma Ruso, linen weaver (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 105,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge1",
+   "id": "gideon.LOOK079BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK079BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -160.0,
+     60.0,
+     18.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the household's clothes chest against the west wall, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 106,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge1",
+   "id": "gideon.LOOK080BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK080BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     90.0,
+     -150.0,
+     -9.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 107,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge1",
+   "id": "gideon.LOOK081BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK081BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -110.0,
+     140.0,
+     17.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of the child's things by the second mat, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 108,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge1",
+   "id": "gideon.LOOK082BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK082BQPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -70.0,
+     -150.0,
+     -2.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a net basket by the guide's route marker, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 109,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge1",
+   "id": "gideon.LOOK083BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK083BQPLACE",
+    "base": "King of the Murkmire.esp:26FDEC",
+    "kind": "clutter",
+    "pos": [
+     -150.0,
+     -100.0,
+     3.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the guide's spare oar laid along the wall, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 110,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge2",
+   "id": "gideon.LOOK084BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK084BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     165.0,
+     0.0,
+     19.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clothes chest, Hixal, net-needle maker (design row 53)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 111,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge2",
+   "id": "gideon.LOOK085BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK085BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     126.0,
+     106.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, Hixal, net-needle maker (design row 53)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 112,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge2",
+   "id": "gideon.LOOK086BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK086BQPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     29.0,
+     162.0,
+     -2.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "nets waiting for the needle, Hixal, net-needle maker (design row 53)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 113,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge2",
+   "id": "gideon.LOOK087BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK087BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -82.0,
+     143.0,
+     16.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of cord, Hixal, net-needle maker (design row 53)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 114,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge3",
+   "id": "gideon.LOOK088BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK088BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     165.0,
+     0.0,
+     19.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clothes chest, Weeska, canoe-cloth mender (design row 61)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 115,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge3",
+   "id": "gideon.LOOK089BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK089BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -82.0,
+     143.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, Weeska, canoe-cloth mender (design row 61)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 116,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge3",
+   "id": "gideon.LOOK090BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK090BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     -155.0,
+     56.0,
+     18.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of canoe cloth to mend, Weeska, canoe-cloth mender (design row 61)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 117,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge3",
+   "id": "gideon.LOOK091BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK091BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -155.0,
+     -56.0,
+     16.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of thread and patches, Weeska, canoe-cloth mender (design row 61)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 118,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge4",
+   "id": "gideon.LOOK092BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK092BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     165.0,
+     0.0,
+     19.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clothes chest, Seeks-Kesh, channel pilot and the Soulrest coaster's pilot (design row 57)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 119,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge4",
+   "id": "gideon.LOOK093BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK093BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -155.0,
+     56.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, Seeks-Kesh, channel pilot and the Soulrest coaster's pilot (design row 57)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 120,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge4",
+   "id": "gideon.LOOK094BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK094BQPLACE",
+    "base": "King of the Murkmire.esp:26FDEC",
+    "kind": "clutter",
+    "pos": [
+     -155.0,
+     -56.0,
+     1.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the pilot's steering oar, Seeks-Kesh, channel pilot and the Soulrest coaster's pilot (design row 57)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 121,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge4",
+   "id": "gideon.LOOK095BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK095BQPLACE",
+    "base": "King of the Murkmire.esp:08EAE1",
+    "kind": "clutter",
+    "pos": [
+     141.56,
+     -82.72,
+     -0.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate of the coaster's small stores, Seeks-Kesh, channel pilot and the Soulrest coaster's pilot (design row 57)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 122,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge5",
+   "id": "gideon.LOOK096BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK096BQPLACE",
+    "base": "King of the Murkmire.esp:1AD601",
+    "kind": "furniture",
+    "pos": [
+     -132.0,
+     48.0,
+     22.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cookhouse pot, the water district's cookhouse, a shared workroom (design row 60)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 123,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge5",
+   "id": "gideon.LOOK097BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK097BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     -82.0,
+     143.0,
+     21.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of meal, the water district's cookhouse, a shared workroom (design row 60)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 124,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge5",
+   "id": "gideon.LOOK098BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK098BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -155.0,
+     -56.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, the water district's cookhouse, a shared workroom (design row 60)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 125,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge5",
+   "id": "gideon.LOOK099BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK099BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     126.0,
+     -106.0,
+     16.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of roots, the water district's cookhouse, a shared workroom (design row 60)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 126,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge5",
+   "id": "gideon.LOOK100BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK100BQPLACE",
+    "base": "King of the Murkmire.esp:08EAE1",
+    "kind": "clutter",
+    "pos": [
+     165.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate of the cook's things, the water district's cookhouse, a shared workroom (design row 60)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 127,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge6",
+   "id": "gideon.LOOK101BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK101BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -155.0,
+     56.0,
+     18.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06145
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clothes chest, Tsux-Nei, fibre dresser (design row 58)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 128,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge6",
+   "id": "gideon.LOOK102BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK102BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     -155.0,
+     -56.0,
+     19.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of raw reed fibre, Tsux-Nei, fibre dresser (design row 58)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 129,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge6",
+   "id": "gideon.LOOK103BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK103BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     126.0,
+     -106.0,
+     16.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of dressed fibre, Tsux-Nei, fibre dresser (design row 58)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 130,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge6",
+   "id": "gideon.LOOK104BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK104BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     165.0,
+     0.0,
+     16.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of combed fibre, Tsux-Nei, fibre dresser (design row 58)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 131,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge7",
+   "id": "gideon.LOOK105BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK105BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -126.0,
+     -106.0,
+     19.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01426
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clothes chest, Ree-Sheeh, herb-boat keeper (design row 56)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 132,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge7",
+   "id": "gideon.LOOK106BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK106BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     126.0,
+     -106.0,
+     16.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of gathered herbs, Ree-Sheeh, herb-boat keeper (design row 56)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 133,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge7",
+   "id": "gideon.LOOK107BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK107BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     165.0,
+     0.0,
+     18.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of herbs to dry, Ree-Sheeh, herb-boat keeper (design row 56)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 134,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge7",
+   "id": "gideon.LOOK108BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK108BQPLACE",
+    "base": "King of the Murkmire.esp:26FDEC",
+    "kind": "clutter",
+    "pos": [
+     126.0,
+     106.0,
+     2.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her boat's spare oar, Ree-Sheeh, herb-boat keeper (design row 56)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 135,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge8",
+   "id": "gideon.LOOK109BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK109BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -126.0,
+     106.0,
+     19.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clothes chest, Moon-Shell, paddle maker (design row 55)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 136,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge8",
+   "id": "gideon.LOOK110BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK110BQPLACE",
+    "base": "King of the Murkmire.esp:26FDEC",
+    "kind": "clutter",
+    "pos": [
+     -165.0,
+     0.0,
+     2.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a finished paddle, Moon-Shell, paddle maker (design row 55)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 137,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge8",
+   "id": "gideon.LOOK111BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK111BQPLACE",
+    "base": "King of the Murkmire.esp:26FDEC",
+    "kind": "clutter",
+    "pos": [
+     29.0,
+     162.0,
+     2.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01426
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second paddle, Moon-Shell, paddle maker (design row 55)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 138,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge8",
+   "id": "gideon.LOOK112BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK112BQPLACE",
+    "base": "King of the Murkmire.esp:08EAE1",
+    "kind": "clutter",
+    "pos": [
+     126.0,
+     -106.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate of paddle blanks, Moon-Shell, paddle maker (design row 55)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 139,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge8",
+   "id": "gideon.LOOK113BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK113BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     126.0,
+     106.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, Moon-Shell, paddle maker (design row 55)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 140,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge9",
+   "id": "gideon.LOOK114BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK114BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     83.0,
+     143.0,
+     19.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clothes chest, Uxith-Tal, tide watcher (design row 59)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 141,
+   "stroke": 141,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge9",
+   "id": "gideon.LOOK115BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK115BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -29.0,
+     162.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10865
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, Uxith-Tal, tide watcher (design row 59)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 142,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge9",
+   "id": "gideon.LOOK116BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK116BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -126.0,
+     106.0,
+     16.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of his things, Uxith-Tal, tide watcher (design row 59)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 143,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Lodge9",
+   "id": "gideon.LOOK117BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK117BQPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -165.0,
+     0.0,
+     -1.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a net basket, Uxith-Tal, tide watcher (design row 59)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 144,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK070BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK070BQPLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     -105.6,
+     25.1,
+     73.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Imperial healing draughts by Titus's till, Leyawiin's goods (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 145,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK071BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK071BQPLACE",
+    "base": "Skyrim.esm:00000A",
+    "kind": "clutter",
+    "pos": [
+     -185.0,
+     51.0,
+     74.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lockpicks, Leyawiin's goods on Titus's counter (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 146,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK072BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK072BQPLACE",
+    "base": "Skyrim.esm:00000A",
+    "kind": "clutter",
+    "pos": [
+     -175.0,
+     46.0,
+     74.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lockpicks, Leyawiin's goods on Titus's counter (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 147,
+   "stroke": 147,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK074BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK074BQPLACE",
+    "base": "Skyrim.esm:03EADE",
+    "kind": "clutter",
+    "pos": [
+     -112.0,
+     35.0,
+     73.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stronger healing draught, Leyawiin's goods on Titus's counter (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 148,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK075BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK075BQPLACE",
+    "base": "Skyrim.esm:0B9BD2",
+    "kind": "clutter",
+    "pos": [
+     -132.0,
+     44.0,
+     73.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "red-clay pots from Onkobra for sale (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 149,
+   "stroke": 149,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK077BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK077BQPLACE",
+    "base": "Skyrim.esm:0B9BD2",
+    "kind": "clutter",
+    "pos": [
+     -128.54,
+     79.68,
+     0.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "red-clay pots from Onkobra for sale (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 150,
+   "stroke": 150,
+   "at": "2026-12-20T09:22:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK078BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK078BQPLACE",
+    "base": "Skyrim.esm:0B9BD2",
+    "kind": "clutter",
+    "pos": [
+     -91.62,
+     81.1,
+     -2.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "red-clay pots from Onkobra for sale (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 151,
+   "stroke": 151,
+   "at": "2026-12-20T09:22:25Z"
+  }
+ ]
+}

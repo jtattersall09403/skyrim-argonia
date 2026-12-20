@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T085915",
+ "place_id": "gideon",
+ "name": "h23",
+ "at": "2026-12-20T08:59:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home23",
+   "id": "gideon.LOOK129BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     291.0,
+     18.0,
+     40.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     291.0,
+     -35.0,
+     20.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:59:15Z"
+  }
+ ]
+}

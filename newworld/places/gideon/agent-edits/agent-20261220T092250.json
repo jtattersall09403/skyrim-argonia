@@ -1,0 +1,72 @@
+{
+ "save_id": "agent-20261220T092250",
+ "place_id": "gideon",
+ "name": "strip",
+ "at": "2026-12-20T09:22:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK223BQPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK223BQPLACEL",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     292.6,
+     -49.2,
+     28.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:02D847 carries where the game places it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T09:22:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK210BQPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK210BQPLACEL",
+    "base": "Skyrim.esm:0B9BE7",
+    "kind": "light",
+    "pos": [
+     90.3,
+     -99.9,
+     196.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:9CC5A4 carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T09:22:50Z"
+  }
+ ]
+}

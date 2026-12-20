@@ -1,0 +1,200 @@
+{
+ "save_id": "agent-20261220T090555",
+ "place_id": "gideon",
+ "name": "h23light",
+ "at": "2026-12-20T09:05:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK220BQFLUSH",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK220BQFLUSH",
+    "base": "Skyrim.esm:05D6EA",
+    "kind": "building",
+    "pos": [
+     -178.29,
+     -126.07,
+     160.01
+    ],
+    "rot": [
+     0.00063,
+     6.28318,
+     1.575
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lit wall sconce at the kit's light spot on the south wall (place-light: the kit's light spot filled by its fixture), Faendir the courier's house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T09:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK220BQFLUSHL",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK220BQFLUSHL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -180.61,
+     -58.98,
+     121.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6EA carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T09:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK221BQFLUSH",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK221BQFLUSH",
+    "base": "Skyrim.esm:05D6EA",
+    "kind": "building",
+    "pos": [
+     180.18,
+     -126.28,
+     160.08
+    ],
+    "rot": [
+     0.0053,
+     6.28319,
+     1.57084
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lit wall sconce at the kit's light spot on the south wall (place-light: the kit's light spot filled by its fixture), Faendir the courier's house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T09:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home23",
+   "id": "gideon.LOOK221BQFLUSHL",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK221BQFLUSHL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     177.58,
+     -59.39,
+     120.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6EA carries where the game places it"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T09:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK222BQFLUSH",
+    "base": "Skyrim.esm:05D6EA",
+    "kind": "building",
+    "pos": [
+     80.83,
+     -126.2,
+     159.96
+    ],
+    "rot": [
+     6.28049,
+     6.28318,
+     1.57035
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lit wall sconce on the plain wall between the door and the east window, over the courier's bench and chest (place-light: a fixture whose light falls where the household lives), Faendir the courier's house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T09:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home23",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK222BQFLUSHL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     78.2,
+     -59.0,
+     121.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6EA carries where the game places it"
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-20T09:05:55Z"
+  }
+ ]
+}
