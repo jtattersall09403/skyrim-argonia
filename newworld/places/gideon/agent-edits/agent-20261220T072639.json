@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261220T072639",
+ "place_id": "gideon",
+ "name": "Lodge1",
+ "at": "2026-12-20T07:26:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Lodge1",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK079BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -160.0,
+     60.0,
+     18.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the household's clothes chest against the west wall, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T07:26:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge1",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK080BQPLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -175.0,
+     -40.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water urn, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T07:26:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge1",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK081BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -110.0,
+     140.0,
+     17.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of the child's things by the second mat, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T07:26:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge1",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK082BQPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -70.0,
+     -150.0,
+     -2.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a net basket by the guide's route marker, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T07:26:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Lodge1",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK083BQPLACE",
+    "base": "King of the Murkmire.esp:26FDEC",
+    "kind": "clutter",
+    "pos": [
+     -150.0,
+     -100.0,
+     3.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the guide's spare oar laid along the wall, Jeela-Ruus, landing guide, and her child Paxa (design row 54), poor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T07:26:39Z"
+  }
+ ]
+}

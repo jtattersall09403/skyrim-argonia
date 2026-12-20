@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T074112",
+ "place_id": "gideon",
+ "name": "urn by the door",
+ "at": "2026-12-20T07:41:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Lodge1",
+   "id": "gideon.LOOK080BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -130.0,
+     110.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     90.0,
+     -150.0,
+     -9.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T07:41:12Z"
+  }
+ ]
+}

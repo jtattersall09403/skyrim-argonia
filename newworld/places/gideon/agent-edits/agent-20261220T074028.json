@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T074028",
+ "place_id": "gideon",
+ "name": "urn off the oar",
+ "at": "2026-12-20T07:40:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Lodge1",
+   "id": "gideon.LOOK080BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -175.0,
+     -40.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -130.0,
+     110.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T07:40:28Z"
+  }
+ ]
+}

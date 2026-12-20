@@ -1257,11 +1257,13 @@ def alone_word(kind: str) -> str:
 LIGHT_GB = {"rulings": 0.2}   # verbs that read a few small files: what each declares until its runs are measured
 
 
-def heavy_main(verb: str):
+def heavy_main(verb: str, world: str | None = None):
     """A heavy `python -m tools.places <verb>` entry point runs inside the admission whoever calls it (its command line,
     or another tool calling its main in process): its kind is the verb and the places it names, so each place keeps
     its own measured peak (Helstrom's draft is not a camp's); a kind with no runs of its own is measured by its first
-    run, alone: a charge is only ever a measured peak of the kind."""
+    run, alone: a charge is only ever a measured peak of the kind. `world` is what the verb does to the world when that
+    is not a place build's read: "none" for a verb that reads only the place's rooms (interiors), so a world rebuild
+    never holds it back."""
     def deco(f):
         def main(argv=None, *a, **k):
             av = [str(x) for x in (sys.argv[1:] if argv is None else argv)]
@@ -1271,7 +1273,7 @@ def heavy_main(verb: str):
             if "--only" in av and av.index("--only") + 1 < len(av):   # a subset is its own kind, after the place
                 args.append("only=" + ",".join(sorted(av[av.index("--only") + 1].split(","))))
             kind = alone_word(" ".join(["places", verb, *args, *flags_of(av)]))
-            with heavy_lock(kind, declared_gb=LIGHT_GB.get(verb)):
+            with heavy_lock(kind, declared_gb=LIGHT_GB.get(verb), world=world):
                 return f(argv, *a, **k)
         main.__wrapped__ = f
         main.__doc__ = f.__doc__

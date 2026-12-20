@@ -1202,3 +1202,19 @@ def test_a_room_never_measured_is_charged_as_rooms_are_never_as_its_town():
     top["look daemon gideon room Gaol"] = 0.3
     assert H.by_room(top, "look daemon gideon room BathInn".split()) == 0.3 * H.GB
     assert H.by_room(top, "look daemon gideon".split()) is None
+
+
+def test_a_room_check_asks_for_no_world_so_a_world_rebuild_never_holds_it(monkeypatch):
+    import contextlib
+    import inspect
+    from tools.places import heavy_lock as HL, interiors
+    seen = {}
+
+    @contextlib.contextmanager
+    def lock(kind, **k):
+        seen.update(k)
+        yield
+    monkeypatch.setattr(HL, "heavy_lock", lock)
+    assert HL.heavy_main("interiors", world="none")(lambda argv: 0)(["gideon", "check", "--space", "Lodge1"]) == 0
+    assert seen["world"] == "none"
+    assert 'heavy_main("interiors", world="none")' in inspect.getsource(interiors)
