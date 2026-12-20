@@ -14,6 +14,7 @@ kit kept for roads alone, never the Gideon lane's working copy and never pushed.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -47,15 +48,46 @@ OUTDIR = REPO / "out/newworld/roadkit"
 SHIM = Path(__file__).with_name("roadkit_kit.py")
 
 
-def shim_key() -> str:
-    """The shim's text: a route's site, export and done markers hold it, so a change to how the kit lays a road
-    redoes every route and nothing else."""
-    return hashlib.sha256(SHIM.read_bytes()).hexdigest()[:12]
+def shim_reach(plan: dict) -> tuple[str, ...]:
+    """The shim's definitions a route's build never runs, read from its plan: the kit calls `settle` only for a
+    line without levels (roadway.py 463-468: surveyed stations skip it), and the shim's `spans` hook acts only on
+    a crossing (an empty schedule never calls its put)."""
+    prm = plan["site"][0]["parameters"]
+    leave = []
+    if prm["line"] and len(prm["line"][0]) == 3:
+        leave.append("settle")
+    if prm["line"] and len(prm["line"][0]) == 3 and not prm.get("spans"):
+        leave.append("spans")
+    return tuple(leave)
+
+
+def shim_key(d: Path | None = None) -> str:
+    """The shim's code that this route's build runs (codekey over the shim's statements, past the definitions
+    `shim_reach` leaves): a route's site, export and done markers hold it, so a change to the shim redoes only the
+    routes whose build runs the changed code. With no route, the whole shim's text."""
+    if d is None or not (d / "plan.json").exists():
+        return hashlib.sha256(SHIM.read_bytes()).hexdigest()[:12]
+    leave = shim_reach(json.loads((d / "plan.json").read_text()))
+    return _shim_key(leave, SHIM.stat().st_mtime_ns)
+
+
+@functools.lru_cache(maxsize=8)
+def _shim_key(leave: tuple, _mtime: int) -> str:
+    import ast
+    tree = ast.parse(SHIM.read_text(encoding="utf-8"))
+    roots = [n for n in tree.body
+             if not isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.Import, ast.ImportFrom))
+             and not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))
+             and not (isinstance(n, ast.Assign) and all(isinstance(t, (ast.Name, ast.Tuple)) for t in n.targets))
+             and not (isinstance(n, ast.Assign) and any(isinstance(v, ast.Name) and v.id in leave
+                                                        for v in [n.value]))]
+    return codekey.names_code(SHIM, roots, leave=leave)[:12]
 
 
 def _fresh(marker: Path) -> bool:
-    return marker.exists() and marker.read_text().strip().startswith(shim_key()) if marker.suffix == ".ok" \
-        else marker.exists() and json.loads(marker.read_text()).get("shim") == shim_key()
+    k = shim_key(marker.parent)
+    return marker.exists() and marker.read_text().strip().startswith(k) if marker.suffix == ".ok" \
+        else marker.exists() and json.loads(marker.read_text()).get("shim") == k
 SKIP_NEAR = ("gideon",)           # the Gideon kit draft lays its own roads inside its site
 
 
@@ -226,7 +258,7 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
     h = hashlib.sha256()
     for f in ("plan.json", "ground.npz", "wear.json"):
         h.update((out / f).read_bytes())
-    h.update(SHIM.read_bytes())
+    h.update(shim_key(out).encode())
     h.update(json.dumps(route, sort_keys=True).encode())
     route["key"] = h.hexdigest()[:16]
     old = out / "route.json"
@@ -241,6 +273,7 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
 ENDFILL = 12.0                                       # roadkit_kit.ENDFILL: a route end's made ground, metres
 MADE_HIGH = 2.5 * UPM   # the highest a road over the water at its end is carried on made ground
 MADE_DEEP = 1.0 * UPM                                # made ground is raised from shallows no deeper than this
+LIP = 4.0                                            # metres inside a settled road's landing its bank is held to it: a body skirt's overhang (2.1 m) and a ground vertex (1.83 m)
 LEVELS = REPO / "newworld/sources/roads/levels"     # each kit route's level line, committed: the settle's result
 LAYER = OUTDIR / "ground_patches.jsonl"              # the roads' ground cut, generated from LEVELS (never committed)
 LAID = Path(os.environ.get("NW_ROADS_LAID") or LAYER)  # the layer the world file holds (a look before the run: older)
@@ -315,7 +348,7 @@ def _build_one(d: Path, writer: Path, stage_src: Path) -> dict:
         shutil.rmtree(site_dir, ignore_errors=True)
         subprocess.run(["/usr/bin/time", "-o", str(d / "site.time"), "-f", "%e %M", str(KITPY), "-B", str(SHIM),
                         str(d), str(site_dir)], cwd=stage_src.parent, env=env, check=True)
-        (d / "site.ok").write_text(shim_key())
+        (d / "site.ok").write_text(shim_key(d))
     if not (site_dir / "src").exists():
         (site_dir / "src").symlink_to(stage_src)
     ns = f"road{r['road_id']}"
@@ -325,7 +358,7 @@ def _build_one(d: Path, writer: Path, stage_src: Path) -> dict:
         subprocess.run(["/usr/bin/time", "-o", str(d / "export.time"), "-f", "%e %M", str(KITPY), "-B", "src/export.py",
                         "--namespace", ns], cwd=site_dir, env={**env, "MESH_OUT": mesh, "PYTHONPATH": f"{stage_src}:{REPO}"},
                        check=True)
-        (d / "export.ok").write_text(shim_key())
+        (d / "export.ok").write_text(shim_key(d))
     shutil.rmtree(draft, ignore_errors=True)
     proj = d / "project/newworld/story/data/db"
     proj.mkdir(parents=True, exist_ok=True)
@@ -339,7 +372,7 @@ def _build_one(d: Path, writer: Path, stage_src: Path) -> dict:
     (d / "failed.json").unlink(missing_ok=True)
     res = {"road_id": r["road_id"], "length_m": r["length_m"], "secs": round(time.time() - t0, 1),
            "peak_mb": max((int(v[1]) // 1024 for v in tm.values()), default=0),
-           "refs": sum(1 for f in (draft / "refs").glob("cy*.jsonl") for _ in f.open()), "shim": shim_key()}
+           "refs": sum(1 for f in (draft / "refs").glob("cy*.jsonl") for _ in f.open()), "shim": shim_key(d)}
     done.write_text(json.dumps(res))
     return res
 
@@ -618,6 +651,8 @@ def route_asks(G, L: dict) -> dict:
         return out
     width = float(L.get("width", WIDTH))
     band = (width / 2 + 2 * 1.83) * UPM               # the land brought to the road this far each side of its spine
+    if L.get("skirt"):                                 # a road of held pieces: out past its pieces' skirts by a vertex
+        band = max(band, (L["skirt"] / 2 + 1.83) * UPM)
     lo, hi = s.min(0) - band, s.max(0) + band
     gx, gy = np.meshgrid(np.arange(math.floor(lo[0] / step), math.ceil(hi[0] / step) + 1),
                          np.arange(math.floor(lo[1] / step), math.ceil(hi[1] / step) + 1))
@@ -627,6 +662,15 @@ def route_asks(G, L: dict) -> dict:
     land = G.z(pts[k, 0], pts[k, 1])
     # a span is never banked under, but the bank its end bay runs into is cut to it like any carriageway
     under = ~span[j[k]] | (land > prof[j[k]] - SEAT)
+    if L.get("settled"):
+        # a road of held pieces the kit settled: its first piece past a landing reaches back over the bank's lip (its
+        # skirt), so the bank is brought to the road for LIP metres inside each landing, as the kit's wing walls hold
+        # its abutment's bank
+        t_ = np.arange(len(s), dtype=float)
+        lip = np.zeros(len(s), bool)
+        for sp_ in L["spans"]:
+            lip |= ((t_ >= sp_["from"]) & (t_ <= sp_["from"] + LIP)) | ((t_ <= sp_["to"]) & (t_ >= sp_["to"] - LIP))
+        under |= lip[j[k]]
     k[np.flatnonzero(k)[~under]] = False
     land = land[under]
     # land under the water is crossed by the kit's spans, never banked; but the last ENDFILL metres of a route are
@@ -663,7 +707,7 @@ def ground_patches(redo=()) -> dict:
     caps: dict = {}                                  # a vertex a road covers: the most it may rise
     worked: list = []
     rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH, ENDFILL, MADE_DEEP, MADE_HIGH]) +
-                           codekey.defs_code("tools/newworld/roadkit.py", ("route_asks", "level_spine"))).encode()).hexdigest()[:12]
+                           codekey.defs_code("tools.newworld.roadkit", ("route_asks", "level_spine"))).encode()).hexdigest()[:12]
     cache_dir = OUTDIR / "asks"
     cache_dir.mkdir(parents=True, exist_ok=True)
     for f in sorted(LEVELS.glob("*.json")):

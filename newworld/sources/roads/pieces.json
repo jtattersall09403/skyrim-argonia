@@ -109,6 +109,10 @@
     "model": "argonia\\Blackwood\\docksendnopost.nif",
     "deck": 17
    },
+   "pier": {
+    "base": "King of the Murkmire.esp:MurkmirePlatformPillar02",
+    "model": "argonia\\Blackwood\\dockspilingsdamage.nif"
+   },
    "steps": {
     "base": "King of the Murkmire.esp:MudHutStairs03",
     "model": "argonia\\mudhuts\\stairs01.nif"

@@ -14,6 +14,7 @@ import glob
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -26,7 +27,8 @@ UPM = 70.0
 PRODUCERS = ("roads", "roadkit", "roadverge")
 NO_LAND = False  # --no-land: the world file's ground alone, without the road-kit's patches
 NO_ALT = False   # --no-alt: draw every base with its model's own textures (to tell a texture swap's fault apart)
-PATCHES = ROOT / "out" / "newworld" / "roadkit" / "ground_patches.jsonl"   # the kit roads' bed cut (roadkit patches)
+# the kit roads' bed cut (roadkit patches); NW_ROADS_LAYER: a lane's own generated layer, for a look at its change
+PATCHES = Path(os.environ.get("NW_ROADS_LAYER") or ROOT / "out" / "newworld" / "roadkit" / "ground_patches.jsonl")
 
 
 def _layer(path: Path) -> dict:

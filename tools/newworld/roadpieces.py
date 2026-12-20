@@ -380,7 +380,92 @@ def crossing(G, W: dict, spine: np.ndarray, i0: int, i1: int) -> dict:
             kb = int(np.argmin(np.hypot(*(spine - eb).T)))
             return {"kind": "bridge", "span": br["span"], "ia": ia, "ib": ib, "ka": min(ka, i0), "kb": max(kb, i1),
                     "za": round(float(G.tri(ea[0], ea[1])[0][0]), 1), "zb": round(float(G.tri(eb[0], eb[1])[0][0]), 1)}
-    return {"kind": "walk", "deck": round(G.water + DECK_OVER, 1)}
+    return {"kind": "walk", "deck": round(raised_deck(G, W, spine, ia, ib, dry) or G.water + DECK_OVER, 1)}
+
+
+BANK_SAMPLE = (3.0 * UPM, 8.0 * UPM)   # the kit's bank: the firm land this far past each landing (roadkit_kit.settle)
+
+
+def legs(model: str) -> float:
+    """How far a dock module's own legs reach under its model origin (its drawn triangles' lowest point), units."""
+    from tools.newworld import roadkit as rk
+    return float(rk.visual(model).reshape(-1, 3)[:, 2].min())
+
+
+def raised_deck(G, W: dict, spine: np.ndarray, ia: int, ib: int, dry: bool) -> float | None:
+    """The kit's crossing where no held span reaches (roadway.spans: bays of stock at pitch, a pier to the bed at each
+    joint): a boardwalk whose deck stands level at its banks' own height (the firm land BANK_SAMPLE past each landing,
+    plus LIFT), each module standing on its own legs, laid only where those legs reach the land under every module of
+    the gap. None where the banks stand low enough for the deck at the water, or the legs cannot reach (a deeper gorge
+    is left at the water and its unmet raise returned in UNMET_SPAN)."""
+    if not dry:
+        return None
+    a, b = spine[ia], spine[ib]
+    u = (b - a) / max(float(np.hypot(*(b - a))), 1e-6)
+    banks = [float(G.z(*np.array([p + sg * u * o for o in BANK_SAMPLE]).T).max()) for p, sg in ((a, -1), (b, 1))]
+    deck = max(banks) + LIFT
+    if deck - (G.water + DECK_OVER) <= HOVER:
+        return None
+    mid = W["middle"]
+    reach = deck - mid["deck"] + legs(mid["model"])          # the legs' feet, a level deck's whole way
+    gap = spine[ia:ib + 1]
+    bed = float(G.z(gap[:, 0], gap[:, 1]).min())
+    if reach > bed and ("pier" not in W or reach - bed + PIER_EMBED > span_z(W["pier"]["model"])[2]):
+        UNMET_SPAN.append([round(float(a[0])), round(float(a[1])), round((reach - bed) / UPM, 2)])
+        return None
+    return deck
+
+
+PIER_EMBED = 0.6 * UPM          # a pier's foot this far into its bed (roadway.spans: embed)
+PIER_LAP = 0.15 * UPM           # a pier's top this far up its leg, so no light shows at the joint
+
+
+def span_z(model: str) -> tuple[float, float, float]:
+    """A model's lowest and highest drawn point and its height, units."""
+    from tools.newworld import roadkit as rk
+    z = rk.visual(model).reshape(-1, 3)[:, 2]
+    return float(z.min()), float(z.max()), float(z.max() - z.min())
+
+
+def leg_feet(model: str) -> np.ndarray:
+    """A dock module's legs: each leg's plan middle at its foot, in the model's frame (units)."""
+    from tools.newworld import roadkit as rk
+    v = rk.visual(model).reshape(-1, 3)
+    low = v[v[:, 2] < v[:, 2].min() + 30.0, :2]
+    feet: list = []
+    for q in low:
+        for f in feet:
+            if np.hypot(*(f[0] / f[1] - q)) < 60.0:
+                f[0] += q
+                f[1] += 1
+                break
+        else:
+            feet.append([q.copy(), 1])
+    return np.array([f[0] / f[1] for f in feet])
+
+
+def piers(G, W: dict, piece: dict, origin, yaw: float, rid: str, out: list) -> None:
+    """A pier under each leg of a module whose leg stops over the land: the kit's pier to the bed (roadway.spans: its
+    height the depth from the foot to the bed, its foot embedded), here the set's own piling, its top lapping the
+    leg and its foot in the bed."""
+    if "pier" not in W:
+        return
+    foot = origin[2] + span_z(piece["model"])[0]
+    lo, hi, _ = span_z(W["pier"]["model"])
+    m = rotation(0.0, 0.0, yaw)
+    for lx, ly in leg_feet(piece["model"]):
+        x, y, _ = np.asarray(origin, float) + m @ np.array([lx, ly, 0.0])
+        bed = float(G.z(np.array([x]), np.array([y]))[0])
+        if bed >= foot:
+            continue
+        top = foot + PIER_LAP
+        if top - (hi - lo) > bed - PIER_EMBED:
+            UNMET_SPAN.append([round(x), round(y), round((top - (hi - lo) - bed + PIER_EMBED) / UPM, 2)])
+            continue
+        out.append(ref(W["pier"]["base"], W["pier"]["model"], (x, y, top - hi), (0.0, 0.0, yaw), 1.0, "road_pier", rid))
+
+
+UNMET_SPAN: list = []   # (x, y, metres) a gorge whose module legs stop short of its bed by this much
 
 
 def level_line(G, P: dict, b: dict, rid: str, s: np.ndarray, cut: dict) -> dict | None:
@@ -411,7 +496,9 @@ def level_line(G, P: dict, b: dict, rid: str, s: np.ndarray, cut: dict) -> dict 
             wet[i0:i1] = True
         else:
             za = zb = c["deck"]
-        c.update(i0=i0, i1=i1)
+        # the crossing is found again when laid at the start of its stretch outside any built ground (the spans below
+        # are made of wet & ~built), so that start is a station
+        c.update(i0=i0, i1=i1, f0=i0 + int(np.argmax(~built[i0:i1])))
         xs.append(c)
         near = (t >= t[i0] - LANDING) & (t < t[i0])
         far = (t > t[i1 - 1]) & (t <= t[i1 - 1] + LANDING)
@@ -424,6 +511,10 @@ def level_line(G, P: dict, b: dict, rid: str, s: np.ndarray, cut: dict) -> dict 
     marks = {0, len(s) - 1}
     for i0, i1, _ in runs(wet | built):
         marks |= {i0, max(0, i1 - 1)}
+    for mask in (wet & ~built, built):
+        for i0, i1, v in runs(mask):
+            if v:
+                marks |= {i0, max(0, i1 - 1)}
     for i in np.flatnonzero(held):
         if i == 0 or not held[i - 1] or i == len(s) - 1 or not held[i + 1]:
             marks.add(int(i))
@@ -448,8 +539,130 @@ def level_line(G, P: dict, b: dict, rid: str, s: np.ndarray, cut: dict) -> dict 
     return {"road_id": f"p{rid}", "line_key": pieces_key(rid, s, b), "origin": [0.0, 0.0], "water_units": G.water,
             "width": WIDTH_M, "stations": [[round(float(p[0]) / UPM, 3), round(float(p[1]) / UPM, 3),
                                              round((float(zz) - G.water) / UPM, 3)] for p, zz in zip(st, z[out])],
-            "spans": spans, "crossings": [{k: v for k, v in c.items() if k not in ("i0", "i1", "ia", "ib", "ka", "kb")} | {
-                "from": round(at.get(c["i0"], 0.0), 3)} for c in xs]}
+            "spans": spans, "crossings": [{k: v for k, v in c.items() if k not in ("i0", "i1", "ia", "ib", "ka", "kb", "f0")} | {
+                "from": round(at[c["f0"]], 3)} for c in xs]}
+
+
+KITDIR = REPO / "out/newworld/roadpieces-kit"   # each road's settle input and the kit's answer (never committed)
+KIT_WIDTH = 5.8          # settle samples the land across this (the kit's widest road); the body's own 6.9 m edges are
+                         # measured apart (cross_faults)
+KIT_GRID = 1.0           # the land grid handed to settle, metres
+KIT_DRY = 0.3            # a made reach's least height over the water (settle `dry`), the boardwalk's own deck
+
+
+def stock(W: dict) -> dict:
+    """The kit's STOCK rows for one wet set, each fact measured from the dock module's drawn triangles: a bay one
+    module long less a tenth (settle stretches a bay 0.9-1.1, so modules overlap, never part), its deck's clearance
+    the set's own, its foot the reach of its own legs under the deck, its pier the set's piling."""
+    mid = W["middle"]
+    lo = legs(mid["model"])
+    row = {"piece": "Dock", "pitch": round(W["module"] * 0.9, 4), "widest": 9.0, "clear": DECK_OVER / UPM,
+           "foot": round((mid["deck"] - lo) / UPM, 3), "pier": (0.37, 0.37), "post": 1.0, "walk": 1.0}
+    return {"arch": row, "deck": dict(row)}
+
+
+def kit_level(G, P: dict, b: dict, rid: str, s: np.ndarray) -> dict | None:
+    """A main road's level line and span schedule set by the kit's own settle over the whole route (roadpieces_kit.py
+    in the kit's interpreter), on our land. Same form as before (stations in metres, levels over the water, spans by
+    chainage), its crossings the kit's: level chords between two landings, their bays as the kit's spans put them."""
+    import subprocess
+    from tools.newworld import roadkit as rk
+    if b.get("class") != "main" or b["builder"] in P.get("elsewhere", {}) or len(s) < 3:
+        return None
+    skin = P["skins"].get(b["builder"])
+    if skin is None:
+        return None
+    W = P["wet"][skin["wet"]]
+    d = KITDIR / f"p{rid}"
+    d.mkdir(parents=True, exist_ok=True)
+    m = s / UPM
+    lo, hi = m.min(0) - 40.0, m.max(0) + 40.0
+    xs, ys = np.arange(lo[0], hi[0] + KIT_GRID, KIT_GRID), np.arange(lo[1], hi[1] + KIT_GRID, KIT_GRID)
+    gx, gy = np.meshgrid(xs, ys)
+    h = ((G.z(gx.ravel() * UPM, gy.ravel() * UPM) - G.water) / UPM).reshape(gx.shape)
+    np.savez(d / "ground.npz", h=h.astype(np.float32), x0=lo[0], y0=lo[1], step=KIT_GRID)
+    from tools.newworld.roadkit import simplify
+    line = simplify(m, 0.5)
+    # a crossing is one straight chord between its dry landings (the kit refuses a bend inside one): no plan station
+    # stands on open water or within an approach of it but the road's ends (roadkit.site does the same)
+    wet = wet_runs(G, s)
+    if wet.any():
+        n = int(rk.APPROACH / STEP)
+        near = np.convolve(wet, np.ones(2 * n + 1), "same") > 0
+        idx = np.array([int(np.argmin(np.hypot(*(m - q).T))) for q in line])
+        keep = ~near[idx]
+        keep[[0, -1]] = True
+        line = line[keep]
+    (d / "route.json").write_text(json.dumps({"road_id": rid, "line": line.round(3).tolist(), "width": KIT_WIDTH,
+                                              "lift": LIFT / UPM, "limit": LIMIT, "dry": KIT_DRY, "body": skirt(P), "seat": overhang(P),
+                                              "foot": min(b["length"] for b in P["bodies"]) + overhang(P),
+                                              "stock": stock(W)}))
+    subprocess.run([str(rk.KITPY), "-B", str(Path(__file__).with_name("roadpieces_kit.py")), str(d),
+                    str(rk.KIT / "kits/core")], check=True, cwd=str(d))
+    K = json.loads((d / "settled.json").read_text())
+    if "refused" in K:
+        KIT_REFUSED.append([rid, K["refused"]])
+        return None
+    spans = [{"from": round(k["from"], 3), "to": round(k["to"], 3), "kind": "wet"} for k in K["crossings"]]
+    xs_ = []
+    for j, k in enumerate(K["crossings"]):
+        bays = [[round(q["x"], 3), round(q["y"], 3), round(q["z"], 3)] for q in K["puts"]
+                if q["key"] == "Dock" and q["label"] in ("W", f"W {j + 1}")]
+        xs_.append({"kind": "kit", "from": round(k["from"], 3), "to": round(k["to"], 3), "count": k["count"],
+                    "a": [round(v, 3) for v in k["a"]], "b": [round(v, 3) for v in k["b"]], "bays": bays})
+    return {"road_id": f"p{rid}", "line_key": pieces_key(rid, s, b), "origin": [0.0, 0.0], "water_units": G.water,
+            "width": WIDTH_M, "settled": True, "skirt": skirt(P),
+            "stations": [[round(x, 3), round(y, 3), round(z, 3)] for x, y, z in K["stations"]],
+            "spans": spans, "crossings": xs_}
+
+
+def skirt(P: dict) -> float:
+    """The widest a body's skirt reaches across, metres (its rim's triangles): a crossing reaches the land all of it
+    stands on, so no skirt hangs over the water beside a landing."""
+    return round(2 * max(float(np.abs(rim(b["model"])[:, 0]).max()) for b in P["bodies"]) / UPM, 2)
+
+
+def overhang(P: dict) -> float:
+    """How far a body's skirt reaches past its own end along the road, metres (its rim against its length), and at
+    least the kit's seat: a crossing's landing stands this far onto the land."""
+    return round(max(1.2, max((float(np.abs(rim(b["model"])[:, 1]).max()) - b["length"] * UPM / 2) / UPM
+                              for b in P["bodies"])), 2)
+
+
+KIT_REFUSED: list = []   # (road, the kit's words) a road settle refused: laid as before, listed in the manifest
+
+
+def kit_crossing(G, W: dict, rid: str, made: dict, out: list) -> None:
+    """One crossing as the kit scheduled it: a plank bridge where one held span rests on both landings (the kit's
+    slab), else a dock module at each of the kit's bays, its deck on the level chord, an end module at each landing,
+    and under each leg that stops over the land a piling, its top lapping the leg and its foot sunk into the bed
+    (roadway.spans: a pier from its foot to the sampled bed, embedded)."""
+    a, b = np.array(made["a"], float), np.array(made["b"], float)
+    deck = G.water + a[2] * UPM
+    pa, pb = a[:2] * UPM, b[:2] * UPM
+    chord = float(np.hypot(*(pb - pa)))
+    heading = math.atan2(pb[1] - pa[1], pb[0] - pa[0])
+    for br in sorted(W["bridges"], key=lambda r: r["span"]):
+        if chord + 2 * BANK_FOOT <= br["span"] * UPM <= chord + 2 * BANK_FOOT + 2 * W["module"] * UPM:
+            c = (pa + pb) / 2
+            ax = 0 if br.get("axis") == "x" else 1
+            lp = np.zeros((1, 2))
+            lp[0, ax] = br.get("cx", 0.0)
+            top = float(tops(collision(br["model"]), lp)[0])
+            rot = pose_x(heading, np.array([0.0, 0.0, 1.0])) if ax == 0 else pose_for(heading, np.array([0.0, 0.0, 1.0]))
+            off = rotation(*rot) @ np.array([br.get("cx", 0.0) if ax == 0 else 0.0, 0.0, 0.0])
+            out.append(ref(br["base"], br["model"], (c[0] - off[0], c[1] - off[1], deck - top), rot, 1.0, "road_bridge",
+                           rid, span=br["span"], floor=True))
+            return
+    bays = made["bays"]
+    for k, (x, y, z) in enumerate(bays):
+        end = k in (0, len(bays) - 1)
+        piece = W["end"] if end else W["middle"]
+        hh = heading + math.pi if k == len(bays) - 1 else heading
+        rz = (-hh) % (2 * math.pi)
+        o = np.array([x * UPM, y * UPM, G.water + z * UPM - piece["deck"]])
+        out.append(ref(piece["base"], piece["model"], tuple(o), (0.0, 0.0, rz), 1.0, "road_boardwalk", rid, floor=True))
+        piers(G, W, piece, o, rz, rid, out)
 
 
 def pieces_key(rid: str, s: np.ndarray, b: dict) -> str:
@@ -486,13 +699,14 @@ def levels(out_dir: Path = LEVELS) -> list:
         b = builders.get(rid)
         if not b or committed_level(rid, sp[rid], b):
             continue
-        L = level_line(G, P, b, rid, sp[rid], cut)
+        L = kit_level(G, P, b, rid, sp[rid]) or level_line(G, P, b, rid, sp[rid], cut)
         if L:
             (out_dir / f"p{rid}.json").write_text(json.dumps(L, separators=(",", ":")) + "\n")
             wrote.append(rid)
     return wrote
 
 
+OWED: list = []    # (road, x, y, hover, sunk) a body no stock length fits across its width: a patch the land owes
 UNMET: list = []   # (road, x, y, what): a slot the land or a laid piece left no room in, returned, never forced
 
 
@@ -511,10 +725,10 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             if j >= i1:
                 if not last:
                     continue
-                if (i1 - 1 - i) * STEP < 0.5 * b["length"] * UPM:
-                    i = i1
-                    break
+                # the run's last body ends on the run's last station (a landing or the road's end), lapping back
+                # over the body before it, so no piece runs past a landing
                 j = i1 - 1
+                i = max(i0, j - max(2, int(round(b["length"] * UPM * scale / STEP))))
             if not last and not chord_ok(spine, i, j):
                 continue
             a, c = spine[i], spine[j]
@@ -527,6 +741,16 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             mid = (a + c) / 2
             sfc = surface_world(b, np.array([mid[0], mid[1], 0.0]), rot, scale)
             origin = np.array([mid[0], mid[1], (za + zc) / 2 - float(np.median(sfc[:, 2]))])
+            # the whole body against the finished land across its own width (the level line is set across the kit's
+            # narrower carriageway): a body an edge of which hangs or is buried past its skirt gives way to a shorter
+            # one, and the shortest that still cannot is laid and its spot listed as a patch the land owes
+            s_ = surface_world(b, origin, rot, scale)
+            hi_, _ = G.tri(s_[:, 0], s_[:, 1])
+            if misfit(G, b, origin, rot, scale, s_) > HOVER + 1 or float((hi_ - s_[:, 2]).max()) > SINK + 1:
+                if not last:
+                    continue
+                OWED.append([rid, round(float(mid[0])), round(float(mid[1])),
+                             round(misfit(G, b, origin, rot, scale, s_) / UPM, 2), round(float((hi_ - s_[:, 2]).max()) / UPM, 2)])
             out.append(ref(skin["bodies"][b["key"]], b["model"], origin, rot, scale, "road_body", rid))
             i = j
             break
@@ -752,8 +976,11 @@ def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list
     if made and made["kind"] == "bridge":
         _bridge(G, W, rid, spine, i0, i1, out, made)
         return
+    if made and made["kind"] == "kit":
+        kit_crossing(G, W, rid, made, out)
+        return
     if made and made["kind"] == "walk":
-        _walk(G, W, rid, spine, i0, i1, out)
+        _walk(G, W, rid, spine, i0, i1, out, made.get("deck"))
         return
     ia, ib = max(0, i0 - 1), min(len(spine) - 1, i1)
     a, b = spine[ia], spine[ib]
@@ -794,9 +1021,9 @@ def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list
     _walk(G, W, rid, spine, i0, i1, out)
 
 
-def _walk(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list):
+def _walk(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list, deck: float | None = None):
     mod = W["module"] * UPM
-    deck = G.water + DECK_OVER
+    deck = deck or G.water + DECK_OVER
     reach = int(math.ceil(mod / STEP))                   # an end module rests a module onto its bank, meeting the road
     s0, s1 = max(0, i0 - reach), min(len(spine) - 1, i1 + reach - 1)
     pts = spine[s0:s1 + 1]
@@ -818,6 +1045,7 @@ def _walk(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list):
         hh = h + math.pi if k == n - 1 else h
         out.append(ref(piece["base"], piece["model"], (p[0], p[1], deck - piece["deck"]), (0.0, 0.0, (-hh) % (2 * math.pi)),
                        1.0, "road_boardwalk", rid, floor=True))
+        piers(G, W, piece, np.array([p[0], p[1], deck - piece["deck"]]), (-hh) % (2 * math.pi), rid, out)
 
 
 def pose_x(heading: float, normal: np.ndarray) -> tuple[float, float, float]:
@@ -1020,6 +1248,12 @@ def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: l
     # where the line set them, its bodies on the line
     L = None if elsewhere or b["class"] != "main" else (committed_level(rid, s, b) or
                                                           level_line(G, P, b, rid, s, cut))
+    if L and any(c["kind"] == "kit" for c in L["crossings"]) or L and L.get("settled"):
+        # a road the kit settled is laid on its settled line (its crossings straightened onto their chords), sampled
+        # as the spine is, so the pieces' places and the line's chainage are one
+        from tools.newworld import roadkit as rk
+        s = rk.level_spine(L, step=STEP / UPM)[0]
+        built = G.built(s[:, 0], s[:, 1])
     made: dict = {}
     if L:
         t = np.r_[0, np.cumsum(np.hypot(*np.diff(s, axis=0).T))] / UPM
@@ -1162,8 +1396,10 @@ def check_faults(G, P, refs: list[dict]) -> list[str]:
         elif r["cls"] == "road_boardwalk":
             w = next(w for w in P["wet"].values() for k in ("end", "middle") if w[k]["model"] == r["model"])
             piece = w["end"] if w["end"]["model"] == r["model"] else w["middle"]
-            if abs(r["z"] + piece["deck"] - (G.water + DECK_OVER)) > 2:
-                out.append(f"{at}: deck not at {DECK_OVER / UPM:.2f} m over the water")
+            if abs(r["z"] + piece["deck"] - (G.water + DECK_OVER)) > 2 and \
+                    float(G.z(o[:1], o[1:2])[0]) < r["z"] + legs(r["model"]) - 2 and \
+                    sum(1 for q in refs if q["cls"] == "road_pier" and abs(q["x"] - o[0]) < 200 and abs(q["y"] - o[1]) < 200) < 2:
+                out.append(f"{at}: deck neither at {DECK_OVER / UPM:.2f} m over the water nor on legs or piers reaching the land")
             if float(G.z(o[:1], o[1:2])[0]) > r["z"] + piece["deck"]:
                 out.append(f"{at}: the land stands over its deck")
         elif r["cls"] == "road_bridge":
