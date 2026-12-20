@@ -693,6 +693,8 @@ def first_run_floor(d: Path, kind: str) -> float:
     It is a wait, never its charge: the run is charged all the free memory there is (acquire)."""
     top = {k: max(v) for k, v in current_runs(estimates(d)).items()}
     words = kind.split()
+    if (roomed := by_room(top, words)) is not None:
+        return roomed
     alone = "alone" in words      # an alone run is never charged the merged plugin's runs of its family
     for n in (3, 2, 1):
         fam = [m for k, m in top.items() if k.split()[:n] == words[:n] and ("alone" in k.split()) == alone]
@@ -791,6 +793,21 @@ def by_place_size(top: dict[str, float], words: list[str]) -> float | None:
     return min(max(m * mine / n, min(peaks)), max(peaks)) * GB
 
 
+def by_room(top: dict[str, float], words: list[str]) -> float | None:
+    """A look daemon opened in one room never measured (`look daemon <place> room <space>`): the median newest peak of
+    the same place's other rooms, else of every place's rooms; never the place's whole daemon, which holds its outdoor
+    scene (2026-12-20: Gideon's BathInn, never measured, was charged 3.8 GB from the town's 3.4 GB daemon, waited 173 s
+    for it, and held 0.5). None for any other kind."""
+    import statistics
+    if words[:2] != ["look", "daemon"] or len(words) < 5 or words[3] != "room":
+        return None
+    rooms = {k: m for k, m in top.items() if k.split()[:2] == ["look", "daemon"] and len(k.split()) >= 5
+             and k.split()[3] == "room"}
+    mine = [m for k, m in rooms.items() if k.split()[2] == words[2]]
+    pick = mine or list(rooms.values())
+    return statistics.median(pick) * GB if pick else None
+
+
 def first_charge(d: Path, kind: str) -> float:
     """What a never-measured kind is charged to start: the median newest peak of its family (the kinds sharing its
     first three, two, then one words), else of every kind measured; its running entry then grows with what it
@@ -802,6 +819,8 @@ def first_charge(d: Path, kind: str) -> float:
     words = kind.split()
     if (sized := by_place_size(top, words)) is not None:
         return sized
+    if (roomed := by_room(top, words)) is not None:
+        return roomed
     alone = "alone" in words      # an alone run is never charged the merged plugin's runs of its family
     for n in (3, 2, 1):
         fam = [m for k, m in top.items() if k.split()[:n] == words[:n] and ("alone" in k.split()) == alone]

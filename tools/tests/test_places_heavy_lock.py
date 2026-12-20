@@ -1191,3 +1191,14 @@ def test_a_lanes_place_run_is_its_own_kind_never_charged_the_merged_runs(monkeyp
     monkeypatch.setattr(H, "estimates", lambda d: {})
     monkeypatch.setattr(H, "known_places", lambda: set())
     assert H.first_charge(tmp_path, "tools.places refresh sw alone") < 5.0 * H.GB
+
+
+def test_a_room_never_measured_is_charged_as_rooms_are_never_as_its_town():
+    """Gideon's BathInn, never measured, was charged 3.8 GB from the town's 3.4 GB daemon and waited 173 s; it held
+    0.5. A room is charged its place's other rooms, else every place's rooms."""
+    from tools.places import heavy_lock as H
+    top = {"look daemon gideon": 3.4, "look daemon helstrom room Inn": 0.6, "look daemon helstrom room Hut": 0.4}
+    assert H.by_room(top, "look daemon gideon room BathInn".split()) == 0.5 * H.GB
+    top["look daemon gideon room Gaol"] = 0.3
+    assert H.by_room(top, "look daemon gideon room BathInn".split()) == 0.3 * H.GB
+    assert H.by_room(top, "look daemon gideon".split()) is None

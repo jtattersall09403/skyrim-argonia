@@ -270,6 +270,27 @@ class Scene:
         off = cleared_ids(st["world_refs"], self.files.get("clear") or [])   # the place's clears, as the build reads them
         self.world = [p for p in st["world"] if p["id"] not in off]
 
+    ROOM_OPS = ("ref.add", "ref.move", "ref.remove")
+
+    def advance(self, ops: list[dict]) -> bool:
+        """A room's scene brought on by the strokes made since it was built, without loading the place again: the new
+        ops applied to the room's own rows alone and the room composed afresh from them (its bases, meshes and poses
+        kept warm). False when an op reaches past this room (another space, the ground, people): build anew."""
+        if self.space == "exterior" or getattr(self, "state", None) or \
+                any(o.get("op") not in self.ROOM_OPS or o.get("space") != self.space for o in ops):
+            return False
+        sp = self.files["spaces"].get(self.space)
+        if sp is None:
+            return False
+        out = data_out()
+        got = edits.apply({"place": self.files["place"], "spaces": {self.space: sp}}, ops,
+                          edits.bundle_source(out / "bundles"))
+        self.files = {**self.files, "spaces": {**self.files["spaces"], self.space: got["spaces"][self.space]}}
+        self._room(self.place_id, self.space, out)
+        self.__dict__.pop("_faults", None)
+        self.__dict__.pop("_accepted", None)
+        return True
+
     def _room(self, place_id: str, sid: str, out: Path):
         """A room: its pieces as the draft bundle composes them (the source cell's copy with our rows over it, kept to
         its room and cut), its floor (the source cell's walkable mesh) as its ground, no world about it."""

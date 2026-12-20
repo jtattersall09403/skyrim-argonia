@@ -319,7 +319,15 @@ class Daemon:
     def scene(self, place: str, strokes, space: str = "exterior") -> Scene:
         qs = getattr(self, "qstate", None)
         key = (place, space, json.dumps(flat(strokes), sort_keys=True), json.dumps(self.drew, sort_keys=True), qs)
-        if key not in self.scenes:
+        if key not in self.scenes:   # a room worked stroke by stroke is brought on, never loaded again
+            now = flat(strokes)
+            for k, sc in list(self.scenes.items()):
+                was = json.loads(k[2])
+                if k[0] == place and k[1] == space and k[3:] == key[3:] and space != "exterior" \
+                        and len(was) < len(now) and now[:len(was)] == was and sc.advance(now[len(was):]):
+                    del self.scenes[k]
+                    self.scenes[key] = sc
+                    return sc
             if len(self.scenes) > 1:   # the scene in use and one other: each holds its place's files and ground
                 self.scenes.clear()
                 from tools.places import shape
