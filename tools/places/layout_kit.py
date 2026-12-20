@@ -394,9 +394,12 @@ def wall_faces():
                             fx = tx * q + nx * d_off + sg * 0.35 * nx
                             fy = ty * q + ny * d_off + sg * 0.35 * ny
                             sup = [v for v in under(fx, fy, lv + 0.3, 0.2, 0.2, 0.0) if v is not None]
-                            r = float(sight(ROOM, np.array([[fx, fy, lv + 1.0]]), (-sg * nx, -sg * ny, 0.0), 1.0)[0])
-                            if sup and abs(max(sup) - lv) <= 0.3 and np.isfinite(r) and abs(r - 0.35) <= 0.12:
-                                cur.append((float(q), r))
+                            rr = sight(ROOM, np.array([[fx, fy, lv + h] for h in (0.3, 1.0, 1.6)]),
+                                       (-sg * nx, -sg * ny, 0.0), 1.0)   # a wall from the shin to the chest, not
+                            r = float(rr[1])                             # a rail, a stringer or a ledge
+                            if sup and abs(max(sup) - lv) <= 0.3 and np.isfinite(rr[:2]).all() \
+                                    and abs(r - 0.35) <= 0.12 and abs(float(rr[0]) - r) <= 0.2:
+                                cur.append((float(q), r, bool(np.isfinite(rr[2]) and abs(float(rr[2]) - r) <= 0.2)))
                             elif cur:
                                 runs.append(cur)
                                 cur = []
@@ -406,13 +409,13 @@ def wall_faces():
                             q0, q1 = run[0][0] - 0.12, run[-1][0] + 0.12
                             if q1 - q0 < 0.6:
                                 continue
-                            off = d_off + sg * (0.35 - float(np.median([r for _, r in run])))
+                            off = d_off + sg * (0.35 - float(np.median([r for _, r, _ in run])))
                             sm = (q0 + q1) / 2
                             found.append(dict(level=round(lv, 2), into=(-sg * nx, -sg * ny), length=round(q1 - q0, 2),
                                               a=[round(tx * q0 + nx * off, 2), round(ty * q0 + ny * off, 2)],
                                               b=[round(tx * q1 + nx * off, 2), round(ty * q1 + ny * off, 2)],
                                               mid=[round(tx * sm + nx * off, 2), round(ty * sm + ny * off, 2),
-                                                   round(lv, 2)], tan=(tx, ty)))
+                                                   round(lv, 2)], tan=(tx, ty), tall=all(t for _, _, t in run)))
     found.sort(key=lambda f: -f["length"])
     kept = []
     for f in found:   # one face once: the same face read at a neighbouring offset is dropped
@@ -521,7 +524,7 @@ def datum(name):
         return list(BY[name]["position"][:3])
     if name in FACES:   # a surveyed wall face: the floor before its middle
         f = FACES[name]
-        return [f["mid"][0] - f["into"][0] * 0.5, f["mid"][1] - f["into"][1] * 0.5, f["mid"][2]]
+        return [f["mid"][0], f["mid"][1], f["mid"][2]]
     if name in ("arrival", "door"):
         return [float(v) for v in room["arrival"][:3]]
     if name == "centre":
@@ -695,6 +698,16 @@ def group_ok(it, c):
     return ok
 
 
+def on_face(c, f):
+    """Whether the thing, pushed to its wall, stands on this surveyed face: within the face's own length, its back at
+    the face's plane."""
+    P = world(c).reshape(-1, 3)
+    tx, ty = f["tan"]
+    al = (P[:, 0] - f["mid"][0]) * tx + (P[:, 1] - f["mid"][1]) * ty
+    deep = ((P[:, 0] - f["mid"][0]) * f["into"][0] + (P[:, 1] - f["mid"][1]) * f["into"][1]).max()
+    return bool(al.min() >= -f["length"] / 2 - 0.05 and al.max() <= f["length"] / 2 + 0.05 and abs(deep) <= 0.25)
+
+
 def yaw_to(d, front):
     """The turn that points the piece's front (one of its own four sides, -y where none is given) along d."""
     f = OWN.get(front) or OWN["-y"]
@@ -739,7 +752,8 @@ def place(it, s):
             turn((-d0[0], -d0[1]))
         p = datum(it.get("near") or "centre")
         dx, dy = it.get("d") or [0, 0]
-        s["position"][:3] = [p[0] + dx, p[1] + dy, p[2] + float(it["hung"]["height"])]
+        back = 0.6 if it.get("near") in FACES or not it.get("near") else 0.0   # from a face's middle: before it
+        s["position"][:3] = [p[0] + dx - d0[0] * back, p[1] + dy - d0[1] * back, p[2] + float(it["hung"]["height"])]
         s["hung"] = True
         if push(s, d0, things=False) is None:
             return ["NO FREE place: no wall behind it here"]
@@ -756,6 +770,8 @@ def place(it, s):
         x, y = p[0] + dx, p[1] + dy
         if face in BY:
             turn((BY[face]["position"][0] - x, BY[face]["position"][1] - y))
+        elif it.get("turn") is not None:
+            s["position"][3] = math.radians(float(it["turn"]))
         sup = [h for h in under(x, y, p[2] + float(it.get("height") or 1.0) + 0.05, *own_size(s), s["position"][3])
                if h is not None]
         s["position"][:3] = [x, y, max(sup) + 0.003 if sup else p[2]]
@@ -763,6 +779,8 @@ def place(it, s):
             return ["NO FREE place: the room has no top under this whole spot below that height"]
         if max(sup) - min(sup) > 0.03:
             return ["NO FREE place: the top is not level under it here"]
+        if hits_room(s):
+            return ["NO FREE place: it cuts the room here (a jamb, a hood, a wall): a smaller piece or another spot"]
         if clashes(s, world(s), first=True):
             return ["NO FREE place: something is there"]
         return notes
@@ -881,6 +899,9 @@ def place(it, s):
         if face is None:
             turn((-d0[0], -d0[1]))   # its back to the wall named first
         p = datum(it.get("near") or "centre")
+        face0 = FACES.get(walls[0][0])
+        if face0 is not None and it.get("near") in FACES:   # from a face's middle: it starts before the face
+            p = [p[0] - d0[0] * 0.6, p[1] - d0[1] * 0.6, p[2]]
         s["position"][:3] = [p[0], p[1], p[2]]
         notes += seat(s)
         if len(walls) == 2:   # a corner: to one wall, to the other, and to the first again
@@ -926,6 +947,8 @@ def place(it, s):
                 why = "no floor"
             elif push(c, d0, things=False) is None:
                 why = "no wall"
+            elif face0 is not None and not on_face(c, face0):
+                why = "past this face's end"
             elif not any_back and not backing(c, d0):
                 why = "wall not flat"
             elif not any_back and before_window(c, d0):
@@ -1099,7 +1122,7 @@ res = dict(shell=shell, things=report, pairs=pairs, users=[dict(id=q["id"], posi
 
 # the kit's own walking validator (Recast) with every floor-standing thing's real triangles solid
 solid = [WT[s["id"]] for s in slots if not s.get("on")]
-res["datums"] = dict(walls={k: dict(a=f["a"], b=f["b"], length=f["length"], floor=f["level"],
+res["datums"] = dict(walls={k: dict(a=f["a"], b=f["b"], length=f["length"], floor=f["level"], tall=f["tall"],
                                     looks=round(math.degrees(math.atan2(-f["into"][0], -f["into"][1])) % 360))
                             for k, f in FACES.items()},
                      arrival=[round(float(v), 2) for v in room["arrival"][:3]],

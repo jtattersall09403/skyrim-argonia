@@ -29,7 +29,9 @@ nearest the datum `near` (or the middle of that run, `run: centre`); two walls i
 The room is surveyed first: every standing wall face a thing can be backed to (an alcove's back and returns, a
 chimney breast's cheeks, a partition's two sides, a stair's enclosure), read from the real triangles, named w1,
 w2, ... per floor, listed by `layout plan` with its ends, length and the way it looks, and drawn on the plan. A
-face's name serves in `walls` and `hung` and as a datum; n, e, s, w stay as the outer wall on that side.
+face's name serves in `walls` and `hung` (the thing stands within that face's own length, or is refused) and as a
+datum (the middle of the face, at its foot; `d` runs from there). A maker's member is dropped by its editor id
+(every one of that kind) or by its own id (`table.3`, as the check lists it); n, e, s, w stay as the outer wall on that side.
 `wall` in place of a name is the standing wall nearest the datum, at whatever angle it runs. `hung` is a
 thing on a wall at a height over the datum's floor. `on: room` is a top the room itself has (a counter, a kerb, a
 sill) under the datum plus `d`, the highest below `height`. `where` runs across the supporter as it stands in the
@@ -235,6 +237,14 @@ def expand(things: list[dict]) -> tuple[list[dict], list[str]]:
                         "why": f"{why}: stood as its maker stood it"})
             ons(m.get("on") or [], mid, int(t.get("most") or 40))
         ons(a["on"], t["id"], int(t.get("most") or 40))
+    gone = {d for t in things for d in (t.get("drop") or [])}   # a member dropped by its own id (table.3)
+    while True:   # with whatever stands on it or at it
+        more = {t["id"] for t in out if t["id"] not in gone
+                and (t.get("on") in gone or (t.get("at") or {}).get("of") in gone)}
+        if not more:
+            break
+        gone |= more
+    out = [t for t in out if t["id"] not in gone]
     pieces = furniture_kit.fronts()
     for t in out:   # a piece's front as makers use it, where it is measured and the layout does not say
         if not t.get("front") and pieces.get(t.get("base")):
@@ -364,7 +374,9 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
 
 def show(full: dict) -> None:
     for r in full["things"]:
-        flag = "left out" if r.get("unplaced") and r.get("optional") else "NOT PLACED" if r.get("unplaced") else "clear" if not r["contacts"] else f"THROUGH THE ROOM'S FABRIC ({r['contacts']})"
+        flag = "left out" if r.get("unplaced") and r.get("optional") else "NOT PLACED" if r.get("unplaced") \
+            else f"THROUGH THE ROOM'S FABRIC ({r['contacts']})" if r["contacts"] \
+            else "TO MEND" if any(n.startswith(FAULT_NOTES) for n in r["notes"]) else "clear"
         p, e = r["position"], r["extent"]
         print(f"{r['id']:<16} {flag:<32} at {p[0]:.2f},{p[1]:.2f} z {p[2]:.2f} turn {math.degrees(p[3]) % 360:.0f}  "
               f"{e[0]:.2f}x{e[1]:.2f}x{e[2]:.2f} m  {'; '.join(r['notes'])}")
