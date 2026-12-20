@@ -365,7 +365,6 @@ placements:
       combat-boss, "in the tower's top room"; the kit's questSpace "the key on the smugglers' boss in the outside upper
       room"), carrying the chest's key
   name: Smuggler Boss
-  level: 12
   enabled: true
 - ref: npc.mn06.cellar-keeper
   kind: person
@@ -381,7 +380,6 @@ placements:
       lit brazier, facing west toward the strongroom arch as the kit stands its sentry (yaw -pi/2), so the aisle passes
       behind him in the light and the drain's arch into the strongroom lies ahead of him but far off
   name: Delta Smuggler
-  level: 8
   enabled: true
 - ref: thing.mn06.cellar-tally
   kind: thing
@@ -450,10 +448,7 @@ placements:
     need: at the keykeeper's shelter on the common of the three huts on Castle Road, below the castle
   name: Neetra-Lai
   enabled: true
-hooks:
-- thing: thing.mn06.south-watch-note
-  hook: read
-  setsFlag: flag.mn06.note-read
+hooks: []
 conclusions:
 - id: c1
   statement: The Eye in Gideon is false; its true trail runs through the old setting back to its ship.
@@ -555,7 +550,9 @@ stages:
       - goldAtLeast: 20
   - to: 20
     when:
-      flag: flag.mn06.note-read
+      hasItem:
+      - thing.mn06.south-watch-note
+      - 1
   failForward:
   - to: 95
     when:
@@ -613,7 +610,7 @@ stages:
   place: giovesse
   journal: text.journal.mn06.20
   sends: {"from": "gideon", "to": "giovesse", "lines": ["topic.mn06-persuade", "topic.mn06-buy-truth", "topic.mn06-giovesse"], "routes": [[{"by": "foot", "to": "giovesse", "note": "out of the Castle Gate in Gideon's north wall and up Castle Road to the three huts below the ruined castle"}]]}
-  journalText: "Ovinius Calo told me the Eye on his stall is glass. He bought it from the smugglers of Gideon South Watch, a leaning Imperial tower on the mud bank south-east of the town, and they still have its silver setting. Their goods are in a cellar under the tower, but the stair inside the tower's door only goes up. He heard that the Collector, who also asked after the Eye, hired Neetra-Lai of Giovesse, who carries the castle keys, to guide him there. I should leave Gideon by the Castle Gate in the north wall, follow Castle Road to the hamlet under the ruined castle, and ask her the way into the cellar."
+  journalText: "Ovinius Calo, or the note I took from his pocket, told me the Eye on his stall is glass. He bought it from the smugglers of Gideon South Watch, a leaning Imperial tower on the mud bank south-east of the town, and they still have its silver setting. Their goods are in a cellar under the tower, but the stair inside the tower's door only goes up. He heard that the Collector, who also asked after the Eye, hired Neetra-Lai of Giovesse, who carries the castle keys, to guide him there. I should leave Gideon by the Castle Gate in the north wall, follow Castle Road to the hamlet under the ruined castle, and ask her the way into the cellar."
   objectives:
   - id: keykeeper
     text: text.objective.mn06.keykeeper

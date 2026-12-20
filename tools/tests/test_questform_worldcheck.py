@@ -82,3 +82,23 @@ def test_the_reach_row_takes_the_admission_whoever_calls_it(tmp_path, monkeypatc
     (tmp_path / "plugin").mkdir()
     assert W.main(["--out", str(tmp_path), "--only", "reach", "--places", "helstrom"]) == 0
     assert kinds == ["questform worldcheck reach helstrom"]
+
+
+def test_a_place_with_no_way_in_is_said_never_a_crash(tmp_path, monkeypatch):
+    """2026-12-20: Gideon, taken in from the kit, had no arrival.json and the quest seed's reach step crashed on it."""
+    from tools.newworld import teleports
+    from tools.places import check as C
+    from tools.places import quest_spots
+    places, forms = tmp_path / "places", tmp_path / "forms"
+    (places / "kit").mkdir(parents=True); forms.mkdir()
+    (places / "kit/place.json").write_text("{}")
+    (places / "kit/quests.jsonl").write_text(json.dumps({"id": "q/r", "quest": "q", "ref": "r", "pos": [1, 2, 3]}) + "\n")
+    (forms / "q.json").write_text(json.dumps({"quest": {"id": "q"}}))
+    monkeypatch.setattr(quest_spots, "records", lambda: [])
+    monkeypatch.setattr(W.spacing, "placements", lambda recs: {("q", "r"): {"kind": "person"}})
+    monkeypatch.setattr(C, "load", lambda pid, out: {"navs": {}})
+    monkeypatch.setattr(C, "door_pairs", lambda ctx: [])
+    monkeypatch.setattr(C, "nav_index", lambda ctx: None)
+    monkeypatch.setattr(teleports, "arrival", lambda built, pid: None)
+    found = W.reach_findings(forms, tmp_path / "out", places=places)
+    assert len(found) == 1 and found[0].startswith("kit: no way in")

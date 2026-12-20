@@ -1,0 +1,131 @@
+{
+ "quest": "quest.main.mn06",
+ "moment": "built",
+ "source": "built",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "know": "story/playtests/quest.main.mn05/20261205T094510Z-designed/notes.md",
+ "commands_used": [
+  "talk Nesh-Deeka",
+  "say 1",
+  "answer 1. I serve the Toh-Reel-Ka. The Unbound drain Hist trees for a draught tied to the Eye of Argonia. We want to find the Root and use the Eye to heal the trees. 2. Go to the root landing under Helstrom city tree, pay Cheeval-Xu 25 gold for the rootworm to Gideon. Then walk north through the Causeway Gate to the stall in the arena south yard and find where the Eye came from. 3. I can take the rootworm, which is quick, or go overland, which is long and which Nesh-Deeka does not want. I could also buy the Eye or question the dealer, or steal from the stall. 4. I do not know the beast or the way to the Root. I can ask the dealer and Nesh-Deeka.",
+  "go Cheeval-Xu",
+  "talk Cheeval-Xu",
+  "say 1",
+  "say 1",
+  "map",
+  "go marker 1",
+  "talk Ovinius Calo",
+  "say 1",
+  "say 2",
+  "answer 1. I work for the Toh-Reel-Ka. The dealer Ovinius Calo admitted the Eye is red glass, sold to him by smugglers at Gideon South Watch, a leaning tower, who kept the real silver setting. The Unbound and a man called the Collector have also asked about it. 2. Leave Gideon by the Castle Gate, follow Castle Road north to Giovesse, and ask the keykeeper Neetra-Lai how to get into the smugglers cellar under the tower. 3. I can ask Neetra-Lai, or go straight to the tower and look for a way down, or report back to Nesh-Deeka. 4. I do not know who the Collector is, or how the cellar is reached. Neetra-Lai may know. The game did not show me the ride to Gideon, but I seem to be here.",
+  "go Neetra-Lai",
+  "talk Neetra-Lai",
+  "say 2",
+  "answer 1. I serve the Toh-Reel-Ka and am tracing the Eye of Argonia. The stall Eye is glass; smugglers at South Watch tower kept the real silver setting in a chest in their cellar. 2. Go to Gideon South Watch (out the Coach Gate, East Road, Watch Track south, over the two-arch bridge), reach the hatch east of the tower, and take the silver setting from the chest in the strongroom. 3. Sneak along the bank behind the crossbowmen, then in the cellar take the lit aisle past the guard (risking a fight) or the drain on the left at the foot of the stair. For the chest I can get the key from the boss on the tower top or pick the lock; I have 2 lockpicks. 4. I do not know who the Collector is. I can find out by following his trail.",
+  "map",
+  "go marker 1",
+  "look",
+  "pick Smugglers' Chest win",
+  "pick Smugglers' Chest win unseen",
+  "take Old Silver Setting",
+  "take The Collector's Note",
+  "take Old Silver Setting unseen",
+  "answer 1. I took the real silver setting of the Eye from the smugglers chest. A note from E. Vanin, the Collector, says the stone is gone and a ship name is scratched inside the band. It may lead to the Root. 2. Take it to Nesh-Deeka in the Runners Room of the Xanmeer in Helstrom, by the rootworm from the Hist garden outside Gideon, 25 gold. 3. Rootworm back (quick) or the long road. I could also read the setting for the ship name first, or seek the Collector. 4. I do not know which ship or what the name is; I do not know who E. Vanin is beyond the Collector. Nesh-Deeka may know.",
+  "go Nesh-Deeka",
+  "talk Nesh-Deeka",
+  "say 10",
+  "answer 1. The glass Eye led to its silver setting, which names the Pale Harvest, an Imperial cargo ship sunk in Hatandros Bight, east coast south of Thorn. The Unbound also asked about the Eye. Nesh-Deeka paid me 100 gold and I kept the setting. 2. Nothing is set yet; the wreck is where we look next. I should ask Nesh-Deeka what comes next. 3. Ask her about the wreck, the Eye, or the Root; or go toward Hatandros Bight. 4. I do not know where exactly the wreck lies or how to dive it, and I still do not know the beast or the way to the Root."
+ ],
+ "milestones": 5,
+ "form_files": [
+  "out/questform-nw-read/quest.main.mn01.json",
+  "out/questform-nw-read/quest.main.mn02.json",
+  "out/questform-nw-read/quest.main.mn03.json",
+  "out/questform-nw-read/quest.main.mn04.json",
+  "out/questform-nw-read/quest.main.mn05.json",
+  "out/questform-nw-read/quest.main.mn06.json"
+ ],
+ "forms_hash": "9f48acf06d9398c3",
+ "created": "20261220T034446Z",
+ "counts": {
+  "commands": 25,
+  "stalls": 1,
+  "harness_errors": 0
+ },
+ "stages": {
+  "quest.main.mn01": [
+   10,
+   20,
+   31,
+   51,
+   90
+  ],
+  "quest.main.mn02": [
+   10,
+   20,
+   25,
+   30,
+   90
+  ],
+  "quest.main.mn04": [
+   0,
+   10,
+   15,
+   25,
+   30,
+   40,
+   90
+  ],
+  "quest.main.mn03": [
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   92
+  ],
+  "quest.main.mn05": [
+   10,
+   20,
+   30,
+   90
+  ],
+  "quest.main.mn06": [
+   0,
+   10,
+   20,
+   25,
+   30,
+   90
+  ]
+ },
+ "ended": "all quests ended (quest.main.mn01 completed, quest.main.mn02 completed, quest.main.mn03 completed, quest.main.mn04 completed, quest.main.mn05 completed, quest.main.mn06 completed)",
+ "after": [
+  "quest.main.mn01",
+  "quest.main.mn02",
+  "quest.main.mn03",
+  "quest.main.mn04",
+  "quest.main.mn05"
+ ],
+ "names_from_file": [
+  "09CD53:Skyrim.esm",
+  "thing.mn03.sealed-scar",
+  "thing.mn04.cage"
+ ],
+ "notes": true,
+ "answers": false,
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1773646,
+ "minutes": 1.1,
+ "turns": 32,
+ "tokens": {
+  "input_tokens": 52,
+  "output_tokens": 5348,
+  "cache_read_input_tokens": 361526,
+  "cache_creation_input_tokens": 21907
+ }
+}

@@ -163,7 +163,10 @@ static class QuestFormRead
             var o = names.TryGetValue(("template", key.ToString()), out var tw)
                 ? new JsonObject { ["kind"] = "template_item", ["id"] = tw } : new JsonObject { ["kind"] = "item", ["id"] = Name("item", key) };
             // a made model of ours on the copy (QuestForm.OwnItem `model`): read back as the form says it
-            var m = c.Mod.MiscItems.FirstOrDefault(x => x.FormKey == key)?.Model?.File.DataRelativePath.Path;
+            var m = c.Mod.MiscItems.FirstOrDefault(x => x.FormKey == key)?.Model?.File.DataRelativePath.Path?.Replace('/', '\\');
+            // the path as the plugin holds it, with or without the data folder's "meshes\\", in either separator (Mutagen's
+            // data-relative path)
+            if (m != null && m.StartsWith("meshes\\", StringComparison.OrdinalIgnoreCase)) m = m["meshes\\".Length..];
             if (tw != null && m != null && m.StartsWith("argonia\\", StringComparison.OrdinalIgnoreCase)) o["model"] = m.Replace('\\', '/');
             return o;
         }

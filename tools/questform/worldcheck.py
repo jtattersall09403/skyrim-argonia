@@ -80,6 +80,7 @@ def reach_findings(forms: Path, out: Path, places: Path = PLACES, only: list[str
     from tools.places import check as C
     from tools.places import quest_spots
     from tools.places import reach as R
+    from tools.newworld import teleports
     from tools.places.look.scene import Scene
     quests = {json.loads(f.read_text())["quest"]["id"] for f in forms.glob("*.json")}
     pl = spacing.placements(quest_spots.records())
@@ -114,7 +115,13 @@ def reach_findings(forms: Path, out: Path, places: Path = PLACES, only: list[str
             hit = idx.at(mesh_space(sp), pos) if r <= C.STOP_PLAN_TOL else idx.at(mesh_space(sp), pos, plan_tol=r, z_tol=r)
             return None if hit is None else (hit, cen[hit].tolist())
 
-        arr = json.loads((qf.parent / "arrival.json").read_text())
+        # the place's way in as travel lands the player (teleports.arrival: its drafter's arrival.json, else its
+        # landing or road end); a kit-built place may have none yet: said, never a crash
+        arr = teleports.arrival(places, pid)
+        if arr is None:
+            found.append(f"{pid}: no way in to walk from (no arrival.json, landing or road end): its quest spots' reach "
+                         "is not judged until the place's agent writes newworld/places/<place>/arrival.json")
+            continue
         ext = by_space.get("exterior") or []
         start = min(ext, key=lambda t: (t[1][0] - arr["x"]) ** 2 + (t[1][1] - arr["y"]) ** 2)[0] if ext else None
         scenes: dict = {}
