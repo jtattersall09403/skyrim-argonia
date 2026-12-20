@@ -2844,10 +2844,9 @@ def check_footing(ctx) -> list[str]:
     from tools.places import footing
     # a maker's leaf on its entrance's back wall stands with its foot under the ground its maker brings to the
     # entrance's foot (draft/doors.py entrance_seat): its sill under that ground is the maker's seat
-    found = [f for f in footing_found(ctx) if not (f.get("kind") == "door" and f.get("fault") == "door sunk"
-                                                    and _entrance_seated(ctx, f["id"]))]
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"])
-    fails, owed, notes = footing.apply_owed(found, footing.owed_rows(pdir), pdir.name)
+    # the one verdict (footing.verdict); the accepted rows are applied by this check's runner (apply_accepted)
+    fails, owed, notes = footing.verdict(footing_found(ctx), pdir, lambda i: _entrance_seated(ctx, i), accepted=False)
     NOTES.extend(f"footing owed ({footing.OWED}): {o}" for o in owed)
     NOTES.extend(notes)
     if owed:

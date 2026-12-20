@@ -339,6 +339,40 @@ def apply_owed(found: list[dict], rows: list[dict], place: str = "<place>") -> t
     return fails, owed, notes
 
 
+# ---- the place's verdict: one function for the build's check and the command ----
+def verdict(found: list[dict], place_dir: Path, seated=None, accepted: bool = True) -> tuple[list[str], list[str], list[str]]:
+    """(failures, owed, notes) of a place's footing findings, the place rule's verdict wherever footing is read (the
+    build's check, `python -m tools.places footing`): a door at its maker's seat (`seated(id)`) is no finding; the
+    owed list (apply_owed); with `accepted`, the place's accepted rows
+    (place.json draft.accepted_checks, check.apply_accepted; the build's check applies them itself after)."""
+    found = [f for f in found if not (f.get("kind") == "door" and f.get("fault") == "door sunk" and seated and seated(f["id"]))]
+    fails, owed, notes = apply_owed(found, owed_rows(place_dir), Path(place_dir).name)
+    if accepted:
+        from tools.places import check as C
+        rows = [r for r in C.accepted_checks({"place_dir": place_dir}) if r.get("check") == "footing"]
+        res, acc = C.apply_accepted({"footing": fails}, rows)
+        fails = res["footing"]
+        notes = notes + acc["footing"]
+    return fails, owed, notes
+
+
+def maker_seated(place_id: str):
+    """id -> whether the place's outside door is its building's source door at its source seat (doors.at_makers_seat):
+    a foot its maker buries stays buried."""
+    memo: dict = {}
+
+    def seated(rid: str) -> bool:
+        from tools.places.draft import doors as D
+        if "exterior" not in memo:
+            memo["exterior"] = D.place_inputs(place_id)
+        refs, bases, _ = memo["exterior"]
+        if rid not in memo:
+            d = next((r for r in refs if r.get("id") == rid), None)
+            memo[rid] = d is not None and D.at_makers_seat(d, refs, bases)
+        return memo[rid]
+    return seated
+
+
 # ---- the place files' scene, and the game's pose and ground over it ----
 def scene_pieces(place_id: str, built: dict | None = None):
     """(pieces, world, studio ground) of a place: the look tool's scene (place files, bases, the world's own trees and
@@ -428,12 +462,16 @@ def main(argv: list[str]) -> int:
         return 2
     bad = 0
     for pid in argv:
+        from tools.places import build as B
         pieces, world, ground = scene_pieces(pid)
-        got = measure(pieces, ground, world)
-        bad += len(got)
-        print(f"{pid}: {len(got)} footing fault(s) (tolerances {tolerances()})")
-        for r in got:
-            print("  " + line(r))
+        fails, owed, notes = verdict(measure(pieces, ground, world), B.PLACES / pid, maker_seated(pid))
+        bad += len(fails)
+        print(f"{pid}: {len(fails)} footing fault(s) (tolerances {tolerances()}; the place rule's verdict: "
+              f"{len(owed)} owed, {len(notes)} accepted or noted)")
+        for ln in fails:
+            print("  " + ln)
+        for ln in owed + notes:
+            print("  (" + ln[:200] + ")")
     return 1 if bad else 0
 
 

@@ -142,3 +142,24 @@ def test_land_hidden_under_a_towers_plinth_floor_is_never_ground_over_its_door_s
     ground = SimpleNamespace(height=lambda x, y: 478.0)
     assert footing.door_threshold(p, ground)["ground_over_sill"] == 96.0
     assert footing.door_threshold(p, ground, lambda x, y, g: 475.0) is None
+
+
+def test_the_footing_command_gives_the_place_rules_verdict_accepted_rows_and_maker_seats(tmp_path, monkeypatch):
+    """`python -m tools.places footing <place>` and the build's check read one verdict (footing.verdict): Giovesse's
+    kit ivy, accepted after looking, is no failure there (2026-12-20: the command listed it floating 1.1 to 2.9 m)."""
+    import json as _json
+    from tools.places import accept, footing
+    monkeypatch.setattr(accept, "STILLS", tmp_path)
+    still = tmp_path / "ivy.png"
+    still.write_bytes(b"x")
+    (tmp_path / "place.json").write_text(_json.dumps({"draft": {"accepted_checks": [
+        {"check": "footing", "ids": ["g.IVY"], "why": "the kit's own ivy hung on the castle wall as placed",
+         "still": str(still)}]}}))
+    found = [{"id": "g.IVY", "fault": "floats", "by": 110.0, "at": [0, 0], "feet": 1, "model": "ivy.nif"},
+             {"id": "g.POT", "fault": "floats", "by": 40.0, "at": [5, 5], "feet": 1, "model": "pot.nif"},
+             {"id": "g.DOOR", "kind": "door", "fault": "door sunk", "by": 20.0, "at": [9, 9], "model": "door.nif"}]
+    fails, owed, notes = footing.verdict(found, tmp_path, seated=lambda i: i == "g.DOOR")
+    assert [f.split(":")[0] for f in fails] == ["g.POT"]
+    assert any("g.IVY" in n for n in notes)
+    fails, _, _ = footing.verdict(found, tmp_path, seated=lambda i: i == "g.DOOR", accepted=False)
+    assert sorted(f.split(":")[0] for f in fails) == ["g.IVY", "g.POT"]   # the build's runner applies them after
