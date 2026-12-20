@@ -1,6 +1,6 @@
 ---
 name: place-source
-description: Find and judge a place's source - first what the place is on our ground and what its people build (site from our record, then the region's culture and look, rejecting at once any base that reads as another culture), then the test list, the same search every time (the mined index, the piece index searched deeply by words and by look, Skyrim's own places as Tropical Skyrim leaves them, the DLC, then Nexus; asset packs and a made kit only as research for the owner), each serious candidate measured and looked at outside and in its rooms, graded on site and on buildings apart, each option a base and its donors, always beside a real plan for the place placed by hand from whole components, answered to the owner in one fixed form with every statement marked measured, seen or quoted, and the choice pinned. Use when a place needs its source, when a source is questioned, and before a place is redrafted on a new source.
+description: Choose for each place between a source place carried whole and a custom build from the owner's city kits, then find and judge a place's source - first what the place is on our ground and what its people build (site from our record, then the region's culture and look, rejecting at once any base that reads as another culture), then the test list, the same search every time (the mined index, the piece index searched deeply by words and by look, Skyrim's own places as Tropical Skyrim leaves them, the DLC, then Nexus; asset packs and a made kit only as research for the owner), each serious candidate measured and looked at outside and in its rooms, graded on site and on buildings apart, each option a base and its donors, always beside a real plan for the place placed by hand from whole components, answered to the owner in one fixed form with every statement marked measured, seen or quoted, and the choice pinned. Use when a place's way of being made is chosen, when a place needs its source, when a source is questioned, and before a place is redrafted on a new source.
 ---
 
 # The source
@@ -10,6 +10,28 @@ promise list (`place-plan`, sections 1 and 2). After: `draft.plan` (`place-plan`
 the baseline (`place-site`). This skill alone owns finding a place's source, judging it, choosing between a carried
 source and a place placed by hand from components, and pinning the choice. It relies on `place-look` for eyes,
 `place-design` for a settlement laid out again, and `place-site` for our ground.
+
+## 0. Source place or custom kit: the choice for each place
+
+Each place is made one of two ways, chosen place by place by the owner or, where he asks, by the place's agent: from
+a **source place** carried whole and adapted (this skill, then `place-site` onward), or **custom from a kit**, built
+whole from the owner's city kits (`/home/ubuntu/codex-city-kit-builder`, its `kits/`) and taken in by
+`place-kit-intake`. The test, in his words: the source place approach "if the place can be very well served by a
+source place that isn't already used anywhere else; custom kit approach otherwise".
+
+1. Where the owner has chosen for the place, that is the choice; read it from the place's `rulings.jsonl` and the
+   phase file, and go on.
+2. Otherwise run sections 1 to 5 far enough to grade the best candidate. "Very well served" means look good, site good
+   or fair, and about half or more kept (section 5). "Used anywhere else" means it is the base of another place:
+   `source_id` in any `newworld/places/*/place.json`, or a pin in the `JUDGED` table of
+   `tools/places/sources_match.py`; a candidate only ranked for another place by score is not used, but say which
+   place it would leave without its best match. Taking buildings, rooms or pieces as donors is not use.
+3. A candidate that passes both is the source place approach. Where none passes, the place is custom from a kit: read
+   what the kits offer for the place's kind (each module's docstring in `kits/blackwood/` and `kits/core/`, and the
+   places already built from them), and write the kit build's brief (what the kit makes, the role and gives it must
+   serve, from `place-design`).
+4. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): which
+   way, who chose it, the best candidate's grades, and why it passed or failed the test.
 
 Every step is done, in order, for every place; a step with nothing to say writes that it found nothing and why. Work
 goes in the place's notes (`newworld/places/<place_id>/notes/source.md`), written as you go, so a successor picks up

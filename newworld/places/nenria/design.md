@@ -1,0 +1,107 @@
+# Nenria: the design
+
+This page sets out what Nenria is to a player: how it is made and from which source, its part in a playthrough, what
+it holds and gives, and what ties it to the rest of the world. Nothing on it is built yet. The owner asked on 20
+December 2026 (#131, item 43) that it be built whole, its minor local quests apart, once the new way of placing things
+works well, and not before: "Nenria: using the source-place approach. Pick an Ayleid ruin for the source place that
+has an underground/dungeon part of it and include that." It is also the slice's first Ayleid ruin (owner, #125,
+2026-12-14): "let's deliver it well and get the skills for ayleid ruins working well before we then apply to others of
+that place type". Room contents are planned by [room-programme](../../../docs/design/room-programme.md) when the
+building starts.
+
+## What it is in our world
+
+A small hall of the Barsaebic Ayleids on a reed-ringed mound in the marsh south of Jal-Veesa: white stone arches and
+fallen columns half under vine, and a flooded undercroft below (the record's `look` and `overview` notes). The
+Barsaebics settled this country after 1E 198 and left halls round Silyanorn, under Stormhold, and Loriasel (quoted:
+`story/lore/stormhold.md:8`; `story/lore/topics/lost-peoples.md`). The Veesa-Teeleel of Jal-Veesa call it sick
+ground; their grandmothers ringed the mound with ward-stakes, and their warriors guard it against looters for
+Stormhold's traders.
+
+## How it is made: the source, chosen
+
+By the owner's choice, from a source place (place-source, section 0). The test for the candidates: an Ayleid ruin with
+an underground part, held and licensed to carry, and not another place's base.
+
+The search (2026-12-20): the mined index of every plugin we hold (`newworld/sources/source_match/source_place.jsonl`,
+seventeen rows name Ayleid in their kind or culture; seven are Ayleid ruins, four of them with interiors); Skyrim's own
+places as Tropical Skyrim leaves them (none of the index's Skyrim.esm or DLC rows is an Ayleid ruin); Nexus by
+`tooling/nexus_search.py "ayleid ruin dungeon"`. Each interior below is measured from its plugin with
+`tools/argonia_world/esm.py`: its cell, its reference count and its commonest pieces.
+
+| Rank | Candidate | Above ground | Below ground | Base of another place? | Verdict |
+|---|---|---|---|---|---|
+| 1 | **Ranmora** (Nyhus.esp, `nyhus.cluster.ranmora.55.-43`), 46 by 41 m | an Ayleid ruin with Imperial, ship and camp pieces | two interior cells, The Lower Sanctum (577 references, 244 of them Ayleid pieces: halls, end caps, raised floors, Welkynd holders, crystals) and The Crown Sanctum (483, 151 Ayleid: halls, narrow exits, banners, benches, columns) | no: ranked only for Nenria; no `place.json` or `JUDGED` pin uses it | **chosen** |
+| 2 | Loreisian (King of the Murkmire.esp, `kingofthemurkmire.loreisianlocation`) | an entrance 6 by 6 m: mossy stairs, arches and walls | one interior, wet Ayleid halls with Welkynd planters, crystals and duckweed (846 Ayleid pieces of 1738) | not pinned, but it is Gandranen's best match by score; taking it leaves Gandranen, the Fenlord's library and a larger D4 ruin in the same region, without it | the best look underground, but the better fit for Gandranen |
+| 3 | Feren Tarn (King of the Murkmire.esp, `kingofthemurkmire.ferentarnlocation`) | Ayleid ring walls, arches and towers in a rainforest cliff | one interior, Ayleid brick in a mud cave with vine traps and spriggans | yes: Gemin's pinned base (`JUDGED`, `tools/places/sources_match.py:99`) | ruled out |
+
+Also seen and set aside: Black Marsh 5,0 (Black Marsh.esm), an Ayleid and Nordic ruin with one interior, Loriasel's
+base and of Black Marsh & Valenwood, whose places are poor sources; Balamath, a whole Ayleid dungeon on Nexus (mod
+84000, by Sarthes Arai) that we do not hold and whose permissions are not read.
+
+**Why Ranmora.** It is the only candidate with an underground part that no other place takes or needs most, and it has
+two levels below ground, which is what the record already describes: a hall and its flooded undercroft. The Lower
+Sanctum becomes the undercroft, given a water level for the drowned cellar where the giant snakes lie; the Crown Sanctum
+becomes the hall where the ghost-knight stands. What it costs, measured from the pieces: The Lower Sanctum holds Dwemer
+pipes (24), Dwemer-style beds (20), ship beams (28) and its placed actors are 26 `EncBlackSpitter`, 18 `SkeletonGuardian` and,
+in the Crown Sanctum, 8 `NyhusMerceneries1`; the beds, pipes and beams that read as a lived-in camp are pruned or swapped like for like
+by `place-adapt`, and the people are replaced by the record's dead. Its outdoor pieces (Ayleid with Imperial, ship and
+camp pieces) are judged from stills when it is laid; anything that reads as another culture is swapped for white
+Ayleid stone from the held Ayleid kits (`cc-ayleid-resources`, `ayleid-ruins-building-kit`). Its grades (look, site,
+buildings) and the share kept are written in `source.md` from the stills and `look --source ... units` when the build
+starts; the choice is pinned then (`JUDGED` and `sources-match --pin`).
+
+## Its part in a playthrough
+
+Measured 2026-12-20 from the records: danger band D3; strength D4 (its boss), reach D2 (from a minor road), reward D4.
+276 m from Karsh-Naal Camp, 325 m from Teel-Fen Weir, 648 m from Jal-Veesa, 1.0 km from Helstrom. Main quest 4's way
+back from Karsh-Naal Camp to Jal-Veesa runs past it (`mn04.yaml`, the route's `past: place:nenria`).
+
+Role: **early warning** ([early-game-places](../../../docs/research/early-game-places.md), section 4): near the early
+main quest places and in a deadly band. A player hears of it and walks past it in the first hours and comes back
+later, as New Vegas's Quarry Junction or Elden Ring's Margit. Its foes are fixed at its band (D4, foes about level 35)
+and its reward is the band's in full (tier T4: glass weapons, ebony armour, 300 to 700 gold; a find worth at least
+700); nothing is softened because it lies near the start (0035).
+
+What it gives, and when:
+1. **Heard of first**: at Jal-Veesa, Jeshun-Tal's lights among the ruins at night and the youth seen at the mound at
+   dusk (ties `jal-veesa.lights-at-nenria`, `jal-veesa.youth-at-nenria`); the wardens who guard it.
+2. **Seen from the road**: white arches on the mound, passed on main quest 4's way back.
+3. **Its danger plain before it hurts**: the pulled ward-stakes on the mound, and the Ayleid dead standing at the
+   broken arch, seen from the open mound top before the player is in reach.
+4. **Something for a first visit**: the mound top is open ground and its dry way in is from the Urvyn Farm side (the
+   record's `dangers` note). At its edge, out of the dead's sight, a find of the reach band's worth (D2, at least 80):
+   a looter's pack beside a pulled stake, holding the looter's pick and a Welkynd shard.
+5. **The return**: the skeletons and the ghost at the arch (4), the giant snakes in the drowned cellar (2), the
+   ghost-knight of the hall (the boss), and the boss chest at the undercroft altar (record gives 0 to 3); the Welkynd
+   stone that lights by itself in the undercroft.
+
+Not a second copy: Gemin, Gandranen and Loriasel are the region's other Ayleid ruins; Nenria is the small one by the
+first roads, the one a player is warned of first.
+
+## Its people
+
+None live there (the record: no residents). Its dead are designed from the record's gives: Ayleid skeletons and a ghost
+at the arch, two giant snakes in the drowned cellar, a ghost-knight of the hall. The record also allows a hermit
+scavenger who sometimes lives there; he is left out, as the source's own mercenary band is, so the ruin's hostiles
+stay its dead and its snakes.
+
+## Ties
+
+Existing ties only; none is invented here.
+- `jal-veesa.lights-at-nenria`: Jeshun-Tal sees lights there and has told only Mizeera; the Welkynd stone lights by
+  itself in the undercroft.
+- `jal-veesa.ruin-wardens.nenria`: Jal-Veesa's warriors guard it; someone is pulling up the ward-stakes.
+- `jal-veesa.youth-at-nenria`: a Jal-Veesa youth seen near the mound at dusk.
+- `stormhold.paid-in-kind`: Stormhold's traders pay the wardens.
+- Main quest 4 passes it.
+
+Hooks, for minor local quests not written until the owner asks: who pulls the stakes, the youth, the lights.
+
+## Calls for the owner
+
+None: the source is the agent's call on a minor place, within his test.
+
+## Designed and not yet built
+
+Everything on this page.

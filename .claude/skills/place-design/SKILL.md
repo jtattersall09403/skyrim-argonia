@@ -34,6 +34,29 @@ part of it.
 A source graded good needs the design only to check that its buildings already earn their doors; a poor one is
 re-planned building by building here.
 
+## What a minor place gives the player, for when it is found
+
+Every place is planned on purpose to be of use and interest at the point a player finds it, never a pointless place.
+For a minor place (a farm, a camp, a ruin, a waystation, a wreck) this is written first, as the design's section "Its
+part in a playthrough", before its source is chosen or its rooms planned. The evidence is
+[early-game-places](../../../docs/research/early-game-places.md), sections 4 and 5.
+
+1. **When it is found.** Its danger band and derived bands (`place.jsonl` `danger_band_id`, `place_danger.jsonl`) and
+   its distance from the early main quest places (the places main quests 1 to 6 send the player to, read from
+   `newworld/story/quests/main/mn0[1-6].yaml`), measured from the records' world positions (70 units to the metre),
+   and any main quest that routes past it (`sends` and `past` in the quests).
+2. **Its role**, from the two: low band and near is **early help**; low band and far a **waypost**; high band and near
+   an **early warning** (heard of or seen early, entered later, its danger plain from outside); high band and far a
+   **later goal**. Write where the player is in the main quest on arrival, what they carry and lack.
+3. **What it holds and gives**, chosen for that role: one sharp give the player needs then (a bed that is theirs, food,
+   a sale for handwork, a one-step upgrade, a teaching fight at the band's foes, a reward waiting behind a danger), a
+   person who points on, a sight, a hook, a reason to come back. Its worth is its reward band's tier on the fixed
+   scale (`newworld/sources/stock/scale.json`; floors in `docs/design/landmark-rewards.md`); nothing is levelled
+   against the player ([0035](../../../docs/decisions/0035-nothing-is-levelled-against-the-player.md)), so a hard place
+   near the start keeps its full band and its full reward.
+4. **Not a second copy** of the places either side of it on the road: their gives read, and this one's differs.
+5. **Hooks only** for its minor local quests, until the owner asks for them to be written.
+
 ## The yardsticks
 
 Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; the worked example is
