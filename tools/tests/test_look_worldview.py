@@ -18,5 +18,5 @@ def test_own_rows_carry_base_model_alt_and_degrees(tmp_path: Path):
                                     + "\n" + json.dumps({"base": "Skyrim.esm:Road", "model": "a\\b.nif", "x": 9999, "y": 0,
                                                          "z": 5, "rx": 0, "ry": 0, "rz": 0, "scale": 1.0}) + "\n")
     rows, bases = worldview.own_rows([tmp_path], 0, 0, 100)
-    assert len(rows) == 1 and abs(rows[0]["rot"][2] - 180) < 1e-3
+    assert len(rows) == 1 and abs(rows[0]["rot"][2] - 3.14159265) < 1e-6
     assert bases[0]["model"] == "a/b.nif" and bases[0]["alt_tex"][0]["shape"] == "Road"

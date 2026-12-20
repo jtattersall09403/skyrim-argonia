@@ -362,11 +362,11 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             out.append(ref(skin["chunks"][ch["key"]], ch["model"], origin, rot, scale, "road_chunk", rid))
 
 
-PATCH_STEP = 2.6 * UPM            # the large chunks' spacing where a stretch is paved with them (L01-L03 4.1-5.3 m):
+PATCH_STEP = 1.9 * UPM            # the large chunks' spacing where a stretch is paved with them (L01-L03 4.1-5.3 m):
                                   # each overlaps the next, so no land shows between them
 TURN = math.radians(15)           # a paving or edge chunk's turn off the road's line
 RUN = 4                           # paving chunks of one variant in a row before the next variant takes over
-PATCH_ACROSS = (-1.6 * UPM, 1.6 * UPM)
+PATCH_ACROSS = (-1.7 * UPM, 0.0, 1.7 * UPM)   # three rows: the middle row covers the seam of the outer two
 
 
 BARE: list = []   # (road, x, y, metres) where no piece lies on the land: a bank too steep for any; left painted

@@ -57,6 +57,44 @@ TWIN = "~nograss"  # a grassy material's grassless twin: its id with this after 
 GRASS_REACH_M = 1.06
 
 
+KIT_SCALE = 0.25   # the kit-laid roads' paint ramp against a major road's: the kit's kerbs end the road, so its paint
+                   # fades within about 2 m of the surface edge and the ground's own cover comes back to the verge
+KIT_NEAR_M = 6.0   # a road vertex is the kit's when a kit route's spine is this near and no nearer than its own road
+MUD_R_M = 2.6      # metres round a laid chunk's middle where the road's paint is the mud (no other track shows between
+MUD = "mud_track"  # chunks)
+
+
+class Ways:
+    """Where the road stages laid their pieces (read from the plugin's refs): the kit routes' spines
+    (refs/roadkit/paint.json) and the chunks' middles (refs/roads, cls road_chunk)."""
+
+    def __init__(self, plugin: Path):
+        from scipy.spatial import cKDTree
+        pj = plugin / "refs/roadkit/paint.json"
+        kit = json.loads(pj.read_text())["points"] if pj.exists() else []
+        ch = []
+        for f in sorted((plugin / "refs/roads").glob("cy*.jsonl")):
+            for ln in f.read_text().splitlines():
+                if '"road_chunk"' in ln:
+                    r = json.loads(ln)
+                    ch.append([r["x"], r["y"]])
+        self.kit = cKDTree(np.asarray(kit, float) / 70.0) if kit else None
+        self.chunks = cKDTree(np.asarray(ch, float) / 70.0) if ch else None
+
+    def at(self, xm: np.ndarray, ym: np.ndarray, rdv: np.ndarray):
+        """(kit, mud) per vertex (metres in, as the lattice's xm, ym)."""
+        p = np.c_[xm, ym]
+        kit = np.zeros(len(p), bool)
+        mud = np.zeros(len(p), bool)
+        if self.kit is not None:
+            d, _ = self.kit.query(p, distance_upper_bound=KIT_NEAR_M)
+            kit = np.isfinite(d) & (d <= rdv + 0.5)
+        if self.chunks is not None:
+            d, _ = self.chunks.query(p, distance_upper_bound=MUD_R_M)
+            mud = np.isfinite(d)
+        return kit, mud
+
+
 def _atomic(p: Path, data: bytes) -> None:
     tmp = p.with_name(p.name + ".tmp")
     tmp.write_bytes(data)
@@ -360,7 +398,7 @@ EDGE_V = [v for v in range(Q * Q) if v // Q == Q - 1 or v % Q == Q - 1]
 
 
 def mosaic(row: np.ndarray, maxl: int, slots: int, road_m, verge_m, grassy, rd, rc, T, Z, S, cx: int, cy: int,
-           q: int, companion: int | None, canon=None) -> np.ndarray:
+           q: int, companion: int | None, canon=None, ways: "Ways | None" = None, mud: int | None = None) -> np.ndarray:
     """A quadrant's bytes after the ragged road edge, the verge's spots and a swathe's spots (groundmosaic). Each
     vertex is worked from its owner quadrant's weights (`canon(mats)`: [layers, Q*Q] in this quadrant's layer order,
     and where they serve), so a vertex shared by quadrants comes out the same in each."""
@@ -380,6 +418,18 @@ def mosaic(row: np.ndarray, maxl: int, slots: int, road_m, verge_m, grassy, rd, 
     scale = np.where(rcv == 1, rp.SCALE["major"], rp.SCALE["minor"])
     e_m = np.where(rcv > 0, rdv - half, 1e4)
     z, t, s = Z.reshape(-1), T.reshape(-1), S.reshape(-1)
+    if ways is not None and (e_m < gm.VERGE_OUT + 4).any():
+        kit, mudv = ways.at(xm, ym, rdv)
+        scale = np.where(kit, KIT_SCALE, scale)
+        # under the laid pieces the road's paint is the mud, so no other track shows between them
+        mudv |= kit & (e_m < 0)
+        if mud is not None and mud in mats and mudv.any():
+            isroad = np.array([road_m[m] for m in mats])
+            k = mats.index(mud)
+            tot = W[isroad][:, mudv].sum(0)
+            W = W.copy()
+            W[np.ix_(isroad, mudv)] = 0.0
+            W[k, mudv] = tot
     if (e_m < gm.VERGE_OUT + 4).any():
         W = gm.edge(W, mats, road_m, e_m, scale, xm, ym, z, grassy)
         W = gm.verge(W, mats, road_m, verge_m, e_m, xm, ym, z, grassy, t)
@@ -420,6 +470,8 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
     for t in tw:
         verge_m[t["index"]] = verge_m[t["of"]]
     SW = swathe_lattice(plugin, F, g, maxl, qb)
+    ways = Ways(plugin)
+    mud = ids.index(MUD) if MUD in ids else None
     shard_names = set(man["shards"])
     dense_cache: dict = {}
 
@@ -493,7 +545,7 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
                 # alone), then the corridor's grass moved to the twins
                 comp = companion(a, i, q, maxl, road_m)
                 new = mosaic(a[i * 4 + q], maxl, tc.SLOTS, road_m, verge_m, grassy, rd[i, q], rc[i, q], Su[i, q],
-                             Sf[i, q], Sq[i, q], g["cx0"] + i, cy, q, comp, canon_for(cy, i, q))
+                             Sf[i, q], Sq[i, q], g["cx0"] + i, cy, q, comp, canon_for(cy, i, q), ways, mud)
                 if Sf[i, q].any():
                     new = patch_quad(new, maxl, tc.SLOTS, road_m, common, T[i, q], Sf[i, q], grassy, twin)
                 if new is None:

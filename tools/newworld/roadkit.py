@@ -45,6 +45,17 @@ KITHOME = Path(os.environ.get("ARGONIA_ROADKIT", Path.home() / ".argonia" / "kit
 NIFLY = ("https://github.com/ousnius/nifly.git", "108d7d6168aae5dbbc4bd7169b70fbdc8fa5f515")   # the kit's pin
 OUTDIR = REPO / "out/newworld/roadkit"
 SHIM = Path(__file__).with_name("roadkit_kit.py")
+
+
+def shim_key() -> str:
+    """The shim's text: a route's site, export and done markers hold it, so a change to how the kit lays a road
+    redoes every route and nothing else."""
+    return hashlib.sha256(SHIM.read_bytes()).hexdigest()[:12]
+
+
+def _fresh(marker: Path) -> bool:
+    return marker.exists() and marker.read_text().strip().startswith(shim_key()) if marker.suffix == ".ok" \
+        else marker.exists() and json.loads(marker.read_text()).get("shim") == shim_key()
 SKIP_NEAR = ("gideon",)           # the Gideon kit draft lays its own roads inside its site
 
 
@@ -116,12 +127,46 @@ def dry_ends(G, s: np.ndarray) -> np.ndarray:
     return s[k[0]:k[-1] + 1] if len(k) else s[:0]
 
 
+RUN_ON = 3.0      # metres: a route's end that meets another road runs on this far into it, so the two overlap
+RUN_ON_RISE = 0.15  # metres: the most the land may rise or fall over a run-on
+JOIN_R = 6.0      # metres: an end with another road's spine this near meets that road
+_OTHERS = {}
+KIT_IDS: set = set()   # the routes the kit lays (sites fills it before any run_on)
+
+
+def run_on(G, rid: str, s: np.ndarray, line: np.ndarray) -> np.ndarray:
+    """The kit's line with each end that meets another road carried RUN_ON further along its own heading, so the
+    kit's paving runs into the meeting road's pieces and no painted ground shows between them."""
+    from scipy.spatial import cKDTree
+    if "tree" not in _OTHERS:
+        sp, _, _ = rp.spines()
+        pts = [(k, p) for k, v in sp.items() for p in v]
+        _OTHERS["tree"], _OTHERS["rid"] = cKDTree([p for _, p in pts]), np.array([k for k, _ in pts])
+    line = np.array(line, float)
+    for end, nxt in ((0, 1), (-1, -2)):
+        q = s[0] if end == 0 else s[-1]
+        near = _OTHERS["tree"].query_ball_point(q, JOIN_R * UPM)
+        # only into a road of the other stages (its pieces lie apart from ours); two kit routes meeting are laid by
+        # the kit to one junction already, and a run-on would stand in the other's cut
+        if not any(_OTHERS["rid"][i] != rid and _OTHERS["rid"][i] not in KIT_IDS for i in near):
+            continue
+        d = line[end] - line[nxt]
+        step = d / max(np.hypot(*d), 1e-6) * RUN_ON
+        # only onto level, dry ground: the meeting road's own land, never up a bank or into a crossing's water
+        a, b = q, q + step * UPM
+        za, zb = G.z(np.array([a[0], b[0]]), np.array([a[1], b[1]]))
+        if G.wet(np.array([a[0], b[0]]), np.array([a[1], b[1]])).any() or abs(zb - za) > RUN_ON_RISE * UPM:
+            continue
+        line[end] = line[end] + step
+    return line
+
+
 def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
     o = s[0]
     m = (s - o) / UPM
     # a route the kit refused (a sliver chunk in its export) is drawn again with coarser stations, once per refusal
     tries = json.loads((out / "failed.json").read_text()).get("tries", 1) if (out / "failed.json").exists() else 0
-    line = simplify(m, SIMPLIFY * (1 + 0.5 * tries))
+    line = run_on(G, rid, s, simplify(m, SIMPLIFY * (1 + 0.5 * tries)))
     # a crossing is one straight chord between its dry landings (the kit refuses a bend inside one): no station
     # stands on wet ground or within a landing of it, but the route's ends
     wet = G.wet(s[:, 0], s[:, 1])
@@ -181,6 +226,8 @@ def sites(out: Path, only=()) -> dict:
     P = places()
     living = [(P[p]["world_x"], P[p]["world_y"]) for p in LIVING if p in P]
     rs = routes(G, builders)
+    KIT_IDS.clear()
+    KIT_IDS.update(rs)
     for rid, s in sorted(rs.items()):
         if not only or rid in only:
             site(G, rid, s, living, out / rid)
@@ -190,7 +237,7 @@ def sites(out: Path, only=()) -> dict:
 def build_one(d: Path, writer: Path, stage_src: Path) -> dict:
     """One route: the kit's site, its NIFs, the ProjectDraft; each step skipped when its marker stands."""
     done = d / "done.json"
-    if done.exists():
+    if _fresh(done):
         return json.loads(done.read_text())
     try:
         return _build_one(d, writer, stage_src)
@@ -208,21 +255,21 @@ def _build_one(d: Path, writer: Path, stage_src: Path) -> dict:
     site_dir, draft = d / "site", d / "ProjectDraft"
     t0 = time.time()
     env = {**os.environ, "KIT_PROFILE": "game", "NIF_WRITER": str(writer)}
-    if not (d / "site.ok").exists():
+    if not _fresh(d / "site.ok"):
         shutil.rmtree(site_dir, ignore_errors=True)
         subprocess.run(["/usr/bin/time", "-o", str(d / "site.time"), "-f", "%e %M", str(KITPY), "-B", str(SHIM),
                         str(d), str(site_dir)], cwd=stage_src.parent, env=env, check=True)
-        (d / "site.ok").touch()
+        (d / "site.ok").write_text(shim_key())
     if not (site_dir / "src").exists():
         (site_dir / "src").symlink_to(stage_src)
     ns = f"road{r['road_id']}"
     mesh = f"Data/meshes/Argonia/{ns.capitalize()}"
-    if not (d / "export.ok").exists():
+    if not _fresh(d / "export.ok"):
         shutil.rmtree(site_dir / "Data", ignore_errors=True)
         subprocess.run(["/usr/bin/time", "-o", str(d / "export.time"), "-f", "%e %M", str(KITPY), "-B", "src/export.py",
                         "--namespace", ns], cwd=site_dir, env={**env, "MESH_OUT": mesh, "PYTHONPATH": f"{stage_src}:{REPO}"},
                        check=True)
-        (d / "export.ok").touch()
+        (d / "export.ok").write_text(shim_key())
     shutil.rmtree(draft, ignore_errors=True)
     proj = d / "project/newworld/story/data/db"
     proj.mkdir(parents=True, exist_ok=True)
@@ -236,7 +283,7 @@ def _build_one(d: Path, writer: Path, stage_src: Path) -> dict:
     (d / "failed.json").unlink(missing_ok=True)
     res = {"road_id": r["road_id"], "length_m": r["length_m"], "secs": round(time.time() - t0, 1),
            "peak_mb": max((int(v[1]) // 1024 for v in tm.values()), default=0),
-           "refs": sum(1 for f in (draft / "refs").glob("cy*.jsonl") for _ in f.open())}
+           "refs": sum(1 for f in (draft / "refs").glob("cy*.jsonl") for _ in f.open()), "shim": shim_key()}
     done.write_text(json.dumps(res))
     return res
 
@@ -303,6 +350,12 @@ def lay(routes_dir: Path, out: Path) -> dict:
                        "max": round(max(HOVERS, default=0) / UPM, 2)},
            "shard_sha256": h.hexdigest()[:16],
            "roads": {k: v.hexdigest()[:16] for k, v in sorted(per.items())}}
+    # the laid routes' spines, about every metre, for the road paint (roadpatch.Ways: the kit's paint fades at its kerb)
+    sp, _, _ = rp.spines()
+    pts = [[round(float(x)), round(float(y))] for rid in sorted({r["road"] for r in refs}) if rid in sp
+           for x, y in sp[rid][::max(1, int(UPM / rp.STEP))]]
+    (d / "paint.json").write_text(json.dumps({"points": pts}), encoding="utf-8")
+    man["paint_points"] = len(pts)
     (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
     return man
 

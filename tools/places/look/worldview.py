@@ -11,6 +11,7 @@ extractor once per spot (tools/places/extract.py), about 120 m round it."""
 from __future__ import annotations
 
 import glob
+import hashlib
 import json
 import math
 import shutil
@@ -23,6 +24,8 @@ from tools.places.look.scene import ROOT, data_out
 
 UPM = 70.0
 PRODUCERS = ("roads", "roadkit", "roadverge")
+NO_LAND = False  # --no-land: the world file's ground alone, without the road-kit's patches
+NO_ALT = False   # --no-alt: draw every base with its model's own textures (to tell a texture swap's fault apart)
 PATCHES = ROOT / "newworld" / "sources" / "ground_patches.jsonl"
 
 
@@ -37,14 +40,16 @@ def ground(pid: str, x: float, y: float, radius_m: float, shared: Path) -> Path:
     job["navmesh"] = False
     final = shared / "bundles" / job["bundle_id"]
     meta = final / "bundle.json"
-    if meta.exists() and json.loads(meta.read_text()).get("esm_mtime") == extract.WORLD_ESM.stat().st_mtime_ns:
+    key = hashlib.sha256(json.dumps([extract.WORLD_ESM.stat().st_mtime_ns, job,
+                                     Path(extract.__file__).read_bytes().hex()], sort_keys=True).encode()).hexdigest()[:16]
+    if meta.exists() and json.loads(meta.read_text()).get("ground_key") == key:
         return final
     cmd = [sys.executable, "-c", "import json,sys; from tools.places import extract; extract.run(json.loads(sys.argv[1]), force=True)",
            json.dumps(job)]
     if subprocess.run(cmd, cwd=ROOT).returncode or not meta.exists():
         raise SystemExit(f"the extractor could not read the world's ground at {x:.0f},{y:.0f}")
     m = json.loads(meta.read_text())
-    m["esm_mtime"] = extract.WORLD_ESM.stat().st_mtime_ns
+    m["ground_key"] = key   # the world file, the job and the extractor: a ground read by older code is read again
     meta.write_text(json.dumps(m, indent=1))
     return final
 
@@ -72,14 +77,14 @@ def own_rows(refs_dirs: list[Path], x: float, y: float, r_units: float) -> tuple
                              "model": r["model"].replace("\\", "/"), "plugin": key.split(":")[0], "nordic": False}
                         if key in stat and stat[key].get("bounds"):
                             b["bounds"] = stat[key]["bounds"]
-                        if key in alts:
+                        if key in alts and not NO_ALT:
                             b["alt_tex"] = [{"shape": a["shape"].split(":")[0], "index": a["index"],
                                              "textures": {"diffuse": a["slots"][0], "normal": a["slots"][1] or None}}
                                             for a in alts[key]]
                         bases[key] = b
                     rows.append({"id": f"{prod}.{Path(f).stem}.{n}", "base": key, "kind": "static",
                                  "pos": [r["x"], r["y"], r["z"]],
-                                 "rot": [round(math.degrees(r[k]) % 360, 3) for k in ("rx", "ry", "rz")],
+                                 "rot": [r["rx"], r["ry"], r["rz"]],    # radians, as the game and every place row
                                  "scale": r.get("scale", 1.0), "layer": "place", "flags": [], "src": prod,
                                  "seat": {"mode": "free", "dz": 0.0}, "cluster": r.get("cls") or prod})
     return rows, list(bases.values())
@@ -118,9 +123,41 @@ def prepare(x: float, y: float, radius_m: float, refs_dirs: list[Path], base: Pa
     # the road-kit's ground patches, which the world file does not hold until the next world run
     cells = {tuple(c["cell"]) for c in json.loads((gsrc / "spaces" / "exterior" / "terrain.json").read_text())["cells"]}
     land = [r for r in (json.loads(ln) for ln in PATCHES.read_text().splitlines() if ln.strip())
-            if tuple(r["cell"]) in cells and r["id"].startswith("roadkit.")]
+            if tuple(r["cell"]) in cells and r["id"].startswith("roadkit.") and not NO_LAND]
     srcview._write_if_changed(pdir / "land.jsonl", "".join(json.dumps(r) + "\n" for r in land))
+    # the world file's ground round the spot, less its own road pieces: the world file holds the road stages' rows as
+    # they were at the last world run, and the rows drawn here (the stages' newer output) take their place
+    gown = data / "bundles" / gsrc.name
+    if gown.is_symlink() or gown.is_file():
+        gown.unlink()
+    elif gown.exists():
+        shutil.rmtree(gown)
+    shutil.copytree(gsrc, gown, symlinks=True)
+    stale = stale_roads(gsrc, rows, bases)
+    f = gown / "spaces" / "exterior" / "refs.jsonl"
+    f.write_text("".join(ln + "\n" for ln in f.read_text().splitlines() if ln.strip() and json.loads(ln)["id"] not in stale))
     return pid
+
+
+def stale_roads(gsrc: Path, rows: list[dict], bases: list[dict]) -> set:
+    """The ids of the world file's own road pieces in the ground bundle (Skyrim's road meshes and the models the road
+    stages lay). The verge's plants are left alone: the world's own plants share their models."""
+    laid = {r["base"] for r in rows if r.get("src") in ("roads", "roadkit")}
+    ours = {str(b.get("model", "")).lower().replace("\\", "/") for b in bases if b["key"] in laid}
+    model = {}
+    for ln in (gsrc / "bases.jsonl").read_text().splitlines():
+        if ln.strip():
+            b = json.loads(ln)
+            model[b["key"]] = str(b.get("model") or "").lower().replace("\\", "/")
+    out = set()
+    for ln in (gsrc / "spaces" / "exterior" / "refs.jsonl").read_text().splitlines():
+        if not ln.strip():
+            continue
+        r = json.loads(ln)
+        m = model.get(r["base"], "")
+        if m and (m.startswith("landscape/roads/") or m in ours):
+            out.add(r["id"])
+    return out
 
 
 def main(argv: list[str]) -> int:
@@ -134,6 +171,13 @@ def main(argv: list[str]) -> int:
         i = rest.index("--radius")
         radius = float(rest[i + 1])
         del rest[i:i + 2]
+    global NO_ALT, NO_LAND
+    if "--no-land" in rest:
+        rest.remove("--no-land")
+        NO_LAND = True
+    if "--no-alt" in rest:
+        rest.remove("--no-alt")
+        NO_ALT = True
     while "--refs" in rest:
         i = rest.index("--refs")
         refs.append(Path(rest[i + 1]) / "refs")

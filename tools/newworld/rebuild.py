@@ -572,7 +572,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/world/roadpatch.py", "src:tools/newworld/world/groundmosaic.py", "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/texcheck.py", "src:tools/newworld/world/roadclear.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
                  "src:tools/newworld/frame.py", "src:tools/newworld/world/relief_paint.py", "src:tools/newworld/codekey.py",
-                 "src:tools/newworld/world/groundtex.py", "src:tools/places/assets/resolve.py", *RELIEF_TEX_READS),
+                 "src:tools/newworld/world/groundtex.py", "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/roads/manifest.json", "src:tools/places/assets/resolve.py", *RELIEF_TEX_READS),
           writes=(PATCH_TEX,),
           agree=((PATCH_TEX + "#base_key", "out:newworld/plugin/tex/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.2),

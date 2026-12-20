@@ -15,6 +15,7 @@ Three hooks, each on the kit's own module, none edits a kit file:
   distance to the nearest living Imperial place, and each Viaduct span a seeded `Loss` on its parapet caps.
 """
 import json
+import hashlib
 import math
 import random
 import sys
@@ -70,18 +71,30 @@ def field(k, x, y):
 
 
 def stone(m, p):
-    """The kit's own stone for one face of a road: setts worn, muddied with silt, or gone to mossy oldstone."""
+    """The kit's own stone for one face of a road: setts worn, muddied with earth, or gone to mossy oldstone."""
     if m != "setts":
         return m
     x, y = float(np.mean(p[:, 0])), float(np.mean(p[:, 1]))
     w = grade(x, y)
-    if field(0, x, y) < 0.55 * w:
-        return "silt"
-    if field(1, x, y) < 0.45 * w:
+    # each piece's threshold is dithered by its own seeded jitter, so where one stone gives way to the next the two
+    # mix piece by piece over a band of metres, never along one line
+    j = [DITHER * (2 * _hash(k, x, y) - 1) for k in range(3)]
+    if field(0, x, y) + j[0] < 0.55 * w:
+        return "earth"   # the kit's mud at a 2 m tile (its silt tiles at 600 m, for whole land: one flat colour on a road)
+    if field(1, x, y) + j[1] < 0.45 * w:
         return "oldstone"
-    if field(2, x, y) < 0.8 * w:
+    if field(2, x, y) + j[2] < 0.8 * w:
         return "worn"
     return m
+
+
+DITHER = 0.03   # the jitter of a piece's threshold, in the field's 0..1: a narrow band where two stones mix (wider salts slivers)
+
+
+def _hash(k, x, y):
+    """A seeded number in 0..1 for the piece at (x, y): the same piece gets the same stone on every build."""
+    h = hashlib.sha256(f"{W.get('seed', 0)}|{k}|{round(x, 2)}|{round(y, 2)}".encode()).digest()
+    return int.from_bytes(h[:4], "big") / 2 ** 32
 
 
 PIECE = W.get("piece", 1.2)   # metres: the largest edge of a piece of road surface that takes one stone
