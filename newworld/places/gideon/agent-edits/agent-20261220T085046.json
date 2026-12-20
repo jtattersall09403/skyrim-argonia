@@ -1,0 +1,161 @@
+{
+ "save_id": "agent-20261220T085046",
+ "place_id": "gideon",
+ "name": "h28",
+ "at": "2026-12-20T08:50:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "gideon.LOOK210BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK210BQPLACE",
+    "base": "King of the Murkmire.esp:9CC5A4",
+    "kind": "clutter",
+    "pos": [
+     90.0,
+     -100.0,
+     0.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pot of stew on the second table, Sabina Hissel's arcade eating house (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:50:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home28",
+   "id": "gideon.LOOK204BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     90.0,
+     -100.0,
+     28.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -60.0,
+     -60.0,
+     28.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:50:46Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home28",
+   "id": "gideon.LOOK205BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     120.0,
+     -40.0,
+     0.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -60.0,
+     -5.0,
+     0.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T08:50:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home28",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK212BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -60.0,
+     -60.0,
+     75.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of flatbread on the second table, Sabina Hissel's arcade eating house (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T08:50:46Z"
+  }
+ ]
+}
