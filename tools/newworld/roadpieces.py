@@ -422,6 +422,33 @@ def patch(G, P, skin, rid, spine, i: int, j: int, out: list, faults: list, bare:
         origin, rot, hover, _ = seat(G, ch, c, h, sc_)
         if hover <= HOVER:
             out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid))
+        end_cover(G, rid, p, u * sgn, nrm, R, out)
+
+
+def end_cover(G, rid: str, p, u, nrm, R, out: list) -> None:
+    """Ground cover of the kit roads' verge palette laid over a paving end's last edge, across the road's width just
+    past its last row, so no straight chunk edge shows against the mud."""
+    from tools.newworld import roadkit as rk
+    if "model" not in _COVER:
+        f = OUT / "refs/flora/bases.json"
+        _COVER["model"] = {b["ref"]: b["model"] for b in json.loads(f.read_text())["bases"]} if f.exists() else {}
+    model = _COVER["model"]
+    for a in np.arange(-COVER_HALF, COVER_HALF + 1, COVER_STEP):
+        c = p + u * (PATCH_STEP / 2 + float(R.uniform(-0.3, 0.6)) * UPM) + nrm * (a + float(R.normal(0, 0.2)) * UPM)
+        gz = float(G.z(c[:1], c[1:])[0])
+        if gz < G.water or G.built(c[0], c[1])[0]:
+            continue
+        pal = rk.VERGE_WET if G.wet(c[0], c[1])[0] or gz < G.water + rk.VERGE_WET_OVER else rk.VERGE_DRY
+        w = np.array([x[1] for x in pal], float)
+        base = pal[int(R.choice(len(pal), p=w / w.sum()))][0]
+        if base in model:
+            out.append(ref(base, model[base], (c[0], c[1], gz), (0.0, 0.0, float(R.uniform(0, 2 * math.pi))),
+                           float(R.uniform(0.8, 1.2)), "road_cover", rid))
+
+
+_COVER: dict = {}
+COVER_HALF = 3.0 * UPM     # across the paving's width (three rows 1.7 m apart, each chunk about 4 m)
+COVER_STEP = 0.9 * UPM
 
 
 FRAY_ON = 1.2 * UPM              # a paving end's fraying chunk lies this far past the last row's middle
