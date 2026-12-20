@@ -43,3 +43,10 @@ def test_a_model_off_the_card_fails(cat):
 
 def test_the_override_is_the_makers_ground_mesh():
     assert ground.own()[BMARG]["model"].lower().endswith("_go.nif")
+
+
+def test_an_item_the_catalogue_lacks_takes_its_records_model(cat, monkeypatch):
+    # a spell mod's tome is in no catalogue row: its plugin record's MODL is the model judged (gideon's sellers)
+    monkeypatch.setattr(ground, "record_model", lambda k: "clutter/books/spelltome.nif" if k == "X.esp:000801" else None)
+    assert ground.model_of("X.esp:000801") == ("clutter/books/spelltome.nif", "its record")
+    assert ground.model_of("X.esp:000802") == (None, "its record")

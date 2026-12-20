@@ -42,6 +42,13 @@
 {"id":"cite-person-outpost-m13-m65-rhyfydyg75ynbgw69r8x9pzfba","kind":"dossier","title":"person:outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA","locator":"person:outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA"}
 {"id":"cite-person-outpost-m13-m65-vd51zd4gp90n4wygpgw43d7ppc","kind":"dossier","title":"person:outpost-m13-m65.VD51ZD4GP90N4WYGPGW43D7PPC","locator":"person:outpost-m13-m65.VD51ZD4GP90N4WYGPGW43D7PPC"}
 {"id":"cite-person-outpost-m6-m66-yd5kbebaej872qv0fz3x1w0d5v","kind":"dossier","title":"person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V","locator":"person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V"}
+{"id":"cite-place-give-gideon-11","kind":"reasoning","title":"place_give:gideon/11","locator":"place_give:gideon/11"}
+{"id":"cite-place-give-gideon-15","kind":"reasoning","title":"place_give:gideon/15","locator":"place_give:gideon/15"}
+{"id":"cite-place-give-gideon-18","kind":"reasoning","title":"place_give:gideon/18","locator":"place_give:gideon/18"}
+{"id":"cite-place-give-gideon-2","kind":"reasoning","title":"place_give:gideon/2","locator":"place_give:gideon/2"}
+{"id":"cite-place-give-gideon-3","kind":"reasoning","title":"place_give:gideon/3","locator":"place_give:gideon/3"}
+{"id":"cite-place-give-gideon-7","kind":"reasoning","title":"place_give:gideon/7","locator":"place_give:gideon/7"}
+{"id":"cite-place-give-gideon-9","kind":"reasoning","title":"place_give:gideon/9","locator":"place_give:gideon/9"}
 {"id":"cite-place-give-giovesse-0","kind":"reasoning","title":"place_give:giovesse/0","locator":"place_give:giovesse/0"}
 {"id":"cite-place-give-helstrom-1","kind":"reasoning","title":"place_give:helstrom/1","locator":"place_give:helstrom/1"}
 {"id":"cite-place-give-helstrom-11","kind":"reasoning","title":"place_give:helstrom/11","locator":"place_give:helstrom/11"}
@@ -134,6 +141,7 @@
 {"id":"cite-place-note-tribal-camp-m2-m68-history","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/history","locator":"place_note:tribal-camp-m2-m68/history"}
 {"id":"cite-place-note-tribal-camp-m2-m68-people","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/people","locator":"place_note:tribal-camp-m2-m68/people"}
 {"id":"cite-place-note-tribal-camp-m2-m68-present","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/present","locator":"place_note:tribal-camp-m2-m68/present"}
+{"id":"cite-place-wealth-gideon","kind":"dossier","title":"place_wealth:gideon","locator":"place_wealth:gideon"}
 {"id":"cite-place-wealth-giovesse","kind":"dossier","title":"place_wealth:giovesse","locator":"place_wealth:giovesse"}
 {"id":"cite-place-wealth-helstrom","kind":"dossier","title":"place_wealth:helstrom","locator":"place_wealth:helstrom"}
 {"id":"cite-place-wealth-jal-veesa","kind":"dossier","title":"place_wealth:jal-veesa","locator":"place_wealth:jal-veesa"}

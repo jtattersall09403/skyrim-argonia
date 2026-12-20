@@ -72,7 +72,28 @@ def model_of(key: str) -> tuple[str | None, str]:
     if key in own():
         return own()[key]["model"], "ground_models.json"
     b = catalogue().get(key)
-    return (b or {}).get("model"), "its record"
+    if b is None:   # a plugin the catalogue never indexed (the spell mods' tomes): its record's own MODL
+        return record_model(key), "its record"
+    return b.get("model"), "its record"
+
+
+@functools.lru_cache(maxsize=None)
+def _plugin_records(plugin: str) -> dict:
+    from tools.places.stock.records import Records
+    try:
+        return Records.load([plugin]).raw
+    except FileNotFoundError:
+        return {}
+
+
+@functools.lru_cache(maxsize=None)
+def record_model(key: str) -> str | None:
+    """The world model of an item the catalogue lacks, read from its plugin (MODL; an armour's ground model is MOD2,
+    which this does not read, so an armour stays unjudged here and fails as having none)."""
+    rec = _plugin_records(key.rsplit(":", 1)[0]).get(key)
+    if rec is None or rec.sig == "ARMO":
+        return None
+    return (rec.zstr("MODL") or "").lower() or None
 
 
 def inv_defect(data: bytes) -> str | None:
