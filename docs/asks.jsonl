@@ -280,3 +280,4 @@
 {"slug": "i131-46", "title": "Minor places are designed and authored for what they give the player at the point they are likely to be found: low danger band near the earl", "steps": ["landed", "deployed", "seen"], "evidence": "issue #131 item 46", "at": "2026-12-20T09:50:44Z"}
 {"slug": "refresh-memory-7gb", "title": "refresh-memory-7gb", "steps": ["landed"], "evidence": "/home/ubuntu/.argonia/state/refresh-memory-131.md", "at": "2026-12-20T12:14:20Z"}
 {"slug": "refresh-16-refs", "title": "refresh-16-refs", "steps": ["landed"], "evidence": "/home/ubuntu/.argonia/state/refresh-memory-131.md", "at": "2026-12-20T12:14:20Z"}
+{"slug": "gideon-navmesh-134", "title": "Gideon navmesh 134 unanswered links", "steps": ["landed"], "evidence": "/home/ubuntu/.argonia/state/refresh-memory-131.md", "at": "2026-12-20T13:57:40Z"}
