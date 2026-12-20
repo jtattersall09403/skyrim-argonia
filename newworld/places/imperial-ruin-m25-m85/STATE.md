@@ -21,10 +21,16 @@ Done (landed unless said):
 Doors: the kit hatch and frame untouched. Only the ways through changed: into the cellar faces down the descent
 (heading 241); out stands a step west of the frame at the track's end, facing down the track.
 
-Checks (last): built check 26/26 before the seams and land work; refresh sw-place7 running on the landing commit.
 Drain route: `reach --space WatchCellar` from the drain inlet to the strongroom: yes, 20.2 m.
 
-Next: refresh verdict, seams check, draft check, make land, land.sh.
 
 Decisions: the boss's chest is MN06's own (stocked by the quest); the band speaks to nobody; crocodiles dropped
 from the record; overlap findings on the pier deck, the round drum and the terrace accepted (box rule).
+
+Ground: the kit's one rule (place-kit-intake 5), landed 34af4a8c0; Gideon's and Giovesse's rows in
+  ~/.argonia/state/kitground-131/ for their agents. Dressing re-seated.
+Checks (last): refresh sw-place18 24/26 (land: seams against the neighbours' old rows on main; parity: Gideon's refs
+  in the lane plugin), lanecheck PASS, make land green. 16 promises green (p12 tower-top loot).
+MN06 build: tally and chest settled to 173/200: QuestForm.Seat's Surfaces finds only the kit rooms' roof tops, not
+  their floors (section: floor -73 under both spots). Questform lane's reader, not the spots.
+Next: shared-edge seams cure when Gideon and Giovesse take their rows; then the walk.
