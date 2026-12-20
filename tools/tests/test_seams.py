@@ -33,3 +33,13 @@ def test_rows_written_since_the_map_count_at_once():
     rows = [{"id": "b", "removed": True}, {"id": "c", "base": "X.esm:01", "kind": "tree", "pos": [9, 9, 0]}]
     got = {r["id"]: r for r in with_place_rows(M, rows)["refs"]}
     assert set(got) == {"a", "c"} and got["c"]["pos"] == [9, 9, 0]
+
+
+def test_a_rock_pile_is_dressing_at_any_size():
+    """A big rock pile set against a seam covers it and is never itself a structure owed dressing."""
+    M = _map([])
+    M["refs"].append({"id": "rocks", "kind": "static", "base": "B:rocks", "pos": [0, -400]})
+    M["base_models"]["B:rocks"] = "landscape/rocks/rockpiles01.nif"
+    M["models"]["landscape/rocks/rockpiles01.nif"] = {"area": 90000.0, "rings": [SQ]}
+    rows = {x["ref"]: x for x in S.measure(M)}
+    assert set(rows) == {"hut"} and rows["hut"]["share"] < 1.0

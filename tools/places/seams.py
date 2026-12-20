@@ -29,6 +29,23 @@ WALK_CLEAR = 70.0     # 1 m kept clear of a walk's line
 STRUCT_AREA = 4 * 4900.0   # a footprint of 4 m2 or more is a structure, smaller is dressing
 MIN_SEAM = 7 * 70.0   # a seam under 7 m is not judged
 MAX_BARE = 0.25       # the share of a seam left bare that fails (place-grounds; set again from a proved stretch)
+NATURAL = ("landscape/", "plants/", "clutter/")   # a model of the land itself (rock piles, boulders, plants) is dressing at any size
+
+
+def structures(M: dict) -> set[str]:
+    """The ids whose seams are judged: a built piece of 4 m2 or more; a rock pile, boulder or plant (its model under
+    meshes/landscape, plants or clutter) is the dressing a seam is given, never a structure to dress, whatever its size."""
+    models, bm = M.get("models") or {}, M.get("base_models") or {}
+    out = set()
+    for r in M.get("refs") or []:
+        if r.get("kind") in ("marker", "light", "door"):
+            continue
+        name = (bm.get(r.get("base")) or "").replace("\\", "/").lower()
+        if name.startswith(NATURAL) or any(f"/{n}" in name for n in NATURAL):
+            continue
+        if float((models.get(bm.get(r.get("base")) or "") or {}).get("area") or 0) >= STRUCT_AREA:
+            out.add(r["id"])
+    return out
 
 
 def _seg(p, a, b) -> float:
@@ -175,7 +192,7 @@ def measure(M: dict, lines: dict | None = None) -> list[dict]:
     models, bm = M.get("models") or {}, M.get("base_models") or {}
     refs = [r for r in M.get("refs") or [] if r.get("kind") not in ("marker", "light")]
     fp = {r["id"]: models.get(bm.get(r.get("base")) or "") for r in refs}
-    big = {i for i, f in fp.items() if f and float(f.get("area") or 0) >= STRUCT_AREA}
+    big = structures(M)
     dressing = [r["pos"][:2] for r in refs if r["id"] not in big and r.get("kind") != "door"]
     doors = [r["pos"][:2] for r in refs if r.get("kind") == "door"]
     walks = [p.get("points") or [] for p in M.get("paths") or []]
@@ -229,9 +246,7 @@ def land_lines(pid: str, M: dict) -> dict:
     """{structure ref id: its ground_line} from the look tool's scene of the place (its posed meshes and its land)."""
     from tools.places.look import rays
     from tools.places.look.scene import Scene
-    models, bm = M.get("models") or {}, M.get("base_models") or {}
-    big = {r["id"] for r in M.get("refs") or [] if r.get("kind") not in ("marker", "light", "door")
-           and float((models.get(bm.get(r.get("base")) or "") or {}).get("area") or 0) >= STRUCT_AREA}
+    big = structures(M)
     sc = Scene(pid)
     built = [p for p in sc.pieces if p["id"] in big and p.get("model")]
     walls = [p for p in built if p.get("kind") in ("static", "building")]

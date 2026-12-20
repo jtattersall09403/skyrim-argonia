@@ -156,6 +156,10 @@ def run(sc, pos, o, sess, place_one, clear) -> list[dict]:
 
 
 def small(q) -> bool:
+    """Dressing: a rock pile, boulder or plant at any size (as the seams check counts it), else a piece under 4 m2."""
     from tools.places import shape
+    name = str(q.get("model") or "").replace("\\", "/").lower()
+    if name.startswith(seams.NATURAL) or any(f"/{n}" in name for n in seams.NATURAL):
+        return True
     S = shape.posed(q)
     return float((S.hi[0] - S.lo[0]) * (S.hi[1] - S.lo[1])) < seams.STRUCT_AREA
