@@ -249,6 +249,8 @@ def runs(mask: np.ndarray) -> list[tuple[int, int, bool]]:
 
 
 def ref(base: str, model: str, p, rot, scale: float, cls: str, road: str, **kw) -> dict:
+    # a road's paving chunks are `floor`, walked on as Skyrim's navmesh lies on its roads: cut round, two overlapping
+    # chunks' tops left 5 m2 pieces of mesh cut off on the way (routes 331, 332, 335)
     return dict(base=base, model=model, x=round(float(p[0]), 1), y=round(float(p[1]), 1), z=round(float(p[2]), 1),
                 rx=round(rot[0], 5), ry=round(rot[1], 5), rz=round(rot[2], 5), scale=round(scale, 3), cls=cls, road=road,
                 cell=[math.floor(p[0] / CELL), math.floor(p[1] / CELL)], **kw)
@@ -370,7 +372,7 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             continue
         origin, rot, hover, _ = seat(G, ch, p, heading, scale)
         if hover <= HOVER:
-            out.append(ref(skin["chunks"][ch["key"]], ch["model"], origin, rot, scale, "road_chunk", rid))
+            out.append(ref(skin["chunks"][ch["key"]], ch["model"], origin, rot, scale, "road_chunk", rid, floor=True))
 
 
 PATCH_STEP = 1.9 * UPM            # the large chunks' spacing where a stretch is paved with them (L01-L03 4.1-5.3 m):
@@ -404,7 +406,7 @@ def patch(G, P, skin, rid, spine, i: int, j: int, out: list, faults: list, bare:
             if hover > HOVER:
                 bare.append([rid, round(float(c[0])), round(float(c[1])), round(hover / UPM, 2)])
                 continue
-            out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid))
+            out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid, floor=True))
     # each end of the paving is softened by the verge's ground cover and the mud over its last edge (end_cover); a
     # loose chunk past the end stood proud of the land as a lump the walking mesh cut off, walked or not
     for e, (t0, sgn) in enumerate(((0.0, -1.0), (float(sc[-1]), 1.0))):
