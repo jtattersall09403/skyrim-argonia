@@ -123,7 +123,7 @@ def edge_widths(navs: dict) -> dict:
 def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None, fit: float | None = None) -> dict:
     """The shortest walk from triangle a (at point pa) to triangle b (at pb), straight across each triangle between the
     middles of the edges it crosses; with `fit`, only across edges a body of that radius passes (edge_widths).
-    {"yes": True, "length", "tris", "path", "steep": (rise, run)} or {"yes": False, "island": [triangles], "centres"}."""
+    {"yes": True, "length", "tris", "path", "steep": (rise, run), "points": the walk's turning points} or {"yes": False, "island": [triangles], "centres"}."""
     adj, cen = neighbours(navs, pairs), centroids(navs)
     wide = edge_widths(navs) if fit else {}
     pa = cen[a] if pa is None else np.asarray(pa, float)
@@ -166,7 +166,8 @@ def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None, fit: fl
         run = float(np.hypot(*(q - p)[:2]))
         if run >= 1 and (q[2] - p[2]) / run > steep[0] / steep[1]:
             steep = (float(q[2] - p[2]), run)
-    return {"yes": True, "length": best[0], "tris": len(path), "path": path, "steep": steep}
+    return {"yes": True, "length": best[0], "tris": len(path), "path": path, "steep": steep,
+            "points": [[round(float(v), 1) for v in p] for p in pts]}
 
 
 def mesh_space(space: str, spaces: set) -> str:
