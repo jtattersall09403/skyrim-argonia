@@ -18,7 +18,9 @@ output, and never apply its transform twice: use only `work/<City>/ProjectDraft`
 
 1. Clone the kit's branch beside the main checkout (`/home/ubuntu/codex-city-kit-builder`, never inside the repo)
    and read its `docs/handover.md` (the commit, the commands, the expected counts), `docs/argonia.md`,
-   `docs/terrain-delta.md`, `docs/performance.md` and the site's own docs.
+   `docs/terrain-delta.md`, `docs/performance.md` and the site's own docs. A file of the kit's named in our tree (a
+   skill, a design, a docstring) is listed as `<our file>::<kit path>` in `tooling/dead_paths_allow.txt` in the same
+   change, or the repo's dead-paths test reads it as a missing file of ours.
 2. Tools: Python 3.12 in the kit's `.venv` (`pip install -r requirements.txt`), Blender 4.3 (the release tarball under
    `~/.local/opt`, linked as `~/.local/bin/blender`), ImageMagick 6 and g++. Install everything before the first long
    step, never during one: a system package upgrade under a running Python breaks its standard library mid-run.

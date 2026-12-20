@@ -22,3 +22,23 @@ docs/design/process-history.md::tools/places/draft/doorfit.py
 docs/owner-rulings.md::tools/ingame/batch.py
 # a comment in the checks names the old test file: corrected when check.py next changes (its text keys every place check)
 tools/places/check.py::tools/tests/test_places_owed_lists.py
+# the world file's generated land and texture output (out/newworld/plugin/...)
+plugin/land/
+plugin/patch/tex/
+plugin/tex/
+# files of the owner's city kit repository (jtattersall09403/codex-city-kit-builder), named where we follow its method
+.claude/skills/place-kit-intake/SKILL.md::docs/argonia.md
+.claude/skills/place-kit-intake/SKILL.md::docs/handover.md
+.claude/skills/place-kit-intake/SKILL.md::docs/performance.md
+.claude/skills/place-kit-intake/SKILL.md::docs/terrain-delta.md
+.claude/skills/place-kit-intake/SKILL.md::tools/terrain_delta.py
+docs/design/kit-built-places.md::tools/terrain_delta.py
+tools/places/kit_ground.py::tools/terrain_delta.py
+tools/newworld/roadkit.py::tools/city.py
+docs/design/kits-audit.md::docs/argonia.md
+docs/design/kits-audit.md::docs/new-settlement.md
+docs/design/kits-audit.md::docs/porting.md
+docs/design/kits-audit.md::docs/register.md
+docs/design/kits-audit.md::docs/site-kit.md
+docs/design/kits-audit.md::docs/south-watch.md
+docs/design/kits-audit.md::docs/survey.md
