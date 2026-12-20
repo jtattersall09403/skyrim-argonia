@@ -23,6 +23,12 @@ HANDS = ("edge", "move", "turn", "tilt", "roll", "sink", "scale", "delete", "dup
          "seatdoor", "restoredoor", "fitleaf")
 
 
+
+def view_spec(spec: str) -> tuple[list[float], list[float]]:
+    """A hand-chosen view, `x,y,z:x,y,z` or as the skills write it, `eye x,y,z:target x,y,z`: (eye, target)."""
+    e, t = (part.strip().removeprefix("eye").removeprefix("target").strip() for part in spec.split(":"))
+    return [float(c) for c in e.split(",")], [float(c) for c in t.split(",")]
+
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
     """Split positional words from --flags (flags: name -> takes a value). A value may follow its flag or be joined
     to it with '=' (`--stand=-76030,44240`); a bare `--` ends the flags, so every word after it is positional
@@ -148,7 +154,7 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
         rd = kit_intake.room_dir(place, space) if space != "exterior" else None
         vs = kit_intake.views(rd) if rd else {}
         if args and ":" in args[0] and args[0] not in vs:   # a carried room's view, chosen by the hand: eye:target
-            e_, t_ = (([float(c) for c in part.split(",")]) for part in args[0].split(":"))
+            e_, t_ = view_spec(args[0])
             vs[args[0]] = {"eye": e_, "target": t_, "lens": 20}
         empty = "--empty" in args
         args = [a for a in args if a != "--empty"]
