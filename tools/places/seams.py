@@ -254,11 +254,28 @@ def half_width(f: dict | None, r: dict) -> float:
     return math.sqrt(float((f or {}).get("area") or 0)) / 2 * float(r.get("scale") or 1)
 
 
+def footprint_of(M: dict, base: str | None) -> dict | None:
+    """A base's mesh footprint: the map's, else (a row written since the map was made, with a base the map never held)
+    read from the catalogue's model by placemap.footprint, as the edge run reads it, so the two agree on what a
+    piece covers."""
+    models, bm = M.get("models") or {}, M.get("base_models") or {}
+    model = bm.get(base or "")
+    if model and model in models:
+        return models[model]
+    if not model and base:
+        from tools.places.draft_bundle import catalogue
+        model = (catalogue().get(base) or {}).get("model")
+    if not model:
+        return None
+    from tools.places import placemap
+    return placemap.footprint(model)
+
+
 def measure(M: dict, lines: dict | None = None) -> list[dict]:
     """One row per structure: {ref, model, seam_m, bare_m, share}."""
-    models, bm = M.get("models") or {}, M.get("base_models") or {}
+    bm = M.get("base_models") or {}
     refs = [r for r in M.get("refs") or [] if r.get("kind") not in ("marker", "light")]
-    fp = {r["id"]: models.get(bm.get(r.get("base")) or "") for r in refs}
+    fp = {r["id"]: footprint_of(M, r.get("base")) for r in refs}
     big = structures(M)
     dressing = [(r["pos"][:2], half_width(fp[r["id"]], r)) for r in refs if r["id"] not in big and r.get("kind") != "door"]
     doors = [r["pos"][:2] for r in refs if r.get("kind") == "door"]
@@ -269,8 +286,8 @@ def measure(M: dict, lines: dict | None = None) -> list[dict]:
             continue
         f = fp[r["id"]]
         seam = bare = 0.0
-        if lines and lines.get(r["id"]):   # where its mesh meets the land
-            pts = clear_of(lines[r["id"]], doors, walks)
+        if lines is not None and r["id"] in lines:   # where its mesh meets the land; none: it stands on what is built
+            pts = clear_of(lines[r["id"]] or [], doors, walks)
         else:   # its foot outline, read from the map
             pts = []
             for g in f.get("feet") or f.get("rings") or []:

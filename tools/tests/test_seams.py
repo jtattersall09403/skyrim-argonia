@@ -62,3 +62,25 @@ def test_a_wide_dressing_piece_covers_the_seam_within_reach_of_its_edge():
     bare = S.measure(M)[0]["bare_m"]
     M["models"]["landscape/rocks/rockpiles01.nif"]["area"] = 0.0
     assert bare < S.measure(M)[0]["bare_m"]
+
+
+def test_a_row_whose_base_the_map_never_held_covers_by_its_own_footprint(monkeypatch):
+    """A dressing row written since the map was made, of a base the map has no model for, covers the seam by its
+    catalogue model's footprint, as the edge run counts it (Giovesse 2026-12-20: edge called the terrace foot dressed,
+    the check called it bare)."""
+    from tools.places import draft_bundle, placemap
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda *a: {"B:rocks": {"model": "landscape/rocks/rockpiles01.nif"}})
+    monkeypatch.setattr(placemap, "footprint", lambda m: {"area": 210.0 ** 2, "rings": []} if "rockpiles" in m else None)
+    M = _map([])
+    M["refs"].append({"id": "rocks", "kind": "static", "base": "B:rocks", "pos": [0, -350 - 140], "scale": 1})
+    covered = S.measure(M)[0]["bare_m"]
+    M["refs"][-1]["base"] = "B:unknown"
+    assert covered < S.measure(M)[0]["bare_m"]
+
+
+def test_a_piece_whose_mesh_never_meets_the_land_has_no_seam():
+    """A hut standing on a paved court above the land (its mesh read, crossing no land) has no seam to dress; only a
+    piece with no mesh in the scene falls back to its outline (Giovesse's hut 3 on its reed court, 2026-12-20)."""
+    M = _map([])
+    assert S.measure(M, {"hut": []}) == []
+    assert S.measure(M, {})[0]["bare_m"] > 0
