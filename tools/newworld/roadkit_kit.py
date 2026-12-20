@@ -179,15 +179,45 @@ _settle = roadway.settle
 FOLLOW = 4.0   # metres between the stations of a road that follows the land
 
 
+ENDFILL = 12.0                 # metres at each route end carried on the kit's made ground where wet
+MORE_BAYS = 4        # stock bays a span may grow a side to reach its bank
+REACH = 1.5          # m: a landing's land this far under its bank's top is still the ravine
+SPACING = 1.5        # m: the closest two saved stations stand (the export's lane strips need area)
+
+
 def settle(line, width, ground, **k):
     """The kit's levels, then the road brought down onto the land: every station off a crossing's landings and the
     fixed ends takes the land's level (centre and both edges, the kit's own mean) plus its lift, graded to the kit's
     limit by the middle of the highest and lowest profiles that limit allows (cut and fill balanced, never a bank
     standing over a slope steeper than the limit)."""
+    # a wet reach at a route's end has no dry landing past it for a span: the kit's own made ground carries the
+    # road over it (its `fill`), at least `dry` over the water
+    total = float(roadway.chain(np.asarray(line, float)[:, :2])[-1])
+    k.setdefault("fill", [(0.0, ENDFILL), (total - ENDFILL, total)])
     st, cr = _settle(line, width, ground, **k)
     st = np.asarray(st, float)
     limit, lift = k.get("limit", .08), k.get("lift", .15)
     c = roadway.chain(st)
+    # a crossing reaches its banks: where the land at a landing still lies more than REACH below the deck (a
+    # ravine's wall past its water), the span grows by whole stock bays, up to MORE_BAYS a side, so the road is
+    # never carried down into the ravine on a made bank
+    def centre(v):
+        qv, _ = roadway.along(st[:, :2], np.atleast_1d(np.asarray(v, float)))
+        return ground(*qv.T)
+    for kk in cr:
+        pitch = roadway.STOCK[kk["kind"]]["pitch"]
+        top = float(max(centre([kk["from"] - 3.0, kk["to"] + 3.0]).max(), centre([kk["from"] - 8.0, kk["to"] + 8.0]).max()))
+        for side, sign in (("from", -1), ("to", 1)):
+            for _ in range(MORE_BAYS):
+                # a bay, or what is left to the route's last landing (the stock stretches a tenth either way)
+                nxt = float(np.clip(kk[side] + sign * pitch, roadway.LANDING + .6, c[-1] - roadway.LANDING - .6))
+                if float(centre([kk[side]])[0]) >= top - REACH or abs(nxt - kk[side]) < .3:
+                    break
+                kk[side] = nxt
+        ends, _ = roadway.along(st[:, :2], np.array([kk["from"], kk["to"]]))
+        kk["a"][:2], kk["b"][:2] = ends[0].tolist(), ends[1].tolist()
+        kk["count"] = max(1, round(math.dist(ends[0], ends[1]) / pitch))
+        kk["stretch"] = math.dist(ends[0], ends[1]) / (kk["count"] * pitch)
     lands = np.array([v for kk in cr for v in (kk["from"], kk["to"])], float)   # each crossing's landings: stations
     def clear_of(v, of):        # the values of v at least half a metre from every value of `of` (the kit's spacing)
         return v[np.min(np.abs(v[:, None] - of[None, :]), axis=1) >= .5] if len(of) and len(v) else v
@@ -199,7 +229,18 @@ def settle(line, width, ground, **k):
     z0 = np.interp(s, c, st[:, 2])
     held = np.zeros(len(s), bool)
     for kk in cr:
-        held |= (s >= kk["from"] - roadway.LANDING - 1e-6) & (s <= kk["to"] + roadway.LANDING + 1e-6)
+        on = (s >= kk["from"] - roadway.LANDING - 1e-6) & (s <= kk["to"] + roadway.LANDING + 1e-6)
+        held |= on
+        # the deck at its banks' own level (the kit's `bank`: the firm land just past each seat plus the lift, at
+        # least the stock's clearance over the water), never lifted by the kit's upper grade towards a far hill: the
+        # balanced grade below meets it, so its piers stand only as high as the water and the banks ask
+        qb, nb = roadway.along(st[:, :2], np.array([kk["from"] - 3.0, kk["from"] - 8.0, kk["to"] + 3.0, kk["to"] + 8.0]))
+        banks = [ground(*(qb + nb * o).T) for o in (0, -width / 2, width / 2)]
+        deck = max(float(np.max(np.mean(banks, axis=0))) + lift,
+                   k.get("water", 0.) + roadway.STOCK[kk["kind"]]["clear"])
+        deck = min(deck, float(z0[on].max()))
+        z0[on] = deck
+        kk["a"][2] = kk["b"][2] = round(deck, 4)
     for key, at in (("start", 0.0), ("end", c[-1])):
         if k.get(key) is not None:
             held |= np.abs(s - at) <= roadway.LANDING + 1e-6
@@ -227,8 +268,23 @@ def settle(line, width, ground, **k):
         i, j = int(np.argmin(np.abs(np.asarray(ks) - x["from"]))), int(np.argmin(np.abs(np.asarray(ks) - x["to"])))
         a, b = np.asarray(lv[i][:2]), np.asarray(lv[j][:2])
         d = (b - a) / max(float(np.hypot(*(b - a))), 1e-9)
-        lv[j][:2] = (a + d * (x["to"] - x["from"])).round(4).tolist()
+        # the chord held inside the stock's stretch with a hair to spare, so rounding never puts it past the bound
+        pitch = roadway.STOCK[x["kind"]]["pitch"]
+        n = max(1, round((x["to"] - x["from"]) / pitch))
+        length = float(np.clip(x["to"] - x["from"], n * pitch * .9 + .002, n * pitch * 1.1 - .002))
+        lv[j][:2] = (a + d * length).round(4).tolist()
         del lv[i + 1:j], ks[i + 1:j]
+    # a station closer than SPACING to the one before is folded away (the ends and the landings stay): the kit's lane
+    # strip over a sliver of a segment at a bend has no UV area and the export refuses it
+    fixed = {0, len(ks) - 1} | {int(np.argmin(np.abs(np.asarray(ks) - v))) for x in cr for v in (x["from"], x["to"])}
+    keep2, last = [], None
+    for i, v in enumerate(lv):
+        if i in fixed or last is None or math.dist(v[:2], lv[last][:2]) >= SPACING:
+            if i in fixed and keep2 and keep2[-1] not in fixed and math.dist(v[:2], lv[keep2[-1]][:2]) < SPACING:
+                keep2.pop()
+            keep2.append(i)
+            last = i
+    lv, ks = [lv[i] for i in keep2], [ks[i] for i in keep2]
     kc = roadway.chain(np.asarray(lv))
     def at(v):
         return round(float(kc[int(np.argmin(np.abs(np.asarray(ks) - v)))]), 4)

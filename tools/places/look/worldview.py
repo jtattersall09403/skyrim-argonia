@@ -29,6 +29,39 @@ NO_ALT = False   # --no-alt: draw every base with its model's own textures (to t
 PATCHES = ROOT / "out" / "newworld" / "roadkit" / "ground_patches.jsonl"   # the kit roads' bed cut (roadkit patches)
 
 
+def _layer(path: Path) -> dict:
+    d: dict = {}
+    for ln in (path.read_text() if path.exists() else "").splitlines():
+        if ln.strip():
+            r = json.loads(ln)
+            for row, col, v in r["verts"]:
+                d[(r["cell"][0] * 32 + col, r["cell"][1] * 32 + row)] = v
+    return d
+
+
+def road_bed_rows() -> list:
+    """The kit roads' bed the world file does not hold yet: the generated layer less the one the world file was
+    written with (NW_ROADS_LAID, a copy kept when a look comes before the world run; unset, the world file holds the
+    layer and nothing is added), as patch rows."""
+    import os
+    laid = os.environ.get("NW_ROADS_LAID")
+    if not laid:
+        return []
+    new, old = _layer(PATCHES), _layer(Path(laid))
+    cells: dict = {}
+    for k in set(new) | set(old):
+        d = new.get(k, 0) - old.get(k, 0)
+        if not d:
+            continue
+        for cx in {k[0] // 32, (k[0] - 1) // 32}:
+            for cy in {k[1] // 32, (k[1] - 1) // 32}:
+                col, row = k[0] - cx * 32, k[1] - cy * 32
+                if 0 <= col <= 32 and 0 <= row <= 32:
+                    cells.setdefault((cx, cy), []).append([row, col, d])
+    return [{"id": f"roadkit.{cx}.{cy}", "by": "agent", "why": "road bed", "cell": [cx, cy], "verts": sorted(v)}
+            for (cx, cy), v in sorted(cells.items())]
+
+
 def spot_id(x: float, y: float) -> str:
     return f"world.{int(round(x / 100.0)) * 100}_{int(round(y / 100.0)) * 100}".replace("-", "m")
 
@@ -122,8 +155,7 @@ def prepare(x: float, y: float, radius_m: float, refs_dirs: list[Path], base: Pa
                               "".join(json.dumps(r) + "\n" for r in rows))
     # the road-kit's ground patches, which the world file does not hold until the next world run
     cells = {tuple(c["cell"]) for c in json.loads((gsrc / "spaces" / "exterior" / "terrain.json").read_text())["cells"]}
-    land = [r for r in (json.loads(ln) for ln in (PATCHES.read_text() if PATCHES.exists() else "").splitlines() if ln.strip())
-            if tuple(r["cell"]) in cells and r["id"].startswith("roadkit.") and not NO_LAND]
+    land = [] if NO_LAND else [r for r in road_bed_rows() if tuple(r["cell"]) in cells]
     srcview._write_if_changed(pdir / "land.jsonl", "".join(json.dumps(r) + "\n" for r in land))
     # the world file's ground round the spot, less its own road pieces: the world file holds the road stages' rows as
     # they were at the last world run, and the rows drawn here (the stages' newer output) take their place

@@ -28,3 +28,35 @@ def test_patch_rows_read_from_several_files(tmp_path):
     f1.write_text(json.dumps(row) + "\n")
     f2.write_text(json.dumps({**row, "id": "y"}) + "\n")
     assert [r["id"] for r in patches.read_rows([f1, f2, tmp_path / "missing.jsonl"])] == ["x", "y"]
+
+
+class _Flat:
+    """A ground at one height everywhere, the water at 0."""
+    water = 0.0
+
+    def __init__(self, z):
+        self.h = z
+
+    def z(self, x, y):
+        return np.full(np.shape(np.atleast_1d(x)), self.h, float)
+
+
+def _line(z_m, spans=()):
+    return {"origin": [0.0, 0.0], "water_units": 0.0, "width": 5.0,
+            "stations": [[0, 0, z_m], [40, 0, z_m]], "spans": list(spans)}
+
+
+def test_a_high_road_end_raises_no_column_out_of_the_water():
+    # land just under the water at the route's end, the road 6 m over it: no made ground (it is a bank's edge)
+    asks = rk.route_asks(_Flat(-0.3 * rk.UPM), _line(6.0))["asks"]
+    assert not asks
+    # the same reach with the road low over it is the kit's made ground: raised
+    asks = rk.route_asks(_Flat(-0.3 * rk.UPM), _line(1.0))["asks"]
+    assert asks and max(d for _, _, d in asks) > 0
+
+
+def test_a_span_is_never_banked_under_but_the_bank_it_runs_into_is_cut():
+    span = [{"from": 0, "to": 40, "kind": "arch"}]
+    assert not rk.route_asks(_Flat(0.0), _line(5.0, span))["asks"]            # land far under the deck: nothing
+    cut = rk.route_asks(_Flat(6.0 * rk.UPM), _line(5.0, span))["asks"]        # land over the deck: cut to it
+    assert cut and max(d for _, _, d in cut) < 0

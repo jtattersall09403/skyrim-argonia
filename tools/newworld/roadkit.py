@@ -108,6 +108,8 @@ def routes(G, builders) -> dict:
 
 LIMIT = 0.125                     # the steepest grade the kit lays (roadway: 0 < limit <= .125); our land is not cut
 END_LIFT = 0.15                   # a route's end level over the land, metres (the kit's own lift)
+SHIFT = 7.3                       # m a refused try moves the route's frame (the kit's paving chunks are 24 m)
+KEEP_ENDS = 4                     # a refused route keeps its ends at the land for this many coarser tries, then frees them
 DRY = 1.2                         # the kit keeps its carriageway this far over the water; an end lower is left to it
 TRIES = 4                         # passes over the routes the kit refused
 APPROACH = 15.0 * UPM              # a crossing's lane runs straight this far onto each bank, so its abutment, wings
@@ -162,10 +164,16 @@ def run_on(G, rid: str, s: np.ndarray, line: np.ndarray) -> np.ndarray:
 
 
 def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
-    o = s[0]
+    # a route the kit refused (a sliver chunk in its export) is drawn again with coarser stations, once per refusal,
+    # and its frame moved by SHIFT a try, so the kit's paving chunks cut the road at other places
+    # (a try that built stands: its count is kept in route.json while that build is current)
+    tries = json.loads((out / "failed.json").read_text()).get("tries", 1) if (out / "failed.json").exists() else \
+        json.loads((out / "route.json").read_text()).get("tries", 0) if (out / "done.json").exists() and \
+        (out / "route.json").exists() else 0
+    shift = np.array([SHIFT * tries, SHIFT * tries * 0.6])
+    lk = line_key((s - s[0]) / UPM)                   # the route's own spine: its line stands whatever the tries
+    o = s[0] + shift * UPM
     m = (s - o) / UPM
-    # a route the kit refused (a sliver chunk in its export) is drawn again with coarser stations, once per refusal
-    tries = json.loads((out / "failed.json").read_text()).get("tries", 1) if (out / "failed.json").exists() else 0
     line = run_on(G, rid, s, simplify(m, SIMPLIFY * (1 + 0.5 * tries)))
     # a crossing is one straight chord between its dry landings (the kit refuses a bend inside one): no station
     # stands on wet ground or within a landing of it, but the route's ends
@@ -183,8 +191,9 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
     lo, hi = m.min(0) - MARGIN, m.max(0) + MARGIN
     xs, ys = np.arange(lo[0], hi[0] + GRID, GRID), np.arange(lo[1], hi[1] + GRID, GRID)
     gx, gy = np.meshgrid(xs, ys)
-    wx, wy = o[0] + gx.ravel() * UPM, o[1] + gy.ravel() * UPM
-    h = (G.z(wx, wy) - patch_dz(wx, wy) - G.water) / UPM     # the land without the roads' own bed cut
+    # the stages' ground (rp.Ground: the base and the relief) never holds the roads' bed, which only the ground files
+    # get (ground-patch): the levels are set on the land itself
+    h = (G.z(o[0] + gx.ravel() * UPM, o[1] + gy.ravel() * UPM) - G.water) / UPM
     h = h.reshape(gx.shape)
     def at(q):
         return float(h[int(round((q[1] - lo[1]) / GRID)), int(round((q[0] - lo[0]) / GRID))])
@@ -197,24 +206,23 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
                       "parameters": {"line": [[round(a, 2), round(b, 2)] for a, b in line], "width": WIDTH,
                                      "ground": 0, "water": 0, "limit": LIMIT, "walls": walls,
                                      # each end meets the land (and the road it joins) at its own level
-                                     **({"start": round(start + END_LIFT, 2)} if start >= DRY and not tries else {}),
-                                     **({"end": round(end + END_LIFT, 2)} if end >= DRY and not tries else {})}}]}
+                                     **({"start": round(start + END_LIFT, 2)} if start >= DRY and tries < KEEP_ENDS else {}),
+                                     **({"end": round(end + END_LIFT, 2)} if end >= DRY and tries < KEEP_ENDS else {})}}]}
     # a route with a committed level line is laid on it as surveyed stations (the kit's own surveyed mode): its
     # levels are set once, never settled again on ground its own cut has changed
-    lk = line_key(plan["site"][0]["parameters"]["line"])
     lev = LEVELS / f"{rid}.json"
     if lev.exists() and json.loads(lev.read_text()).get("line_key") == lk:
         L = json.loads(lev.read_text())
         prm = plan["site"][0]["parameters"]
         prm.pop("start", None), prm.pop("end", None)
-        prm.update(line=L["stations"], spans=L["spans"])
+        prm.update(line=[[x - shift[0], y - shift[1], z] for x, y, z in L["stations"]], spans=L["spans"])
     (out / "plan.json").write_text(json.dumps(plan, indent=1))
     seed = int(hashlib.sha256(f"roadkit:{rid}".encode()).hexdigest()[:8], 16)
     (out / "wear.json").write_text(json.dumps({
         **WEAR, "seed": seed, "tag": rid, "piece": 1.2 * (1 + tries),
         "living": [[(x - o[0]) / UPM, (y - o[1]) / UPM] for x, y in living]}))
     route = {"road_id": rid, "origin": [float(o[0]), float(o[1])], "water_units": G.water,
-             "length_m": float(len(s) * rp.STEP / UPM), "line_key": lk}
+             "length_m": float(len(s) * rp.STEP / UPM), "line_key": lk, "shift": shift.tolist(), "tries": tries}
     h = hashlib.sha256()
     for f in ("plan.json", "ground.npz", "wear.json"):
         h.update((out / f).read_bytes())
@@ -230,12 +238,16 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
     old.write_text(json.dumps(route))
 
 
+ENDFILL = 12.0                                       # roadkit_kit.ENDFILL: a route end's made ground, metres
+MADE_HIGH = 2.5 * UPM   # the highest a road over the water at its end is carried on made ground
+MADE_DEEP = 1.0 * UPM                                # made ground is raised from shallows no deeper than this
 LEVELS = REPO / "newworld/sources/roads/levels"     # each kit route's level line, committed: the settle's result
 LAYER = OUTDIR / "ground_patches.jsonl"              # the roads' ground cut, generated from LEVELS (never committed)
+LAID = Path(os.environ.get("NW_ROADS_LAID") or LAYER)  # the layer the world file holds (a look before the run: older)
 
 
 def line_key(line) -> str:
-    """A route's plan line and the rules its levels were set by: a committed level line stands while this does."""
+    """A route's spine and the rules its levels were set by: a committed level line stands while this does."""
     return hashlib.sha256(json.dumps([[round(float(a), 2), round(float(b), 2)] for a, b, *_ in line] +
                                      [WIDTH, LIMIT, END_LIFT, DRY]).encode()).hexdigest()[:12]
 
@@ -254,9 +266,11 @@ def levels(routes_dir: Path) -> list:
         if f.exists() and json.loads(f.read_text()).get("line_key") == r.get("line_key"):
             continue
         L = json.loads((d / "level.json").read_text())
-        f.write_text(json.dumps({"road_id": d.name, "line_key": r["line_key"], "origin": r["origin"],
+        sx, sy = r.get("shift", (0.0, 0.0))           # a refused try's moved frame, put back to the spine's own
+        f.write_text(json.dumps({"road_id": d.name, "line_key": r["line_key"],
+                                 "origin": [r["origin"][0] - sx * UPM, r["origin"][1] - sy * UPM],
                                  "water_units": r["water_units"],
-                                 "stations": L["stations"], "spans": L["spans"]},
+                                 "stations": [[x + sx, y + sy, z] for x, y, z in L["stations"]], "spans": L["spans"]},
                                 separators=(",", ":")) + "\n")
         wrote.append(d.name)
     return wrote
@@ -595,24 +609,37 @@ def level_spine(L: dict, step: float = 1.0) -> tuple:
 def route_asks(G, L: dict) -> dict:
     """One route's asks of the land from its level line (the kit's order: the levels first, the bed cut to them,
     the pieces laid on the finished ground): each vertex it would cut or bank, and how far a vertex it covers may
-    rise. The land is read without the roads' own cut (patch_dz), so a second round asks the same."""
+    rise. The stages' ground never holds the bed (only the ground files do), so a second round asks the same."""
     from scipy.spatial import cKDTree
     step = 128.0
     out: dict = {"asks": [], "caps": []}
     s, prof, span = level_spine(L)
     if not len(s):
         return out
-    lo, hi = s.min(0) - BAND_PATCH, s.max(0) + BAND_PATCH
+    width = float(L.get("width", WIDTH))
+    band = (width / 2 + 2 * 1.83) * UPM               # the land brought to the road this far each side of its spine
+    lo, hi = s.min(0) - band, s.max(0) + band
     gx, gy = np.meshgrid(np.arange(math.floor(lo[0] / step), math.ceil(hi[0] / step) + 1),
                          np.arange(math.floor(lo[1] / step), math.ceil(hi[1] / step) + 1))
     pts = np.column_stack([gx.ravel() * step, gy.ravel() * step])
     dist, j = cKDTree(s).query(pts)
-    k = (dist <= BAND_PATCH) & ~span[j]
-    land = G.z(pts[k, 0], pts[k, 1]) - patch_dz(pts[k, 0], pts[k, 1])
-    wetv = land < G.water                 # land under the water is crossed by the kit's spans, never banked
+    k = dist <= band
+    land = G.z(pts[k, 0], pts[k, 1])
+    # a span is never banked under, but the bank its end bay runs into is cut to it like any carriageway
+    under = ~span[j[k]] | (land > prof[j[k]] - SEAT)
+    k[np.flatnonzero(k)[~under]] = False
+    land = land[under]
+    # land under the water is crossed by the kit's spans, never banked; but the last ENDFILL metres of a route are
+    # the kit's made ground (roadkit_kit's `fill`), raised to the road like any bank
+    t = np.arange(len(s), dtype=float)                 # level_spine samples every metre
+    end = (t[j[k]] <= ENDFILL) | (t[j[k]] >= t[-1] - ENDFILL)
+    # made ground at a route's end is the kit's low fill over a shallow reach: never a column raised out of the water
+    # beside a road standing high on its bank
+    made = end & (land >= G.water - MADE_DEEP) & (prof[j[k]] - G.water <= MADE_HIGH)
+    wetv = (land < G.water) & ~made
     # under the carriageway the land stands SEAT below the road; from its edge out it comes up to EDGE_SEAT below,
     # so the road's edge meets the land with no flank showing (Skyrim's road skirts go into the land)
-    seat = np.where(dist[k] <= WIDTH / 2 * UPM, SEAT, EDGE_SEAT)
+    seat = np.where(dist[k] <= width / 2 * UPM, SEAT, EDGE_SEAT)
     dz = (prof[j[k]] - seat) - land
     ij = np.column_stack([gx.ravel()[k], gy.ravel()[k]])
     for (a_, b_), c_ in zip(ij, dz + CUT_OVER):     # every vertex a road reaches is held under that road's level
@@ -635,7 +662,7 @@ def ground_patches(redo=()) -> dict:
     tgt: dict = {}                                   # (vx, vy) global vertex -> (dz, route)
     caps: dict = {}                                  # a vertex a road covers: the most it may rise
     worked: list = []
-    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH]) +
+    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH, ENDFILL, MADE_DEEP, MADE_HIGH]) +
                            codekey.defs_code("tools/newworld/roadkit.py", ("route_asks", "level_spine"))).encode()).hexdigest()[:12]
     cache_dir = OUTDIR / "asks"
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -691,24 +718,26 @@ def ground_patches(redo=()) -> dict:
             "cut_m": round(-min(ds, default=0) / UPM, 2), "fill_m": round(max(ds, default=0) / UPM, 2)}
 
 
-def patch_dz(x, y) -> np.ndarray:
-    """Our own roadkit patches' change of the ground at (x, y), bilinear between vertices."""
-    if "dz" not in _VIS:
+def patch_dz(x, y, path: Path | None = None) -> np.ndarray:
+    """A roadkit layer's change of the ground at (x, y), bilinear between vertices (default: the generated layer)."""
+    path = Path(path or LAYER)
+    key = ("dz", str(path))
+    if key not in _VIS:
         d = {}
-        if LAYER.exists():
-            for ln in LAYER.read_text().splitlines():
+        if path.exists():
+            for ln in path.read_text().splitlines():
                 if ln.strip() and ln.startswith('{"id":"roadkit.'):
                     r = json.loads(ln)
                     for row, col, v in r["verts"]:
                         d[(r["cell"][0] * 32 + col, r["cell"][1] * 32 + row)] = v
-        _VIS["dz"] = d
-    d = _VIS["dz"]
+        _VIS[key] = d
+    d = _VIS[key]
     if not d:
         return np.zeros(np.shape(x))
     fx, fy = np.asarray(x, float) / 128.0, np.asarray(y, float) / 128.0
     a, b = np.floor(fx).astype(int), np.floor(fy).astype(int)
     u, v = fx - a, fy - b
-    g = np.vectorize(lambda i, j: d.get((int(i), int(j)), 0.0))
+    g = np.vectorize(lambda i, j: d.get((int(i), int(j)), 0.0), otypes=[float])
     return g(a, b) * (1 - u) * (1 - v) + g(a + 1, b) * u * (1 - v) + g(a, b + 1) * (1 - u) * v + g(a + 1, b + 1) * u * v
 
 

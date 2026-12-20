@@ -114,12 +114,19 @@ bounded area:
   still stands half a step over it (a dip shorter than the grade can follow), never over water. The kit's order holds:
   levels first, then the bed cut to them, then the pieces laid on the finished ground. A route's levels are set once:
   its first build writes `level.json`, `roadkit levels out/newworld/roadkit` commits it to
-  `newworld/sources/roads/levels/<id>.json` (keyed by the route's plan line), and every later build lays the route on
-  that line as the kit's surveyed stations with its declared spans, so no run settles it again on ground its own cut
-  changed. The `road-levels` stage (`roadkit patches`) derives each route's bed from its committed line into a
-  generated layer, `out/newworld/roadkit/ground_patches.jsonl` (never committed; a route's rows go stale only with
-  its line), reading the land less that layer as last laid; `ground-patch` lays it beside the hand patches. A new
-  route or a moved plan line: build, `levels`, commit the line, then the world run. Each route end that meets a road of the other stages runs 3 m on into it
+  `newworld/sources/roads/levels/<id>.json` (keyed by the route's spine), and every later build lays the route on
+  that line as the kit's surveyed stations with its declared spans. A crossing's deck stands at its banks' level
+  (never lifted towards a far hill) and its span grows by whole bays until both landings stand on the bank, so no
+  road is carried down a ravine wall on a made bank; saved stations stand at least 1.5 m apart (the kit's lane strips
+  need area). A route the kit refuses is tried again with coarser stations and its frame moved 7.3 m a try (the
+  paving chunks then fall elsewhere), its ends freed after four tries; the try that built is kept. The stages'
+  ground (`place.World`: the base and the relief) never holds the roads' bed, only the world file does: levels are
+  set on that ground, and pieces seat on it plus the layer (`roadpieces.finished`). The `road-levels` stage
+  (`roadkit patches`) derives each route's bed from its committed line into a generated layer,
+  `out/newworld/roadkit/ground_patches.jsonl` (never committed; a route's rows go stale only with its line);
+  `ground-patch` lays it beside the hand patches. To look at roads before the world run, point `NW_ROADS_LAID` at a
+  copy of the layer the world file holds: `look --world` draws the difference. A new route or a moved spine: build,
+  `levels`, commit the line, then the world run. Each route end that meets a road of the other stages runs 3 m on into it
   (`run_on`, only onto dry land within 0.15 m of the end's level; never into another kit route, which the kit already
   joins), so the paving overlaps the meeting road's pieces. The kit's wear takes earth for mud (its silt tiles at 600 m
   and draws one flat colour on a road); a route's markers hold the shim's key, so a change of the shim rebuilds every
