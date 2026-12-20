@@ -402,6 +402,8 @@ def at_len(pts: np.ndarray, sc: np.ndarray, t: float) -> np.ndarray:
 
 DECK_SAMPLES = 41
 DECK_BURY = 0.05 * UPM   # the most the land may stand over any point of a bridge's deck
+DECK_CLEAR = 0.2 * UPM   # a span the bank reaches is lifted so its deck's top stands this far over the land: the planks
+                         # lie on the bank whole (their thickness, about 0.2 m), never cut by it
 
 
 def deck_line(br: dict, origin, rot) -> tuple[np.ndarray, np.ndarray]:
@@ -463,7 +465,7 @@ def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list
             origin = np.array([c[0] - off[0], c[1] - off[1], (za + zb) / 2 - float(np.nanmean(dz)) - off[2]])
             # the deck over its whole length stands on or over the land: a bank rising past a resting point lifts the
             # span, never buries its end planks
-            origin[2] += max(0.0, deck_under(G, br, origin, rot))
+            origin[2] += max(0.0, deck_under(G, br, origin, rot) + DECK_CLEAR)
             out.append(ref(br["base"], br["model"], origin, rot, 1.0, "road_bridge", rid, span=br["span"], floor=True))
             return
     mod = W["module"] * UPM
