@@ -229,3 +229,17 @@ def test_the_server_converts_a_tablet_batch_and_records_what_a_browser_holds(tmp
     from tools.places import held as held_cli
     monkeypatch.setattr(held_cli, "OUT", out)
     assert any("autosave refused" in x and "another tab" in x for x in held_cli.refused_writes("helstrom"))
+
+
+def test_a_view_only_spot_of_bare_ground_tells_its_frame_by_its_ring(tmp_path):
+    """look --world on ground with no laid piece (route 335's start, 2026-12-20): no refs, so the extent is the ring,
+    and the spot's ground bundle is told the world's frame now, so its page opens."""
+    import json as _j
+    from tools.places.studio import frames as Fr
+    pd = tmp_path / "world.212800_170400"
+    (pd / "spaces" / "exterior").mkdir(parents=True)
+    (pd / "spaces" / "exterior" / "refs.jsonl").write_text("")
+    (pd / "place.json").write_text(_j.dumps({"view_only": True, "look_ring": {"centre": [212800.0, 170450.0], "radius_m": 120.0}}))
+    assert Fr.extent(pd) == (212800.0 - 8400, 170450.0 - 8400, 212800.0 + 8400, 170450.0 + 8400)
+    (pd / "place.json").write_text(_j.dumps({"view_only": True}))
+    assert Fr.extent(pd) is None

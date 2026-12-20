@@ -300,7 +300,15 @@ class Daemon:
         except Exception as e:     # say why the page never came up: its own errors, not only the timeout
             raise RuntimeError(f"the studio page did not come up on {place} ({type(e).__name__}); its errors: "
                                f"{self.page_errors[:10] or 'none reported'}") from None
-        info = self.page.evaluate("agent.ready()")
+        try:
+            info = self.page.evaluate("agent.ready()")
+        except Exception as e:     # the page's own words for why it did not load (its loading line), not only the timeout
+            try:
+                said = self.page.evaluate("document.body.innerText.slice(0, 300)")
+            except Exception:
+                said = "unreadable"
+            raise RuntimeError(f"the studio page did not load {place} ({type(e).__name__}); it says: {said!r}; its errors: "
+                               f"{self.page_errors[:10] or 'none reported'}") from None
         self.place, self.page_strokes, self.space, self.drew, self.room = place, [], "exterior", st, room
         self.timing["load_s"] = round(time.time() - t0, 1)
         self.timing["load_page_ms"] = info.get("ms")

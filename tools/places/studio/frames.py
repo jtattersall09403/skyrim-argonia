@@ -79,8 +79,15 @@ def move(obj, by: tuple[int, int], store=SAVES):
 
 
 def extent(place_dir: Path) -> tuple[float, float, float, float] | None:
-    """The place's committed exterior refs' box, in the current frame (the files are moved with the origin)."""
+    """The place's committed exterior refs' box, in the current frame (the files are moved with the origin). A view-only
+    spot of the world (look --world: place.json `look_ring`, written in the current frame) with no laid piece in its
+    ring is its ring: without it a spot of bare ground told no frame and its page never opened (2026-12-20, route
+    335's start: 600 s, then "the place did not load")."""
     p = place_dir / "spaces" / "exterior" / "refs.jsonl"
+    try:
+        ring = json.loads((place_dir / "place.json").read_text(encoding="utf-8")).get("look_ring") or {}
+    except (OSError, ValueError):
+        ring = {}
     xs, ys = [], []
     try:
         for ln in p.read_text(encoding="utf-8").splitlines():
@@ -90,7 +97,10 @@ def extent(place_dir: Path) -> tuple[float, float, float, float] | None:
                     xs.append(pos[0])
                     ys.append(pos[1])
     except FileNotFoundError:
-        return None
+        pass
+    if not xs and ring.get("centre") and ring.get("radius_m"):
+        (cx, cy), r = ring["centre"][:2], float(ring["radius_m"]) * 70.0
+        return (cx - r, cy - r, cx + r, cy + r)
     return (min(xs), min(ys), max(xs), max(ys)) if xs else None
 
 
