@@ -167,8 +167,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    place's shared answers, `newworld/story/talk/P/_place.tsv` (`talk.place`, `talk.directions`, and `talk.name:<id>`
    for every person of the place: who they are in a clause and where they are through the day by the names the doors
    show), and appends to each person's file their own `talk.name:<own id>` and, for a teller with a tie (kin, partner,
-   lodger, rival), their answer about the other (rule 11); its brief is the people's briefs with the routines from
-   `people.jsonl`. Each runs its own find step (dialogue-write section 3) and lint with `--race` (the very
+   lodger, rival), their answer about the other (rule 11); its brief is `_place.md`, which `briefs` writes
+   beside the people's: who says the lines (the town's faction), what a new player knows, the place and its quarrel,
+   its ways in, each service with its giver, building, hours and a route walked from the main way in, and every
+   person's day for `talk.name`. Each runs its own find step (dialogue-write section 3) and lint with `--race` (the very
    basic faults only; the reader in step 6 judges the rest).
 5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening, and no one
    says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters;

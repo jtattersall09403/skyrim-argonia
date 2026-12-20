@@ -433,8 +433,11 @@ class Place:
     def route_of(self, person: dict, target: tuple, start_ref: str | None, end_ref: str | None) -> dict | None:
         """One measured route from the person's spot: {"m": metres walked, "legs": [...], "last": metres after the
         last leg}, or None when the walk cannot be measured."""
+        return self.route_from(self.spot(person["id"]), target, start_ref, end_ref)
+
+    def route_from(self, xy, target: tuple, start_ref: str | None = None, end_ref: str | None = None) -> dict | None:
+        """One measured route from a point (see route_of)."""
         wk = self.walk()
-        xy = self.spot(person["id"])
         if wk is None or not xy:
             return None
         pts = wk.path(xy, target, start_ref, end_ref)
@@ -738,6 +741,49 @@ def brief(pl: Place, person: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def place_brief(pl: Place) -> str:
+    """The brief of the place's shared answers (`_place.tsv`, talk-write loop step 4): the town's faction, the place,
+    its quarrel (the shared answer is its third telling), its ways in, every service with who gives it, the building,
+    the hours and a route walked from the main way in, and every person for `talk.name` with their day."""
+    rec, notes = pl.rec, pl.notes()
+    fid = pl.places / pl.pid / "formids.json"
+    town = "fact:town" in (json.loads(fid.read_text()) if fid.exists() else {})
+    L = [f"# Talk brief: the shared answers of {rec['name']} (_place.tsv)", "",
+         "## Who says these", "- everyone of the town faction (fact:town) or its guards with no answer of their own: "
+         + ("fact:town is in formids.json" if town else "NO fact:town in formids.json: the place agent adds it, or "
+            "nobody can say these lines"), ""]
+    reg = pl.region()
+    L += talk_knows.section(" ".join(notes.values()), rec["name"], reg.get("name"))
+    L += ["## The place", f"- {rec['name']}: {rec['summary']}"]
+    L += [f"- {a}: {tr.in_words(t)}" for a, t in notes.items() if a in ("idea", "conflict", "overview", "look")]
+    L.append("")
+    ways = pl.ways()
+    L += ["## Ways in and out"] + [f"- {w['name']} ({w['kind']})" + (f", to {pl.way_to(w)}" if pl.way_to(w) else "")
+                                   for w in ways] + [""]
+    gate = tuple(ways[0]["threshold"]) if ways else None
+    L += ["## Services (talk.services; each walked from " + (ways[0]["name"] if ways else "nowhere: no way in") + ")"]
+    for o in pl.people:
+        sv = (pl.placement.get(o["id"]) or {}).get("services")
+        oxy = pl.spot(o["id"])
+        if not sv or not oxy:
+            continue
+        inside = not pl.outdoors(o["id"])
+        where = f"in {the(pl.space_name(pl.indoors(o['id'])))}" if inside else (pl.by_what(oxy)[2:] or "outdoors")
+        work = [r for r in (pl.placement.get(o["id"]) or {}).get("routine") or [] if r.get("kind") == "work"]
+        hours = ", ".join(f"{r['start']}-{r['start'] + r['hours']}" for r in work) or "no work hours"
+        door = pl.room_door(pl.indoors(o["id"])) if inside else None
+        r = pl.route_from(gate, oxy, None, door["id"] if door else None) if gate else None
+        way = ("; ".join(f"{h['heading']} {how_far(h['m'])} to {h['phrase']} (on your {h['side']})" for h in r["legs"])
+               if r and r["legs"] else "no walk measured" if r is None else "no named thing between")
+        L.append(f"- {', '.join(map(str, sv))}: {o['name']} ({o.get('trade')}), {where}, hours {hours}; way: {way}")
+    L += ["", "## People (talk.name:<id>: who each is in a clause, and where through the day by the names the doors show)"]
+    for o in pl.people:
+        day = [f"{r['start']}h {r.get('kind')} {the(pl.space_name(r['at']['space'])) if (r.get('at') or {}).get('space', 'exterior') != 'exterior' else 'outdoors'}"
+               for r in (pl.placement.get(o["id"]) or {}).get("routine") or []]
+        L.append(f"- {o['id']}: {o['name']}, {o.get('trade')}; " + ("; ".join(day) or "no routine"))
+    return "\n".join(L) + "\n"
+
+
 def _slug(pid: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", pid.split(".")[-1])
 
@@ -781,7 +827,8 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for p in pl.people:
         (out / f"{_slug(p['id'])}.md").write_text(brief(pl, p))
-    print(f"{len(pl.people)} briefs in {out}")
+    (out / "_place.md").write_text(place_brief(pl))
+    print(f"{len(pl.people)} briefs and the shared answers' _place.md in {out}")
     return 0
 
 

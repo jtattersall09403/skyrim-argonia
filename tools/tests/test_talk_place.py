@@ -129,3 +129,11 @@ def test_a_shared_matter_goes_to_the_closest_two_and_the_rest_are_pointed():
     p0 = pl.people[0]
     tellers = pl.matter_tellers(f"{p0['name']} quarrels over {p0.get('trade') or 'the weir'}")
     assert len(tellers) == talk_place.MATTER_TELLERS and p0["id"] in tellers
+
+
+def test_the_shared_answers_have_a_brief():
+    pl = _place()
+    text = talk_place.place_brief(pl)
+    for head in ("## Who says these", "## What a new player knows", "## Ways in and out", "## Services", "## People"):
+        assert head in text
+    assert all(p["id"] in text for p in pl.people)
