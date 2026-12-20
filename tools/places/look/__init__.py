@@ -239,6 +239,9 @@ def _wait_open(proc, t0: float) -> float:
 
 
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == "--world":   # any spot of the world with the stages' rows not yet in the world file
+        from tools.places.look import worldview
+        return worldview.main(argv[1:])
     if argv and argv[0] == "--source":   # a source place by itself, read-only (srcview.py)
         from tools.places.look import srcview
         return srcview.main(argv[1:])

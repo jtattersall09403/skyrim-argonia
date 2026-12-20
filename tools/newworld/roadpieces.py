@@ -431,9 +431,14 @@ def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list
     s0, s1 = max(0, i0 - reach), min(len(spine) - 1, i1 + reach - 1)
     pts = spine[s0:s1 + 1]
     sc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
-    n = max(2, int(math.ceil(sc[-1] / mod)))
+    # the deck runs where the land lies under it: from the first to the last point of the stretch (a module's reach
+    # onto each bank) whose land is under the deck, so each end module meets its bank at the deck's height and none
+    # stands buried in rising land
+    low = np.nonzero(G.z(pts[:, 0], pts[:, 1]) < deck)[0]
+    t0, t1 = (float(sc[low[0]]), float(sc[low[-1]])) if len(low) else (0.0, float(sc[-1]))
+    n = max(2, int(math.ceil((t1 - t0) / mod)))
     for k in range(n):
-        t = min(sc[-1], (k + 0.5) * mod)
+        t = t0 + (k + 0.5) * (t1 - t0) / n
         p = at_len(pts, sc, t)
         q0, q1 = at_len(pts, sc, max(0.0, t - mod / 2)), at_len(pts, sc, min(sc[-1], t + mod / 2))
         h = math.atan2(q1[1] - q0[1], q1[0] - q0[0])
@@ -608,7 +613,9 @@ def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: l
         return
     wet, built = G.wet(s[:, 0], s[:, 1]), G.built(s[:, 0], s[:, 1])
     for i0, i1, v in runs(wet):
-        if v and (i1 - i0) * STEP < MIN_WET:
+        # a crossing is laid only over open water: a wet stretch whose ground nowhere lies under the water is walked
+        # on the ground (a bridge or a deck there would stand on dry land or be buried in it)
+        if v and ((i1 - i0) * STEP < MIN_WET or float(G.z(s[i0:i1, 0], s[i0:i1, 1]).min()) >= G.water):
             wet[i0:i1] = False
     lo, hi = cut.get((rid, 0), 0), len(s) - cut.get((rid, -1), 0)
     for i0, i1, v in runs(wet):
@@ -737,6 +744,8 @@ def check_faults(G, P, refs: list[dict]) -> list[str]:
             piece = w["end"] if w["end"]["model"] == r["model"] else w["middle"]
             if abs(r["z"] + piece["deck"] - (G.water + DECK_OVER)) > 2:
                 out.append(f"{at}: deck not at {DECK_OVER / UPM:.2f} m over the water")
+            if float(G.z(o[:1], o[1:2])[0]) > r["z"] + piece["deck"]:
+                out.append(f"{at}: the land stands over its deck")
         elif r["cls"] == "road_bridge":
             br = next(b for w in P["wet"].values() for b in w["bridges"] if b["model"] == r["model"])
             m = rotation(*rot)
@@ -747,6 +756,11 @@ def check_faults(G, P, refs: list[dict]) -> list[str]:
                 e = o + m @ lp
                 if G.wet(e[0], e[1])[0]:
                     out.append(f"{at}: an end rests on water or wet ground")
+            lp = np.zeros((40, 3))
+            lp[:, ax] = br.get("cx", 0.0) + np.linspace(-1, 1, 40) * (br["span"] * UPM / 2 - BANK_FOOT)
+            mid = o + (m @ lp.T).T
+            if float(G.z(mid[:, 0], mid[:, 1]).min()) >= G.water:
+                out.append(f"{at}: crosses no open water (the land under it all stands over the water)")
     return out
 
 

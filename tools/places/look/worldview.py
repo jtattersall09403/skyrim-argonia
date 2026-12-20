@@ -1,0 +1,144 @@
+"""`python -m tools.places look --world x,y <verb> [args] [--ring <metres>] [--refs <dir>] ...`: the look tool's eyes on
+any spot of the new world outside a place: the world file's ground there (heights, paint, its plants, rocks and
+buildings) with what the world's own stages lay that the world file does not yet hold drawn over it: the road pieces
+and the Imperial road-kit pieces (out/newworld/plugin/refs/<producer>/cy*.jsonl, with each base's alternate textures
+as the game draws them), and the ground patches of newworld/sources/ground_patches.jsonl newer than the world file.
+
+The spot is a view-only place of its own (`world.<x>_<y>`, in the source view's folders and daemon, srcview.py);
+every view verb of the look tool works on it, the hands do not. `--refs <dir>` reads the producers' rows under
+<dir>/refs/ instead of the world's out folder (a lane's laid copy). The ground is read from the world file by the
+extractor once per spot (tools/places/extract.py), about 120 m round it."""
+from __future__ import annotations
+
+import glob
+import json
+import math
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from tools.places.look import srcview
+from tools.places.look.scene import ROOT, data_out
+
+UPM = 70.0
+PRODUCERS = ("roads", "roadkit")
+PATCHES = ROOT / "newworld" / "sources" / "ground_patches.jsonl"
+
+
+def spot_id(x: float, y: float) -> str:
+    return f"world.{int(round(x / 100.0)) * 100}_{int(round(y / 100.0)) * 100}".replace("-", "m")
+
+
+def ground(pid: str, x: float, y: float, radius_m: float, shared: Path) -> Path:
+    """ground.<pid>: the world file's ground round the spot, read by the extractor (kept while the world file stands)."""
+    from tools.places import extract
+    job = extract.ground_job({"id": pid, "world_x": x, "world_y": y, "name": pid}, radius_m)
+    job["navmesh"] = False
+    final = shared / "bundles" / job["bundle_id"]
+    meta = final / "bundle.json"
+    if meta.exists() and json.loads(meta.read_text()).get("esm_mtime") == extract.WORLD_ESM.stat().st_mtime_ns:
+        return final
+    cmd = [sys.executable, "-c", "import json,sys; from tools.places import extract; extract.run(json.loads(sys.argv[1]), force=True)",
+           json.dumps(job)]
+    if subprocess.run(cmd, cwd=ROOT).returncode or not meta.exists():
+        raise SystemExit(f"the extractor could not read the world's ground at {x:.0f},{y:.0f}")
+    m = json.loads(meta.read_text())
+    m["esm_mtime"] = extract.WORLD_ESM.stat().st_mtime_ns
+    meta.write_text(json.dumps(m, indent=1))
+    return final
+
+
+def own_rows(refs_dirs: list[Path], x: float, y: float, r_units: float) -> tuple[list[dict], list[dict]]:
+    """The producers' rows within r of the spot as view rows, and their bases (model, alternate textures)."""
+    rows, bases = [], {}
+    for d in refs_dirs:
+        for prod in PRODUCERS:
+            pd = d / prod
+            if not pd.is_dir():
+                continue
+            bj = json.loads((pd / "bases.json").read_text()) if (pd / "bases.json").exists() else {"bases": []}
+            alts = {b["ref"]: b["alt_textures"] for b in bj["bases"] if b.get("alt_textures")}
+            stat = {b["ref"]: b for b in bj["bases"] if b.get("model")}
+            for f in sorted(glob.glob(str(pd / "cy*.jsonl"))):
+                for n, ln in enumerate(open(f, encoding="utf-8")):
+                    r = json.loads(ln)
+                    if math.hypot(r["x"] - x, r["y"] - y) > r_units:
+                        continue
+                    key = r["base"]
+                    if key not in bases:
+                        b = {"key": key, "edid": key.split(":")[-1], "type": "Static", "kind": "static", "name": None,
+                             "model": r["model"].replace("\\", "/"), "plugin": key.split(":")[0], "nordic": False}
+                        if key in stat and stat[key].get("bounds"):
+                            b["bounds"] = stat[key]["bounds"]
+                        if key in alts:
+                            b["alt_tex"] = [{"shape": a["shape"].split(":")[0], "index": a["index"],
+                                             "textures": {"diffuse": a["slots"][0], "normal": a["slots"][1] or None}}
+                                            for a in alts[key]]
+                        bases[key] = b
+                    rows.append({"id": f"{prod}.{Path(f).stem}.{n}", "base": key, "kind": "static",
+                                 "pos": [r["x"], r["y"], r["z"]],
+                                 "rot": [round(math.degrees(r[k]) % 360, 3) for k in ("rx", "ry", "rz")],
+                                 "scale": r.get("scale", 1.0), "layer": "place", "flags": [], "src": prod,
+                                 "seat": {"mode": "free", "dz": 0.0}, "cluster": r.get("cls") or prod})
+    return rows, list(bases.values())
+
+
+def prepare(x: float, y: float, radius_m: float, refs_dirs: list[Path], base: Path = srcview.BASE) -> str:
+    from tools.places.look.daemon import own_out
+    shared = data_out()
+    pid = spot_id(x, y)
+    gsrc = ground(pid, x, y, radius_m, shared)
+    data = own_out(shared, base / "data")
+    # the spot's source: an empty bundle on the same ground, holding the bases of the rows we draw
+    sdir = data / "bundles" / f"src.{pid}"
+    if sdir.is_symlink() or sdir.is_file():
+        sdir.unlink()
+    elif sdir.exists():
+        shutil.rmtree(sdir)
+    (sdir / "spaces" / "exterior").mkdir(parents=True)
+    for f in ("terrain.f32", "terrain.json", "space.json"):
+        if (gsrc / "spaces" / "exterior" / f).exists():
+            shutil.copyfile(gsrc / "spaces" / "exterior" / f, sdir / "spaces" / "exterior" / f)
+    rows, bases = own_rows(refs_dirs, x, y, radius_m * UPM)
+    (sdir / "spaces" / "exterior" / "refs.jsonl").write_text("")
+    (sdir / "bases.jsonl").write_text("".join(json.dumps(b) + "\n" for b in bases))
+    (sdir / "npcs.jsonl").write_text("")
+    meta = json.loads((gsrc / "bundle.json").read_text())
+    (sdir / "bundle.json").write_text(json.dumps(dict(meta, bundle_id=f"src.{pid}", kind="source", spaces=["exterior"],
+                                                      anchor=[x, y, 0.0]), indent=1))
+    pdir = base / "places" / pid
+    ring = {"centre": [x, y], "radius_m": radius_m}
+    place = {"place_id": pid, "source_id": pid, "similar": [], "view_only": True, "look_ring": ring,
+             "radius_m": radius_m, "title": f"the world at {x:.0f}, {y:.0f}"}
+    srcview._write_if_changed(pdir / "place.json", json.dumps(place, indent=1) + "\n")
+    srcview._write_if_changed(pdir / "spaces" / "exterior" / "refs.jsonl",
+                              "".join(json.dumps(r) + "\n" for r in rows))
+    # the road-kit's ground patches, which the world file does not hold until the next world run
+    cells = {tuple(c["cell"]) for c in json.loads((gsrc / "spaces" / "exterior" / "terrain.json").read_text())["cells"]}
+    land = [r for r in (json.loads(ln) for ln in PATCHES.read_text().splitlines() if ln.strip())
+            if tuple(r["cell"]) in cells and r["id"].startswith("roadkit.")]
+    srcview._write_if_changed(pdir / "land.jsonl", "".join(json.dumps(r) + "\n" for r in land))
+    return pid
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    x, y = (float(v) for v in argv[0].split(","))
+    rest = argv[1:]
+    radius, refs = 120.0, [ROOT / "out" / "newworld" / "plugin" / "refs"]
+    if "--radius" in rest:
+        i = rest.index("--radius")
+        radius = float(rest[i + 1])
+        del rest[i:i + 2]
+    while "--refs" in rest:
+        i = rest.index("--refs")
+        refs.append(Path(rest[i + 1]) / "refs")
+        del rest[i:i + 2]
+    if rest[0] in srcview.HANDS:
+        raise SystemExit(f"look --world is read-only: {rest[0]!r} is a hand")
+    pid = prepare(x, y, radius, refs)
+    return subprocess.run([sys.executable, "-m", "tools.places", "look", pid, *rest], env=srcview.env(),
+                          cwd=ROOT).returncode

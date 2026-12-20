@@ -18,6 +18,8 @@ tool is `python -m tools.places look <place> <verb> [args]`; its contract is `do
 - **A source place by itself**: `look --source <source_id> <verb> [--ring <m>] [--centre x,y]` (overview, at, `in <room>` for any of its interiors,
   section, units), for choosing a source and its ground (`place-plan`, `place-site`); `look --source stop` ends its
   daemon.
+- **Any spot of the world**: `look --world x,y <verb> [--radius m] [--refs <dir>]` (the world file's ground there,
+  with the world stages' rows not yet in it, roads and road-kit, and the road-kit's ground patches); read-only.
 
 ## Reading a capture
 

@@ -69,8 +69,13 @@ bounded area:
   a builder another stage lays is named under `elsewhere`). Main roads take Skyrim's road bodies centre to centre at
   their length, pitched and rolled to the land's plane under them, the surface 0.2 m over the land, the skirt's rim
   into the land; where no body lies on the land the stretch is paved with the large chunks, and where no chunk lies
-  either it stays painted (`bare` in the manifest); every road crosses water and wet ground on dock modules one module
-  apart at one deck height, or on one plank bridge whose two ends rest on dry banks. Decks are marked `floor`: the
+  either it stays painted (`bare` in the manifest); a road crosses water and wet ground only where some of the ground
+  under the stretch lies under the water (a wet stretch standing all over the water is walked on the ground), on dock
+  modules at one deck height laid only where the land lies under the deck, so each end module meets its bank at the
+  deck's height, or on one plank bridge whose two ends rest on dry banks and whose span crosses open water; the check
+  refuses a deck the land stands over and a bridge over dry land. Judge a stage's pieces in place by eye with
+  `python -m tools.places look --world x,y [--refs <laid copy>] at x,y --stand x,y --face deg --eye --plain --clear`
+  (the world file's ground and plants with the stages' rows and the road-kit's patches drawn over it). Decks are marked `floor`: the
   navmesh walks on their up-facing faces (`tools/navmesh/floors.py`) and never cuts round them. The stage's check
   seats every piece again on the land's two triangulations. A change to a rule or a table here runs this stage, then
   `navmesh` and the world file.
