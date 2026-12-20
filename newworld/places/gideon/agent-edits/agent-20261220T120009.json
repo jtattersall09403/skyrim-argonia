@@ -1,0 +1,372 @@
+{
+ "save_id": "agent-20261220T120009",
+ "place_id": "gideon",
+ "name": "Home21 round 2: the hearth's fire (FXfireWithEmbersHeavy) with its light, his chest by the bed, a shelf on the south wall, the store corner (food barrel, flour sack, crate), a flour sack by the work table, the cupboard off the middle of the floor",
+ "at": "2026-12-20T12:00:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK230BQPLACE",
+    "base": "Skyrim.esm:033DA4",
+    "kind": "other",
+    "pos": [
+     -312.0,
+     -16.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the hearth's fire, as Bethesda lights Addvar's poor Solitude house (FXfireWithEmbersHeavy in its fireplace)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK230BQPLACEL",
+    "base": "Skyrim.esm:088243",
+    "kind": "light",
+    "pos": [
+     -311.4,
+     -16.8,
+     55.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:033DA4 carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK231BQPLACE",
+    "base": "Skyrim.esm:024CA6",
+    "kind": "container",
+    "pos": [
+     -189.0,
+     -165.0,
+     59.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his end table by the bed's head, for the candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK232BQPLACE",
+    "base": "Skyrim.esm:09AF19",
+    "kind": "container",
+    "pos": [
+     -258.0,
+     -48.0,
+     237.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his own small chest beside the bed, as Jala keeps hers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK233BQPLACE",
+    "base": "Skyrim.esm:0CE784",
+    "kind": "clutter",
+    "pos": [
+     160.0,
+     -171.0,
+     0.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an open shelf on the south wall east of the door: bowls, pots and bread to hand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK234BQPLACE",
+    "base": "Skyrim.esm:000845",
+    "kind": "container",
+    "pos": [
+     240.0,
+     134.0,
+     -2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a food barrel in the north-east store corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK235BQPLACE",
+    "base": "Skyrim.esm:097F54",
+    "kind": "container",
+    "pos": [
+     169.0,
+     160.0,
+     27.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a large sack of flour beside the barrel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 6,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK236BQPLACE",
+    "base": "Skyrim.esm:0DAE82",
+    "kind": "clutter",
+    "pos": [
+     319.4,
+     -50.6,
+     14.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate in the store corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home21",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK237BQPLACE",
+    "base": "Skyrim.esm:097F6C",
+    "kind": "container",
+    "pos": [
+     -60.0,
+     -24.0,
+     28.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a flour sack at the end of the work table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 8,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "gideon.LOOK231BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK231BQPLACE",
+    "base": "Skyrim.esm:024CA6",
+    "kind": "container",
+    "pos": [
+     -189.0,
+     -165.0,
+     59.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his end table by the bed's head, for the candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 9,
+   "at": "2026-12-20T12:00:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Home21",
+   "id": "gideon.LOOK229BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     82.0,
+     9.0,
+     -2.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     245.0,
+     16.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 10,
+   "at": "2026-12-20T12:00:09Z"
+  }
+ ]
+}
