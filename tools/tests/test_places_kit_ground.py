@@ -20,3 +20,36 @@ def test_a_cell_a_place_already_holds_stays_its_own_whatever_the_pins():
     far = 90000.0   # nearest b's pin, but a holds the cell
     got = rows_by_place([far], [0.0], [1.0], pins, held={(21, 0): "a", (21, -1): "a"})
     assert [r["cell"] for r in got["a"]] and not got["b"]
+
+
+def test_a_raised_piece_keeps_its_lift_inside_its_face():
+    import numpy as np
+    from tools.places.kit_ground import land_change
+    n = 30
+    z = np.full((n, n), 176.0)                                         # the street
+    for gx in range(10, 14):
+        z[n - 1 - 20, gx] = 240.0                                      # a slope of 60 a step: not a face
+        for gy in range(10, 14):
+            z[n - 1 - gy, gx] = 784.0                                  # a podium's top, its wall running down to the street
+    z[n - 1 - 10, 13] = 616.0                                          # a step part way down its face
+    land = {"x": np.arange(n) * 128.0, "y": (n - 1 - np.arange(n)) * 128.0, "z": z, "weight": np.ones((n, n))}
+    feet = {(gx, gy) for gx in range(9, 15) for gy in range(9, 15)} | {(gx, 20) for gx in range(10, 14)}
+    region = {(gx, gy) for gx in range(n) for gy in range(n)}
+    got = land_change(land, region, lambda gx, gy: 0.0, feet)
+    assert got[(11, 11)] == 784.0                                      # wholly inside the podium: lifted
+    assert got[(10, 11)] == 176.0 and got[(13, 13)] == 176.0           # its face and corner: the street's height
+    assert got[(9, 11)] == 176.0                                       # the street before it: no spike
+    assert got[(12, 10)] == 176.0                                      # beside the part-way step: still the street's
+    assert got[(11, 20)] == 240.0                                      # a foot on a slope keeps the kit's height
+
+
+def test_only_the_kit_rows_that_change_are_rewritten():
+    import json
+    from tools.places.kit_ground import merged
+    a = '{"cell": [0, 0], "verts": [[1, 1, 8.0]], "by": "kit"}'    # an odd spacing: kept byte for byte when unchanged
+    b = '{"cell":[1,0],"verts":[[1,1,8.0]],"by":"agent"}'
+    c = '{"cell":[2,0],"verts":[[1,1,8.0]],"by":"kit"}'
+    rows = [{"cell": [0, 0], "verts": [[1, 1, 8.0]], "by": "kit"}, {"cell": [2, 0], "verts": [[1, 1, 16.0]], "by": "kit"}]
+    text, n = merged("\n".join([a, b, c]) + "\n", rows)
+    lines = text.splitlines()
+    assert n == 1 and lines[0] == a and lines[1] == b and json.loads(lines[2])["verts"] == [[1, 1, 16.0]]

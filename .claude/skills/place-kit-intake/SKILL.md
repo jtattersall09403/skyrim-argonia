@@ -119,16 +119,25 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 3. The feet (`tools.places.kit_ground.grounded_feet`): the corners of every 128-unit square holding a cell of a kit
    piece's underside (the footing check's per-model field, `shape.posed`) that stands within 200 units of LAND's height
    there, so a terrace's or a house's whole footprint and not a deck, a wall top or a pile in water; all the kit
-   places' pieces together (Gideon's 2,639 pieces in 11 s). With only the pieces' leg points the ground fell away
-   under South Watch's terrace and its markers, stops and street sank off the walking mesh.
+   places' pieces together (Gideon's 2,639 pieces in 11 s). A footprint's corners and not only its leg points, or the
+   ground falls away under a terrace and what stands on it sinks off the walking mesh.
 4. The change at each vertex of the region (`tools.places.kit_ground.land_change`): LAND's height blended by its
    weight, `w * z + (1 - w) * ours`, at the feet, falling linearly to our untouched ground over 8 vertices from the
    nearest foot, rounded to the 8-unit step; `ours` is our live ground
-   (`tools.newworld.world.relief_read.path(out, "heightmap")`, never the base heightmap). Measured at South Watch:
-   steps over 64 units between neighbours fall from 343 to 126, and every foot stands as before.
+   (`tools.newworld.world.relief_read.path(out, "heightmap")`, never the base heightmap). On the top edge of a raised
+   piece (a podium, a quay, a terrace whose wall runs down to the ground below) the kit's height is not the top's: a
+   foot whose LAND stands more than 128 units (`FACE`) over a grid neighbour's takes the lowest of those neighbours'
+   heights (`tools.places.kit_ground.faces`), so the raised ground stays inside the wall. The top's height at the
+   face's vertex would slope out past the face across the 128-unit step and stand in front of the wall as spikes (the
+   Spice market podium, 784 over a 176 street). A slope gentler than that keeps LAND's height at every foot.
 5. `python -m tools.places.kit_ground` gives each cell to the one place whose kit rows already hold it, else to the
-   place whose pin is nearest its middle, and writes its `land.jsonl` rows `by: "kit"`. A vertex on the edge of two cells is written in both with its one value; no
-   other place writes in a cell it does not hold. The province's base is never touched.
+   place whose pin is nearest its middle, and with `--write` writes into each place's `land.jsonl` only the kit rows
+   whose vertices change (rewritten where they stand, a new cell appended, a cell gone dropped): every other line
+   stays byte for byte, and it prints the count per place. A vertex on the edge of two cells is written in both with
+   its one value; no other place writes in a cell it does not hold. The province's base is never touched. Then
+   `python -m tools.places seat <place>` for each place whose rows changed, so what stands on the moved ground keeps
+   its seat rule, and `tooling/check_my_place.sh <place>` for each; a thing that dropped far was dressing ground
+   that is gone, and is looked at and moved or deleted by the place's agent.
 6. Test the ground before writing it: at the feet of every kit piece the ground meets the foot or stands over it.
 7. The kit's ground paint (`ProjectDraft/ground-intent.json`, textures by editor id) goes to each place's
    `paint.jsonl` by `kit_intake.paint_rows`: each stroke to the place nearest its middle, each editor id resolved to the

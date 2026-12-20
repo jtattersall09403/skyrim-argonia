@@ -73,7 +73,8 @@ def land_change(land: dict, region: set, ours, feet: set, band: int = BAND) -> d
     LAND.npz's height blended by its weight (`land`: arrays z, weight, x, y) at every vertex under a grounded kit foot
     (`feet`, global vertices, all the kit places' together), falling linearly to our untouched ground (`ours(gx, gy)`)
     over `band` vertices from the nearest foot, and only inside the kit's patch region (`region`, terrain_delta's
-    nonzero change). One formula on one grid: every place gets the same value at a shared vertex."""
+    nonzero change). One formula on one grid: every place gets the same value at a shared vertex. On the top edge of a
+    raised piece the kit's height is the one `faces` gives."""
     from scipy.ndimage import distance_transform_edt
     x0, y0 = int(land["x"][0]) // STEP, int(land["y"][0]) // STEP
     shape = land["z"].shape
@@ -83,6 +84,7 @@ def land_change(land: dict, region: set, ours, feet: set, band: int = BAND) -> d
         if 0 <= j < shape[0] and 0 <= i < shape[1]:
             core[j, i] = False
     d = distance_transform_edt(core)
+    top = faces(land["z"], feet, x0, y0)
     out = {}
     for gx, gy in region:
         j, i = y0 - gy, gx - x0
@@ -92,22 +94,48 @@ def land_change(land: dict, region: set, ours, feet: set, band: int = BAND) -> d
         if h0 is None:
             continue
         f = 1.0 - d[j, i] / (band + 1)
-        v = round(f * float(land["weight"][j, i]) * (float(land["z"][j, i]) - h0) / 8.0) * 8.0
+        z = top.get((gx, gy), float(land["z"][j, i]))
+        v = round(f * float(land["weight"][j, i]) * (z - h0) / 8.0) * 8.0
         if v:
             out[(gx, gy)] = v
     return out
 
 
+FACE = 128.0    # a drop in the kit's own ground steeper than this over one 128-unit step is a wall's face, not a slope
+
+
+def corners(squares: set) -> set[tuple[int, int]]:
+    """Every corner of every underside square: the grid vertices the kit's height is laid at."""
+    return {v for a, b in squares for v in ((a, b), (a + 1, b), (a, b + 1), (a + 1, b + 1))}
+
+
+def faces(Z, feet: set, x0: int, y0: int) -> dict[tuple[int, int], float]:
+    """{foot vertex: height} for the feet on the top edge of a raised piece: a foot whose kit height stands more than
+    FACE over a grid neighbour's (a podium, a quay or a terrace whose wall runs down to the ground below) is laid at the
+    lowest of those low neighbours' heights (a step part way down a face is still the face), so the raised ground
+    stays inside the wall and never slopes out past its face. The Spice market podium (784 over a 176 street in one 128-unit step) showed that slope as spikes in front."""
+    out = {}
+    for gx, gy in feet:
+        j, i = y0 - gy, gx - x0
+        if not (0 <= j < Z.shape[0] and 0 <= i < Z.shape[1]):
+            continue
+        low = [float(Z[j + dj, i + di]) for dj, di in ((-1, 0), (1, 0), (0, -1), (0, 1))
+               if 0 <= j + dj < Z.shape[0] and 0 <= i + di < Z.shape[1] and Z[j, i] - Z[j + dj, i + di] > FACE]
+        if low:
+            out[(gx, gy)] = min(low)
+    return out
+
+
 def grounded_feet(place: str, land: dict) -> set[tuple[int, int]]:
     """The grid vertices under one place's kit pieces wherever a piece meets the ground: the corners of every 128-unit
-    square holding a cell of the piece's underside (shape.posed, the footing check's per-model field) within 200 units
+    square holding a cell of a piece's underside (shape.posed, the footing check's per-model field) within 200 units
     of LAND.npz's height there (not a deck, a wall top or a pile in water)."""
     from tools.places import shape
     from tools.places.look import geom
     from tools.places.look.scene import Scene
     x0, y0 = int(land["x"][0]) // STEP, int(land["y"][0]) // STEP
     Z = land["z"]
-    feet = set()
+    squares = set()
     for p in Scene(place, None, space="exterior").pieces:
         if "argonia/gideon/" not in str(p.get("model", "")).lower() or not geom.solid(p):
             continue
@@ -119,9 +147,36 @@ def grounded_feet(place: str, land: dict) -> set[tuple[int, int]]:
         j, i = y0 - np.rint(U[:, 1] / STEP).astype(int), np.rint(U[:, 0] / STEP).astype(int) - x0
         ok = (j >= 0) & (j < Z.shape[0]) & (i >= 0) & (i < Z.shape[1])
         ok[ok] &= np.abs(U[ok, 2] - Z[j[ok], i[ok]]) <= 200
-        for a, b in set(zip(fx[ok].tolist(), fy[ok].tolist())):
-            feet |= {(a, b), (a + 1, b), (a, b + 1), (a + 1, b + 1)}
-    return feet
+        squares |= set(zip(fx[ok].tolist(), fy[ok].tolist()))
+    return corners(squares)
+
+
+def merged(text: str, rows: list[dict]) -> tuple[str, int]:
+    """The place's land.jsonl with its kit rows set to `rows`: a kit row whose cell and vertices are unchanged keeps its
+    line byte for byte and its place in the file, a changed one is rewritten in place, a cell gone is dropped and a new
+    cell appended; every other line is left as it is. (text, kit rows changed, added or dropped)."""
+    new = {tuple(r["cell"]): r for r in rows}
+    out, seen, changed = [], set(), 0
+    for line in text.splitlines():
+        r = json.loads(line) if line.strip() else None
+        if not r or r.get("by") != "kit":
+            out.append(line)
+            continue
+        c = tuple(r["cell"])
+        seen.add(c)
+        n = new.get(c)
+        if n is None:
+            changed += 1
+        elif n["verts"] == r["verts"]:
+            out.append(line)
+        else:
+            out.append(json.dumps(n, separators=(",", ":"), ensure_ascii=False))
+            changed += 1
+    for c, n in new.items():
+        if c not in seen:
+            out.append(json.dumps(n, separators=(",", ":"), ensure_ascii=False))
+            changed += 1
+    return "\n".join(out) + ("\n" if out else ""), changed
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -167,10 +222,11 @@ def _run(a) -> int:
         n = sum(len(r["verts"]) for r in rows)
         print(f"{place}: {len(rows)} cells, {n} vertices changed")
         if a.write and (not a.only or place in a.only):
-            from tools.places.hands import write_rows
             f = ROOT / "newworld" / "places" / place / "land.jsonl"
-            kept = [json.loads(line) for line in f.read_text().splitlines() if line.strip()] if f.exists() else []
-            write_rows(f, [r for r in kept if r.get("by") != "kit"] + rows)
+            text, changed = merged(f.read_text() if f.exists() else "", rows)
+            if changed:
+                f.write_text(text)
+            print(f"{place}: {changed} kit rows changed, added or dropped; every other line kept byte for byte")
     return 0
 
 
