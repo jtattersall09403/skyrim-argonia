@@ -26,7 +26,11 @@ why it is there, and exactly one relation; it never carries a position:
 
 `walls`: n, e, s or w and how far off it (0 is touching); one wall takes the free run for the thing's own shape
 nearest the datum `near` (or the middle of that run, `run: centre`); two walls is the corner, reached from `near`.
-`wall` in place of n, e, s or w is the standing wall nearest the datum, at whatever angle it runs. `hung` is a
+The room is surveyed first: every standing wall face a thing can be backed to (an alcove's back and returns, a
+chimney breast's cheeks, a partition's two sides, a stair's enclosure), read from the real triangles, named w1,
+w2, ... per floor, listed by `layout plan` with its ends, length and the way it looks, and drawn on the plan. A
+face's name serves in `walls` and `hung` and as a datum; n, e, s, w stay as the outer wall on that side.
+`wall` in place of a name is the standing wall nearest the datum, at whatever angle it runs. `hung` is a
 thing on a wall at a height over the datum's floor. `on: room` is a top the room itself has (a counter, a kerb, a
 sill) under the datum plus `d`, the highest below `height`. `where` runs across the supporter as it stands in the
 room; `where_own` across the supporter's own top, as makers' members are given. An `at` thing that cannot stand

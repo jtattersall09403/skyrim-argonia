@@ -112,8 +112,11 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    3. **The layout file** (`<room>.layout.json` in the lane's state folder): the whole room in one list, each thing a
       held piece (`base`), its role, `why` (its user and reason from the plan) and one relation:
       - `fills`: the kit's own reserve of that role (the bed in the berth);
-      - `walls`: backed to a wall (n, e, s, w, or `wall` for the standing wall nearest the datum at whatever
-        angle it runs; the number is its gap), in the free run for its own shape nearest the datum `near`
+      - `walls`: backed to a wall face by its name from the room's survey (`layout plan` lists and draws every
+        face a thing can be backed to: w1, w2, ... with its ends, length and the way it looks; an alcove's back and
+        returns, a chimney breast's cheeks, a partition's two sides and a stair's enclosure are each a face), or n,
+        e, s, w for the outer wall on that side, or `wall` for the standing wall nearest the datum; the number is
+        its gap, in the free run for its own shape nearest the datum `near`
         (`run: centre` for the run's middle); two walls is a corner;
       - `hung`: on a wall at a height over the datum's floor (a braid of garlic, a rack, pegs, a sconce);
       - `at`: at a side of another thing, drawn in to its real shape (with `walls`, both on the wall they share);

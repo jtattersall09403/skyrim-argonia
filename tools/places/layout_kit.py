@@ -51,6 +51,7 @@ if job.get("shell"):   # a room the kit built: its own baked triangles (drawn an
 else:   # any other room: its real triangles as our scene holds them, its doors' arrivals the stations
     T = {"render": np.load(job["tris"])["tris"].astype("f")}
     room = dict(arrival=job["arrival"], checks=job.get("checks") or {}, routes={}, reserves=[])
+N_ROOM = len(T["render"])   # the room's own fabric, before what already stands in it
 if job.get("extra"):
     got = np.load(job["extra"])["tris"].astype("f")
     if len(got):
@@ -325,6 +326,9 @@ def nearest_wall(p):
 def own_walls(it):
     """`wall` in a thing's walls is the nearest standing wall to its datum (its neighbour's wall for a thing placed
     at another): given its own direction under a key of its own."""
+    named = next((w for w in (it.get("walls") or {}) if w in FACES), None)
+    if named and not it.get("near") and not it.get("at"):
+        it["near"] = named   # a surveyed face is its own datum: the run nearest its middle
     if "wall" not in (it.get("walls") or {}):
         return
     of = (it.get("at") or {}).get("of")
@@ -337,6 +341,96 @@ def own_walls(it):
         DIRS[key] = d
     WALL_OF[it["id"]] = key
     it["walls"] = {(key if w == "wall" else w): g for w, g in it["walls"].items()}
+
+
+FACES: dict = {}
+
+
+def wall_faces():
+    """The room surveyed: every standing wall face a thing can be backed to, from the room's real triangles, each
+    with its ends, its length and the way it looks. An alcove's back and returns, a chimney breast's cheeks, a
+    partition's two sides, a stair enclosure and a post's faces are each a face of their own; nothing is wrapped."""
+    t = T["render"][:N_ROOM].astype(float)
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    ln = np.linalg.norm(n, axis=1)
+    zs = sorted([float(room["arrival"][2])] + [float(v[2]) for v in (room.get("checks") or {}).values()])
+    levels = []
+    for z in zs:
+        if not levels or z - levels[-1] > 1.5:
+            levels.append(z)
+    found = []
+    for lv in levels:
+        m = (ln > 1e-5) & (np.abs(n[:, 2]) < 0.25 * ln) & (t[:, :, 2].max(1) > lv + 0.3) & (t[:, :, 2].min(1) < lv + 1.7)
+        tt = t[m]
+        ang = np.arctan2(n[m][:, 1], n[m][:, 0]) % math.pi
+        ab = np.round(ang / (math.pi / 36)).astype(int) % 36
+        for b in np.unique(ab):
+            a = b * math.pi / 36
+            nx, ny = math.cos(a), math.sin(a)
+            tx, ty = -ny, nx
+            sel = tt[ab == b]
+            offs = (sel[:, :, 0] * nx + sel[:, :, 1] * ny).mean(1)
+            ob = np.round(offs / 0.06).astype(int)
+            for o in np.unique(ob):
+                g = sel[ob == o]
+                d_off = float(offs[ob == o].mean())
+                along = g[:, :, 0] * tx + g[:, :, 1] * ty
+                lo_, hi_ = along.min(1), along.max(1)
+                z0, z1 = g[:, :, 2].min(1).clip(lv, lv + 1.9), g[:, :, 2].max(1).clip(lv, lv + 1.9)
+                segs = []
+                for i in np.argsort(lo_):
+                    if segs and lo_[i] <= segs[-1][1] + 0.08:
+                        segs[-1][1] = max(segs[-1][1], float(hi_[i]))
+                        segs[-1][2] = min(segs[-1][2], float(z0[i]))
+                        segs[-1][3] = max(segs[-1][3], float(z1[i]))
+                    else:
+                        segs.append([float(lo_[i]), float(hi_[i]), float(z0[i]), float(z1[i])])
+                for s0, s1, za, zb in segs:
+                    if s1 - s0 < 0.6 or zb - za < 0.9:
+                        continue
+                    for sg in (1, -1):   # the side that looks into the room, read every quarter metre along it:
+                        runs, cur = [], []   # floor before it and the face itself behind, or the run ends there
+                        for q in np.arange(s0 + 0.12, s1 - 0.1, 0.25):
+                            fx = tx * q + nx * d_off + sg * 0.35 * nx
+                            fy = ty * q + ny * d_off + sg * 0.35 * ny
+                            sup = [v for v in under(fx, fy, lv + 0.3, 0.2, 0.2, 0.0) if v is not None]
+                            r = float(sight(ROOM, np.array([[fx, fy, lv + 1.0]]), (-sg * nx, -sg * ny, 0.0), 1.0)[0])
+                            if sup and abs(max(sup) - lv) <= 0.3 and np.isfinite(r) and abs(r - 0.35) <= 0.12:
+                                cur.append((float(q), r))
+                            elif cur:
+                                runs.append(cur)
+                                cur = []
+                        if cur:
+                            runs.append(cur)
+                        for run in runs:
+                            q0, q1 = run[0][0] - 0.12, run[-1][0] + 0.12
+                            if q1 - q0 < 0.6:
+                                continue
+                            off = d_off + sg * (0.35 - float(np.median([r for _, r in run])))
+                            sm = (q0 + q1) / 2
+                            found.append(dict(level=round(lv, 2), into=(-sg * nx, -sg * ny), length=round(q1 - q0, 2),
+                                              a=[round(tx * q0 + nx * off, 2), round(ty * q0 + ny * off, 2)],
+                                              b=[round(tx * q1 + nx * off, 2), round(ty * q1 + ny * off, 2)],
+                                              mid=[round(tx * sm + nx * off, 2), round(ty * sm + ny * off, 2),
+                                                   round(lv, 2)], tan=(tx, ty)))
+    found.sort(key=lambda f: -f["length"])
+    kept = []
+    for f in found:   # one face once: the same face read at a neighbouring offset is dropped
+        def same(k, f=f):   # looking the same way, in the same plane, over the same stretch
+            if k["level"] != f["level"] or k["into"][0] * f["into"][0] + k["into"][1] * f["into"][1] < 0.98:
+                return False
+            rel = (f["mid"][0] - k["mid"][0], f["mid"][1] - k["mid"][1])
+            if abs(rel[0] * k["into"][0] + rel[1] * k["into"][1]) > 0.15:
+                return False
+            c = rel[0] * k["tan"][0] + rel[1] * k["tan"][1]   # f's middle along k
+            return abs(c) < k["length"] / 2 + f["length"] / 2 - 0.5 * f["length"]
+        if not any(same(k) for k in kept):
+            kept.append(f)
+    cx, cy = (RLO[0] + RHI[0]) / 2, (RLO[1] + RHI[1]) / 2
+    kept.sort(key=lambda f: (f["level"], -math.atan2(f["mid"][0] - cx, f["mid"][1] - cy) % (2 * math.pi)))
+    for i, f in enumerate(kept):
+        FACES[f"w{i + 1}"] = f
+        DIRS[f"w{i + 1}"] = f["into"]
 
 
 stations = [person("kit: arrival", room["arrival"])] + [person("kit: check " + k, v)
@@ -354,6 +448,8 @@ for k, v in (room.get("views") or {}).items():   # the kit judges the room from 
 for p in job.get("keep_free") or []:
     stations.append(person("way: " + str(p.get("name") or "way"), p["at"]))
 RLO, RHI = T["render"].reshape(-1, 3).min(0), T["render"].reshape(-1, 3).max(0)
+if not job.get("outdoors"):
+    wall_faces()
 WINDOWS = []   # the kit's own daylight sockets: where its windows are
 if city is not None:
     for key, x, y, z, a, *_ in city["layout"]:
@@ -423,6 +519,9 @@ def datum(name):
     name = str(name)
     if name in BY:
         return list(BY[name]["position"][:3])
+    if name in FACES:   # a surveyed wall face: the floor before its middle
+        f = FACES[name]
+        return [f["mid"][0] - f["into"][0] * 0.5, f["mid"][1] - f["into"][1] * 0.5, f["mid"][2]]
     if name in ("arrival", "door"):
         return [float(v) for v in room["arrival"][:3]]
     if name == "centre":
@@ -998,7 +1097,10 @@ res = dict(shell=shell, things=report, pairs=pairs, users=[dict(id=q["id"], posi
 
 # the kit's own walking validator (Recast) with every floor-standing thing's real triangles solid
 solid = [WT[s["id"]] for s in slots if not s.get("on")]
-res["datums"] = dict(arrival=[round(float(v), 2) for v in room["arrival"][:3]],
+res["datums"] = dict(walls={k: dict(a=f["a"], b=f["b"], length=f["length"], floor=f["level"],
+                                    looks=round(math.degrees(math.atan2(-f["into"][0], -f["into"][1])) % 360))
+                            for k, f in FACES.items()},
+                     arrival=[round(float(v), 2) for v in room["arrival"][:3]],
                      checks={k: [round(float(x), 2) for x in v[:3]] for k, v in (room.get("checks") or {}).items()},
                      reserves={q["role"]: dict(at=[round(float(x), 2) for x in q["position"][:3]],
                                                size=[round(float(x), 2) for x in q["extent"][:3]]) for q in kit},
@@ -1109,6 +1211,12 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
                   for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
             d.polygon(cs, outline=col)
             d.text((min(p[0] for p in cs) + 2, min(p[1] for p in cs) + 2), label, fill=col)
+        for k, f in FACES.items():   # the surveyed wall faces, each by its name, drawn a hand's width into the room
+            if abs(f["level"] - fz) < 0.75:
+                pa = xy(f["a"][0] - f["into"][0] * 0.07, f["a"][1] - f["into"][1] * 0.07)
+                pb = xy(f["b"][0] - f["into"][0] * 0.07, f["b"][1] - f["into"][1] * 0.07)
+                d.line([pa, pb], fill=(200, 60, 0), width=2)
+                d.text(xy(f["mid"][0] - f["into"][0] * 0.22, f["mid"][1] - f["into"][1] * 0.22), k, fill=(200, 60, 0))
         for q in kit:
             box(q, (0, 140, 0), q["role"])
         for q in users:
