@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261220T005652",
+ "place_id": "gideon",
+ "name": "the Baths' rented bed turned onto its bay's long axis and set in the bay",
+ "at": "2026-12-20T00:56:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "BathInn",
+   "id": "gideon.LOOK001BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -180.2,
+     111.2,
+     238.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -171.31,
+     124.5,
+     237.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T00:56:52Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "BathInn",
+   "id": "gideon.LOOK001BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -171.31,
+     124.5,
+     237.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -163.31,
+     138.5,
+     237.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T00:56:52Z"
+  }
+ ]
+}
