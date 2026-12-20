@@ -42,6 +42,12 @@ MN06 build: tally and chest settled to 173/200: QuestForm.Seat's Surfaces finds 
   post (reach yes 72 m, no squeeze); seam dressing out of walks, stair mouths and door ground.
 Draft check: this place's findings 0; left are main's (land tears in Gideon's and Giovesse's cells, Giovesse's
   levelled sack, world-file links): ~/.argonia/state/main-findings-not-south-watch.md.
-Rooms: whole-place plan, room plans, held list, studies (Hall, Piers, Cache) and layouts as relations (cellar 44
-  things, lantern floor 6) in ~/.argonia/state/southwatch-room-plans/. Not placed. `layout check` of the cellar
-  refuses 39 of 44: its floor survey covers only 4 x 4 m round the ladder (plan.png); placing tool's to cure.
+Rooms: whole-place plan, room plans, held list, studies and layouts as relations in
+  ~/.argonia/state/southwatch-room-plans/ (cellar 57 things with replaces, lantern floor 5 with box, keep_free post
+  at 7.37 m over the land, on_ways). Owner's order 2026-12-20: nothing placed with the current placing tool; the two
+  layouts are fixtures for its rebuild; resume when the rebuilt tool is proved: one check and apply, re-point p09 to
+  the new Tally refs, three stills to the lead, commit, land.
+Held read 2026-12-20: the read set had dropped effects (webs) and 3,904 judge excludes (rope coils, plates); cured in
+  tools/places/pieces.py (new rows in chunks of their own; a read profile reads only those). Cellar now has three
+  rope coils and three webs; dice and spyglass not held, designed without. Lantern floor's ArrowRack is 2 m tall:
+  judge by picture at the next run.
