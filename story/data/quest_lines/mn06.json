@@ -7,8 +7,8 @@
     "prompt": "You said you would find me a way to Gideon.",
     "lines": [
      "I did. Gideon is the relic-dealers' city on the western frontier. Go down to the root landing under our city tree and find Cheeval-Xu, the root-tender. He takes riders on the rootworm for twenty-five gold.",
-     "The worm comes up in the Hist garden outside Gideon's south wall. From the garden, walk north through the Causeway Gate into the city. Beyond the gate you will walk past Twyllbek, a ruin of white stone that the Ayleid elves left behind.",
-     "Past the ruin lies a paved court, the Spice market. The dealer who is selling the 'Eye of Argonia' has his stall there. I expect his Eye is glass, as most of them are. What I want from you is where it came from.",
+     "The worm comes up in the Hist garden outside Gideon's south wall. From the garden, walk north through the Causeway Gate into the city. The arena stands in that south part of the town, near the white Ayleid ruin of Twyllbek.",
+     "The dealer who is selling the 'Eye of Argonia' has the stall in the south yard of Gideon's arena. I expect his Eye is glass, as most of them are. What I want from you is where it came from.",
      "There is a road overland as well. It is a long way. I will not send a new apprentice of the order that far on foot yet."
     ],
     "facts": []
@@ -146,7 +146,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "Ovinius Calo. I buy old things from the people who find them, then sell them on from this stall in the Spice market.",
+     "Ovinius Calo. I buy old things from the people who find them, then sell them on from this stall in the south yard of Gideon's arena.",
      "My family came here from the Nibenay, the eastern half of Cyrodiil, two hundred years ago. We've traded in Gideon ever since."
     ],
     "facts": []

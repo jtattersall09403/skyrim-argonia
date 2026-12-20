@@ -291,9 +291,11 @@ placements:
 - ref: door.mn06.hatch
   kind: door
   formKey: imperial-ruin-m25-m85:door:WatchCellar
+  enabled: true
   placeName: South Watch Cellar
 - ref: marker.mn06.place
   kind: marker
+  formKey: imperial-ruin-m25-m85:ref:imperial-ruin-m25-m85.LOOK011XCPLACE
   name: Gideon South Watch
   placeName: Gideon South Watch
   anchor:
@@ -302,6 +304,7 @@ placements:
     need: the place itself, known as Gideon South Watch
 - ref: npc.mn.nesh-deeka
   kind: person
+  formKey: helstrom:actor:helstrom.70XB8VD8S4A3J2CHESHXF26B2C
   name: Nesh-Deeka
   anchor:
     place: helstrom
@@ -323,16 +326,11 @@ placements:
   placeName: Runners' Room
 - ref: npc.mn.ovinius-calo
   kind: person
-  base:
-    kind: template_person
-    id: 'new: Imperial male merchant in a dealer''s good coat'
   anchor:
     place: gideon
     rule: navmesh
-    need: behind the relic dealer's stall in the Spice market (the city kit's pitch "relic dealer's stall"), the paved
-      court north-east of the white Twyllbek ruins
+    need: behind the counter of the stall in the south yard of Gideon's arena (the city kit's built RimStall)
   name: Ovinius Calo
-  level: 6
   enabled: true
 - ref: thing.mn06.glass-eye
   kind: thing
@@ -343,7 +341,7 @@ placements:
   anchor:
     place: gideon
     rule: surface
-    need: on the counter of the relic dealer's stall in the Spice market
+    need: on the counter of the stall in the south yard of Gideon's arena
   owner: npc.mn.ovinius-calo
   enabled: true
 - ref: thing.mn06.south-watch-note
@@ -367,7 +365,6 @@ placements:
       room"), carrying the chest's key
   name: Smuggler Boss
   level: 12
-  hostile: true
   enabled: true
 - ref: npc.mn06.cellar-keeper
   kind: person
@@ -384,7 +381,6 @@ placements:
       behind him in the light and the drain's arch into the strongroom lies ahead of him but far off
   name: Delta Smuggler
   level: 8
-  hostile: true
   enabled: true
 - ref: thing.mn06.cellar-tally
   kind: thing
@@ -447,15 +443,11 @@ placements:
   enabled: true
 - ref: npc.mn.neetra-lai
   kind: person
-  base:
-    kind: template_person
-    id: 'new: Argonian female elder, a guide'
   anchor:
     place: giovesse
     rule: navmesh
     need: at the keykeeper's shelter on the common of the three huts on Castle Road, below the castle
   name: Neetra-Lai
-  level: 5
   enabled: true
 hooks:
 - thing: thing.mn06.south-watch-note
@@ -531,13 +523,13 @@ stages:
 - id: 10
   place: gideon
   journal: text.journal.mn06.10
-  sends: {"from": "helstrom", "to": "gideon", "lines": ["topic.mn06-way", "topic.mn06-rootworm"], "routes": [[{"by": "rootworm", "to": "gideon", "fare": 25}, {"by": "foot", "to": "gideon", "note": "from the Hist garden north through the Causeway Gate, past the white Twyllbek ruins, to the Spice market"}], [{"by": "foot", "to": "gideon", "note": "the on-foot way: Nesh-Deeka's line gives it from the world's road data once the places are in (directions facts helstrom gideon)"}]]}
-  journalText: "Nesh-Deeka told me how to reach Gideon. Cheeval-Xu, the root-tender at the landing under Helstrom's city tree, takes riders on the rootworm for twenty-five gold, and the worm comes up in the Hist garden outside Gideon's south wall. From the garden I should go north through the Causeway Gate in that wall, past the white Ayleid ruins of Twyllbek, to the paved court of the Spice market, and find the dealer who is selling an 'Eye of Argonia'. Nesh-Deeka said that most such eyes are glass, and she wants to know where this one came from."
+  sends: {"from": "helstrom", "to": "gideon", "lines": ["topic.mn06-way", "topic.mn06-rootworm"], "routes": [[{"by": "rootworm", "to": "gideon", "fare": 25}, {"by": "foot", "to": "gideon", "note": "from the Hist garden north through the Causeway Gate to the stall in the south yard of Gideon's arena"}], [{"by": "foot", "to": "gideon", "note": "the on-foot way: Nesh-Deeka's line gives it from the world's road data once the places are in (directions facts helstrom gideon)"}]]}
+  journalText: "Nesh-Deeka told me how to reach Gideon. Cheeval-Xu, the root-tender at the landing under Helstrom's city tree, takes riders on the rootworm for twenty-five gold, and the worm comes up in the Hist garden outside Gideon's south wall. From the garden I should go north through the Causeway Gate in that wall and find the dealer at the stall in the south yard of Gideon's arena, the one who is selling an 'Eye of Argonia'. Nesh-Deeka said that most such eyes are glass, and she wants to know where this one came from."
   objectives:
   - id: dealer
     text: text.objective.mn06.dealer
-    objectiveText: Find the dealer selling the Eye of Argonia in Gideon's Spice market.
-    target: npc.mn.ovinius-calo, npc.mn.cheeval-xu
+    objectiveText: Find the dealer selling the Eye of Argonia at the stall in the south yard of Gideon's arena.
+    target: npc.mn.ovinius-calo, npc.mn.cheeval-xu, thing.mn06.south-watch-note
     completeWhen:
       questStage:
       - quest.main.mn06
@@ -563,11 +555,6 @@ stages:
   - to: 20
     when:
       flag: flag.mn06.note-read
-  - to: 30
-    when:
-      hasItem:
-      - thing.mn.eye-setting
-      - 1
   failForward:
   - to: 95
     when:
@@ -599,7 +586,7 @@ stages:
       which lies at the Root; an "Eye of Argonia" is for sale in Gideon, and Nesh-Deeka wants to know if it is real. The
       hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees''
       roots meet under the sea, before the Unbound do.'
-    next: Ride the rootworm from Helstrom's city tree to Gideon's Hist garden and find the dealer in the Spice market.
+    next: Ride the rootworm from Helstrom's city tree to Gideon's Hist garden and find the dealer at the stall in the south yard of Gideon's arena.
     ways: Ask the dealer about the Eye. He will tell the truth about it to a little persuasion (Speech) or for 20 gold;
       or his note can be lifted from his pocket (Pickpocket) and read.
     carriers:
@@ -630,7 +617,7 @@ stages:
   - id: keykeeper
     text: text.objective.mn06.keykeeper
     objectiveText: Ask the old keykeeper of Giovesse the way into the smugglers' cellar.
-    target: npc.mn.neetra-lai
+    target: npc.mn.neetra-lai, thing.mn.eye-setting
     completeWhen:
       questStage:
       - quest.main.mn06
@@ -716,7 +703,7 @@ stages:
   - id: setting
     text: text.objective.mn06.setting
     objectiveText: Take the old silver setting from the smugglers' chest in the cellar under Gideon South Watch.
-    target: thing.mn06.chest, door.mn06.hatch, npc.mn.south-watch-boss
+    target: thing.mn06.chest, door.mn06.hatch, npc.mn.south-watch-boss, thing.mn.eye-setting
     completeWhen:
       questStage:
       - quest.main.mn06
@@ -942,8 +929,8 @@ topics:
   intent: 'Nesh-Deeka, in the Runners'' Room, once the player is a Voh-Vastei (MN05 at 90). Tells: the way to Gideon,
     the relic-dealers'' city on the western frontier. Cheeval-Xu at the root landing under Helstrom''s city tree takes
     riders on the rootworm for twenty-five gold; the worm comes up in the Hist garden outside Gideon''s south wall. From
-    the garden go north through the Causeway Gate, past the white Ayleid ruins of Twyllbek, and the Spice market is the
-    paved court beyond them, where the dealer selling the "Eye of Argonia" keeps his stall. She gives the overland way
+    the garden go north through the Causeway Gate; the arena stands in that south part of the town, near the white Ayleid
+    ruin of Twyllbek, and the dealer selling the "Eye of Argonia" has the stall in the south yard of Gideon''s arena. She gives the overland way
     too, by the road (its legs from the travel network''s road data once the places are in), but would not send a
     Voh-Vastei that far on foot yet. Find out where the Eye came from; most are glass. Checks: nothing. Does: sets stage 10.'
   uses: []
@@ -1006,9 +993,8 @@ topics:
   - 10
   - 20
   - 30
-  - 90
   essential: false
-  intent: 'Ovinius Calo, a dealer in old things at his stall in the Spice market; his family came from the Nibenay two hundred
+  intent: 'Ovinius Calo, a dealer in old things at the stall in the south yard of Gideon''s arena; his family came from the Nibenay two hundred
     years ago. Does: nothing.'
   new: true
 - id: topic.mn-the-collector
@@ -1017,7 +1003,6 @@ topics:
   stages:
   - 25
   - 30
-  - 90
   essential: false
   intent: 'Ovinius. Tells: Ennodius Vanin, an Imperial relic-hunter who has chased the Eye of Argonia for twenty years;
     courteous, rich, and he tells what he learns to whoever pays him. He passed through Gideon a few days ago. Does: nothing.'
@@ -1109,7 +1094,6 @@ topics:
   stages:
   - 25
   - 30
-  - 90
   essential: false
   intent: 'Neetra-Lai, the old keykeeper of Giovesse: she has held the castle''s door-keys since it was closed, and
     the squatters of the three huts listen to her; she guides visitors round the marsh for coin. Does: nothing.'
@@ -1157,7 +1141,6 @@ topics:
   - 20
   - 25
   - 30
-  - 90
   essential: false
   intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel of Hist amber. The old priest-kings cut it from solid sap, and the trees make none now; it lies at the Root, the place under the sea where the
     roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound
