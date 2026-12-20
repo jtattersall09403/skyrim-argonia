@@ -27,6 +27,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
 from collections import defaultdict
 from functools import lru_cache
@@ -452,6 +453,7 @@ def piers(G, W: dict, piece: dict, origin, yaw: float, rid: str, out: list) -> N
         return
     foot = origin[2] + span_z(piece["model"])[0]
     lo, hi, _ = span_z(W["pier"]["model"])
+    G = FIN.setdefault(id(G), finished(G))     # the bed the roads leave, as the check judges a leg's footing
     m = rotation(0.0, 0.0, yaw)
     for lx, ly in leg_feet(piece["model"]):
         x, y, _ = np.asarray(origin, float) + m @ np.array([lx, ly, 0.0])
@@ -547,6 +549,7 @@ KITDIR = REPO / "out/newworld/roadpieces-kit"   # each road's settle input and t
 KIT_WIDTH = 5.8          # settle samples the land across this (the kit's widest road); the body's own 6.9 m edges are
                          # measured apart (cross_faults)
 KIT_GRID = 1.0           # the land grid handed to settle, metres
+BEND_CLEAR = 25.0             # metres each side of a bend the kit refused inside a crossing that no plan station keeps
 KIT_LIMIT = 0.08              # the kit settle's own steepest grade (roadway.settle limit=.08)
 KIT_DRY = 0.3            # a made reach's least height over the water (settle `dry`), the boardwalk's own deck
 
@@ -594,13 +597,26 @@ def kit_level(G, P: dict, b: dict, rid: str, s: np.ndarray) -> dict | None:
         keep = ~near[idx]
         keep[[0, -1]] = True
         line = line[keep]
-    (d / "route.json").write_text(json.dumps({"road_id": rid, "line": line.round(3).tolist(), "width": KIT_WIDTH,
-                                              "lift": LIFT / UPM, "limit": KIT_LIMIT, "dry": KIT_DRY, "body": skirt(P), "seat": overhang(P),
-                                              "foot": min(b["length"] for b in P["bodies"]) + overhang(P),
-                                              "stock": stock(W)}))
-    subprocess.run([str(rk.KITPY), "-B", str(Path(__file__).with_name("roadpieces_kit.py")), str(d),
-                    str(rk.KIT / "kits/core")], check=True, cwd=str(d))
-    K = json.loads((d / "settled.json").read_text())
+    for _ in range(4):
+        # a crossing the kit finds spanning a bend is drawn straight: the plan stations within BEND_CLEAR of where it
+        # bends are dropped (the road's ends kept), so the chord between its landings runs straight and the bend
+        # falls on the land before or after it, inside the road's own corridor
+        (d / "route.json").write_text(json.dumps({"road_id": rid, "line": line.round(3).tolist(), "width": KIT_WIDTH,
+                                                      "lift": LIFT / UPM, "limit": KIT_LIMIT, "dry": KIT_DRY, "body": skirt(P), "seat": overhang(P),
+                                                      "foot": min(b["length"] for b in P["bodies"]) + overhang(P),
+                                                      "stock": stock(W)}))
+        subprocess.run([str(rk.KITPY), "-B", str(Path(__file__).with_name("roadpieces_kit.py")), str(d),
+                        str(rk.KIT / "kits/core")], check=True, cwd=str(d))
+        K = json.loads((d / "settled.json").read_text())
+        bent = re.match(r"crossing spans a bend at chainage ([0-9.]+)", K.get("refused", ""))
+        if not bent or len(line) <= 2:
+            break
+        c_ = np.r_[0.0, np.cumsum(np.hypot(*np.diff(line, axis=0).T))]
+        keep = np.abs(c_ - float(bent.group(1))) > BEND_CLEAR
+        keep[[0, -1]] = True
+        if keep.all():
+            break
+        line = line[keep]
     if "refused" in K:
         KIT_REFUSED.append([rid, K["refused"]])
         return None
@@ -1435,9 +1451,12 @@ def check_faults(G, P, refs: list[dict]) -> list[str]:
         elif r["cls"] == "road_boardwalk":
             w = next(w for w in P["wet"].values() for k in ("end", "middle") if w[k]["model"] == r["model"])
             piece = w["end"] if w["end"]["model"] == r["model"] else w["middle"]
-            if abs(r["z"] + piece["deck"] - (G.water + DECK_OVER)) > 2 and \
-                    float(G.z(o[:1], o[1:2])[0]) < r["z"] + legs(r["model"]) - 2 and \
-                    sum(1 for q in refs if q["cls"] == "road_pier" and abs(q["x"] - o[0]) < 200 and abs(q["y"] - o[1]) < 200) < 2:
+            # off the water's deck height, every leg stands in the land or on a piling under its own foot
+            feet = [o[:2] + rotation(0.0, 0.0, rot[2])[:2, :2] @ np.array(f) for f in leg_feet(r["model"])]
+            footed = all(float(G.z(f[:1], f[1:2])[0]) >= r["z"] + legs(r["model"]) - 2 or
+                         any(q["cls"] == "road_pier" and math.hypot(q["x"] - f[0], q["y"] - f[1]) < 60 for q in refs)
+                         for f in feet)
+            if abs(r["z"] + piece["deck"] - (G.water + DECK_OVER)) > 2 and not footed:
                 out.append(f"{at}: deck neither at {DECK_OVER / UPM:.2f} m over the water nor on legs or piers reaching the land")
             if float(G.z(o[:1], o[1:2])[0]) > r["z"] + piece["deck"]:
                 out.append(f"{at}: the land stands over its deck")

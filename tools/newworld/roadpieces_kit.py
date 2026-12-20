@@ -49,7 +49,10 @@ def schedule(line, body, freeboard=0.3, seat=1.2, ends=12.0, rest=1.0, foot=12.4
     wet = (g < freeboard) & (fine > ends) & (fine < total - ends)
     # a landing stands where the land under the whole skirt rests within `rest` of the land at the centre: a bank's
     # wall beside the road (a gorge's edge running obliquely) is still the crossing, never under a piece's skirt
-    bad = ((across[len(across) // 2] - g) > rest) | (g < freeboard)
+    # a hillside the road climbs out of the water is cut to the road (the bed), so a side fall counts only on the low
+    # bank, where the centre land stands within 2 `rest` of the water
+    mid = across[len(across) // 2]
+    bad = (((mid - g) > rest) & (mid < freeboard + 2 * rest)) | (g < freeboard)
     edges = np.flatnonzero(np.diff(np.r_[0, wet.astype(int), 0]))
     found = []
     for i, j in zip(edges[::2], edges[1::2]):
@@ -79,6 +82,12 @@ def lower_decks(st, cr, lift, limit, clear):
         q, _ = roadway.along(st[:, :2], np.array([k["from"] - 3.0, k["to"] + 3.0]))
         banks = sampler(*q.T)
         deck = max(float(banks.min()) + lift, clear)
+        # never under the land it crosses: a reach along a shore whose outer edge is wet but whose centre climbs the
+        # bank holds its deck over the highest centre land inside its landings
+        p_ = roadway.STOCK[k["kind"]]["pitch"] + roadway.LANDING    # the end bays rest on the banks: not counted
+        inner = np.linspace(k["from"] + p_, k["to"] - p_, max(2, int((k["to"] - k["from"]) / 0.5) + 1))
+        qi, _ = roadway.along(st[:, :2], inner)
+        deck = max(deck, float(sampler(*qi.T).max()) + lift)
         # each landing moved out along the road to the bank's lip, where the land comes up to the deck less the lift:
         # the span takes the difference in bays, so no approach is carried on fill beside a landing
         for end, sgn in (("from", -1.0), ("to", 1.0)):
