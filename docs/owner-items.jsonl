@@ -399,3 +399,5 @@
 {"kind": "item", "issue": 132, "k": 1, "comment": 7870127897, "date": "2026-12-19", "item": "Option 3 (Precision for all 20 creature blocks). No agent walk for this: tell me where to go in game (add to the Argonia travel power as a new section) and I'll test the feel myself.", "state": "doing", "commit": "7fda6d829", "confirm": "", "note": ""}
 {"kind": "ack", "issue": 131, "at": "2026-12-19T16:05:13Z", "url": ""}
 {"kind": "ack", "issue": 132, "at": "2026-12-19T16:05:25Z", "url": ""}
+{"kind": "item", "issue": 131, "k": 41, "comment": 7870403353, "date": "2026-12-19", "item": "Increase the frequency of hostile creature encounters in all danger bands, including along roads and paths and in general; exploring still feels too boring and fights are not often enough; compare with research on what this is like for Breath of the Wild and Tears of the Kingdom.", "state": "open", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 131, "at": "2026-12-20T09:37:53Z", "url": ""}
