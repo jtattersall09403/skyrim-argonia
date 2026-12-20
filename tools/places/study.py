@@ -26,14 +26,17 @@ OUT = Path.home() / ".argonia" / "studies"
 FULL = """Edit this image: it is an empty space of a game, {room_what}. Keep the camera and everything built exactly \
 as it is (walls, floor, ceiling, openings, stairs and every fixed fitting); add only what stands, lies and hangs in it.
 
-What this place is and whose: {what}
-{happens}
-Dress it with ONLY things from this list (nothing else):
+What this place is, whose, and what happens here: {what}
+
+Dress it with ONLY things from this list (nothing else; fire, flame and the light they give are not things and are \
+always allowed):
 {pieces}
+
+Light: {light}
 
 The walls matter most: dress them first, then what stands on the floor, then what lies on surfaces. Group things as \
 the people who use this place would, each thing by what it belongs with; keep every way through, every opening and \
-every stair clear. Same game-render look and light as the image. No people."""
+every stair clear. Same game-render look as the image, lit by its own fires and lamps, clearly readable. No people."""
 
 WALLS = """Edit this image: it is an empty space of a game, {room_what}. Keep the camera and everything built exactly \
 as it is. Add ONLY what hangs on or stands against its walls, from this list and nothing else:
@@ -41,8 +44,10 @@ as it is. Add ONLY what hangs on or stands against its walls, from this list and
 
 What this place is and whose: {what}
 
+Light: {light}
+
 Grouped as the people who use it would, at the heights they use, nothing in the ways through. Same game-render look \
-and light as the image. No people."""
+as the image, lit by its own fires and lamps, clearly readable. No people."""
 
 
 CARRIED = """Edit this image: it is a furnished space of a game, {room_what}. Keep the camera and everything in it \
@@ -50,13 +55,15 @@ exactly as it is: every wall, opening, stair and every thing that stands, lies o
 Change only this:
 {changes}
 
-What this place is and whose: {what}
-{happens}
-Anything added comes ONLY from this list (nothing else):
+What this place is, whose, and what happens here: {what}
+
+Anything added comes ONLY from this list (nothing else; fire, flame and their light are always allowed):
 {pieces}
 
+Light: {light}
+
 Grouped as the people who use this place would; every way through, opening and stair kept clear. Same game-render \
-look and light as the image. No people."""
+look as the image, lit by its own fires and lamps, clearly readable. No people."""
 
 
 def _section(text: str, *names: str) -> str:
@@ -89,16 +96,48 @@ def plain(line: str) -> str:
     return "- " + "; ".join(out) if out else ""
 
 
-def prompts(plan: str, pieces: str, room_what: str, carried: bool = False) -> dict[str, str]:
-    """The whole-space and the walls-only prompt for one view, from the plan's own answers (its sections "What it is
-    and whose" and "What happens here", as room-programme asks them of any place: a bakery, a wreck's hold, a Xanmeer
-    chamber) and its held pieces (one line each; the wall ones under a heading starting "Wall"). Nothing is assumed
-    of the place: no household, hearth, bed or table unless the plan says so."""
+FIRES = ("hearth", "fireplace", "oven", "brazier", "burner", "forge", "fire pit", "campfire", "cook fire")
+LAMPS = ("candle", "sconce", "lantern", "lamp", "chandelier", "torch")
+DARK = ("dark", "no flame", "nobody tends", "no one tends", "unlit", "no fire")
+
+
+def notes_out(text: str) -> str:
+    """The plan's words with our working notes taken out (rules, sources, file paths, rows, quotes of the lore), its
+    editor and form ids put into plain words: the generator gets what the room is, never how we decided it."""
+    keep = []
+    for sent in re.split(r"(?<=\.)\s+", text):
+        if re.search(r"\b(rules?|measured|sources?|row \d+|census|\w+\.(md|py|json|jsonl|esm|esp|esl))\b|\w+:\d+|\"",
+                     sent, re.I):
+            continue
+        keep.append(sent.strip(" -"))
+    return plain(" ".join(k for k in keep if k)).lstrip("- ")
+
+
+def light_of(plan: str, lines: list[str], fittings: list[str] = ()) -> str:
+    """The light section: every fire and lamp a user would have burning, said lit in plain words, from the plan's own
+    light section, the held pieces and the room's fittings; or dark, and why, where the plan says nobody tends a
+    flame."""
+    said = _section(plan, "light")
+    if said and any(w in said.lower() for w in DARK):
+        return f"dark: {notes_out(said)}. Only what the image's own openings let in."
+    words = " ".join([plan.lower(), *(ln.lower() for ln in lines), *(f.lower() for f in fittings)])
+    out = [f"a fire burning in the {f}" for f in FIRES if f in words]
+    out += [f"every {lamp} lit" for lamp in LAMPS if lamp in words]
+    if not out:
+        return "lit by daylight through its openings and one lamp where people work."
+    return "; ".join(out) + ". Wood, pots and tools that belong to a fire stand beside it or hang over it, never in its mouth."
+
+
+def prompts(plan: str, pieces: str, room_what: str, carried: bool = False,
+            fittings: list[str] = ()) -> dict[str, str]:
+    """The whole-space and the walls-only prompt for one view, from the plan's section "In plain words" (what the
+    room is, whose and what happens there, for any place: a bakery, a wreck's hold, a Xanmeer chamber), its light
+    (light_of) and its held pieces in plain words (one line each; the wall ones under a heading starting "Wall"; the
+    lacks left out). Nothing is assumed of the place: no household, hearth, bed or table unless the plan says so."""
     first = plan.strip().splitlines()[0].lstrip("# ") if plan.strip() else ""
-    what = _section(plan, "what it is", "what is it", "whose", "who") or first
-    happens = _section(plan, "what happens", "happens", "use", "activities") or what
-    if happens == what:   # the plan has no section of its own for it: never say one thing twice
-        happens = ""
+    # the plan's own words for the generator: its section "In plain words" (what the room is, whose, what happens
+    # there, two or three sentences, no working notes); without it, only the room in a few words
+    what = _section(plan, "in plain words", "the room in plain words") or room_what or first
     lines, walls = [], []
     on = lacks = False
     for ln in pieces.splitlines():
@@ -109,13 +148,14 @@ def prompts(plan: str, pieces: str, room_what: str, carried: bool = False) -> di
             lines.append(plain(ln))
             if on:
                 walls.append(plain(ln))
-    happens = f"What happens here: {happens}\n" if happens else ""
+    what = notes_out(what) or room_what
+    light = light_of(plan, lines, fittings)
     if carried:   # a carried room studied as it stands: the plan's "What changes" is all that may change
         changes = _section(plan, "what changes", "changes") or "nothing is taken away; add only what the plan needs"
-        return {"full": CARRIED.format(room_what=room_what, changes=changes, what=what, happens=happens,
+        return {"full": CARRIED.format(room_what=room_what, changes=changes, what=what, light=light,
                                        pieces="\n".join(lines))}
-    return {"full": FULL.format(room_what=room_what, what=what, happens=happens, pieces="\n".join(lines)),
-            "walls": WALLS.format(room_what=room_what, what=what, pieces="\n".join(walls or lines))}
+    return {"full": FULL.format(room_what=room_what, what=what, light=light, pieces="\n".join(lines)),
+            "walls": WALLS.format(room_what=room_what, what=what, light=light, pieces="\n".join(walls or lines))}
 
 
 def key(place: str, room: str, view: str, plan: str, pieces: str, carried: bool = False) -> str:
@@ -141,6 +181,14 @@ def render(place: str, room: str, view: str, carried: bool = False, lit: bool = 
     return Path(png)
 
 
+def fittings(place: str, room: str) -> list[str]:
+    """The room's light fittings by editor id (`tools.places fittings`), or none where the tool cannot say."""
+    r = subprocess.run([sys.executable, "-m", "tools.places", "fittings", place, room], capture_output=True, text=True,
+                       timeout=600)
+    rows = [json.loads(ln) for ln in r.stdout.splitlines() if ln.startswith("{")]
+    return [plain(x["edid"]) for x in rows if x.get("edid")]
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="tools.places study")
     ap.add_argument("place")
@@ -162,7 +210,7 @@ def main(argv: list[str]) -> int:
     out = (a.out or OUT / a.place / a.room)
     out.mkdir(parents=True, exist_ok=True)
     c = a.as_carried
-    pr = prompts(plan, pieces, a.what or f"the room {a.room}", c)
+    pr = prompts(plan, pieces, a.what or f"the room {a.room}", c, fittings(a.place, a.room))
     for v in views:
         name = v if ":" not in v else "view" + hashlib.sha256(v.encode()).hexdigest()[:6]
         k = key(a.place, a.room, v, plan, pieces, c)

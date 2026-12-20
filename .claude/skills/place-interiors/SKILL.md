@@ -70,7 +70,10 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
 4. **Studies.** `python -m tools.places study <place> in <room> --plan <plan.md> --pieces <held.md> --view <view>`
    for each view that judges the room (the family reference says which), drawn lit (`--lit`, the tool's default) so
    shape reads: one generated image per view of the real
-   empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only; a carried room is studied as carried, not empty (starting point). A study is
+   empty room dressed (`study-full`) and one of its walls (`study-walls`), single views only. The tool writes each prompt from the plan's section "In plain words" (two or three
+   sentences: what the room is, whose, what happens there; no rules, sources or ids: the generator reads only that),
+   the held pieces in plain words, and the light: every fire and lamp its users would have burning said lit (fire
+   and flame always allowed), or dark and why from the plan's "Light" section; a carried room is studied as carried, not empty (starting point). A study is
    inspiration for composition, grouping, fullness and what hangs on the walls, never a list of what must be there:
    a thing in it we do not hold, or the plan does not give a user, stays out. Studies are working files outside the
    repo and the game, never committed. The tool writes each view's image and prompts; the image model is

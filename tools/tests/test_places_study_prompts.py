@@ -1,15 +1,29 @@
 from tools.places import study
 
-PLAN = "# A room\n## Who lives here\nA poor baker.\n"
+PLAN = ("# A room\n## In plain words\nA poor baker's house and bakery; he bakes at dawn. Rule: culture first "
+        "(people.md row 28).\n## Who lives here\nNotes that never reach the generator.\n")
 HELD = ("## Large\n- CommonTable01 024CB9: work table, 213x103x63\n- BasicWoodenPlate01 031941, BasicTankard01\n"
-        "## Wall\n- HangingGarlicBraid 034D30\n## Lacks\n- baker's peel\n")
+        "- CookingSpitSm01, FirewoodPileSmall01\n## Wall\n- HangingGarlicBraid 034D30, ImpWallSconce\n"
+        "## Lacks\n- baker's peel\n")
 
 
-def test_prompt_in_plain_words_without_lacks_or_repeats():
+def test_prompt_in_plain_words_without_notes_or_lacks():
     p = study.prompts(PLAN, HELD, "a poor baker's house")
     full = p["full"]
     assert "- work table" in full and "basic wooden plate, basic tankard" in full
-    assert "024CB9" not in full and "213x103" not in full and "CommonTable01" not in full
-    assert "peel" not in full
-    assert "What happens here" not in full
+    for gone in ("024CB9", "213x103", "CommonTable01", "peel", "Rule", "people.md", "never reach"):
+        assert gone not in full
+    assert "he bakes at dawn" in full
     assert "hanging garlic braid" in p["walls"]
+
+
+def test_fires_and_lamps_said_lit_and_exempt():
+    full = study.prompts(PLAN + "## Parts\nThe hearth.\n", HELD, "a house")["full"]
+    assert "a fire burning in the hearth" in full and "every sconce lit" in full
+    assert "always allowed" in full and "never in its mouth" in full
+    assert "Same game-render look and light as the image" not in full
+
+
+def test_a_dark_place_says_dark():
+    plan = "# Hold\n## In plain words\nA wreck's hold.\n## Light\nDark: nobody tends a flame here.\n"
+    assert "Light: dark" in study.prompts(plan, HELD, "a hold")["full"]
