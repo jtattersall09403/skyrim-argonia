@@ -85,3 +85,85 @@ def test_a_wall_point_is_judged_against_the_plan_at_its_own_height():
     foot = interiors._plan_at_height(b, np.array([[24.0, 0.0, 10.0]]), 8.0, hull)
     belly = interiors._plan_at_height(b, np.array([[24.0, 0.0, 40.0]]), 8.0, hull)
     assert foot[0] < 0 < belly[0]
+
+
+def test_a_floor_thing_beds_where_the_kit_beds_its_own_and_nowhere_else_of_the_kits():
+    site = {"prefix": "ARGGid", "dir": None, "project": None}
+
+    def name(stem):
+        return layout.bed_name({"model": f"Argonia\\Gideon\\{stem}.nif"}, site)
+    assert name("ARGGidYardW4N0") is None and name("ARGGidApron2") is None       # a court's paving, a quay apron
+    assert name("ARGGidLaneW3N0") == "street with its pavement (LaneW3N0)"       # the owner keeps pavements free
+    assert name("ARGGidStoopSet") == "StoopSet" and name("ARGGidCoverRound") == "CoverRound"
+    assert name("ARGGidDoorFlagsSet") == "DoorFlagsSet" and name("ARGGidQuayFlight") == "QuayFlight"
+    assert name("UpperCrate01") is None                       # a thing of ours or a maker's is no kept piece
+    # at a place no kit built, a piece named as a way is kept free
+    assert layout.bed_name({"model": "x\\ImpBridge01.nif", "edid": None}, None) == "ImpBridge01"
+    assert layout.bed_name({"model": "x\\Crate01.nif", "edid": "Crate01"}, None) is None
+
+
+def _site_module():
+    import importlib.util
+    import pytest
+    pytest.importorskip("shapely")   # the kit's python holds it; ours may not
+    spec = importlib.util.spec_from_file_location("layout_site", layout.KIT_SIDE.with_name("layout_site.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_a_things_outline_is_its_real_triangles_from_above_not_the_box_round_them():
+    import numpy as np
+    LS = _site_module()
+    # an L of two slabs: the box round it holds the empty corner, the outline does not
+    def slab(x0, y0, x1, y1):
+        return [[(x0, y0, 0), (x1, y0, 0), (x1, y1, 0)], [(x0, y0, 0), (x1, y1, 0), (x0, y1, 0)]]
+    plan = LS.outline(np.array(slab(0, 0, 2, 0.5) + slab(0, 0, 0.5, 2), float))
+    assert abs(plan.area - 1.75) < 1e-3
+    stood = LS.standing(plan, [10.0, 0.0, 0.0, np.pi / 2])   # turned a quarter and moved
+    assert abs(stood.area - 1.75) < 1e-3 and abs(stood.bounds[0] - 8.0) < 1e-6 and abs(stood.bounds[2] - 10.0) < 1e-6
+
+
+def test_what_the_kit_keeps_clear_is_judged_against_the_outline_with_its_clearance():
+    import numpy as np
+    LS = _site_module()
+    sh = LS.sh
+    site = LS.Site.__new__(LS.Site)
+    site.kept = [("road/Toll Lane", sh.LineString([(0, 0), (10, 0)]), 1.9),
+                 ("Tenement 15/CatchFine/3295", sh.Point(5, 6), 1.24)]
+    site.tree, site.reach = sh.STRtree([b[1] for b in site.kept]), 1.9
+    crate = LS.outline(np.array([[(-.5, -.3, 0), (.5, -.3, 0), (.5, .3, 0)], [(-.5, -.3, 0), (.5, .3, 0), (-.5, .3, 0)]]))
+    assert site.blocked(LS.standing(crate, [5, 2.0, 0, 0]))[0] == "road/Toll Lane"       # at the cartway's edge
+    assert site.blocked(LS.standing(crate, [5, 5.2, 0, 0]))[0] == "Tenement 15/CatchFine/3295"   # by the drain
+    assert site.blocked(LS.standing(crate, [8, 4.0, 0, 0])) is None                     # the court's open paving
+    assert LS.plain("road/Toll Lane") == "the street Toll Lane"
+    assert LS.plain("entrance/Tenement 15/0") == "the door ground of Tenement 15"
+    assert LS.plain("Tenement 15/CatchFine/3295") == "CatchFine of Tenement 15"
+
+
+def test_a_kit_pitch_is_a_reserve_whose_open_side_is_a_things_front():
+    LS = _site_module()
+    site = LS.Site.__new__(LS.Site)
+    site.pitches = [dict(role="fish stall", zone="Fish court", position=[1, 2, 0.5, 0.3], size=[2.4, 1.4], actor=[1, 0, 0.5]),
+                    dict(role="fish stall", zone="Fish court", position=[8, 2, 0.5, 0.3], size=[2.4, 1.4], actor=[8, 0, 0.5])]
+    (a, actor), (b, _) = site.reserves()
+    assert a["id"] == "kit:fish stall" and b["id"] == "kit:fish stall 2"       # each its own name
+    assert a["extent"] == [2.4, 1.4, 1.0] and a["position"] == [1, 2, 0.5, 0.3] and actor == [1, 0, 0.5]
+
+
+def test_a_placed_thing_is_never_written_as_a_building():
+    m = dict(_piece(), kind="building")   # a wall sconce the catalogue files as a building
+    ref = layout.ref_of({"id": "sconce", "base": "B"}, {"position": [0.0, 0.0, 1.5, 0.0]}, m)
+    assert ref["kind"] == "static"
+
+
+def test_a_thing_in_a_pitch_steps_clear_of_kept_ground_by_how_far_it_reached_and_never_leaves_the_pitch():
+    LS = _site_module()
+    sh = LS.sh
+    site = LS.Site.__new__(LS.Site)
+    site.kept = [("road/Toll Lane", sh.LineString([(-5, 0), (5, 0)]), 1.9)]
+    site.tree, site.reach = sh.STRtree([b[1] for b in site.kept]), 1.9
+    table = sh.box(-0.5, 1.8, 0.5, 2.4)                      # 0.1 m into the street's clear ground
+    step = site.step_clear(table, sh.box(-0.7, 1.7, 0.7, 2.6))
+    assert abs(step[0]) < 1e-6 and 0.1 < step[1] < 0.13      # straight off it, by what it reached in
+    assert site.step_clear(table, sh.box(-0.7, 1.7, 0.7, 2.45)) is None   # no room in the pitch: refused, not forced

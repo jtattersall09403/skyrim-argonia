@@ -23,13 +23,31 @@ thing is set (its setting-things reference). What differs outside:
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
   its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
 - **Placing.** Each space is one layout file, as a room is (`place-interiors` step 6), with a `box` (the space's
-  corners in game units, drawn tight: the read costs memory by its area) and `points` (named spots of the space:
-  `from` is where a walker enters it; the others are the datums its things are placed by, each standing in the
-  open, off any wall). `python -m tools.places layout check <place> exterior <space>.layout.json`. Land, paving,
-  decks and steps are the floor; a wall is asked for as `wall` (the standing wall nearest the datum, at whatever
-  angle it runs, its plinth allowed for); makers' arrangements (`like`), `at`, `on`, `hung` and `from` serve as
-  indoors. Every walk, road, door's swing, arrival, drain and gully is kept free: a road or walk through the
-  space is given as a point of its own so the walking check proves it. A seam is dressed by `edge` (Bare ground).
+  corners in game units, drawn tight: the read costs memory by its area; a court of 14 m costs about 30 s and
+  1.5 GB) and `points` (named spots of the space: `from` is where a walker enters it; the others are datums its
+  things are placed by, each standing in the open, off any wall). First `python -m tools.places layout plan <place>
+  exterior --box x0,y0,x1,y1 --out <dir>` and read its drawing: the green wash is the open ground where a thing
+  may stand, the pink wash is ground no thing beds on, the red lines ring what is kept clear, and each green box is
+  a pitch. Then `layout check <place> exterior <space>.layout.json`.
+  - Where things stand. At a kit-built place the tool reads the kit's own survey. A thing beds only on a yard's or
+    court's own paving, a quay apron or open ground: never on a street's section (its cartway, its kerbs and its
+    raised pavement out to the house fronts), a stoop, a stair, a walk, a bridge, a door's flags or a cover. Its
+    real outline also stays clear of what the kit keeps free, by the kit's own clearances: each street, walk,
+    arrival, door's ground, font, seat, drain, gully and hatch. A refused thing says which of these it met; put it
+    by another relation on the green ground, never nearer the street. At any other place a piece named as a way (a
+    lane, a road, a kerb, a bridge, a stoop, a stair) is kept free the same way.
+  - Trade things (a stall, a cart, a table with its goods) go on the kit's pitches: `layout plan` lists them under
+    `reserves` with their size and zone; the thing `fills` the pitch by its role (the kit's attendant stands at its
+    open side, which is the thing's front), and its goods stand `at` it. A pitch listed under
+    `pitches_not_for_use` is one the kit set on a pavement: it is left empty, and its trade goes to the nearest
+    court that has a pitch or green ground, the place's design saying where. The kit's named spaces are datums
+    (`zone:<name>`, the spot a person arrives at, itself kept clear).
+  - `on_ways: [ids]` in the layout file lets a named thing stand on kept ground only where the place's design
+    writes the reason (a market stall on a lane closed for the market, cargo on a boat's deck).
+  - A wall is asked for as `wall` (the standing wall nearest the datum, at whatever angle it runs, its plinth
+    allowed for); makers' arrangements (`like`), `at`, `on`, `hung` and `from` serve as indoors. A road or walk
+    through the space is given as a point of its own so the walking check proves it stays open. A seam is dressed
+    by `edge` (Bare ground).
 - **Inspecting** adds the outdoor measures: `seams <place> --all` (below) and `draft bare` for grass through what
   is built.
 - **Light** first: every outdoor fitting already there lit (`place-light`, The fittings already there).

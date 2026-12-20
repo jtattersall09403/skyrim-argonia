@@ -2871,6 +2871,7 @@ def reseat_ops(place_id: str, changed: set, places: Path | None = None, bundles:
     `restoredoor` uses: each the leaf of the frame it now stands in, at that frame's maker's pose; a door with no frame
     keeps its own source row's leaf where it stands. (ops, refused, done): ref.move ops for the doors that move, the
     doors no maker's pair decides (to do by hand), and a line for each door seated."""
+    from tools.places import layout
     from tools.places.look import verbs
     ops, refused, done = [], [], []
     if not changed:
@@ -2881,7 +2882,9 @@ def reseat_ops(place_id: str, changed: set, places: Path | None = None, bundles:
         except (FileNotFoundError, OSError):     # a place whose sources are not in this tree (a test's): nothing to seat
             continue
         ids = {r.get("id") for r in refs if r.get("id") in changed or r.get("src") in changed}
-        moved = [r for r in refs if r.get("id") in ids and r.get("pos") and r.get("kind") in BUILT]
+        # what the placing tool put in a room (`layout`: a sconce, a shelf, a table) is furnishing, never a surround
+        moved = [r for r in refs if r.get("id") in ids and r.get("pos") and r.get("kind") in BUILT
+                 and not layout.OURS.search(str(r["id"]).split(".")[-1])]
         for d in doors_of(refs):
             if not d.get("pos"):
                 continue

@@ -49,8 +49,12 @@ if job.get("shell"):   # a room the kit built: its own baked triangles (drawn an
     city = nav.read(atlas / "city.json")
     T = {m: np.asarray(nav.geometry(atlas, city, m)) for m in ("render", "collision")}
 else:   # any other room: its real triangles as our scene holds them, its doors' arrivals the stations
-    T = {"render": np.load(job["tris"])["tris"].astype("f")}
+    _room = np.load(job["tris"])
+    T = {"render": _room["tris"].astype("f")}
+    LABEL = _room["label"] if "label" in _room else None   # per triangle: 0 a bed, else a kept piece's number
     room = dict(arrival=job["arrival"], checks=job.get("checks") or {}, routes={}, reserves=[])
+if job.get("shell"):
+    LABEL = None
 N_ROOM = len(T["render"])   # the room's own fabric, before what already stands in it
 if job.get("extra"):
     got = np.load(job["extra"])["tris"].astype("f")
@@ -221,9 +225,9 @@ def box_hits(slot, base=BASE):
     return n
 
 
-def surface(t, x, y, z, w, d, a):
+def surface(t, x, y, z, w, d, a, bounds=None):
     """The highest face of t under the footprint's centre and four inner corners, none over 0.3 m above z."""
-    lo, hi = t.min(1), t.max(1)
+    lo, hi = bounds if bounds is not None else (t.min(1), t.max(1))
     c, s = math.cos(a), math.sin(a)
     r = math.hypot(w, d) / 2
     ids = np.flatnonzero((lo[:, 0] <= x + r) & (hi[:, 0] >= x - r) & (lo[:, 1] <= y + r) & (hi[:, 1] >= y - r)
@@ -245,16 +249,18 @@ def surface(t, x, y, z, w, d, a):
 
 
 FLOOR = None
+FLOOR_B = None   # its triangles' reach, measured once: an outdoor space holds a million of them
 
 
 def under(x, y, z, w, d, a):
     """The room's floor under a footprint."""
-    global FLOOR
+    global FLOOR, FLOOR_B
     if FLOOR is None:   # the faces that look up: a floor, a slab, a tread, a counter's top
         t = T["render"]
         n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
         FLOOR = t[np.abs(n[:, 2]) > 0.7 * np.linalg.norm(n, axis=1).clip(1e-12)]
-    return surface(FLOOR, x, y, z, w, d, a)
+        FLOOR_B = (FLOOR.min(1), FLOOR.max(1))
+    return surface(FLOOR, x, y, z, w, d, a, FLOOR_B)
 
 
 def person(name, p):
@@ -290,6 +296,7 @@ if not job.get("shell"):   # our own stations stand on the surface truly under t
     room["arrival"] = _snap(room["arrival"])
     room["checks"] = {k: _snap(v) for k, v in room["checks"].items()}
 LEVEL = 0.12 if job.get("outdoors") else 0.03   # how far a footprint's bed may vary: paving and earth, or a floor
+STAND = 0.15 if job.get("outdoors") else 0.02   # the uneven bed a person's standing room allows under it
 WALL_OF: dict = {}
 
 
@@ -344,22 +351,48 @@ def own_walls(it):
 
 
 FACES: dict = {}
-WAY = None
-if job.get("ways"):
-    _w = np.load(job["ways"])["tris"].astype(float)
-    if len(_w):
-        _n = np.cross(_w[:, 1] - _w[:, 0], _w[:, 2] - _w[:, 0])
-        WAY = _w[np.abs(_n[:, 2]) > 0.7 * np.linalg.norm(_n, axis=1).clip(1e-12)]
-ON_WAY = "NO FREE place: it stands on a street or its pavement (a lane, kerb, bridge, stoop or stair is kept free): " \
-         "a pitch, a yard, a court or open ground"
+SITE = None    # the kit's own survey of the place's outdoors (layout_site.py), set below once the room is measured
+KEPT = "the kit keeps it free: a reserved pitch (`fills`), a yard's or court's open paving, or open ground; " \
+       "`on_ways` where the plan truly has it there"
 
 
-def on_way(s):
-    """Whether a floor thing's footprint rests on a street, its kerb or its pavement."""
-    if WAY is None or not len(WAY):
-        return False
+def bed_under(s):
+    """The kept piece a floor thing would be resting on (a lane with its pavement, a stoop, a stair, a cover), by
+    rays straight down from points over its real outline to the first face under each: None on a bed."""
+    if LABEL is None or not job.get("kept_names"):
+        return None
+    if "cloud" not in s:
+        points(s)
     x, y, z, a = s["position"]
-    return any(v is not None and abs(v - z) <= 0.2 for v in surface(WAY, x, y, z + 0.1, *own_size(s), a))
+    c, sn = math.cos(a), math.sin(a)
+    Q = s["cloud"][np.linspace(0, len(s["cloud"]) - 1, 96).astype(int)][:, :2]
+    o = np.column_stack((x + c * Q[:, 0] - sn * Q[:, 1], y + sn * Q[:, 0] + c * Q[:, 1], np.full(len(Q), z + 0.35)))
+    h = ROOM.run(np.ascontiguousarray(o, "f"), np.ascontiguousarray(np.tile((0, 0, -1), (len(o), 1)), "f"), output=1)
+    hit = (h["geomID"] >= 0) & (np.abs(h["tfar"] - 0.35) <= LEVEL + 0.06) & (h["primID"] < len(LABEL))
+    got = LABEL[h["primID"][hit]]
+    got = got[got > 0]
+    if not len(got):
+        return None
+    return job["kept_names"][int(np.bincount(got).argmax()) - 1]
+
+
+def kept_free(it, s):
+    """Why a floor thing may not stand here by the kit's own knowledge of the place, or None: what it would bed on,
+    then what the kit's ground dressing keeps clear, against the thing's real outline."""
+    if it.get("on") or it.get("hung") or it["id"] in job.get("on_ways", []):
+        return None
+    name = bed_under(s)
+    if name:   # the kit packs its built work into batches named Fixed...: the name says nothing to a reader
+        return "it would stand on " + ("the kit's built work (a stoop, a door's flags, a plinth, a cover)"
+                                       if name.startswith("Fixed") else f"a {name}" if name.startswith("street")
+                                       else f"the kit's {name}")
+    if SITE is not None:
+        if "plan" not in s:
+            s["plan"] = LS.outline(s["local"])
+        hit = SITE.blocked(LS.standing(s["plan"], s["position"]))
+        if hit:
+            return f"it stands in the clear ground of {LS.plain(hit[0])} ({hit[1]:.2f} m in)"
+    return None
 
 
 def wall_faces():
@@ -469,6 +502,8 @@ for p in job.get("keep_free") or []:
 RLO, RHI = T["render"].reshape(-1, 3).min(0), T["render"].reshape(-1, 3).max(0)
 if not job.get("outdoors"):
     wall_faces()
+ZONES: dict = {}
+PITCHES: list = []
 WINDOWS = []   # the kit's own daylight sockets: where its windows are
 if city is not None:
     for key, x, y, z, a, *_ in city["layout"]:
@@ -490,6 +525,7 @@ def before_window(s, d):
     return False
 
 slots: list[dict] = []
+FILLED: set = set()   # reserves a placed thing fills: taken, no longer kept empty (its group stands beside it)
 users: list[dict] = []
 WT: dict[str, np.ndarray] = {}
 BY: dict[str, dict] = {}
@@ -497,7 +533,8 @@ BY: dict[str, dict] = {}
 
 def own(s, o):
     """Volumes a thing may share space with: what it stands on, what stands on it, the reserve it fills."""
-    return s.get("on") == o["id"] or o.get("on") == s["id"] or "kit:" + str(s.get("fills")) == o["id"]
+    return s.get("on") == o["id"] or o.get("on") == s["id"] or "kit:" + str(s.get("fills")) == o["id"] \
+        or o["id"] == f"kit: attendant of {s.get('fills')}"   # who attends a filled pitch stands at the thing's own front
 
 
 def clashes(s, tri=None, first=False, people=True, skip=()):
@@ -518,7 +555,7 @@ def clashes(s, tri=None, first=False, people=True, skip=()):
             if first:
                 return out
     for q in (kit + users + stations) if people else ():
-        if own(s, q) or q["id"].startswith(s["id"] + " user"):
+        if own(s, q) or q["id"].startswith(s["id"] + " user") or q["id"] in FILLED:
             continue
         qx, qy, qz, _ = q["position"]
         qr = math.hypot(q["extent"][0], q["extent"][1]) / 2
@@ -546,6 +583,8 @@ def datum(name):
     if name == "centre":
         return [float((RLO[0] + RHI[0]) / 2), float((RLO[1] + RHI[1]) / 2), float(room["arrival"][2])]
     kind, _, key = name.partition(":")
+    if kind == "zone" and key in ZONES:   # a named space of the kit's: where a person arrives in it
+        return [float(v) for v in ZONES[key]["at"]]
     if kind == "check" and key in room.get("checks", {}):
         return [float(v) for v in room["checks"][key][:3]]
     if kind == "kit":
@@ -572,6 +611,8 @@ def seat(s):
     x, y, z, a = s["position"]
     sup = under(x, y, z + (0.5 if job.get("outdoors") else 0.1), *own_size(s), a)   # outdoors the ground rises
     ok = [v for v in sup if v is not None]
+    if job.get("timing"):
+        print(f"  seat {s['id']} at {[round(v, 2) for v in s['position'][:3]]}: under it {sup}", file=sys.stderr)
     if not ok:
         return ["nothing under it"]
     s["position"][2] = max(v for v in ok if v <= min(ok) + LEVEL) + 0.004
@@ -682,7 +723,7 @@ def group_ok(it, c):
             place(dict(t), m)
             why = "has no floor" if not stands(m) else "is in the room's fabric" \
                 if not off_wall(m, list(t.get("walls") or {})) else "meets something" \
-                if clashes(m, world(m), first=True, skip=(c["id"],)) else None
+                if clashes(m, world(m), first=True, skip=(c["id"],)) else kept_free(t, m)
             if why and job.get("timing"):
                 print(f"  group: {c['id']} at {[round(v, 2) for v in c['position']]}: {t['id']} at "
                       f"{[round(v, 2) for v in m['position']]} {why} ({hits_room(m)})", file=sys.stderr)
@@ -695,7 +736,7 @@ def group_ok(it, c):
             made.append(m)
             for u in t.get("users") or []:   # and the room its user stands in
                 q = person(f"{m['id']} user", user_spot(t, m, u))
-                if box_hits(q, base=0.02):
+                if box_hits(q, base=STAND):
                     GROUP_WHY[f"{t['id']} user has no room"] = GROUP_WHY.get(f"{t['id']} user has no room", 0) + 1
                     ok = False
                     break
@@ -747,6 +788,9 @@ def place(it, s):
         turn(DIRS[face])
     if it.get("fills"):
         q = next((q for q in kit if q["role"] == it["fills"]), None)
+        off = next((p for p, _ in PITCHES if p["role"] == it["fills"] and p.get("on")), None)
+        if q is None and off is not None:
+            return [f"NO FREE place: the kit set the pitch '{it['fills']}' on a {off['on']}; {KEPT}"]
         if q is None:
             raise SystemExit(f"layout: {it['id']} fills '{it['fills']}', and the kit reserved no such role here "
                              f"({sorted(q['role'] for q in kit)})")
@@ -757,8 +801,18 @@ def place(it, s):
                          + math.radians(float(it.get("turn") or 0.0))]   # its long side along the reserve's
         P = world(dict(s, position=[0, 0, 0, s["position"][3]])).reshape(-1, 3)
         s["extent"] = (P.max(0) - P.min(0)).tolist()
+        if SITE is not None and it["id"] not in job.get("on_ways", []):
+            # a pitch whose corner reaches the pavement: the thing stands in it clear of the pavement, moved straight
+            # off the kept ground by exactly how far it reached in, never out of its pitch
+            step = SITE.step_clear(LS.standing(s["plan"], s["position"]), LS.standing(
+                LS.sh.box(-q["extent"][0] / 2, -q["extent"][1] / 2, q["extent"][0] / 2, q["extent"][1] / 2),
+                q["position"]))
+            if step and (step[0] or step[1]):
+                s["position"][0] += step[0]
+                s["position"][1] += step[1]
+                notes.append(f"stood {math.hypot(*step):.2f} m off its pitch's middle, clear of what the kit keeps free")
         notes += seat(s)
-        if min(s["extent"][:2]) > min(q["extent"][:2]) + 0.12 or max(s["extent"][:2]) > max(q["extent"][:2]) + 0.2:
+        if min(e0[:2]) > min(q["extent"][:2]) + 0.12 or max(e0[:2]) > max(q["extent"][:2]) + 0.2:   # in its own frame
             notes.append(f"could not fit the reserve ({q['extent'][0]:.2f} x {q['extent'][1]:.2f} m): a smaller piece")
         return notes
     if it.get("hung"):   # on a wall at a height: its back to the wall's real face, clear of the room and of things
@@ -961,8 +1015,9 @@ def place(it, s):
                 seat(c)
             if not stands(c):
                 why = "no floor"
-            elif it["id"] not in job.get("on_ways", []) and on_way(c):
-                why = "on a street or its pavement"
+            elif (kf := kept_free(it, c)):
+                why = "kept free: " + kf.split(" (")[0].replace("it would stand on ", "").replace(
+                    "it stands in the clear ground of ", "")
             elif push(c, d0, things=False) is None:
                 why = "no wall"
             elif face0 is not None and not on_face(c, face0):
@@ -1041,7 +1096,7 @@ def user_spot(it, s, name):
     if name == "side":   # a seat is entered from its left or its right (its furniture marker's entry points):
         fr = OWN.get(it.get("front")) or OWN["-y"]   # either side free serves
         spots = [user_spot(dict(it, front=k), s, "front") for k, v in OWN.items() if abs(v[0] * fr[0] + v[1] * fr[1]) < 0.5]
-        return next((q for q in spots if not box_hits(person("try", q), base=0.02)), spots[0])
+        return next((q for q in spots if not box_hits(person("try", q), base=STAND)), spots[0])
     if name in ("front", "back"):   # before a cupboard's doors; behind a chair drawn up to a table
         f = turned(OWN.get(it.get("front")) or OWN["-y"], a)
         f = f if name == "front" else (-f[0], -f[1])
@@ -1054,6 +1109,21 @@ def user_spot(it, s, name):
     r = half + RADIUS + 0.06
     return [c[0] + f[0] * r, c[1] + f[1] * r, s["position"][2]]
 
+
+if job.get("site"):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import layout_site as LS  # noqa: E402 - ours, beside this file
+    _b = job["box_m"]
+    SITE = LS.Site(job["site"], _b[:2], _b[2:])
+    ZONES = SITE.zones
+    PITCHES = SITE.reserves()
+    for _q, _actor in PITCHES:   # the kit's reserved pitches: reserves here, their attendants kept room
+        _on = bed_under(dict(id=_q["id"], position=list(_q["position"]), local=box_mesh(*_q["extent"][:2], 0.5)))
+        if _on:   # the kit beds a pitch on a pavement too; the owner keeps pavements free: said, and not offered
+            _q["on"] = _on
+            continue
+        kit.append(_q)
+        stations.append(person(f"kit: attendant of {_q['role']}", _actor))
 
 # ---- every thing placed, each after what it is placed by
 todo = list(job["things"])
@@ -1077,6 +1147,9 @@ def new_slot(it):
         it["yaw_set"] = True
         P = world(s).reshape(-1, 3)
         s["extent"] = (P.max(0) - P.min(0)).tolist()
+    points(s)   # its points and its outline are measured once, here: every trial spot is a copy of this slot
+    if SITE is not None:
+        s["plan"] = LS.outline(s["local"])
     return s
 
 
@@ -1100,9 +1173,8 @@ while todo:
             s["position"][1] -= DIRS[w][1] * 0.01
         if not it.get("walls"):
             break
-    if not it.get("on") and not it.get("hung") and it["id"] not in job.get("on_ways", []) \
-            and not any(n.startswith("NO FREE") for n in notes) and on_way(s):
-        notes = notes + [ON_WAY]
+    if not any(n.startswith("NO FREE") for n in notes) and (kf := kept_free(it, s)):
+        notes = notes + [f"NO FREE place: {kf}; {KEPT}"]
     if it.get("optional") and not any(n.startswith("NO FREE") for n in notes):
         # a maker's member that does not stand clean here as he set it is left out and said, never forced
         tri = world(s)
@@ -1121,6 +1193,8 @@ while todo:
     BY[s["id"]] = s
     WT[s["id"]] = world(s)
     SEEN[s["id"]] = rays_of(WT[s["id"]])
+    if it.get("fills"):
+        FILLED.add("kit:" + it["fills"])
     for n, name in enumerate(it.get("users") or []):
         q = person(f"{s['id']} user {n + 1}", user_spot(it, s, name))
         sup = [v for v in under(q["position"][0], q["position"][1], q["position"][2], 0.9, 0.9, 0) if v is not None]
@@ -1139,7 +1213,7 @@ for s in slots:
             seen.add(key)
             pairs.append(dict(a=s["id"], b=oid, edges=n))
 badly = {p["a"] for p in pairs} | {p["b"] for p in pairs}
-blocked_users = [dict(id=q["id"], contacts=n) for q in users if (n := box_hits(q, base=0.02))]
+blocked_users = [dict(id=q["id"], contacts=n) for q in users if (n := box_hits(q, base=STAND))]
 for q in users:   # a user's standing room is also kept clear of every thing's real shape
     for s in slots:
         if not q["id"].startswith(s["id"] + " user") and in_box(WT[s["id"]], q):
@@ -1155,8 +1229,13 @@ res["datums"] = dict(walls={k: dict(a=f["a"], b=f["b"], length=f["length"], floo
                      arrival=[round(float(v), 2) for v in room["arrival"][:3]],
                      checks={k: [round(float(x), 2) for x in v[:3]] for k, v in (room.get("checks") or {}).items()},
                      reserves={q["role"]: dict(at=[round(float(x), 2) for x in q["position"][:3]],
-                                               size=[round(float(x), 2) for x in q["extent"][:3]]) for q in kit},
-                     views={k: [round(float(x), 2) for x in v[0][:3]] for k, v in (room.get("views") or {}).items()})
+                                               size=[round(float(x), 2) for x in q["extent"][:3]],
+                                               **({"zone": q["zone"]} if q.get("zone") else {})) for q in kit},
+                     views={k: [round(float(x), 2) for x in v[0][:3]] for k, v in (room.get("views") or {}).items()},
+                     zones={k: dict(at=[round(float(x), 2) for x in v["at"]], kind=v["kind"], purpose=v["purpose"])
+                            for k, v in ZONES.items()},
+                     kept_free=sorted(LS.plain(b[0]) for b in SITE.kept) if SITE is not None else [],
+                     pitches_not_for_use={q["role"]: f"the kit set it on a {q['on']}" for q, _ in PITCHES if q.get("on")})
 mesh = np.ascontiguousarray(np.concatenate([T["render"]] + solid), dtype="f")
 if city is not None:
     marks, lines = nav.programme(room, city)
@@ -1195,9 +1274,18 @@ Path(job["out"]).write_text(json.dumps(res, indent=1))
 if job.get("plan"):   # the measured plan: what is solid at knee and at chest height on each floor, every real shape
     from PIL import Image, ImageDraw
 
-    P = cloud(T["render"])
-    # the room is what joins the way in: a stray piece far off (a view prop outside a window) is not drawn
     az = float(room["arrival"][2])
+    PT, PL = T["render"], LABEL
+    PL_DRAWN = False
+    if job.get("outdoors"):   # an outdoor space is its box: only what stands in it near a person's height is drawn
+        _b = job["box_m"]
+        _zs = [az] + [float(s["position"][2]) for s in slots] + [float(q["position"][2]) for q in kit]
+        lo_, hi_ = B["render"]
+        _m = (hi_[:, 0] >= _b[0] - 1) & (lo_[:, 0] <= _b[2] + 1) & (hi_[:, 1] >= _b[1] - 1) & (lo_[:, 1] <= _b[3] + 1) \
+            & (hi_[:, 2] >= min(_zs) - 1.0) & (lo_[:, 2] <= max(_zs) + 2.2)
+        PT, PL = PT[_m], (PL[_m[:len(PL)]] if PL is not None else None)
+    P = cloud(PT)
+    # the room is what joins the way in: a stray piece far off (a view prop outside a window) is not drawn
     cell = np.floor(P[:, :2]).astype(int)
     band = (P[:, 2] > az + 0.3) & (P[:, 2] < az + 1.9)   # walls and furniture at a person's height, not a far plane
     occ = {tuple(c) for c in np.unique(cell[band], axis=0)}
@@ -1210,6 +1298,8 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
         seen.add(c)
         stack += [(c[0] + i, c[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if (c[0] + i, c[1] + j) in occ]
     xs, ys = [c[0] for c in seen], [c[1] for c in seen]
+    if job.get("outdoors"):
+        xs, ys = [math.floor(_b[0]), math.ceil(_b[2]) - 1], [math.floor(_b[1]), math.ceil(_b[3]) - 1]
     keep = (cell[:, 0] >= min(xs) - 1) & (cell[:, 0] <= max(xs) + 1) & (cell[:, 1] >= min(ys) - 1) \
         & (cell[:, 1] <= max(ys) + 1)
     P = P[keep]
@@ -1239,6 +1329,16 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
         arr = np.full((H, W, 3), 255, np.uint8)
         for a0, b0, col in ((fz - 0.15, fz + 0.2, (238, 228, 205)), (fz + 0.25, fz + 0.9, (175, 175, 175)),
                             (fz + 0.9, fz + 1.9, (70, 70, 70))):
+            if a0 > fz and PL is not None and PL.any():   # over the floor, under the walls: what no floor thing may
+                Q = cloud(PT[:len(PL)][PL > 0], 0.04)     # bed on (a street with its pavement, a stoop, a stair)
+                dot = np.zeros((H, W, 3), np.uint8)
+                stamp(dot, Q[(Q[:, 2] > fz - 0.6) & (Q[:, 2] < fz + 0.6)], (1, 1, 1))
+                no_bed = dot[:, :, 0] > 0
+                for _ in range(3):   # the points stand 4 cm apart: joined to a wash
+                    no_bed = no_bed | np.roll(no_bed, 1, 0) | np.roll(no_bed, -1, 0) | np.roll(no_bed, 1, 1) \
+                        | np.roll(no_bed, -1, 1)
+                arr[no_bed] = (arr[no_bed] * 0.45 + np.array((240, 150, 150)) * 0.55).astype(np.uint8)
+                PL, PL_DRAWN = None, True
             stamp(arr, P[(P[:, 2] > a0) & (P[:, 2] < b0)], col)
         here = [s for s in slots if fz - 0.4 <= s["position"][2] < fz + 2.6]
         for s in sorted(here, key=lambda s: s["position"][2]):   # each thing as its real shape seen from above
@@ -1269,8 +1369,27 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
                 pb = xy(f["b"][0] - f["into"][0] * 0.07, f["b"][1] - f["into"][1] * 0.07)
                 d.line([pa, pb], fill=(200, 60, 0), width=2)
                 d.text(xy(f["mid"][0] - f["into"][0] * 0.22, f["mid"][1] - f["into"][1] * 0.22), k, fill=(200, 60, 0))
+        if SITE is not None:   # what the kit's ground dressing keeps clear, each with its clearance
+            for _, shape, margin in SITE.kept:
+                for ring in LS.sh.get_parts(LS.sh.get_rings(shape.buffer(margin))):
+                    d.line([xy(*c) for c in ring.coords], fill=(235, 90, 90))
+            for k, v in ZONES.items():
+                d.text(xy(v["at"][0] + 0.1, v["at"][1] + 0.3), f"zone:{k}", fill=(150, 0, 0))
         for q in kit:
             box(q, (0, 140, 0), q["role"])
+        if SITE is not None and not SITE.open.is_empty:   # where a thing may stand: the open ground left clear
+            veil = Image.new("L", im.size, 0)
+            dv = ImageDraw.Draw(veil)
+            for part in LS.sh.get_parts(SITE.open):
+                if part.geom_type == "Polygon":
+                    dv.polygon([xy(*c) for c in part.exterior.coords], fill=70)
+                    for hole in part.interiors:
+                        dv.polygon([xy(*c) for c in hole.coords], fill=0)
+            vm = np.asarray(veil).copy()
+            if PL_DRAWN:
+                vm[no_bed] = 0
+            im.paste((60, 190, 90), mask=Image.fromarray(vm))
+            d = ImageDraw.Draw(im)
         for q in users:
             box(q, (230, 140, 0), "")
         for q in stations:
@@ -1285,7 +1404,9 @@ if job.get("plan"):   # the measured plan: what is solid at knee and at chest he
             d.text((xy(x, y)[0] - 20, xy(x, y)[1] - 5), s["role"], fill=(0, 0, 0))
         d.text((6, 6), f"{shell}, floor at {fz} m. Cream: floor. Light grey: solid 0.25 to 0.9 m up. Dark: 0.9 to "
                "1.9 m. Blue: each thing's real shape from above (teal: on another; red: to mend). Green: the kit's "
-               "reserves. Orange: a user's standing room. Purple: kept free. North up, a square a metre.",
+               "reserves. Orange: a user's standing room. Purple: kept free. Pink: no bed for a thing (a street with its "
+               "pavement, a stoop, a stair). Red lines: what the kit keeps clear. Green wash: the open ground of the kit's "
+               "spaces left clear, where a thing may stand. North up, a square a metre.",
                fill=(0, 0, 0))
         sheet.paste(im, (0, fi * H))
     sheet.save(job["plan"])

@@ -660,6 +660,10 @@ def test_a_changed_surround_has_its_doors_seated_again(monkeypatch):
     ops, refused, done = doors.reseat_ops("p", {"p.F"})
     assert len(ops) == 1 and ops[0]["after"]["base"] == "maker" and not refused and done
     assert doors.reseat_ops("p", {"p.X"})[0] == []          # a change elsewhere leaves the door alone
+    lay = dict(fr, id="p.LAY12AD2882A0PLACE", kind="static")   # a sconce the placing tool hung beside the door
+    monkeypatch.setattr(doors, "place_inputs", lambda *a, **k: ([d, fr, lay], {}, None))
+    assert doors.reseat_ops("p", {"p.LAY12AD2882A0PLACE"})[0] == []   # furnishing is no surround: the door stays
+    monkeypatch.setattr(doors, "place_inputs", lambda *a, **k: ([d, fr], {}, None))
     monkeypatch.setattr(doors, "source_leaf", lambda f: None)
     monkeypatch.setattr(doors, "own_leaf", lambda dd, b=None: None)
     assert doors.reseat_ops("p", {"p.F"})[1]                  # no maker's pair decides: named, never silent

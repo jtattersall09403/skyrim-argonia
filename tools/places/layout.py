@@ -32,9 +32,17 @@ w2, ... per floor, listed by `layout plan` with its ends, length and the way it 
 face's name serves in `walls` and `hung` (the thing stands within that face's own length, or is refused) and as a
 datum (the middle of the face, at its foot; `d` runs from there). A maker's member is dropped by its editor id
 (every one of that kind) or by its own id (`table.3`, as the check lists it); n, e, s, w stay as the outer wall on that side.
-Outdoors a street is kept free: nothing stands on the kit's lanes, roads, kerbs, pavements, bridges, stoops or
-stairs (a thing there is refused; things go on a pitch, a yard, a court or open ground); `on_ways: [ids]` in the
-layout file lets a named thing stand on one where the plan truly has it there (a market's stall on a closed lane).
+Outdoors a thing stands where the kit itself would stand one. At a kit-built place the kit's own survey is read
+(layout_site.py): what its ground dressing keeps free (each street's cartway, each walk, each space's arrival, each
+door's ground, its fonts, seats, drains, gullies, covers and hatches, with the clearance it keeps round each) is
+kept free of every floor thing's real outline, and a floor thing beds only on a yard's or court's own paving, a
+quay apron or open ground, found by rays down from its real outline: never on a lane piece (one street's whole
+section: its cartway, kerbs and the raised pavement out to the house fronts), a stoop, a stair, a walk, a bridge, a
+door's flags or a cover. The pitches the kit reserved for a stall, a cart or a table are listed by `layout plan`
+as reserves (`fills`, or the datum kit:<role>; one the kit set on a pavement is said so and is not for use), its named spaces as zone:<name>, and all are drawn on the plan. At
+any other place the pieces named as a way (lane, road, kerb, bridge, stoop, stair) are kept free the same way.
+`on_ways: [ids]` in the layout file lets a named thing stand there where the plan truly has it (a stall on a closed
+lane, cargo on a deck).
 `wall` in place of a name is the standing wall nearest the datum, at whatever angle it runs. `hung` is a
 thing on a wall at a height over the datum's floor. `on: room` is a top the room itself has (a counter, a kerb, a
 sill) under the datum plus `d`, the highest below `height`. `where` runs across the supporter as it stands in the
@@ -87,7 +95,45 @@ def kit_work(place: str, room: str) -> tuple[Path | None, Path]:
 OURS = re.compile(r"^LAY[0-9A-F]{10}PLACE$")
 # the kit's pieces a person or a cart goes along: a lane is its carriageway, kerbs and pavements in one piece
 WAYS = re.compile(r"(Lane|Road|Street|Kerb|Footway|Pavement|Promenade|Causeway|Viaduct|Bridge|Stoop|Stair|Steps|Ramp)", re.I)
-STANDING_WAYS: list = []
+# a yard patch is a court's or yard's own paving and an apron the quay's: beds for a thing of ours, with open earth. A
+# lane patch is one street's whole section as kits/core/lanes.install lays it (the crown, the strip of small setts and
+# the raised pavement beyond, out to the house fronts): the kit beds its own drains and pitches on it; the owner keeps
+# it free (2026-12-20: "don't block the pavement/sidewalk")
+BEDS = re.compile(r"^(Yard[WE]\d|Apron|PavementBed|ReedCourt|Bank|HutPacking)")
+STREET = re.compile(r"^Lane[WE]\d")
+
+
+def kit_site(place: str) -> dict | None:
+    """A kit-built place's own survey: its kit work folder, where its metres start in the world and the prefix of
+    its pieces' names. None for any other place."""
+    from tools.places import kit_intake
+    meta = json.loads((ROOT / "newworld" / "places" / place / "place.json").read_text())
+    kit = meta.get("kit") or {}
+    if not kit:
+        return None
+    ns = str(kit.get("namespace") or place)
+    site = {"prefix": "ARG" + ns[:3].capitalize(), "dir": None, "project": None}
+    work = kit_intake.KIT_REPO / "work" / ns.capitalize()
+    reg = work / "ProjectDraft" / "registration.json"
+    if reg.exists() and all((work / f).exists() for f in ("survey/ground-dressing.json", "survey/spaces.json",
+                                                          "survey/district.json", "atlas/city.json")):
+        row = next((v for v in json.loads(reg.read_text()).values() if v.get("id") == place), None)
+        if row and not any(row.get("correction_m") or [0]):   # the survey's own metres, moved by nothing
+            site.update(dir=str(work), project=[float(v) for v in row["project"]])
+    return site
+
+
+def bed_name(p: dict, site: dict | None) -> str | None:
+    """What a floor thing would be standing on if it stood on this piece, where that is kept free: None for a bed."""
+    stem = str(p["model"]).replace("\\", "/").split("/")[-1].rsplit(".", 1)[0]
+    if site is not None:
+        if not stem.startswith(site["prefix"]):
+            return None
+        role = stem[len(site["prefix"]):]
+        if BEDS.search(role):
+            return None
+        return f"street with its pavement ({role})" if STREET.search(role) else role
+    return stem if WAYS.search(str(p.get("edid") or "") + " " + stem) else None
 
 
 def ground_tris(ground, box, step: float = 64.0):
@@ -106,7 +152,7 @@ def ground_tris(ground, box, step: float = 64.0):
     return np.asarray(out, float).reshape(-1, 3, 3)
 
 
-def standing(place: str, room: str, own: set[str], kit: bool, session: bool = False, box=None):
+def standing(place: str, room: str, own: set[str], kit: bool, session: bool = False, box=None, site=None):
     """What already stands in the room, as triangles in metres: every piece of our scene but the layout's own from an
     earlier run, soft things (a rug is walked on) and, in a kit room, the kit's shell (the kit's baked triangles are
     read for that). Also where the room's doors land a person, in metres."""
@@ -120,7 +166,7 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         from tools.places.look.daemon import flat, load_session
         ops = flat(load_session(place)["strokes"])
     sc = Scene(place, ops, space=room)
-    out = []
+    out, named = [], []   # named: for each run of triangles, what it is where a thing may not bed on it
     refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
     # an earlier layout's pieces in the room: a layout owns its whole output, and a new run replaces it
     old = [r for i, r in refs.items() if OURS.search(i.split(".")[-1]) and not r.get("removed")]
@@ -131,6 +177,7 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         origin = np.array([cx, cy, sc.ground.height(cx, cy) or 0.0])
         wide = (box[0] - 600, box[1] - 600, box[2] + 600, box[3] + 600)
         out.append((ground_tris(sc.ground, wide) - origin) / UNITS)
+        named.append(None)
     for p in sc.pieces:
         if box is not None:
             M0 = np.asarray(p["m"], float) if p.get("m") is not None else None
@@ -147,8 +194,7 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         M = np.asarray(p["m"], float)
         out.append((((np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) - origin) / UNITS)
                    .reshape(-1, 3, 3))
-        if box is not None and WAYS.search(str(p.get("edid") or "") + " " + str(p["model"]).replace("\\", "/").split("/")[-1]):
-            STANDING_WAYS.append(out[-1])
+        named.append(bed_name(p, site) if box is not None else None)
     arrivals = [[(v - o) / UNITS for v, o in zip(pos[:3], origin)] for pos, _ in interiors._arrivals(sc)
                 if box is None or (box[0] <= pos[0] <= box[2] and box[1] <= pos[1] <= box[3])]
     if box is not None:
@@ -156,7 +202,10 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
             if not (box[0] <= r["pos"][0] <= box[2] and box[1] <= r["pos"][1] <= box[3]):
                 old.remove(r)
     ground = (lambda x, y: sc.ground.height(x, y)) if box is not None else None
-    return (np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old, origin, ground
+    names = sorted({n for n in named if n})
+    label = np.concatenate([np.full(len(t), names.index(n) + 1 if n else 0, np.int32) for t, n in zip(out, named)]) \
+        if out else np.zeros(0, np.int32)
+    return (np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old, origin, ground, (label, names)
 
 
 def measure(base: str) -> dict:
@@ -274,7 +323,9 @@ def ref_of(t: dict, s: dict, m: dict, origin=(0.0, 0.0, 0.0)) -> dict:
     ox = x - (math.cos(a) * c[0] - math.sin(a) * c[1])
     oy = y - (math.sin(a) * c[0] + math.cos(a) * c[1])
     oz = z - float(m["lo"][2]) / UNITS
-    return {"base": t["base"], "kind": t.get("kind") or m.get("kind") or "static",
+    kind = t.get("kind") or m.get("kind") or "static"
+    # a thing the layout places is furnishing: a wall sconce the catalogue files as a building is no door's surround
+    return {"base": t["base"], "kind": "static" if kind == "building" else kind,
             "pos": [round(ox * UNITS + float(origin[0]), 2), round(oy * UNITS + float(origin[1]), 2),
                     round(oz * UNITS + float(origin[2]), 2)],
             "rot": [0.0, 0.0, round((-a) % (2 * math.pi), 5)], "scale": 1.0}
@@ -290,7 +341,8 @@ def world_tris(ref: dict, m: dict):
 
 
 def run_kit(work: Path, py: Path, job: dict) -> dict:
-    got = subprocess.run([str(py), str(KIT_SIDE)], cwd=work, input=json.dumps(job), text=True, stdout=subprocess.PIPE,
+    prof = ["-m", "cProfile", "-o", str(job["profile"])] if job.get("profile") else []   # where a slow check goes
+    got = subprocess.run([str(py), *prof, str(KIT_SIDE)], cwd=work, input=json.dumps(job), text=True, stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE if not job.get("timing") else None)
     if got.returncode:
         last = ((got.stderr or "").strip().splitlines() or [""])[-1]
@@ -319,8 +371,11 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
         raise SystemExit("layout: outdoors needs the space's box: --box x0,y0,x1,y1 in game units (or \"box\" in the "
                          "layout file)")
     tag = room if box is None else f"exterior@{int(box[0])},{int(box[1])}"
-    there, arrivals, old, origin, ground = standing(place, room, {ref_id(tag, t["id"]) for t in things},
-                                                    kwork is not None, session, box)
+    site = kit_site(place) if box is not None else None
+    there, arrivals, old, origin, ground, (label, names) = standing(
+        place, room, {ref_id(tag, t["id"]) for t in things}, kwork is not None, session, box, site)
+    if site and site["dir"]:
+        work = Path(site["dir"])
 
     def rel(p):   # a point of the layout file, in game units, as the job's metres
         z = p[2] if len(p) > 2 else (ground(p[0], p[1]) if ground else origin[2]) or origin[2]
@@ -328,21 +383,26 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
     points = {k: rel(v) for k, v in (layout.get("points") or {}).items()}
     with tempfile.TemporaryDirectory(prefix="layout-") as td:
         tmp = Path(td)
-        ways = np.concatenate(STANDING_WAYS) if STANDING_WAYS else np.zeros((0, 3, 3))
-        STANDING_WAYS.clear()
-        np.savez_compressed(tmp / "ways.npz", tris=ways.astype("f"))
         np.savez(tmp / "shapes.npz", **{tid: shape_of(m).astype("f") for tid, m in meas.items()})
         job = {"things": [to_thing(t) for t in things], "shapes": str(tmp / "shapes.npz"),
                "keep_free": layout.get("keep_free") or [], "work": str(tmp), "out": str(tmp / "out.json"),
                "plan": str(out / "plan.png"), "timing": bool(layout.get("timing")),
-               "ways": str(tmp / "ways.npz"), "on_ways": layout.get("on_ways") or []}
+               "on_ways": layout.get("on_ways") or [], "profile": layout.get("profile")}
         if kwork is not None:
             np.savez(tmp / "there.npz", tris=there.astype("f"))
             job.update(shell=room, extra=str(tmp / "there.npz"))
         else:   # a room the kit did not build: all of it is our scene's triangles
+            if box is not None and not arrivals and not job["keep_free"] and "from" not in points:
+                points = {**points, "from": [0.0, 0.0, 0.0]}   # an outdoor space measured before its way in is said
             if not arrivals and not job["keep_free"] and "from" not in points:
                 raise SystemExit(f"layout: {room} has no door landing in it; give keep_free its way in")
-            np.savez(tmp / "room.npz", tris=there.astype("f"))
+            np.savez(tmp / "room.npz", tris=there.astype("f"), label=label)
+            if box is not None:
+                job.update(kept_names=names, box_m=[(box[0] - origin[0]) / UNITS, (box[1] - origin[1]) / UNITS,
+                                                    (box[2] - origin[0]) / UNITS, (box[3] - origin[1]) / UNITS])
+                if site and site["dir"]:   # layout metres to the kit's own
+                    job["site"] = {"dir": site["dir"],
+                                   "shift": [(float(o) - p) / UNITS for o, p in zip(origin, site["project"])]}
             job.update(name=room, tris=str(tmp / "room.npz"), outdoors=box is not None,
                        arrival=points.get("from") or (arrivals[0] if arrivals else job["keep_free"][0]["at"]),
                        checks={**{f"door {n + 1}": a for n, a in enumerate(arrivals)}, **points})
