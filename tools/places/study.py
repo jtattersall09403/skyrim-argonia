@@ -24,7 +24,7 @@ from pathlib import Path
 OUT = Path.home() / ".argonia" / "studies"
 
 FULL = """Edit this image: it is an empty space of a game, {room_what}. Keep the camera and everything built exactly \
-as it is (walls, floor, ceiling, openings, stairs and every fixed fitting); add only what stands, lies and hangs in it.
+as it is ({built}); add only what stands, lies and hangs in it.
 
 {context}
 
@@ -34,7 +34,7 @@ always allowed):
 
 Light: {light}
 
-The walls matter most: dress them first, then what stands on the floor, then what lies on surfaces. Group things as \
+{order} Group things as \
 the people who use this place would, each thing by what it belongs with; keep every way through, every opening and \
 every stair clear. Same game-render look as the image, lit by its own fires and lamps, clearly readable. No people."""
 
@@ -174,8 +174,16 @@ def context_of(plan: str, room_what: str) -> str:
     return "\n".join(out + [FRESH])
 
 
+INDOOR = ("walls, floor, ceiling, openings, stairs and every fixed fitting",
+          "The walls matter most: dress them first, then what stands on the floor, then what lies on surfaces.")
+OUTDOOR = ("buildings, paving, steps, walls, lamps, signs and banners",
+           "Dress the ground first: what stands where people work, against the house fronts and walls and by the doors; "
+           "then what lies on counters and tables. Nothing new hangs on a house front but a trade's own things at its "
+           "stall.")
+
+
 def prompts(plan: str, pieces: str, room_what: str, carried: bool = False,
-            fittings: list[str] = ()) -> dict[str, str]:
+            fittings: list[str] = (), outdoor: bool = False) -> dict[str, str]:
     """The whole-space and the walls-only prompt for one view, from the plan's section "In plain words" (what the
     room is, whose and what happens there, for any place: a bakery, a wreck's hold, a Xanmeer chamber), its light
     (light_of) and its held pieces in plain words (one line each; the wall ones under a heading starting "Wall"; the
@@ -199,7 +207,11 @@ def prompts(plan: str, pieces: str, room_what: str, carried: bool = False,
         changes = _section(plan, "what changes", "changes") or "nothing is taken away; add only what the plan needs"
         return {"full": CARRIED.format(room_what=room_what, changes=changes, context=what, light=light,
                                        pieces="\n".join(lines))}
-    return {"full": FULL.format(room_what=room_what, context=what, light=light, pieces="\n".join(lines)),
+    built, order = OUTDOOR if outdoor else INDOOR
+    full = FULL.format(room_what=room_what, context=what, light=light, pieces="\n".join(lines), built=built, order=order)
+    if outdoor:   # an outdoor space is studied whole; its house fronts are no walls to dress
+        return {"full": full}
+    return {"full": full,
             "walls": WALLS.format(room_what=room_what, context=what, light=light, pieces="\n".join(walls or lines))}
 
 
@@ -261,7 +273,7 @@ def main(argv: list[str]) -> int:
     out.mkdir(parents=True, exist_ok=True)
     c = a.as_carried
     first = plan.strip().splitlines()[0].lstrip("# ") if plan.strip() else ""
-    pr = prompts(plan, pieces, a.what or first or "a room", c, fittings(a.place, a.room))
+    pr = prompts(plan, pieces, a.what or first or "a room", c, fittings(a.place, a.room), outdoor=a.room == "exterior")
     for v in views:
         name = v if ":" not in v else "view" + hashlib.sha256(v.encode()).hexdigest()[:6]
         k = key(a.place, a.room, v, plan, pieces, c)

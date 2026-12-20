@@ -58,3 +58,11 @@ def test_plan_prose_kept_whole_and_the_spaces_own_sections_first():
                  "Busy and fragrant.", "Townsfolk; no squatters: the watch keeps the streets."):
         assert said in full
     assert "A walled harbour town" not in full and "Civil and warm" not in full
+
+
+def test_an_outdoor_space_is_dressed_from_the_ground_with_no_walls_study():
+    pr = study.prompts("# Court\n## In plain words\nA fish market court.\n", HELD, "a market court", outdoor=True)
+    assert set(pr) == {"full"}
+    assert "Dress the ground first" in pr["full"] and "The walls matter most" not in pr["full"]
+    assert "paving" in pr["full"] and "ceiling" not in pr["full"]
+    assert "The walls matter most" in study.prompts(PLAN, HELD, "a room")["full"]
