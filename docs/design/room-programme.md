@@ -1,104 +1,107 @@
 # What goes in a room
 
-How a room's contents are chosen, before anything is placed. `place-dressing` (Furnishing a room) reads this page for
-what a room holds; `place-look` (Placing a thing) says how each piece is put in; [room goods](room-goods.md) says
-which tableware and soft goods a culture and wealth band use. Nothing here is a count to reach: the numbers say what
-Skyrim's own homes hold, so a plan far under them is seen before a single piece is placed.
+How the contents of any interior are chosen, before anything is placed: a home, a shop, an inn, a smithy, a temple,
+a ruler's hall, a jail, a barracks, a warehouse, an office, a works, a bath house, a ship, a tower, a mine, a tomb, a
+cave, and every kind a place brings that is not on that list. `place-dressing` (Furnishing a room) reads this page
+for what a room holds; `place-look` (Placing a thing) says how each thing is put in; [room goods](room-goods.md) says
+which ware and soft goods a culture and wealth band use; `place-stock` says what a container and a trader hold.
 
-## What Skyrim's homes hold
+## Measure the kind of room first
 
-Measured over the 22 house interiors of Skyrim we hold extracted (`python -m tools.places.home_census --cells`
-prints every one), things per home by what they are for, markers left out:
+Nobody furnishes a kind of room from memory. Before a room of a kind is planned, read what people have put in
+rooms of that kind:
 
-| Use | A bare home (the tenth) | An ordinary home (the middle) | A well-kept home (three in four hold fewer) |
-|---|---|---|---|
-| Sleep: beds | 1 | 2 | 2 |
-| Seats | 2 | 3 | 4 |
-| Tables, counters, desks | 3 | 7 | 8 |
-| Cupboards, shelves, wardrobes, end tables | 1 | 2 | 3 |
-| Storage: chests, barrels, crates, sacks, baskets | 8 | 16 | 20 |
-| Hearth and cooking: fire, pot, spit, fuel, pans | 6 | 12 | 15 |
-| Lights | 4 | 8 | 10 |
-| Tableware | 1 | 20 | 25 |
-| Food and drink | 4 | 34 | 40 |
-| Floor and wall: rugs, hangings, mounted things | 2 | 9 | 11 |
-| Work things and tools | 2 | 4 | 10 |
-| Books and papers | 0 | 1 | 4 |
-| Plants and keepsakes | 0 | 1 | 2 |
-| All things in the home | 87 | 149 | 216 |
+- `python -m tools.places.room_census` prints, for every kind of interior among the sources we hold extracted
+  (Skyrim, Dragonborn and the mods: over 700 rooms), how many things a bare, a middle and a full room of that kind
+  holds for each use (sleeping, seats, tables, cupboards, storage, hearth and cooking, lights, tableware, food, floor
+  and wall, work things, books, plants and keepsakes). [The table as last written](room-census.md).
+  `--kind "<kind>" --cells` lists the rooms of one kind with their counts. A kind is taken from the cell's name; a
+  room the names do not sort is under "other": read `--kind other --cells` for rooms like yours.
+- Then open two or three of those rooms and look (`look --source <source_id> in <room> overview --walls`): the
+  counts say how much; the rooms say what stands with what. Choose rooms by makers whose work is good and near our
+  setting (the Argonian and Imperial houses of the mods we hold before a Nord farmhouse).
+- A kind we hold no room of is extracted before it is planned (`python -m tools.places extract <source_id>`); a
+  kind no source has at all is planned from the nearest two kinds, and that is said in the plan.
 
-The barest lived-in home Skyrim makes (Salvius Farmhouse, a poor farm) still holds 46 things: a bed, four seats,
-three tables, ten storage pieces, a hearth with its gear, food, a rug, tools and two books. A home of five or six
-loose things is not a poor home; it is an empty one.
+The table is never a count to reach. It is there so that a plan with a use missing, or far under the barest room of
+its kind people have made, is seen on paper. The barest lived-in home in Skyrim, a poor farm, holds 46 things; a
+middle home 109; a middle inn 235; a middle ruler's hall over 400. In every kind most things are small and belong
+to a larger piece.
 
-What the table shows of how Bethesda furnishes: every home has every use (somewhere to sleep, to sit, to cook, to
-eat, to store, to work, light at each), and most of what is in a home is small and belongs to a larger piece: the
-food and tableware on the tables and shelves, the pans at the hearth, the sacks and barrels in a group by a wall.
-Large furniture is about one thing in six.
+## The hierarchy
 
-## The programme
+A room is planned, placed and judged level by level, each level settled before the one below it. The placing verbs
+work at each level the same way: they are given the level above (a part, a piece, a surface, a group) and find the
+free spot on its real faces, or say there is none (`place-look`).
 
-A room is planned as a few parts, each for one use, each made of an anchor piece, what stands with it and what lies
-on it. The plan is written before anything is placed and is judged as a plan.
+1. **The room's parts.** What the room is for, split into the few places where each use happens: in a home, where
+   they sleep, cook, eat, store, work and come in; in a shop, the counter, the stock, the keeper's seat, the back
+   room; in a hall, where the holder sits, where comers wait and stand, where the records are. A part is a stretch
+   of floor with a wall or a fitting it belongs to.
+2. **The large pieces of a part.** The anchor (the bed, the hearth, the table, the counter, the bench, the altar,
+   the rack) and what stands with it (its seats, its chest, its cupboard, its barrels). Large pieces say what the
+   part is from the door.
+3. **The surfaces of a piece.** Each real face a thing can rest on: a table top, each board of a shelf, a
+   cupboard's shelves, a chest lid, a counter, a mantel, a sill, a barrel head, the floor beside a piece.
+4. **The groups on a surface.** What people set together: a place at table (a plate or a bowl, a cup, the knife,
+   fork or spoon beside it, as the makers of our source rooms set them), a serving group at the table's middle (a
+   jug, a loaf on a board, a bowl of fruit, a candle), a shelf's run of pots with a gap and a leaning book, a stack
+   of bowls, a row of bottles, a heap of sacks, a counter's goods on show, a writing set (ink, quill, paper, a
+   book). A surface holds groups with clear top between them, never a scatter and never a full, even row.
+5. **The things in a group.** The food on the plate, the bread in the basket, the coins by the ledger, the herbs in
+   the bowl, the candle in its holder, lit.
 
-1. **Read what the room already is.** A kit-built room says its own parts: `room.json` in the kit's room folder
-   lists its views by use (a Gideon home: Entry, Hearth, Work, Craft, Rise, Loft) and its reserved spaces by role
-   (berth, wake, a station such as "baking station", "prep idle"); `kit_intake spots <room folder>` prints the
-   spaces. The kit's name and brief for the room, its station and its services say what the building is (an arcade
-   bakery, a packer's house). A carried room says it by its fittings: where its hearth, its stair, its counters
-   and its maker's walking mesh are. Each part of the plan sits where the room already gives that use: cooking at
-   the hearth, sleeping at the berth, the trade at its station, eating in the open floor the entry view crosses.
-   Nothing is planned against the room.
-2. **Read who lives there** (`place-people`): how many sleep here and who they are to each other, the trade and
-   where it is done (here, or at a stall, a quay or a hall elsewhere: then only its traces come home), the wealth
-   band, the culture and race (a Gideon home is Gideon Frontier ware whoever lives in it; an Argonian household
-   in it holds its own people's things beside that, an Imperial one Cyrodiilic things), their line of story and
-   any quest that uses the room.
-3. **Write the parts.** Every home has all of these; a single room has them small, a larger house has each in its
-   own floor or corner. For each part write the anchor, what stands with it, what is on it, and the one reason it
-   is this household's and no other's.
-   - **Sleep**: the bed or mat for each sleeper (by wealth: `place-dressing`, One set, one band), and beside each
-     a surface or a chest for what they own, a light to see by, a floor cover to step onto; clothes and the
-     person's own things here, never in the open room.
-   - **Hearth**: the room's own fire lit, its pot or spit, fuel beside it, the cook's tools within reach, and the
-     stores the cook draws on standing together at the nearest wall (a sack, a barrel, a basket, hanging food).
-   - **Table**: one table that seats the household, a seat for each who lives here and one for a guest in a
-     house that has them, a place set for each (bowl or plate, cup, by culture and band), food on it that this
-     household eats, a jug, a light.
-   - **Store**: a cupboard or shelves filled, with the household's ware and food in groups; barrels, crates and
-     sacks together by one wall; the valuables in a chest or strongbox sized to its band and to the spot it fits
-     (`place-look` offers the held pieces that fit).
-   - **Trade**: where the trade is done here, its station with the materials it uses coming in on one side and
-     the finished work going out on the other, and its tools at the hand; it is the first thing seen from the door.
-     Where the trade is done elsewhere, what comes home with the worker (a courier's satchel and boots by the
-     door, a judge's case papers on the table, a guard's spare kit on its peg).
-   - **Entry**: what stands by a door in use: a mat, a broom and bucket, a basket or a peg for what is carried
-     in and out; kept clear for walking.
-   - **Walls and floor**: floor covers under the table and at the bed; a hanging or a shelf on each long wall
-     that would otherwise be bare; things hung at the height a person hangs them.
-   - **Light**: each part has its own light (the hearth lights its own); a home is never left lit only by its fill.
-   - **A telling thing or two**: one small arrangement that says something of these people that a stranger could
-     read (`place-dressing`, Who lives here decides it).
-4. **Hold the plan against Skyrim's homes** by the table above: a use the plan leaves out, or a plan under the
-   bare home in any row, is either filled or has its reason written (a porter who eats at the eating house has a
-   small table and little food; nobody has no hearth gear in a house with a hearth). A rich house is fuller in
-   every row, not only in its metal; a poor house is the same home with fewer, plainer, mended things, never an
-   empty floor.
-5. **Choose each piece from what we hold** for the culture and band (the piece index, `look find`; room goods for
-   ware), one set per room. Where a spot may take one of several sizes, list them for the placing verb to fit.
-   A piece is in the plan because a named person uses it for a named thing; a piece nobody in the household would
-   use is left out, however well it would fill a corner.
-6. **The plan is read before the hands start**: the place's agent sends the room's written plan (parts, pieces,
-   reasons) to the lead for the first room of each kind in a place, and furnishes the others of that kind from
-   their own plans once that one is right in its stills.
+A plan says every level for every part: a table with nothing on it, a shelf with one pot, a plate with no food and
+no cup beside it are the same fault as a room with no table. How a group is laid (the distance of a cup from its
+plate, which side the knife lies, how far settings stand apart, how many things a shelf board holds) is read from
+the makers' own rooms of that kind, the same way as the counts, never invented.
 
-## Rooms that are not homes
+## Where each thing goes is read from the room
 
-The same programme with the parts the room's use gives it. A shop: the counter and what is on show (the trader's
-own goods, `place-stock`), the stock behind, where the keeper sits and keeps accounts, the till or strongbox, and
-the keeper's home above or behind as a home. A workshop: the stations in the order the work passes through them,
-stores in and out. An eating house or inn: tables with their settings for the number it serves, the bar or hearth
-that serves them, the store behind, the rooms let. A hall or office: where the person who holds it sits, where
-those who come to them wait and stand, the records and the things of the office. A store or warehouse: goods in
-ranks by kind with a clerk's corner. Each is held against Skyrim's rooms of that kind the same way: extract a few
-(`python -m tools.places extract <source>`) and read what they hold before planning one.
+- **A kit-built room** says its own parts: `room.json` in the kit's room folder lists its views by use (a Gideon
+  home: Entry, Hearth, Work, Craft, Rise, Loft) and its reserved spaces by role (berth, wake, a station such as
+  "baking station"); its name, brief, operator and services say what the building is (`kit_intake spots <room
+  folder>` prints the spaces). The parts sit where the room gives them.
+- **A carried room** says them by what its maker did: where the maker stood each bed, table, shelf, chest, seat and
+  counter, what the maker set on each surface and where on it, and the clear ways the maker left. Those places are
+  the room's spots, with the use the maker gave them; a thing of ours that replaces or joins the maker's goes into
+  such a spot.
+- **A bare room of a known shell** (a kit shell, a building several makers furnished) takes its spots from how
+  people furnished that shell or rooms of like shape and use: the wall a bed stands on, how far a table stands from
+  a hearth, which corner takes the stores.
+- Nothing is planned against the room: cooking is at the room's hearth, sleeping where the room sleeps, the trade
+  at its station, and the stretch a person walks from the door to each part stays clear.
+
+## Who the room belongs to
+
+Read the household or the holder (`place-people`): how many sleep or work here and who they are to each other; the
+trade and whether it is done here or elsewhere (then only what comes home with the worker is here); the wealth
+band; the culture of the place and the race and origin of the people (ware by the place's culture, their own
+people's things beside it); their line of story and any quest that uses the room (`place-story`). A piece is in the
+plan because a named person uses it for a named thing. A piece nobody here would use is left out, however well it
+would fill a corner; a piece we do not hold is left out and written down as a lack, never stood in for by a wrong
+thing.
+
+Wealth changes how much and how good, never whether: a poor room is the same room with fewer, plainer, mended
+things and one or two better ones kept with care; a rich room is fuller at every level, not only in its metal.
+Every room above the destitute has a place to eat with a seat more than its sleepers, and a light in each part.
+
+## The plan
+
+Written per room before a hand is laid on it, level by level: each part with where the room gives it; its anchor
+and what stands with it; each surface with its groups; what is in each group; for each line whose it is and why;
+the held pieces by editor id, with the sizes that would serve where a spot may take one of several; then the plan
+held against the census for its kind, each use that is missing or under the barest room either filled or given its
+reason in a clause. One small arrangement in each room says something of its people that a stranger could read.
+
+The place's agent sends the plan of the first room of each kind in a place to the lead, who reads it before any
+placing; the other rooms of that kind are planned the same way, each from its own people, no plan copied.
+
+## What the craft guides add
+
+The modders' guides we hold read item by item ([Project Tamriel's interior guides](../research/pt-interiors/ITEMS.md))
+and our own study of dressing by hand ([interior dressing](../research/new-art/interior-dressing.md)) say the same
+order and the same care: decide the household first; large furniture first to set the layout; seat a table before
+anything goes on it; choose the flat face before the thing; clothing in chests and closets tells who lives here;
+give the people character through their things; no room a copy of another; at the end take out what is too much.
+`place-dressing` holds each as a step.
