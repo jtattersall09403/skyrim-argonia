@@ -26,6 +26,7 @@ def meshes():
     shape.register("test/st_stool.nif", *_solid(15, 15, 45))
     shape.register("test/st_barrel.nif", *_solid(20, 20, 50))
     shape.register("test/st_beam.nif", *_solid(80, 10, 10))
+    shape.register("test/st_net.nif", *_solid(1, 40, 40))
 
 
 def piece(i, model, kind, x, y, z, half, h, edid=None):
@@ -192,3 +193,54 @@ def test_a_settled_lamp_takes_its_light_along():
     got = [{"id": lamp["id"], "dx": -44.0, "dy": 0.0, "dz": 7.0, "left": False}]
     moved = {o["id"]: o["after"]["pos"] for o in settle.ops(sc, got)}
     assert moved == {lamp["id"]: [-34.0, 0.0, 87.0], lit["id"]: [-13.0, -7.0, 107.0]}
+
+
+def test_what_rests_on_a_shelf_is_its_rider_never_an_obstacle_to_it():
+    # a shelf pushed 10 units into the side wall with a bowl set 5 into its top board: the bowl rides, never blocks
+    room = [hall(), piece("shelf", "table", "furniture", S - 50, 0, 0, (60, 40), 75, "RusticShelf"),
+            piece("bowl", "bowl", "clutter", S - 50, 0, 70, (10, 10), 8), piece("stool", "stool", "furniture", S - 50, 60, 0, (15, 15), 45)]
+    assert settle.riders(room[1], room) == {"bowl"}
+    s = one(settle.settle(room, ["shelf"]), "shelf")
+    assert not s["left"] and (s["dx"] ** 2 + s["dy"] ** 2) ** 0.5 <= 8, s   # out of the wall, not 32 out of its bowl
+
+
+def _fake_scene(pieces, rows):
+    class Sc:
+        space = "room"
+    sc = Sc()
+    sc.pieces, sc.refs = pieces, {r["id"]: r for r in rows}
+    byid = {p["id"]: p for p in pieces}
+
+    def piece_of(r):
+        p = dict(byid.get(r["id"]) or byid[r["base"]], id=r["id"])
+        m = np.eye(4)
+        m[:3, 3] = r["pos"]
+        return dict(p, m=m.tolist())
+    sc.piece = piece_of
+    return sc
+
+
+def test_a_hand_stroke_seats_what_it_moves_and_refuses_what_it_cannot():
+    from tools.places.look import verbs
+    room = [hall(), piece("table", "table", "furniture", 0, 0, 0, (60, 40), 75),
+            piece("bowl", "bowl", "clutter", 0, 0, 60, (10, 10), 8)]   # sunk 15 into the table top
+    rows = [{"id": "bowl", "base": "bowl", "kind": "clutter", "pos": [0, 0, 60], "rot": [0, 0, 0]}]
+    sc = _fake_scene(room, rows)
+    ops = [{"op": "ref.move", "id": "bowl", "before": {"pos": [0, 0, 60]}, "after": {"pos": [0, 0, 60], "rot": [0, 0, 0]}}]
+    got = verbs.seat_and_clear(sc, ops)
+    assert got[0]["after"]["pos"][2] == pytest.approx(75, abs=1.5) and "raised" in got[0]["_seated"]
+    # a bowl set where nothing is under it within reach is refused, never written as typed
+    ops = [{"op": "ref.add", "ref": {"id": "b2", "base": "bowl", "kind": "clutter", "pos": [S + T + 400, 0, 0], "rot": [0, 0, 0]}}]
+    with pytest.raises(ValueError, match="not written"):
+        verbs.seat_and_clear(sc, ops)
+
+
+def test_a_net_hung_on_the_wall_over_a_bed_belongs_to_the_wall_never_rides_the_bed():
+    from tools.places.look import verbs
+    room = [hall(), piece("bed", "bed", "furniture", S - 91, 0, 0, (90, 50), 60),
+            piece("net", "net", "clutter", S - 1, 0, 55, (1, 40), 40), piece("bowl", "bowl", "clutter", S - 91, 0, 60, (10, 10), 8)]
+    rows = [{"id": p["id"], "base": p["id"], "pos": p["m"][0][3:] and [p["m"][0][3], p["m"][1][3], p["m"][2][3]]} for p in room]
+    sc = _fake_scene(room, rows)
+    bed = sc.refs["bed"]
+    assert verbs.hung_elsewhere(sc, sc.refs["net"], [bed])
+    assert not verbs.hung_elsewhere(sc, sc.refs["bowl"], [bed])

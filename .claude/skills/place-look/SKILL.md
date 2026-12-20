@@ -137,7 +137,10 @@ real triangles at the moment it is placed, never by a typed or copied height.
      piece of furniture, a container or clutter that cuts a hard neighbour deeper than contact is refused;
    - `--force` writes a stroke as typed, only for a thing let in or hung by design that the tests cannot tell (a
      beam in its wall, a hook in its post), its reason in `--why`.
-3. **What stands on a thing goes with it.** A `move` or `sink` carries what rests on the thing and its light; a
+3. **What stands on a thing goes with it.** A thing rests on another only when that one bears it from beneath (its
+   underside on the other's upward faces); a thing hung on a wall belongs to the wall, never to a piece it touches
+   below it, and settle never pushes a piece out of what rests on it. A `move` or `sink` carries what rests on the
+   thing and its light, and its answer lists `carried` and `left`: read both before the next stroke; a
    `swap` puts the new mesh's underside where the old one's was, keeps what rides on it at its height and lists what
    the new mesh cuts into; a world run that moves the ground under a place sets what stood on a moved world thing
    down again (`place-change`, after a world run). A thing whose support you delete or move by `--piece` is moved or

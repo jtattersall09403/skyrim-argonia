@@ -221,7 +221,10 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
                                                [n.get("id") or "" for n in new if n.get("base")])
         for op in ops:
             for k in [k for k in op if k.startswith("_") and k != "_dz"]:
-                res[k[1:]] = op.pop(k)
+                if k == "_seated":   # each thing the stroke seated, by id
+                    res.setdefault("seated", {})[op.get("id") or op.get("ref", {}).get("id")] = op.pop(k)
+                else:
+                    res[k[1:]] = op.pop(k)
         if verb == "sink":
             res["dz"] = ops[0].get("_dz") if ops else 0
             for op in ops:
@@ -1757,6 +1760,20 @@ def _rests_on_movers(T, Q) -> bool:
     return bool(len(under))
 
 
+def hung_elsewhere(sc, r: dict, movers: list[dict]) -> bool:
+    """A row hung on a wall by design (settle.hung_on_wall: flat, upright, its face against a wall's face) belongs to
+    the wall it hangs from, never to a piece it merely touches below it (a net on the wall over a bed)."""
+    if sc.space == "exterior":
+        return False
+    from tools.places import settle
+    p = sc.piece(r)
+    if not p or not p.get("model"):
+        return False
+    ids = {m["id"] for m in movers}
+    walls = [q for q in sc.pieces if q["id"] not in ids and q["id"] != r["id"]]
+    return settle.hung_on_wall(p, walls)
+
+
 def carried_or_all(sc, th, rows: list[dict], wide: bool) -> tuple[list[dict], dict]:
     """What rides with a move or sink of th beyond its own rows, and the report of it. A piece named by its exact id
     (not a building) carries only what rests on it; `wide` (--with-touching) takes everything touching and held clear
@@ -1765,6 +1782,7 @@ def carried_or_all(sc, th, rows: list[dict], wide: bool) -> tuple[list[dict], di
     if th.get("kind") != "piece" or wide or any(r.get("kind") == "building" for r in rows):
         return allrows, {"carried": {"n": len(allrows), "ids": [r["id"] for r in allrows][:30]}}
     on = fixed_to(sc, rows, on_only=True)
+    on = [r for r in on if not hung_elsewhere(sc, r, rows)]
     keep = {r["id"] for r in on}
     left = [r["id"] for r in allrows if r["id"] not in keep]
     rep = {"carried": {"n": len(on), "ids": [r["id"] for r in on][:30]}}

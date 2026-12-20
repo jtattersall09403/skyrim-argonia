@@ -144,6 +144,21 @@ BEAR = re.compile(r"table|shelf|shelves|counter|desk|bar(?:counter)?\b|cupboard|
 NEVER_BEAR = re.compile(r"bed|chair|stool|throne|seat|rug|pelt|mat\b|bedroll", re.I)
 
 
+def riders(p: dict, near: list[dict]) -> set[str]:
+    """The ids of what rests on p: a thing p is made to bear whose underside stands on p's upward faces (shape.rests_on,
+    from the meshes' real triangles), never one merely beside it, under it or hung over it."""
+    from tools.places import shape
+    me = shape.posed(p)
+    from tools.places.look import capture
+    return {q["id"] for q in near if q["id"] != p["id"] and q.get("model") and q.get("kind") in ("clutter", "container")
+            and not capture.shell(q) and bears(p, q) and _above(shape.posed(q), me) and shape.rests_on(shape.posed(q), me)}
+
+
+def _above(q, p) -> bool:
+    """q's underside stands in p's upper half: on its top or a high board, never beside it on the same floor."""
+    return q.low() > p.low() + (float(p.hi[2]) - p.low()) / 2
+
+
 def bears(q: dict, p: dict) -> bool:
     if cooks_on(p, q):
         return True
@@ -321,8 +336,9 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
             dz, q = 0.0, p
         near = [q for q in now.values() if q["id"] != i and q.get("model") and q.get("kind") not in ("light", "marker")]
         from tools.places.look import capture
+        rides = riders(p, near)   # what rests on it is carried by it, never what it is pushed out of
         blockers = [b for b in near if not interiors.soft(b) and (b.get("kind") in interiors.HARD_KINDS
-                    or b.get("kind") in ("building", "door", "rock"))
+                    or b.get("kind") in ("building", "door", "rock")) and b["id"] not in rides
                     and not (b["id"] == on and not capture.shell(b) and b.get("kind") not in ("building", "rock"))]
         # the table it stands on is what bears it, never what it is pushed out of
         depth, by = (0.0, None) if interiors.soft(p) else cut(q, blockers)
