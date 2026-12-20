@@ -1183,3 +1183,4 @@
 {"item": "ask:i131-giovesse-ghosts", "state": "start", "by": "quest agent af5ba6461fe0353b0, after MN06 is built", "evidence": "quest agent af5ba6461fe0353b0, after MN06 is built", "at": "2026-12-20T02:30:43Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "897ca00b3: interiors: a room shell's wall through a thing is a cut even where no shell point lies inside its thin solid (the measur", "at": "2026-12-20T03:37:05Z"}
 {"item": "ask:i131-placing-quality:landed", "state": "done", "evidence": "e1b817fd3: tests: real models switched off per module, restored after (test_places_swap_interiors, _truth, _look set shape.REAL at ", "at": "2026-12-20T03:42:42Z"}
+{"item": "ask:i131-mq6-cellar:landed", "state": "done", "evidence": "5f2ef7ad3", "at": "2026-12-20T03:51:26Z"}
