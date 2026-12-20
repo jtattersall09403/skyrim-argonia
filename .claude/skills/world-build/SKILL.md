@@ -728,8 +728,12 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
 - What may run in a worktree: `tools/newworld/rebuild.sh plan` (it writes nothing there), `tools/newworld/rebuild.sh
   small` (it reads the main tree's build and writes `out/newworld-small/`; it needs no link), and a tool told to
   write to another folder (`--out`, `--plugin`).
-- A test never reads the tree's `out/`: it builds its own inputs under its tmp path (`tools/tests/conftest.py`
-  points every module's `out/` path at a tmp folder). A test that compiles the C# tools builds them into its
+- A test reads nothing of the machine: not the tree's `out/`, not a state switch such as the blackout file, not the
+  admission's variables. It builds its own inputs under its tmp path; `tools/tests/conftest.py` points every module's
+  `out/` path at a tmp folder and the blackout switch at a file that never exists, and a stage that comes to read a
+  new machine switch or variable gets it pointed away there in the same change. A test that fakes a tree of modules gives every
+  reader the code under test imports: a change that adds an import runs, before it lands, each test that fakes that
+  module (`grep -rln <module> tools/tests tooling/tests`). A test that compiles the C# tools builds them into its
   tree's `build/tests/`, never `out/tools/`: a worktree's `out/tools` is a link to the main tree's, and `out/tools` is
   the `tools` stage's own output. That stage keeps its binaries' digests in its record, so binaries another build
   wrote over make it stale and it builds them again before any stage uses them.
