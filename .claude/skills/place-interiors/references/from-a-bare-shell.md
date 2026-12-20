@@ -12,11 +12,11 @@ a room made new from a kit (`place-kit-rooms`). Every thing in it will be ours. 
 - **Step 2, the room plan.** The parts sit where the kit's views and reserves put them; where the kit gives none, the
   spots are learnt from makers' rooms of like shape and use (`spots`, which falls back to learnt maker spots).
 - **Step 4, studies.** From the empty room: `study` renders each kit view with nothing of ours (`--view Hearth`).
-- **Step 6, placing.** The first batch's wants are at the room's reserves and learnt spots (`spots`, `fits`); a
-  want with neither is given a rough `at` from the plan.
+- **Step 6, placing.** The layout starts from the kit's reserves (`fills`) and its datums (`kit:<role>`,
+  `check:<name>`, `view:<name>`); every other group is a maker's arrangement on a wall or in a corner.
 - **Step 7, inspecting.** Against the studies only; there is no before.
 - **The kit's lights** are inventoried and lit first (`place-light`, The fittings already there); new light only where
   the plan still needs it.
 
-**Cost.** Everything is placed: a home of the census's middle is about a hundred things, in four or five batches
-(one a level), each planned whole before it is sent.
+**Cost.** Everything is placed: a home of the census's middle is about a hundred things, in one layout file grown
+group by group, checked whole each time.

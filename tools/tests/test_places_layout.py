@@ -67,3 +67,21 @@ def test_a_makers_arrangement_becomes_its_anchor_and_members(monkeypatch):
     assert by["t.1"]["users"] == ["side"] and not by["t.1"]["optional"]   # a seat is essential to its group
     assert by["t.2"]["on"] == "t" and by["t.2"]["where_own"] == [0.2, 0.3] and by["t.2"]["optional"]
     assert left == ["t: NotHeld left out (not held)"]
+
+
+def test_a_wall_point_is_judged_against_the_plan_at_its_own_height():
+    """A barrel is narrower at its foot than at its belly: a skirting beside its foot is not inside it."""
+    import numpy as np
+
+    from tools.places import interiors
+
+    class B:
+        pass
+    ang = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+    ring = lambda r, z: np.c_[r * np.cos(ang), r * np.sin(ang), np.full(48, z)]   # noqa: E731
+    b = B()
+    b.P = np.concatenate([ring(20, z) for z in (0, 4, 8, 12, 16)] + [ring(30, z) for z in (32, 40, 48)])
+    hull = np.array([[-30, -30], [30, -30], [30, 30], [-30, 30]], float)
+    foot = interiors._plan_at_height(b, np.array([[24.0, 0.0, 10.0]]), 8.0, hull)
+    belly = interiors._plan_at_height(b, np.array([[24.0, 0.0, 40.0]]), 8.0, hull)
+    assert foot[0] < 0 < belly[0]

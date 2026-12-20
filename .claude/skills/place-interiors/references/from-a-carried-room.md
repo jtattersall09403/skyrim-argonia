@@ -18,14 +18,14 @@ Where the loop of [place-interiors](../SKILL.md) differs:
   again. The maker's placements are the first spots for anything of ours that replaces or joins them.
 - **Step 4, studies.** From the room as carried, not empty (`study ... --as-carried`, its prompt saying only what
   the plan changes: "keep everything that stands; change only ..."), so the study keeps the maker's composition.
-- **Step 6, placing.** A hand never moves what the maker placed well. A move or a swap goes in the level's batch like
-  any placing (`at` the maker's own spot, `on` the maker's surface), never by nudging the pose. What
-  rests on a moved piece moves with it (`place-look`).
+- **Step 6, placing.** A hand never moves what the maker placed well. The layout holds only what is added: each
+  thing by a relation to the maker's own pieces (`at` or `on` a maker's piece by its id, `walls` beside it); the
+  tool counts every maker's piece as standing. What rests on a moved piece moves with it (`place-look`).
 - **Step 7, inspecting.** Before and after: the same views as carried and as changed, side by side, as well as
   against the study; a change that reads worse than the maker's original is undone.
 - **The maker's lights** are inventoried and lit first (`place-light`, The fittings already there).
 
-**Cost.** Smaller batches than a bare shell (most things are kept or relabelled, which costs no placing), more
+**Cost.** A shorter layout than a bare shell (most things are kept or relabelled, which costs no placing), more
 reading: the maker's list and the room's sheet are read whole before any decision, and every change is judged
 against the before. A room that keeps most of its maker's work is the cheapest room of all; one whose old use is far
 from its new (a bunkhouse made a family home) is near the cost of a bare shell, and its plan says so.

@@ -63,7 +63,8 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    prompt of the place carries: "The whole place" (what it is and its state now: lived in, ruined, haunted,
    shunned, and by whom), "Who comes" (who uses each space today and who never would), "Since its makers" (what has
    happened to it: the layers) and "Mood" (a few words: forsaken, watchful, busy, homely). A carried room is first read as its maker left it (starting point). A place of one room still gets its few lines. A yard, a porch, a stall or a mooring of the place is planned here and placed by `place-grounds`. A present user the record does not name is taken from its creatures and hostility owner (a quest that names it wins), and the choice is written in the plan with its source.
-2. **Each room's plan.** From the whole plan, by the hierarchy (parts, large pieces, surfaces, groups, things), with
+2. **Each room's plan.** From the whole plan, by the hierarchy (parts, large pieces, surfaces, groups, things), each
+   group written as an arrangement (its anchor, the wall or corner it belongs to, what stands at it and on it), with
    the census for its kind read first and two or three makers' rooms of that kind looked at. A bare shell's parts come from the kit's views and reserves; a carried
    room's plan is a decision per maker's piece and group (starting point). The first room of each kind in a place
    goes to the lead before any placing. Every thing has a living user named in the plan and a reason, or is what time, the
@@ -93,17 +94,47 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
 5. **Design.** Revise the room plan from the studies: what they group that the plan scattered, what fills a wall or
    a corner the plan left bare, how full the room reads; every piece still a held one with a user and a reason; in a carried room, the maker's well-placed
    things stay as they are.
-6. **Place, one batch per level.** Each level of the hierarchy is one call: `python -m tools.places look <place> in
-   <room> batch @wants.jsonl` (`place-look`, Placing a thing), one line a want: the piece (`base`, or `bases`, the
-   first that fits winning), roughly where (`at`), `wall` for a thing backed on a wall (the free wall runs from
-   `look <place> in <room> walls`), `on` a placed piece's id for
-   what rests on it, `rot`, and `why` (its user and reason, from the plan). The room's free space is read once from
-   the real triangles, the largest things go first, and each thing put is an obstacle for the next. The levels in
-   order: the large pieces of every part (from `spots` and `fits` where the room gives them), then what stands with
-   them, then every surface's groups (`on` the ids the last batch gave), then each group's things. Each refusal in
-   the answer is met in the next batch with another spot or piece, never a forced pose. The lit views after each
-   level, its faults mended (single `place` is for mending) before the next level. A bare shell fills reserves and learnt spots first; a carried room
-   uses the maker's own spots first and never moves what the maker placed well (starting point). The rules of
+6. **Place, the whole room as one layout.** As the owner's city kit places its own parts: never a position
+   typed, tried or searched for; every thing stands by a relation to something already there, its place computed
+   where the real triangles of the two meet, and the room is judged whole (`python -m tools.places layout`, which
+   runs the kit's own rays, clearance and walking code).
+   1. **The room measured.** `layout plan <place> <room>` draws each floor: what is solid at knee and at chest
+      height, a square a metre, what already stands there in its real shape, the kit's reserves, check points and
+      ways it keeps free. It lists the room's datums: walls and corners, the door (`arrival`), each
+      `check:<name>`, `kit:<role>` and `view:<name>`.
+   2. **Makers' arrangements first.** `python -m tools.places furniture_kit like <anchor words> [--with <words>]
+      [--kind <room kind>]` lists whole arrangements level designers built round such a piece in the interiors we
+      hold (a table with its chairs and what is laid on it; a shelf stocked board by board; a bed with its bedside
+      table and chest; a counter with its stock; a bench with its tools), each with its relative places.
+      `furniture_kit show <piece>` gives a piece's measured back, wall gap and front and what makers stand on it and
+      at it. Each group of the room plan takes the arrangement that fits its user, culture and wealth; a group no
+      maker built is written thing by thing.
+   3. **The layout file** (`<room>.layout.json` in the lane's state folder): the whole room in one list, each thing a
+      held piece (`base`), its role, `why` (its user and reason from the plan) and one relation:
+      - `fills`: the kit's own reserve of that role (the bed in the berth);
+      - `walls`: backed to a wall (n, e, s, w; the number is its gap), in the free run for its own shape nearest
+        the datum `near` (`run: centre` for the run's middle); two walls is a corner;
+      - `at`: at a side of another thing, drawn in to its real shape (with `walls`, both on the wall they share);
+      - `on`: resting on another thing's real top, `before` a seat (a place laid for its sitter) or `where` across it;
+      - `from`: free-standing, a distance from a datum;
+      - `like`: a maker's arrangement by its id: this thing is its anchor, placed by its own relation above, and
+        every member follows as its maker set it (`swap` gives our held piece for a maker's by editor id, `drop`
+        leaves members out). The group is placed, moved and refused as one: a wall run that takes the table but not
+        its chairs and their sitters is no run.
+      `users` says where a person using it stands (`front` for a cupboard, `side` for a seat). Fronts and backs come
+      measured from the furniture kit; `front` is written only for a piece it has not measured.
+   4. **Check.** `layout check <place> <room> <layout.json> --session` places every thing and judges the room
+      whole: each real shape against the room's fabric, what stands there and every other thing; every user's
+      standing room; the kit's reserves, arrival, check points, routes and view spots; the kit's walking check with
+      every floor thing solid. Read `plan.png`. A refusal says which test refused how many spots (no floor, wall
+      not flat, window, something there, its group does not fit, and which member): mend the list (another wall or
+      datum, a smaller arrangement or piece, a member dropped, or the group left out) and check again until the
+      verdict is clear. A maker's small member that cannot stand clean is left out by the tool and said.
+   5. **Apply.** `look <place> in <room> op <out>/ops.json`: the checked list as one stroke (a later run replaces
+      the earlier run's pieces). Every later change is a change to the layout file, checked whole and applied again;
+      the single hand verbs are for a maker's piece in a carried room.
+   A bare shell's list starts from the kit's reserves; a carried room's list holds only what is added or moved, every
+   maker's piece counted as standing and as something to be placed by (starting point). The rules of
    [setting things](references/setting-things.md) hold throughout.
 7. **Inspect.** Same views as the studies, drawn lit (`--lit`) so every thing's shape and seat read, plus one still
    per view in the room's own light to show how it is truly lit. First cold: an `inspector` agent, given only the room's kind of place in
@@ -120,6 +151,6 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    look; the lead shows them to the owner.
 10. **Commit** the session room by room (`look commit`), then the hand-over look for a room (`place-look`).
 
-**Cost.** One batch per level, not one call per thing (four wants measured at 16 s); stills at the end of each
-level, not after each thing. Studies are made once per view
+**Cost.** A whole room is one layout check (about thirty things in half a minute) and one apply; stills after
+each apply, not after each thing. Studies are made once per view
 per plan; the study tool caches them by shell, doors, plan and pieces.

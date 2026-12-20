@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import math
 import subprocess
 import sys
@@ -67,6 +68,9 @@ def kit_work(place: str, room: str) -> tuple[Path | None, Path]:
     return (rd.parents[2] if rd is not None else None), py
 
 
+OURS = re.compile(r"^LAY[0-9A-F]{10}PLACE$")
+
+
 def standing(place: str, room: str, own: set[str], kit: bool, session: bool = False):
     """What already stands in the room, as triangles in metres: every piece of our scene but the layout's own from an
     earlier run, soft things (a rug is walked on) and, in a kit room, the kit's shell (the kit's baked triangles are
@@ -82,8 +86,13 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         ops = flat(load_session(place)["strokes"])
     sc = Scene(place, ops, space=room)
     out = []
+    refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
+    # an earlier layout's pieces in the room: a layout owns its whole output, and a new run replaces it
+    old = [r for i, r in refs.items() if OURS.search(i.split(".")[-1]) and not r.get("removed")]
+    gone = {r["id"] for r in old}
     for p in sc.pieces:
-        if p["id"] in own or p["id"].split(".")[-1] in own or not p.get("model") or interiors.soft(p):
+        if p["id"] in gone or p["id"] in own or p["id"].split(".")[-1] in own or not p.get("model") \
+                or interiors.soft(p):
             continue
         if kit and str(p.get("base", "")).startswith("ArgoniaOwn.esp") and p.get("kind") in ("static", "door"):
             continue
@@ -93,7 +102,7 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         M = np.asarray(p["m"], float)
         out.append(((np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS).reshape(-1, 3, 3))
     arrivals = [[v / UNITS for v in pos[:3]] for pos, _ in interiors._arrivals(sc)]
-    return (np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals
+    return (np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old
 
 
 def measure(base: str) -> dict:
@@ -242,7 +251,7 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False)
     if len({t["id"] for t in things}) != len(things):
         raise SystemExit("layout: two things share an id")
     meas = {t["id"]: measure(t["base"]) for t in things if t.get("base")}
-    there, arrivals = standing(place, room, {ref_id(room, t["id"]) for t in things}, kwork is not None, session)
+    there, arrivals, old = standing(place, room, {ref_id(room, t["id"]) for t in things}, kwork is not None, session)
     with tempfile.TemporaryDirectory(prefix="layout-") as td:
         tmp = Path(td)
         np.savez(tmp / "shapes.npz", **{tid: shape_of(m).astype("f") for tid, m in meas.items()})
@@ -268,18 +277,20 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False)
            and (r["contacts"] or any(n.startswith(FAULT_NOTES) for n in r["notes"]))]
     verdict = "clear" if not bad and not pairs and not blocked_users and not walk.get("issues") \
         and walk.get("status") != "not run" else "to mend"
-    ops = []
+    from tools.places.look.verbs import _filed
+    ops = [{"op": "ref.remove", "space": room, "id": r["id"], "call": "fault", "before": _filed(r)} for r in old]
     for t in things:
         if t["id"] not in refs:
             continue
-        ops.append({"op": "ref.add", "space": room, "call": "fault", "ref": {
+        # _free: its place is found already, from the real triangles; the stroke is written as found
+        ops.append({"op": "ref.add", "space": room, "call": "fault", "_free": True, "ref": {
             "id": ref_id(room, t["id"]), **refs[t["id"]], "layer": "place", "flags": [],
             "seat": {"mode": "free", "dz": 0.0}, "why": t.get("why") or t.get("role") or t["id"],
             "tier": "AGENT_INVENTED"}})
     (out / "ops.json").write_text(json.dumps(ops, indent=1))
     full = {"place": place, "room": room, "verdict": verdict, "things": reports, "overlaps": pairs,
             "users_blocked": blocked_users, "walking": walk, "plan": str(out / "plan.png"),
-            "ops": str(out / "ops.json"), "placed": len(ops), "left_out": left_out}
+            "ops": str(out / "ops.json"), "placed": sum(o["op"] == "ref.add" for o in ops), "left_out": left_out}
     (out / "solved.json").write_text(json.dumps(full, indent=1))
     return full
 

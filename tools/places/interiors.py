@@ -222,13 +222,7 @@ def shell_cut_depth(s, b, margin: float = BLEED) -> float:
     depth = np.minimum(keep[:, 2] - under, top - keep[:, 2])
     hull = np.asarray(b.outline(), float)
     if len(hull) >= 3:
-        e0, e1 = hull, np.roll(hull, -1, 0)
-        d = e1 - e0
-        ln = np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)
-        sgn = 1.0 if float(np.sum(e0[:, 0] * e1[:, 1] - e1[:, 0] * e0[:, 1])) > 0 else -1.0
-        plan = (sgn * ((keep[:, None, 0] - e0[None, :, 0]) * d[None, :, 1] * -1
-                       + (keep[:, None, 1] - e0[None, :, 1]) * d[None, :, 0]) / ln).min(1) + shape.CELL / 2
-        depth = np.minimum(depth, plan)
+        depth = np.minimum(depth, _plan_at_height(b, keep, margin, hull))
     depth = np.where(np.isnan(depth), -1.0, depth)
     deep = depth > margin
     return max(wall, float(depth[deep].max()) if int(deep.sum()) >= 3 else 0.0)
@@ -280,6 +274,29 @@ def _plan_depth(hull, P):
                    + (P[:, None, 1] - e0[None, :, 1]) * d[None, :, 0]) / ln).min(1) + shape.CELL / 2
 
 
+def _plan_at_height(b, W, margin: float, hull):
+    """How far inside b's plan each point W lies, b's plan read from its real surface at the point's own height
+    (bands of two margins; the whole outline where a band holds too little): a barrel is narrower at its foot than
+    at its belly, and a skirting beside its foot is not inside it."""
+    import numpy as np
+    from tools.places import shape
+    depth = np.full(len(W), -1.0)
+    band = np.floor(W[:, 2] / (2 * margin)).astype(int)
+    for k in np.unique(band):
+        at = band == k
+        z0 = k * 2 * margin
+        near = b.P[(b.P[:, 2] > z0 - margin) & (b.P[:, 2] < z0 + 3 * margin)][:, :2]
+        got = None
+        if len(near) >= 3:
+            try:
+                from scipy.spatial import ConvexHull
+                got = _plan_depth(near[ConvexHull(near).vertices], W[at, :2]) - shape.CELL / 2
+            except Exception:   # points in a line
+                got = None
+        depth[at] = _plan_depth(hull, W[at, :2]) if got is None else got
+    return depth
+
+
 def _wall_through(s, b, margin: float) -> float:
     """How deep a standing face of the shell (a wall, a partition: its face near upright) runs inside b's plan, from
     over b's underside to under b's top in its column: a partition through a bed's middle cuts the bed wherever the
@@ -297,7 +314,10 @@ def _wall_through(s, b, margin: float) -> float:
     if len(W) < 3 or len(hull) < 3:
         return 0.0
     top = b.at_many(W[:, :2], "top")
-    depth = np.where(W[:, 2] < top - margin, _plan_depth(hull, W[:, :2]), -1.0)
+    # b's plan is read at each wall point's own height (bands of two margins): a barrel is narrower at its foot
+    # than at its belly, and a skirting beside its foot is not inside it
+    depth = _plan_at_height(b, W, margin, hull)
+    depth = np.where(W[:, 2] < top - margin, depth, -1.0)
     depth = np.where(np.isnan(depth), -1.0, depth)
     deep = depth > margin
     return float(depth[deep].max()) if int(deep.sum()) >= 3 else 0.0

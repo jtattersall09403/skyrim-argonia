@@ -118,10 +118,12 @@ how to tell the viewer from a real fault in one step; a question marked for the 
 
 ## Placing a thing
 
-The one way every place skill puts a thing in position, in a kit-built or a carried place (furniture, a chest,
-clutter, a lantern, a sign, a plant, a story thing, a stall's wares), the way the owner's city kit places its own: the
-hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there and
-writes that, or writes nothing. A pose is never typed and then tested, and never forced.
+A room's furnishing and dressing is laid out whole, never thing by thing: `place-interiors`, step 6 (`python -m
+tools.places layout`: each thing by a relation to a wall, a corner or another thing, makers' whole arrangements from
+`furniture_kit`, the room judged at once, applied as one stroke with `op`). The verbs below are the hand's way to
+mend or add a single thing outside a layout (a maker's piece in a carried room, a sign, a plant, a story thing, a
+thing outdoors): the hand says what and roughly where, and the verb finds the free pose from the real triangles of
+everything there and writes that, or writes nothing. A pose is never typed and then tested, and never forced.
 
 1. **Say what and roughly where.** Look at the room's sheet or the outdoor `at` view, then give the verb the thing and
    where it belongs, built things first:
