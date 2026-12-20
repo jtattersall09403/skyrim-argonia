@@ -30,9 +30,19 @@ def test_rows_written_since_the_map_count_at_once():
     """A dressing row the hand wrote after the last refresh covers the seam it stands by, and a removed row leaves."""
     from tools.places.seams import with_place_rows
     M = {"refs": [{"id": "a", "pos": [0, 0, 0]}, {"id": "b", "pos": [5, 5, 0]}]}
-    rows = [{"id": "b", "removed": True}, {"id": "c", "base": "X.esm:01", "kind": "tree", "pos": [9, 9, 0]}]
+    rows = [{"id": "a", "pos": [0, 0, 0]}, {"id": "b", "removed": True},
+            {"id": "c", "base": "X.esm:01", "kind": "tree", "pos": [9, 9, 0]}]
     got = {r["id"]: r for r in with_place_rows(M, rows)["refs"]}
     assert set(got) == {"a", "c"} and got["c"]["pos"] == [9, 9, 0]
+
+
+def test_a_row_deleted_from_the_file_leaves_the_map_at_once():
+    """A dressing row deleted outright from refs.jsonl (a hand's delete, committed) no longer covers a seam before the
+    map is made again (Giovesse 2026-12-20: 38 removed pieces still counted until the next map)."""
+    from tools.places.seams import with_place_rows
+    M = {"refs": [{"id": "a", "pos": [0, 0, 0]}, {"id": "b", "pos": [5, 5, 0]}]}
+    got = {r["id"] for r in with_place_rows(M, [{"id": "a", "pos": [0, 0, 0]}])["refs"]}
+    assert got == {"a"}
 
 
 def test_a_rock_pile_is_dressing_at_any_size():

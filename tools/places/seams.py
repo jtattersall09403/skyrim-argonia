@@ -314,10 +314,13 @@ def faults(M: dict, lines: dict | None = None, heights: dict | None = None) -> l
 
 def with_place_rows(M: dict, rows: list[dict]) -> dict:
     """The map with the place's exterior rows as they stand: a row the map lacks is added at its position (a small
-    piece with no footprint in the map counts as dressing), a removed row leaves it, a moved row moves."""
+    piece with no footprint in the map counts as dressing), a removed row leaves it (marked removed, or deleted from
+    the rows outright), a moved row moves."""
     have = {r["id"]: r for r in M.get("refs") or []}
     live = {r["id"]: r for r in rows if not r.get("removed")}
     gone = {r["id"] for r in rows if r.get("removed")}
+    if rows:   # every map row is one of the place's exterior rows: one the rows no longer hold was deleted since
+        gone |= set(have) - {r["id"] for r in rows}
     out = []
     for r in M.get("refs") or []:
         if r["id"] in gone:
