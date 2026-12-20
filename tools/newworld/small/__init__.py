@@ -67,6 +67,7 @@ EDITS = "out/newworld-small/placed_edits.jsonl"
 # the block's own ground patches: absent (no patch) until a test writes rows to it; the block's land, landcover and
 # paint are the block's base, made here from the cut, and the patches are laid over them as over the province's
 GROUND_PATCHES = "out/newworld-small/ground_patches.jsonl"
+ROAD_PATCHES = "out/newworld-small/roadkit/ground_patches.jsonl"   # the province's road bed, its block's cells alone
 READBACK = "plugin,land,textures,water,refs,ecology,mist,navmesh,music,location,worldspaces"
 # the read-back's rows that count the whole province, by the start of their requirement, each with why
 READBACK_OFF = (
@@ -128,6 +129,17 @@ def crop(build: dict, block=BLOCK) -> tuple[dict, slice, slice]:
     out = dict(build, id=f"{build['id']}-small", width=w, height=h, origin_world_x=float(ox), origin_world_y=float(oy),
                files="out/newworld-small/terrain/", cut_from=build["id"], block=list(block))
     return out, slice(r0, r0 + h), slice(c0, c0 + w)
+
+
+def road_clip(src: Path | None = None, dst: Path | None = None, block=BLOCK) -> int:
+    """The rows of the province's road bed layer whose cell lies in the block, written whole for the block's own
+    ground-patch stage: the roads are generated over the province, the block's grid holds only its cells."""
+    src = Path(src or source() / "roadkit/ground_patches.jsonl")
+    dst = Path(dst or REPO / ROAD_PATCHES)
+    rows = [ln for ln in (src.read_text().splitlines() if src.exists() else [])
+            if ln.strip() and in_block(*json.loads(ln)["cell"], block=block)]
+    _atomic(dst, ("\n".join(rows) + "\n" if rows else "").encode())
+    return len(rows)
 
 
 def cut(src: Path, dst: Path = ROOT, block=BLOCK) -> dict:
@@ -401,7 +413,7 @@ def stages(src: Path) -> tuple:
         if "world.sh" in c[0]:
             return (*me, "esm", c[1])
         c = tuple(a.replace(rb.PLUGIN, PLUGIN).replace(rb.EDITS_FILE, EDITS).replace(rb.GROUND_PATCHES, GROUND_PATCHES)
-                  if isinstance(a, str) else a for a in c)
+                  .replace(rb.ROAD_PATCHES, ROAD_PATCHES) if isinstance(a, str) else a for a in c)
         if c[:3] == me:
             return c
         if c[0] == rb.PY and c[1] == "-m":
@@ -428,6 +440,9 @@ def stages(src: Path) -> tuple:
         if s.name == "readback":
             checks = ((*me, "readback"),)
         cmds, reads = tuple(c for c in s.cmds if c != rb.NAVMESH_SAMPLE), s.reads   # the block is itself the fast test
+        if s.name == "ground-patch":   # the province's road bed clipped to the block first: its grid holds no other cell
+            cmds = ((*me, "road-clip", "--from", str(src)), *cmds)
+            reads = (*reads, f"ext:{src}/roadkit/ground_patches.jsonl")
         if s.name == "map":       # the teleports' check judges every place of the province; the plan is the LOD's
             checks = ((*me, "plan-holds"),)   # whole one here: the derived LOD models made, and the plan that names them
             lm = "out/newworld-small/lodmodels"

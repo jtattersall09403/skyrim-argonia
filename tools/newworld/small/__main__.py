@@ -10,7 +10,7 @@ def main(argv=None) -> int:
     if argv[:1] == ["tool"]:            # a stage tool's own arguments follow: not ours to parse
         return small.tool(argv[1:])
     ap = argparse.ArgumentParser(prog="tools/newworld/rebuild.sh small", description=small.__doc__.splitlines()[0])
-    ap.add_argument("cmd", nargs="?", default="run", choices=("run", "plan", "cut", "holds", "esm", "readback", "plan-holds", "play", "real-names"))
+    ap.add_argument("cmd", nargs="?", default="run", choices=("run", "plan", "cut", "holds", "esm", "readback", "plan-holds", "play", "real-names", "road-clip"))
     ap.add_argument("step", nargs="?")
     ap.add_argument("dst", nargs="?")
     ap.add_argument("--from", dest="src", help="the real build to cut from (default: this tree's, else the main tree's)")
@@ -29,6 +29,9 @@ def main(argv=None) -> int:
         return small.esm(a.step)
     if a.cmd == "readback":
         return small.readback()
+    if a.cmd == "road-clip":         # the province's road bed rows of the block's cells, for its ground-patch stage
+        print(f"road-clip: {small.road_clip(src / 'roadkit/ground_patches.jsonl')} rows of the block")
+        return 0
     if a.cmd == "plan-holds":
         return small.plan_holds()
     if a.cmd == "real-names":       # <folder of the machine's logs> <folder to write>

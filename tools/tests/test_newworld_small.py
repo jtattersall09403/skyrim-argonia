@@ -236,3 +236,19 @@ def test_a_green_small_run_of_the_same_code_in_another_tree_proves_the_stage(tmp
     (tmp_path / "tools/land.py").write_text("v2")
     fresh = R.Tree(repo=tmp_path, stages=(land,), py=sys.executable, fresh=True)
     assert small.unproven(fresh, [land], tmp_path / "none") == ["land: no green small run"]
+
+
+def test_road_clip_keeps_only_the_blocks_cells(tmp_path):
+    """The province's road bed is clipped to the block before the block's ground-patch stage: a row of a cell
+    outside the block's grid never reaches it (it failed the stage: 'cell -57,-47 lies outside the world's grid')."""
+    import json
+    from tools.newworld import small
+    b = small.BLOCK
+    src, dst = tmp_path / "in.jsonl", tmp_path / "out.jsonl"
+    src.write_text(json.dumps({"id": "roadkit.a", "cell": [b[0], b[1]], "verts": []}) + "\n"
+                   + json.dumps({"id": "roadkit.b", "cell": [-57, -47], "verts": []}) + "\n")
+    assert small.road_clip(src, dst) == 1
+    assert [json.loads(ln)["id"] for ln in dst.read_text().splitlines()] == ["roadkit.a"]
+    gp = next(s for s in small.stages(tmp_path) if s.name == "ground-patch")
+    assert gp.cmds[0][-3:] == ("road-clip", "--from", str(tmp_path))
+    assert all("out/newworld/roadkit" not in a for c in gp.cmds for a in c)
