@@ -752,7 +752,8 @@ def brief(pl: Place, person: dict) -> str:
           f"--race {(race or '').lower()}`",
           f"- `python3 -m tools.argonia_world.echoes place --place {pl.pid}`; `python3 -m "
           f"tools.argonia_world.personality gimmicks --place {pl.pid}` and `lengths --place {pl.pid}`",
-          f"- `python3 .claude/skills/dialogue-write/lint.py --phrases . --group {pl.pid}`"]
+          f"- `python3 .claude/skills/dialogue-write/lint.py --phrases . --group {pl.pid}`",
+          f"- `python3 .claude/skills/dialogue-write/lint.py --set . | grep {person['id']}`: no line of yours"]
     return "\n".join(L) + "\n"
 
 

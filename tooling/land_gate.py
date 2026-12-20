@@ -163,7 +163,10 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     # READERS_MAX tests is kept (a sixth reader of plugin.sh once turned the pick off at five and the rule went red)
     sh = []
     for sc in sorted(p for p in paths if p.endswith((".sh", ".ps1")) and p.startswith(("tools/", "tooling/", "infra/"))):
-        readers = [t for t in pool if sc in (REPO / t).read_text(errors="ignore")]
+        # read by its path, written whole or in segments (ROOT / "infra" / "gpu-box" / "records_jobs.sh"): a reader
+        # that built the path from segments was cut by the cap and test_papyrus_walk_live.py went red on main
+        segs = " / ".join(f'"{s}"' for s in Path(sc).parts)
+        readers = [t for t in pool if sc in (txt := (REPO / t).read_text(errors="ignore")) or segs in txt]
         sh += [t for t in pool if Path(t).stem == f"test_{Path(sc).stem}"] + (readers if len(readers) <= READERS_MAX else [])
     keep = list(dict.fromkeys(sweeps + own + sh))
     rest = [t for t in dict.fromkeys(ranked) if t not in keep]

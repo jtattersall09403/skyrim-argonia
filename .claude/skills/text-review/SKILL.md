@@ -43,7 +43,8 @@ scratch folder is refused): it is the record of the review, kept until the work 
 2. **fold**: exact repeats folded to one entry with the list of its copies (`folded.json`). Each text is read and
    rewritten once.
 3. **batch-read** (`--round N --size 100 --knows FILE`): `rN/readKK.txt`, headed with every rule of
-   `.claude/skills/dialogue-write/bans.yaml` by id and its text, the place's player-knows list (`--knows`: the "What a
+   `.claude/skills/dialogue-write/bans.yaml` by id and its text (its `review` bans, which only a reader can judge,
+   among them), the place's player-knows list (`--knows`: the "What a
    new player knows" section of the place's briefs), the mandate to flag only by a listed rule, and the output
    template (`uNNNN | rule id | why`). Round 1 reads every folded entry; a later round reads only the entries the
    round before changed, as they now read (its `changed_map.json`). Start two `reader` agents per batch, all in one

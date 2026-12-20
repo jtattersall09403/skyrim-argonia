@@ -562,8 +562,9 @@ def test_a_proven_shape_card_on_the_play_machine_is_done_and_a_new_shape_waits()
 
 
 def test_the_session_tab_counts_only_its_issues_cards_in_four_columns():
-    st = {"cards": [{"id": "ask:i128-1", "column": "done"}, {"id": "ask:i128-2", "column": "on_machine"},
-                    {"id": "ask:i128-3", "column": "fixing"}, {"id": "ask:i128-4", "column": "not_started"},
+    pre = P.SESSION_CARDS[0]   # the current session's cards, whichever session docs/projection-sessions.json holds
+    st = {"cards": [{"id": f"{pre}1", "column": "done"}, {"id": f"{pre}2", "column": "on_machine"},
+                    {"id": f"{pre}3", "column": "fixing"}, {"id": f"{pre}4", "column": "not_started"},
                     {"id": "ask:other", "column": "done"}]}
     v = P.session_view(P.SESSION_START + 3600, st, [{"at": P.iso(P.SESSION_START - 60), "session": {"done": 9}}])
     assert v["counts"] == {"done": 1, "waiting": 1, "doing": 1, "not_started": 1}

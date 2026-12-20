@@ -326,8 +326,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    rules) and the owner's writing rules themselves (`story/design/owner-bar.md`, "People and talk" whole; for journal
    text and quest lines also its "Shape of a quest and a line of quests", whose journal and directions rules bind
    them). Nothing reads the lines after you but code, so each rule there is applied as you write.
-   `bans.yaml` is the enforcement map of those rules: each writing rule of owner-bar's "People and talk" ends with its ban ids,
-   and every new writing rule added there gets its id in `bans.yaml` the same day.
+   `bans.yaml` is the enforcement map of those rules: every bullet of owner-bar's "People and talk" ends with its ban
+   ids in brackets (`[B70]`, each id a ban in `bans.yaml`, added the same day) or `[not a line rule]` for a ruling no
+   single line can break (a quest's plot, a place's design); never a bare letter (`test_writing_rules_source` fails it).
 2. Run the Find agents (section 3) and read their picks.
 3. Before wording a topic, list its intent's Tells as items and lay them out over its responses (at most four): an item that does not fit goes to the topic the record gives it, or comes back as a fact request. Then write each topic's wordings and the listener variants it needs, modelling
    shape and cadence on the picks. Parallel replies (a pick list, a trade's answers) are each worded on their own from
@@ -347,7 +348,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    player meets the hook) is listed in `echoes.yaml` with its speakers and why.
 6. Run `python3 -m tools.argonia_world.personality lengths --quest <quest id>` and `gimmicks --quest <quest id>`
    (or `--place P` for a place's talk), and `python3 .claude/skills/dialogue-write/lint.py --phrases . --group <place
-   or quest file stem>`, to zero (a shared run that is only the plain words of a fixed landmark or a place fact
+   or quest file stem>`, to zero, and `lint.py --set .` to no line of this person's (B42 comma and "and", B76 an
+   address word outside a greeting, B77 "nobody" and "no one" counted; B06 warns on a whole set with no contraction
+   unless the person's row is `register: formal`) (a shared run that is only the plain words of a fixed landmark or a place fact
    stands); a reworded line goes through steps 4 and 5 again, and its Tells items are counted
    again.
 7. Section 6, your own checks; then return the lines with the fact ids each states, and any fact requests. The lane
