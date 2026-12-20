@@ -75,3 +75,17 @@ def test_plan_takes_its_carried_rows_from_the_store(tmp_path):
     assert navgroup.refresh_plan(plan)
     assert plan["navmesh"]["navm"] == [{"space": "room", "record": "R"}, {"space": "exterior", "cell": [0, 0], "record": "A"}]
     assert not navgroup.refresh_plan(plan)
+
+
+def test_plan_reads_the_writing_trees_store_not_the_one_it_was_made_in(tmp_path):
+    """2026-12-20: a member's plan made in another tree named that tree's store; its rows then disagreed with the
+    other members' at every shared seam (Gideon's 134 links into Giovesse's 604DEF)."""
+    other, here = tmp_path / "other", tmp_path / "here"
+    owners = {(0, 0): "a", (1, 0): "b"}
+    old = navgroup.save_rows(other, ["a", "b"], [{"space": "exterior", "cell": [0, 0], "record": "OLD"}],
+                             owners, "k")
+    navgroup.save_rows(here, ["a", "b"], [{"space": "exterior", "cell": [0, 0], "record": "NEW"}],
+                       owners, "k")
+    plan = {"place_id": "a", "navmesh": {"group": {"store": str(old)}, "navm": []}}
+    assert navgroup.refresh_plan(plan, here)
+    assert plan["navmesh"]["navm"] == [{"space": "exterior", "cell": [0, 0], "record": "NEW"}]

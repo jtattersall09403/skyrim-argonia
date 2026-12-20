@@ -123,5 +123,12 @@
   "after": "not a pipeline tool",
   "source": "admission-128.md, every admission kind has a row",
   "cut": false
+ },
+ "tools.places": {
+  "date": "2026-12-20",
+  "what": "refresh/build of a group member: Pss measure (forked row workers counted once), row workers fork with gc.freeze, a neighbour's navmesh inputs planned in a child process; cold giovesse plan 2.61 -> 1.89 GB Pss, South Watch 2.62 -> 1.80 GB; plan.json identical but plan_s",
+  "before": "10.6 GB resident sum (4.2 GB Pss)",
+  "after": "1.9 GB Pss",
+  "source": "~/.argonia/state/refresh-memory-131.md"
  }
 }

@@ -177,13 +177,20 @@ def rows_of(store: Path, pid: str) -> list[dict]:
             if r["carried_by"] == pid]
 
 
-def refresh_plan(plan: dict) -> bool:
+def refresh_plan(plan: dict, out: Path | None = None) -> bool:
     """A member's plan takes its exterior rows from the group's store as it stands now (another member planned since
-    may have remade a cell it carries): True when they changed."""
+    may have remade a cell it carries): True when they changed. `out`: the tree writing; its own store of the group
+    is read, whatever tree the plan was made in (a member's plan taken from main, or copied into a scratch tree,
+    names that tree's store, and its rows then disagreed with the other members' at every shared seam)."""
     g = (plan.get("navmesh") or {}).get("group")
     if not g:
         return False
     store = Path(g["store"])
+    if out is not None:
+        here = Path(out) / "navmesh" / store.parent.name / store.name
+        if here.exists() and here.resolve() != store.resolve():
+            store = here
+            g["store"] = str(here)
     if not store.exists():
         raise SystemExit(f"navmesh group store {store} is gone: build {plan['place_id']} again")
     now = rows_of(store, plan["place_id"])

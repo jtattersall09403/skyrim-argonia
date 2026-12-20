@@ -2229,9 +2229,8 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
         if c in ship:
             continue
         rec = base64.b64decode(e["navm"])
-        kept.append({"fid": struct.unpack_from("<I", rec, 12)[0], "space": "exterior", "cell": list(c),
+        kept.append({"fid": struct.unpack_from("<I", rec, 12)[0], "space": "exterior",
                      "nv": nvnm.decode(next(p for s, p in subrecords(rec[24:]) if s == b"NVNM"))})
-    seam["relinked_neighbours"] = relink_neighbours(mine, kept, nvmis)
     if carry is not None:   # a wholesale place's own mesh in its footprint (carried_navmesh); its links are made below
         seam["carried"] = carry(mine)
     if walk:                # the owner's walking zones (walk.jsonl), after the hand-change rules
@@ -2363,46 +2362,6 @@ def shipped_differ(ship: set, differ: set) -> set:
                 got.add(c)
                 grow = True
     return got
-
-
-def relink_neighbours(mine: list[dict], kept: list[dict], nvmis: dict) -> list[list[int]]:
-    """A world mesh beside a shipped one whose edge links name the shipped mesh's triangles as the world had them (a
-    triangle the new mesh does not have, or one that does not link back) is shipped too, as an override of that world
-    mesh: unlink_one_way then opens its stale links and join_seams pairs its edges with the new triangles. Only the
-    world meshes that link into a shipped one are taken; every other stays as the world has it. Returns their cells.
-    2026-12-20: Gideon's check failed 134 links of 604DEE and 604D19 into the re-meshed 604DEF and 604D1A."""
-    from tools.navmesh import nvnm
-    shipped = {n["fid"] & 0xFFFFFF: n for n in mine if n["space"] == "exterior"}
-    took = []
-    for o in kept:
-        nv = o["nv"]
-        stale = False
-        for t in nv.tris:
-            for q in range(3):
-                if not t["flags"] & nvnm.EDGE_LINK[q]:
-                    continue
-                L = nv.links[t["e"][q]]
-                n = shipped.get(int(L["navm"]) & 0xFFFFFF)
-                if n is None:
-                    continue
-                tt, me = int(L["tri"]), o["fid"] & 0xFFFFFF
-                if not 0 <= tt < len(n["nv"].tris):
-                    stale = True
-                else:
-                    u = n["nv"].tris[tt]
-                    stale = not any(u["flags"] & nvnm.EDGE_LINK[r] and int(n["nv"].links[u["e"][r]]["navm"]) & 0xFFFFFF == me
-                                    for r in range(3))
-                if stale:
-                    break
-            if stale:
-                break
-        if stale:
-            mine.append({"fid": o["fid"], "nv": nv, "space": "exterior", "cell": o["cell"], "nvmi": nvmis.get(o["fid"])})
-            took.append(o["cell"])
-    if took:
-        ids = {id(m) for m in mine}
-        kept[:] = [o for o in kept if id(o) not in ids and o["cell"] not in took]
-    return took
 
 
 def unlink_one_way(navs: list[dict], kept: list[dict] = ()) -> int:
@@ -2604,13 +2563,26 @@ def neighbour_inputs(q: str, places: Path, out: Path) -> dict:
         log(f"navmesh group: {q}'s inputs from {where}")
         return got
     log(f"navmesh group: NO STORED INPUTS of {q} for its present place files: planning its navmesh inputs here")
-    was = list(PROBLEMS), dict(STEP_TIMES), INPUTS_ONLY[0]
+    if os.environ.get("ARGONIA_NAV_INPUTS_CHILD") != "1":
+        # planned in a process of its own, so what a neighbour's plan loads (its people, stock, catalogue) is let go
+        # before this place's navmesh: a giovesse refresh's parent held Gideon's and South Watch's plans, 2 GB
+        import subprocess
+        r = subprocess.run([sys.executable, "-c", "import sys; from pathlib import Path; from tools.places import build as B; "
+                            "B.neighbour_inputs(sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]))", q, str(places), str(out)],
+                           env={**os.environ, "ARGONIA_NAV_INPUTS_CHILD": "1"}, cwd=str(ROOT))
+        got, where = navgroup.find_inputs(q, files, [out])
+        if r.returncode == 0 and got is not None:
+            return got
+        log(f"navmesh group: {q}'s inputs child failed (rc {r.returncode}): planning them in this process")
+    was = list(PROBLEMS), dict(STEP_TIMES), INPUTS_ONLY[0], NAV_INPUTS[0]
     INPUTS_ONLY[0] = True
     try:
         got = plan_place(q, places / q, out, False, plan_only=True).get("inputs") or {
             "touched": [], "objects": [], "patched": {}, "polylines": [], "cleared": [], "walk": [], "doors": []}
     finally:
-        PROBLEMS[:], INPUTS_ONLY[0] = was[0], was[2]
+        # the neighbour's plan set NAV_INPUTS to its own: this place's are put back, or its stored inputs are the
+        # neighbour's (2026-12-20: Giovesse's navinputs.pkl held South Watch's, one cleared row and its walk)
+        PROBLEMS[:], INPUTS_ONLY[0], NAV_INPUTS[0] = was[0], was[2], was[3]
         STEP_TIMES.clear()
         STEP_TIMES.update(was[1])
     navgroup.save_inputs(out / "navinputs" / q, got, files)
@@ -3379,7 +3351,7 @@ def group_shards(out: Path, root: Path, named, games: list[str]) -> list[str]:
         if not f.exists():
             continue
         plan = json.loads(f.read_text())
-        if navgroup.refresh_plan(plan):
+        if navgroup.refresh_plan(plan, out):
             atomic_json(f, plan)
             log(f"write: {q}'s exterior navmesh rows taken from its group's store as it stands now")
     return games
@@ -3390,6 +3362,23 @@ def _read_json(f: Path):
         return json.loads(f.read_text())
     except (OSError, ValueError):
         return None
+
+
+def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
+    """The named places and every member of their navmesh groups whose plan here no longer stands on the world file
+    (world_stands): such a member is planned in this run too, never left out of the write, since each group cell is
+    carried by one member and a member left out takes its cells with it while the others' meshes still link into them.
+    2026-12-20: Gideon's lane plugin left Giovesse out (its plan read world records a rebuild moved); Gideon's 604DEE
+    linked 134 times into Giovesse's 604DEF, which the game then held as the world's own mesh."""
+    from tools.places import navgroup
+    got = list(ids)
+    for pid in ids:
+        for q in navgroup.group(pid, root, NAV_RING):
+            sh = out / "shards" / q
+            if q not in got and (sh / "plan.json").exists() and not world_stands(q, sh):
+                log(f"build: {q} is in {pid}'s navmesh group and its plan reads world records a rebuild moved: planned here too")
+                got.append(q)
+    return got
 
 
 def with_neighbours(out: Path, named, places) -> list[str]:
@@ -3494,6 +3483,8 @@ def main(argv: list[str]) -> int:
     if isle:
         print("a place on an isle cannot be built into the layer plugin yet: " + ", ".join(isle), file=sys.stderr)
         return 2
+    if a.places:
+        ids = with_stale_members(Path(a.out), root, list(ids))
     build_tool()
     world_sha = sha256(WORLD_ESM)
     report = {"remade_this_run": {}, "world_sha256": world_sha}
