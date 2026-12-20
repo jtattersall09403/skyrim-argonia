@@ -117,8 +117,11 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
    `newworld/sources/world_formids.json`: the kit's earth track is our `earth_track`, gravel track our `gravel_track`),
    whether or not the place's ground bundle lists it yet (the studio's land table holds every world ground material,
    `tools/places/assets/land.world_ltex`, and the draft check refuses a paint key that table lacks); only an id the
-   world lacks takes our nearest, chosen by its look against the kit's draft. Read the painted road from eye height in
-   a still: a track that reads as the ground round it is the wrong texture.
+   world lacks takes our nearest, chosen by its look against the kit's draft. Then read the painted road cold, from
+   above and from eye height beside it with both edges in frame: a track that reads as the ground round it, or as a
+   coloured stripe on it, is the wrong texture. Where it is, paint it as the world paints its own roads on that ground
+   (`tools/newworld/world/roadpaint.py` ROAD_SETS: on marsh, the grassy `verge` at the stroke's width under a
+   `gravel_track` core at about half of it) and look again.
 5. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
    cross the waterline, since the kit lays its quays and canals by design.
 
