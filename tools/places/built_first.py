@@ -6,7 +6,8 @@ Each person's row carries `cast`, their class in the order the place's built thi
 first). A built thing is a ref the place's source or kit placed (a ref key of a source plugin, or a row with `src`,
 `source` or `kit`); an added thing is one we placed (a row of ours with none of them). The check fails a person whose
 bed is an added bed while a built bed is held by someone of a later class: the built bed goes to the earlier class,
-and a bed is added only for whoever is left. A row with no `cast` is not judged.
+and a bed is added only for whoever is left. A row with no `cast` is not judged. A `cast` that is a story person's
+key (`npc.<line>.<name>`, which identities.py matches to the story's cast) is of the class `quest`.
 """
 from __future__ import annotations
 
@@ -38,9 +39,14 @@ def built(ref: str, refs: dict[str, dict]) -> bool:
     return bool(r.get("kit") or r.get("src") or r.get("source"))
 
 
+def cast_class(cast: str) -> str:
+    """The class of a row's `cast`: a story person's key (`npc.mn.neetra-lai`) is a quest person."""
+    return "quest" if cast.startswith("npc.") else cast
+
+
 def faults(place: str, places: Path = PLACES) -> list[str]:
     pdir = places / place
-    people = [p for p in _jsonl(pdir / "people.jsonl") if p.get("cast")]
+    people = [dict(p, cast=cast_class(p["cast"])) for p in _jsonl(pdir / "people.jsonl") if p.get("cast")]
     bad = [f"built_first: {p.get('name')} has cast {p['cast']!r}, not one of {CLASSES}" for p in people
            if p["cast"] not in CLASSES]
     people = [p for p in people if p["cast"] in CLASSES]

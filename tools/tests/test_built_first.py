@@ -32,3 +32,8 @@ def test_rows_without_a_cast_are_not_judged_and_a_bad_class_fails(tmp_path):
     assert BF.faults("p", places) == []
     places = _place(tmp_path / "b", [_who(1, "noble", "p.kitbed")])
     assert "not one of" in BF.faults("p", places)[0]
+
+
+def test_a_story_persons_key_is_a_quest_person(tmp_path):
+    places = _place(tmp_path, [_who(1, "npc.mn.neetra-lai", "p.added"), _who(2, "householder", "p.kitbed")])
+    assert "built_first: N1 (quest)" in BF.faults("p", places)[0]
