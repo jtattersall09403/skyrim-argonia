@@ -15,14 +15,15 @@ lodger Gratian Muro, and Meeka-Sul, who sells at Gideon's Castle Gate in the mor
   scenes built, read-back 0, talkreach 0. Everyone is in the town faction (fact:town).
 - GG01's two Restless Shades have spots in the Gaol (remand cell, records vault), on the mesh by reach; p04 built.
 
-**Last checks (2026-12-20 06:30).** seams PASS (every kit piece's seam on the check's line, after three tool fixes:
-rock piles are dressing, narrow faces keep both sides' points, a piece covers by its edge). rooms 0 findings (30
-things in the Gaol and three outshuts). landshare 0 against Gideon's rows on main. refresh: the build stops on the
-world's navmesh, 6 rings out (-55,6 .. -51,-9), stale against the world refs the roads work rebuilt at 06:17.
+**Last checks (2026-12-20 16:10).** After the kit_ground reseat (b8aa76018, 250 refs moved down): 38 dressing
+pieces it left hidden (under 40% of each one's surface above the ground and outside every kit piece) removed; seams:
+no bare-share fault (two tool fixes: a row the map lacks covers by its own footprint; a piece on a paved court has no
+seam). Three edge-height faults stand on kit_ground's land: the reed court 24, 0BSBCM 23, the hut packing 23 units
+over the land. rooms 0 (Outshut3's produce sack laid on its side before the bench). lanecheck PASS.
 
 **Decisions.**
 - The kit's pieces stay where the kit built them. A finding about one is answered with a reason and a still, never by
   moving the piece.
 - The ground stays as on main until South Watch's agent settles the shared ground.
 
-**Next.** p08 (the Gaol's inner gate leaves), and the GG01 ghost trial in the game.
+**Next.** No room furnishing or outdoor dressing until the lead says (one Gideon room is proven first). p08 (the Gaol's inner gate leaves), and the GG01 ghost trial in the game.
