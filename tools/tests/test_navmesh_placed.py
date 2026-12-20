@@ -258,3 +258,20 @@ def test_a_shard_names_its_own_bases_model(tmp_path):
     placed.shard_bases.cache_clear()
     r = placed.read_shard(d / "cy+000.jsonl")[0]
     assert r["edid"] == "sign:P1" and r["model"] == "a\\post.nif"
+
+
+def test_the_counter_names_the_rows_a_build_would_make_and_builds_nothing(tmp_path, monkeypatch, capsys):
+    # the rebuild's navmesh counter (tools.navmesh count): placed rows by their keys, dry
+    write_refs(tmp_path / "refs", ROCK)
+    monkeypatch.setattr(placed, "row_code_key", lambda legacy=False: None if legacy else "code-a")
+    dry = lambda: placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, ground(), FRAME,
+                                    cache=tmp_path / "rows", resolver=Resolver(), sample=1, dry=True)
+    got = dry()
+    assert len(got["stale_rows"]) == 2 == got["rows"]
+    assert not list((tmp_path / "objects").glob("*.i32")) and not list((tmp_path / "rows").glob("cy*"))
+    placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, ground(), FRAME, cache=tmp_path / "rows",
+                      resolver=Resolver(), sample=1)
+    capsys.readouterr()
+    assert dry()["stale_rows"] == []
+    monkeypatch.setattr(placed, "row_code_key", lambda legacy=False: None if legacy else "code-b")
+    assert len(dry()["stale_rows"]) == 2

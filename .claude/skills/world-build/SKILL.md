@@ -429,7 +429,12 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
   a window round it, results in `out/newworld/cache/flora-patch-cells`; the navmesh: `placed.row_key`; the relief's
   paint: windows round the wanted cells; the road pieces: `roadpieces.road_key`, one road's spine, builder row and junction
   cut over a common key, each road's pieces kept in `out/newworld/roadpieces-roads`; the mist: `mist.row_key`, one cell row's
-  samples, cells and flora counts, rows kept in `out/newworld/cache/mist-rows`). A whole-province read in the common part of such a key (the place table:
+  samples, cells and flora counts, rows kept in `out/newworld/cache/mist-rows`; the road paint: one row of cells' paint
+  and the next row's, its fields and swathes and the laid ways within reach, rows and the province's swathe lattice kept
+  in `out/newworld/plugin/patch/tex-cache`). Such a stage is given its counter in the same commit (`redo=` in the stage
+  table, a command printing `{"redo", "of", "unit"}` that builds nothing: `tools.navmesh count`, `roadpatch count`), so
+  the plan says its units, never "the whole province"; a new cache is filled once in the main tree before the run that
+  first uses it (its plan or count run there), so that run pays only the changed units. A whole-province read in the common part of such a key (the place table:
   `patch.common_key` leaves it out, as the placing reads places only through the road dressing a patched cell takes
   from the base) misses every cell at once (so does a record whose key carries another stage's inputs, as the relief read's
 `done.json` does: the cell keys hash the heights and layers themselves), so before a world run, for each stage the plan calls stale by a table
@@ -444,6 +449,10 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
   cells are carried over, not rebuilt: build a sample of cells with the old and new code, compare bytes, then take
   a cell kept under the old key computed from the old code's revision (`navmesh/memo.py` `LEGACY_REV`) and write
   it back under the new key.
+- A file that holds none of the fields a stage reads is no file to it: a new place's `place.json` with no `fit` yet
+  leaves the readers of `place.json#fit.anchor,radius_m` current, as their code passes such a place by. Code that only
+  refuses a wrong interpreter (`tools/venv_guard.py`, imported by a package's `__init__`) is no code of a stage's
+  (`codekey.GUARD`); a new module of that kind is named there in the commit that adds it, or every stage goes stale.
 - Only then is a whole run said to be needed, with the measured reason (the world file is written whole: section
   10 gives its seconds).
 

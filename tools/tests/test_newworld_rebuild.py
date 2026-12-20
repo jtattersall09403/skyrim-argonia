@@ -106,7 +106,9 @@ def code_read(mod: str, no_lazy: set[str] = frozenset()) -> set[str]:
     for p in list(files):
         if str(p.relative_to(REPO)) not in no_lazy:
             files |= {_file(m) for m in _imports(p, lazy=True)}
-    return {str(p.relative_to(REPO)) for p in files if p.stat().st_size}
+    from tools.newworld import codekey
+    empty = codekey.code_digest(b"", "e.py")    # an empty file, or a package's __init__ holding the guard alone
+    return {str(p.relative_to(REPO)) for p in files if p.stat().st_size and codekey.code_digest(p.read_bytes(), str(p)) != empty}
 
 
 # a file a stage's tool imports and the stage does not read, with the reason; `NO_LAZY`: a file whose imports inside
@@ -143,7 +145,8 @@ def test_each_stage_reads_the_code_its_tool_runs_on(s):
         globs += [str(f.relative_to(REPO)) for r in specs if r.startswith("defs:")      # named definitions: their files
                   for f in codekey.closure(r[5:].partition(":")[0])]
         files = set().union(*[code_read(m, no_lazy) for c in cmds for m in R.tool_modules(c)]) if cmds else set()
-        miss = sorted(f for f in files if not any(fnmatch.fnmatch(f, g) for g in globs) and (s.name, f) not in NOT_READ)
+        miss = sorted(f for f in files if not any(fnmatch.fnmatch(f, g) for g in globs) and (s.name, f) not in NOT_READ
+                      and f != codekey.GUARD)   # the interpreter guard shapes nothing a stage makes
         assert not miss, f"{s.name} does not read {miss}"
 
 
@@ -1661,3 +1664,28 @@ def test_a_defs_read_moves_with_what_the_named_definitions_reach_alone(tmp_path)
 def test_the_callers_own_shell_is_never_another_rebuild():
     up = R.ancestors()
     assert os.getpid() in up and os.getppid() in up
+
+
+def test_a_new_place_file_without_the_fields_read_leaves_its_readers_current(tmp_path):
+    # 2026-12-20: Gideon's, Giovesse's and a ruin's new place.json (no fit yet) made signposts, caches, height-fog
+    # and the road stages stale on place.json#fit.anchor,radius_m; their readers pass a place with no fit by
+    (tmp_path / "places/a").mkdir(parents=True)
+    (tmp_path / "places/a/place.json").write_text('{"fit": {"anchor": [1, 2]}, "radius_m": 50}')
+    st = (Stage("a", "reads the fits", cmds=(cat("places/a/place.json", "a.txt", "a.runs"),),
+                reads=("src:places/*/place.json#fit.anchor,radius_m",), writes=("out:a.txt",)),)
+    t = Tree(repo=tmp_path, stages=st, py=sys.executable)
+    R.run(t, check_first=False)
+    (tmp_path / "places/b").mkdir()
+    (tmp_path / "places/b/place.json").write_text('{"name": "b, no fit yet"}')
+    assert states(t) == {"a": "current"}
+    (tmp_path / "places/b/place.json").write_text('{"fit": {"anchor": [3, 4]}, "radius_m": 9}')
+    assert states(t) == {"a": "stale"}
+
+
+def test_the_interpreter_guard_is_no_code_of_a_stage():
+    # 2026-12-20: tools/venv_guard.py, imported by tools/newworld/__init__.py, moved every stage's code key
+    from tools.newworld import codekey
+    guarded = b"from tools.venv_guard import require\n\nrequire()\n"
+    assert codekey.code_digest(guarded, "tools/newworld/__init__.py") == codekey.code_digest(b"", "tools/newworld/__init__.py")
+    assert codekey.code_digest(guarded + b"x = 1\n", "a.py") != codekey.code_digest(b"", "a.py")
+    assert not [f for f in codekey.closure("tools.newworld.border") if f.as_posix().endswith(codekey.GUARD)]

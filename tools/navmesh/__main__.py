@@ -35,6 +35,8 @@ import sys
 import time
 from pathlib import Path
 
+import numpy as np
+
 from tools.navmesh import world
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -279,6 +281,27 @@ def keep_verdicts(d: Path) -> None:
             e.unlink(missing_ok=True)
 
 
+def count(plugin: Path, out: Path) -> dict:
+    """What a whole build would make again, by the per-row cache's keys (placed.write_rows, dry): the cell rows of
+    placed collision whose references, their collision, the ground round them or the code moved. The recast, the
+    stitch and the check then take every cell whose own inputs stand from their per-cell caches; a row made again
+    that gives a cell the same bytes leaves it cached. One JSON line {"redo", "of", "unit"} (rebuild.py `redo`)."""
+    from tools.navmesh import meshes, placed
+    stored, now = current(plugin, out)
+    if stored == now:
+        return {"redo": 0, "of": 0, "unit": "placed cell rows (its key is today's)"}
+    meshes.PROFILE = "NewWorld"
+    land = world.Land.load(plugin)
+    box = (land.box[0] + 1, land.box[1] + 1, land.box[2] - 1, land.box[3] - 1)
+    g = land.grid
+    got = placed.write_rows(plugin / "refs", game_data(), out / "in" / "objects", box,
+                            np.asarray(land.heights(), np.float32),
+                            (float(g.origin_x), float(g.origin_y), float(world.VERTEX_SPACING_UNITS)),
+                            cache=out / "rows", dry=True)
+    return {"redo": len(got["stale_rows"]), "of": got["rows"], "unit": "placed cell rows (each row's cells then "
+            "recast, stitched and checked only where their own inputs moved)", "rows": got["stale_rows"]}
+
+
 def game_data() -> Path:
     root = os.environ.get("ARGONIA_GAME_ROOT")
     return Path(root) / "Data" if root else Path.home() / "games" / "skyrimse" / "Data"
@@ -301,6 +324,9 @@ def main(argv=None) -> int:
     sm.add_argument("--refs")
     sm.add_argument("--out", default=str(world.PLUGIN.parent / "navmesh-samples"))
     sm.add_argument("--only", choices=sorted(SAMPLES))
+    n = sub.add_parser("count", help="the rebuild's counter: the placed rows a build would make again; writes nothing")
+    n.add_argument("--plugin", default=str(world.PLUGIN))
+    n.add_argument("--out")
     k = sub.add_parser("current", help="exit 0 when the standing navmesh was built from today's inputs; writes nothing")
     k.add_argument("--plugin", default=str(world.PLUGIN))
     k.add_argument("--out")
@@ -313,6 +339,9 @@ def main(argv=None) -> int:
             return 1
         print("navmesh: its key is today's" if stored == now else f"navmesh: its key {stored} is not today's {now}")
         return 0 if stored == now else 1
+    if a.cmd == "count":
+        print(json.dumps(count(Path(a.plugin), Path(a.out or Path(a.plugin) / "navmesh"))))
+        return 0
     out = Path(a.out)
     if a.cmd == "sample":
         return 0 if sample(Path(a.plugin), Path(a.refs or Path(a.plugin) / "refs"), out, a.only) else 1

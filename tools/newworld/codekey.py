@@ -100,6 +100,19 @@ def closure(module: str, repo: Path = REPO) -> list[Path]:
     return list(_closure(module, Path(repo)))
 
 
+# the interpreter guard each tool package runs as it loads (tools/venv_guard.py): it refuses a python without our
+# packages before any work, and never changes what a stage makes; its file and its two lines in a package's
+# __init__ are no code of a stage's (2026-12-20: its arrival made every stage of the world stale)
+GUARD = "tools/venv_guard.py"
+
+
+def _is_guard(node: ast.AST) -> bool:
+    if isinstance(node, ast.ImportFrom) and node.module == GUARD[:-3].replace("/", "."):
+        return True
+    return (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name)
+            and node.value.func.id == "require" and not node.value.args)
+
+
 @functools.lru_cache(maxsize=None)
 def _closure(module: str, repo: Path) -> tuple[Path, ...]:
     start = module_file(module, repo)
@@ -107,7 +120,7 @@ def _closure(module: str, repo: Path) -> tuple[Path, ...]:
         return ()
     loaded = _top(_files({module}, repo), repo)
     called = _top({f for p in loaded for f in _direct(p, repo, True)}, repo)
-    return tuple(sorted(loaded | called))
+    return tuple(sorted(f for f in loaded | called if f != repo / GUARD))
 
 
 # what a message says never changes what a stage makes: a Python file is digested by its syntax tree with its
@@ -125,6 +138,8 @@ def code_digest(data: bytes, name: str = "") -> bytes:
         tree = ast.parse(data)
     except (SyntaxError, ValueError):
         return hashlib.sha256(data).digest()
+    if any(_is_guard(n) for n in tree.body) and any(isinstance(n, ast.ImportFrom) and _is_guard(n) for n in tree.body):
+        tree.body = [n for n in tree.body if not _is_guard(n)]
     for node in ast.walk(tree):
         body = getattr(node, "body", None)
         if isinstance(body, list) and body and isinstance(body[0], ast.Expr) \

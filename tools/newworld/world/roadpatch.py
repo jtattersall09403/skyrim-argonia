@@ -78,8 +78,20 @@ class Ways:
                 if '"road_chunk"' in ln:
                     r = json.loads(ln)
                     ch.append([r["x"], r["y"]])
-        self.kit = cKDTree(np.asarray(kit, float) / 70.0) if kit else None
-        self.chunks = cKDTree(np.asarray(ch, float) / 70.0) if ch else None
+        self.kit_m = np.asarray(kit, float).reshape(-1, 2) / 70.0
+        self.chunks_m = np.asarray(ch, float).reshape(-1, 2) / 70.0
+        self.kit = cKDTree(self.kit_m) if kit else None
+        self.chunks = cKDTree(self.chunks_m) if ch else None
+
+    def near_row(self, y0_m: float, y1_m: float) -> bytes:
+        """The laid ways a row of cells (y0_m..y1_m, metres) can read: the kit's spine points and the chunks' middles
+        within reach of it, as bytes for its key."""
+        pad = max(KIT_NEAR_M, MUD_R_M) + 1.0
+        out = b""
+        for a in (self.kit_m, self.chunks_m):
+            k = a[(a[:, 1] >= y0_m - pad) & (a[:, 1] <= y1_m + pad)] if len(a) else a
+            out += np.ascontiguousarray(k[np.lexsort(k.T[::-1])] if len(k) else k, np.float64).tobytes() + b"|"
+        return out
 
     def at(self, xm: np.ndarray, ym: np.ndarray, rdv: np.ndarray):
         """(kit, mud) per vertex (metres in, as the lattice's xm, ym)."""
@@ -116,6 +128,7 @@ class Fields:
 
     def __init__(self, lc: Path, grid: dict):
         self.g = grid
+        self.lc = lc
         self.road = np.load(lc / "road.npy", mmap_mode="r")
         self.cls = np.load(lc / "roadcls.npy", mmap_mode="r")
         self.shore = np.load(lc / "shore.npy", mmap_mode="r")
@@ -441,7 +454,49 @@ def mosaic(row: np.ndarray, maxl: int, slots: int, road_m, verge_m, grassy, rd, 
     return gm.encode(row, maxl, mats, W)
 
 
-def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, list]:
+CACHE = "patch/tex-cache"   # under the plugin: the swathe lattice and each row's result, under the digest of what makes it
+
+
+def cache_dir(plugin: Path) -> Path:
+    return Path(os.environ.get("ARGONIA_ROADPATCH_CACHE") or plugin / CACHE)
+
+
+def code_key() -> bytes:
+    """The code that paints: this module and everything of ours it runs (tools/newworld/codekey.py)."""
+    from tools.newworld import codekey
+    h = hashlib.sha256()
+    for f in codekey.closure("tools.newworld.world.roadpatch"):
+        h.update(f.as_posix().encode() + hashlib.sha256(f.read_bytes()).digest())
+    return h.digest()
+
+
+def _cached_swathes(plugin: Path, F: "Fields", g: dict, maxl: int, qb: int, code: bytes,
+                    dry: bool = False) -> np.ndarray | None:
+    """swathe_lattice, kept under the digest of the paint it reads (every row as the relief leaves it), the
+    landcover's fields and the code: the base's paint is fixed, so a road change finds it kept."""
+    man = json.loads((plugin / "tex/manifest.json").read_text())
+    h = hashlib.sha256(code + json.dumps([g, maxl, qb, sorted(man["shards"])], sort_keys=True).encode())
+    for name in sorted(man["shards"]):
+        h.update(hashlib.sha256(rpaint.row(plugin, name)).digest())
+    for f in ("road", "roadcls", "shore", "flags"):
+        h.update(f.encode() + str(os.stat(F.lc / f"{f}.npy").st_size).encode()
+                 + hashlib.sha256((F.lc / f"{f}.npy").read_bytes()).digest())
+    p = cache_dir(plugin) / f"swathes-{h.hexdigest()[:24]}.npy"
+    if p.exists():
+        return np.load(p)
+    if dry:
+        return None
+    SW = swathe_lattice(plugin, F, g, maxl, qb)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    for old in p.parent.glob("swathes-*.npy"):
+        old.unlink()
+    tmp = p.with_name(p.stem + ".tmp.npy")
+    np.save(tmp, SW)
+    os.replace(tmp, p)
+    return SW
+
+
+def plan(plugin: Path, lc: Path = tx.LC, counts: dict | None = None, dry: bool = False) -> tuple[dict[str, bytes], list, list, list]:
     """{shard: the base's row with the patched quadrants rewritten}, [patched (cx, cy, q)], [quadrants that cannot],
     [the grassless twins]."""
     from tools.newworld.world import texcheck as tc
@@ -469,8 +524,17 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
         verge_m[i] = m["id"].split("~")[0] in {v for *_, v in rp.ROAD_SETS.values()}
     for t in tw:
         verge_m[t["index"]] = verge_m[t["of"]]
-    SW = swathe_lattice(plugin, F, g, maxl, qb)
+    code = code_key()
+    SW = _cached_swathes(plugin, F, g, maxl, qb, code, dry)
+    if SW is None:     # the counter, with no swathes kept: every row is made
+        (counts if counts is not None else {}).update(rows=len(man["shards"]), made=len(man["shards"]))
+        return {}, [], [], tw
     ways = Ways(plugin)
+    rows_dir = cache_dir(plugin) / "rows"
+    rows_dir.mkdir(parents=True, exist_ok=True)
+    common = hashlib.sha256(code + json.dumps([mats, tw, maxl, qb, g], sort_keys=True).encode()).digest()
+    counts = counts if counts is not None else {}
+    counts.update(rows=0, made=0)
     mud = ids.index(MUD) if MUD in ids else None
     shard_names = set(man["shards"])
     dense_cache: dict = {}
@@ -535,6 +599,29 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
                 shards[name] = rpaint.row(plugin, name)     # the relief's paint, no road quadrant to change in it
             continue
         base = rpaint.row(plugin, name)
+        # the row's result is kept under the digest of all it reads: its paint and the next row's (canon_for), its
+        # fields, its swathes, the laid ways within reach, and what every row shares
+        up = f"cy{cy + 1:+04d}.bin"
+        k = hashlib.sha256(common + name.encode() + hashlib.sha256(base).digest()
+                           + (hashlib.sha256(rpaint.row(plugin, up)).digest() if up in shard_names else b"-")
+                           + (plugin / rpaint.OUT / name).exists().to_bytes(1, "little"))
+        for arr in (*fields, Sq):
+            k.update(np.ascontiguousarray(arr).tobytes())
+        y_m0 = (cy * 4096) / 70.0
+        k.update(ways.near_row(y_m0 - 70.0, y_m0 + 4096 / 70.0 + 70.0))
+        kf = rows_dir / f"{name[:-4]}-{k.hexdigest()[:24]}"
+        counts["rows"] += 1
+        if kf.with_suffix(".json").exists() and kf.with_suffix(".bin").exists():
+            meta = json.loads(kf.with_suffix(".json").read_text())
+            done += [tuple(c) for c in meta["done"]]
+            cannot += [tuple(c) for c in meta["cannot"]]
+            if meta["include"]:
+                shards[name] = kf.with_suffix(".bin").read_bytes()
+            continue
+        counts["made"] += 1
+        if dry:
+            continue
+        n_done, n_cannot = len(done), len(cannot)
         a = np.frombuffer(base, np.uint8).reshape(-1, qb).copy()
         changed = False
         for i in range(nx):
@@ -555,8 +642,14 @@ def plan(plugin: Path, lc: Path = tx.LC) -> tuple[dict[str, bytes], list, list, 
                     a[i * 4 + q] = new
                     done.append((g["cx0"] + i, cy, q))
                     changed = True
-        if changed or (plugin / rpaint.OUT / name).exists():
+        include = bool(changed or (plugin / rpaint.OUT / name).exists())
+        if include:
             shards[name] = a.tobytes()
+        for old_f in rows_dir.glob(f"{name[:-4]}-*"):
+            old_f.unlink()
+        _atomic(kf.with_suffix(".bin"), a.tobytes() if include else b"")
+        _atomic(kf.with_suffix(".json"), json.dumps({"include": include, "done": done[n_done:],
+                                                     "cannot": cannot[n_cannot:]}).encode())
     return shards, done, cannot, tw
 
 
@@ -654,12 +747,17 @@ def tex_row(plugin: Path, name: str) -> bytes:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("apply", "check"))
+    ap.add_argument("cmd", choices=("apply", "check", "count"))
     ap.add_argument("--plugin", type=Path, default=Path("out/newworld/plugin"))
     ap.add_argument("--landcover", type=Path, default=tx.LC)
     a = ap.parse_args(argv)
     if a.cmd == "apply":
         apply(a.plugin, a.landcover)
+        return 0
+    if a.cmd == "count":   # the rebuild's counter: the rows of cells a run would paint again
+        c: dict = {}
+        plan(a.plugin, a.landcover, counts=c, dry=True)
+        print(json.dumps({"redo": c["made"], "of": c["rows"], "unit": "rows of cells a road reaches (the rest kept)"}))
         return 0
     return 1 if check(a.plugin, a.landcover) else 0
 

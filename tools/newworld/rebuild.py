@@ -496,7 +496,8 @@ STAGES: tuple[Stage, ...] = (
           redo=(PY, "-m", "tools.newworld.roadpieces", "count", "--out", PLUGIN), grain="roads",
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
-                 "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py", "src:tools/newworld/roadkit.py",
+                 "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py",
                  "src:tools/navmesh/nif.py", "src:tools/navmesh/bsa.py", "src:tools/navmesh/params.py", LAID_MODELS),
@@ -568,6 +569,7 @@ STAGES: tuple[Stage, ...] = (
                         "only the quadrants it reaches, rewritten in rows of their own beside the base's (tools/newworld/world/roadpatch.py)",
           cmds=((PY, "-m", "tools.newworld.world.roadpatch", "apply", "--plugin", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.world.roadpatch", "check", "--plugin", PLUGIN),),
+          redo=(PY, "-m", "tools.newworld.world.roadpatch", "count", "--plugin", PLUGIN), grain="rows of cells",
           reads=(LAND, LANDCOVER, "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json",
                  "src:tools/newworld/world/roadpatch.py", "src:tools/newworld/world/groundmosaic.py", "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/texcheck.py", "src:tools/newworld/world/roadclear.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
@@ -607,6 +609,7 @@ STAGES: tuple[Stage, ...] = (
           cmds=(NAVMESH_SAMPLE, (PY, "-m", "tools.navmesh", "build", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh")),
           checks=((PY, "-m", "tools.newworld.world.navobjects", "--plugin", PLUGIN),),
           proof=(PY, "-m", "tools.navmesh", "current", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"),
+          redo=(PY, "-m", "tools.navmesh", "count", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"), grain="placed cell rows",
           reads=(LAND, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
                  "out:newworld/plugin/refs/roads/manifest.json", "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/roadverge/manifest.json", "out:newworld/margin_cells.json", "out:newworld/scope_cells.json", "db:road", "db:road_vertex", LAID_MODELS,
                  PLACE_MAP, "src:tools/navmesh/ArgoniaNav/**/*.cs", "src:tools/navmesh/*.py",
@@ -992,7 +995,10 @@ class Tree:
         """The digest of the named fields of one JSON file (of each row of a .jsonl file), remembered as a file's is."""
         def fields() -> str:
             try:
-                return hashlib.sha256(_fields_of(p.read_text(encoding="utf-8"), p.suffix == ".jsonl", names).encode()).hexdigest()[:20]
+                text = _fields_of(p.read_text(encoding="utf-8"), p.suffix == ".jsonl", names)
+                if p.suffix != ".jsonl" and all(v is None for v in json.loads(text).values()):
+                    return "none"    # a file that holds none of the fields: its readers pass it by as if it were absent
+                return hashlib.sha256(text.encode()).hexdigest()[:20]
             except ValueError:
                 return "unreadable"
         return self._remembered(p, f"{p}#{','.join(names)}", fields)
@@ -1127,10 +1133,13 @@ class Tree:
             hits, names = self._files(root, path), fields.split(",")
             if not hits:
                 return "absent"
-            h = hashlib.sha256()
+            h, seen = hashlib.sha256(), False
             for q in hits:
-                h.update(f"{q.relative_to(root)}:{self._fields_sha(q, names)}\n".encode())
-            return h.hexdigest()[:20]
+                d = self._fields_sha(q, names)
+                if d != "none":      # a place.json with no fit yet reads as no place to the stages that read fits
+                    h.update(f"{q.relative_to(root)}:{d}\n".encode())
+                    seen = True
+            return h.hexdigest()[:20] if seen else "absent"
         if fields:
             p = root / path
             if not p.exists():

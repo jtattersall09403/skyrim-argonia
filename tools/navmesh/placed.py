@@ -330,7 +330,7 @@ def row_key(code: str, window, frame, h: np.ndarray, sample: int, s: int, xs: li
 
 
 def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, frame, cache: Path | None = None, resolver=None,
-               sample: int = 8, workers: int | None = None, exclude: Cleared | None = None) -> dict:
+               sample: int = 8, workers: int | None = None, exclude: Cleared | None = None, dry: bool = False) -> dict:
     """The new world's placed collision for the cells of `box`, reduced to the voxel columns it blocks (solid.py):
     `out/cy<+NNN>.runs.i32` for each cell row that holds any, rows of (j, first i, last i) over the row's cells and
     the border ArgoniaNav reads round them. `heights` is the ground raster (row 0 north), `frame` the world x and y
@@ -418,7 +418,7 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
         keys[s] = row_key(code, window, (x0u, ytop, step), h, sample, s, xs, digest)
     built: dict[int, tuple] = {}
     stale = []
-    if cache is not None:
+    if cache is not None and not dry:
         cache.mkdir(parents=True, exist_ok=True)
         for f in cache.glob("cy*"):  # a row that holds nothing now
             if shard_row(Path(f.name.split(".")[0] + ".jsonl")) not in rows:
@@ -436,6 +436,8 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
         except (OSError, ValueError, KeyError, TypeError):
             stale.append(s)
     reused = len(built)
+    if dry:   # the counter's answer: which rows a build would make again, nothing built or written
+        return {"stale_rows": sorted(stale), "rows": len(rows)}
     _JOB.update(h=h, frame=(x0u, ytop, step), window=window, rows=rows, tris=models.tris, sample=sample)
     n_proc = workers if workers is not None else min(4, os.cpu_count() or 1)
     try:
