@@ -114,18 +114,16 @@ def code_read(mod: str, no_lazy: set[str] = frozenset()) -> set[str]:
 # a file a stage's tool imports and the stage does not read, with the reason; `NO_LAZY`: a file whose imports inside
 # functions the stage does not run
 NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() alone: the laid stack's file listing, read as laid:NewWorld",
-            **{(n, f): "importing tools.places links a lane's out/ to the main tree's and admits heavy jobs: where files "
-                       "are found and when a job runs, never what the database holds"
-               for n in ("db", "db-water") for f in ("tools/places/__init__.py", "tools/places/heavy_lock.py",
-                                                    "tools/places/outlink.py")},
+            ("road-paint", "tools/newworld/world/roadclear.py"): "roadpatch.check alone imports it, for paint_faults, "
+            "which the stage's check_reads name (defs:); apply and count never call it",
             ("ecology", "tools/newworld/place/place.py"): "the base stage runs patch.py's adopt alone; the ground reader is the ecology-patch stage's landing",
             ("terrain", "tools/newworld/rebuild.py"): "the terrain takes from it the list of what its stage reads, each digested itself",
             ("ecology-patch", "tools/newworld/rebuild.py"): "the patch's prefix cache takes from it the list of what its stage "
             "reads, each digested itself (patch.prefix_key_of)",
             **{("ecology", f): "the base stage runs patch.py's adopt alone; the prefix cache and the foes rows are the "
                "ecology-patch stage's" for f in ("tools/newworld/rebuild.py", "tools/newworld/ecology/waylay.py")},
-            **{("readback", f): "the read-back's places group alone calls it, and the stage's read-back leaves that group out"
-               for f in ("tools/places/__init__.py", "tools/places/worldparts.py")},
+            ("readback", "tools/places/worldparts.py"): "the read-back's places group alone calls it, and the stage's "
+            "read-back leaves that group out",
             **{(n, "tools/newworld/looks.py"): "the stage calls atmosphere.py's classes and database rows; the looks are built by its "
                "build_spec alone, which the atmosphere stage runs" for n in ("db", "db-water", "mist")},
             **{(n, "tools/newworld/keyed.py"): "it ends the tool's key with the build key and changes nothing the tool writes"
@@ -150,7 +148,7 @@ def test_each_stage_reads_the_code_its_tool_runs_on(s):
                   for f in codekey.closure(r[5:].partition(":")[0])]
         files = set().union(*[code_read(m, no_lazy) for c in cmds for m in R.tool_modules(c)]) if cmds else set()
         miss = sorted(f for f in files if not any(fnmatch.fnmatch(f, g) for g in globs) and (s.name, f) not in NOT_READ
-                      and f != codekey.GUARD)   # the interpreter guard shapes nothing a stage makes
+                      and f not in codekey.NOT_CODE)   # the interpreter guard and where/when a job runs shape nothing
         assert not miss, f"{s.name} does not read {miss}"
 
 
@@ -1139,8 +1137,10 @@ def _place_build(pdir: Path, shard: Path, sha: str) -> None:
 
 def test_the_real_db_and_terrain_stages_read_fields_of_a_place_never_its_files_whole():
     by = {s.name: s for s in R.STAGES}
-    for name in ("db", "db-water"):
-        assert {R.PLACE_PEOPLE, R.PLACE_STATIONS} <= set(by[name].reads)
+    assert {R.PLACE_PEOPLE, R.PLACE_STATIONS} <= set(by["db"].reads)
+    # db-water writes its two tables alone (tools/newworld/water_db.py): no place, stock, people or research source
+    assert not [r for r in by["db-water"].reads if r.startswith("src:newworld/") and "water" not in r
+                and not r.endswith("schema.sql")]
     assert R.PLACE_CELLS in by["terrain"].reads
     for s in R.STAGES:
         assert not set(R.NARROWED.values()) & set(s.reads + s.check_reads), s.name
@@ -1693,3 +1693,41 @@ def test_the_interpreter_guard_is_no_code_of_a_stage():
     assert codekey.code_digest(guarded, "tools/newworld/__init__.py") == codekey.code_digest(b"", "tools/newworld/__init__.py")
     assert codekey.code_digest(guarded + b"x = 1\n", "a.py") != codekey.code_digest(b"", "a.py")
     assert not [f for f in codekey.closure("tools.newworld.border") if f.as_posix().endswith(codekey.GUARD)]
+
+
+def test_places_init_holds_only_run_settings():
+    """tools/places/__init__.py is no stage's code (codekey.RUN_ONLY): it may set only MEMORY_VERSION and link out/,
+    so anything else put there must move out to a module a stage reads."""
+    import ast
+    from tools.newworld import codekey
+    tree = ast.parse((REPO / "tools/places/__init__.py").read_text())
+    names = set()
+    for node in tree.body:
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+            continue
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            names |= {a.asname or a.name for a in node.names}
+        elif isinstance(node, ast.Assign):
+            names |= {t.id for t in node.targets if isinstance(t, ast.Name)}
+        elif isinstance(node, ast.If):
+            assert "outlink" in ast.unparse(node), ast.unparse(node)
+        else:
+            raise AssertionError(f"tools/places/__init__.py runs {ast.unparse(node)[:80]}")
+    assert names <= {"_os", "_Path", "MEMORY_VERSION"}, names
+    assert not [f for f in codekey.closure("tools.newworld.signposts")
+                if f.relative_to(REPO).as_posix() in codekey.RUN_ONLY]
+
+
+def test_a_record_naming_a_run_only_file_is_carried_once_it_is_dropped(tmp_path):
+    """tools/places/__init__.py (codekey.NOT_CODE) was a read of six stages: a record made with it stands once it is
+    dropped while every other read is as recorded, and never when another read moved or another went."""
+    from tools.newworld import codekey
+    tree = Tree(repo=tmp_path, stages=(), py=sys.executable)
+    s = R.Stage("x", "a stage")
+    run_only, other = "src:" + codekey.NOT_CODE[1], "src:tools/x.py"
+    was = {run_only: "a1", other: "b1"}
+    st = {"key": tree.key_of(was), "inputs": was}
+    assert tree.carried(s, st, {other: "b1"})
+    assert not tree.carried(s, st, {other: "b2"})
+    was2 = {"src:tools/y.py": "c1", other: "b1"}
+    assert not tree.carried(s, {"key": tree.key_of(was2), "inputs": was2}, {other: "b1"})

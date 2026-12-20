@@ -189,7 +189,8 @@ IDSPACE_DRESSING = IDSPACE + "#dressing"
 FORMIDS = "src:newworld/sources/world_formids.json"       # the world file's form ids by name: the writer adds, never changes
 BUILT_PLACES = ("src:newworld/places/*/land.jsonl", "src:newworld/places/*/spaces/exterior/refs.jsonl#pos",
                 "src:newworld/places/*/arrival.json",
-                "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/variant.py")   # which folders are built places
+                "src:tools/places/variant.py")   # which folders are built places
+PLACE_KEEPOUT = "src:newworld/places/*/spaces/exterior/refs.jsonl#pos,seat.foot,kind,scale"   # teleports.refs_by_cell's
 DBPY = "src:tools/argonia_world/db.py"
 # the world's origin: every position the map's frame gives, and every seed and identity read in the map's frame
 ORIGIN = ("src:tools/newworld/frame.py", "src:newworld/sources/world_origin.json")
@@ -260,7 +261,7 @@ DB_SOURCES = (*MAPS, "src:newworld/sources/road_corrections.json", PLACE_PEOPLE,
               "out:newworld/symbols.json", "out:newworld/cell_region.json", "out:newworld/margin_cells.json",
               "out:newworld/raster/water.png", "out:newworld/raster/foreign.png", "out:newworld/roads.json",
               "out:newworld/borders.json",
-              "src:tools/newworld/build_db.py", "src:tools/newworld/danger.py", "src:tools/newworld/place_danger.py",
+              "src:tools/newworld/build_db.py", "src:tools/newworld/water_db.py", "src:tools/newworld/danger.py", "src:tools/newworld/place_danger.py",
               "src:tools/newworld/stockdb.py", "src:tools/newworld/needsdb.py", "src:newworld/sources/needs/**/*", "src:tools/newworld/tiesdb.py", "src:newworld/sources/ties/**/*", "src:tools/newworld/wealth.py", "src:tools/newworld/travel.py", "src:tools/newworld/worldspaces.py", "src:newworld/sources/worldspaces.json",
               "src:tools/newworld/place_law.py", "src:tools/newworld/flora.py", "src:tools/newworld/atmosphere.py",
               "src:tools/newworld/terrain_beyond.py", "src:tools/argonia_world/db.py")
@@ -310,7 +311,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:newworld/sources/region_relief.json", "src:newworld/sources/terrain_held.json",
                  "src:newworld/sources/water_overrides.json", "src:newworld/sources/water_owner_bodies.png",
                  "src:tools/newworld/terrain.py", "src:tools/newworld/terrain_*.py", *ORIGIN,
-                 "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/variant.py",
+                 "src:tools/places/variant.py",
                  "src:tools/newworld/tiles.py", "src:tools/newworld/water_held.py"),
           writes=("out:newworld/terrain/build.json", "out:newworld/terrain/inputs.json",
                   "out:newworld/terrain/heightmap.npy", "out:newworld/terrain/check.json",
@@ -339,9 +340,13 @@ STAGES: tuple[Stage, ...] = (
           agree=(("out:newworld/water_check.json#terrain_build", "out:newworld/terrain/build.json#id", "eq"),),
           gb=1.1, minutes=0.7, base=True),
     Stage("db-water", "the database's record of the terrain build and its water bodies",
-          cmds=((PY, "-m", "tools.newworld.build_db"),), after=("db",),
-          reads=DB_SOURCES + ("out:newworld/terrain/build.json#id,sha256", "out:newworld/water_classified.json",
-                              "out:newworld/water_bodies.json"),
+          cmds=((PY, "-m", "tools.newworld.water_db"),), after=("db",),
+          # it rewrites its two tables alone over the database as the db stage left it (water_db): the terrain's and
+          # water's outputs, the schema and the owner's water edits, never stock, people or research
+          reads=("src:tools/newworld/water_db.py", "src:tools/newworld/frame.py", DBPY,
+                 "src:newworld/story/data/schema.sql", "src:newworld/sources/water_overrides.json",
+                           "db:water_kind", "out:newworld/terrain/build.json", "out:newworld/water_classified.json",
+                           "out:newworld/water_bodies.json"),
           writes=("db:terrain_build", "db:water_body"), gb=1.1, minutes=0.5, alone=True),
     Stage("land", "the LAND shards: heights in the engine's steps, normals, the start marker",
           cmds=((PY, "-m", "tools.newworld.keyed", "land", "--out", PLUGIN),),
@@ -379,7 +384,10 @@ STAGES: tuple[Stage, ...] = (
           gb=1.0, minutes=0.3, base=True),
     Stage("landings", "every teleport has its landing: dry land in each place's cell, each walk check's water near it",
           checks=((PY, "-m", "tools.newworld.teleports", "landings", "--plugin", PLUGIN),),
-          reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, *BUILT_PLACES, "src:tools/newworld/teleports.py",
+          # of each place's exterior rows the keep-out reads a row's place, footprint, kind and scale (refs_by_cell,
+          # footprint); measured 2026-12-20: of the rows that moved since its last run, 223 of Giovesse's, 143 of the
+          # ruin's and 69 added at Gideon move those fields, so the stage is truly stale
+          reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, BUILT_PLACES[0], PLACE_KEEPOUT, *BUILT_PLACES[2:], "src:tools/newworld/teleports.py",
                  "src:newworld/sources/precision/creature_spots.json", "src:tools/newworld/world/units.py"),
           gb=1.0, minutes=0.3),
     Stage("relief-layer", "the relief layer: new hills over the fixed ground, one added layer of height shaped round "
@@ -401,12 +409,13 @@ STAGES: tuple[Stage, ...] = (
                          "into the ground as the kit cuts its roadbeds before it lays, a generated layer of patch rows "
                          "the ground-patch stage lays beside the hand patches (tools/newworld/roadkit.py patches)",
           cmds=((PY, "-m", "tools.newworld.roadkit", "patches"),),
+          proof=(PY, "-m", "tools.newworld.roadkit", "current"),
           # the land read is the patched land less this layer as last laid (patch_dz): base, relief and hand patches
           reads=(LAND, "out:newworld/relief/manifest.json#content,enabled", f"src:{GROUND_PATCHES}",
                  "src:newworld/sources/roads/levels/*.json", "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
                  "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
-                 "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
+                 "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
           writes=(f"out:{ROAD_PATCHES[4:]}",),
           gb=0.8, minutes=0.5),
@@ -460,6 +469,8 @@ STAGES: tuple[Stage, ...] = (
           patch=True, gb=1.0, minutes=0.2),
     Stage("edits", "the edits of single placed things applied over the placement (nothing is placed again), the edited things judged",
           cmds=((PY, "-m", "tools.newworld.place", "edits", "apply", "--edits", EDITS_FILE, "--placed", "out/newworld/plugin/patch/flora"),),
+          redo=(PY, "-m", "tools.newworld.place", "edits", "count", "--edits", EDITS_FILE, "--placed", "out/newworld/plugin/patch/flora"),
+          grain="shard rows",
           checks=((PY, "-m", "tools.newworld.place", "edits", "check", "--edits", EDITS_FILE, "--placed", "out/newworld/plugin/patch/flora"),
                   (PY, "-m", "tools.newworld.world.roadclear", "refs", "--plugin", PLUGIN)),
           reads=(*ORIGIN, PATCHED, "out:newworld/plugin/patch/flora/bases.json", f"src:{EDITS_FILE}", LAID, "db:flora_base", "db:flora_family",
@@ -485,7 +496,7 @@ STAGES: tuple[Stage, ...] = (
                  "db:road_node", "db:road_vertex", "db:place[id,name,place_kind_id,status,world_x,world_y,footprint_radius_m]",
                  "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:tools/newworld/signposts.py",
                  "src:newworld/sources/signpost_patches.jsonl", "src:tools/places/assets/__init__.py", "src:tools/places/assets/resolve.py",
-                 "src:tools/newworld/place/place.py", "src:tools/places/__init__.py", "src:tools/places/variant.py"),
+                 "src:tools/newworld/place/place.py", "src:tools/places/variant.py"),
           writes=("out:newworld/plugin/refs/signs/manifest.json",),
           agree=(("out:newworld/plugin/refs/signs/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
           gb=1.0, minutes=0.3),
@@ -498,8 +509,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/caches.jsonl",
                  "src:newworld/sources/relief/forms.jsonl", "src:newworld/sources/stock/scale.json",
                  "src:tools/newworld/caches.py", "src:tools/newworld/signposts.py", "src:tools/newworld/idspace.py",
-                 "src:tools/newworld/place/place.py", "src:tools/places/stock/records.py", "src:tools/places/__init__.py",
-                 "src:tools/places/variant.py", "src:tools/argonia_world/esm.py", "src:tools/navmesh/placed.py",
+                 "src:tools/newworld/place/place.py", "src:tools/places/stock/records.py", "src:tools/places/variant.py", "src:tools/argonia_world/esm.py", "src:tools/navmesh/placed.py",
                  "src:tools/navmesh/meshes.py", "src:tools/navmesh/esm.py", "src:tools/navmesh/bsa.py", LAID_MODELS),
           writes=("out:newworld/plugin/refs/caches/manifest.json",),
           patch=True, gb=1.0, minutes=0.5),
@@ -514,7 +524,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py", "src:tools/newworld/roadkit.py",
                  "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
-                 "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py",
+                 "src:tools/places/variant.py", "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py",
                  "src:tools/navmesh/nif.py", "src:tools/navmesh/bsa.py", "src:tools/navmesh/params.py", LAID_MODELS,
                  "out:newworld/plugin/patch/flora/manifest.json"),
           writes=("out:newworld/plugin/refs/roads/manifest.json", "out:newworld/plugin/refs/roads/clear.json"),
@@ -527,12 +537,13 @@ STAGES: tuple[Stage, ...] = (
                 (PY, "-m", "tools.newworld.roadkit", "build", "out/newworld/roadkit"),
                 (PY, "-m", "tools.newworld.roadkit", "lay", "out/newworld/roadkit", "--out", PLUGIN)),
           checks=((PY, "-m", "tools.newworld.roadkit", "check", "out/newworld/roadkit", "--out", PLUGIN),),
+          redo=(PY, "-m", "tools.newworld.roadkit", "count", "--out", "out/newworld/roadkit"), grain="routes",
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
                  "src:newworld/sources/roads/levels/*.json",
                  "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py",
-                 "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py", "src:tools/newworld/place/texsets.py",
+                 "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/nif.py",
                  "src:tools/navmesh/bsa.py", "src:tools/navmesh/params.py"),
           writes=("out:newworld/plugin/refs/roadkit/manifest.json",),
@@ -549,7 +560,7 @@ STAGES: tuple[Stage, ...] = (
                  f"out:{ROAD_PATCHES[4:]}",
                  "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
-                 "src:tools/places/__init__.py", "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
+                 "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
           writes=("out:newworld/plugin/refs/roadverge/manifest.json",),
           agree=(("out:newworld/plugin/refs/roadverge/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
@@ -589,9 +600,11 @@ STAGES: tuple[Stage, ...] = (
           redo=(PY, "-m", "tools.newworld.world.roadpatch", "count", "--plugin", PLUGIN), grain="rows of cells",
           reads=(LAND, LANDCOVER, "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json",
                  "src:tools/newworld/world/roadpatch.py", "src:tools/newworld/world/groundmosaic.py", "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
-                 "src:tools/newworld/world/texcheck.py", "src:tools/newworld/world/roadclear.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
+                 "src:tools/newworld/world/texcheck.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
                  "src:tools/newworld/frame.py", "src:tools/newworld/world/relief_paint.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/world/groundtex.py", "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/roads/manifest.json", "src:tools/places/assets/resolve.py", *RELIEF_TEX_READS),
+          # roadclear is the check's alone (roadpatch.check calls its paint_faults): its refs rule never reaches the paint
+          check_reads=("defs:tools.newworld.world.roadclear:paint_faults",),
           writes=(PATCH_TEX,),
           agree=((PATCH_TEX + "#base_key", "out:newworld/plugin/tex/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.2),
@@ -619,7 +632,7 @@ STAGES: tuple[Stage, ...] = (
           reads=("out:newworld/plugin/atmosphere.json", LAND, LANDCOVER, BUILD, "db:region_atmosphere",
                  "src:tools/newworld/atmosphere_cs.py", "src:tools/newworld/atmosphere.py", "src:tools/newworld/looks.py",
                  "src:tools/newworld/world/mist.py", "src:newworld/places/*/place.json#fit.anchor,radius_m",
-                 "src:tools/places/__init__.py", "src:tools/places/variant.py"),
+                 "src:tools/places/variant.py"),
           writes=("src:mods/dependencies.json",),
           gb=1.5, minutes=1.0, lock="stack"),
     Stage("navmesh", "the navmesh of every land cell round the placed objects, its seams and paths checked",
@@ -711,8 +724,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/world/smithing.py", "src:tools/newworld/world/reachable.py", "src:tools/places/stock/split.py",
                  "src:mods/dependencies.json", "src:newworld/sources/stock/cooking.json", "src:newworld/story/data/db/stock_container_item.jsonl",
                  "src:newworld/story/data/db/stock_loose.jsonl", "src:newworld/story/data/db/trader_item.jsonl",
-                 "src:newworld/story/data/db/person_item.jsonl", "src:tools/places/stock/records.py", "src:tools/argonia_world/esm.py", "src:tools/places/__init__.py", "src:tools/places/outlink.py",
-                 "src:tools/places/extract.py", "src:tools/places/stock/__init__.py"),
+                 "src:newworld/story/data/db/person_item.jsonl", "src:tools/places/stock/records.py", "src:tools/argonia_world/esm.py", "src:tools/places/extract.py", "src:tools/places/stock/__init__.py"),
           writes=("out:newworld/plugin/smithing/records.json",), gb=1.0, minutes=0.5),
     Stage("esm", "ArgoniaNewWorld.esm written, the map data applied, the isles made worldspaces of their own "
                  "(docs/design/worldspaces.md, proved against the file before), and the file's own check",
@@ -735,7 +747,7 @@ STAGES: tuple[Stage, ...] = (
                  "out:newworld/plugin/dressing/manifest.json", "out:newworld/plugin/smithing/records.json",
                  f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Update.esm", f"ext:{GAME}/Black Marsh.esm", LAID,
                  "src:tools/newworld/world/world.sh", "src:tools/newworld/ecology/loot_check.py", "src:tools/argonia_world/esm.py", FORMIDS),
-          check_reads=("src:tools/newworld/caches.py", "src:tools/newworld/world/smithing.py", "src:tools/newworld/world/reachable.py", "src:tools/newworld/world/groundtex.py", "src:tools/newworld/world/roadpaint.py", "src:tools/places/assets/resolve.py", "src:tools/places/__init__.py", "src:tools/places/outlink.py", "src:tools/places/extract.py",
+          check_reads=("src:tools/newworld/caches.py", "src:tools/newworld/world/smithing.py", "src:tools/newworld/world/reachable.py", "src:tools/newworld/world/groundtex.py", "src:tools/newworld/world/roadpaint.py", "src:tools/places/assets/resolve.py", "src:tools/places/extract.py",
                        "src:tools/places/stock/__init__.py", "src:tools/places/stock/records.py", "src:tools/places/stock/split.py"),
           adds=(FORMIDS,),
           writes=("out:newworld/plugin/ArgoniaNewWorld.esm", "out:newworld/plugin/ArgoniaNewWorld.json",
@@ -1223,16 +1235,20 @@ class Tree:
         os.replace(tmp, self.state / f"{s.name}.json")
 
     def carried(self, s: Stage, st: dict, inputs: dict) -> bool:
-        """Whether the stage's record, made when it named some reads more widely (NARROWED), still proves its
-        output: it is whole (its key is its inputs'), every other read is as recorded, and each wider read it
-        holds is unchanged today, so the narrower one named now is unchanged too."""
+        """Whether the stage's record, made when it named some reads more widely (NARROWED) or named a file that is
+        no stage's code (codekey.NOT_CODE), still proves its output: it is whole (its key is its inputs'), every other
+        read is as recorded, and each wider read it holds is unchanged today, so the narrower one named now is
+        unchanged too."""
         was, held = st.get("inputs") or {}, st.get("key") or st.get("proved")
         if not held or held != self.key_of(was):
             return False
         new = [k for k in inputs if k not in was]
         gone = [k for k in was if k not in inputs]
-        if not new or any(was[k] != inputs[k] for k in inputs if k in was):
+        if any(was[k] != inputs[k] for k in inputs if k in was):
             return False
+        if not new:           # reads dropped as no code of any stage's (codekey.NOT_CODE): the rest as recorded
+            from tools.newworld import codekey
+            return bool(gone) and all(k in {"src:" + f for f in codekey.NOT_CODE} for k in gone)
         return (all(NARROWED.get(k) in gone for k in new) and sorted(gone) == sorted(NARROWED[k] for k in new)
                 and all(self.digest(k) == was[k] for k in gone))
 

@@ -338,3 +338,13 @@ def test_an_identity_is_the_same_after_the_origin_moves(monkeypatch):
     monkeypatch.setattr(frame, "SHIFT_UNITS", (dx * 4096, dy * 4096))
     after = P.ident("00ABCD:Skyrim.esm", 1000.5 + dx * 4096, 2000.25 + dy * 4096, (dx, dy))
     assert after == before
+
+
+def test_the_counter_says_the_rows_an_edit_reaches_not_the_province(world):
+    """The rebuild's plan counts the edits stage by the shard rows apply forms again (rebuild.py redo)."""
+    assert E.count(world["edits"], world["placed"], world["refs"]) == {"redo": 0, "of": 3, "unit": "shard rows"}
+    edit(world, "move", 1, pos=[950.0, 640.0, 12.0])                     # row 0 alone
+    assert E.count(world["edits"], world["placed"], world["refs"])["redo"] == 1
+    world["edits"].write_text(json.dumps({"n": 1, "op": "drop", "base": "Trees.esp:TreePalm", "by": "agent",
+                                          "at": "2026-11-12T00:00:00Z", "tier": "AGENT_INVENTED"}) + "\n")
+    assert E.count(world["edits"], world["placed"], world["refs"])["redo"] == 3

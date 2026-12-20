@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import functools
 import hashlib
+import io
 import json
 import math
 import os
@@ -196,7 +197,9 @@ def run_on(G, rid: str, s: np.ndarray, line: np.ndarray) -> np.ndarray:
     return line
 
 
-def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
+def site(G, rid: str, s: np.ndarray, living: list, out: Path, dry: bool = False) -> bool:
+    """Write the route's kit site (plan, ground, wear, route.json); True when its key moved, so its build is redone.
+    `dry`: work the key out and write nothing (the road-kit stage's counter)."""
     # a route the kit refused (a sliver chunk in its export) is drawn again with coarser stations, once per refusal,
     # and its frame moved by SHIFT a try, so the kit's paving chunks cut the road at other places
     # (a try that built stands: its count is kept in route.json while that build is current)
@@ -231,8 +234,8 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
     def at(q):
         return float(h[int(round((q[1] - lo[1]) / GRID)), int(round((q[0] - lo[0]) / GRID))])
     start, end = at(line[0]), at(line[-1])
-    out.mkdir(parents=True, exist_ok=True)
-    np.savez(out / "ground.npz", h=h.astype(np.float32), x0=lo[0], y0=lo[1], step=GRID)
+    gbuf = io.BytesIO()
+    np.savez(gbuf, h=h.astype(np.float32), x0=lo[0], y0=lo[1], step=GRID)
     plan = {"name": f"Road{rid}", "datum": round(max(start, 0.5), 2),
             "streets": [{"id": "Stub", "axis": [list(STUB), [STUB[0] + 12, STUB[1]]], "width": WIDTH}],
             "site": [{"id": "Way", "recipe": "roadway", "pose": [0, 0, 0, 0],
@@ -249,26 +252,32 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
         prm = plan["site"][0]["parameters"]
         prm.pop("start", None), prm.pop("end", None)
         prm.update(line=[[x - shift[0], y - shift[1], z] for x, y, z in L["stations"]], spans=L["spans"])
-    (out / "plan.json").write_text(json.dumps(plan, indent=1))
     seed = int(hashlib.sha256(f"roadkit:{rid}".encode()).hexdigest()[:8], 16)
-    (out / "wear.json").write_text(json.dumps({
-        **WEAR, "seed": seed, "tag": rid, "piece": 1.2 * (1 + tries),
-        "living": [[(x - o[0]) / UPM, (y - o[1]) / UPM] for x, y in living]}))
+    body = {"plan.json": json.dumps(plan, indent=1).encode(), "ground.npz": gbuf.getvalue(),
+            "wear.json": json.dumps({**WEAR, "seed": seed, "tag": rid, "piece": 1.2 * (1 + tries),
+                                     "living": [[(x - o[0]) / UPM, (y - o[1]) / UPM] for x, y in living]}).encode()}
     route = {"road_id": rid, "origin": [float(o[0]), float(o[1])], "water_units": G.water,
              "length_m": float(len(s) * rp.STEP / UPM), "line_key": lk, "shift": shift.tolist(), "tries": tries}
     h = hashlib.sha256()
     for f in ("plan.json", "ground.npz", "wear.json"):
-        h.update((out / f).read_bytes())
-    h.update(shim_key(out).encode())
+        h.update(body[f])
+    h.update(_shim_key(shim_reach(plan), SHIM.stat().st_mtime_ns).encode())
     h.update(json.dumps(route, sort_keys=True).encode())
     route["key"] = h.hexdigest()[:16]
     old = out / "route.json"
+    moved = not (old.exists() and (out / "done.json").exists() and json.loads(old.read_text()).get("key") == route["key"])
+    if dry:
+        return moved
+    out.mkdir(parents=True, exist_ok=True)
+    for f, b in body.items():
+        (out / f).write_bytes(b)
     if old.exists() and json.loads(old.read_text()).get("key") != route["key"]:
         for x in ("site", "ProjectDraft", "project"):
             shutil.rmtree(out / x, ignore_errors=True)
         for x in ("done.json", "site.ok", "export.ok", "site.time", "export.time"):
             (out / x).unlink(missing_ok=True)
     old.write_text(json.dumps(route))
+    return moved
 
 
 ENDFILL = 12.0                                       # roadkit_kit.ENDFILL: a route end's made ground, metres
@@ -313,6 +322,18 @@ def levels(routes_dir: Path) -> list:
                                 separators=(",", ":")) + "\n")
         wrote.append(d.name)
     return wrote
+
+
+def count(out: Path) -> dict:
+    """The road-kit stage's counter: of the routes, those whose site key moved or whose build has not finished,
+    worked out without writing (rebuild.py plan)."""
+    G = rp.Ground()
+    builders = {r["road_id"]: r for r in rp.jsonl(rp.BUILDERS)}
+    P = places()
+    living = [(P[p]["world_x"], P[p]["world_y"]) for p in LIVING if p in P]
+    rs = routes(G, builders)
+    redo = sorted(rid for rid, s in rs.items() if site(G, rid, s, living, out / rid, dry=True))
+    return {"redo": len(redo), "of": len(rs), "unit": "routes", "why": ",".join(redo[:12]) if redo else ""}
 
 
 def sites(out: Path, only=()) -> dict:
@@ -724,6 +745,35 @@ def route_asks(G, L: dict) -> dict:
     return out
 
 
+def _layer_rule() -> str:
+    """The cut's rule: its constants and the code that turns a level line into asks of the land."""
+    return hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH, ENDFILL, MADE_DEEP, MADE_HIGH, RIM_STEP, SURF_HALF, RIM_DROP, BEND_OFF, SEAT_HELD]) +
+                           codekey.defs_code("tools.newworld.roadkit", ("route_asks", "level_spine"))).encode()).hexdigest()[:12]
+
+
+LAYER_KEY = LAYER.with_suffix(".key.json")            # the layer's proof: what it was made from, and its bytes
+
+
+def layer_key() -> str:
+    """What the layer is made from by the tool's own account: the rule, and each route's committed level line by
+    content (the land a route's asks were worked on is never re-read for a line that stands: ground_patches)."""
+    h = hashlib.sha256(_layer_rule().encode())
+    for f in sorted(LEVELS.glob("*.json")):
+        h.update(f.stem.encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
+    return h.hexdigest()[:20]
+
+
+def layer_current() -> str | None:
+    """None when the generated layer was made by today's rule from today's level lines and is unchanged since; else why
+    not (the road-levels stage's proof, rebuild.py)."""
+    if not LAYER.exists() or not LAYER_KEY.exists():
+        return "the layer was written with no key beside it"
+    k = json.loads(LAYER_KEY.read_text())
+    if k.get("body") != hashlib.sha256(LAYER.read_bytes()).hexdigest():
+        return "the layer changed since its key was written"
+    return None if k.get("key") == layer_key() else "a level line or the cut's rule changed since the layer was made"
+
+
 def ground_patches(redo=()) -> dict:
     """The roads' ground cut, generated from the committed level lines into LAYER (out/, never committed), which the
     ground-patch stage lays beside the hand patches: under each carriageway the land is brought to its level less
@@ -734,8 +784,7 @@ def ground_patches(redo=()) -> dict:
     tgt: dict = {}                                   # (vx, vy) global vertex -> (dz, route)
     caps: dict = {}                                  # a vertex a road covers: the most it may rise
     worked: list = []
-    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, WIDTH, ENDFILL, MADE_DEEP, MADE_HIGH, RIM_STEP, SURF_HALF, RIM_DROP, BEND_OFF, SEAT_HELD]) +
-                           codekey.defs_code("tools.newworld.roadkit", ("route_asks", "level_spine"))).encode()).hexdigest()[:12]
+    rule = _layer_rule()
     cache_dir = OUTDIR / "asks"
     cache_dir.mkdir(parents=True, exist_ok=True)
     for f in sorted(LEVELS.glob("*.json")):
@@ -785,6 +834,7 @@ def ground_patches(redo=()) -> dict:
         tmp = LAYER.with_suffix(".tmp")
         tmp.write_text(body)
         os.replace(tmp, LAYER)
+    LAYER_KEY.write_text(json.dumps({"key": layer_key(), "body": hashlib.sha256(body.encode()).hexdigest()}))
     ds = [d for d, _ in tgt.values()]
     return {"worked": worked, "routes": sorted({rt for _, rt in tgt.values()}), "cells": len(new),
             "cut_m": round(-min(ds, default=0) / UPM, 2), "fill_m": round(max(ds, default=0) / UPM, 2)}
@@ -947,6 +997,9 @@ def main(argv=None) -> int:
     c.add_argument("--out", type=Path, default=rp.OUT)
     g = sub.add_parser("patches")
     g.add_argument("--routes", nargs="*", default=(), help="work these routes out again even if their key stands")
+    cn = sub.add_parser("count", help="how many routes a run would build again (one JSON line)")
+    cn.add_argument("--out", type=Path, default=OUTDIR)
+    sub.add_parser("current", help="exit 0 when the generated layer stands on today's level lines and rule")
     lv = sub.add_parser("levels")
     lv.add_argument("dir", type=Path)
     v = sub.add_parser("verge")
@@ -969,6 +1022,13 @@ def main(argv=None) -> int:
     if x.cmd == "patches":
         print("roadkit patches:", json.dumps(ground_patches(set(x.routes))))
         return 0
+    if x.cmd == "count":
+        print(json.dumps(count(x.out)))
+        return 0
+    if x.cmd == "current":
+        why = layer_current()
+        print("roadkit current:", why or "the layer stands")
+        return 1 if why else 0
     if x.cmd == "levels":
         print("roadkit levels:", json.dumps(levels(x.dir)))
         return 0

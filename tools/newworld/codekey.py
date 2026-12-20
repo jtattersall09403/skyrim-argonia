@@ -104,6 +104,12 @@ def closure(module: str, repo: Path = REPO) -> list[Path]:
 # packages before any work, and never changes what a stage makes; its file and its two lines in a package's
 # __init__ are no code of a stage's (2026-12-20: its arrival made every stage of the world stale)
 GUARD = "tools/venv_guard.py"
+# tools/places' package files that decide only where a job finds out/ (outlink: a lane's worktree linked to the main
+# tree's) and when a heavy job is admitted (heavy_lock, and __init__'s MEMORY_VERSION it counts by): what a stage makes
+# never depends on them, so they are no code of a stage's (2026-12-20: a MEMORY_VERSION bump made signposts, caches,
+# height-fog, map, smithing and esm stale). test_places_init_holds_only_run_settings keeps __init__ to that.
+RUN_ONLY = ("tools/places/__init__.py", "tools/places/outlink.py", "tools/places/heavy_lock.py")
+NOT_CODE = (GUARD, *RUN_ONLY)
 
 
 def _is_guard(node: ast.AST) -> bool:
@@ -120,7 +126,7 @@ def _closure(module: str, repo: Path) -> tuple[Path, ...]:
         return ()
     loaded = _top(_files({module}, repo), repo)
     called = _top({f for p in loaded for f in _direct(p, repo, True)}, repo)
-    return tuple(sorted(f for f in loaded | called if f != repo / GUARD))
+    return tuple(sorted(f for f in loaded | called if f not in {repo / n for n in NOT_CODE}))
 
 
 # what a message says never changes what a stage makes: a Python file is digested by its syntax tree with its

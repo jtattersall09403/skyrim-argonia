@@ -55,3 +55,27 @@ def test_shim_key_moves_only_for_the_code_a_route_runs(tmp_path, monkeypatch):
     shim.write_text(base.replace('        if key == "Viaduct":', '        if key == "Viaduct":  # edit', 1))
     k2 = keys()
     assert k2["surveyed"] == k0["surveyed"] and k2["spans"] != k0["spans"] and k2["plan"] != k0["plan"]
+
+
+def test_the_cut_layer_carries_a_proof_of_its_level_lines(tmp_path, monkeypatch):
+    """road-levels is proved by its layer's key (rebuild.py proof): current on its own lines, stale when one moves or
+    the layer is touched, never stale for want of a stamp."""
+    import hashlib
+    import json
+    from tools.newworld import roadkit as K
+    lv = tmp_path / "levels"
+    lv.mkdir()
+    (lv / "38.json").write_text('{"z": [1, 2]}')
+    layer = tmp_path / "ground_patches.jsonl"
+    monkeypatch.setattr(K, "LEVELS", lv)
+    monkeypatch.setattr(K, "LAYER", layer)
+    monkeypatch.setattr(K, "LAYER_KEY", tmp_path / "ground_patches.key.json")
+    assert K.layer_current()                                   # no layer, no key
+    layer.write_text('{"id":"roadkit.1.2"}\n')
+    K.LAYER_KEY.write_text(json.dumps({"key": K.layer_key(), "body": hashlib.sha256(layer.read_bytes()).hexdigest()}))
+    assert K.layer_current() is None
+    (lv / "38.json").write_text('{"z": [1, 3]}')
+    assert "level line" in K.layer_current()
+    (lv / "38.json").write_text('{"z": [1, 2]}')
+    layer.write_text("")
+    assert "changed" in K.layer_current()
