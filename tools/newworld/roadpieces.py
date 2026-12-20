@@ -434,6 +434,59 @@ def deck_line(br: dict, origin, rot) -> tuple[np.ndarray, np.ndarray]:
     return w, np.where(np.isfinite(top), w[:, 2], np.nan)
 
 
+DECK_STEP = 0.6 * UPM   # the most a deck's last plank may stand over the land at its end: a step, never a drop
+
+
+def deck_ends(G, br: dict, origin, rot) -> list:
+    """(end, height): how far each end of the deck's walked line (its middle row) stands over the land under it."""
+    w, z = deck_line(br, origin, rot)
+    n = len(z) // 3
+    mid_w, mid_z = w[n:2 * n], z[n:2 * n]
+    ok = ~np.isnan(mid_z)
+    if ok.sum() < 2:
+        return []
+    i = np.flatnonzero(ok)
+    out = []
+    for name, k in (("near", i[0]), ("far", i[-1])):
+        land = float(G.z(mid_w[k:k + 1, 0], mid_w[k:k + 1, 1])[0])
+        out.append((name, float(mid_z[k]) - land))
+    return out
+
+
+def end_points(br: dict, origin, rot) -> list:
+    """(name, world point, deck top, outward unit vector) at each end of the deck's walked line."""
+    w, z = deck_line(br, origin, rot)
+    n = len(z) // 3
+    mw, mz = w[n:2 * n], z[n:2 * n]
+    i = np.flatnonzero(~np.isnan(mz))
+    if len(i) < 2:
+        return []
+    a, b = mw[i[0], :2], mw[i[-1], :2]
+    u = (b - a) / max(float(np.hypot(*(b - a))), 1e-6)
+    return [("near", mw[i[0]], float(mz[i[0]]), -u), ("far", mw[i[-1]], float(mz[i[-1]]), u)]
+
+
+def bridge_steps(G, W: dict, br: dict, origin, rot, rid: str, out: list) -> None:
+    """A deck end standing more than a step over its bank gets the wet kit's short steps, their high edge at the
+    deck's end and the rest sunk in the bank; the ground is left as it is (owner, 2026-12-05)."""
+    st = W.get("steps")
+    if not st:
+        return
+    c = collision(st["model"])
+    lp = np.zeros((64, 2))
+    lp[:, 0] = np.linspace(c.reshape(-1, 3)[:, 0].min(), 0.0, 64)
+    tz = tops(c, lp)
+    k = int(np.flatnonzero(~np.isnan(tz))[0])
+    edge, top = float(lp[k, 0]), float(np.nanmax(tz[k:k + 4]))   # the steps' high edge, along its -x end
+    for _, p, zt, u in end_points(br, origin, rot):
+        if zt - float(G.z(p[:1], p[1:2])[0]) <= DECK_STEP:
+            continue
+        h = math.atan2(u[1], u[0])
+        r = pose_x(h, np.array([0.0, 0.0, 1.0]))
+        o = np.array([p[0] - u[0] * edge, p[1] - u[1] * edge, zt - top])
+        out.append(ref(st["base"], st["model"], o, r, 1.0, "road_steps", rid))
+
+
 def deck_under(G, br: dict, origin, rot) -> float:
     """How far the land stands over the deck at its worst point along the whole deck (units; negative: clear)."""
     w, z = deck_line(br, origin, rot)
@@ -462,15 +515,17 @@ def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list
             if G.wet(np.array([ea[0], eb[0]]), np.array([ea[1], eb[1]])).any():
                 continue
             za, zb = float(G.tri(ea[0], ea[1])[0][0]), float(G.tri(eb[0], eb[1])[0][0])
-            rise = math.atan2(zb - za, 2 * half)
-            n = np.array([-math.sin(rise) * u[0], -math.sin(rise) * u[1], math.cos(rise)])
-            rot = pose_x(heading, n) if br.get("axis") == "x" else pose_for(heading, n)   # the span's long axis
             # the model's own middle (`cx`, mesh units along its long axis) over the gap's middle; its deck at both
-            # resting points on the banks' land
+            # resting points on the banks' land: a deck that climbs along its own length (a ramp at one end) is tilted
+            # by its own rise as well as the land's, so neither end stands sheer over its bank
             ax = 0 if br.get("axis") == "x" else 1
             lp = np.zeros((2, 2))
             lp[:, ax] = [br.get("cx", 0.0) - half, br.get("cx", 0.0) + half]
             dz = tops(collision(br["model"]), lp)
+            own = float(dz[1] - dz[0]) if not np.isnan(dz).any() else 0.0
+            rise = math.atan2(zb - za - own, 2 * half)
+            n = np.array([-math.sin(rise) * u[0], -math.sin(rise) * u[1], math.cos(rise)])
+            rot = pose_x(heading, n) if br.get("axis") == "x" else pose_for(heading, n)   # the span's long axis
             m = rotation(*rot)
             off = m @ np.array([br.get("cx", 0.0) if ax == 0 else 0.0, br.get("cx", 0.0) if ax == 1 else 0.0, 0.0])
             origin = np.array([c[0] - off[0], c[1] - off[1], (za + zb) / 2 - float(np.nanmean(dz)) - off[2]])
@@ -478,6 +533,7 @@ def lay_wet(G, W: dict, rid: str, spine: np.ndarray, i0: int, i1: int, out: list
             # span, never buries its end planks
             origin[2] += max(0.0, deck_under(G, br, origin, rot) + DECK_CLEAR)
             out.append(ref(br["base"], br["model"], origin, rot, 1.0, "road_bridge", rid, span=br["span"], floor=True))
+            bridge_steps(G, W, br, origin, rot, rid, out)
             return
     mod = W["module"] * UPM
     deck = G.water + DECK_OVER
@@ -764,7 +820,7 @@ def write(out: Path, refs: list[dict], P: dict, build_id: str, faults: list[str]
     for r in refs:
         count[r["cls"]] += 1
     man = {"build_id": build_id, "count": dict(sorted(count.items())), "faults": faults, "bare": BARE, "joins": JOINS,
-           "shard_sha256": h.hexdigest()[:16]}
+           "shard_sha256": h.hexdigest()[:16], "roads": road_hashes(refs)}
     (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
     return man
 
@@ -782,24 +838,26 @@ def run(out: Path = OUT, store: Path | None = STORE) -> dict:
     return man
 
 
+def road_hashes(refs: list[dict]) -> dict:
+    """Each road's laid rows as one hash: what a later stage reads of it."""
+    per: dict = {}
+    for r in sorted(refs, key=lambda r: (r["road"], r["cls"], r["x"], r["y"], r["base"])):
+        per.setdefault(r["road"], hashlib.sha256()).update(json.dumps(r, sort_keys=True).encode())
+    return {k: v.hexdigest()[:16] for k, v in sorted(per.items())}
+
+
 def redo_count(out: Path = OUT) -> dict:
-    """{"redo", "of", "unit"}: the roads whose key moved since the store was written (the rebuild's counter)."""
+    """{"redo", "of", "unit", "cells"}: the roads whose laid rows differ from the standing output's (laid again in
+    memory, about twenty seconds, and compared row for row), and the cells those rows stand in: what the stages after
+    this one must redo. A change of this tool's code that moves no road's rows redoes none."""
     P, builders = tables()
-    G = Ground()
-    store = STORE if out == OUT else out.parent / "roadpieces-roads"
-    sp, roads, nodes = spines(DB)
-    sp = {rid: s for rid, s in ((rid, held_run(G, s)) for rid, s in sp.items()) if len(s) >= 2}
-    common = common_key(G, P)
-    _, cut = junction_pass(G, P, builders, sp, roads, nodes)
-    redo = 0
-    for rid in sp:
-        f = store / f"{rid}.json"
-        key = road_key(common, rid, sp[rid], builders.get(rid), (cut.get((rid, 0), 0), cut.get((rid, -1), 0)))
-        try:
-            redo += not (f.exists() and json.loads(f.read_text(encoding="utf-8")).get("key") == key)
-        except ValueError:
-            redo += 1
-    return {"redo": redo, "of": len(sp), "unit": "roads"}
+    refs, _ = lay(Ground(), P, builders)
+    now = road_hashes(refs)
+    was_rows = read_refs(out) if (out / "refs/roads").exists() else []
+    was = road_hashes(was_rows)
+    diff = sorted(k for k in set(now) | set(was) if now.get(k) != was.get(k))
+    cells = {tuple(r["cell"]) for r in refs + was_rows if r["road"] in set(diff)}
+    return {"redo": len(diff), "of": len(set(now) | set(was)), "unit": "roads", "cells": len(cells)}
 
 
 def read_refs(out: Path) -> list[dict]:
@@ -812,6 +870,7 @@ def check_faults(G, P, refs: list[dict]) -> list[str]:
     over the land, none of the land more than SINK over it; a chunk only the latter); every boardwalk module's deck
     at DECK_OVER over the water; every plank bridge with dry land under both ends."""
     by_model = {p["model"]: p for p in P["bodies"] + P["chunks"] + [P["junction"]]}
+    steps = [r for r in refs if r["cls"] == "road_steps"]
     out = []
     for r in refs:
         o = np.array([r["x"], r["y"], r["z"]])
@@ -849,14 +908,95 @@ def check_faults(G, P, refs: list[dict]) -> list[str]:
                 out.append(f"{at}: crosses no open water (the land under it all stands over the water)")
             if deck_under(G, br, o, rot) > DECK_BURY:
                 out.append(f"{at}: the land stands over its deck by {deck_under(G, br, o, rot) / UPM:.2f} m")
+            for end, h in deck_ends(G, br, o, rot):
+                if h > DECK_STEP and not any(s["road"] == r["road"] and min(
+                        math.hypot(s["x"] - e[1][0], s["y"] - e[1][1]) for e in end_points(br, o, rot)) < 2.5 * UPM
+                        for s in steps):
+                    out.append(f"{at}: its deck's {end} end stands {h / UPM:.2f} m sheer over its bank")
     return out
 
 
-def check(out: Path = OUT) -> int:
+JOIN_REACH = 8.0 * UPM   # a road end's last piece and the meeting road's nearest piece (or kit spine) lie this near
+
+
+def piece_len(model: str) -> float:
+    """The longest horizontal extent of a model's real triangles, game units."""
+    if model not in _LEN:
+        from tools.newworld import roadkit as rk
+        t = rk.visual(model).reshape(-1, 3)
+        _LEN[model] = float(max(np.ptp(t[:, 0]), np.ptp(t[:, 1])))
+    return _LEN[model]
+
+
+_LEN: dict = {}
+
+
+def join_faults(G, refs: list[dict], kit: Path | None) -> list[str]:
+    """A torn end: a main road's end that meets another laid road (within JOIN_KIT_R of its spine) with no piece of
+    that road, or of the kit road's spine, within JOIN_REACH of its own last piece. An island: a chunk with no other
+    road piece (or kit spine point) within its own length."""
+    from scipy.spatial import cKDTree
+    P, B = tables()
+    sp, _, _ = spines()
+    laid = [r for r in refs if r["cls"] in ("road_body", "road_chunk", "road_junction", "road_boardwalk", "road_bridge")]
+    by_road: dict = defaultdict(list)
+    for r in laid:
+        by_road[r["road"]].append((r["x"], r["y"]))
+    kitp = []
+    kp = kit / "paint.json" if kit else None
+    if kp and kp.exists():
+        kitp = [p[:2] for p in json.loads(kp.read_text(encoding="utf-8"))["points"]]
+    kt = cKDTree(kitp) if kitp else None
+    out = []
+    pts = [(p, k) for k, v in sp.items() for p in v[::4]]
+    st = cKDTree([p[:2] for p, _ in pts]) if pts else None
+    for rid, s in (sp.items() if st is not None else ()):
+        b = B.get(rid, {})
+        if b.get("class") != "main" or b.get("builder") in P.get("elsewhere", {}) or not by_road.get(rid):
+            continue
+        own = cKDTree(by_road[rid])
+        for e in (s[0], s[-1]):
+            if G.built(e[:1], e[1:2])[0]:     # an end inside a place meets the place's streets, not a laid road
+                continue
+            near = {pts[i][1] for i in st.query_ball_point(e[:2], JOIN_KIT_R)} - {rid}
+            for o in near:
+                ob = B.get(o, {})
+                if ob.get("class") != "main":
+                    continue
+                d0, i0 = own.query(e[:2])
+                if d0 > JOIN_REACH:      # the road's end lies in a place's streets: no laid end to meet
+                    continue
+                last = own.data[i0]
+                if ob.get("builder") in P.get("elsewhere", {}):
+                    if kt is None:
+                        continue
+                    d = kt.query(last)[0]
+                elif by_road.get(o):
+                    d = cKDTree(by_road[o]).query(last)[0]
+                else:
+                    continue
+                if d > JOIN_REACH:
+                    out.append(f"road {rid} meets road {o} at ({e[0]:.0f}, {e[1]:.0f}): a torn end, {d / UPM:.1f} m "
+                               f"between its last piece and the meeting road's")
+    allp = cKDTree([(r["x"], r["y"]) for r in laid])
+    for i, r in enumerate(laid):
+        if r["cls"] != "road_chunk":
+            continue
+        L = piece_len(r["model"]) * r.get("scale", 1.0)
+        n = [j for j in allp.query_ball_point((r["x"], r["y"]), L / 2 + 15 * UPM) if j != i and math.hypot(
+            laid[j]["x"] - r["x"], laid[j]["y"] - r["y"]) <= (L + piece_len(laid[j]["model"]) * laid[j].get("scale", 1.0)) / 2]
+        if not n and not (kt is not None and kt.query((r["x"], r["y"]))[0] <= L):
+            out.append(f"road_chunk {r['base']} road {r['road']} at ({r['x']:.0f}, {r['y']:.0f}): an island, touching "
+                       f"no other road piece (each judged by its own length ({L / UPM:.1f} m)")
+    return out
+
+
+def check(out: Path = OUT, kit: Path | None = None) -> int:
     P, _ = tables()
     G = Ground()
     refs = read_refs(out)
     fl = check_faults(G, P, refs)
+    fl += join_faults(G, refs, kit or out / "refs/roadkit")
     man = json.loads((out / "refs/roads/manifest.json").read_text(encoding="utf-8"))
     fl += [f"stage: {f}" for f in man.get("faults", [])]
     print(f"roadpieces check: {len(refs)} pieces, {len(fl)} faults")
@@ -870,6 +1010,7 @@ def main(argv=None) -> int:
     ap.add_argument("cmd", choices=("plan", "run", "check", "count"))
     ap.add_argument("--whole", action="store_true", help="lay every road, neither reading nor writing the store")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--kit", type=Path, help="the kit roads' refs folder (default: <out>/refs/roadkit)")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         run(a.out, None if a.whole else STORE)
@@ -878,7 +1019,7 @@ def main(argv=None) -> int:
         print(json.dumps(redo_count(a.out)))
         return 0
     if a.cmd == "check":
-        return check(a.out)
+        return check(a.out, a.kit)
     P, builders = tables()
     refs, faults = lay(Ground(), P, builders)
     count: dict = defaultdict(int)

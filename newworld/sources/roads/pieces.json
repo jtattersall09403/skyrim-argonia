@@ -109,6 +109,10 @@
     "model": "argonia\\Blackwood\\docksendnopost.nif",
     "deck": 17
    },
+   "steps": {
+    "base": "King of the Murkmire.esp:MudHutStairs03",
+    "model": "argonia\\mudhuts\\stairs01.nif"
+   },
    "bridges": [
     {
      "base": "King of the Murkmire.esp:CypressStockadeBridgeA01",
@@ -147,6 +151,10 @@
     "base": "Journey to Baan Malur.esp:SOMRHutDock5Ash",
     "model": "morrowind\\sheogorad\\dagon fel\\docksendnopost.nif",
     "deck": 17
+   },
+   "steps": {
+    "base": "Journey to Baan Malur.esp:SOMRHutDockSteps",
+    "model": "morrowind\\sheogorad\\dagon fel\\dockssteps.nif"
    },
    "bridges": [
     {
