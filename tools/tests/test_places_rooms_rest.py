@@ -1,0 +1,62 @@
+"""The lane rule `rooms` (tools/places/rooms_rest.py): a thing of ours sunk in a room the branch changed is found, a
+room the branch did not change is not judged, a seated thing passes, and the kit's own pieces are never ours."""
+import json
+
+import numpy as np
+import pytest
+
+from tools.places import rooms_rest, shape
+from tools.tests.test_places_room_new import _quads, _solid
+
+S, H = 256.0, 320.0
+
+
+@pytest.fixture(scope="module", autouse=True)
+def meshes():
+    shape.register("test/rr_room.nif", *_quads([[(-S, -S, 0), (S, -S, 0), (S, S, 0), (-S, S, 0)]]))
+    shape.register("test/rr_table.nif", *_solid(60, 40, 75))
+    shape.register("test/rr_bowl.nif", *_solid(10, 10, 8))
+
+
+def _piece(i, model, kind, z, kit=False):
+    m = np.eye(4)
+    m[2, 3] = z
+    return {"id": i, "model": f"test/rr_{model}.nif", "kind": kind, "edid": i, "base": model, "m": m.tolist(),
+            "lo": [-60, -40, 0], "hi": [60, 40, 75]}
+
+
+class _Scene:
+    """A room as the look's scene gives it, made of the suite's own meshes."""
+    rooms: dict = {}
+
+    def __init__(self, place, ops=None, places=None, space="exterior"):
+        self.space, self.pieces = space, self.rooms[space]
+        self.refs = {p["id"]: {"id": p["id"], "base": p["base"], "kind": p["kind"], "pos": [0, 0, p["m"][2][3]],
+                               **({"kit": {"room": space}} if p["id"].startswith("kit") else {"why": "ours"})}
+                     for p in self.pieces}
+        self.files = {"spaces": {space: {"refs": list(self.refs.values())}}}
+        self.bases, self.info, self.ground = {}, {}, None
+
+    def faults(self):
+        return []
+
+
+@pytest.fixture
+def place(tmp_path, monkeypatch):
+    from tools.places.look import scene
+    monkeypatch.setattr(scene, "Scene", _Scene)
+    for room in ("Hut", "Store"):
+        (tmp_path / "p" / "spaces" / room).mkdir(parents=True)
+        (tmp_path / "p" / "spaces" / room / "refs.jsonl").write_text(json.dumps({"id": "x"}) + "\n")
+    return tmp_path
+
+
+def test_a_sunk_bowl_in_a_changed_room_is_found_and_a_seated_one_passes(place):
+    _Scene.rooms = {"Hut": [_piece("room", "room", "static", 0), _piece("kittable", "table", "static", 0),
+                            _piece("bowl", "bowl", "clutter", 60)],          # sunk 15 into the kit's table
+                    "Store": [_piece("room", "room", "static", 0), _piece("kittable", "table", "static", 0),
+                              _piece("bowl", "bowl", "clutter", 75)]}        # on it
+    found = rooms_rest.place_faults("p", place, {"Hut", "Store"})
+    assert [f.split()[0] for f in found] == ["bowl"] and "in room Hut" in found[0]
+    assert rooms_rest.place_faults("p", place, {"Store"}) == []    # the changed room alone is judged
+    assert rooms_rest.place_faults("p", place, set()) == []
