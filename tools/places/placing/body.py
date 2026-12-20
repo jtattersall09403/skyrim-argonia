@@ -52,6 +52,7 @@ class Body:
     furniture: bool = False                # it stands in a walker's way where it is put (the room's judge's test)
     soft: bool = False                     # a cloth or a heap (straw, a sack, a cobweb): it lies as what is under it
     #                                        lies and a thing may rest in it (the room's judge's word: interiors.soft)
+    moving: bool = False                   # the game moves it (a body that falls): it must rest on something
     _rays: object = field(default=None, repr=False)
     _pts: object = field(default=None, repr=False)
 

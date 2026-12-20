@@ -1,0 +1,85 @@
+"""The placing tool's command. Any python starts it; it runs itself in the owner's city kit's interpreter, under
+the machine's admission tool.
+
+    python -m tools.places.placing plan  <place> <room> [--out DIR]
+        the room as an author needs it: faces with their lengths and free runs, floors, points, what is kept
+        free, what stands; plan.json and a picture a floor
+    python -m tools.places.placing sizes <base> [<base> ...]
+        each thing as it will stand: metres of wall, depth, height, front, tops
+    python -m tools.places.placing fit   <place> <room> <base> [--wall W ...] [--hung HEIGHT]
+        where along which walls that real thing stands
+    python -m tools.places.placing check <place> <room> <layout.json> [--out DIR]
+        the layout placed whole and proved; ops.json only when every required thing stands
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+KIT_PY = Path(os.environ.get("ARGONIA_KIT", "/home/ubuntu/codex-city-kit-builder")) / ".venv" / "bin" / "python"
+HEAVY = Path.home() / ".argonia" / "bin" / "heavy"
+
+
+def _opt(rest: list, name: str, many: bool = False):
+    got = [rest[i + 1] for i, a in enumerate(rest[:-1]) if a == name]
+    return got if many else (got[0] if got else None)
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] not in ("plan", "sizes", "fit", "check"):
+        print(__doc__)
+        return 2
+    if Path(sys.prefix) != KIT_PY.parent.parent and not os.environ.get("PLACING_IN_KIT"):
+        if not KIT_PY.exists():
+            print(f"the kit's interpreter is not at {KIT_PY}: the placing tool runs in it (ARGONIA_KIT says where)")
+            return 2
+        cmd = [str(KIT_PY), "-m", "tools.places.placing", *argv]
+        if HEAVY.exists() and argv[0] != "sizes":
+            cmd = [str(HEAVY), *cmd]
+        os.execvpe(cmd[0], cmd, dict(os.environ, PLACING_IN_KIT="1"))
+    verb, rest = argv[0], argv[1:]
+    if verb == "sizes":
+        from . import queries
+        for r in queries.sizes([dict(id=b, base=b) for b in rest if not b.startswith("--")]):
+            print(json.dumps(r))
+        return 0
+    place, room = rest[0], rest[1]
+    out = _opt(rest, "--out")
+    if verb == "check":
+        from . import run
+        src = Path(rest[2])
+        return run.main([place, room, str(src), out or str(src.with_suffix("")),
+                         *(["--no-proof"] if "--no-proof" in rest else [])])
+    from tools.places import layout
+
+    from . import queries, scene
+    from .space import Space
+    sp = Space(scene.gather(place, room, layout.session_ops(place)))
+    if verb == "plan":
+        d = Path(out) if out else Path(tempfile.gettempdir()) / f"{place}-{room}-plan"
+        d.mkdir(parents=True, exist_ok=True)
+        pl = queries.plan(sp, d / "plan.png")
+        queries.write(pl, d / "plan.json")
+        print(queries.say_plan(pl))
+        print(d / "plan.json")
+        return 0
+    from .run import bodies_of
+    t = dict(id="it", base=rest[2])
+    bodies, _, wrong = bodies_of([t])
+    if "it" not in bodies:
+        print(f"{rest[2]}: {wrong.get('it') or 'no shape read'}")
+        return 1
+    hung = _opt(rest, "--hung")
+    rows = queries.fit(sp, bodies["it"], t, _opt(rest, "--wall", many=True), None if hung is None else float(hung))
+    for r in rows:
+        if r["runs"]:
+            print(f"  {r['face']:<5} {r['side']} wall {r['length']:>5.2f} m: stands over {r['runs']}")
+    print(f"{bodies['it'].name}: fits on {sum(bool(r['runs']) for r in rows)} of {len(rows)} faces")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

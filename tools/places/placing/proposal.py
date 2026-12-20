@@ -655,6 +655,9 @@ class Placer:
 
     def _hung(self, t: Thing, ctx: Ctx):
         r = t.raw
+        if t.body.moving:
+            raise Unplaced(Why("FALLS", "the game moves it (it has a body that falls), so hung on a wall it drops when "
+                               "the room loads: stand it on something, or hang a piece made for a wall", "input"))
         near = self._datum(r.get("near") or "centre", ctx)
         fs = self._faces(r["hung"]["wall"], near)
         if not fs:

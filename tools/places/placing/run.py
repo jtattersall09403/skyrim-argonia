@@ -25,6 +25,7 @@ def bodies_of(things: list) -> tuple[dict, dict, dict]:
     """Each thing's real shape ({id: Body}), its measure ({id: layout.measure's row}) and what could not be read
     ({id: words}). A thing with no piece chosen yet is the box of the size it gives."""
     from tools.places import interiors, layout, use_space
+    from tools.places.draft import falls
     bodies, meas, wrong = {}, {}, {}
     shapes: dict = {}
     for t in things:
@@ -38,11 +39,15 @@ def bodies_of(things: list) -> tuple[dict, dict, dict]:
                 meas[tid] = m
                 # a seat or a bed set to a wall turns a side a person gets onto it from to the room: its entry
                 # sides are read from its own markers (the judge's reading), and its front is one of them
+                ways = _entries(m.get("model"), use_space)
                 if t.get("walls") is not None or t.get("corner") is not None:
-                    ways = _entries(m.get("model"), use_space)
                     if ways and t.get("front") not in ways:
                         t["front"] = ways[0]
+                elif t.get("at") is not None and len(ways) == 1:
+                    # a seat drawn up to a thing is got onto from the side away from it
+                    t["front"] = {"-y": "+y", "+y": "-y", "-x": "+x", "+x": "-x"}[ways[0]]
                 bodies[tid] = Body.measure(str(m.get("edid") or t["base"]), tri, front=t.get("front"))
+                bodies[tid].moving = bool(m.get("model") and falls.moving(m["model"]))
                 row = {"m": 1, "kind": m.get("kind"), "edid": m.get("edid"), "model": m.get("model")}
                 bodies[tid].furniture = bool(interiors.furniture_like(row))
                 bodies[tid].soft = bool(interiors.soft(row))
