@@ -44,7 +44,9 @@ def runs(placer: Placer, t: Thing, f, ctx: Ctx | None = None, hung: float | None
 
 
 def _probe(space, body: Body, raw: dict | None = None):
-    t = Thing("probe", dict(raw or {}, id="probe", walls={"wall": 0}), "walls", body=body)
+    raw = dict(raw or {}, id="probe", walls={"wall": 0})
+    takes = raw.get("takes") or []
+    t = Thing("probe", raw, "walls", body=body, takes=[takes] if isinstance(takes, str) else list(takes))
     placer = Placer(space, {"probe": t})
     return placer, t
 
@@ -58,9 +60,11 @@ def fit(space, body: Body, raw: dict | None = None, walls=None, hung: float | No
     for f in space.survey.faces:
         if f.low or (want and not ({f.label, f.id, side_of(f)} & want)):
             continue
+        placer.tried.pop("probe", None)
         rs = runs(placer, t, f, hung=hung)
         out.append(dict(face=f.label, side=side_of(f), length=round(f.length, 2), runs=rs,
-                        longest=round(max((b - a for a, b in rs), default=0.0), 2)))
+                        longest=round(max((b - a for a, b in rs), default=0.0), 2),
+                        **({} if rs else {"why": placer.said("probe")})))
     return out
 
 
