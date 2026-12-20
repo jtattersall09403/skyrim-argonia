@@ -109,6 +109,41 @@ DIRS = {"n": (0.0, 1.0), "e": (1.0, 0.0), "s": (0.0, -1.0), "w": (-1.0, 0.0)}
 OWN = {"-y": (0.0, -1.0), "+x": (1.0, 0.0), "+y": (0.0, 1.0), "-x": (-1.0, 0.0)}   # a thing's own sides
 
 
+class Said(str):
+    """What the tool says of a thing, with its kind and a code that never changes with the wording. A thing is placed
+    only where nothing said of it is of a kind in STOPS; any other word is told and decides nothing."""
+    def __new__(cls, kind, code, text):
+        o = super().__new__(cls, text)
+        o.kind, o.code = kind, code
+        return o
+
+
+STOPS = ("refused", "unsupported", "input", "error")
+
+
+def no(code, text):
+    """No place satisfies what was asked of the thing."""
+    return Said("refused", code, text)
+
+
+def un(code, text):
+    """Nothing carries the thing where it would stand."""
+    return Said("unsupported", code, text)
+
+
+def stopped(notes, code=None):
+    return any(getattr(n, "kind", None) in STOPS and (code is None or n.code == code) for n in notes)
+
+
+def result_of(notes, optional):
+    """The thing's one result, and the reasons for it."""
+    kinds = {getattr(n, "kind", None) for n in notes}
+    res = "INTERNAL_ERROR" if "error" in kinds else "INVALID_INPUT" if "input" in kinds \
+        else "OPTIONAL_OMITTED" if optional and kinds & {"refused", "unsupported"} \
+        else "UNSUPPORTED" if "unsupported" in kinds else "UNSATISFIED" if "refused" in kinds else "PLACED"
+    return res, [dict(code=n.code, kind=n.kind, text=str(n)) for n in notes if getattr(n, "kind", None) in STOPS]
+
+
 def turned(v, a):
     """A direction of a thing's own frame as it stands in the room."""
     c, sn = math.cos(a), math.sin(a)
@@ -230,13 +265,15 @@ def box_hits(slot, base=BASE):
     return n
 
 
-def surface(t, x, y, z, w, d, a, bounds=None):
-    """The highest face of t under the footprint's centre and four inner corners, none over 0.3 m above z."""
+def surface(t, x, y, z, w, d, a, bounds=None, nearest=False):
+    """The face of t under the footprint's centre and four inner corners: the highest not over 0.3 m above z, or
+    with `nearest` the resting face nearest z (within 0.3 m of it): a board's top, never its underside or the board
+    above. A resting face is one with nothing of t in the 8 cm over it, whichever way its triangle is wound."""
     lo, hi = bounds if bounds is not None else (t.min(1), t.max(1))
     c, s = math.cos(a), math.sin(a)
     r = math.hypot(w, d) / 2
     ids = np.flatnonzero((lo[:, 0] <= x + r) & (hi[:, 0] >= x - r) & (lo[:, 1] <= y + r) & (hi[:, 1] >= y - r)
-                         & (lo[:, 2] <= z + 0.3) & (hi[:, 2] >= z - 0.6))
+                         & (lo[:, 2] <= z + 0.4) & (hi[:, 2] >= z - 0.6))
     A, Bv, Cv = t[ids, 0], t[ids, 1], t[ids, 2]
     e1, e2 = Bv - A, Cv - A
     det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]
@@ -248,7 +285,13 @@ def surface(t, x, y, z, w, d, a, bounds=None):
         u = ((px - A[:, 0]) * e2[:, 1] - (py - A[:, 1]) * e2[:, 0]) / det
         v = (e1[:, 0] * (py - A[:, 1]) - e1[:, 1] * (px - A[:, 0])) / det
         h = A[:, 2] + u * e1[:, 2] + v * e2[:, 2]
-        zs = h[ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (h <= z + 0.3)]
+        hs = h[ok & (u >= 0) & (v >= 0) & (u + v <= 1)]
+        if nearest:
+            hs = np.unique(np.round(hs, 4))
+            tops = [float(q) for q in hs if abs(q - z) <= 0.3 and not ((hs > q + 0.001) & (hs <= q + 0.08)).any()]
+            out.append(min(tops, key=lambda q: abs(q - z)) if tops else None)
+            continue
+        zs = hs[hs <= z + 0.3]
         out.append(float(zs.max()) if len(zs) else None)
     return out
 
@@ -620,6 +663,31 @@ def own(s, o):
         or o["id"] == f"kit: attendant of {s.get('fills')}"   # who attends a filled pitch stands at the thing's own front
 
 
+SIX = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], "f")
+
+
+def nested(s, o):
+    """Two things in one place whose faces never cross: one standing where the other stands (most of its points on
+    the other's own faces), or one wholly inside the other (most of its points see the other on five sides or all
+    six). Returns how many of its points say so, or 0."""
+    from scipy.spatial import cKDTree
+    P = points(s)
+    P = P[np.linspace(0, len(P) - 1, min(len(P), 400)).astype(int)]
+    Q = points(o)
+    if len(P) and len(Q):
+        same = int((cKDTree(Q).query(P, distance_upper_bound=0.008)[0] < 0.008).sum())
+        if same > 0.5 * len(P):
+            return same
+    if o["id"] not in SEEN or not len(P):
+        return 0
+    P = P[np.linspace(0, len(P) - 1, min(len(P), 60)).astype(int)]
+    hit = np.zeros(len(P), int)
+    for d in SIX:
+        hit += np.isfinite(sight(SEEN[o["id"]], P, d, 6.0))
+    inside = int((hit >= 5).sum())
+    return inside if inside > 0.5 * len(P) else 0
+
+
 def clashes(s, tri=None, first=False, people=True, skip=()):
     """What the thing's real triangles meet: other placed things' real triangles, and the boxes kept for people."""
     tri = WT[s["id"]] if tri is None else tri
@@ -633,6 +701,8 @@ def clashes(s, tri=None, first=False, people=True, skip=()):
             continue
         floor = max(s["position"][2], o["position"][2]) + 0.02 if own(s, o) else None
         n = cross(tri, ot, floor=floor)
+        if not n and not own(s, o):   # faces that never cross: the same place taken twice, or one inside the other
+            n = nested(s, o) or nested(o, s)
         if n:
             out.append((o["id"], n))
             if first:
@@ -697,10 +767,10 @@ def seat(s):
     if job.get("timing"):
         print(f"  seat {s['id']} at {[round(v, 2) for v in s['position'][:3]]}: under it {sup}", file=sys.stderr)
     if not ok:
-        return ["nothing under it"]
+        return [un("NO_SUPPORT", "nothing under it")]
     s["position"][2] = max(v for v in ok if v <= min(ok) + LEVEL) + 0.004
     if len(ok) < 5:
-        return ["part of it stands over nothing"]
+        return [un("PART_SUPPORT", "part of it stands over nothing")]
     return ["stands by a step"] if max(ok) - min(ok) > 0.03 else []
 
 
@@ -876,7 +946,7 @@ def place(it, s):
         q = next((q for q in kit if q["role"] == it["fills"]), None)
         off = next((p for p, _ in PITCHES if p["role"] == it["fills"] and p.get("on")), None)
         if q is None and off is not None:
-            return [f"NO FREE place: the kit set the pitch '{it['fills']}' on a {off['on']}; {KEPT}"]
+            return [no("PITCH_KEPT_FREE", f"NO FREE place: the kit set the pitch '{it['fills']}' on a {off['on']}; {KEPT}")]
         if q is None:
             raise SystemExit(f"layout: {it['id']} fills '{it['fills']}', and the kit reserved no such role here "
                              f"({sorted(q['role'] for q in kit)})")
@@ -899,7 +969,8 @@ def place(it, s):
                 notes.append(f"stood {math.hypot(*step):.2f} m off its pitch's middle, clear of what the kit keeps free")
         notes += seat(s)
         if min(e0[:2]) > min(q["extent"][:2]) + 0.12 or max(e0[:2]) > max(q["extent"][:2]) + 0.2:   # in its own frame
-            notes.append(f"could not fit the reserve ({q['extent'][0]:.2f} x {q['extent'][1]:.2f} m): a smaller piece")
+            notes.append(no("RESERVE_TOO_SMALL", f"could not fit the reserve ({q['extent'][0]:.2f} x "
+                            f"{q['extent'][1]:.2f} m): a smaller piece"))
         return notes
     if it.get("hung"):   # on a wall at a height: its back to the wall's real face, clear of the room and of things
         w = next(iter(it["walls"]))
@@ -912,13 +983,13 @@ def place(it, s):
         s["position"][:3] = [p[0] + dx - d0[0] * back, p[1] + dy - d0[1] * back, p[2] + float(it["hung"]["height"])]
         s["hung"] = True
         if push(s, d0, things=False) is None:
-            return ["NO FREE place: no wall behind it here"]
+            return [no("NO_WALL", "NO FREE place: no wall behind it here")]
         if not backing(s, d0, reach=0.3):
-            return ["NO FREE place: the wall is not flat behind it here (a window, a post, an opening)"]
+            return [no("WALL_NOT_FLAT", "NO FREE place: the wall is not flat behind it here (a window, a post, an opening)")]
         if not off_wall(s, [w]):
-            return ["NO FREE place: it cuts the room here"]
+            return [no("CUTS_ROOM", "NO FREE place: it cuts the room here")]
         if clashes(s, world(s), first=True):
-            return ["NO FREE place: something is there"]
+            return [no("TAKEN", "NO FREE place: something is there")]
         return notes
     if it.get("on") == "room":   # on a top the room itself has (a built counter, a hearth kerb, a sill, a ledge)
         p = datum(it.get("near") or "centre")
@@ -932,13 +1003,14 @@ def place(it, s):
                if h is not None]
         s["position"][:3] = [x, y, max(sup) + 0.003 if sup else p[2]]
         if len(sup) < 5 or max(sup) < p[2] + 0.15:
-            return ["NO FREE place: the room has no top under this whole spot below that height"]
+            return [no("NO_TOP", "NO FREE place: the room has no top under this whole spot below that height")]
         if max(sup) - min(sup) > 0.03:
-            return ["NO FREE place: the top is not level under it here"]
+            return [no("TOP_NOT_LEVEL", "NO FREE place: the top is not level under it here")]
         if hits_room(s):
-            return ["NO FREE place: it cuts the room here (a jamb, a hood, a wall): a smaller piece or another spot"]
+            return [no("CUTS_ROOM", "NO FREE place: it cuts the room here (a jamb, a hood, a wall): a smaller piece or another "
+                       "spot")]
         if clashes(s, world(s), first=True):
-            return ["NO FREE place: something is there"]
+            return [no("TAKEN", "NO FREE place: something is there")]
         return notes
     if it.get("on"):
         o = BY[it["on"]]
@@ -978,13 +1050,13 @@ def place(it, s):
         elif it.get("yaw") is not None:
             s["position"][3] = math.radians(float(it["yaw"]))
         top = it.get("z", float(hi[2]))   # the face of it nearest this height: a shelf board, or the top
-        sup = [h for h in surface(ot, x, y, top, *own_size(s), s["position"][3]) if h is not None]
+        sup = [h for h in surface(ot, x, y, top, *own_size(s), s["position"][3], nearest=True) if h is not None]
         if not sup:
             s["position"][:3] = [x, y, float(hi[2])]
-            return ["nothing of it under this spot"]
+            return [un("NO_SUPPORT", "nothing of it under this spot")]
         s["position"][:3] = [x, y, max(sup) + 0.003]
         if len(sup) < 5:
-            notes.append("overhangs its edge")
+            notes.append(un("PART_SUPPORT", "overhangs its edge"))
         return notes
     if it.get("at"):
         r = it["at"]
@@ -1003,26 +1075,32 @@ def place(it, s):
             turn((-d[0], -d[1]))   # what a person uses faces its neighbour; a crate or a barrel beside one does not turn
         if face in BY:
             turn((BY[face]["position"][0] - o["position"][0], BY[face]["position"][1] - o["position"][1]))
+        def rest():   # seated where it ends up, and that seat's words alone
+            return seat(s) if not o.get("on") else []
         off = float(r.get("along") or 0.0)
+        # `along` runs the way the furniture kit measured it: for a thing's own side, its own +y (sides +x, -x) or
+        # its own +x (sides +y, -y) from its middle; for a side of the room, to the left of the way out from it
+        al = turned((0.0, 1.0) if r["side"] in ("+x", "-x") else (1.0, 0.0), o["position"][3]) if r["side"] in OWN \
+            else (-d[1], d[0])
         start = max(hi[0] - lo[0], hi[1] - lo[1]) / 2 + max(s["extent"][:2]) / 2 + 0.3
-        s["position"][0] = o["position"][0] + d[0] * start + (-d[1]) * off
-        s["position"][1] = o["position"][1] + d[1] * start + d[0] * off
+        s["position"][0] = o["position"][0] + d[0] * start + al[0] * off
+        s["position"][1] = o["position"][1] + d[1] * start + al[1] * off
         s["position"][2] = o["position"][2] if not o.get("on") else s["position"][2]
-        notes += seat(s)
+        seat(s)   # a height to measure from: where it starts says nothing of where it will stand
         if r.get("off") is not None:   # as its maker stood it: that far out from the anchor's side, then clear of it
             L = o["local"].reshape(-1, 3)
             e = L.max(0) - L.min(0)
             half = (e[0] if r["side"] in ("+x", "-x") else e[1]) / 2 if r["side"] in OWN else \
                 ((hi[0] - lo[0]) if abs(d[0]) > abs(d[1]) else (hi[1] - lo[1])) / 2
             reach = half + float(r["off"])
-            s["position"][0] = o["position"][0] + d[0] * reach + (-d[1]) * off
-            s["position"][1] = o["position"][1] + d[1] * reach + d[0] * off
+            s["position"][0] = o["position"][0] + d[0] * reach + al[0] * off
+            s["position"][1] = o["position"][1] + d[1] * reach + al[1] * off
             k = 0
             while cross(world(s), WT[o["id"]]) and k < 50:
                 k += 1
                 s["position"][0] += d[0] * 0.01
                 s["position"][1] += d[1] * 0.01
-            return notes + (["could not be drawn clear of its neighbour"] if k >= 50 else [])
+            return notes + rest() + ([no("NOT_CLEAR", "could not be drawn clear of its neighbour")] if k >= 50 else [])
         k = push(s, (-d[0], -d[1]), only=o["id"], reach=start + 1.0)   # drawn in to its neighbour's real shape
         gap = float(r.get("gap") or 0.0)
         s["position"][0] += d[0] * gap
@@ -1035,20 +1113,20 @@ def place(it, s):
             half = ((hi[0] - lo[0]) if abs(d[0]) > abs(d[1]) else (hi[1] - lo[1])) / 2
             mine = (s["extent"][0] if abs(d[0]) > abs(d[1]) else s["extent"][1]) / 2
             cx, cy = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
-            s["position"][0] = cx + d[0] * (half + mine + 0.02 + gap) + (-d[1]) * off
-            s["position"][1] = cy + d[1] * (half + mine + 0.02 + gap) + d[0] * off
+            s["position"][0] = cx + d[0] * (half + mine + 0.02 + gap) + al[0] * off
+            s["position"][1] = cy + d[1] * (half + mine + 0.02 + gap) + al[1] * off
             n = 0
             while cross(world(s), WT[o["id"]]) and n < 40:
                 n += 1
                 s["position"][0] += d[0] * 0.01
                 s["position"][1] += d[1] * 0.01
             if n >= 40:
-                notes.append("NO FREE place beside its neighbour on this side")
+                notes.append(no("NO_PLACE_BESIDE", "NO FREE place beside its neighbour on this side"))
         P1 = world(s).reshape(-1, 3)   # beside means beside: refused where it ends up away from its neighbour
         away = max(P1[:, 0].min() - hi[0], lo[0] - P1[:, 0].max(), P1[:, 1].min() - hi[1], lo[1] - P1[:, 1].max())
         if away > gap + float(it.get("tolerance") or 0.3):
-            notes.append(f"NO FREE place beside its neighbour: the nearest it stands is {away:.2f} m off")
-        return notes
+            notes.append(no("NOT_BESIDE", f"NO FREE place beside its neighbour: the nearest it stands is {away:.2f} m off"))
+        return notes + rest()
     if it.get("walls"):
         walls = list(it["walls"].items())
         d0 = DIRS[walls[0][0]]
@@ -1080,7 +1158,8 @@ def place(it, s):
                     if free(c) and (best is None or deep > best[0]) and off_wall(c, [w1, w2]) and group_ok(it, c):
                         best = (deep, c["position"])
             if best is None:
-                return notes + ["NO FREE corner there for its shape: another corner, a smaller piece, or leave it out"]
+                return notes + [no("NO_FREE_CORNER", "NO FREE corner there for its shape: another corner, a smaller piece, or "
+                                      "leave it out")]
             s["position"] = list(best[1])
             return notes
         # one wall: the free runs for this thing's own shape are found first, then it is put in one
@@ -1144,8 +1223,8 @@ def place(it, s):
             if GROUP_WHY:
                 said += "; of its group: " + ", ".join(f"{k} x{n}" for k, n in GROUP_WHY.items())
                 GROUP_WHY.clear()
-            return notes + [f"NO FREE RUN on this wall for its shape ({said}): another wall, a smaller piece, "
-                            "or leave it out"]
+            return notes + [no("NO_FREE_RUN", f"NO FREE RUN on this wall for its shape ({said}): another wall, a "
+                               "smaller piece, or leave it out")]
         if it.get("run") == "centre":   # the run's two ends found, and the thing stood in its middle
             ends = []
             for sign in (1, -1):
@@ -1169,8 +1248,8 @@ def place(it, s):
             turn((BY[face]["position"][0] - s["position"][0], BY[face]["position"][1] - s["position"][1]))
         got = seat(s)
         k = 0
-        while any(n.startswith("nothing") for n in got) and k < 8:   # the datum stood over the floor (a top, a
-            k += 1                                                   # reserve's middle): the floor under it
+        while stopped(got, "NO_SUPPORT") and k < 8:   # the datum stood over the floor (a top, a
+            k += 1                                    # reserve's middle): the floor under it
             s["position"][2] = p[2] - 0.5 * k
             got = seat(s)
         return notes + got
@@ -1254,36 +1333,40 @@ while todo:
     t0 = time.time()
     gone = [n for n in needs(it) if n in BY and n not in WT]
     if gone:
-        notes = [f"NO FREE place: {gone[0]}, which it is placed by, was not placed"]
+        notes = [no("DATUM_NOT_PLACED", f"NO FREE place: {gone[0]}, which it is placed by, was not placed")]
     else:
         try:
             notes = place(it, s)
+        except SystemExit as e:   # a row the layout wrote wrongly is said of that thing; the rest is placed
+            notes = [Said("input", "INVALID_INPUT", str(e))]
         except Exception as e:   # one thing the tool fails on is said with its cause; the rest of the room is placed
             import traceback
             at = traceback.extract_tb(e.__traceback__)[-1]
-            notes = [f"NO FREE place: the tool failed on this thing ({type(e).__name__}: {e}, layout_kit.py:"
-                     f"{at.lineno} {at.name}): tell the placing-tool agent this line and the thing's layout row"]
+            notes = [Said("error", "INTERNAL_ERROR", f"the tool failed on this thing ({type(e).__name__}: {e}, "
+                          f"layout_kit.py:{at.lineno} {at.name}): tell the placing-tool agent this line and the "
+                          "thing's layout row")]
     k = 0
-    while not it.get("on") and not any(n.startswith("NO FREE") for n in notes) and hits_room(s) and k < 8:
+    while not it.get("on") and not stopped(notes) and hits_room(s) and k < 8:
         k += 1   # rays are 3 cm apart: a thin edge between them is cleared a centimetre at a time, off its wall
         for w in (it.get("walls") or {}):
             s["position"][0] -= DIRS[w][0] * 0.01
             s["position"][1] -= DIRS[w][1] * 0.01
         if not it.get("walls"):
             break
-    if not any(n.startswith("NO FREE") for n in notes) and (kf := kept_free(it, s)):
-        notes = notes + [f"NO FREE place: {kf}; {KEPT}"]
-    if it.get("optional") and not any(n.startswith("NO FREE") for n in notes):
+    if not stopped(notes) and (kf := kept_free(it, s)):
+        notes = notes + [no("KEPT_FREE", f"NO FREE place: {kf}; {KEPT}")]
+    if it.get("optional") and not stopped(notes):
         # a maker's member that does not stand clean here as he set it is left out and said, never forced
         tri = world(s)
         sup = WT.get(it.get("on")) if it.get("on") else None
         if hits_room(s) or clashes(s, tri, first=True) or (sup is not None and cross(tri, sup)):
-            notes = notes + ["NO FREE place here as its maker set it: left out"]
+            notes = notes + [no("NOT_AS_ITS_MAKER_SET_IT", "NO FREE place here as its maker set it: left out")]
     print(f"{it['id']}: placed in {time.time() - t0:.1f} s", file=sys.stderr, flush=True)
     s["position"] = [round(float(v), 4) for v in s["position"]]
-    report.append(dict(id=s["id"], role=s["role"], position=s["position"], extent=s["extent"], notes=notes,
-                       optional=bool(it.get("optional"))))
-    if any(n.startswith("NO FREE") for n in notes):
+    res, reasons = result_of(notes, bool(it.get("optional")))
+    report.append(dict(id=s["id"], role=s["role"], position=s["position"], extent=s["extent"],
+                       notes=[str(n) for n in notes], optional=bool(it.get("optional")), result=res, reasons=reasons))
+    if res != "PLACED":
         report[-1]["unplaced"] = True
         BY[s["id"]] = s   # still a datum for what is placed by it
         continue
@@ -1303,6 +1386,9 @@ while todo:
 # ---- the whole room judged at once, as the kit's agents judge theirs
 for r in report:
     r["contacts"] = 0 if r.get("unplaced") else hits_room(BY[r["id"]])
+    if r["contacts"]:
+        r["result"] = "UNSATISFIED"
+        r["reasons"].append(dict(code="CUTS_ROOM", kind="refused", text=f"through the room's fabric ({r['contacts']})"))
 pairs, seen = [], set()
 for s in slots:
     for oid, n in clashes(s):
@@ -1311,6 +1397,12 @@ for s in slots:
             seen.add(key)
             pairs.append(dict(a=s["id"], b=oid, edges=n))
 badly = {p["a"] for p in pairs} | {p["b"] for p in pairs}
+for r in report:   # two things that meet are neither of them placed
+    for p in pairs:
+        if r["id"] in (p["a"], p["b"]):
+            r["result"] = "UNSATISFIED"
+            other = p["b"] if p["a"] == r["id"] else p["a"]
+            r["reasons"].append(dict(code="MEETS", kind="refused", text=f"meets {other} ({p['edges']})"))
 blocked_users = [dict(id=q["id"], contacts=n) for q in users if (n := box_hits(q, base=STAND))]
 for q in users:   # a user's standing room is also kept clear of every thing's real shape
     for s in slots:

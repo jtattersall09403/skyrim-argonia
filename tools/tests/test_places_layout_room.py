@@ -45,16 +45,20 @@ def _faces(res):
     assert sorted(got) == sorted(FACES) and all(abs(got[k] - FACES[k]) <= 0.06 for k in FACES), got
 
 
-def _run(tmp_path, extra=None, things=THINGS):
+def _run(tmp_path, extra=None, things=THINGS, shell=None, shapes=None):
     try:
         work, py = layout.kit_python()
     except SystemExit:
         pytest.skip("the kit is not on this machine")
-    tris = SHELL if extra is None else np.concatenate([SHELL, extra])
-    np.savez(tmp_path / "room.npz", tris=tris.astype("f"), label=np.zeros(len(tris), np.int32), n_shell=len(SHELL))
+    shell = SHELL if shell is None else shell
+    tris = shell if extra is None else np.concatenate([shell, extra])
+    np.savez(tmp_path / "room.npz", tris=tris.astype("f"), label=np.zeros(len(tris), np.int32), n_shell=len(shell))
     job = {"things": things, "keep_free": [], "work": str(tmp_path), "out": str(tmp_path / "out.json"),
            "on_ways": [], "name": "fixture", "tris": str(tmp_path / "room.npz"), "outdoors": False,
            "arrival": [0.0, -1.8, 0.0], "checks": {}}
+    if shapes:   # a thing's own triangles, about its footprint's middle and underside
+        np.savez(tmp_path / "shapes.npz", **{k: v.astype("f") for k, v in shapes.items()})
+        job["shapes"] = str(tmp_path / "shapes.npz")
     got = subprocess.run([str(py), str(layout.KIT_SIDE)], cwd=work, input=json.dumps(job), text=True,
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     assert got.returncode == 0, got.stderr[-2000:]
@@ -79,3 +83,87 @@ def test_what_stands_in_a_room_never_renames_its_faces_and_still_takes_its_run(t
     assert 0.6 <= rack["position"][0] - 0.25 and rack["position"][0] + 0.25 <= 1.2   # between breast and cupboard
     assert abs(rack["position"][1] - 2.29) < 0.03                                    # its back at the wall
     assert press.get("unplaced") and "something stands before the face" in press["notes"][-1]   # no run a metre long
+
+
+def _local(res, a, m):
+    """A member's middle in its anchor's own frame, from the run's poses."""
+    import math
+    by = {r["id"]: r["position"] for r in res["things"]}
+    dx, dy = by[m][0] - by[a][0], by[m][1] - by[a][1]
+    c, s = math.cos(-by[a][3]), math.sin(-by[a][3])
+    return [round(c * dx - s * dy, 2), round(s * dx + c * dy, 2)]
+
+
+@pytest.mark.parametrize("side,want", [("+x", [1.5, 0.4]), ("-x", [-1.5, 0.4]), ("+y", [0.4, 1.0]), ("-y", [0.4, -1.0])])
+@pytest.mark.parametrize("yaw", [0, 40, 90])
+def test_a_makers_member_stands_at_its_anchor_where_its_maker_stood_it_on_every_side(tmp_path, side, want, yaw):
+    # furniture_kit reads `along` as the member's own-frame x (sides +y, -y) or y (sides +x, -x) from the anchor's
+    # middle, and `off` as how far its middle is beyond the anchor's edge: the same pose comes back, however turned
+    things = [{"id": "a", "extent": [2.0, 1.0, 0.8], "from": {"of": "arrival", "d": [0.0, 1.8]}, "yaw": yaw},
+              {"id": "m", "extent": [0.3, 0.3, 0.4], "at": {"of": "a", "side": side, "along": 0.4, "off": 0.5},
+               "turn_own": 0.0, "loose": True}]
+    res = _run(tmp_path, None, things)
+    got = _local(res, "a", "m")
+    assert abs(got[0] - want[0]) <= 0.02 and abs(got[1] - want[1]) <= 0.02, got
+
+
+DAIS = np.concatenate([SHELL, _box(1.0, -2.5, 0.0, 3.0, 2.5, 0.4)])   # the room with a dais along its east side
+
+
+def test_a_thing_is_seated_where_it_ends_up_never_where_its_placing_started(tmp_path):
+    # the stool starts its approach over the dais and is drawn in to the table on the floor below it
+    things = [{"id": "table", "extent": [1.0, 1.0, 0.8], "from": {"of": "arrival", "d": [0.2, 1.8]}},
+              {"id": "stool", "extent": [0.3, 0.3, 0.4], "at": {"of": "table", "side": "+x", "along": 0.0, "off": 0.0},
+               "turn_own": 0.0, "loose": True}]
+    res = _run(tmp_path, None, things, DAIS)
+    stool = next(r for r in res["things"] if r["id"] == "stool")
+    assert stool["position"][0] + 0.15 <= 1.0 and abs(stool["position"][2] - 0.004) < 0.01, stool
+
+
+SHELVES = np.concatenate([_box(-0.45, -0.15, 0.0, -0.42, 0.15, 1.5), _box(0.42, -0.15, 0.0, 0.45, 0.15, 1.5),
+                          _box(-0.45, -0.15, 1.0, 0.45, 0.15, 1.02), _box(-0.45, -0.15, 1.24, 0.45, 0.15, 1.26)])
+
+
+@pytest.mark.parametrize("ask,board", [(1.02, 1.02), (1.26, 1.26), (1.0, 1.02), (1.2, 1.26)])
+def test_a_thing_asked_onto_one_shelf_board_rests_on_that_board(tmp_path, ask, board):
+    things = [{"id": "shelves", "extent": [0.9, 0.3, 1.5], "from": {"of": "arrival", "d": [0.0, 1.8]}},
+              {"id": "cup", "extent": [0.1, 0.1, 0.1], "on": "shelves", "where": [0.5, 0.5], "z": ask}]
+    res = _run(tmp_path, None, things, shapes={"shelves": SHELVES})
+    cup = next(r for r in res["things"] if r["id"] == "cup")
+    assert abs(cup["position"][2] - (board + 0.004 + 0.003)) < 0.006 and not cup["notes"], cup
+
+
+def test_two_things_put_in_the_same_place_are_a_clash(tmp_path):
+    things = [{"id": "table", "extent": [1.4, 0.8, 0.75], "from": {"of": "arrival", "d": [0.0, 1.6]}},
+              {"id": "cup1", "extent": [0.1, 0.1, 0.1], "on": "table", "where": [0.3, 0.5]},
+              {"id": "cup2", "extent": [0.1, 0.1, 0.1], "on": "table", "where": [0.3, 0.5]}]
+    res = _run(tmp_path, None, things)
+    assert [p for p in res["pairs"] if {p["a"], p["b"]} == {"cup1", "cup2"}], res["pairs"]
+
+
+def test_a_thing_wholly_inside_another_is_a_clash(tmp_path):
+    things = [{"id": "crate", "extent": [1.0, 1.0, 1.0], "from": {"of": "arrival", "d": [0.0, 1.6]}},
+              {"id": "pot", "extent": [0.3, 0.3, 0.3], "from": {"of": "arrival", "d": [0.0, 1.6]}}]
+    res = _run(tmp_path, None, things)
+    assert [p for p in res["pairs"] if {p["a"], p["b"]} == {"crate", "pot"}], res["pairs"]
+
+
+RESULTS = {"PLACED", "UNSATISFIED", "OPTIONAL_OMITTED", "UNSUPPORTED", "INVALID_INPUT", "INTERNAL_ERROR", "UNVERIFIED"}
+
+
+def test_every_thing_has_a_typed_result_and_only_a_placed_thing_is_placed(tmp_path):
+    things = [{"id": "table", "extent": [1.4, 0.8, 0.75], "from": {"of": "arrival", "d": [0.0, 1.6]}},
+              # a maker's member whose spot is off the table's top: nothing under it
+              {"id": "cup", "extent": [0.1, 0.1, 0.1], "on": "table", "where_own": [2.0, 0.0], "optional": True},
+              {"id": "jug", "extent": [0.1, 0.1, 0.2], "on": "table", "where_own": [2.0, 0.0]},
+              {"id": "press", "extent": [5.5, 0.5, 1.8], "walls": {"n": 0.0}},
+              {"id": "bed", "extent": [2.0, 0.9, 0.5], "fills": "no such role"}]
+    res = _run(tmp_path, None, things)
+    by = {r["id"]: r for r in res["things"]}
+    assert all(r["result"] in RESULTS and (r["result"] == "PLACED" or r["reasons"]) for r in res["things"])
+    assert all(q["code"] and q["text"] for r in res["things"] for q in r["reasons"])
+    assert by["table"]["result"] == "PLACED" and not by["table"].get("unplaced")
+    assert by["cup"]["result"] == "OPTIONAL_OMITTED" and by["cup"]["unplaced"], by["cup"]
+    assert by["jug"]["result"] == "UNSUPPORTED" and by["jug"]["unplaced"], by["jug"]
+    assert by["press"]["result"] == "UNSATISFIED" and by["press"]["reasons"][0]["code"] == "NO_FREE_RUN", by["press"]
+    assert by["bed"]["result"] == "INVALID_INPUT" and by["bed"]["unplaced"], by["bed"]

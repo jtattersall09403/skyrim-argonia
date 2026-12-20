@@ -372,7 +372,6 @@ def ref_id(room: str, tid: str) -> str:
     return f"LAY{hashlib.sha1(f'{room}/{tid}'.encode()).hexdigest()[:10].upper()}PLACE"
 
 
-FAULT_NOTES = ("NO FREE", "nothing", "could not", "part of it stands over nothing", "overhangs")
 
 
 def check(place: str, room: str, layout: dict, out: Path, session: bool = False, box=None) -> dict:
@@ -429,9 +428,8 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
     by = {t["id"]: t for t in things}
     reports, pairs, blocked_users, walk = res["things"], res["pairs"], res["blocked_users"], res["walking"]
     refs = {r["id"]: ref_of(by[r["id"]], r, meas[r["id"]], origin) for r in reports
-            if r["id"] in meas and not r.get("unplaced")}
-    bad = [r for r in reports if not (r.get("optional") and r.get("unplaced"))
-           and (r["contacts"] or any(n.startswith(FAULT_NOTES) for n in r["notes"]))]
+            if r["id"] in meas and r["result"] == "PLACED"}   # only a thing that passed everything is written
+    bad = [r for r in reports if r["result"] not in ("PLACED", "OPTIONAL_OMITTED")]
     verdict = "clear" if not bad and not pairs and not blocked_users and not walk.get("issues") \
         and walk.get("status") != "not run" else "to mend"
     from tools.places.look.verbs import _filed
@@ -465,12 +463,11 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
 
 def show(full: dict) -> None:
     for r in full["things"]:
-        flag = "left out" if r.get("unplaced") and r.get("optional") else "NOT PLACED" if r.get("unplaced") \
-            else f"THROUGH THE ROOM'S FABRIC ({r['contacts']})" if r["contacts"] \
-            else "TO MEND" if any(n.startswith(FAULT_NOTES) for n in r["notes"]) else "clear"
+        flag = {"PLACED": "clear", "OPTIONAL_OMITTED": "left out"}.get(
+            r["result"], f"NOT PLACED ({', '.join(dict.fromkeys(q['code'] for q in r['reasons']))})")
         p, e = r["position"], r["extent"]
         print(f"{r['id']:<16} {flag:<32} at {p[0]:.2f},{p[1]:.2f} z {p[2]:.2f} turn {math.degrees(p[3]) % 360:.0f}  "
-              f"{e[0]:.2f}x{e[1]:.2f}x{e[2]:.2f} m  {'; '.join(r['notes'])}")
+              f"{e[0]:.2f}x{e[1]:.2f}x{e[2]:.2f} m  {'; '.join(dict.fromkeys(r['notes'] + [q['text'] for q in r['reasons']]))}")
     for p in full["overlaps"]:
         print(f"MEET  {p['a']}  and  {p['b']}  ({p['edges']})")
     for u in full["users_blocked"]:
