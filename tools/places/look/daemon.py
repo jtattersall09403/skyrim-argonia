@@ -85,6 +85,7 @@ NO_DRAW = {"probe", "move", "turn", "tilt", "roll", "sink", "scale", "delete", "
            "undo", "status", "op", "restoredoor", "doors", "land", "settle", "surfaces", "fit"}
 SOCK = LOOK_OUT / "daemon.sock"
 PIDF = LOOK_OUT / "daemon.pid"
+BUSY = LOOK_OUT / "daemon.busy"   # the call in hand: {pid, verb, place, since, deadline}; a caller judges a hang by it
 LOG = LOOK_OUT / "session.log"
 W, H = 768, 576
 CHROME_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
@@ -228,6 +229,17 @@ class Daemon:
         """The studio server and the browser, started by the first call that draws (a view, the openings): a call of
         numbers or hands alone (probe, move, commit) never starts either, so a room's daemon holds its scene and no
         more (2026-12-15: server and browser were 2 GB of a room's 2.8)."""
+        if self.server is not None and self.server.poll() is not None:
+            # its studio left on its own clock (STUDIO_IDLE_S) while calls of numbers kept the daemon: a render on its
+            # dead page never returns (2026-12-20), so the server and page start again first
+            print(f"look daemon: its studio server ended (exit {self.server.poll()}): started again", flush=True)
+            self.server, self.page, self.place, self.scenes = None, None, None, {}
+            for f in (lambda: self.browser and self.browser.close(), lambda: self.pw and self.pw.stop()):
+                try:
+                    f()
+                except Exception:
+                    pass
+            self.pw = self.browser = None
         if self.server is None:
             t0 = time.time()
             self.start_server()
@@ -251,7 +263,7 @@ class Daemon:
                 self.server.wait(5)
             except Exception:
                 self.server.kill()
-        for p in (SOCK, PIDF):
+        for p in (SOCK, PIDF, BUSY):
             try:
                 p.unlink()
             except OSError:
@@ -387,7 +399,9 @@ class Daemon:
             import threading
             from tools.places.look import watchdog
             key = watchdog.key_of(verb, args)
-            with watchdog.Watch(key, watchdog.deadline(key, watchdog.history(LOG)), threading.get_ident(),
+            limit = watchdog.deadline(key, watchdog.history(LOG))
+            note_busy(verb, place, limit + watchdog.GRACE_S)
+            with watchdog.Watch(key, limit, threading.get_ident(),
                                 log=lambda m: print(m, flush=True), kill=False, interrupt=True) as w:
                 try:
                     out = verbs.run(self, place, sess, verb, args)
@@ -399,9 +413,11 @@ class Daemon:
             import threading
             from tools.places.look import watchdog
             key = watchdog.key_of(verb, args)
+            limit = watchdog.deadline(key, watchdog.history(LOG))
+            note_busy(verb, place, limit + watchdog.GRACE_S)
             with browser_slot(f"look {place} {verb}", interactive=True), \
-                    watchdog.Watch(key, watchdog.deadline(key, watchdog.history(LOG)), threading.get_ident(),
-                                   getattr(self, "page_errors", None), log=lambda m: print(m, flush=True)) as w:
+                    watchdog.Watch(key, limit, threading.get_ident(), getattr(self, "page_errors", None),
+                                   log=lambda m: print(m, flush=True), wedged=lambda: end_wedged(self)) as w:
                 try:
                     out = verbs.run(self, place, sess, verb, args)
                 except Exception:
@@ -421,6 +437,34 @@ class Daemon:
                                 "png": out.get("png"), "ms": out["ms"], "rss_mb": _rss_mb(),
                                 "posed": len(__import__("tools.places.shape", fromlist=["_POSED"])._POSED)}) + "\n")
         return out
+
+
+def note_busy(verb: str, place: str, within_s: float) -> None:
+    """The call in hand, for a caller that cannot get through (`look` ensure, busy_verdict): past `deadline` it is hung."""
+    now = time.time()
+    try:
+        BUSY.write_text(json.dumps({"pid": os.getpid(), "verb": verb, "place": place, "since": now, "deadline": now + within_s}))
+    except OSError:
+        pass
+
+
+def end_wedged(d) -> None:
+    """A render that never returns ends the daemon (watchdog `wedged`): its socket and pid files go first, so the next
+    call starts a fresh daemon at once; then its studio and browser with it (its process group), the sessions kept."""
+    for p in (SOCK, PIDF, BUSY):
+        try:
+            p.unlink()
+        except OSError:
+            pass
+    try:
+        os.killpg(os.getpgid(0), signal.SIGKILL) if os.getpgid(0) == os.getpid() else None
+    finally:
+        if d.server is not None:
+            try:
+                d.server.kill()
+            except OSError:
+                pass
+        os._exit(3)
 
 
 def drew_of(d, place: str) -> dict:
@@ -667,7 +711,10 @@ def answer(d, conn) -> str | None:
         if why:
             _send(conn, (json.dumps({"ok": False, "readmit": True, "error": why}) + "\n").encode())
             return "stop"
-        out = {"ok": True, **d.handle(req)}
+        try:
+            out = {"ok": True, **d.handle(req)}
+        finally:
+            BUSY.unlink(missing_ok=True)
         if req.get("place"):   # its scene loaded: charged what it holds from now on, never its load-time estimate
             release_freed()
             from tools.places import heavy_lock

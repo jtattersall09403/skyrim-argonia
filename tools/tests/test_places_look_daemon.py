@@ -398,7 +398,7 @@ def test_the_server_and_browser_start_with_the_first_call_that_draws(monkeypatch
     from tools.places.look import daemon as D
     n = {"server": 0, "browser": 0}
     monkeypatch.setattr(D.Daemon, "start_server", lambda self: (n.__setitem__("server", n["server"] + 1),
-                                                                setattr(self, "server", object())))
+                                                                setattr(self, "server", type("Up", (), {"poll": lambda _: None})())))
     monkeypatch.setattr(D.Daemon, "start_browser", lambda self: n.__setitem__("browser", n["browser"] + 1))
     d = D.Daemon()
     assert d.server is None and d.browser is None
@@ -455,3 +455,26 @@ def test_the_daemons_studio_is_held_by_the_daemons_entry(monkeypatch, tmp_path):
     monkeypatch.setattr(D, "LOOK_OUT", tmp_path)
     D.Daemon.start_server(object.__new__(D.Daemon))
     assert seen["ARGONIA_HEAVY_HELD"] == "1"
+
+
+def test_a_busy_daemon_is_waited_for_until_its_calls_deadline_then_replaced():
+    from tools.places import look
+    assert look.busy_verdict({"verb": "at", "place": "p", "since": 100.0, "deadline": 400.0}, 150.0) == (250.0, None)
+    left, why = look.busy_verdict({"verb": "at", "place": "world.1_2", "since": 100.0, "deadline": 400.0}, 7300.0)
+    assert left == 0.0 and "`at` on world.1_2 has run 7200 s, past its deadline" in why
+    from tools.places.look import watchdog
+    assert look.busy_verdict(None, 0.0) == (watchdog.DEFAULT_S + watchdog.GRACE_S, None)   # a daemon of older code
+
+
+def test_a_studio_server_that_ended_is_started_again_before_a_render(monkeypatch):
+    d = daemon.Daemon()
+
+    class Gone:
+        def poll(self):
+            return 0
+    d.server, d.page, d.place = Gone(), object(), "p"
+    started = []
+    monkeypatch.setattr(d, "start_server", lambda: started.append("server"))
+    monkeypatch.setattr(d, "start_browser", lambda: started.append("browser"))
+    d.up()
+    assert started == ["server", "browser"] and d.page is None and d.place is None

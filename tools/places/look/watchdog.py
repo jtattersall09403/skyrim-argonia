@@ -13,7 +13,10 @@ history and, past the deadline, fails it with what it was doing, so the agent re
                          page's last errors and console lines, its renderer processes and their processor use) to the
                          daemon log, then kills the page's renderer processes, so the blocked page call raises and the
                          browser slot is freed; `report` is then the render's error, and the daemon opens a fresh page
-                         on the next call.
+                         on the next call. A call still blocked GRACE_S after that (Playwright leaves a call on a killed
+                         renderer's page pending for ever: measured 2026-12-20, a daemon blocked 2 h in its event loop)
+                         is `wedged`: the daemon's own `wedged` hook ends it, so the next caller starts a fresh one; its
+                         sessions are files and nothing of them is lost.
 """
 from __future__ import annotations
 
@@ -29,6 +32,7 @@ from pathlib import Path
 MULT = 2.0
 FLOOR_S = 300.0
 DEFAULT_S = 1800.0   # twice the longest `at` measured over every checkout (875 s)
+GRACE_S = 60.0       # after a render's renderer is killed: its blocked page call raises within this, or never
 MIN_ROWS = 20
 
 
@@ -91,7 +95,7 @@ def cpu_s(pid: int) -> float:
 
 class Watch:
     def __init__(self, key: str, limit_s: float, thread_id: int, page_errors: list | None = None,
-                 root: int | None = None, log=print, kill=True, interrupt=False):
+                 root: int | None = None, log=print, kill=True, interrupt=False, wedged=None, grace_s: float = GRACE_S):
         self.key, self.limit, self.tid, self.errors = key, limit_s, thread_id, page_errors
         self.interrupt = interrupt
         self.root, self.log, self.kill = root or os.getpid(), log, kill
@@ -99,6 +103,10 @@ class Watch:
         self.t0 = time.time()
         self._timer = threading.Timer(limit_s, self._fire)
         self._timer.daemon = True
+        self._grace = threading.Timer(grace_s, self._wedged) if wedged else None
+        if self._grace:
+            self._grace.daemon = True
+        self.wedged = wedged
 
     def __enter__(self):
         self._timer.start()
@@ -106,7 +114,14 @@ class Watch:
 
     def __exit__(self, *exc):
         self._timer.cancel()
+        if self._grace:
+            self._grace.cancel()
         return False
+
+    def _wedged(self):
+        self.log(f"look daemon: the look call `{self.key}` is still blocked {time.time() - self.t0:.0f} s in, its renderer "
+                 "killed: wedged, the daemon ends so the next call starts a fresh one")
+        self.wedged()
 
     def _fire(self):
         frame = sys._current_frames().get(self.tid)
@@ -127,3 +142,5 @@ class Watch:
                     os.kill(p, signal.SIGKILL)
                 except OSError:
                     pass
+        if self._grace:
+            self._grace.start()

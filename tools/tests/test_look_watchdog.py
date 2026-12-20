@@ -42,3 +42,18 @@ def test_a_hung_call_of_hands_is_interrupted_with_its_report():
     except TimeoutError:
         pass
     assert _t.time() - t0 < 5 and w.report and "`move`" in w.report and said
+
+
+def test_a_render_still_blocked_after_its_renderer_is_killed_is_wedged():
+    """2026-12-20: a page call on a killed renderer never returned and the daemon answered no ping for two hours;
+    past the grace the daemon's `wedged` hook runs (it ends the daemon), and a call that returns in time never does."""
+    ended = threading.Event()
+    t0 = time.time()
+    with W.Watch("at", 0.2, threading.get_ident(), root=-1, log=lambda m: None, wedged=ended.set, grace_s=0.3):
+        ended.wait(10)                                       # blocked past the deadline and the grace
+    assert ended.is_set() and time.time() - t0 < 5
+    quick = threading.Event()
+    with W.Watch("at", 0.2, threading.get_ident(), root=-1, log=lambda m: None, wedged=quick.set, grace_s=0.3):
+        time.sleep(0.3)                                      # past the deadline, back within the grace
+    time.sleep(0.5)
+    assert not quick.is_set()

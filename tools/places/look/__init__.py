@@ -48,6 +48,7 @@ from tools.places.look.scene import LOOK_OUT
 
 SOCK = LOOK_OUT / "daemon.sock"
 PIDF = LOOK_OUT / "daemon.pid"
+BUSY = LOOK_OUT / "daemon.busy"   # the daemon's call in hand (daemon.note_busy)
 
 
 RESET = (ConnectionResetError, BrokenPipeError)
@@ -135,6 +136,31 @@ def call(req: dict, timeout: float = 900.0) -> dict:
     return out
 
 
+def busy_verdict(busy: dict | None, now: float) -> tuple[float, str | None]:
+    """(seconds still worth waiting for a busy daemon, why it is hung or None). A daemon answers one request at a
+    time: its call in hand has a deadline (its verb's watchdog limit and grace); past it, the daemon is hung."""
+    if not busy:   # a daemon of code before the busy file: as long as any render's deadline
+        from tools.places.look import watchdog
+        return watchdog.DEFAULT_S + watchdog.GRACE_S, None
+    left = float(busy.get("deadline", 0)) - now
+    if left <= 0:
+        return 0.0, (f"its call `{busy.get('verb')}` on {busy.get('place') or 'no place'} has run "
+                     f"{now - float(busy.get('since', now)):.0f} s, past its deadline")
+    return left, None
+
+
+def _busy() -> dict | None:
+    try:
+        return json.loads(BUSY.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _replace(why: str) -> None:
+    print(f"look: the daemon {PIDF.read_text().strip() if PIDF.exists() else ''} is hung ({why}); "
+          f"replaced: {kill_daemon()} (its sessions are files: nothing is lost)", file=sys.stderr, flush=True)
+
+
 def _alive() -> bool:
     try:
         os.kill(int(PIDF.read_text()), 0)
@@ -183,12 +209,16 @@ def ensure() -> float:
         return 0.0
     except (OSError, ValueError):
         pass
-    if SOCK.exists() and _alive():   # a daemon busy on a long call answers one request at a time: wait for it
-        try:
-            call({"verb": "_ping", "place": "", "args": []}, 7200)
-            return 0.0
-        except (OSError, ValueError):
-            pass
+    if SOCK.exists() and _alive():   # busy on a call: waited for until that call's deadline, then replaced
+        left, why = busy_verdict(_busy(), time.time())
+        if why is None:
+            try:
+                call({"verb": "_ping", "place": "", "args": []}, left)
+                return 0.0
+            except (OSError, ValueError):
+                why = busy_verdict(_busy(), time.time())[1] or f"it did not answer a ping in {left:.0f} s"
+        if why and _alive():
+            _replace(why)
     for _ in range(200):   # a daemon on its way out finishes first
         if not PIDF.exists():
             break
