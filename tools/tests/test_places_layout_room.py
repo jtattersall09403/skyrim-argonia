@@ -45,7 +45,7 @@ def _faces(res):
     assert sorted(got) == sorted(FACES) and all(abs(got[k] - FACES[k]) <= 0.06 for k in FACES), got
 
 
-def _run(tmp_path, extra=None, things=THINGS, shell=None, shapes=None, checks=None, pieces=None):
+def _run(tmp_path, extra=None, things=THINGS, shell=None, shapes=None, checks=None, pieces=None, more=None):
     try:
         work, py = layout.kit_python()
     except SystemExit:
@@ -56,6 +56,7 @@ def _run(tmp_path, extra=None, things=THINGS, shell=None, shapes=None, checks=No
     job = {"things": things, "keep_free": [], "work": str(tmp_path), "out": str(tmp_path / "out.json"),
            "on_ways": [], "name": "fixture", "tris": str(tmp_path / "room.npz"), "outdoors": False,
            "arrival": [0.0, -1.8, 0.0], "checks": checks or {}, "pieces": pieces or []}
+    job.update(more or {})
     if shapes:   # a thing's own triangles, about its footprint's middle and underside
         np.savez(tmp_path / "shapes.npz", **{k: v.astype("f") for k, v in shapes.items()})
         job["shapes"] = str(tmp_path / "shapes.npz")
@@ -199,3 +200,22 @@ def test_a_thing_put_in_an_open_basket_rests_on_the_baskets_floor(tmp_path):
               {"id": "loaf", "extent": [0.17, 0.18, 0.07], "on": "basket", "where": [0.5, 0.5]}]
     loaf = _run(tmp_path, None, things, shapes={"basket": basket})["things"][1]
     assert loaf["result"] == "PLACED" and abs(loaf["position"][2] - 0.027) < 0.006, loaf
+
+
+def test_a_reserve_is_filled_once_and_only_by_a_thing_and_every_kind_of_reserve_is_read(tmp_path):
+    room = {"reserves": [{"role": "bed", "position": [-2.0, -1.5, 0.0, 0.0], "extent": [2.0, 0.9, 0.5],
+                          "access": [-2.0, -0.6, 0.0]}],
+            "reserve": [{"use": "press", "centre": [2.0, -1.5, 0.0], "size": [1.0, 0.5, 1.8]}],
+            "objects": {"vat": [2.0, 1.0, 0.0, 0.8, 0.8, 1.0]}}
+    things = [{"id": "cot", "extent": [1.9, 0.8, 0.4], "fills": "bed"},
+              {"id": "cot2", "extent": [1.9, 0.8, 0.4], "fills": "bed"},
+              {"id": "ghost", "extent": [0.5, 0.5, 1.0], "fills": "bed access"},
+              {"id": "cupboard", "extent": [1.0, 0.5, 1.8], "fills": "press"},
+              {"id": "tub", "extent": [0.8, 0.8, 1.0], "fills": "vat"},
+              {"id": "giant", "extent": [2.6, 1.4, 0.5], "fills": "vat"}]
+    res = _run(tmp_path, None, things, more={"room": room})
+    by = {r["id"]: r for r in res["things"]}
+    assert by["cot"]["result"] == by["cupboard"]["result"] == by["tub"]["result"] == "PLACED", by
+    assert by["cot2"]["reasons"][0]["code"] == "RESERVE_TAKEN", by["cot2"]
+    assert by["ghost"]["reasons"][0]["code"] == "RESERVE_FOR_A_PERSON", by["ghost"]
+    assert by["giant"]["result"] != "PLACED" and {"vat", "bed", "press"} <= set(res["datums"]["reserves"]), by["giant"]
