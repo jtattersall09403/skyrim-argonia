@@ -24,3 +24,12 @@ def test_a_door_and_a_walk_are_kept_clear_and_not_counted():
     M["refs"].append({"id": "d", "kind": "door", "base": "B:door", "pos": [0, -350]})
     M["paths"] = [{"points": [[350, -400], [350, 400]]}]
     assert S.measure(M)[0]["seam_m"] < 40.0 - 9
+
+
+def test_rows_written_since_the_map_count_at_once():
+    """A dressing row the hand wrote after the last refresh covers the seam it stands by, and a removed row leaves."""
+    from tools.places.seams import with_place_rows
+    M = {"refs": [{"id": "a", "pos": [0, 0, 0]}, {"id": "b", "pos": [5, 5, 0]}]}
+    rows = [{"id": "b", "removed": True}, {"id": "c", "base": "X.esm:01", "kind": "tree", "pos": [9, 9, 0]}]
+    got = {r["id"]: r for r in with_place_rows(M, rows)["refs"]}
+    assert set(got) == {"a", "c"} and got["c"]["pos"] == [9, 9, 0]

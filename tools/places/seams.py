@@ -7,7 +7,9 @@ A seam is the outline of what a structure stands on (its footprint's `feet` ring
 rings: tools/places/placemap.footprint, never its box), walked every STEP units. A point is left out where a door
 stands within DOOR_CLEAR or a walk (the map's paths) within WALK_CLEAR: those are kept clear. A point is dressed when a
 piece that is not a structure (a plant, a grass clump, a stone, a decal, rubble) stands within REACH of it. The place's
-map (out/places/maps/<place>.json, `placemap`) is the input, made level first.
+map (out/places/maps/<place>.json, `placemap`) is the input, made level first; the map is made at a refresh, so the
+place's exterior rows written since (a hand's dressing, a removal) are laid over it (`with_place_rows`) and a dressing
+stroke is measured at once.
 """
 from __future__ import annotations
 
@@ -78,11 +80,30 @@ def faults(M: dict) -> list[str]:
             f"(place-grounds, Bare ground)" for x in measure(M) if x["share"] > MAX_BARE]
 
 
+def with_place_rows(M: dict, rows: list[dict]) -> dict:
+    """The map with the place's exterior rows as they stand: a row the map lacks is added at its position (a small
+    piece with no footprint in the map counts as dressing), a removed row leaves it, a moved row moves."""
+    have = {r["id"]: r for r in M.get("refs") or []}
+    live = {r["id"]: r for r in rows if not r.get("removed")}
+    gone = {r["id"] for r in rows if r.get("removed")}
+    out = []
+    for r in M.get("refs") or []:
+        if r["id"] in gone:
+            continue
+        q = live.get(r["id"])
+        out.append(dict(r, pos=q["pos"], rot=q.get("rot") or r.get("rot")) if q and q.get("pos") else r)
+    out += [{"id": i, "base": q.get("base"), "kind": q.get("kind"), "pos": q["pos"], "rot": q.get("rot"),
+             "scale": q.get("scale", 1)} for i, q in live.items() if i not in have and q.get("pos")]
+    return dict(M, refs=out)
+
+
 def main(argv: list[str]) -> int:
     from tools.places import placemap
+    from tools.places.draft import io
     pid = argv[0]
     placemap.ensure(pid)
     M = json.loads((placemap.MAPS / f"{pid}.json").read_text())
+    M = with_place_rows(M, io.read_jsonl(io.PLACES / pid / "spaces" / "exterior" / "refs.jsonl"))
     if "--all" in argv:
         for x in measure(M):
             print(f"{x['share']:>5.0%}  {x['bare_m']:>6} of {x['seam_m']:>6} m  {x['ref']}  {x['model']}")
