@@ -68,7 +68,9 @@ bounded area:
   skins `newworld/sources/roads/pieces.json` (a skin is put on its own copy of a base, so two skins never share a base;
   a builder another stage lays is named under `elsewhere`). Main roads take Skyrim's road bodies centre to centre at
   their length, pitched and rolled to the land's plane under them, the surface 0.2 m over the land, the skirt's rim
-  into the land; where no body lies on the land the stretch is paved with the large chunks, and where no chunk lies
+  into the land; where no body lies on the land the stretch is paved with the large chunks, overlapping, each along
+  the road's line (turned at most 15 degrees, or end for end) and one variant for four in a row, so the paving changes
+  in stretches and no land shows between chunks; the edge chunks lie along the road the same way; where no chunk lies
   either it stays painted (`bare` in the manifest); a road crosses water and wet ground only where some of the ground
   under the stretch lies under the water (a wet stretch standing all over the water is walked on the ground), on dock
   modules at one deck height laid only where the land lies under the deck, so each end module meets its bank at the
@@ -79,6 +81,14 @@ bounded area:
   navmesh walks on their up-facing faces (`tools/navmesh/floors.py`) and never cuts round them. The stage's check
   seats every piece again on the land's two triangulations. A change to a rule or a table here runs this stage, then
   `navmesh` and the world file.
+- the Imperial roads are the owner's city kit's own roadway, built route by route by the `road-kit` stage
+  (`tools/newworld/roadkit.py`); a crossing's lane runs straight 15 m onto each bank so its abutment, wings and walls
+  meet the lane in line; its cut and fill are ground patches kept per route (`patch.json`, keyed by the route's laid
+  rows and the code of `route_asks`). The `road-verge` stage then dresses each kit road's edges along their length
+  with held ground cover of the world's flora set (`VERGE_DRY`, `VERGE_WET` where the land is wet), each piece just
+  past the edge found from the road's own triangles, the palette drifting along the run; its check fails a route whose
+  edge outside the places is bare past the seams tool's share (`tools/places/seams.py` MAX_BARE). The places' own
+  roads are dressed by their agents.
 - the world's plants follow a changed placement rule only where a row of `newworld/sources/flora_patches.jsonl`
   names the cells (`{"cells": [[cx, cy], ...], "why": ..., "by": ...}`): the `flora-patch` stage
   (`tools/newworld/place/patch.py`) places those cells' natural things again by today's rules, keeps their road

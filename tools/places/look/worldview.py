@@ -22,7 +22,7 @@ from tools.places.look import srcview
 from tools.places.look.scene import ROOT, data_out
 
 UPM = 70.0
-PRODUCERS = ("roads", "roadkit")
+PRODUCERS = ("roads", "roadkit", "roadverge")
 PATCHES = ROOT / "newworld" / "sources" / "ground_patches.jsonl"
 
 
@@ -51,12 +51,13 @@ def ground(pid: str, x: float, y: float, radius_m: float, shared: Path) -> Path:
 
 def own_rows(refs_dirs: list[Path], x: float, y: float, r_units: float) -> tuple[list[dict], list[dict]]:
     """The producers' rows within r of the spot as view rows, and their bases (model, alternate textures)."""
-    rows, bases = [], {}
-    for d in refs_dirs:
+    rows, bases, taken = [], {}, set()
+    for d in reversed(refs_dirs):                     # a later --refs copy of a producer stands for the world's
         for prod in PRODUCERS:
             pd = d / prod
-            if not pd.is_dir():
+            if prod in taken or not pd.is_dir():
                 continue
+            taken.add(prod)
             bj = json.loads((pd / "bases.json").read_text()) if (pd / "bases.json").exists() else {"bases": []}
             alts = {b["ref"]: b["alt_textures"] for b in bj["bases"] if b.get("alt_textures")}
             stat = {b["ref"]: b for b in bj["bases"] if b.get("model")}

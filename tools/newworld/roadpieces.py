@@ -348,10 +348,12 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
         key = keys[int(R.integers(0, len(keys)))]
         ch = next(c for c in P["chunks"] if c["key"] == key)
         side = 1 if R.random() < 0.5 else -1
-        off, heading, scale = float(R.uniform(*CHUNK_OFF)), float(R.uniform(0, 2 * math.pi)), float(R.uniform(*P["scale"]))
+        off, scale = float(R.uniform(*CHUNK_OFF)), float(R.uniform(*P["scale"]))
         if t + 1 >= len(spine):
             continue
         d = spine[t + 1] - spine[t]
+        # a chunk lies along the road as Skyrim lays them, turned a little or end for end, never across it
+        heading = math.atan2(d[1], d[0]) + float(R.uniform(-TURN, TURN)) + math.pi * int(R.integers(0, 2))
         p = spine[t] + side * off * np.array([-d[1], d[0]]) / max(1e-6, float(np.hypot(*d)))
         if G.wet(p[0], p[1])[0] or G.built(p[0], p[1])[0]:
             continue
@@ -360,7 +362,10 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             out.append(ref(skin["chunks"][ch["key"]], ch["model"], origin, rot, scale, "road_chunk", rid))
 
 
-PATCH_STEP = 3.0 * UPM            # the large chunks' spacing where a stretch is paved with them (L01-L03 4.1-5.3 m)
+PATCH_STEP = 2.6 * UPM            # the large chunks' spacing where a stretch is paved with them (L01-L03 4.1-5.3 m):
+                                  # each overlaps the next, so no land shows between them
+TURN = math.radians(15)           # a paving or edge chunk's turn off the road's line
+RUN = 4                           # paving chunks of one variant in a row before the next variant takes over
 PATCH_ACROSS = (-1.6 * UPM, 1.6 * UPM)
 
 
@@ -377,11 +382,14 @@ def patch(G, P, skin, rid, spine, i: int, j: int, out: list, faults: list, bare:
         nrm = np.array([-q[1], q[0]]) / max(1e-6, float(np.hypot(*q)))
         for a, off in enumerate(PATCH_ACROSS):
             R = rng(rid, i, k, a, "patch")
-            key = large[int(R.integers(0, len(large)))]
+            # one variant for RUN chunks in a row on each side, then the next: the paving changes along the run in
+            # stretches, never chunk by chunk
+            key = large[(int(rng(rid, i, k // RUN, a, "patchrun").integers(0, len(large))))]
             ch = next(c for c in P["chunks"] if c["key"] == key)
             c = p + nrm * off
             sc_ = float(R.uniform(*P["scale"]))
-            origin, rot, hover, _ = seat(G, ch, c, float(R.uniform(0, 2 * math.pi)), sc_)
+            h = math.atan2(q[1], q[0]) + float(R.uniform(-TURN, TURN)) + math.pi * int(R.integers(0, 2))
+            origin, rot, hover, _ = seat(G, ch, c, h, sc_)
             if hover > HOVER:
                 bare.append([rid, round(float(c[0])), round(float(c[1])), round(hover / UPM, 2)])
                 continue

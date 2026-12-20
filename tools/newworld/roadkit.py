@@ -26,6 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld import codekey
 from tools.newworld import roadpieces as rp
 
 REPO = rp.REPO
@@ -98,6 +99,8 @@ LIMIT = 0.125                     # the steepest grade the kit lays (roadway: 0 
 END_LIFT = 0.15                   # a route's end level over the land, metres (the kit's own lift)
 DRY = 1.2                         # the kit keeps its carriageway this far over the water; an end lower is left to it
 TRIES = 4                         # passes over the routes the kit refused
+APPROACH = 15.0 * UPM              # a crossing's lane runs straight this far onto each bank, so its abutment, wings
+                                   # and walls meet the lane in line (a bend at the abutment crosses them)
 LANDING = 4.0 * UPM               # the kit's dry landing at each end of a crossing is 3.3 m
 
 
@@ -126,7 +129,7 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
     # ground; on dry ground the cut and fill are laid into the land (ground patches) and a wall would stand idle
     walls = bool(wet.any())
     if wet.any():
-        n = int(LANDING / rp.STEP)
+        n = int(APPROACH / rp.STEP)
         near = np.convolve(wet, np.ones(2 * n + 1), "same") > 0
         idx = np.array([int(np.argmin(np.hypot(*(m - q).T))) for q in line])
         keep = ~near[idx]
@@ -386,27 +389,40 @@ BAND_PATCH = (WIDTH / 2 + 2 * 1.83) * UPM   # the land is brought to the road th
 FEATHER = 3              # vertices (3 x 1.83 m) over which a patch eases back into the land beside it
 
 
+class Tops:
+    """rp.tops over a fixed set of triangles, sorted once into a plan grid so each point tests only those over its
+    cell."""
+
+    def __init__(self, tris: np.ndarray, cell: float = 4.0 * UPM):
+        self.tris, self.cell, self.buckets = tris, cell, {}
+        if not len(tris):
+            return
+        lo = np.floor(tris[:, :, :2].min(1) / cell).astype(int)
+        hi = np.floor(tris[:, :, :2].max(1) / cell).astype(int)
+        for i, (a, b) in enumerate(zip(lo, hi)):
+            for cx in range(a[0], b[0] + 1):
+                for cy in range(a[1], b[1] + 1):
+                    self.buckets.setdefault((cx, cy), []).append(i)
+        self.buckets = {k: np.array(v) for k, v in self.buckets.items()}
+
+    def __call__(self, pts: np.ndarray) -> np.ndarray:
+        out = np.full(len(pts), np.nan)
+        if not self.buckets or not len(pts):
+            return out
+        keys = np.floor(pts / self.cell).astype(int)
+        groups: dict = {}
+        for n, kk in enumerate(map(tuple, keys)):
+            groups.setdefault(kk, []).append(n)
+        for kk, idx in groups.items():
+            ti = self.buckets.get(kk)
+            if ti is not None:
+                out[idx] = rp.tops(self.tris[ti], pts[idx])
+        return out
+
+
 def fast_tops(tris: np.ndarray, pts: np.ndarray, cell: float = 4.0 * UPM) -> np.ndarray:
     """rp.tops, the triangles first sorted into a plan grid so each point tests only those over its cell."""
-    out = np.full(len(pts), np.nan)
-    if not len(tris) or not len(pts):
-        return out
-    lo = tris[:, :, :2].min(1)
-    hi = tris[:, :, :2].max(1)
-    buckets: dict = {}
-    for i, (a, b) in enumerate(zip(np.floor(lo / cell).astype(int), np.floor(hi / cell).astype(int))):
-        for cx in range(a[0], b[0] + 1):
-            for cy in range(a[1], b[1] + 1):
-                buckets.setdefault((cx, cy), []).append(i)
-    keys = np.floor(pts / cell).astype(int)
-    groups: dict = {}
-    for n, kk in enumerate(map(tuple, keys)):
-        groups.setdefault(kk, []).append(n)
-    for kk, idx in groups.items():
-        ti = buckets.get(kk)
-        if ti:
-            out[idx] = rp.tops(tris[ti], pts[idx])
-    return out
+    return Tops(tris, cell)(pts)
 
 
 def route_asks(G, rid: str, ts: list, sp: dict, routes_dir: Path) -> dict:
@@ -473,9 +489,9 @@ def ground_patches(routes_dir: Path, out: Path, redo=()) -> dict:
         if r["cls"] == "road":
             by.setdefault(r["road"], []).append(placed_tris(r))
     # each route's asks are kept in its folder (patch.json), keyed by its laid rows, the rule constants and this
-    # tool's source: a round works out again only the routes whose key moved (or those --routes names)
+    # code of route_asks and what it reaches: a round works out again only the routes whose key moved (or those --routes names)
     rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, FILL_UNDER, FILLS, BAND_PATCH, BAND]) +
-                           Path(__file__).read_text()).encode()).hexdigest()[:12]
+                           codekey.defs_code("tools/newworld/roadkit.py", ("route_asks",))).encode()).hexdigest()[:12]
     for rid in sorted({r["road"] for r in rows}):
         mine = sorted(json.dumps(r, sort_keys=True) for r in rows if r["road"] == rid)
         key = rule + hashlib.sha256("".join(mine).encode()).hexdigest()[:12]
@@ -562,6 +578,112 @@ def stage(kit: Path, at: Path) -> Path:
     return src
 
 
+
+# ---------- the verge: the seam where a kit road's edge meets the land, dressed along its length ----------
+# The palette: held ground cover of the world's own flora set (out/newworld/plugin/refs/flora), weighted; the wet
+# palette where the land by the edge is wet or barely over the water. A road's edge is found from its own triangles
+# (walked out from the spine until the road ends), and each piece stands just past it on the land as patched.
+VERGE_DRY = (("Black Marsh.esm:01braken", 3), ("Black Marsh.esm:01largefern", 2), ("Black Marsh.esm:01chickweed", 3),
+             ("King of the Murkmire.esp:ArgoniaFernCluster02A", 2), ("King of the Murkmire.esp:ArgoniaFernCluster02C", 2),
+             ("King of the Murkmire.esp:ArgoniaFern02", 2), ("King of the Murkmire.esp:ArgoniaRockPileS02Mud", 1))
+VERGE_WET = (("Black Marsh.esm:001reed", 5), ("Black Marsh.esm:01braken", 2),
+             ("King of the Murkmire.esp:ArgoniaBogBeacon01", 1), ("King of the Murkmire.esp:ArgoniaRockPileS02Mud", 1))
+VERGE_STEP = 1.1 * UPM        # a verge piece about every metre along each edge, its spacing varied
+VERGE_OUT = (0.1 * UPM, 0.8 * UPM)   # how far past the road's edge it stands
+VERGE_WET_OVER = 0.6 * UPM    # land this little over the water takes the wet palette
+EDGE_MAX = 6.0 * UPM          # past this from the spine no edge is looked for (a bridge, a wall, a span)
+SEAM_REACH = 2.0 * UPM        # a seam point is dressed when a verge piece stands this near (tools/places/seams.py)
+SEAM_MAX_BARE = 0.25          # a route's seam left bare past this share fails (tools/places/seams.py MAX_BARE)
+
+
+def edges(G, t: "Tops", s: np.ndarray, step: float) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Points of a road's two edges every `step` along its spine, each with its outward normal; none where the
+    road holds no edge on the land (over water, on a span, past EDGE_MAX)."""
+    sc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(s, axis=0).T))])
+    ts = np.arange(0.0, sc[-1], step)
+    p = np.column_stack([np.interp(ts, sc, s[:, 0]), np.interp(ts, sc, s[:, 1])])
+    h = np.gradient(p, axis=0)
+    n = np.column_stack([-h[:, 1], h[:, 0]]) / np.maximum(np.hypot(h[:, 0], h[:, 1]), 1e-6)[:, None]
+    on = ~np.isnan(t(p))
+    out = []
+    for side in (1.0, -1.0):
+        e = np.full(len(p), np.nan)
+        for d in np.arange(1.0 * UPM, EDGE_MAX, 0.25 * UPM):
+            q = p + side * n * d
+            gone = np.isnan(t(q)) & np.isnan(e) & on
+            e[gone] = d
+        ok = ~np.isnan(e)
+        q = p + side * n * np.nan_to_num(e)[:, None]
+        ok &= G.z(q[:, 0], q[:, 1]) >= G.water
+        out.append((q[ok], side * n[ok]))
+    return out
+
+
+def verge(out: Path) -> dict:
+    """refs/roadverge: the kit roads' edges dressed with held ground cover; the seam measured as the place seams
+    tool measures a structure's (a share of each edge with nothing within SEAM_REACH)."""
+    import glob
+    from scipy.spatial import cKDTree
+    G = rp.Ground()
+    fl = json.loads((rp.OUT / "refs/flora/bases.json").read_text())["bases"]
+    model = {b["ref"]: b["model"] for b in fl}
+    rows = [json.loads(ln) for f in glob.glob(str(out / "refs/roadkit/cy*.jsonl")) for ln in open(f)]
+    sp, _, _ = rp.spines()
+    by: dict = {}
+    for r in rows:
+        by.setdefault(r["road"], []).append(placed_tris(r))
+    refs, seam = [], {}
+    for rid, ts in sorted(by.items()):
+        if rid not in sp:
+            continue
+        t = Tops(np.concatenate(ts))
+        R = rp.rng(rid, "verge")
+        pts = []
+        for q, n in edges(G, t, sp[rid], VERGE_STEP):
+            for k, (e, nn) in enumerate(zip(q, n)):
+                # the palette's weights drift along the run (a slow field), so the verge changes in stretches
+                drift = 0.5 + 0.5 * math.sin(k * VERGE_STEP / (40 * UPM) + R.uniform(0, 0.3))
+                c = e + nn * R.uniform(*VERGE_OUT) + R.normal(0, 0.15 * UPM, 2)
+                gz = float(G.z(c[:1], c[1:])[0])
+                if gz < G.water or G.built(c[0], c[1])[0] or not np.isnan(t(c[None])[0]):
+                    continue
+                wet = G.wet(c[0], c[1])[0] or gz < G.water + VERGE_WET_OVER
+                pal = VERGE_WET if wet else VERGE_DRY
+                w = np.array([wt * (1 + (drift if i % 2 else 1 - drift)) for i, (_, wt) in enumerate(pal)], float)
+                base = pal[int(R.choice(len(pal), p=w / w.sum()))][0]
+                if base not in model:
+                    continue
+                z = gz + float(patch_dz(c[:1], c[1:])[0])
+                refs.append(rp.ref(base, model[base], (c[0], c[1], z), (0.0, 0.0, float(R.uniform(0, 2 * math.pi))),
+                                   float(R.uniform(0.8, 1.2)), "road_verge", rid))
+                pts.append(c)
+        # the seam: each edge point every metre outside the places, dressed when a verge piece stands within
+        # SEAM_REACH
+        ep = np.concatenate([q for q, _ in edges(G, t, sp[rid], UPM)] or [np.zeros((0, 2))])
+        ep = ep[~G.built(ep[:, 0], ep[:, 1])] if len(ep) else ep   # a place's own ground is dressed by its agent
+        if len(ep):
+            d = cKDTree(np.array(pts)).query(ep)[0] if pts else np.full(len(ep), np.inf)
+            seam[rid] = {"seam_m": int(len(ep)), "bare_share": round(float((d > SEAM_REACH).mean()), 3)}
+    d = out / "refs/roadverge"
+    d.mkdir(parents=True, exist_ok=True)
+    for old in d.glob("cy*.jsonl"):
+        old.unlink()
+    per: dict = {}
+    for r in refs:
+        per.setdefault(r["cell"][1], []).append(json.dumps(r, separators=(",", ":")))
+    h = hashlib.sha256()
+    for cy in sorted(per):
+        txt = "\n".join(per[cy]) + "\n"
+        h.update(txt.encode())
+        (d / f"cy{cy:+04d}.jsonl").write_text(txt, encoding="utf-8")
+    (d / "bases.json").write_text(json.dumps({"schema": 1, "bases": []}), encoding="utf-8")
+    bad = sorted(k for k, v in seam.items() if v["bare_share"] > SEAM_MAX_BARE)
+    man = {"build_id": G.build_id, "count": {"road_verge": len(refs)}, "seam": seam,
+           "faults": [f"{k}: {seam[k]['bare_share']:.0%} of its edge bare" for k in bad], "shard_sha256": h.hexdigest()[:16]}
+    (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
+    return {"refs": len(refs), "routes": len(seam), "bare_share_max": max((v["bare_share"] for v in seam.values()), default=0),
+            "faults": man["faults"]}
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -578,10 +700,23 @@ def main(argv=None) -> int:
     g.add_argument("dir", type=Path)
     g.add_argument("--routes", nargs="*", default=(), help="work these routes out again even if their key stands")
     g.add_argument("--out", type=Path, default=rp.OUT)
+    v = sub.add_parser("verge")
+    v.add_argument("--out", type=Path, default=rp.OUT)
+    vc = sub.add_parser("vcheck")
+    vc.add_argument("--out", type=Path, default=rp.OUT)
     k = sub.add_parser("check")
     k.add_argument("dir", type=Path)
     k.add_argument("--out", type=Path, default=rp.OUT)
     x = ap.parse_args(argv)
+    if x.cmd == "vcheck":
+        man = json.loads((x.out / "refs/roadverge/manifest.json").read_text())
+        print(f"roadkit vcheck: {man['count']['road_verge']} verge pieces, {len(man['faults'])} routes too bare")
+        for f in man["faults"]:
+            print("  fault:", f)
+        return 1 if man["faults"] else 0
+    if x.cmd == "verge":
+        print("roadkit verge:", json.dumps(verge(x.out)))
+        return 0
     if x.cmd == "patches":
         print("roadkit patches:", json.dumps(ground_patches(x.dir, x.out, set(x.routes))))
         return 0
