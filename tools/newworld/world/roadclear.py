@@ -82,14 +82,25 @@ def on_world_road(xy: np.ndarray, slack: float = 0.0, db: Path = DB) -> np.ndarr
     return out
 
 
-def ref_faults(refs: list[dict], db: Path = DB) -> list[str]:
-    """A world flora ref (refs/flora rows: x, y, cls) of a plant class on a world road's surface."""
+def ref_faults(refs: list[dict], db: Path = DB, laid: list[dict] | None = None) -> list[str]:
+    """A world flora ref (refs/flora rows: x, y, cls) of a plant class on a world road's walked surface: where the
+    road is laid in pieces (refs/roads), under a piece's own top triangles in plan (roadpieces.plants_on, the rule
+    the road-pieces stage clears by); where it is only painted, within its painted half width of its spine."""
+    from tools.newworld import roadpieces as rpc
     pl = [r for r in refs if r.get("cls") in PLANTS]
     if not pl:
         return []
+    laid = laid or []
+    pieced = {r["road"].split(".")[0] for r in laid if r["cls"] in rpc.FLOOR_CLS}
+    on = rpc.plants_on_refs(pl, laid)
     hit = on_world_road(np.array([[r["x"], r["y"]] for r in pl]), db=db)
-    return [f"plant {r.get('id')} ({r['cls']}, {r['base']}) at {round(r['x'])},{round(r['y'])} on road {h}'s surface"
-            for r, h in zip(pl, hit) if h]
+    out = []
+    for r, h in zip(pl, hit):
+        if r.get("id") in on:
+            out.append(f"plant {r.get('id')} ({r['cls']}, {r['base']}) at {round(r['x'])},{round(r['y'])} on road {on[r['id']]}'s pieces")
+        elif h and str(h) not in pieced:
+            out.append(f"plant {r.get('id')} ({r['cls']}, {r['base']}) at {round(r['x'])},{round(r['y'])} on road {h}'s surface")
+    return out
 
 
 def world_refs(plugin: Path = PLUGIN, box=None) -> list[dict]:
@@ -194,7 +205,8 @@ def main(argv=None) -> int:
     ap.add_argument("--landcover", type=Path, default=tx.LC)
     a = ap.parse_args(argv)
     if a.cmd == "refs":
-        bad = ref_faults(world_refs(a.plugin))
+        from tools.newworld import roadpieces as rpc
+        bad = ref_faults(world_refs(a.plugin), laid=rpc.read_refs(a.plugin) if (a.plugin / "refs/roads").exists() else [])
         print(f"road refs: {len(bad)} plants on a world road's surface" + (f"; first {bad[0]}" if bad else ": PASS"))
     else:
         bad = paint_faults(a.plugin, a.landcover)

@@ -83,7 +83,10 @@ bounded area:
   land is cut to the level under the carriageway and brought 0.05 m past the skirt beside it, never raised under the
   water. Where no body lies the stretch is paved with the large chunks along the road's line; where none lies either
   it stays painted (`bare`). Long sections per route (each crossing zoomed 25 m past its landings) are read before
-  a route is called laid. A main road's end that meets a kit road paves 4 m on over the kit road's end, and a
+  a route is called laid. No plant stands on a laid piece: the stage writes `refs/roads/clear.json`, every plant of
+  the plant patch (patch/flora) whose foot lies under a walked piece's own top triangles, and the `edits` stage drops
+  them where it writes the placed refs; the margin off the piece's edge is none, as Skyrim's roads set their densest
+  shrubs and ferns right at the edge (docs/research/skyrim/roads.md section 4); `roadclear refs` judges the same rule. A main road's end that meets a kit road paves 4 m on over the kit road's end, and a
   lone body between chunk-paved stretches is paved too. The check refuses a deck the land stands over, a deck end
   standing over 0.6 m sheer with no steps, a bridge over dry land, a torn end (a main road's end outside a place
   whose last piece lies over 8 m from the meeting road's nearest piece or kit spine) and an island (a chunk touching

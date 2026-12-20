@@ -415,6 +415,11 @@ def apply(edits: Path | None = None, placed_dir: Path | None = None, refs_dir: P
     rows = load(edits)
     seats, drops = seat_rows(edits), drop_rows(edits)
     seater, seated, dropped, dropped_cells = (Seater() if seats else None), Counter(), Counter(), Counter()
+    # the plants the road-pieces stage found standing on its laid pieces (refs/roads/clear.json): dropped here, where
+    # the placed refs are written, as an edit of the base's things (the plants' base is never placed again)
+    cf = out.parent / "roads/clear.json"
+    clear = json.loads(cf.read_text())["rows"] if cf.exists() else {}
+    clear_rows = set(clear.values())
     extra = new_bases(rows, placed)
     res = resolve(rows, placed, extra)
     bases = {**placed.bases, **extra}
@@ -431,6 +436,8 @@ def apply(edits: Path | None = None, placed_dir: Path | None = None, refs_dir: P
             here.setdefault(dest, {})
             arrive.setdefault(dest, []).append(ident)
     d = full_digest(res, edits)
+    if clear:
+        d = hashlib.sha256((d + json.dumps(sorted(clear))).encode()).hexdigest()[:12]
     key = placed.manifest["key"] + (f"+{d}" if d else "")
     man_path = out / "manifest.json"
     try:
@@ -441,9 +448,13 @@ def apply(edits: Path | None = None, placed_dir: Path | None = None, refs_dir: P
         man_path.unlink(missing_ok=True)      # a stopped pass leaves no manifest: the shards are compared again
     h, total, wrote = hashlib.sha256(), 0, []
     for cy in placed.rows:
-        if cy in here or seats or drops:
+        if cy in here or seats or drops or cy in clear_rows:
             lines = []
             for ln, o in placed.lines(cy):
+                if o["id"] in clear and o["id"] not in here.get(cy, ()):
+                    dropped["road:" + o["base"]] += 1
+                    dropped_cells[tuple(o["cell"])] += 1
+                    continue
                 if o["id"] not in here.get(cy, ()) and o["base"] in drops:
                     dropped[o["base"]] += 1
                     dropped_cells[tuple(o["cell"])] += 1

@@ -881,7 +881,7 @@ def end_cover(G, rid: str, p, u, nrm, R, out: list) -> None:
     past its last row, so no straight chunk edge shows against the mud."""
     from tools.newworld import roadkit as rk
     if "model" not in _COVER:
-        f = OUT / "refs/flora/bases.json"
+        f = OUT / "patch/flora/bases.json"      # the plants' patch (flora-patch), never the edits' output after it
         _COVER["model"] = {b["ref"]: b["model"] for b in json.loads(f.read_text())["bases"]} if f.exists() else {}
     model = _COVER["model"]
     for a in np.arange(-COVER_HALF, COVER_HALF + 1, COVER_STEP):
@@ -1383,10 +1383,60 @@ def write(out: Path, refs: list[dict], P: dict, build_id: str, faults: list[str]
     count: dict = defaultdict(int)
     for r in refs:
         count[r["cls"]] += 1
+    clear = plants_on(out, refs)
+    (d / "clear.json").write_text(json.dumps(clear, indent=1, sort_keys=True), encoding="utf-8")
     man = {"build_id": build_id, "count": dict(sorted(count.items())), "faults": faults, "bare": BARE, "joins": JOINS, "unmet": UNMET,
-           "shard_sha256": h.hexdigest()[:16], "roads": road_hashes(refs)}
+           "shard_sha256": h.hexdigest()[:16], "roads": road_hashes(refs),
+           "cleared": {rid: len(v) for rid, v in sorted(clear["roads"].items())}}
     (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
     return man
+
+
+FLOOR_CLS = ("road_body", "road_chunk", "road_junction", "road_boardwalk", "road_bridge")
+PLANT_CLS = {"understorey", "canopy_tree", "herb", "reed", "fern", "mushroom", "palm", "water_plant"}
+
+
+def plants_on(out: Path, refs: list[dict]) -> dict:
+    """The plants of the world's plant patch (patch/flora, flora-patch's output) standing on a laid piece: a plant
+    whose foot lies under a walked piece's own top triangles in plan. Bethesda's roads keep their surface clear and
+    set their densest shrubs, ferns and flowers right at its edge (docs/research/skyrim/roads.md section 4: 2.8 shrubs
+    and ferns per 100 m2 at 0-1 m outside the edge, 12.8 times the open ground), so the margin off the edge is none.
+    {"roads": {road: [ids]}, "rows": {id: shard row}}; the edits stage drops them from the placed refs."""
+    floor = [r for r in refs if r["cls"] in FLOOR_CLS]
+    rows_ = sorted({r["cell"][1] + k for r in floor for k in (-1, 0, 1)})
+    pl = []
+    for cy in rows_:
+        f = out / "patch/flora" / f"cy{cy:+04d}.jsonl"
+        if f.exists():
+            pl += [o for o in (json.loads(ln) for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip())
+                   if o.get("cls") in PLANT_CLS]
+    res: dict = {"roads": {}, "rows": {}}
+    for i, rid in plants_on_refs(pl, floor).items():
+        res["roads"].setdefault(rid, []).append(i)
+        res["rows"][i] = next(o["cell"][1] for o in pl if o["id"] == i)
+    res["roads"] = {k: sorted(v) for k, v in res["roads"].items()}
+    return res
+
+
+def plants_on_refs(pl: list[dict], laid: list[dict]) -> dict:
+    """{plant id: road} for each plant whose foot lies under a laid walked piece's own top triangles in plan."""
+    from scipy.spatial import cKDTree
+    from tools.newworld import roadkit as rk
+    floor = [r for r in laid if r["cls"] in FLOOR_CLS]
+    res: dict = {}
+    if not pl or not floor:
+        return res
+    xy = np.array([[o["x"], o["y"]] for o in pl])
+    T = cKDTree(xy)
+    for r in floor:
+        t = rk.placed_tris(r)
+        lo, hi = t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)
+        k = np.array(T.query_ball_point(((lo[:2] + hi[:2]) / 2), float(np.hypot(*(hi[:2] - lo[:2]))) / 2 + 1), int)
+        if not len(k):
+            continue
+        for i in k[~np.isnan(tops(t, xy[k]))]:
+            res.setdefault(pl[i]["id"], r["road"].split(".")[0])
+    return res
 
 
 def run(out: Path = OUT, store: Path | None = STORE) -> dict:

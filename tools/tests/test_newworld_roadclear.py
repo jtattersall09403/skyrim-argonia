@@ -213,3 +213,28 @@ def test_a_triangle_touched_by_the_corridor_loses_all_its_grass():
     r = roadpatch.tri_ring(m)
     # the four sides and the SE (x + 1, y - 1) and NW (x - 1, y + 1) diagonals: the SE-NW split
     assert {(int(y), int(x)) for y, x in np.argwhere(r)} == {(2, 2), (2, 3), (2, 1), (3, 2), (1, 2), (1, 3), (3, 1)}
+
+
+def test_edits_drop_the_plants_the_road_pieces_clear(tmp_path):
+    """A plant road-pieces lists in refs/roads/clear.json (it stands on a laid piece) is dropped where the edits write
+    the placed refs, and nothing else moves (2026-12-20: 137 plants stood on the 15 main routes' pieces)."""
+    import json
+    from tools.newworld.place import edits as E
+    placed = tmp_path / "patch/flora"
+    placed.mkdir(parents=True)
+    rows = [{"base": "B:a", "x": 10.0, "y": 10.0, "z": 0.0, "cell": [0, 0], "cls": "fern", "id": "flora/0,0/aaaaaaaaaa",
+             "pos": [10.0, 10.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "fid": "000001"},
+            {"base": "B:a", "x": 20.0, "y": 20.0, "z": 0.0, "cell": [0, 0], "cls": "fern", "id": "flora/0,0/bbbbbbbbbb",
+             "pos": [20.0, 20.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "fid": "000002"}]
+    (placed / "cy+000.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (placed / "manifest.json").write_text(json.dumps({"key": "k", "refs": 2}))
+    (placed / "bases.json").write_text(json.dumps({"key": "b", "bases": [{"key": "B:a"}]}))
+    refs = tmp_path / "refs/flora"
+    (tmp_path / "refs/roads").mkdir(parents=True)
+    (tmp_path / "refs/roads/clear.json").write_text(json.dumps({"roads": {"78": ["flora/0,0/aaaaaaaaaa"]},
+                                                                "rows": {"flora/0,0/aaaaaaaaaa": 0}}))
+    edits = tmp_path / "edits.jsonl"
+    edits.write_text("")
+    E.apply(edits=edits, placed_dir=placed, refs_dir=refs, log=lambda *a: None)
+    left = [json.loads(ln)["id"] for ln in (refs / "cy+000.jsonl").read_text().splitlines()]
+    assert left == ["flora/0,0/bbbbbbbbbb"]
