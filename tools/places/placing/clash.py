@@ -78,6 +78,36 @@ def crossing(ta, tb, tol=TOL, floor=None) -> int:
     return pierce(*edges(a), b, tol) + pierce(*edges(b), a, tol)
 
 
+def through(tri, rays, tol=TOL, floor=None) -> int:
+    """How many edges of the triangles pass through a face of the shape the rays are cast at, with both ends at
+    least tol off that face (the same rule as `pierce`, asked of the ray caster: for a shape of many faces)."""
+    if not len(tri):
+        return 0
+    e0, e1 = edges(np.asarray(tri, float))
+    d = e1 - e0
+    ln = np.linalg.norm(d, axis=1)
+    ok = ln > 2 * tol
+    e0, d, ln = e0[ok], d[ok] / ln[ok][:, None], ln[ok]
+    start = np.zeros(len(e0))
+    live = np.arange(len(e0))
+    count = 0
+    for _ in range(4):   # a graze first and a true crossing after it: the ray goes on past the graze
+        if not len(live):
+            break
+        t, _p, n = rays.cast(e0[live] + d[live] * start[live, None], d[live], 1e9)
+        hit = np.isfinite(t) & (t + start[live] < ln[live] - 1e-6)
+        t = np.where(hit, t + start[live], 0.0)
+        slope = np.abs(np.einsum("ij,ij->i", n, d[live]))
+        deep = hit & (np.minimum(t, ln[live] - t) * slope >= tol)
+        if floor is not None:
+            deep &= (e0[live, 2] + d[live, 2] * t) > floor
+        count += int(deep.sum())
+        go = hit & ~deep
+        start[live[go]] = t[go] + 1e-4
+        live = live[go]
+    return count
+
+
 def within(points, rays, reach: float = 6.0) -> int:
     """How many of the points stand inside the shape the rays are cast at: a point that meets it on five sides or
     all six."""

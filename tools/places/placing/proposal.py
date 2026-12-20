@@ -66,6 +66,8 @@ class Placer:
 
     def _datum(self, name, ctx: Ctx):
         p = self.space.datum(name, ctx.placed)
+        if p is None and name in self.things:
+            raise Unplaced(no("DATUM_NOT_PLACED", f"{name}, which it is placed by, was not placed"))
         if p is None:
             raise Unplaced(Why("NO_DATUM", f"no datum '{name}' here: {', '.join(self.space.datums())}, a wall face "
                                "(w1 ...), a piece standing in the room or a thing placed before this one", "input"))
@@ -83,7 +85,7 @@ class Placer:
         """A wall face by its label or id, by a side of the room (n, e, s, w: the wall on that side of the datum)
         or `wall` (the nearest to the datum)."""
         sv = self.space.survey
-        f = next((f for f in sv.faces if name in (f.label, f.id)), None)
+        f = self.space.alias.get(name) or next((f for f in sv.faces if name in (f.label, f.id)), None)
         if f is not None:
             return f
         p = np.asarray(near[:2], float)
@@ -154,10 +156,6 @@ class Placer:
         """What stops the thing standing here, or None: the room's fabric, a piece standing in the room, a thing
         placed before it, a box kept clear."""
         sp = self.space
-        if (c := sp.cuts(p, floor, against)):
-            return no("CUTS_ROOM", c)
-        if (m := sp.meets_standing(p)):
-            return no("TAKEN", f"{m[0]} stands there", by=m[0], how=m[1])
         lo, hi = p.box()
         for oid, o in ctx.placed.items():
             if oid == t.id:
@@ -180,9 +178,16 @@ class Placer:
                     break
         if k is not None:
             words = {"person": "where a person stands", "way": "on a way its people walk", "view": "in a view's eye",
+                     "door": "in a doorway",
                      "reserve": "in a place the kit reserved (`fills` or `takes` it)", "access": "where a person "
                      "stands to use a reserve", "user": f"where {k.of}'s user stands"}[k.kind]
             return no("KEPT_FREE", f"it stands {words}: {k.id}", by=k.of or k.id)
+        if p.body.furniture and (w := sp.in_way(p)):
+            return no("IN_A_WAY", f"it stands in {w}")
+        if (m := sp.meets_standing(p)):
+            return no("TAKEN", f"{m[0]} stands there", by=m[0], how=m[1])
+        if (c := sp.cuts(p, floor, against)):
+            return no("CUTS_ROOM", c)
         return None
 
     def user_spots(self, t: Thing, p: Posed, ctx: Ctx):
@@ -340,7 +345,8 @@ class Placer:
         zz, why = self.space.rest(p, z, o, up, down)
         if zz is None:
             raise Unplaced(un("NO_SUPPORT" if "nothing" in why else "PART_SUPPORT",
-                              f"{why} on {r['on']}" + (": it overhangs the edge" if "nothing" not in why else "")))
+                              f"{why} on {r['on']}" + (": it overhangs the edge" if "nothing" not in why else ""),
+                              local=True))
         yield p.moved((x, y, zz)), r["on"], [], self._allow(t, ctx)
 
     def _at(self, t: Thing, ctx: Ctx):
@@ -414,9 +420,9 @@ class Placer:
                 # from where it stands along the wall, out to before the face's own line, then in to the fabric
                 out = float((np.asarray(f.a) - p.at[:2]) @ into) + reach(p, -into) + 0.3
                 q = p.moved((p.at[0] + into[0] * out, p.at[1] + into[1] * out, p.at[2]))
-                tt, _, _ = self.space.fab_rays.cast(q.points(), (-into[0], -into[1], 0.0), 2.0)
+                _, tt = self._to_wall(q, into, 2.0)
                 if np.isfinite(tt).any():
-                    xy = q.at[:2] - into * (float(tt.min()) - 0.003 - float(dist))
+                    xy = q.at[:2] - into * (self._wall_gap(q, into, tt, 2.0) - 0.003 - float(dist))
                     p = p.moved((xy[0], xy[1], p.at[2]))
                 against.append((f.a, f.into))
             plo, phi = p.box()
@@ -433,8 +439,43 @@ class Placer:
             p = self._rest(t, p, z_ref)
         yield p, base_on, notes, self._allow(t, ctx)
 
-    def _wall_thing(self, t: Thing, ctx: Ctx, f, near, hung: float | None):
-        """The places along one wall face for the thing, its back to the wall, nearest the datum first."""
+    def _to_wall(self, p: Posed, into, limit: float = 1.5):
+        """From the thing's own surface, how far the room's fabric is behind it against `into`: (the points, their
+        distances). A ray along the floor that meets the floor itself (a face looking up, at the thing's foot) has
+        met no wall."""
+        pts = p.points()
+        if not p.body.flat:   # its lowest points are read a little over the floor they will rest on
+            pts = np.column_stack((pts[:, :2], np.maximum(pts[:, 2], p.at[2] + p.body.bed_z + 0.03)))
+        tt, _, n = self.space.fab_rays.cast(pts, (-into[0], -into[1], 0.0), limit)
+        graze = np.isfinite(tt) & (np.abs(n[:, 2]) > 0.7) & (pts[:, 2] < p.at[2] + p.body.bed_z + 0.06)
+        return pts, np.where(graze, np.inf, tt)
+
+    def _wall_gap(self, p: Posed, into, tt, limit: float = 1.5) -> float:
+        """How far the thing can be drawn back against `into` before it meets the room: the nearest of what its
+        own surface sees behind it (tt, from _to_wall) and what the fabric's own corners behind it see of the
+        thing (a thin batten, a peg: fabric finer than the thing's sampling)."""
+        gap = float(tt.min()) if np.isfinite(tt).any() else np.inf
+        sp = self.space
+        lo, hi = p.box()
+        back = np.array([-into[0], -into[1], 0.0]) * min(limit, gap + 0.05 if np.isfinite(gap) else limit)
+        blo, bhi = np.minimum(lo, lo + back), np.maximum(hi, hi + back)
+        blo[2] = lo[2] + 0.03
+        m = ((sp.fab_hi >= blo) & (sp.fab_lo <= bhi)).all(1)
+        if m.any():
+            f = sp.fab[m]
+            q = np.concatenate((f.reshape(-1, 3), f.mean(1), (f + np.roll(f, 1, axis=1)).reshape(-1, 3) / 2))
+            q = q[((q >= blo) & (q <= bhi)).all(1)]
+            if len(q):
+                t2, _, _ = p.rays().cast(q, (into[0], into[1], 0.0), limit)
+                if np.isfinite(t2).any():
+                    gap = min(gap, float(t2.min()))
+        return gap
+
+    def _wall_thing(self, t: Thing, ctx: Ctx, f, near, hung: float | None, side: bool = False):
+        """The places along one wall for the thing, its back to the wall, nearest the datum first. A face given by
+        its own label holds the thing's middle; a side of the room (n, e, s, w, `wall`) is the wall on that side
+        as far as it runs. Either way the wall must truly be behind the thing over its width, and that is read
+        from the fabric at each place, never from the face's row."""
         r = t.raw
         front = r.get("front") or "-y"
         into, tan = np.asarray(f.into), np.asarray(f.tan)
@@ -442,18 +483,18 @@ class Placer:
         z0 = f.floor if hung is None else float(near[2]) + hung
         yaw = self._yaw(t, ctx, near, yaw_to(into, front))
         p0 = self._posed(t, (0, 0, 0), yaw)
-        back, fore = reach(p0, -into), reach(p0, into)
+        back = reach(p0, -into)
         half = max(reach(p0, tan), reach(p0, -tan))
         height = t.body.size[2]
-        if 2 * half > f.length + 0.02:
-            raise Unplaced(no("FACE_TOO_SHORT", f"it is {2 * half:.2f} m along the wall and the face {f.label} is "
-                              f"{f.length:.2f} m", thing=round(2 * half, 3), face=round(f.length, 3)))
         gap = float(next(iter(r.get("walls", {"": 0}).values())) or 0.0) if hung is None else 0.0
         dxy = r.get("d") or [0, 0]
         q = np.asarray(near[:2], float) + np.asarray(dxy, float)
-        want = float((q - a) @ tan) if r.get("run") != "centre" else f.length / 2
-        lo_u, hi_u = half, f.length - half
-        want = min(max(want, lo_u), hi_u)
+        want = float((q - a) @ tan)
+        if side:
+            lo_u, hi_u = want - 6.5, want + 6.5
+        else:
+            lo_u, hi_u = min(half, f.length / 2), max(f.length - half, f.length / 2)
+            want = min(max(want if r.get("near") or r.get("d") else f.length / 2, lo_u), hi_u)
         us = [want]
         k = 1
         while want - k * STEP >= lo_u - 1e-9 or want + k * STEP <= hi_u + 1e-9:
@@ -461,50 +502,76 @@ class Placer:
             k += 1
         any_back = r.get("backing") == "any"
         allow = self._allow(t, ctx)
-        for u in us:
+
+        def at_u(u):
             # set off the wall by what is proud of it over the thing's own height here, then drawn in to the real
             # fabric: its back meets what is truly there (the plinth, the skirting, the wall)
             proud = max([b["depth"] for b in f.proud if b["z"][0] < z0 - f.floor + height and b["z"][1] > z0 - f.floor
                          and b["along"][0] < u + half and b["along"][1] > u - half], default=0.0)
-            if hung is None and f.floor_depth is not None and len(f.us):
-                j = np.flatnonzero(np.abs(f.us - u) <= half + 0.05)
-                if len(j) and float(f.floor_depth[j].min()) < back + fore + gap - 0.1:
-                    self._why(t, f"the floor before the wall is {float(f.floor_depth[j].min()):.2f} m deep and it "
-                              f"is {back + fore:.2f} m")
-                    continue
             xy = a + tan * u + into * (back + proud + 0.25)
             p = p0.moved((xy[0], xy[1], z0))
-            pts = p.points()
-            tt, _, _ = self.space.fab_rays.cast(pts, (-into[0], -into[1], 0.0), 1.5)
+            pts, tt = self._to_wall(p, into)
             if not np.isfinite(tt).any():
-                self._why(t, "no wall behind it")
-                continue
-            xy = xy - into * (float(tt.min()) - 0.003 - gap)
-            stand_off = float((xy - a) @ into) - back
-            if stand_off > 0.3 + proud:
-                self._why(t, "the room itself stands before the face")
-                continue
+                return None, "no wall behind it"
+            tmin = self._wall_gap(p, into, tt)
+            off = proud + 0.25 - tmin      # how far before the face's line its back comes to rest
+            if off > 0.3 + proud:
+                return None, "the room itself stands before the wall there"
+            if off < -0.35:
+                return None, "the wall stands back there (an opening, an alcove)"
             if not any_back:   # the wall is behind most of its back, not a window or a doorway
-                near_wall = np.isfinite(tt) & (tt <= float(tt.min()) + 0.12 + f.relief)
-                rear = (pts[:, :2] - (a + tan * u + into * (back + proud + 0.25))) @ into < -back + 0.06
-                if rear.any() and near_wall[rear].mean() < 0.4:
-                    self._why(t, "the wall is not behind it here (an opening, a window, a post)")
-                    continue
+                rear = (pts[:, :2] - xy) @ into <= -back + 0.08
+                if rear.any() and (tt[rear] <= tmin + 0.8).mean() < 0.5:
+                    return None, "the wall is not behind it there (an opening, a window, a doorway)"
+            xy = xy - into * (tmin - 0.003 - gap)
             p = p.moved((xy[0], xy[1], z0))
             if hung is None:
                 zz, why = self.space.rest(p, f.floor)
                 if zz is None:
-                    self._why(t, why)
-                    continue
+                    return None, why
                 p = p.moved((xy[0], xy[1], zz))
             why = self.check(t, p, ctx, floor=hung is None, against=[(f.a, f.into)], allow=allow)
             if why is not None:
+                return None, why
+            return p, None
+
+        def tell(why):
+            if isinstance(why, Why):
                 self._why(t, why.text, why.measure.get("by"))
+            else:
+                self._why(t, why)
+
+        found = False
+        first = None
+        for n, u in enumerate(us):
+            p, why = at_u(u)
+            if p is None:
+                tell(why)
+                if n == 0:
+                    first = why.text if isinstance(why, Why) else why
                 continue
             notes = [("against", [(f.a, f.into)]), ("face", f.label)]
+            if not found and r.get("run") == "centre":   # the free run's two ends found, and it stood in its middle
+                ends = []
+                for sign in (1, -1):
+                    v = u
+                    while abs(v - u) < 5.0 and lo_u - 1e-9 <= v + sign * STEP <= hi_u + 1e-9 and at_u(v + sign * STEP)[0] is not None:
+                        v += sign * STEP
+                    ends.append(v)
+                mid, _ = at_u((ends[0] + ends[1]) / 2)
+                if mid is not None:
+                    p = mid
+                    notes.append(("run", round(abs(ends[0] - ends[1]) + 2 * half, 2)))
+            found = True
             if abs(u - want) > STEP:
                 notes.append(("moved", round(abs(u - want), 2)))
+                if first:
+                    notes.append(("at_datum", first))
             yield p, None, notes, allow
+        if not found and 2 * half > f.length + 0.02:
+            self.last[t.id] = no("FACE_TOO_SHORT", f"it is {2 * half:.2f} m along the wall and the wall there (face "
+                                 f"{f.label}) is {f.length:.2f} m, with no wall behind the rest of it",
+                                 thing=round(2 * half, 3), face=round(f.length, 3))
 
     def _walls(self, t: Thing, ctx: Ctx):
         r = t.raw
@@ -513,24 +580,31 @@ class Placer:
         f = self._face(walls[0][0], near)
         if f is None:
             raise Unplaced(no("NO_WALL", "no standing wall face on that side"))
+        side = walls[0][0] in COMPASS or walls[0][0] == "wall"
         if len(walls) == 1:
-            yield from self._wall_thing(t, ctx, f, near, None)
+            yield from self._wall_thing(t, ctx, f, near, None, side)
             return
         # a corner: against the first wall at the end where the second wall is, drawn in to it
         g = self._face(walls[1][0], near)
         if g is None:
             raise Unplaced(no("NO_WALL", "no standing wall face on the second side"))
         g_into = np.asarray(g.into)
-        end = f.length if (np.asarray(f.tan) @ -g_into) > 0 else 0.0
-        corner = np.asarray(f.a) + np.asarray(f.tan) * end
-        for p, on, notes, allow in self._wall_thing(Thing(t.id, dict(r, near=None, d=None, run=None), t.kind, body=t.body,
+        # where the two walls' lines meet: the first wall is gone along to there, as far as it runs
+        fa, ft = np.asarray(f.a), np.asarray(f.tan)
+        den = float(ft @ g_into)
+        if abs(den) < 0.2:
+            raise Unplaced(Why("NO_CORNER", f"the walls {walls[0][0]} and {walls[1][0]} run the same way: they "
+                               "make no corner", "input"))
+        corner = fa + ft * (float((np.asarray(g.a) - fa) @ g_into) / den)
+        side = True
+        for p, on, notes, allow in self._wall_thing(Thing(t.id, dict(r, near="corner", d=None, run=None), t.kind, body=t.body,
                                                           users=t.users, takes=t.takes), ctx, f,
-                                                    [corner[0], corner[1], near[2]], None):
-            tt, _, _ = self.space.fab_rays.cast(p.points(), (-g_into[0], -g_into[1], 0.0), 1.2)
+                                                    [corner[0], corner[1], near[2]], None, side):
+            _, tt = self._to_wall(p, g_into, 1.2)
             if not np.isfinite(tt).any():
                 self._why(t, "the second wall is not beside it here")
                 continue
-            xy = p.at[:2] - g_into * (float(tt.min()) - 0.003 - float(walls[1][1] or 0.0))
+            xy = p.at[:2] - g_into * (self._wall_gap(p, g_into, tt, 1.2) - 0.003 - float(walls[1][1] or 0.0))
             q = p.moved((xy[0], xy[1], p.at[2]))
             zz, why = self.space.rest(q, f.floor)
             if zz is None:
@@ -552,7 +626,8 @@ class Placer:
         f = self._face(r["hung"]["wall"], near)
         if f is None:
             raise Unplaced(no("NO_WALL", "no standing wall face on that side"))
-        yield from self._wall_thing(t, ctx, f, [near[0], near[1], f.floor], float(r["hung"].get("height") or 1.5))
+        yield from self._wall_thing(t, ctx, f, [near[0], near[1], f.floor], float(r["hung"].get("height") or 1.5),
+                                    r["hung"]["wall"] in COMPASS or r["hung"]["wall"] == "wall")
 
     # ------------------------------------------------------------------ a whole group
     def propose(self, root: str, ctx: Ctx):
@@ -581,6 +656,8 @@ class Placer:
                         res2 = {root: dict(pose=p, on=on, notes=notes, whys=[])}
                         self._members(t, c2, res2, strict=False)
                         self.partial[root] = (c2, res2)
+                    if fail[1].measure.get("local"):   # where the root stands changes nothing of it
+                        break
                     continue
                 yield c, res
         except Unplaced as e:

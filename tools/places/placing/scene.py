@@ -58,6 +58,9 @@ class Scene:
     origin: np.ndarray = field(default_factory=lambda: np.zeros(3))   # the room's metres in the world's units
     unread: list = field(default_factory=list)
     said: list = field(default_factory=list)
+    ways: list = field(default_factory=list)   # where a walker must go, as the room's judge reads it
+    #                                            (interiors.ways): [(label, [x, y], [x, y], z)]
+    doors: list = field(default_factory=list)  # [{id, at: [x, y, z], step: [x, y] its walk-through point, width}]
 
     def piece(self, name: str) -> Piece | None:
         """A standing piece by its ref id, whole or its last part, or by its name."""
@@ -80,13 +83,13 @@ class Scene:
         return dict(fabric=fab, standing=standing, scene_version=SCENE_VERSION)
 
 
-def synthetic(fabric, pieces=None, marks=None, programme=None, solid=None) -> Scene:
+def synthetic(fabric, pieces=None, marks=None, programme=None, solid=None, ways=(), doors=()) -> Scene:
     """A made-up room (tests): fabric triangles, {name: triangles} standing in it, its stations."""
     fabric = np.asarray(fabric, "f").reshape(-1, 3, 3)
     ps = [Piece(k, k, None, None, np.eye(4), np.asarray(v, "f").reshape(-1, 3, 3)) for k, v in (pieces or {}).items()]
     return Scene("test", "room", fabric, None if solid is None else np.asarray(solid, "f").reshape(-1, 3, 3),
                  np.zeros(len(fabric), np.int32), ["the room"], ps, dict(marks or {"arrival": [0.0, 0.0, 0.0]}),
-                 programme=dict(programme or {}))
+                 programme=dict(programme or {}), ways=list(ways), doors=list(doors))
 
 
 # ---- the owner's city kit, read only ----
@@ -160,6 +163,20 @@ def gather(place: str, room: str, ops=None, without=()) -> Scene:
         pieces.append(Piece(p["id"], str(p.get("edid") or p.get("base") or p["id"]), p.get("base"), p["model"], M, tri,
                             layout=ref.get("layout")))
     arrivals = [[float(v) / UNITS for v in pos[:3]] for pos, _ in interiors._arrivals(sc)]
+    live = [p for p in sc.pieces if p["id"] not in gone and p["id"].split(".")[-1] not in gone]
+    ways = [(lb, [float(v) / UNITS for v in a], [float(v) / UNITS for v in b], float(z) / UNITS)
+            for lb, a, b, z in interiors.ways(live, interiors._arrivals(sc), interiors._hearths(sc))]
+    doors = []
+    for p in live:
+        if p.get("kind") != "door" or p.get("m") is None:
+            continue
+        M = np.asarray(p["m"], float)
+        step = next((a for lb, a, _b, _z in ways if lb == f"the doorway of door {p['id']}"), None)
+        t = outline.model_tris(p["model"]) if p.get("model") else None
+        wide = float(np.ptp(np.asarray(t, float).reshape(-1, 3)[:, 0])) * float(np.linalg.norm(M[:3, 0])) / UNITS \
+            if t is not None and len(t) else 1.0
+        if step is not None:
+            doors.append(dict(id=p["id"], at=[float(v) / UNITS for v in M[:3, 3]], step=step, width=wide))
     if rd is not None:
         work = rd.parents[2]
         C, nav = kit(work)
@@ -173,7 +190,7 @@ def gather(place: str, room: str, ops=None, without=()) -> Scene:
         marks = {k: [float(x) for x in v[:3]] for k, v in marks.items()}
         return Scene(place, room, drawn, solid if len(solid) else None, d_own, names, pieces, marks,
                      {k: [[float(x) for x in q[:3]] for q in v] for k, v in lines.items()}, rec, city, work,
-                     unread=unread, said=said)
+                     unread=unread, said=said, ways=ways, doors=doors)
     built = [layout.architecture({"kind": p_.get("kind"), "edid": p_.get("edid")}, pc.render)
              for pc in pieces for p_ in [next(q for q in sc.pieces if q["id"] == pc.id)]]
     if not any(built):
@@ -186,4 +203,4 @@ def gather(place: str, room: str, ops=None, without=()) -> Scene:
         else np.zeros(0, np.int32)
     marks = {("arrival" if n == 0 else f"arrival {n + 1}"): a for n, a in enumerate(arrivals)}
     return Scene(place, room, fabric, None, owner, [pc.id for pc in fab], [pc for pc, b in zip(pieces, built) if not b],
-                 marks, unread=unread, said=said)
+                 marks, unread=unread, said=said, ways=ways, doors=doors)

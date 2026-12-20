@@ -1048,33 +1048,26 @@ def _stair_ends(T):
     return out
 
 
-def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None, hearths=()) -> list[dict]:
-    """Furniture that stands where a walker must go, and a bed standing free of every wall, from the pieces' real
-    triangles (a box of bounds only decides what is worth reading). Furniture (furniture, containers and the
-    furniture-like statics; clutter is walked over) within BLOCK_NEAR of a stair's head or foot (the two ends of its
-    walk line), of a door's walk-through point (DOOR_STEP out of it into the room) or of a door's arrival point
-    (`arrivals`: [(to_pos, label)]); a bed (BED_WORDS) with no wall within BED_WALL of its mesh. With `mine`, furniture of
-    the hand's own and every bed in a way; a bed's wall only for the hand's own beds. [{id, edid, rule, blocks, dist}]."""
+def furniture_like(p: dict) -> bool:
+    """A piece that stands in a walker's way where it is put: furniture, containers and the furniture-like statics
+    (clutter is walked over)."""
+    if p.get("m") is None or re.search(r"marker|^fx|light|lantern|candle", p.get("edid") or "", re.I) \
+            or STAIR_WORDS.search((p.get("edid") or "") + " " + str(p.get("model") or "")):
+        return False
+    return p.get("kind") in ("furniture", "container") or (p.get("kind") == "static" and FURNITURE_WORDS.search(p.get("edid") or ""))
+
+
+def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None) -> list[tuple]:
+    """Where a walker must go in a room: [(label, plan A, plan B, z)], each a segment (a point is a segment of no
+    length): a stair's head and foot, a door's walk-through point (DOOR_STEP out of it into the room), a door's
+    arrival point, a hearth's mouth, and the clear way from each doorway to each hearth's mouth and stair's foot."""
     import numpy as np
-    tris = tris or _solid_tris
-    cache: dict = {}
 
     def T(p):
-        if p["id"] not in cache:
-            cache[p["id"]] = tris(p) if p.get("model") is not None or tris is not _solid_tris else None
-        return cache[p["id"]]
+        return tris(p) if tris is not None else _solid_tris(p) if p.get("model") is not None else None
 
     def name(p):
         return (p.get("edid") or "") + " " + str(p.get("model") or "")
-
-    def bed(p):
-        return p.get("kind") == "furniture" and BED_WORDS.search(name(p)) and not BED_NOT.search(name(p))
-
-    def furn(p):
-        if p.get("m") is None or re.search(r"marker|^fx|light|lantern|candle", p.get("edid") or "", re.I) or STAIR_WORDS.search(name(p)):
-            return False
-        return p.get("kind") in ("furniture", "container") or (p.get("kind") == "static" and FURNITURE_WORDS.search(p.get("edid") or ""))
-    fs = [p for p in pieces if furn(p)]
     # the ways: (label, plan A, plan B, z) each a segment (a point is a segment of no length)
     ways = []
     for p in pieces:
@@ -1109,6 +1102,33 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
     for dl, a, z in doors_:
         for gl, g, _gz in goals:
             ways.append((f"the way from {dl[4:]} to {gl[4:]}", a, g, z))
+    return ways
+
+
+def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None, hearths=()) -> list[dict]:
+    """Furniture that stands where a walker must go, and a bed standing free of every wall, from the pieces' real
+    triangles (a box of bounds only decides what is worth reading). Furniture (furniture, containers and the
+    furniture-like statics; clutter is walked over) within BLOCK_NEAR of a stair's head or foot (the two ends of its
+    walk line), of a door's walk-through point (DOOR_STEP out of it into the room) or of a door's arrival point
+    (`arrivals`: [(to_pos, label)]); a bed (BED_WORDS) with no wall within BED_WALL of its mesh. With `mine`, furniture of
+    the hand's own and every bed in a way; a bed's wall only for the hand's own beds. [{id, edid, rule, blocks, dist}]."""
+    import numpy as np
+    tris = tris or _solid_tris
+    cache: dict = {}
+
+    def T(p):
+        if p["id"] not in cache:
+            cache[p["id"]] = tris(p) if p.get("model") is not None or tris is not _solid_tris else None
+        return cache[p["id"]]
+
+    def name(p):
+        return (p.get("edid") or "") + " " + str(p.get("model") or "")
+
+    def bed(p):
+        return p.get("kind") == "furniture" and BED_WORDS.search(name(p)) and not BED_NOT.search(name(p))
+
+    fs = [p for p in pieces if furniture_like(p)]
+    ways_ = ways(pieces, arrivals, hearths, T)
     out = []
     for f in fs:
         if mine is not None and f["id"] not in mine and not bed(f):
@@ -1117,7 +1137,7 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
         if t is None:
             continue
         S = None
-        for label, a, b, z in ways:
+        for label, a, b, z in ways_:
             if label.endswith(f" {f['id']}"):
                 continue
             lo, hi = np.minimum(a, b) - BLOCK_NEAR, np.maximum(a, b) + BLOCK_NEAR
@@ -1135,8 +1155,9 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
     # down leaves another bed's wall where it was, and reading every wall for it cost 21 s a judge (2026-12-20)
     beds = [p for p in pieces if bed(p) and (mine is None or p["id"] in mine)]
     walls = []
+    solid = [p for p in pieces if p.get("m") is not None and p.get("model") is not None and p.get("kind") in ("building", "static")]
     for p in solid if beds else ():
-        if WALL_NOT.search(name(p)) or bed(p) or furn(p) or p["id"] in {x["id"] for x in fs}:
+        if WALL_NOT.search(name(p)) or bed(p) or furniture_like(p):
             continue
         t = T(p)
         if t is None:
