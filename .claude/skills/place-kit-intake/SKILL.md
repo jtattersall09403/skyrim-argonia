@@ -101,15 +101,20 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
 
 ## 5. The ground
 
-1. Cut the window of our live ground that the kit's `docs/terrain-delta.md` names from the file
-   `tools.newworld.world.relief_read.path(out, "heightmap")` gives (the relief layer's when it is on), never from the
-   base heightmap.
-2. Run the kit's `tools/terrain_delta.py` on it with its own arguments through a wrapper that keeps its applied change
-   on the world's LAND points (`terrain-applied.npz`: X, Y world units, applied metres). Report its required fill and
-   cut and the ground it left as water for spans.
+1. The ground is the one the kit's pieces stand on: `ProjectDraft/LAND.npz`, the kit's staged LAND (the city's
+   heights `z` on the world's 128-unit samples, `x` and `y` world units, row zero north, and a blend `weight`). Each
+   vertex's change is `w * z + (1 - w) * ours - ours`, where `ours` is the height of our live ground
+   (`tools.newworld.world.relief_read.path(out, "heightmap")`, never the base heightmap), rounded to the 8-unit step.
+   The kit's `tools/terrain_delta.py` and its `terrain-applied.npz` are its estimate of the smallest patch, not the
+   ground its pieces were seated on. Measured at South Watch's 19 kit pieces: on LAND.npz no foot stands above the
+   ground (the apron's meets it within 1 unit); on terrain-applied the apron floats 180 units, the drum 83 and two
+   seats 36 and 110. The two files differ by a median of 107 units at South Watch's kit vertices, and by up to 801.
+2. Test the ground before writing it. At the feet of the place's kit pieces (their lowest geometry, not their
+   boxes), the ground meets each foot or stands over it, and no foot is left in the air.
 3. `python -m tools.places.kit_ground <npz> --pin <place> X Y ... --write [--only <place>...]` gives each cell the
-   patch reaches to the one place whose pin is nearest its middle and writes its `land.jsonl` rows `by: "kit"`; a
-   vertex on the edge of two cells is written in both with one change. The province's base is never touched.
+   patch reaches to the one place whose pin is nearest its middle and writes its `land.jsonl` rows `by: "kit"`. It
+   reads an npz of `X`, `Y` (world units) and `applied` (metres), so LAND.npz's change goes in as that. A vertex on
+   the edge of two cells is written in both with one change. The province's base is never touched.
 
 4. The kit's ground paint (`ProjectDraft/ground-intent.json`, textures by editor id) goes to each place's
    `paint.jsonl` by `kit_intake.paint_rows`: each stroke to the place nearest its middle, each editor id resolved to the
@@ -129,7 +134,7 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
 6. Read the patch's edges with the neighbour places' land rows loaded (each place's studio shows only its own rows,
    so a neighbour's kit cell looks unpatched there: a false cliff). Every vertex has one value in every cell and
    every place that writes it; the draft check (`tools.places.draft.landshare`) refuses two. Where two kit places
-   disagree, the kit's own after-ground wins and is written in both places' rows.
+   disagree, LAND.npz's value (step 1) wins. Each place's own agent writes it in that place's rows.
 7. Where the patch still ends in a dry cliff against the world's ground, feather it in rows of the place's own,
    marked `feather_of: "kit-edge"` and `by: "agent"`. Write them only in cells no other place holds, within 12
    vertices of the kit's edge, and never across the waterline. Each vertex takes, at most, an edge vertex's own change

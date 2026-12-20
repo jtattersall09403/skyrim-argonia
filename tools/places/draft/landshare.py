@@ -60,8 +60,8 @@ def clashes(place_id: str, rows: list[dict], others: dict[str, list[dict]]) -> l
         for g, cells in sorted(summed(theirs).items()):
             if g in ours and set(ours[g].values()) != set(cells.values()):
                 bad.append(f"land vertex {g[0]},{g[1]} is {sorted(set(ours[g].values()))} in {place_id} and "
-                           f"{sorted(set(cells.values()))} in {other}: agree one value (the kit's after-ground where "
-                           f"both hold the kit's ground) and write it in both")
+                           f"{sorted(set(cells.values()))} in {other}: agree one value (the kit's LAND.npz where "
+                           f"both hold the kit's ground, skill place-kit-intake) and write it in both")
     return bad
 
 
