@@ -32,6 +32,9 @@ w2, ... per floor, listed by `layout plan` with its ends, length and the way it 
 face's name serves in `walls` and `hung` (the thing stands within that face's own length, or is refused) and as a
 datum (the middle of the face, at its foot; `d` runs from there). A maker's member is dropped by its editor id
 (every one of that kind) or by its own id (`table.3`, as the check lists it); n, e, s, w stay as the outer wall on that side.
+Outdoors a street is kept free: nothing stands on the kit's lanes, roads, kerbs, pavements, bridges, stoops or
+stairs (a thing there is refused; things go on a pitch, a yard, a court or open ground); `on_ways: [ids]` in the
+layout file lets a named thing stand on one where the plan truly has it there (a market's stall on a closed lane).
 `wall` in place of a name is the standing wall nearest the datum, at whatever angle it runs. `hung` is a
 thing on a wall at a height over the datum's floor. `on: room` is a top the room itself has (a counter, a kerb, a
 sill) under the datum plus `d`, the highest below `height`. `where` runs across the supporter as it stands in the
@@ -82,6 +85,9 @@ def kit_work(place: str, room: str) -> tuple[Path | None, Path]:
 
 
 OURS = re.compile(r"^LAY[0-9A-F]{10}PLACE$")
+# the kit's pieces a person or a cart goes along: a lane is its carriageway, kerbs and pavements in one piece
+WAYS = re.compile(r"(Lane|Road|Street|Kerb|Footway|Pavement|Promenade|Causeway|Viaduct|Bridge|Stoop|Stair|Steps|Ramp)", re.I)
+STANDING_WAYS: list = []
 
 
 def ground_tris(ground, box, step: float = 64.0):
@@ -141,6 +147,8 @@ def standing(place: str, room: str, own: set[str], kit: bool, session: bool = Fa
         M = np.asarray(p["m"], float)
         out.append((((np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) - origin) / UNITS)
                    .reshape(-1, 3, 3))
+        if box is not None and WAYS.search(str(p.get("edid") or "") + " " + str(p["model"]).replace("\\", "/").split("/")[-1]):
+            STANDING_WAYS.append(out[-1])
     arrivals = [[(v - o) / UNITS for v, o in zip(pos[:3], origin)] for pos, _ in interiors._arrivals(sc)
                 if box is None or (box[0] <= pos[0] <= box[2] and box[1] <= pos[1] <= box[3])]
     if box is not None:
@@ -320,10 +328,14 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False,
     points = {k: rel(v) for k, v in (layout.get("points") or {}).items()}
     with tempfile.TemporaryDirectory(prefix="layout-") as td:
         tmp = Path(td)
+        ways = np.concatenate(STANDING_WAYS) if STANDING_WAYS else np.zeros((0, 3, 3))
+        STANDING_WAYS.clear()
+        np.savez_compressed(tmp / "ways.npz", tris=ways.astype("f"))
         np.savez(tmp / "shapes.npz", **{tid: shape_of(m).astype("f") for tid, m in meas.items()})
         job = {"things": [to_thing(t) for t in things], "shapes": str(tmp / "shapes.npz"),
                "keep_free": layout.get("keep_free") or [], "work": str(tmp), "out": str(tmp / "out.json"),
-               "plan": str(out / "plan.png"), "timing": bool(layout.get("timing"))}
+               "plan": str(out / "plan.png"), "timing": bool(layout.get("timing")),
+               "ways": str(tmp / "ways.npz"), "on_ways": layout.get("on_ways") or []}
         if kwork is not None:
             np.savez(tmp / "there.npz", tris=there.astype("f"))
             job.update(shell=room, extra=str(tmp / "there.npz"))

@@ -344,6 +344,22 @@ def own_walls(it):
 
 
 FACES: dict = {}
+WAY = None
+if job.get("ways"):
+    _w = np.load(job["ways"])["tris"].astype(float)
+    if len(_w):
+        _n = np.cross(_w[:, 1] - _w[:, 0], _w[:, 2] - _w[:, 0])
+        WAY = _w[np.abs(_n[:, 2]) > 0.7 * np.linalg.norm(_n, axis=1).clip(1e-12)]
+ON_WAY = "NO FREE place: it stands on a street or its pavement (a lane, kerb, bridge, stoop or stair is kept free): " \
+         "a pitch, a yard, a court or open ground"
+
+
+def on_way(s):
+    """Whether a floor thing's footprint rests on a street, its kerb or its pavement."""
+    if WAY is None or not len(WAY):
+        return False
+    x, y, z, a = s["position"]
+    return any(v is not None and abs(v - z) <= 0.2 for v in surface(WAY, x, y, z + 0.1, *own_size(s), a))
 
 
 def wall_faces():
@@ -945,6 +961,8 @@ def place(it, s):
                 seat(c)
             if not stands(c):
                 why = "no floor"
+            elif it["id"] not in job.get("on_ways", []) and on_way(c):
+                why = "on a street or its pavement"
             elif push(c, d0, things=False) is None:
                 why = "no wall"
             elif face0 is not None and not on_face(c, face0):
@@ -1082,6 +1100,9 @@ while todo:
             s["position"][1] -= DIRS[w][1] * 0.01
         if not it.get("walls"):
             break
+    if not it.get("on") and not it.get("hung") and it["id"] not in job.get("on_ways", []) \
+            and not any(n.startswith("NO FREE") for n in notes) and on_way(s):
+        notes = notes + [ON_WAY]
     if it.get("optional") and not any(n.startswith("NO FREE") for n in notes):
         # a maker's member that does not stand clean here as he set it is left out and said, never forced
         tri = world(s)
