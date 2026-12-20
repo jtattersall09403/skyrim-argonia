@@ -137,3 +137,18 @@ def test_the_shared_answers_have_a_brief():
     for head in ("## Who says these", "## What a new player knows", "## Ways in and out", "## Services", "## People"):
         assert head in text
     assert all(p["id"] in text for p in pl.people)
+
+
+def test_a_brief_gives_each_topics_prompt_and_the_speakers_own_checks():
+    """W-answer-answers-its-prompt and the writer's own checks reach the writer through the brief: each topic with
+    its on-screen prompt, and the lint with this speaker's race and the place's checks."""
+    pl = _place()
+    prompts = talk_place.topic_prompts()
+    for p in pl.people:
+        text = talk_place.brief(pl, p)
+        assert f"- talk.self: {prompts['talk.self']}" in text
+        assert f"- talk.directions: {prompts['talk.directions']}" in text
+        race = pl.race_name.get(p.get("race"), p.get("race")).lower()
+        assert f"lint.py /dev/stdin --race {race}" in text
+        assert f"--phrases . --group {PID}" in text
+        assert f"echoes place --place {PID}" in text

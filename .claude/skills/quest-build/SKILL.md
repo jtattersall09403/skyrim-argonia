@@ -1,11 +1,11 @@
 ---
 name: quest-build
-description: Take Argonia's quest records into the game - compile every form, check them as a set, seed the plugin with the one generic builder, round-trip it, read the built quests back and compare them with the designed forms to zero, run the quest and placement checks, recompile the generic scripts only when they changed, play the built quests on paper, post the owner's walk check and deploy when no stream is live. Use once a quest's lines have passed the intent check (dialogue-write section 6) and its designed record a paper playtest, and whenever a record that is already built changes.
+description: Take Argonia's quest records into the game - compile every form, check them as a set, seed the plugin with the one generic builder, round-trip it, read the built quests back and compare them with the designed forms to zero, run the quest and placement checks, recompile the generic scripts only when they changed, play the built quests on paper, post the owner's walk check and deploy when no stream is live. Use once a quest's lines are written (dialogue-write, its writers' own checks passed) and its designed record has passed a paper playtest, and whenever a record that is already built changes.
 ---
 
 # Building quests into the game
 
-Before this: the written lines checked against their intents ([dialogue-write](../dialogue-write/SKILL.md) section 6). After this: quest-playtest on the built
+Before this: the quest's lines written by [dialogue-write](../dialogue-write/SKILL.md), its writers' own checks passed (section 6). After this: quest-playtest on the built
 plugin, then the owner's walk. The path is in [quest-system](../quest-system/SKILL.md); how a form becomes records is
 [quest-form](../../../docs/design/quest-form.md) "How a form becomes records". No quest has a builder or a script of
 its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane. A change to the builder

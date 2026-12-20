@@ -10,7 +10,9 @@ are committed, so that no place stands silent while it waits on the owner; the f
 (`tools/places/finalise.py`) makes the briefs (loop step 3) and starts one headless `dialogue-writer` per person
 still without a lines file (loop step 4), eight at once (a headless chain shares the machine; by hand, the loop's 20); a writer that fails leaves its person without
 lines and the others have theirs; `python -m tools.places finalise <place> <save> --retalk` writes the rest. The
-echoes and reader passes (steps 5 and 6) follow by hand over the written lines. Quest lines are the quest's
+place-wide code checks (steps 5 and 6) follow over the written lines. Each person's lines are written once, by their
+writer from the brief; no reader reviews them and nothing rewrites them but their own writer (dialogue-write,
+section 6). Quest lines are the quest's
 (quest-write, "Hand on", step 3).
 
 `P` is a drafted place of the new world (`outpost-m6-m66`, Teel-Fen Weir). Its inputs are records alone: the
@@ -136,7 +138,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    or the shared answer. `talk_check` fails a stand no speaker of that kind can answer. A walk row asking the walk to
    hear rewritten talk or scenes is a check of the place's talk card (`faults add --earlier talk:<place>`), never a
    card of its own.
-   They are lines like any other: the prose linter, echoes, gimmicks and the reader pass read them, so the where-by-hour
+   They are lines like any other: the prose linter, echoes, gimmicks and the phrases check read them, so the where-by-hour
    clauses are said a different way by each speaker and in each answer, never one frame for all.
    `python3 -m tools.argonia_world.talk_names briefs --place P --out DIR` writes the briefs: one per heard person, and
    the services brief. `talk_check --place P` fails a heard name with no shared answer, a shared or tie answer that makes a
@@ -170,31 +172,24 @@ person who is also in a quest's cast says nothing in their own talk that the que
    lodger, rival), their answer about the other (rule 11); its brief is `_place.md`, which `briefs` writes
    beside the people's: who says the lines (the town's faction), what a new player knows, the place and its quarrel,
    its ways in, each service with its giver, building, hours and a route walked from the main way in, and every
-   person's day for `talk.name`. Each runs its own find step (dialogue-write section 3) and lint with `--race` (the very
-   basic faults only; the reader in step 6 judges the rest).
+   person's day for `talk.name`. Each runs its own find step (dialogue-write section 3), lint with `--race` and its own
+   checks (dialogue-write sections 5 and 6), and judges every rule that needs judgement while it writes.
 5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening, and no one
-   says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters;
-   reword the later person's line.
-6. **Lengths, gimmicks and reader.** `python3 -m tools.argonia_world.personality gimmicks --place P` reads 0
-   faults, and `lengths --place P` flags no kind. Then one
-   `reader` pass over all the place's lines in the order a player meets them (style guide, bans, personification and noun-against-noun (B01, B24, B25) by id), asked: does everyone sound the same, in
-   length, rhythm or way of answering? Does anyone read as a gimmick or a caricature? Does any line squash too much
-   into too few words, so a stranger could not say who does what to whom and why? Then the variety read of
-   text-review (step 4) over the whole place. Fix, and rerun steps 5 and 6.
-6a. **The review off the game, person by person.** Talk is never judged by hearing it in a walk: each dialogue shape
-   is proven in the game once, and every person's lines are reviewed here. `python3 -m tools.argonia_world.talk_check
-   --place P` reads 0 problems (its names, each file's person, and no answer dealt to a person that speaks of them by
-   name, the fault of a shared answer that names one of the people who say it; the lane check runs it on every talk
-   change). Then `talk_check --place P --sheet DIR` writes the place's sheet: each person's people row (role, trade,
-   household, home, work spot, shift, services) and the answer the game deals them for each topic, their own or the
-   pool's or the place's (a pool answers for a person with none of their own; `_guard` before `_household`). Reader
-   agents read it, a third of a city each, with the rule of dialogue-write section 4 ("A line makes sense said by
-   this person, here, now"): is each line true said by this person at their work spot or home, to a stranger, of
-   their trade, household and tribe as the people row and the place record give them? A pool or shared line that is
-   not true of one person it reaches is answered by giving that person their own line for the topic, never by
-   rewording the pool for them alone. Questcheck's vanilla-talk check (`ArgoniaPlugin vanillatalk`) reads what Skyrim's
-   own lines reach the same people. The review changes only which general lines a person carries and their words:
-   never topic order, a core exchange's holds, a quest's lines or a greeting that opens an exchange.
+   says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters.
+6. **Lengths, gimmicks and phrases.** `python3 -m tools.argonia_world.personality gimmicks --place P` reads 0
+   faults, `lengths --place P` flags no kind, and `python3 .claude/skills/dialogue-write/lint.py --phrases . --group P`
+   reads no shared run (a four-word run of distinctive words said by three speakers) but the plain words of a fixed
+   landmark or a place fact (the pool at the foot of the steps). Each other hit goes back to the later person's
+   writer, continued with the hit (SendMessage while it is warm, else a new `dialogue-writer` given the person's brief,
+   file and the hit), which rewrites that line whole in the person's own way, never by swapping in another stock
+   phrase; then rerun steps 5 and 6. No reader agent is started for a place's talk.
+6a. **What each person is dealt, by code.** Talk is never judged by hearing it in a walk: each dialogue shape is
+   proven in the game once. `python3 -m tools.argonia_world.talk_check --place P` reads 0 problems (its names, each
+   file's person, and no answer dealt to a person that speaks of them by name, the fault of a shared answer that names
+   one of the people who say it; the lane check runs it on every talk change), and Questcheck's vanilla-talk check
+   (`ArgoniaPlugin vanillatalk`) reads what Skyrim's own lines reach the same people. A pool or shared answer is
+   written to be true of everyone it reaches (dialogue-write section 4, "A line makes sense said by this person, here,
+   now"); a person it would not fit gets their own line for the topic from their writer, never a reworded pool.
 7. **Build.** The lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>`, several lines
    of one topic are its responses in order; the topics and their menu prompts are `newworld/story/talk/topics.json`).
    `bash tools/ArgoniaPlugin/plugin.sh scenes` (`tools/ArgoniaPlugin/Talk.cs`, `Talk.Place`) turns them into one INFO
@@ -214,5 +209,5 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (`infra/gpu-box/places_deploy.sh`).
 8. **Progress.** Each stage of a place's talk is marked `start` as it begins and `done` as it finishes, for the
    time-left dashboard, committed with it: `python3 tooling/work_status.py done talk:<place id>:<stage> --evidence "<commit or job>"`, the stages
-   `sheets` (lines kept, done by itself once the place's folder is committed), `rewrite`, `built` (the scenes build
+   `sheets` (lines kept, done by itself once the place's folder is committed), `built` (the scenes build
    read back at zero) and `seen` (an agent saw the lines spoken in the deployed game).

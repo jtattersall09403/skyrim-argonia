@@ -68,7 +68,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 
 - `talk-write`: General dialogue for everyone in one drafted place of the new world.
 - `dialogue-write`: Write topic dialogue in Morrowind's voice, built as Skyrim topics, for one Argonia NPC of any race from a generated speaker brief, using matched Morrowind lines as the mo.
-- `text-review`: Review player-visible or world-record prose (place records, quest rows, text strings, dialogue) before commit.
+- `text-review`: Review world-record prose before commit, and any text the owner asks to have reviewed; dialogue is written once by its writer and not sent here unless he asks.
 
 ## The world
 

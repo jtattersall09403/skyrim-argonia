@@ -13,7 +13,7 @@ as any change to the method; the quest skills carry it step by step, and their m
 | 4 | Edit the world lightly | the quest form's placements; clean-up per host place |
 | 5 | Build every quest from the one form | quest-build: the generic builder and scripts |
 | 6 | Give everyone something to say | talk-write |
-| 7 | Write the quest dialogue | dialogue-write, text-review, the intent check |
+| 7 | Write the quest dialogue | dialogue-write (written once, the writer's own checks; no review) |
 | 8 | Read back, integrate, deploy | quest-build |
 | 9 | Hand it to the owner | owner checks |
 | 10 | Run it as parallel work | lanes |
@@ -252,11 +252,11 @@ the main quest) is data of the same file with `while`, and is built with the que
 
 Per speaker from the record's briefs with [dialogue-write](../../.claude/skills/dialogue-write/SKILL.md): matched
 Morrowind lines as the model; the brief holding that speaker's sourced facts, the measured surroundings where they
-stand, each line's stage window, check and result, and what the others in the same place say. Then
-[text-review](../../.claude/skills/text-review/SKILL.md) by another agent: a style reader, and a truth reader who sets
-each line beside its speaker's measured surroundings and lists every claim the facts do not support. Then a reader who is not
-the writer checks each topic's lines against its intent and the facts its stage's plan needs told there (the paper
-player played the record with those intents, so the written quest is not played again). Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
+stand, each line's stage window, check and result, and what the others in the same place say. The lines are written
+once by one writer per person, with no review by another agent: the writer applies every writing rule as it writes,
+runs the lint, echoes, lengths, gimmicks and phrases checks on its own lines, and checks each topic against its intent
+and the facts its stage's plan needs told there (the paper player played the record with those intents, so the written
+quest is not played again). Lines live in the story data (`story/data/quest_lines/<code>.json` beside the record) and nowhere else. A line tells; a question is a
 choice with a topic per reply; a line offers only what its result delivers, and a line that moves a stage never
 refuses. A prompt is a sentence the player would say with what they know. A stage that sends the player elsewhere has its `sends` (quest-form.md, "Directions"): the giver tells the way as
 it is walked, by landmarks and legs (a far place by the travel network and on foot, or the network alone with the

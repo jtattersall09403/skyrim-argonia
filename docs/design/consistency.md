@@ -59,5 +59,5 @@ So where a record (a promise, a place note, a story line) and the built place di
   by the ladder which side changes, change it in the same piece of work, and change it EVERYWHERE it is said (the
   database tables are generated from their sources: change the source and regenerate; the checker finds the rest).
   Record the change and why in the place's notes or the quest's record.
-- Changed prose that a player or the owner reads goes through the skill `text-review`.
+- Changed record prose goes through the skill `text-review`; dialogue, journal text and quest lines are written once by their writer, with its own checks (dialogue-write), and go to text-review only when the owner asks.
 - Never leave a known disagreement for later, and never hand over a place, quest or record with one.

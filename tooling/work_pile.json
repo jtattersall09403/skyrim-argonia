@@ -108,11 +108,6 @@
      "like": "quest_dialogue"
     },
     {
-     "id": "quest:{x}:intents",
-     "what": "{x}: lines checked against their intents",
-     "like": "intents"
-    },
-    {
      "id": "quest:{x}:built",
      "what": "{x}: made into game files",
      "like": "quest_build"
@@ -264,19 +259,13 @@
      "scale": "batches20"
     },
     {
-     "id": "talk:{x}:rewrite",
-     "what": "{label}: its people's dialogue rewritten",
-     "like": "talk_batch",
-     "scale": "batches20"
-    },
-    {
      "id": "talk:{x}:built",
      "what": "{label}: its people's dialogue made into game files",
      "like": "talk_build"
     },
     {
      "id": "talk:{x}:seen",
-     "what": "{label}: its people's dialogue reviewed off the game (each person's dealt lines read against who they are and where they stand, by readers and talk_check)",
+     "what": "{label}: its people's dialogue checked off the game by code (talk_check and the vanilla-talk check over what each person is dealt)",
      "like": "talk_batch",
      "check": true
     }
@@ -318,15 +307,6 @@
     {
      "agents": "dialogue-writer",
      "says": "dialogue-writer runs"
-    }
-   ]
-  },
-  "intents": {
-   "label": "Checking lines against their intents (a fresh reader's review)",
-   "measure": [
-    {
-     "agents": "quest-reviewer",
-     "says": "quest-reviewer runs"
     }
    ]
   },

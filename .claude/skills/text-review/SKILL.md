@@ -1,13 +1,15 @@
 ---
 name: text-review
-description: Review player-visible or world-record prose (place records, quest rows, text strings, dialogue) before commit. Dialogue runs as a tool, one command per step - every line a build reads collected, exact repeats folded to one entry, read by Sonnet `reader` agents in batches, the flagged lines rewritten by Sonnet `dialogue-rewriter` agents in a few large batches, each rewrite applied to every copy, linted and the changed lines read again. Run by the agent that owns the change, as a small coordinator that never holds line text itself.
+description: Review world-record prose (place records, people sources) before commit, and any text the owner asks to have reviewed. Dialogue, journal text and quest lines are not sent through it unless the owner asks for a review of them; they are written once by their writer (dialogue-write). When he asks, dialogue runs as a tool, one command per step - every line a build reads collected, exact repeats folded to one entry, read by Sonnet `reader` agents in batches, the flagged lines rewritten by Sonnet `dialogue-rewriter` agents in a few large batches, each rewrite applied to every copy, linted and the changed lines read again. Run by the agent that owns the change, as a small coordinator that never holds line text itself.
 ---
 
 # Text review
 
-In the quest path ([quest-system](../quest-system/SKILL.md)) this follows dialogue-write and comes before the intent
-check (dialogue-write section 6); talk-write's loop and place-npcs route a place's talk here too. Its truth reader
-runs again once the quest is built.
+**What comes here.** Record prose (place-research, place-people) is reviewed here before it lands. Dialogue, journal
+text, quest lines and scenes are not: a person's lines are written once by their `dialogue-writer` from the brief,
+which applies every writing rule as it writes and runs the code checks itself (dialogue-write sections 5 and 6), and
+neither the quest path ([quest-system](../quest-system/SKILL.md)) nor talk-write sends them here. They come here only
+when the owner asks for a review of named lines; then the dialogue steps and the truth reader below are the recipe.
 
 ## Who does what, on which model
 

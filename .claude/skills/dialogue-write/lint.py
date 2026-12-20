@@ -15,9 +15,10 @@ linter that way on every issue post and comment body, printing the warnings befo
 `scope: record` (B39 to B41) applies only with --record: place, region and culture records
 (tools/newworld/prose_lint.py runs it on every changed record row). A ban with `scope: set` (B42, comma and "and") is
 not a per-line ban: `lint.py --set TREE` counts its hits per speaker over every store and the share of speakers using it
-per place and per quest (see set_report).
+per place and per quest (see set_report). `lint.py --phrases TREE --group G` fails a four-word run of
+distinctive words that three or more speakers of one place or quest file say (B70; see phrase_report).
 The linter catches only mechanical faults; personification, figurative hold and keep, butting and the rest of the
-rules are judged by a reader agent (the text-review skill), never by this code.
+rules are judged by the writer as it writes (dialogue-write sections 4 and 6), never by this code.
 Exit code 1 when any other regex ban hits, 0 when none does, 2 on a usage error. The speaker's race is required
 (any case): a missing or misspelt race used to skip the race bans silently and pass a line that breaks them.
 """
@@ -78,6 +79,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("lines", nargs="?")
     ap.add_argument("--set", metavar="TREE", help="run the set rules (scope: set bans) over every store under TREE")
+    ap.add_argument("--phrases", metavar="TREE", help="fail a distinctive four-word run said by three or more speakers of --group")
+    ap.add_argument("--group", help="with --phrases: the place id or quest-lines file stem")
     ap.add_argument("--owner-facing", action="store_true", help="also apply the bans with scope: owner-facing (B28)")
     ap.add_argument("--record", action="store_true", help="also apply the bans with scope: record (B39 to B41)")
     ap.add_argument("--kind", default="spoken", choices=KINDS, help="kind of text in LINES: spoken, a player prompt or a journal text")
@@ -85,6 +88,10 @@ def main() -> int:
     args = ap.parse_args()
     if args.set:
         return set_main(pathlib.Path(args.set))
+    if args.phrases:
+        if not args.group:
+            ap.error("--phrases needs --group")
+        return phrase_main(pathlib.Path(args.phrases), args.group)
     if not args.lines:
         ap.error("LINES or --set TREE is required")
     if not args.race:
@@ -209,6 +216,84 @@ def set_main(root: pathlib.Path) -> int:
     for f in fails:
         print(f)
     print(f"{len(fails)} set failures")
+    return 1 if fails else 0
+
+
+# Words too common for a run of them to be distinctive: a run needs PHRASE_MIN_RARE words outside this set.
+COMMON = set("""a an the and or but if of to in on at by for from with into onto over under up down out off as is are was
+were be been being am it its it's this that these those there here then than so not no nor do does did done have has
+had having i me my mine you your yours he him his she her hers we us our ours they them their theirs who whom whose
+what which when where why how all any some one two can could will would shall should may might must just only also
+very more most much many few each every other such own same too again once now still yet ever never always about
+after before because while until through between against during without within along across behind beyond near
+past round around away back here's that's there's i'm i'll i've i'd you're you'll he's she's we're they're don't
+doesn't didn't isn't aren't wasn't weren't won't can't couldn't wouldn't shouldn't let let's go goes went come
+comes came get gets got say says said tell tells told know knows knew see sees saw make makes made take takes took
+give gives gave ask asks asked""".split())
+PHRASE_N = 4
+PHRASE_SPEAKERS = 3
+PHRASE_MIN_RARE = 2
+
+
+def _runs(text: str) -> set[tuple[str, ...]]:
+    """The distinctive four-word runs of one line: no word capitalised past a sentence's first (a name), at least
+    PHRASE_MIN_RARE words outside COMMON."""
+    out = set()
+    for sent in re.split(r"(?<=[.!?;:])\s+", text):
+        toks = re.findall(r"[A-Za-z][A-Za-z'-]*", sent)
+        for i in range(len(toks) - PHRASE_N + 1):
+            run = toks[i:i + PHRASE_N]
+            if any(w[0].isupper() and (i + k) > 0 and w != "I" for k, w in enumerate(run)):
+                continue
+            low = tuple(w.lower() for w in run)
+            if sum(1 for w in low if w not in COMMON) >= PHRASE_MIN_RARE:
+                out.add(low)
+    return out
+
+
+# Topics whose answers point at the place's own landmarks and doors, which every teller names the same way.
+PHRASE_SKIP = ("talk.directions", "talk.services", "talk.name:")
+
+
+def _phrase_lines(root: pathlib.Path):
+    """(group, speaker, topic, text) for every spoken line: a person's talk file by its topic, the shared files
+    (_place, _guard, _household) each as one speaker, quest lines and scene lines by speaker."""
+    import json
+    for f in sorted(root.glob("newworld/story/talk/*/*.tsv")):
+        for row in f.read_text().split("\n"):
+            c = row.split("\t")
+            if len(c) >= 2:
+                yield f.parent.name, f.stem.removesuffix(".rumours"), c[0], c[1]
+    for f in sorted(root.glob("story/data/quest_lines/*.json")):
+        for topic, v in json.loads(f.read_text()).items():
+            for i in v.get("infos", []):
+                for t in i.get("lines", []):
+                    yield f.stem, v.get("speaker", "?"), topic, t
+    for f in sorted(root.glob("newworld/story/scenes/*.yaml")):
+        place = yaml.safe_load(f.read_text())
+        for sc in place.get("scenes", []):
+            for speaker, t in sc.get("lines", []):
+                yield place.get("place", f.stem), speaker, "scene", t
+
+
+def phrase_report(root: pathlib.Path, group: str) -> list[str]:
+    """B70 as far as code can count it: each distinctive four-word run said by PHRASE_SPEAKERS or more speakers of the
+    group (a place's talk files, a quest's lines, a place's scenes), with who says it."""
+    who: dict[tuple, set] = {}
+    for g, speaker, topic, text in _phrase_lines(root):
+        if g != group or topic.startswith(PHRASE_SKIP):
+            continue
+        for run in _runs(text):
+            who.setdefault(run, set()).add(speaker)
+    return [f"B70-distinct-phrases: '{' '.join(r)}' said by {len(s)} speakers: {', '.join(sorted(s))}"
+            for r, s in sorted(who.items()) if len(s) >= PHRASE_SPEAKERS]
+
+
+def phrase_main(root: pathlib.Path, group: str) -> int:
+    fails = phrase_report(root, group)
+    for f in fails:
+        print(f)
+    print(f"{len(fails)} shared phrases in {group}")
     return 1 if fails else 0
 
 

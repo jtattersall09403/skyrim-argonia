@@ -5,7 +5,7 @@ description: Write topic dialogue in Morrowind's voice, built as Skyrim topics, 
 
 # Writing dialogue for one person
 
-In the quest path ([quest-system](../quest-system/SKILL.md)) this comes after quest-write's briefs and the designed quest's paper playtest, and before text-review, the intent check (section 6) and quest-build. The written lines are checked against their intents (section 6), not played; the built quest is played in quest-playtest moment 2.
+In the quest path ([quest-system](../quest-system/SKILL.md)) this comes after quest-write's briefs and the designed quest's paper playtest, and before quest-build; the built quest is played in quest-playtest moment 2. A person's lines are written once, by one `dialogue-writer`, from the brief: no reader reviews them, no rewriter rewrites them and no second model reads them. The writer's own checks (section 6) and the code checks (section 5) are the whole of their checking, so every rule is applied while writing.
 
 The goal: lines that read as if they were Morrowind's, about our people
 and places in the new world; the lines become records made by the generic builder. Bans are in `bans.yaml`, voice evidence in
@@ -113,9 +113,9 @@ row); the game picks one of a person's greetings at random each time, as Skyrim'
 Checks: `python3 -m tools.argonia_world.personality lengths --place P` flags a kind whose answers sit wholly under
 Morrowind's and fails a sentence too long for one response; `python3 -m tools.argonia_world.personality gimmicks --place P` fails a two-word opening or closing in
 two of a speaker's replies beyond the greetings, or a three-word phrase (not a name) in three. Two replies that open alike are varied by what the person would lead with in each; a synonym does not vary them. No check scores a
-speaker on how recognisable they are from a few lines. The reader pass reads all of a place's talk in the order a
-player meets it (and later several places together) and answers, with examples: does everyone sound the same, in
-length, rhythm or way of answering? Does anyone read as a gimmick or a caricature?
+speaker on how recognisable they are from a few lines. Before returning, the writer reads its own lines in the order a
+player meets them and asks: does this person sound like everyone else, in length, rhythm or way of answering? Does
+anything read as a gimmick or a caricature?
 
 **Listener variants.** The speaker and the player can each be any of the ten races. Use the speaker's voice card in `voices.md`
 (contraction rate, sentence length, self-reference, address). Write listener variants where the line
@@ -272,8 +272,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - **A distinctive phrase is one speaker's.** Before writing, read the brief's **Already said near you** for the turns
   of speech, images and sentence shapes other speakers already use, and say each thing in this speaker's own way from
   their trade, mood and relation to the hearer; a phrase a player would notice hearing twice is used once in a place,
-  and a fix is a sentence of this speaker's, never another stock phrase put in the same slot (text-review 3b reads
-  for it).
+  and a fix is a sentence of this speaker's, never another stock phrase put in the same slot. Read the place's lines
+  already written (`newworld/story/talk/<place>/*.tsv`) before writing; `lint.py --phrases` (section 5) fails a
+  four-word run three speakers of a place share.
 - **British English** spelling and punctuation, no serial comma (B08); the style guide
   (`../../../story/design/text/style-guide.md`) and its culture registers bind every line.
 - No text macros: Skyrim prints `[player]`, `[player race]` and the like as written. Address the player by a word the
@@ -295,7 +296,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   owe those days to her instead. I work for her at the landing, hauling loads from the ships to her stall."
   A person's own Owing takes its band and number from the sentence table there, a misdeed no other line tells, and
   the work their place gives (the table of work), said as detail on top of the explanation, never in its place. A
-  debt is bought; days are never bought. The text-review explain-back test reads each explaining line.
+  debt is bought; days are never bought. Read each explaining line back as a stranger with only it and the line before: it says plainly who decides, what is done, for whom, for how long and what ends it, each in words of the line, never left to inference (section 6).
 - **A line that points to a topic uses that topic's words** ("ask me who cut the tree" points to "Who cut the tree?").
 - **A line places its speaker only as the player sees them**: no room, wall or building the placement lacks.
 - **A line shared by several routes or endings** says only what is true of all of them; after an ending each person
@@ -314,7 +315,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   cannot place is said with what it is ("Wujeel, my brother, who sells the herbs"), or is left out. Each line follows
   from the one before: a claim, its answer, what is at stake, then the ruling, the agreement or where it is left. A
   hearing's elder is addressed as elder and rules in words a stranger follows, with the reason. Afterwards a stranger
-  could say what the exchange was about and who wanted what. Section 6, the listener test, checks it.
+  could say what the exchange was about and who wanted what. The writer's listener read (section 6) checks it.
 - **A thing that was there from the start may already be taken**: "it was left there", never "it still lies there".
 - **A giver's briefing of the task is four short paragraphs at most**; the rest is told by the people on the spot.
 - **One topic per speaker**: a line several people share is one topic each.
@@ -322,7 +323,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 ## 5. Process
 
 1. Read the brief, `voices.md`, the whole of `bans.yaml` (each ban is the machine form of one of the owner's writing
-   rules) and the owner's writing rules themselves (`story/design/owner-bar.md`, "People and talk").
+   rules) and the owner's writing rules themselves (`story/design/owner-bar.md`, "People and talk" whole; for journal
+   text and quest lines also its "Shape of a quest and a line of quests", whose journal and directions rules bind
+   them). Nothing reads the lines after you but code, so each rule there is applied as you write.
    `bans.yaml` is the enforcement map of those rules: each writing rule of owner-bar's "People and talk" ends with its ban ids,
    and every new writing rule added there gets its id in `bans.yaml` the same day.
 2. Run the Find agents (section 3) and read their picks.
@@ -333,9 +336,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 4. Run `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <speaker race>` (required; exit 1 on
    any hit, 0 when clean; a `warn` hit such as B10 never fails the run); fix every hit or note why it stands, and
    justify each B10 warning against `story/design/province-vibe.md` §9 or reword it; then check each `review`
-   ban by id. The linter catches only the very basic things; the lines are reviewed after by a cheap `reader`
-   agent with the rules (the `text-review` skill), and each topic it flags comes back to the writer, who rewrites
-   the topic whole.
+   ban by id by reading every line against it yourself. The linter catches only the very basic things; every
+   rule that needs judgement (B01, B05, B24, B25, B31, B32, B70, B73 and the `review` bans) is yours to apply, and a
+   line that breaks one is rewritten whole, never patched by a swapped word.
 5. Once the lines are in their file (quest_lines JSON, quest_people.json with each reply's `facts`, or loaded talk
    lines), run `python3 -m tools.argonia_world.echoes check` (exit 1 on any cluster): two different speakers of one
    window stating one fact id or sharing a run of seven words (four of them more than glue, numbers and compass
@@ -343,25 +346,36 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    line; a person's greeting opens in their own way. A deliberate echo (a quest rumour two talkers tell so the
    player meets the hook) is listed in `echoes.yaml` with its speakers and why.
 6. Run `python3 -m tools.argonia_world.personality lengths --quest <quest id>` and `gimmicks --quest <quest id>`
-   (or `--place P` for a place's talk) to zero; a reworded line goes through steps 4 and 5 again, and its Tells items
-   are counted again.
-7. Return the lines with the fact ids each states, and any fact requests.
+   (or `--place P` for a place's talk), and `python3 .claude/skills/dialogue-write/lint.py --phrases . --group <place
+   or quest file stem>`, to zero (a shared run that is only the plain words of a fixed landmark or a place fact
+   stands); a reworded line goes through steps 4 and 5 again, and its Tells items are counted
+   again.
+7. Section 6, your own checks; then return the lines with the fact ids each states, and any fact requests. The lane
+   that started you runs the place-wide checks once every writer is back (talk-write loop steps 5 and 6) and sends a
+   hit in your lines back to you to mend.
 
-## 6. The intent check
+## 6. The writer's own checks
 
-The paper playtest was played on the record with each topic's intent standing for its words, so the written lines
-must deliver what the intent said. A reader who is not the writer (a `reader` agent, given the brief and the lines)
-writes one row per topic: the topic, its intent, the facts the stage's information plan (`information.carriers`
-with `line:<topic>`) needs the player to learn from it, delivered yes or no, and what is missing. Every "no" goes back
-to the writer, who rewrites the line and runs steps 4 and 5 again; the check is done when every row says yes.
+No other agent reads the lines, so the writer checks them itself before it returns, and writes each check's rows to
+its report path.
 
-**The listener test** (every overheard exchange, at its first writing and at every change of its lines). `python3 -m
+**Intent.** The paper playtest was played on the record with each topic's intent standing for its words. For each
+topic write one row: the topic, its prompt, its intent's Tells and the facts the stage's information plan
+(`information.carriers` with `line:<topic>`) needs the player to learn from it, delivered yes or no. A "no" is
+rewritten before returning; the writer returns only when every row says yes, or with the fact request that stops it.
+
+**The prompt.** Each answer, all its rows in order, is read after its on-screen prompt (the brief gives each topic's
+prompt) and answers what that prompt asks.
+
+**An explanation.** Each line that explains a concept with an approved explanation (`story/lore/concepts.json`: the
+Owing, a bought debt) is read with only the line before it: who decides, what is done, for whom, for how long and
+what ends it are each stated in its words. One that is only inferable is rewritten.
+
+**The listener read** (every overheard exchange, at its first writing and at every change of its lines). `python3 -m
 tools.questform.scenes listen <place> [scene id]` prints each scene as its listener meets it: what the player knows at
 that point (the place; for a quest's overheard scene, that quest's journal to the scene's last stage) and each line
-under the name the game shows its speaker. A `reader` agent with no brief is given only that packet and writes one
-row per scene: CLEAR or UNCLEAR, what the exchange was about and who wanted what, and every line that does not follow
-from the one before or every name it could not place. The writer compares the reader's account with what the scene
-was meant to say. An UNCLEAR row, or a CLEAR one that says something other than the scene meant, is a rewrite of the
-scene whole, read again. A scene that passes is stamped with `listen <place> <id> --pass`, which writes `heard:`, the
-key of its lines; `scenes check` fails a scene whose lines have changed since they were heard.
-
+under the name the game shows its speaker. Read only that packet, as a stranger, and write what the exchange was about
+and who wanted what; a line that does not follow from the one before, a name the packet does not let a stranger place,
+or an account other than what the scene was meant to say is a rewrite of the scene whole, read again. A scene that
+passes is stamped with `listen <place> <id> --pass`, which writes `heard:`, the key of its lines; `scenes check` fails
+a scene whose lines have changed since they were heard.

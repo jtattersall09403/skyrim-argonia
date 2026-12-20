@@ -111,6 +111,12 @@ def how_far(m: float) -> str:
     return tr.band_words(tr.band(m))
 
 
+def topic_prompts() -> dict[str, str]:
+    """Each topic's on-screen prompt (newworld/story/talk/topics.json): the words the player picks before the answer."""
+    f = Path(__file__).resolve().parents[2] / "newworld/story/talk/topics.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def voice_row(race_name: str) -> str:
     for line in VOICES.read_text().splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -725,9 +731,11 @@ def brief(pl: Place, person: dict) -> str:
         L.append("")
     L += ["## Topics you answer (both greetings and talk.self always; talk.place, talk.work and talk.directions only "
           "where you have something of your own to say: the place's shared answer, _place.tsv, speaks for everyone "
-          "else)", *[f"- {t}" for t in TOPICS]]
+          "else). Each answer, all its rows in order, answers the prompt the player picked on screen, given after it"]
+    prompts = topic_prompts()
+    L += [f"- {t}: {prompts.get(t, '(no prompt in topics.json)')}" for t in TOPICS]
     if news:
-        L.append("- talk.news (the news above)")
+        L.append(f"- talk.news: {prompts.get('talk.news', 'Local news')} (the news above)")
     if any(person["id"] in v for v in rum.values()):
         L.append("- talk.rumours (the quest's rumour topic: these lines go to the quest record, not the talk store)")
     L.append("")
@@ -738,6 +746,13 @@ def brief(pl: Place, person: dict) -> str:
             L.append(f"- {o['name']} ({o.get('trade')}): holds {', '.join('place.' + a for a in own) or 'their own work only'}")
     for qp in pl.quest_people():
         L.append(f"- {qp['ref']} (a person of quest {qp['quest']}): the quest's lines")
+    out = f"newworld/story/talk/{pl.pid}/{person['id']}.tsv"
+    L += ["", "## Your checks (dialogue-write sections 5 and 6; no agent reviews these lines after you)",
+          f"- `cut -f2 {out} | python3 .claude/skills/dialogue-write/lint.py /dev/stdin "
+          f"--race {(race or '').lower()}`",
+          f"- `python3 -m tools.argonia_world.echoes place --place {pl.pid}`; `python3 -m "
+          f"tools.argonia_world.personality gimmicks --place {pl.pid}` and `lengths --place {pl.pid}`",
+          f"- `python3 .claude/skills/dialogue-write/lint.py --phrases . --group {pl.pid}`"]
     return "\n".join(L) + "\n"
 
 

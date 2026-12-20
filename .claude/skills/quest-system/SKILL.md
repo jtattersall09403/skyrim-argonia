@@ -1,6 +1,6 @@
 ---
 name: quest-system
-description: The map of Argonia's quest skills. What a quest of ours is (the ceiling, the one quest form, who can die, markers, truth of the built world), the order of work from a story line to the owner's walk check with the skill for each step, who writes what, how review rounds converge and how the skills learn. Read it first, before writing, reviewing, playtesting or building any story line or quest.
+description: The map of Argonia's quest skills. What a quest of ours is (the ceiling, the one quest form, who can die, markers, truth of the built world), the order of work from a story line to the owner's walk check with the skill for each step, who writes what, how review rounds converge, how lines are written once and how the skills learn. Read it first, before writing, reviewing, playtesting or building any story line or quest.
 ---
 
 # The quest system
@@ -88,7 +88,7 @@ onto one. Each step takes its facts from what exists at that step and passes on 
 - *A quest record* is written only for places that are built, with every person and thing placed at a spot measured
   from the built place.
 - *Dialogue* is written from the speaker's surroundings sheet (dialogue-write section 1).
-- *The truth reader* (text-review) and the paper player's `look` are the last check, not the method.
+- *The paper player's `look`* is the last check, not the method.
 
 So a story may be written before its places are built; a quest's record and its words may not. Journal entries follow
 quest-write rule 10.
@@ -101,14 +101,13 @@ quest-write rule 10.
 | 2 | Each quest as a record that compiles to the form, with what the player is given at each stage | [quest-write](../quest-write/SKILL.md) | the record (quest-write §1 says where it lives); its form passing `check` and `reach` |
 | 3 | A fresh review of the record | [quest-review](../quest-review/SKILL.md) | findings; nothing blocking left |
 | 4 | The designed quest played on paper, milestone by milestone, until a run passes | [quest-playtest](../quest-playtest/SKILL.md), moment 1 | a passing run per way through; its notes carried to the next quest |
-| 5 | The quest's dialogue, then its review | [dialogue-write](../dialogue-write/SKILL.md), [text-review](../text-review/SKILL.md) (its style reader, and its truth reader against the speaker's measured surroundings) | lines in `story/data/quest_lines/`; review hits applied |
-| 6 | The written lines checked against their intents | dialogue-write, section 6 (a reader, not the writer) | a row per topic: intent, delivered yes or no; every no answered |
-| 7 | Records into the game | [quest-build](../quest-build/SKILL.md) | the plugin seeded, read back, compared to zero, checked |
-| 8 | The built quest played on paper | quest-playtest, moment 2 | runs recorded |
-| 9 | Deploy, the agent's walk, then the owner's walk check | quest-build sections 6 to 8 | deployed when no stream is live; a walk sheet; an owner check posted |
+| 5 | The quest's dialogue and journal text, written once from the briefs | [dialogue-write](../dialogue-write/SKILL.md), one `dialogue-writer` per person | lines in `story/data/quest_lines/`; the writer's own checks (section 6: a row per topic, intent delivered yes) and the code checks at zero |
+| 6 | Records into the game | [quest-build](../quest-build/SKILL.md) | the plugin seeded, read back, compared to zero, checked |
+| 7 | The built quest played on paper | quest-playtest, moment 2 | runs recorded |
+| 8 | Deploy, the agent's walk, then the owner's walk check | quest-build sections 6 to 8 | deployed when no stream is live; a walk sheet; an owner check posted |
 
-- **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 9 are the same.
-- **A whole line** runs step 1 once, then steps 2 to 8 per quest in the line's order, so each later quest is played
+- **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 8 are the same.
+- **A whole line** runs step 1 once, then steps 2 to 7 per quest in the line's order, so each later quest is played
   with what the player knew at the end of the one before (`--know` its passing run's notes) and its state
   (`--after`).
 - **Going back.** A finding goes to the step whose output contains the fault (quest-playtest says whose each finding
@@ -121,15 +120,18 @@ quest-write rule 10.
 
 - **Fable writes the overall story** of the main quest and of each major faction (step 1), knowing the ceiling, so
   nothing undeliverable is written.
-- **Lanes build quests from it** (steps 2 to 8), one quest or one line per lane, each in its own worktree. A quest
+- **Lanes build quests from it** (steps 2 to 7), one quest or one line per lane, each in its own worktree. A quest
   writer turns an outline into a record without inventing; a gap in the outline goes back to the story's author.
 - **Readers and players are fresh agents** who see only what their step allows (quest-review: the record and the
   world; paper players: the game; story readers: the story as a player meets it), without the author's reasoning.
+- **Lines are written once.** A person's lines, journal text and quest lines are written by one `dialogue-writer`
+  from the brief and checked by that writer and by code only; no reader reviews them and no rewriter rewrites them
+  (owner, chat, 2026-12-20), unless the owner asks for a review of named lines (text-review).
 - **The owner judges look and fun in game**; an agent's hand walk (quest-build section 7) checks that the built quest works.
 
 ## How rounds converge
 
-Every review step (story readers, quest reviewers, text readers) runs in rounds, and rounds never chase each other:
+Every review step (story readers, quest reviewers) runs in rounds, and rounds never chase each other:
 
 1. In one round every reader reads **the same version**.
 2. The author gathers **all** their findings before changing anything.
@@ -183,7 +185,7 @@ Each walk's lessons go the same way, into the skill that owns the step. When a s
 Each step of a main quest is marked in the work pile the time-left dashboard reads, `start` as it begins and `done`
 as it finishes, so its real duration times the next like step: `python3 tooling/work_status.py done <item> --evidence "<commit, job or walk sheet>"`, committed with the step's own
 change. The items are `quest:<MN0N>:<step>`, the steps in order `fit` (the record fitted to the built places),
-`dialogue` (written by dialogue-write), `intents` (lines checked against their intents), `built` (quest-build's
+`dialogue` (written by dialogue-write, its writers' own checks passed), `built` (quest-build's
 read-back at zero), `deployed`, `walked` (an agent's hand walk in the deployed game, judged by eye with captures on a
 walk sheet) and `confirmed` (the owner's word on his issue); and `quest:plumbing`, the builder's own run on the
 new world. A station of the block proof is done when `proven --hand` records it. A step found broken again is marked

@@ -196,9 +196,9 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   a quest's first entry does not say again what was told before ("If I want to know again what they are I'll look
   back at the earlier journal entry") (OR 2026-11-18, story explorer notes).
 - The paper playtest runs once on the designed record with each topic's intent standing for its words; there is no
-  second playtest of the written dialogue: "It's not necessary. The playtest has already been done with the gist of the dialogue in, so as long as the written dialogue delivers what the gist intended, then this will be fine". Written lines are checked instead, topic by topic, by a reader who
-  is not the writer: each delivers its intent and the facts the stage's plan needs the player to learn there
-  (owner, session, 2026-12-05).
+  second playtest of the written dialogue: "It's not necessary. The playtest has already been done with the gist of the dialogue in, so as long as the written dialogue delivers what the gist intended, then this will be fine". Written lines are checked instead, topic by topic, by their writer
+  before it returns: each delivers its intent and the facts the stage's plan needs the player to learn there
+  (owner, session, 2026-12-05; the writer, not a reader, since 2026-12-20, below).
 - Beats invented in paper playtests ("she talks once the player hands her the sack", "says 'we listen' before the
   player asks") are dropped: "This feels pointless". A playtest finding is fixed by the plainest change; a new beat
   only when a player was lost without it (OR 2026-11-18, story explorer notes).
@@ -358,7 +358,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   shown as "<Place> Guard" in a town or city, as Skyrim's "Whiterun Guard", and by who they are at a camp or
   outpost ("Unbound Guard", OR 2026-12-07); a guard who
   leads the watch and anyone a quest names keep their names. [not a line rule]
-- Dialogue is reviewed off the game: "In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks" (owner, chat, 2026-12-07). Each person's dealt lines are read against who they are, where they stand and what the player knows, by readers and code checks. [not a line rule]
+- Dialogue is reviewed off the game: "In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks" (owner, chat, 2026-12-07). Each person's lines are written to be true of who they are, where they stand and what the player knows, and checked by code (talk_check, the vanilla-talk check); no reader reads them (2026-12-20, below). [not a line rule]
 - Dialogue is unvoiced text, Morrowind-like in structure and style; lines read as if they were Morrowind's,
   adapted to Black Marsh (OR, "The game" and "Writing"). [B65]
 - Everyone the player can walk up to talks, with a light backstory grounded in their place, trade and spot, their
@@ -386,7 +386,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   then that will be overused instead". Bethesda's givers place a thing by landmark and leg, not by length; a
   distance word is the exception (OR 2026-12-06). [B69]
 - Lines say one thing plainly: "There is quite a lot of the classic rule of agents trying to be too concise and squeeze too much in ... cover too much meaning in too few words, which just makes it hard to understand and leaves the player confused. ... 'I carry for them'. That makes no sense. ... We really need good rules on this that are consistently followed." Lines say one thing plainly, in as many words as a player needs to understand it at once; never squeezed into a few odd words that pack too much meaning ("I carry for them"). A replacement of text alone needs no re-walk: the text is known to come up in the game. (OR 2026-12-11). [B05]
-- Distinctive phrases are not overused: "Sort of distinctive phrases that are used more frequently than a player would expect are the things that I am concerned about. Obviously there are some words that are just common in the English language, or even short phrases, and that's probably fine. But things like that, I carry for them type of phrase, or any others of that level of distinctiveness or unusualness, shouldn't be overused. ... don't have like an automated script do it, have an agent do the review. ... Don't just do a like-for-like swap for things, because then we'll just overuse that instead". A distinctive or unusual phrase is not used more often than a player would expect ("I carry for them" and its like); common words and short common phrases are fine. An agent reviews for this, never a script, and a fix rewrites the line rather than swapping in one other phrase that is then overused. (OR 2026-12-11). [B70]
+- Distinctive phrases are not overused: "Sort of distinctive phrases that are used more frequently than a player would expect are the things that I am concerned about. Obviously there are some words that are just common in the English language, or even short phrases, and that's probably fine. But things like that, I carry for them type of phrase, or any others of that level of distinctiveness or unusualness, shouldn't be overused. ... don't have like an automated script do it, have an agent do the review. ... Don't just do a like-for-like swap for things, because then we'll just overuse that instead". A distinctive or unusual phrase is not used more often than a player would expect ("I carry for them" and its like); common words and short common phrases are fine. The writer avoids it while writing, having read the place's lines already written, and `lint.py --phrases` counts a distinctive four-word run three speakers share (no reader since 2026-12-20, below); a fix rewrites the line rather than swapping in one other phrase that is then overused. (OR 2026-12-11). [B70]
 - Directions are checked on paper only: "I'm happy with the on-paper checks we've already done ... checking the directions against the world data. That is the case for everything to do with directions going forward. Don't make an agent walk them." The author follows each way against the world's data and a fresh reviewer follows it leg by leg; nobody walks directions in the game, and no tool judges the prose ("it won't be able to get the nuance, just have agents check against the world themselves") (OR 2026-12-06, 2026-12-07). [not a line rule]
 - Directions follow the journey "step by step as the player will make it", with "specific landmarks": "I am pretty
   sure I would miss it if I were just told 'a good walk east'" (OR 2026-12-06). [B71]
@@ -511,10 +511,13 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   figurative use of the word 'holds', this should be 'believes' here." A hall, building, town or place, by its noun or
   its name, never does a person's act and is never the doer of a passive; say which people act ("the merchants of
   Stormhold's trading halls pay them in goods"). A body of people (the elders, a council, the Legion) may act. [B01]
-- **Text is reviewed by cheap reader agents** (owner, chat, 2026-12-07): "we do it using cheap reader agents, no?
-  code checker is fine for very basic things but most stuff needs an agent." Cheap `reader` agents, never the
-  writer, read every sentence against these rules; the linter catches only the very basic things; the Opus writer
-  rewrites each flagged section whole (the text-review skill). [not a line rule]
+- **Dialogue is written once, with no review** (owner, chat, 2026-12-20): "Also our dialogue work needs to be cheaper. We used almost 30% of my weekly usage overnight, and I suspect dialogue for a lot of that. for the next lot of dialogue, get rid of the reviews, just do the agent writing from brief, just make sure all of my rules are in the skills and/or briefs as necessary." A person's or a place's dialogue,
+  journal text and quest lines are written once by one `dialogue-writer` from its brief: no reader review, no
+  rewrite loop, no second read by another agent. Every rule on this page reaches the writer, who applies it while
+  writing and runs the linter, echoes, lengths, gimmicks and phrases checks and its own intent, prompt, explanation
+  and listener reads before it returns (dialogue-write sections 5 and 6). Record prose (place, region, culture,
+  people) is still reviewed by cheap `reader` agents, never the writer, the linter only for the very basic things
+  (owner, chat, 2026-12-07); dialogue goes to a reader only when he asks for a review of it. [not a line rule]
 - **Say it in full; vary what is distinctive** (owner, chat, 2026-12-11): "There is quite a lot of the classic rule of
   agents trying to be too concise and squeeze too much in ... cover too much meaning in too few words, which just
   makes it hard to understand and leaves the player confused. ... 'I carry for them'. That makes no sense." And:

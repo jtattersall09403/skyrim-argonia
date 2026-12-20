@@ -228,8 +228,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   `bash tools/ArgoniaPlugin/plugin.sh build` (Argonia) or `plugin.sh markers --check` (the map markers);
   run `pytest tools/tests/test_plugin_yaml_headers.py` too, which fails a needless quote.
 - A change to a scene's lines (`newworld/story/scenes/<place>.yaml`): `python3 -m tools.questform.scenes check <place>`
-  fails a scene whose lines have not passed the listener test as they stand; the test is dialogue-write's section 6
-  (`scenes listen <place> <id>`, a reader with no brief, then `--pass`).
+  fails a scene whose lines have not passed the listener read as they stand; the read is the writer's own, dialogue-write
+  section 6 (`scenes listen <place> <id>`, read as a stranger, then `--pass`).
 - A change to a place's talk (`newworld/story/talk/<place>`): `python -m tools.argonia_world.talk_check --place <place>`
   (in `make land`); its review off the game is talk-write's loop, step 6a. It also fails an answer the build
   would make into more than eight responses (offered in the game and never said: Services in Helstrom and Jal-Veesa
