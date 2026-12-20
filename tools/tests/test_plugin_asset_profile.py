@@ -15,7 +15,7 @@ DOTNET = Path.home() / ".dotnet"
 def _env(stack):
     return {**os.environ, "DOTNET_ROOT": str(DOTNET), "PATH": f"{DOTNET}:{os.environ['PATH']}",
             "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "ARGONIA_STACK": str(stack),
-            "ARGONIA_NW_ASSETS": str(stack / "none")}
+            "ARGONIA_NW_ASSETS": str(stack / "none"), "ARGONIA_DERIVED": str(stack / "derived")}
 
 
 def test_a_profile_mods_loose_mesh_is_found_in_any_case(tmp_path):
@@ -43,3 +43,26 @@ def test_a_profile_mods_loose_mesh_is_found_in_any_case(tmp_path):
     r = subprocess.run(["dotnet", dll, "asset", "meshes\\argonia\\clutter\\absent.nif", str(got),
                         str(data / "Skyrim.esm")], cwd=REPO, env=_env(stack), capture_output=True, text=True)
     assert r.returncode != 0
+
+
+def test_a_model_we_make_is_found_in_its_derived_folder(tmp_path):
+    """2026-12-20: the city kit's statics and the Eye's made models live in derived folders the update lays loose, and
+    the model check called all nine missing from the load order."""
+    if not DOTNET.exists():
+        pytest.skip("~/.dotnet is absent")
+    out = REPO / "build" / "tests" / "ArgoniaPlugin"
+    b = subprocess.run(["flock", "-o", str(Path.home() / ".argonia/dotnet-build.lock"), "dotnet", "build", "-c",
+                        "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=REPO, capture_output=True, text=True,
+                       env=_env(tmp_path))
+    assert b.returncode == 0, b.stdout[-2000:]
+    stack = tmp_path / "stack"
+    mesh = stack / "derived/argonia-gideon/meshes/Argonia/Gideon/ARGGidArena.nif"
+    mesh.parent.mkdir(parents=True)
+    mesh.write_bytes(b"KIT")
+    data = tmp_path / "Data"
+    data.mkdir()
+    (data / "Skyrim.esm").write_bytes(b"TES4")
+    got = tmp_path / "got.nif"
+    r = subprocess.run(["dotnet", str(out / "ArgoniaPlugin.dll"), "asset", "Meshes\\Argonia\\Gideon\\ARGGidArena.nif",
+                        str(got), str(data / "Skyrim.esm")], cwd=REPO, env=_env(stack), capture_output=True, text=True)
+    assert r.returncode == 0 and got.read_bytes() == b"KIT", r.stdout + r.stderr

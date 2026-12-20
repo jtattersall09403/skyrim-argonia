@@ -41,7 +41,19 @@ static class Surface
                     foreach (var f in bsas[j].Files)
                         if (string.Equals(f.Path.Replace('/', '\\'), rel, StringComparison.OrdinalIgnoreCase)) return f.GetBytes();
             }
-            return Profile(rel);
+            return Profile(rel) ?? Derived(rel);
+        }
+        // The models we make on the machine (decision 0014): the city kit's statics (tools/places/kit_intake.py) and the
+        // made art (tools/newart), each built into a derived folder argonia-<name>/meshes that the update lays loose
+        // into the game's data; never beside a plugin of the load order, so read here as the game will find them.
+        static byte[]? Derived(string rel)
+        {
+            var root = Environment.GetEnvironmentVariable("ARGONIA_DERIVED")
+                ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".argonia", "derived");
+            if (!Directory.Exists(root)) return null;
+            foreach (var d in Directory.GetDirectories(root, "argonia-*").OrderBy(x => x, StringComparer.Ordinal))
+                if (Loose(d, rel) is { } f && File.Exists(f)) return File.ReadAllBytes(f);
+            return null;
         }
         // The files the game's profile lays loose over the load order's folders: a mod's meshes (King of the Murkmire's
         // argonia\\clutter fences) live in that mod's own folder, not beside a plugin of the load order. The profile's
