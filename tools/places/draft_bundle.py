@@ -23,6 +23,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from tools.places import neighbour_land
+
 ROOT = Path(__file__).resolve().parents[2]
 PLACES = Path(os.environ.get("PLACES_DIR") or ROOT / "newworld" / "places")   # the look audit points it at its golden scene
 BUNDLES = ROOT / "out" / "places" / "bundles"
@@ -30,7 +32,7 @@ BUNDLES = ROOT / "out" / "places" / "bundles"
 BASE_TYPE = {"static": "STAT", "door": "DOOR", "furniture": "FURN", "container": "CONT", "light": "LIGH",
              "activator": "ACTI", "plant": "FLOR", "tree": "TREE", "marker": "IDLM", "sound": "SOUN", "actor": "NPC_"}
 FILES = ("people", "paths", "clear", "land", "walk", "paint", "states")
-TOOL = "tools/places/draft_bundle.py v11"
+TOOL = "tools/places/draft_bundle.py v12"
 def _catalogue_path(root: Path = ROOT) -> Path:
     """This tree's asset catalogue, else the nearest enclosing tree's (a lane's worktree has none of its own, as
     scene.data_out finds the bundles)."""
@@ -192,7 +194,17 @@ def key(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES) -> str:
     for b in (f"src.{src_id}", variant.ground(place_id)):
         bj = bundles / b / "bundle.json"
         h.update(b.encode() + (bj.read_bytes() if bj.exists() else b"-"))
+    h.update(neighbour_land.key(_neighbours(place_id, bundles, places)).encode())   # only the rows that reach its cells
     return h.hexdigest()
+
+
+def _neighbours(place_id: str, bundles: Path, places: Path = PLACES) -> list[dict]:
+    """The other places' land rows that reach the cells this place's ground bundle draws (neighbour_land), read from
+    the place files as they stand: the game's build applies them all together."""
+    from tools.places import variant
+    bj = bundles / variant.ground(place_id) / "bundle.json"
+    meta = json.loads(bj.read_text()) if bj.exists() else {}
+    return neighbour_land.rows_for(place_id, neighbour_land.cells_of(meta), places)
 
 
 def current_key(place_id: str, bundles: Path = BUNDLES) -> str | None:
@@ -260,6 +272,7 @@ def build(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES, force: 
     k = key(place_id, places, bundles)
     if not force and current_key(place_id, bundles) == k:
         return {"bundle_id": f"draft.{place_id}", "key": k, "rebuilt": False}
+    live = places
     places, _ = committed(place_id, places, bundles)
     pdir = places / place_id
     place = place_json(place_id, places)
@@ -336,6 +349,7 @@ def build(place_id: str, places: Path = PLACES, bundles: Path = BUNDLES, force: 
     write_jsonl(out / "npcs.jsonl", jsonl(src / "npcs.jsonl"))
     for name in FILES:
         write_jsonl(out / f"{name}.jsonl", jsonl(pdir / f"{name}.jsonl"))
+    write_jsonl(out / "neighbour_land.jsonl", _neighbours(place_id, bundles, live))   # drawn, never saved from here
     gmeta = json.loads((ground / "bundle.json").read_text()) if (ground / "bundle.json").exists() else {}
     stamp_in = {f"src.{place['source_id']}": (json.loads((src / "bundle.json").read_text()).get("stamp") or {})
                 .get("inputs") if (src / "bundle.json").exists() else None,

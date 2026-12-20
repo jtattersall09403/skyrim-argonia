@@ -253,7 +253,10 @@ class Scene:
         self.ring = self.files["place"].get("look_ring")   # a source view's footprint ring (look/srcview.py)
         g = st["ground"]
         self.ground = Ground({k: list(v) for k, v in g.cells.items()}, g.water_by_cell, g.default_water, g.sha)
-        self.ground.apply_patches(self.files.get("land") or [])
+        # the other places' rows that reach these cells too, as the game's build applies every place's land together
+        from tools.places import neighbour_land
+        self.neighbour_land = neighbour_land.rows_for(place_id, self.ground.cells, places)
+        self.ground.apply_patches((self.files.get("land") or []) + self.neighbour_land)
         refs = [r for r in copy.deepcopy(self.files["spaces"]["exterior"]["refs"]) if not r.get("removed")]
         if self.ring:   # a source view shows the source as an ordinary game starts it (look/srcview.py)
             refs = starts_enabled(refs)

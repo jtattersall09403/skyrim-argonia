@@ -33,11 +33,39 @@ export async function loadBundle(id, { extras = false, optional = false, terrain
   }
   if (extras) {
     // every place file a draft bundle carries (tools/places/draft_bundle.py FILES)
-    const [people, paths, clear, land, walk, paint, states] = await Promise.all(['people', 'paths', 'clear', 'land', 'walk', 'paint', 'states']
+    const [people, paths, clear, land, walk, paint, states, neighbour_land] = await Promise.all(['people', 'paths', 'clear', 'land', 'walk', 'paint', 'states', 'neighbour_land']
       .map((f) => getJsonl(`${at}${f}.jsonl`, { optional: true })));
-    b.files = { people, paths, clear, land, walk, paint, states };
+    b.files = { people, paths, clear, land, walk, paint, states, neighbour_land };
   }
   return b;
+}
+
+// The other places' land rows that reach this ground (draft_bundle's neighbour_land.jsonl), put into its heights as
+// the game's build applies every place's land (tools/places/build.py plan_land; seat.Ground.apply_patches): a cell's
+// rows add, one height per global vertex written to every cell's copy, a vertex two cells disagree on kept at its
+// first value and returned as a clash. Read only: the place's own edits stay in `override`, and nothing here is saved.
+export function applyNeighbourLand(t, rows) {
+  const clashes = [];
+  if (!t || !rows?.length || t.neighbourLand) return clashes;
+  const per = t.grid - 1, perCell = new Map(), target = new Map();
+  for (const r of rows) {
+    const [cx, cy] = r.cell, k = `${cx},${cy}`, d = perCell.get(k) || new Map();
+    for (const [row, col, dz] of r.verts) { const g = `${cx * per + col},${cy * per + row}`; d.set(g, (d.get(g) || 0) + dz); }
+    perCell.set(k, d);
+  }
+  for (const d of perCell.values()) for (const [g, dz] of d) {
+    if (target.has(g) && Math.abs(target.get(g) - dz) > 1e-6) { clashes.push({ vertex: g.split(',').map(Number), kept: target.get(g), other: dz }); continue; }
+    target.set(g, dz);
+  }
+  for (const [g, dz] of target) {
+    const [gx, gy] = g.split(',').map(Number);
+    for (const cx of new Set([Math.floor(gx / per), Math.floor((gx - 1) / per)])) for (const cy of new Set([Math.floor(gy / per), Math.floor((gy - 1) / per)])) {
+      const c = t.cells.get(`${cx},${cy}`), col = gx - cx * per, row = gy - cy * per;
+      if (c && col >= 0 && col <= per && row >= 0 && row <= per) { t.f32[c.heights + row * t.grid + col] += dz; t.bump(`${cx},${cy}`); }
+    }
+  }
+  t.neighbourLand = { rows: rows.length, clashes };
+  return clashes;
 }
 
 // Heights of an exterior on the game's grid: cells of 33x33 points, 128 units apart.

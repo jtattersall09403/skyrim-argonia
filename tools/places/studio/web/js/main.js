@@ -5,7 +5,7 @@ import { off } from './offline.js';
 import { nextSaveState } from './save_state.js';
 import { frameGate, REBUILDING } from './frame_gate.js';
 import { OfflineUI } from './offline_ui.js';
-import { loadBundle, seatZ } from './bundle.js';
+import { loadBundle, seatZ, applyNeighbourLand } from './bundle.js';
 import { EditLog, modelFromFiles, describe, vegKey, expand, clearRows } from './edits.js';
 import { unitsOf } from './units.js';
 import { isHelper } from './markers.js';
@@ -172,6 +172,9 @@ class Studio {
     this.bases = new Map([...ground.bases, ...this.draft.bases]); this.npcs = new Map([...ground.npcs, ...this.draft.npcs]);
     if (!this.lightPairs) getJSON('/light_pairs', { optional: true }).then((t) => { this.lightPairs = t || {}; }).catch(() => { this.lightPairs = {}; });
     this.terrain = ground.spaces.exterior?.terrain;
+    // the neighbouring places' land, as the game will have it (bundle.js applyNeighbourLand); a clash is said
+    const nclash = applyNeighbourLand(this.terrain, this.draft.files?.neighbour_land);
+    if (nclash.length) this.toast(`${nclash.length} ground point${nclash.length > 1 ? 's' : ''} where this place's neighbours' land disagree: the game's build refuses these (first at vertex ${nclash[0].vertex.join(', ')}).`, 12000);
     const spaces = {}; for (const [sid, s] of Object.entries(this.draft.spaces)) spaces[sid] = s.refs;
     this.model = modelFromFiles({ spaces, ...this.draft.files, ...this.stockFiles(), quests: questData?.spots || [] });
     this.model.place = { ...(this.model.place || {}), agent_answers: this.place.agent_answers || [] };   // edits.rebaseOp, the Notes panel
