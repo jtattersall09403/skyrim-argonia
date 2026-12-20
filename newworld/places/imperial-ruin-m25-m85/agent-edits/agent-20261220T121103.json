@@ -1,0 +1,262 @@
+{
+ "save_id": "agent-20261220T121103",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "South Watch cellar: the kit's two iron fire baskets lit (a flame on each basket's coals and its paired light); our candle sconces beside them taken out; the Akatosh niche left empty as its maker made it",
+ "at": "2026-12-20T12:11:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK001PNPLACE",
+    "base": "Skyrim.esm:033DA9",
+    "kind": "other",
+    "pos": [
+     -550.8,
+     -132.0,
+     68.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the kit's iron fire basket in the Crossing, lit: the band keeps a fire burning in it (MQ6's smugglers hold the cellar); the flame's ember bed on the basket's coals, its light as the game pairs it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T12:11:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK001PNPLACEL",
+    "base": "Skyrim.esm:088243",
+    "kind": "light",
+    "pos": [
+     -551.55,
+     -131.97,
+     82.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:033DA9 carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T12:11:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK002PNPLACE",
+    "base": "Skyrim.esm:033DA9",
+    "kind": "other",
+    "pos": [
+     -942.8,
+     -132.0,
+     68.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the kit's iron fire basket in the Toll, lit: the band keeps a fire burning in it; the flame's ember bed on the basket's coals, its light as the game pairs it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-20T12:11:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK002PNPLACEL",
+    "base": "Skyrim.esm:088243",
+    "kind": "light",
+    "pos": [
+     -943.55,
+     -131.97,
+     82.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:033DA9 carries where the game places it"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-20T12:11:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK013XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK013XCPLACE",
+    "base": "Skyrim.esm:05D6E4",
+    "kind": "building",
+    "pos": [
+     -540.0,
+     -150.0,
+     55.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the kit's lit sconce spot on the descent bay's south pier (room.json warm light at -7.7 m), an Imperial candle sconce of the watch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-20T12:11:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK013XCPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK013XCPLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -606.8,
+     -142.6,
+     16.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6E4 carries where the game places it"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-20T12:11:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK014XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK014XCPLACE",
+    "base": "Skyrim.esm:05D6E4",
+    "kind": "building",
+    "pos": [
+     -932.0,
+     -150.0,
+     55.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the kit's second lit sconce spot, on the crossing bay's south pier (room.json warm light at -13.3 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-20T12:11:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "imperial-ruin-m25-m85.LOOK014XCPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK014XCPLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -998.8,
+     -142.6,
+     16.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6E4 carries where the game places it"
+   },
+   "n": 8,
+   "stroke": 6,
+   "at": "2026-12-20T12:11:03Z"
+  }
+ ]
+}
