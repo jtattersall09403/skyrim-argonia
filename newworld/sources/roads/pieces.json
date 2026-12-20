@@ -153,8 +153,9 @@
     "deck": 17
    },
    "steps": {
-    "base": "Journey to Baan Malur.esp:SOMRHutDockSteps",
-    "model": "morrowind\\sheogorad\\dagon fel\\dockssteps.nif"
+    "base": "Journey to Baan Malur.esp:VLTExtStairs01Ash",
+    "model": "dungeons\\imperial\\exterior\\impextstairs01.nif",
+    "high": "+y"
    },
    "bridges": [
     {

@@ -405,6 +405,27 @@ def patch(G, P, skin, rid, spine, i: int, j: int, out: list, faults: list, bare:
                 bare.append([rid, round(float(c[0])), round(float(c[1])), round(hover / UPM, 2)])
                 continue
             out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid))
+    # each end of the paving frays: a smaller chunk half a step on past the last row, turned well off the line, so the
+    # paving ends ragged over the mud and never on the straight edge of its last row
+    mid = sorted(k for k in skin["chunks"] if k.startswith("ChunkM")) or large
+    for e, (t0, sgn) in enumerate(((0.0, -1.0), (float(sc[-1]), 1.0))):
+        R = rng(rid, i, j, e, "fray")
+        p = at_len(seg, sc, t0)
+        q = at_len(seg, sc, min(sc[-1], t0 + 1)) - at_len(seg, sc, max(0.0, t0 - 1))
+        u = q / max(1e-6, float(np.hypot(*q)))
+        nrm = np.array([-u[1], u[0]])
+        key = mid[int(R.integers(0, len(mid)))]
+        ch = next(c for c in P["chunks"] if c["key"] == key)
+        c = p + u * sgn * FRAY_ON + nrm * float(R.uniform(-1.0, 1.0)) * UPM
+        h = math.atan2(u[1], u[0]) + float(R.uniform(-FRAY_TURN, FRAY_TURN))
+        sc_ = float(R.uniform(*P["scale"]))
+        origin, rot, hover, _ = seat(G, ch, c, h, sc_)
+        if hover <= HOVER:
+            out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid))
+
+
+FRAY_ON = 1.2 * UPM              # a paving end's fraying chunk lies this far past the last row's middle
+FRAY_TURN = math.radians(50)     # and turns up to this far off the road's line
 
 
 def at_len(pts: np.ndarray, sc: np.ndarray, t: float) -> np.ndarray:
@@ -473,18 +494,23 @@ def bridge_steps(G, W: dict, br: dict, origin, rot, rid: str, out: list) -> None
     if not st:
         return
     c = collision(st["model"])
-    lp = np.zeros((64, 2))
-    lp[:, 0] = np.linspace(c.reshape(-1, 3)[:, 0].min(), 0.0, 64)
+    high = st.get("high", "-x")                  # the side of the piece its top tread is on
+    ax, sgn = (0 if high[1] == "x" else 1), (1.0 if high[0] == "+" else -1.0)
+    v = c.reshape(-1, 3)[:, ax]
+    lp = np.zeros((96, 2))
+    lp[:, ax] = np.linspace(v.max() if sgn > 0 else v.min(), 0.0, 96)
     tz = tops(c, lp)
     k = int(np.flatnonzero(~np.isnan(tz))[0])
-    edge, top = float(lp[k, 0]), float(np.nanmax(tz[k:k + 4]))   # the steps' high edge, along its -x end
+    edge, top = float(lp[k, ax]), float(np.nanmax(tz[k:k + 4]))   # the top tread's outer edge and height
     for _, p, zt, u in end_points(br, origin, rot):
         if zt - float(G.z(p[:1], p[1:2])[0]) <= DECK_STEP:
             continue
-        h = math.atan2(u[1], u[0])
-        r = pose_x(h, np.array([0.0, 0.0, 1.0]))
-        o = np.array([p[0] - u[0] * edge, p[1] - u[1] * edge, zt - top])
-        out.append(ref(st["base"], st["model"], o, r, 1.0, "road_steps", rid))
+        plus = -sgn * u                          # the piece's +axis in the world: its treads descend along u
+        h = math.atan2(plus[1], plus[0])
+        r = pose_x(h, np.array([0.0, 0.0, 1.0])) if ax == 0 else pose_for(h, np.array([0.0, 0.0, 1.0]))
+        o = np.array([p[0] - plus[0] * edge, p[1] - plus[1] * edge, zt - top])
+        out.append(ref(st["base"], st["model"], o, r, 1.0, "road_steps", rid,
+                       end=[round(float(p[0]), 1), round(float(p[1]), 1)]))
 
 
 def deck_under(G, br: dict, origin, rot) -> float:
@@ -910,7 +936,7 @@ def check_faults(G, P, refs: list[dict]) -> list[str]:
                 out.append(f"{at}: the land stands over its deck by {deck_under(G, br, o, rot) / UPM:.2f} m")
             for end, h in deck_ends(G, br, o, rot):
                 if h > DECK_STEP and not any(s["road"] == r["road"] and min(
-                        math.hypot(s["x"] - e[1][0], s["y"] - e[1][1]) for e in end_points(br, o, rot)) < 2.5 * UPM
+                        math.hypot(s.get("end", (s["x"], s["y"]))[0] - e[1][0], s.get("end", (s["x"], s["y"]))[1] - e[1][1]) for e in end_points(br, o, rot)) < 2.5 * UPM
                         for s in steps):
                     out.append(f"{at}: its deck's {end} end stands {h / UPM:.2f} m sheer over its bank")
     return out

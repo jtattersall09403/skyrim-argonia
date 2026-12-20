@@ -125,6 +125,10 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
 
 - A boat lies at water, afloat or drawn up on the bank's edge, never on dry grass; only a boat on its building rack
   at a boat-wright's bench stands ashore, by the bench.
+- Where the place's own ways meet open water (a landing, a fishing spot, the end of a lane at the shore), a jetty
+  runs out over the water from the place's own kit, or, for a mud-hut village, King of the Murkmire's mud-hut
+  walkways (`MudHutWalkway01`-`04`, `MudHutWalkwayPole`), deck a hand's breadth over the water, its shore end
+  meeting the lane. The world's road stages lay no jetty inside a place: its jetties are the place's.
 - A tree, palm or plant stands clear of every wall and rim by its trunk's width, read from the wall's real
   triangles, and one through a wall is moved clear.
 - Every way in shows harmless life by day within Skyrim's median nearest critter to a village (20.5 m,
