@@ -120,11 +120,14 @@ def edge_widths(navs: dict) -> dict:
     return out
 
 
-def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None, fit: float | None = None) -> dict:
+def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None, fit: float | None = None,
+          adj: dict | None = None, cen: dict | None = None) -> dict:
     """The shortest walk from triangle a (at point pa) to triangle b (at pb), straight across each triangle between the
     middles of the edges it crosses; with `fit`, only across edges a body of that radius passes (edge_widths).
-    {"yes": True, "length", "tris", "path", "steep": (rise, run), "points": the walk's turning points} or {"yes": False, "island": [triangles], "centres"}."""
-    adj, cen = neighbours(navs, pairs), centroids(navs)
+    {"yes": True, "length", "tris", "path", "steep": (rise, run), "points": the walk's turning points} or {"yes": False, "island": [triangles], "centres"}.
+    `adj` and `cen` (neighbours, centroids) are given by a caller that solves many walks over one mesh."""
+    adj = neighbours(navs, pairs) if adj is None else adj
+    cen = centroids(navs) if cen is None else cen
     wide = edge_widths(navs) if fit else {}
     pa = cen[a] if pa is None else np.asarray(pa, float)
     pb = cen[b] if pb is None else np.asarray(pb, float)

@@ -1,5 +1,6 @@
 """The dialogue review's steps on a small tree in a tmp dir."""
 import json
+from pathlib import Path
 
 import pytest
 
@@ -53,14 +54,88 @@ def test_resume_skips(tmp_path, tree, capsys):
     assert "skipped" in capsys.readouterr().out and (run / "all.json").read_text() == "[]"
 
 
-def test_gather_tolerates_ids(tmp_path, tree, capsys):
+def test_gather_keeps_only_flags_both_readers_agree_on(tmp_path, tree, capsys):
+    run = run_all(tmp_path, tree)
+    k = json.loads((run / "folded.json").read_text())[0]["key"]
+    main(["batch-read", "--run", str(run), "--size", "100"])
+    r1 = run / "r1"
+    (r1 / "read01.a.out").write_text(f"[{k}] | B01-personification | why\n  u 0002|B02|x\nu0003 | B05 | y\n"
+                                     "u0004 | taste | no rule\nu9999 | B03 | y\nnot a row\n")
+    (r1 / "read01.b.out").write_text(f"{k} | B01 | other why\nu0002 | B03 | x\n")
+    steps.gather(run)
+    flags = json.loads((r1 / "flags.json").read_text())
+    assert set(flags) == {k} and flags[k][0]["ban"] == "B01"
+    single = {(s["key"], s["ban"]) for s in json.loads((r1 / "single.json").read_text())}
+    assert single == {("u0002", "B02"), ("u0002", "B03"), ("u0003", "B05")}
+    out = capsys.readouterr().out
+    assert "1 rows with no listed rule dropped" in out and "unmatched" in out
+
+
+def test_gather_refuses_a_batch_read_once(tmp_path, tree):
+    run = run_all(tmp_path, tree)
+    main(["batch-read", "--run", str(run)])
+    (run / "r1" / "read01.a.out").write_text("u0001 | B01 | x\n")
+    with pytest.raises(SystemExit):
+        steps.gather(run)
+
+
+def test_reader_brief_carries_rules_and_knows(tmp_path, tree):
+    run = run_all(tmp_path, tree)
+    kn = tmp_path / "knows.md"
+    kn.write_text("- Argonian\n- Gideon\n")
+    main(["batch-read", "--run", str(run), "--knows", str(kn)])
+    t = (run / "r1" / "read01.txt").read_text()
+    assert "- B04: Name nothing the player cannot know yet" in t and "- Gideon" in t and "only by them" in t
+
+
+def test_run_folder_is_durable_and_named_by_the_tool(tmp_path, monkeypatch):
+    monkeypatch.setattr(steps, "STATE", tmp_path / "state")
+    assert steps.run_dir(None, "gideon") == tmp_path / "state" / "gideon"
+    with pytest.raises(SystemExit):
+        steps.run_dir(Path.home() / ".argonia/scratch/x/run", None)
+    with pytest.raises(SystemExit):
+        steps.run_dir(None, None)
+
+
+def _round(run, tree, n, flagged: dict, rewrites: dict):
+    main(["batch-read", "--run", str(run), "--round", str(n)])
+    rd = run / f"r{n}"
+    rows = "".join(f"{k} | {b} | w\n" for k, b in flagged.items())
+    for t in rd.glob("read[0-9]*.txt"):
+        t.with_suffix(".a.out").write_text(rows)
+        t.with_suffix(".b.out").write_text(rows)
+    main(["gather", "--run", str(run), "--round", str(n)])
+    main(["batch-rewrite", "--run", str(run), "--round", str(n)])
+    (rd / "rw01.out.json").write_text(json.dumps(rewrites))
+    main(["apply", "--run", str(run), "--tree", str(tree), "--round", str(n)])
+
+
+def test_rounds_read_changed_lines_only_and_stop(tmp_path, tree, capsys):
     run = run_all(tmp_path, tree)
     folded = json.loads((run / "folded.json").read_text())
-    k = folded[0]["key"]
-    (run / "read01.out").write_text(f"[{k}] | B01 | why\n  u 0002|B02|x\nu9999 | B03 | y\nnot a row\n")
-    steps.gather(run)
-    flags = json.loads((run / "flags.json").read_text())
-    assert set(flags) == {k, "u0002"} and "unmatched" in capsys.readouterr().out
+    only = [e for e in folded if e["text"] == "Only here."][0]["key"]
+    same = [e for e in folded if e["text"] == "The same line."][0]["key"]
+    _round(run, tree, 1, {only: "B05", same: "B53"}, {only: "Changed here.", same: "Changed once."})
+    cmap = json.loads((run / "r1" / "changed_map.json").read_text())
+    assert set(cmap) == {only, same} and len(cmap[same]["copies"]) == 4
+    assert main_rc(["verdict", "--run", str(run)]) == 3
+    _round(run, tree, 2, {only: "B05"}, {only: "Changed again."})
+    r2 = (run / "r2" / "read01.txt").read_text()
+    assert "Changed here." in r2 and "Spoken twice." not in r2          # only the changed lines are read again
+    assert "Changed again." in (tree / "newworld/story/talk/pl/a.tsv").read_text()
+    assert main_rc(["verdict", "--run", str(run)]) == 3                # 2 agreed, then 1: shrinking
+    _round(run, tree, 3, {only: "B05"}, {})
+    assert main_rc(["verdict", "--run", str(run)]) == 0                # 1 then 1: no shrink, stop
+    left = json.loads((run / "left.json").read_text())
+    assert [(r["key"], r["rule"], r["agreed"]) for r in left] == [(only, "B05", True)]
+
+
+def main_rc(argv):
+    try:
+        main(argv)
+    except SystemExit as e:
+        return e.code
+    return 0
 
 
 def test_apply_to_all_copies_and_moved(tmp_path, tree):
@@ -68,19 +143,18 @@ def test_apply_to_all_copies_and_moved(tmp_path, tree):
     folded = json.loads((run / "folded.json").read_text())
     same = [e for e in folded if e["text"] == "The same line."][0]["key"]
     only = [e for e in folded if e["text"] == "Only here."][0]["key"]
-    # a row shift in a.tsv: a new first row
     a = tree / "newworld/story/talk/pl/a.tsv"
     a.write_text("t.new\tNew row.\n" + a.read_text())
-    (run / "rw01.out.json").write_text(json.dumps({f"[{same}]": "Changed once.", only: "Changed too."}))
+    (run / "r1").mkdir()
+    (run / "r1" / "rw01.out.json").write_text(json.dumps({f"[{same}]": "Changed once.", only: "Changed too."}))
     main(["apply", "--run", str(run), "--tree", str(tree)])
-    ch = json.loads((run / "changed.json").read_text())
+    ch = json.loads((run / "r1" / "changed.json").read_text())
     assert len(ch) == 4 + 2
     assert "Changed once." in a.read_text() and "Changed too." in a.read_text()
     assert "Changed once." in (tree / "newworld/story/quests/main/q1.yaml").read_text()
     assert "Changed once." in (tree / "story/data/quest_lines/q1.json").read_text()
-    # resume: a second apply changes nothing
     main(["apply", "--run", str(run), "--tree", str(tree)])
-    assert len(json.loads((run / "changed.json").read_text())) == 6
+    assert len(json.loads((run / "r1" / "changed.json").read_text())) == 6
 
 
 def test_apply_refuses_changed_copy(tmp_path, tree):
@@ -88,25 +162,20 @@ def test_apply_refuses_changed_copy(tmp_path, tree):
     key = [e for e in json.loads((run / "folded.json").read_text()) if e["text"] == "Only here."][0]["key"]
     (tree / "newworld/story/talk/pl/a.tsv").write_text("t.two\tSomeone edited this.\n")
     (tree / "newworld/story/scenes/pl.yaml").write_text("place: pl\nscenes:\n- id: s1\n  lines:\n  - - a.1\n    - Edited.\n")
-    (run / "rw01.out.json").write_text(json.dumps({key: "New."}))
+    (run / "r1").mkdir()
+    (run / "r1" / "rw01.out.json").write_text(json.dumps({key: "New."}))
     main(["apply", "--run", str(run), "--tree", str(tree)])
-    assert len(json.loads((run / "refused.json").read_text())) == 2
-    assert json.loads((run / "changed.json").read_text()) == []
+    assert len(json.loads((run / "r1" / "refused.json").read_text())) == 2
+    assert json.loads((run / "r1" / "changed.json").read_text()) == []
 
 
-def test_batches_reread_status(tmp_path, tree, capsys):
+def test_status_prints_counts_only(tmp_path, tree, capsys):
     run = run_all(tmp_path, tree)
     main(["batch-read", "--run", str(run), "--size", "3"])
-    assert len(list(run.glob("read0*.txt"))) == 2
-    (run / "read01.out").write_text("u0001 | B01 | x\n")
-    main(["gather", "--run", str(run)])
-    main(["batch-rewrite", "--run", str(run), "--size", "2"])
-    assert json.loads((run / "rw01.json").read_text())["output_template"] == {"u0001": "new text"}
-    (run / "changed.json").write_text(json.dumps([{"id": "x", "old": "a", "new": "b"}]))
-    main(["reread", "--run", str(run)])
-    assert "OLD: a" in (run / "reread01.txt").read_text()
+    assert len(list((run / "r1").glob("read0*.txt"))) == 2
     main(["status", "--run", str(run)])
-    assert "Only here" not in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "r1: read batches 2" in out and "Only here" not in out
 
 
 OWING_QS = ("decides", "severity", "does_what", "for_whom", "how_long", "ends", "pays")

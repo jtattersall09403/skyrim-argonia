@@ -1,0 +1,64 @@
+# What a new player knows, and a gloss for each term a speaker may use outside it (talk_knows.py; talk-write).
+# The bar (story/design/quests/60-writing-and-lore.md, 45d): the player knows no Elder Scrolls lore beyond, at most,
+# having played Morrowind, and none of Argonia's. A term outside `player_knows` is said with its gloss in the same
+# line (bans.yaml B04). Glosses come first from here, then from the glossary (story/data/db/glossary_term.jsonl);
+# a gloss here wins where the glossary speaks of an earlier era.
+
+player_knows:
+  # peoples and provinces a Morrowind player has met (45d)
+  - Argonian
+  - Argonians
+  - Dunmer
+  - Dark Elf
+  - Imperial
+  - Imperials
+  - Nord
+  - Nords
+  - Khajiit
+  - Breton
+  - Redguard
+  - Altmer
+  - Bosmer
+  - Orc
+  - Tamriel
+  - Morrowind
+  - Skyrim
+  - Cyrodiil
+  - Black Marsh
+  - the Empire
+  - Dibella
+  - the Nine Divines
+
+glosses:
+  - term: rootworm
+    forms: [rootworm, rootworms, Underground Express]
+    gloss: a huge pale worm that swallows travellers whole and carries them through the tunnels under the Hist's roots
+    source: story/lore/topics/loading-facts.md:715; story/lore/gideon.md:80
+  - term: factor
+    forms: [factor, factors]
+    gloss: the agent who buys, sells and keeps the books for a trading company in a town
+    source: newworld/story/data/db/place_influence.jsonl (gideon, ord 3, the Company house)
+  - term: Topal Bay Company
+    forms: [Topal Bay Company, the Company]
+    gloss: the trading company of the harbour, with its house, master and factor in the town
+    source: newworld/story/data/db/place_influence.jsonl (gideon, ord 3)
+  - term: Xeech-Leel
+    forms: [Xeech-Leel]
+    gloss: the party that rules Argonia now, risen after the An-Xileel fell
+    source: story/lore/an-xileel.md:81
+  - term: An-Xileel
+    forms: [An-Xileel]
+    gloss: the old ruling party of Argonia, fallen after Umbriel and gone
+    source: story/lore/an-xileel.md:81
+  - term: Archwarden
+    forms: [Archwarden, Archwardens]
+    gloss: one of the officers the rulers keep over forts, roads, tolls and customs
+    source: story/lore/topics/guilds-and-orders.md:339
+  - term: Lukiul
+    forms: [Lukiul]
+    gloss: an Argonian raised in Imperial ways and trade, as most of Gideon's are
+    source: story/lore/gideon.md:68
+  - term: Saxhleel
+    forms: [Saxhleel]
+    gloss: the Argonians' own word for themselves
+    source: story/data/db/glossary_term.jsonl (term.argonian)

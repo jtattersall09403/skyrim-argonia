@@ -26,16 +26,30 @@ person who is also in a quest's cast says nothing in their own talk that the que
 
 ## The rules
 
-1. **Directions are routes, told the Morrowind way** (dialogue-write, "Directions as Morrowind gives them"). They are checked on paper against the world's data, never walked in the game. `talk.directions` answers what a stranger would ask this
-   person the way to: the place's head and those who serve (trade, beds, food), and the ways out. The brief gives each as a route from the place's way in (`approaches.json`): the fixed things passed
-   in order, what the person is by or the room they stay in, the road or water a way out follows and where it leads
-   (a far place no way leads to is left out). Its landmarks carry the names the place gives them: a building by the
-   name its door shows, a station by the one who works it ("Okeeh's cooking fire"), a landmark of `approaches.json`
-   by its name there. The writer tells each as dialogue-write sets out, with no "from here" (the speaker moves) and no list of everyone's bearing. The brief's route from the way in is the writer's map, never the words: the answer is heard anywhere in the place, inside a house too, so it sets each thing by the fixed things beside it and where each road leaves ("the market is south of the Weir-Warden's House, down by the jetty"; "the camp's path leaves from the fire"), never as the walk in ("you reach the town by the north road", "the path comes up from the south"). A person gives directions only where they know a way of their own (the ferry from the ferryman); the place's shared answer
-   gives the rest, and anyone it names by name gets their own answer, told from their own spot (dialogue-write section 4, "A line makes sense said by this person, here, now").
+1. **Directions are routes, told the Morrowind way** (dialogue-write, "Directions as Morrowind gives them"). They are
+   checked on paper against the world's data, never walked in the game. `talk.directions` answers what a stranger
+   would ask this person the way to: the place's head and those who serve (trade, beds, food), and the ways out. The
+   brief gives each as a walk measured on the place's built walking mesh from the person's own spot (the reach
+   tool's solver; `--built`, default this tree's built game files, else main's checked ones), told as legs between the
+   named things passed: each leg's heading, a word for how far, the thing and the side it stands on, then how the
+   target ends (the room the person keeps to, the road a way out follows). The named things are the place's own:
+   a building by the name its door shows, a court or square by its kit name, a station by the one who works it
+   ("Okeeh's cooking fire"), a landmark of `approaches.json` by its name there. A brief whose routes read "no walk
+   measured" is rebuilt once the place is built, never written from. The writer tells each route by its things in
+   order, the distance in words; a compass word alone only for something close; never "from here" and never a list of
+   everyone's bearing. A person gives directions only where they know a way of their own (the ferry from the
+   ferryman); the place's shared answer gives the rest, set by the fixed things beside each place and where each road
+   leaves, since it is heard anywhere, and anyone it names by name gets their own answer, told from their own spot
+   (dialogue-write section 4, "A line makes sense said by this person, here, now").
 2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Greetings
    follow dialogue-write section 2, split at relationship rank 1 into `talk.greet-stranger` and `talk.greet-friend`
    (Skyrim's Hello way). At most two warm address terms in all of a person's lines, none to a stranger.
+2a. **What the player knows.** The brief lists what a new player knows here (`newworld/story/talk/knows.yaml`
+   `player_knows`: the 45d bar, Morrowind-level knowledge and none of Argonia's, with the place's and region's names),
+   and each of the person's own terms outside it with a gloss from the lore (knows.yaml `glosses`, then the
+   glossary `story/data/db/glossary_term.jsonl`). The writer glosses such a term in the line that first says it, in
+   the speaker's voice, or leaves it out (bans.yaml B04). A term the person uses that has no gloss gets its row in
+   knows.yaml, with its lore source, before the brief is rebuilt.
 3. **Facts are the place's.** A person under an Owing, or who set or bought one, gets their own sentence from the table by dialogue-write ("A line about an Owing"), and the number and misdeed are added to their row in the place's people source so every line agrees. A line states only what the brief contains: the place record and notes, the person's
    own notes and ties, the named things near their spot, the gives, the quests. The writer adds no fact (dialogue-write, section 1); a line that needs one goes back to the record (place-people, the place record or the quest record), and the brief is rebuilt.
 4. **Names** (`story/design/quests/35-cast.md` §54, `86-never-reuse-names.md`) are place-people's; talk_check enforces them: at most a third of a place Verb-the-Noun, an image (water, reed, root, stone...) once a place, no
@@ -63,8 +77,11 @@ person who is also in a quest's cast says nothing in their own talk that the que
 8. **The place's idea is the frame.** Every person's lines sit inside the record's `idea` and `conflict` notes
    (the brief quotes them). Each person's `news` notes are theirs alone, told under `talk.news` (menu "Local news")
    in their own voice, from what they saw or were told; news never starts a quest (that is a rumour, rule 6). A person
-   speaks of their ties (friend, rival, debt) as their own notes say. A quarrel is told as dialogue-write, section 1, sets out; the two people of the record's `arrival` note carry
-   it in their greetings, so the player hears it from either.
+   speaks of their ties (friend, rival, debt) as their own notes say. A shared matter (the record's `conflict`, the
+   quarrel) is told in full only by the two people closest to it (their notes, trade and role share most of its
+   words; B68 allows a fact said by two or three, the shared answer being the third); every other brief names those two
+   and tells its speaker never to retell it, only to say in a clause where it touches their own life and who to ask.
+   A quarrel is told as dialogue-write, section 1, sets out.
 9. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all), and no "ask X" closing recurs across the place (`personality gimmicks` flags both).
 10. **Who runs the place, as each speaker sees it.** The brief's "Who runs the place" gives the record's influences
@@ -133,8 +150,13 @@ person who is also in a quest's cast says nothing in their own talk that the que
    place-people.
 3. **Briefs.** `python3 -m tools.argonia_world.personality check --place P` reads 0 faults first: every person
    has a sheet (place-people gives it). `python3 -m tools.argonia_world.talk_place briefs --place P
-   --out out/talk/P` (one per person; `brief --person ID` for one). Each brief contains who the person is, their
-   sheet (situation, attitude, cares, register) and their voice card, the place, the facts they tell and those they leave to an owner, where they stand, the directions they can give, the story here and their
+   --out out/talk/P` (one per person; `brief --person ID` for one; `--root TREE` reads another tree's place files,
+   `--built DIR` its built game files). A person with a spot always has "Where you stand" filled (an outdoor spot,
+   else the door into their room); the tool refuses a brief it cannot fill, and the fault goes to the place's
+   `people.jsonl`. Each brief contains who the person is, their
+   sheet (situation, attitude, cares, register) and their voice card, what a new player knows and the glosses of
+   their own terms, the place, the facts they tell and those they leave to an owner, where they stand, the routes
+   they can tell, the story here and their
    part in it, the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
    (both greetings and `talk.self`; the place, their work and directions where they have their own to say; the news where they have some; a rumour where they carry one, for the quest record), and **Already said near you**. The
    shared answer, `_place.tsv`, is written by its own writer from the record (step 4).

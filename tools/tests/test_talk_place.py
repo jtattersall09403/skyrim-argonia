@@ -1,6 +1,8 @@
-import json
 """Talk for a drafted place of the new world (talk-write): Teel-Fen Weir's talkers and speaker briefs."""
+import json
 import re
+
+import pytest
 
 from tools.argonia_world import talk_check, talk_place
 
@@ -53,7 +55,7 @@ def test_a_person_who_works_indoors_is_found_at_the_buildings_door():
     room = pl.indoors(okeeh)
     door_id = json.loads((talk_place.PLACES / "outpost-m13-m65" / "spaces" / room / "space.json").read_text())["door_from"]
     door = next(r for r in pl.refs if r["id"] == door_id)
-    assert not pl.outdoors(okeeh) and pl.spot(okeeh) == (door["pos"][0], door["pos"][1])
+    assert not pl.outdoors(okeeh) and pl.spot(okeeh)[:2] == (door["pos"][0], door["pos"][1])
 
 
 def test_a_building_named_with_its_own_article_is_never_the_the():
@@ -62,3 +64,68 @@ def test_a_building_named_with_its_own_article_is_never_the_the():
     phrases = [o["phrase"] for o in pl.landmarks if o["kind"] == "door"]
     assert "the Feather Exchange" in phrases and not any(p.startswith(("the The ", "The ")) for p in phrases)
     assert talk_place.the("Nolu-Jeel's House") == "Nolu-Jeel's House" and talk_place.the("other hut") == "the other hut"
+
+
+def _kit_place(tmp_path, monkeypatch, work=None):
+    """Teel-Fen Weir's records with a kit-built placement: one person works in a room whose door names it only by
+    `door.to_space` (no `door_from`), as Gideon's do."""
+    import shutil
+    root = tmp_path / "tree"
+    src = talk_place.Place(PID)
+    for sub in ("sources/people", "story/quests"):
+        (root / "newworld" / sub).mkdir(parents=True)
+    shutil.copy(src.people_src / f"{PID}.json", root / "newworld/sources/people")
+    shutil.copy(src.people_src / "lookups.json", root / "newworld/sources/people")
+    pdir = root / "newworld/places" / PID
+    (pdir / "spaces/exterior").mkdir(parents=True)
+    (pdir / "spaces/Hall").mkdir()
+    (pdir / "spaces/Hall/space.json").write_text(json.dumps({"name": "Weir Hall", "kit": {"room": "Hall"}}))
+    refs = [{"id": "d1", "kind": "door", "pos": [100.0, 200.0, 5.0], "door": {"to_space": "Hall"}},
+            {"id": "c1", "pos": [3000.0, 200.0, 5.0], "kit": {"section": "Ground Fish court"}},
+            {"id": "c2", "pos": [3200.0, 260.0, 5.0], "kit": {"section": "Public Fish court"}}]
+    (pdir / "spaces/exterior/refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in refs))
+    people = [p["id"] for p in src.people]
+    rows = [{"id": people[0], "work": work if work is not None else {"space": "Hall"}}]
+    (pdir / "people.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    pl = talk_place.Place(PID, w=src.w, root=root)
+    return pl, pl.by_id[people[0]]
+
+
+def test_a_kit_room_worker_stands_at_the_door_that_leads_in(tmp_path, monkeypatch):
+    pl, p = _kit_place(tmp_path, monkeypatch)
+    assert pl.spot(p["id"]) == (100.0, 200.0, 5.0)
+    text = talk_place.brief(pl, p)
+    stand = text.split("## Where you stand")[1].split("##")[0]
+    assert "you keep to the Weir Hall" in stand and "the Fish court" in stand
+
+
+def test_a_brief_with_an_empty_stand_is_refused(tmp_path, monkeypatch):
+    pl, p = _kit_place(tmp_path, monkeypatch, work={"space": "NoSuchRoom"})
+    with pytest.raises(SystemExit, match="refused"):
+        talk_place.brief(pl, p)
+
+
+def test_a_route_has_landmark_legs_with_sides(tmp_path, monkeypatch):
+    pl, p = _kit_place(tmp_path, monkeypatch)
+    pl.landmarks = [{"ref": "a", "kind": "door", "phrase": "the Weir Hall", "weight": 9, "x": 1000.0, "y": 300.0},
+                    {"ref": "b", "kind": "court", "phrase": "the Fish court", "weight": 7, "x": 3000.0, "y": -300.0},
+                    {"ref": "c", "kind": "court", "phrase": "the far yard", "weight": 7, "x": 3000.0, "y": 9000.0}]
+    legs = pl.legs([(0.0, 0.0), (2000.0, 0.0), (4000.0, 0.0)])
+    assert [(h["phrase"], h["side"]) for h in legs] == [("the Weir Hall", "left"), ("the Fish court", "right")]
+    assert round(legs[1]["m"]) == round(2000 / talk_place.UNITS_M)
+
+
+def test_player_knows_list_and_glosses():
+    from tools.argonia_world import talk_knows
+    sec = "\n".join(talk_knows.section("The factor rode the rootworm; the Lukiul and the Argonian laughed.",
+                                         "Gideon", "Blackwood"))
+    assert "Argonian" in sec.split("\n")[1] and "Gideon" in sec.split("\n")[1]
+    assert "factor:" in sec and "rootworm:" in sec and "Lukiul:" in sec and "  - Argonian:" not in sec
+    assert not talk_knows.terms_in("the company of friends", talk_knows.player_knows("X"))
+
+
+def test_a_shared_matter_goes_to_the_closest_two_and_the_rest_are_pointed():
+    pl = _place()
+    p0 = pl.people[0]
+    tellers = pl.matter_tellers(f"{p0['name']} quarrels over {p0.get('trade') or 'the weir'}")
+    assert len(tellers) == talk_place.MATTER_TELLERS and p0["id"] in tellers

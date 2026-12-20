@@ -9,9 +9,15 @@ come from the quest record. Each brief is built from records alone:
   every note) and the race's voice card (dialogue-write/voices.md);
 - the place: its record and notes, its region and culture, its dangers and gives (the new world's database,
   `newworld/story/data`, through tools/argonia_world/db.py);
-- where the person stands: the named things near their work spot (the place's exterior refs, named by
-  talk_route.LANDMARK from their base's model) with a compass point and a word for how far, never a count;
-- directions: to the place's other people and named things, to the places nearest, and by the travel network;
+- where the person stands: the named things near their spot (the place's exterior refs, named by talk_route.LANDMARK
+  from their base's model; each building by the name its door shows; each court and square of a kit-built place by
+  its kit name) with a compass point and a word for how far, never a count; a person with a spot always has it filled;
+- directions: from the person's own spot to the place's head, those who serve and each way out, each a walk measured
+  on the place's built walking mesh (tools/places/reach.py, the reach tool's own solver), told as legs between the
+  named things passed, each with its side and a word for how far;
+- what a new player knows here (talk_knows.py): the player-knows list, and a gloss from the lore for each of the
+  person's own terms outside it;
+- a shared matter (the place's quarrel): told in full by the speakers nearest it, the rest pointed to them;
 - the story: every quest anchored at or placing people in the place, and for a quest person their knowledge;
 - the echo window (the place is one window: the player hears its people one after another): each fact of the place
   has one holder, the person whose work or story it belongs to; the others are pointed to the holder.
@@ -24,6 +30,8 @@ place's formids.json).
     python3 -m tools.argonia_world.talk_place talkers --place outpost-m6-m66
     python3 -m tools.argonia_world.talk_place briefs  --place outpost-m6-m66 --out DIR   # one BRIEF per talker
     python3 -m tools.argonia_world.talk_place brief   --place outpost-m6-m66 --person ID --out BRIEF.md
+      [--root TREE]   the tree whose place files and records are read (default this one)
+      [--built DIR]   the built game files whose walking mesh measures the routes (as reach's --out)
 """
 from __future__ import annotations
 
@@ -37,7 +45,7 @@ from pathlib import Path
 
 import yaml
 
-from tools.argonia_world import db, personality
+from tools.argonia_world import db, personality, talk_knows
 from tools.argonia_world import talk_route as tr
 
 NW = db.REPO / "newworld"
@@ -56,6 +64,12 @@ LANDMARK_BY = 25          # metres: a person is "by" the named thing nearest the
 NEAR_THINGS = 4          # named things told round a person's work spot
 NEAR_PLACES = 4          # nearest places told
 RUMOUR_TELLERS = 2       # a quest rumour is carried by at most this many people of a place (talk-write rule 5)
+# a shared matter (the quarrel) is told in full by this many speakers, the rest pointed to them: the owner's rule B68
+# (dialogue-write/bans.yaml: "a lore fact said by two or three is fine") puts the most at two speakers plus the shared
+# answer, three tellings in all
+MATTER_TELLERS = 2
+LEG_PASS_M = 15           # metres: a named thing this near the walked line is passed (a street's width either side)
+LEGS = tr.MAX_LEGS        # Morrowind gives two to four legs; a told route never has more
 
 # Which of the place's notes belongs to whom: a note aspect to the roles whose work or standing it is, first match.
 HOLDER = {
@@ -120,22 +134,27 @@ def the(name: str) -> str:
 class Place:
     """One drafted place's talk inputs, read from the committed place files and the new world's database."""
 
-    def __init__(self, pid: str, w=None) -> None:
+    def __init__(self, pid: str, w=None, root: Path | None = None, built: Path | None = None) -> None:
         self.pid = pid
-        src = PEOPLE_SRC / f"{pid}.json"
+        self.nw = Path(root or db.REPO) / "newworld"
+        self.people_src, self.places, self.quests_dir = (self.nw / "sources/people", self.nw / "places",
+                                                         self.nw / "story/quests")
+        self.built = built
+        self._walk = None
+        src = self.people_src / f"{pid}.json"
         if not src.exists():
             raise SystemExit(f"{pid}: no people source {src.relative_to(db.REPO)} (run place-people first)")
         self.src = json.loads(src.read_text())
-        self.w = w if w is not None else db.open(NW)
+        self.w = w if w is not None else db.open(self.nw)
         self.rec = self.w.query("SELECT * FROM place WHERE id = ?", pid)
         if not self.rec:
             raise SystemExit(f"{pid}: no place record")
         self.rec = dict(self.rec[0])
-        lk = json.loads((PEOPLE_SRC / "lookups.json").read_text())
+        lk = json.loads((self.people_src / "lookups.json").read_text())
         self.race_name = {r["id"]: r["name"] for r in lk.get("race", [])}
-        self.placement = {r["id"]: r for r in _jsonl(PLACES / pid / "people.jsonl")}
-        self.refs = _jsonl(PLACES / pid / "spaces/exterior/refs.jsonl")
-        self.quest_spots = _jsonl(PLACES / pid / "quests.jsonl")
+        self.placement = {r["id"]: r for r in _jsonl(self.places / pid / "people.jsonl")}
+        self.refs = _jsonl(self.places / pid / "spaces/exterior/refs.jsonl")
+        self.quest_spots = _jsonl(self.places / pid / "quests.jsonl")
         self.people = []
         for p in self.src.get("people", []):
             if p.get("status", "alive") != "alive":
@@ -180,13 +199,18 @@ class Place:
     def _landmarks(self) -> list[dict]:
         bases = _bundle_bases(self.pid)
         out: list[dict] = []
-        f = PLACES / self.pid / "approaches.json"
+        f = self.places / self.pid / "approaches.json"
         named = {ref: lm["name"] for lm in (json.loads(f.read_text()).get("landmarks", []) if f.exists() else [])
                  for ref in lm.get("refs", [])}
         for r in self.refs:
             mm = r.get("map_marker")
             if mm and mm.get("Name"):
                 continue                      # the place itself, never a waypoint (talk_route OWN)
+            if r["id"] in named:              # the place's own landmark, whatever its model
+                if not any(o["phrase"] == named[r["id"]] for o in out):
+                    out.append({"ref": r["id"], "kind": "named", "phrase": named[r["id"]], "weight": 10,
+                                "x": r["pos"][0], "y": r["pos"][1]})
+                continue
             b = bases.get(r.get("base"), {})
             s = f"{b.get('model') or ''} {b.get('edid') or ''} {r.get('edid') or ''}".lower()
             if not s.strip() or tr.NOT_LANDMARK.search(s):
@@ -204,13 +228,13 @@ class Place:
         # station by its worker; each stands in for the generic piece it sits in
         refs = {r["id"]: r for r in self.refs}
         own: list[dict] = []
-        for sp in sorted((PLACES / self.pid / "spaces").glob("*/space.json")):
+        for sp in sorted((self.places / self.pid / "spaces").glob("*/space.json")):
             d = json.loads(sp.read_text())
-            door = refs.get(d.get("door_from") or "")
-            if door and d.get("name"):
+            door = refs.get(d.get("door_from") or "") or self.room_door(sp.parent.name)
+            if door and d.get("name") and not any(o["phrase"] == the(d["name"]) and o["kind"] == "door" for o in own):
                 own.append({"ref": door["id"], "kind": "door", "phrase": the(d["name"]), "weight": 9,
                             "x": door["pos"][0], "y": door["pos"][1]})
-        pj = PLACES / self.pid / "place.json"
+        pj = self.places / self.pid / "place.json"
         found = (json.loads(pj.read_text()).get("stations") or {}).get("found", {}) if pj.exists() else {}
         for kind, ids in found.items():
             for sid in ids:
@@ -222,6 +246,18 @@ class Place:
                 who = [p for p in self.people if trade and trade in (p.get("trade") or "").lower()]
                 own.append({"ref": sid, "kind": "station", "phrase": f"{who[0]['name']}'s {word}" if len(who) == 1
                             else f"the {word}", "weight": 8, "x": x, "y": y})
+        # a kit-built place's courts, squares and passages: the kit's own name for each ground piece ("Ground Fish
+        # court", "Public Fish court"), at the middle of its pieces
+        courts: dict[str, list] = {}
+        for r in self.refs:
+            sec = (r.get("kit") or {}).get("section") or ""
+            m = re.match(r"(?:Ground|Public) (.+)$", sec)
+            if m and r.get("pos"):
+                courts.setdefault(m.group(1), []).append(r)
+        for name, rs in sorted(courts.items()):
+            x = sum(r["pos"][0] for r in rs) / len(rs)
+            y = sum(r["pos"][1] for r in rs) / len(rs)
+            own.append({"ref": rs[0]["id"], "kind": "court", "phrase": the(name), "weight": 7, "x": x, "y": y})
         # a generic piece beside one the place names is that same thing: the place's name stands for it
         out = [o for o in out if (o["ref"] in named or not any(math.hypot(o["x"] - n["x"], o["y"] - n["y"]) < OWN_NAME_R
                                                                 for n in own))
@@ -231,10 +267,22 @@ class Place:
         # a generic piece of a kind the place names elsewhere is "the other" one ("the other hut")
         for o in out:
             word = o["phrase"].split()[-1].lower()
-            if o["kind"] not in ("door", "station") and o["ref"] not in named and any(
+            if o["kind"] not in ("door", "station", "court") and o["ref"] not in named and any(
                     n["phrase"].split()[-1].lower() == word for n in own):
                 o["phrase"] = f"the other {word}"
         return out
+
+    def room_door(self, space: str) -> dict | None:
+        """The exterior door that leads into a room: its space's `door_from`, else the door whose `door.to_space`
+        names it (a kit-built place's doors)."""
+        f = self.places / self.pid / "spaces" / str(space) / "space.json"
+        d = json.loads(f.read_text()).get("door_from") if f.exists() else None
+        ref = next((r for r in self.refs if r["id"] == d), None) if d else None
+        return ref or next((r for r in self.refs if ((r.get("door") or {}).get("to_space")) == space), None)
+
+    def has_spot(self, pid: str) -> bool:
+        pl = self.placement.get(pid) or {}
+        return bool(pl.get("work") or pl.get("bed") or pl.get("routine"))
 
     def spot(self, pid: str) -> tuple[float, float] | None:
         """Where the person is by day, in the exterior's units: their work spot, else the longest of their daytime
@@ -247,15 +295,13 @@ class Place:
             if at.get("space", "exterior") != "exterior":
                 continue
             if at.get("pos"):
-                return at["pos"][0], at["pos"][1]
+                return tuple(at["pos"][:3])
             ref = next((r for r in self.refs if r["id"] == at.get("ref")), None)
             if ref:
-                return ref["pos"][0], ref["pos"][1]
+                return tuple(ref["pos"][:3])
         room = self.indoors(pid)
-        f = PLACES / self.pid / "spaces" / str(room) / "space.json"
-        door = json.loads(f.read_text()).get("door_from") if room and f.exists() else None
-        ref = next((r for r in self.refs if r["id"] == door), None)
-        return (ref["pos"][0], ref["pos"][1]) if ref else None
+        ref = self.room_door(room) if room else None
+        return (ref["pos"][0], ref["pos"][1], ref["pos"][2]) if ref else None
 
     def outdoors(self, pid: str) -> bool:
         pl = self.placement.get(pid) or {}
@@ -264,7 +310,7 @@ class Place:
                                                             if 6 <= r.get("start", 0) < 20)] if a)
 
     def space_name(self, space: str) -> str:
-        f = PLACES / self.pid / "spaces" / space / "space.json"
+        f = self.places / self.pid / "spaces" / space / "space.json"
         return (json.loads(f.read_text()).get("name") if f.exists() else None) or space
 
     def indoors(self, pid: str) -> str | None:
@@ -287,7 +333,7 @@ class Place:
         return out
 
     def ways(self) -> list[dict]:
-        f = PLACES / self.pid / "approaches.json"
+        f = self.places / self.pid / "approaches.json"
         return json.loads(f.read_text()).get("ways", []) if f.exists() else []
 
     def passed(self, a: tuple[float, float], b: tuple[float, float]) -> list[str]:
@@ -304,17 +350,16 @@ class Place:
                 seen.add(o["phrase"])
         return [p for _, p in sorted(out)][:3]
 
-    def routes(self, person: dict) -> list[str]:
-        """What a stranger would ask this person the way to, each a route from the place's way in: the place's head
-        (its wealthiest person) and those who serve (trade, beds, food), by the fixed things passed in order and what
-        they are by or the room they keep to; then each way out by the road or water it follows and the place it leads to (a far place no way leads
-        to is left out)."""
-        ways = self.ways()
-        if not ways:
-            return []
-        start = ways[0]
-        sx, sy = start["threshold"]
-        L = [f"- the way in: {start['name']}, which comes in {self.by_what((sx, sy))[2:] or 'at the edge of the place'}"]
+    def walk(self) -> "Walk | None":
+        """The place's built walking mesh, read once (None when no built game files were given)."""
+        if self._walk is None and self.built is not None:
+            self._walk = Walk(self.pid, self.built)
+        return self._walk
+
+    def targets(self, person: dict) -> list[tuple[str, tuple, str, str | None]]:
+        """What a stranger asks this person the way to: (label, the point, how it ends, its ref when a door): the
+        place's head (its wealthiest person) and those who serve (trade, beds, food), then each way in and out."""
+        out = []
         wealth = {p["id"]: p.get("wealth") or "" for p in self.people}
         head = max(self.people, key=lambda p: wealth[p["id"]])["id"] if self.people else None
         for o in self.people:
@@ -323,16 +368,105 @@ class Place:
             oxy = self.spot(o["id"])
             if not oxy:
                 continue
-            past = self.passed((sx, sy), oxy)
-            end = (f"in {the(self.space_name(self.indoors(o['id'])))}" if not self.outdoors(o["id"])
-                   else self.by_what(oxy)[2:] or "there")
-            L.append(f"- to {o['name']} ({o.get('trade')}): from {start['name']}, go "
-                     f"{tr.compass(oxy[0] - sx, oxy[1] - sy, 8)}" + (f" past {', '.join(past)}" if past else "")
-                     + f"; {o['name']} is {end}")
-        for w in ways:
+            inside = not self.outdoors(o["id"])
+            end = (f"in {the(self.space_name(self.indoors(o['id'])))}" if inside else self.by_what(oxy)[2:] or "there")
+            door = self.room_door(self.indoors(o["id"])) if inside else None
+            out.append((f"{o['name']} ({o.get('trade')})", oxy, f"{o['name']} is {end}", door["id"] if door else None))
+        for w in self.ways():
             to = self.way_to(w)
             at = self.by_what(tuple(w["threshold"]))[2:]
-            L.append(f"- out by {w['name']} ({w['kind']})" + (f", to {to}" if to else "") + (f"; it leaves {at}" if at else ""))
+            out.append((f"out by {w['name']} ({w['kind']})" + (f", to {to}" if to else ""), tuple(w["threshold"]),
+                        f"{w['name']} leaves " + (at or "the place there"), None))
+        return out
+
+    def legs(self, pts: list, start_ref: str | None = None, end_ref: str | None = None) -> list[dict]:
+        """The named things a walk along `pts` passes, in order, each with its side and how far along: those within
+        LEG_PASS_M of the walked line, past its first and short of its last few metres; at most LEGS, the most
+        notable kept in order."""
+        seg = [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+        along, tot = [0.0], 0.0
+        for a, b in seg:
+            tot += math.hypot(b[0] - a[0], b[1] - a[1])
+            along.append(tot)
+        hits = {}
+        for o in self.landmarks:
+            if o["ref"] in (start_ref, end_ref):
+                continue
+            best = None
+            for i, (a, b) in enumerate(seg):
+                dx, dy = b[0] - a[0], b[1] - a[1]
+                ll = dx * dx + dy * dy
+                t = 0.0 if ll == 0 else max(0.0, min(1.0, ((o["x"] - a[0]) * dx + (o["y"] - a[1]) * dy) / ll))
+                px, py = a[0] + t * dx, a[1] + t * dy
+                d = math.hypot(o["x"] - px, o["y"] - py)
+                if best is None or d < best[0]:
+                    side = "left" if dx * (o["y"] - a[1]) - dy * (o["x"] - a[0]) > 0 else "right"
+                    best = (d, along[i] + t * math.sqrt(ll), side, (dx, dy))
+            d, at, side, _ = best
+            if d / UNITS_M < LEG_PASS_M and 5 * UNITS_M < at < tot - 5 * UNITS_M:
+                if o["phrase"] not in hits or d < hits[o["phrase"]]["d"]:
+                    hits[o["phrase"]] = {"phrase": o["phrase"], "at": at, "side": side, "d": d, "weight": o["weight"]}
+        legs = sorted(hits.values(), key=lambda h: h["at"])
+        if len(legs) > LEGS:
+            keep = sorted(sorted(legs, key=lambda h: (-h["weight"], h["at"]))[:LEGS], key=lambda h: h["at"])
+            legs = keep
+        prev = 0.0
+        for h in legs:
+            h["m"] = (h["at"] - prev) / UNITS_M
+            prev = h["at"]
+        return legs
+
+    def heading(self, pts: list, frm: float, to: float) -> str:
+        """The compass point of the walk between two distances along it."""
+        def at(dist):
+            run = 0.0
+            for a, b in zip(pts, pts[1:]):
+                L = math.hypot(b[0] - a[0], b[1] - a[1])
+                if run + L >= dist and L > 0:
+                    t = (dist - run) / L
+                    return a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])
+                run += L
+            return pts[-1][0], pts[-1][1]
+        p, q = at(frm), at(to)
+        return tr.compass(q[0] - p[0], q[1] - p[1], 8)
+
+    def route_of(self, person: dict, target: tuple, start_ref: str | None, end_ref: str | None) -> dict | None:
+        """One measured route from the person's spot: {"m": metres walked, "legs": [...], "last": metres after the
+        last leg}, or None when the walk cannot be measured."""
+        wk = self.walk()
+        xy = self.spot(person["id"])
+        if wk is None or not xy:
+            return None
+        pts = wk.path(xy, target, start_ref, end_ref)
+        if not pts:
+            return None
+        tot = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+        legs = self.legs(pts, start_ref, end_ref)
+        prev = 0.0
+        for h in legs:
+            h["heading"] = self.heading(pts, prev, h["at"])
+            prev = h["at"]
+        return {"m": tot / UNITS_M, "legs": legs, "last": (tot - prev) / UNITS_M,
+                "last_heading": self.heading(pts, prev, tot)}
+
+    def routes(self, person: dict) -> list[str]:
+        """The routes this person can tell, each from their own spot, measured on the place's walking mesh: the legs
+        between the named things passed (heading, how far, the thing and its side), then how the target ends. With
+        no built walking mesh read, each target alone, marked unmeasured, for the brief to be rebuilt."""
+        L = []
+        xy = self.spot(person["id"])
+        own_door = self.room_door(self.indoors(person["id"])) if xy and not self.outdoors(person["id"]) else None
+        for label, target, end, door in self.targets(person):
+            r = self.route_of(person, target, own_door["id"] if own_door else None, door)
+            if r is None:
+                L.append(f"- to {label}: no walk measured (no built walking mesh read, or no spot): {end}")
+                continue
+            if not r["legs"]:
+                L.append(f"- to {label}: {how_far(r['m'])}, {r['last_heading']}, with no named thing between; {end}")
+                continue
+            legs = "; then ".join(f"{h['heading']} {how_far(h['m'])} to {h['phrase']} (on your {h['side']})"
+                                 for h in r["legs"])
+            L.append(f"- to {label}: {legs}; then {r['last_heading']} {how_far(r['last'])}: {end}")
         return L
 
     def way_to(self, w: dict) -> str | None:
@@ -356,7 +490,7 @@ class Place:
     # --- the story -------------------------------------------------------------------------------------------
     def _quests(self) -> list[dict]:
         out = []
-        for p in sorted(QUESTS.rglob("*.yaml")):
+        for p in sorted(self.quests_dir.rglob("*.yaml")):
             q = yaml.safe_load(p.read_text()) or {}
             places = {q.get("settlement"), *(q.get("anchorPlaces") or [])}
             placed = [s for s in self.quest_spots if s.get("quest") == q.get("id")]
@@ -409,6 +543,20 @@ class Place:
             out[q["id"]] = [p["id"] for p in free[:RUMOUR_TELLERS]]
         return out
 
+    def matter_tellers(self, matter: str) -> list[str]:
+        """Who tells a shared matter in full: the MATTER_TELLERS people closest to it, by the words of the matter
+        their own notes, trade and role share with it (names and long words), the place's head first on a tie;
+        everyone else is pointed to them."""
+        words = {w.lower() for w in re.findall(r"[A-Za-z][\w'-]{4,}", matter)}
+        wealth = {p["id"]: p.get("wealth") or "" for p in self.people}
+
+        def near(p):
+            own = " ".join([p.get("name") or "", p.get("trade") or "", p.get("role") or "",
+                            *(n.get("text") or "" for n in p.get("notes", []))])
+            return len(words & {w.lower() for w in re.findall(r"[A-Za-z][\w'-]{4,}", own)})
+        ranked = sorted(self.people, key=lambda p: (-near(p), -(p["id"] == max(wealth, key=wealth.get)), p["id"]))
+        return [p["id"] for p in ranked[:MATTER_TELLERS]]
+
     def news_for(self, person: dict) -> list[str]:
         """The local news this person tells: their `news` notes (docs/design/town-character.md), theirs alone here."""
         return [n["text"] for n in person.get("notes", []) if n.get("aspect") == "news"]
@@ -429,6 +577,53 @@ class Place:
         return out
 
 
+class Walk:
+    """A place's built walking mesh, loaded once (tools/places/check.load without the stock, which routes need not
+    read), and the reach tool's own solver over it, its neighbours and centres computed once for many walks."""
+
+    def __init__(self, pid: str, built: Path) -> None:
+        from tools.places import check as C, reach as R
+        from tools.places.stock import verify as sv
+        real, sv.load = sv.load, (lambda *a, **k: None)
+        try:
+            self.ctx = C.load(pid, Path(built))
+        finally:
+            sv.load = real
+        self.R, self.idx = R, C.nav_index(self.ctx)
+        self.pairs = C.door_pairs(self.ctx)
+        self.adj, self.cen = R.neighbours(self.ctx["navs"], self.pairs), R.centroids(self.ctx["navs"])
+        zs = [r["pos"][2] for r in self.ctx["plan"]["refs"] if r.get("pos") and r.get("space") == "exterior"]
+        self.z0 = sorted(zs)[len(zs) // 2] if zs else 0.0
+
+    def tri(self, p: tuple, ref: str | None):
+        """The triangle a point stands on: a door's own link where a ref is given, else the mesh at the point, with
+        a wider net for a spot just off the mesh (a stall's counter, a step)."""
+        if ref:
+            try:
+                self.R.point(self.ctx, ref, "exterior")
+                t = self.R.door_link(self.ctx, ref)
+                if t:
+                    return t
+            except SystemExit:
+                pass
+        q = (p[0], p[1], p[2] if len(p) > 2 else self.z0)
+        for plan_tol, z_tol in ((96.0, 128.0), (400.0, 400.0), (400.0, 4000.0)):
+            t = self.idx.at("exterior", q, plan_tol, z_tol)
+            if t:
+                return t
+        return None
+
+    def path(self, a: tuple, b: tuple, ra: str | None = None, rb: str | None = None) -> list | None:
+        ta, tb = self.tri(a, ra), self.tri(b, rb)
+        if ta is None or tb is None:
+            return None
+        import numpy as np
+        pa = np.asarray((a[0], a[1], a[2] if len(a) > 2 else self.z0), float)
+        pb = np.asarray((b[0], b[1], b[2] if len(b) > 2 else self.z0), float)
+        r = self.R.solve(self.ctx["navs"], self.pairs, ta, tb, pa, pb, adj=self.adj, cen=self.cen)
+        return r["points"] if r.get("yes") else None
+
+
 def brief(pl: Place, person: dict) -> str:
     notes = pl.notes()
     reg, cul = pl.region(), pl.culture(person.get("culture_id"))
@@ -445,6 +640,9 @@ def brief(pl: Place, person: dict) -> str:
         if n.get("aspect") != "news":   # told under talk.news below
             L.append(f"- {n.get('aspect')}: {n.get('text')}")
     L += [f"- voice card: {voice_row(race)}", ""]
+    told = " ".join([person.get("trade") or "", person.get("role") or "", *(n.get("text") or "" for n in
+                     person.get("notes", [])), *(str(c.get("knowledge") or "") for _, c in pl.quest_roles(person))])
+    L += talk_knows.section(told, pl.rec["name"], pl.region().get("name"))
     L += personality.brief_section(person.get("personality"))
     L += ["## The place", f"- {rec['name']} ({rec['place_kind_id']}, {rec['status']}, held by {rec.get('held_by')}):"
           f" {rec['summary']}",
@@ -467,7 +665,14 @@ def brief(pl: Place, person: dict) -> str:
     if idea:
         L += ["## The place's idea (every line of yours sits inside it; from its record)", f"- {idea}"]
         if conflict:
-            L.append(f"- the quarrel here: {conflict}")
+            tellers = pl.matter_tellers(conflict)
+            if person["id"] in tellers:
+                L.append(f"- the quarrel here (yours to tell in full: you are one of the {len(tellers)} closest to it): "
+                         f"{conflict}")
+            else:
+                L.append("- the quarrel here is told by " + " and ".join(pl.by_id[t]["name"] for t in tellers)
+                         + ": never retell it; where it touches your own life say only that, in a clause, and who"
+                         " to ask")
         L.append("")
     L += ["## Facts you hold (yours to tell)"]
     L += [f"- place.{a}: {tr.in_words(notes[a])}" for a in mine if a in notes] or ["- (none of the place's; your own"
@@ -481,12 +686,19 @@ def brief(pl: Place, person: dict) -> str:
     xy = pl.spot(person["id"])
     L += ["## Where you stand"]
     if xy:
-        L += [f"- near your work spot: {t}" for t in pl.around(xy)]
+        if not pl.outdoors(person["id"]):
+            L.append(f"- you keep to {the(pl.space_name(pl.indoors(person['id'])))}; outside its door:")
+        L += [f"- near your spot: {t}" for t in pl.around(xy)]
+    elif pl.has_spot(person["id"]):
+        raise SystemExit(f"{person['name']} ({person['id']}): has a spot in people.jsonl but none could be found "
+                         f"outside (no exterior position, and no door leads into their room): the brief is refused "
+                         f"until the place's files give one")
     else:
         L.append("- no placement for this person in people.jsonl")
-    L += ["", "## Routes you can tell (talk.directions: what a stranger would ask you for, each told as a route by the "
-          "fixed things in order, a plain compass word only where it helps; never a list of everyone's bearing, never "
-          "\"from here\")"]
+    L += ["", "## Routes you can tell (talk.directions: what a stranger would ask you for; each walked from your spot "
+          "on the place's walking mesh, as legs between the named things passed, each with its side and how far. Tell "
+          "a route by those things in order, the distance in words; never a compass word alone for anything not "
+          "close, never a list of everyone's bearing)"]
     L += pl.routes(person) or ["- (no way into the place is recorded: say so, never invent one)"]
     L.append("")
     L += ["## The story here"]
@@ -536,12 +748,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--place", required=True)
     ap.add_argument("--person")
     ap.add_argument("--out")
+    ap.add_argument("--root", type=Path, default=None, help="the tree whose place files and records are read")
+    ap.add_argument("--built", default="auto", help="built game files for the routes (reach's --out); auto: this "
+                    "tree's, else main's checked ones; none: no routes measured")
     a = ap.parse_args(argv)
     from tools.argonia_world.talk_check import always_hostile
     if always_hostile(a.place):
         print(f"{a.place}: its people are always hostile by the records (place_danger disposition hostile): no talkers, no briefs")
         return 0
-    pl = Place(a.place)
+    built = None
+    if a.cmd != "talkers" and a.built != "none":
+        from tools.places import check as C, reach as R
+        built, said = R.built_out(a.place, None if a.built == "auto" else Path(a.built), C.B.OUT)
+        print(f"talk_place: {said or ('routes walked on ' + str(built))}", file=sys.stderr)
+    pl = Place(a.place, root=a.root, built=built)
     if a.cmd == "talkers":
         hold = pl.holders()
         for p in pl.people:
