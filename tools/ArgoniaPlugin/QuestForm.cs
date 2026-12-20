@@ -1394,7 +1394,8 @@ static class QuestForm
         Surface.Bases(c.Mods);
         var refs = c.Mods.SelectMany(m => m.Cells.Records.SelectMany(x => x.SubBlocks).SelectMany(x => x.Cells)).Where(x => x.FormKey == cell)
             .SelectMany(x => x.Persistent.Concat(x.Temporary)).OfType<IPlacedObjectGetter>().GroupBy(o => o.FormKey).Select(g => g.Last()).Where(o => o.Placement != null);
-        return Surface.UnderRefs(refs, assets, p.X, p.Y, everyCrossing: true);
+        try { return Surface.UnderRefs(refs, assets, p.X, p.Y, everyCrossing: true, strict: true); }
+        catch (Surface.UnreadModel e) { throw c.No("seat", $"a spot in {cell}: {e.Message}"); }
     }
 
     /// The cells whose navmeshes may hold a spot: an interior's own; an exterior cell and the eight round it (a navmesh

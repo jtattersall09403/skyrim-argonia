@@ -66,3 +66,21 @@ def test_a_model_we_make_is_found_in_its_derived_folder(tmp_path):
     r = subprocess.run(["dotnet", str(out / "ArgoniaPlugin.dll"), "asset", "Meshes\\Argonia\\Gideon\\ARGGidArena.nif",
                         str(got), str(data / "Skyrim.esm")], cwd=REPO, env=_env(stack), capture_output=True, text=True)
     assert r.returncode == 0 and got.read_bytes() == b"KIT", r.stdout + r.stderr
+
+
+def test_a_seat_refuses_a_model_it_cannot_read_never_its_bounds(tmp_path):
+    """2026-12-20: the floor reader stood a kit shell's unread model in by its bounds, whose top is the roof, and seated
+    MN06's cellar tally and chest 240 units up without a word."""
+    if not DOTNET.exists():
+        pytest.skip("~/.dotnet is absent")
+    out = REPO / "build" / "tests" / "ArgoniaPlugin"
+    b = subprocess.run(["flock", "-o", str(Path.home() / ".argonia/dotnet-build.lock"), "dotnet", "build", "-c",
+                        "Release", "-o", str(out), "tools/ArgoniaPlugin"], cwd=REPO, capture_output=True, text=True,
+                       env=_env(tmp_path))
+    assert b.returncode == 0, b.stdout[-2000:]
+    data = tmp_path / "Data"
+    data.mkdir()
+    (data / "Skyrim.esm").write_bytes(b"TES4")
+    r = subprocess.run(["dotnet", str(out / "ArgoniaPlugin.dll"), "surface-strict", "Argonia\\Gideon\\ARGGidWatchShell.nif",
+                        str(data / "Skyrim.esm")], cwd=REPO, env=_env(tmp_path / "stack"), capture_output=True, text=True)
+    assert r.stdout.startswith("refused: the model Argonia\\Gideon\\ARGGidWatchShell.nif"), r.stdout + r.stderr

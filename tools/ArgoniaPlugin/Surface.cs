@@ -291,7 +291,22 @@ static class Surface
 
     // The modelled surfaces of the given refs under x,y (any world or interior cell), highest first; Bases must be read.
     // With every crossing, each height a model crosses is a hit of its own (the floor of a one-mesh interior under its roof).
-    internal static List<Hit> UnderRefs(IEnumerable<IPlacedObjectGetter> refs, Assets assets, float x, float y, bool everyCrossing = false)
+    /// A model a surface reader needs and cannot read: never stood in for by its bounds, whose top is a roof's (MN06's
+    /// cellar tally and chest seated 240 up on the kit shell's bounds, 2026-12-20).
+    public sealed class UnreadModel(string model) : Exception($"the model {model} is in no archive, loose or derived folder the build reads, so the surface under the spot cannot be read: make or lay the model first")
+    {
+        public string Model { get; } = model;
+    }
+
+    /// `surface-strict <model> <plugins...>`: the reader's verdict on one model, as a seat sees it: "read" with its
+    /// triangle count, or the refusal naming the model.
+    public static string StrictProbe(string model, string[] paths)
+    {
+        try { return Mesh(new Assets(paths), model) is { } t ? $"read {t.Count}" : throw new UnreadModel(model); }
+        catch (UnreadModel e) { return "refused: " + e.Message; }
+    }
+
+    internal static List<Hit> UnderRefs(IEnumerable<IPlacedObjectGetter> refs, Assets assets, float x, float y, bool everyCrossing = false, bool strict = false)
     {
         var hits = new List<Hit>();
         foreach (var o in refs)
@@ -309,6 +324,7 @@ static class Surface
             foreach (var cx in new[] { ob.First.X, ob.Second.X }) foreach (var cy in new[] { ob.First.Y, ob.Second.Y }) foreach (var cz in new[] { ob.First.Z, ob.Second.Z })
                 obTop = MathF.Max(obTop, Add(p.Position, Mul(rot, new P3Float(cx, cy, cz), s)).Z);
             var tris = Mesh(assets, model);
+            if (strict && tris == null) throw new UnreadModel(model);
             if (everyCrossing && tris != null)
             {
                 foreach (var z in MeshCrossings(tris, rot, p.Position, s, x, y).Select(z => MathF.Round(z)).Distinct())

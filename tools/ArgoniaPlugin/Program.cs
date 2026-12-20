@@ -30,6 +30,9 @@ int Dispatch(string[] a)
         case "captivestudy": return CaptiveStudy.Run(a[1..]);
         case "queststarts": return QuestStarts.Run(a[1..]);
         case "surface": Surface.Run(a[1..]); break;
+        case "surface-strict":   // a surface read over one ref of model a[1] at the origin: refuses when the model is unread
+            Console.WriteLine(Surface.StrictProbe(a[1], a[2..]));
+            break;
         case "asset": File.WriteAllBytes(a[2], new Surface.Assets(a[3..]).Read(a[1]) ?? throw new FileNotFoundException(a[1])); break; // read only, to a scratch path
         case "inspect": Inspect.Run(a[1], a[2..]); break;
         case "quests": Study2.Run(a[1], a[2..]); break;
