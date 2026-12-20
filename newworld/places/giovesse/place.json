@@ -209,6 +209,40 @@
      "giovesse.TTYJV01B4KKFSBZPHCBP9W399C"
     ],
     "why": "the owner's city kit built this piece of the ruined castle's courtyard here, kept as built (decision 0041); the world road's paint reaches into the yard under it and the yard is walked round it (still 024234622-0002, from the south, high)"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "giovesse.LOOK001FTPLACE",
+     "giovesse.LOOK002FTPLACE",
+     "giovesse.LOOK003FTPLACE"
+    ],
+    "why": "a hut-door lamp post (the torchbug jar on its top at 1.8 m): at the sources' smallest scale 1.86 the post rises 2.5 m into the lean-to huts' eaves (measured: 214, 42 and 39 units into huts D9K10, DVYY7, GD3S4); at 1 it stands clear on the reed court and reads as a lamp post",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/6ad5d8e0af535f12.png"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "giovesse.LOOK001FTPLACE",
+     "giovesse.FVF15Z10MJAVK0F0A7F2257JPD"
+    ],
+    "why": "the hut-door lamp post stands on the reed court's slab with its foot set into the paving as a post is set (still: the post rises from the stones, nothing pokes through)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "giovesse.LOOK002FTPLACE",
+     "giovesse.FVF15Z10MJAVK0F0A7F2257JPD"
+    ],
+    "why": "the hut-door lamp post stands on the reed court's slab with its foot set into the paving as a post is set (still: the post rises from the stones, nothing pokes through)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "giovesse.LOOK003FTPLACE",
+     "giovesse.FVF15Z10MJAVK0F0A7F2257JPD"
+    ],
+    "why": "the hut-door lamp post stands on the reed court's slab with its foot set into the paving as a post is set (still: the post rises from the stones, nothing pokes through)"
    }
   ],
   "accepted_faults": [
@@ -260,7 +294,12 @@
   "agent-20261220T122903",
   "agent-20261220T152247",
   "agent-20261220T153628",
-  "agent-20261220T154212"
+  "agent-20261220T154212",
+  "agent-20261220T161853",
+  "agent-20261220T164110",
+  "agent-20261220T164655",
+  "agent-20261220T165908",
+  "agent-20261220T170408"
  ],
  "ground": {
   "sha": "408c2093dde614333de45dfd04f986cf2fc012f82ddbc19f7956697d2a5efff4"

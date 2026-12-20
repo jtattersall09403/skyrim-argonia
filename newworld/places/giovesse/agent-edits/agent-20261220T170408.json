@@ -1,0 +1,142 @@
+{
+ "save_id": "agent-20261220T170408",
+ "place_id": "giovesse",
+ "name": "four ferns off the way road's approach to the reed court (two stood in one spot)",
+ "at": "2026-12-20T17:04:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK431DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK431DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234074.41,
+     3384.26,
+     924.826
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.53254
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot where the reed court meets the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T17:04:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK646DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK646DHPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -234074.41,
+     3384.26,
+     924.826
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.24624
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T17:04:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK644DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK644DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -234253.32,
+     3385.72,
+     924.611
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.34859
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T17:04:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK645DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK645DHPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -234163.87,
+     3384.99,
+     924.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.61064
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the common's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T17:04:08Z"
+  }
+ ]
+}
