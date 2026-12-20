@@ -69,6 +69,7 @@ class Resolver:
         ml = stack / "MO2" / "profiles" / profile / "modlist.txt"
         self.order = [ln[1:].strip() for ln in ml.read_text(errors="replace").splitlines() if ln.startswith("+")] if ml.exists() else []
         self._dirs: dict[Path, dict[str, str]] = {}
+        self._idents: dict[str, tuple | None] = {}   # a path's ident in this process (made-on-ask paths never kept)
         self._arcs = None
         self._lock = threading.Lock()
 
@@ -149,7 +150,15 @@ class Resolver:
 
     def ident(self, key: str) -> tuple | None:
         """What a path resolves to, without reading it: the loose winner's file, size and time, else the archive
-        entry that holds it; None when nothing does. Equal idents mean equal bytes."""
+        entry that holds it; None when nothing does. Equal idents mean equal bytes. Kept per path for the process
+        (a Helstrom streets check asked 10,935 times, 27 s of folder walks), except a path made on asking."""
+        if key.startswith((MADE_ON_ASK, BANNERS_ON_ASK, *STILL_ON_ASK)):
+            return self._ident(key)
+        if key not in self._idents:
+            self._idents[key] = self._ident(key)
+        return self._idents[key]
+
+    def _ident(self, key: str) -> tuple | None:
         f = self.loose_file(key)
         if f:
             st = f.stat()
