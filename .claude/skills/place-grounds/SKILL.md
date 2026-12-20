@@ -22,8 +22,9 @@ thing is set (its setting-things reference). What differs outside:
   `spaces`, arrivals and reserves); its signs, doors and lights stay exactly as the kit built them.
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
   its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
-- **Placing.** The outdoor finder verbs (`place-look`, Placing a thing): `put ... near` on the ground, `on` a deck
-  or a wall top, `edge` along a seam; every walk, road, door's swing and arrival kept clear by the verb.
+- **Placing.** One batch per level, as indoors: `look <place> in exterior batch @wants.jsonl`, each want `at` a
+  spot of its space or `on` a deck or wall top; `edge` along a seam (Bare ground); every walk, road, door's swing and
+  arrival kept clear by the verb.
 - **Inspecting** adds the outdoor measures: `seams <place> --all` (below) and `draft bare` for grass through what
   is built.
 - **Light** first: every outdoor fitting already there lit (`place-light`, The fittings already there).

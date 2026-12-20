@@ -93,11 +93,15 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
 5. **Design.** Revise the room plan from the studies: what they group that the plan scattered, what fills a wall or
    a corner the plan left bare, how full the room reads; every piece still a held one with a user and a reason; in a carried room, the maker's well-placed
    things stay as they are.
-6. **Place.** By the finder verbs (`place-look`, Placing a thing), top of the hierarchy down: the large pieces of
-   each part (`spots`, `fits`, `put ... near`), then what stands with them, then each surface's groups (`on`), then
-   each group's things (`--beside`). The hand names what and the spot; the verb finds free space from the real
-   triangles or refuses; a refusal is answered with another spot or piece, never a forced pose. Each placed large
-   piece gets a still from the way in, and its fault is mended before the next. A bare shell fills reserves and learnt spots first; a carried room
+6. **Place, one batch per level.** Each level of the hierarchy is one call: `python -m tools.places look <place> in
+   <room> batch @wants.jsonl` (`place-look`, Placing a thing), one line a want: the piece (`base`, or `bases`, the
+   first that fits winning), roughly where (`at`), `wall` for a thing backed on a wall, `on` a placed piece's id for
+   what rests on it, `rot`, and `why` (its user and reason, from the plan). The room's free space is read once from
+   the real triangles, the largest things go first, and each thing put is an obstacle for the next. The levels in
+   order: the large pieces of every part (from `spots` and `fits` where the room gives them), then what stands with
+   them, then every surface's groups (`on` the ids the last batch gave), then each group's things. Each refusal in
+   the answer is met in the next batch with another spot or piece, never a forced pose. The lit views after each
+   level, its faults mended (single `place` is for mending) before the next level. A bare shell fills reserves and learnt spots first; a carried room
    uses the maker's own spots first and never moves what the maker placed well (starting point). The rules of
    [setting things](references/setting-things.md) hold throughout.
 7. **Inspect.** Same views as the studies, drawn lit (`--lit`) so every thing's shape and seat read, plus one still
@@ -115,6 +119,6 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    look; the lead shows them to the owner.
 10. **Commit** the session room by room (`look commit`), then the hand-over look for a room (`place-look`).
 
-**Cost.** A stroke of the finder is the dear step (30 to 60 s); every placing of one level is batched in one
-session, and stills are taken at the end of each level, not after each small thing. Studies are made once per view
+**Cost.** One batch per level, not one call per thing (four wants measured at 16 s); stills at the end of each
+level, not after each thing. Studies are made once per view
 per plan; the study tool caches them by shell, doors, plan and pieces.
