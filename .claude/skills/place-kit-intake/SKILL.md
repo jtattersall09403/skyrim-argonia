@@ -119,9 +119,11 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
    `tools/places/assets/land.world_ltex`, and the draft check refuses a paint key that table lacks); only an id the
    world lacks takes our nearest, chosen by its look against the kit's draft. Then read the painted road cold, from
    above and from eye height beside it with both edges in frame: a track that reads as the ground round it, or as a
-   coloured stripe on it, is the wrong texture. Where it is, paint it as the world paints its own roads on that ground
-   (`tools/newworld/world/roadpaint.py` ROAD_SETS: on marsh, the grassy `verge` at the stroke's width under a
-   `gravel_track` core at about half of it) and look again.
+   coloured wash, is wrong. Judge it by difference: the same stand with the stroke and without it (a raised view from
+   beside the road and one at eye height 6 to 8 m off it, a large structure as the subject so the capture passes). On
+   marsh the world's track textures (`mud_track`, `gravel_track`, `verge`) are as dark as the ground and vanish; the
+   kit's earth track narrowed to about 5 m with a crisp edge (softness 0.15) reads as a worn track with the marsh's
+   own grassed ground either side.
 5. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
    cross the waterline, since the kit lays its quays and canals by design.
 
