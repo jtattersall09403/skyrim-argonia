@@ -1,0 +1,211 @@
+"""A thing's own shape, in its own frame, and the thing posed in a room.
+
+A `Body` is what the placing modules know of a model: its drawn and solid triangles, the patches it comes down on
+(feet, or one flat underside), the upward surfaces something can rest on, and its sides. It is read from the asset
+library's record (CONTRACT.md) where the model has one; `Body.measure` reads the same from bare triangles for a
+thing with no record (a test's box, a piece that already stands in a room).
+
+Lengths in metres, turns in degrees counter-clockwise from above.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from .geom import Rays, in_parts, normals
+
+GRID = 0.02
+SIDES = {"-y": (0.0, -1.0), "+x": (1.0, 0.0), "+y": (0.0, 1.0), "-x": (-1.0, 0.0)}
+
+
+@dataclass
+class Top:
+    id: str
+    z: float
+    pts: np.ndarray        # (n, 2) the surface's cells' middles, GRID apart, in the body's frame
+    area: float
+    head: float            # clear height over it inside the body's own shape (inf: open above)
+    lo: tuple = (0.0, 0.0)
+    hi: tuple = (0.0, 0.0)
+
+
+@dataclass
+class Body:
+    name: str
+    tris: np.ndarray                       # drawn, own frame
+    solid: np.ndarray | None = None        # what the game makes solid, where the model has it
+    lo: np.ndarray = None
+    hi: np.ndarray = None
+    feet: np.ndarray = None                # (n, 2) where it bears: points over its contact patches
+    foot: np.ndarray = None                # (n,) which patch each point is of
+    slab: bool = True                      # one flat underside (a chest), or feet (a chair)
+    bed_z: float = 0.0                     # its lowest point
+    tops: list = field(default_factory=list)
+    front: str | None = None               # the side a person uses it from
+    back: str | None = None                # the side made to meet a wall
+    markers: list = field(default_factory=list)   # [{at, heading, use, entry}] its furniture markers
+    wall_made: bool = False
+    hangs: bool = False
+    flat: bool = False                     # no height to speak of: a rug, scattered hay
+
+    @staticmethod
+    def measure(name: str, tris, solid=None, front=None, back=None) -> "Body":
+        t = np.asarray(tris, float).reshape(-1, 3, 3)
+        P = t.reshape(-1, 3)
+        lo, hi = P.min(0), P.max(0)
+        b = Body(name, t, None if solid is None else np.asarray(solid, float).reshape(-1, 3, 3), lo, hi,
+                 front=front, back=back, bed_z=float(lo[2]), flat=bool(hi[2] - lo[2] < 0.03))
+        b._feet()
+        b._tops()
+        return b
+
+    @staticmethod
+    def box(name: str, w: float, d: float, h: float, **kw) -> "Body":
+        from .geom import box
+        return Body.measure(name, box(-w / 2, -d / 2, 0.0, w / 2, d / 2, h), **kw)
+
+    @property
+    def size(self):
+        return tuple(float(v) for v in self.hi - self.lo)
+
+    def _cells(self, pts):
+        return np.unique(np.floor((pts[:, :2] - self.lo[:2]) / GRID).astype(int), axis=0)
+
+    def _feet(self):
+        from scipy import ndimage
+        band = min(0.02, max(0.004, (self.hi[2] - self.lo[2]) * 0.5))
+        low = self.tris[self.tris[:, :, 2].min(1) <= self.lo[2] + band]
+        pts = [p.reshape(-1, 3) for _, p in in_parts(low, step=GRID / 2)]
+        pts = np.concatenate(pts) if pts else np.zeros((0, 3))
+        pts = pts[pts[:, 2] <= self.lo[2] + band]
+        if not len(pts):
+            pts = self.tris.reshape(-1, 3)[[int(np.argmin(self.tris.reshape(-1, 3)[:, 2]))]]
+        c = self._cells(pts)
+        shape = tuple(c.max(0) + 1)
+        g = np.zeros(shape, bool)
+        g[c[:, 0], c[:, 1]] = True
+        lab, n = ndimage.label(g, structure=np.ones((3, 3)))
+        ij = np.argwhere(g)
+        self.feet = self.lo[:2] + (ij + 0.5) * GRID
+        self.foot = lab[ij[:, 0], ij[:, 1]] - 1
+        box_area = max(float(np.prod(self.hi[:2] - self.lo[:2])), 1e-9)
+        self.slab = bool(n == 1 or len(ij) * GRID * GRID >= 0.4 * box_area)
+        if self.slab:
+            self.foot = np.zeros(len(ij), int)
+        if len(self.feet) > 400:   # enough to judge by, spread evenly
+            keep = np.linspace(0, len(self.feet) - 1, 400).astype(int)
+            self.feet, self.foot = self.feet[keep], self.foot[keep]
+
+    def _tops(self):
+        from scipy import ndimage
+        n = normals(self.tris)
+        up = self.tris[n[:, 2] > 0.82]
+        if not len(up):
+            return
+        pts = np.concatenate([p.reshape(-1, 3) for _, p in in_parts(up, step=GRID / 2)])
+        pts = pts[pts[:, 2] > self.lo[2] + 0.02] if self.hi[2] - self.lo[2] > 0.05 else pts
+        if not len(pts):
+            return
+        order = np.argsort(pts[:, 2])
+        pts = pts[order]
+        grp = np.concatenate(([0], np.cumsum(np.diff(pts[:, 2]) > 0.025)))
+        every = self.tris.reshape(-1, 3)
+        found = []
+        for g in np.unique(grp):
+            q = pts[grp == g]
+            z = float(np.percentile(q[:, 2], 90))
+            c = self._cells(q)
+            m = np.zeros(tuple(c.max(0) + 1), bool)
+            m[c[:, 0], c[:, 1]] = True
+            lab, k = ndimage.label(m)
+            for i in range(1, k + 1):
+                ij = np.argwhere(lab == i)
+                area = len(ij) * GRID * GRID
+                if area < 0.01:
+                    continue
+                xy = self.lo[:2] + (ij + 0.5) * GRID
+                over = every[(every[:, 2] > z + 0.03) & (every[:, 0] >= xy[:, 0].min()) & (every[:, 0] <= xy[:, 0].max())
+                             & (every[:, 1] >= xy[:, 1].min()) & (every[:, 1] <= xy[:, 1].max())]
+                head = float(over[:, 2].min() - z) if len(over) else math.inf
+                found.append((z, xy, area, head))
+        found.sort(key=lambda f: (round(f[0], 2), -f[2]))
+        self.tops = [Top(f"t{k}", z, xy, area, head, tuple(xy.min(0) - GRID / 2), tuple(xy.max(0) + GRID / 2))
+                     for k, (z, xy, area, head) in enumerate(found)]
+
+    def top(self, which: str | None = None) -> Top | None:
+        """A top by its id; with no id, the highest one of a useful size (the table's top, not a stretcher)."""
+        if which:
+            return next((t for t in self.tops if t.id == which), None)
+        big = [t for t in self.tops if t.area >= 0.25 * max(t.area for t in self.tops)] if self.tops else []
+        return max(big, key=lambda t: t.z) if big else None
+
+
+def rot(turn) -> np.ndarray:
+    """The turn as a matrix: a number is a turn about the upright axis; [rx, ry, rz] turns about x, then y, then z."""
+    rx, ry, rz = (0.0, 0.0, float(turn)) if np.isscalar(turn) else [float(v) for v in turn]
+    cx, sx, cy, sy, cz, sz = (f(math.radians(a)) for a in (rx, ry, rz) for f in (math.cos, math.sin))
+    X = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Z = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Z @ Y @ X
+
+
+class Posed:
+    """A body at a place in the room: `at` is where its own origin stands, `turn` its turn (see rot)."""
+
+    def __init__(self, body: Body, at, turn=0.0, tid: str | None = None):
+        self.body, self.id = body, tid or body.name
+        self.at = np.array([float(v) for v in at[:3]])
+        self.turn = turn
+        self.R = rot(turn)
+        self._tris = self._rays = self._pts = None
+
+    @property
+    def yaw(self) -> float:
+        return float(self.turn) if np.isscalar(self.turn) else float(self.turn[2])
+
+    def moved(self, at=None, turn=None) -> "Posed":
+        return Posed(self.body, self.at if at is None else at, self.turn if turn is None else turn, self.id)
+
+    def world(self, pts) -> np.ndarray:
+        return np.asarray(pts, float) @ self.R.T + self.at
+
+    def local(self, pts) -> np.ndarray:
+        return (np.asarray(pts, float) - self.at) @ self.R
+
+    def tris(self) -> np.ndarray:
+        if self._tris is None:
+            self._tris = self.world(self.body.tris.reshape(-1, 3)).reshape(-1, 3, 3)
+        return self._tris
+
+    def rays(self) -> Rays:
+        if self._rays is None:
+            self._rays = Rays(self.tris())
+        return self._rays
+
+    def points(self) -> np.ndarray:
+        """Points over its surface, about 4 cm apart, at most a few thousand."""
+        if self._pts is None:
+            p = np.concatenate([q.reshape(-1, 3) for _, q in in_parts(self.tris(), step=0.04)])
+            self._pts = p if len(p) <= 4000 else p[np.linspace(0, len(p) - 1, 4000).astype(int)]
+        return self._pts
+
+    def box(self):
+        p = self.tris().reshape(-1, 3)
+        return p.min(0), p.max(0)
+
+    def feet(self) -> np.ndarray:
+        """Where it bears, in the room: (n, 3)."""
+        b = self.body
+        return self.world(np.column_stack((b.feet, np.full(len(b.feet), b.bed_z))))
+
+    def side(self, name: str) -> tuple:
+        """One of its own sides as a plan direction in the room."""
+        v = SIDES[name]
+        w = self.R @ np.array([v[0], v[1], 0.0])
+        return (float(w[0]), float(w[1]))
+
+    def top_points(self, top: Top) -> np.ndarray:
+        return self.world(np.column_stack((top.pts, np.full(len(top.pts), top.z))))
