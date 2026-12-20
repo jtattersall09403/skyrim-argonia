@@ -144,8 +144,10 @@ def light_of(plan: str, lines: list[str], fittings: list[str] = ()) -> str:
     if said and any(w in said.lower() for w in DARK):
         return f"dark: {notes_out(said).rstrip('. ')}. Only what the image's own openings let in."
     words = " ".join([plan.lower(), *(ln.lower() for ln in lines), *(f.lower() for f in fittings)])
-    out = [f"a fire burning in the {f}" for f in FIRES if f in words]
-    out += [f"every {lamp} lit" for lamp in LAMPS if lamp in words]
+    def said(w: str) -> bool:   # a whole word, its plural too: "oven" is not in "woven"
+        return re.search(rf"\b{w}e?s?\b", words) is not None
+    out = [f"a fire burning in the {f}" for f in FIRES if said(f)]
+    out += [f"every {lamp} lit" for lamp in LAMPS if said(lamp)]
     if not out:
         return "lit by daylight through its openings and one lamp where people work."
     return "; ".join(out) + ". Wood, pots and tools that belong to a fire stand beside it or hang over it, never in its mouth."
@@ -183,7 +185,7 @@ OUTDOOR = ("buildings, paving, steps, walls, lamps, signs and banners",
 
 
 def prompts(plan: str, pieces: str, room_what: str, carried: bool = False,
-            fittings: list[str] = (), outdoor: bool = False) -> dict[str, str]:
+            fittings: list[str] = (), outdoor: bool = False, whole: str = "") -> dict[str, str]:
     """The whole-space and the walls-only prompt for one view, from the plan's section "In plain words" (what the
     room is, whose and what happens there, for any place: a bakery, a wreck's hold, a Xanmeer chamber), its light
     (light_of) and its held pieces in plain words (one line each; the wall ones under a heading starting "Wall"; the
@@ -191,7 +193,7 @@ def prompts(plan: str, pieces: str, room_what: str, carried: bool = False,
     first = plan.strip().splitlines()[0].lstrip("# ") if plan.strip() else ""
     # the plan's own words for the generator: its section "In plain words" (what the room is, whose, what happens
     # there, two or three sentences, no working notes); without it, only the room in a few words
-    what = context_of(plan, room_what or first)
+    what = context_of(plan + ("\n" + whole if whole else ""), room_what or first)
     lines, walls = [], []
     on = lacks = False
     for ln in pieces.splitlines():
@@ -267,16 +269,18 @@ def main(argv: list[str]) -> int:
     if not views:
         raise SystemExit("study: no views: a carried room names each as --view 'eye x,y,z:target x,y,z'")
     plan, pieces = a.plan.read_text(), a.pieces.read_text()
+    whole = ""
     if a.whole:   # the space's own sections first: _section takes the first heading that matches
-        plan = plan + "\n" + a.whole.read_text()
+        whole = a.whole.read_text()   # its sections reach the context; its lamps and fires never light this space
     out = (a.out or OUT / a.place / a.room)
     out.mkdir(parents=True, exist_ok=True)
     c = a.as_carried
     first = plan.strip().splitlines()[0].lstrip("# ") if plan.strip() else ""
-    pr = prompts(plan, pieces, a.what or first or "a room", c, fittings(a.place, a.room), outdoor=a.room == "exterior")
+    pr = prompts(plan, pieces, a.what or first or "a room", c, fittings(a.place, a.room), outdoor=a.room == "exterior",
+                 whole=whole)
     for v in views:
         name = v if ":" not in v else "view" + hashlib.sha256(v.encode()).hexdigest()[:6]
-        k = key(a.place, a.room, v, plan, pieces, c)
+        k = key(a.place, a.room, v, plan + whole, pieces, c)
         img = out / f"{name}.{'carried' if c else 'empty'}.png"
         stamp = out / f"{name}.key"
         made = stamp.exists() and stamp.read_text() == k and img.exists()

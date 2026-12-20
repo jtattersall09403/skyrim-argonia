@@ -66,3 +66,11 @@ def test_an_outdoor_space_is_dressed_from_the_ground_with_no_walls_study():
     assert "Dress the ground first" in pr["full"] and "The walls matter most" not in pr["full"]
     assert "paving" in pr["full"] and "ceiling" not in pr["full"]
     assert "The walls matter most" in study.prompts(PLAN, HELD, "a room")["full"]
+
+
+def test_light_is_the_spaces_own_whole_words():
+    held = "## Goods\n- Woven baskets of live eels\n"
+    whole = "# Town\n## The mood a player should feel\nWarm.\n## Notes\nThe temple burns candles and lamps.\n"
+    full = study.prompts("# Court\n## In plain words\nA gate court.\n", held, "a court", outdoor=True, whole=whole)["full"]
+    assert "oven" not in full.split("Light:")[1] and "candle" not in full.split("Light:")[1]
+    assert "Warm." in full
