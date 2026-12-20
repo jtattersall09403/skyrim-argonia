@@ -97,19 +97,83 @@
     "why": "the torchbug jar sits on the lamp pole's top, as Skyrim sets a lantern on its post (look at the pole from the east, 2026-12-19)"
    },
    {
-    "check": "doors",
-    "ids": [
-     "giovesse.JWFMNASGTHV016EMDTMPRXKC8X"
-    ],
-    "why": "the city kit's own arrival in the keykeeper's shelter: the room is 3.8 m deep and her key desk, part of the kit's shell, stands 1.5 m ahead of the arrival; the player arrives facing into the room, at the desk the quest sends them to"
-   },
-   {
     "check": "overlap",
     "ids": [
      "giovesse.LOOK004DHPLACE",
      "giovesse.FVF15Z10MJAVK0F0A7F2257JPD"
     ],
     "why": "the lamp pole stands on the paved court's slab with its foot set into the paving as a post is set (still 230509662-0001: the posts rise from the stones, nothing pokes through), so its mesh meets the slab's"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "giovesse.E6NE2P4ST99TAK1D2K27B6TM31"
+    ],
+    "why": "the city kit's own ivy, hung on the castle's wall face as the kit placed it; its foot is a trailing tendril against the stone, not a thing that should stand on the ground (looked at, still named)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/90ade0a79035964f.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "giovesse.2SW98BHRW3456F96GZFEPP88AV"
+    ],
+    "why": "the city kit's own ivy, hung on the castle's wall face as the kit placed it; its foot is a trailing tendril against the stone, not a thing that should stand on the ground (looked at, still named)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/115cc4da731972e3.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "giovesse.7WPDEGWSFBTR6H77GEDDW30MXZ"
+    ],
+    "why": "the city kit's own ivy, hung on the castle's wall face as the kit placed it; its foot is a trailing tendril against the stone, not a thing that should stand on the ground (looked at, still named)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/8d20f632d2270dd0.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "giovesse.PX69VZ5YZB0VPFQM4MY1H0PMCA"
+    ],
+    "why": "the city kit's own ivy, hung on the castle's wall face as the kit placed it; its foot is a trailing tendril against the stone, not a thing that should stand on the ground (looked at, still named)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/b918af4e87103816.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "giovesse.BYV3QQ3E7B6B9FS1HNR65MWP8Q"
+    ],
+    "why": "the city kit's own ivy, hung on the castle's wall face as the kit placed it; its foot is a trailing tendril against the stone, not a thing that should stand on the ground (looked at, still named)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/87a99befd0ed3f1d.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "giovesse.H5EQ0Y44YMF5RGGHEZEXMANFHT"
+    ],
+    "why": "the city kit's own ivy, hung on the castle's wall face as the kit placed it; its foot is a trailing tendril against the stone, not a thing that should stand on the ground (looked at, still named)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/1a159ff858768677.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "giovesse.NXQPZ3EP5VR62J28JEA4BSM3QT"
+    ],
+    "why": "the city kit's own ivy, hung on the castle's wall face as the kit placed it; its foot is a trailing tendril against the stone, not a thing that should stand on the ground (looked at, still named)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/bceba5c54b4de201.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "giovesse.EZRE7C53FS1X9XW6PN6K3GZ89X"
+    ],
+    "why": "the city kit's own ivy, hung on the castle's wall face as the kit placed it; its foot is a trailing tendril against the stone, not a thing that should stand on the ground (looked at, still named)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/giovesse/b1c3f5538ec6e592.png"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "giovesse.QMASEEBT00HJMJBH0ZQ1X8PFJY"
+    ],
+    "why": "the city kit's own gaol hatch, a trapdoor set in a stone slab in the ruined castle's yard where the kit built it, leading down to the gaol; a hatch in the ground stands apart from any building by design (still 024338981-0003 from the south)"
    }
   ],
   "accepted_faults": [
