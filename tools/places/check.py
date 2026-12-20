@@ -585,7 +585,12 @@ def surfaces(ctx: dict):
 def check_plugin(ctx) -> list[str]:
     d = ctx["dump"]
     bad = [f"unresolved link: {u}" for u in d["unresolved"]]
-    own = [u for u in d["unresolved"] if f"-> {B.PLUGIN}:" in u]
+    own = [u for u in d["unresolved"] if f"-> {B.PLUGIN}:" in u and "> is a " not in u]
+    typed = [u for u in d["unresolved"] if "> is a " in u]
+    if typed:   # the record is there, of a type the link cannot take (a ref placing a GRAS): the place's row is wrong
+        kinds = sorted({u.rsplit("> is a ", 1)[1] for u in typed})
+        bad.append(f"{len(typed)} of the links name a record of the wrong kind ({', '.join(kinds)}), e.g. {typed[0]}: "
+                   f"a ref's base must be a placeable record; swap the rows' base for a held placeable one")
     if own:   # a record of our own plugin a link names but the plugin lacks: the shards' plans are newer than the writer that wrote it
         bad.append(f"{len(own)} of the links name a record of {B.PLUGIN} it does not hold: the plugin was written by a build "
                    f"older than its shards' plans; write it again with this tree's tool (`python -m tools.places build`)")

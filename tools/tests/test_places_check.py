@@ -480,6 +480,14 @@ def test_a_link_into_our_own_plugin_that_lacks_the_record_names_the_cause():
     assert len(got) == 2 and "written by a build older than its shards' plans" in got[1]
 
 
+def test_a_link_to_a_record_of_the_wrong_kind_is_no_stale_plugin():
+    """Giovesse, 2026-12-20: 38 refs placing a GRAS read as 'written by a build older than its plans'."""
+    c = ctx()
+    c["dump"]["unresolved"].append(f"{k(1)} -> {C.B.PLUGIN}:00131E <IPlaceableObjectGetter> is a Grass")
+    got = C.run(c)["plugin"]
+    assert len(got) == 2 and "wrong kind (Grass)" in got[1] and not any("older than" in g for g in got)
+
+
 def test_a_cut_room_is_judged_by_the_part_inside_its_cut():
     """A room copied with a cut keeps only the source refs inside the cut's box: refs outside it are not missing."""
     c = broken("rooms")

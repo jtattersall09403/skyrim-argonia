@@ -39,7 +39,10 @@ static class Dump
             foreach (var l in r.EnumerateFormLinks())
                 // PlayerRef (Skyrim.esm:000014) is made by the engine, not a record: vanilla enable parents name it
                 if (!l.FormKey.IsNull && l.FormKey != PlayerRef && !Resolves(l.FormKey, l.Type))
-                    if (unresolved.Count < 200) unresolved.Add($"{C.Key(r.FormKey)} -> {C.Key(l.FormKey)} <{l.Type.Name}>");
+                    // a record of the key that is there but of another type (a ref placing a GRAS) is said so: it is no
+                    // missing record, and no rewrite of the plugin cures it
+                    if (unresolved.Count < 200) unresolved.Add($"{C.Key(r.FormKey)} -> {C.Key(l.FormKey)} <{l.Type.Name}>"
+                        + ((recs.TypeOf(l.FormKey) ?? placed.TypeOf(l.FormKey)) is { } is_ ? $" is a {is_.Name.Replace("BinaryOverlay", "")}" : ""));
         }
         Phase("links of every record");
         var refs = new List<object>();
