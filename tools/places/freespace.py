@@ -54,14 +54,13 @@ class Room:
             P = sample(T)
             pts.append(P[P[:, 2] > self.floor - 64.0])
         P = np.concatenate(pts) if pts else np.zeros((0, 3))
-        F, P = P[P[:, 2] <= self.floor + ABOVE], P[P[:, 2] > self.floor + ABOVE]
         self.lo = (P[:, :2].min(0) if len(P) else np.zeros(2)) - 64.0
         hi = (P[:, :2].max(0) if len(P) else np.zeros(2)) + 64.0
+        F, P = P[P[:, 2] <= self.floor + ABOVE], P[P[:, 2] > self.floor + ABOVE]
         self.shape = tuple(np.ceil((hi - self.lo) / CELL).astype(int) + 1)
         self.low = np.full(self.shape, np.inf)
         self.ground = np.full(self.shape, -np.inf)   # the floor's top in each cell: a step or a sill shows here
-        ij, ok = self._cells(F)
-        np.maximum.at(self.ground, (ij[ok, 0], ij[ok, 1]), F[ok, 2])
+        self._fold(self.ground, F, np.maximum)
         self.add_points(P)
 
     def _cells(self, P):
@@ -69,9 +68,22 @@ class Room:
         ok = (ij >= 0).all(1) & (ij[:, 0] < self.shape[0]) & (ij[:, 1] < self.shape[1])
         return ij, ok
 
-    def add_points(self, P):
+    def _fold(self, grid, P, op):
+        """Each cell's lowest (op=np.minimum) or highest (np.maximum) z of the points P, folded into grid; by one sort,
+        never ufunc.at (65 s for a room's shell, 2026-12-20)."""
         ij, ok = self._cells(P)
-        np.minimum.at(self.low, (ij[ok, 0], ij[ok, 1]), P[ok, 2])
+        if not ok.any():
+            return
+        flat = ij[ok, 0] * self.shape[1] + ij[ok, 1]
+        o = np.argsort(flat, kind="stable")
+        flat, z = flat[o], P[ok, 2][o]
+        starts = np.nonzero(np.r_[True, flat[1:] != flat[:-1]])[0]
+        v = op.reduceat(z, starts)
+        g = grid.reshape(-1)
+        g[flat[starts]] = op(g[flat[starts]], v)
+
+    def add_points(self, P):
+        self._fold(self.low, P, np.minimum)
 
     def add(self, p: dict):
         """A thing put: an obstacle for whatever comes after it."""
@@ -95,13 +107,14 @@ class Room:
         if not ok.all():
             return int((~ok).sum())
         flat = ij[:, 0] * self.shape[1] + ij[:, 1]
-        top = np.full(self.shape[0] * self.shape[1], -np.inf)
-        np.maximum.at(top, flat, P[:, 2])
-        cells = np.nonzero(top > -np.inf)[0]
+        o = np.lexsort((-P[:, 2], flat))
+        flat, z = flat[o], P[o, 2]
+        first = np.r_[True, flat[1:] != flat[:-1]]
+        cells, top = flat[first], z[first]          # each cell under it, and the thing's top there
         g = self.ground.ravel()[cells]
         g = g[g > -np.inf]
         uneven = int(len(g) and g.max() - g.min() > 2.0)   # it would straddle a step: it cannot stand level
-        return int((self.low.ravel()[cells] < top[cells] - 1.0).sum()) + uneven * len(cells)
+        return int((self.low.ravel()[cells] < top - 1.0).sum()) + uneven * len(cells)
 
 
 class Thing:
@@ -137,20 +150,22 @@ def backed(room: Room, thing: Thing, x: float, y: float, yaw: float, gap: float 
     c, s = math.cos(yaw), math.sin(yaw)
     R = np.array([[c, -s], [s, c]])
     for side in (0, 1):
-        if long_x:
-            t = np.arange(lo[0] + 2, hi[0] - 1, 2.0)
-            yy = lo[1] - gap if side == 0 else hi[1] + gap
-            L = np.stack([t, np.full_like(t, yy)], 1)
-        else:
-            t = np.arange(lo[1] + 2, hi[1] - 1, 2.0)
-            xx = lo[0] - gap if side == 0 else hi[0] + gap
-            L = np.stack([np.full_like(t, xx), t], 1)
-        if not len(L):
-            continue
-        W = L @ R.T + np.array([x, y])
-        ij, ok = room._cells(np.c_[W, np.zeros(len(W))])
-        if not ok.all():
-            continue
-        if float((room.low[ij[:, 0], ij[:, 1]] < room.floor + 60.0).mean()) >= share:
+        hit = None
+        for g in np.arange(1.0, gap + 4.1, 2.0):   # a wall is its faces: look a few steps out for its near face
+            if long_x:
+                t = np.arange(lo[0] + 2, hi[0] - 1, 2.0)
+                L = np.stack([t, np.full_like(t, lo[1] - g if side == 0 else hi[1] + g)], 1)
+            else:
+                t = np.arange(lo[1] + 2, hi[1] - 1, 2.0)
+                L = np.stack([np.full_like(t, lo[0] - g if side == 0 else hi[0] + g), t], 1)
+            if not len(L):
+                break
+            W = L @ R.T + np.array([x, y])
+            ij, ok = room._cells(np.c_[W, np.zeros(len(W))])
+            if not ok.all():
+                break
+            h = room.low[ij[:, 0], ij[:, 1]] < room.floor + 60.0
+            hit = h if hit is None else hit | h
+        if hit is not None and float(hit.mean()) >= share:
             return True
     return False

@@ -19,7 +19,7 @@ from tools.game_units import say
 
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along", "strip")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
-HANDS = ("edge", "move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint",
+HANDS = ("edge", "batch", "move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint",
          "seatdoor", "restoredoor", "fitleaf")
 
 
@@ -2211,6 +2211,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         return _steps(sc, pos, o, sess)
     if verb == "place":
         return _place(sc, pos, o, sess)
+    if verb == "batch":
+        return _batch(sc, pos, sess)
     if verb == "seatdoor":
         return seatdoor_ops(sc, pos, o)
     if verb == "restoredoor":
@@ -2692,6 +2694,77 @@ def _edge(sc, pos, o, sess) -> list[dict]:
 
 def edge_laid(sc) -> list[dict]:
     return list(getattr(sc, "_edge_laid", None) or [])
+
+
+def _batch(sc, pos, sess) -> list[dict]:
+    """`batch @<wants.jsonl>`: many things of one room placed in one stroke, as the kit furnishes a room: the room's
+    free space read once from its real triangles, the wants judged largest first, each thing put becoming an obstacle
+    for the next. A want is one JSON line: {"base": key | "bases": [key, ...] (options, the first that fits wins),
+    "at": [x, y, z] (where, roughly: the search starts there), "wall": true (backed on a wall), "on": <id> (on that
+    piece's surfaces), "rot": deg, "why": "..."}. One ref.add per thing put; the answer's table gives each want's
+    pose or its refusal with why."""
+    from tools.places import finder, freespace, shape
+    if not pos or not pos[0].startswith("@"):
+        raise ValueError("batch @<wants.jsonl>")
+    wants = [json.loads(ln) for ln in Path(pos[0][1:]).read_text().splitlines() if ln.strip()]
+
+    def area(w):
+        b = w.get("base") or (w.get("bases") or [None])[0]
+        p = sc.piece({"id": "_", "base": b, "pos": [0, 0, 0], "rot": [0, 0, 0]}) if b else None
+        if not p or not p.get("model") or w.get("on"):
+            return 0.0
+        S = shape.posed(p)
+        return float(np.prod(S.hi[:2] - S.lo[:2]))
+    order = sorted(range(len(wants)), key=lambda i: -area(wants[i]))
+    rooms: dict = {}
+    ops, table = [], []
+    for i in order:
+        w = wants[i]
+        why = str(w.get("why") or "").strip()
+        if not why:
+            table.append({"want": i, "put": None, "why": "no why given"})
+            continue
+        at = [float(v) for v in w.get("at") or [0, 0, 0]]
+        done = None
+        last = None
+        for b in ([w["base"]] if w.get("base") else list(w.get("bases") or [])):
+            row = _place(sc, [b, ",".join(str(v) for v in (at + [0.0] * 3)[:3])],
+                         {"why": why, "rot": w.get("rot") or 0.0}, sess)[0]["ref"]
+            p0 = finder._posed(sc, row)
+            if p0 is None or not p0.get("model"):
+                last = f"{b}: no mesh"
+                continue
+            lvl = None
+            if not w.get("on"):   # one free-space read per floor level of the room (within 16 units is one level)
+                f = finder._floor_z(sc, at[0], at[1], at[2])
+                f = at[2] if f is None or abs(f - at[2]) > 16.0 else f   # the level the want gives (a stair is no floor)
+                lvl = next((k for k in rooms if abs(k - f) <= 16.0), None)
+                if lvl is None:
+                    lvl = f
+                    rooms[lvl] = freespace.Room(sc.pieces, lvl)
+            got = finder.find(sc, row, near=at, wall=bool(w.get("wall")), within=w.get("on"),
+                              free=rooms.get(lvl) if lvl is not None else None)
+            if got["pose"] is None:
+                last = f"{b}: {got['tried']} spots judged, failing on {got['why']}"
+                continue
+            row["pos"], row["rot"] = got["pose"]["pos"], got["pose"]["rot"]
+            if lvl is not None:
+                rooms[lvl].add(finder._posed(sc, row))
+            op = {"op": "ref.add", "space": sc.space, "call": "fault", "ref": row,
+                  "_seated": f"put by the finder ({got['from']})"}
+            if got.get("free"):
+                op["_free"] = True
+            ops.append(op)
+            done = {"want": i, "id": row["id"], "base": b, "pos": row["pos"], "rot_deg": round(math.degrees(row["rot"][2])),
+                    "from": got["from"]}
+            break
+        table.append(done or {"want": i, "put": None, "why": last})
+    ops = seat_and_clear(sc, ops) if ops else ops
+    if ops:
+        ops[0]["_batch"] = sorted(table, key=lambda t: t["want"])
+    else:
+        raise ValueError(f"batch: nothing put: {table}")
+    return ops
 
 
 def _place(sc, pos, o, sess) -> list[dict]:

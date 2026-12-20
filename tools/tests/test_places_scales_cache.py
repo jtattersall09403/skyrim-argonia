@@ -14,6 +14,7 @@ def test_the_index_cache_follows_the_refs_files(tmp_path, monkeypatch):
             f.write_text(json.dumps({"id": "r1", "base": "B", "scale": 3}) + "\n")
         S._BY_ID.clear()
         S._BY_BASE.clear()
+        S._READ.clear()
         assert S.source_scale("B", tmp_path / "b") == want
     assert len(list((tmp_path / "cache").glob("scales-*.json"))) == 1
 

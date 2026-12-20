@@ -123,3 +123,23 @@ def shape_box(h):
     from tools.places import shape
     T = shape.box_tris([-h, -h, 0], [h, h, 2 * h]).reshape(-1, 3, 3)
     return T.reshape(-1, 3), np.arange(len(T) * 3).reshape(-1, 3)
+
+
+def test_free_space_reads_the_room_once_and_each_thing_put_becomes_an_obstacle():
+    """The kit's way: a room's solid read once (freespace.Room), each spot judged on it, each thing put added."""
+    import numpy as np
+    from tools.places import freespace, shape, xform
+    T = np.concatenate([shape.box_tris([-200, -200, -10], [200, 200, 0]),        # the floor
+                        shape.box_tris([-200, 190, 0], [200, 200, 300])])         # a wall at y 190..200
+    shape.register("test/fs/room.nif", T.reshape(-1, 3), np.arange(len(T) * 3))
+    shape.register("test/fs/box.nif", *shape_box(20))
+    room = {"id": "r", "kind": "static", "model": "test/fs/room.nif", "m": xform.matrix([0, 0, 0], [0, 0, 0], 1)}
+    box = {"id": "b", "kind": "furniture", "model": "test/fs/box.nif", "m": xform.matrix([0, 0, 0], [0, 0, 0], 1)}
+    R, th = freespace.Room([room], 0.0), freespace.Thing(box)
+    assert R.blocked(th.at(0, 0, 0, 0)) == 0                  # free floor
+    assert R.blocked(th.at(0, 185, 0, 0)) > 0                 # through the wall
+    assert R.ground_under(th.at(0, 0, 0, 0)) == 0.0
+    assert freespace.backed(R, th, 0, 168, 0)                 # its back 2 off the wall
+    assert not freespace.backed(R, th, 0, 0, 0)
+    R.add(dict(box, m=xform.matrix([0, 0, 0], [0, 0, 0], 1)))
+    assert R.blocked(th.at(10, 0, 0, 0)) > 0                  # the first thing put stands in the second's way

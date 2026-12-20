@@ -42,9 +42,9 @@ def _posed(sc, row: dict):
     return dict(p, m=xform.matrix(row["pos"], row.get("rot") or [0, 0, 0], row.get("scale", 1)))
 
 
-def _ring_spots(cx: float, cy: float, far: float):
-    for k in range(int(far // STEP) + 1):
-        ring = [(i * STEP, j * STEP) for i in range(-k, k + 1) for j in range(-k, k + 1) if max(abs(i), abs(j)) == k]
+def _ring_spots(cx: float, cy: float, far: float, step: float = STEP):
+    for k in range(int(far // step) + 1):
+        ring = [(i * step, j * step) for i in range(-k, k + 1) for j in range(-k, k + 1) if max(abs(i), abs(j)) == k]
         ring.sort(key=lambda d: math.hypot(*d))
         for dx, dy in ring:
             yield cx + dx, cy + dy
@@ -224,7 +224,7 @@ def _find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: st
         # the level asked: the walked floor under the hand's point at the height it gave (a loft's at 239, the room's
         # floor under it at 0); spots on another level are not this search's
         level = _floor_z(sc, nx, ny, z0 - lift)
-        level = level if level is not None else min(c[2] - lift for c in cands)
+        level = level if level is not None else z0 - lift   # off the walked floor there: the height the hand gave
         cands = [c for c in cands if abs(c[2] - lift - level) <= 8.0]
         room = free if free is not None else freespace.Room(sc.pieces, level, skip_ids={row["id"]})
     for x, y, z, yaw, src in cands:

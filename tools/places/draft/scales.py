@@ -26,14 +26,16 @@ TOL = 0.01
 OWED = "scales_owed.jsonl"
 _BY_ID: dict[str, dict] = {}
 _BY_BASE: dict[str, Counter] = {}
+_READ: set = set()   # the bundle roots already read this run (an empty index is read once, not at every call)
 
 
 def _index(bundles: Path | None = None) -> None:
     """Every source bundle's exterior and room refs, by id and by base (once a run)."""
-    if _BY_ID:
-        return
     from tools.places.draft import io
     root = bundles or io.BUNDLES
+    if _BY_ID or str(root) in _READ:
+        return
+    _READ.add(str(root))
     files = [f for bdir in (sorted(root.iterdir()) if root.exists() else []) if bdir.name.startswith("src.")
              for f in sorted((bdir / "spaces").glob("*/refs.jsonl"))]
     # the index is kept on disk, keyed by every refs file's size and time: a run that changed none reads it whole
