@@ -78,9 +78,10 @@ def crossing(ta, tb, tol=TOL, floor=None) -> int:
     return pierce(*edges(a), b, tol) + pierce(*edges(b), a, tol)
 
 
-def through(tri, rays, tol=TOL, floor=None) -> int:
+def through(tri, rays, tol=TOL, floor=None, box=None) -> int:
     """How many edges of the triangles pass through a face of the shape the rays are cast at, with both ends at
-    least tol off that face (the same rule as `pierce`, asked of the ray caster: for a shape of many faces)."""
+    least tol off that face (the same rule as `pierce`, asked of the ray caster: for a shape of many faces).
+    `box` (lo, hi): only where the edge passes through inside it."""
     if not len(tri):
         return 0
     e0, e1 = edges(np.asarray(tri, float))
@@ -101,11 +102,35 @@ def through(tri, rays, tol=TOL, floor=None) -> int:
         deep = hit & (np.minimum(t, ln[live] - t) * slope >= tol)
         if floor is not None:
             deep &= (e0[live, 2] + d[live, 2] * t) > floor
+        if box is not None:
+            x = e0[live] + d[live] * t[:, None]
+            deep &= ((x >= box[0]) & (x <= box[1])).all(1)
         count += int(deep.sum())
         go = hit & ~deep
         start[live[go]] = t[go] + 1e-4
         live = live[go]
     return count
+
+
+def cross(a, b, floor=None, tol=TOL) -> int:
+    """`crossing` for two posed things, asked of their ray casters (the same rule, for shapes of many faces)."""
+    alo, ahi = a.box()
+    blo, bhi = b.box()
+    lo, hi = np.maximum(alo, blo), np.minimum(ahi, bhi)
+    deep = ((ahi - alo) > 4 * tol) & ((bhi - blo) > 4 * tol)
+    if (deep & (hi - lo <= 2 * tol)).any():
+        return 0
+    lo, hi = lo - tol, hi + tol
+    if floor is not None:
+        lo[2] = max(lo[2], floor)
+    if (lo > hi).any():
+        return 0
+    ta, tb = a.tris(), b.tris()
+    ta = ta[((ta.max(1) >= lo) & (ta.min(1) <= hi)).all(1)]
+    tb = tb[((tb.max(1) >= lo) & (tb.min(1) <= hi)).all(1)]
+    if not len(ta) or not len(tb):
+        return 0
+    return through(ta, b.rays(), tol, floor, (lo, hi)) + through(tb, a.rays(), tol, floor, (lo, hi))
 
 
 def within(points, rays, reach: float = 6.0) -> int:
@@ -131,15 +156,27 @@ def same_place(pa, na, tb_rays) -> int:
     return int((np.isfinite(t) & (np.einsum("ij,ij->i", ng, na) < -0.7)).sum())   # met from inside: b looks as a does
 
 
-def meets(a, b, resting: bool = False):
+def shadow(a, b, most: int = 240) -> float:
+    """The greater share of either thing's surface that has the other straight over it: one standing under the
+    other (a crate in a desk's leg room)."""
+    out = 0.0
+    for x, y in ((a, b), (b, a)):
+        p = x.points()
+        p = p[np.linspace(0, len(p) - 1, min(len(p), most)).astype(int)]
+        t, _, _ = y.rays().cast(p, (0.0, 0.0, 1.0), 6.0)
+        out = max(out, float(np.isfinite(t).mean()))
+    return out
+
+
+def meets(a, b, resting: bool = False, soft: bool = False):
     """What two posed things share, or None: (kind, how many). `resting`: one stands on the other, so the face
-    between them is not counted."""
+    between them is not counted. `soft`: one of them is a cloth or a heap, which a thing may rest in."""
     alo, ahi = a.box()
     blo, bhi = b.box()
     if (alo > bhi + TOL).any() or (blo > ahi + TOL).any():
         return None
     floor = max(alo[2], blo[2]) + 0.02 if resting else None
-    n = crossing(a.tris(), b.tris(), floor=floor)
+    n = 0 if soft else cross(a, b, floor=floor)
     if n:
         return ("crosses", n)
     if not resting:   # one where the other is, before one within the other: the same shape twice is both
@@ -151,7 +188,7 @@ def meets(a, b, resting: bool = False):
         k = same_place(c[pick], nrm[pick], b.rays()) if len(pick) else 0
         if len(pick) and k > 0.5 * len(pick):
             return ("coincident", k)
-    for x, y in ((a, b), (b, a)):
+    for x, y in (() if soft else ((a, b), (b, a))):
         p = x.points()
         p = p[np.linspace(0, len(p) - 1, min(len(p), 80)).astype(int)]
         k = within(p, y.rays())

@@ -34,8 +34,9 @@ def bodies_of(things: list) -> tuple[dict, dict, dict]:
                 m, tri = shapes[t["base"]]
                 meas[tid] = m
                 bodies[tid] = Body.measure(str(m.get("edid") or t["base"]), tri, front=t.get("front"))
-                bodies[tid].furniture = bool(interiors.furniture_like(
-                    {"m": 1, "kind": m.get("kind"), "edid": m.get("edid"), "model": m.get("model")}))
+                row = {"m": 1, "kind": m.get("kind"), "edid": m.get("edid"), "model": m.get("model")}
+                bodies[tid].furniture = bool(interiors.furniture_like(row))
+                bodies[tid].soft = bool(interiors.soft(row))
             elif t.get("extent"):
                 bodies[tid] = Body.box(str(tid), *[float(v) for v in t["extent"]], front=t.get("front"))
                 bodies[tid].furniture = t.get("kind") in ("furniture", "container")
@@ -81,6 +82,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None) -> d
     for r in rows:
         counts[r["result"]] = counts.get(r["result"], 0) + 1
     full = dict(place=place, room=room, things=rows, counts=counts, left_out=left_out, search=res["search"],
+                walls=res["walls"],
                 faces_lost=lost, scene=dict(said=sc.said, unread=sc.unread, standing=len(sc.pieces), fingerprint=sc.fingerprint()),
                 seconds=dict(gather=round(t1 - t0, 1), survey=round(t2 - t1, 1), shapes=round(t3 - t2, 1),
                              solve=res["search"]["seconds"]),

@@ -50,6 +50,8 @@ class Body:
     hangs: bool = False
     flat: bool = False                     # no height to speak of: a rug, scattered hay
     furniture: bool = False                # it stands in a walker's way where it is put (the room's judge's test)
+    soft: bool = False                     # a cloth or a heap (straw, a sack, a cobweb): it lies as what is under it
+    #                                        lies and a thing may rest in it (the room's judge's word: interiors.soft)
     _rays: object = field(default=None, repr=False)
     _pts: object = field(default=None, repr=False)
 
@@ -186,7 +188,7 @@ class Posed:
         self.at = np.array([float(v) for v in at[:3]])
         self.turn = turn
         self.R = rot(turn)
-        self._tris = self._rays = self._pts = None
+        self._tris = self._rays = self._pts = self._box = None
 
     @property
     def yaw(self) -> float:
@@ -219,8 +221,10 @@ class Posed:
         return self._pts
 
     def box(self):
-        p = self.tris().reshape(-1, 3)
-        return p.min(0), p.max(0)
+        if self._box is None:
+            p = self.tris().reshape(-1, 3)
+            self._box = (p.min(0), p.max(0))
+        return self._box[0].copy(), self._box[1].copy()
 
     def feet(self) -> np.ndarray:
         """Where it bears, in the room: (n, 3)."""

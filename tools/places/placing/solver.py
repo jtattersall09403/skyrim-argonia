@@ -122,7 +122,8 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
             continue
         last = placer.last.get(r)
         words = placer.said(r)
-        failed[r] = last if last is not None and (last.code == "FACE_TOO_SHORT" or len(placer.tried.get(r, {})) <= 1) \
+        failed[r] = last if last is not None and (last.code in ("FACE_TOO_SHORT", "FLOOR_TOO_SHALLOW")
+                                                  or len(placer.tried.get(r, {})) <= 1) \
             else no("NO_PLACE", f"no place for it: {words}" if words else "no place for it",
                     by=sorted(placer.blockers.get(r, ())))
         got.pop(r, None)
@@ -139,6 +140,15 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
         rows[tid] = dict(pose=None, whys=[why])
     out = []
     final = ctxs[-1]
+    walls = placer.capacity(final.placed)
+    for w in walls:   # a wall given more than its length: said on each thing of it that has no place
+        if w["over"] > 0:
+            said = ", ".join(f"{x['id']} {x['along']:.2f}" for x in w["things"])
+            for x in w["things"]:
+                row = rows.get(x["id"])
+                if row is not None and row["pose"] is None and row["whys"] and row["whys"][0].kind == "refused":
+                    row["whys"].insert(0, no("WALL_OVERFULL", f"the wall {w['wall']} is {w['length']:.2f} m and the "
+                                             f"layout sets {w['total']:.2f} m of things along it ({said})", **w))
     for raw in raws:
         tid = raw.get("id")
         row = rows.get(tid) or dict(pose=None, whys=[Why("INTERNAL_ERROR", "it was not weighed", "error")])
@@ -148,5 +158,5 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET) -> dict:
             res = INTERNAL_ERROR
         out.append(dict(id=tid, result=res, reasons=row["whys"], pose=row["pose"], on=row.get("on"),
                         notes=row.get("notes") or []))
-    return dict(things=out, ctx=final, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
+    return dict(things=out, ctx=final, walls=walls, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
                                                   seconds=round(time.time() - t0, 2), order=order))
