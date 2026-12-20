@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261220T065701",
+ "place_id": "gideon",
+ "name": "pots",
+ "at": "2026-12-20T06:57:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK073BQPLACE",
+   "call": "fault",
+   "before": {
+    "id": "gideon.LOOK073BQPLACE",
+    "base": "Skyrim.esm:036343",
+    "kind": "clutter",
+    "pos": [
+     -209.0,
+     53.0,
+     76.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a torch laid along the counter, Leyawiin's goods on Titus's counter (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:57:01Z"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261220T065828",
+ "place_id": "gideon",
+ "name": "pots",
+ "at": "2026-12-20T06:58:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK075BQPLACE",
+    "base": "Skyrim.esm:0B9BD2",
+    "kind": "clutter",
+    "pos": [
+     -132.0,
+     44.0,
+     73.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "red-clay pots from Onkobra for sale (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:58:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK076BQPLACE",
+    "base": "Skyrim.esm:0B9BD2",
+    "kind": "clutter",
+    "pos": [
+     -132.0,
+     8.0,
+     73.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "red-clay pots from Onkobra for sale (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T06:58:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK077BQPLACE",
+    "base": "Skyrim.esm:0B9BD2",
+    "kind": "clutter",
+    "pos": [
+     -80.0,
+     40.0,
+     73.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "red-clay pots from Onkobra for sale (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T06:58:28Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK078BQPLACE",
+    "base": "Skyrim.esm:0B9BD2",
+    "kind": "clutter",
+    "pos": [
+     -94.62,
+     6.1,
+     72.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "red-clay pots from Onkobra for sale (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T06:58:28Z"
+  }
+ ]
+}

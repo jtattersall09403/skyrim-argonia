@@ -1,0 +1,311 @@
+{
+ "save_id": "agent-20261220T065608",
+ "place_id": "gideon",
+ "name": "goods onto the counter",
+ "at": "2026-12-20T06:56:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK073BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -104.0,
+     55.0,
+     73.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -164.0,
+     25.0,
+     73.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:56:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK073BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -164.0,
+     25.0,
+     73.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -164.0,
+     25.0,
+     76.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T06:56:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK071BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -110.0,
+     5.0,
+     74.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -140.0,
+     23.0,
+     74.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T06:56:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK072BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -100.0,
+     0.0,
+     74.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -130.0,
+     18.0,
+     74.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-20T06:56:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK072BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -130.0,
+     18.0,
+     74.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -175.0,
+     46.0,
+     74.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-20T06:56:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK071BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -140.0,
+     23.0,
+     74.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -185.0,
+     51.0,
+     74.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-20T06:56:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Shopfloor",
+   "id": "gideon.LOOK073BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -164.0,
+     25.0,
+     76.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -209.0,
+     53.0,
+     76.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-12-20T06:56:08Z"
+  }
+ ]
+}

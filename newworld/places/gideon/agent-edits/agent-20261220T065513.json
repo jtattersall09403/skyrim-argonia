@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261220T065513",
+ "place_id": "gideon",
+ "name": "counter goods",
+ "at": "2026-12-20T06:55:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK071BQPLACE",
+    "base": "Skyrim.esm:00000A",
+    "kind": "clutter",
+    "pos": [
+     -110.0,
+     5.0,
+     74.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lockpicks, Leyawiin's goods on Titus's counter (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:55:13Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK072BQPLACE",
+    "base": "Skyrim.esm:00000A",
+    "kind": "clutter",
+    "pos": [
+     -100.0,
+     0.0,
+     74.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lockpicks, Leyawiin's goods on Titus's counter (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T06:55:13Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK073BQPLACE",
+    "base": "Skyrim.esm:036343",
+    "kind": "clutter",
+    "pos": [
+     -104.0,
+     55.0,
+     73.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a torch laid along the counter, Leyawiin's goods on Titus's counter (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T06:55:13Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK074BQPLACE",
+    "base": "Skyrim.esm:03EADE",
+    "kind": "clutter",
+    "pos": [
+     -112.0,
+     35.0,
+     73.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a stronger healing draught, Leyawiin's goods on Titus's counter (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T06:55:13Z"
+  }
+ ]
+}

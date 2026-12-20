@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261220T065417",
+ "place_id": "gideon",
+ "name": "till potion",
+ "at": "2026-12-20T06:54:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Shopfloor",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK070BQPLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     -105.6,
+     25.1,
+     73.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Imperial healing draughts by Titus's till, Leyawiin's goods (design.md row 42)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T06:54:17Z"
+  }
+ ]
+}
