@@ -36,6 +36,7 @@ left, or each with a reason of a sentence (`why`).
 from __future__ import annotations
 
 import math
+import sys
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -262,6 +263,22 @@ class WalkableMesh:
 
     def __init__(self, W):
         self.W = W
+
+    def box_key(self, lo, hi) -> str:
+        """The dry triangles in the walk buckets over the plan box (and one beyond), with whether each is of the main
+        network: what `heights` can read there (ways._blocker_key)."""
+        import hashlib
+        from tools.places.draft.walk import BUCKET
+        h = hashlib.sha256()
+        W = self.W
+        for i in range(math.floor(lo[0] / BUCKET) - 1, math.floor(hi[0] / BUCKET) + 2):
+            for j in range(math.floor(lo[1] / BUCKET) - 1, math.floor(hi[1] / BUCKET) + 2):
+                c = W.bucket.get((i << 32) + j)
+                if c is not None:
+                    c = c[W.dry[c]]
+                    h.update(np.asarray(W.T[c], float).tobytes())
+                    h.update(np.asarray(W.main[c], bool).tobytes())
+        return h.hexdigest()[:20]
 
     def heights(self, x: float, y: float) -> list:
         c, dp, z = self.W._cands((x, y), 2.0)
@@ -504,6 +521,75 @@ def plan_box(p: dict, C0: np.ndarray):
     return W[:, :2].min(0) - 1.0, W[:, :2].max(0) + 1.0
 
 
+KEEP = [False]   # on inside the built streets check (check.check_streets): each piece's blockers kept by its reads
+
+
+def _way_key(w: dict, half: float, S, Z) -> str:
+    import hashlib
+    import json
+    h = hashlib.sha256(json.dumps({k: w.get(k) for k in ("id", "points", "width", "doors", "blocked_by")},
+                                  sort_keys=True, default=str).encode())
+    h.update(repr(half).encode())
+    h.update(np.asarray(S, float).tobytes())
+    h.update(np.asarray(Z, float).tobytes())
+    return h.hexdigest()[:20]
+
+
+def _blocker_key(p: dict, row: dict | None, W: list, ground, mesh, road, box) -> str | None:
+    """The key of one piece's way findings: this file's and the shape code, the piece's row and mesh, its ref row,
+    each way its box meets (line, width, doors, reasons, sampled walked levels), the land and the walking mesh's
+    triangles under its box. None (judged afresh) where the world's road is near it or a part cannot be known."""
+    import hashlib
+    from pathlib import Path
+    from tools.places.look import piecekeep
+    if mesh is not None and not isinstance(mesh, (NavGrid, WalkableMesh)):
+        return None
+    a_, b_ = box
+    mk = piecekeep.mesh_key(p)
+    if mk is None:
+        return None
+    if not _WAYS_CODE:
+        _WAYS_CODE.append(hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12])
+    parts = [_WAYS_CODE[0], piecekeep.code(), piecekeep.row(p), mk, piecekeep.row(row or {}),
+             piecekeep.ground_key(ground, a_, b_)]
+    parts += sorted(v["key"] for v in W)
+    if road is not None:     # a roadside thing: the road's painted grid
+        if getattr(road, "_key", None) is None:
+            road._key = hashlib.sha256(np.asarray(getattr(road, "grid", np.zeros(0)), float).tobytes()
+                                       + repr((getattr(road, "i0", None), getattr(road, "j0", None))).encode()
+                                       ).hexdigest()[:20]
+        parts.append("road:" + road._key)
+    if isinstance(mesh, WalkableMesh):
+        parts.append(mesh.box_key(a_, b_))
+    elif mesh is not None:
+        h = hashlib.sha256()
+        B = NavGrid.B
+        for i in range(math.floor(a_[0] / B) - 1, math.floor(b_[0] / B) + 2):
+            for j in range(math.floor(a_[1] / B) - 1, math.floor(b_[1] / B) + 2):
+                for t in mesh.bucket.get((i, j), ()):
+                    h.update(mesh.T[t].tobytes())
+        parts.append(h.hexdigest()[:20])
+    return hashlib.sha256("|".join(parts).encode()).hexdigest()
+
+
+_WAYS_CODE: list = []
+
+
+def _keep_name(files: dict) -> str:
+    return str((files.get("place") or {}).get("place_id") or "place")
+
+
+def _kept_blockers(files: dict) -> dict:
+    """The place's last kept findings, by each thing's key (one file a place, under the piece keep's code folder)."""
+    from tools.places.look import piecekeep
+    return piecekeep._read("ways", _keep_name(files)) or {}
+
+
+def _keep_blockers(files: dict, now: dict) -> None:
+    from tools.places.look import piecekeep
+    piecekeep._write("ways", _keep_name(files), now)
+
+
 def blockers(files: dict, pieces: list[dict], ground, spots: list[dict] = (), mesh=None,
              road: RoadPaint | None = None, only: set[str] | None = None) -> list[dict]:
     """Every solid thing or spot standing in a way: [{way, id, edid, kind, at: [x, y, z], from_middle, reason?}],
@@ -541,7 +627,8 @@ def blockers(files: dict, pieces: list[dict], ground, spots: list[dict] = (), me
             Z = levels(S, ground, dk, given)
         line_t = cKDTree(np.asarray([q for _, q in _samples(w["points"], LINE_STEP)], float))
         W.append({"w": w, "L": L, "half": half, "lo": lo, "hi": hi, "S": S, "Z": Z, "Stree": cKDTree(S[:, :2]),
-                  "line": line_t, "near": _corridor(line_t, lo, hi, half + LINE_STEP)})
+                  "line": line_t, "near": _corridor(line_t, lo, hi, half + LINE_STEP),
+                  "key": _way_key(w, half, S, Z) if KEEP[0] else None})
         for s_ in spots:
             x, y = s_["pos"][:2]
             dd = float(_dist_to_line(np.asarray([[x, y]], float), L)[0])
@@ -554,7 +641,10 @@ def blockers(files: dict, pieces: list[dict], ground, spots: list[dict] = (), me
     anchor = (place.get("fit") or {}).get("anchor")
     reach = float(place.get("radius_m") or 50) * 70.0 + ROAD_REACH
     on_road = road is not None and road.share and anchor
-    # then each solid thing once: tested against the ways its box meets, and the road
+    # then each solid thing once: tested against the ways its box meets, and the road; with KEEP on, a thing whose
+    # reads are unchanged takes its findings from the place's last run (one file a place)
+    kept = _kept_blockers(files) if KEEP[0] and only is None else None
+    now: dict = {}
     for p in solid:
         if only is not None and p["id"] not in only:
             continue
@@ -564,66 +654,81 @@ def blockers(files: dict, pieces: list[dict], ground, spots: list[dict] = (), me
             math.dist(((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2), anchor) <= reach + max(b_[0] - a_[0], b_[1] - a_[1])
         if not mine and not roadside:
             continue
-        C0 = cloud(p)
-        if C0 is None:
+        bk = _blocker_key(p, rows.get(p["id"]), mine, ground, mesh, road if roadside else None, (a_, b_)) \
+            if kept is not None else None
+        got = kept.get(bk) if bk else None
+        if got is not None:
+            found.extend(got)
+            now[bk] = got
             continue
-        row = rows.get(p["id"]) or {}
-        P = None
-        if mine and kind_of(p) in LEVEL_CLASSES and not row.get("blocks_way"):   # its walked grid is read
-            P = shaped(p)
-            if P is None:
+        n0 = len(found)
+        P = C0 = None
+        try:
+            C0 = cloud(p)
+            if C0 is None:
                 continue
-        top = TRUNK if kind_of(p) == "tree" else HEAD
-        row = rows.get(p["id"]) or {}
-        for v in mine:
-            w, S, Z = v["w"], v["S"], v["Z"]
-            if kind_of(p) in LEVEL_CLASSES and not row.get("blocks_way"):   # the deck the way runs on is its floor
-                H = P.at_many(S[:, :2], "walk")   # the deck's walked height under each sample (nan: none there)
-                Zs = np.asarray(Z, float)
-                if np.any(~np.isnan(H) & np.isfinite(Zs) & (np.abs(H - Zs) <= 6)):
+            row = rows.get(p["id"]) or {}
+            P = None
+            if mine and kind_of(p) in LEVEL_CLASSES and not row.get("blocks_way"):   # its walked grid is read
+                P = shaped(p)
+                if P is None:
                     continue
-            lo, hi, half = v["lo"], v["hi"], v["half"]
-            C = C0[(C0[:, 0] >= lo[0]) & (C0[:, 0] <= hi[0]) & (C0[:, 1] >= lo[1]) & (C0[:, 1] <= hi[1])]
-            if len(C):
-                C = C[_in_corridor(v["near"], C)]   # only points the line can come within reach of
-            if not len(C):
-                continue
-            d = v["line"].query(C[:, :2], distance_upper_bound=half + LINE_STEP)[0]
-            keep = d <= half
-            for q in w.get("doors") or []:
-                keep &= np.hypot(C[:, 0] - q[0], C[:, 1] - q[1]) > DOOR_GAP
-            C, d = C[keep], d[keep]
-            if not len(C):
-                continue
-            k = v["Stree"].query(C[:, :2])[1]
-            over = C[:, 2] - Z[k]
-            hit = np.isfinite(over) & (over >= STEP) & (over <= top)
-            if mesh is not None and hit.any():
-                hit[hit] = _on_mesh(mesh, C[hit], Z[k][hit], top)
-            if not hit.any():
-                continue
-            i = int(np.argmin(np.where(hit, d, np.inf)))
-            why = row.get("blocks_way") or (w.get("blocked_by") or {}).get(p["id"])
-            found.append({"way": w["id"], "id": p["id"], "edid": p.get("edid"), "kind": p.get("kind"),
-                          "at": [round(float(x)) for x in C[i]], "from_middle": round(float(d[i])),
-                          "world": bool(p.get("world")), "reason": why if _reason(why) else None})
-        if roadside and len(C0) and road.any_near(*plan_box(p, C0)):   # the world's road as painted: kept clear
-            C = C0[road.on(C0[:, :2])]
-            C = C[np.hypot(C[:, 0] - anchor[0], C[:, 1] - anchor[1]) <= reach] if len(C) else C
-            if len(C):
-                g = _heights(ground, C[:, :2])
-                over = C[:, 2] - g
-                band = np.isfinite(over) & (over >= STEP) & (over <= top)
-                if mesh is not None and band.any():
-                    band[band] = _on_mesh(mesh, C[band], g[band], top)
-                if band.any():
-                    q = C[band]
-                    k = int(np.argmax(road.many(q)))
-                    why = row.get("blocks_way")
-                    found.append({"way": ROAD_WAY, "id": p["id"], "edid": p.get("edid"), "kind": p.get("kind"),
-                                  "at": [round(float(x)) for x in q[k]], "from_middle": 0,
-                                  "world": bool(p.get("world")), "reason": why if _reason(why) else None})
-        del P, C0
+            top = TRUNK if kind_of(p) == "tree" else HEAD
+            row = rows.get(p["id"]) or {}
+            for v in mine:
+                w, S, Z = v["w"], v["S"], v["Z"]
+                if kind_of(p) in LEVEL_CLASSES and not row.get("blocks_way"):   # the deck the way runs on is its floor
+                    H = P.at_many(S[:, :2], "walk")   # the deck's walked height under each sample (nan: none there)
+                    Zs = np.asarray(Z, float)
+                    if np.any(~np.isnan(H) & np.isfinite(Zs) & (np.abs(H - Zs) <= 6)):
+                        continue
+                lo, hi, half = v["lo"], v["hi"], v["half"]
+                C = C0[(C0[:, 0] >= lo[0]) & (C0[:, 0] <= hi[0]) & (C0[:, 1] >= lo[1]) & (C0[:, 1] <= hi[1])]
+                if len(C):
+                    C = C[_in_corridor(v["near"], C)]   # only points the line can come within reach of
+                if not len(C):
+                    continue
+                d = v["line"].query(C[:, :2], distance_upper_bound=half + LINE_STEP)[0]
+                keep = d <= half
+                for q in w.get("doors") or []:
+                    keep &= np.hypot(C[:, 0] - q[0], C[:, 1] - q[1]) > DOOR_GAP
+                C, d = C[keep], d[keep]
+                if not len(C):
+                    continue
+                k = v["Stree"].query(C[:, :2])[1]
+                over = C[:, 2] - Z[k]
+                hit = np.isfinite(over) & (over >= STEP) & (over <= top)
+                if mesh is not None and hit.any():
+                    hit[hit] = _on_mesh(mesh, C[hit], Z[k][hit], top)
+                if not hit.any():
+                    continue
+                i = int(np.argmin(np.where(hit, d, np.inf)))
+                why = row.get("blocks_way") or (w.get("blocked_by") or {}).get(p["id"])
+                found.append({"way": w["id"], "id": p["id"], "edid": p.get("edid"), "kind": p.get("kind"),
+                              "at": [round(float(x)) for x in C[i]], "from_middle": round(float(d[i])),
+                              "world": bool(p.get("world")), "reason": why if _reason(why) else None})
+            if roadside and len(C0) and road.any_near(*plan_box(p, C0)):   # the world's road as painted: kept clear
+                C = C0[road.on(C0[:, :2])]
+                C = C[np.hypot(C[:, 0] - anchor[0], C[:, 1] - anchor[1]) <= reach] if len(C) else C
+                if len(C):
+                    g = _heights(ground, C[:, :2])
+                    over = C[:, 2] - g
+                    band = np.isfinite(over) & (over >= STEP) & (over <= top)
+                    if mesh is not None and band.any():
+                        band[band] = _on_mesh(mesh, C[band], g[band], top)
+                    if band.any():
+                        q = C[band]
+                        k = int(np.argmax(road.many(q)))
+                        why = row.get("blocks_way")
+                        found.append({"way": ROAD_WAY, "id": p["id"], "edid": p.get("edid"), "kind": p.get("kind"),
+                                      "at": [round(float(x)) for x in q[k]], "from_middle": 0,
+                                      "world": bool(p.get("world")), "reason": why if _reason(why) else None})
+        finally:
+            if bk and sys.exc_info()[0] is None:
+                now[bk] = found[n0:]
+            del P, C0
+    if kept is not None:
+        _keep_blockers(files, now)
     if on_road:
         for s_ in spots:
             if road.at(*s_["pos"][:2]) >= ROAD_SHARE and math.dist(s_["pos"][:2], anchor) <= reach:

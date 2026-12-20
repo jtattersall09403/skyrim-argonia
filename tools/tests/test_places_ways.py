@@ -182,3 +182,22 @@ def test_ways_is_a_verb_that_lists_a_places_blockers(monkeypatch, capsys):
     assert "FAILS way p.path.01: p.bush" in capsys.readouterr().out
     monkeypatch.setattr(ways, "place_blockers", lambda pid: [])
     assert ways.main(["p"]) == 0
+
+
+def test_kept_blockers_are_read_back_and_a_moved_thing_is_judged_again(tmp_path, monkeypatch):
+    """Helstrom's streets check: 117.7 CPU s judged whole, 43.8 with each thing's findings kept by what it read."""
+    from tools.places.look import piecekeep
+    monkeypatch.setenv("ARGONIA_DRAFT_PIECES", str(tmp_path))
+    monkeypatch.setattr(piecekeep, "mesh_key", lambda p: "mk:" + str(p.get("model")))
+    monkeypatch.setattr(ways, "KEEP", [True])
+    clouds = []
+    real = ways.cloud
+    monkeypatch.setattr(ways, "cloud", lambda p: clouds.append(p["id"]) or real(p))
+    f = dict(files(), place={"place_id": "t"})
+    ps = [piece("in", "test/ways/crate.nif", 500, 30), piece("beside", "test/ways/crate.nif", 500, 300)]
+    G = Flat()
+    first = ids(ways.blockers(f, ps, G))
+    clouds.clear()
+    assert ids(ways.blockers(f, ps, G)) == first == ["in"] and clouds == []
+    ps[1] = piece("beside", "test/ways/crate.nif", 700, 20)       # moved into the way: judged again, found
+    assert ids(ways.blockers(f, ps, G)) == ["beside", "in"] and clouds == ["beside"]

@@ -22,6 +22,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 import re
 import struct
 import time
@@ -1315,7 +1316,11 @@ def check_streets(ctx) -> list[str]:
     ways = []
     if pdir and ctx.get("place_id") and (pdir / "place.json").exists():   # every walk clear of solid things (tools/places/ways.py)
         from tools.places import ways as W_
-        found = W_.place_blockers(ctx["place_id"], Path(pdir).parent, mesh=W_.WalkableMesh(W))
+        W_.KEEP[0] = os.environ.get("ARGONIA_DRAFT_NOCACHE") != "1"   # each piece's blockers kept by what it read
+        try:
+            found = W_.place_blockers(ctx["place_id"], Path(pdir).parent, mesh=W_.WalkableMesh(W))
+        finally:
+            W_.KEEP[0] = False
         fail, owed, bad = W_.split_owed(ctx["place_id"], found, Path(pdir).parent)
         for b in owed:      # staged: a blocker owed since the check came in is reported, not failed
             NOTES.append(f"owed (ways_owed.jsonl): {W_.line(b)}")
