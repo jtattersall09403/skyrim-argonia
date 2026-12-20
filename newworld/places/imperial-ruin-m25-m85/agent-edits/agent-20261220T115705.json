@@ -1,0 +1,1344 @@
+{
+ "save_id": "agent-20261220T115705",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "South Watch outdoors: six Reach shrubs sunk out of sight deleted; six rocks moved off the walks; the dry terrace and the Watch Track's approach painted the delta's rock grass, the trodden ways kept bare",
+ "at": "2026-12-20T11:57:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1210XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1210XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "tree",
+    "pos": [
+     -233075.0,
+     -14150.0,
+     -464.856
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1215XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1215XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "tree",
+    "pos": [
+     -232782.0,
+     -14169.0,
+     -296.166
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1219XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1219XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "tree",
+    "pos": [
+     -232800.0,
+     -13867.0,
+     -347.416
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1224XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1224XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "tree",
+    "pos": [
+     -232408.0,
+     -14149.0,
+     -221.916
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31613
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1229XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1229XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "tree",
+    "pos": [
+     -232238.0,
+     -13867.0,
+     -106.796
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1235XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1235XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "tree",
+    "pos": [
+     -231427.0,
+     -13653.0,
+     -0.106
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -488.106
+    },
+    "why": "a Reach mountain shrub swapped for marsh grass at the seam",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:0E9622"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1158XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -232060.0,
+     -9135.0,
+     303.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -25.0
+    }
+   },
+   "after": {
+    "pos": [
+     -232193.0,
+     -9251.0,
+     303.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49066
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -25.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1157XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -232110.0,
+     -9140.0,
+     305.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -232243.0,
+     -9256.0,
+     305.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91986
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1159XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -232020.0,
+     -9120.0,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -232153.0,
+     -9236.0,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 7,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1160XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231985.0,
+     -9118.0,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -232118.0,
+     -9234.0,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 7,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK797XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -232055.39,
+     -9127.19,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.11017
+    ],
+    "scale": 0.83,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -232188.39,
+     -9243.19,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.11017
+    ],
+    "scale": 0.83,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 7,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1161XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231940.0,
+     -9105.0,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -232073.0,
+     -9221.0,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 7,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK641XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -232124.04,
+     -9180.35,
+     301.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.59697
+    ],
+    "scale": 0.94,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -232257.04,
+     -9296.35,
+     301.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.59697
+    ],
+    "scale": 0.94,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1189XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231360.0,
+     -11300.0,
+     325.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -25.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231703.0,
+     -11373.0,
+     325.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -25.0
+    }
+   },
+   "n": 14,
+   "stroke": 8,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1187XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231450.0,
+     -11335.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231793.0,
+     -11408.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 8,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1188XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231405.0,
+     -11320.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231748.0,
+     -11393.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58505
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 8,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1190XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231310.0,
+     -11275.0,
+     345.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231653.0,
+     -11348.0,
+     345.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 8,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK876XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231298.7,
+     -11322.81,
+     347.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.67461
+    ],
+    "scale": 1.17,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231641.7,
+     -11395.81,
+     347.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.67461
+    ],
+    "scale": 1.17,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 8,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1194XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231620.0,
+     -10470.0,
+     327.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -25.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231445.0,
+     -10349.0,
+     327.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88692
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -25.0
+    }
+   },
+   "n": 19,
+   "stroke": 9,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1192XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231530.0,
+     -10470.0,
+     343.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231355.0,
+     -10349.0,
+     343.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 9,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1193XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231575.0,
+     -10465.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231400.0,
+     -10344.0,
+     352.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79253
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 21,
+   "stroke": 9,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK159XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231503.3,
+     -10461.5,
+     333.737
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.59022
+    ],
+    "scale": 1.06,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231328.3,
+     -10340.5,
+     333.737
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.59022
+    ],
+    "scale": 1.06,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 9,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK890XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231530.85,
+     -10442.7,
+     344.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25314
+    ],
+    "scale": 1.08,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231355.85,
+     -10321.7,
+     344.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25314
+    ],
+    "scale": 1.08,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 9,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1195XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231500.0,
+     -10490.0,
+     332.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231325.0,
+     -10369.0,
+     332.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 24,
+   "stroke": 9,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK508XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -230370.7,
+     -14194.89,
+     332.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87086
+    ],
+    "scale": 0.92,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -230563.7,
+     -14173.89,
+     332.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87086
+    ],
+    "scale": 0.92,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 25,
+   "stroke": 10,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK614XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -229911.1,
+     -14120.3,
+     366.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11453
+    ],
+    "scale": 0.88,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -229713.1,
+     -14132.3,
+     366.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11453
+    ],
+    "scale": 0.88,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 11,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK620XCPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -229919.1,
+     -13916.3,
+     347.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24572
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -229706.1,
+     -14040.3,
+     347.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24572
+    ],
+    "scale": 0.85,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 27,
+   "stroke": 12,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0001",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the dry terrace and the Watch Track's approach read as bare wet sand (the world's shore paint, no grass): the delta's rock grass (reeds and marsh grass), as the record's green weed round the tower's base; the track left bare after",
+    "texture": "ArgoniaNewWorld.esm:01000F",
+    "softness": 0.6,
+    "polygon": [
+     [
+      -231950.0,
+      -11550.0
+     ],
+     [
+      -230950.0,
+      -11550.0
+     ],
+     [
+      -230650.0,
+      -13250.0
+     ],
+     [
+      -230250.0,
+      -14150.0
+     ],
+     [
+      -230800.0,
+      -14850.0
+     ],
+     [
+      -231900.0,
+      -14800.0
+     ],
+     [
+      -232250.0,
+      -14000.0
+     ],
+     [
+      -231950.0,
+      -13100.0
+     ]
+    ],
+    "size": 256.0
+   },
+   "call": "fault",
+   "note": "the dry terrace and the Watch Track's approach read as bare wet sand (the world's shore paint, no grass): the delta's rock grass (reeds and marsh grass), as the record's green weed round the tower's base; the track left bare after",
+   "space": "exterior",
+   "n": 28,
+   "stroke": 13,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0002",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the Watch Track's trodden line kept bare (the world's own ground back), about 4.5 m wide, through the new rock grass",
+    "erase": true,
+    "size": 320.0,
+    "softness": 0.5,
+    "points": [
+     [
+      -231411.0,
+      -11450.0,
+      1.0
+     ],
+     [
+      -231174.0,
+      -13365.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the Watch Track's trodden line kept bare (the world's own ground back), about 4.5 m wide, through the new rock grass",
+   "space": "exterior",
+   "n": 29,
+   "stroke": 14,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0003",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the terrace walk from the track's end round the tower to the east grade kept bare (trodden), through the new rock grass",
+    "erase": true,
+    "size": 220.0,
+    "softness": 0.5,
+    "points": [
+     [
+      -231174.0,
+      -13365.0,
+      1.0
+     ],
+     [
+      -231088.0,
+      -13568.0,
+      1.0
+     ],
+     [
+      -230848.0,
+      -13560.0,
+      1.0
+     ],
+     [
+      -230720.0,
+      -13568.0,
+      1.0
+     ],
+     [
+      -230571.0,
+      -13717.0,
+      1.0
+     ],
+     [
+      -230464.0,
+      -13920.0,
+      1.0
+     ],
+     [
+      -230312.0,
+      -14016.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the terrace walk from the track's end round the tower to the east grade kept bare (trodden), through the new rock grass",
+   "space": "exterior",
+   "n": 30,
+   "stroke": 15,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0004",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the band's trodden way from the tower's mouth to the landing flights (the kit's landing route) kept bare",
+    "erase": true,
+    "size": 220.0,
+    "softness": 0.5,
+    "points": [
+     [
+      -231342.0,
+      -14428.0,
+      1.0
+     ],
+     [
+      -231342.0,
+      -14528.0,
+      1.0
+     ],
+     [
+      -231736.0,
+      -14528.0,
+      1.0
+     ],
+     [
+      -231862.0,
+      -14309.0,
+      1.0
+     ],
+     [
+      -231869.0,
+      -14008.0,
+      1.0
+     ],
+     [
+      -232086.0,
+      -14008.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the band's trodden way from the tower's mouth to the landing flights (the kit's landing route) kept bare",
+   "space": "exterior",
+   "n": 31,
+   "stroke": 16,
+   "at": "2026-12-20T11:57:05Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0005",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the band's trodden way from the tower's mouth to the east grade and the hatch (the kit's cache route) kept bare",
+    "erase": true,
+    "size": 220.0,
+    "softness": 0.5,
+    "points": [
+     [
+      -231342.0,
+      -14528.0,
+      1.0
+     ],
+     [
+      -230981.0,
+      -14528.0,
+      1.0
+     ],
+     [
+      -230822.0,
+      -14382.0,
+      1.0
+     ],
+     [
+      -230599.0,
+      -14382.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the band's trodden way from the tower's mouth to the east grade and the hatch (the kit's cache route) kept bare",
+   "space": "exterior",
+   "n": 32,
+   "stroke": 17,
+   "at": "2026-12-20T11:57:05Z"
+  }
+ ]
+}
