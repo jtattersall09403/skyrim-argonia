@@ -60,6 +60,7 @@ else:   # any other room: its real triangles as our scene holds them, its doors'
     LABEL = _room["label"] if "label" in _room else None   # per triangle: 0 a bed, else a kept piece's number
     N_SHELL = int(_room["n_shell"]) if "n_shell" in _room else None   # its architecture comes first, then what stands
     room = dict(arrival=job["arrival"], checks=job.get("checks") or {}, routes={}, reserves=[])
+    room.update(job.get("room") or {})   # a room's own programme: reserves, reserve, objects, as the kit writes them
 if job.get("shell"):
     LABEL = N_SHELL = OBJ = None
 # the room's own fabric, before what stands in it: a kit room's baked shell; any other room's architecture
@@ -424,7 +425,9 @@ def box_mesh(w, d, h):
 
 
 # ---- the room's fixed volumes: the kit's reserves, where people stand and walk, where the kit looks from
-kit = [dict(q, id="kit:" + q["role"]) for q in C.reservations(room)] if room.get("reserves") else []
+# every reserve the room's programme holds, whichever way it is written (reserves with their access, reserve,
+# objects), each with the kit's own id, its kind (a thing's or a person's) and its sill lift
+kit = [dict(q, key=q["id"], id="kit:" + q["role"]) for q in C.reservations(room)]
 if not job.get("shell"):   # our own stations stand on the surface truly under them (paving over land, a deck)
     def _snap(p):
         top = None   # the highest surface within a step of the point: paving over the land it lies on
@@ -779,7 +782,12 @@ def before_window(s, d):
     return False
 
 slots: list[dict] = []
-FILLED: set = set()   # reserves a placed thing fills: taken, no longer kept empty (its group stands beside it)
+FILLED: set = set()   # reserves a placed thing fills, each by its own key (a role may be reserved more than once)
+
+
+def slot_of(role):
+    """The first reserve of that role not yet filled, or None."""
+    return next((q for q in kit if q["role"] == role and q.get("key", q["id"]) not in FILLED), None)
 users: list[dict] = []
 WT: dict[str, np.ndarray] = {}
 BY: dict[str, dict] = {}
@@ -819,7 +827,8 @@ def own(s, o):
     if s.get("on") == o["id"] or o.get("on") == s["id"]:
         return True
     for role in roles_of(s):
-        if o["id"] in ("kit:" + role, f"kit: attendant of {role}") or o["id"] in shared(role):
+        if (o["id"] == "kit:" + role and o.get("key", o["id"]) == s.get("slot", o.get("key", o["id"]))) \
+                or o["id"] == f"kit: attendant of {role}" or o["id"] in shared(role):
             return True   # who attends a filled pitch stands at the thing's own front
     if roles_of(s) and o["id"].startswith("kit: check "):
         return True   # a check point by a reserve: whether a person still stands there is the walk's body test
@@ -869,7 +878,7 @@ def clashes(s, tri=None, first=False, people=True, skip=()):
             if first:
                 return out
     for q in (kit + users + stations) if people else ():
-        if own(s, q) or q["id"].startswith(s["id"] + " user") or q["id"] in FILLED:
+        if own(s, q) or q["id"].startswith(s["id"] + " user") or q.get("key", q["id"]) in FILLED:
             continue
         qx, qy, qz, _ = q["position"]
         qr = math.hypot(q["extent"][0], q["extent"][1]) / 2
@@ -1104,13 +1113,20 @@ def place(it, s):
     if face in DIRS:
         turn(DIRS[face])
     if it.get("fills"):
-        q = next((q for q in kit if q["role"] == it["fills"]), None)
+        any_q = next((q for q in kit if q["role"] == it["fills"]), None)
+        q = slot_of(it["fills"]) or (any_q if any_q is None or any_q["kind"] != "object" else None)
+        if q is None and any_q is not None:
+            return [no("RESERVE_TAKEN", f"the reserve '{it['fills']}' is filled already: one thing fills a reserve")]
         off = next((p for p, _ in PITCHES if p["role"] == it["fills"] and p.get("on")), None)
         if q is None and off is not None:
             return [no("PITCH_KEPT_FREE", f"NO FREE place: the kit set the pitch '{it['fills']}' on a {off['on']}; {KEPT}")]
         if q is None:
             raise SystemExit(f"layout: {it['id']} fills '{it['fills']}', and the kit reserved no such role here "
                              f"({sorted(q['role'] for q in kit)})")
+        if q["kind"] != "object":
+            return [Said("input", "RESERVE_FOR_A_PERSON", f"'{it['fills']}' is where a person stands (the kit's "
+                         "access, idle or marker box), never a place for a thing")]
+        s["slot"] = q.get("key", q["id"])
         P0 = s["local"].reshape(-1, 3)
         e0 = P0.max(0) - P0.min(0)
         quarter = math.pi / 2 if (e0[0] > e0[1]) != (q["extent"][0] > q["extent"][1]) else 0.0
@@ -1130,8 +1146,10 @@ def place(it, s):
                 notes.append(f"stood {math.hypot(*step):.2f} m off its pitch's middle, clear of what the kit keeps free")
         notes += seat(s)
         if min(e0[:2]) > min(q["extent"][:2]) + 0.12 or max(e0[:2]) > max(q["extent"][:2]) + 0.2:   # in its own frame
-            notes.append(no("RESERVE_TOO_SMALL", f"could not fit the reserve ({q['extent'][0]:.2f} x "
-                            f"{q['extent'][1]:.2f} m): a smaller piece"))
+            notes.append(no("RESERVE_TOO_SMALL", f"it is {max(e0[:2]):.2f} x {min(e0[:2]):.2f} m and the reserve "
+                            f"{max(q['extent'][:2]):.2f} x {min(q['extent'][:2]):.2f} m: a piece that size, or "
+                            f"this one on a wall face near it with `takes: {it['fills']}`"))
+
         return notes
     if it.get("hung"):   # on a wall at a height: its back to the wall's real face, clear of the room and of things
         w = next(iter(it["walls"]))
@@ -1554,10 +1572,11 @@ while todo:
     BY[s["id"]] = s
     WT[s["id"]] = world(s)
     SEEN[s["id"]] = rays_of(WT[s["id"]])
-    if it.get("fills"):
-        FILLED.add("kit:" + it["fills"])
-    for role in roles_of(it):
-        FILLED.add("kit:" + role)
+    if s.get("slot"):
+        FILLED.add(s["slot"])
+    for role in roles_of(it)[1 if it.get("fills") else 0:]:   # a reserve taken to another place in the room
+        if (q := slot_of(role)) is not None:
+            FILLED.add(q.get("key", q["id"]))
     for n, name in enumerate(it.get("users") or []):
         q = person(f"{s['id']} user {n + 1}", user_spot(it, s, name))
         sup = [v for v in under(q["position"][0], q["position"][1], q["position"][2], 0.9, 0.9, 0) if v is not None]
