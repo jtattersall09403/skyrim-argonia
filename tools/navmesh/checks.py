@@ -191,6 +191,55 @@ def covered(points: np.ndarray, v: np.ndarray, tv: np.ndarray) -> np.ndarray:
     return out
 
 
+KIT_PAINT = Path(__file__).resolve().parents[2] / "out/newworld/plugin/refs/roadkit/paint.json"
+KIT_UNDER = 3.0 * 70     # a road point this near a kit route's laid centre lies under that kit road's paving
+_KIT: dict = {}
+
+
+def _kit_tree():
+    if "t" not in _KIT:
+        from scipy.spatial import cKDTree
+        pts = json.loads(KIT_PAINT.read_text())["points"] if KIT_PAINT.exists() else []
+        _KIT["t"] = cKDTree(np.asarray(pts, np.float64)) if pts else None
+    return _KIT["t"]
+
+
+def mesh_z(q: np.ndarray, v: np.ndarray, tv: np.ndarray) -> float:
+    """The navmesh's height at plan point q (the highest triangle holding it), else nan."""
+    best = np.nan
+    a, b, c = v[tv[:, 0]], v[tv[:, 1]], v[tv[:, 2]]
+    d = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+    ok = np.abs(d) > 1e-9
+    l1 = np.where(ok, ((b[:, 1] - c[:, 1]) * (q[0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (q[1] - c[:, 1])) / np.where(ok, d, 1), -1)
+    l2 = np.where(ok, ((c[:, 1] - a[:, 1]) * (q[0] - c[:, 0]) + (a[:, 0] - c[:, 0]) * (q[1] - c[:, 1])) / np.where(ok, d, 1), -1)
+    l3 = 1 - l1 - l2
+    e = -0.02
+    m = ok & (l1 >= e) & (l2 >= e) & (l3 >= e)
+    if m.any():
+        best = float((l1[m] * a[m, 2] + l2[m] * b[m, 2] + l3[m] * c[m, 2]).max())
+    return best
+
+
+def kit_walked(pts: np.ndarray, cov: np.ndarray, v: np.ndarray, tv: np.ndarray, ras) -> np.ndarray:
+    """A painted road point the navmesh does not hold, lying under a kit road's paving, is judged by the kit road
+    itself: it passes when the nearest point of that route's laid centre is on the navmesh at a placed surface's
+    height (the paving's top), and fails when the kit road there cannot be walked."""
+    out = cov.copy()
+    tree = _kit_tree()
+    if tree is None or out.all():
+        return out
+    for i in np.flatnonzero(~out):
+        d, k = tree.query(pts[i])
+        if d > KIT_UNDER:
+            continue
+        q = tree.data[k]
+        z = mesh_z(q, v, tv)
+        if np.isfinite(z) and np.isfinite(ras.top_dist(q[:1], q[1:2], np.array([z]), params.TOLERANCE_Z))[0] \
+                and ras.top_dist(q[:1], q[1:2], np.array([z]), params.TOLERANCE_Z)[0] <= params.TOLERANCE_Z:
+            out[i] = True
+    return out
+
+
 def ground_gap(v: np.ndarray, tv: np.ndarray, cx: int, cy: int, ras: "Rasters", step: float = 128.0) -> np.ndarray:
     """The navmesh's height minus the ground's on a grid over the cell, where a triangle covers it (0 between the
     quad's two triangulations, else the distance to the nearer, negative under): an actor walking a navmesh that
@@ -272,7 +321,7 @@ def _cell(x: int, y: int, n, here: np.ndarray, ras: "Rasters", cos_max: float) -
     inner = (ii >= 1) & (ii <= Q - 2) & (jj >= 1) & (jj <= Q - 2)  # away from the seams' half-voxel slack
     rm = (ff & 1).astype(bool) & dry & inner
     pts = np.stack([px[rm], py[rm]], axis=1).astype(np.float64)
-    road = (len(pts), int(covered(pts, v, tv).sum()))
+    road = (len(pts), int(kit_walked(pts, covered(pts, v, tv), v, tv, ras).sum()))
     deg = np.degrees(np.arccos(np.clip(cosg, -1, 1)))
     walk = {}
     for name, lo_, hi_ in (("under_30", -1, 30), ("30_to_40", 30, 40), ("40_to_45", 40, params.MAX_SLOPE_DEG)):
