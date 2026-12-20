@@ -300,11 +300,14 @@ def build(limit: int | None = None) -> dict:
     for base, b in back.items():
         s = info[base]
         side, cnt = (b["sides"].most_common(1) or [(None, 0)])[0]
-        backs = side if b["n"] >= 2 and cnt / b["n"] >= 0.5 else None
+        # a back is said only where makers agree: five uses or more, three in five of them to one side
+        backs = side if b["n"] >= 5 and cnt / b["n"] >= 0.6 else None
         gap = sorted(b["gaps"][side])[len(b["gaps"][side]) // 2] if backs else None
         seat_front = (faces[base].most_common(1) or [(None, 0)])[0]
         opposite = {"-y": "+y", "+y": "-y", "-x": "+x", "+x": "-x"}
-        front = opposite[backs] if backs else (seat_front[0] if seat_front[1] >= 2 else None)
+        # a front is measured two ways only: the side away from the wall of a piece makers back to a wall, and
+        # the side of a seat that faces what it is drawn up to; a crate or a barrel has none
+        front = opposite[backs] if backs else (seat_front[0] if s["seat"] and seat_front[1] >= 2 else None)
         pieces[base] = {"edid": s["edid"], "kind": s["kind"], "seat": s["seat"], "size": s["size"], "seen": b["n"],
                         "back": backs, "back_share": round(cnt / b["n"], 2) if b["n"] else 0, "gap": gap,
                         "free_standing_share": round(b["none"] / b["n"], 2), "front": front,
@@ -324,6 +327,14 @@ def _load():
 
 def _match(words: list[str], base: str, edid: str) -> bool:
     return all(w.lower() in edid.lower() or w == base for w in words)
+
+
+def fronts() -> dict[str, str]:
+    """Each measured piece's front side; empty where the kit is not built on this machine."""
+    if not (OUT / "pieces.json").exists():
+        return {}
+    return {b: p["front"] for b, p in json.loads((OUT / "pieces.json").read_text()).items()
+            if p.get("front") and (p.get("seat") or (p.get("back") and p["seen"] >= 5 and p["back_share"] >= 0.6))}
 
 
 def arrangement(aid: str) -> dict:

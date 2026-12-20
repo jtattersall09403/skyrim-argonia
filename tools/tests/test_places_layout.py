@@ -47,3 +47,23 @@ def test_a_placed_thing_becomes_a_ref_whose_triangles_stand_where_it_was_placed(
     R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
     want = layout.shape_of(m).reshape(-1, 3) @ R.T + [3.0, -1.0, 0.5]
     assert np.allclose(got, want, atol=1e-3)
+
+
+def test_a_makers_arrangement_becomes_its_anchor_and_members(monkeypatch):
+    from tools.places import draft_bundle, furniture_kit, layout
+    arr = {"id": "A1", "anchor": {"base": "T", "edid": "Table", "backed": {"-x": 0.1}},
+           "at": [{"base": "C", "edid": "Chair", "seat": True, "side": "+y", "along": 0.1, "off": 0.4, "turn": 180.0,
+                   "faces": "+y", "on": []},
+                  {"base": "N", "edid": "NotHeld", "seat": False, "side": "-y", "along": 0, "off": 0.3, "turn": 0,
+                   "faces": None, "on": []}],
+           "on": [{"base": "P", "edid": "Plate", "u": 0.2, "v": 0.3, "up": 0.9, "turn": 10.0}]}
+    monkeypatch.setattr(furniture_kit, "arrangement", lambda aid: arr)
+    monkeypatch.setattr(furniture_kit, "fronts", lambda: {})
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda: {"T": {}, "C": {}, "P": {}})
+    out, left = layout.expand([{"id": "t", "like": "A1", "walls": {"e": 0}}])
+    by = {t["id"]: t for t in out}
+    assert by["t"]["base"] == "T" and by["t"]["front"] == "+x"      # turned to its wall as its maker turned it
+    assert by["t.1"]["at"] == {"of": "t", "side": "+y", "along": 0.1, "off": 0.4}
+    assert by["t.1"]["users"] == ["side"] and not by["t.1"]["optional"]   # a seat is essential to its group
+    assert by["t.2"]["on"] == "t" and by["t.2"]["where_own"] == [0.2, 0.3] and by["t.2"]["optional"]
+    assert left == ["t: NotHeld left out (not held)"]

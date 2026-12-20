@@ -123,8 +123,70 @@ def to_thing(t: dict) -> dict:
     if not t.get("base") and not t.get("extent"):
         raise SystemExit(f"layout: {t.get('id')} needs a base (or an extent [w, d, h] while no piece is chosen)")
     keep = ("id", "role", "fills", "turn", "walls", "near", "run", "at", "on", "where", "before", "inset", "along",
-            "from", "facing", "front", "yaw", "users", "extent", "z")
+            "from", "facing", "front", "yaw", "users", "extent", "z", "where_own", "turn_own", "up", "loose", "backing", "optional")
     return {k: t[k] for k in keep if t.get(k) is not None}
+
+
+def expand(things: list[dict]) -> tuple[list[dict], list[str]]:
+    """Each thing that is `like` a maker's arrangement (furniture_kit) becomes that arrangement: the thing is its
+    anchor, placed by the thing's own relation, and every member the maker set at it and on it follows by the
+    maker's own relation to the anchor (which side, how far along and out, where across its top, on which board,
+    turned how). `swap` gives a held piece for a maker's piece by its editor id; a member we do not hold, or a
+    Nordic one with no swap, is left out and said. The group is placed and moved as one."""
+    from tools.places import furniture_kit
+    from tools.places.draft_bundle import catalogue
+    cat = catalogue()
+    out, left = [], []
+    for t in things:
+        out.append({k: v for k, v in t.items() if k not in ("like", "swap", "drop", "most")})
+        if not t.get("like"):
+            continue
+        a = furniture_kit.arrangement(t["like"])
+        swap, drop = t.get("swap") or {}, set(t.get("drop") or [])
+        if not t.get("base"):
+            out[-1]["base"] = swap.get(a["anchor"]["edid"]) or a["anchor"]["base"]
+        walls_at = list((a["anchor"].get("backed") or {}))
+        if not t.get("front") and len(walls_at) == 1:   # turned to the wall as its maker turned it
+            out[-1]["front"] = {"-y": "+y", "+y": "-y", "-x": "+x", "+x": "-x"}[walls_at[0]]
+
+        def held(m, t=t, swap=swap, drop=drop):
+            if m["edid"] in drop:
+                return None
+            base = swap.get(m["edid"]) or m["base"]
+            row = cat.get(base)
+            if row is None or (row.get("nordic") and m["edid"] not in swap):
+                left.append(f"{t['id']}: {m['edid']} left out ({'not held' if row is None else 'Nordic, no swap given'})")
+                return None
+            return base
+        why = t.get("why") or t.get("role") or t["id"]
+        n = 0
+
+        def ons(rows, on_id, most):
+            nonlocal n
+            for m in rows[:most]:
+                base = held(m)
+                if base:
+                    n += 1
+                    out.append({"id": f"{t['id']}.{n}", "role": m["edid"], "base": base, "on": on_id,
+                                "where_own": [m["u"], m["v"]], "up": m["up"], "turn_own": m["turn"], "optional": True,
+                                "why": f"{why}: laid as its maker laid it"})
+        for m in a["at"]:
+            base = held(m)
+            if not base:
+                continue
+            n += 1
+            mid = f"{t['id']}.{n}"
+            out.append({"id": mid, "role": m["edid"], "base": base,
+                        "at": {"of": t["id"], "side": m["side"], "along": m["along"], "off": m["off"]},
+                        "turn_own": m["turn"], "users": ["side"] if m.get("seat") else None, "loose": not m.get("seat"), "optional": not m.get("seat"), "front": m.get("faces"),
+                        "why": f"{why}: stood as its maker stood it"})
+            ons(m.get("on") or [], mid, int(t.get("most") or 40))
+        ons(a["on"], t["id"], int(t.get("most") or 40))
+    pieces = furniture_kit.fronts()
+    for t in out:   # a piece's front as makers use it, where it is measured and the layout does not say
+        if not t.get("front") and pieces.get(t.get("base")):
+            t["front"] = pieces[t["base"]]
+    return out, left
 
 
 def shape_of(m: dict):
@@ -176,7 +238,7 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False)
     kwork, py = kit_work(place, room)
     work = kwork or kit_python()[0]
     out.mkdir(parents=True, exist_ok=True)
-    things = layout.get("things") or []
+    things, left_out = expand(layout.get("things") or [])
     if len({t["id"] for t in things}) != len(things):
         raise SystemExit("layout: two things share an id")
     meas = {t["id"]: measure(t["base"]) for t in things if t.get("base")}
@@ -202,7 +264,8 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False)
     reports, pairs, blocked_users, walk = res["things"], res["pairs"], res["blocked_users"], res["walking"]
     refs = {r["id"]: ref_of(by[r["id"]], r, meas[r["id"]]) for r in reports
             if r["id"] in meas and not r.get("unplaced")}
-    bad = [r for r in reports if r["contacts"] or any(n.startswith(FAULT_NOTES) for n in r["notes"])]
+    bad = [r for r in reports if not (r.get("optional") and r.get("unplaced"))
+           and (r["contacts"] or any(n.startswith(FAULT_NOTES) for n in r["notes"]))]
     verdict = "clear" if not bad and not pairs and not blocked_users and not walk.get("issues") \
         and walk.get("status") != "not run" else "to mend"
     ops = []
@@ -216,14 +279,14 @@ def check(place: str, room: str, layout: dict, out: Path, session: bool = False)
     (out / "ops.json").write_text(json.dumps(ops, indent=1))
     full = {"place": place, "room": room, "verdict": verdict, "things": reports, "overlaps": pairs,
             "users_blocked": blocked_users, "walking": walk, "plan": str(out / "plan.png"),
-            "ops": str(out / "ops.json"), "placed": len(ops)}
+            "ops": str(out / "ops.json"), "placed": len(ops), "left_out": left_out}
     (out / "solved.json").write_text(json.dumps(full, indent=1))
     return full
 
 
 def show(full: dict) -> None:
     for r in full["things"]:
-        flag = "NOT PLACED" if r.get("unplaced") else "clear" if not r["contacts"] else f"THROUGH THE ROOM'S FABRIC ({r['contacts']})"
+        flag = "left out" if r.get("unplaced") and r.get("optional") else "NOT PLACED" if r.get("unplaced") else "clear" if not r["contacts"] else f"THROUGH THE ROOM'S FABRIC ({r['contacts']})"
         p, e = r["position"], r["extent"]
         print(f"{r['id']:<16} {flag:<32} at {p[0]:.2f},{p[1]:.2f} z {p[2]:.2f} turn {math.degrees(p[3]) % 360:.0f}  "
               f"{e[0]:.2f}x{e[1]:.2f}x{e[2]:.2f} m  {'; '.join(r['notes'])}")
@@ -231,6 +294,8 @@ def show(full: dict) -> None:
         print(f"MEET  {p['a']}  and  {p['b']}  ({p['edges']})")
     for u in full["users_blocked"]:
         print(f"NO ROOM TO STAND  {u['id']}" + (f" (in {u['by']})" if u.get("by") else ""))
+    for line in full.get("left_out") or []:
+        print("LEFT OUT  " + line)
     w = full["walking"]
     print(f"walking (the kit's own check, every floor thing's real shape solid): {w.get('status')}"
           + (f", {w['stations']} stations" if w.get("stations") else "")

@@ -381,10 +381,17 @@ def datum(name):
                      f"{sorted(q['role'] for q in kit)})")
 
 
+def own_size(s):
+    """The thing's width and depth in its own frame (its footprint before it is turned)."""
+    L = s["local"].reshape(-1, 3)
+    e = L.max(0) - L.min(0)
+    return float(e[0]), float(e[1])
+
+
 def seat(s):
     """The thing's underside set on the floor under its footprint; notes on what it stands over."""
     x, y, z, a = s["position"]
-    sup = under(x, y, z + 0.1, s["extent"][0], s["extent"][1], a)
+    sup = under(x, y, z + 0.1, *own_size(s), a)
     ok = [v for v in sup if v is not None]
     if not ok:
         return ["nothing under it"]
@@ -396,7 +403,7 @@ def seat(s):
 
 def stands(s):
     x, y, z, a = s["position"]
-    sup = under(x, y, z + 0.1, s["extent"][0], s["extent"][1], a)
+    sup = under(x, y, z + 0.1, *own_size(s), a)
     return all(v is not None and abs(v - (z - 0.004)) <= 0.03 for v in sup)
 
 
@@ -463,6 +470,21 @@ def free(s, near=None):
     return stands(s) and not clashes(s, world(s), first=True)
 
 
+def off_wall(c, ws):
+    """Whether the thing's real shape stands clear of the room here, backed off its walls a centimetre at a time
+    (rays are 3 cm apart: a skirting or a brace between them is cleared so), 8 cm at most."""
+    for _ in range(9):
+        if not hits_room(c):
+            return True
+        for w in ws:
+            c["position"][0] -= DIRS[w][0] * 0.01
+            c["position"][1] -= DIRS[w][1] * 0.01
+    return False
+
+
+GROUP_WHY: dict = {}
+
+
 def group_ok(it, c):
     """Whether everything placed at this thing (its arrangement) fits with it standing as c: an arrangement moves
     as one, and a spot that holds the table but not its chairs is no spot."""
@@ -477,12 +499,27 @@ def group_ok(it, c):
         for t in members:
             m = new_slot(t)
             place(dict(t), m)
-            if not stands(m) or hits_room(m) or clashes(m, world(m), first=True, skip=(c["id"],)):
+            why = "has no floor" if not stands(m) else "is in the room's fabric" \
+                if not off_wall(m, list(t.get("walls") or {})) else "meets something" \
+                if clashes(m, world(m), first=True, skip=(c["id"],)) else None
+            if why and job.get("timing"):
+                print(f"  group: {c['id']} at {[round(v, 2) for v in c['position']]}: {t['id']} at "
+                      f"{[round(v, 2) for v in m['position']]} {why} ({hits_room(m)})", file=sys.stderr)
+            if why:
+                GROUP_WHY[f"{t['id']} {why}"] = GROUP_WHY.get(f"{t['id']} {why}", 0) + 1
                 ok = False
                 break
             BY[m["id"]], WT[m["id"]] = m, world(m)
             slots.append(m)
             made.append(m)
+            for u in t.get("users") or []:   # and the room its user stands in
+                q = person(f"{m['id']} user", user_spot(t, m, u))
+                if box_hits(q, base=0.02):
+                    GROUP_WHY[f"{t['id']} user has no room"] = GROUP_WHY.get(f"{t['id']} user has no room", 0) + 1
+                    ok = False
+                    break
+            if not ok:
+                break
     finally:
         for m in made:
             slots.remove(m)
@@ -497,8 +534,9 @@ def group_ok(it, c):
 
 
 def yaw_to(d, front):
-    """The turn that points the piece's front (its -Y side, or +Y) along d."""
-    return math.atan2(d[0], -d[1]) if front != "+y" else math.atan2(-d[0], d[1])
+    """The turn that points the piece's front (one of its own four sides, -y where none is given) along d."""
+    f = OWN.get(front) or OWN["-y"]
+    return math.atan2(d[1], d[0]) - math.atan2(f[1], f[0])
 
 
 def place(it, s):
@@ -567,7 +605,7 @@ def place(it, s):
         elif it.get("yaw") is not None:
             s["position"][3] = math.radians(float(it["yaw"]))
         top = it.get("z", float(hi[2]))   # the face of it nearest this height: a shelf board, or the top
-        sup = [h for h in surface(ot, x, y, top, s["extent"][0], s["extent"][1], s["position"][3]) if h is not None]
+        sup = [h for h in surface(ot, x, y, top, *own_size(s), s["position"][3]) if h is not None]
         if not sup:
             s["position"][:3] = [x, y, float(hi[2])]
             return ["nothing of it under this spot"]
@@ -585,8 +623,11 @@ def place(it, s):
             s["position"][3] = o["position"][3] + math.radians(float(it["turn_own"]))
             Pq = world(dict(s, position=[0, 0, 0, s["position"][3]])).reshape(-1, 3)
             s["extent"] = (Pq.max(0) - Pq.min(0)).tolist()
-        elif face is None:
-            turn((-d[0], -d[1]))   # facing its neighbour
+        elif face is None and it.get("walls"):   # beside its neighbour on their wall: its back to that wall
+            w0 = DIRS[next(iter(it["walls"]))]
+            turn((-w0[0], -w0[1]))
+        elif face is None and it.get("users"):
+            turn((-d[0], -d[1]))   # what a person uses faces its neighbour; a crate or a barrel beside one does not turn
         if face in BY:
             turn((BY[face]["position"][0] - o["position"][0], BY[face]["position"][1] - o["position"][1]))
         off = float(r.get("along") or 0.0)
@@ -595,6 +636,20 @@ def place(it, s):
         s["position"][1] = o["position"][1] + d[1] * start + d[0] * off
         s["position"][2] = o["position"][2] if not o.get("on") else s["position"][2]
         notes += seat(s)
+        if r.get("off") is not None:   # as its maker stood it: that far out from the anchor's side, then clear of it
+            L = o["local"].reshape(-1, 3)
+            e = L.max(0) - L.min(0)
+            half = (e[0] if r["side"] in ("+x", "-x") else e[1]) / 2 if r["side"] in OWN else \
+                ((hi[0] - lo[0]) if abs(d[0]) > abs(d[1]) else (hi[1] - lo[1])) / 2
+            reach = half + float(r["off"])
+            s["position"][0] = o["position"][0] + d[0] * reach + (-d[1]) * off
+            s["position"][1] = o["position"][1] + d[1] * reach + d[0] * off
+            k = 0
+            while cross(world(s), WT[o["id"]]) and k < 50:
+                k += 1
+                s["position"][0] += d[0] * 0.01
+                s["position"][1] += d[1] * 0.01
+            return notes + (["could not be drawn clear of its neighbour"] if k >= 50 else [])
         k = push(s, (-d[0], -d[1]), only=o["id"], reach=start + 1.0)   # drawn in to its neighbour's real shape
         gap = float(r.get("gap") or 0.0)
         s["position"][0] += d[0] * gap
@@ -627,7 +682,7 @@ def place(it, s):
                         c["position"][0] -= DIRS[w][0] * float(g)
                         c["position"][1] -= DIRS[w][1] * float(g)
                     deep = c["position"][0] * aim[0] + c["position"][1] * aim[1]
-                    if free(c) and (best is None or deep > best[0]) and group_ok(it, c):
+                    if free(c) and (best is None or deep > best[0]) and off_wall(c, [w1, w2]) and group_ok(it, c):
                         best = (deep, c["position"])
             if best is None:
                 return notes + ["NO FREE corner there for its shape: another corner, a smaller piece, or leave it out"]
@@ -637,18 +692,42 @@ def place(it, s):
         tx, ty = -d0[1], d0[0]
         dist = float(walls[0][1])
         base = list(s["position"])
+        # the datum may lie nearer the wall than the thing is deep: it starts wholly on the room's side of the
+        # wall, so every point of it looks at the wall's face from in front
+        deep = (s["extent"][0] if abs(d0[0]) > abs(d0[1]) else s["extent"][1]) / 2 + 0.15
+        seen = float(sight(ROOM, np.array([[base[0], base[1], base[2] + 0.5 * s["extent"][2]]]),
+                           (d0[0], d0[1], 0.0), 8.0).min())
+        if np.isfinite(seen) and seen < deep:
+            base[0] -= d0[0] * (deep - seen)
+            base[1] -= d0[1] * (deep - seen)
 
         any_back = it.get("backing") == "any"
 
         def at_t(t):
             c = dict(s, position=[base[0] + tx * t, base[1] + ty * t, base[2], base[3]])
-            if not stands(c) or push(c, d0, things=False) is None:
-                return None
-            if not any_back and (not backing(c, d0) or before_window(c, d0)):
-                return None
-            c["position"][0] -= d0[0] * dist
-            c["position"][1] -= d0[1] * dist
-            return c if free(c) and group_ok(it, c) else None
+            why = None
+            if not stands(c):
+                why = "no floor"
+            elif push(c, d0, things=False) is None:
+                why = "no wall"
+            elif not any_back and not backing(c, d0):
+                why = "wall not flat"
+            elif not any_back and before_window(c, d0):
+                why = "window"
+            else:
+                c["position"][0] -= d0[0] * dist
+                c["position"][1] -= d0[1] * dist
+                if not stands(c):
+                    why = "no floor at wall"
+                elif clashes(c, world(c), first=True):
+                    why = "something there"
+                elif not off_wall(c, [walls[0][0]]):
+                    why = "in the wall"
+                elif not group_ok(it, c):
+                    why = "its group does not fit"
+            tried[why] = tried.get(why, 0) + 1
+            return c if why is None else None
+        tried: dict = {}
         got, t_at = None, 0.0
         for k in range(0, 131):
             for t in ((0.0,) if k == 0 else (k * 0.05, -k * 0.05)):
@@ -660,7 +739,12 @@ def place(it, s):
                 break
         if got is None:
             push(s, d0, things=False)
-            return notes + ["NO FREE RUN on this wall for its shape: another wall, a smaller piece, or leave it out"]
+            said = ", ".join(f"{k} at {n} spots" for k, n in sorted(tried.items(), key=lambda kv: -kv[1]))
+            if GROUP_WHY:
+                said += "; of its group: " + ", ".join(f"{k} x{n}" for k, n in GROUP_WHY.items())
+                GROUP_WHY.clear()
+            return notes + [f"NO FREE RUN on this wall for its shape ({said}): another wall, a smaller piece, "
+                            "or leave it out"]
         if it.get("run") == "centre":   # the run's two ends found, and the thing stood in its middle
             ends = []
             for sign in (1, -1):
@@ -691,8 +775,13 @@ def user_spot(it, s, name):
     if isinstance(name, (list, tuple)):
         return [float(name[0]), float(name[1]), s["position"][2]]
     a = s["position"][3]
-    if name == "front":
-        f = (math.sin(a), -math.cos(a)) if (it.get("front") or "-y") != "+y" else (-math.sin(a), math.cos(a))
+    if name == "side":   # a seat is entered from its left or its right (its furniture marker's entry points):
+        fr = OWN.get(it.get("front")) or OWN["-y"]   # either side free serves
+        spots = [user_spot(dict(it, front=k), s, "front") for k, v in OWN.items() if abs(v[0] * fr[0] + v[1] * fr[1]) < 0.5]
+        return next((q for q in spots if not box_hits(person("try", q), base=0.02)), spots[0])
+    if name in ("front", "back"):   # before a cupboard's doors; behind a chair drawn up to a table
+        f = turned(OWN.get(it.get("front")) or OWN["-y"], a)
+        f = f if name == "front" else (-f[0], -f[1])
     else:
         f = DIRS[name]
     P = WT[s["id"]].reshape(-1, 3)
@@ -736,6 +825,7 @@ while todo:
     it = ready[0]
     todo.remove(it)
     s = new_slot(it)
+    GROUP_WHY.clear()
     t0 = time.time()
     gone = [n for n in needs(it) if n in BY and n not in WT]
     notes = [f"NO FREE place: {gone[0]}, which it is placed by, was not placed"] if gone else place(it, s)
@@ -747,9 +837,16 @@ while todo:
             s["position"][1] -= DIRS[w][1] * 0.01
         if not it.get("walls"):
             break
+    if it.get("optional") and not any(n.startswith("NO FREE") for n in notes):
+        # a maker's member that does not stand clean here as he set it is left out and said, never forced
+        tri = world(s)
+        sup = WT.get(it.get("on")) if it.get("on") else None
+        if hits_room(s) or clashes(s, tri, first=True) or (sup is not None and cross(tri, sup)):
+            notes = notes + ["NO FREE place here as its maker set it: left out"]
     print(f"{it['id']}: placed in {time.time() - t0:.1f} s", file=sys.stderr, flush=True)
     s["position"] = [round(float(v), 4) for v in s["position"]]
-    report.append(dict(id=s["id"], role=s["role"], position=s["position"], extent=s["extent"], notes=notes))
+    report.append(dict(id=s["id"], role=s["role"], position=s["position"], extent=s["extent"], notes=notes,
+                       optional=bool(it.get("optional"))))
     if any(n.startswith("NO FREE") for n in notes):
         report[-1]["unplaced"] = True
         BY[s["id"]] = s   # still a datum for what is placed by it
