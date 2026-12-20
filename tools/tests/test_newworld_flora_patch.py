@@ -34,8 +34,21 @@ def test_no_patch_is_the_base_byte_for_byte(tmp_path):
     assert patch.check(b, out, pf, log=lambda *a: None) == 0
 
 
+def own_world(monkeypatch):
+    """The world the plan reads, made by the test: a ground holding cells 0..1 a side, and each cell keyed by its own
+    rows. The real one is built from generated files (out/newworld/landcover) that a clean tree has not got."""
+    class Habitat:
+        shape = (64, 64)
+    monkeypatch.setattr(P, "_W", type("W", (), {"grid": {"cy_top": 1, "cx0": 0}, "habitat": Habitat})())
+    monkeypatch.setattr(P, "_init", lambda: None)
+    monkeypatch.setattr(patch, "common_key", lambda: "k")
+    monkeypatch.setattr(patch, "cell_key", lambda common, cx, cy, here, factor: hashlib.sha256(
+        json.dumps([common, cx, cy, here], sort_keys=True).encode()).hexdigest()[:32])
+
+
 def test_a_patch_replaces_only_its_cells_natural_things(tmp_path, monkeypatch):
     b, out, pf = base(tmp_path), tmp_path / "patched", tmp_path / "p.jsonl"
+    own_world(monkeypatch)
     pf.write_text(json.dumps({"cells": [[0, 1]], "why": "a rule", "by": "test"}) + "\n")
     monkeypatch.setattr(patch, "enumerate_habitats", lambda man: iter(()))
 

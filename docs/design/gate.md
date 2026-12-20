@@ -29,6 +29,14 @@ folder).
 | The block-shape tally, when the lane changed a main-quest record, `planned.json` or the tally | A stale `tally.json`. The tool remakes it and the lane commits it. | 2 s |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
 
+The place step, measured (processor seconds and peak memory, through the admission):
+
+| Branch | Rules run | Time | Peak | What a further cut would take |
+|---|---|---|---|---|
+| Helstrom, its seven states of 2026-12-19 | the rules each state's rows reach | 16 to 35 s | 0.9 GB | none needed |
+| Gideon, a branch changing door rows in all 62 rooms (the kit intake), doors alone | doors | 80 s cold, 40 s warm | 3.1 GB | the memory is the run's model meshes (691) and their search trees, not posed clouds (4 MB); releasing models by area or keeping their points at half precision. Positioning only points near each door gave the same 71 findings at 61 to 65 s and 2.9 GB: not taken. Kit places no longer change door rows after intake. |
+| Gideon, all 88 sign pieces changed, signs alone | signs | 112 s | 0.65 GB | none taken |
+
 When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.jsonl` changed, it also runs `python -m tools.places.sick_hist` (under 1 s).
 
 A place's promise row says a quest's text by its reference (`MN04 stage 40 journal`, `MN04 topic <id>`), never by a

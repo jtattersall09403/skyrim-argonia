@@ -399,7 +399,7 @@ plan's reason for each stale stage and ask whether the changed input reaches tha
   or a code change, name which part of its key that input enters and how many cells it moves: one cell's or a
   window's rows only, never the common part unless every cell's output truly depends on it. A stage that redoes the
   province for a one-cell change is given such a key, proved bytes equal to a whole run's on a copy (its shards
-  against main's with `cmp`), with a test (`tools/tests/test_flora_patch_place_key.py`). The code part of a
+  against main's with `cmp`), with a test (`tools/tests/test_flora_patch_place_key.py`). When the keyed stage starts reading the world (`P._init()`, the ground, the keys), every existing test that runs it gives it a world of its own in the same commit (`own_world` in `tools/tests/test_newworld_flora_patch.py`: the plan's ground, `_init`, `common_key` and `cell_key` set by the test): the tests run on a tree whose `out/` is empty, so a test reaching the real world reads files a clean tree has not got. The code part of a
   per-cell or per-row key is the definitions that make the kept bytes and all they reach (`codekey.defs_code`: the
   navmesh's stitch salt over `stitch.run`, its rows over `placed._row_job,row_key`, its check memos over
   `checks._cell` and `province.seam_open_edges`), never a whole file's bytes: an edit to a reader or a check beside
