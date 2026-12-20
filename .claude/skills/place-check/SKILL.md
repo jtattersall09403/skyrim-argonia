@@ -38,7 +38,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
    what changed (commit it by path); the story explorer and the Atlas are republished by the lead after the landing, never here.
 4. Build and check more than one place, or every place after a change of code, in one pass:
-   `python3 -m tools.places refresh [<place_id> ...]` (default every place; under `tooling/job_guard.sh`) builds them
+   `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh [<place_id> ...]` (default
+   every place; the admission `heavy` measures memory before it starts, as every job over 0.5 GB must) builds them
    all once (one write of the plugin) and then checks them all once, so every check reads the plugin the deploy sends;
    a rerun skips what is current. `refresh --dry-run` says for each place what a refresh would run (a build, its
    checks again, or one check alone) and why. A place is built again only when a file the game files reads changed, or

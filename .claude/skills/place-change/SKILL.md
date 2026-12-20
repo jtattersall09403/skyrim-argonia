@@ -221,7 +221,8 @@ check fails a door row set back to what main had before it changed it; take main
 
 The order of a change's checks:
 1. Before starting, take main: `git rebase origin/main`. When main holds a world run your branch lacks, the lane
-   check says so in its first second; after the rebase run `python -m tools.places refresh <place>` and commit what
+   check says so in its first second; after the rebase run `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh
+   <place>` and commit what
    it changed, so your rows stand on the world they will land on.
 2. After each hand change, the lane check's own place step: `tooling/check_my_place.sh <place>` (the rows your branch
    changed since main and the rules they reach: seat, lights, signs, ways, doors of the rooms whose doors

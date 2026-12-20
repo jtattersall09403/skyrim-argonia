@@ -357,7 +357,8 @@ place's goods reach, `reach.json`) lives in a file the build never reads, so cha
    `tools/tests/data/stock_six_places_pin.json` (the six Act I places) whose rows changed has its pin row taken
    again from `reach.mix` and `reach.flagged` in the same commit, that place's row only, and
    `pytest tools/tests/test_stock_ladder.py` passes before it lands.
-3. Build and check the place (`python3 -m tools.places build <place>`, `check <place>`). Its `stock` check passes
+3. Build and check the place (`tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh
+   <place>`). Its `stock` check passes
    only when every significant thing traces to a row, every row is built, owners and locks are set, every keyed lock's key is with its holder, nothing respawns
    but a merchant chest, and each holder is within its budget and band. Its `promises` check passes only when no
    promise is open.

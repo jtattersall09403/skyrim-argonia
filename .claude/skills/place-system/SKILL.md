@@ -275,7 +275,8 @@ with builds and checks run beside his editing:
   single <file>` keeps each key's settled copy; read what it kept, commit it by path. The lane check fails on a
   ledger holding one key twice, a conflict marker or two form id keys on one id (`python3 tooling/ledgers.py check`,
   under a second).
-- **Before a places deploy, refresh once**: `python -m tools.places refresh` under `tooling/job_guard.sh` builds every
+- **Before a places deploy, refresh once**: `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m
+  tools.places refresh` builds every
   place once and checks every place once, so each check reads the plugin the deploy sends (the deploy refuses any
   other); never a loop of build and check place by place, which rewrites the plugin at each build.
 - **The studio shows the latest by itself.** Every landing, every commit pushed from the main tree, the studio's
