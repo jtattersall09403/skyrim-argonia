@@ -78,7 +78,7 @@ def changed_files(pid: str, mb: str, repo: Path = ROOT) -> list[str]:
     return files
 
 
-QUIET_KEYS = {"agent_saves_applied"}   # place.json keys no rule reads
+QUIET_KEYS = {"agent_saves_applied", "ground"}   # place.json keys no rule reads (ground: the sha seat stamps)
 
 
 def place_keys(pid: str, mb: str, repo: Path = ROOT) -> set[str]:
@@ -124,6 +124,48 @@ def changed_ids(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> set[s
         old = _ids(git("show", f"{mb}:newworld/places/{pid}/{f}", repo=repo))
         new = _ids(p.read_text()) if p.exists() else {}
         out |= {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)}
+    return out
+
+
+LAND_NEAR = 2048.0   # a ref this near a changed ground vertex (its plan reaches it) is judged by the ground rules
+
+
+def land_targets(text: str) -> dict[tuple[int, int], float]:
+    """Each global ground vertex's summed dz under the land rows (as seat.Ground.apply_patches sums them)."""
+    out: dict[tuple[int, int], float] = {}
+    for ln in text.splitlines():
+        try:
+            r = json.loads(ln)
+            cx, cy = int(r["cell"][0]), int(r["cell"][1])
+            for row, col, dz in r["verts"]:
+                g = (cx * 32 + int(col), cy * 32 + int(row))
+                out[g] = out.get(g, 0.0) + float(dz)
+        except (ValueError, KeyError, TypeError):
+            continue
+    return out
+
+
+def land_refs(pid: str, mb: str, repo: Path = ROOT) -> set[str]:
+    """The exterior refs standing near a ground vertex whose height this branch truly changed: the rows the ground
+    rules (seat, signs, ways) judge for a land change, never the whole place."""
+    pdir = repo / "newworld/places" / pid
+    old = land_targets(git("show", f"{mb}:newworld/places/{pid}/land.jsonl", repo=repo))
+    new = land_targets((pdir / "land.jsonl").read_text() if (pdir / "land.jsonl").exists() else "")
+    moved = [g for g in old.keys() | new.keys() if abs(old.get(g, 0.0) - new.get(g, 0.0)) > 1e-6]
+    if not moved:
+        return set()
+    import numpy as np
+    from scipy.spatial import cKDTree
+    tree = cKDTree(np.array(moved, dtype=float) * 128.0)
+    out = set()
+    for f in (pdir / "spaces/exterior/refs.jsonl",):
+        for ln in f.read_text().splitlines() if f.exists() else []:
+            try:
+                r = json.loads(ln)
+                if tree.query(r["pos"][:2], distance_upper_bound=LAND_NEAR)[0] <= LAND_NEAR:
+                    out.add(str(r["id"]))
+            except (ValueError, KeyError, TypeError, IndexError):
+                continue
     return out
 
 
@@ -310,7 +352,7 @@ def room_spaces(files: list[str]) -> set[str]:
 def kw(rule: str, spaces: set[str] | None, rows: set[str] | None, rooms: set[str] | None = None) -> dict:
     if rule == "rooms":
         return {"spaces": rooms}
-    return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways", "signs") else {}
+    return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways", "signs", "seat") else {}
 
 
 def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> int:
@@ -325,6 +367,8 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
         return 0
     rules = rules_reached(files)
     ids = changed_ids(pid, mb, files, repo)
+    if "land.jsonl" in files:
+        ids |= land_refs(pid, mb, repo)   # a land change reaches the refs on its moved vertices, judged as changed rows
     spaces = None if any(rules_reached([f]) == set(ALL) for f in files) else door_spaces(pid, mb, files, repo)
     if scoped is None:
         from tools.places.draft import check as dcheck

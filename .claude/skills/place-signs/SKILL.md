@@ -42,7 +42,8 @@ is kept exactly as placed, none replaced, moved, re-textured or removed, and no 
 the place's `kit_services.json`, `place-kit-intake` section 7). Its banners follow the rules above: a kit banner may
 be swapped for the owning faction's banner of ours where needed, and ours are added by who gets one. The built check
 `kitsigns` fails a kit sign missing, moved or changed and a sign of ours added; the approach check asks a kit-built
-place for no sign.
+place for no sign. The hanging rules (`signhang`) never judge a kit sign or banner whose row still carries its intake
+pose stamp (`kit.pose`); a kit banner swapped or moved by us loses the stamp's standing and is judged as ours.
 
 Within that, where, which and how many is decided case by case from the record, its people and its stories. Skyrim's
 measure is a guide, never a quota (Skyrim.esm, a hold's banner): on the road out 0 to 6 (Whiterun 6, Riften 4);

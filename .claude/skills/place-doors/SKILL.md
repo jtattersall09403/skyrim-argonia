@@ -33,6 +33,8 @@ building's seat on the ground leaves part of the door's foot underground, as its
    the kit's door at the kit's offsets. A hatch lies in a floor as its maker lays it (Black Marsh North's pair,
    `place-rooms`, A room inside another, a back door). In a kit-built place every door, hatch and gate leaf the kit
    built stands exactly as the kit set it and is never placed, moved, swapped or fitted by us; only its pair is ours.
+   The door rule never judges a kit leaf whose row still carries its intake pose stamp (`kit.pose`) for fit or
+   seat; its pair, its arrival and what of ours stands in its way are judged as for any door.
    An opening the kit left without a leaf (its room's `gates`, Giovesse's cells) is the kit's as built: no door of
    ours goes in it.
 4. **A leaf re-pointed to another room is the same door.** A room given to a carried building (a copy, a rehouse)

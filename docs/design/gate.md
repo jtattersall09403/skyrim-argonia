@@ -35,6 +35,7 @@ The place step, measured (processor seconds and peak memory, through the admissi
 |---|---|---|---|---|
 | Helstrom, its seven states of 2026-12-19 | the rules each state's rows reach | 16 to 35 s | 0.9 GB | none needed |
 | Gideon, a branch changing door rows in all 62 rooms (the kit intake), doors alone | doors | 80 s cold, 40 s warm | 3.1 GB | the memory is the run's model meshes (691) and their search trees, not posed clouds (4 MB); releasing models by area or keeping their points at half precision. Positioning only points near each door gave the same 71 findings at 61 to 65 s and 2.9 GB: not taken. Kit places no longer change door rows after intake. |
+| Gideon, the kit ground (27 cells) and two beds moved (c26fb63d2's parent) | before: every rule over the whole place (place.json's seat stamp `ground` reached every rule); after: seat, signs, ways over the 1,768 refs near moved vertices, the two rooms' rules | before 1,792 s wall, 4.4 GB (signs 887 s, doors 126 s); after 16.6 CPU s, 0.66 GB, PASS | | the stamp is bookkeeping (QUIET_KEYS); a land row reaches only refs within 2,048 units of a vertex whose summed height moved; kit doors and signs at their intake pose are not judged |
 | Gideon, all 88 sign pieces changed, signs alone | signs | 112 s | 0.65 GB | none taken |
 
 When a sick-Hist register (`story/data/sick-hist-*.jsonl`) or a place's `states.jsonl` changed, it also runs `python -m tools.places.sick_hist` (under 1 s).

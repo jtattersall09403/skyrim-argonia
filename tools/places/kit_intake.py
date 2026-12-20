@@ -79,6 +79,22 @@ def in_sections(sec: str, prefixes: list[str], exclude: list[str]) -> bool:
     return any(sec.startswith(p) for p in prefixes) and not any(sec.startswith(p) for p in exclude)
 
 
+def pose_key(r: dict) -> str:
+    """A kit ref's pose as the intake wrote it (base, place, turn, scale), as a short hash: stamped on the row at
+    intake, so a row still carrying its stamp is provably the kit's own, untouched by us."""
+    import hashlib
+    q = [r.get("base"), [round(float(v), 1) for v in r.get("pos") or []],
+         [round(float(v), 4) for v in r.get("rot") or []], round(float(r.get("scale") or 1.0), 4)]
+    return hashlib.sha1(json.dumps(q).encode()).hexdigest()[:12]
+
+
+def untouched(r: dict) -> bool:
+    """Whether an exterior row is the owner's kit ref exactly as the intake placed it (doors and signs the kit
+    authored are kept as designed and never judged for fit, seat or gap: owner, 2026-12-19)."""
+    k = r.get("kit") or {}
+    return bool(k.get("pose")) and not r.get("removed") and k["pose"] == pose_key(r)
+
+
 def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[str], namespace: str,
                table: dict | None = None) -> list[dict]:
     """The place's kit refs as exterior rows of ours: an id minted from the kit's identity, the base's kit key, the
@@ -99,6 +115,7 @@ def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[st
                      "pos": [round(v, 3) for v in r["pos"]], "rot": [r["rx"], r["ry"], r["rz"]], "scale": r["scale"],
                      "layer": "place", "flags": [], "seat": {"mode": "free"},
                      "kit": {"id": r["id"], "section": r["section"]}})
+        rows[-1]["kit"]["pose"] = pose_key(rows[-1])
     return sorted(rows, key=lambda q: q["id"])
 
 
@@ -202,24 +219,6 @@ def make_ground(place_id: str, root: Path) -> Path | None:
     if Path(root).resolve() != extract.BUNDLES.resolve():
         return None
     return extract.run(extract.ground_job(extract.load_place(place_id), None))
-
-
-def paint_rows(intent: dict, textures: dict[str, str], pins: dict[str, tuple[float, float]]) -> dict[str, list[dict]]:
-    """The kit's symbolic ground paint (ProjectDraft/ground-intent.json rows, each naming a texture by editor id) as
-    paint.jsonl strokes of the place whose pin is nearest the stroke's middle, each texture resolved to our land
-    texture's key (`textures`: editor id -> key); numbered from paint.0001 in each place."""
-    out: dict[str, list[dict]] = {p: [] for p in pins}
-    for r in intent["rows"]:
-        pts = r.get("polygon") or [p[:2] for p in r.get("points") or []]
-        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
-        place = min(pins, key=lambda p: (pins[p][0] - cx) ** 2 + (pins[p][1] - cy) ** 2)
-        row = {k: v for k, v in r.items() if k not in ("id", "edid")}
-        row.update(texture=textures[r["edid"]], by="agent", why=f"{r.get('why', '')} (the city kit's {r['edid']})")
-        out[place].append(row)
-    for rows in out.values():
-        for i, row in enumerate(rows, 1):
-            row["id"] = f"paint.{i:04d}"
-    return out
 
 
 def ensure_bundle(bundle_id: str, root: Path) -> bool:

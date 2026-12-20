@@ -373,11 +373,12 @@ TILT_OK = 0.02   # radians: a skinned banner's row tilts no more than this (abou
 def faults(refs: list[dict], bases: dict) -> list[str]:
     """A banner whose cloth, at rest or at its swing, crosses the post or wall it hangs by, and a skinned banner
     whose row carries a tilt."""
+    from tools.places import kit_intake
     out = []
     for r in refs:
         b = bases.get(r.get("base")) or {}
-        if r.get("removed") or not r.get("pos") or not is_banner(b):
-            continue
+        if r.get("removed") or not r.get("pos") or not is_banner(b) or kit_intake.untouched(r):
+            continue   # a kit banner at the intake's pose is the owner's, hung as he authored it
         rx, ry = (list(r.get("rot") or [0, 0, 0]) + [0, 0])[:2]
         if skinned(b) and max(abs(rx), abs(ry)) > TILT_OK:
             # the game poses a skinned cloth by its bones at no tilt: a record tilt leans it through its post
@@ -490,7 +491,8 @@ def sign_faults(refs: list[dict], bases: dict, ground, only: set[str] | None = N
     `only`: the rows whose sets are judged (a room's rows of ours; the source's own hangings in it are its maker's),
     every row still a surface they may hang from."""
     live = [r for r in refs if not r.get("removed") and r.get("pos")]
-    part = [r for r in live if _is_part(r, bases.get(r.get("base")) or {})]
+    from tools.places import kit_intake
+    part = [r for r in live if _is_part(r, bases.get(r.get("base")) or {}) and not kit_intake.untouched(r)]
     if only is not None:
         mine = [r["pos"] for r in part if r["id"] in only]
         part = [r for r in part if any(math.dist(r["pos"], q) < 800 for q in mine)]

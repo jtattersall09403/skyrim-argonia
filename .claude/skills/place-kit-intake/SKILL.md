@@ -59,7 +59,9 @@ their counts.
 `python -m tools.places.kit_intake refs <ProjectDraft> <place> --sections <prefix>... [--exclude <prefix>...]` writes
 the place's `spaces/exterior/refs.jsonl`: an id minted from the kit's own identity (stable across rebuilds), the kit
 key's base, the staged pose as it stands, seated `free` (the ground is patched to the kit's heights, never the kit
-to the ground). `place.json` holds `source_id: "kit.<place>"`, `kind: "kit"` and `kit` (repo, branch, commit,
+to the ground), and `kit.pose`, the hash of that pose (`kit_intake.pose_key`): a row whose pose still hashes to its
+stamp is the kit's untouched (`kit_intake.untouched`), and the door and sign rules judge only what we add around it.
+A row moved by hand loses that standing by itself; never re-stamp a moved row. `place.json` holds `source_id: "kit.<place>"`, `kind: "kit"` and `kit` (repo, branch, commit,
 namespace, sections), and the place has empty `people`, `paths`, `clear` and `ledger` files from the start.
 
 Before the first plan, extract the place's ground bundle wide enough for its land rows

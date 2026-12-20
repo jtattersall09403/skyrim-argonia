@@ -141,3 +141,21 @@ def test_a_real_kit_place_gets_its_ground_made_when_no_tool_made_it(monkeypatch,
     assert KI.ensure_bundle(place["source_id"].replace("kit.", "src.kit.", 1), tmp_path)
     assert [j["bundle_id"] for j in jobs] == ["ground.imperial-ruin-m25-m85"]
     assert (tmp_path / "src.kit.imperial-ruin-m25-m85" / "bundle.json").exists()
+
+
+def test_untouched_kit_row_is_the_kits_own():
+    from tools.places import kit_intake as K
+    r = {"base": "X:1", "pos": [1.0, 2.0, 3.0], "rot": [0, 0, 1.5], "scale": 1, "kit": {"id": "k"}}
+    assert not K.untouched(r)                      # never stamped: judged as ours
+    r["kit"]["pose"] = K.pose_key(r)
+    assert K.untouched(r)
+    r["pos"] = [1.0, 2.0, 30.0]
+    assert not K.untouched(r)                      # moved by us: judged again
+
+
+def test_untouched_kit_door_has_no_seat_fault():
+    from tools.places import kit_intake as K
+    from tools.places.draft import doors
+    d = {"id": "d", "kind": "door", "base": "X:1", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1, "kit": {"id": "k"}}
+    d["kit"]["pose"] = K.pose_key(d)
+    assert doors.seat_fault(d, [d], {}) is None

@@ -124,3 +124,31 @@ def test_a_finding_of_mains_the_lane_check_no_longer_finds_is_cured(tmp_path):
     assert len(owed) == 1 and "1 finding" in owed[0]
     # found again later: recorded again
     assert L.record_mains("p", ["way p.W: p.X stands in the walk"], "c2", st, rule="ways") == 1
+
+
+def test_seat_stamp_reaches_nothing(tmp_path):
+    """seat's ground sha in place.json is bookkeeping: it never sends a land change to every rule (Gideon, 1,792 s)."""
+    r = _repo(tmp_path)
+    (r / "newworld/places/p/place.json").write_text('{"ground": {"sha": "x"}, "agent_saves_applied": ["s"]}')
+    assert L.changed_files("p", L.merge_base("base", r), r) == []
+
+
+def test_land_change_reaches_only_refs_on_moved_vertices(tmp_path):
+    r = _repo(tmp_path)
+    pdir = r / "newworld/places/p"
+    (pdir / "spaces/exterior/refs.jsonl").write_text(
+        '{"id": "near", "pos": [256, 256, 0]}\n{"id": "far", "pos": [40000, 40000, 0]}\n')
+    (pdir / "land.jsonl").write_text('{"cell": [0, 0], "verts": [[2, 2, -8.0], [5, 5, 1.0]]}\n')
+    g = lambda *a: subprocess.run(["git", "-C", str(r), "-c", "user.email=t@t", "-c", "user.name=t", *a],  # noqa: E731
+                                  check=True, capture_output=True)
+    g("add", ".")
+    g("commit", "-qm", "land")
+    g("branch", "-f", "base")
+    mb = L.merge_base("base", r)
+    assert L.land_refs("p", mb, r) == set()   # nothing moved
+    # one vertex's height truly differs; the same summed height written as two rows moves nothing
+    (pdir / "land.jsonl").write_text('{"cell": [0, 0], "verts": [[2, 2, -4.0], [5, 5, 1.0]]}\n'
+                                     '{"cell": [0, 0], "verts": [[2, 2, -4.0]]}\n'
+                                     '{"cell": [0, 0], "verts": [[3, 3, 6.0]]}\n')
+    assert L.land_refs("p", mb, r) == {"near"}
+    assert L.kw("seat", None, {"near"}) == {"rows": {"near"}}

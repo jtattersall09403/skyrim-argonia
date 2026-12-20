@@ -1043,7 +1043,8 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         want = [dict(r, pos=list(r["pos"])) for r in refs]
         seat_all(want, G)
         out += [f"{r['id']} ({r['base']}) not seated: z {r['pos'][2]:.1f}, its rule gives {w['pos'][2]:.1f}"
-                for r, w in zip(refs, want) if abs(r["pos"][2] - w["pos"][2]) > SEAT_TOL]
+                for r, w in zip(refs, want) if abs(r["pos"][2] - w["pos"][2]) > SEAT_TOL
+                and (rows is None or r["id"] in rows)]
     if "floating" in names:
         from tools.places.draft import obvious
         from tools.places.look import piecekeep
