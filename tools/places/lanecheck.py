@@ -178,7 +178,25 @@ def last_main_commit(pid: str, mb: str, repo: Path = ROOT) -> str:
     return git("log", "-1", "--format=%h %an: %s", mb, "--", f"newworld/places/{pid}", repo=repo).strip()
 
 
-def record_mains(pid: str, found: list[str], commit: str, state: Path | None = None) -> int:
+# the code each rule judges by: a rule changed after the place's last commit found what that commit could not have
+RULE_SRC = {"seat": ["tools/places/seat.py"], "lights": ["tools/places/draft/hang.py"],
+            "signs": ["tools/places/signhang.py"], "ways": ["tools/places/ways.py"], "doors": ["tools/places/draft/doors.py"],
+            "life": ["tools/places/life.py"], "glaze": ["tools/places/rulings.py"],
+            "promises": ["tools/places/promises.py"], "rooms": ["tools/places/rooms_rest.py"]}
+
+
+def owner_of(rule: str, pid: str, mb: str, repo: Path = ROOT) -> tuple[str, str]:
+    """(commit, kind) that owes a finding of main's: the rule's own last commit as a levelling when the rule changed
+    after the place last did (a new rule's findings are its lane's to level), else the place's last commit."""
+    place = git("log", "-1", "--format=%ct %h %an: %s", mb, "--", f"newworld/places/{pid}", repo=repo).strip()
+    src = [f for f in RULE_SRC.get(rule, []) if (repo / f).exists()]
+    ruled = git("log", "-1", "--format=%ct %h %an: %s", mb, "--", *src, repo=repo).strip() if src else ""
+    if ruled and place and int(ruled.split()[0]) > int(place.split()[0]):
+        return ruled.split(" ", 1)[1], "levelling"
+    return (place.split(" ", 1)[1] if place else ""), "place"
+
+
+def record_mains(pid: str, found: list[str], commit: str, state: Path | None = None, kind: str = "place") -> int:
     """main's findings into the ledger, one row a place and finding (a finding already there is not written again);
     the tick readings show them as owed by the owner of that change. Returns how many were new."""
     state = state or STATE
@@ -197,7 +215,7 @@ def record_mains(pid: str, found: list[str], commit: str, state: Path | None = N
         with led.open("a") as fh:
             for f in new:
                 fh.write(json.dumps({"place": pid, "finding": f, "commit": commit, "at": time.strftime("%Y-%m-%d %H:%M"),
-                                     "card": f"main-red:{pid}"}) + "\n")
+                                     "card": f"main-red:{pid}", "owed": kind}) + "\n")
     return len(new)
 
 
@@ -216,8 +234,17 @@ def mains_owed(state: Path | None = None) -> list[str]:
             by.pop(r["place"], None)
         else:
             by.setdefault(r["place"], []).append(r)
-    return [f"{pid}: {len(rs)} finding(s) of main's, owed by the lane of {rs[-1]['commit'][:80]} "
-            f"(the last commit on main that touched {pid}; first: {rs[0]['finding'][:90]})" for pid, rs in sorted(by.items())]
+    out = []
+    for pid, rs in sorted(by.items()):
+        groups: dict[tuple, list[dict]] = {}
+        for r in rs:
+            groups.setdefault((r.get("owed", "place"), r["commit"]), []).append(r)
+        for (kind, commit), g in groups.items():
+            why = (f"a levelling: its rule changed after {pid} last did" if kind == "levelling"
+                   else f"the last commit on main that touched {pid}")
+            out.append(f"{pid}: {len(g)} finding(s) of main's, owed by the lane of {commit[:80]} ({why}; "
+                       f"first: {g[0]['finding'][:90]})")
+    return out
 
 
 def close_mains(pid: str, state: Path | None = None) -> None:
@@ -234,7 +261,7 @@ def room_spaces(files: list[str]) -> set[str]:
 def kw(rule: str, spaces: set[str] | None, rows: set[str] | None, rooms: set[str] | None = None) -> dict:
     if rule == "rooms":
         return {"spaces": rooms}
-    return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways") else {}
+    return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways", "signs") else {}
 
 
 def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> int:
@@ -288,10 +315,14 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
     for f in mine:
         print(f"FAIL {f}")
     if mains:
-        commit = last_main_commit(pid, mb, repo)
-        n = record_mains(pid, mains, commit)
-        print(f"main's, not this branch's ({len(mains)}; on main at {mb[:9]}, last place commit {commit}; "
-              f"{n} new in {state_dir() / MAINS}):")
+        n = 0
+        for rule, fs in by_rule.items():
+            mine_r = [f for f in mains if f in fs]
+            if mine_r:
+                commit, kind = owner_of(rule, pid, mb, repo)
+                n += record_mains(pid, mine_r, commit, kind=kind)
+                print(f"main's ({rule}): owed by {commit[:70]} ({kind})")
+        print(f"main's, not this branch's ({len(mains)}; on main at {mb[:9]}; {n} new in {state_dir() / MAINS}):")
         for f in mains:
             print(f"  main's: {f}")
     if not mains and rules == set(ALL) and (state_has := (state_dir() / MAINS)).exists() and f'"place": "{pid}"' in state_has.read_text():
@@ -310,9 +341,11 @@ def main(argv=None) -> int:
     if not argv:
         print(__doc__)
         return 2
+    from tools.places.heavy_lock import heavy_lock
     rc = 0
-    for pid in argv:
-        rc = max(rc, run(pid, base))
+    for pid in argv:   # each place inside the machine's admission: its own measured peak, else charged by place size
+        with heavy_lock(f"places lanecheck {pid}", world="none"):   # judges place files, never the world
+            rc = max(rc, run(pid, base))
     return rc
 
 

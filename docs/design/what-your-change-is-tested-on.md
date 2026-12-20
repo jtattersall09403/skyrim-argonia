@@ -53,7 +53,9 @@ and every built check (footing, streets, navmesh, people on the walking mesh) ru
 and a red there comes back to you as a card. To see them first, `tooling/job_guard.sh run <name> --
 tooling/check_my_place.sh <place> --whole` (minutes; never a condition of landing).
 
-The after-each-change command is the place agent's own look at its work, not a gate: run it whether or not the blackout trial is on. The trial's terms cover the gates and the shared test, and under it `make land` skips this step (measured on Helstrom's seven states of 2026-12-19: 16 to 35 s, 0.9 GB).
+The after-each-change command is the place agent's own look at its work, not a gate: run it whether or not the blackout trial is on. The trial's terms cover the gates and the shared test, and under it `make land` skips this step (measured on Helstrom's seven states of 2026-12-19: 16 to 35 s, 0.9 GB). It runs inside the machine's memory admission, each place charged its own measured peak (else the nearest measured place's, scaled by size). A branch that rewrites every room's doors (a kit intake: Gideon, 62 rooms) is judged in all of them: measured 2026-12-20, doors 423 s and 3.2 GB, the other rules 1 to 96 s and under 0.5 GB each. A finding of main's from a rule changed after the place last was is owed by that rule's lane, as a levelling.
+
+A test of a place rule writes its case whole into its own copy of the place (the row's base and position as the fault had them), never the live row: a place lane curing the fault on main otherwise reddens the test.
 
 Before a long piece of work and before `make land`, take main's world: a world run on main since your branch began
 (`newworld/sources/world_formids.json` moved) makes the lane check say "rebase first" in its first second, with the

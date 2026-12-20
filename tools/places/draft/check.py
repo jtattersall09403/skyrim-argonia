@@ -1070,7 +1070,7 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
             out += hang.faults(refs, bases, *hang.measurers(bases))
     if "signs" in names:
         from tools.places import signhang
-        out += signhang.faults(refs, bases) + signhang.ratchet(signhang.sign_faults(refs, bases, G), pdir)
+        out += signhang.faults(refs, bases) + signhang.ratchet(signhang.sign_faults(refs, bases, G, only=rows), pdir)
     if "ways" in names:
         from tools.places import ways
         out += ways.place_faults(place_id, places, bundles, only=rows)

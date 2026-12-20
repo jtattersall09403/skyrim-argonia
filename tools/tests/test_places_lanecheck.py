@@ -1,5 +1,6 @@
 """The lane check's place step: rows changed since the merge base, the rules they reach, findings attributed."""
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -91,3 +92,24 @@ def test_door_spaces(tmp_path):
     assert L.door_spaces("p", mb, L.changed_files("p", mb, r), r) == {"exterior", "Room1"}
     ext.write_text(ext.read_text() + '{"id": "post", "kind": "static"}\n')
     assert L.door_spaces("p", mb, L.changed_files("p", mb, r), r) == {"exterior", "Room1"}
+
+
+def test_a_rule_newer_than_the_place_owes_its_findings_as_a_levelling(tmp_path):
+    r = tmp_path / "r"
+    (r / "newworld/places/p").mkdir(parents=True)
+    (r / "tools/places").mkdir(parents=True)
+
+    def g(*a, **k):
+        subprocess.run(["git", "-C", str(r), *a], check=True, capture_output=True, env={**os.environ, **k})
+    g("init", "-q")
+    (r / "newworld/places/p/place.json").write_text("{}")
+    g("add", "."); g("-c", "user.name=a", "-c", "user.email=a@a", "commit", "-qm", "place",
+                    GIT_COMMITTER_DATE="2026-01-01T00:00:00", GIT_AUTHOR_DATE="2026-01-01T00:00:00")
+    assert L.owner_of("ways", "p", "HEAD", r)[1] == "place"
+    (r / "tools/places/ways.py").write_text("#")
+    g("add", "."); g("-c", "user.name=a", "-c", "user.email=a@a", "commit", "-qm", "new rule",
+                    GIT_COMMITTER_DATE="2026-01-02T00:00:00", GIT_AUTHOR_DATE="2026-01-02T00:00:00")
+    c, kind = L.owner_of("ways", "p", "HEAD", r)
+    assert kind == "levelling" and "new rule" in c
+    L.record_mains("p", ["x"], c, tmp_path / "s", kind=kind)
+    assert "a levelling" in L.mains_owed(tmp_path / "s")[0]
