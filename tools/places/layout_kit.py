@@ -613,12 +613,14 @@ def backing(s, d, reach=8.0):
     places across its width and two heights. Standing fabric, flat to 40 mm, or it is no backing (a window bay, a
     doorway, a post beside a recess)."""
     x, y, z, _ = s["position"]
-    w = s["extent"][0] if abs(d[1]) > abs(d[0]) else s["extent"][1]
-    h = s["extent"][2]
     tx, ty = -d[1], d[0]
+    ow, od = own_size(s)   # its own width along the wall, whatever angle the wall runs at
+    ux, uy = turned((tx, ty), -s["position"][3])
+    w = abs(ux) * ow + abs(uy) * od
+    h = s["extent"][2]
     o = [[x + tx * u * w, y + ty * u * w, z + f * h] for u in (-0.35, 0.0, 0.35) for f in (0.3, 0.8)]
     wall = sight(ROOM, np.array(o), (d[0], d[1], 0.0), reach)
-    return bool(np.isfinite(wall).all() and np.ptp(wall) <= 0.04)
+    return bool(np.isfinite(wall).all() and np.ptp(wall) <= (0.2 if job.get("outdoors") else 0.04))   # outdoors a wall has a plinth at its foot
 
 
 def near_of(s, reach):
