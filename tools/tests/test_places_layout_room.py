@@ -219,3 +219,23 @@ def test_a_reserve_is_filled_once_and_only_by_a_thing_and_every_kind_of_reserve_
     assert by["cot2"]["reasons"][0]["code"] == "RESERVE_TAKEN", by["cot2"]
     assert by["ghost"]["reasons"][0]["code"] == "RESERVE_FOR_A_PERSON", by["ghost"]
     assert by["giant"]["result"] != "PLACED" and {"vat", "bed", "press"} <= set(res["datums"]["reserves"]), by["giant"]
+
+
+def test_a_room_with_no_piece_known_as_architecture_is_still_surveyed_and_says_so(tmp_path):
+    res = _run(tmp_path, SHELL, [{"id": "settle", "extent": [1.5, 0.5, 0.9], "walls": {"w3": 0.0}}],
+               shell=np.zeros((0, 3, 3)))
+    _faces(res)
+    assert res["things"][0]["result"] == "PLACED" and "architecture" in res["shell_said"], res.get("shell_said")
+
+
+def test_a_thing_is_placed_by_a_piece_that_already_stands_in_the_room(tmp_path):
+    # an old table stands in the room; a stool is set at its west side and a bowl on its top, by its name
+    old_table = np.concatenate([_box(-0.7, 0.2, 0.7, 0.7, 1.0, 0.75)] + [
+        _box(x, y, 0.0, x + 0.08, y + 0.08, 0.7) for x in (-0.7, 0.62) for y in (0.2, 0.92)])
+    things = [{"id": "stool", "extent": [0.4, 0.4, 0.45], "at": {"of": "old table", "side": "w"}},
+              {"id": "bowl", "extent": [0.25, 0.25, 0.1], "on": "old table", "where": [0.5, 0.5]}]
+    res = _run(tmp_path, old_table, things, pieces=["old table"])
+    by = {r["id"]: r for r in res["things"]}
+    assert by["stool"]["result"] == by["bowl"]["result"] == "PLACED", by
+    assert abs(by["bowl"]["position"][2] - 0.757) < 0.006 and abs(by["bowl"]["position"][1] - 0.6) < 0.02
+    assert -1.2 < by["stool"]["position"][0] < -0.85 and abs(by["stool"]["position"][1] - 0.6) < 0.05, by["stool"]

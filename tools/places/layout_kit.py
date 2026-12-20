@@ -64,6 +64,12 @@ else:   # any other room: its real triangles as our scene holds them, its doors'
 if job.get("shell"):
     LABEL = N_SHELL = OBJ = None
 # the room's own fabric, before what stands in it: a kit room's baked shell; any other room's architecture
+SHELL_SAID = ""
+if N_SHELL == 0:   # no piece of it is known as architecture: nothing to tell its walls from what stands in it
+    N_SHELL = None
+    OBJ = None
+    SHELL_SAID = ("no piece of this room is known as its architecture: every piece standing in it was read as its "
+                  "fabric, so a face may be a cupboard's side and no standing piece can be named or placed by")
 N_ROOM = len(T["render"]) if N_SHELL is None else N_SHELL
 if job.get("extra"):
     _extra = np.load(job["extra"])
@@ -1519,6 +1525,30 @@ def new_slot(it):
     return s
 
 
+def stands_already(name):
+    """A piece that already stands in the room, by its ref id (whole, or its last part) or the name the layout's
+    scene gave it, as something a thing can be placed by: its real triangles, its own top, its real sides. It is
+    never moved, written or judged; None where no such piece stands."""
+    names = job.get("pieces") or []
+    k = next((i for i, n in enumerate(names) if name in (n, n.split(" (")[0], n.split(" (")[0].split(".")[-1])), None)
+    if k is None:
+        return None
+    tri = T["render"][N_ROOM:][OBJ[N_ROOM:] == k + 1].astype(float)
+    if not len(tri):
+        return None
+    P = tri.reshape(-1, 3)
+    c = [float((P[:, 0].min() + P[:, 0].max()) / 2), float((P[:, 1].min() + P[:, 1].max()) / 2), float(P[:, 2].min())]
+    return dict(id=name, role=name, position=c + [0.0], extent=(P.max(0) - P.min(0)).tolist(), local=tri - c,
+                kind="object", advisory=False, sillLift=0, on=None, fills=None, takes=None, existing=True)
+
+
+for _t in todo:   # what the layout places things by that stands in the room already
+    for _n in (_t.get("on"), (_t.get("at") or {}).get("of"), (_t.get("from") or {}).get("of"), _t.get("near"),
+               _t.get("facing"), _t.get("before")):
+        if isinstance(_n, str) and _n not in ids and _n not in BY and (_a := stands_already(_n)) is not None:
+            BY[_n] = _a
+            WT[_n] = world(_a)
+            SEEN[_n] = rays_of(WT[_n])
 report = []
 while todo:
     ready = [t for t in todo if needs(t) <= set(BY)]
@@ -1609,7 +1639,7 @@ for q in users:   # a user's standing room is also kept clear of every thing's r
     for s in slots:
         if not q["id"].startswith(s["id"] + " user") and in_box(WT[s["id"]], q):
             blocked_users.append(dict(id=q["id"], by=s["id"]))
-res = dict(shell=shell, things=report, pairs=pairs, users=[dict(id=q["id"], position=q["position"]) for q in users],
+res = dict(shell=shell, shell_said=SHELL_SAID, things=report, pairs=pairs, users=[dict(id=q["id"], position=q["position"]) for q in users],
            blocked_users=blocked_users, arrival=room["arrival"])
 
 # the kit's own walking validator (Recast) with every floor-standing thing's real triangles solid
