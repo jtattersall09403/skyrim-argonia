@@ -1,0 +1,420 @@
+{
+ "save_id": "agent-20261220T001336",
+ "place_id": "jal-veesa",
+ "name": "rooms rule: elders' hut shelf (with the nine things on its boards) brought 24 out of the south wall, where its back stood 17 inside the wall and through the window set beside the door (cut 34); on the floor as it stood",
+ "at": "2026-12-20T00:13:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F2D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8352.259,
+     -3480.4985,
+     6876.617
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8352.259,
+     -3456.499,
+     6876.617
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F37",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8335.264,
+     -3482.0403,
+     6936.0312
+    ],
+    "rot": [
+     -0.002641292,
+     0.00068830396,
+     5.283778
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8335.264,
+     -3458.04,
+     6936.031
+    ],
+    "rot": [
+     -0.002641292,
+     0.00068830396,
+     5.283778
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F49",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8337.613,
+     -3477.6335,
+     6867.944
+    ],
+    "rot": [
+     -0.0185755,
+     0.007672736,
+     0.099144496
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8337.613,
+     -3453.633,
+     6867.944
+    ],
+    "rot": [
+     -0.0185755,
+     0.007672736,
+     0.099144496
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F4A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8335.342,
+     -3480.2507,
+     6871.841
+    ],
+    "rot": [
+     -0.017231092,
+     0.008637009,
+     3.3317778
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8335.342,
+     -3456.251,
+     6871.841
+    ],
+    "rot": [
+     -0.017231092,
+     0.008637009,
+     3.3317778
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F4B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8371.621,
+     -3480.2908,
+     6901.144
+    ],
+    "rot": [
+     0.0022814146,
+     0.00269301,
+     1.4009728
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8371.621,
+     -3456.291,
+     6901.144
+    ],
+    "rot": [
+     0.0022814146,
+     0.00269301,
+     1.4009728
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F4C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8368.764,
+     -3482.6577,
+     6907.239
+    ],
+    "rot": [
+     0.21493585,
+     -0.23997493,
+     4.906276
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8368.764,
+     -3458.658,
+     6907.239
+    ],
+    "rot": [
+     0.21493585,
+     -0.23997493,
+     4.906276
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F4D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8333.229,
+     -3475.5537,
+     6836.1733
+    ],
+    "rot": [
+     -0.0015680533,
+     0.000593285,
+     1.247305
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8333.229,
+     -3451.554,
+     6836.173
+    ],
+    "rot": [
+     -0.0015680533,
+     0.000593285,
+     1.247305
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F4E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8374.147,
+     -3478.6865,
+     6831.924
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8374.147,
+     -3454.686,
+     6831.924
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F4F",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8375.32,
+     -3477.6824,
+     6869.1035
+    ],
+    "rot": [
+     -0.081758074,
+     -0.09692825,
+     5.9718804
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8375.32,
+     -3453.682,
+     6869.104
+    ],
+    "rot": [
+     -0.081758074,
+     -0.09692825,
+     5.9718804
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SeekhatEldersHut",
+   "id": "King of the Murkmire.esp:1C6F55",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8336.186,
+     -3476.2654,
+     6901.121
+    ],
+    "rot": [
+     0.0034692497,
+     0.0025282186,
+     1.1000888
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8336.186,
+     -3452.265,
+     6901.121
+    ],
+    "rot": [
+     0.0034692497,
+     0.0025282186,
+     1.1000888
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-20T00:13:36Z"
+  }
+ ]
+}
