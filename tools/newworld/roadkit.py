@@ -540,10 +540,15 @@ def bank_faults(G, refs: list[dict]) -> list[str]:
 
 def seat_faults(G, refs: list[dict]) -> list[str]:
     """A walked piece whose top the land buries at more than BURIED_SHARE of its points on the carriageway (within
-    BAND of the road's spine: its verges go into the land as Skyrim's roads' skirts do)."""
+    BAND of the road's spine: its verges go into the land as Skyrim's roads' skirts do). The spine is the line the
+    road was laid on, its committed level line where one stands (the kit lays on it; the database's spine strays
+    from it by metres on a bend), else the database's."""
     from scipy.spatial import cKDTree
     sp, _, _ = rp.spines()
-    trees = {rid: cKDTree(sp[rid]) for rid in {r["road"] for r in refs} if rid in sp}
+    def line(rid):
+        f = LEVELS / f"{rid}.json"
+        return level_spine(json.loads(f.read_text()), 1.0)[0] if f.exists() else sp.get(rid)
+    trees = {rid: cKDTree(q) for rid, q in ((rid, line(rid)) for rid in {r["road"] for r in refs}) if q is not None}
     out = []
     for r in refs:
         if not r.get("floor"):
