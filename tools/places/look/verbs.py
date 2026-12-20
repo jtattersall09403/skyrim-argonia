@@ -2313,9 +2313,14 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         return ops
     if verb == "swap":
         return _swap(sc, rows, pos, o, sess)
-    if verb == "delete":   # a light source goes with the light it carries (seated on it), as the studio removes it
+    if verb == "delete":   # every thing named goes (a light source with the light it carries, as the studio removes it)
+        for name in pos[1:]:   # each further name resolves or the whole delete is refused: none goes silently unremoved
+            more = _rows(sc, sc.resolve(name))
+            if not more:
+                raise ValueError(f"delete: {name} has no pieces to act on; nothing deleted")
+            rows = rows + [r for r in more if r["id"] not in {q["id"] for q in rows}]
         return [{"op": "ref.remove", "space": "exterior", "id": r["id"], "call": "fault", "before": _filed(r)}
-                for r in rows + carried_lights(sc, rows)]
+                for r in rows + [x for x in carried_lights(sc, rows) if x["id"] not in {q["id"] for q in rows}]]
     if verb == "duplicate":   # each copy its own seat where it stands and its own reason
         why = str(o.get("why") or "").strip()
         if not why:
