@@ -11,13 +11,12 @@
 {"base":"ArgoniaNewWorld.esm:0023C2","pos":[-130659.5,152519.2,362.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:42E5D5"}
 {"base":"ArgoniaNewWorld.esm:0023C2","pos":[-128812.5,151252.5,671.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6BA6E6"}
 {"base":"ArgoniaNewWorld.esm:0023CC","pos":[-130355.3,152714.2,384.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:408FC9"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-129739.1,152561.2,449.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74258E"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-129724.1,152444.8,481.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742590"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-129107.6,152920.7,490.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74256F"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-129021,153068,489.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742582"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-128998.6,152942.3,495.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742584"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-129720.5,152431.7,485.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742557"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-129160.2,152963.4,494.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742537"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-128945.2,152790.7,501.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74254F"}
 {"base":"ArgoniaNewWorld.esm:0023CC","pos":[-128459.3,152620.5,545.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6E4076"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-128444.4,153120.5,525.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74254F"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-128448,153098.3,530.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74251A"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[-128406.3,152846.1,521.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74251E"}
 {"base":"ArgoniaNewWorld.esm:0023D5","pos":[-130603.1,151743.1,412],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:362A0B"}
 {"base":"ArgoniaNewWorld.esm:0023D5","pos":[-129600.7,153175.6,383.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:60A66D"}
 {"base":"ArgoniaNewWorld.esm:0023D5","pos":[-129184.9,153305.3,400.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:330397"}
@@ -37,11 +36,10 @@
 {"base":"ArgoniaNewWorld.esm:0023F6","pos":[-129685,152974.2,426.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:368E87"}
 {"base":"ArgoniaNewWorld.esm:0023F7","pos":[-130904.7,151427.6,407],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:55F095"}
 {"base":"ArgoniaNewWorld.esm:0023F7","pos":[-128675.1,152535.4,551.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4D3AE1"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[-129846.7,152815.5,449.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74258A"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[-129823.3,152655.7,445.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74258C"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[-128948.9,152707.5,508.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742588"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[-128944,152895.2,497],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742585"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[-129866.9,152789.4,446.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742551"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[-129107.4,152907.9,488.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742538"}
 {"base":"ArgoniaNewWorld.esm:0023F8","pos":[-128489.1,153234,489.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5E14DD"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[-128447.2,153049,528.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74251B"}
 {"base":"ArgoniaNewWorld.esm:0023F9","pos":[-129250.7,152426.1,549.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6453D8"}
 {"base":"ArgoniaNewWorld.esm:0023FA","pos":[-129311.2,153173.2,419.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3C61CA"}
 {"base":"ArgoniaNewWorld.esm:0023FF","pos":[-131257.9,152188.2,314.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:63248E"}
@@ -53,8 +51,14 @@
 {"base":"ArgoniaNewWorld.esm:002404","pos":[-133122.3,153499.8,74.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4FF757"}
 {"base":"ArgoniaNewWorld.esm:002404","pos":[-128992.9,152524.9,527.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:30ED24"}
 {"base":"ArgoniaNewWorld.esm:002406","pos":[-129395.8,153666.6,249.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5E1F51"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[-128446.4,153028.8,526.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742550"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[-128444.7,152874.4,522.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742553"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[-129804.5,152614.9,439.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742554"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[-129786.4,152691.7,453.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742553"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[-129147.2,153053.1,473.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742536"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[-129098.9,152676.2,505.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74253C"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[-129084.4,152831.6,480.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74253A"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[-128928.9,152727.3,508.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742550"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[-128446.7,152931.5,521],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74251D"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[-128438,153181.7,514.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742519"}
 {"base":"ArgoniaNewWorld.esm:00240D","pos":[-133032.2,154207.1,86.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4B9E1B"}
 {"base":"ArgoniaNewWorld.esm:002413","pos":[-130482.5,151647.6,431.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3D8626"}
 {"base":"ArgoniaNewWorld.esm:002413","pos":[-128583.5,153446.6,409],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:39F972"}
@@ -69,25 +73,20 @@
 {"base":"ArgoniaNewWorld.esm:002429","pos":[-129495.2,151130.5,658.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:365DB2"}
 {"base":"ArgoniaNewWorld.esm:00242A","pos":[-128570.5,153881.6,341.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:37C03C"}
 {"base":"ArgoniaNewWorld.esm:00242F","pos":[-129118.5,152323.8,555.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5B26D9"}
-{"base":"Black Marsh.esm:11DC57","pos":[-129800.6,152734.4,454.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74258B"}
-{"base":"Black Marsh.esm:11DC57","pos":[-129152.9,153034.5,477.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74256D"}
-{"base":"Black Marsh.esm:11DC57","pos":[-129124.7,152990.4,489.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74256E"}
-{"base":"Black Marsh.esm:11DC57","pos":[-129118.1,152752.7,489.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742572"}
-{"base":"Black Marsh.esm:11DC57","pos":[-129106.1,152794,484],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742571"}
-{"base":"Black Marsh.esm:11DC57","pos":[-129002.2,153017.3,493.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742583"}
-{"base":"Black Marsh.esm:11DC57","pos":[-128961.3,152844.2,495.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742586"}
-{"base":"Black Marsh.esm:11DC57","pos":[-128433.4,153160.3,518.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74254E"}
+{"base":"Black Marsh.esm:11DC57","pos":[-129847.2,152724.2,449.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742552"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-130935.7,152339.5,348.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:47FF6B"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-130282.2,153671.3,192.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:403DA0"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-130181.2,153785,175.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3D91DA"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-130179.4,153667.3,169.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:58BF6F"}
 {"base":"Black Marsh.esm:155105","pos":[-130822.2,151646.4,355.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4B9B13"}
-{"base":"Black Marsh.esm:155105","pos":[-129736.7,152493.8,467.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74258F"}
-{"base":"Black Marsh.esm:155105","pos":[-129095.7,152877.8,485.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742570"}
-{"base":"Black Marsh.esm:155105","pos":[-128959.7,152780.9,500.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742587"}
+{"base":"Black Marsh.esm:155105","pos":[-129753.9,152562.7,445.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742555"}
+{"base":"Black Marsh.esm:155105","pos":[-129684,152486,477.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742556"}
+{"base":"Black Marsh.esm:155105","pos":[-129106.8,152874.1,483.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742539"}
+{"base":"Black Marsh.esm:155105","pos":[-129090.1,152720.1,497.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74253B"}
+{"base":"Black Marsh.esm:155105","pos":[-129015,152955.6,495.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74254C"}
+{"base":"Black Marsh.esm:155105","pos":[-128972.8,153025.9,495.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74254B"}
+{"base":"Black Marsh.esm:155105","pos":[-128934.1,152881.8,498],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74254D"}
 {"base":"Black Marsh.esm:155105","pos":[-128901.5,152604.5,514.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:632C2C"}
-{"base":"Black Marsh.esm:155105","pos":[-128450,152977.8,521.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742551"}
-{"base":"Black Marsh.esm:155105","pos":[-128402.5,152803.5,526],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742554"}
-{"base":"Black Marsh.esm:196181","pos":[-129759,152618.2,444.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74258D"}
-{"base":"Black Marsh.esm:196181","pos":[-129056.4,152657.3,512.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742573"}
-{"base":"Black Marsh.esm:196181","pos":[-128438.4,152893.3,522.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742552"}
+{"base":"Black Marsh.esm:196181","pos":[-128988.6,153068.9,493],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74254A"}
+{"base":"Black Marsh.esm:196181","pos":[-128945.9,152832.8,497.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74254E"}
+{"base":"Black Marsh.esm:196181","pos":[-128424.9,153003.3,525.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74251C"}
