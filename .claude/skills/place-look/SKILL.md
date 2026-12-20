@@ -133,8 +133,14 @@ real triangles at the moment it is placed, never by a typed or copied height.
 2. **The verb seats and clears it as it is written.** `place`, `move`, `turn`, `tilt`, `roll`, `scale`, `duplicate`
    and `swap` judge each thing they add or move before the stroke is written:
    - in a room, each loose thing is settled (`settle`: onto the surface truly under its mesh, the least way out of a
-     wall or neighbour it cuts, its heading kept) and the answer's `_seated` says how far it went; a thing settle
-     cannot seat is refused with why, and is moved by hand or given another spot or base;
+     wall or neighbour it cuts, its heading kept) and the answer's `_seated` says how far it went; then the rooms rule
+     (`rooms_rest.judge`, the one judge of every placing in a room, the same the lane check runs) judges the room as
+     the stroke leaves it, and a stroke that adds a finding (a floater, a cut deeper than contact, furniture that
+     cannot be used) is refused with the rule's words, `--force` or not: what the stroke writes, the rule accepts.
+     A refused thing is moved by hand or given another spot or base;
+   - the surface is yours to choose: a thing whose foot is on the floor stays on the floor, and one that cuts a
+     bench or table is pushed out of it, never lifted onto it; to set it on a piece of furniture, say so with
+     `--within <its id>`;
    - furniture a person uses (a bed, a bedroll, a chair, a bench) is also judged for use (`use_space`, from the
      furniture markers in its own mesh): its **use space**, a bed's plan inset 12 along its length from the mattress
      top (the sleep marker's height) to 40 above it, holds nothing of the room or another piece deeper than 12 inside
@@ -148,10 +154,11 @@ real triangles at the moment it is placed, never by a typed or copied height.
      chairs and benches get the way in and the floor, since a chair stands pushed under its table;
    - outdoors, its seat rule sets its height on the ground or deck under it (`place-site`, `--above`, `--on`), and a
      piece of furniture, a container or clutter that cuts a hard neighbour deeper than contact is refused;
-   - `--force` writes a stroke as typed, only for a thing let in or hung by design that the tests cannot tell (a
-     beam in its wall, a hook in its post), its reason in `--why`.
+   - `--force` skips settling (the pose is written as typed), only for a thing let in or hung by design that settle
+     cannot tell (a beam in its wall, a hook in its post), its reason in `--why`; in a room the rooms rule still
+     judges it, and a fault you mean to keep is accepted in place.json (`draft.accepted_faults`, with why).
 3. **What stands on a thing goes with it.** A thing rests on another only when that one bears it from beneath (its
-   underside on the other's upward faces); a thing hung on a wall belongs to the wall, never to a piece it touches
+   underside on the other's upward faces); a wall thing belongs to the wall, never to a piece it touches
    below it, and settle never pushes a piece out of what rests on it. A `move` or `sink` carries what rests on the
    thing and its light, and its answer lists `carried` and `left`: read both before the next stroke; a
    `swap` puts the new mesh's underside where the old one's was, keeps what rides on it at its height and lists what
@@ -234,10 +241,14 @@ room's floor bears anything; a table, shelf, counter, desk, cupboard, chest, cra
 things on it, and an open
 basket, bowl, tub, trough or nest bears small things in it, never furniture (no
 chair on a table, no bed on a bed); a thing merely underneath bears nothing. It never chooses a spot: a piece it
-cannot clear stays exactly where you put it and is reported with what it still cuts, and is yours to move. A pot, cauldron or spit over its fire or stand is left as you set it, and
+cannot clear stays exactly where you put it and is reported with what it still cuts, and is yours to move. A piece
+whose foot is on the floor stays on the floor unless its seat names its surface (`--within`). Settle proposes and
+the rooms rule decides: when the room as settle would leave it is still rejected (a cut, a crate the game drops),
+nothing is written and each refused piece is listed with the rule's words. A pot, cauldron or spit over its fire or stand is left as you set it, and
 the fire is never an obstacle to it; a thing standing on a table rides on it. It leaves alone the room's shell,
-walls, frames, beams and doors, a thing set on a wall (flat, upright, its face against the wall; a flat thing lying level is on a surface: a mat, a hide, a
-runner, a net, hung game), a lantern or rope with no surface under its foot (a lantern on a table is seated), a piece whose
+walls, frames, beams and doors, a wall thing by its base's record (`settle.on_wall`, the studio wall snap's own
+test: a sconce, torch holder, wall shelf, sign, banner, plaque, tapestry or trophy, its origin on the wall's face;
+never told by its shape, so a loom or a mat stood against a wall is no wall thing), a lantern or rope with no surface under its foot (a lantern on a table is seated), a piece whose
 fault is accepted (`draft.accepted_faults`) and a row the owner placed. With no `--ids` it settles the hand's own
 furnishing of the room. Its moves are one stroke in the look session: look, `look undo` what you do not keep,
 then `look commit`; `--dry` only reports, `--commit "<why>"` writes it as your draft edit at once.

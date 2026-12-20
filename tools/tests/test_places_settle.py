@@ -122,18 +122,37 @@ def test_settles_moves_go_into_the_look_session_numbered_after_the_hands_ops():
     assert [o["n"] for s in sess["strokes"] for o in s] == [1, 2, 3] and sess["n_op"] == 3
 
 
-def test_a_mat_hung_on_a_wall_stays_and_the_same_mat_laid_flat_drops():
-    """Matkeepers' round mat and runner, hung on the back wall 130 up: a flat piece with its face upright against a
-    wall is hung there, never dropped; lying flat over the floor it drops."""
+def test_a_tapestry_on_a_wall_stays_and_an_upright_mat_is_no_wall_thing():
+    """A wall thing is told by its base's record (settle.on_wall: a tapestry, its bounds out from its origin on the
+    wall's face), never guessed from its shape: the tapestry hung 130 up stays; a mat stood upright is no wall thing
+    and drops to the floor; a mat lying flat drops."""
     shape.register("test/st_mat_up.nif", *_solid(2, 40, 60))
     shape.register("test/st_mat_flat.nif", *_solid(40, 40, 2))
-    room = [hall(), piece("hung", "mat_up", "static", S - 3, 0, 130, (2, 40), 60, "ALPAFurnRug02"),
+    room = [hall(), dict(piece("hung", "mat_up", "static", S - 3, 0, 130, (2, 40), 60, "TapestryArgonian01"),
+                         lo=[-4, -40, 0], hi=[0, 40, 60]),
             piece("free", "mat_up", "static", 0, 0, 130, (2, 40), 60, "ALPAFurnRug01"),
             piece("flat", "mat_flat", "static", 0, 150, 20, (40, 40), 2, "ALPAFurnRug01")]
     got = settle.settle(room, ["hung", "free", "flat"])
     assert one(got, "hung")["left"] and "wall" in one(got, "hung")["did"]
-    assert one(got, "free")["left"] and one(got, "free")["dz"] == 0     # upright and nothing under: hung all the same
+    assert not one(got, "free")["left"] and one(got, "free")["dz"] < -100
     assert one(got, "flat")["dz"] == pytest.approx(-20, abs=1.5)
+
+
+def test_a_barrel_sunk_into_a_bench_stays_on_the_floor_and_one_placed_within_it_goes_on_it():
+    """Gideon's Home41 (2026-12-20): a barrel the hand set 23 into a bench was lifted onto the bench. The surface is
+    the hand's to choose: unnamed, the barrel stays on the floor and is pushed out of the bench; named (`place
+    --within`), it comes up onto it."""
+    shape.register("test/st_bench.nif", *_solid(60, 20, 20))
+    bench = piece("bench", "bench", "furniture", 0, 0, 0, (60, 20), 20, "UpperBench01")
+    floor_one = piece("b1", "barrel", "container", 0, 30, 2, (20, 20), 50, "BarrelFood01")   # 10 into the bench's side
+    got = settle.settle([hall(), bench, floor_one], ["b1"])
+    b = one(got, "b1")
+    assert b["on"] == "hall" and b["dz"] == pytest.approx(-2, abs=1.5) and b["dy"] > 0 and not b["left"]
+    named = dict(floor_one, id="b2", y=0, seat={"mode": "free", "carrier": "bench"})
+    named["m"] = [list(r) for r in named["m"]]
+    named["m"][1][3] = 0.0
+    got = settle.settle([hall(), bench, named], ["b2"])
+    assert one(got, "b2")["on"] == "bench" and one(got, "b2")["dz"] == pytest.approx(18, abs=1.5)
 
 
 def test_a_pot_over_its_fire_is_left_and_the_fire_is_no_obstacle_to_it():

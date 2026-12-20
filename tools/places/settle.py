@@ -5,7 +5,10 @@ A hand chooses where each piece goes; settle only finishes its seat, from the me
 
 - DROP: the piece goes down (or up, when sunk by at most RISE) onto the surface truly under it: the highest upward
   face of another piece (a floor, a table top, a shelf board) under any column of its underside. Nothing under it
-  within MAX_DROP: it is left and reported.
+  within MAX_DROP: it is left and reported. A piece whose foot is on the floor stays on the floor unless the hand
+  chose a surface (its seat's `on` or `carrier`, `place --within <id>`) or it stands in an open container (feathers in a basket): a
+  barrel stood into a bench is pushed out of
+  the bench, never lifted onto it; a bowl sunk into a table top, far over the floor, comes up onto the table.
 - PUSH: the piece moves sideways the least distance (in STEP rings, ANGLES directions, up to MAX_PUSH) at which it
   cuts no wall and no hard neighbour by more than CLEAR, measured as the interiors check measures a bleeder
   (interiors.cut_depth, interiors.shell_cut_depth). Its heading is kept; a spot off its surface (the surface under it
@@ -14,13 +17,16 @@ A hand chooses where each piece goes; settle only finishes its seat, from the me
   cuts. A thing standing on the piece rides on it and is no obstacle; a pot, cauldron or spit over its fire, hearth
   or stand is borne by it and neither is an obstacle to the other (cooks_on).
 - LEFT ALONE: a room's shell, walls, doors, frames and beams (let into a wall by design: interiors.in_its_frame,
-  classify.FRAME_WORDS, the structural words of interiors.furnishing), a thing set on a wall (hung_on_wall: flat,
-  upright, its face against a wall's face), a thing that hangs by its kind with no surface under its foot (hangs), a
+  classify.FRAME_WORDS, the structural words of interiors.furnishing), a base made for a wall (on_wall: by its
+  record, as the studio's wall snap reads it, never guessed from its shape), a thing that hangs by its kind with no surface under its foot (hangs), a
   piece the drafter accepted a fault of (place.json `draft.accepted_faults`), and a row the owner's hand placed
   (hands.placed, his finalised saves). Each is reported with why.
 
 Pieces are settled lowest first, so a table is seated before the bowl on it; on one level the smaller first, so
 a stool run into a bed's head leaves the bed where the hand put it.
+
+Settle only proposes: the rooms rule (rooms_rest.judge) gives the verdict on what it proposes, and a settle the rule
+rejects is refused with the rule's words (interiors settle, the stroke's seat_and_clear).
 """
 from __future__ import annotations
 
@@ -83,55 +89,39 @@ def cooks_on(p: dict, q: dict) -> bool:
     return bool(Q.lo[0] <= cx <= Q.hi[0] and Q.lo[1] <= cy <= Q.hi[1])
 
 
-def hung_on_wall(p: dict, pieces: list[dict], gap: float = 16.0, stands: list[dict] | None = None) -> bool:
-    """A piece set on a wall by design (a mat, a hide, a runner, a pane, a sign, a shelf fixed to a wall): flat (its
-    thinnest side under a quarter of its broadest, from its mesh), its broad face upright (the thin side lies level),
-    and a wall's upright face (the room's shell or a building piece: surface points facing sideways) within `gap` of
-    that face across its own spread, or nothing within RISE under its foot. A stick or a bundle (no broad face) and
-    a flat piece lying level are things on a surface, never hangings (`stands`: what could bear it)."""
-    import numpy as np
-    from tools.places import shape
-    S = shape.posed(p)
-    P = S.P
-    if len(P) < 6:
+WALL_NAME = re.compile(r"sconce|torchholder|torch_?holder|wallmount|wall_?shelf|shelf|sign|banner|plaque|tapestry|"
+                       r"trophy|wallhang|wall_?torch|walllantern|lanternhook", re.I)
+BACK = 0.25   # a wall thing's origin lies within this share of its depth from the back of its bounds
+
+
+def on_wall(p: dict) -> bool:
+    """A base made to hang on a wall, by its record, never guessed from where it stands: its editor id or model names
+    a wall thing (WALL_NAME: a sconce, a torch holder, a wall shelf, a sign, a banner, a plaque, a tapestry, a trophy)
+    and its bounds run from about its origin out along one level axis, as the Creation Kit's own placements of these
+    bases stand with the origin on the wall's face. The studio's wall snap reads bases by the same test
+    (studio/web/js/wallsnap.js, wallMount)."""
+    if not WALL_NAME.search(f"{p.get('edid') or ''} {p.get('model') or ''} {p.get('name') or ''}"):
         return False
-    c = P.mean(0)
-    w, v = np.linalg.eigh(np.cov((P - c).T))
-    thin, broad = float(np.sqrt(max(w[0], 0))), float(np.sqrt(max(w[2], 0)))
-    a = v[:, 0]
-    mid = float(np.sqrt(max(w[1], 0)))
-    if broad <= 0 or thin > broad / 4 or abs(a[2]) > 0.35 or mid < broad / 3:
-        return False   # not a flat upright sheet (a stick or a bundle has no face to set on a wall)
-    if (S.hi[2] - S.lo[2]) < max(S.hi[0] - S.lo[0], S.hi[1] - S.lo[1]) / 2:
-        return False   # lying level: a thing on a surface, not on a wall
-    if stands is not None:   # flat and upright with nothing to stand on under its foot: it is hung, not stood
-        r = rest(p, stands)
-        if r is None or r[0] < -RISE:
-            return True
-    for q in pieces:
-        if q["id"] == p["id"] or not q.get("model") or q.get("kind") not in ("building", "static", "rock"):
+    lo, hi = p.get("lo"), p.get("hi")
+    if not lo or not hi:
+        return False
+    for k in (0, 1):
+        depth = float(hi[k]) - float(lo[k])
+        if depth <= 0:
             continue
-        Q = shape.posed(q)
-        if shape.boxes_apart(S, Q, gap):
-            continue
-        W = Q.P[np.abs(Q.N[:, 2]) < 0.6] if len(Q.P) else Q.P
-        if not len(W):
-            continue
-        d = W - c
-        across = np.abs(d @ a)
-        along = np.linalg.norm(d - np.outer(d @ a, a), axis=1)
-        if int(((across <= gap + thin) & (along <= broad)).sum()) >= 3:
-            return True
+        for back, far in ((float(lo[k]), float(hi[k])), (-float(hi[k]), -float(lo[k]))):
+            if abs(back) <= BACK * depth and far > 0:
+                return True
     return False
 
 
 def hangs(p: dict, pieces: list[dict], stands: list[dict]) -> str | None:
-    """Why a piece hangs and is never dropped, or None when it stands: set on a wall (hung_on_wall), or a thing that
-    hangs by its kind (classify.HANG_WORDS: a lantern, a rope, hung game) with no surface within RISE under its foot.
-    A candle lantern on a table stands; the same lantern on its hook hangs."""
+    """Why a piece hangs and is never dropped, or None when it stands: a base made for a wall (on_wall, by its
+    record), or a thing that hangs by its kind (classify.HANG_WORDS: a lantern, a rope, hung game) with no surface
+    within RISE under its foot. A candle lantern on a table stands; the same lantern on its hook hangs."""
     from tools.places import classify
-    if hung_on_wall(p, pieces, stands=stands):
-        return "set on a wall by design (a flat piece with its face against the wall): never dropped"
+    if on_wall(p):
+        return "a wall thing by its base (on_wall): never dropped"
     if classify.hanging(p):
         r = rest(p, stands)
         if r is None or r[0] < -RISE:
@@ -169,6 +159,34 @@ def bears(q: dict, p: dict) -> bool:
     return _bears(q, p)
 
 
+def floor_like(q: dict) -> bool:
+    """The room itself: its shell, its building and rock pieces, a static that is no furnishing (a floor, a step)."""
+    from tools.places import interiors
+    from tools.places.look import capture
+    return (q.get("kind") in ("building", "rock") or capture.shell(q)
+            or (q.get("kind") == "static" and not interiors.furnishing([q])))
+
+
+HOLDS_IN = re.compile(r"basket|bowl|tub\b|trough|nest|bucket|pail|tray", re.I)
+
+
+def _holds_in(p: dict, q: dict) -> bool:
+    """q is an open container (HOLDS_IN: a basket, bowl, tub, trough, nest, bucket, tray) with p's middle inside it in
+    plan: feathers in their basket rest in it, though their foot is near the floor."""
+    if not HOLDS_IN.search(_words(q)):
+        return False
+    from tools.places import shape
+    S, Q = shape.posed(p), shape.posed(q)
+    cx, cy = (S.lo[0] + S.hi[0]) / 2, (S.lo[1] + S.hi[1]) / 2
+    return bool(Q.lo[0] <= cx <= Q.hi[0] and Q.lo[1] <= cy <= Q.hi[1])
+
+
+def chosen(p: dict) -> str | None:
+    """The surface the hand chose for p (its seat's `on` or `carrier`: `place --within <id>`), or None: the floor."""
+    seat = p.get("seat") or {}
+    return seat.get("carrier") or seat.get("on")
+
+
 def _bears(q: dict, p: dict) -> bool:
     """Whether q is a surface meant to bear p. The room itself bears anything: its shell, its building and rock
     pieces and a static that is no furnishing (a floor, a platform, a step). A piece of furnishing bears only small
@@ -176,11 +194,7 @@ def _bears(q: dict, p: dict) -> bool:
     to hold things (BEAR: a table, shelf, counter, desk, cupboard, chest, crate, barrel, bench, or an open container
     holding them inside it: a basket, bowl, tub, trough, nest, bucket, tray) and is not a thing
     to sit or lie on (NEVER_BEAR). A thing merely underneath, a bed under a bed, bears nothing."""
-    from tools.places import interiors
-    from tools.places.look import capture
-    if q.get("kind") in ("building", "rock") or capture.shell(q):
-        return True
-    if q.get("kind") == "static" and not interiors.furnishing([q]):
+    if floor_like(q):
         return True
     if q.get("kind") not in ("furniture", "container", "clutter", "static"):
         return False
@@ -386,6 +400,13 @@ def settle(pieces: list[dict], ids: list[str], held: dict[str, str] | None = Non
             out.append(row | {"left": True, "did": f"left alone: {hung}"})
             continue
         r = rest(p, stands)
+        named = chosen(p)
+        if r is not None and r[1] != named and not floor_like(now[r[1]]) and not _holds_in(p, now[r[1]]):
+            # its foot on the floor and its body in a bench: the hand chose the floor, never the bench it cuts
+            # (`place --within <id>` names a surface); a bowl sunk into a table top, far over the floor, comes up
+            f = rest(p, [q for q in stands if floor_like(q) or q["id"] == named])
+            if f is not None and f[0] >= -CONTACT:
+                r = f
         if r is None:
             out.append(row | {"left": True, "did": f"could not settle: nothing under it within {MAX_DROP:.0f}"})
             continue

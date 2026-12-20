@@ -27,6 +27,8 @@ if [ -d plugin/Argonia ] && { [ ! -f out/Argonia.esp ] || [ -n "$(find plugin/Ar
   bash tools/ArgoniaPlugin/plugin.sh build >/dev/null || { echo "check_my_quests: Argonia.esp could not be made from plugin/ (plugin.sh build)"; exit 1; }
 fi
 mine=$( { git diff --name-only origin/main...HEAD; git status --porcelain | cut -c4-; } 2>/dev/null | sort -u)
+# a check never writes a tracked file: refresh --no-level says a place behind the world is main's to level and builds it
+# as committed, never brings it level here (2026-12-20: a lane's quest check rewrote 78 of Helstrom's rows)
 # only the places the quest change itself touches (tooling/quest_places.py): a place changed in other ways is another
 # lane's place work, taken here from the shared test's plans
 changed=$(python3 tooling/quest_places.py <<<"$mine")
@@ -44,13 +46,13 @@ if [ -d "$rshards" ]; then
   done
 fi
 if [ -n "${changed// }" ]; then
-  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
+  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
 else
   # no place touched: the plugin is written over main's built plans, planning again only a place with no current plan
   # (refresh: a standing plan returns at once), through the admission like every build (2026-12-20: a plain build of
   # every place planned four at once outside it)
   # shellcheck disable=SC2046
-  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh $("$py" -c 'from pathlib import Path; from tools.places import variant; print(" ".join(variant.game_places(Path("newworld/places"))))') \
+  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $("$py" -c 'from pathlib import Path; from tools.places import variant; print(" ".join(variant.game_places(Path("newworld/places"))))') \
     >/dev/null || { echo "check_my_quests: the places game file could not be written for this commit (python -m tools.places refresh)"; exit 1; }
 fi
 places=out/places/plugin

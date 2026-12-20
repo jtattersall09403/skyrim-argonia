@@ -15,6 +15,7 @@ ground bundle extracted again and its clearance stage run, before anything is bu
     python -m tools.places refresh helstrom jal-veesa
     python -m tools.places refresh --dry-run        # list what is not current, run nothing
     python -m tools.places refresh helstrom --checks doors,plugin,parity   # the fast update: those checks alone
+    python -m tools.places refresh --no-level helstrom   # a check's run: writes no tracked file, says what is behind
 
 Places outside the named set whose checks read an earlier plugin are listed at the end: the deploy refuses them until
 they are checked (`python -m tools.places refresh` with no names leaves none).
@@ -386,6 +387,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--checks", default="", help="comma list: only these checks, run again on the built plugin for the "
                     "named places (the fast update); each place's check is left of its earlier plugin, so the next full "
                     "pass checks it whole")
+    ap.add_argument("--no-level", action="store_true", help="a check's run: never bring a place level with the world "
+                    "(that writes its committed files); a place behind the world is said to be main's to level and "
+                    "built as committed")
     a = ap.parse_args(argv)
     from tools.places import check as C, variant
     pdir, out = Path(a.places_dir), Path(a.out)
@@ -406,8 +410,12 @@ def main(argv: list[str]) -> int:
             behind = "; the world moved under its ground: extract --ground and clearance first" if ground_behind(pid) else ""
             print(f"{pid}: {'current' if ok and not behind else 'to refresh: ' + what(pdir, out, pid, sha, why) + behind}")
         return 0
+    if a.no_level:
+        for pid in ids:
+            if ground_behind(pid):
+                print(f"refresh: {pid} is behind the world: main's to level (built as committed)", flush=True)
     try:
-        rc, levelled = bring_level(ids)
+        rc, levelled = (0, []) if a.no_level else bring_level(ids)
     except SystemExit as e:   # a tool that stops with a message (the C# writer's failure) is a failed build too
         print(e.code if isinstance(e.code, str) else "", file=sys.stderr)
         rc, levelled = (e.code if isinstance(e.code, int) and e.code else 1), []

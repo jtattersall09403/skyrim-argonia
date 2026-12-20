@@ -1,9 +1,12 @@
-"""Every thing we set in a room rests on a real surface and cuts into nothing: the rule `rooms` of `draft check`.
+"""Every thing we set in a room rests on a real surface and cuts into nothing: the rule `rooms` of `draft check`, and
+the one verdict on every placing in a room.
 
-The same test the city kit runs on every reserved thing before it accepts a room (its bearing fit and its clearance
-against the room's triangles), measured as `interiors check` measures it, from the meshes' real triangles:
+`judge` is the one judge. The rule runs it over a room's files; the stroke (look's seat_and_clear) runs it over the room
+as the stroke would leave it and refuses a stroke that adds a finding; `interiors settle` runs it over the room as
+settle would leave it and refuses rather than end in a state it rejects. So what the stroke accepts the rule accepts,
+by construction. Measured as `interiors check` measures it, from the meshes' real triangles:
 
-- a floater: a thing of ours with no surface under its foot that holds it (interiors.check_space `floaters`);
+- a floater: a thing of ours with no surface under its foot that holds it (interiors.floaters);
 - a bleeder: a thing of ours cut into another piece, the room's own shell among them (a chest sunk into the bench the
   kit built into the hut), deeper than contact (interiors.bleeders);
 - furniture a person cannot use: its use space taken, no way in, or its feet not held (use_space.faults).
@@ -14,30 +17,83 @@ rows: the owner's city kit placed them as built) and never a source room's own a
 """
 from __future__ import annotations
 
+import copy
 from pathlib import Path
 
 
-def room_faults(place_id: str, space: str, places: Path | None = None) -> list[str]:
-    from tools.places import interiors
-    from tools.places.look.scene import Scene
-    sc = Scene(place_id, None, space=space) if places is None else Scene(place_id, None, places=places, space=space)
+def judge(sc, also: set | None = None) -> list[dict]:
+    """The room's findings on the things of ours: [{id, rule, into, text}]. `also`: ids a stroke or settle touched."""
+    from tools.places import interiors, use_space
     kit = {r["id"] for r in sc.refs.values() if r.get("kit")}
-    mine = interiors.hand_made(sc) - kit
+    mine = interiors.hand_made(sc, also) - kit
     if not mine:
         return []
-    r = interiors.check_space(sc, mine)
-    out = [f"{f['id']} floats in room {space} ({f.get('why') or f.get('fault')}): settle it "
-           f"(python -m tools.places interiors {place_id} settle --space {space} --ids {f['id']})"
-           for f in r["floaters"] if f["id"] in mine]
-    out += [f"{b['id']} ({b.get('edid')}) cuts {b['depth']:.0f} units into {b['into']} ({b.get('into_edid')}) in room "
-            f"{space}: settle it (python -m tools.places interiors {place_id} settle --space {space} --ids {b['id']})"
-            for b in r["bleeders"]]
-    from tools.places import use_space
-    out += [f"{p['id']} ({p.get('edid')}) in room {space} cannot be used: {u}: place it again "
-            f"(python -m tools.places interiors {place_id} settle --space {space} --ids {p['id']})"
+    place, space = getattr(sc, "place_id", "<place>"), sc.space
+    fix = f"(python -m tools.places interiors {place} settle --space {space} --ids {{}})"
+    out = [{"id": f["id"], "rule": "floats", "into": None,
+            "text": f"{f['id']} floats in room {space} ({f.get('why') or f.get('fault')}): settle it " + fix.format(f["id"])}
+           for f in interiors.floaters(sc) if f["id"] in mine]
+    out += [{"id": b["id"], "rule": "cuts", "into": b["into"],
+             "text": f"{b['id']} ({b.get('edid')}) cuts {b['depth']:.0f} units into {b['into']} ({b.get('into_edid')}) "
+                     f"in room {space}: settle it " + fix.format(b["id"])}
+            for b in interiors.bleeders(sc.pieces) if b["id"] in mine or b["into"] in mine]
+    out += [{"id": p["id"], "rule": "use", "into": u,
+             "text": f"{p['id']} ({p.get('edid')}) in room {space} cannot be used: {u}: place it again " + fix.format(p["id"])}
             for p in sc.pieces if p["id"] in mine and p.get("kind") == "furniture"
             for u in use_space.faults(p, sc.pieces)]
     return out
+
+
+def after(sc, ops: list[dict]):
+    """The room as a stroke's ops would leave it: a copy of the scene with its rows added, moved or removed, and its
+    pieces posed from them (the scene's own piece of a moved row, its matrix from the new pose)."""
+    from tools.places import xform
+    v = copy.copy(sc)
+    v.refs = dict(sc.refs)
+    touched = set()
+    for op in ops:
+        if op.get("op") == "ref.add" and (op.get("ref") or {}).get("pos"):
+            v.refs[op["ref"]["id"]] = op["ref"]
+        elif op.get("op") == "ref.move" and op.get("id") in v.refs:
+            v.refs[op["id"]] = {**v.refs[op["id"]], **op["after"]}
+        elif op.get("op") == "ref.remove":
+            v.refs.pop(op.get("id"), None)
+        else:
+            continue
+        touched.add(op.get("id") or op["ref"]["id"])
+    have = {p["id"]: p for p in sc.pieces}
+    pieces = [p for p in sc.pieces if p["id"] not in touched]
+    for i in touched:
+        r = v.refs.get(i)
+        if r is None:
+            continue
+        p = have.get(i)
+        p = sc.piece(r) if p is None or not p.get("model") else dict(
+            p, m=xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1)), seat=r.get("seat"))
+        if p:
+            pieces.append(p)
+    v.pieces = pieces
+    v.by_id = {p["id"]: p for p in pieces}
+    v._faults = None
+    return v
+
+
+def _key(f: dict) -> tuple:
+    return f["id"], f["rule"], f["into"]
+
+
+def added(sc, ops: list[dict]) -> list[dict]:
+    """The findings a stroke's ops would add to the room: the judge over the room after them, less its findings
+    before. Empty: the rule accepts what the stroke leaves."""
+    ids = {op.get("id") or (op.get("ref") or {}).get("id") for op in ops} - {None}
+    before = {_key(f) for f in judge(sc, ids & set(sc.refs))}
+    return [f for f in judge(after(sc, ops), ids) if _key(f) not in before]
+
+
+def room_faults(place_id: str, space: str, places: Path | None = None) -> list[str]:
+    from tools.places.look.scene import Scene
+    sc = Scene(place_id, None, space=space) if places is None else Scene(place_id, None, places=places, space=space)
+    return [f["text"] for f in judge(sc)]
 
 
 def place_faults(place_id: str, places: Path, spaces: set[str] | None = None) -> list[str]:

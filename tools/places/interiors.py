@@ -1095,19 +1095,23 @@ def _arrivals(sc) -> list:
     return out
 
 
+def floaters(sc) -> list[dict]:
+    """The space's things nothing holds up: the probe's floaters, and what the game drops at cell load (draft/falls.py:
+    a moving body with no surface within reach under it), one test of whether a thing is held up."""
+    floats = [f for f in sc.faults() if f.get("fault") in ("floats", "floating")]
+    from tools.places.draft import falls
+    rows = [r for r in sc.refs.values() if r.get("pos")]
+    have = {f["id"] for f in floats}
+    return floats + [{"id": i, "fault": "falls", "why": msg} for i, msg in
+                     falls.falling(rows, falls.bases_of(rows), ground=None if sc.space != "exterior" else sc.ground)
+                     if i not in have]
+
+
 def check_space(sc, mine: set | None = None) -> dict:
     """The space's floaters, bleeders, lone loose things and ruled rows. With `mine` (hand_made), bleeders, lone things
     and rows are of the hand's own pieces: a source's own arrangement (Bethesda hooks a chandelier into its beam and
     sets a counter into a wall) is read, not mended."""
-    floats = [f for f in sc.faults() if f.get("fault") in ("floats", "floating")]
-    # what the game drops at cell load (draft/falls.py: a moving body with no surface within reach under it) is a
-    # floater here too: one test of whether a thing is held up
-    from tools.places.draft import falls
-    rows = [r for r in sc.refs.values() if r.get("pos")]
-    have = {f["id"] for f in floats}
-    floats += [{"id": i, "fault": "falls", "why": msg} for i, msg in
-               falls.falling(rows, falls.bases_of(rows), ground=None if sc.space != "exterior" else sc.ground)
-               if i not in have]
+    floats = floaters(sc)
     bl, ln, rw = bleeders(sc.pieces), lone(sc.pieces), ruled(sc.pieces)
     types = {k: (b or {}).get("type") or "" for k, b in (getattr(sc, "bases", None) or {}).items()}
     name = ((getattr(sc, "info", None) or {}).get("name") or "") if sc.space != "exterior" else ""
@@ -1303,9 +1307,21 @@ def settle_main(a) -> int:
     touched = {o.get("id") or (o.get("ref") or {}).get("id") for o in ops}
     ids = a.ids or settle.default_ids(sc, touched)
     got = settle.settle(sc.pieces, ids, settle.held_rows(sc, PLACES / a.place))
-    for g in got:
-        print(json.dumps(g, default=float))
     stroke = settle.ops(sc, got)
+    from tools.places import rooms_rest   # the one verdict: settle never ends in a state the rule rejects
+    named = set(ids)
+    still = [f for f in rooms_rest.judge(rooms_rest.after(sc, stroke), named) if f["id"] in named or f["into"] in named]
+    for g in got:
+        bad = [f["text"].split(": settle it")[0].split(": place it again")[0] for f in still
+               if g["id"] in (f["id"], f["into"])]
+        if bad:
+            g = g | {"left": True, "did": f"refused: {g['did']}; the rooms rule still rejects it: {'; '.join(bad)}"}
+        print(json.dumps(g, default=float))
+    if still:
+        print(json.dumps({"settled": 0, "written": False, "refused": "the rooms rule rejects the room as settle would "
+                          "leave it: move or swap the refused pieces by hand (a thing meant to stand on furniture "
+                          "takes place --within <its id>)"}))
+        return 1
     if a.dry or not stroke:
         print(json.dumps({"settled": len(stroke), "written": False}))
     elif a.commit:

@@ -1857,17 +1857,14 @@ def _rests_on_movers(T, Q) -> bool:
 
 
 def hung_elsewhere(sc, r: dict, movers: list[dict]) -> bool:
-    """A row hung on a wall by design (settle.hung_on_wall: flat, upright, its face against a wall's face) belongs to
-    the wall it hangs from, never to a piece it merely touches below it (a net on the wall over a bed)."""
+    """A row of a base made for a wall or to hang (settle.on_wall, classify.hanging: by its record) belongs to the
+    wall or hook it hangs from, never to a piece it merely touches below it (a net on the wall over a bed)."""
     if sc.space == "exterior":
         return False
     from tools.places import settle
     p = sc.piece(r)
-    if not p or not p.get("model"):
-        return False
-    ids = {m["id"] for m in movers}
-    walls = [q for q in sc.pieces if q["id"] not in ids and q["id"] != r["id"]]
-    return settle.hung_on_wall(p, walls)
+    from tools.places import classify
+    return bool(p and p.get("model")) and (settle.on_wall(p) or classify.hanging(p))
 
 
 def carried_or_all(sc, th, rows: list[dict], wide: bool) -> tuple[list[dict], dict]:
@@ -1959,6 +1956,8 @@ def hand(sc, verb, args, sess) -> list[dict]:
     ops = _hand(sc, verb, args, sess)
     if verb in SEATED_VERBS and "--force" not in args:
         ops = seat_and_clear(sc, ops)
+    if verb in SEATED_VERBS and sc.space != "exterior":
+        ruled(sc, ops)
     for op in ops:
         if verb != "op" or not op.get("space"):   # a raw op keeps the space it names (a room's row from his session)
             op["space"] = sc.space
@@ -2018,6 +2017,17 @@ def seat_and_clear(sc, ops: list[dict]) -> list[dict]:
         raise ValueError("not written: " + "; ".join(bad) + " (move it by hand, choose another spot or base, or "
                          "--force where it is let in or hung by design)")
     return ops
+
+
+def ruled(sc, ops: list[dict]) -> None:
+    """The rooms rule's verdict on a stroke in a room (rooms_rest.judge over the room as the stroke leaves it): a
+    stroke that adds a finding is never written, `--force` or not, so what the stroke accepts the rule accepts."""
+    from tools.places import rooms_rest
+    new = rooms_rest.added(sc, ops)
+    if new:
+        raise ValueError("not written: the rooms rule rejects it: " + "; ".join(f["text"].split(": settle it")[0]
+                         .split(": place it again")[0] for f in new) + " (choose another spot or base; a thing meant to "
+                         "stand on furniture is placed with --within <its id>)")
 
 
 def check_rests(a: dict, b: dict) -> bool:
