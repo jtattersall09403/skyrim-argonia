@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261220T053104",
+ "place_id": "gideon",
+ "name": "a bed out of its room shell by the shell cut rule",
+ "at": "2026-12-20T05:31:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Home33",
+   "id": "gideon.LOOK025BQPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -209.75,
+     -164.66,
+     238.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -206.92,
+     -161.83,
+     237.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T05:31:04Z"
+  }
+ ]
+}
