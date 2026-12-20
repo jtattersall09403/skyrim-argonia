@@ -405,24 +405,14 @@ def patch(G, P, skin, rid, spine, i: int, j: int, out: list, faults: list, bare:
                 bare.append([rid, round(float(c[0])), round(float(c[1])), round(hover / UPM, 2)])
                 continue
             out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid))
-    # each end of the paving frays: a smaller chunk half a step on past the last row, turned well off the line, so the
-    # paving ends ragged over the mud and never on the straight edge of its last row
-    mid = sorted(k for k in skin["chunks"] if k.startswith("ChunkM")) or large
+    # each end of the paving is softened by the verge's ground cover and the mud over its last edge (end_cover); a
+    # loose chunk past the end stood proud of the land as a lump the walking mesh cut off, walked or not
     for e, (t0, sgn) in enumerate(((0.0, -1.0), (float(sc[-1]), 1.0))):
         R = rng(rid, i, j, e, "fray")
         p = at_len(seg, sc, t0)
         q = at_len(seg, sc, min(sc[-1], t0 + 1)) - at_len(seg, sc, max(0.0, t0 - 1))
         u = q / max(1e-6, float(np.hypot(*q)))
         nrm = np.array([-u[1], u[0]])
-        key = mid[int(R.integers(0, len(mid)))]
-        ch = next(c for c in P["chunks"] if c["key"] == key)
-        c = p + u * sgn * FRAY_ON + nrm * float(R.uniform(-1.0, 1.0)) * UPM
-        h = math.atan2(u[1], u[0]) + float(R.uniform(-FRAY_TURN, FRAY_TURN))
-        sc_ = float(R.uniform(*P["scale"]))
-        origin, rot, hover, _ = seat(G, ch, c, h, sc_)
-        if hover <= HOVER:
-            out.append(ref(skin["chunks"][key], ch["model"], origin, rot, sc_, "road_chunk", rid,
-                           floor=True))   # walked over, never cut round: a lump the mesh could not climb onto
         end_cover(G, rid, p, u * sgn, nrm, R, out)
 
 
@@ -452,8 +442,6 @@ COVER_HALF = 3.0 * UPM     # across the paving's width (three rows 1.7 m apart, 
 COVER_STEP = 0.9 * UPM
 
 
-FRAY_ON = 1.2 * UPM              # a paving end's fraying chunk lies this far past the last row's middle
-FRAY_TURN = math.radians(50)     # and turns up to this far off the road's line
 
 
 def at_len(pts: np.ndarray, sc: np.ndarray, t: float) -> np.ndarray:
