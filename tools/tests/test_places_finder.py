@@ -1,15 +1,45 @@
 """The finder puts a thing in a room at a free pose, as the owner's city kit does, never at a pose typed and tested:
 from the real meshes of Gideon's kit rooms (skipped where the game data is absent), the two placings the owner saw
-(2026-12-20, #131: a chest stood through by a bench in Home23, a chest lying into the hearth kerb in Home38)."""
-import copy
+(2026-12-20, #131: a chest stood through by a bench in Home23, a chest lying into the hearth kerb in Home38). The rooms
+are read in a fresh interpreter: the scene, shape and catalogue caches other tests fill under their own out/ would
+otherwise answer for the real one."""
+import json
+import subprocess
+import sys
+from pathlib import Path
 
-from tools.places import finder, interiors, rooms_rest
-from tools.tests.test_places_one_judge import _op, _real_out, _scene  # noqa: F401 - the fixture is used by name
+import pytest
 
+from tools.places import interiors
+
+ROOT = Path(__file__).resolve().parents[2]
 CHEST = "King of the Murkmire.esp:08EAD7"   # ALPARusticChest01Clothes: a chest, whatever its name says
+RUN = r'''
+import copy, json, sys
+from tools.places import finder, rooms_rest, shape
+from tools.places.look.scene import Scene
+from tools.tests.test_places_one_judge import _op
+CHEST = "King of the Murkmire.esp:08EAD7"
 BENCH = _op("Home23", "gideon.LOOK188BQPLACE", "Skyrim.esm:021374", "furniture", [215.03, 70.41, 0.33], 3.1416)
 CASES = [("Home23", [BENCH], _op("Home23", "gideon.LOOK129BQPLACE", CHEST, "container", [291.0, 48.0, 41.8], 1.5708)),
          ("Home38", [], _op("Home38", "gideon.LOOK143BQPLACE", CHEST, "container", [-300.0, -60.0, 19.99], 1.5708))]
+out = []
+for space, ctx, op in CASES:
+    try:
+        sc = Scene("gideon", ctx or None, space=space)
+    except Exception as e:
+        print(json.dumps({"skip": str(e)})); sys.exit()
+    if not shape.REAL or not any(p.get("resolved") for p in sc.pieces):
+        print(json.dumps({"skip": "no meshes"})); sys.exit()
+    before = [f["rule"] for f in rooms_rest.added(sc, [op])]
+    got = finder.find(sc, copy.deepcopy(op["ref"]), near=op["ref"]["pos"][:2])
+    after = None
+    if got["pose"]:
+        put = copy.deepcopy(op); put["ref"].update(got["pose"])
+        after = [f["rule"] for f in rooms_rest.added(sc, [put])]
+    out.append({"space": space, "before": before, "pose": got["pose"], "after": after, "typed": op["ref"]["pos"]})
+print(json.dumps({"cases": out}))
+'''
 
 
 def test_a_chest_named_for_clothes_is_hard():
@@ -18,13 +48,13 @@ def test_a_chest_named_for_clothes_is_hard():
 
 
 def test_the_owners_two_chests_are_rejected_where_they_stood_and_put_free_by_the_finder():
-    # both rooms in one test: the meshes are converted into the test's own out/, read once for the one chest base
-    for space, ctx, op in CASES:
-        sc = _scene(space, ctx or None)
-        assert rooms_rest.added(sc, [op]), f"{space}: the pose he saw is a fault"
-        got = finder.find(sc, copy.deepcopy(op["ref"]), near=op["ref"]["pos"][:2])
-        assert got["pose"] is not None, (space, got)
-        put = copy.deepcopy(op)
-        put["ref"].update(got["pose"])
-        assert not rooms_rest.added(sc, [put]), space
-        assert got["pose"]["pos"][:2] != op["ref"]["pos"][:2]
+    r = subprocess.run([sys.executable, "-c", RUN], cwd=ROOT, capture_output=True, text=True, timeout=900)
+    assert r.returncode == 0, r.stderr[-2000:]
+    got = json.loads(r.stdout.strip().splitlines()[-1])
+    if "skip" in got:
+        pytest.skip(f"Gideon's rooms cannot be read here: {got['skip']}")
+    for c in got["cases"]:
+        assert c["before"], f"{c['space']}: the pose he saw is a fault"
+        assert c["pose"] is not None, c
+        assert c["after"] == [], c
+        assert c["pose"]["pos"][:2] != c["typed"][:2], c

@@ -81,12 +81,12 @@ def test_lone_loose_thing_against_one_by_a_wall_and_a_group():
     assert got == {"c2"}
 
 
-def test_bleeder_is_a_hard_thing_cut_into_another_and_soft_things_give():
+def test_bleeder_is_a_hard_thing_cut_into_another_and_a_container_is_hard_whatever_its_name():
     table = piece("t", "Table", "furniture", 0, 0, size=(200, 100, 80), edid="ALPAFurnTable01")
     chest = piece("c", "Chest", "container", 60, 0, size=(80, 60, 60), edid="ChestSmall01")
     sack = piece("s", "Sack", "container", -60, 0, size=(60, 60, 50), edid="MiscSackLarge")
     got = interiors.bleeders([table, chest, sack])
-    assert [(b["id"], b["into"]) for b in got] == [("c", "t")]
+    assert sorted((b["id"], b["into"]) for b in got) == [("c", "t"), ("s", "t")]
     apart = piece("c", "Chest", "container", 400, 0, size=(80, 60, 60), edid="ChestSmall01")
     assert interiors.bleeders([table, apart]) == []
     frame = piece("f", "Frame", "static", 1000, 0, size=(160, 60, 260), edid="MudHutDoorway02B")

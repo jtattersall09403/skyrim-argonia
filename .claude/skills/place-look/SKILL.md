@@ -122,41 +122,41 @@ how to tell the viewer from a real fault in one step; a question marked for the 
 
 ## Placing a thing
 
-The one way every place skill puts a thing in position (furniture, a chest, clutter, a lantern, a sign, a plant, a
-stall's wares), the way the owner's city kit places its own: chosen by looking, seated and cleared from the meshes'
-real triangles at the moment it is placed, never by a typed or copied height.
+The one way every place skill puts a thing in position, in a kit-built or a carried place (furniture, a chest,
+clutter, a lantern, a sign, a plant, a story thing, a stall's wares), the way the owner's city kit places its own: the
+hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there and
+writes that, or writes nothing. A pose is never typed and then tested, and never forced.
 
-1. **Choose the spot by looking** at the room's sheet or the outdoor `at` view, and say what holds it: the floor, a
-   named table or shelf, a kit room's spot (`place-kit-intake`, `kit_intake spots`: the spot's height is the thing's
-   underside), a wall or post (`flush`), a limb or beam it hangs from (`place-light`, `place-signs`). Every thing is
-   placed by a hand verb of this skill; no tool writes things into a place from a role, a table or a list of spots.
-2. **The verb seats and clears it as it is written.** `place`, `move`, `turn`, `tilt`, `roll`, `scale`, `duplicate`
-   and `swap` judge each thing they add or move before the stroke is written:
-   - in a room, each loose thing is settled (`settle`: onto the surface truly under its mesh, the least way out of a
-     wall or neighbour it cuts, its heading kept) and the answer's `_seated` says how far it went; then the rooms rule
-     (`rooms_rest.judge`, the one judge of every placing in a room, the same the lane check runs) judges the room as
-     the stroke leaves it, and a stroke that adds a finding (a floater, a cut deeper than contact, furniture that
-     cannot be used) is refused with the rule's words, `--force` or not: what the stroke writes, the rule accepts.
-     A refused thing is moved by hand or given another spot or base;
-   - the surface is yours to choose: a thing whose foot is on the floor stays on the floor, and one that cuts a
-     bench or table is pushed out of it, never lifted onto it; to set it on a piece of furniture, say so with
-     `--within <its id>`;
-   - furniture a person uses (a bed, a bedroll, a chair, a bench) is also judged for use (`use_space`, from the
-     furniture markers in its own mesh): its **use space**, a bed's plan inset 12 along its length from the mattress
-     top (the sleep marker's height) to 40 above it, holds nothing of the room or another piece deeper than 12 inside
-     the plan (a wall face against its side or head is contact); at least one entry side its markers allow has
-     standing room and no door's leaf sweeps it; and floor at its own height under its whole footprint (a flat
-     triangle within 8 units of its underside under every point of a 5 by 9 grid, or 14 from it across a seam: a
-     stair's treads stand lower, so a bed across a stair head fails). A piece that fails is left and named
-     (`cannot be used: ...`): ask `in <room> fit <id>` for the nearest good spots (each quarter turn, in rings one
-     shape cell, 16 units, apart out to the far wall, each passed through these tests and settle; it places nothing),
-     look at the ones it gives from inside (`in <room> at`) and `move` / `turn` it to the one you choose, never forced;
-     chairs and benches get the way in and the floor, since a chair stands pushed under its table;
-   - outdoors, its seat rule sets its height on the ground or deck under it (`place-site`, `--above`, `--on`), and a
-     piece of furniture, a container or clutter that cuts a hard neighbour deeper than contact is refused;
-   - `--force` skips settling (the pose is written as typed), only for a thing let in or hung by design that settle
-     cannot tell (a beam in its wall, a hook in its post), its reason in `--why`; in a room the rooms rule still
-     judges it, and a fault you mean to keep is accepted in place.json (`draft.accepted_faults`, with why).
+1. **Say what and roughly where.** Look at the room's sheet or the outdoor `at` view, then give the verb the thing and
+   where it belongs, built things first:
+   - a spot its maker authored: a kit room's reserve (`place-kit-intake`, `kit_intake spots`), given as
+     `--spot x,y,z,yaw` (the spot's underside and turn);
+   - a wall: `--wall` (spots along the room's walls, the long side to the wall), starting from the point given;
+   - a surface: `--within <the table, shelf or chest's id>` (spots over its top);
+   - otherwise the floor, or outdoors the ground, near the point given.
+   Decide case by case whether more than one held piece would serve (chests of two sizes, a lockbox; the piece index
+   gives held pieces of that use and culture): if so, `in <room> fits <base> <base> ... --near x,y [--wall | --within
+   <id> | --spot x,y,z,yaw]` gives, for each, the pose the finder would write, how far from the point and its size,
+   or why none fits; place the one that suits the spot. It writes nothing.
+   A wall or post thing is set by `flush`, a hung thing from its limb or beam (`place-light`, `place-signs`). Every
+   thing is placed by a hand verb of this skill, one at a time; no tool furnishes a room from a role, a table or a
+   list of spots.
+2. **The verb finds the pose (tools/places/finder.py).** `place`, `move`, `turn`, `tilt`, `roll`, `scale`,
+   `duplicate` and `swap` write the first pose nearest the hand's point (the kit's spot first) at which, in a room:
+   - settle seats it on the real surface under it without pushing it sideways (onto the floor unless `--within`
+     names a surface: a thing is never lifted onto a bench it cuts);
+   - the rooms rule's one judge (`rooms_rest.judge`, the same the lane check runs) adds no finding: it floats on
+     nothing; it cuts into nothing deeper than contact, the kit's own shell (its hearth kerbs, benches, posts and
+     steps) and every other piece included, whatever their names; a bed, bedroll, chair or bench can be used (its
+     sleeping room clear, a way in its markers allow with standing room no door leaf sweeps, floor under its whole
+     footprint); a chest's lid has room to swing and a long side has standing room to open it from; and nothing of
+     ours stands at a stair's head or foot, a doorway or an arrival.
+   Outdoors its seat rule sets its height on the ground or deck (`place-site`, `--above`, `--on`) and the spot is the
+   nearest where it cuts no hard neighbour (a wall, a post, a tree, a stall) deeper than contact.
+   The search walks out from the point in rings 16 units apart, each spot in each quarter turn from the turn given.
+   The answer's `_seated` says where it was put and by what; none is refused with how many spots were tried and why
+   they failed: choose another base or spot. `--force` changes nothing of this. Look at the result at eye height
+   (`in <room> at <id> --eye`) before the next stroke.
 3. **What stands on a thing goes with it.** A thing rests on another only when that one bears it from beneath (its
    underside on the other's upward faces); a wall thing belongs to the wall, never to a piece it touches
    below it, and settle never pushes a piece out of what rests on it. A `move` or `sink` carries what rests on the

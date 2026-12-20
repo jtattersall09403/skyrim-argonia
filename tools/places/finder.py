@@ -162,3 +162,42 @@ def fits(sc, bases: list[str], *, near, wall=False, spot=None, within=None, rot:
         out.append({"base": b, "edid": p.get("edid"), "size": size, "fits": True, "pose": got["pose"],
                     "from_point": round(math.hypot(x - near[0], y - near[1]), 1), "by": got["from"]})
     return sorted(out, key=lambda r: (not r["fits"], r.get("from_point", 0)))
+
+
+def find_out(sc, row: dict, *, near=None, rings: int = 12) -> dict:
+    """Outdoors, the kit's ground_dress way: spots in rings STEP apart out from the hand's point (the hand's own turn,
+    then each quarter turn), its height kept as its seat rule gave it, each dropped unless it cuts no hard neighbour
+    (a wall, a post, a tree by its collision, a stall, a chest) deeper than contact; none within `rings` rings is
+    refused. A light, a marker, an effect and what the row rests in (`--within`) are no obstacle."""
+    from tools.places import settle
+    from tools.places.check import rests
+    nx, ny = near if near is not None else row["pos"][:2]
+    base_yaw = float((row.get("rot") or [0, 0, 0])[2])
+    hard = [p for p in sc.pieces if p.get("model") and p["id"] != row["id"]
+            and p.get("kind") not in ("light", "marker", "other", "actor", "sound")]
+    hard = [q for q in hard if not rests(row, (getattr(sc, "refs", {}) or {}).get(q["id"]) or q)]
+    why: Counter = Counter()
+    tried = 0
+    for x, y in _ring_spots(nx, ny, rings * STEP):
+        for t in TURNS:
+            r = {**row, "pos": [round(x, 2), round(y, 2), round(float(row["pos"][2]) + _ground_dz(sc, row, x, y), 2)],
+                 "rot": [*(row.get("rot") or [0, 0, 0])[:2], round(base_yaw + math.radians(t), 5)]}
+            q = _posed(sc, r)
+            if q is None or not q.get("model"):
+                return {"pose": {"pos": row["pos"], "rot": row.get("rot")}, "tried": 0, "from": "no mesh to judge", "why": {}}
+            tried += 1
+            depth, into = settle.cut(q, hard, getattr(sc, "ground", None))
+            if depth > settle.CLEAR:
+                why[f"cuts {into}"] += 1
+                continue
+            return {"pose": {"pos": r["pos"], "rot": r["rot"]}, "tried": tried, "from": "free ground near the hand's point",
+                    "why": dict(why.most_common(3))}
+    return {"pose": None, "tried": tried, "from": None, "why": dict(why.most_common(3))}
+
+
+def _ground_dz(sc, row: dict, x: float, y: float) -> float:
+    """How much the ground rises from the hand's point to (x, y), for a row seated `above` the ground."""
+    if (row.get("seat") or {}).get("mode") != "above" or getattr(sc, "ground", None) is None:
+        return 0.0
+    a, b = sc.ground.height(*row["pos"][:2]), sc.ground.height(x, y)
+    return 0.0 if a is None or b is None else float(b - a)

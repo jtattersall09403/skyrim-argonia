@@ -110,6 +110,7 @@ Which skill for a common job:
 | A source questioned, or a place's source to choose | `place-source` |
 | What each building is for; a shut shell; a trade with no building | `place-design` |
 | A fault seen in the game: grass on a street, a fallen sign, a dark room, a door's text | `place-walk` (where it goes back) |
+| Putting any thing in a place, kit-built or carried (furniture, a chest, clutter, a lamp, a sign, a plant, a story thing, a ware) | `place-look`, Placing a thing (the one placing recipe) |
 | Moving, sinking or deleting a structure | `place-look` (the hands, `look commit`); what counts as a structure is in `place-site` |
 | A post or leg short of our ground | `place-site` (mounds, sinks) |
 | A site that is unfit (margin band, too near a place, under water, steep) | `place-plan` (`site`), then `place-site` (`shift`) |

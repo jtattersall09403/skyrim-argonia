@@ -1958,10 +1958,8 @@ def hand(sc, verb, args, sess) -> list[dict]:
     """One stroke's ops, in the space the scene is of. A thing the stroke adds, moves, turns or swaps is seated and
     cleared at once, as the city kit seats and clears each thing it places (`seat_and_clear`)."""
     ops = _hand(sc, verb, args, sess)
-    if verb in SEATED_VERBS and sc.space != "exterior":
+    if verb in SEATED_VERBS:
         ops = found(sc, ops, args)
-    elif verb in SEATED_VERBS and "--force" not in args:
-        ops = seat_and_clear(sc, ops)
     if verb in SEATED_VERBS and sc.space != "exterior":
         ruled(sc, ops)
     for op in ops:
@@ -1974,8 +1972,8 @@ def found(sc, ops: list[dict], args) -> list[dict]:
     """In a room the pose written is the one the finder gives (tools/places/finder.py), never the pose typed: the hand's
     point is where the search starts (`--wall`: along the room's walls; `--spot x,y,z,yaw`: the kit's reserve, as
     `kit_intake spots` gives it; `--within <id>`: on that surface). A thing that hangs, a light and a wall thing are
-    left to settle's own rules (seat_and_clear). No free pose in the room: refused, with what was tried. `--force`
-    writes nothing in a room."""
+    left to settle's own rules (seat_and_clear). Outdoors the same: the nearest spot to the hand's point that cuts no
+    hard neighbour (finder.find_out). No free pose: refused, with what was tried. `--force` writes nothing."""
     from tools.places import finder, settle
     _, o = _opts(list(args), {"wall": False, "spot": True, "within": True, "force": False, "why": True, "rot": True,
                               "scale": True, "above": True, "on": True, "kind": True, "shown": True, "radius": True,
@@ -1995,8 +1993,11 @@ def found(sc, ops: list[dict], args) -> list[dict]:
                 or settle.on_wall(p):
             rest_ops.append(op)
             continue
-        got = finder.find(sc, row, near=row["pos"][:2], wall=bool(o.get("wall")), spot=spot,
-                          within=o.get("within"))
+        if sc.space == "exterior":
+            got = finder.find_out(sc, row, near=row["pos"][:2])
+        else:
+            got = finder.find(sc, row, near=row["pos"][:2], wall=bool(o.get("wall")), spot=spot,
+                              within=o.get("within"))
         if got["pose"] is None:
             raise ValueError(f"not written: no free pose for {row['id']} ({row.get('base')}) in room {sc.space}: "
                              f"{got['tried']} spots tried, failing on {got['why']} (another base, another room, or "

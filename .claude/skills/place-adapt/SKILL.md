@@ -9,7 +9,7 @@ Step 4 of the place path ([place-system](../place-system/SKILL.md)). Before: the
 (`place-site`) and the settlement's design (`place-design`), whose table says which shells are removed, opened or
 given a new use; a source graded good needs little of what follows, a poor one all of it. After: rooms, walks, people and quest spots (`place-rooms`, `place-streets`, `place-npcs`, `place-story`).
 
-Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
 
 The source already works as a place; the adaptation makes it **our** place. Go round it group by group, looking
 (`look survey <unit>`, `at`, `at --stand x,y` at eye level), with the record open, and give each group one verdict; record it in `draft.plan` as `kept` (as built, relabelled

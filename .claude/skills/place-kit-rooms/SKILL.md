@@ -9,7 +9,7 @@ A room is carried from a source wherever one serves (`place-rooms`). Where none 
 room is built from the kit of the culture the record names, by hand and by eye: the agent chooses each piece, sets
 it, looks; the kit tool measures and checks openings, it never designs the room.
 
-Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
 
 ## Made new, or grown
 

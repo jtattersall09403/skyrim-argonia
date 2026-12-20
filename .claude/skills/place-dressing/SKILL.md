@@ -7,7 +7,7 @@ description: A place's rooms dressed - each room furnished by hand for its house
 
 Stages: `primitives`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)): light and fire are `place-light`, signs and banners `place-signs`, sap, stations and things outdoors `place-grounds`. What the baseline carried from the source (its collision boxes) stays as it came.
 
-Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
 
 ## Furnishing a room
 
@@ -18,25 +18,23 @@ Every room of every interior, carried or made, is dressed by hand for what it is
 
 - **Inventory**: `look <place> in <room> overview --walls` (the room's sheet: plan, door view, each wall) and
   `interiors <place> check --space <room>`.
-- **Analyse**: hold each thing against the room's use and household (the rules below): what serves it, what belongs to
-  another use or culture, what is missing, what is out of place.
-- **Plan on paper**: from the sheet and the check, write every removal and every thing to add with what it is and
-  roughly where (a kit spot, a wall, a surface, the floor near a point) by the rules below and the interior guidance
-  (`place-rooms`, [room goods](../../../docs/design/room-goods.md)); never a pose. In a kit-built room the kit's spots
-  come first (`place-kit-intake`, Interiors: `kit_intake spots`). Where more than one held piece would serve, list them
-  (`place-look`, Placing a thing, 1).
-- **Implement**: each thing placed by hand as `place-look`, Placing a thing, says: the verb finds its free pose or
-  refuses; look at it from inside before the next.
-- **One look, mend, one look**: `interiors <place> check --space <room> --session`, then the room's sheet again;
-  mend what both show, then `at <thing> --eye` only for the few things the sheet cannot settle (a thing seated on a
-  rough top, a vignette); the hand-over look last.
+- **Analyse and plan on paper**: what the room holds is [what goes in a room](../../../docs/design/room-programme.md),
+  the one owner of it: read what the room already is (a kit room's views and reserved roles, a carried room's
+  fittings) and who lives there, write its parts with each piece there because a named person uses it, hold the plan
+  against Skyrim's homes, choose each piece from what we hold, and have the plan read as that page says before the
+  hands start. Each thing to add is written as what it is and roughly where (a kit spot, a wall, a surface, the floor
+  near a point), never a pose; where more than one held piece would serve, list them (`place-look`, Placing a thing, 1).
+- **Implement**: large pieces first, then what stands with them, then what lies on them, each placed by hand as
+  `place-look`, Placing a thing, says (the verb finds its free pose or refuses); after each large piece, a still of
+  it from the room's way in at eye height (`at <thing> --eye`), and its fault mended before the next.
+- **Check and look**: `interiors <place> check --space <room> --session`, then every view the room has (a kit room's
+  own views by use: Entry, Hearth, Work, Craft, Rise, Loft; a carried room's sheet, `overview --walls`), mended until
+  both are clean; the hand-over look last.
 
-**Working a room in a few calls.** A still is the dear call (a render, seconds to minutes when the machine is busy); a number is cheap. A room is done
-in about four looks: the sheet to inventory it, the sheet after the batch, `at` for the one or two close questions,
-and the hand-over sheet. Placing is found and judged by the placing verbs and the check (real triangles, numbers); a still is
-taken to judge what numbers cannot (how the room reads, a thing's seat by eye), never once per piece. Keep calling:
-the viewer stays up while calls come within a minute of each other and leaves after five idle minutes, so a room is
-worked through without long pauses between its calls.
+**Looking is part of the work.** A number is cheap and a still is dear, and both are taken: the verbs and the check
+judge the triangles, the stills judge how the room reads. A still of each large piece after it is placed and every
+view of the room at the end are the recipe; speed is never bought by not looking. Keep calling: the viewer stays up
+while calls come within a minute of each other and leaves after five idle minutes.
 
 The room is judged looking from the way in at eye
 level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands
@@ -45,17 +43,8 @@ The shell is right first (`place-rooms`, Fitting the building outside), and the 
 anything goes on them. What rests on a piece moves with it (`place-look`, Placing a thing). A trader's stall or counter is dressed with the
 trader's own goods (`place-stock`, Goods on show), never with the source's display pieces.
 
-1. **Who lives here decides it.** Read the household's people (`place-people`): trade, wealth band, culture, the
-   line of story, and how many sleep here and of which sex and age. Lay the large furniture first, to set each
-   part's use (beds or mats, the hearth and its pot, the table, the workbench, the store); then the small things on
-   the surfaces; then a vignette or two that tells something of them (a net half mended over a stool, two cups and a
-   bowl for a visitor, a sick child's mat by the fire, a drinker's jugs by his bed and his tally of debts on the
-   table). The furniture says who sleeps here: one bed and two mats is a mother and her young; a double bed and a
-   floor mat are a couple and their grown child; a chest of women's clothes beside a smaller one of men's tells a
-   house of more women than men. Each household's rooms hold at least one thing of its own trade or story that no
-   other room of the place holds, read from its people rows and the place record's `idea` and `look` notes; the
-   household's trade reads from the arrival view (a net loft's nets, a trapper's hides, a raftwright's tools), not
-   only from a corner the player must walk to.
+1. **What the room holds** is [what goes in a room](../../../docs/design/room-programme.md) (above); the rules below
+   are how its pieces are set.
 2. **One set, one band.** One culture's set and one wealth band per room, unless the household gives the reason (a
    trader's one foreign piece, a border family, a servant's cot in a rich house); a poor home may hold one or two
    better pieces, a gift or an heirloom, never a rich man's set. Sleeping follows the dwelling: a hut, a raft or a
@@ -104,15 +93,10 @@ trader's own goods (`place-stock`, Goods on show), never with the source's displ
    reaches (beside the floor it meshed, never under a gallery or in a corner it left out): one piece off it and the
    build meshes the room afresh from its collision, which can drop the maker's stair to a loft and leave the loft's
    sleepers on an island. The build's note names each piece off it (`the source's navmesh misses ...`); move it back
-   on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. The interiors check's `blocking` names furniture at a stair's head or foot, a doorway or
-   an arrival (each with its distance in units and metres), and a bed standing free of every wall; each is moved
-   until the check is quiet.
-   Every bed, bedroll, chair and bench is set where a person can use it: its use space clear (a bed's mattress with
-   nothing of the room standing over it), one way in from a side its markers allow, out of a door's swing, and its
-   feet on the floor or platform all along, never half off an edge (`place-look`, Placing a thing, says how the verb
-   judges it); the rooms rule names each one that fails, and it is placed again in the room, never forced.
-9. **Settle the seats** of the whole room once its pieces are in (`place-look`, Settling a room).
-10. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
+   on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. Stair heads and feet,
+   doorways, arrivals, a door's swing, a bed's or seat's use and a chest's lid and opening side are kept clear by the
+   placing verbs themselves (`place-look`, Placing a thing).
+9. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
    floater, every hard thing cut into another or into a wall, every piece of ours whose real triangles pass through
    another's (`crosses`: a blade through a candle), every loose thing alone, every ruled row, every
    piece scaled against the rule of 6, every furniture piece half on a rug, two copies of one book or more than

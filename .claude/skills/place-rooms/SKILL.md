@@ -8,7 +8,7 @@ description: A place's interiors - the source's rooms carried with their door pa
 Step 5 of the place path ([place-system](../place-system/SKILL.md)). Stages: `add`, `names`. Every door of a room,
 its leaf, frame, pair and arrival, is [place-doors](../place-doors/SKILL.md)'s.
 
-Every thing is put in position by the one recipe, `place-look`, Placing a thing: chosen by looking, seated and cleared from the meshes' real triangles as the hand verb writes it, never by a typed height.
+Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
 
 ## Carried rooms
 
