@@ -6,33 +6,46 @@ cave, and every kind a place brings that is not on that list. `place-dressing` (
 for what a room holds; `place-look` (Placing a thing) says how each thing is put in; [room goods](room-goods.md) says
 which ware and soft goods a culture and wealth band use; `place-stock` says what a container and a trader hold.
 
-## The whole building first
+## The whole place first
 
-A room is part of a building, and the building is planned before any room of it. One building plan covers every
-floor and every interior cell that belongs to it (the ground floor, lofts and upper floors, a cellar, a back room,
-a dungeon or vault beneath, a yard or stall outside that the household works), read from the kit's or the source's
-own records of which cells share a building and how they join (stairs, hatches, load doors).
+A room is part of something larger, and that whole is planned before any room of it. The whole is whatever a
+visitor would call one place: a house with its loft and cellar, a mansion, a hall of rule or a courtroom with its
+cells, a bathhouse, a guild or faction house, a smithy with its yard, a ship or a wreck with its decks and hold, a
+tower, a castle, a hut or a hovel, a mine, a cave, a pirates' nest, a ruin, a Xanmeer, a Kothringi ruin, a root
+cavern, a dungeon, a cavern nobody built. One plan covers every floor, deck, level and interior cell of it and
+any yard, stall or mooring outside that belongs to it, read from the kit's or the source's own records of which
+cells make one place and how they join (stairs, hatches, ladders, load doors, flooded or fallen ways).
 
-The building plan says:
+No list of activities is assumed. The plan starts from questions that fit any place, answered from the place's
+record, its people, its story and the lore:
 
-- who lives and works in the building, all of them, and the building's culture and wealth, decided once for all
-  its rooms (below);
-- what the building does, and each activity given to one place: where the trade is worked, where goods come in
-  and are stored, where they are sold, where the household cooks, eats, sleeps, washes and keeps its own things,
-  where a guest or a customer may go and where they may not. Nothing is planned twice (one kitchen, one store of
-  flour, each sleeper one bed) and nothing the household needs is missing because each room assumed another held
-  it;
-- how the parts connect: the way a person walks through a day (bed, hearth, work, door), the way goods move
-  (door, store, work, counter), which doors and stairs must stay clear for those ways, and what a visitor sees
-  first on entering each cell;
-- what differs by level: public below and private above, stores and anything hidden in the cellar, the best
-  things where the household lives and not where strangers stand;
-- what is shared across cells: the same ware and the same hand throughout, light and fuel, keys and locks, and
-  the story's or a quest's things placed where the building's logic would put them.
+- **What is it, and whose?** Who made it, for what, and who uses it now (a household, an office, a crew, a cult, a
+  band, beasts, the dead, nobody). Where the maker and the present user differ (a ruin lived in, a wreck looted, a
+  mine abandoned and taken by something), the plan holds both layers: what the makers left, what time did to it,
+  what the present users brought and how they changed it. Culture and wealth are decided here, once, for each
+  layer (below).
+- **What happens here?** Every activity of this place's own, found by asking what its users do through a day, a
+  season or a visit, and what the place was built to do: rule, judge, hold prisoners, bathe, worship, bury, forge,
+  trade, store, sail, mine, hide, guard, brew, teach, heal, feast, plot, nest, feed. Each activity is given to one
+  part of the place, with what it needs to be done there. Nothing is planned twice, and nothing the users need is
+  missing because each room assumed another held it. A lived-in place also has the plain needs of whoever lives
+  there (food, sleep, washing, their own things); a place nobody lives in has none, and is not dressed as if it
+  had.
+- **Who may go where?** The public part and the kept part; what a stranger, a member, a servant, a prisoner or the
+  holder sees; what is locked, guarded, hidden, trapped, flooded or collapsed, and why there.
+- **How do people and things move through it?** The ways of its users through their day, the ways of goods, ore,
+  water, prisoners or loot, the ways that must stay clear, and what a visitor sees first on entering each part.
+  For a place a player fights or explores through, the same question is the player's way: the order the parts are
+  met, where the place shows what it is, where it rests, where it rewards, and what tells its story on the way
+  (who was here, what happened, what went wrong).
+- **What differs by level or depth?** Above and below, front and back, near the door and deep in: the best and
+  the most private things, the oldest layer, the danger and the reward each have their place.
+- **What is shared across it?** The same ware and the same hand throughout a layer, light and fuel as its users
+  would have them (or none, where nobody tends a flame), keys and locks, and the story's or a quest's things set
+  where the place's own logic would put them.
 
-Each room's plan then takes its share from the building plan. A building of one room has a building plan of a few
-lines; it is still written, because it names what the household does elsewhere (works at a stall, eats at the
-lodge) and so what this room does not hold.
+Each room's plan then takes its share from this. A place of one room has a plan of a few lines; it is still
+written, because it says what its users do elsewhere and so what this room does not hold.
 
 ## Measure the kind of room first
 
