@@ -1005,7 +1005,13 @@ def place(it, s):
         s["position"][:3] = [p[0] + dx, p[1] + dy, p[2]]
         if face in BY:
             turn((BY[face]["position"][0] - s["position"][0], BY[face]["position"][1] - s["position"][1]))
-        return notes + seat(s)
+        got = seat(s)
+        k = 0
+        while any(n.startswith("nothing") for n in got) and k < 8:   # the datum stood over the floor (a top, a
+            k += 1                                                   # reserve's middle): the floor under it
+            s["position"][2] = p[2] - 0.5 * k
+            got = seat(s)
+        return notes + got
     raise SystemExit(f"layout: {it['id']} has no relation (fills, walls, at, on or from)")
 
 
