@@ -836,3 +836,4 @@
 {"t": "phase", "at": 1797737960.97, "name": "checks", "note": "", "pass": "p1797736413"}
 {"t": "cmd", "place": "giovesse", "verb": "refresh", "sub": "", "kind": "other", "start": 1797737973.96, "end": 1797738129.14, "secs": 155.2, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797736413", "args": "giovesse", "counts": {"dotnet_s": 73, "refs": 538, "checks_green": 24, "checks": 26}}
 {"t": "cmd", "place": "giovesse", "verb": "seat", "sub": "", "kind": "editing", "start": 1797738143.38, "end": 1797738143.45, "secs": 0.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797736413", "args": "giovesse", "counts": {}}
+{"t": "pass", "at": 1797738265.89, "edge": "end", "what": "seams by the edge verb; Meeka-Sul's stop on the joined mesh; Gaol and huts light", "pass": "p1797736413"}
