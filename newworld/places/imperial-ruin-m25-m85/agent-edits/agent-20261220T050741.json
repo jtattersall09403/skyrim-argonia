@@ -1,0 +1,1450 @@
+{
+ "save_id": "agent-20261220T050741",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "seams dressed with small marsh grass, reeds and moss along the kit pieces' feet (owner #131)",
+ "at": "2026-12-20T05:07:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK641XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "groundcover",
+    "pos": [
+     -232124.04,
+     -9180.35,
+     301.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.59697
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "viaduct landing seam, small marsh grass, reeds and moss (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK671XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "groundcover",
+    "pos": [
+     -231822.79,
+     -9120.4,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.85886
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "viaduct landing seam, small marsh grass, reeds and moss (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK743XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231999.88,
+     -8600.96,
+     -104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53052
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK770XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231715.92,
+     -9008.6,
+     290.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.0222
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK774XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -231781.7,
+     -8664.52,
+     -98.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78013
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK797XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -232055.39,
+     -9127.19,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.11017
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK798XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231907.32,
+     -9101.77,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.0507
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK812XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231996.02,
+     -8207.34,
+     316.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.53405
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK813XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -232143.49,
+     -8254.19,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1001
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK818XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -232224.69,
+     -8253.1,
+     328.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.97537
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 5,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK820XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231849.14,
+     -8236.76,
+     198.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.47578
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK823XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -232166.19,
+     -8777.45,
+     -101.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.74509
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 7,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK851XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -231869.5,
+     -8352.02,
+     131.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.24173
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK852XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231709.35,
+     -11295.25,
+     111.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29284
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 8,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK871XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231314.47,
+     -10924.53,
+     -110.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.97336
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 9,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK874XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "groundcover",
+    "pos": [
+     -231595.89,
+     -11420.87,
+     330.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.67388
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 10,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK876XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231298.7,
+     -11322.81,
+     347.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.67461
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 10,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK890XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -231530.85,
+     -10442.7,
+     344.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25314
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 11,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK892XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231785.42,
+     -10511.25,
+     338.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.26127
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 11,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK894XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231862.53,
+     -10531.62,
+     327.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96951
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 11,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK897XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -234227.65,
+     -14016.94,
+     -234.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56448
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 12,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK899XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -233931.16,
+     -13865.96,
+     -244.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49546
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 12,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK904XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -234066.03,
+     -13866.9,
+     -232.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.20397
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 13,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK908XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -232605.29,
+     -13874.16,
+     213.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.3795
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 14,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK911XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -232697.91,
+     -13839.31,
+     194.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03574
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 14,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK913XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -232620.4,
+     -14159.44,
+     239.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.7393
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 15,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK927XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -230671.18,
+     -14243.91,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.08655
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 16,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK928XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -230755.93,
+     -14233.1,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.57729
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 16,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK931XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -230699.42,
+     -14551.09,
+     466.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.30943
+    ],
+    "scale": 1.19,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 17,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK948XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -230824.38,
+     -14388.38,
+     477.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.21103
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 18,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK952XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -230808.86,
+     -14469.66,
+     481.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.32696
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 18,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK953XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -231876.79,
+     -14042.52,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.20176
+    ],
+    "scale": 1.14,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 19,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK955XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231859.8,
+     -13959.62,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65378
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 19,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK957XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231914.29,
+     -13864.63,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.07095
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 19,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK958XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -232013.01,
+     -14157.1,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29757
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 20,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK962XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -231928.27,
+     -14157.09,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.28218
+    ],
+    "scale": 1.13,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 20,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK964XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231307.9,
+     -14098.1,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.04015
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 21,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK970XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231103.88,
+     -14512.84,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27326
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 22,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK1001XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -231568.51,
+     -14528.79,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.33113
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 23,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK1012XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -231237.21,
+     -14530.52,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.93782
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 23,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK1034XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -232364.59,
+     -14172.98,
+     289.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.31854
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 24,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK1049XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE244",
+    "kind": "groundcover",
+    "pos": [
+     -230327.21,
+     -14547.84,
+     292.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5539
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 25,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK1051XCPLACE",
+    "base": "Journey to Baan Malur.esp:0FE245",
+    "kind": "groundcover",
+    "pos": [
+     -231142.44,
+     -13724.56,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.16321
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 26,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK1054XCPLACE",
+    "base": "CTQ_NewFoliage.esp:003F11",
+    "kind": "groundcover",
+    "pos": [
+     -231354.41,
+     -13646.3,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44114
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 26,
+   "at": "2026-12-20T05:07:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK1057XCPLACE",
+    "base": "Tropical Skyrim.esp:0043EA",
+    "kind": "groundcover",
+    "pos": [
+     -229941.3,
+     -14044.16,
+     361.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11453
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "its seam with the land dressed along its full length, small marsh grass, reeds and moss against a narrow foot (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 27,
+   "at": "2026-12-20T05:07:41Z"
+  }
+ ]
+}
