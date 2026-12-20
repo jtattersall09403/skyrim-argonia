@@ -26,8 +26,14 @@ seams PASS, probe --all 0, lanecheck PASS. The draft check's build phase needs g
   moving the piece.
 - The ground stays as on main until South Watch's agent settles the shared ground.
 
-**Room plans (place-interiors 1-5, no placing).** In ~/.argonia/state/giovesse-room-plans/: _whole.md (haunted
-ruin), Outshut1-3.md and Gaol.md, each with its study-read Design section, and their layout files as relations
-(13, 14, 15 and 25 things). Lacks held nowhere: shackles, bone piles, cobwebs, broken furniture, a Murkmire fish basket.
+**Room plans (place-interiors 1-5).** In ~/.argonia/state/giovesse-room-plans/: _whole.md (haunted ruin),
+Outshut1-3.md and Gaol.md with study-read Design sections; layout files as relations (14, 15, 15, 31 things), every
+base in the catalogue. No lacks: the catalogue holds shackles, bones, broken furniture, cobwebs (generic FX, not
+Nordic), ImpBrazier01, a satchel and the Murkmire fish basket.
 
-**Next.** Furnish the four rooms from the layout files once the placing tool has proved its second room.
+**Gaol furnishing (the placing tool's second room).** In the look session, uncommitted until the lead reads it:
+12 things clear (vault, remand cell with the shackled skeleton, hall bench, sluice crate); stills in rounds/.
+The rest waits on tool faults sent to af021cacfb6fa10fe: no floor on the lower faces, hung refused "wall not flat",
+flat scatter crash, shackle axis, plan drawing clipped, op silently applying a non-session ops.json.
+
+**Next.** Gaol round 2 on the tool's word; then Outshut1-3 from their layout files.
