@@ -87,18 +87,13 @@ Write down each search made, so a reader sees what was covered. In this order:
 
 1. **Source places we hold.** `newworld/sources/source_match/source_place.jsonl` (each source's kind, interiors,
    residents, buildings, footprint, culture tags and description: the index to read), the place's ranked matches in
-   `place_source.jsonl`, and `python3 -m tools.places search query "<kind of place>" --limit 30` with the list's words
-   and their synonyms.
-2. **The piece index, deeply.** It scores two halves together: a text embedding of each piece's names, editor id,
-   model path and descriptor, and a CLIP vector of each model's thumbnail, so a query finds a piece by what it looks
-   like. Search it:
-   - by culture and the look words of section 1 (`search query "aztec stepped pyramid"`, `"xanmeer wall"`,
-     `"carved stone temple stairs"`), by material (`"mossy limestone"`, `"cypress plank"`), by kind of building
-     (`"stilt house"`, `"warehouse"`, `"shrine"`), each with `--kind` where it narrows;
-   - `--look` to print each hit's thumbnail, and `search sheet "<text>" --n 48 --out <png>` (or `--keys K ...` for a
-     held piece and the hits round it) for one contact sheet of 48, read by eye, never by score;
-   - `--scope source --source-id <id>` for what one source holds, which shows the whole buildings and kits it can
-     give as donors; `search palette` for signs and banners.
+   `place_source.jsonl`, read whole.
+2. **The held buildings, read whole.** `python -m tools.places pieces read-briefs --set buildings --kind <kind of
+   place> --culture <its culture layer> --wealth <band> --about @<file>` (the paragraph: what the place is on our
+   ground, who builds there and how, from section 1) prints the briefs a profile still needs; launch one `tally`
+   child a brief, all in one turn, then `pieces read-gather --set buildings ...` lists every whole building, part and
+   door the readers kept. A profile is read once and kept. Then look: `python -m tools.places search sheet --keys K
+   ...` puts kept pieces on one contact sheet of 48, read by eye; `search palette` lists signs and banners.
 
    Reuse is right: a piece, a kit or a building used in another place may be used again. Two places are clones when
    their base, layout and landmark buildings are the same, not when they share pieces.

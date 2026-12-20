@@ -101,8 +101,8 @@ Add one row to `newworld/sources/art/faction-banners.json`, after the last, with
   any change to the banner records or the banner tools; run it before the banner lands, and where the mark is faint,
   dye it deeper on the same cloth (step 4's `colour` and `fade`), never redraw it.
 - The record of ours follows from the row: `tools/places/own_bases.py` makes it a named activator over the held
-  model with its cloth swapped, named by `shown_name`, in the piece index with what it was made for
-  (`python -m tools.places search query "faction banner"`). `pytest tools/tests/test_faction_banners.py
+  model with its cloth swapped, named by `shown_name`, in the sign palette with what it was made for
+  (`python -m tools.places search palette --kind faction-banner`). `pytest tools/tests/test_faction_banners.py
   tools/tests/test_sign_names.py` proves the record, its name and that the crosshair shows it alone.
 
 ## 6. Look

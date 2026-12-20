@@ -1,9 +1,10 @@
 """What we hold for a room, read from the catalogue by cheap readers, and the facts of each base that trim it.
 
-  python -m tools.places pieces read-briefs --room @<file with the room's paragraph> --out DIR
-        the trimmed catalogue (made once per catalogue, keyed) and one brief a chunk in DIR: launch one `tally`
-        child a brief, all in one turn, each told "follow DIR/briefNN.md"
-  python -m tools.places pieces read-gather DIR   the held list they chose: one line a model, by where it goes
+  python -m tools.places pieces read-briefs --kind K --culture C --wealth W --about @<file>
+        the briefs a profile still needs (a profile is read once per trimmed catalogue and kept): launch one `tally`
+        child a printed brief, all in one turn, each told "follow <brief path>"
+  python -m tools.places pieces read-gather --kind K --culture C --wealth W [--use U,..] [--where W,..]
+        the profile's held list filtered by a room's plan: one line a model, by where it goes
   python -m tools.places pieces thumb BASE        the base's thumbnails (three-quarter, front), to judge by eye
   python -m tools.places pieces find [--where wall-hung] [--culture imperial] [--use hang-food] [--noun bread]
         the facts filtered: a quick look-up of one kind of thing, never a room's held list (it misses most)
@@ -375,50 +376,125 @@ def select(rows: list[dict], where=None, culture=None, wealth=None, use=None, no
 # 64-79% with 11-32% wrong. So a room's held list is read, never filtered: `read-briefs` trims the catalogue to what
 # can stand in a room (the judges' excludes out: 38% of the rows, 3.7% of the truth) and writes one brief a chunk
 # for a `tally` child; `read-gather` makes the table.
-READ_CHUNK = 1500   # rows a reader: measured 160-200 k tokens and 2-4 minutes a reader at this size
-READ_BRIEF = """Read the room below. Then read the TSV chunk {chunk} whole, every row, in parts with offset/limit; never sample,
-never script the choice. Write to {out} the key of every row that suits the room, one key a line, nothing else.
-A row suits the room if a careful set dresser would consider placing it there: a placeable thing (not architecture,
-terrain, effects, creatures, weapons or quest-only items) of a fitting culture, use and wealth. Plain common ware
-(a plain bucket, a clay jug, bread) suits every room it is used in. Return only the output path and its line count.
+READ_CHUNK = 1300   # rows a reader: one Read of the whole chunk (about 120 KB, 1.6 characters a token); a profile
+# of five chunks measured 640k to 750k tokens (2026-12-20)
+READ_BRIEF = """You read a list of game pieces once and keep what suits a profile. Steps, nothing else:
+1. Read {chunk} in ONE Read call with allow_large set to true (it is one list; never read it in parts).
+2. Judge each row yourself by reading it; never write a script or rule that chooses for you.
+   In ONE Write call, write {out}: one line for every row that {what}. When unsure, keep it and mark it unsure: a wrong pick costs a glance at a
+   picture later, a miss loses the piece for good. Plain common ware (chests, barrels, crates, sacks, baskets, satchels, buckets, jugs, bowls, plates, bread and food, hung game and
+   herbs, shelves, pegs) suits every profile that would use it. Leave out only what plainly does not suit: another
+   people's marked style, the wrong wealth by far, and what is not a placeable thing (architecture, terrain,
+   effects, creatures, weapons and armour, quest-only items). These are placeable and kept: Hearth Fires
+   `HouseInteriorPart` pieces (furniture, racks, mounted heads and fish), hung herb bunches and hung game, and a
+   painting, banner or tapestry whose words do not say a culture (unsure, never left out on a guess).
+   Line: the row's number (first column)<TAB>keep or unsure<TAB>where (wall, floor, surface, ceiling, hearth)<TAB>why in at most six words
+3. Return only the output path and its line count.
 
-The room:
-{room}
+The profile:
+{about}
 """
 
 
-def read_dir() -> Path:
-    return MAIN / "out/places/pieces/read"
-
-
-def read_prep(catalogue: Path = CATALOGUE) -> list[Path]:
-    """The trimmed catalogue in chunks, made once per catalogue and judged table (keyed by their hash)."""
+def catalogue_hash(catalogue: Path = CATALOGUE) -> str:
     import hashlib
     h = hashlib.sha1(catalogue.read_bytes() + (JUDGED.read_bytes() if JUDGED.exists() else b"")).hexdigest()[:12]
-    d = read_dir() / h
+    return f"{h}-{READ_CHUNK}"
+
+
+def read_dir() -> Path:
+    """Outside every tree, so readers working from any worktree can write their keys files."""
+    return Path.home() / ".argonia/pieces-read"
+
+
+SETS = {
+    "rooms": "a {profile} could plausibly own, use, stand, hang or keep, in any room it has",
+    "buildings": "a {profile} could plausibly build with or stand among: whole buildings, walls, roofs, stilts, "
+                 "walks, docks, doors, towers, gates, stalls, shrines and the pieces of such a place's kit",
+}
+
+
+def building_rows(catalogue: Path = CATALOGUE) -> list[dict]:
+    with catalogue.open() as f:
+        return [r for r in map(json.loads, f)
+                if r.get("has_model") and (r.get("kind") == "building" or r.get("type") == "DOOR")]
+
+
+def compact_row(n: int, r: dict) -> str:
+    """One row as a reader sees it, cut to what tells a piece apart: its number, editor id, name where it says
+    more, the model's folder and file, the plugin's short name and the size."""
+    edid, name = r.get("edid") or "", (r.get("name") or "").strip()
+    model = re.sub(r"\.nif$", "", (r.get("model") or "").lower().replace("\\", "/"))
+    model = "/".join(model.split("/")[-2:])
+    plugin = re.sub(r"\.(esm|esp|esl)$", "", r.get("plugin") or "", flags=re.I)
+    keep_name = name if name and name.replace(" ", "").lower() != edid.lower() else ""
+    return "\t".join((str(n), edid, keep_name, model, plugin, "x".join(map(str, size_of(r.get("bounds"))[0]))))
+
+
+def read_prep(catalogue: Path = CATALOGUE, set_: str = "rooms") -> list[Path]:
+    """The trimmed catalogue of a set in chunks, made once per catalogue and judged table (keyed by their hash):
+    `rooms`, what can stand in a room (the judges' excludes out); `buildings`, whole buildings, their parts and
+    doors. Rows are numbered; `rows.tsv` maps a number to its key."""
+    d = read_dir() / catalogue_hash(catalogue) / set_
     if not (d / "done").exists():
-        excluded = {j["key"] for j in read_jsonl(JUDGED) if j.get("use") == "exclude"}
-        rows = [r for r in sorted(candidates(catalogue), key=lambda r: r["key"]) if r["key"] not in excluded]
+        if set_ == "buildings":
+            rows = sorted(building_rows(catalogue), key=lambda r: r["key"])
+        else:
+            excluded = {j["key"] for j in read_jsonl(JUDGED) if j.get("use") == "exclude"}
+            rows = [r for r in sorted(candidates(catalogue), key=lambda r: r["key"]) if r["key"] not in excluded]
         d.mkdir(parents=True, exist_ok=True)
-        head = "key\tedid\tname\tmodel\tplugin\tsize"
+        (d / "rows.tsv").write_text("".join(f"{n}\t{r['key']}\n" for n, r in enumerate(rows)))
+        head = "n\tedid\tname\tmodel\tplugin\tsize"
         for i in range(0, len(rows), READ_CHUNK):
-            body = ["\t".join((r["key"], r.get("edid") or "", r.get("name") or "", (r.get("model") or "").lower(),
-                               r.get("plugin") or "", "x".join(map(str, size_of(r.get("bounds"))[0]))))
-                    for r in rows[i:i + READ_CHUNK]]
+            body = [compact_row(i + j, r) for j, r in enumerate(rows[i:i + READ_CHUNK])]
             (d / f"chunk{i // READ_CHUNK:02d}.tsv").write_text("\n".join([head, *body]) + "\n")
         (d / "done").write_text(str(len(rows)))
     return sorted(d.glob("chunk*.tsv"))
 
 
-def read_briefs(room: str, out: Path) -> list[str]:
-    out.mkdir(parents=True, exist_ok=True)
-    return [READ_BRIEF.format(chunk=c, out=out / f"keys{i:02d}.txt", room=room.strip())
-            for i, c in enumerate(read_prep())]
+def profile_dir(kind: str, culture: str, wealth: str, set_: str = "rooms") -> Path:
+    """A read is kept per set, profile (kind of place, culture layer, wealth band) and trimmed catalogue."""
+    slug = "~".join(re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-") for x in (kind, culture, wealth))
+    return read_dir() / catalogue_hash() / set_ / "profiles" / slug
 
 
-def read_gather(out: Path) -> list[dict]:
-    keys = {k.strip() for f in sorted(out.glob("keys*.txt")) for k in f.read_text().splitlines() if k.strip()}
-    rows = [r for r in facts() if r["key"] in keys]
+def read_briefs(kind: str, culture: str, wealth: str, about: str, set_: str = "rooms") -> tuple[Path, list[Path]]:
+    """The profile's briefs, one a chunk, for `tally` children; none when the profile is already read."""
+    d = profile_dir(kind, culture, wealth, set_)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "about.md").write_text(about.strip() + "\n")
+    what = SETS[set_].format(profile=f"{kind} of the {culture} culture layer, {wealth}")
+    briefs = []
+    for i, c in enumerate(read_prep(set_=set_)):
+        if (d / f"keys{i:02d}.txt").exists():
+            continue
+        b = d / f"brief{i:02d}.md"
+        b.write_text(READ_BRIEF.format(chunk=c, out=d / f"keys{i:02d}.txt", what=what, about=about.strip()))
+        briefs.append(b)
+    return d, briefs
+
+
+def read_picks(d: Path, set_: str = "rooms") -> dict[str, tuple[str, str]]:
+    """The readers' picks of a profile: key to (keep or unsure, why)."""
+    numbers = dict(ln.split("\t") for ln in (read_dir() / catalogue_hash() / set_ / "rows.tsv").read_text().splitlines())
+    picked: dict[str, tuple[str, str]] = {}
+    for f in sorted(d.glob("keys*.txt")):
+        for ln in f.read_text().splitlines():
+            cells = [c.strip() for c in ln.split("\t")]
+            if cells and cells[0] in numbers:
+                picked[numbers[cells[0]]] = (cells[1] if len(cells) > 1 else "keep", cells[3] if len(cells) > 3 else "")
+    return picked
+
+
+def read_gather(d: Path, use=None, where=None, set_: str = "rooms") -> list[dict]:
+    picked = read_picks(d, set_)
+    if set_ == "buildings":
+        return [{**rule_facts(r), "pick": picked[r["key"]][0], "pick_why": picked[r["key"]][1]}
+                for r in building_rows() if r["key"] in picked]
+    rows = []
+    for r in facts():
+        if r["key"] in picked and (not use or r["use"] in use) and (not where or r.get("where") in where):
+            rows.append({**r, "pick": picked[r["key"]][0], "pick_why": picked[r["key"]][1]})
     return sorted(rows, key=lambda r: (WHERES.index(r["where"]) if r.get("where") in WHERES else 9, r["use"],
                                        r.get("model") or "", r["edid"]))
 
@@ -441,11 +517,19 @@ def main(argv: list[str] | None = None) -> int:
         f.add_argument(f"--{opt}")
     f.add_argument("--noun")
     f.add_argument("--why", action="store_true", help="also list what culture or wealth turned away")
-    rb = sub.add_parser("read-briefs", help="one brief a chunk for tally children reading the catalogue for a room")
-    rb.add_argument("--room", required=True, help="the room's paragraph, or @file holding it")
-    rb.add_argument("--out", type=Path, required=True)
-    rg = sub.add_parser("read-gather", help="the held list the readers chose, one line a model, by where it goes")
-    rg.add_argument("out", type=Path)
+    for verb, text in (("read-briefs", "the briefs a profile still needs: one tally child a brief, all in one turn"),
+                       ("read-gather", "the profile's held list, one line a model, by where it goes")):
+        rp = sub.add_parser(verb, help=text)
+        rp.add_argument("--kind", required=True, help="kind of place, as the census names it (home, smithy, shop, ...)")
+        rp.add_argument("--culture", required=True, help="the culture layer (imperial-town, tribal-argonian, ...)")
+        rp.add_argument("--wealth", required=True, choices=WEALTHS)
+        rp.add_argument("--set", dest="set_", default="rooms", choices=sorted(SETS),
+                        help="rooms: what stands in a room; buildings: whole buildings, their parts and doors")
+        if verb == "read-briefs":
+            rp.add_argument("--about", required=True, help="@file: the profile's paragraph from the lore")
+        else:
+            rp.add_argument("--use")
+            rp.add_argument("--where")
     sub.add_parser("rules")
     t = sub.add_parser("todo")
     t.add_argument("dir", type=Path)
@@ -476,17 +560,20 @@ def main(argv: list[str] | None = None) -> int:
         print(sum(take(p) for p in a.files))
         return 0
     if a.cmd == "read-briefs":
-        room_text = Path(a.room[1:]).read_text() if a.room.startswith("@") else a.room
-        for i, brief in enumerate(read_briefs(room_text, a.out)):
-            (a.out / f"brief{i:02d}.md").write_text(brief)
-            print(a.out / f"brief{i:02d}.md")
+        about = Path(a.about[1:]).read_text() if a.about.startswith("@") else a.about
+        d, briefs = read_briefs(a.kind, a.culture, a.wealth, about, a.set_)
+        for b in briefs:
+            print(b)
+        print(f"{len(briefs)} briefs owed for {d}" if briefs else f"profile already read: {d}")
         return 0
     if a.cmd == "read-gather":
         models: dict[str, list] = {}
-        for r in read_gather(a.out):
+        for r in read_gather(profile_dir(a.kind, a.culture, a.wealth, a.set_), _list(a.use), _list(a.where), a.set_):
             models.setdefault(r.get("model") or r["key"], []).append(r)
         for same in models.values():
-            print(line(same[0]) + (f" (+{len(same) - 1} on this model)" if len(same) > 1 else ""))
+            r = same[0]
+            print(line(r) + (" unsure" if r["pick"] == "unsure" else "") +
+                  (f" (+{len(same) - 1} on this model)" if len(same) > 1 else ""))
         print(f"{sum(map(len, models.values()))} bases, {len(models)} models")
         return 0
     rows = facts()

@@ -63,10 +63,12 @@ BAKER_WANTED = ["CIPHTBMImperialBanner1", "CIPHTBMImperialBanner2", "CIPHTBMImpe
 
 def test_read_briefs_carry_the_room_and_every_chunk(tmp_path, monkeypatch):
     chunks = [tmp_path / "chunk00.tsv", tmp_path / "chunk01.tsv"]
-    monkeypatch.setattr(P, "read_prep", lambda: chunks)
-    briefs = P.read_briefs("A poor Imperial town bakery.", tmp_path / "out")
+    monkeypatch.setattr(P, "read_prep", lambda *a, **k: chunks)
+    monkeypatch.setattr(P, "read_dir", lambda: tmp_path / "read")
+    d, paths = P.read_briefs("imperial-town-house", "argonian", "poor", "A poor Imperial town bakery.")
+    briefs = [x.read_text() for x in paths]
     assert len(briefs) == 2 and all("A poor Imperial town bakery." in b for b in briefs)
-    assert str(chunks[1]) in briefs[1] and str(tmp_path / "out" / "keys01.txt") in briefs[1]
+    assert str(chunks[1]) in briefs[1] and str(d / "keys01.txt") in briefs[1]
 
 
 @pytest.mark.skipif(not P.CATALOGUE.exists(), reason="the catalogue is derived; not on this machine")
