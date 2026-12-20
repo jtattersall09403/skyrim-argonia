@@ -173,10 +173,11 @@ def ground_line(T: np.ndarray, ground, step: float = STEP, others: np.ndarray | 
 
 
 def thin(rows: list, step: float) -> list:
-    """The rows at least `step` apart in plan (a run lays one piece a point)."""
+    """The rows at least `step` apart in plan along each face (a run lays one piece a point): a row facing another way
+    (the far face of a narrow wall, a stair's other cheek) is never thinned away by its neighbour across the piece."""
     got = []
     for r in rows:
-        if all(math.dist(r[0], g[0]) >= step for g in got):
+        if all(math.dist(r[0], g[0]) >= step or r[2][0] * g[2][0] + r[2][1] * g[2][1] < 0.5 for g in got):
             got.append(r)
     return got
 

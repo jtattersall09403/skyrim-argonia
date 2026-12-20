@@ -69,12 +69,12 @@ def test_a_run_lays_one_side_a_metre_apart_off_the_foot_varied_and_never_at_a_do
 
 
 def test_a_point_already_dressed_is_skipped_and_one_that_would_cut_is_refused_with_why():
-    tuft = _piece("tuft", "grass", "plant", 100, -235, 12, 20)
+    tuft = _piece("tuft", "grass", "plant", 240, -235, 12, 20)
     crate = _piece("crate", "crate", "container", -150, -300, 100, 100)
     sc = _scene([tuft, crate])
     ops = verbs._edge(sc, ["house"], {"side": "s", "palette": "grass", "every": "1", "why": "seam"}, {"strokes": [], "n": 0})
     acc = ops[0]["_edge"]
-    assert acc["already_dressed"] >= 1 and all(math.dist(r["pos"][:2], (100, -235)) >= edge.SPACING for r in _laid(ops))
+    assert acc["already_dressed"] >= 1 and all(math.dist(r["pos"][:2], (240, -235)) >= edge.SPACING / 2 for r in _laid(ops))
     assert acc["refused"] and "crate" in acc["refused"][0] and "away in plan" in acc["refused"][0]
 
 
@@ -83,3 +83,14 @@ def test_a_whole_place_or_a_crowded_spacing_is_never_one_call():
         verbs._edge(_scene(), ["house"], {"palette": "grass", "every": "1", "why": "w"}, {"strokes": [], "n": 0})
     with pytest.raises(ValueError, match="two pieces at one point"):
         verbs._edge(_scene(), ["house"], {"side": "s", "palette": "grass", "every": "0.5", "why": "w"}, {"strokes": [], "n": 0})
+
+
+def test_a_point_is_dressed_only_as_the_seams_check_counts_it():
+    """A tuft a metre and a quarter off the seam (inside a metre of the offset point, outside a metre of the seam) leaves
+    the point bare by the seams check, so the run dresses it."""
+    from tools.places import seams
+    tuft = _piece("tuft", "grass", "plant", 240, -200 - seams.REACH - 18, 12, 20)
+    ops = verbs._edge(_scene([tuft]), ["house"], {"side": "s", "palette": "grass", "every": "1", "why": "seam"},
+                      {"strokes": [], "n": 0})
+    assert any(abs(r["pos"][0] - 240) < 40 for r in _laid(ops))
+

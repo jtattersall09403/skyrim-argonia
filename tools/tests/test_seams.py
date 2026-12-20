@@ -43,3 +43,11 @@ def test_a_rock_pile_is_dressing_at_any_size():
     M["models"]["landscape/rocks/rockpiles01.nif"] = {"area": 90000.0, "rings": [SQ]}
     rows = {x["ref"]: x for x in S.measure(M)}
     assert set(rows) == {"hut"} and rows["hut"]["share"] < 1.0
+
+
+def test_thin_keeps_both_faces_of_a_narrow_piece():
+    """A wall a metre thick: its two faces' rows are under the step apart, and each face keeps its own."""
+    rows = [((x, 0.0), 35.0, (0.0, -1.0)) for x in range(0, 400, 35)] + \
+           [((x, 70.0), 35.0, (0.0, 1.0)) for x in range(0, 400, 35)]
+    got = S.thin(rows, 105.0)
+    assert {g[2] for g in got} == {(0.0, -1.0), (0.0, 1.0)} and len(got) == 2 * len({g[0][0] for g in got if g[2][1] < 0})

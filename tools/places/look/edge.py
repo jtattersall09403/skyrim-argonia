@@ -4,7 +4,7 @@ one run of dressing along the stretch of a structure's seam the hand names (skil
 The seam is the one the `seams` tool measures: where the structure's mesh meets the land (seams.ground_line), else
 its foot rings from its mesh's columns (placemap.footprint) walked by seams.walk, doors and walks left out. A piece goes every `--every` metres, OFFSET out from the foot, its
 base drawn from the named palette groups (or form keys) in a seeded shuffled order, turned and sized at random from
-the same seed. A point already dressed (a small piece within SPACING) is skipped, two pieces never share a point, and
+the same seed. A point already dressed (a small piece within the seams check's REACH of the seam point) is skipped, two pieces never share a point, and
 each piece is laid on the ground and cleared from the meshes' triangles above the land (settle.cut with the ground: a
 root in a buried skirt cuts nothing) before it is kept; a piece that
 cuts is tried as the next base of the bag, then refused with why. One stretch a call, never a whole place: the hand
@@ -94,7 +94,7 @@ def foot_points(sc, rid: str, step: float, walks) -> list:
         from tools.places.look import rays
         built = [q for q in sc.pieces if q.get("model") and q.get("kind") in ("static", "building") and not small(q)]
         got = seams.clear_of(seams.thin(seams.ground_line(rays.world_tris(p), sc.ground.height, step,
-                                                          others=seams.neighbours(p, built)), 0.9 * step), doors, walks)
+                                                          others=seams.neighbours(p, built)), step), doors, walks)
         if got:
             return got
     out = []
@@ -126,8 +126,8 @@ def run(sc, pos, o, sess, place_one, clear) -> list[dict]:
     laid, refused, skipped, ops = [], [], 0, []
     for p, _seg, n in pts:
         x, y = p[0] + n[0] * OFFSET, p[1] + n[1] * OFFSET
-        if any(math.dist((x, y), q) < SPACING for q in near):
-            skipped += 1
+        if any(math.dist(p, q) <= seams.REACH or math.dist((x, y), q) < SPACING / 2 for q in near):
+            skipped += 1   # dressed as the seams check counts it (a piece within its reach of the seam), or taken
             continue
         why, done = "", False
         for _ in range(TRIES):
