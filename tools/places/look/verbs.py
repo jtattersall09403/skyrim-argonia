@@ -133,6 +133,10 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
             raise ValueError("in <room id or the name its door shows> <verb> ...")
         space = room.space_id(d.scene(place, sess["strokes"]).files["spaces"], args[0])
         verb, args = args[1], args[2:]
+    if verb == "spots":   # in <room> spots: the room's authored spots, the kit's reserves or its maker's pieces
+        sc = d.scene(place, sess["strokes"], space)
+        from tools.places import maker_spots
+        return {"place": place, "space": space, "spots": maker_spots.spots(sc, place)}
     if verb == "view":   # in <room> view <Name>: the kit room's own judging view by use (Entry, Hearth, Work, ...)
         from tools.places import kit_intake
         rd = kit_intake.room_dir(place, space) if space != "exterior" else None

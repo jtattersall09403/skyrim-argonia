@@ -73,3 +73,14 @@ def test_a_kit_rooms_views_are_read_by_name(tmp_path):
     (tmp_path / "room.json").write_text(json.dumps({"views": {"Hearth": [[1, 2, 1.5], [0, 0, 1], 17]}}))
     v = kit_intake.views(tmp_path)["Hearth"]
     assert v["eye"] == [70.0, 140.0, 105.0] and v["lens"] == 17
+
+
+def test_a_pieces_role_is_read_from_its_name_with_the_kit_roles():
+    from tools.places import maker_spots as m
+    got = {w: m.role_of({"edid": w}) for w in ("berth", "wake", "family chest", "sleepingMat", "dining-table",
+                                                 "ALPAClutterChestTools01", "UpperBench01", "BarrelFood01")}
+    assert got == {"berth": "bed", "wake": "access", "family chest": "chest", "sleepingMat": "bedroll",
+                   "dining-table": "table", "ALPAClutterChestTools01": "chest", "UpperBench01": "seat",
+                   "BarrelFood01": "store"}
+    spots = [{"role": "bed"}, {"role": "chest"}, {"role": "access"}]
+    assert m.matching(spots, {"edid": "BarrelFood01"}) == [{"role": "chest"}]

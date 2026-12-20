@@ -11,6 +11,9 @@ plan, each dropped unless it clears everything there, never forced). The hand na
 - `spot`: the kit's reserve (underside x, y, z and turn), tried exactly, then the search near it;
 - `within`: a surface it rests on (a table, a shelf): spots over that surface's plan.
 
+With no spot given and nothing to rest on or against named, the room's authored spots of the thing's role come
+first (maker_spots: the kit's reserves, or the pieces a carried room's maker stood), nearest the point first.
+
 A spot is good when settle seats it there without pushing it sideways (onto the real surface under it) and the rooms
 rule's one judge (rooms_rest.judge) adds no finding: no floater, nothing cut into anything (the kit's own shell and
 pieces, hearth kerbs and benches included, by their triangles), a bed or seat usable, a chest's lid free and a side to
@@ -70,6 +73,22 @@ def _wall_spots(plan, depth: float):
             yield float(x), float(y), yaw
 
 
+def surface_spots(q: dict, cell: float = 6.0) -> list[tuple[float, float, float]]:
+    """The spots a thing may stand on a piece: its real upward faces (a table top, each shelf board, a chest's lid, a
+    sill), one spot per `cell` of each face's plan at that face's height; never its bounds' top."""
+    from tools.places import settle, shape
+    U = settle._up_faces(shape.posed(q))
+    if not len(U):
+        return []
+    seen, out = set(), []
+    for x, y, z in U:
+        k = (round(x / cell), round(y / cell), round(z / 4))
+        if k not in seen:
+            seen.add(k)
+            out.append((float(x), float(y), float(z)))
+    return out
+
+
 def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str | None = None) -> dict:
     """{"pose": {pos, rot} or None, "tried", "why": the commonest reasons spots failed, "from": what found it}."""
     from tools.places import interiors, rooms_rest, settle, shape
@@ -80,22 +99,28 @@ def find(sc, row: dict, *, near=None, wall: bool = False, spot=None, within: str
     S = shape.posed(p0) if p0 and p0.get("model") else None
     half_d = float(min(S.hi[:2] - S.lo[:2]) / 2) if S is not None else 16.0
     cands: list[tuple[float, float, float, float, str]] = []   # x, y, z, yaw (rad), from
+    lift = z0 - float(S.low()) if S is not None else 0.0   # origin over underside: a spot gives the underside
     if spot is not None:
         sx, sy, sz, syaw = spot
-        cands.append((sx, sy, sz, syaw, "the kit's spot"))
+        cands.append((sx, sy, sz + lift, syaw, "the given spot"))
         near = near or (sx, sy)
+    elif not within and not wall and p0 is not None:
+        from tools.places import maker_spots
+        ref = near if near is not None else row["pos"][:2]
+        for sp in sorted(maker_spots.matching(maker_spots.spots(sc), p0),
+                         key=lambda t: math.hypot(t["underside"][0] - ref[0], t["underside"][1] - ref[1])):
+            x, y, z = sp["underside"]
+            cands.append((x, y, z + lift, float(sp["yaw"]), f"{sp['by']} ({sp.get('kit_role') or sp['role']})"))
     nx, ny = near if near is not None else row["pos"][:2]
     if within:
         q = next((p for p in sc.pieces if p["id"] == within), None)
         if q is None:
             raise ValueError(f"no piece {within} in this room to put it on")
-        Q = shape.posed(q)
-        top = float(Q.hi[2])
-        for x in np.arange(Q.lo[0] + 4, Q.hi[0] - 3, 6.0):
-            for y in np.arange(Q.lo[1] + 4, Q.hi[1] - 3, 6.0):
-                for t in TURNS:
-                    cands.append((float(x), float(y), top + 1.0, base_yaw + math.radians(t), f"on {within}"))
-        cands.sort(key=lambda c: math.hypot(c[0] - nx, c[1] - ny))
+        for x, y, z in surface_spots(q):
+            for t in TURNS:
+                cands.append((x, y, z + lift + 0.5, base_yaw + math.radians(t), f"on {within}"))
+        # nearest the hand's point in height too: the shelf board it pointed at before the one below
+        cands.sort(key=lambda c: math.dist((c[0], c[1], c[2] - lift), (nx, ny, z0)))
     elif wall:
         for x, y, yaw in _wall_spots(plan, half_d + 2.0):
             for flip in (0.0, 180.0):

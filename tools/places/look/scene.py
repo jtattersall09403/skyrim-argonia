@@ -306,8 +306,10 @@ class Scene:
         rows = copy.deepcopy(sp["refs"])
         src = out / "bundles" / f"src.{self.files['place']['source_id']}"
         floor = None
+        self.maker_src = None
         if info.get("copy_of"):
             csrc = draft_bundle.copy_src(info, src)
+            self.maker_src = csrc   # the source cell as its maker furnished it (maker_spots)
             rows = draft_bundle.copy_space(info, rows, csrc)
             if csrc != src:
                 self.bases = _room_bases(csrc) | self.bases

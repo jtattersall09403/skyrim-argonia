@@ -129,10 +129,13 @@ writes that, or writes nothing. A pose is never typed and then tested, and never
 
 1. **Say what and roughly where.** Look at the room's sheet or the outdoor `at` view, then give the verb the thing and
    where it belongs, built things first:
-   - a spot its maker authored: a kit room's reserve (`place-kit-intake`, `kit_intake spots`), given as
-     `--spot x,y,z,yaw` (the spot's underside and turn);
+   - a spot its maker authored: `in <room> spots` lists them, a kit room's reserves by role (`place-kit-intake`)
+     or, in a carried room, each piece its maker stood (a bed, a table, a shelf, a chest, a seat) with what the maker
+     set on it; with no other where given, the verb tries the spots of the thing's own role first, nearest the
+     point; `--spot x,y,z,yaw` names one (its underside and turn);
    - a wall: `--wall` (spots along the room's walls, the long side to the wall), starting from the point given;
-   - a surface: `--within <the table, shelf or chest's id>` (spots over its top);
+   - a surface: `--within <the table, shelf or chest's id>` (spots on its real upward faces: the top, each shelf
+     board, a lid, a sill; the board nearest the point's height first);
    - otherwise the floor, or outdoors the ground, near the point given.
    Decide case by case whether more than one held piece would serve (chests of two sizes, a lockbox; the piece index
    gives held pieces of that use and culture): if so, `in <room> fits <base> <base> ... --near x,y [--wall | --within
