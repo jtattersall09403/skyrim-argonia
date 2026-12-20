@@ -84,28 +84,28 @@ def land_change(land: dict, region: set, ours, feet: set, band: int = BAND) -> d
 
 
 def grounded_feet(place: str, land: dict) -> set[tuple[int, int]]:
-    """The grid vertices under each grounded foot of one place's kit pieces: each piece's lowest 64 units of real
-    geometry, where it stands within 200 units of LAND.npz's height (not a deck, a wall top or a pile in water)."""
-    from tools.places import surfaces
+    """The grid vertices under one place's kit pieces wherever a piece meets the ground: the corners of every 128-unit
+    square holding a cell of the piece's underside (shape.posed, the footing check's per-model field) within 200 units
+    of LAND.npz's height there (not a deck, a wall top or a pile in water)."""
+    from tools.places import shape
+    from tools.places.look import geom
     from tools.places.look.scene import Scene
     x0, y0 = int(land["x"][0]) // STEP, int(land["y"][0]) // STEP
-    shape = land["z"].shape
-    sc = Scene(place, None, space="exterior")
+    Z = land["z"]
     feet = set()
-    for p in sc.pieces:
-        if "argonia/gideon/" not in str(p.get("model", "")).lower():
+    for p in Scene(place, None, space="exterior").pieces:
+        if "argonia/gideon/" not in str(p.get("model", "")).lower() or not geom.solid(p):
             continue
-        shapes = [t for _, t in surfaces._shapes(p, sc.bases)]
-        if not shapes:
+        S = shape.posed(p)
+        U = S.cells("under") if S is not None else np.zeros((0, 3))
+        if not len(U):
             continue
-        V = np.concatenate(shapes).reshape(-1, 3)
-        foot = V[V[:, 2] < V[:, 2].min() + 64]
-        for x, y, z in foot[:: max(1, len(foot) // 400)]:
-            j, i = y0 - int(round(y / STEP)), int(round(x / STEP)) - x0
-            if not (0 <= j < shape[0] and 0 <= i < shape[1]) or abs(z - float(land["z"][j, i])) > 200:
-                continue
-            fx, fy = int(np.floor(x / STEP)), int(np.floor(y / STEP))
-            feet |= {(fx, fy), (fx + 1, fy), (fx, fy + 1), (fx + 1, fy + 1)}
+        fx, fy = np.floor(U[:, 0] / STEP).astype(int), np.floor(U[:, 1] / STEP).astype(int)
+        j, i = y0 - np.rint(U[:, 1] / STEP).astype(int), np.rint(U[:, 0] / STEP).astype(int) - x0
+        ok = (j >= 0) & (j < Z.shape[0]) & (i >= 0) & (i < Z.shape[1])
+        ok[ok] &= np.abs(U[ok, 2] - Z[j[ok], i[ok]]) <= 200
+        for a, b in set(zip(fx[ok].tolist(), fy[ok].tolist())):
+            feet |= {(a, b), (a + 1, b), (a, b + 1), (a + 1, b + 1)}
     return feet
 
 

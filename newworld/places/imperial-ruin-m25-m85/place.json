@@ -161,5 +161,8 @@
   "agent-20261219T232018",
   "agent-20261219T234135",
   "agent-20261219T235805"
- ]
+ ],
+ "ground": {
+  "sha": "05e4300aa2fd9efbcfd72e9c1be9089293b8ccb1ee2f2d14b83e812ffe28d4dd"
+ }
 }

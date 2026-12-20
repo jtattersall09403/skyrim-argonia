@@ -114,8 +114,11 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 2. The region: the vertices where `Delta/terrain-applied.npz` (the kit's `tools/terrain_delta.py`: the required
    footprint and its skirt) changes the ground by at least one 8-unit step. LAND.npz's weight is 1 far past it (6,357
    more vertices in South Watch's cells alone), so LAND is never laid wherever its weight is 1.
-3. The feet: every grid vertex under a grounded foot of a kit piece (its lowest 64 units of real geometry, within 200
-   units of LAND's height there: not a deck, a wall top or a pile in water), from all the kit places' pieces together.
+3. The feet (`tools.places.kit_ground.grounded_feet`): the corners of every 128-unit square holding a cell of a kit
+   piece's underside (the footing check's per-model field, `shape.posed`) that stands within 200 units of LAND's height
+   there, so a terrace's or a house's whole footprint and not a deck, a wall top or a pile in water; all the kit
+   places' pieces together (Gideon's 2,639 pieces in 11 s). With only the pieces' leg points the ground fell away
+   under South Watch's terrace and its markers, stops and street sank off the walking mesh.
 4. The change at each vertex of the region (`tools.places.kit_ground.land_change`): LAND's height blended by its
    weight, `w * z + (1 - w) * ours`, at the feet, falling linearly to our untouched ground over 8 vertices from the
    nearest foot, rounded to the 8-unit step; `ours` is our live ground
