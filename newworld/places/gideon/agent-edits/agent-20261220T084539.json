@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261220T084539",
+ "place_id": "gideon",
+ "name": "herb",
+ "at": "2026-12-20T08:45:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK193BQPLACE",
+    "base": "ccBGSSSE037-Curios.esl:000814",
+    "kind": "ingredient",
+    "pos": [
+     -200.0,
+     -96.0,
+     101.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marshmerrow on the kit's counter for sale, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:45:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK194BQPLACE",
+    "base": "Skyrim.esm:07E8B7",
+    "kind": "ingredient",
+    "pos": [
+     -175.0,
+     -98.0,
+     107.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a fungal pod on the counter, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:45:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK195BQPLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     -150.0,
+     -95.0,
+     73.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her mortar on the counter, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T08:45:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK196BQPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -120.0,
+     -96.0,
+     91.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of cut herbs on the counter, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-20T08:45:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK197BQPLACE",
+    "base": "Skyrim.esm:097F64",
+    "kind": "clutter",
+    "pos": [
+     150.0,
+     -150.0,
+     261.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a sack of herbs in the drying loft, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-20T08:45:39Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK198BQPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     200.0,
+     -120.0,
+     254.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basket of drying herbs in the loft, Meeh-Sei, herbalist of Marsh Physic (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-20T08:45:39Z"
+  }
+ ]
+}

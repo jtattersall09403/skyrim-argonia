@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261220T084332",
+ "place_id": "gideon",
+ "name": "herb",
+ "at": "2026-12-20T08:43:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK190BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     -266.0,
+     -168.0,
+     20.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her stock chest at the kit's vendor inventory spot, Meeh-Sei, herbalist of Marsh Physic, at the kit's vendor, buyer and alchemy spots (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T08:43:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK191BQPLACE",
+    "base": "Skyrim.esm:0BAD0C",
+    "kind": "furniture",
+    "pos": [
+     371.0,
+     -84.0,
+     0.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her alchemy lab at the kit's laboratory spot, Meeh-Sei, herbalist of Marsh Physic, at the kit's vendor, buyer and alchemy spots (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T08:43:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeHerbalist",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.LOOK192BQPLACE",
+    "base": "King of the Murkmire.esp:08EAD7",
+    "kind": "container",
+    "pos": [
+     7.0,
+     -175.0,
+     258.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her own chest upstairs at the kit's private spot, Meeh-Sei, herbalist of Marsh Physic, at the kit's vendor, buyer and alchemy spots (design row)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-20T08:43:32Z"
+  }
+ ]
+}
