@@ -1,0 +1,778 @@
+{
+ "save_id": "agent-20261220T041723",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "seams dressed along the kit pieces' feet (owner #131)",
+ "at": "2026-12-20T04:17:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK213XCPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -231495.1,
+     -13944.8,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.80355
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot dressed along its seam (owner #131: dress the seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK277XCPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -231421.35,
+     -14087.55,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.03564
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot dressed along its seam (owner #131: dress the seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK288XCPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -231377.1,
+     -14032.3,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.45632
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot dressed along its seam (owner #131: dress the seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK322XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -231234.8,
+     -13664.65,
+     489.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.52438
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK370XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -231609.1,
+     -13760.3,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.03486
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK376XCPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -231660.42,
+     -13869.44,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76837
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK428XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -232812.1,
+     -13821.3,
+     131.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.97674
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK437XCPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -232932.1,
+     -13821.3,
+     44.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.33816
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK447XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -233060.1,
+     -13821.3,
+     -50.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29903
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK460XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -233156.1,
+     -14187.3,
+     -12.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.47949
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 6,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK464XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -232928.1,
+     -14195.3,
+     107.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.46182
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK474XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -232816.1,
+     -14195.3,
+     180.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.13479
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 6,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK498XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -232201.5,
+     -14195.3,
+     409.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65828
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the terrace grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 7,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK508XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -230370.7,
+     -14194.89,
+     332.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87086
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 8,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK518XCPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -230482.7,
+     -14194.89,
+     399.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.40661
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 8,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK533XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -230486.7,
+     -14568.89,
+     329.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.82341
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 9,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK544XCPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -230238.7,
+     -14568.89,
+     301.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83276
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 9,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK564XCPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -230113.95,
+     -14554.64,
+     295.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.19163
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the grade: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 10,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK595XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -229760.1,
+     -13829.3,
+     351.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.91994
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hatch surround: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 11,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK602XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -229553.1,
+     -14120.3,
+     369.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.65233
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hatch surround: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 12,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK605XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -229545.1,
+     -14036.3,
+     373.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.72591
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hatch surround: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 12,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK609XCPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -229561.1,
+     -13892.3,
+     388.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.24062
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hatch surround: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 12,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK614XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -229911.1,
+     -14120.3,
+     366.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11453
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hatch surround: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 13,
+   "at": "2026-12-20T04:17:23Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK620XCPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -229919.1,
+     -13916.3,
+     347.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24572
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hatch surround: the seam where it meets the ground dressed along its full length (owner #131)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 13,
+   "at": "2026-12-20T04:17:23Z"
+  }
+ ]
+}
