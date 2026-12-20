@@ -428,6 +428,18 @@ HANG_REACH, HANG_BELOW, HANG_ABOVE = 40.0, 20.0, 60.0
 HANG_UNDER_CROWN = 240.0   # a thing hung on a rope from a tree's limb: the limb may be this far over its top
 
 
+_TREES: dict = {}
+
+
+def _model_tree(mod):
+    """A model's surface points in its own frame as a k-d tree, made once a run per model."""
+    k = id(mod)
+    if k not in _TREES:
+        from scipy.spatial import cKDTree
+        _TREES[k] = (mod, cKDTree(np.asarray(mod.P, float)))
+    return _TREES[k][1]
+
+
 def _holds_near(T, x: float, y: float, z0: float, z1: float) -> bool:
     """Whether the posed piece has a surface point within HANG_REACH across of (x, y), between z0 and z1. An upright
     piece (turned about z, scaled evenly: nearly every piece) is asked in its own frame: the point taken into the
@@ -438,9 +450,26 @@ def _holds_near(T, x: float, y: float, z0: float, z1: float) -> bool:
     upright = not T.tilted and s > 1e-9 and abs(float(np.hypot(A2[0, 1], A2[1, 1])) - s) < 1e-6 * s \
         and abs(float(A2[:, 0] @ A2[:, 1])) < 1e-6 * s * s
     if not upright or not len(mod.cols):
-        P = T.P
-        if not len(P):
+        if not len(mod.cols) or not (np.isfinite(z0) and np.isfinite(z1)):
+            P = T.P
+            if not len(P):
+                return False
+            d = np.hypot(P[:, 0] - x, P[:, 1] - y)
+            return bool(((d <= HANG_REACH) & (P[:, 2] >= z0) & (P[:, 2] <= z1)).any())
+        # a tilted piece: only the model's points inside the ball that holds the asked cylinder are posed (a tree's
+        # cloud posed whole for each hanging thing near it was 98 of Helstrom's 165 s of footing)
+        A, t = M[:3, :3], M[:3, 3]
+        c = np.array([x, y, (z0 + z1) / 2.0])
+        R = float(np.hypot(HANG_REACH, (z1 - z0) / 2.0))
+        sig = float(np.linalg.svd(A, compute_uv=False).min())
+        if sig <= 1e-9:
+            P = T.P
+            d = np.hypot(P[:, 0] - x, P[:, 1] - y)
+            return bool(((d <= HANG_REACH) & (P[:, 2] >= z0) & (P[:, 2] <= z1)).any())
+        idx = _model_tree(mod).query_ball_point(np.linalg.solve(A, c - t), R / sig + 1e-6)
+        if not idx:
             return False
+        P = mod.P[np.asarray(idx)].astype(float) @ A.T + t
         d = np.hypot(P[:, 0] - x, P[:, 1] - y)
         return bool(((d <= HANG_REACH) & (P[:, 2] >= z0) & (P[:, 2] <= z1)).any())
     Pl = mod.P
