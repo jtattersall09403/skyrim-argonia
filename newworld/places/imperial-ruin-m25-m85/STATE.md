@@ -8,8 +8,13 @@ a hostile smugglers' band (their faction, no beds, no patrols). Main quest 6 run
 Done (landed unless said):
 - Intake, ground, band and faction, people (boss on the lantern floor, Nuxi-Lah on the landing, Marus Venatus at the
   pier's tip, the cellar keeper at the kit's sentry spot), MN06 spots (marker, tally, chest), map marker, stair join.
-- Cellar lit at the kit's warm-light spots (two Imperial sconces, a brazier at the post); the niche's unlit sconce
-  (light_pairs: an unlit variant carries no light, test added).
+- Cellar lit by its own fittings: the kit's two iron fire baskets (Crossing, Toll) burn (a flame on each basket's
+  coals, x0.3, with its paired light); a brazier at the post; the Akatosh niche's candle stays unlit (nobody tends
+  it now; promise p13). Our sconces beside the baskets were taken out. The outdoors has no kit fitting.
+- Outdoors (2026-12-20): arrival.json on the Watch Track 24 m short of the terrace; the terrace, the track's verges
+  and the flights' bank painted the delta's rock grass (the world's wet sand there grew nothing), trodden ways left
+  bare; tonight's landed goods along the pier's edges; a crate at each crossbow watch; a day bird by the arrival;
+  six sunk Reach shrubs deleted, six rocks off the walks.
 - Stock: the Tally's goods at the stair foot (brandy barrel, casks, moon-sugar sack, cloth crate with two bolts), the
   lookout's stash on the lantern floor (ruling tower-top-loot), the pier's sack and purse; possessions with the
   smugglers' kit as an `exception` (a band, not a levy). Promises 16 rows, all built or accepted.
@@ -33,4 +38,8 @@ Checks (last): refresh sw-place18 24/26 (land: seams against the neighbours' old
   in the lane plugin), lanecheck PASS, make land green. 16 promises green (p12 tower-top loot).
 MN06 build: tally and chest settled to 173/200: QuestForm.Seat's Surfaces finds only the kit rooms' roof tops, not
   their floors (section: floor -73 under both spots). Questform lane's reader, not the spots.
+Rooms: WatchCellar and the lantern floor are to be mended through the interiors loop (whole-place plan, studies);
+  not before the lead says the loop is proven.
+Blocked: the refresh build stops at the group navmesh (main's world file places refs its refs shards lack); main's
+  world run cures it. Owed after it: reach along the pier past the landed goods; the wildlife check.
 Next: shared-edge seams cure when Gideon and Giovesse take their rows; then the walk.

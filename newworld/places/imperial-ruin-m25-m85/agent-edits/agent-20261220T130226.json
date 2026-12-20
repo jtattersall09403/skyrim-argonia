@@ -1,0 +1,203 @@
+{
+ "save_id": "agent-20261220T130226",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "South Watch: a ground spike out of the channel by the pier's root levelled to the bed; a closed crate at Nuxi-Lah's watch for the empty open box; the tower drum marked a landmark seen from afar",
+ "at": "2026-12-20T13:02:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -58,
+    -4
+   ],
+   "verts": [
+    [
+     21,
+     32,
+     -144.0,
+     -70.6
+    ],
+    [
+     22,
+     31,
+     -152.0,
+     -151.6
+    ],
+    [
+     22,
+     32,
+     -152.0,
+     -59.0
+    ],
+    [
+     23,
+     32,
+     -152.0,
+     -71.7
+    ]
+   ],
+   "call": "fault",
+   "note": "a single ground vertex stood 2.5 m out of the channel by the pier's root as a smooth brown spike (section: 180 over water, the bed round it -70 to -80): the bed made level again",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T13:02:26Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -57,
+    -4
+   ],
+   "verts": [
+    [
+     20,
+     1,
+     -424.0,
+     -423.8
+    ],
+    [
+     21,
+     0,
+     -144.0,
+     -70.6
+    ],
+    [
+     21,
+     1,
+     -360.0,
+     -347.0
+    ],
+    [
+     21,
+     2,
+     -416.0,
+     -418.6
+    ],
+    [
+     22,
+     0,
+     -152.0,
+     -59.0
+    ],
+    [
+     22,
+     1,
+     0.0,
+     -323.0
+    ],
+    [
+     22,
+     2,
+     -352.0,
+     -395.0
+    ],
+    [
+     22,
+     3,
+     -368.0,
+     -368.3
+    ],
+    [
+     23,
+     0,
+     -152.0,
+     -71.7
+    ],
+    [
+     23,
+     1,
+     -288.0,
+     -299.0
+    ],
+    [
+     23,
+     2,
+     -312.0,
+     -356.1
+    ],
+    [
+     24,
+     1,
+     -240.0,
+     -240.1
+    ]
+   ],
+   "call": "fault",
+   "note": "a single ground vertex stood 2.5 m out of the channel by the pier's root as a smooth brown spike (section: 180 over water, the bed round it -70 to -80): the bed made level again",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-20T13:02:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK007PNPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK007PNPLACE",
+    "base": "Skyrim.esm:0DAE82",
+    "kind": "clutter",
+    "pos": [
+     -232704.0,
+     -13909.0,
+     312.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.HK5YS77CD2Q251A0Z4A6TSBNA9"
+    },
+    "why": "Nuxi-Lah's crossbow watch on the landing: a low crate at the landing's edge to kneel behind over the pier",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-20T13:02:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK012PNPLACE",
+    "base": "Skyrim.esm:07A617",
+    "kind": "clutter",
+    "pos": [
+     -232704.0,
+     -13909.0,
+     337.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.HK5YS77CD2Q251A0Z4A6TSBNA9"
+    },
+    "why": "Nuxi-Lah's crossbow watch on the landing: a closed crate of the band's goods at the landing's edge to kneel behind over the pier",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-20T13:02:26Z"
+  }
+ ]
+}

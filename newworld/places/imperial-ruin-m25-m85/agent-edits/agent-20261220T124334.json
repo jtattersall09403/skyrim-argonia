@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261220T124334",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "South Watch: a day bird over the bank by the arrival",
+ "at": "2026-12-20T12:43:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK010PNPLACE",
+    "base": "Skyrim.esm:105824",
+    "kind": "activator",
+    "pos": [
+     -231230.0,
+     -11780.0,
+     1276.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 900.0
+    },
+    "why": "day life at the way in (place-grounds): Skyrim's circling bird over the delta bank beside the Watch Track, 11 m from the arrival, in sight of a traveller looking toward the tower",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-20T12:43:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m25-m85.LOOK011PNPLACE",
+    "base": "Skyrim.esm:105824",
+    "kind": "activator",
+    "pos": [
+     -231230.0,
+     -11780.0,
+     1276.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 900.0
+    },
+    "why": "day life at the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-20T12:43:34Z"
+  }
+ ]
+}
