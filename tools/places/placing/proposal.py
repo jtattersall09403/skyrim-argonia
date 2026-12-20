@@ -18,7 +18,7 @@ from .body import SIDES, Posed
 from .geom import tris_in_box
 from .relations import COMPASS, Thing
 from .result import Why, no, un
-from .space import RADIUS, Kept, Space, person
+from .space import RADIUS, UNDER, Kept, Space, person
 
 STEP = 0.05          # how far apart the places along a wall face are tried
 BESIDE = 0.3         # how far from its neighbour a thing set `at` it may end up
@@ -161,14 +161,20 @@ class Placer:
             if oid == t.id:
                 continue
             olo, ohi = o.box()
-            if (olo > hi + 0.02).any() or (ohi < lo - 0.02).any():
+            if (olo[:2] > hi[:2] + 0.02).any() or (ohi[:2] < lo[:2] - 0.02).any():
                 continue
             rest = on == oid or ctx.on.get(oid) == t.id
-            got = clash.meets(p, o, resting=rest)
-            if got and got[0] == "inside" and (rest or t.parent == oid or self.things[oid].parent == t.id):
+            either = p.body.soft or o.body.soft
+            kin = rest or t.parent == oid or self.things[oid].parent == t.id
+            got = clash.meets(p, o, resting=rest, soft=either)
+            if got and got[0] == "inside" and kin:
                 continue   # under its table's top, in its basket: where its own relation puts it
             if got:
                 return no("MEETS", f"it meets {oid}", by=oid, how=got[0])
+            if not kin and not either and not p.body.flat and not o.body.flat and on is None and t.kind != "hung" \
+                    and ctx.on.get(oid) is None and self.things[oid].kind != "hung" and abs(olo[2] - lo[2]) < 0.15 \
+                    and not ((olo[:2] > hi[:2]).any() or (ohi[:2] < lo[:2]).any()) and clash.shadow(p, o) > UNDER:
+                return no("MEETS", f"it would stand under or over {oid}, in its leg room", by=oid, how="under")
         allow = set(allow) | {k.id for k in ctx.users if k.of == t.id}
         k = sp.kept_hit(p, allow)
         if k is None:
@@ -184,8 +190,9 @@ class Placer:
             return no("KEPT_FREE", f"it stands {words}: {k.id}", by=k.of or k.id)
         if p.body.furniture and (w := sp.in_way(p)):
             return no("IN_A_WAY", f"it stands in {w}")
-        if (m := sp.meets_standing(p)):
-            return no("TAKEN", f"{m[0]} stands there", by=m[0], how=m[1])
+        if (m := sp.meets_standing(p, floor=on is None and t.kind != "hung")):
+            return no("TAKEN", f"{m[0]} stands there" if m[1] != "under" else
+                      f"it would stand under or over {m[0]}, in its leg room", by=m[0], how=m[1])
         if (c := sp.cuts(p, floor, against)):
             return no("CUTS_ROOM", c)
         return None
@@ -195,25 +202,35 @@ class Placer:
         out = []
         for n, name in enumerate(t.users):
             spots = self._user_spot(t, p, name)
-            good = None
+            good, by = None, []
             for q in spots:
                 k = person(f"{t.id} user {n + 1}", q, "user", t.id)
-                if self._box_free(k, ctx, skip=t.id):
+                what = self._box_taken(k, ctx, skip=t.id)
+                if what is None:
                     good = k
                     break
+                by.append(what)
             if good is None:
-                return no("NO_ROOM_TO_USE", f"no room for a person to stand at its {name}")
+                return no("NO_ROOM_TO_USE", f"no room for a person to stand at its {name}: " + " and ".join(
+                    dict.fromkeys(by)) + (" stand there" if len(set(by)) > 1 else " stands there"),
+                    by=next((b for b in by if b in self.things), None))
             out.append(good)
         return out
 
     def _user_spot(self, t: Thing, p: Posed, name) -> list:
+        """The spots a user at that side may stand, best first. A seat is entered from its left or its right,
+        level with it or from a step behind (its neighbour's edge is at its front)."""
         if isinstance(name, (list, tuple)):
             return [[float(name[0]), float(name[1]), p.at[2]]]
         front = t.raw.get("front") or "-y"
-        if name == "side":   # a seat is entered from its left or its right: either side free serves
+        back = (0.0, 0.0)
+        steps = (0.0,)
+        if name == "side":
             fr = SIDES[front]
             sides = [k for k, v in SIDES.items() if abs(v[0] * fr[0] + v[1] * fr[1]) < 0.5]
             dirs = [p.side(k) for k in sides]
+            f = p.side(front)
+            back, steps = (-f[0], -f[1]), (0.0, 0.2, 0.4)
         elif name in ("front", "back"):
             f = p.side(front)
             dirs = [f if name == "front" else (-f[0], -f[1])]
@@ -222,29 +239,30 @@ class Placer:
         lo, hi = p.box()
         c = ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2)
         out = []
-        for f in dirs:
-            half = (hi[0] - lo[0]) / 2 if abs(f[0]) > abs(f[1]) else (hi[1] - lo[1]) / 2
-            r = half + RADIUS + 0.06
-            out.append([c[0] + f[0] * r, c[1] + f[1] * r, float(p.at[2])])
+        for s in steps:
+            for f in dirs:
+                half = (hi[0] - lo[0]) / 2 if abs(f[0]) > abs(f[1]) else (hi[1] - lo[1]) / 2
+                r = half + RADIUS + 0.06
+                out.append([c[0] + f[0] * r + back[0] * s, c[1] + f[1] * r + back[1] * s, float(p.at[2])])
         return out
 
-    def _box_free(self, k: Kept, ctx: Ctx, skip=None) -> bool:
-        """Whether a person's standing room is clear of the room's fabric over the floor and of what stands."""
+    def _box_taken(self, k: Kept, ctx: Ctx, skip=None) -> str | None:
+        """What stands in a person's standing room (the room itself over the floor, a standing piece, a placed
+        thing), or None when it is clear."""
         sp = self.space
         lo, hi = k.centre - k.half, k.centre + k.half
-        m = ((sp.fab_hi >= lo) & (sp.fab_lo <= hi)).all(1)
         up = np.array([0.0, 0.0, 0.03])
-        if m.any() and tris_in_box(sp.fab[m], k.centre + up, k.half - up - 1e-4):
-            return False
-        for st in sp.standing.values():
+        if tris_in_box(sp.near(lo, hi), k.centre + up, k.half - up - 1e-4):
+            return "the room itself"
+        for sid, st in sp.standing.items():
             slo, shi = st.box()
             if not ((slo > hi).any() or (shi < lo).any()) and k.holds(st.tris()):
-                return False
+                return f"{sid.split('.')[-1]} ({st.body.name})"
         for oid, o in ctx.placed.items():
             olo, ohi = o.box()
-            if oid != skip and not ((olo > hi).any() or (ohi < lo).any()) and k.holds(o.tris()):
-                return False
-        return True
+            if oid != skip and not o.body.flat and not ((olo > hi).any() or (ohi < lo).any()) and k.holds(o.tris()):
+                return oid
+        return None
 
     # ------------------------------------------------------------------ each relation's places
     def places(self, t: Thing, ctx: Ctx):
@@ -255,6 +273,8 @@ class Placer:
     def _rest(self, t: Thing, p: Posed, z: float, on: Posed | None = None, **kw) -> Posed:
         zz, why = self.space.rest(p, z, on, **kw)
         if zz is None:
+            if t.kind == "from":
+                why = f"no floor to rest on at ({p.at[0]:.2f}, {p.at[1]:.2f}), where its `from` puts it: {why}"
             raise Unplaced(un("NO_SUPPORT", why))
         return p.moved((p.at[0], p.at[1], zz))
 
@@ -301,7 +321,8 @@ class Placer:
         h = float(r.get("height") or 1.0)
         zz, why = self.space.rest(p, d[2] + h, up=0.05, down=h - 0.1)
         if zz is None:
-            raise Unplaced(no("NO_TOP", f"the room has no top under this whole spot below {h:.2f} m ({why})"))
+            raise Unplaced(no("NO_TOP", f"the room has no top under this whole spot below {h:.2f} m ({why})"
+                              .replace("the floor", "the top")))
         yield p.moved((at[0], at[1], zz)), None, [], self._allow(t, ctx)
 
     def _on(self, t: Thing, ctx: Ctx):
@@ -344,8 +365,7 @@ class Placer:
             z, up, down = float(hi[2]), 0.05, float(hi[2] - lo[2]) + 0.05
         zz, why = self.space.rest(p, z, o, up, down)
         if zz is None:
-            raise Unplaced(un("NO_SUPPORT" if "nothing" in why else "PART_SUPPORT",
-                              f"{why} on {r['on']}" + (": it overhangs the edge" if "nothing" not in why else ""),
+            raise Unplaced(un("NO_SUPPORT" if "nothing" in why else "PART_SUPPORT", f"on {r['on']}, {why}",
                               local=True))
         yield p.moved((x, y, zz)), r["on"], [], self._allow(t, ctx)
 
@@ -387,7 +407,7 @@ class Placer:
             xy = o.at[:2] + d * (half + float(at["off"])) + al * off_along
             p = p.moved((xy[0], xy[1], o.at[2]))
             k = 0
-            while clash.crossing(p.tris(), o.tris()) and k < 50:   # then clear of it
+            while clash.cross(p, o) and k < 50:   # then clear of it
                 k += 1
                 p = p.moved(p.at + np.array([d[0], d[1], 0.0]) * 0.01)
             if k >= 50:
@@ -406,7 +426,7 @@ class Placer:
                 xy = oc + d * (reach(o, d) - float((o.at[:2] - oc) @ d) + mine + 0.02 + gap) + al * off_along
                 p = p.moved((xy[0], xy[1], o.at[2]))
                 k = 0
-                while clash.crossing(p.tris(), o.tris()) and k < 40:
+                while clash.cross(p, o) and k < 40:
                     k += 1
                     p = p.moved(p.at + np.array([d[0], d[1], 0.0]) * 0.01)
                 if k >= 40:
@@ -460,9 +480,8 @@ class Placer:
         back = np.array([-into[0], -into[1], 0.0]) * min(limit, gap + 0.05 if np.isfinite(gap) else limit)
         blo, bhi = np.minimum(lo, lo + back), np.maximum(hi, hi + back)
         blo[2] = lo[2] + 0.03
-        m = ((sp.fab_hi >= blo) & (sp.fab_lo <= bhi)).all(1)
-        if m.any():
-            f = sp.fab[m]
+        f = sp.near(blo, bhi)
+        if len(f):
             q = np.concatenate((f.reshape(-1, 3), f.mean(1), (f + np.roll(f, 1, axis=1)).reshape(-1, 3) / 2))
             q = q[((q >= blo) & (q <= bhi)).all(1)]
             if len(q):
@@ -568,6 +587,12 @@ class Placer:
                 if first:
                     notes.append(("at_datum", first))
             yield p, None, notes, allow
+        if not found and hung is None:
+            deep = self.space.floor_before(a + tan * want, into, f.floor)
+            mine = back + reach(p0, into)
+            if deep < mine - 0.1:
+                self.last[t.id] = no("FLOOR_TOO_SHALLOW", f"the floor before the wall there (face {f.label}) is "
+                                     f"{deep:.2f} m deep and it is {mine:.2f} m", thing=round(mine, 3), floor=round(deep, 3))
         if not found and 2 * half > f.length + 0.02:
             self.last[t.id] = no("FACE_TOO_SHORT", f"it is {2 * half:.2f} m along the wall and the wall there (face "
                                  f"{f.label}) is {f.length:.2f} m, with no wall behind the rest of it",
@@ -655,6 +680,7 @@ class Placer:
                         self._accept(t, p, on, notes, allow, c2)
                         res2 = {root: dict(pose=p, on=on, notes=notes, whys=[])}
                         self._members(t, c2, res2, strict=False)
+                        self._along(t, res2, ctx)
                         self.partial[root] = (c2, res2)
                     if fail[1].measure.get("local"):   # where the root stands changes nothing of it
                         break
@@ -713,6 +739,59 @@ class Placer:
             else:
                 return mid, why
         return None
+
+    def _along(self, t: Thing, res: dict, ctx: Ctx):
+        """Where a wall thing's neighbours on its own wall have no place, the measure that says why: how long
+        they are together, and how long the wall is."""
+        if t.kind != "walls" or res[t.id]["pose"] is None:
+            return
+        name = next(iter(t.raw["walls"]))
+        if name in COMPASS or name == "wall":
+            return
+        try:
+            f = self._face(name, res[t.id]["pose"].at)
+        except Unplaced:
+            return
+        tan = np.asarray(f.tan)
+        out = [m for m in t.members if res.get(m, {}).get("pose") is None and self.things[m].kind == "at"
+               and name in (self.things[m].raw.get("walls") or {})]
+        if not out:
+            return
+        p = res[t.id]["pose"]
+        total = reach(p, tan) + reach(p, -tan)
+        for m in t.members:
+            th = self.things[m]
+            if th.kind == "at" and name in (th.raw.get("walls") or {}):
+                q = res[m]["pose"] or self._posed(th, (0, 0, 0), yaw_to(f.into, th.raw.get("front") or "-y"))
+                total += reach(q, tan) + reach(q, -tan)
+        if total > f.length:
+            for m in out:
+                res[m]["whys"] = [no("WALL_TOO_SHORT", f"{t.id} and what stands at it on the wall {name} are at least "
+                                     f"{total:.2f} m along it together, and the wall is {f.length:.2f} m",
+                                     together=round(total, 3), wall=round(f.length, 3))]
+
+    def capacity(self, placed: dict) -> list:
+        """Each wall the layout gives by its own name, with what the layout sets on its floor against it and how
+        long they are along it together: [{wall, length, things: [{id, along}], total, over}]."""
+        walls: dict = {}
+        for t in self.things.values():
+            names = list(t.raw.get("walls") or {}) if t.kind in ("walls", "at") else []
+            if not names or names[0] in COMPASS or names[0] == "wall":
+                continue
+            try:
+                f = self._face(names[0], (0.0, 0.0, 0.0))
+            except Unplaced:
+                continue
+            if f is None:
+                continue
+            tan = np.asarray(f.tan)
+            q = placed.get(t.id) or self._posed(t, (0, 0, 0), yaw_to(f.into, t.raw.get("front") or "-y"))
+            w = walls.setdefault(names[0], dict(wall=names[0], length=round(f.length, 2), things=[]))
+            w["things"].append(dict(id=t.id, along=round(reach(q, tan) + reach(q, -tan), 2)))
+        for w in walls.values():
+            w["total"] = round(sum(x["along"] for x in w["things"]), 2)
+            w["over"] = round(max(0.0, w["total"] - w["length"]), 2)
+        return list(walls.values())
 
     def _drop(self, t: Thing, res: dict):
         for mid in t.members:

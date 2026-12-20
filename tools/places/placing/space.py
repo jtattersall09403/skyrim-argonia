@@ -17,6 +17,7 @@ from .survey import CELL, Survey
 
 RADIUS, HEIGHT = 32 / 70, 128 / 70   # a person, as the kit measures one (review/headroom.py)
 WAY = 40 / 70 + 0.04   # a walker's half-width and a margin, as the room's judge has it (interiors.BLOCK_NEAR)
+UNDER = 0.1       # this share of a thing straight under another on the same floor: it stands in its leg room
 SEAT = 0.035      # a foot this near the height the thing rests at is seated
 DIP = 0.085       # the floor may fall this far under a part of a thing's bed (a gutter, a joint): the kit's band
 REACH_UP, REACH_DOWN = 0.35, 0.6
@@ -56,6 +57,7 @@ class Space:
         fab = scene.fabric if scene.fabric_solid is None else np.concatenate((scene.fabric, scene.fabric_solid))
         self.fab = np.asarray(fab, float)
         self.fab_lo, self.fab_hi = (self.fab.min(1), self.fab.max(1)) if len(self.fab) else (np.zeros((0, 3)),) * 2
+        self._buckets()
         self.fab_rays: Rays = self.survey.rays if len(self.fab) else Rays(self.fab)
         self.standing = {p.id: Posed(Body.measure(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
         self.kept: list[Kept] = []
@@ -67,6 +69,48 @@ class Space:
             if fl else np.zeros((0, 3))
         self._floor_tree = cKDTree(self._floor_xyz[:, :2]) if len(self._floor_xyz) else None
         self._people()
+
+    def _buckets(self, cell: float = 1.0):
+        """The fabric's triangles by the metre cells they reach into, so a thing asks only of those near it."""
+        self._cell, self._org = cell, self.fab_lo.min(0) if len(self.fab) else np.zeros(3)
+        i0 = np.floor((self.fab_lo - self._org) / cell).astype(int)
+        i1 = np.floor((self.fab_hi - self._org) / cell).astype(int)
+        big = (i1 - i0 + 1).prod(1) > 27
+        self._big = np.flatnonzero(big)
+        keys, idx = [], []
+        small = np.flatnonzero(~big)
+        for dx in range(3):
+            for dy in range(3):
+                for dz in range(3):
+                    c = i0[small] + (dx, dy, dz)
+                    ok = (c <= i1[small]).all(1)
+                    keys.append(c[ok])
+                    idx.append(small[ok])
+        keys, idx = (np.concatenate(keys), np.concatenate(idx)) if keys else (np.zeros((0, 3), int), np.zeros(0, int))
+        self._cells: dict = {}
+        if len(keys):
+            order = np.lexsort(keys.T[::-1])
+            keys, idx = keys[order], idx[order]
+            cut = np.flatnonzero((np.diff(keys, axis=0) != 0).any(1)) + 1
+            for k, part in zip(keys[np.r_[0, cut]], np.split(idx, cut)):
+                self._cells[tuple(int(v) for v in k)] = part
+
+    def near(self, lo, hi) -> np.ndarray:
+        """The fabric's triangles whose own boxes reach into the box lo..hi."""
+        if not len(self.fab):
+            return self.fab
+        a = np.floor((np.asarray(lo) - self._org) / self._cell).astype(int)
+        b = np.floor((np.asarray(hi) - self._org) / self._cell).astype(int)
+        parts = [self._big]
+        for i in range(a[0], b[0] + 1):
+            for j in range(a[1], b[1] + 1):
+                for k in range(a[2], b[2] + 1):
+                    got = self._cells.get((i, j, k))
+                    if got is not None:
+                        parts.append(got)
+        idx = np.unique(np.concatenate(parts))
+        idx = idx[((self.fab_hi[idx] >= lo) & (self.fab_lo[idx] <= hi)).all(1)]
+        return self.fab[idx]
 
     # ---- the boxes kept clear ----
     def _people(self):
@@ -186,45 +230,53 @@ class Space:
         got = np.isfinite(h)
         if not got.any():
             return None, "nothing under it"
-        if b.flat:   # a rug, scattered hay: it lies on the floor as the floor lies
+        if b.flat or b.soft:   # a rug, scattered hay, a sack: it lies as what is under it lies
             if got.mean() < 0.6:
                 return None, f"floor under {got.mean():.0%} of it"
-            return float(np.nanmedian(h)) - b.bed_z + 0.004, None
+            return float(np.nanpercentile(h, 50 if b.flat else 80)) - b.bed_z + 0.004, None
         # the highest level that bears it: a loaf in a basket rests on the basket's floor, not on the rim a few of
         # its points are over (whether the rim then cuts it is the clash test's to say)
-        first = None
+        best = None
         top = float(np.nanmax(h))
         for _ in range(4):
-            z, why = self._bears(b, h, got, top)
+            z, why, share = self._bears(b, h, got, top, on is not None)
             if z is not None:
                 return z, None
-            first = first or why
+            if best is None or share > best[0]:
+                best = (share, why)
             under = h[got & (h < top - DIP)]
             if not len(under):
                 break
             top = float(under.max())
-        return None, first
+        return None, best[1]
 
-    def _bears(self, b, h, got, top):
+    def _bears(self, b, h, got, top, on_thing: bool = False):
+        """Whether the level `top` bears the thing: (the height its origin takes, None, share) or (None, why,
+        the share of it borne). On a thing's top a small thing rests on the top's high points (a plate on a
+        crate's braces); on the floor each quarter of it, or each foot, must be seated."""
         present = got & (h >= top - DIP)
         seated = got & (h >= top - SEAT)
+        share = float(present.mean())
+        what = "its top" if on_thing else "the floor"
         if b.slab:
-            if present.mean() < 0.79:
-                return None, f"floor under {present.mean():.0%} of its underside"
+            if share < 0.79:
+                return None, f"{what} is under {share:.0%} of its underside", share
             loc = b.feet - (b.lo[:2] + b.hi[:2]) / 2
             for sx in (-1, 1):
                 for sy in (-1, 1):
                     q = (loc[:, 0] * sx >= 0) & (loc[:, 1] * sy >= 0)
-                    if q.any() and (present[q].mean() < 0.58 or seated[q].mean() < 0.3):
-                        return None, "one corner of it is over nothing" if present[q].mean() < 0.58 \
-                            else f"the floor under it is not level (it varies {top - float(np.nanmin(h[got])):.2f} m)"
+                    if q.any() and present[q].mean() < 0.58:
+                        return None, "one corner of it is over nothing", share
+                    if q.any() and not on_thing and seated[q].mean() < 0.3:
+                        return None, f"{what} under it is not level (it varies " \
+                            f"{top - float(np.nanmin(h[got])):.2f} m)", share
         else:
             for k in np.unique(b.foot):
                 q = b.foot == k
                 if seated[q].mean() < 0.5:
                     return None, "a foot of it is over nothing" if not present[q].any() \
-                        else f"a foot of it hangs {top - float(np.nanmax(h[q])):.2f} m over the floor"
-        return top - b.bed_z + 0.003, None
+                        else f"a foot of it hangs {top - float(np.nanmax(h[q])):.2f} m over {what}", share
+        return top - b.bed_z + 0.003, None, share
 
     # ---- clear of the room ----
     def cuts(self, p: Posed, floor: bool = True, against=()) -> str | None:
@@ -233,12 +285,12 @@ class Space:
         surface is not counted."""
         lo, hi = p.box()
         fl = lo[2] + 0.02 if floor else None
+        if p.body.soft:
+            return None if self.in_room(p) else "it would lie within the room's own fabric"
         if clash.through(p.tris(), self.fab_rays, floor=fl):
             return "the room's own fabric crosses it"
-        m = ((self.fab_hi >= lo) & (self.fab_lo <= hi)).all(1)
-        if fl is not None:
-            m &= self.fab_hi[:, 2] > fl
-        if m.any() and clash.through(self.fab[m], p.rays(), floor=fl):
+        f = self.near(np.array([lo[0], lo[1], lo[2] if fl is None else fl]), hi)
+        if len(f) and clash.through(f, p.rays(), floor=fl):
             return "the room's own fabric crosses it"
         if not self.in_room(p):
             return "it would stand within the room's own fabric (no floor of the room is seen from it)"
@@ -296,19 +348,36 @@ class Space:
                 return label
         return None
 
-    def meets_standing(self, p: Posed, skip=()):
-        """A piece that already stands in the room and shares space with the thing: (its name, how), or None."""
+    def meets_standing(self, p: Posed, skip=(), floor: bool = True):
+        """A piece that already stands in the room and shares space with the thing, or has it under or over it
+        where both stand on one floor: (its name, how), or None."""
         lo, hi = p.box()
         for sid, st in self.standing.items():
             if sid in skip:
                 continue
             slo, shi = st.box()
-            if (slo > hi).any() or (shi < lo).any():
+            if (slo[:2] > hi[:2]).any() or (shi[:2] < lo[:2]).any():
                 continue
-            got = clash.meets(p, st)
+            either = p.body.soft or st.body.soft
+            got = None if (slo > hi).any() or (shi < lo).any() else clash.meets(p, st, soft=either)
             if got:
                 return f"{sid.split('.')[-1]} ({st.body.name})", got[0]
+            if floor and not either and not p.body.flat and not st.body.flat and abs(slo[2] - lo[2]) < 0.15 \
+                    and clash.shadow(p, st) > UNDER:
+                return f"{sid.split('.')[-1]} ({st.body.name})", "under"
         return None
+
+    def floor_before(self, xy, into, z: float, far: float = 4.0) -> float:
+        """How deep the floor runs out from a wall's foot at a point of it, along `into`."""
+        deep, s, z0 = 0.0, 0.05, None
+        while s <= far:
+            _sid, zz = self.survey.floor_at(float(xy[0] + into[0] * s), float(xy[1] + into[1] * s), z, 0.25)
+            if (zz is None and s > 0.2) or (zz is not None and z0 is not None and abs(zz - z0) > 0.05):
+                break   # the floor ends, or steps (a kerb, a gutter)
+            if zz is not None:
+                deep, z0 = s, zz if z0 is None else z0
+            s += 0.05
+        return deep
 
     def kept_hit(self, p: Posed, allow=()):
         """A box kept clear that the thing reaches into, or None. `allow`: ids it may share space with."""
