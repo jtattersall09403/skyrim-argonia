@@ -170,9 +170,9 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path) -> None:
     # a crossing is one straight chord between its dry landings (the kit refuses a bend inside one): no station
     # stands on wet ground or within a landing of it, but the route's ends
     wet = G.wet(s[:, 0], s[:, 1])
-    # the kit's walls stay where they hold something our land cannot: a causeway or bridge approach over wet
-    # ground; on dry ground the cut and fill are laid into the land (ground patches) and a wall would stand idle
-    walls = bool(wet.any())
+    # a road lies on the land: never a bank held by walls; the kit's cut and fill are laid into our land (ground
+    # patches) and water is crossed by the kit's spans
+    walls = False
     if wet.any():
         n = int(APPROACH / rp.STEP)
         near = np.convolve(wet, np.ones(2 * n + 1), "same") > 0
@@ -384,6 +384,65 @@ def placed_tris(r: dict) -> np.ndarray:
     return (t.reshape(-1, 3) @ R.T).reshape(-1, 3, 3) + np.array([r["x"], r["y"], r["z"]])
 
 
+SPAN_FOOT = 3     # metres either side of a span or water where the road is its abutment's
+JOIN_END = 8      # metres (spine samples a metre apart) at a route's end where it meets another kit route
+BANK_STEP = 32.0   # units: a carriageway's top over the higher land beside it (both sides patched) beyond a step
+                   # (the walking mesh's climb, tools/navmesh/params.AGENT_CLIMB) is a bank, outside a span or water
+
+
+def bank_faults(G, refs: list[dict]) -> list[str]:
+    """A road lies on the land: every metre of each route's carriageway, outside its spans and water, stands no
+    more than BANK_STEP over the higher of the two lands just past its edges (ground patches on); and no wall piece
+    stands on dry land, where it would shut the land beside the road off from the road."""
+    sp, _, _ = rp.spines()
+    by: dict = {}
+    for r in refs:
+        by.setdefault(r["road"], []).append(r)
+    out = []
+    for rid, rs in sorted(by.items()):
+        road = [placed_tris(r) for r in rs if r["cls"] == "road"]
+        spans = [placed_tris(r) for r in rs if r["cls"] in ("spans", "piers")]
+        for r in rs:
+            if r["cls"] == "walls":
+                c = placed_tris(r).reshape(-1, 3)[:, :2].mean(0)
+                if not G.wet(c[0], c[1])[0] and float(G.z(c[:1], c[1:])[0]) >= G.water:
+                    out.append(f"route {rid}: a wall piece on dry land at ({c[0]:.0f}, {c[1]:.0f})")
+        if not road or rid not in sp:
+            continue
+        T, S = Tops(np.concatenate(road)), (Tops(np.concatenate(spans)) if spans else None)
+        s = sp[rid][::2]
+        h = np.gradient(s, axis=0)
+        n = np.column_stack([-h[:, 1], h[:, 0]]) / np.maximum(np.hypot(h[:, 0], h[:, 1]), 1e-6)[:, None]
+        top = T(s)
+        a, b = s + n * (BAND + 0.9 * UPM), s - n * (BAND + 0.9 * UPM)
+        la = G.z(a[:, 0], a[:, 1]) + patch_dz(a[:, 0], a[:, 1])
+        lb = G.z(b[:, 0], b[:, 1]) + patch_dz(b[:, 0], b[:, 1])
+        ex = top - np.maximum(la, lb)
+        skip = G.wet(s[:, 0], s[:, 1]) | (G.z(s[:, 0], s[:, 1]) < G.water) | np.isnan(top)
+        if S is not None:
+            skip |= ~np.isnan(S(s))
+        skip = np.convolve(skip, np.ones(2 * SPAN_FOOT + 1), "same") > 0   # an abutment's foot meets its span
+        # a route's last JOIN_END where another route meets it stands at the level of the road it joins
+        ends = np.zeros(len(s), bool)
+        for e, sl in ((sp[rid][0], slice(0, JOIN_END)), (sp[rid][-1], slice(len(s) - JOIN_END, len(s)))):
+            if any(k != rid and float(np.hypot(*(v[:, :2] - e[:2]).T).min()) < JOIN_END * UPM for k, v in sp.items()
+                   if k in by):
+                ends[sl] = True
+        bad = (ex > BANK_STEP) & ~skip & ~ends
+        i = 0
+        while i < len(bad):
+            if not bad[i]:
+                i += 1
+                continue
+            j = i
+            while j < len(bad) and bad[j]:
+                j += 1
+            out.append(f"route {rid}: {(j - i) * 2 * rp.STEP / UPM:.0f} m from ({s[i][0]:.0f}, {s[i][1]:.0f}) stand up to "
+                       f"{float(np.nanmax(ex[i:j])) / UPM:.2f} m over the land beside them")
+            i = j
+    return out
+
+
 def seat_faults(G, refs: list[dict]) -> list[str]:
     """A walked piece whose top the land buries at more than BURIED_SHARE of its points on the carriageway (within
     BAND of the road's spine: its verges go into the land as Skyrim's roads' skirts do)."""
@@ -436,8 +495,6 @@ PATCHES = REPO / "newworld/sources/ground_patches.jsonl"
 SEAT = 0.20 * UPM        # the land under a carriageway this far below its top (Skyrim's roads 0.10-0.36 m over the land)
 CUT_OVER = 0.10 * UPM    # land over (road top - SEAT) by more than this is cut down to it
 EDGE_SEAT = 0.05 * UPM   # the land at and past a carriageway's edge this far below its level
-FILL_UNDER = 0.10 * UPM  # land under (road top - SEAT) by more than this, on a dry walled-off route, is banked up to it
-FILLS = 1.0              # banks are laid into the land as cuts are (the kit's walls are off: our land holds the road)
 BAND_PATCH = (WIDTH / 2 + 2 * 1.83) * UPM   # the land is brought to the road this far each side of its spine
 FEATHER = 3              # vertices (3 x 1.83 m) over which a patch eases back into the land beside it
 
@@ -485,8 +542,6 @@ def route_asks(G, rid: str, ts: list, sp: dict, routes_dir: Path) -> dict:
     out: dict = {"asks": [], "caps": []}
     if not ts:
         return out
-    plan = routes_dir / rid / "plan.json"
-    walled = plan.exists() and json.loads(plan.read_text())["site"][0]["parameters"].get("walls", True)
     t = np.concatenate(ts)
     s = sp[rid][::2]                                  # the spine every metre
     # the carriageway's level along the spine: the lowest top at the spine and a metre to each side of it, so a
@@ -507,7 +562,7 @@ def route_asks(G, rid: str, ts: list, sp: dict, routes_dir: Path) -> dict:
     pts = np.column_stack([gx.ravel() * step, gy.ravel() * step])
     dist, j = cKDTree(s).query(pts)
     k = dist <= BAND_PATCH
-    wetv = G.wet(pts[k, 0], pts[k, 1])                # wet ground is cut under a road, never banked
+    wetv = G.z(pts[k, 0], pts[k, 1]) < G.water       # land under the water is crossed by the kit's spans, never banked
     # under the carriageway's middle the land stands SEAT below the road; from its edge out it comes up to EDGE_SEAT
     # below, so the road's edge meets the land with no flank showing (Skyrim's road skirts go into the land)
     seat = np.where(dist[k] <= BAND, SEAT, EDGE_SEAT)
@@ -520,8 +575,10 @@ def route_asks(G, rid: str, ts: list, sp: dict, routes_dir: Path) -> dict:
     # every vertex a road reaches is held under that road's own level there: no other road's bank buries it
     for (a_, b_), c_ in zip(np.column_stack([gx.ravel()[k], gy.ravel()[k]]), dz + CUT_OVER):
         out["caps"].append([int(a_), int(b_), float(c_)])
-    for (a_, b_), d, w_ in zip(np.column_stack([gx.ravel()[k], gy.ravel()[k]]), dz, wetv):
-        if d < -CUT_OVER or (d > FILL_UNDER * FILLS and not walled and not w_):   # a walled route's fill is its walls'
+    # the road follows the land (roadkit_kit settle); the land is raised only where a stretch cannot come down to
+    # within a step of it (a dip shorter than the kit's grade can follow), never over water
+    for (a_, b_), d, w_, se in zip(np.column_stack([gx.ravel()[k], gy.ravel()[k]]), dz, wetv, seat):
+        if d < -CUT_OVER or (d > BANK_STEP / 2 - se and not w_):   # half a step: the land between vertices sags
             out["asks"].append([int(a_), int(b_), float(d)])
     return out
 
@@ -543,7 +600,7 @@ def ground_patches(routes_dir: Path, out: Path, redo=()) -> dict:
             by.setdefault(r["road"], []).append(placed_tris(r))
     # each route's asks are kept in its folder (patch.json), keyed by its laid rows, the rule constants and this
     # code of route_asks and what it reaches: a round works out again only the routes whose key moved (or those --routes names)
-    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, FILL_UNDER, FILLS, BAND_PATCH, BAND]) +
+    rule = hashlib.sha256((json.dumps([SEAT, EDGE_SEAT, CUT_OVER, BANK_STEP, BAND_PATCH, BAND]) +
                            codekey.defs_code("tools/newworld/roadkit.py", ("route_asks",))).encode()).hexdigest()[:12]
     for rid in sorted({r["road"] for r in rows}):
         mine = sorted(json.dumps(r, sort_keys=True) for r in rows if r["road"] == rid)
@@ -779,9 +836,12 @@ def main(argv=None) -> int:
         failed = sorted(p.parent.name for p in x.dir.glob("*/failed.json"))
         print(f"roadkit check: {sum(man['count'].values())} refs, {len(man['faults'])} seat faults, "
               f"{len(failed)} routes the kit refused {failed}")
-        for f in man["faults"][:20]:
+        rows = [json.loads(ln) for f in sorted((x.out / "refs/roadkit").glob("cy*.jsonl")) for ln in open(f)]
+        banks = bank_faults(rp.Ground(), rows)
+        for f in man["faults"][:20] + banks[:40]:
             print("  fault:", f)
-        return 1 if man["faults"] or failed else 0
+        print(f"roadkit check: {len(banks)} stretches standing over the land beside them or walled")
+        return 1 if man["faults"] or failed or banks else 0
     if x.cmd == "lay":
         man = lay(x.dir, x.out)
         print(f"roadkit: {sum(man['count'].values())} refs, {man['statics']} statics, {len(man['faults'])} faults")

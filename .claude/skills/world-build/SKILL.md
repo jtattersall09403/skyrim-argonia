@@ -99,13 +99,19 @@ bounded area:
   seats every piece again on the land's two triangulations. A change to a rule or a table here runs this stage, then
   `navmesh` and the world file.
 - the Imperial roads are the owner's city kit's own roadway, built route by route by the `road-kit` stage
-  (`tools/newworld/roadkit.py`); a crossing's lane runs straight 15 m onto each bank so its abutment, wings and walls
-  meet the lane in line; its cut and fill are ground patches kept per route (`patch.json`, keyed by the route's laid
+  (`tools/newworld/roadkit.py`); a road lies on the land, never a walled bank: the kit's walls are off on every route
+  and water is crossed by its spans; a crossing's lane runs straight 15 m onto each bank so its abutment and wings
+  meet the lane in line; the road follows the land (`roadkit_kit.settle`: each station 4 m apart at the land's level
+  plus the kit's lift, graded to the kit's limit by the middle of its highest and lowest allowed profiles, so cut
+  and fill balance and nothing stands over a slope steeper than the limit); the land is raised only where a stretch
+  still stands half a step over it (a dip shorter than the grade can follow), never over water; its cut and fill are ground patches kept per route (`patch.json`, keyed by the route's laid
   rows and the code of `route_asks`). Each route end that meets a road of the other stages runs 3 m on into it
   (`run_on`, only onto dry land within 0.15 m of the end's level; never into another kit route, which the kit already
   joins), so the paving overlaps the meeting road's pieces. The kit's wear takes earth for mud (its silt tiles at 600 m
   and draws one flat colour on a road); a route's markers hold the shim's key, so a change of the shim rebuilds every
-  route and nothing else. Seat a laid road against the patches it was graded with: lay again after `patches` before
+  route and nothing else. `roadkit check` fails a stretch whose top stands over a step (32 units, the walking
+  mesh's climb) above the higher land just past either edge, outside spans, water and a joining end, and any wall on
+  dry land: run it before `navmesh`. Seat a laid road against the patches it was graded with: lay again after `patches` before
   reading `check`. The `road-verge` stage then dresses each kit road's edges along their length
   with held ground cover of the world's flora set (`VERGE_DRY`, `VERGE_WET` where the land is wet), each piece just
   past the edge found from the road's own triangles, the palette drifting along the run; its check fails a route whose

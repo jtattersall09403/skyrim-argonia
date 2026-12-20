@@ -175,4 +175,45 @@ def spans(put, name, crossings, ground=None, **k):
 
 
 roadway.spans = spans
+_settle = roadway.settle
+FOLLOW = 4.0   # metres between the stations of a road that follows the land
+
+
+def settle(line, width, ground, **k):
+    """The kit's levels, then the road brought down onto the land: every station off a crossing's landings and the
+    fixed ends takes the land's level (centre and both edges, the kit's own mean) plus its lift, graded to the kit's
+    limit by the middle of the highest and lowest profiles that limit allows (cut and fill balanced, never a bank
+    standing over a slope steeper than the limit)."""
+    st, cr = _settle(line, width, ground, **k)
+    st = np.asarray(st, float)
+    limit, lift = k.get("limit", .08), k.get("lift", .15)
+    c = roadway.chain(st)
+    s = np.unique(np.r_[c, np.arange(0, c[-1], FOLLOW)])
+    s = s[np.r_[True, np.diff(s) >= .5]]
+    q, n = roadway.along(st, s)
+    z0 = np.interp(s, c, st[:, 2])
+    held = np.zeros(len(s), bool)
+    for kk in cr:
+        held |= (s >= kk["from"] - roadway.LANDING - 1e-6) & (s <= kk["to"] + roadway.LANDING + 1e-6)
+    for key, at in (("start", 0.0), ("end", c[-1])):
+        if k.get(key) is not None:
+            held |= np.abs(s - at) <= roadway.LANDING + 1e-6
+    half = width / 2
+    land = np.mean([ground(*(q[:, :2] + n[:, :2] * o).T) for o in (0, -half, half)], axis=0) + lift
+    t = np.where(held, z0, np.maximum(land, k.get("water", 0.) + k.get("dry", 1.2)))
+    d = np.abs(s[:, None] - s[None, :]) * limit
+    z = (np.max(t[None, :] - d, axis=1) + np.min(t[None, :] + d, axis=1)) / 2
+    if held.any():
+        z = np.clip(z, np.max((z0[held])[None, :] - d[:, held], axis=1), np.min((z0[held])[None, :] + d[:, held], axis=1))
+    z[held] = z0[held]
+    keep = np.ones(len(s), bool)
+    marks = {round(float(v), 4) for v in c}
+    for i in range(1, len(s) - 1):
+        if round(float(s[i]), 4) not in marks and keep[i - 1] and \
+                abs(z[i] - np.interp(s[i], [s[i - 1], s[i + 1]], [z[i - 1], z[i + 1]])) < .012:
+            keep[i] = False
+    return np.column_stack((q[keep, :2], z[keep])).round(4).tolist(), cr
+
+
+roadway.settle = settle
 settlement.compile_site(route / "plan.json", out)
